@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy clean
 
 all: test
 
@@ -62,8 +62,13 @@ distractors: baseline-x3 | $(RESULTS_DIR)
 # The task files made from the 61 operators of the Python library of plan section 8.7: one task
 # for each operator, and 1,200 composition tasks. Written to gates/results/tasks/, from fixed seeds.
 TASKS_DIR := $(RESULTS_DIR)/tasks
-$(TASKS_DIR)/library-tasks.sexp: gates/make-tasks.py | $(RESULTS_DIR)
+# The rows of each library task are set by a rule (gates/sufficiency.lisp): its first ten, and
+# further rows until the truth of gates/references.sexp beats the best description without it
+# by MARGIN bits.
+MARGIN ?= 12
+$(TASKS_DIR)/library-tasks.sexp: gates/make-tasks.py gates/sufficiency.lisp gates/references.sexp | $(RESULTS_DIR)
 	python3 gates/make-tasks.py $(TASKS_DIR) 1200
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/sufficiency.lisp $(MARGIN) | tee $(RESULTS_DIR)/sufficiency.txt
 
 tasks: $(TASKS_DIR)/library-tasks.sexp
 
@@ -76,6 +81,31 @@ library: tasks baseline-x3 | $(RESULTS_DIR)
 # place in the order of search and by the price of its names.
 naming: baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/naming.lisp | tee $(RESULTS_DIR)/naming.txt
+
+# Not a gate: why ten operators of the Python library are not found. Needs gates/results/library.sexp,
+# which `make library` writes. About five minutes.
+unfound: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/unfound.lisp | tee $(RESULTS_DIR)/unfound.txt
+
+# Not gates: the size-order rule with a conditional sized three ways; the selection row with
+# the output aligned to the input; and whether each library task's rows suffice, given the truth.
+sizes: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/sizes.lisp | tee $(RESULTS_DIR)/sizes.txt
+
+alignment: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/alignment.lisp | tee $(RESULTS_DIR)/alignment.txt
+
+sufficiency: | $(RESULTS_DIR)
+	python3 gates/make-tasks.py $(TASKS_DIR) 1200
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/sufficiency.lisp $(MARGIN) | tee $(RESULTS_DIR)/sufficiency.txt
+
+# Not a gate: what a constant should count for, on the ladder and on the library tasks.
+constants: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/constants.lisp | tee $(RESULTS_DIR)/constants.txt
+
+# Not a gate: wrong programs beside the truth of their tasks, under four measures.
+energy: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/energy.lisp | tee $(RESULTS_DIR)/energy.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

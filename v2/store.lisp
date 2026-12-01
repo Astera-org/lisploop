@@ -112,7 +112,7 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
   "All the terms that denote one column on a space. It stores the column once, the smallest
 term that denotes it, and an evidence grade (plan section 5.5): :observed means the same column
 on this space, which is exact for any question about this space."
-  (id 0 :type fixnum) col type (size 1 :type fixnum) term (grade :observed))
+  (id 0 :type fixnum) col type (size 1d0 :type double-float) term (grade :observed))
 
 (defmethod print-object ((c cls) stream)
   (format stream "#<class ~d ~a>" (cls-id c) (cls-term c)))
@@ -125,10 +125,14 @@ already present costs one evaluation and stores nothing."
   op-names types                          ; what the bank was asked to enumerate over
   (operators :unset)                      ; the operators themselves, fixed at the first enumeration
   (leaves '())                            ; variable name -> its column on this space
+  (late-leaves '())                       ; (size term column): constants that count for more
+                                          ; than one node, each entered when its size is reached
   (table (make-hash-table))               ; column hash -> list of classes with that hash
   (by (make-hash-table :test 'equal))     ; (type . size) -> vector of classes, in creation order
   (all (make-array 64 :adjustable t :fill-pointer 0))
-  (done 1 :type fixnum)                   ; the largest size fully enumerated
+  (done 1d0 :type double-float)           ; the largest cost fully enumerated
+  (levels '())                            ; the costs at which the bank has classes, ascending
+  next                                    ; (done . the next level), once worked out for DONE
   cursor                                  ; where enumeration stands inside size DONE + 1
   staged                                  ; a candidate that is evaluated and not yet paid for
   (debt 0 :type fixnum)                   ; the work still owed for STAGED
@@ -152,7 +156,7 @@ the leaves added before the first enumeration."
 (defun bank-size (bank) (length (bank-all bank)))
 
 (defun classes (bank type size)
-  (or (gethash (cons type size) (bank-by bank)) #()))
+  (or (gethash (cons type (float size 1d0)) (bank-by bank)) #()))
 
 (defun lookup (bank column &optional (hash (col-hash column)))
   "The class of BANK whose column is COLUMN, or nil. One hash probe."
@@ -160,13 +164,16 @@ the leaves added before the first enumeration."
     (when (col= (cls-col c) column) (return c))))
 
 (defun new-class (bank column hash type size term)
-  (let ((c (%make-cls :id (bank-size bank) :col column :type type :size size :term term))
-        (key (cons type size)))
+  (let* ((size (float size 1d0))
+         (c (%make-cls :id (bank-size bank) :col column :type type :size size :term term))
+         (key (cons type size)))
     (push c (gethash hash (bank-table bank)))
     (vector-push-extend c (or (gethash key (bank-by bank))
                               (setf (gethash key (bank-by bank))
                                     (make-array 16 :adjustable t :fill-pointer 0))))
     (vector-push-extend c (bank-all bank))
+    (unless (member size (bank-levels bank))
+      (setf (bank-levels bank) (sort (cons size (copy-list (bank-levels bank))) #'<)))
     c))
 
 (defun add-leaf (bank term column)
@@ -180,7 +187,21 @@ A leaf whose column is already present joins that class."
       (new-class bank column (col-hash column) (term-type term) 1 term)))
 
 (defun add-constant (bank value type)
-  (add-leaf bank (const value type) (constant-column (bank-space bank) value)))
+  "Enter the constant VALUE. One that counts for a single node is a leaf. One that counts for
+more is kept aside and entered when the enumeration reaches its size."
+  (let ((term (const value type)))
+    (if (= 1 (term-size term))
+        (add-leaf bank term (constant-column (bank-space bank) value))
+        (push (list (term-size term) term (constant-column (bank-space bank) value))
+              (bank-late-leaves bank)))))
+
+(defun enter-late-leaves (bank size)
+  "Enter the constants that count for SIZE nodes, unless a smaller term has their column already."
+  (dolist (late (reverse (bank-late-leaves bank)))
+    (destructuring-bind (at term column) late
+      (when (and (= at size) (not (lookup bank column)))
+        (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
+          (when (bank-on-new bank) (funcall (bank-on-new bank) c)))))))
 
 (defun fix-operators (bank)
   "The operators of BANK. They are fixed at the first enumeration, from the types of the leaves."
@@ -239,13 +260,56 @@ cell is a value, and the work spent beyond one unit per row."
 
 (defstruct cursor size ops op splits vectors index)
 
-(defun size-splits (total parts)
-  "Every way to write TOTAL as an ordered sum of PARTS positive integers."
+;;; Enumeration goes by cost. A level is a cost at which the bank has classes. A candidate of
+;;; cost T is an operator of price p applied to classes whose costs sum to T - p, so its
+;;; arguments lie at lower levels, which are complete. When every price is one the levels are
+;;; the sizes 1, 2, 3, ... and this is enumeration by size.
+
+(defun level-splits (levels total parts)
+  "Every way to write TOTAL as an ordered sum of PARTS of the LEVELS, which are ascending."
   (cond ((= parts 0) (if (= total 0) (list '()) '()))
-        ((= parts 1) (if (plusp total) (list (list total)) '()))
-        (t (loop for first from 1 to (- total (1- parts))
+        ((= parts 1) (if (member total levels :test #'=) (list (list total)) '()))
+        (t (loop for first in levels
+                 while (< first total)
                  append (mapcar (lambda (rest) (cons first rest))
-                                (size-splits (- total first) (1- parts)))))))
+                                (level-splits levels (- total first) (1- parts)))))))
+
+(defun least-sum-above (levels parts floor)
+  "The least sum of PARTS of the LEVELS that is greater than FLOOR, or nil."
+  (cond ((= parts 0) (and (< floor 0) 0))
+        ((null levels) nil)
+        (t (let ((best nil))
+             (dolist (first levels best)
+               (let ((rest (least-sum-above levels (1- parts) (- floor first))))
+                 (when (and rest (or (null best) (< (+ first rest) best)))
+                   (setf best (+ first rest)))))))))
+
+(defun next-level (bank)
+  "The least cost above the last complete one that some term of the bank can have: an operator's
+price and the costs of its arguments, or a constant that enters at that cost. Nil when there is
+none. Types are not looked at, so a level may turn out to hold nothing."
+  (let ((done (bank-done bank)))
+    (if (and (bank-next bank) (= done (car (bank-next bank))))
+        (cdr (bank-next bank))
+        (let ((best nil) (levels (bank-levels bank)) (seen '()))
+          (flet ((offer (cost) (when (and cost (> cost done) (or (null best) (< cost best))) (setf best cost))))
+            (dolist (late (bank-late-leaves bank)) (offer (first late)))
+            (dolist (op (fix-operators bank))
+              (let ((kind (cons (price (op-name op)) (op-arity op))))
+                (unless (member kind seen :test #'equal)
+                  (push kind seen)
+                  (let ((sum (least-sum-above levels (cdr kind) (- done (car kind)))))
+                    (offer (and sum (+ (car kind) sum))))))))
+          (setf (bank-next bank) (cons done best))
+          best))))
+
+(defun level-after (bank cost)
+  "The least level of BANK above COST, or nil."
+  (find-if (lambda (level) (> level cost)) (bank-levels bank)))
+
+(defun level-before (bank cost)
+  "The greatest level of BANK below COST, or nil."
+  (find-if (lambda (level) (< level cost)) (reverse (bank-levels bank))))
 
 (defun next-candidate (bank cursor)
   "The next candidate of the cursor's size as an operator and a list of argument classes, or
@@ -275,7 +339,9 @@ nil when the size is exhausted."
                  (incf (bank-skipped bank))
                  (setf (cursor-op cursor) op
                        (cursor-splits cursor)
-                       (size-splits (1- (cursor-size cursor)) (op-arity op))))))
+                       (level-splits (bank-levels bank)
+                                     (- (cursor-size cursor) (price (op-name op)))
+                                     (op-arity op))))))
           (t (return nil)))))
 
 (defun stage-candidate (bank op args)
@@ -299,12 +365,12 @@ already present. A column with no value in it is dropped. Returns what a hook re
                           (and (bank-on-collision bank)
                                (funcall (bank-on-collision bank) old op args)))
                      (t (let ((c (new-class bank (copy-seq (bank-buffer bank)) hash (op-res op)
-                                            (1+ (bank-done bank))
+                                            (cursor-size (bank-cursor bank))
                                             (app-op op (mapcar #'cls-term args)))))
                           (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))))
 
 (defun enumerate (bank max-size ledger budget)
-  "Enumerate the terms of BANK up to MAX-SIZE nodes, charging LEDGER at most BUDGET units.
+  "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
 Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budget ended first,
 or the true value that a hook returned, which stops enumeration at that candidate. In every
 case the bank can be enumerated further by another call."
@@ -320,11 +386,14 @@ case the bank can be enumerated further by another call."
           (unless (pay) (return :cutoff))
           (let ((stop (file-candidate bank)))
             (when stop (return stop))))
-        (when (>= (bank-done bank) max-size) (return :done))
         (unless (bank-cursor bank)
-          (setf (bank-cursor bank)
-                (make-cursor :size (1+ (bank-done bank))
-                             :ops (copy-list operators))))
+          (let ((next (next-level bank)))
+            ;; nothing lies between the last complete level and MAX-SIZE: all of it is done
+            (when (or (null next) (> next max-size))
+              (when (< (bank-done bank) max-size) (setf (bank-done bank) (float max-size 1d0)))
+              (return :done))
+            (enter-late-leaves bank next)
+            (setf (bank-cursor bank) (make-cursor :size next :ops (copy-list operators)))))
         (multiple-value-bind (op args) (next-candidate bank (bank-cursor bank))
           (cond ((null op)
                  (setf (bank-done bank) (cursor-size (bank-cursor bank))

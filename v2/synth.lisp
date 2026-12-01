@@ -67,7 +67,6 @@
 
 (defvar *grammar* '(+ - * / mod < = try at length tabulate fold scan where call left right)
   "The operators a search may use. IF is not enumerated: conditionals come from the split.")
-(defvar *constants* '((:int 0 1)) "The constants in scope, as an alist from type to values.")
 (defvar *solvers* '() "Solvers found by reorientation, for the inverse row.")
 (defvar *max-size* 12 "The largest term a bank enumerates.")
 (defvar *confirm-ratio* 1
@@ -84,6 +83,21 @@ runs out of first (plan section 8.4), so a task's banks are bounded like its wor
 (defvar *use-scan* t)
 (defvar *use-lookahead* t)
 (defvar *use-evidence* t)
+(defvar *size-measure* :tree
+  "How the size-order rule sizes a conditional that was found ahead of its size, when it asks
+whether every smaller term has been ruled out. :TREE counts every node, so a sub-term that occurs twice
+counts twice. :DAG counts each distinct sub-term once. :PATH counts the distinct sub-terms that
+one evaluation computes, so of the two branches of a conditional only the larger. The
+enumeration that rules terms out goes by tree size whichever is chosen, so with :DAG or :PATH
+the rule is no longer exact: a term with much sharing may be smaller by this measure than the
+held term and larger as a tree than anything enumerated. A switch for measurement.")
+(defvar *use-alignment* t
+  "When true, the selection row first aligns the output to the input, which gives the predicate
+that says which positions survive a wanted column (ALIGNED-ROUTE).")
+(defvar *use-size-order* t
+  "When nil, a term that was found ahead of its size is held and accepted like any other fit,
+without every smaller term being ruled out first. A switch for measurement: it shows what a
+search finds and the size-order rule withholds.")
 (defvar *use-projection* t)
 (defvar *ledger* nil "The ledger that the routes of the task being solved charge.")
 (defvar *registry* (list '())
@@ -214,8 +228,8 @@ far the search for a smaller term without a conditional had got."
   (dolist (p (reverse *task-problems*))
     (when (and (problem-held p) (fit-strict (problem-held p)) (not (problem-solution p)) (problem-bank p))
       (push (format nil "~a: ~a was still held when the search ended: terms without a conditional had been ruled out up to ~d nodes of the ~d required"
-                    (problem-label p) (held-term p) (bank-done (problem-bank p))
-                    (1- (term-size (held-term p))))
+                    (problem-label p) (held-term p) (nodes (bank-done (problem-bank p)))
+                    (nodes (1- (term-size (held-term p)))))
             *task-notes*))))
 
 (defun problem-n (p) (space-n (problem-space p)))
@@ -259,8 +273,8 @@ toward the targets of its present problems is not given to a new one."
                ;; rival of the class's term that the rows cannot tell from it
                (when (and *alternates* (not (eq term (cls-term class))))
                  (pushnew term (gethash (cls-term class) *alternates*)))))
-    (loop for (type . values) in *constants*
-          do (dolist (v values) (add-constant bank v type)))
+    (loop for (type . entries) in *constants*
+          do (dolist (entry entries) (add-constant bank (constant-entry-value entry) type)))
     ;; every problem here is told of each new class; any of them may ask the enumeration to pause
     (setf (bank-on-new bank)
           (lambda (class)
@@ -271,7 +285,8 @@ toward the targets of its present problems is not given to a new one."
     ;; a term of a class's own size that falls into it is kept as an alternate of its smallest term
     (setf (bank-on-collision bank)
           (lambda (class op args)
-            (when (and *alternates* (= (cls-size class) (1+ (bank-done bank)))
+            (when (and *alternates* (bank-cursor bank)
+                       (= (cls-size class) (cursor-size (bank-cursor bank)))
                        (< (length (gethash (cls-term class) *alternates*)) *alternates-kept*))
               (push (app-op op (mapcar #'cls-term args)) (gethash (cls-term class) *alternates*)))
             nil))
@@ -422,6 +437,15 @@ so far: its place in the search, and the corrections that turn its column into t
 
 (defun held-term (p) (and (problem-held p) (fit-term (problem-held p))))
 
+(defun rule-size (fit)
+  "The size of the held term FIT for the size-order rule: by *SIZE-MEASURE* when the term is a
+conditional that was found ahead of its size, and its tree size otherwise."
+  (let ((term (fit-term fit)))
+    (if (and (fit-strict fit) (eq :app (term-kind term)) (eq 'if (op-name (term-head term))))
+        (ecase *size-measure*
+          (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
+        (term-size term))))
+
 (defun offer (p term &key (alternatives 1) strict evidence)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. A term found by one comparison is described
@@ -429,6 +453,7 @@ by the count of comparisons before it. ALTERNATIVES is given for a term that was
 instead: the number of alternatives that naming it chooses among, such as the product of the
 places of a conditional's three parts in the order of search. EVIDENCE, when given, is the evidence already established
 for the parts of a composite term. Returns true when TERM is now held."
+  (unless *use-size-order* (setf strict nil))
   (when (and (problem-held p) (>= (term-size term) (term-size (held-term p))))
     (return-from offer nil))
   (unless (satisfies-p p term)
@@ -461,7 +486,7 @@ for the parts of a composite term. Returns true when TERM is now held."
              (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
              (when strict
                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
-                             (problem-label p) (if *ledger* (ledger-total *ledger*) 0) term (term-size term))
+                             (problem-label p) (if *ledger* (ledger-total *ledger*) 0) term (nodes (term-size term)))
                      *task-notes*))
              (install-lookahead p)
              t))))
@@ -742,9 +767,11 @@ size that another problem has already enumerated is caught up with at no cost bu
 for a conditional."
   (let* ((bank (ensure-bank p)) (shared (problem-shared p))
          (target (problem-target p)) (type (problem-type p))
-         ;; the sizes this problem has taken account of
-         (my-done (if (> (bank-done bank) 1) (1- (bank-done bank)) (bank-done bank)))
-         (step-limit nil))   ; the ledger total at which the step in progress must stop
+         ;; the last level this problem has taken account of: one behind the bank's, so that
+         ;; its first step looks for a conditional among the classes already there
+         (my-done (or (level-before bank (bank-done bank)) (bank-done bank)))
+         (step-limit nil)    ; the ledger total at which the step in progress must stop
+         (next-cost nil))
     (labels ((examine (c)
                ;; compare the class C with P's requirement; true to pause the enumeration
                (cond ((not (active-p p)) nil)
@@ -770,9 +797,10 @@ for a conditional."
              (after-level ()
                ;; when names are priced: no term of a larger size can be cheap enough any more
                (when (and *price-by-names* *use-evidence* target (active-p p) (not (problem-held p))
-                          (>= (least-bits (1+ my-done)) (problem-baseline p)))
+                          (>= (least-bits (funcall next-cost)) (problem-baseline p)))
                  (push (format nil "~a: a term of ~d nodes costs at least ~d bits to name, and the best description without one takes ~,1f bits"
-                               (problem-label p) (1+ my-done) (least-bits (1+ my-done)) (problem-baseline p))
+                               (problem-label p) (nodes (funcall next-cost))
+                               (nodes (least-bits (funcall next-cost))) (problem-baseline p))
                        *task-notes*)
                  (setf (problem-undetermined p) t))
                ;; a size is complete: look for a conditional among the classes so far
@@ -781,6 +809,12 @@ for a conditional."
                    (when split (offer p split :alternatives alternatives :strict t))))))
       (push #'examine (shared-goals shared))
       (push p (shared-problems shared))
+      (setf next-cost
+            (lambda ()
+              ;; the least cost of a term this route has not yet taken account of
+              (if (< my-done (bank-done bank))
+                  (or (level-after bank my-done) (bank-done bank))
+                  (or (next-level bank) most-positive-fixnum))))
       ;; the classes the bank already holds
       (loop for c across (bank-all bank) do (examine c))
       (make-route
@@ -789,18 +823,17 @@ for a conditional."
                (if (< my-done (bank-done bank))
                    (problem-n p)
                    (predicted-level-cost shared (problem-n p))))
-       :bound (lambda () (1+ my-done))
+       :bound (lambda () (funcall next-cost))
        :step
        (lambda (budget)
-         (let ((start (ledger-total ledger))
-               (limit (if (problem-held p)
-                          (min *max-size* (1- (term-size (held-term p))))
-                          *max-size*)))
+         (let ((start (ledger-total ledger)) (next (funcall next-cost)))
            (cond ((not (active-p p)) :exhausted)
-                 ((>= my-done limit) :exhausted)
+                 ;; nothing is left below the largest cost enumerated, or below the held term
+                 ((> next *max-size*) :exhausted)
+                 ((and (problem-held p) (>= next (rule-size (problem-held p)))) :exhausted)
                  ((< my-done (bank-done bank))
-                  ;; another problem on this bank has enumerated this size already
-                  (incf my-done)
+                  ;; another problem on this bank has enumerated this level already
+                  (setf my-done (min next (bank-done bank)))
                   (after-level)
                   :working)
                  ((> *classes-stored* *max-classes*)
@@ -809,7 +842,7 @@ for a conditional."
                   :exhausted)
                  (t
                   (setf step-limit (+ start budget))
-                  (let ((result (enumerate bank (1+ (bank-done bank)) ledger budget)))
+                  (let ((result (enumerate bank next ledger budget)))
                     (setf step-limit nil)
                     (incf (shared-partial shared) (- (ledger-total ledger) start))
                     (when (eq result :done)
@@ -902,7 +935,7 @@ output's positions."
           do (when (and (< k (length short)) (cell= x (svref short k))) (incf k)))
     (= k (length short))))
 
-(defun select-route (p leaf)
+(defun select-route (p leaf &optional unnest)
   "(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS: ?keep on the
 space of the positions of xs. The requirement on ?keep is P's requirement with this construct in
 its hole: the elements that ?keep keeps, in order, must be the wanted sequence. No alignment of
@@ -914,7 +947,9 @@ output to input is computed."
        :select p 5
        (lambda ()
          (multiple-value-bind (positions index-column)
-             (explode space (map 'simple-vector #'length column) :name :input-positions)
+             (if unnest
+                 (funcall unnest)
+                 (explode space (map 'simple-vector #'length column) :name :input-positions))
            (let ((slot (hole '?keep :bool)))
              (make-problem
               :label "keep" :space positions :type :bool :owner p
@@ -927,6 +962,58 @@ output to input is computed."
        (lambda (sub)
          (offer p (app 'gather xs (app 'where (app 'length xs)
                                        (lam (list index) (problem-solution sub))))))))))
+
+;;; --- selection, with the output aligned to the input ---
+;;;
+;;; Selection has no inverse that is a function. Given the sequence xs and the wanted output, the
+;;; positions the output was taken from are fixed only where no value repeats; where one does,
+;;; several sets of positions give the same output. SELECT-ROUTE above avoids the question: it
+;;; checks each candidate predicate forward, through the requirement. The price is that ?keep
+;;; has no wanted column, and whatever reads a wanted column cannot act on it: near misses,
+;;; conditionals, the dependency test.
+;;;
+;;; This route answers the question in the simplest way. It takes the leftmost alignment: each
+;;; element of the output is matched to the first position of xs that holds it and lies after
+;;; the position matched before. That is one member of the set of alignments, chosen by a rule
+;;; about the container and not about any function. It gives ?keep a wanted column on the
+;;; positions of xs. When the leftmost alignment is not the one a short predicate describes,
+;;; this route finds nothing and SELECT-ROUTE is still there. The fuller treatment is a search
+;;; over the alignments, which is the search for a map between two position spaces of plan
+;;; section 5.9 and experiment X9. It is not built.
+
+(defun leftmost-alignment (short long)
+  "The positions of LONG whose elements, in order, are SHORT: each as far left as it can be."
+  (let ((k 0) (found '()))
+    (loop for x across long for j from 0
+          do (when (and (< k (length short)) (cell= x (svref short k)))
+               (push j found)
+               (incf k)))
+    (nreverse found)))
+
+(defun aligned-route (p leaf unnest)
+  "(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS, with ?keep given
+a wanted column by the leftmost alignment of the output to xs. UNNEST returns the space of the
+positions of xs and its index column; SELECT-ROUTE is given the same one, so the two problems
+share one bank."
+  (destructuring-bind (xs . column) leaf
+    (let ((target (problem-target p))
+          (index (bound-var (problem-depth p) :int)))
+      (sub-route
+       :aligned p 5
+       (lambda ()
+         (multiple-value-bind (positions index-column) (funcall unnest)
+           (and (plusp (space-n positions))
+                (let ((kept (map 'simple-vector #'leftmost-alignment target column)))
+                  (make-problem :label "keep, aligned" :space positions :type :bool
+                                :leaves (cons (cons index index-column)
+                                              (pulled-leaves positions (problem-leaves p)))
+                                :depth (1+ (problem-depth p))
+                                :target (map 'simple-vector (lambda (js j) (and (member j js) t))
+                                             (reindex positions kept) index-column))))))
+       (lambda (sub)
+         (offer p (app 'gather xs (app 'where (app 'length xs)
+                                       (lam (list index) (problem-solution sub))))
+                :evidence (or (problem-evidence sub) 0)))))))
 
 (defun where-route (p leaf)
   "(where (length xs) (lambda (j) ?keep)) for the sequence leaf XS, when the target is a list of
@@ -1273,7 +1360,18 @@ only leaves."
                      (add (scan-route p leaf)))))
                (dolist (leaf (sequence-leaves p (second type)))
                  (when (every #'subsequence-p target (cdr leaf))
-                   (add (select-route p leaf))))
+                   ;; one space of input positions for both routes, made when first asked for
+                   (let* ((made nil)
+                          (lengths (map 'simple-vector #'length (cdr leaf)))
+                          (unnest (lambda ()
+                                    (values-list
+                                     (or made
+                                         (setf made (multiple-value-list
+                                                     (explode (problem-space p) lengths
+                                                              :name :input-positions))))))))
+                     (when (and *use-alignment* (equal (second type) :int))
+                       (add (aligned-route p leaf unnest)))
+                     (add (select-route p leaf unnest)))))
                (when (equal type (seq-of :int))
                  (dolist (leaf (sequence-leaves p))
                    (when (every (lambda (y xs)
@@ -1306,7 +1404,7 @@ cheapest of them is still tried first."
   (let ((open (open-routes p)) (held (problem-held p)))
     (if (null held)
         open
-        (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (term-size (fit-term held))))
+        (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (rule-size held)))
                                      open)))
           (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
                 ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
@@ -1316,7 +1414,7 @@ cheapest of them is still tried first."
   "True when P's leaf route has enumerated every size below that of the term HELD. It has not
 when it stopped first at the largest size a bank enumerates, or at the bound on stored classes."
   (let ((leaf (find :leaf (problem-routes p) :key #'route-name)))
-    (or (null leaf) (>= (funcall (route-bound leaf)) (term-size (fit-term held))))))
+    (or (null leaf) (>= (funcall (route-bound leaf)) (rule-size held)))))
 
 (defun settle (p)
   "Close P if no route is left that could change its answer: accept the held term, or mark P
@@ -1329,13 +1427,13 @@ ruled out, and it was wrong on 92 of 200 held-out inputs."
       (cond ((null held) (setf (problem-exhausted p) t))
             ((and (fit-strict held) (not (smaller-terms-ruled-out-p p held)))
              (setf (problem-exhausted p) t))
-            (t (let ((cut (remove-if-not (lambda (r) (< (funcall (route-bound r)) (term-size (fit-term held))))
+            (t (let ((cut (remove-if-not (lambda (r) (< (funcall (route-bound r)) (rule-size held)))
                                          (open-routes p))))
                  (when cut
                    (push (format nil "~a: ~a was accepted before every smaller term was ruled out (~{~a~^, ~})"
                                  (problem-label p) (fit-term held)
                                  (mapcar (lambda (r) (format nil "~(~a~) reached size ~d" (route-name r)
-                                                             (1- (funcall (route-bound r)))))
+                                                             (nodes (1- (funcall (route-bound r))))))
                                          cut))
                          *task-notes*)))
                (finalize p))))))

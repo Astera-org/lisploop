@@ -201,7 +201,7 @@
     ;; they are enumerated in one bank, with the root's own search
     (let* ((*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
            (task (read-task 'both '((x0 :int) (x1 :int)) '(:tuple :int :int)
-                            '(((1 5) (6 5)) ((2 2) (4 4)) ((9 1) (10 9)) ((-3 4) (1 12)) ((0 7) (7 0)) ((6 6) (12 36)))))
+                            '(((1 5) (6 5)) ((2 2) (4 4)) ((9 1) (10 9)) ((-3 4) (1 -12)) ((0 7) (7 0)) ((6 6) (12 36)))))
            (program (solve-rows task (task-rows task) (make-ledger) 10000000))
            (slots (remove-if-not (lambda (p) (search "slot" (problem-label p))) *task-problems*))
            (root (find "root" *task-problems* :key #'problem-label :test #'string=)))

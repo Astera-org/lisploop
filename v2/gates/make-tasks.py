@@ -6,7 +6,10 @@ Both files are made from the 61 operators of plan_v2c_audit/verify-quotients/seq
 library that the experiments on words and verb tables ran on (plan section 8.7). The kernel is
 given rows only. The Python definitions are used here to compute outputs and nowhere else.
 
-  library-tasks.sexp   one task for each of the 61 operators: 10 rows, and 200 held-out rows
+  library-supply.sexp  for each of the 61 operators: 10 rows, 90 more drawn as the held-out rows are,
+                       and 200 held-out rows. gates/sufficiency.lisp reads this and writes
+                       library-tasks.sexp, in which each task has its first 10 rows and as
+                       many of the further ones as it takes for its rows to suffice.
   battery.sexp         composition tasks: a random typed term of 2, 3 or 4 operators over the
                        inputs xs and ys, made as the Python experiments made theirs, with
                        8 rows and 100 held-out rows each
@@ -66,10 +69,16 @@ def library_tasks(path):
                     args = tuple(draw(rng, t, 2, 5) for t in argtypes)
                 given.append(args)
             held = [tuple(draw(rng, t, 0, 8) for t in argtypes) for _ in range(200)]
+            # further rows, drawn as the held-out rows are (0 to 8 elements), from a generator of
+            # their own, so that the rows
+            # above are the same whether or not these are drawn
+            more_rng = random.Random("more rows for " + name)
+            more = [tuple(draw(more_rng, t, 0, 8) for t in argtypes) for _ in range(90)]
             out.write("(:name %s\n  :params (%s)\n  :returns %s\n" % (
                 name, " ".join("(x%d %s)" % (k, lisp_type(t)) for k, t in enumerate(argtypes)),
                 lisp_type(rettype)))
             write_rows(out, ":rows", rows_for(fn, argtypes, given))
+            write_rows(out, ":more-rows", rows_for(fn, argtypes, more))
             write_rows(out, ":held-out", rows_for(fn, argtypes, held))
             out.write(")\n")
     return len(OPS)
@@ -116,5 +125,5 @@ if __name__ == "__main__":
     directory = sys.argv[1]
     count = int(sys.argv[2]) if len(sys.argv) > 2 else 1200
     os.makedirs(directory, exist_ok=True)
-    print("library tasks:", library_tasks(os.path.join(directory, "library-tasks.sexp")))
+    print("library tasks:", library_tasks(os.path.join(directory, "library-supply.sexp")))
     print("composition tasks:", battery(os.path.join(directory, "battery.sexp"), count))

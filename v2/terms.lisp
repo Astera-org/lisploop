@@ -16,7 +16,7 @@
 (defstruct (term (:constructor %make-term))
   (id 0 :type fixnum)
   kind head args type
-  (size 1 :type fixnum))
+  (size 1d0 :type double-float))   ; its cost: the sum of the prices of its nodes
 
 ;;; The table that stores each term once. It holds its terms weakly: a term stays in it for as
 ;;; long as something else refers to the term, and is dropped when nothing does. Without that
@@ -43,7 +43,11 @@
   (or (gethash key *terms*)
       (setf (gethash key *terms*)
             (%make-term :id (incf *term-count*) :kind kind :head head :args args
-                        :type type :size size))))
+                        :type type :size (float size 1d0)))))
+
+(defun nodes (cost)
+  "COST for printing: a whole number of nodes as an integer, and any other cost as it is."
+  (if (and (realp cost) (< (abs cost) 1d15) (= cost (ffloor cost))) (round cost) cost))
 
 (defun compact-terms ()
   "Collect garbage, and rebuild the term table at the size of the terms still referred to. A
@@ -56,13 +60,38 @@ collector walks a weak table at its full capacity on every collection."
     (hash-table-count fresh)))
 
 (defun var (name type) (intern-term (list :var name type) :var name nil type 1))
-(defun const (value type) (intern-term (list :const value type) :const value nil type 1))
+;;; The constants in scope, and what each one counts for. An entry is a value, which counts
+;;; for one node, or (value . size). A constant that counts for more than one node enters a
+;;; bank when the enumeration reaches that size (store.lisp), so it is tried after everything
+;;; smaller, and a term that uses it is that much larger. This is the price of a constant in
+;;; the units of the size-order rule. Measured (gates/constants.lisp, and the README): with 2
+;;; at one node, a special case on the number 2 is smaller than the right program for several
+;;; library tasks, and they return impostors.
+(defvar *constants* '((:int 0 1)) "The constants in scope: an alist from type to entries.")
+
+(defun constant-entry-value (entry) (if (consp entry) (car entry) entry))
+(defun constant-entry-size (entry) (if (consp entry) (cdr entry) 1))
+
+(defun constant-size (value type)
+  "The nodes that the constant VALUE counts for: its size in *CONSTANTS*, and otherwise one."
+  (let ((entry (find value (cdr (assoc type *constants* :test #'equal))
+                     :key #'constant-entry-value :test #'equalp)))
+    (if entry (as-cost (constant-entry-size entry)) 1d0)))
+
+(defun const (value type)
+  (let ((size (constant-size value type)))
+    (intern-term (list :const value type size) :const value nil type size)))
 (defun hole (name type) (intern-term (list :hole name type) :hole name nil type 1))
 
 (defun app-op (op args)
   "The term that applies the operator OP to the terms ARGS, whose types must be OP's."
-  (intern-term (list* :app (op-id op) (mapcar #'term-id args)) :app op args (op-res op)
-               (1+ (loop for a in args sum (term-size a)))))
+  (let* ((price (price (op-name op)))
+         ;; The price is part of the key, so that a term made under other prices is another
+         ;; term. It is written as a whole number of grid steps, and as 0 for the price of one,
+         ;; so that the key holds no float and hashing it stays cheap.
+         (code (if (= price 1d0) 0 (round (* price 1048576d0)))))
+    (intern-term (list* :app (op-id op) code (mapcar #'term-id args)) :app op args (op-res op)
+                 (+ price (loop for a in args sum (term-size a))))))
 
 (defun app (name &rest args)
   "The term that applies the operator named NAME to ARGS, at their types."
@@ -77,6 +106,40 @@ collector walks a weak table at its full capacity on every collection."
 (defun false () (const nil :bool))
 
 (defun term-body (term) (first (term-args term)))
+
+;;; Two other sizes of a term, beside the count of its nodes as a tree (TERM-SIZE). A term is
+;;; stored once, so a sub-term that occurs twice in a term is one object, and the term is a
+;;; graph. (if (< a b) a b) has four nodes beyond a and b as a tree counts them, and two as a
+;;; graph, because a and b each occur twice.
+
+(defun term-dag-size (term)
+  "The number of distinct sub-terms of TERM: its size when a sub-term that occurs more than once
+is counted once. A binder adds nothing, as in TERM-SIZE."
+  (let ((seen (make-hash-table :test 'eq)) (count 0))
+    (labels ((walk (term)
+               (unless (gethash term seen)
+                 (setf (gethash term seen) t)
+                 (unless (eq :lam (term-kind term)) (incf count))
+                 (when (member (term-kind term) '(:app :lam)) (mapc #'walk (term-args term))))))
+      (walk term))
+    count))
+
+(defun term-path-size (term)
+  "The most distinct sub-terms that one evaluation of TERM computes. It is TERM-DAG-SIZE, except
+that a conditional computes its guard and one of its branches: the one that adds more is counted."
+  (labels ((nodes (term)
+             (case (term-kind term)
+               (:lam (nodes (term-body term)))
+               (:app (let ((args (term-args term)))
+                       (cons term
+                             (if (eq 'if (op-name (term-head term)))
+                                 (let* ((guard (nodes (first args)))
+                                        (a (union guard (nodes (second args))))
+                                        (b (union guard (nodes (third args)))))
+                                   (if (>= (length a) (length b)) a b))
+                                 (reduce #'union (mapcar #'nodes args) :initial-value '())))))
+               (t (list term)))))
+    (length (nodes term))))
 
 (defun term-variables (term)
   "The free variables of TERM, each once, in order of first appearance."

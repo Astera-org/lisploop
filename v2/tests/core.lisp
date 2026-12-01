@@ -205,6 +205,47 @@
       (check-equal (ledger-total ledger) (ledger-total l4))
       (check-equal (bank-size whole) (bank-size bank)))))
 
+(deftest test-enumeration-by-cost
+  ;; A price need not be a whole number. Here the constant 2 counts for one and a half nodes
+  ;; and multiplication for two and a quarter. Costs are double-floats on a binary grid, so
+  ;; their sums are exact. The enumeration goes in order of cost.
+  (let* ((*constants* '((:int 0 1 (2 . 1.5d0))))
+         (*prices* '((* . 2.25d0)))
+         (rows (xyz-rows 16 7))
+         (whole (rows-bank rows '(x y) '(+ *) :constants '(0 1 2)))
+         (ledger (make-ledger)))
+    (check-equal 3/2 (term-size (const 2 :int)))
+    (check-equal 7/2 (term-size (pt '(+ x 2))) "one for +, one for x, and 3/2")
+    (check-equal 17/4 (term-size (pt '(* x y))))
+    (check-equal :done (enumerate whole 6 ledger most-positive-fixnum))
+    (check-equal 6 (bank-done whole))
+    ;; the levels are the costs that occur, in order, and not all of them are whole numbers
+    (check (equal (bank-levels whole) (sort (copy-list (bank-levels whole)) #'<)))
+    (check (member 3/2 (bank-levels whole) :test #'=))
+    (check (member 17/4 (bank-levels whole) :test #'=))
+    (check (every (lambda (level) (typep level 'double-float)) (bank-levels whole)))
+    ;; a price that is not a binary fraction is snapped to the grid, and sums stay exact
+    (check (= (+ (as-cost 0.1d0) (as-cost 0.2d0)) (as-cost 0.3d0)))
+    ;; classes appear in order of cost, and each has the cost of its term
+    (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all whole) (subseq (bank-all whole) 1)))
+    (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all whole)))
+    ;; x + 2 is found with the priced constant, at 7/2, and not as x + (1 + 1), which costs 5
+    (let ((c (lookup whole (map 'simple-vector (lambda (r) (+ (first r) 2)) rows))))
+      (check c)
+      (check-equal 7/2 (and c (cls-size c)))
+      (check-equal '(+ x 2) (and c (term->sexp (cls-term c)))))
+    ;; the same bank when the budget is cut into small slices
+    (let ((sliced (rows-bank rows '(x y) '(+ *) :constants '(0 1 2))) (calls 0))
+      (loop until (eq :done (enumerate sliced 6 (make-ledger) 37)) do (incf calls))
+      (check (> calls 3))
+      (check-equal (bank-size whole) (bank-size sliced))
+      (check (every (lambda (a b) (and (eq (cls-term a) (cls-term b)) (= (cls-size a) (cls-size b))))
+                    (bank-all whole) (bank-all sliced)))))
+  ;; with every price one, the levels are sizes
+  (let ((bank (rows-bank (xyz-rows 16 7) '(x y) '(+ *) :constants '(0 1))))
+    (enumerate bank 5 (make-ledger) most-positive-fixnum)
+    (check-equal '(1 3 5) (bank-levels bank))))
+
 (deftest test-evaluators-agree
   ;; the column a class holds equals the row-by-row value of its term, for every operator
   (let* ((rows (xyz-rows 24 3 :lo -4 :hi 4))

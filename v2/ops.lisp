@@ -73,6 +73,26 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
     (maphash (lambda (key op) (when (eq (op-name op) name) (remhash key *ops*))) *ops*)
     def))
 
+;;; --- prices ---
+;;;
+;;; The size of a term is the sum of the prices of its nodes. Every node costs one unless a
+;;; price says otherwise: an operator by its name here, a constant in *CONSTANTS* (terms.lisp).
+;;; A cost is a double-float. A price is snapped, when it is given, to a grid of 2^-20 of a
+;;; node. Every cost is then a binary fraction, and sums and differences of costs are exact in
+;;; floating point, so two ways of reaching the same cost reach the same number and the levels
+;;; of the enumeration do not split by rounding. The store enumerates terms in order of cost.
+(defvar *prices* '() "The price of an operator in nodes, by name: an alist. Not listed: one.")
+
+(defun as-cost (x)
+  "X as a cost: the nearest double-float on the grid of 2^-20."
+  (/ (fround (* (float x 1d0) 1048576d0)) 1048576d0))
+
+(defun price (name)
+  (if (null *prices*)
+      1d0
+      (let ((entry (assoc name *prices*)))
+        (if entry (as-cost (cdr entry)) 1d0))))
+
 (defun find-op (name arg-types &optional (errorp t))
   "The operator NAME at the concrete argument types ARG-TYPES."
   (or (gethash (cons name arg-types) *ops*)

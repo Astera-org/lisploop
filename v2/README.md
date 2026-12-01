@@ -7,7 +7,7 @@ Nothing here loads code from `v1/`. What was carried over is named in the file t
 ## How to run it
 
 ```
-make test         # the contracts: 35 tests, about a second
+make test         # the contracts: 36 tests, about a second
 make baselines    # regenerate and verify the v1/Stage-0 baseline data in ../baselines/
 make x1           # gate X1: classes and laws, against the recorded baseline
 make x2           # gate X2: solvers and guards from operator tables
@@ -17,6 +17,12 @@ make rows         # not a gate: what the decode, index and scan rows buy, on sma
 make distractors  # not a gate: the ladder again with 20 and with 40 distractor functions in scope
 make library      # not a gate: the 61 operators of the Python library posed as tasks, and saved
 make naming       # not a gate: a fit measured by its place in the search, or by the price of its names
+make unfound      # not a gate: why ten operators of the Python library are not found
+make sizes        # not a gate: the size-order rule with a conditional sized three ways
+make alignment    # not a gate: the selection row with the output aligned to the input
+make sufficiency  # the rows of each library task, set by a rule; writes the task file (also run by make tasks)
+make constants    # not a gate: what a constant should count for
+make energy       # not a gate: wrong programs beside the truth, by nodes, graph size, bits and energy
 make clean        # remove gates/results/ and generated baseline files/logs in ../baselines/
 ```
 
@@ -30,20 +36,20 @@ The whole structure is the four nouns of the plan's §5.2: a **space** is a fini
 |:--|--:|:--|:--|
 | `ledger.lisp` | 56 | Exact accounting of work, carried over from `v1/vm.lisp:10-54`. The unit is one cell: one operator applied on one row. | §9 |
 | `values.lisp` | 150 | Cells and types. A cell is a value or a status: a fault that records which operator failed on which arguments, out of fuel, or pending. Two faults are equal as cells, because no program can tell them apart. | §5.2, §7.1 |
-| `ops.lisp` | 242 | The operators: `+ - * / mod < =`, the two that are not strict (`if`, `try`), the six that build sequences and take them apart (`length at tabulate fold scan where`), pairs, `call`, and `decode`, which corrects a value by a residual. Arithmetic works on the integers and on prime fields. Also which library definitions are in scope. | §7.1 |
-| `terms.lisp` | 229 | Hash-consed terms, with variables, constants, applications, lambdas and holes; reading and printing them. The table that stores each term once holds its terms weakly, so a long process does not keep every term it ever built, and has a hash function of its own. | §5.2 |
-| `eval.lisp` | 80 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: every requirement is checked with it, and every finished program is verified with it. | §7.1 |
-| `store.lisp` | 359 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration by size that can be stopped and resumed with the same result however its budget is cut. | §5, §7.1 |
+| `ops.lisp` | 262 | The operators: `+ - * / mod < =`, the two that are not strict (`if`, `try`), the six that build sequences and take them apart (`length at tabulate fold scan where`), pairs, `call`, and `decode`, which corrects a value by a residual. Arithmetic works on the integers and on prime fields. Also which library definitions are in scope. | §7.1 |
+| `terms.lisp` | 292 | Hash-consed terms, with variables, constants, applications, lambdas and holes; reading and printing them. The table that stores each term once holds its terms weakly, so a long process does not keep every term it ever built, and has a hash function of its own. | §5.2 |
+| `eval.lisp` | 129 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: every requirement is checked with it, and every finished program is verified with it. | §7.1 |
+| `store.lisp` | 428 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration in order of cost that can be stopped and resumed with the same result however its budget is cut. | §5, §7.1 |
 | `codec.lisp` | 204 | A prefix code for terms, directed by types, with a decoder that rejects any code but the canonical one. The design is v1's; the prices are not. | §9 |
 | `laws.lisp` | 190 | Laws from collisions, exhaustive certification on finite domains with counterexamples, and rewriting by kept laws. | §5.3, §8.3 |
 | `reorient.lisp` | 224 | Inverses and their guards from a table: the dependency test, a search for the answer, the replay guard, and the uniqueness guard. It works on any term with one unknown, of which a single operator is the simplest case. | §5.3, §7.2 |
 | `evidence.lisp` | 61 | The three grades, and certificates that lapse by themselves when a definition they depend on changes. The rule is v1's. | §5.5 |
 | `probe.lisp` | 128 | Fuzzing. Rows that the kernel makes up, from the domain that the given rows show together with boundary values, and the checks that use them: of an equality claimed from collisions, of a solver, and of a program against its rivals. | §5.5, §7.5 |
-| `synth.lisp` | 1,374 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
+| `synth.lisp` | 1,472 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
 | `task.lisp` | 240 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
 | `library.lisp` | 60 | The library as a record that outlives a process: entries with the term that defines them and where they came from, written to a file and read back. | §7.5 |
 
-That is about 3,600 lines. The present kernel is 17,647.
+That is about 3,900 lines. The present kernel is 17,647.
 
 In `gates/`, `ladder.lisp` reads the 16 specs, runs them in order and scores them on held-out rows. Gate X3 and the measurements below share it. `make-tasks.py` writes the task files that `library.lisp` and `battery.lisp` run.
 
@@ -59,7 +65,7 @@ The baselines were recorded from `v1/` and from the old `v2/` before any of this
 
 The whole ladder takes 17 seconds and 358 million cells, at a budget of 400 million cells for each spec. Ten of the twelve are found within a million cells each, in a fifth of a second for all sixteen; `map-adjacent` and `shift-seq` need between ten and a hundred million. No budget from a million to a billion cells returned an impostor.
 
-The size-order rule was not exercised by the ladder, because no spec needs a conditional once `try` is in the grammar. Measured apart, on five small tasks whose answer is a conditional, ruling out every smaller term cost 11 to 2,495 times the work of finding the conditional, and the look-ahead in its types-only form cut that by 1.22 to 1.28 times.
+The size-order rule was not exercised by the ladder, because no spec needs a conditional once `try` is in the grammar. Measured apart, on five small tasks whose answer is a conditional, ruling out every smaller term cost 11 to 2,465 times the work of finding the conditional, and the look-ahead in its types-only form cut that by 1.22 to 1.28 times.
 
 ## The decode, scan and index rows
 
@@ -114,6 +120,7 @@ The change cost little: the ladder takes 358 million cells where it took 361 mil
 - **The self-call row** of the refinement table. The coarse row that needs verb tables belongs to Stage C.
 - **The general residual of the decode row.** A residual is recognised when it is constant, or is the column of a class of up to three nodes.
 - **Nested conditionals**, and conditionals inside a requirement that has no exact target.
+- **Selection over all alignments.** The aligned route takes the leftmost one only.
 - **Carried-over pieces that nothing here needs yet**: anti-unification and abstraction. They belong with the library, in Stages C and D. Persistence is built in its smallest form: a library file that is written and read back.
 - **The contract on requirement simplification** has nothing to test, since there is no simplifier.
 
@@ -124,7 +131,7 @@ Each of these came from a result, and each has a switch and a measurement in `ga
 1. **`try` is in the grammar.** With it, `shift-seq` is `(try (at x0 (+ i k)) 0)` and no spec of the ladder needs a conditional. Without it the right conditional is found at 4.3 million cells, and at a billion cells it is still held under the size-order rule: terms without a conditional had been ruled out up to 11 of the 12 nodes required with the look-ahead, and 10 without.
 2. **The evidence rule.** A fit is accepted only if naming it, by its place in the order of search, is a shorter description of the target than the best description without it: the outputs written out, or a small class with its corrections. This is §6.3's rule 4 used as the test of acceptance. It is what stops the search on `argmax-corr`, whose three outputs carry ten bits. Without it `argmax-corr` returns an impostor that is right on 30 of 201 held-out rows, `best-shift` is unsolved, and the ladder takes 2.1 times the work. `make naming` measures a second way to price a fit; see below.
 3. **A requirement is reoriented when the rows support it.** If a few cheap columns determine the target and every group of rows that agree on them has at least two rows, the problem is solved on those columns alone. This is §5.4's reorientation applied to a requirement. Without it the search on `map-adjacent` ends with a program that is right on 76 of 201 held-out rows. The rival check then reports the spec as not determined, so 11 specs are sound in place of 12.
-4. **Smallest first, across routes.** The first fit is held while routes that could still find a smaller term go on, until none is left or confirming has cost as much as finding. The rule is strict, with no cap, for any term that is found ahead of its size: a conditional, and a term found through an inverse, through `decode`, or through the index row. A strict term is accepted only when the plain enumeration has in fact covered every smaller size. Confirming costs 1.7 times the work of accepting the first fit (358 million cells against 210 million), and on this ladder accepting the first fit changed no verdict. The strict form is what stops `map-adjacent` from returning a term found through an inverse that is right for `+` and `-` and wrong for `*`.
+4. **Smallest first, across routes.** The first fit is held while routes that could still find a smaller term go on, until none is left or confirming has cost as much as finding. The rule is strict, with no cap, for any term that is found ahead of its size: a conditional, and a term found through an inverse, through `decode`, or through the index row. A strict term is accepted only when the plain enumeration has in fact covered every smaller size. Confirming costs 2.1 times the work of accepting the first fit (358 million cells against 168 million), and on this ladder accepting the first fit changed no verdict. The strict form is what stops `map-adjacent` from returning a term found through an inverse that is right for `+` and `-` and wrong for `*`.
 5. **Rivals of the same size.** After a program is accepted, each sub-term is replaced in turn by another term of the same size that had the same column, and the two programs are compared on fuzzed rows. If they differ, the task is reported as not determined. This is the check of §5.5.
 6. **The scheduler** gives the next step to whichever route predicts the cheapest one. There are no shares set by hand.
 7. **A bound on stored classes for each task**, because the first run at a billion cells exhausted a 20 GB heap.
@@ -135,7 +142,7 @@ Two rows of the table did not pay. The inverse row, fed by the solvers of gate X
 
 ## What the measurements showed
 
-- The size-order rule is dear. On five small conditional tasks it cost 11 to 2,495 times the work of finding the conditional, and the types-only look-ahead cut that by only about 1.25 times.
+- The size-order rule is dear. On five small conditional tasks it cost 11 to 2,465 times the work of finding the conditional, and the types-only look-ahead cut that by only about 1.25 times.
     - Because `(if g a b)` is assembled from three classes already in the bank as soon as enumeration reaches `max(|g|, |a|, |b|)`, it is found well ahead of its combined size (`1 + |g| + |a| + |b|`), but cannot be proven smallest or accepted until bottom-up non-`if` enumeration finishes every smaller size and finds nothing simpler.
 - A row that finds a term ahead of its size does not pay while that term must wait for every smaller one to be ruled out. This holds for the inverse row and for the index row.
 - The decode and scan rows pay where a task needs them, by four to six orders of magnitude on the smallest cases, and the scan row costs 3.7 times the cells on a task that looks like a scan and is not one.
@@ -187,20 +194,97 @@ So neither measure is right as it stands. Place is lenient on a spec with few ro
 
 ## The Python library, posed as tasks
 
-`make library` takes the 61 operators of `plan_v2c_audit/verify-quotients/seqlib.py`, on which the experiments on words and verb tables ran (§8.7), and poses each to the kernel as a task: 10 rows of inputs and output, 100 million cells, and 200 held-out rows to score the program. The kernel is not shown the Python definitions.
+`make library` takes the 61 operators of `plan_v2c_audit/verify-quotients/seqlib.py`, on which the experiments on words and verb tables ran (§8.7), and poses each to the kernel as a task: rows of inputs and output, 100 million cells, and 200 held-out rows to score the program. The kernel is not shown the Python definitions. A task has ten rows, or more where ten do not determine it: the number is set by the rule described under "Whether a task's rows suffice" below, at a margin of 12 bits, and 7 of the 61 tasks are given more than ten.
 
 | Schedule | Answered | Sound on every held-out row | Impostors | Seconds |
 |:--|--:|--:|--:|--:|
-| Each task alone, from the primitives | 46 | 46 | 0 | 30 |
-| A ladder, in the library's order | 38 | 37 | 1 | 76 |
-| In passes | 51 | 51 | 0 | 78 |
+| Each task alone, from the primitives | 46 | 46 | 0 | 29 |
+| A ladder, in the library's order | 40 | 40 | 0 | 70 |
+| In passes | 51 | 51 | 0 | 81 |
 
-- **Alone, the kernel finds 46 of the 61**, and reports three more as not determined by their rows.
-- **As a ladder it does worse.** Every function it solves widens the search of the tasks after it, which is the effect of distractors again. Twelve tasks that are solved alone are not solved in the ladder, and one of them, `take3`, comes back wrong. Three are solved only in the ladder.
+- **Alone, the kernel finds 46 of the 61.**
+- **As a ladder it does worse**: 40. Every function it solves widens the search of the tasks after it, which is the effect of distractors again. When every task had ten rows the ladder also returned one impostor, for `take3`; with the rows set by the rule it returns none.
 - **In passes it finds 51, all sound.** The first pass is each task alone. Each later pass takes the tasks still without an answer, with everything found so far in scope, and the schedule stops when a pass finds nothing. The second pass finds five functions as compositions of others, among them `(last (running_max x0))` for the largest element and `(zip_sub x0 (neg_all x1))` for the sum of two sequences. The third finds none.
 - **Ten are not found**: `half_all`, `map_adj_min`, `map_adj_max`, `zip_min`, `zip_max`, `sort`, `sort_desc`, `concat`, `dedup_adj` and `count_distinct`. Sorting needs the self-call row, and a minimum of neighbours needs a conditional under a tabulate; both are in the list of what is not built. The others were not examined.
 
 The 51 are written to `gates/results/library.sexp` with the origin `:found`, and reading the file back defines the same functions. None is written by hand.
+
+## Why ten operators are not found
+
+`make unfound` takes the ten in turn. For each it checks a reference program written in the kernel's own language (by hand, for this diagnosis only), reads what the search held, and changes one thing at a time. Every reference fits its rows and all 200 held-out rows, so the language can say all ten.
+
+| Operator | What blocks it | What was measured |
+|:--|:--|:--|
+| `half_all` | The constant 2 is not in scope. Only 0 and 1 are, so halving with rounding down is a step of 11 nodes. | With 2 in scope it is found at 17 million cells, sound, as `(scan 0 (lambda (v0 v1) (/ (- v1 (mod v1 2)) 2)) x0)`. |
+| `map_adj_min`, `map_adj_max`, `zip_min`, `zip_max` | The size-order rule. The right conditional is found at 2 to 9 million cells and held. It has 14 to 18 nodes, and the enumeration that must rule out every smaller term reaches 9 to 11. | With `min` or `max` as the only library function in scope, all four are found in under half a second, sound, with no conditional. With all 51 found functions in scope `map_adj_min` is unsolved at 400 million cells. |
+| `concat` | The size-order rule again. The conditional on the position is found at 2.5 million cells and held. | At a billion cells it is solved, sound, at 541 million, once the enumeration reaches a smaller term with `try` in place of the conditional. |
+| `sort`, `sort_desc` | Out of reach. Without recursion the smallest program found by hand has 41 nodes. | No change helped. Of the ten rows of `sort`, one has its tail among the other rows, so a self-call would have a known value on one row in ten. |
+| `dedup_adj` | Two things. Its rows hardly show it: nine of the ten come out unchanged, and the kernel reports it as not determined, correctly. And on rows with duplicates the predicate that says which positions survive has no wanted column, because the output is not aligned to the input. | On rows with the values 0, 1 and 2 it is unsolved. Given the surviving positions as the output, the predicate is found at 84 million cells, sound on 200 of 200, and then held under the size-order rule. |
+| `count_distinct` | Its rows mostly equal the length. The answer is a count of first occurrences, one `where` inside another, and no row of the table builds that. | On rows with duplicates it is unsolved. |
+
+Three things follow.
+
+- **Six of the ten are blocked by two rules of this kernel, not by the lack of guidance.** One is the choice of constants. The other is the size-order rule, which cannot confirm a conditional of more than 13 nodes however much evidence there is for it, since the enumeration stops at 12.
+- **Switching the size-order rule off is not the remedy.** With it off (`*use-size-order*`), the five conditionals above are returned and four are sound, and `half_all`, `zip_min`, `dedup_adj` and `count_distinct` return programs that fail held-out. The margin of evidence does not tell the two kinds apart: a wrong `half_all` has 126 bits and the right predicate for `dedup_adj` has 4.
+- **The inverse row plays no part.** With it on or off the same 46 of the 61 are found alone; it adds 3% to the work. What does the work of an inverse is the splitting: a tabulate into a length and an element, a scan into its step. Where a construct has no such split, as selection has none without the alignment, the problem below it has no wanted column, and nothing that reads a wanted column (near misses, conditionals, the dependency test) can act.
+
+## Enumeration by cost
+
+The size of a term is a cost: the sum of the prices of its nodes, held as a double-float. Every node costs one unless a price says otherwise. An operator has a price by its name in `*prices*`, and a constant in `*constants*`. A bank enumerates level by level in order of cost. A level is a cost that some term can have: the price of an operator and the costs of its arguments, which lie at lower levels and are complete. With every price one the levels are the sizes 1, 2, 3 and so on, and the enumeration is the one there was before: the ladder gives the same verdicts, and the same work to within 2,115 cells in 357 million.
+
+- **Sums are exact.** A price is snapped to a grid of 2^-20 of a node when it is given (`as-cost`). Every cost is then a binary fraction, and sums and differences of such numbers are exact in floating point. Two ways of reaching one cost reach the same number, so a level does not split by rounding, and the size-order rule stays exact under any prices: the enumeration that rules terms out goes in the same order as the sizes the rule compares.
+- **The graph size is still not exact.** The graph size of a term is not a sum over its parts, because two arguments that share a sub-term cost less together than apart. Enumeration by a cost that adds up cannot follow it. A repeated part gets a price that adds up only when it has a name.
+- **A limit, as built.** Prices of constants are safe in a search. Prices of operators are honoured by the store and by the sizes of terms, but where a route of the synthesizer bounds what it may still find, it counts one for each node of the construct it adds. So an operator price other than one is not yet safe in a search.
+- **Time.** The change could not be timed well, because the machine was in use when it was made. Back to back, one enumeration-heavy task took 2.8 to 3.2 seconds before and 2.9 to 3.4 after. The times elsewhere in this file were taken earlier on an idle machine and are not comparable with a run made on a busy one.
+
+## Four follow-ups on the ten
+
+**What a constant counts for** (`make constants`). With 2 in scope beside 0 and 1, each one node, `half_all` is found, and a special case on the number 2 becomes smaller than the right program. So a constant can now count for more than one node (`*constants*`, an entry `(value . size)`). It enters a search when the enumeration reaches its size, after everything smaller, in the order of the zigzag code of the integers. Because the price is added in like any node, the size-order rule stays exact under it. The figures are on the task file as the row rule below now makes it.
+
+| Constants in scope | Ladder: sound | Ladder: cells | Library alone: sound | Library alone: impostors | `half_all` |
+|:--|--:|--:|--:|--:|:--|
+| 0 and 1, one node each (the default) | 12 | 358 million | 46 | 0 | unsolved |
+| 0, 1 and 2, one node each | 12 | 531 million | 46 | 2 | found |
+| 0, 1 at one node; -1, 2 at one and a half | 11 | 662 million | 38 | 0 | unsolved |
+| 0, 1 at one node; -1, 2 at two | 11 | 420 million | 46 | 1 | found |
+| the same, and -2, 3 at three | 11 | 371 million | 46 | 1 | found |
+
+Pricing the constants at whole numbers of nodes takes the ladder's extra work from 49% to 17% or less and leaves one impostor where the flat price leaves two: `running_min` starts its scan from `(+ 2 (length x0))`, which is at least the first element in every row it is shown. On the ladder `map-adjacent` goes from sound to reported as not determined, because a rival of the same size now exists for its length. When every task had ten rows the flat price gave four impostors and the priced constants two; the row rule removed the others. The default is unchanged.
+
+The row with one and a half nodes is a warning. The store enumerates it correctly, and the search above the store does worse than with either whole-number price: 38 sound where the others have 46, with almost twice the work. A price of a half makes levels at the half sizes, each holding few terms, between the full ones. Two parts of the synthesizer are written level by level and were tuned on whole sizes: the prediction of what the next level will cost, which assumes that each level is larger than the last by a steady factor, and the search for a conditional, which runs after every level. I take these to be the cause and have not isolated it. Until they are made to go by cost, fractional prices are for the store and for measurement, not for a search.
+
+**The size of a conditional** (`make sizes`). The size-order rule has counted a conditional's nodes as a tree. But a term is stored once, so `(if (< a b) a b)` is four nodes beyond `a` and `b` as a tree and two as a graph, since `a` and `b` each occur twice. And one evaluation of a conditional runs one branch. `*size-measure*` chooses how a held conditional is sized: `:tree`, `:dag` (distinct sub-terms), or `:path` (the distinct sub-terms one evaluation computes).
+
+| | `:tree` | `:dag` | `:path` |
+|:--|--:|--:|--:|
+| Cells to accept `(if (< x0 0) (- 0 x0) x0)` | 49,281 | 1,359 | 1,359 |
+| Cells to accept `(if (< x0 x1) (- x1 x0) (- x0 x1))` | 9,893,801 | 46,318 | 5,290 |
+| Ladder of X3: sound, impostors | 12, 0 | 12, 0 | 12, 0 |
+| Library, each alone: sound | 46 | 48 | 48 |
+| Library, each alone: impostors | 0 | 1 | 3 |
+
+Sized as a graph, the five operators that the rule withheld are all found and sound: `map_adj_min`, `map_adj_max`, `zip_min`, `zip_max` and `concat`. Three are lost. `take3` returns a length that is wrong for an input of two elements, and none of its ten rows has two elements. `running_max` and `running_min` become unsolved, because their step is accepted sooner and the search then finds no start for it. Sized by the path, two more impostors appear. The enumeration that rules terms out still goes by tree size, so with either new size the rule is a judgement and no longer exact: a term with much sharing can be smaller than the held one by the new size and larger as a tree than anything enumerated. The default is `:tree`.
+
+**Selection with the output aligned to the input** (`make alignment`, on by default, `*use-alignment*`). Selection has no inverse that is a function: where a value repeats, several sets of positions give the same output. The selection row had avoided the question by checking each candidate predicate forward, which left the predicate without a wanted column. The new route takes the leftmost alignment, which is a rule about the container, and so gives the predicate a wanted column. It is about forty lines and uses nothing of `reorient.lisp`. On the ladder and the library no verdict changes; `filter` takes 61,872 cells where it took 242,211, and `filter_pos` 86,206 where it took 1,157,011. On `dedup_adj` posed with equal neighbours, the right predicate is now found, at 85 million cells, and is then held: it is a conditional of 22 nodes as a tree and 13 as a graph, and the enumeration reached 11. A search over all the alignments, for a function whose short description is not the leftmost one, is the search for a map between position spaces of §5.9 and experiment X9, and is not built.
+
+**Whether a task's rows suffice** (`make sufficiency`, which `make tasks` runs). A benchmark task has a known truth, so the question can be put before any search: is the truth a shorter description of the outputs than the best description without it, and by how many bits? The truth is a program in the kernel's language (`gates/references.sexp`: the kernel's own program for the 51 it finds, and one written by hand for the other ten). The best description without it is the outputs written out, or a term of up to three nodes with its corrections. A margin of 12 bits is one false positive in about four thousand.
+
+The task file is now made by this rule. Each task keeps its first ten rows, and is given further rows, drawn as the held-out rows are, until the margin is reached. 54 of the 61 keep ten rows. Seven are given more: `dedup_adj` 19, `head` 27, `count_distinct` 33, `abs` 16, `filter_even` 12, `map_adj_max` 11 and `take_n` 11. With them `dedup_adj` and `count_distinct` are no longer reported as not determined: they are unsolved, which is the accurate verdict. The first version of the rule drew the further rows as the given rows were drawn, with two to five elements, and `head` never reached the margin: only an empty sequence tells it from `(at x0 0)`, and no further row was empty. So the further rows are drawn from the whole distribution.
+
+That rule does not see a wrong program that is as short as the truth and that the rows happen not to exclude. So the generator has a second clause. A variant of the truth is the truth with one occurrence of one sub-term replaced by a parameter of the task or by a small constant. Every variant that is a different function, as far as all the rows drawn can show, must be contradicted by some given row. With both clauses 13 of the 61 tasks are given more than ten rows, 690 rows in all where there were 610. On that file the library gives the same counts as before: 46 alone, 40 as a ladder, 51 in passes, with no impostor in any of the three. The clause closes the cases it describes and no others. The length of `take3` under the graph size is a different program from the truth and not a variant of it, and it is still returned; and with 2 in scope `running_min` now starts from `(+ 2 (length x0))`, which is not a constant. The general form of the clause is to test the rows against the programs that searches return, and that makes the benchmark depend on the kernel that is being measured.
+
+**Energy as a price** (`make energy`). On hardware an operation costs by the length of its operands, so a large constant costs more than a small one, a multiplication more than an addition, and an access by the bits of its address. The evaluator has a meter for that (`eval.lisp`, the bit-cost model). The test is direct: each wrong program that a search of this kernel returned or held, beside the truth of its task, both fitting every given row, under four measures. A measure prefers the truth when it gives the truth the smaller number.
+
+| Measure | Prefers the truth, of 10 pairs (ten rows each) | Of the 6 pairs that still fit under the row rule |
+|:--|--:|--:|
+| nodes, as a tree | 6 | 6 |
+| distinct sub-terms (graph) | 9 | 6 |
+| bits of the term's code, constants by zigzag length | 6 | 6 |
+| energy, summed over the given rows | 3 | 1 |
+
+Energy prefers the wrong program in most pairs, because a program that fits by a special case does less work than the truth: the largest element is a scan in the truth and two accesses in the wrong program (584 against 445). For the constants in question the difference is within 4% either way, since 2 and 4 are two or three bits. So energy is ruled out as the order in which a fit is accepted, on these pairs. It was not tried as the order of search, or as a tie-break between programs of one description length. The graph size does best of the four here, as a way to choose between two fits; that is a different use from the size-order rule above, where it broke exactness.
+
+A search of the literature (done by a delegated agent; its unverified items are left out) found the pieces and not the combination. The bit-length cost of an operation is the logarithmic cost criterion of the random-access machine (Cook and Reckhow, 1973), which is a model for analysing algorithms. Constants are priced by magnitude, as description length, in symbolic regression (AI Feynman 2.0, Udrescu et al., 2020; Exhaustive Symbolic Regression, Bartlett et al., 2024). Evaluation cost selects among programs that fit in Metaopt (Cropper and Muggleton, 2019), which counts resolution steps and is not value-aware. Cost that depends on bit width, with a shared sub-expression paid for once, is used to choose among equivalent circuits (ROVER, Coward et al., 2024), and superoptimizers price by latency, bytes or measured energy (STOKE, 2013; GOA, 2014; GASOL, 2022); there the programs are equivalent, so overfitting does not arise. Time enters a prior in Levin search and the Speed Prior (Schmidhuber, 2002). Not found: an inductive program search that uses the bit-length cost of evaluation as its prior or objective, or an experiment that compares an energy or runtime prior with description length on generalization.
 
 ## The composition battery
 

@@ -18,12 +18,56 @@
     (make-fnval (list term env) (length params)
                 (lambda (&rest values) (ev body (pairlis params values env))))))
 
+;;; --- energy: what an evaluation costs when the cost of an operation depends on its values ---
+;;;
+;;; The work counted above is one unit for each application, whatever it is applied to. On
+;;; hardware the cost of an operation grows with the length of its operands: wires and gates are
+;;; charged in proportion to the bits moved. The meter below counts that, in the bit-cost model
+;;; (the logarithmic cost criterion of the random-access machine):
+;;;   a constant or an integer variable   the bits of its value, each time it is read
+;;;   + - < = decode                      the bits of the longer operand
+;;;   * / mod                             the product of the bits of the two operands
+;;;   at                                  the bits of an address into the sequence, and the bits
+;;;                                       of the element moved
+;;;   length                              the bits of the result
+;;;   if                                  one, for the choice; only the branch taken is run
+;;; A sequence costs the sum of its elements. What a loop does is counted as it is done, so a
+;;; fold over a long sequence costs in proportion to its length. It is a meter for measurement
+;;; (gates/energy.lisp): nothing in a search reads it.
+
+(defvar *energy* nil "When a cons, the energy of what is evaluated is added to its car.")
+
+(defun value-bits (value)
+  "The bits it takes to hold VALUE: an integer's length and its sign, the sum over the elements
+of a sequence or a tuple, and one for anything else."
+  (cond ((integerp value) (1+ (integer-length (abs value))))
+        ((simple-vector-p value) (let ((sum 0)) (loop for v across value do (incf sum (value-bits v))) sum))
+        ((consp value) (reduce #'+ (mapcar #'value-bits value)))
+        (t 1)))
+
+(defun operation-energy (name args result)
+  (case name
+    ((+ - < = decode) (reduce #'max (mapcar #'value-bits args)))
+    ((* / mod) (* (value-bits (first args)) (value-bits (second args))))
+    (at (+ (max 1 (integer-length (length (first args)))) (value-bits result)))
+    (length (value-bits result))
+    (t 0)))
+
+(defun term-energy (term env &key (fuel 1000000))
+  "Evaluate TERM in ENV. Returns its value and the energy of the evaluation."
+  (let ((*energy* (list 0)))
+    (let ((value (run-term term env :fuel fuel)))
+      (values value (car *energy*)))))
+
 (defun ev (term env)
   "The value of TERM, or a status. ENV is an alist from variable names to values."
   (ecase (term-kind term)
-    (:const (term-head term))
+    (:const (when *energy* (incf (car *energy*) (value-bits (term-head term))))
+            (term-head term))
     (:var (let ((bound (assoc (term-head term) env)))
-            (if bound (cdr bound) (error "Unbound variable ~a" (term-head term)))))
+            (unless bound (error "Unbound variable ~a" (term-head term)))
+            (when *energy* (incf (car *energy*) (if (integerp (cdr bound)) (value-bits (cdr bound)) 1)))
+            (cdr bound)))
     (:lam (make-closure term env))
     ;; A hole has the value it is given in ENV, under its own name. That is how a requirement,
     ;; which is a term with holes, is evaluated with a candidate in a hole (section 5.6). The
@@ -40,6 +84,7 @@
            (case (op-name op)
              ;; the two lazy forms do not evaluate what they do not use
              (if (let ((g (ev (first args) env)))
+                   (when *energy* (incf (car *energy*)))
                    (cond ((status-p g) g)
                          (g (ev (second args) env))
                          (t (ev (third args) env)))))
@@ -47,7 +92,11 @@
                     (if (fault-p v) (ev (second args) env) v)))
              ;; a strict operator: the arguments in order, and the first status among them wins
              (t (let ((values '()))
-                  (dolist (arg args (apply (op-fn op) (nreverse values)))
+                  (dolist (arg args (let* ((values (nreverse values))
+                                           (result (apply (op-fn op) values)))
+                                      (when *energy*
+                                        (incf (car *energy*) (operation-energy (op-name op) values result)))
+                                      result))
                     (let ((v (ev arg env)))
                       (when (status-p v) (return v))
                       (push v values)))))))))))
