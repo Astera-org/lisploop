@@ -25,7 +25,14 @@
     (:var (let ((bound (assoc (term-head term) env)))
             (if bound (cdr bound) (error "Unbound variable ~a" (term-head term)))))
     (:lam (make-closure term env))
-    (:hole (error "A term with a hole has no value: ~a" term))
+    ;; A hole has the value it is given in ENV, under its own name. That is how a requirement,
+    ;; which is a term with holes, is evaluated with a candidate in a hole (section 5.6). The
+    ;; value may be given as a function of the environment at the place where the hole stands:
+    ;; a hole under a binder is read at whatever the bound variable is there.
+    (:hole (let ((bound (assoc (term-head term) env)))
+             (cond ((null bound) (error "A hole that is not filled has no value: ~a" term))
+                   ((functionp (cdr bound)) (funcall (cdr bound) env))
+                   (t (cdr bound)))))
     (:app
      (if (> (incf *spent*) *fuel*)
          *fuel-out*

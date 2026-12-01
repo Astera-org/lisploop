@@ -24,12 +24,19 @@ the work of the functions a higher-order operator calls, and of a library functi
   "The value of *SPENT* past which an evaluation is cut off and yields the out-of-fuel cell.")
 (declaim (type fixnum *fuel*))
 
+(defvar *cell-fuel* 100000
+  "The fuel for one cell when a bank evaluates a candidate by column. A cell that would cost more
+is the out-of-fuel cell. Without a limit, a library function that takes a length, applied to a
+large product, ran until the heap was exhausted.")
+(declaim (type fixnum *cell-fuel*))
+
 (defstruct opdef
   name     ; a symbol
   args     ; list of type patterns
   res      ; type pattern
   maker    ; function of the type bindings, returning the cell function
-  strict)  ; true when a status argument is passed through without calling the cell function
+  strict   ; true when a status argument is passed through without calling the cell function
+  library) ; true for a definition that is in scope only while its name is in *LIBRARY*
 
 (defstruct (op (:constructor %make-op))
   id name args res fn (arity 0 :type fixnum) strict def)
@@ -46,8 +53,18 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 
 (defun definition-version (name) (gethash name *definition-versions* 0))
 
-(defun define-op (name args res maker &key (strict t))
-  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict)))
+;;; The library in scope. A definition entered from a solved task stays in the table above after
+;;; the search that made it, and a task may have the name of a primitive: the spec SCAN of the
+;;; ladder defines a second operator under the name of the primitive SCAN. So such a definition
+;;; is marked, and a bank takes it only while its name is in the library. Without the mark, a
+;;; search saw the functions that an earlier search in the same process had defined.
+(defvar *library* '() "Names of the library functions in scope, oldest first.")
+
+(defun in-scope-p (def)
+  (or (not (opdef-library def)) (member (opdef-name def) *library*)))
+
+(defun define-op (name args res maker &key (strict t) library)
+  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
     (incf (gethash name *definition-versions* 0))
     ;; a redefinition replaces the overload with the same signature, and drops its instances
     (setf (gethash name *opdefs*)
@@ -78,7 +95,8 @@ the result types that appear. This is how a bank turns a list of names into oper
     (loop while changed do
       (setf changed nil)
       (dolist (name names)
-        (dolist (def (or (gethash name *opdefs*) (error "Unknown operator ~a" name)))
+        (dolist (def (remove-if-not #'in-scope-p
+                                    (or (gethash name *opdefs*) (error "Unknown operator ~a" name))))
           (labels ((fill-args (patterns bindings chosen)
                      (if (null patterns)
                          (let ((op (find-op name (reverse chosen))))
@@ -170,11 +188,13 @@ reduction modulo p on the field of p elements."
 (defop tabulate (:int (:fn (:int) ?a)) (:seq ?a) (n f)
   (if (minusp n)
       (make-fault 'tabulate (list n))
-      (let ((out (make-array n)))
-        (dotimes (i n out)
+      ;; built one element at a time, so that a length which no fuel could pay for is never
+      ;; allocated: the calls run out of fuel, or fail, first
+      (let ((out '()))
+        (dotimes (i n (coerce (nreverse out) 'simple-vector))
           (let ((v (apply-fn f i)))
             (when (status-p v) (return v))
-            (setf (svref out i) v))))))
+            (push v out))))))
 
 ;;; (fold init f xs): f(... f(f(init, xs[0]), xs[1]) ..., xs[n-1]).
 (defop fold (?b (:fn (?b ?a) ?b) (:seq ?a)) ?b (init f xs)
@@ -205,6 +225,17 @@ reduction modulo p on the field of p elements."
 (defop tuple (?a ?b) (:tuple ?a ?b) (a b) (list a b))
 (defop left ((:tuple ?a ?b)) ?a (pair) (first pair))
 (defop right ((:tuple ?a ?b)) ?b (pair) (second pair))
+
+;;; (decode m r): the model M corrected by the residual R. On integers the correction is added.
+;;; On a sequence it is added to each element, R being one integer for all of them or a sequence
+;;; of the same length. The decode row of the refinement table proposes it when a candidate is a
+;;; near miss: R is then read off the candidate and the target, not searched for.
+(defop decode (:int :int) :int (m r) (+ m r))
+(defop decode ((:seq :int) :int) (:seq :int) (m r) (map 'simple-vector (lambda (e) (+ e r)) m))
+(defop decode ((:seq :int) (:seq :int)) (:seq :int) (m r)
+  (if (= (length m) (length r))
+      (map 'simple-vector #'+ m r)
+      (make-fault 'decode (list m r))))
 
 ;;; (call f a ...): apply a function-valued input.
 (defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))

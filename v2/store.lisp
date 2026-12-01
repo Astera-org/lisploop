@@ -198,10 +198,12 @@ A leaf whose column is already present joins that class."
   "Apply OP down the argument COLUMNS into BUFFER. Returns the hash of the result, whether any
 cell is a value, and the work spent beyond one unit per row."
   (declare (type simple-vector buffer) (type fixnum n))
-  (let ((fn (op-fn op)) (h +hash-seed+) (any nil) (*spent* 0))
+  (let ((fn (op-fn op)) (h +hash-seed+) (any nil) (*spent* 0) (*fuel* 0))
     (declare (type function fn) (type fixnum h))
     (macrolet ((cell-loop (form)
                  `(dotimes (r n)
+                    ;; each cell has its own fuel (section 7.1): one that exceeds it is out of fuel
+                    (setf *fuel* (+ *spent* *cell-fuel*))
                     (let ((v ,form))
                       (unless (status-p v) (setf any t))
                       (setf (svref buffer r) v

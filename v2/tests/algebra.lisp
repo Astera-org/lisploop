@@ -83,6 +83,61 @@
     (certify-solver solver)
     (check (licenses-elimination-p (solver-certificate solver)))))
 
+(deftest test-fuzzing
+  (let ((env '((x . :int) (y . :int) (xs . (:seq :int)))))
+    (flet ((term (sexp) (parse-term sexp env)))
+      ;; a true law survives and is graded tested; a certificate of that grade licenses no elimination
+      (let ((law (make-law (term '(* x (+ y 1))) (term '(+ x (* x y))))))
+        (check-equal :tested (test-law law))
+        (check-equal :tested (law-grade law))
+        (check (certificate-current-p (law-certificate law)))
+        (check (not (licenses-elimination-p (law-certificate law)))))
+      ;; a law that holds on a small table and not in general is refuted, with the row
+      (let ((law (make-law (term '(* x x)) (term '(+ x x)))))   ; true for x = 0 and x = 2
+        (multiple-value-bind (verdict row) (test-law law)
+          (check-equal :refuted verdict)
+          (check (let ((x (cdr (assoc 'x row)))) (/= (* x x) (+ x x))))
+          (check-equal :refuted (law-grade law))))
+      ;; two failures count as agreement; a failure against a value does not
+      (check-equal :tested (fuzz-equal (term '(/ x (- y y))) (term '(mod x (- y y)))))
+      (check-equal :refuted (fuzz-equal (term '(/ (* x y) y)) (term 'x)))
+      ;; made-up rows stay inside the domain that the rows in hand show
+      (let ((rows (made-up-rows (list (var 'x :int) (var 'xs '(:seq :int))) 200
+                                :like `((x 2 5 3) (xs ,(vector 1 9) ,(vector 4 4 4))))))
+        (check (every (lambda (row) (<= 2 (cdr (assoc 'x row)) 5)) rows))
+        (check (every (lambda (row) (<= 2 (length (cdr (assoc 'xs row))) 6)) rows))
+        (check (every (lambda (row) (every (lambda (e) (<= 1 e 9)) (cdr (assoc 'xs row)))) rows))
+        (check (> (length (remove-duplicates rows :test #'equalp)) 100)))
+      ;; and a term that is not defined everywhere is found out, with the row and the fault
+      (multiple-value-bind (row status)
+          (fuzz-defined (term '(at xs 3)) (made-up-rows (list (var 'xs '(:seq :int))) 50))
+        (check (< (length (cdr (assoc 'xs row))) 4))
+        (check (fault-p status)))
+      (check (null (fuzz-defined (term '(try (at xs 3) 0)) (made-up-rows (list (var 'xs '(:seq :int))) 50)))))))
+
+(deftest test-fuzzing-solvers
+  (flet ((range (lo hi) (loop for v from lo to hi collect v)))
+    (let ((inner (range -6 6)) (wide (range -12 12)) (scope '(+ - * / mod < = if)))
+      (dolist (case '((* 0) (/ 0) (+ 1) (- 0)))
+        (destructuring-bind (name position) case
+          (let* ((solver (reorient name '(:int :int) position
+                                   :ranges (if (= position 0) (list wide inner) (list inner wide))
+                                   :inner inner :op-names scope :constants '((:int 0 1)) :max-size 7))
+                 (report (test-solver solver)))
+            (check (getf report :solution) (format nil "~a: the answer is a solution wherever the guard holds" name))
+            (check (getf report :unique) (format nil "~a: it is the only one wherever the uniqueness guard holds" name))
+            (check (> (getf report :rows-guarded) 100))
+            (check-equal :tested (solver-grade solver))
+            (check (not (licenses-elimination-p (solver-certificate solver)))))))
+      ;; a uniqueness guard that claims too much is refuted: c = u / k does not determine u when k is 2
+      (let ((solver (reorient '/ '(:int :int) 0 :ranges (list wide inner) :inner inner
+                              :op-names scope :constants '((:int 0 1)) :max-size 7)))
+        (setf (solver-unique-guard solver) (true))
+        (let ((report (test-solver solver)))
+          (check (getf report :solution))
+          (check (not (getf report :unique)))
+          (check (getf report :counterexample)))))))
+
 (deftest test-term-order
   (let ((terms (mapcar (lambda (s) (field-term s 3))
                        '(x0 x1 0 (+ x0 x1) (+ x1 x0) (* x0 x1) (+ x0 (* x1 x2)) (* (+ x0 x1) x2)))))

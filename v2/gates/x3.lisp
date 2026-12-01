@@ -10,90 +10,14 @@
 ;;;
 ;;; Held-out scoring uses both of the recorded procedures: the 200 inputs of
 ;;; plan_v2c_audit/verify-review, and the one hand-written input of the Stage 0 harness. A
-;;; program is sound when it is right on all 201.
+;;; program is sound when it is right on all 201. Reading the specs, running them in order and
+;;; scoring them are in ladder.lisp, which other measurements on the same tasks share.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
+(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
 (in-package #:lisploop2)
 
 (defparameter *quick* (member "quick" sb-ext:*posix-argv* :test #'string=))
-
-(defstruct spec task held-out)
-
-(defun read-specs ()
-  "The sixteen specs in the order of the ladder, each with its 201 held-out rows."
-  (let ((held-out (read-forms (baseline-path "x3/x3-heldout.lisp"))))
-    (loop for form in (read-forms (baseline-path "x3/x3-specs.lisp"))
-          for name = (getf form :name)
-          for task = (read-task name (getf form :params) (getf form :returns) (getf form :rows))
-          for types = (mapcar #'term-type (task-params task))
-          for more = (getf (find name held-out :key (lambda (f) (getf f :name))) :rows)
-          collect (make-spec
-                   :task task
-                   :held-out (loop for (inputs output) in (cons (getf form :harness-held-out-case) more)
-                                   collect (cons (mapcar #'read-value inputs types)
-                                                 (read-value output (task-returns task))))))))
-
-(defun held-out-score (program spec)
-  (count-if (lambda (row) (cell= (cdr row) (program-value program (spec-task spec) row :fuel 1000000)))
-            (spec-held-out spec)))
-
-(defstruct result name outcome score verdict)
-
-(defun verdict (outcome score total)
-  "How the gate counts an outcome."
-  (let ((program (outcome-program outcome)))
-    (ecase (outcome-status outcome)
-      (:solved (if (= score total) :sound :impostor))
-      (:underdetermined (if program :underdetermined-with-a-fit :underdetermined))
-      (:unsolved :unsolved)
-      (:unverified :defect))))
-
-(defun run-ladder (specs &key (budget 400000000) (ladder t) (label ""))
-  "Solve the specs in order. With LADDER each solved function joins the library for the specs
-after it; without, every spec starts from an empty library. Returns a list of RESULTs."
-  (let ((*library* '()) (results '()) (t0 (get-internal-real-time)))
-    (dolist (spec specs)
-      (let* ((task (spec-task spec))
-             (outcome (solve-task task :budget budget))
-             (program (outcome-program outcome))
-             (total (length (spec-held-out spec)))
-             (score (and program (held-out-score program spec))))
-        (push (make-result :name (task-name task) :outcome outcome :score score
-                           :verdict (verdict outcome score total))
-              results)
-        (when (and ladder (eq :solved (outcome-status outcome)))
-          (define-from-task task program))))
-    (setf results (nreverse results))
-    (format t "~%--- ~a: budget ~:d cells per spec, ~:[each spec alone~;ladder~]; ~,1f s ---~%"
-            label budget ladder (seconds-since t0))
-    results))
-
-(defun count-verdict (results verdict) (count verdict results :key #'result-verdict))
-
-(defun summary-line (results)
-  (format nil "sound ~d, underdetermined ~d (with a fit ~d), unsolved ~d, impostors ~d, defects ~d; work ~:d"
-          (count-verdict results :sound)
-          (+ (count-verdict results :underdetermined) (count-verdict results :underdetermined-with-a-fit))
-          (count-verdict results :underdetermined-with-a-fit)
-          (count-verdict results :unsolved) (count-verdict results :impostor)
-          (count-verdict results :defect)
-          (reduce #'+ results :key (lambda (r) (outcome-work (result-outcome r))))))
-
-(defun print-details (results)
-  (dolist (r results)
-    (let ((o (result-outcome r)))
-      (format t "~%~a: ~a~@[, held-out ~d/201~]~@[, evidence ~,1f bits~]; work ~:d, ~,2f s~%~@[   ~a~%~]~@[   held, not accepted: ~a~%~]~{   note: ~a~%~}"
-              (result-name r) (result-verdict r) (result-score r) (outcome-evidence o)
-              (outcome-work o) (outcome-seconds o) (outcome-program o) (outcome-held o)
-              (outcome-notes o)))))
-
-(defun print-table (results)
-  (format t "~%~14a ~28a ~9a ~14a ~9a~%" "spec" "outcome" "held-out" "work (cells)" "seconds")
-  (dolist (r results)
-    (let ((o (result-outcome r)))
-      (format t "~14a ~28a ~9a ~14:d ~9,2f~%" (result-name r) (result-verdict r)
-              (if (result-score r) (format nil "~d/201" (result-score r)) "-")
-              (outcome-work o) (outcome-seconds o)))))
 
 ;;; ---------------------------------------------------------------------------------------------
 
@@ -130,6 +54,7 @@ after it; without, every spec starts from an empty library. Returns a list of RE
               (+ sound claimed))
       (format t "  programs returned as answers that fit the rows and fail held-out: ~d~%"
               (count-verdict main :impostor))
+      (format t "  terms that a route offered and that did not meet their requirement: ~d~%" *offers-refused*)
       (format t "  conditionals accepted: ~d, each only after every smaller term without one was ruled out~%"
               (count-if (lambda (r)
                           (let ((p (outcome-program (result-outcome r))))
@@ -148,14 +73,14 @@ after it; without, every spec starts from an empty library. Returns a list of RE
                                             (ecase (result-verdict r)
                                               (:sound "ok") (:impostor "IMPOSTOR") (:unsolved "-")
                                               (:underdetermined "u") (:underdetermined-with-a-fit "u+")
-                                              (:defect "DEFECT"))))
+                                              (:rejected-by-fuzzing "fz") (:defect "DEFECT"))))
                         results))))
 
     ;; 3. what each mechanism contributes
     (format t "~%~%=== 3. Ablations, at 400,000,000 cells ===~%")
     (flet ((ablate (label thunk)
              (let ((results (funcall thunk)))
-               (format t "~a~%   ~a~%   differs from the gate's run on: ~{~a~^; ~}~%" label (summary-line results)
+               (format t "~a~%   ~a~%   not sound in this run: ~{~a~^; ~}~%" label (summary-line results)
                        (or (loop for r in results
                                  unless (member (result-verdict r) '(:sound))
                                    collect (format nil "~(~a~) ~(~a~)~@[ ~d/201~]" (result-name r)
@@ -167,6 +92,12 @@ after it; without, every spec starts from an empty library. Returns a list of RE
               (lambda () (let ((*use-projection* nil)) (run-ladder specs :label "no reorientation of requirements"))))
       (ablate "without the inverse row"
               (lambda () (let ((*use-inverses* nil)) (run-ladder specs :label "no inverse row"))))
+      (ablate "without the decode row"
+              (lambda () (let ((*use-decode* nil)) (run-ladder specs :label "no decode row"))))
+      (ablate "without the index row"
+              (lambda () (let ((*use-index* nil)) (run-ladder specs :label "no index row"))))
+      (ablate "without the scan row"
+              (lambda () (let ((*use-scan* nil)) (run-ladder specs :label "no scan row"))))
       (ablate "without the evidence rule"
               (lambda () (let ((*use-evidence* nil)) (run-ladder specs :label "no evidence rule"))))
       (ablate "accepting the first fit, without confirming it against smaller terms"

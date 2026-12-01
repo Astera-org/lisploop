@@ -105,7 +105,16 @@
     (check (not (status-p (run-term (pt '(fold 0 (lambda (acc e) (+ acc e)) xs)) env :fuel 7))))
     (check-equal 7 (nth-value 1 (run-term (pt '(fold 0 (lambda (acc e) (+ acc e)) xs)) env)))
     ;; TRY does not hide a cut-off
-    (check (fuel-out-p (run-term (pt '(try (fold 0 (lambda (acc e) (+ acc e)) xs) 0)) env :fuel 3)))))
+    (check (fuel-out-p (run-term (pt '(try (fold 0 (lambda (acc e) (+ acc e)) xs) 0)) env :fuel 3)))
+    ;; a length that no fuel could pay for is cut off, and no sequence of that length is allocated
+    (check (fuel-out-p (run-term (pt '(tabulate (* 1000000 (* 1000000 x)) (lambda (i) i))) env :fuel 1000)))
+    ;; the same when a bank evaluates by column, where each cell has its own fuel
+    (define-function 'count-up '(n) '(:int) '(tabulate n (lambda (i) i)))
+    (let ((buffer (make-array 3)))
+      (apply-op-column (find-op 'count-up '(:int)) (list (vector 3 77220864000 2)) buffer 3)
+      (check-equal (vector 0 1 2) (svref buffer 0))
+      (check (fuel-out-p (svref buffer 1)))
+      (check-equal (vector 0 1) (svref buffer 2) "the cell after a cut-off has fuel of its own"))))
 
 (deftest test-ledger
   (let ((ledger (make-ledger)))

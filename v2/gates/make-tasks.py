@@ -1,0 +1,120 @@
+"""Write the task files for the library measurement and for the composition battery.
+
+    python3 gates/make-tasks.py OUTPUT-DIRECTORY [NUMBER-OF-COMPOSITION-TASKS]
+
+Both files are made from the 61 operators of plan_v2c_audit/verify-quotients/seqlib.py, the
+library that the experiments on words and verb tables ran on (plan section 8.7). The kernel is
+given rows only. The Python definitions are used here to compute outputs and nowhere else.
+
+  library-tasks.sexp   one task for each of the 61 operators: 10 rows, and 200 held-out rows
+  battery.sexp         composition tasks: a random typed term of 2, 3 or 4 operators over the
+                       inputs xs and ys, made as the Python experiments made theirs, with
+                       8 rows and 100 held-out rows each
+
+Everything is drawn from fixed seeds, so the files are the same on every run.
+"""
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True   # leave no __pycache__ beside the audit's files
+sys.path.insert(0, os.path.join(HERE, "..", "..", "plan_v2c_audit", "verify-quotients"))
+import seqlib  # noqa: E402
+from seqlib import L, I, OPS, OPSIG  # noqa: E402
+
+
+def lisp(value):
+    if isinstance(value, tuple):
+        return "(" + " ".join(lisp(v) for v in value) + ")"
+    return str(value)
+
+
+def lisp_type(t):
+    return "(:seq :int)" if t == L else ":int"
+
+
+def draw(rng, t, shortest, longest):
+    if t == I:
+        return rng.randint(-9, 9)
+    return tuple(rng.randint(-9, 9) for _ in range(rng.randint(shortest, longest)))
+
+
+def rows_for(fn, argtypes, inputs):
+    return [(args, fn(*args)) for args in inputs]
+
+
+def write_rows(out, key, rows):
+    out.write("  %s (" % key)
+    out.write("\n     ".join("((%s) %s)" % (" ".join(lisp(a) for a in args), lisp(y)) for args, y in rows))
+    out.write(")\n")
+
+
+def library_tasks(path):
+    rng = random.Random(20261130)
+    with open(path, "w") as out:
+        out.write(";;; One task for each operator of seqlib.py. Written by gates/make-tasks.py.\n")
+        for name, argtypes, rettype, fn in OPS:
+            # the given rows: the empty and the one-element sequence first, then a few longer
+            given = []
+            for k in range(10):
+                if k == 0:
+                    args = tuple(() if t == L else 0 for t in argtypes)
+                elif k == 1:
+                    args = tuple(draw(rng, t, 1, 1) for t in argtypes)
+                else:
+                    args = tuple(draw(rng, t, 2, 5) for t in argtypes)
+                given.append(args)
+            held = [tuple(draw(rng, t, 0, 8) for t in argtypes) for _ in range(200)]
+            out.write("(:name %s\n  :params (%s)\n  :returns %s\n" % (
+                name, " ".join("(x%d %s)" % (k, lisp_type(t)) for k, t in enumerate(argtypes)),
+                lisp_type(rettype)))
+            write_rows(out, ":rows", rows_for(fn, argtypes, given))
+            write_rows(out, ":held-out", rows_for(fn, argtypes, held))
+            out.write(")\n")
+    return len(OPS)
+
+
+def battery(path, count):
+    rng = random.Random(20261201)
+    names = [o[0] for o in OPS]
+    written, seen = 0, set()
+    with open(path, "w") as out:
+        out.write(";;; Composition tasks over the operators of seqlib.py. Written by gates/make-tasks.py.\n")
+        out.write(";;; :made-from is the term the rows were computed from. The kernel is not shown it.\n")
+        while written < count:
+            n_ops = 2 + written % 3
+            term = seqlib.random_term(rng, n_ops, names)
+            if term is None:
+                continue
+            env = seqlib.make_inputs(rng, ["xs", "ys"], rows=8)
+            if seqlib.term_str(term) in seen or not seqlib.nondegenerate(term, env):
+                continue
+            seen.add(seqlib.term_str(term))
+            leaves = sorted(set(seqlib.term_leaves(term)))
+            # held-out rows are drawn as the given rows are: sequences of 2 to 7 elements. Drawn
+            # from lengths 0 to 8 they asked about empty and one-element sequences, which no
+            # given row shows, and a program that was right on every length shown was failed.
+            held_env = seqlib.make_inputs(rng, ["xs", "ys"], rows=100)
+
+            def rows(e):
+                column = seqlib.eval_term(term, e)
+                return [(tuple(e[leaf][r] for leaf in leaves), column[r]) for r in range(len(column))]
+
+            out.write("(:name task-%04d :operators %d :made-from \"%s\"\n  :uses (%s)\n  :params (%s)\n  :returns %s\n" % (
+                written, n_ops, seqlib.term_str(term), " ".join(seqlib.term_ops(term)),
+                " ".join("(%s (:seq :int))" % leaf for leaf in leaves),
+                lisp_type(seqlib.term_type(term))))
+            write_rows(out, ":rows", rows(env))
+            write_rows(out, ":held-out", rows(held_env))
+            out.write(")\n")
+            written += 1
+    return written
+
+
+if __name__ == "__main__":
+    directory = sys.argv[1]
+    count = int(sys.argv[2]) if len(sys.argv) > 2 else 1200
+    os.makedirs(directory, exist_ok=True)
+    print("library tasks:", library_tasks(os.path.join(directory, "library-tasks.sexp")))
+    print("composition tasks:", battery(os.path.join(directory, "battery.sexp"), count))

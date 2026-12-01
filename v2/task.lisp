@@ -30,7 +30,11 @@
 ;;;                     Or the search closed the task, or a part every route needs, because so
 ;;;                     many candidates had been compared that a fit would be expected by
 ;;;                     chance. A program that fits may still be reported with this status.
-;;;   :unsolved         the budget ended, or every route was exhausted, without either
+;;;   :partial          only when *REQUIRE-DEFINED* is set: a program fits every row and has no
+;;;                     value on some made-up row. It is reported and not returned as an answer.
+;;;   :unsolved         the budget ended, or every route was exhausted, without either. A term
+;;;                     that fits may be reported as held: one that the size-order rule did
+;;;                     not let the search accept, because smaller terms were not all ruled out.
 ;;;   :unverified       a program was accepted that the evaluator does not confirm: a defect
 (defstruct outcome
   status
@@ -75,33 +79,12 @@ root, that term is returned: it fits, and only the search for a smaller one was 
 
 ;;; --- rows the kernel makes up, and the rivals that size cannot choose between (section 5.5) ---
 
-(defun observed-range (values)
-  (let ((ints (remove-if-not #'integerp values)))
-    (if ints (values (reduce #'min ints) (reduce #'max ints)) (values 0 1))))
-
-(defun probe-rows (task count &key (seed 20261126))
-  "COUNT made-up rows of inputs for TASK, near the rows it has. An integer parameter is drawn
-from the range it takes in the rows. A sequence is up to three elements longer than the longest
-in the rows, with elements drawn from two below the smallest to two above the largest seen. A
-function is one of those the rows have. Any other parameter takes one of its values in the rows."
-  (let ((state (sb-ext:seed-random-state seed)) (rows (task-rows task)))
-    (flet ((pick (list) (nth (random (length list) state) list))
-           (between (lo hi) (+ lo (random (1+ (- hi lo)) state))))
-      (loop repeat count
-            collect (loop for v in (task-params task) for k from 0
-                          for seen = (mapcar (lambda (row) (nth k (car row))) rows)
-                          collect (let ((type (term-type v)))
-                                    (cond ((eq type :int)
-                                           (multiple-value-bind (lo hi) (observed-range seen)
-                                             (between lo hi)))
-                                          ((equal type (seq-of :int))
-                                           (multiple-value-bind (lo hi)
-                                               (observed-range (loop for s in seen append (coerce s 'list)))
-                                             (let ((longest (reduce #'max (mapcar #'length seen))))
-                                               (coerce (loop repeat (between 0 (+ 3 longest))
-                                                             collect (between (- lo 2) (+ hi 2)))
-                                                       'simple-vector))))
-                                          (t (pick seen)))))))))
+(defun task-probe-rows (task count)
+  "COUNT made-up rows for TASK, as environments, drawn from the domain its rows show (probe.lisp)."
+  (made-up-rows (task-params task) count
+                :like (loop for v in (task-params task) for k from 0
+                            collect (cons (term-head v)
+                                          (mapcar (lambda (row) (nth k (car row))) (task-rows task))))))
 
 (defun single-substitutions (program)
   "Every program got from PROGRAM by replacing one sub-term with one of its alternates."
@@ -116,19 +99,27 @@ function is one of those the rows have. Any other parameter takes one of its val
       (walk program))
     (remove program variants)))
 
-(defun find-rival (program task &key (probes 200))
-  "A program of PROGRAM's size that fits every row of TASK and gives a different result on some
-made-up row. Returns the rival and that row's inputs, or nil."
-  (let ((rows (probe-rows task probes)))
-    (dolist (variant (single-substitutions program))
-      (when (fits-rows-p variant task (task-rows task))
-        (dolist (inputs rows)
-          (let ((row (cons inputs nil)))
-            (unless (cell= (program-value program task row :fuel 200000)
-                           (program-value variant task row :fuel 200000))
-              (return-from find-rival (values variant inputs)))))))))
+(defun find-rival (program task environments)
+  "A program of PROGRAM's size that fits every row of TASK and gives a different result on one of
+the made-up ENVIRONMENTS. Returns the rival and that environment, or nil."
+  (dolist (variant (single-substitutions program))
+    ;; An alternate is recorded in the bank where it was seen, and a term is one object in every
+    ;; bank. So an alternate of a bound variable may be another variable that is bound only in
+    ;; some other part of the search. A variant with such a variable is not a program.
+    (when (and (subsetp (term-variables variant) (task-params task))
+               (fits-rows-p variant task (task-rows task)))
+      (dolist (env environments)
+        (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
+          (return-from find-rival (values variant env)))))))
 
-(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t))
+(defvar *require-defined* nil
+  "When true, a program is returned as an answer only if it has a value on every made-up row.
+When false, a made-up row on which it has none is noted and the program is still returned. The
+default is false because the made-up rows are drawn one parameter at a time: they can break a
+relation between parameters that every row of the task keeps, such as two sequences having one
+length, or an index lying inside its sequence. A program that fails only there has not failed.")
+
+(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn, and the outcome notes each row that the program found without it fails to predict."
   (let* ((ledger (make-ledger)) (rows (task-rows task)) (t0 (get-internal-real-time))
@@ -136,6 +127,7 @@ out in turn, and the outcome notes each row that the program found without it fa
          (*classes-stored* 0)
          (*task-problems* '())
          (*alternates* (make-hash-table :test 'eq))
+         (*names-in-scope* (and *price-by-names* (scope-names)))
          (constant (and (rest rows)
                         (loop for v in (task-params task) for k from 0
                               when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
@@ -149,18 +141,32 @@ out in turn, and the outcome notes each row that the program found without it fa
               *task-notes*))
       (let* ((search-work (ledger-total ledger))
              (verified (and program (fits-rows-p program task rows)))
+             ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
+             (environments (and verified (task-probe-rows task probes)))
              (rival (and verified check-rivals
-                         (multiple-value-bind (rival inputs) (find-rival program task)
+                         (multiple-value-bind (rival env) (find-rival program task environments)
                            (when rival
                              (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
-                                           rival inputs)
+                                           rival (mapcar #'cdr env))
                                    *task-notes*)
                              rival))))
+             (undefined (and verified
+                             (multiple-value-bind (env status) (fuzz-defined program environments)
+                               (when env
+                                 (push (format nil "the program has no value on the made-up input ~a: ~a"
+                                               (mapcar #'cdr env) status)
+                                       *task-notes*)
+                                 *require-defined*))))
              (status (cond ((and program (not verified)) :unverified)
                            ((or constant rival) :underdetermined)
+                           (undefined :partial)
                            (program :solved)
+                           ;; the rows do not determine an answer when the evidence rule closed
+                           ;; the root, or closed a part and every route then came to an end.
+                           ;; A search that only ran out of sizes or of memory is unsolved.
                            ((or (problem-undetermined root)
-                                (and (problem-exhausted root) *task-notes*))
+                                (and (problem-exhausted root)
+                                     (some #'problem-undetermined *task-problems*)))
                             :underdetermined)
                            (t :unsolved)))
              (notes (reverse *task-notes*)))
@@ -227,7 +233,8 @@ out in turn, and the outcome notes each row that the program found without it fa
          (name (task-name task)))
     (define-op name types (term-type program)
       (lambda (bindings) (declare (ignore bindings))
-        (lambda (&rest values) (ev program (pairlis params values)))))
+        (lambda (&rest values) (ev program (pairlis params values))))
+      :library t)
     (pushnew name *library*)
     (setf *library* (append (remove name *library*) (list name)))
     name))

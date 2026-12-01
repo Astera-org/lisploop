@@ -10,14 +10,19 @@
 ;;; applies to the type of its hole:
 ;;;
 ;;;   leaf        a term from the context: enumeration by class, with the target found by one
-;;;               hash probe. After each completed size it also tries the two rows that need no
-;;;               new space: a conditional (IF ?g ?a ?b) built from classes already present, and
-;;;               an operator with a known inverse (F k ?z).
+;;;               hash probe. Each new class is also tried in the rows that need no new space:
+;;;               an operator with a known inverse (F k ?z), and a near miss corrected by a
+;;;               residual (DECODE m ?r). After each completed size a conditional (IF ?g ?a ?b)
+;;;               is sought among the classes present.
+;;;   index       (AT xs ?j): the index must be a place where xs has the wanted value. Under a
+;;;               tabulate this is the plan's gather row.
 ;;;   tabulate    (TABULATE ?n (lambda (i) ?e)): ?n on the same space, ?e on the space of the
 ;;;               output's positions.
 ;;;   select      (GATHER xs (WHERE (LENGTH xs) (lambda (j) ?keep))): ?keep on the space of the
 ;;;               input's positions.
 ;;;   where       (WHERE n (lambda (j) ?keep)), for an output that is a list of positions.
+;;;   scan        (SCAN ?init (lambda (acc x) ?step) xs): from the second position on, the
+;;;               accumulator is observed as the previous output, so ?step has an exact target.
 ;;;   fold        (FOLD ?init (lambda (acc x) ?step) xs): the accumulator is not observed, so
 ;;;               each step class is run through the fold and compared.
 ;;;   aggregate   (g (TABULATE n (lambda (i) ?e))) for a library function g from a sequence to
@@ -29,6 +34,11 @@
 ;;; agree on them has more than one row, the problem is solved on the space of those groups,
 ;;; with those columns as its only leaves. A term found there cannot read anything that the
 ;;; rows show to be irrelevant.
+;;;
+;;; There is one bank of classes for each space and set of leaves (section 7.2, "Control").
+;;; Every problem on that space with those leaves enumerates the same bank and is told of each
+;;; new class, so a requirement that differs from another only in what it asks of a class costs
+;;; no second enumeration.
 ;;;
 ;;; Control. Every route deepens in steps, and the next step always goes to the route whose
 ;;; next step is predicted to be cheapest, anywhere under the root. So cheap possibilities are
@@ -57,7 +67,6 @@
 
 (defvar *grammar* '(+ - * / mod < = try at length tabulate fold scan where call left right)
   "The operators a search may use. IF is not enumerated: conditionals come from the split.")
-(defvar *library* '() "Names of the library functions in scope, oldest first.")
 (defvar *constants* '((:int 0 1)) "The constants in scope, as an alist from type to values.")
 (defvar *solvers* '() "Solvers found by reorientation, for the inverse row.")
 (defvar *max-size* 12 "The largest term a bank enumerates.")
@@ -70,10 +79,16 @@ runs out of first (plan section 8.4), so a task's banks are bounded like its wor
 (defvar *classes-stored* 0 "Classes stored so far by the banks of the task being solved.")
 (defvar *task-problems* '() "Every problem made for the task being solved, most recent first.")
 (defvar *use-inverses* t)
+(defvar *use-decode* t)
+(defvar *use-index* t)
+(defvar *use-scan* t)
 (defvar *use-lookahead* t)
 (defvar *use-evidence* t)
 (defvar *use-projection* t)
 (defvar *ledger* nil "The ledger that the routes of the task being solved charge.")
+(defvar *registry* (list '())
+  "A holder whose CAR is the list of the banks of the search in hand. ADVANCE binds it to the
+holder of the root problem, so a search that is resumed finds the banks it made before.")
 (defvar *task-notes* '() "What the search of the task being solved has to report, most recent first.")
 (defvar *alternates* nil
   "While a task is being solved: a table from the smallest term of a class to a few other terms of
@@ -82,13 +97,26 @@ the same size that denote the same column. They are the rivals that size cannot 
 
 (defstruct (problem (:constructor %make-problem))
   label space leaves        ; LEAVES: list of (term . column), the context
-  type target check         ; the hole's type, and its requirement: TARGET or CHECK
+  type                      ; the type of the hole that this problem fills
+  requirement               ; a Boolean term with holes, which must come out true on every one
+                            ; of ROWS once its holes are filled (plan section 5.6)
+  hole                      ; the hole of REQUIREMENT that this problem fills
+  rows                      ; one environment for each row on which REQUIREMENT is stated
+  target                    ; the wanted column, when REQUIREMENT is (= hole wanted)
+  reader                    ; how a class fills the hole on a row: a function of (class row)
+  variants                  ; for a requirement with a second hole: a list of (term .
+                            ; requirement with that term in the second hole), one for each
+                            ; term that is tried there
+  witness                   ; the term of the variant that held
   (depth 0)                 ; how many variables are bound around the hole
-  owner                     ; for a problem with a CHECK: the problem whose target it serves
+  owner                     ; for a problem whose requirement is pulled back from another
+                            ; problem's: that problem, which its comparisons count toward
   environments              ; per row, the values of the variables in scope, when the leaves
                             ; alone do not give them (a problem on a projection)
   projected                 ; true for a problem that is already a projection
-  bank routes
+  shared                    ; the bank of this problem's space and leaves, with those who share it
+  registry                  ; for a root problem: the holder of the banks of its search
+  routes
   solution                  ; the accepted term
   held                      ; a FIT that awaits acceptance
   exhausted                 ; no route has anything left to try
@@ -98,6 +126,17 @@ the same size that denote the same column. They are the rivals that size cannot 
   undetermined              ; true once a fit could no longer beat the baseline
   (spent 0)                 ; work spent under this problem
   confirm-limit)            ; the value of SPENT at which a held term is accepted
+
+(defstruct shared
+  "The one bank of classes for a space and a set of leaves, and the problems that enumerate it."
+  bank space terms
+  (goals '())               ; functions of a new class, one for each problem here
+  (problems '())            ; those problems
+  (costs '())               ; the cost of each completed size, most recent first
+  (partial 0)               ; work spent on the size in progress
+  pruned)                   ; true once the look-ahead has skipped an operator here
+
+(defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
 
 (defstruct fit term evidence strict)   ; STRICT: found ahead of its size, so under the size-order rule
 
@@ -134,11 +173,38 @@ where that cell is an integer, and any other value is written out."
       (when (plusp exceptions) (emit-positive exceptions #'emit)))
     bits))
 
+;;; --- requirements are terms with holes (section 5.6) ---
+;;;
+;;; The requirement of a problem is a Boolean term over the variables in scope, the wanted
+;;; value, and holes. It must come out true on every row. There are two forms.
+;;;
+;;; The solved form is (= ?h wanted): the hole is to equal a known column. A problem made with
+;;; a TARGET column has this requirement, and it is checked by comparing columns.
+;;;
+;;; Any other requirement is the requirement of another problem with a construct put in its
+;;; hole, the construct having a hole of its own. (= (at xs ?j) wanted) is (= ?h wanted) with
+;;; (at xs ?j) in the hole. This is the pullback of section 5.6, and it is one substitution.
+;;; Such a requirement is checked by MEETS-REQUIREMENT-P, which runs the evaluator, and nowhere
+;;; else: there is no host function that stands for a requirement.
+;;;
+;;; Where a construct splits a requirement into requirements of the solved form (a tabulate
+;;; into a length and an element, a tuple into its slots), the route computes the wanted
+;;; columns of the parts. Those splitting laws are written by hand, as the plan allows. Each
+;;; is checked whenever it is used: OFFER evaluates the term put together from the parts
+;;; against the requirement it was split from.
+
+(defun wanted (type) "The variable that names the wanted value in a requirement." (var 'wanted type))
+
+(defun cell-of-class (class r) "The reader for a hole on the class's own space." (svref (cls-col class) r))
+
 (defun make-problem (&rest keys)
   (let ((p (apply #'%make-problem keys)))
-    (assert (or (problem-target p) (problem-check p)))
-    (when (problem-target p)
-      (setf (problem-baseline p) (column-bits (problem-target p) (problem-type p))))
+    (cond ((problem-target p)
+           (setf (problem-hole p) (hole '?h (problem-type p))
+                 (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p)))
+                 (problem-baseline p) (column-bits (problem-target p) (problem-type p))))
+          (t (assert (and (problem-requirement p) (problem-hole p) (problem-rows p)))))
+    (unless (problem-reader p) (setf (problem-reader p) #'cell-of-class))
     (push p *task-problems*)
     p))
 
@@ -170,25 +236,167 @@ what a term over P's context is evaluated in on that row."
   (loop for (term . column) in leaves collect (cons term (reindex child column))))
 
 (defun ensure-bank (p)
-  (or (problem-bank p)
-      (let ((bank (make-bank (problem-space p) (append *grammar* *library*)
-                             :types (list (problem-type p) :int :bool))))
-        (loop for (term . column) in (problem-leaves p)
-              do (let ((class (add-leaf bank term column)))
-                   ;; a leaf whose column another leaf already has joins that class; it is a
-                   ;; rival of the class's term that the rows cannot tell from it
-                   (when (and *alternates* (not (eq term (cls-term class))))
-                     (pushnew term (gethash (cls-term class) *alternates*)))))
-        (loop for (type . values) in *constants*
-              do (dolist (v values) (add-constant bank v type)))
-        (setf (problem-bank p) bank))))
+  "The bank of P: the one bank for P's space and leaves. A bank that the look-ahead has pruned
+toward the targets of its present problems is not given to a new one."
+  (unless (problem-shared p)
+    (let* ((terms (mapcar #'car (problem-leaves p)))
+           (found (find-if (lambda (shared)
+                             (and (eq (shared-space shared) (problem-space p))
+                                  (not (shared-pruned shared))
+                                  (= (length terms) (length (shared-terms shared)))
+                                  (every #'eq terms (shared-terms shared))))
+                           (car *registry*))))
+      (setf (problem-shared p) (or found (new-shared-bank p terms)))))
+  (shared-bank (problem-shared p)))
+
+(defun new-shared-bank (p terms)
+  (let* ((bank (make-bank (problem-space p) (append *grammar* *library*)
+                          :types (list (problem-type p) :int :bool)))
+         (shared (make-shared :bank bank :space (problem-space p) :terms terms)))
+    (loop for (term . column) in (problem-leaves p)
+          do (let ((class (add-leaf bank term column)))
+               ;; a leaf whose column another leaf already has joins that class; it is a
+               ;; rival of the class's term that the rows cannot tell from it
+               (when (and *alternates* (not (eq term (cls-term class))))
+                 (pushnew term (gethash (cls-term class) *alternates*)))))
+    (loop for (type . values) in *constants*
+          do (dolist (v values) (add-constant bank v type)))
+    ;; every problem here is told of each new class; any of them may ask the enumeration to pause
+    (setf (bank-on-new bank)
+          (lambda (class)
+            (incf *classes-stored*)
+            (let ((pause nil))
+              (dolist (goal (shared-goals shared) pause)
+                (when (funcall goal class) (setf pause t))))))
+    ;; a term of a class's own size that falls into it is kept as an alternate of its smallest term
+    (setf (bank-on-collision bank)
+          (lambda (class op args)
+            (when (and *alternates* (= (cls-size class) (1+ (bank-done bank)))
+                       (< (length (gethash (cls-term class) *alternates*)) *alternates-kept*))
+              (push (app-op op (mapcar #'cls-term args)) (gethash (cls-term class) *alternates*)))
+            nil))
+    (push shared (car *registry*))
+    shared))
+
+(defun active-p (p)
+  "True while P still wants classes: neither it nor the problem it serves is closed."
+  (not (or (closed-p p) (closed-p (evidence-owner p)))))
+
+;;; --- checking a requirement ---
+
+(defun requirement-rows (p)
+  "The environments on which P's requirement is evaluated: for each row, the variables in scope
+and the wanted value."
+  (or (problem-rows p)
+      (setf (problem-rows p)
+            (loop for env in (row-environments p) for y across (problem-target p)
+                  collect (acons 'wanted y env)))))
+
+(defun pull-back (p construct)
+  "The requirement of P with CONSTRUCT in its hole. CONSTRUCT has a hole of its own, and the
+result is the requirement on that hole."
+  (substitute-term (problem-requirement p) (list (cons (problem-hole p) construct))))
+
+(defun position-starts (counts)
+  "For a space with COUNTS[r] rows for each row r of its parent: where the rows of r begin."
+  (let ((starts (make-array (1+ (length counts)))) (total 0))
+    (dotimes (r (length counts))
+      (setf (svref starts r) total)
+      (incf total (svref counts r)))
+    (setf (svref starts (length counts)) total)
+    starts))
+
+(defun reader-under (index starts)
+  "The reader for a hole that stands under the binder of the variable INDEX, filled from a class
+on the space with one row for each row of the requirement and each value of INDEX. On row r the
+hole reads the class's cell at the value INDEX has where the hole stands."
+  (let ((name (term-head index)))
+    (lambda (class r)
+      (let ((column (cls-col class)) (start (svref starts r)) (end (svref starts (1+ r))))
+        (lambda (env)
+          (let ((i (cdr (assoc name env))))
+            (if (and (integerp i) (<= 0 i) (< (+ start i) end))
+                (svref column (+ start i))
+                (make-fault 'hole (list i)))))))))
+
+(defun reader-by-term (class r)
+  "The reader for a hole filled by the class's term, which is evaluated where the hole stands.
+It is for a hole whose variables take values that the class's own space does not hold."
+  (declare (ignore r))
+  (let ((term (cls-term class)))
+    (lambda (env) (ev term env))))
+
+(declaim (ftype function count-try closed-p evidence-owner))
+
+(defun meets-requirement-p (p class)
+  "True when the requirement of P comes out true on every row with CLASS in P's hole. Where the
+requirement has a second hole, each of its variants is tried, and the one that holds is kept as
+the witness."
+  (let ((name (term-head (problem-hole p))) (reader (problem-reader p)))
+    (dolist (variant (or (problem-variants p) (list (cons nil (problem-requirement p)))) nil)
+      (count-try p)
+      (when (closed-p (evidence-owner p)) (return nil))
+      (when (let ((r -1))
+              (dolist (env (requirement-rows p) t)
+                (multiple-value-bind (value work)
+                    (run-term (cdr variant) (acons name (funcall reader class (incf r)) env) :fuel 100000)
+                  (charge *ledger* :check (max 1 work))
+                  (unless (eq value t) (return nil)))))
+        (setf (problem-witness p) (car variant))
+        (return t)))))
+
+(defvar *offers-refused* 0
+  "How many times a route offered a term that did not meet the requirement it was offered for.
+Each one is a defect in a route, and is reported in the notes of its task.")
+
+(defun satisfies-p (p term)
+  "The reference check of a term offered to P: P's requirement, with TERM in its hole, is true
+on every row. Every term that is held has passed it, whichever route put the term together."
+  (let ((filled (pull-back p term)))
+    (every (lambda (env)
+             (multiple-value-bind (value work) (run-term filled env :fuel 1000000)
+               (when *ledger* (charge *ledger* :verify (max 1 work)))
+               (eq value t)))
+           (requirement-rows p))))
+
+(defun solved-requirement (p)
+  "The requirement of the solved problem P with its solution in its hole, and with the witness
+in the second hole where there is one: a term without holes that is true on every row."
+  (substitute-term (if (problem-witness p)
+                       (cdr (assoc (problem-witness p) (problem-variants p)))
+                       (problem-requirement p))
+                   (list (cons (problem-hole p) (problem-solution p)))))
 
 ;;; --- the evidence rule ---
+
+(defvar *price-by-names* nil
+  "How the description of a fit is measured. When nil: by its place in the order of search, one
+bit and the logarithm of the count of candidates compared before it. When true: by the code of
+its term (codec.lisp), in which each operator costs the bits to name one of the operators in
+scope. The first does not look at the term; the second does not look at the search. This is a
+switch for measurement: the plan's price of a name (section 6.4) would be built on the second.")
+
+(defun scope-names ()
+  "The operator names a search may produce, in the order of their codes."
+  (sort (remove-duplicates (append *grammar* *library* (list 'if 'decode 'gather 'tuple)))
+        #'string< :key #'symbol-name))
+
+(defun name-bits (p term)
+  "The bits of TERM's code, given the variables in scope at P."
+  (term-bits term (union (term-variables term)
+                         (loop for (leaf) in (problem-leaves p)
+                               when (eq :var (term-kind leaf)) collect leaf))))
+
+(defun least-bits (size)
+  "A lower bound on the code of any term of SIZE nodes: two bits for each node, and the price of
+a name for each application, of which a term of SIZE nodes has at least a third of SIZE - 1."
+  (+ (* 2 size) (* (index-width (length (operator-names))) (ceiling (1- size) 3))))
 
 (defun check-determined (owner)
   "Close OWNER as not determined by its rows once naming even an exact fit would be no shorter
 than the best description found without one."
-  (when (and *use-evidence* (problem-baseline owner) (not (problem-held owner))
+  (when (and *use-evidence* (not *price-by-names*)
+             (problem-baseline owner) (not (problem-held owner))
              (not (problem-solution owner)) (not (problem-undetermined owner))
              (>= (+ 1 (log2 (problem-tries owner))) (problem-baseline owner)))
     (push (format nil "~a: after ~:d candidates a fit would not be evidence; the best description without one takes ~,1f bits"
@@ -208,7 +416,7 @@ so far: its place in the search, and the corrections that turn its column into t
   (when (and *use-evidence* (<= (cls-size class) 3))
     (setf (problem-baseline p)
           (min (problem-baseline p)
-               (+ (log2 (problem-tries p))
+               (+ (if *price-by-names* (name-bits p (cls-term class)) (log2 (problem-tries p)))
                   (correction-bits (problem-target p) (cls-col class) (problem-type p)))))
     (check-determined p)))
 
@@ -216,26 +424,40 @@ so far: its place in the search, and the corrections that turn its column into t
 
 (defun offer (p term &key (alternatives 1) strict evidence)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
-baseline and it is smaller than what is held already. ALTERNATIVES is the number of candidates
-TERM was one of when it was not found by a single comparison: a conditional is one of every
-pairing of two classes and a guard. EVIDENCE, when given, is the evidence already established
+baseline and it is smaller than what is held already. A term found by one comparison is described
+by the count of comparisons before it. ALTERNATIVES is given for a term that was put together
+instead: the number of alternatives that naming it chooses among, such as the product of the
+places of a conditional's three parts in the order of search. EVIDENCE, when given, is the evidence already established
 for the parts of a composite term. Returns true when TERM is now held."
-  (let* ((bits (+ 1 (log2 (* (max 1 (problem-tries p)) alternatives))))
-         (evidence (or evidence (and (problem-baseline p) (- (problem-baseline p) bits)))))
+  (when (and (problem-held p) (>= (term-size term) (term-size (held-term p))))
+    (return-from offer nil))
+  (unless (satisfies-p p term)
+    (incf *offers-refused*)
+    (push (format nil "~a: DEFECT: ~a was offered and does not meet the requirement ~a"
+                  (problem-label p) term (problem-requirement p))
+          *task-notes*)
+    (return-from offer nil))
+  (let* ((bits (if *price-by-names*
+                   (name-bits p term)
+                   (+ 1 (log2 (if (> alternatives 1) alternatives (max 1 (problem-tries p)))))))
+         (evidence (if *price-by-names*
+                       (and (problem-baseline p) (- (problem-baseline p) bits))
+                       (or evidence (and (problem-baseline p) (- (problem-baseline p) bits))))))
     (cond ((and *use-evidence* evidence (<= evidence 0))
            ;; A term found by one comparison closes the problem: every later one will have been
-           ;; compared after it. A term that is one of many pairings is only passed over.
-           (unless (or (problem-held p) strict (> alternatives 1))
+           ;; compared after it. A term that is one of many pairings is only passed over. When
+           ;; names are priced a dear term is passed over too: a later one may be cheaper.
+           (unless (or (problem-held p) strict (> alternatives 1) *price-by-names*)
              (push (format nil "~a: ~a fits, but it is one of ~:d candidates (~,1f bits) and the best description without it takes ~,1f bits"
-                           (problem-label p) term (* (max 1 (problem-tries p)) alternatives) bits
+                           (problem-label p) term (max 1 (problem-tries p)) bits
                            (problem-baseline p))
                    *task-notes*)
              (setf (problem-undetermined p) t))
            nil)
           ((and (problem-held p) (>= (term-size term) (term-size (held-term p)))) nil)
-          (t (unless (problem-held p)
-               (setf (problem-confirm-limit p)
-                     (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p))))))
+          (t ;; each term that comes to be held is confirmed for as long again as it took to find
+             (setf (problem-confirm-limit p)
+                   (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p)))))
              (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
              (when strict
                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
@@ -285,16 +507,28 @@ cannot reach GOAL."
     reach))
 
 (defun install-lookahead (p)
-  "Bound the rest of the enumeration of P's bank by the size of the held term: a term of the
-size being enumerated is skipped when its type cannot reach the hole's type within the bound."
-  (when (and *use-lookahead* (problem-held p) (problem-bank p) (problem-target p))
-    (let* ((bank (problem-bank p))
-           (bound (1- (term-size (held-term p))))
-           (reach (type-reach bank (problem-type p))))
-      (setf (bank-skip-op bank)
-            (lambda (op size)
-              (let ((onward (cdr (assoc (op-res op) reach :test #'equal))))
-                (or (null onward) (> (+ size onward) bound))))))))
+  "Bound the rest of the enumeration of P's bank by the sizes of the terms held: an operator is
+skipped at the size being enumerated when, for every problem that still wants classes from this
+bank, a term is held and the operator's result type cannot reach that problem's type within the
+size of its held term. A problem with nothing held, or with a requirement that is a check,
+needs every class, so nothing is skipped while one is active."
+  (let ((shared (problem-shared p)))
+    (when (and *use-lookahead* shared)
+      (let ((bank (shared-bank shared)) (reaches '()))
+        (flet ((reach (q)
+                 (cdr (or (assoc q reaches)
+                          (first (push (cons q (type-reach bank (problem-type q))) reaches))))))
+          (setf (bank-skip-op bank)
+                (lambda (op size)
+                  (let ((active (remove-if-not #'active-p (shared-problems shared))))
+                    (and active
+                         (every (lambda (q)
+                                  (and (problem-target q) (problem-held q)
+                                       (let ((onward (cdr (assoc (op-res op) (reach q) :test #'equal))))
+                                         (or (null onward)
+                                             (> (+ size onward) (1- (term-size (held-term q))))))))
+                                active)
+                         (setf (shared-pruned shared) t))))))))))
 
 ;;; --- the conditional row: (if ?g ?a ?b), from classes already in the bank ---
 
@@ -387,27 +621,133 @@ chooses among: the places of the two classes in the bank's order, and the solver
                                     (* (1+ (cls-id other)) (1+ (cls-id class))
                                        (length *solvers*)))))))))))))))
 
+;;; --- the decode row: (decode m ?r), a near miss and the residual that corrects it ---
+
+(defun constant-offset (target column)
+  "The integer d with TARGET = COLUMN + d in every cell, for columns of integers or of integer
+sequences of matching lengths. Nil when there is none, or when no cell shows it."
+  (let ((d nil))
+    (dotimes (r (length target) d)
+      (let ((want (svref target r)) (have (svref column r)))
+        (cond ((and (integerp want) (integerp have))
+               (if d
+                   (unless (= d (- want have)) (return nil))
+                   (setf d (- want have))))
+              ((and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have)))
+               (dotimes (k (length want))
+                 (let ((a (svref want k)) (b (svref have k)))
+                   (unless (and (integerp a) (integerp b)) (return-from constant-offset nil))
+                   (if d
+                       (unless (= d (- a b)) (return-from constant-offset nil))
+                       (setf d (- a b))))))
+              (t (return nil)))))))
+
+(defun constant-scale (target column)
+  "The integer k with TARGET = COLUMN * k in every cell of two columns of integers, or nil."
+  (let ((k nil))
+    (dotimes (r (length target) k)
+      (let ((want (svref target r)) (have (svref column r)))
+        (cond ((not (and (integerp want) (integerp have))) (return nil))
+              ((zerop have) (unless (zerop want) (return nil)))
+              ((not (zerop (rem want have))) (return nil))
+              (k (unless (= k (/ want have)) (return nil)))
+              (t (setf k (/ want have))))))))
+
+(defun elementwise-difference (target column)
+  "The column of sequences TARGET - COLUMN, element by element, or nil where lengths differ."
+  (let ((out (make-array (length target))))
+    (dotimes (r (length target) out)
+      (let ((want (svref target r)) (have (svref column r)))
+        (unless (and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have))
+                     (every #'integerp want) (every #'integerp have))
+          (return nil))
+        (setf (svref out r) (map 'simple-vector #'- want have))))))
+
+(defun literal-bits (value)
+  (let ((bits 0))
+    (emit-value value :int (lambda (width v) (declare (ignore v)) (incf bits width)))
+    bits))
+
+(defun residual-proposals (p class)
+  "The decode row for the new CLASS m, a candidate that does not denote P's target. The residual
+that would correct it is read off the two columns and is not searched for. If it is one integer
+on every row, the proposal is (decode m c) with that integer as a literal: this is how a constant
+that is not among the leaves enters a program. For integers a constant factor gives (* m c)
+likewise. For sequences a residual that is itself a class of the bank gives (decode m d).
+Returns a list of proposals, each a term with the number of alternatives that naming it chooses
+among: the place of m in the bank's order, and the code of the literal or the place of d."
+  (let ((type (problem-type p)) (proposals '()))
+    (when (or (eq type :int) (equal type (seq-of :int)))
+      (let* ((target (problem-target p)) (column (cls-col class)) (term (cls-term class))
+             (place (1+ (cls-id class)))
+             (offset (constant-offset target column)))
+        (charge *ledger* :decode (problem-n p))
+        (when (and offset (/= offset 0))
+          (push (cons (app 'decode term (const offset :int))
+                      (* place (expt 2 (literal-bits offset))))
+                proposals))
+        (when (eq type :int)
+          (let ((scale (constant-scale target column)))
+            (when (and scale (/= scale 0) (/= scale 1))
+              (push (cons (app '* term (const scale :int)) (* place (expt 2 (literal-bits scale))))
+                    proposals))))
+        (when (and (null offset) (equal type (seq-of :int)))
+          (let ((residual (elementwise-difference target column)))
+            (when residual
+              ;; the residual as a sequence may be a class of the bank
+              (let ((other (lookup (problem-bank p) residual)))
+                (when (and other (equal type (cls-type other)))
+                  (push (cons (app 'decode term (cls-term other)) (* place (1+ (cls-id other))))
+                        proposals)))
+              ;; or it may be one integer on each row, and that integer a small class of the
+              ;; bank. Rows with an empty sequence show no integer, so this is a scan and not a
+              ;; probe; it is kept to classes of at most three nodes, and it is paid for.
+              (let ((per-row (row-offsets residual)))
+                (when per-row
+                  (let ((other (loop for c across (bank-all (problem-bank p))
+                                     while (<= (cls-size c) 3)
+                                     do (charge *ledger* :decode (problem-n p))
+                                     when (and (eq :int (cls-type c))
+                                               (every (lambda (want have) (or (null want) (eql want have)))
+                                                      per-row (cls-col c)))
+                                       return c)))
+                    (when other
+                      (push (cons (app 'decode term (cls-term other)) (* place (1+ (cls-id other))))
+                            proposals))))))))))
+    proposals))
+
+(defun row-offsets (residual)
+  "For a column of integer sequences each of whose rows repeats one integer: the column of those
+integers, with nil on a row whose sequence is empty and so shows none. Nil when some row has two
+different integers, or when no row shows one."
+  (let ((out (make-array (length residual) :initial-element nil)) (any nil))
+    (dotimes (r (length residual) (and any out))
+      (let ((s (svref residual r)))
+        (when (plusp (length s))
+          (unless (every (lambda (e) (= e (svref s 0))) s) (return nil))
+          (setf (svref out r) (svref s 0) any t))))))
+
 ;;; --- routes ---
 
-(defun level-cost-predictor (n)
-  "Returns two functions for a route that deepens level by level: one that records the cost of
-a completed level, and one that predicts the cost of the next from the last two."
-  (let ((costs '()))
-    (values (lambda (cost) (push (max 1 cost) costs))
-            (lambda ()
-              (cond ((null costs) n)
-                    ((null (rest costs)) (* 4 (first costs)))
-                    (t (* (first costs) (max 1 (/ (first costs) (second costs))))))))))
+(defun predicted-level-cost (shared n)
+  "The predicted cost of enumerating the next size of a bank, from the cost of the last two."
+  (let ((costs (shared-costs shared)))
+    (cond ((null costs) n)
+          ((null (rest costs)) (* 4 (first costs)))
+          (t (* (first costs) (max 1 (/ (first costs) (second costs))))))))
 
 (defun leaf-route (p ledger)
-  (let* ((bank (ensure-bank p)) (target (problem-target p)) (type (problem-type p))
-         (owner (evidence-owner p)) (partial 0)
+  "The route that looks for P's term among the classes of P's bank. The bank may be shared: a
+size that another problem has already enumerated is caught up with at no cost but P's own search
+for a conditional."
+  (let* ((bank (ensure-bank p)) (shared (problem-shared p))
+         (target (problem-target p)) (type (problem-type p))
+         ;; the sizes this problem has taken account of
+         (my-done (if (> (bank-done bank) 1) (1- (bank-done bank)) (bank-done bank)))
          (step-limit nil))   ; the ledger total at which the step in progress must stop
-    (multiple-value-bind (record-level predict) (level-cost-predictor (problem-n p))
-      (flet ((examine (c)
-               ;; compare the class C with the requirement; true when the enumeration should stop
-               (incf *classes-stored*)
-               (cond ((closed-p owner) t)
+    (labels ((examine (c)
+               ;; compare the class C with P's requirement; true to pause the enumeration
+               (cond ((not (active-p p)) nil)
                      ;; work charged by the comparisons below counts against the step's budget
                      ((and step-limit (>= (ledger-total ledger) step-limit)) t)
                      ((not (equal type (cls-type c))) nil)
@@ -415,59 +755,69 @@ a completed level, and one that predicts the cost of the next from the last two.
                       (count-try p)
                       (cond ((col= (cls-col c) target) (offer p (cls-term c)) t)
                             (t (note-near-miss p c)
-                               (when (and *use-inverses* *solvers* (not (closed-p p)))
-                                 (let ((term (try-inverses p c ledger)))
-                                   (when term
-                                     ;; like a conditional, such a term is found ahead of its
-                                     ;; size, so it is held under the size-order rule
-                                     (offer p (car term) :alternatives (cdr term) :strict t))))
-                               (closed-p p))))
-                     ((funcall (problem-check p) c) (setf (problem-solution p) (cls-term c)) t)
-                     (t (closed-p owner)))))
-        (setf (bank-on-new bank) #'examine)
-        ;; a term of a class's own size that falls into it is kept as an alternate of its smallest term
-        (setf (bank-on-collision bank)
-              (lambda (class op args)
-                (when (and *alternates* (= (cls-size class) (1+ (bank-done bank)))
-                           (< (length (gethash (cls-term class) *alternates*)) *alternates-kept*))
-                  (push (app-op op (mapcar #'cls-term args)) (gethash (cls-term class) *alternates*)))
-                nil))
-        ;; a leaf may already be the answer
-        (loop for c across (bank-all bank) until (examine c))
-        (make-route
-         :name :leaf
-         :cost predict
-         :bound (lambda () (1+ (bank-done bank)))
-         :step
-         (lambda (budget)
-           (let ((start (ledger-total ledger))
-                 (limit (if (problem-held p)
-                            (min *max-size* (1- (term-size (held-term p))))
-                            *max-size*)))
-             (cond ((or (closed-p owner) (problem-solution p)) :exhausted)
-                   ((>= (bank-done bank) limit) :exhausted)
-                   ((> *classes-stored* *max-classes*)
-                    (pushnew (format nil "the task's banks reached ~:d classes, the most a task may store" *max-classes*)
-                             *task-notes* :test #'string=)
-                    :exhausted)
-                   (t
-                    (setf step-limit (+ start budget))
-                    (let ((result (enumerate bank (1+ (bank-done bank)) ledger budget)))
-                      (setf step-limit nil)
-                      (incf partial (- (ledger-total ledger) start))
-                      (cond ((eq result :cutoff) :working)
-                            ((not (eq result :done)) :working) ; a fit, or the problem was closed
-                            (t
-                             ;; a size is complete: look for a conditional among the classes so far
-                             (when (and target (not (closed-p p)))
-                               (let ((before (ledger-total ledger)))
-                                 (multiple-value-bind (split alternatives) (find-split p ledger)
-                                   (when split
-                                     (offer p split :alternatives alternatives :strict t)))
-                                 (incf partial (- (ledger-total ledger) before))))
-                             (funcall record-level partial)
-                             (setf partial 0)
-                             :working))))))))))))
+                               ;; a term put together from this class is found ahead of its
+                               ;; size, as a conditional is, so it is held under the size-order rule
+                               (when (and *use-decode* (active-p p))
+                                 (loop for (term . alternatives) in (residual-proposals p c)
+                                       do (offer p term :alternatives alternatives :strict t)))
+                               (when (and *use-inverses* *solvers* (active-p p))
+                                 (let ((found (try-inverses p c ledger)))
+                                   (when found
+                                     (offer p (car found) :alternatives (cdr found) :strict t))))
+                               (not (active-p p)))))
+                     ((meets-requirement-p p c) (setf (problem-solution p) (cls-term c)) t)
+                     (t (not (active-p p)))))
+             (after-level ()
+               ;; when names are priced: no term of a larger size can be cheap enough any more
+               (when (and *price-by-names* *use-evidence* target (active-p p) (not (problem-held p))
+                          (>= (least-bits (1+ my-done)) (problem-baseline p)))
+                 (push (format nil "~a: a term of ~d nodes costs at least ~d bits to name, and the best description without one takes ~,1f bits"
+                               (problem-label p) (1+ my-done) (least-bits (1+ my-done)) (problem-baseline p))
+                       *task-notes*)
+                 (setf (problem-undetermined p) t))
+               ;; a size is complete: look for a conditional among the classes so far
+               (when (and target (active-p p))
+                 (multiple-value-bind (split alternatives) (find-split p ledger)
+                   (when split (offer p split :alternatives alternatives :strict t))))))
+      (push #'examine (shared-goals shared))
+      (push p (shared-problems shared))
+      ;; the classes the bank already holds
+      (loop for c across (bank-all bank) do (examine c))
+      (make-route
+       :name :leaf
+       :cost (lambda ()
+               (if (< my-done (bank-done bank))
+                   (problem-n p)
+                   (predicted-level-cost shared (problem-n p))))
+       :bound (lambda () (1+ my-done))
+       :step
+       (lambda (budget)
+         (let ((start (ledger-total ledger))
+               (limit (if (problem-held p)
+                          (min *max-size* (1- (term-size (held-term p))))
+                          *max-size*)))
+           (cond ((not (active-p p)) :exhausted)
+                 ((>= my-done limit) :exhausted)
+                 ((< my-done (bank-done bank))
+                  ;; another problem on this bank has enumerated this size already
+                  (incf my-done)
+                  (after-level)
+                  :working)
+                 ((> *classes-stored* *max-classes*)
+                  (pushnew (format nil "the task's banks reached ~:d classes, the most a task may store" *max-classes*)
+                           *task-notes* :test #'string=)
+                  :exhausted)
+                 (t
+                  (setf step-limit (+ start budget))
+                  (let ((result (enumerate bank (1+ (bank-done bank)) ledger budget)))
+                    (setf step-limit nil)
+                    (incf (shared-partial shared) (- (ledger-total ledger) start))
+                    (when (eq result :done)
+                      (push (max 1 (shared-partial shared)) (shared-costs shared))
+                      (setf (shared-partial shared) 0
+                            my-done (bank-done bank))
+                      (after-level))
+                    :working)))))))))
 
 (defun problem-lower-bound (p)
   "A lower bound on the size of P's solution: its size when P is solved, and otherwise the least
@@ -554,35 +904,26 @@ output's positions."
 
 (defun select-route (p leaf)
   "(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS: ?keep on the
-space of the positions of xs. The requirement on ?keep is checked directly: the elements it
-keeps, collected in order, must be the target. No alignment of output to input is computed."
+space of the positions of xs. The requirement on ?keep is P's requirement with this construct in
+its hole: the elements that ?keep keeps, in order, must be the wanted sequence. No alignment of
+output to input is computed."
   (destructuring-bind (xs . column) leaf
-    (let* ((target (problem-target p)) (space (problem-space p)) (n (problem-n p))
+    (let* ((space (problem-space p))
            (index (bound-var (problem-depth p) :int)))
       (sub-route
        :select p 5
        (lambda ()
          (multiple-value-bind (positions index-column)
              (explode space (map 'simple-vector #'length column) :name :input-positions)
-           (let ((elements (element-column (reindex positions column) index-column))
-                 (pmap (space-pmap positions)))
+           (let ((slot (hole '?keep :bool)))
              (make-problem
               :label "keep" :space positions :type :bool :owner p
               :leaves (cons (cons index index-column) (pulled-leaves positions (problem-leaves p)))
               :depth (1+ (problem-depth p))
-              :check
-              (lambda (class)
-                (count-try p)
-                (charge *ledger* :check (length pmap))
-                (let ((kept (make-array n :initial-element '())) (keep (cls-col class)))
-                  (and (dotimes (k (length pmap) t)
-                         (let ((flag (svref keep k)))
-                           (cond ((status-p flag) (return nil))
-                                 (flag (push (svref elements k) (svref kept (svref pmap k)))))))
-                       (dotimes (r n t)
-                         (unless (cell= (coerce (reverse (svref kept r)) 'simple-vector)
-                                        (svref target r))
-                           (return nil))))))))))
+              :hole slot :rows (requirement-rows p)
+              :reader (reader-under index (position-starts (map 'simple-vector #'length column)))
+              :requirement (pull-back p (app 'gather xs (app 'where (app 'length xs)
+                                                             (lam (list index) slot))))))))
        (lambda (sub)
          (offer p (app 'gather xs (app 'where (app 'length xs)
                                        (lam (list index) (problem-solution sub))))))))))
@@ -609,6 +950,106 @@ positions of xs in increasing order: ?keep has an exact target on the positions 
          (offer p (app 'where (app 'length xs) (lam (list index) (problem-solution sub)))
                 :evidence (or (problem-evidence sub) 0)))))))
 
+;;; --- the index row: (at xs ?j) ---
+
+(defun index-route (p leaf)
+  "(at xs ?j) for the sequence leaf XS: the requirement passes back through AT to the index. A
+class will do as ?j when, on every row, it is a position of xs at which xs has the wanted value.
+Under a tabulate the wanted value is an element of the output and ?j says where in xs it comes
+from, which is the plan's gather row. The index problem has P's space and leaves, so it is
+enumerated in P's bank: it costs one comparison for each integer class and no new enumeration."
+  (destructuring-bind (xs . column) leaf
+    (declare (ignore column))
+    (let ((slot (hole '?j :int)))
+      (sub-route
+       :index p 2
+       (lambda ()
+         (make-problem
+          :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
+          :depth (problem-depth p) :environments (problem-environments p)
+          :hole slot :rows (requirement-rows p)
+          :requirement (pull-back p (app 'at xs slot))))
+       ;; found ahead of its size, so held under the size-order rule
+       (lambda (sub) (offer p (app 'at xs (problem-solution sub)) :strict t))))))
+
+;;; --- the scan row ---
+
+(defun scan-route (p leaf)
+  "(scan ?init (lambda (acc x) ?step) xs) for the sequence leaf XS, which is as long as the output
+on every row. From its second position on, the accumulator that the step received is observed:
+it is the output one position back. So ?step has an exact target on the space of those
+positions, with the previous output and the element of xs as two of its leaves. ?init is then
+any term of the context that, given to the step with the first element, yields the first output."
+  (destructuring-bind (xs . column) leaf
+    (let* ((target (problem-target p)) (space (problem-space p)) (n (problem-n p))
+           (depth (problem-depth p))
+           (acc (bound-var depth (second (problem-type p))))
+           (x (bound-var (1+ depth) (second (term-type xs))))
+           (step nil) (start nil) (dead nil))
+      (labels ((make-step ()
+                 (multiple-value-bind (positions index)
+                     (explode space (map 'simple-vector #'length target) :name :positions)
+                   (let ((later (subspace positions (map 'simple-vector #'plusp index) :name :later-positions))
+                         (outputs (reindex positions target))
+                         (inputs (reindex positions column)))
+                     (and (plusp (space-n later))
+                          (make-problem
+                           :label "step" :space later :type (term-type acc) :depth (+ 2 depth)
+                           :leaves (list* (cons acc (reindex later (element-column outputs index -1)))
+                                          (cons x (reindex later (element-column inputs index)))
+                                          (pulled-leaves later (pulled-leaves positions (problem-leaves p))))
+                           :target (reindex later (element-column outputs index)))))))
+               (make-start (step-term)
+                 ;; on each row with an output, the step applied to the start and the first
+                 ;; element must give the first output
+                 ;; The requirement on the start is P's requirement with the scan in its hole and
+                 ;; the step already filled in. SCAN is strict, so a start with no value on some
+                 ;; row gives no sequence there, even on a row whose output is empty.
+                 (let ((rows (loop for r below n when (plusp (length (svref target r))) collect r))
+                       (slot (hole '?start (term-type acc))))
+                   (make-problem
+                    :label "start" :space space :leaves (problem-leaves p)
+                    :type (term-type acc) :depth depth
+                    :environments (problem-environments p)
+                    :baseline (column-bits (map 'simple-vector
+                                                (lambda (r) (svref (svref target r) 0)) rows)
+                                           (term-type acc))
+                    :hole slot :rows (requirement-rows p)
+                    :requirement (pull-back p (app 'scan slot (lam (list acc x) step-term) xs))))))
+        (make-route
+         :name :scan
+         :cost (lambda ()
+                 (cond (dead most-positive-fixnum)
+                       (start (problem-next-cost start))
+                       ((and step (problem-solution step)) n)
+                       (step (problem-next-cost step))
+                       (t n)))
+         :bound (lambda () (+ 2 (if step (problem-lower-bound step) 1)
+                              (if start (problem-lower-bound start) 1)))
+         :step
+         (lambda (budget)
+           (cond (dead :exhausted)
+                 ((null step)
+                  (setf step (make-step))
+                  (cond (step :working) (t (setf dead t) :exhausted)))
+                 ((not (problem-solution step))
+                  (step-problem step budget)
+                  (cond ((and (closed-p step) (not (problem-solution step))) (setf dead t) :exhausted)
+                        (t :working)))
+                 (t
+                  (unless start (setf start (make-start (problem-solution step))))
+                  (step-problem start budget)
+                  (cond ((problem-solution start)
+                         (offer p (app 'scan (problem-solution start)
+                                       (lam (list acc x) (problem-solution step)) xs)
+                                :evidence (+ (or (problem-evidence step) 0)
+                                             (- (problem-baseline start)
+                                                (+ 1 (log2 (problem-tries start))))))
+                         (setf dead t)
+                         :exhausted)
+                        ((closed-p start) (setf dead t) :exhausted)
+                        (t :working))))))))))
+
 ;;; --- the fold row ---
 
 (defun probe-values (type target-value row-values)
@@ -633,9 +1074,7 @@ tested knowledge: two steps that agree on the probe rows are tried once."
     (let* ((target (problem-target p)) (space (problem-space p)) (n (problem-n p))
            (type (problem-type p)) (depth (problem-depth p))
            (acc (bound-var depth type))
-           (x (bound-var (1+ depth) (second (term-type xs))))
-           (environments (row-environments p))
-           (found nil))
+           (x (bound-var (1+ depth) (second (term-type xs)))))
       (sub-route
        :fold p 3
        (lambda ()
@@ -656,27 +1095,26 @@ tested knowledge: two steps that agree on the probe rows are tried once."
                      (probes-at-position (reindex positions probes)))
                  (multiple-value-bind (grid probe-index)
                      (explode positions (map 'simple-vector #'length probes-at-position) :name :probe)
+                   ;; The requirement has two holes, the start and the step. The step is this
+                   ;; problem's hole, filled by a class's term, since the accumulator takes
+                   ;; values in a fold that the probe rows do not hold. The start is tried at
+                   ;; each term in STARTS: one variant of the requirement for each.
                    (and (plusp (space-n grid))
-                        (make-problem
-                         :label "step" :space grid :type type :depth (+ 2 depth) :owner p
-                         :leaves (list* (cons acc (map 'simple-vector #'svref
-                                                       (reindex grid probes-at-position) probe-index))
-                                        (cons x (reindex grid elements))
-                                        (pulled-leaves grid (pulled-leaves positions (problem-leaves p))))
-                         :check
-                         (lambda (class)
-                           (dolist (start starts nil)
-                             (count-try p)
-                             (when (closed-p p) (return nil))
-                             (let ((program (app 'fold start (lam (list acc x) (cls-term class)) xs)))
-                               (when (loop for env in environments for r from 0
-                                           always (multiple-value-bind (value work)
-                                                      (run-term program env :fuel 100000)
-                                                    (charge *ledger* :check work)
-                                                    (cell= value (svref target r))))
-                                 (setf found program)
-                                 (return t)))))))))))))
-       (lambda (sub) (declare (ignore sub)) (offer p found))))))
+                        (let* ((slot (hole '?step type)) (init (hole '?init type))
+                               (requirement (pull-back p (app 'fold init (lam (list acc x) slot) xs))))
+                          (make-problem
+                           :label "step" :space grid :type type :depth (+ 2 depth) :owner p
+                           :leaves (list* (cons acc (map 'simple-vector #'svref
+                                                         (reindex grid probes-at-position) probe-index))
+                                          (cons x (reindex grid elements))
+                                          (pulled-leaves grid (pulled-leaves positions (problem-leaves p))))
+                           :hole slot :rows (requirement-rows p) :reader #'reader-by-term
+                           :requirement requirement
+                           :variants (loop for start in starts
+                                           collect (cons start (substitute-term
+                                                                requirement (list (cons init start))))))))))))))
+       (lambda (sub)
+         (offer p (app 'fold (problem-witness sub) (lam (list acc x) (problem-solution sub)) xs)))))))
 
 ;;; --- the aggregate row ---
 
@@ -690,8 +1128,7 @@ tested knowledge: two steps that agree on the probe rows are tried once."
 (defun aggregate-route (p name count-term count-column)
   "(NAME (tabulate COUNT (lambda (i) ?e))): ?e is not observed, so each element class on the
 space of COUNT positions is collected, given to the library function NAME, and compared."
-  (let* ((target (problem-target p)) (space (problem-space p)) (n (problem-n p))
-         (op (find-op name (list (seq-of :int))))
+  (let* ((space (problem-space p))
          (index (bound-var (problem-depth p) :int)))
     (sub-route
      (list :aggregate name) p (+ 2 (term-size count-term))
@@ -699,20 +1136,15 @@ space of COUNT positions is collected, given to the library function NAME, and c
        (when (and (every #'integerp count-column) (notany #'minusp count-column)
                   (plusp (reduce #'+ count-column)))
          (multiple-value-bind (positions index-column) (explode space count-column)
-           (make-problem
-            :label "element" :space positions :type :int :owner p
-            :leaves (cons (cons index index-column) (pulled-leaves positions (problem-leaves p)))
-            :depth (1+ (problem-depth p))
-            :check
-            (lambda (class)
-              (count-try p)
-              (let ((collected (collect positions (cls-col class))) (*spent* 0))
-                (prog1 (dotimes (r n t)
-                         (let ((s (svref collected r)))
-                           (unless (and (not (status-p s))
-                                        (cell= (funcall (op-fn op) s) (svref target r)))
-                             (return nil))))
-                  (charge *ledger* :check (+ (space-n positions) n *spent*)))))))))
+           (let ((slot (hole '?e :int)))
+             (make-problem
+              :label "element" :space positions :type :int :owner p
+              :leaves (cons (cons index index-column) (pulled-leaves positions (problem-leaves p)))
+              :depth (1+ (problem-depth p))
+              :hole slot :rows (requirement-rows p)
+              :reader (reader-under index (position-starts count-column))
+              :requirement (pull-back p (app name (app 'tabulate count-term
+                                                       (lam (list index) slot)))))))))
      (lambda (sub)
        (offer p (app name (app 'tabulate count-term (lam (list index) (problem-solution sub)))))))))
 
@@ -826,9 +1258,19 @@ only leaves."
   (let ((type (problem-type p)) (target (problem-target p))
         (routes (list (leaf-route p *ledger*))))
     (flet ((add (route) (setf routes (append routes (list route)))))
+      ;; the index row needs no new space, so it applies at any depth
+      (when (and *use-index* target (values-only-p target))
+        (dolist (leaf (sequence-leaves p type))
+          (when (every (lambda (y s) (find y s :test #'cell=)) target (cdr leaf))
+            (add (index-route p leaf)))))
       (when (and target (values-only-p target) (< (problem-depth p) 2))
         (cond ((seq-type-p type)
                (add (tabulate-route p))
+               (when *use-scan*
+                 (dolist (leaf (sequence-leaves p))
+                   (when (and (every (lambda (y s) (= (length y) (length s))) target (cdr leaf))
+                              (some (lambda (y) (> (length y) 1)) target))
+                     (add (scan-route p leaf)))))
                (dolist (leaf (sequence-leaves p (second type)))
                  (when (every #'subsequence-p target (cdr leaf))
                    (add (select-route p leaf))))
@@ -856,24 +1298,37 @@ only leaves."
 
 (defun live-routes (p)
   "The routes of P that may be stepped next. With nothing held: every open route. While a term
-is held: the open routes that could still find a smaller one. Once confirming the held term has
-cost as much as finding it: none, except the leaf route when the held term is a conditional,
-which the size-order rule requires to be ruled out in full."
+is held: the open routes that could still find a smaller one. They stay live until confirming
+the held term has cost as much as finding it. For a term held under the size-order rule there is
+one more condition, and it has no such limit: the leaf route must have ruled out every smaller
+term. While it has not, all the routes that could find a smaller term stay live, so that the
+cheapest of them is still tried first."
   (let ((open (open-routes p)) (held (problem-held p)))
     (if (null held)
         open
         (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (term-size (fit-term held))))
                                      open)))
           (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
-                ((fit-strict held) (remove-if-not (lambda (r) (eq :leaf (route-name r))) rivals))
+                ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
                 (t '()))))))
+
+(defun smaller-terms-ruled-out-p (p held)
+  "True when P's leaf route has enumerated every size below that of the term HELD. It has not
+when it stopped first at the largest size a bank enumerates, or at the bound on stored classes."
+  (let ((leaf (find :leaf (problem-routes p) :key #'route-name)))
+    (or (null leaf) (>= (funcall (route-bound leaf)) (term-size (fit-term held))))))
 
 (defun settle (p)
   "Close P if no route is left that could change its answer: accept the held term, or mark P
-exhausted."
+exhausted. A term held under the size-order rule is accepted only if every smaller term was in
+fact ruled out. If the leaf route stopped short of that, the term stays held and P ends without
+an answer: a conditional of 22 nodes was once accepted here after terms up to 12 nodes had been
+ruled out, and it was wrong on 92 of 200 held-out inputs."
   (when (and (problem-routes p) (not (closed-p p)) (null (live-routes p)))
     (let ((held (problem-held p)))
       (cond ((null held) (setf (problem-exhausted p) t))
+            ((and (fit-strict held) (not (smaller-terms-ruled-out-p p held)))
+             (setf (problem-exhausted p) t))
             (t (let ((cut (remove-if-not (lambda (r) (< (funcall (route-bound r)) (term-size (fit-term held))))
                                          (open-routes p))))
                  (when cut
@@ -910,7 +1365,8 @@ exhausted."
 (defun advance (p ledger budget)
   "Spend up to BUDGET on P, one cheapest step at a time. Returns P's solution, or nil. P can be
 advanced again."
-  (let ((*ledger* ledger) (start (ledger-total ledger)))
+  (let ((*ledger* ledger) (start (ledger-total ledger))
+        (*registry* (or (problem-registry p) (setf (problem-registry p) (list '())))))
     (loop
       (when (closed-p p) (return (problem-solution p)))
       (let ((left (- budget (- (ledger-total ledger) start))))

@@ -131,14 +131,144 @@
       (check-equal 4 (run-on program task (vector 1 1 1 1 1)))
       (check-equal 0 (run-on program task (vector 0))))))
 
+(deftest test-decode-row
+  (with-fresh-library
+    ;; a constant that is not among the leaves is read off the residual of a near miss
+    (multiple-value-bind (program outcome task)
+        (solved-program 'add-7 '((x0 (:seq :int))) '(:seq :int)
+                        '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10))))
+      (declare (ignorable outcome))
+      (check-equal '(decode x0 7) (and program (term->sexp program)))
+      (check-equal (vector 7 9) (run-on program task (vector 0 2))))
+    (check-equal '(* x0 5)
+                 (term->sexp (solved-program 'times-5 '((x0 :int)) :int
+                                             '(((1) 5) ((2) 10) ((-3) -15) ((0) 0) ((7) 35)))))
+    ;; the residual may be one integer for each row, or a sequence, when that is a class already
+    (check-equal '(decode x0 x1)
+                 (term->sexp (solved-program 'add-k '((x0 (:seq :int)) (x1 :int)) '(:seq :int)
+                                             '(((() 2) ()) (((3) 1) (4)) (((1 3) 5) (6 8)) (((4 1 3) 0) (4 1 3))
+                                               (((2 2) 7) (9 9))))))
+    (check-equal '(decode x0 x1)
+                 (term->sexp (solved-program 'zip-add '((x0 (:seq :int)) (x1 (:seq :int))) '(:seq :int)
+                                             '(((() ()) ()) (((3) (4)) (7)) (((1 3) (5 5)) (6 8))
+                                               (((4 1 3) (1 1 1)) (5 2 4)) (((2 2) (7 0)) (9 2))))))
+    ;; the row can be switched off, and the task is then solved the long way
+    (let ((*use-decode* nil))
+      (multiple-value-bind (program outcome task)
+          (solved-program 'add-1 '((x0 (:seq :int))) '(:seq :int)
+                          '(((()) ()) (((3)) (4)) (((1 3)) (2 4)) (((4 1 3)) (5 2 4))))
+        (declare (ignorable outcome))
+        (check program)
+        (check (not (search "decode" (string-downcase (format nil "~a" program)))))
+        (check-equal (vector 1 3) (run-on program task (vector 0 2)))))))
+
+(deftest test-index-and-scan-rows
+  (with-fresh-library
+    ;; (at xs ?j): the index is found by asking where in xs the wanted value is
+    (check-equal '(at x0 x1)
+                 (term->sexp (solved-program 'element '((x0 (:seq :int)) (x1 :int)) :int
+                                             '((((3 4) 0) 3) (((1 3) 1) 3) (((4 1 3) 2) 3) (((5 6 7 8) 3) 8)
+                                               (((2 9) 0) 2) (((6 5 4) 1) 5)))))
+    ;; under a tabulate it is the plan's gather row
+    (multiple-value-bind (program outcome task)
+        (solved-program 'backwards '((x0 (:seq :int))) '(:seq :int)
+                        '(((()) ()) (((3)) (3)) (((1 3)) (3 1)) (((4 1 3)) (3 1 4)) (((5 6 7 8)) (8 7 6 5))
+                          (((2 9)) (9 2))))
+      (declare (ignorable outcome))
+      (check program)
+      (check-equal (vector 5 4 3 2 1) (run-on program task (vector 1 2 3 4 5))))
+    ;; (scan ?init (lambda (acc x) ?step) xs): the accumulator is observed as the previous output
+    (multiple-value-bind (program outcome task)
+        (solved-program 'running-sum '((x0 (:seq :int))) '(:seq :int)
+                        '(((()) ()) (((3)) (3)) (((1 3)) (1 4)) (((4 1 3)) (4 5 8)) (((5 6 7 8)) (5 11 18 26))
+                          (((2 9)) (2 11))))
+      (declare (ignorable outcome))
+      (check-equal '(scan 0 (lambda (v0 v1) (+ v0 v1)) x0) (and program (term->sexp program)))
+      (check-equal (vector 1 3 6 10) (run-on program task (vector 1 2 3 4))))
+    ;; SCAN is strict in its start. Here the start that suits every row with an output is the
+    ;; first element, which has no value on the empty row: it must not be accepted as it stands.
+    (let* ((task (read-task 'running-max '((x0 (:seq :int))) '(:seq :int)
+                            '(((()) ()) (((3)) (3)) (((1 3)) (1 3)) (((4 1 3)) (4 4 4)) (((5 2 7 6)) (5 5 7 7))
+                              (((-4 -7 -2)) (-4 -4 -2)) (((-6)) (-6)))))
+           (outcome (solve-task task :budget 3000000)))
+      (check (not (eq :unverified (outcome-status outcome))))
+      (check (or (null (outcome-program outcome))
+                 (fits-rows-p (outcome-program outcome) task (task-rows task)))))))
+
+(deftest test-one-bank-for-a-space-and-its-leaves
+  (with-fresh-library
+    ;; the two slots of a tuple are two requirements on one space with one set of leaves:
+    ;; they are enumerated in one bank, with the root's own search
+    (let* ((*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+           (task (read-task 'both '((x0 :int) (x1 :int)) '(:tuple :int :int)
+                            '(((1 5) (6 5)) ((2 2) (4 4)) ((9 1) (10 9)) ((-3 4) (1 12)) ((0 7) (7 0)) ((6 6) (12 36)))))
+           (program (solve-rows task (task-rows task) (make-ledger) 10000000))
+           (slots (remove-if-not (lambda (p) (search "slot" (problem-label p))) *task-problems*))
+           (root (find "root" *task-problems* :key #'problem-label :test #'string=)))
+      (check program)
+      (check-equal 2 (length slots))
+      (check (and (problem-bank (first slots)) (eq (problem-bank (first slots)) (problem-bank (second slots)))))
+      (check (eq (problem-bank root) (problem-bank (first slots))))
+      (check-equal (list 7 12) (values (run-term program '((x0 . 3) (x1 . 4))))))))
+
+(deftest test-a-library-function-is-in-scope-only-while-the-library-names-it
+  (with-fresh-library
+    ;; a function entered from a task may have the name of a primitive, as the spec SCAN of the
+    ;; ladder has. A bank takes it only while the library names it, so that one search does not
+    ;; see what an earlier search in the same process defined.
+    (let ((task (read-task 'left '((x0 :int)) :int '(((1) 2) ((5) 6) ((-3) -2)))))
+      (define-from-task task (parse-term '(+ x0 1) '((x0 . :int))))
+      (check (find 'left (op-instances '(+ left) '(:int)) :key #'op-name))
+      (let ((*library* '()))
+        (check (not (find 'left (op-instances '(+ left) '(:int)) :key #'op-name))))
+      ;; a stored program that calls it runs whatever is in scope
+      (let ((*library* '()))
+        (check-equal 8 (values (run-term (parse-term '(left x0) '((x0 . :int))) '((x0 . 7)))))))))
+
+(deftest test-requirements-are-terms
+  (with-fresh-library
+    (flet ((problems-of (name params returns rows)
+             (let* ((*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+                    (task (read-task name params returns rows)))
+               (check (solve-rows task (task-rows task) (make-ledger) 20000000))
+               *task-problems*))
+           (labelled (label problems)
+             (remove-if-not (lambda (p) (string= label (problem-label p))) problems)))
+      (let* ((selecting (problems-of 'keep-positive '((x0 (:seq :int))) '(:seq :int)
+                                     '(((()) ()) (((3 -1 4)) (3 4)) (((-2 -5)) ()) (((1 2)) (1 2))
+                                       (((0 7 -3 9)) (7 9)) (((-6 5)) (5)))))
+             (folding (problems-of 'total '((x0 (:seq :int))) :int
+                                   '(((()) 0) (((3 4)) 7) (((1 -3 5)) 3) (((6)) 6) (((2 2 2 2)) 8)))))
+        ;; a problem with a wanted column has the solved form
+        (check-equal '(= ?h wanted) (term->sexp (problem-requirement (first (labelled "root" selecting)))))
+        ;; any other requirement is its parent's with a construct in the hole: a pullback
+        (check (find '(= (gather x0 (where (length x0) (lambda (v0) ?keep))) wanted)
+                     (labelled "keep" selecting)
+                     :key (lambda (p) (term->sexp (problem-requirement p))) :test #'equal))
+        ;; a requirement may have two holes: the start and the step of a fold are coupled
+        (check (find '(= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+                     (labelled "step" folding)
+                     :key (lambda (p) (term->sexp (problem-requirement p))) :test #'equal))
+        ;; every solved problem's requirement, with its solution in the hole, is true on every row
+        (dolist (p (append selecting folding))
+          (when (problem-solution p)
+            (check (every (lambda (env) (eq t (values (run-term (solved-requirement p) env))))
+                          (requirement-rows p))
+                   (format nil "~a: ~a" (problem-label p) (problem-requirement p)))))
+        ;; and a term that does not meet a requirement is refused when it is offered
+        (let ((root (first (labelled "root" folding))))
+          (check (satisfies-p root (parse-term '(fold 0 (lambda (a e) (+ a e)) x0) '((x0 . (:seq :int))))))
+          (check (not (satisfies-p root (parse-term '(length x0) '((x0 . (:seq :int))))))))))))
+
 (deftest test-synthesis-is-resumable
   (with-fresh-library
-    (let* ((task (read-task 'add-k '((x0 (:seq :int)) (x1 :int)) '(:seq :int)
-                            '(((() 2) ()) (((3) 1) (4)) (((1 3) 5) (6 8)) (((4 1 3) 0) (4 1 3)) (((2 2) 7) (9 9)))))
+    (let* ((task (read-task 'running-sum '((x0 (:seq :int))) '(:seq :int)
+                            '(((()) ()) (((3)) (3)) (((1 3)) (1 4)) (((4 1 3)) (4 5 8))
+                              (((5 6 7 8)) (5 11 18 26)) (((2 9)) (2 11)))))
            (whole (solve-rows task (task-rows task) (make-ledger) 10000000)))
       ;; the same search cut into small slices of budget gives the same program
       (let ((root (root-problem task (task-rows task))) (ledger (make-ledger)) (calls 0))
         (loop until (or (closed-p root) (> calls 100000))
-              do (advance root ledger 500) (incf calls))
+              do (advance root ledger 40) (incf calls))
         (check (> calls 3))
         (check (eq whole (problem-solution root)))))))

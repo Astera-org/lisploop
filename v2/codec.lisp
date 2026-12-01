@@ -33,11 +33,17 @@
 
 (defun index-width (count) "Bits to name one of COUNT things." (integer-length (max 0 (1- count))))
 
+(defvar *names-in-scope* nil
+  "When set: the operator names that a term may use, in the order of their codes. The price of a
+name is then the bits it takes to pick one of them, so it rises as the library grows. When nil,
+every defined name is in scope.")
+
 (defun operator-names ()
-  "The names of all defined operators, in a fixed order. An operator's code is its index here."
-  (let ((names '()))
-    (maphash (lambda (name defs) (declare (ignore defs)) (push name names)) *opdefs*)
-    (sort names #'string< :key #'symbol-name)))
+  "The names of the operators in scope, in a fixed order. An operator's code is its index here."
+  (or *names-in-scope*
+      (let ((names '()))
+        (maphash (lambda (name defs) (declare (ignore defs)) (push name names)) *opdefs*)
+        (sort names #'string< :key #'symbol-name))))
 
 (defun emit-type (type emit)
   (ecase (type-kind type)

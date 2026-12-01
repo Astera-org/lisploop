@@ -18,7 +18,25 @@
   kind head args type
   (size 1 :type fixnum))
 
-(defvar *terms* (make-hash-table :test 'equalp) "the key of a term -> the term")
+;;; The table that stores each term once. It holds its terms weakly: a term stays in it for as
+;;; long as something else refers to the term, and is dropped when nothing does. Without that
+;;; the table keeps the smallest term of every class of every bank ever made, and a process
+;;; that solves many tasks runs out of memory.
+;;;
+;;; The table has its own hash function. The key of an application is the list of the
+;;; operator's number and its arguments' numbers, and the hash that comes with EQUALP reads only
+;;; the first four elements of a list. Every application of a three-argument operator that
+;;; differed only in its last argument then fell in one chain: on a spec that calls a
+;;; two-argument function, 57% of the run was spent comparing keys.
+(defun term-key-hash (key)
+  (let ((h (sxhash (first key))))
+    (dolist (e (rest key) h)
+      (setf h (sb-int:mix h (if (typep e 'fixnum) (sxhash e) (sb-int:psxhash e)))))))
+
+(defun make-term-table ()
+  (make-hash-table :test 'equalp :hash-function #'term-key-hash :weakness :value))
+
+(defvar *terms* (make-term-table) "the key of a term -> the term")
 (defvar *term-count* 0)
 
 (defun intern-term (key kind head args type size)
@@ -26,6 +44,16 @@
       (setf (gethash key *terms*)
             (%make-term :id (incf *term-count*) :kind kind :head head :args args
                         :type type :size size))))
+
+(defun compact-terms ()
+  "Collect garbage, and rebuild the term table at the size of the terms still referred to. A
+table that has once held millions of terms keeps that capacity after they are dropped, and the
+collector walks a weak table at its full capacity on every collection."
+  (sb-ext:gc :full t)
+  (let ((fresh (make-term-table)))
+    (maphash (lambda (key term) (setf (gethash key fresh) term)) *terms*)
+    (setf *terms* fresh)
+    (hash-table-count fresh)))
 
 (defun var (name type) (intern-term (list :var name type) :var name nil type 1))
 (defun const (value type) (intern-term (list :const value type) :const value nil type 1))

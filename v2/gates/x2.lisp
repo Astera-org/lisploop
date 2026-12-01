@@ -111,6 +111,20 @@ each value of the known argument, one character for each value of the result."
       (format t "  GF(~d): ~d of 8 solvers sound (where the guard holds, the answer is a solution); ~d of 8 exact (the guard and the uniqueness guard hold together exactly where one solution exists)~%"
               p sound exact)))
 
+  ;; on the integers nothing can be exhausted: the solvers are fuzzed on values wider than their tables
+  (format t "~%The eight integer solvers, fuzzed on 2,000 made-up rows each (boundary values and -9 to 9):~%")
+  (dolist (record (remove-if-not (lambda (r) (string= "INT" (getf r :domain))) records))
+    (let* ((solver (solve-record record)) (report (test-solver solver)))
+      (format t "  ~a arg ~d: the guard held on ~d rows, and the answer was a solution on ~:[NOT all~;all~] of them; ~a; grade ~a~%"
+              (symbol-name (getf record :operator)) (getf record :unknown)
+              (getf report :rows-guarded) (getf report :solution)
+              (cond ((null (solver-unique-guard solver)) "no uniqueness guard was found, so uniqueness is not claimed")
+                    ((getf report :unique)
+                     (format nil "the uniqueness guard held on ~d rows, and the answer was the value started from on all of them"
+                             (getf report :rows-unique)))
+                    (t "the uniqueness guard is REFUTED"))
+              (solver-grade solver))))
+
   ;; the two composite cases of section 10, risk 2: reported, not gated
   (format t "~%The two composite cases (reported, not gated). Each is solved from its own table.~%")
   (flet ((range (lo hi) (loop for v from lo to hi collect v)))
