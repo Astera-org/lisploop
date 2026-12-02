@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 vocabulary ceiling anatomy clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all vocabulary ceiling anatomy clean
 
 all: test
 
@@ -114,6 +114,14 @@ x4: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; for arm in plain early tentative; do \
 	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp $$arm || exit 1; \
 	done | tee $(RESULTS_DIR)/x4.txt
+
+# Every arm of X4, each in a process of its own, in the order of the table in the README. The
+# counts arm reads what the plain arm wrote. About seventeen minutes. Seconds are comparable
+# between arms only as far as the machine kept one pace through the run (see the README).
+x4-all: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; for arm in plain shuffled1 shuffled2 counts bylevel early ordered labels types tentative; do \
+	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp $$arm || exit 1; \
+	done | tee $(RESULTS_DIR)/x4-all.txt
 
 # Not a gate: the words the kernel chooses for the library it found, and their verb tables.
 vocabulary: | $(RESULTS_DIR)

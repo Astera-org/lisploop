@@ -174,7 +174,7 @@
     (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all whole) (subseq (bank-all whole) 1)))
     (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all whole)))
     ;; x + y and y + x are one class (plan section 5.3)
-    (let ((c (lookup whole (map 'simple-vector (lambda (r) (+ (first r) (second r))) rows))))
+    (let ((c (lookup whole (map 'simple-vector (lambda (r) (+ (first r) (second r))) rows) :int)))
       (check (and c (= 3 (cls-size c)))))
     ;; resumption parity: any slicing of the budget gives the same bank and the same total work
     (dolist (slice '(1 7 100 1000 33333))
@@ -246,7 +246,7 @@
                (check-equal (bank-size whole) (bank-size bank))
                ;; the same columns at the same sizes; only the order within a level differs
                (check (every (lambda (c)
-                               (let ((other (lookup bank (cls-col c))))
+                               (let ((other (lookup bank (cls-col c) (cls-type c))))
                                  (and other (= (cls-size c) (cls-size other)))))
                              (bank-all whole)))
                (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all bank) (subseq (bank-all bank) 1)))
@@ -321,7 +321,7 @@
     (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all whole) (subseq (bank-all whole) 1)))
     (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all whole)))
     ;; x + 2 is found with the priced constant, at 7/2, and not as x + (1 + 1), which costs 5
-    (let ((c (lookup whole (map 'simple-vector (lambda (r) (+ (first r) 2)) rows))))
+    (let ((c (lookup whole (map 'simple-vector (lambda (r) (+ (first r) 2)) rows) :int)))
       (check c)
       (check-equal 7/2 (and c (cls-size c)))
       (check-equal '(+ x 2) (and c (term->sexp (cls-term c)))))

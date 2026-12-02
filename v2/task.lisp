@@ -123,7 +123,8 @@ length, or an index lying inside its sequence. A program that fails only there h
 
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
-out in turn, and the outcome notes each row that the program found without it fails to predict."
+out in turn. When the program found without a row does not predict that row, the rows do not
+determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row."
   (let* ((ledger (setf *last-ledger* (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-notes* '())
          (*classes-stored* 0)
@@ -174,7 +175,12 @@ out in turn, and the outcome notes each row that the program found without it fa
              (notes (reverse *task-notes*)))
         (when (and hold-back (eq status :solved) (>= (length rows) 3))
           (loop for held in rows for k from 0
+                ;; each of these searches is one of its own: it has its own count of classes
+                ;; stored, its own problems, and its own alternates
                 do (let* ((*task-notes* '())
+                          (*classes-stored* 0)
+                          (*task-problems* '())
+                          (*alternates* (make-hash-table :test 'eq))
                           (other (solve-rows task (remove held rows :test #'eq) ledger
                                              (max 1000000 (* 4 search-work)))))
                      (cond ((null other)
@@ -182,7 +188,8 @@ out in turn, and the outcome notes each row that the program found without it fa
                            ((not (cell= (cdr held) (program-value other task held)))
                             (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
                                           k other)
-                                  notes))))))
+                                  notes)
+                            (setf status :underdetermined))))))
         (make-outcome :status status :program program
                       :evidence (problem-evidence root)
                       :work (ledger-total ledger) :search-work search-work

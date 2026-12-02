@@ -66,11 +66,15 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 (defun define-op (name args res maker &key (strict t) library)
   (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
     (incf (gethash name *definition-versions* 0))
-    ;; a redefinition replaces the overload with the same signature, and drops its instances
-    (setf (gethash name *opdefs*)
-          (append (remove-if (lambda (d) (equal (opdef-args d) args)) (gethash name *opdefs*))
-                  (list def)))
-    (maphash (lambda (key op) (when (eq (op-name op) name) (remhash key *ops*))) *ops*)
+    ;; A redefinition replaces the overload with the same signature, and drops its instances.
+    ;; The instances of the other overloads of the name stay: a new overload is tried after the
+    ;; ones already there, so it changes nothing that they define, and a term built on one of
+    ;; them before is still the term that is built on it after.
+    (let ((replaced (remove-if-not (lambda (d) (equal (opdef-args d) args)) (gethash name *opdefs*))))
+      (setf (gethash name *opdefs*)
+            (append (remove-if (lambda (d) (member d replaced)) (gethash name *opdefs*))
+                    (list def)))
+      (maphash (lambda (key op) (when (member (op-def op) replaced) (remhash key *ops*))) *ops*))
     def))
 
 ;;; --- prices ---
@@ -147,6 +151,14 @@ the result types that appear. This is how a bank turns a list of names into oper
                (psetf s0 s1 s1 (- s0 (* q s1)))))
     (mod s0 p)))
 
+(defun field-modulus (type)
+  "The p of the field type (:gf p), which must be a prime: the integers modulo anything else are
+not a field, and division by MODULAR-INVERSE would be wrong there."
+  (let ((p (second type)))
+    (unless (and (integerp p) (> p 1) (loop for d from 2 to (isqrt p) never (zerop (mod p d))))
+      (error "~s is not a field: ~s is not a prime" type p))
+    p))
+
 (defun numeric-maker (int-fn)
   "A maker for a two-argument arithmetic operator: INT-FN on the integers, and INT-FN followed by
 reduction modulo p on the field of p elements."
@@ -154,7 +166,7 @@ reduction modulo p on the field of p elements."
     (let ((type (cdr (assoc '?n bindings))))
       (if (eq type :int)
           int-fn
-          (let ((p (second type)))
+          (let ((p (field-modulus type)))
             (lambda (a b) (mod (funcall int-fn a b) p)))))))
 
 (define-op '+ '(?n ?n) '?n (numeric-maker #'+))
@@ -168,7 +180,7 @@ reduction modulo p on the field of p elements."
     (let ((type (cdr (assoc '?n bindings))))
       (if (eq type :int)
           (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (truncate a b))))
-          (let ((p (second type)))
+          (let ((p (field-modulus type)))
             (lambda (a b)
               (if (zerop b) (make-fault '/ (list a b)) (mod (* a (modular-inverse b p)) p))))))))
 

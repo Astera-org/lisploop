@@ -33,8 +33,9 @@ column unfolds into a space of positions when COUNTS holds its lengths."
             (coerce (nreverse index) 'simple-vector))))
 
 (defun subspace (space mask &key name)
-  "The space of the rows of SPACE at which MASK is true, with its map back."
-  (let ((pmap (coerce (loop for r below (space-n space) when (svref mask r) collect r)
+  "The space of the rows of SPACE at which MASK is true, with its map back. A row at which MASK
+is a status is left out: a guard that has no value there selects nothing, as with IF."
+  (let ((pmap (coerce (loop for r below (space-n space) when (eq t (svref mask r)) collect r)
                       'simple-vector)))
     (%make-space :n (length pmap) :parent space :pmap pmap :name name)))
 
@@ -62,10 +63,12 @@ rows, in order, as a sequence. A parent row with a child cell that is a status g
 is out of range."
   (map 'simple-vector
        (lambda (s i)
-         (let ((j (+ i offset)))
-           (cond ((status-p s) s)
-                 ((and (<= 0 j) (< j (length s))) (svref s j))
-                 (t (make-fault 'at (list s j))))))
+         (cond ((status-p s) s)
+               ((status-p i) i)
+               (t (let ((j (+ i offset)))
+                    (if (and (<= 0 j) (< j (length s)))
+                        (svref s j)
+                        (make-fault 'at (list s j)))))))
        sequences index))
 
 ;;; --- group-by and the dependency test ---
@@ -119,8 +122,8 @@ on this space, which is exact for any question about this space."
 
 (defstruct (bank (:constructor %make-bank))
   "Every class found so far on one space, from one set of leaves and operators. The class table
-is content-addressed by column, so it is also the memo of evaluation: a term whose column is
-already present costs one evaluation and stores nothing."
+is content-addressed by type and column, so it is also the memo of evaluation: a term whose
+column is already present at its type costs one evaluation and stores nothing."
   space
   op-names types                          ; what the bank was asked to enumerate over
   (operators :unset)                      ; the operators themselves, fixed at the first enumeration
@@ -171,10 +174,12 @@ the leaves added before the first enumeration."
 (defun classes (bank type size)
   (or (gethash (cons type (float size 1d0)) (bank-by bank)) #()))
 
-(defun lookup (bank column &optional (hash (col-hash column)))
-  "The class of BANK whose column is COLUMN, or nil. One hash probe."
+(defun lookup (bank column type &optional (hash (col-hash column)))
+  "The class of BANK of TYPE whose column is COLUMN, or nil. One hash probe. A column is typed
+(values.lisp): the same cells at two types are two classes, since an integer and an element of
+a field, or two empty sequences of different element types, are not interchangeable."
   (dolist (c (gethash hash (bank-table bank)))
-    (when (col= (cls-col c) column) (return c))))
+    (when (and (equal type (cls-type c)) (col= (cls-col c) column)) (return c))))
 
 (defun new-class (bank column hash type size term)
   (let* ((size (float size 1d0))
@@ -196,7 +201,7 @@ A leaf whose column is already present joins that class."
   (assert (eq :unset (bank-operators bank)) () "Leaves must be added before enumeration starts")
   (when (eq :var (term-kind term))
     (setf (bank-leaves bank) (append (bank-leaves bank) (list (cons (term-head term) column)))))
-  (or (lookup bank column)
+  (or (lookup bank column (term-type term))
       (new-class bank column (col-hash column) (term-type term) 1 term)))
 
 (defun add-constant (bank value type)
@@ -212,7 +217,7 @@ more is kept aside and entered when the enumeration reaches its size."
   "Enter the constants that count for SIZE nodes, unless a smaller term has their column already."
   (dolist (late (reverse (bank-late-leaves bank)))
     (destructuring-bind (at term column) late
-      (when (and (= at size) (not (lookup bank column)))
+      (when (and (= at size) (not (lookup bank column (term-type term))))
         (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
           (when (bank-on-new bank) (funcall (bank-on-new bank) c)))))))
 
@@ -243,7 +248,7 @@ cell is a value, and the work spent beyond one unit per row."
                       (setf (svref buffer r) v
                             h (hash-mix h (cell-hash v)))))))
       (if (op-strict op)
-          (ecase (op-arity op)
+          (case (op-arity op)
             (1 (let ((a (first columns)))
                  (declare (type simple-vector a))
                  (cell-loop (let ((x (svref a r))) (if (status-p x) x (funcall fn x))))))
@@ -255,7 +260,10 @@ cell is a value, and the work spent beyond one unit per row."
                  (declare (type simple-vector a b c))
                  (cell-loop (let ((x (svref a r)) (y (svref b r)) (z (svref c r)))
                               (cond ((status-p x) x) ((status-p y) y) ((status-p z) z)
-                                    (t (funcall fn x y z))))))))
+                                    (t (funcall fn x y z)))))))
+            ;; any other number of arguments, none included
+            (t (cell-loop (let ((cells (mapcar (lambda (c) (svref c r)) columns)))
+                            (or (find-if #'status-p cells) (apply fn cells))))))
           (cell-loop (apply fn (mapcar (lambda (c) (svref c r)) columns)))))
     (values h any *spent*)))
 
@@ -540,7 +548,7 @@ already present. A column with no value in it is dropped. Returns what a hook re
     (incf (bank-cells bank) (space-n (bank-space bank)))
     (when (bank-on-evaluate bank) (funcall (bank-on-evaluate bank) op args (bank-buffer bank)))
     (cond ((not any) (incf (bank-dropped bank)) nil)
-          (t (let ((old (lookup bank (bank-buffer bank) hash)))
+          (t (let ((old (lookup bank (bank-buffer bank) (op-res op) hash)))
                (cond (old (incf (bank-collisions bank))
                           (and (bank-on-collision bank)
                                (funcall (bank-on-collision bank) old op args)))
@@ -553,7 +561,9 @@ already present. A column with no value in it is dropped. Returns what a hook re
   "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
 Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budget ended first,
 or the true value that a hook returned, which stops enumeration at that candidate. In every
-case the bank can be enumerated further by another call.
+case the bank can be enumerated further by another call. The budget is read off the ledger, so
+what a hook charges while a level is enumerated (a DEFER function charges for the tables it
+reads) counts against it like the evaluation of a candidate.
 
 A level may be enumerated in several passes. While the bank has a DEFER function, it gives each
 candidate a rank. A candidate of rank 0 is evaluated at once. One of a higher rank is not: its
@@ -565,13 +575,10 @@ The number of passes is the number of ranks given, which may be up to 256, and a
 gives every candidate rank 0 or 1 gives two. Nothing is lost by putting a candidate off, and every candidate of a level has the
 same cost, so the classes that result are the same; only the order of work within the level
 changes."
-  (let ((left budget) (operators (fix-operators bank)))
+  (let ((limit (+ (ledger-total ledger) budget)) (operators (fix-operators bank)))
     (flet ((pay ()
-             (let ((paid (min left (bank-debt bank))))
-               (charge ledger :enumerate paid)
-               (decf left paid)
-               (decf (bank-debt bank) paid)
-               (zerop (bank-debt bank)))))
+             (pay-debt (bank-debt bank) (max 0 (- limit (ledger-total ledger))) ledger :enumerate)
+             (zerop (bank-debt bank))))
       (loop
         (when (bank-staged bank)
           (unless (pay) (return :cutoff))
@@ -619,7 +626,10 @@ changes."
                           (rank (cond ((null answer) 0) ((eq answer t) 1) (t answer))))
                      (cond ((plusp rank)
                             (setf rank (put-off bank place rank))
-                            (incf (getf (third (first (cursor-seen cursor))) rank 0)))
+                            (incf (getf (third (first (cursor-seen cursor))) rank 0))
+                            ;; nothing was evaluated, so nothing is owed; but the function
+                            ;; that gave the rank may have charged for it
+                            (when (>= (ledger-total ledger) limit) (return :cutoff)))
                            (t (stage-candidate bank op args))))))))))))
 
 ;;; --- evaluating a given term on a space ---

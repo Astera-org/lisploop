@@ -478,6 +478,12 @@ conditional that was found ahead of its size, and its tree size otherwise."
           (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
         (term-size term))))
 
+(defun set-confirm-limit (p)
+  "A held term is confirmed for as long again as it took to find: until P's SPENT has grown by
+*CONFIRM-RATIO* times what it is now."
+  (setf (problem-confirm-limit p)
+        (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p))))))
+
 (defun offer (p term &key (alternatives 1) strict evidence)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. A term found by one comparison is described
@@ -512,9 +518,10 @@ for the parts of a composite term. Returns true when TERM is now held."
              (setf (problem-undetermined p) t))
            nil)
           ((and (problem-held p) (>= (term-size term) (term-size (held-term p)))) nil)
-          (t ;; each term that comes to be held is confirmed for as long again as it took to find
-             (setf (problem-confirm-limit p)
-                   (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p)))))
+          (t ;; Each term that comes to be held is confirmed for as long again as it took to
+             ;; find. The limit set here counts the work up to the step in hand. STEP-PROBLEM
+             ;; sets it again once the cost of that step, which found the term, is known.
+             (set-confirm-limit p)
              (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
              (when strict
                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
@@ -534,15 +541,23 @@ for the parts of a composite term. Returns true when TERM is now held."
 
 ;;; --- the look-ahead, types only ---
 
-(defun type-reach (bank goal)
-  "For each type, the fewest further nodes that turn a term of that type into a term of type
-GOAL, using the bank's operators and a conditional. Returns an alist; a type that is absent
-cannot reach GOAL."
+(defun type-reach (bank goal &optional floor)
+  "For each type, the least further cost that turns a term of that type into a term of type
+GOAL, using the bank's operators and a conditional, each at its price. Returns an alist; a type
+that is absent cannot reach GOAL. The other arguments of an operator on the way are counted at
+the size of the smallest class of their type. FLOOR, when given, is the level being enumerated:
+a type that no class has yet and that some operator of the bank gives is counted at FLOOR, since
+its first term is still to come and cannot be smaller. Without that, a path through such a type
+was taken not to exist, and the operators that lead to it were skipped for good."
   (let ((smallest '()) (reach (list (cons goal 0))) (changed t))
     (loop for c across (bank-all bank)
           do (let ((entry (assoc (cls-type c) smallest :test #'equal)))
                (cond ((null entry) (push (cons (cls-type c) (cls-size c)) smallest))
                      ((< (cls-size c) (cdr entry)) (setf (cdr entry) (cls-size c))))))
+    (when floor
+      (dolist (op (fix-operators bank))
+        (unless (assoc (op-res op) smallest :test #'equal)
+          (push (cons (op-res op) (float floor 1d0)) smallest))))
     (flet ((smallest (type) (cdr (assoc type smallest :test #'equal)))
            (reach (type) (cdr (assoc type reach :test #'equal)))
            (improve (type cost)
@@ -552,7 +567,7 @@ cannot reach GOAL."
       (loop while changed do
         (setf changed nil)
         ;; a conditional turns a Boolean into the goal type, given two terms of that type
-        (when (smallest goal) (improve :bool (+ 1 (* 2 (smallest goal)))))
+        (when (smallest goal) (improve :bool (+ (price 'if) (* 2 (smallest goal)))))
         (dolist (op (fix-operators bank))
           (let ((onward (reach (op-res op))))
             (when onward
@@ -560,7 +575,7 @@ cannot reach GOAL."
                     do (let ((others (loop for other in (op-args op) for j from 0
                                            unless (= j k) collect (smallest other))))
                          (unless (member nil others)
-                           (improve type (+ 1 onward (reduce #'+ others)))))))))))
+                           (improve type (+ (price (op-name op)) onward (reduce #'+ others)))))))))))
     reach))
 
 (defun install-lookahead (p)
@@ -571,17 +586,20 @@ size of its held term. A problem with nothing held, or with a requirement that i
 needs every class, so nothing is skipped while one is active."
   (let ((shared (problem-shared p)))
     (when (and *use-lookahead* shared)
-      (let ((bank (shared-bank shared)) (reaches '()))
-        (flet ((reach (q)
+      (let ((bank (shared-bank shared)) (reaches '()) (level nil))
+        (flet ((reach (q size)
+                 ;; worked out again at each level: the smallest class of a type, and the types
+                 ;; that have a class at all, change as the bank grows
+                 (unless (eql level size) (setf reaches '() level size))
                  (cdr (or (assoc q reaches)
-                          (first (push (cons q (type-reach bank (problem-type q))) reaches))))))
+                          (first (push (cons q (type-reach bank (problem-type q) size)) reaches))))))
           (setf (bank-skip-op bank)
                 (lambda (op size)
                   (let ((active (remove-if-not #'active-p (shared-problems shared))))
                     (and active
                          (every (lambda (q)
                                   (and (problem-target q) (problem-held q)
-                                       (let ((onward (cdr (assoc (op-res op) (reach q) :test #'equal))))
+                                       (let ((onward (cdr (assoc (op-res op) (reach q size) :test #'equal))))
                                          (or (null onward)
                                              (> (+ size onward) (1- (term-size (held-term q))))))))
                                 active)
@@ -601,7 +619,14 @@ a bit mask, and only the smallest class of each distinct mask is kept. A guard f
 found by one hash probe, since a Boolean class with that column is a class of the bank."
   (let* ((bank (problem-bank p)) (target (problem-target p)) (type (problem-type p))
          (n (problem-n p)) (full (1- (ash 1 n)))
-         (by-mask (make-hash-table)) (masks '()) (best nil) (best-alternatives 1) (work 0))
+         (by-mask (make-hash-table)) (masks '()) (best nil) (best-alternatives 1) (work 0)
+         ;; the least that a conditional costs beside its first branch: the IF, the smallest
+         ;; guard there could be, and the smallest other branch
+         (least-rest (+ (price 'if)
+                        (loop for c across (bank-all bank)
+                              when (eq :bool (cls-type c)) minimize (cls-size c) into guard
+                              when (equal type (cls-type c)) minimize (cls-size c) into branch
+                              finally (return (+ (or guard 0) (or branch 0)))))))
     ;; one pass over the classes, smallest first: the rows each matches
     (loop for c across (bank-all bank)
           do (cond ((equal type (cls-type c))
@@ -619,12 +644,11 @@ found by one hash probe, since a Boolean class with that column is a class of th
              (let ((column (make-array n)))
                (dotimes (r n) (setf (svref column r) (logbitp r mask)))
                (incf work n)
-               (let ((g (lookup bank column)))
-                 (and g (eq :bool (cls-type g)) g)))))
+               (lookup bank column :bool))))
       (dolist (mask masks)
         (let ((a (gethash mask by-mask)))
           ;; only a class of at most this size could make a smaller conditional than the best so far
-          (when (or (null best) (< (+ 5 (cls-size a)) (term-size best)))
+          (when (or (null best) (< (+ least-rest (cls-size a)) (term-size best)))
             ;; the guard first: few masks have one, and the search for b below is the dear part
             (let ((g (guard-for mask)) (not-g (guard-for (logxor full mask))))
               (when (or g not-g)
@@ -667,8 +691,8 @@ chooses among: the places of the two classes in the bank's order, and the solver
                  (memo (make-hash-table :test 'eq)))
             (multiple-value-bind (wanted work) (term-column (solver-answer solver) space leaves memo)
               (charge ledger :inverse work)
-              (let ((other (lookup bank wanted)))
-                (when (and other (equal (cls-type other) (term-type unknown)))
+              (let ((other (lookup bank wanted (term-type unknown))))
+                (when other
                   (multiple-value-bind (guard guard-work)
                       (term-column (solver-guard solver) space leaves memo)
                     (charge ledger :inverse guard-work)
@@ -730,7 +754,7 @@ sequences of matching lengths. Nil when there is none, or when no cell shows it.
 that would correct it is read off the two columns and is not searched for. If it is one integer
 on every row, the proposal is (decode m c) with that integer as a literal: this is how a constant
 that is not among the leaves enters a program. For integers a constant factor gives (* m c)
-likewise. For sequences a residual that is itself a class of the bank gives (decode m d).
+likewise, when * is among the operators of the search. For sequences a residual that is itself a class of the bank gives (decode m d).
 Returns a list of proposals, each a term with the number of alternatives that naming it chooses
 among: the place of m in the bank's order, and the code of the literal or the place of d."
   (let ((type (problem-type p)) (proposals '()))
@@ -745,15 +769,15 @@ among: the place of m in the bank's order, and the code of the literal or the pl
                 proposals))
         (when (eq type :int)
           (let ((scale (constant-scale target column)))
-            (when (and scale (/= scale 0) (/= scale 1))
+            (when (and scale (/= scale 0) (/= scale 1) (member '* *grammar*))
               (push (cons (app '* term (const scale :int)) (* place (expt 2 (literal-bits scale))))
                     proposals))))
         (when (and (null offset) (equal type (seq-of :int)))
           (let ((residual (elementwise-difference target column)))
             (when residual
               ;; the residual as a sequence may be a class of the bank
-              (let ((other (lookup (problem-bank p) residual)))
-                (when (and other (equal type (cls-type other)))
+              (let ((other (lookup (problem-bank p) residual type)))
+                (when other
                   (push (cons (app 'decode term (cls-term other)) (* place (1+ (cls-id other))))
                         proposals)))
               ;; or it may be one integer on each row, and that integer a small class of the
@@ -915,10 +939,13 @@ for a conditional."
                                                         (incf reads count)
                                                         (if reach 0 1))))))
                                    (when (plusp rank) (incf (first *defer-counts*)))
+                                   ;; charged while the level is enumerated, so that the reads
+                                   ;; count against the budget of the step that makes them
+                                   (charge-reads 1024)
                                    rank))))))
                (cdr hook))
-             (charge-reads ()
-               (when (plusp reads) (charge ledger :label reads) (setf reads 0)))
+             (charge-reads (&optional (least 1))
+               (when (>= reads least) (charge ledger :label reads) (setf reads 0)))
              (compare-level (level start budget part &optional below)
                ;; The early comparison: the candidates of LEVEL, of P's type, against the target.
                ;; PART says which of them, and BELOW is the level below LEVEL.
@@ -1713,22 +1740,28 @@ ruled out, and it was wrong on 92 of 200 held-out inputs."
                  1)))))
 
 (defun step-problem (p budget)
-  "Take the one step under P that is predicted to be cheapest, within BUDGET."
-  (unless (problem-routes p) (setf (problem-routes p) (make-routes p)))
-  (settle p)
-  (unless (closed-p p)
-    (let* ((route (first (sort (copy-list (live-routes p)) #'<
-                               :key (lambda (r) (funcall (route-cost r))))))
-           (before (ledger-total *ledger*))
-           (predicted (and *trace-steps* (funcall (route-cost route))))
-           (status (funcall (route-step route) budget)))
-      (when *trace-steps*
-        (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
-                (problem-label p) (route-name route) predicted (- (ledger-total *ledger*) before)
-                (ledger-total *ledger*) (held-term p)))
-      (incf (problem-spent p) (max 1 (- (ledger-total *ledger*) before)))
-      (when (eq status :exhausted) (setf (route-status route) :exhausted))
-      (settle p))))
+  "Take the one step under P that is predicted to be cheapest, within BUDGET. The first step
+also makes P's routes, and what that costs is part of the step."
+  (let ((before (ledger-total *ledger*)) (held (problem-held p)))
+    (unless (problem-routes p) (setf (problem-routes p) (make-routes p)))
+    (settle p)
+    (unless (closed-p p)
+      (let* ((route (first (sort (copy-list (live-routes p)) #'<
+                                 :key (lambda (r) (funcall (route-cost r))))))
+             (predicted (and *trace-steps* (funcall (route-cost route))))
+             (status (funcall (route-step route) budget)))
+        (when *trace-steps*
+          (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
+                  (problem-label p) (route-name route) predicted (- (ledger-total *ledger*) before)
+                  (ledger-total *ledger*) (held-term p)))
+        (incf (problem-spent p) (max 1 (- (ledger-total *ledger*) before)))
+        ;; A term that came to be held in this step was found by the work of this step too. The
+        ;; limit that OFFER set did not count it, so a step that cost more than all the steps
+        ;; before it left no confirmation at all: the term was accepted at once, with routes
+        ;; that could still find a smaller one cut off.
+        (when (and (problem-held p) (not (eq held (problem-held p)))) (set-confirm-limit p))
+        (when (eq status :exhausted) (setf (route-status route) :exhausted))
+        (settle p)))))
 
 (defun advance (p ledger budget)
   "Spend up to BUDGET on P, one cheapest step at a time. Returns P's solution, or nil. P can be

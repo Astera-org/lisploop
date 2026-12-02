@@ -45,11 +45,16 @@ CUTOFF is returned on interruption. Resumable controllers use explicit state ins
 
 (defmacro pay-debt (place budget ledger category)
   "Charge up to BUDGET units of the staged work held in PLACE to LEDGER under CATEGORY,
-reduce PLACE by that amount, and return it. A result is published once PLACE is zero."
-  (let ((spent (gensym "SPENT")))
-    `(let ((,spent (min ,budget ,place)))
-       (charge ,ledger ,category ,spent)
+reduce PLACE by that amount, and return it. A result is published once PLACE is zero. Under a
+work limit that allows less than that, what the limit allows is charged and taken off PLACE, and
+then the limit cuts in: work that was paid for is not owed again when the caller goes on."
+  (let ((l (gensym "LEDGER")) (wanted (gensym "WANTED")) (spent (gensym "SPENT")))
+    `(let* ((,l ,ledger)
+            (,wanted (min ,budget ,place))
+            (,spent (remaining-work ,l ,wanted)))
+       (charge ,l ,category ,spent)
        (decf ,place ,spent)
+       (when (< ,spent ,wanted) (charge ,l ,category (- ,wanted ,spent)))   ; the cutoff
        ,spent)))
 
 (defun ledger-count (ledger category)

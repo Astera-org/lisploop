@@ -55,9 +55,35 @@ or a status."
         ((consp a)
          (and (consp b) (cell= (car a) (car b)) (cell= (cdr a) (cdr b))))
         ((fault-p a) (fault-p b))
-        ((pending-p a) (and (pending-p b) (equal (pending-call a) (pending-call b))))
-        ((fnval-p a) (and (fnval-p b) (equal (fnval-name a) (fnval-name b))))
+        ((pending-p a) (and (pending-p b) (name= (pending-call a) (pending-call b))))
+        ((fnval-p a) (and (fnval-p b) (name= (fnval-name a) (fnval-name b))))
         (t nil)))
+
+(defun name= (a b)
+  "Equality of what names a function cell or a pending call: a symbol, or a structure of conses
+that holds terms and the values of an environment. A term is one object, so it is compared with
+EQ, and a value is compared as a cell. EQUAL would not do: it compares two sequences, which are
+vectors, by identity, so two closures of one term over equal sequences would differ."
+  (cond ((eq a b) t)
+        ((consp a) (and (consp b) (name= (car a) (car b)) (name= (cdr a) (cdr b))))
+        ((consp b) nil)
+        ((or (integerp a) (simple-vector-p a) (status-p a) (fnval-p a)) (cell= a b))
+        (t (equal a b))))
+
+(defun name-hash (name)
+  "A hash of a name that is the same for two names that are NAME=."
+  (cond ((consp name)
+         (let ((h 13))
+           (loop for part = name then (cdr part)
+                 while (consp part)
+                 do (setf h (logand (+ (* h 41) (name-hash (car part))) #xFFFFFFF))
+                 finally (when part (setf h (logand (+ (* h 41) (name-hash part)) #xFFFFFFF))))
+           h))
+        ((or (null name) (eq name t) (integerp name) (simple-vector-p name) (status-p name) (fnval-p name))
+         (logand (cell-hash name) #xFFFFFFF))
+        ((symbolp name) (logand (sxhash name) #xFFFFFFF))
+        ;; a term, or anything else that is compared by identity or by EQUAL: one bucket
+        (t 17)))
 
 (defconstant +hash-mask+ #xFFFFFFFFF "Hashes are kept to 36 bits, so they stay fixnums.")
 
@@ -75,8 +101,8 @@ or a status."
              (setf h (logand (+ (* h 37) (cell-hash e)) #xFFFFFFF)))))
         ((fault-p v) #x10000003)
         ((fuel-out-p v) #x10000004)
-        ((pending-p v) (logior #x40000000 (logand (sxhash (pending-call v)) #xFFFFFFF)))
-        ((fnval-p v) (logior #x50000000 (logand (sxhash (fnval-name v)) #xFFFFFFF)))
+        ((pending-p v) (logior #x40000000 (name-hash (pending-call v))))
+        ((fnval-p v) (logior #x50000000 (name-hash (fnval-name v))))
         (t (error "Not a cell: ~s" v))))
 
 (declaim (inline hash-mix))

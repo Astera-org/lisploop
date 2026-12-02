@@ -195,6 +195,21 @@ substitution, so the operator is looked up again."
     (:fn (fnval-name value))
     (t value)))
 
+(defun sexp->value (sexp type)
+  "The value of TYPE that is written SEXP: what VALUE->SEXP writes, read back. A function has no
+written form that can be read."
+  (flet ((bad () (error "~s is not written as a value of type ~s" sexp type)))
+    (case (type-kind type)
+      (:bool (cond ((eq sexp 'true) t) ((eq sexp 'false) nil) (t (bad))))
+      (:seq (unless (and (consp sexp) (eq 'seq (first sexp))) (bad))
+            (map 'simple-vector (lambda (s) (sexp->value s (second type))) (rest sexp)))
+      (:tuple (unless (and (consp sexp) (eq 'tuple (first sexp))
+                           (= (length (rest sexp)) (length (rest type))))
+                (bad))
+              (mapcar #'sexp->value (rest sexp) (rest type)))
+      ((:int :gf) (if (integerp sexp) sexp (bad)))
+      (t (bad)))))
+
 (defun term->sexp (term)
   (ecase (term-kind term)
     (:var (term-head term))
@@ -209,8 +224,9 @@ substitution, so the operator is looked up again."
 
 (defun deferred-argument-p (sexp)
   "True for a written argument whose type cannot be read off it alone: a numeric literal, which
-may belong to the integers or to a field, and a lambda, whose parameters have no written types."
-  (or (integerp sexp) (and (consp sexp) (eq 'lambda (first sexp)))))
+may belong to the integers or to a field, a lambda, whose parameters have no written types, and
+a constant sequence, whose elements may be of any type."
+  (or (integerp sexp) (and (consp sexp) (member (first sexp) '(lambda seq)) t)))
 
 (defun ground-type-p (pattern)
   (cond ((type-variable-p pattern) nil)
@@ -241,9 +257,10 @@ of a numeric literal and the parameter types of a lambda."
                                  (error "A hole needs a known type: ~a" sexp))))
                  (t (error "Unbound variable ~a" sexp)))))
         ((eq 'seq (first sexp))
-         (let ((element (if (and expected (seq-type-p expected) (ground-type-p expected))
-                            (second expected) :int)))
-           (const (coerce (rest sexp) 'simple-vector) (seq-of element))))
+         ;; a constant sequence, at the type its context expects, or of integers when none is known
+         (let ((type (if (and expected (seq-type-p expected) (ground-type-p expected))
+                         expected (seq-of :int))))
+           (const (sexp->value sexp type) type)))
         ((eq 'lambda (first sexp))
          (destructuring-bind (params body) (rest sexp)
            (unless (and expected (fn-type-p expected) (ground-type-p (second expected))

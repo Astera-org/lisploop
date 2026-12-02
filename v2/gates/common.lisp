@@ -12,7 +12,7 @@
 (defun read-forms (path)
   "Every form of the file at PATH, read with this kernel's symbols."
   (with-open-file (s path)
-    (let ((*package* (find-package '#:lisploop2)))
+    (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil))
       (loop for form = (read s nil :eof) until (eq form :eof) collect form))))
 
 (defun vocabulary-options ()

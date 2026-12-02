@@ -7,12 +7,12 @@ Nothing here loads code from `v1/`. What was carried over is named in the file t
 ## How to run it
 
 ```
-make test         # the contracts: 41 tests, about a second
+make test         # the contracts: 62 tests, a few seconds
 make baselines    # regenerate and verify the v1/Stage-0 baseline data in ../baselines/
-make x1           # gate X1: classes and laws, against the recorded baseline
+make x1           # gate X1: classes and laws, against the recorded baseline; about a minute and a half
 make x2           # gate X2: solvers and guards from operator tables
 make x3           # gate X3: the 16-spec ladder; about four minutes
-make gates        # all three gates
+make gates        # all three gates; each exits with a code other than 0 when it does not pass
 make rows         # not a gate: what the decode, index and scan rows buy, on small tasks made for them
 make distractors  # not a gate: the ladder again with 20 and with 40 distractor functions in scope
 make library      # not a gate: the 61 operators of the Python library posed as tasks, and saved
@@ -24,6 +24,7 @@ make sufficiency  # the rows of each library task, set by a rule; writes the tas
 make constants    # not a gate: what a constant should count for
 make energy       # not a gate: wrong programs beside the truth, by nodes, graph size, bits and energy
 make x4           # experiment X4: the plain, early and tentative arms on the battery, each in a process of its own; about six minutes
+make x4-all       # all ten arms of X4, each in a process of its own; about seventeen minutes
 make ceiling      # not a gate: what putting off the level below an answer could save
 make anatomy      # not a gate: where arm 6 of X4 spends its cells, and what a choice among routes would save; about ten minutes
 make vocabulary   # not a gate: the words the kernel chooses for its library, and their verb tables
@@ -38,23 +39,23 @@ The whole structure is the four nouns of the plan's §5.2: a **space** is a fini
 
 | File | Lines | What it holds | Plan |
 |:--|--:|:--|:--|
-| `ledger.lisp` | 56 | Exact accounting of work, carried over from `v1/vm.lisp:10-54`. The unit is one cell: one operator applied on one row. | §9 |
-| `values.lisp` | 150 | Cells and types. A cell is a value or a status: a fault that records which operator failed on which arguments, out of fuel, or pending. Two faults are equal as cells, because no program can tell them apart. | §5.2, §7.1 |
-| `ops.lisp` | 262 | The operators: `+ - * / mod < =`, the two that are not strict (`if`, `try`), the six that build sequences and take them apart (`length at tabulate fold scan where`), pairs, `call`, and `decode`, which corrects a value by a residual. Arithmetic works on the integers and on prime fields. Also which library definitions are in scope. | §7.1 |
-| `terms.lisp` | 292 | Hash-consed terms, with variables, constants, applications, lambdas and holes; reading and printing them. The table that stores each term once holds its terms weakly, so a long process does not keep every term it ever built, and has a hash function of its own. | §5.2 |
-| `eval.lisp` | 129 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: every requirement is checked with it, and every finished program is verified with it. | §7.1 |
-| `store.lisp` | 648 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration in order of cost that can be stopped and resumed with the same result however its budget is cut. A level can be enumerated in several passes, in the order of a rank given to each of its candidates before it is evaluated. | §5, §7.1, §7.2 |
-| `codec.lisp` | 204 | A prefix code for terms, directed by types, with a decoder that rejects any code but the canonical one. The design is v1's; the prices are not. | §9 |
-| `laws.lisp` | 190 | Laws from collisions, exhaustive certification on finite domains with counterexamples, and rewriting by kept laws. | §5.3, §8.3 |
-| `reorient.lisp` | 224 | Inverses and their guards from a table: the dependency test, a search for the answer, the replay guard, and the uniqueness guard. It works on any term with one unknown, of which a single operator is the simplest case. | §5.3, §7.2 |
-| `evidence.lisp` | 61 | The three grades, and certificates that lapse by themselves when a definition they depend on changes. The rule is v1's. | §5.5 |
+| `ledger.lisp` | 61 | Exact accounting of work, carried over from `v1/vm.lisp:10-54`. The unit is one cell: one operator applied on one row. | §9 |
+| `values.lisp` | 176 | Cells and types. A cell is a value or a status: a fault that records which operator failed on which arguments, out of fuel, or pending. Two faults are equal as cells, because no program can tell them apart. | §5.2, §7.1 |
+| `ops.lisp` | 274 | The operators: `+ - * / mod < =`, the two that are not strict (`if`, `try`), the six that build sequences and take them apart (`length at tabulate fold scan where`), pairs, `call`, and `decode`, which corrects a value by a residual. Arithmetic works on the integers and on prime fields. Also which library definitions are in scope. | §7.1 |
+| `terms.lisp` | 309 | Hash-consed terms, with variables, constants, applications, lambdas and holes; reading and printing them. The table that stores each term once holds its terms weakly, so a long process does not keep every term it ever built, and has a hash function of its own. | §5.2 |
+| `eval.lisp` | 132 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: every requirement is checked with it, and every finished program is verified with it. | §7.1 |
+| `store.lisp` | 658 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration in order of cost that can be stopped and resumed with the same result however its budget is cut. A level can be enumerated in several passes, in the order of a rank given to each of its candidates before it is evaluated. | §5, §7.1, §7.2 |
+| `codec.lisp` | 215 | A prefix code for terms, directed by types, with a decoder that rejects any code but the canonical one. The design is v1's; the prices are not. | §9 |
+| `laws.lisp` | 226 | Laws from collisions, exhaustive certification on finite domains with counterexamples, and rewriting by kept laws. | §5.3, §8.3 |
+| `reorient.lisp` | 226 | Inverses and their guards from a table: the dependency test, a search for the answer, the replay guard, and the uniqueness guard. It works on any term with one unknown, of which a single operator is the simplest case. | §5.3, §7.2 |
+| `evidence.lisp` | 63 | The three grades, and certificates that lapse by themselves when a definition they depend on changes. The rule is v1's. | §5.5 |
 | `vocab.lisp` | 509 | Words and verb tables: probe rows as small programs produce them, candidate words, their score, the choice of words, the tables, the labels a search reads, and the test of a candidate that is made on labels before the candidate is evaluated. | §6.4, §6.5, §7.2 |
-| `probe.lisp` | 128 | Fuzzing. Rows that the kernel makes up, from the domain that the given rows show together with boundary values, and the checks that use them: of an equality claimed from collisions, of a solver, and of a program against its rivals. | §5.5, §7.5 |
-| `synth.lisp` | 1,742 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
-| `task.lisp` | 242 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
-| `library.lisp` | 60 | The library as a record that outlives a process: entries with the term that defines them and where they came from, written to a file and read back. | §7.5 |
+| `probe.lisp` | 143 | Fuzzing. Rows that the kernel makes up, from the domain that the given rows show together with boundary values, and the checks that use them: of an equality claimed from collisions, of a solver, and of a program against its rivals. | §5.5, §7.5 |
+| `synth.lisp` | 1,775 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
+| `task.lisp` | 249 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
+| `library.lisp` | 61 | The library as a record that outlives a process: entries with the term that defines them and where they came from, written to a file and read back. | §7.5 |
 
-That is about 4,900 lines. The present kernel is 17,647.
+That is about 5,100 lines. The present kernel is 17,647.
 
 In `gates/`, `ladder.lisp` reads the 16 specs, runs them in order and scores them on held-out rows. Gate X3 and the measurements below share it. `make-tasks.py` writes the task files that `library.lisp` and `battery.lisp` run.
 
@@ -321,6 +322,73 @@ Each of these was in the kernel when the three gates first passed, and none chan
 - **Evaluation by column had no fuel limit** (decision 8). Found by the first run with distractors in scope, which exhausted the heap.
 - **Every aggregate route enumerated its own copy of the same bank.** For a task that wants an integer there is one aggregate route for each library function that takes a sequence to an integer and each sequence in scope: sixteen of them with the 51 found functions in scope. They differ only in that function. Each made its own space of positions, so each had its own bank, and the same element terms were enumerated sixteen times over. The plan's rule is one bank for each space and set of leaves (§7.2). The routes of one sequence now share one space. Found by tracing a task of experiment X4, where these routes were taking three quarters of the cells. On the ladder it changed no verdict and took the work from 238 to 211 million cells. On the held-out tasks of X4 the plain arm went from 260 sound and 4,726 million cells to 276 sound and 4,017 million.
 - **The rival check tried a program with a variable that was not bound.** An alternate of a term is recorded in the bank where it was seen, and a term is one object in every bank, so a bound variable could be given another problem's bound variable as its alternate. Found by the task `shift1` of the library, which stopped the run with an error.
+
+## The outside audit of 2 December 2026
+
+You had the kernel audited from outside, as it stood when X4 was measured (`../plan_v2c_x4_audit.md`). This section records what was done with the audit's list of defects. Each claim was run or read before it was acted on. The plain errors are mended, each with a test. The claims that need a decision are listed for you and nothing was done about them. What the audit says about scope, the benchmark and the architecture (its sections 1, 3, 4.3, 5 and 6) is not answered here: it belongs with the four decisions on X4 that are still open.
+
+The tests are in `tests/audit.lisp`. Of its 21 tests, 19 fail on the kernel as it stood at the audit (`git show acdef21:v2`). The other two cover defects that the section above lists as mended earlier, under the words "each has a test now": two of the six had none.
+
+**Mended: what a search returns.**
+
+- *A held term could be accepted with no confirmation at all.* The first fit is held while routes that could still find a smaller term go on, until confirming has cost as much as finding (decision 4). The limit was worked out when the term was offered, from the work spent before the step that found it, and the cost of that step was added afterwards. The limit was therefore often passed within the same step. On the first 160 tasks of the battery, 26 of the 149 accepted programs had been confirmed for no work. The limit is now set after the step that finds the term, and the work of setting up the routes counts as part of finding.
+- *Rows held back did not change the verdict.* With `hold-back`, the search is repeated with each row left out, and a program that does not predict the row it was not shown means that the rows do not determine the answer. The status was worked out before those searches were made, so such a task was still returned as solved. Each of those searches also added to the counters of the search before it.
+- *The look-ahead from a held conditional miscounted.* It asks what is the least cost at which a term of the wanted type could still appear. It counted every operator as costing 1 whatever its price, left out a type that some operator gives and no class of the bank has yet, and was worked out once and not again as levels were added.
+- *A conditional was passed over on a fixed guess at its size.* The split that builds `(if g a b)` assumed that everything but one branch costs at least 5. It is now the price of `if` and the smallest guard and branch that the bank holds.
+- *A constant factor was proposed when `*` was not among the operators of the search.* The decode row could return `(* m c)` under a grammar without `*`.
+- *The reads of verb tables were charged after the step that made them,* so a task could run past its budget: up to 54.4 million cells on a budget of 50 million in arm 6. They are charged as they are made, and enumeration stops at its budget whatever else charges the ledger while it runs. A step can still end a little past the budget, by the size of the smallest piece of work that cannot be divided.
+
+**Mended: the store, the values and the evaluator.**
+
+- *A class was looked up by its column alone.* Two terms of different types whose columns hold the same cells fell into one class: two empty sequences of different element types, or an integer and a field element. A class is now found by its type and its column.
+- *A sub-space took a row whose guard had no value.* The rows where a guard is true were taken to be the rows where its cell is anything but false, and a fault is neither. `if` already treated a fault as no value; the two now agree.
+- *Two function values that hold equal sequences were not equal as cells,* and did not hash alike, because the host compares sequences by identity. The same held for a pending call.
+- *An operator of no arguments, or of four or more, stopped evaluation by column with an error.*
+- *An element taken at an index that is itself a fault stopped with an error.* The element is now that fault.
+- *`if` and `try` lost their laziness when passed as function values:* every argument was evaluated first, so a fault in the branch not taken became the result.
+- *A constant sequence of Booleans, or of sequences, did not read back as it was written.*
+- *Defining a function again under one signature dropped every definition of that name,* so a term built on another signature of the name was no longer the same object as its twin built afterwards.
+
+**Mended: laws, solvers, certificates and the code.**
+
+- *Laws that follow from nothing kept were dropped.* A collision was counted as an instance of a known law whenever some kept law rewrote its later side, which is not enough. On GF(3), `x1 + x1 + x1 = x0 + x0 + x0` has a later side that associativity rewrites, and it follows from no law about one variable. At four leaves, 14 of the 708 collisions that were dropped did not follow from the laws kept. A collision is now dropped only when the kept laws take its two sides to one term, each law is kept between the normal forms of its sides, and a law that gives no rewrite rule, because neither side has every variable of the other, is matched directly. On the five banks of gate X1 every collision now follows from the laws kept: at four leaves, 47 laws for 755 collisions. The audit gives another mechanism for this defect, which does not occur; see below.
+- *A computation that ran out of fuel was taken as a result.* Certification of an equation counted two sides that were both cut off as equal, and one side cut off beside one that was not as a refutation. So did the fuzzing of a law. Such a row now decides nothing, and an equation with such rows and no refutation is *undecided*: it keeps the grade it had.
+- *The integers modulo a number that is not prime were accepted as a field.* Division there is wrong, since not every element has an inverse. `(gf 4)` is now an error.
+- *A solver was certified without its claim of uniqueness.* A solver with a uniqueness guard claims that, where the guard holds, the answer is the only one. The certificate was given when the answer was a solution, whether or not it was the only one.
+- *A solver was graded as tested when its guard had held on no made-up row.* The fuzzing of a solver also cannot show that the answer is a solution where the guard holds, because the guard is built as that very check; its docstring now says so, and gate X2 has a check that does not share this (see below).
+- *The code of a term counted definitions that were not in scope,* so a name cost one bit more for ever after any task had defined a function of that name. And a function constant was decoded without a check that its result has the type the code asks for.
+- *Staged work could be charged twice under a work limit.* `pay-debt` charged what the limit allowed, was then cut off, and left the whole debt owing. Nothing in the kernel runs under a work limit today, so no measurement was affected.
+- *A library file was read with the reader free to evaluate forms in it.* It is read as data now, and so are the baseline and task files.
+
+**Mended: the gate scripts.**
+
+- *No gate reported failure to its caller.* Each of `x1.lisp`, `x2.lisp` and `x3.lisp` now exits with a code other than 0 when its gate does not pass, so `make gates` stops at the first that fails. X4 has no verdict in its script: its gate compares runs made in separate processes.
+- *X2's verdict looked only at the answer terms and guards.* It now also requires that all sixteen field solvers are certified with their uniqueness claim and that the eight integer solvers pass their fuzzing with the guard holding on some row. A third check is new. The fuzzing makes each result from a value of the unknown, so every row it tries has a solution. The new check takes every known value from -6 to 6 and every result from -12 to 12, whether or not any value of the unknown gives that result, searches the unknown from -80 to 80 for every solution, and compares. All eight solvers are sound and unique there.
+- *Two of the five conditional tasks of X3's part 4 were one task.* `larger` and `clamp-low` were the same function on the same rows. `clamp-low` is replaced by `shortfall`, `(if (< x0 x1) (- x1 x0) 0)`. X3's summary now prints the count of sound programs alone beside the count on your reading.
+- *X1's summary gave the cells that pruning saves and not the time it costs,* and the time in its body was compared with an arm that collected laws too. Both times are now given, against classes alone. Its reading of the memory kept came out negative at four leaves, because the table of terms still held room from the sections before; the table is now rebuilt at both readings and a third bound is measured.
+- *`make x4-all`* runs all ten arms of X4, so that the table below can be made again from one command.
+
+**Confirmed, and left for your decision.** Each of these is real, and each needs a choice that is yours, so nothing was changed.
+
+1. *A rival of the answer's own size can be missed, and the early comparison misses more of them.* On `task-0091` of the battery the search without the early comparison reports that the rows do not decide between `(odds_idx (filter_odd (shift1 xs)))` and `(odds_idx (filter_odd (tail xs)))`. With the early comparison it returns the first, which is right on 67 of 100 held-out rows, and names no rival. That is the sixth impostor of the arms below, where the plain arm has five. The cause is older than the early comparison. A rival is recorded only when a term of a class's own size falls into that class while its level is being stored (decision 5), and only the first two such terms are kept for a class. The search stops at the first fit, so the rest of the answer's level is stored only if something else goes on enumerating the same bank. On this task something did: the `tabulate` route's problem for the length shares the root's bank. With the early comparison the answer is found before its level is stored, and nothing stores it. Three courses are open. Leave it. Or, after a fit, go on comparing the candidates of that level that can be compared without storing anything new, and keep any further fits as rivals; that costs at most the rest of one comparison pass, and it does not reach the candidates whose arguments are not yet stored. Or store the whole level of every answer, which gives back most of what the early comparison saves. I would take the second, and have not measured it.
+2. *The count for X3.* The script counts every report of underdetermination as correct, which is your reading. On the audit's strict reading only `foldl` is underdetermined in fact, and the count is 12 or 13 of 16. `seq-corr` is the clear case: v1 and the prototype solve it from the same rows, and the kernel misses it because the aggregate route reads only `(length xs)` for the length, where this spec needs the smaller of two lengths.
+3. *Routes narrower than the plan's table.* The aggregate route as just said. The inverse row takes solvers of two-argument operators only, and only from classes of the target's type. The `where` route takes `(length xs)` for its count and never an integer parameter. The fold route tries starts of one node only, on a fixed set of probe values. `gather`, and so selection, is over sequences of integers only. The tuple route makes pairs only. The split for a conditional finds a guard only when some class has exactly the needed mask.
+4. *Three places where one route decides for the others.* The route that reorients a requirement onto the columns that determine it (decision 3) is taken alone when the rows support it, and its first enumeration is outside the budget. The tuple route marks its whole problem as undetermined when one slot is. And an aggregate route's candidates count toward the tries of the problem that owns it, so with many library functions in scope the evidence rule can stop a problem sooner (decision 2 as built; the audit counts it a defect).
+5. *The index route keeps the look-ahead off* for its problem's bank, because its check has no target column. That costs work and no answer.
+6. *The order on terms rests on the order in which terms were made.* Where two terms of one size differ in a variable, a constant or an operator, `term<` compares their serial numbers. Which side of a law is the later one can therefore depend on what the process did before. No result was seen to change. An order by name would be stable, and would move some of X1's counts of laws.
+7. *A certificate on a library function does not lapse when a function it calls is defined again.* As built this is not false: a function keeps the definitions it was built on, so it still computes what was certified. But its printed program then names a function that no longer means what it meant there. Either the function should be bound again to the new definition, and its certificates lapse, or the old binding should be visible.
+8. *`/` truncates and `mod` floors,* as in v1, so `a = b * (a / b) + (a mod b)` fails for a negative `a`. Python's division floors. Whether `half_all` of the Python library is unfound for this reason was not checked.
+9. *The benchmark.* `gates/sufficiency.lisp` decides how many rows a library task gets by looking for rivals of the truth among variants of the kernel's own reference programs, and uses the held-out rows to judge whether a rival differs from the truth. X4 is run on the composition battery and not on X3's tasks with distractors, has no task that needs a function never used before, and its arm 4 counts the functions of programs that were wrong or not accepted. These were known choices; the audit asks for them to be revisited.
+10. *The larger matters:* `decode` as a primitive that adds sequences in one node, prices as part of a term's identity, the process-wide tables that make the kernel not re-entrant, the size of `synth.lisp`, and the audit's new section 6 on reflection. They are the audit's own four decisions.
+
+**Not as the audit states it.**
+
+- *The law defect has another cause than the one given.* The audit says that laws are lost whenever the order puts a new term before its class's term. That was measured: on the five banks of X1 it never happens, because a class's term is its smallest and first. The laws were lost for the reason given under "mended" above.
+- *The early comparison does not blind the rival check.* The rival check never did look through the answer's level; see the first item above.
+- *`sufficiency.lisp` does not put held-out rows into the rows a task is given.* It uses them to judge rivals, as said above. The number of rows a task gets does depend on them.
+- *`substitute-term` cannot capture a variable at any place it is called from,* because bound variables are named by their depth.
+- *Two problems that share a bank do not corrupt each other's passes* as far as I can reason it through: I found no case in which a class is lost or an answer changes. Whether the sharing wastes work was not measured.
+- *The stale result files were not checked in.* `gates/results/` is not under git. The audit is right that four files there were older than this file's table and disagreed with it.
 
 ## Experiment X4, as far as it is built
 

@@ -6,6 +6,6 @@
   (handler-bind ((warning (lambda (w) (format t "WARNING: ~a~%" w) (muffle-warning w))))
     (load (merge-pathnames "load.lisp" root))
     (with-compilation-unit ()
-      (dolist (name '("support" "core" "codec" "algebra" "synth"))
+      (dolist (name '("support" "core" "codec" "algebra" "synth" "audit"))
         (load (merge-pathnames (make-pathname :name name :type "lisp") here))))))
 (sb-ext:exit :code (if (lisploop2::run-tests) 0 1))

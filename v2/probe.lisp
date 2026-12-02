@@ -69,11 +69,16 @@ is an alist from variable name to the values that variable takes in the rows in 
 (defun fuzz-equal (a b &key (count 300) like (seed 20261126) (fuel 200000))
   "Compare the terms A and B on COUNT made-up rows. Returns :TESTED when they agree on all of
 them, counting two failures as agreement, and otherwise :REFUTED with the first row on which they
-differ."
-  (let ((variables (union (term-variables a) (term-variables b))))
-    (dolist (env (made-up-rows variables count :like like :seed seed) :tested)
-      (unless (cell= (run-term a env :fuel fuel) (run-term b env :fuel fuel))
-        (return (values :refuted env))))))
+differ. A row on which either term ran out of fuel decides nothing, since a computation that was
+cut off has no result to compare: it is not counted as agreement and it is not a refutation. When
+every row was like that the answer is :UNDECIDED."
+  (let ((variables (union (term-variables a) (term-variables b))) (compared 0))
+    (dolist (env (made-up-rows variables count :like like :seed seed)
+                 (if (plusp compared) :tested :undecided))
+      (let ((x (run-term a env :fuel fuel)) (y (run-term b env :fuel fuel)))
+        (unless (or (fuel-out-p x) (fuel-out-p y))
+          (incf compared)
+          (unless (cell= x y) (return (values :refuted env))))))))
 
 (defun fuzz-defined (term environments &key (fuel 200000))
   "The first of ENVIRONMENTS on which TERM has no value, with the status it has there, or nil
@@ -89,6 +94,8 @@ of that grade; one that does not is graded :REFUTED. Returns the verdict, and th
     (cond ((eq verdict :tested)
            (setf (law-grade law) :tested
                  (law-certificate law) (attest :tested :fuzzed (law-lhs law) (law-rhs law))))
+          ;; nothing was compared: the law keeps the grade it had
+          ((eq verdict :undecided))
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict env)))
 
@@ -99,7 +106,15 @@ the guard holds, the answer is a solution. Where the uniqueness guard holds as w
 is the very value the result was computed from. Returns a property list: :SOLUTION and :UNIQUE,
 each true when its claim held on every row, :ROWS-GUARDED and :ROWS-UNIQUE, the number of rows on
 which each claim was put to the test, and :COUNTEREXAMPLE. A solver that survives is graded
-:TESTED unless it is already certified."
+:TESTED unless it is already certified. One whose guard held on no row has survived nothing, and
+is not graded.
+
+What this can show is limited, and the limit is in how the rows are made. The result of each row
+is computed from a value of the unknown, so every row has a solution. The first claim is then
+true by the construction of the replay guard, which holds exactly where the answer gives the
+result back; what the count of rows adds is how often the guard held where a solution exists.
+The second claim is the one that fuzzing can refute. A check against every solution in a range,
+on results that were not computed from a solution, is CHECK-SOLVER."
   (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
          (result (term-head (solver-result solver)))
          (solution t) (unique t) (guarded 0) (uniquely 0) (counterexample nil))
@@ -118,7 +133,7 @@ which each claim was put to the test, and :COUNTEREXAMPLE. A solver that survive
                 (incf uniquely)
                 (unless (cell= answer (cdr (assoc (term-head unknown) env)))
                   (setf unique nil counterexample (or counterexample (list :not-unique env))))))))))
-    (when (and solution unique (not (eq :certified (solver-grade solver))))
+    (when (and solution unique (plusp guarded) (not (eq :certified (solver-grade solver))))
       (setf (solver-grade solver) :tested
             (solver-certificate solver)
             (apply #'attest :tested :fuzzed

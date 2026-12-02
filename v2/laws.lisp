@@ -40,18 +40,24 @@ Returns the space and an alist from variable name to column. The first variable 
 (defun certify-equation (lhs rhs)
   "Check the equation LHS = RHS on every assignment of its variables, which must have finite
 types. Returns :CERTIFIED, or :REFUTED with a counterexample as an alist from variable name to
-value. This is the one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field
-certification)."
+value, or :UNDECIDED with an assignment on which a side ran out of fuel: two computations that
+were both cut off are equal as cells, and that is not a proof that they are equal; and one that
+was cut off, beside one that was not, refutes nothing. This is the
+one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field certification)."
   (let ((variables (union (term-variables lhs) (term-variables rhs))))
     (multiple-value-bind (space leaves) (exhaustive-space variables)
       (let* ((memo (make-hash-table :test 'eq))
              (a (term-column lhs space leaves memo))
              (b (term-column rhs space leaves memo)))
-        (dotimes (r (space-n space) :certified)
-          (unless (cell= (svref a r) (svref b r))
-            (return (values :refuted
-                            (loop for (name . column) in leaves
-                                  collect (cons name (svref column r)))))))))))
+        (flet ((assignment (r) (loop for (name . column) in leaves collect (cons name (svref column r)))))
+          (let ((cut-off (position-if #'fuel-out-p a)))
+            (dotimes (r (space-n space) (if (or cut-off (find-if #'fuel-out-p b))
+                                            (values :undecided
+                                                    (assignment (or cut-off (position-if #'fuel-out-p b))))
+                                            :certified))
+              (unless (or (fuel-out-p (svref a r)) (fuel-out-p (svref b r))
+                          (cell= (svref a r) (svref b r)))
+                (return (values :refuted (assignment r)))))))))))
 
 ;;; --- an order on terms, and rewriting by laws ---
 
@@ -135,11 +141,16 @@ variable that the first lacks."
 
 (defstruct (law-book (:constructor %make-law-book))
   "The laws that enumeration of a bank has found. Every collision is counted. A collision is
-kept as a law unless a law already kept rewrites its later side: such a collision is an
-instance of what is known."
+kept as a law unless it follows from the laws already kept (FOLLOWS-P): such a collision is an
+instance of what is known. (That a kept law rewrites the later side is not enough. On GF(3),
+x1 + x1 + x1 = x0 + x0 + x0 has a later side that associativity rewrites, and it follows from no
+law about one variable: of the 708 collisions that the weaker test dropped at four leaves, 14
+did not follow from the laws kept.)"
   bank grade
   (laws (make-array 64 :adjustable t :fill-pointer 0))
   (rules '())
+  (loose '())                   ; the kept laws that give no rewrite rule: neither side has every
+                                ; variable of the other, as in x1 + x1 + x1 = x0 + x0 + x0
   table                         ; when every collision is kept: the colliding term -> the class's term
   (collisions 0) (instances 0))
 
@@ -156,14 +167,39 @@ collision is also kept in a table from the colliding term to the smallest term o
                    (later (if (term< rep new) new rep))
                    (earlier (if (eq later new) rep new)))
               (when every (setf (gethash new (law-book-table book)) rep))
-              (if (rewrite-step later (law-book-rules book))
-                  (incf (law-book-instances book))
-                  (let ((law (make-law later earlier grade)))
-                    (vector-push-extend law (law-book-laws book))
-                    (setf (law-book-rules book)
-                          (append (law-book-rules book) (law-rules law))))))
+              (multiple-value-bind (follows a b) (follows-p later earlier book)
+                (if follows
+                    (incf (law-book-instances book))
+                    ;; The law is kept between the two normal forms, the later one first. No
+                    ;; older rule rewrites a normal form, so the rule that this law gives is
+                    ;; the one that applies to its later side. Kept as the collision stood, a
+                    ;; law could be shut out by an older rule that rewrote its later side to
+                    ;; some third term, and would then give nothing.
+                    (let* ((law (if (term< a b) (make-law b a grade) (make-law a b grade)))
+                           (rules (law-rules law)))
+                      (vector-push-extend law (law-book-laws book))
+                      (if rules
+                          (setf (law-book-rules book) (append (law-book-rules book) rules))
+                          (push law (law-book-loose book)))))))
             nil))
     book))
+
+(defun instance-of-law-p (law a b)
+  "True when the equation A = B is LAW with terms put for its variables, either way round."
+  (flet ((matches (x y)
+           (let ((bindings (match-pattern (law-lhs law) x nil)))
+             (and (not (eq bindings :fail))
+                  (not (eq :fail (match-pattern (law-rhs law) y bindings)))))))
+    (or (matches a b) (matches b a))))
+
+(defun follows-p (lhs rhs book)
+  "True when the laws kept in BOOK give LHS = RHS: their rewrite rules take the two sides to one
+term, or to the two sides of a kept law that gives no rule. Returns also the two normal forms."
+  (let* ((rules (law-book-rules book))
+         (a (normalize-by-rules lhs rules)) (b (normalize-by-rules rhs rules)))
+    (values (or (eq a b)
+                (and (some (lambda (law) (instance-of-law-p law a b)) (law-book-loose book)) t))
+            a b)))
 
 (defun normal-form (term table)
   "TERM rewritten bottom-up by the collisions kept in TABLE, using nothing else. Each argument is
@@ -187,4 +223,4 @@ and the rule that equals may be replaced inside a term. No column is evaluated."
   "The class of BANK that TERM falls in, found by evaluating TERM on the bank's space. Nil when
 the bank has not reached that column. This is what the store knows without any list of laws:
 two terms are equal on the space exactly when they fall in one class."
-  (lookup bank (term-column term (bank-space bank) (bank-leaves bank) memo)))
+  (lookup bank (term-column term (bank-space bank) (bank-leaves bank) memo) (term-type term)))

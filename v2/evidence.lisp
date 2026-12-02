@@ -57,5 +57,7 @@ Returns the verdict of CERTIFY-EQUATION, and its counterexample when the law is 
     (cond ((eq verdict :certified)
            (setf (law-grade law) :certified
                  (law-certificate law) (attest :certified :exhaustive (law-lhs law) (law-rhs law))))
+          ;; neither proved nor refuted: the law keeps the grade it had, and gets no certificate
+          ((eq verdict :undecided) (setf (law-certificate law) nil))
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict counterexample)))

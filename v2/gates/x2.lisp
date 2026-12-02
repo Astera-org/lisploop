@@ -64,7 +64,8 @@ each value of the known argument, one character for each value of the result."
 
 (format t "Gate X2: reorientation~%")
 (let ((records (baseline-records)) (t0 (get-internal-real-time))
-      (answers-same 0) (guards-same 0) (total-work 0) (total-candidates 0) (failures '()))
+      (answers-same 0) (guards-same 0) (total-work 0) (total-candidates 0) (failures '())
+      (certified 0) (fuzzed 0) (searched 0))
   (format t "~%~7a ~3a ~3a  ~12a ~6a ~7a  ~26a ~9a ~9a ~10a~%" "domain" "op" "arg" "answer" "text" "values"
           "uniqueness guard (extra)" "guard" "work" "baseline")
   (dolist (record records)
@@ -107,7 +108,8 @@ each value of the known argument, one character for each value of the result."
                                                                    :constants `((,type 0 1))))
                  (report (certify-solver solver)))
             (when (getf report :sound) (incf sound))
-            (when (getf report :exact) (incf exact)))))
+            (when (getf report :exact) (incf exact))
+            (when (eq :certified (solver-grade solver)) (incf certified)))))
       (format t "  GF(~d): ~d of 8 solvers sound (where the guard holds, the answer is a solution); ~d of 8 exact (the guard and the uniqueness guard hold together exactly where one solution exists)~%"
               p sound exact)))
 
@@ -115,6 +117,8 @@ each value of the known argument, one character for each value of the result."
   (format t "~%The eight integer solvers, fuzzed on 2,000 made-up rows each (boundary values and -9 to 9):~%")
   (dolist (record (remove-if-not (lambda (r) (string= "INT" (getf r :domain))) records))
     (let* ((solver (solve-record record)) (report (test-solver solver)))
+      (when (and (getf report :solution) (getf report :unique) (plusp (getf report :rows-guarded)))
+        (incf fuzzed))
       (format t "  ~a arg ~d: the guard held on ~d rows, and the answer was a solution on ~:[NOT all~;all~] of them; ~a; grade ~a~%"
               (symbol-name (getf record :operator)) (getf record :unknown)
               (getf report :rows-guarded) (getf report :solution)
@@ -124,6 +128,24 @@ each value of the known argument, one character for each value of the result."
                              (getf report :rows-unique)))
                     (t "the uniqueness guard is REFUTED"))
               (solver-grade solver))))
+
+  ;; The fuzzing above makes each result from a value of the unknown, so every row it tries has
+  ;; a solution, and its first claim is true by the way the guard is built. This check does not
+  ;; share that: for every known value and every result in a range, whether or not any value of
+  ;; the unknown gives that result, it searches for every solution and compares.
+  (format t "~%The eight integer solvers against a search for every solution: the known argument in -6..6, the result in -12..12, the unknown searched in -80..80:~%")
+  (flet ((range (lo hi) (loop for v from lo to hi collect v)))
+    (dolist (record (remove-if-not (lambda (r) (string= "INT" (getf r :domain))) records))
+      (let* ((solver (solve-record record))
+             (ranges (loop for v in (term-variables (solver-term solver))
+                           collect (if (eq v (solver-unknown solver)) (range -80 80) (range -6 6))))
+             (report (check-solver solver ranges (range -12 12))))
+        (when (and (getf report :sound) (getf report :unique)) (incf searched))
+        (format t "  ~a arg ~d: sound ~:[NO~;yes~] (where the guard holds, the answer is a solution); unique ~:[NO~;yes~] (where both guards hold, it is the only one); complete ~:[no~;yes~] (the guard holds wherever a solution exists); exact ~:[no~;yes~]~@[~%     first failures: ~a~]~%"
+                (symbol-name (getf record :operator)) (getf record :unknown)
+                (getf report :sound) (getf report :unique) (getf report :complete) (getf report :exact)
+                (and (not (and (getf report :sound) (getf report :unique)))
+                     (getf report :counterexamples))))))
 
   ;; the two composite cases of section 10, risk 2: reported, not gated
   (format t "~%The two composite cases (reported, not gated). Each is solved from its own table.~%")
@@ -152,4 +174,10 @@ each value of the known argument, one character for each value of the result."
           (if (notany (lambda (f) (or (equal f '("INT" :* 0)) (equal f '("INT" :* 1)) (equal (cdr f) '(:/ 1))))
                       failures)
               "yes" "NO"))
-  (format t "  ~:[FAILED: ~a~;passed~]~%" (null failures) (reverse failures)))
+  (format t "  certified on GF(5) and GF(7), sound with the uniqueness claim: ~d of 16~%" certified)
+  (format t "  on the integers, the claims held on made-up rows where the guard held: ~d of 8; against a search for every solution, sound and unique: ~d of 8~%"
+          fuzzed searched)
+  (let ((passed (and (null failures) (= certified 16) (= fuzzed 8) (= searched 8))))
+    (format t "  ~:[FAILED~@[: differs from the baseline on ~a~]~;passed~]~%" passed (reverse failures))
+    (finish-output)
+    (sb-ext:exit :code (if passed 0 1))))

@@ -61,7 +61,7 @@ column of the result."
 check is one hash probe per new class."
   (let ((hash (col-hash target)))
     (flet ((hit (c) (and (equal type (cls-type c)) (col= (cls-col c) target) c)))
-      (or (let ((c (lookup bank target hash))) (and c (hit c)))
+      (or (lookup bank target type hash)
           (progn
             (setf (bank-on-new bank) #'hit)
             (let ((result (enumerate bank max-size ledger budget)))
@@ -209,13 +209,15 @@ is the one searched. Returns a property list:
           :counterexamples (nreverse counterexamples))))
 
 (defun certify-solver (solver)
-  "Check SOLVER on its whole domain, which must be finite, and grade it :CERTIFIED when it is
-sound there. Returns the property list of CHECK-SOLVER."
+  "Check SOLVER on its whole domain, which must be finite, and grade it :CERTIFIED when every
+claim it makes holds there: wherever the guard holds the answer is a solution, and, when it has
+a uniqueness guard, wherever both guards hold the answer is the only one. Returns the property
+list of CHECK-SOLVER."
   (let* ((term (solver-term solver))
          (report (check-solver solver
                                (mapcar (lambda (v) (type-values (term-type v))) (term-variables term))
                                (type-values (term-type term)))))
-    (when (getf report :sound)
+    (when (and (getf report :sound) (or (null (solver-unique-guard solver)) (getf report :unique)))
       (setf (solver-grade solver) :certified
             (solver-certificate solver)
             (apply #'attest :certified :exhaustive

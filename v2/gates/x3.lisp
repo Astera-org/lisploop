@@ -18,6 +18,7 @@
 (in-package #:lisploop2)
 
 (defparameter *quick* (member "quick" sb-ext:*posix-argv* :test #'string=))
+(defvar *gate-passed* nil "Set by the gate's own run; the exit code of the script.")
 
 ;;; ---------------------------------------------------------------------------------------------
 
@@ -60,7 +61,14 @@
                           (let ((p (outcome-program (result-outcome r))))
                             (and p (eq :solved (outcome-status (result-outcome r)))
                                  (search "(if " (format nil "~a" p)))))
-                        main))))
+                        main))
+      ;; The gate asks for 14 of 16, "where a spec correctly reported as underdetermined by its
+      ;; rows counts as sound". Whether a report is correct is not checked here: the count below
+      ;; takes every such report as correct, which is the owner's reading (README, "Gate X3").
+      (setf *gate-passed* (and (>= (+ sound claimed) 14) (zerop (count-verdict main :impostor))
+                               (zerop (count-verdict main :defect)) (zerop *offers-refused*)))
+      (format t "  ~:[FAILED~;passed~], taking each report of underdetermination as correct; with sound programs alone the count is ~d of 16~%"
+              *gate-passed* sound)))
 
   (unless *quick*
     ;; 2. how the count moves with the budget
@@ -124,7 +132,9 @@
         (loop for (name params rows)
                 in (list (list 'magnitude '((x0 :int)) (rows-of #'abs '((3) (-2) (0) (7) (-5) (1) (-1) (-9) (4) (-6))))
                          (list 'larger '((x0 :int) (x1 :int)) (rows-of #'max pairs))
-                         (list 'clamp-low '((x0 :int) (x1 :int)) (rows-of (lambda (x lo) (if (< x lo) lo x)) pairs))
+                         ;; how far x0 falls short of x1. (This row was once CLAMP-LOW, the
+                         ;; greater of x0 and x1 written another way: the same task as LARGER.)
+                         (list 'shortfall '((x0 :int) (x1 :int)) (rows-of (lambda (x goal) (if (< x goal) (- goal x) 0)) pairs))
                          (list 'gap '((x0 :int) (x1 :int)) (rows-of (lambda (p q) (abs (- p q))) pairs))
                          (list 'safe-div '((x0 :int) (x1 :int))
                                (rows-of (lambda (p q) (if (zerop q) 0 (truncate p q))) pairs)))
@@ -146,3 +156,5 @@
                   (remove-if-not (lambda (n) (or (search "held" n) (search "most a task may store" n)))
                                  (outcome-notes outcome)))))))
   (format t "~%total time ~,1f s~%" (seconds-since t0)))
+(finish-output)
+(sb-ext:exit :code (if *gate-passed* 0 1))

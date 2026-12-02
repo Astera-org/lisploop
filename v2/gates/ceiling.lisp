@@ -81,7 +81,7 @@ plist, or nil when PROGRAM is not a term that enumeration finds at a level above
                                                    (incf reads count)
                                                    reach))))
                            (class (and (some (lambda (v) (not (status-p v))) buffer)
-                                       (let ((old (lookup bank buffer)))
+                                       (let ((old (lookup bank buffer (op-res op))))
                                          (cond ((null old) (bank-size bank))
                                                ((= (cls-size old) level) (cls-id old)))))))
                       (setf last (ledger-total ledger))

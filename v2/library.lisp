@@ -50,7 +50,8 @@
 (defun load-library (path)
   "Read the entries of the file at PATH, define each in order, and return them."
   (with-open-file (in path)
-    (let ((*package* (find-package '#:lisploop2)))
+    ;; the file is data: the reader evaluates nothing in it
+    (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil))
       (loop for form = (read in nil :eof) until (eq form :eof)
             collect (let ((entry (make-entry :name (getf form :name) :params (getf form :params)
                                              :returns (getf form :returns) :program (getf form :program)

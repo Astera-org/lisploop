@@ -13,7 +13,7 @@
 ;;;   variable   its index among the variables of the expected type that are in scope
 ;;;   constant   its value, by type
 ;;;   application  the operator's index in the list of operator names; the overload, when the
-;;;              name has several; each type variable that the expected result type does not
+;;;              name has several in scope; each type variable that the expected result type does not
 ;;;              fix; then the arguments, each at its now known type
 ;;;   lambda     its body; the parameter types are known from the expected type
 ;;;
@@ -44,6 +44,12 @@ every defined name is in scope.")
       (let ((names '()))
         (maphash (lambda (name defs) (declare (ignore defs)) (push name names)) *opdefs*)
         (sort names #'string< :key #'symbol-name))))
+
+(defun overloads-in-scope (name)
+  "The definitions of NAME that a term may use now, in the order they were made. A definition
+entered from a task counts only while the library names it (ops.lisp): without that, a task with
+the name of a primitive, once solved, cost every later use of the primitive one more bit."
+  (remove-if-not #'in-scope-p (gethash name *opdefs*)))
 
 (defun emit-type (type emit)
   (ecase (type-kind type)
@@ -92,12 +98,14 @@ every defined name is in scope.")
                      (or (position term choices) (error "The variable ~a is not in scope" term)))))
     (:const (funcall emit 2 1) (emit-value (term-head term) type emit))
     (:app (let* ((op (term-head term)) (def (op-def op)) (names (operator-names))
-                 (overloads (gethash (op-name op) *opdefs*))
+                 (overloads (overloads-in-scope (op-name op)))
                  (bindings (match-type (opdef-args def) (op-args op) nil))
                  (fixed (match-type (opdef-res def) type nil)))
             (funcall emit 2 2)
             (funcall emit (index-width (length names)) (position (op-name op) names))
-            (funcall emit (index-width (length overloads)) (position def overloads))
+            (funcall emit (index-width (length overloads))
+                     (or (position def overloads)
+                         (error "The definition of ~a that ~a uses is not in scope" (op-name op) term)))
             (dolist (v (type-variables (opdef-args def)))
               (unless (assoc v fixed) (emit-type (cdr (assoc v bindings)) emit)))
             (loop for arg in (term-args term) for arg-type in (op-args op)
@@ -169,7 +177,10 @@ unused code, and any code that is not the one the encoder writes for the decoded
                                'simple-vector))
                  (:fn (let* ((names (operator-names)) (k (take (index-width (length names)))))
                         (assert (< k (length names)) () "Unused operator code")
-                        (apply #'primitive-fnval (nth k names) (second type))))))
+                        (let ((op (find-op (nth k names) (second type) nil)))
+                          (assert (and op (equal (op-res op) (third type))) ()
+                                  "A function of the wrong type")
+                          (apply #'primitive-fnval (nth k names) (second type)))))))
              (read-term (type scope depth)
                (ecase (take 2)
                  (0 (let* ((choices (typed-variables scope type))
@@ -179,7 +190,7 @@ unused code, and any code that is not the one the encoder writes for the decoded
                  (1 (const (read-value type) type))
                  (2 (let* ((names (operator-names)) (k (take (index-width (length names)))))
                       (assert (< k (length names)) () "Unused operator code")
-                      (let* ((overloads (gethash (nth k names) *opdefs*))
+                      (let* ((overloads (overloads-in-scope (nth k names)))
                              (j (take (index-width (length overloads)))))
                         (assert (< j (length overloads)) () "Unused overload code")
                         (let* ((def (nth j overloads))

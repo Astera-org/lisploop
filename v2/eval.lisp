@@ -121,9 +121,12 @@ term written BODY-SEXP. Applying it costs what evaluating its body costs."
 
 (defun primitive-fnval (name &rest arg-types)
   "The function value that applies the operator NAME at ARG-TYPES: how a library function or a
-primitive is passed as an argument."
+primitive is passed as an argument. A strict operator passes a status through; IF and TRY, which
+are not strict, see every argument as they do in a term."
   (let ((op (find-op name arg-types)))
     (make-fnval name (op-arity op)
-                (lambda (&rest values)
-                  (let ((bad (find-if #'status-p values)))
-                    (or bad (apply (op-fn op) values)))))))
+                (if (op-strict op)
+                    (lambda (&rest values)
+                      (let ((bad (find-if #'status-p values)))
+                        (or bad (apply (op-fn op) values))))
+                    (op-fn op)))))
