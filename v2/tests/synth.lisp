@@ -133,34 +133,63 @@
 
 (deftest test-decode-row
   (with-fresh-library
-    ;; a constant that is not among the leaves is read off the residual of a near miss
-    (multiple-value-bind (program outcome task)
-        (solved-program 'add-7 '((x0 (:seq :int))) '(:seq :int)
-                        '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10))))
-      (declare (ignorable outcome))
-      (check-equal '(decode x0 7) (and program (term->sexp program)))
-      (check-equal (vector 7 9) (run-on program task (vector 0 2))))
-    (check-equal '(* x0 5)
-                 (term->sexp (solved-program 'times-5 '((x0 :int)) :int
-                                             '(((1) 5) ((2) 10) ((-3) -15) ((0) 0) ((7) 35)))))
-    ;; the residual may be one integer for each row, or a sequence, when that is a class already
-    (check-equal '(decode x0 x1)
-                 (term->sexp (solved-program 'add-k '((x0 (:seq :int)) (x1 :int)) '(:seq :int)
-                                             '(((() 2) ()) (((3) 1) (4)) (((1 3) 5) (6 8)) (((4 1 3) 0) (4 1 3))
-                                               (((2 2) 7) (9 9))))))
-    (check-equal '(decode x0 x1)
-                 (term->sexp (solved-program 'zip-add '((x0 (:seq :int)) (x1 (:seq :int))) '(:seq :int)
-                                             '(((() ()) ()) (((3) (4)) (7)) (((1 3) (5 5)) (6 8))
-                                               (((4 1 3) (1 1 1)) (5 2 4)) (((2 2) (7 0)) (9 2))))))
-    ;; the row can be switched off, and the task is then solved the long way
-    (let ((*use-decode* nil))
+    (flet ((mentions (program word) (search word (string-downcase (format nil "~a" program)))))
+      ;; a constant that is not among the leaves is read off the residual of a near miss
       (multiple-value-bind (program outcome task)
-          (solved-program 'add-1 '((x0 (:seq :int))) '(:seq :int)
-                          '(((()) ()) (((3)) (4)) (((1 3)) (2 4)) (((4 1 3)) (5 2 4))))
+          (solved-program 'add-7 '((x0 (:seq :int))) '(:seq :int)
+                          '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10))))
         (declare (ignorable outcome))
         (check program)
-        (check (not (search "decode" (string-downcase (format nil "~a" program)))))
-        (check-equal (vector 1 3) (run-on program task (vector 0 2)))))))
+        (check (mentions program "7") "the constant 7 is not in the program")
+        (check (not (mentions program "decode")))
+        (check-equal (vector 7 9) (run-on program task (vector 0 2))))
+      ;; on integers the correction is written with + or with *
+      (check-equal '(+ x0 7)
+                   (term->sexp (solved-program 'plus-7 '((x0 :int)) :int
+                                               '(((1) 8) ((2) 9) ((-3) 4) ((0) 7) ((7) 14)))))
+      (check-equal '(* x0 5)
+                   (term->sexp (solved-program 'times-5 '((x0 :int)) :int
+                                               '(((1) 5) ((2) 10) ((-3) -15) ((0) 0) ((7) 35)))))
+      ;; on sequences it is written with tabulate, and counts for every node of that. The
+      ;; constant 7 is not listed in *CONSTANTS*, so it counts by the bits of its code: 2 nodes.
+      ;; The scan row is off here because it finds a smaller term for this task.
+      (let* ((*use-scan* nil)
+             (program (solved-program 'add-7 '((x0 (:seq :int))) '(:seq :int)
+                                      '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10))))))
+        (check-equal '(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 7)))
+                     (and program (term->sexp program)))
+        (check-equal 9 (and program (nodes (term-size program)))))
+      ;; the residual may be one integer for each row, when that is a class already
+      (multiple-value-bind (program outcome task)
+          (solved-program 'add-k '((x0 (:seq :int)) (x1 :int)) '(:seq :int)
+                          '(((() 2) ()) (((3) 1) (4)) (((1 3) 5) (6 8)) (((4 1 3) 0) (4 1 3))
+                            (((2 2) 7) (9 9))))
+        (declare (ignorable outcome))
+        (check program)
+        (check (not (mentions program "decode")))
+        (check-equal (vector 6 8) (run-on program task (vector 1 3) 5)))
+      ;; or a sequence. These rows show two sequences of one length only, so they do not say
+      ;; which of the two lengths the answer has. An operator that added two sequences in one
+      ;; node, which the row once returned, hid that question.
+      ;; The search now says that the rows do not decide, and the program it holds fits them.
+      (let* ((task (read-task 'zip-add '((x0 (:seq :int)) (x1 (:seq :int))) '(:seq :int)
+                              '(((() ()) ()) (((3) (4)) (7)) (((1 3) (5 5)) (6 8))
+                                (((4 1 3) (1 1 1)) (5 2 4)) (((2 2) (7 0)) (9 2)))))
+             (outcome (solve-task task))
+             (program (outcome-program outcome)))
+        (check-equal :underdetermined (outcome-status outcome))
+        (check (and program (fits-rows-p program task (task-rows task))))
+        (check (not (mentions program "decode")))
+        (check-equal (vector 5 7) (and program (run-on program task (vector 1 2) (vector 4 5)))))
+      ;; the row can be switched off, and the task is then solved the long way
+      (let ((*use-decode* nil))
+        (multiple-value-bind (program outcome task)
+            (solved-program 'add-1 '((x0 (:seq :int))) '(:seq :int)
+                            '(((()) ()) (((3)) (4)) (((1 3)) (2 4)) (((4 1 3)) (5 2 4))))
+          (declare (ignorable outcome))
+          (check program)
+          (check (not (mentions program "decode")))
+          (check-equal (vector 1 3) (run-on program task (vector 0 2))))))))
 
 (deftest test-index-and-scan-rows
   (with-fresh-library

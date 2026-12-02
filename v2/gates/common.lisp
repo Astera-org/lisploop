@@ -34,6 +34,22 @@ argument both are nil, and the vocabulary is built as the plan has it."
                       :int-parts (parse-integer (third parts)))
                 (substitute #\- #\, text))))))
 
+(defun count-applications (sexp counts)
+  "Add to COUNTS, a hash table from a name to a number, one for each application written in the
+program SEXP: each list that starts with a name, but for a LAMBDA, of which only the body is
+read. Returns COUNTS."
+  (when (consp sexp)
+    (if (eq (first sexp) 'lambda)
+        (count-applications (third sexp) counts)
+        (progn (when (symbolp (first sexp)) (incf (gethash (first sexp) counts 0)))
+               (dolist (part (rest sexp)) (count-applications part counts)))))
+  counts)
+
+(defun counts-alist (counts)
+  "The hash table COUNTS as the alist that *NAME-COUNTS* takes, most used first."
+  (sort (loop for name being the hash-keys of counts using (hash-value n) collect (cons name n))
+        #'> :key #'cdr))
+
 (defun seconds-since (start)
   (/ (- (get-internal-real-time) start) (float internal-time-units-per-second)))
 

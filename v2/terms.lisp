@@ -72,11 +72,27 @@ collector walks a weak table at its full capacity on every collection."
 (defun constant-entry-value (entry) (if (consp entry) (car entry) entry))
 (defun constant-entry-size (entry) (if (consp entry) (cdr entry) 1))
 
+(defun integer-code-bits (n)
+  "The bits of the integer N in the code for terms: the Elias-delta code of its place among the
+integers, as codec.lisp writes it (EMIT-POSITIVE of SIGNED-CODE). 0 takes 1 bit, 1 and -1 take 4,
+2 and 3 take 5, 4 to 7 take 8. A test holds the two to one count."
+  (let* ((place (if (minusp n) (* -2 n) (1+ (* 2 n))))
+         (width (integer-length place)) (length-width (integer-length width)))
+    (+ (1- length-width) length-width (1- width))))
+
 (defun constant-size (value type)
-  "The nodes that the constant VALUE counts for: its size in *CONSTANTS*, and otherwise one."
+  "The nodes that the constant VALUE counts for. A constant listed in *CONSTANTS* counts what its
+entry says. An integer that is not listed is not one the enumeration tries: a route read it off
+the rows (the decode row), or a program read from a file holds it. It is priced by the bits of
+its code: one node for as many bits as the constant 1 takes, and never less than one node. So -1
+counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner ruled this on
+2 December 2026, until evidence says otherwise. Any other constant counts one node."
   (let ((entry (find value (cdr (assoc type *constants* :test #'equal))
                      :key #'constant-entry-value :test #'equalp)))
-    (if entry (as-cost (constant-entry-size entry)) 1d0)))
+    (cond (entry (as-cost (constant-entry-size entry)))
+          ((and (eq type :int) (integerp value))
+           (as-cost (max 1 (/ (integer-code-bits value) (integer-code-bits 1)))))
+          (t 1d0))))
 
 (defun const (value type)
   (let ((size (constant-size value type)))
@@ -184,8 +200,8 @@ substitution, so the operator is looked up again."
 ;;; --- terms as s-expressions ---
 ;;;
 ;;; Written form: an integer for a numeric constant, TRUE and FALSE, (seq v1 v2 ...) for a
-;;; constant sequence, a symbol for a variable, ?name for a hole, (lambda (p1 p2) body), and
-;;; (operator arg ...).
+;;; constant sequence, a symbol for a variable, ?name for a hole, (lambda (p1 p2) body),
+;;; (operator arg ...), and (quote term) for a term that is a constant.
 
 (defun value->sexp (value type)
   (case (type-kind type)
@@ -193,6 +209,7 @@ substitution, so the operator is looked up again."
     (:seq (cons 'seq (map 'list (lambda (v) (value->sexp v (second type))) value)))
     (:tuple (cons 'tuple (mapcar #'value->sexp value (rest type))))
     (:fn (fnval-name value))
+    (:term (list 'quote (term->sexp value)))
     (t value)))
 
 (defun sexp->value (sexp type)

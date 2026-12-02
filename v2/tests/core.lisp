@@ -38,7 +38,10 @@
 (deftest test-terms
   (check (eq (pt '(+ x (* y 2))) (pt '(+ x (* y 2)))) "a term is stored once")
   (check (not (eq (pt '(+ x y)) (pt '(+ y x)))))
-  (check-equal 5 (term-size (pt '(+ x (* y 2)))))
+  ;; four nodes of one each, and the constant 2, which *CONSTANTS* does not list and which
+  ;; therefore counts by the bits of its code: a node and a quarter
+  (check-equal 5 (term-size (pt '(+ x (* y 1)))))
+  (check-equal 5.25d0 (term-size (pt '(+ x (* y 2)))))
   (check-equal :int (term-type (pt '(at xs (+ x 1)))))
   (check-equal '(:seq :int) (term-type (pt '(tabulate x (lambda (i) (* i i))))))
   (check-equal '(:seq :bool) (term-type (pt '(tabulate x (lambda (i) (< i y))))))

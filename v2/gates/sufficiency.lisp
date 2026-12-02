@@ -22,10 +22,15 @@
 ;;; exclude: the description without the truth is a small term with corrections, and such a
 ;;; rival is neither. So there is a second clause. A variant of the truth is the truth with one
 ;;; sub-term replaced by a parameter of the task or by a small constant of the same type. Every
-;;; variant that is a different function, as far as all the rows drawn can show, must be
-;;; contradicted by some given row; rows are added until each is. Two of the impostors that
+;;; variant that is a different function, as far as the rows drawn for this rule can show, must
+;;; be contradicted by some given row; rows are added until each is. Two of the impostors that
 ;;; searches returned are variants of this kind: a length with (length x1) replaced by 2, and a
 ;;; scan started from 4 in place of the first element.
+;;;
+;;; The rows drawn for this rule are the rows a task may be given and 200 judging rows, which
+;;; make-tasks.py draws for the purpose. The held-out rows are not read here. They score the
+;;; program that a search returns, so they take no part in choosing the rows it is given: until
+;;; 2 December 2026 this rule judged by them, and the outside audit objected.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (in-package #:lisploop2)
@@ -95,8 +100,10 @@ replaced by 2 is one of them."
     (let* ((name (getf form :name))
            (truth-sexp (getf (find name references :key (lambda (r) (getf r :name))) :program))
            (candidates (append (getf form :rows) (getf form :more-rows)))
+           (judging (or (getf form :judging)
+                        (error "~a has no judging rows: make the task files again (make tasks)" name)))
            (task (read-task name (getf form :params) (getf form :returns)
-                            (append candidates (getf form :held-out))))
+                            (append candidates judging)))
            (returns (task-returns task))
            (*library* (intersection names (symbols-in truth-sexp)))
            (*names-in-scope* (scope-names))
@@ -134,7 +141,7 @@ replaced by 2 is one of them."
                                                (task-rows task))))
                            (cond ((null d))                              ; the same function on every row
                                  ((< d (length candidates)) (setf by-variants (max by-variants (1+ d))))
-                                 (t (incf never)))))                     ; only a held-out row shows it
+                                 (t (incf never)))))                     ; only a judging row shows it
                        (max by-margin by-variants))))
           (setf (gethash name given-rows) rows)
           (push (list name truth-bits (margin *floor*) rows (margin rows) (and reached t)
@@ -147,7 +154,7 @@ replaced by 2 is one of them."
   (dolist (line lines)
     (destructuring-bind (name bits at-floor rows margin reached by-margin by-variants never) line
       (when (or (> rows *floor*) (not reached) (plusp never))
-        (format t "~16a ~12d ~18,1f ~10d ~12d ~6d ~12,1f~:[  MARGIN NOT REACHED~;~]~[~:;  ~:*~d variants differ only on held-out rows~]~%"
+        (format t "~16a ~12d ~18,1f ~10d ~12d ~6d ~12,1f~:[  MARGIN NOT REACHED~;~]~[~:;  ~:*~d variants differ only on judging rows~]~%"
                 (string-downcase name) bits at-floor by-margin by-variants rows margin reached never))))
   (format t "~%Tasks given more rows by the margin: ~d; by the variants: ~d.~%"
           (count-if (lambda (l) (> (seventh l) *floor*)) lines)

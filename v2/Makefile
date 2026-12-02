@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all vocabulary ceiling anatomy clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record clean
 
 all: test
 
@@ -78,7 +78,8 @@ library: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/library.lisp 100000000 | tee $(RESULTS_DIR)/library.txt
 
 # Not a gate: the ladder with 0, 20 and 40 distractors in scope, with a fit measured by its
-# place in the order of search and by the price of its names.
+# place in the order of search, by the flat price of its names, and by names priced by use.
+# The counts of use are read from gates/results/library.sexp, which `make library` writes.
 naming: baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/naming.lisp | tee $(RESULTS_DIR)/naming.txt
 
@@ -123,6 +124,14 @@ x4-all: tasks baseline-x3 | $(RESULTS_DIR)
 	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp $$arm || exit 1; \
 	done | tee $(RESULTS_DIR)/x4-all.txt
 
+# Not a gate: arm 2 of X4 under the evidence rule's two other measures of a fit, the flat price
+# of its names and names priced by use. The second reads what the plain arm wrote
+# (gates/results/x4-plain.txt), so run `make x4` or `make x4-all` first. About two minutes.
+x4-measures: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; for arm in names use; do \
+	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp $$arm || exit 1; \
+	done | tee $(RESULTS_DIR)/x4-measures.txt
+
 # Not a gate: the words the kernel chooses for the library it found, and their verb tables.
 vocabulary: | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/vocabulary.lisp | tee $(RESULTS_DIR)/vocabulary.txt
@@ -142,6 +151,12 @@ anatomy: | $(RESULTS_DIR)
 	set -o pipefail; for mode in all leafonly counts 2 4 8 16; do \
 	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/anatomy.lisp tentative 400 $$mode || exit 1; \
 	done | tee $(RESULTS_DIR)/anatomy.txt
+
+# Not a gate: the record of a search as two spaces of the store (plan section 7.4), read with
+# the group-by and the maps: one small task in full, then the held-out tasks of X4 in the default
+# search. Needs gates/results/library.sexp, which `make library` writes. About a minute.
+record: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 10000 --script gates/record.lisp | tee $(RESULTS_DIR)/record.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

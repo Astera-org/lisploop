@@ -258,16 +258,10 @@ reduction modulo p on the field of p elements."
 (defop left ((:tuple ?a ?b)) ?a (pair) (first pair))
 (defop right ((:tuple ?a ?b)) ?b (pair) (second pair))
 
-;;; (decode m r): the model M corrected by the residual R. On integers the correction is added.
-;;; On a sequence it is added to each element, R being one integer for all of them or a sequence
-;;; of the same length. The decode row of the refinement table proposes it when a candidate is a
-;;; near miss: R is then read off the candidate and the target, not searched for.
-(defop decode (:int :int) :int (m r) (+ m r))
-(defop decode ((:seq :int) :int) (:seq :int) (m r) (map 'simple-vector (lambda (e) (+ e r)) m))
-(defop decode ((:seq :int) (:seq :int)) (:seq :int) (m r)
-  (if (= (length m) (length r))
-      (map 'simple-vector #'+ m r)
-      (make-fault 'decode (list m r))))
+;;; There was an operator (decode m r) here, which added a residual R to an integer M, or to
+;;; every element of a sequence M, in one node. It was removed on 2 December 2026: the decode row
+;;; writes its correction with + and TABULATE (synth.lisp, RESIDUAL-PROPOSALS). A library file
+;;; written before that, with DECODE in a definition, can no longer be read.
 
 ;;; (call f a ...): apply a function-valued input.
 (defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))

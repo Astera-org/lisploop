@@ -96,9 +96,13 @@ list of (term grouping cells), and the cells spent."
                           :types (list :int :bool)))
          (ledger (make-ledger)) (seen (make-hash-table :test 'equalp)) (words '()))
     (add-leaf bank (var 'w type) values)
-    ;; 2 is in the grammar of words, though not of programs: a word is measured, not accepted
-    (dolist (c '(0 1 2)) (add-constant bank c :int))
-    (enumerate bank max-cost ledger most-positive-fixnum)
+    ;; 2 is in the grammar of words, though not of programs: a word is measured, not accepted.
+    ;; The three constants are listed for this bank, so that each counts one node in it. An
+    ;; integer that no list names counts by the bits of its code (terms.lisp, CONSTANT-SIZE),
+    ;; and without the list the 2 of this grammar would count a node and a quarter.
+    (let ((*constants* '((:int 0 1 2))))
+      (dolist (c '(0 1 2)) (add-constant bank c :int))
+      (enumerate bank max-cost ledger most-positive-fixnum))
     (loop for c across (bank-all bank)
           do (when (and (member (cls-type c) '(:int :bool))
                         ;; the table from a word's value to its label is read with EQL

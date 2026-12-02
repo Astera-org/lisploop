@@ -25,7 +25,7 @@
 ;;; charged in proportion to the bits moved. The meter below counts that, in the bit-cost model
 ;;; (the logarithmic cost criterion of the random-access machine):
 ;;;   a constant or an integer variable   the bits of its value, each time it is read
-;;;   + - < = decode                      the bits of the longer operand
+;;;   + - < =                             the bits of the longer operand
 ;;;   * / mod                             the product of the bits of the two operands
 ;;;   at                                  the bits of an address into the sequence, and the bits
 ;;;                                       of the element moved
@@ -47,7 +47,7 @@ of a sequence or a tuple, and one for anything else."
 
 (defun operation-energy (name args result)
   (case name
-    ((+ - < = decode) (reduce #'max (mapcar #'value-bits args)))
+    ((+ - < =) (reduce #'max (mapcar #'value-bits args)))
     ((* / mod) (* (value-bits (first args)) (value-bits (second args))))
     (at (+ (max 1 (integer-length (length (first args)))) (value-bits result)))
     (length (value-bits result))

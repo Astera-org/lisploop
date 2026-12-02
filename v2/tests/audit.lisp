@@ -350,3 +350,87 @@
       (let ((without (program '(+ - < =))))
         (check (not (and without (search "(* " (format nil "~a" without))))
                "a program multiplies though * is not among its operators")))))
+
+
+(deftest test-the-decode-row-writes-with-the-operators-of-the-search
+  ;; The row once returned (decode m r): one node that added a whole sequence, and one unit of
+  ;; work. It now writes the corrected term with + and tabulate, at the size those have, and it
+  ;; proposes nothing when + is not among the operators. The operator itself is removed.
+  (check (null (gethash 'decode *opdefs*)) "the operator decode is still defined")
+  (check (not (member 'decode (scope-names))))
+  (let ((*library* '()) (*solvers* '()) (*use-scan* nil)
+        (rows '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10)) (((5 5)) (12 12)))))
+    (flet ((program (grammar)
+             (let ((*grammar* grammar))
+               (outcome-program (solve-task (read-task 'aud-add-seven '((x0 (:seq :int))) '(:seq :int) rows)
+                                            :budget 2000000)))))
+      (let ((with (program *grammar*)))
+        (check-equal '(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 7))) (and with (term->sexp with)))
+        ;; seven nodes of tabulate, length, at and +, and two for the constant 7
+        (check-equal 9 (and with (nodes (term-size with)))))
+      (let ((without (program (remove '+ *grammar*))))
+        (check (not (and without (search "(+ " (format nil "~a" without))))
+               "a program adds though + is not among its operators")
+        (check (not (and without (search "decode" (string-downcase (format nil "~a" without))))))))))
+
+(deftest test-a-constant-that-is-not-listed-is-priced-by-its-bits
+  ;; A constant in *CONSTANTS* counts what its entry says. An integer that is not listed there is
+  ;; one that a route read off the rows. It counts one node for as many bits as the constant 1
+  ;; takes in the code for terms, and never less than one node (the owner's ruling of 2 December
+  ;; 2026). Until then it counted one node whatever its value.
+  (check-equal 1 (nodes (term-size (const 0 :int))))
+  (check-equal 1 (nodes (term-size (const 1 :int))))
+  (check-equal 1 (nodes (term-size (const -1 :int))))
+  (check-equal 1.25d0 (term-size (const 2 :int)))
+  (check-equal 1.25d0 (term-size (const -3 :int)))
+  (check-equal 2 (nodes (term-size (const 7 :int))))
+  (check-equal 3.5d0 (term-size (const 100 :int)))
+  ;; the count of bits is the codec's own
+  (loop for n from -300 to 300
+        do (check-equal (literal-bits n) (integer-code-bits n)))
+  ;; a listed constant keeps its listed size, whatever its bits
+  (let ((*constants* '((:int 0 1 (7 . 3)))))
+    (check-equal 3 (nodes (term-size (const 7 :int)))))
+  ;; a constant of another type counts one node, and the size of a term adds its constants in
+  (check-equal 1 (nodes (term-size (const t :bool))))
+  (check-equal 4 (nodes (term-size (app '+ (var 'x0 :int) (const 7 :int))))))
+
+(deftest test-the-word-grammar-lists-its-constants
+  ;; The grammar of words has the constants 0, 1 and 2, and each counts one node there, though 2
+  ;; is not among the constants of programs. When an unlisted constant came to be priced by its
+  ;; bits, the 2 of this grammar counted a node and a quarter, words of five nodes that hold it
+  ;; were no longer candidates, and the vocabulary changed without anyone asking it to.
+  (let ((words (candidate-words (vector 1 2 3 4 5 6 7 8 -1 -2 0 12) :int)))
+    (check (some (lambda (word) (search " 2" (format nil "~a" (first word)))) words)
+           "no candidate word uses the constant 2")
+    (check (every (lambda (word) (= (term-size (first word)) (ffloor (term-size (first word))))) words)
+           "a candidate word has a size that is not a whole number of nodes")))
+
+(deftest test-names-priced-by-use
+  ;; The measure :USE of *PRICE-BY-NAMES* (plan section 7.1, change 5): a name costs minus the
+  ;; logarithm of its share of the uses, each name in scope starting with one use. The prices
+  ;; are the lengths of a complete prefix code, a name used more is cheaper, and the size of a
+  ;; term does not depend on the counts, so the enumeration cannot either.
+  (let* ((*library* '()) (*name-counts* '((+ . 30) (at . 10)))
+         (names (scope-names)) (prices (use-prices)))
+    (check (< (abs (- 1 (loop for name in names sum (expt 2 (- (gethash name prices)))))) 1d-9)
+           "the prices by use are not the lengths of a complete prefix code")
+    (check (< (gethash '+ prices) (gethash 'at prices) (gethash '* prices)))
+    (check-equal (gethash '+ prices) (gethash t prices))
+    (check-equal (gethash '* prices) (gethash :unused prices))
+    (let* ((*names-in-scope* names) (*name-prices* prices)
+           (x (var 'x0 :int)) (flat (index-width (length names))))
+      (check (< (abs (- (use-adjustment (app '+ x x)) (- (gethash '+ prices) flat))) 1d-9))
+      (check (< (use-adjustment (app '+ x x)) (use-adjustment (app '* x x))))
+      (check-equal (term-size (app '+ x x)) (term-size (app '* x x)))))
+  ;; a search under the measure gives the program that the search by place gives
+  (let ((*library* '()) (*solvers* '())
+        (rows '(((1 2) 3) ((2 2) 4) ((-3 5) 2) ((0 7) 7) ((4 4) 8) ((9 -1) 8))))
+    (flet ((program (measure counts)
+             (let ((*price-by-names* measure) (*name-counts* counts))
+               (outcome-program (solve-task (read-task 'aud-sum-of-two '((x0 :int) (x1 :int)) :int rows)
+                                            :budget 2000000)))))
+      (let ((by-place (program nil '())) (by-use (program :use '((+ . 30)))) (flat (program t '())))
+        (check by-place)
+        (check (eq by-place by-use))
+        (check (eq by-place flat))))))

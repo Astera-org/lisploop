@@ -11,6 +11,12 @@
 ;;;   (:seq T)           a simple-vector of values of type T, so reading an element costs one unit
 ;;;   (:tuple T1 ... Tk) a Lisp list of k values
 ;;;   (:fn (T1 ...) R)   an FNVAL: a function-valued input, a library function, or a closure
+;;;   (:term T)          a term of type T, as a value: quoted code. The term may have holes.
+;;;
+;;; A reference to a row of another space:
+;;;   (:row S)           a row of the space S, as its number. A column of this type is a map into
+;;;                      S, and a map from S to S is an endomap. A row that has no image holds a
+;;;                      status.
 ;;;
 ;;; Statuses, in place of a value:
 ;;;   FAULT     the computation failed here; it records which operator failed on which arguments
@@ -88,6 +94,7 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 (defconstant +hash-mask+ #xFFFFFFFFF "Hashes are kept to 36 bits, so they stay fixnums.")
 
 (defun cell-hash (v)
+  (declare (notinline term-p term-id))   ; TERM is defined after this file
   (cond ((integerp v) (logand v #xFFFFFFF))
         ((null v) #x10000001)
         ((eq v t) #x10000002)
@@ -103,6 +110,8 @@ vectors, by identity, so two closures of one term over equal sequences would dif
         ((fuel-out-p v) #x10000004)
         ((pending-p v) (logior #x40000000 (name-hash (pending-call v))))
         ((fnval-p v) (logior #x50000000 (name-hash (fnval-name v))))
+        ;; a term is stored once, so two cells hold the same term exactly when they are EQL
+        ((term-p v) (logior #x60000000 (logand (term-id v) #xFFFFFFF)))
         (t (error "Not a cell: ~s" v))))
 
 (declaim (inline hash-mix))
@@ -128,6 +137,8 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 (defun gf (p) (list :gf p))
 (defun seq-of (type) (list :seq type))
 (defun fn-type (args res) (list :fn args res))
+(defun term-of (type) (list :term type))
+(defun row-of (space) (list :row space))
 
 (defun type-kind (type) (if (consp type) (first type) type))
 (defun gf-type-p (type) (and (consp type) (eq :gf (first type))))
@@ -164,6 +175,7 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
 
 (defun value-of-type-p (value type)
   "True when VALUE is a well-formed value of TYPE. Used at the boundary, where rows come in."
+  (declare (notinline term-p term-type space-n))   ; TERM and SPACE are defined after this file
   (case (type-kind type)
     (:int (integerp value))
     (:bool (or (eq value t) (null value)))
@@ -173,4 +185,6 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
     (:tuple (and (listp value) (= (length value) (length (rest type)))
                  (every #'value-of-type-p value (rest type))))
     (:fn (and (fnval-p value) (= (fnval-arity value) (length (second type)))))
+    (:term (and (term-p value) (equal (term-type value) (second type))))
+    (:row (and (integerp value) (<= 0 value) (< value (space-n (second type)))))
     (t nil)))

@@ -8,10 +8,16 @@
 
 ;;; --- spaces and maps ---
 
+(defvar *space-count* 0)
+
 (defstruct (space (:constructor %make-space))
   "A finite set of rows. PARENT and PMAP are set when the space was made from another: PMAP is
-the map back, a vector that gives, for each row of this space, a row of PARENT."
-  (n 0 :type fixnum) parent pmap name)
+the map back, a column of this space of type (:row PARENT). It is the one map that the space
+itself keeps. Any other column of row references is a map as well, and a space may have any
+number of them (REINDEX-ALONG, COLLECT-ALONG). ID is the space's own number. A space is named in
+the type of a row reference, and a type is part of the key that stores a term once: the number
+keeps two spaces of one size from being taken for one space there."
+  (id (incf *space-count*) :type fixnum) (n 0 :type fixnum) parent pmap name)
 
 (defmethod print-object ((s space) stream)
   (format stream "#<space ~@[~a ~]~d rows>" (space-name s) (space-n s)))
@@ -39,24 +45,38 @@ is a status is left out: a guard that has no value there selects nothing, as wit
                       'simple-vector)))
     (%make-space :n (length pmap) :parent space :pmap pmap :name name)))
 
-(defun reindex (child column)
-  "Move a column of the parent space along the map: each row of CHILD reads its parent's cell."
-  (map 'simple-vector (lambda (r) (svref column r)) (space-pmap child)))
+;;; A map is a column whose cells are rows of a space (plan section 5.2): the type (:row S). Two
+;;; operations move a column along a map, one each way. Reindexing one map along another
+;;; composes them. A map need not be total: a row without an image holds a status.
 
-(defun collect (child column)
-  "Move a column of CHILD back along the map: each parent row gathers the cells of its child
-rows, in order, as a sequence. A parent row with a child cell that is a status gets that status."
-  (let* ((n (space-n (space-parent child)))
-         (lists (make-array n :initial-element '()))
-         (bad (make-array n :initial-element nil)))
-    (loop for r across (space-pmap child) for v across column
-          do (if (status-p v)
-                 (unless (svref bad r) (setf (svref bad r) v))
-                 (push v (svref lists r))))
+(defun reindex-along (map column)
+  "Move COLUMN, a column of the space that MAP leads to, along MAP: each row reads the cell of the
+row it refers to. A row without an image gets the status that stands for one."
+  (map 'simple-vector (lambda (r) (if (status-p r) r (svref column r))) map))
+
+(defun collect-along (map n column)
+  "Move COLUMN back along MAP, which leads to a space of N rows: each of those rows gathers the
+cells of the rows that refer to it, in order, as a sequence. A row with a gathered cell that is a
+status gets that status. A row without an image is gathered nowhere."
+  (let ((lists (make-array n :initial-element '()))
+        (bad (make-array n :initial-element nil)))
+    (loop for r across map for v across column
+          do (cond ((status-p r))
+                   ((status-p v) (unless (svref bad r) (setf (svref bad r) v)))
+                   (t (push v (svref lists r)))))
     (let ((out (make-array n)))
       (dotimes (r n out)
         (setf (svref out r)
               (or (svref bad r) (coerce (reverse (svref lists r)) 'simple-vector)))))))
+
+(defun reindex (child column)
+  "Move a column of the parent space along the map: each row of CHILD reads its parent's cell."
+  (reindex-along (space-pmap child) column))
+
+(defun collect (child column)
+  "Move a column of CHILD back along the map: each parent row gathers the cells of its child
+rows, in order, as a sequence. A parent row with a child cell that is a status gets that status."
+  (collect-along (space-pmap child) (space-n (space-parent child)) column))
 
 (defun element-column (sequences index &optional (offset 0))
   "The column whose cell is element INDEX+OFFSET of the row's sequence, and a fault where that

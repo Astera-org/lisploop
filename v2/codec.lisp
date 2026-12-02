@@ -16,6 +16,9 @@
 ;;;              name has several in scope; each type variable that the expected result type does not
 ;;;              fix; then the arguments, each at its now known type
 ;;;   lambda     its body; the parameter types are known from the expected type
+;;; A hole is a leaf of the scope, as a variable is, and is written as one: a term with holes has a
+;;; code wherever its holes are in scope. A term that is a constant (quoted code) is written as a
+;;; term, in the scope where the constant stands.
 ;;;
 ;;; Bound variables are written by position, so their names cost nothing. The decoder names the
 ;;; parameters V0, V1, ... by depth of binding; CANONICAL-TERM gives any term those names.
@@ -61,16 +64,22 @@ the name of a primitive, once solved, cost every later use of the primitive one 
     (:seq (funcall emit 3 4) (emit-type (second type) emit))
     (:fn (funcall emit 3 5) (emit-positive (1+ (length (second type))) emit)
          (dolist (part (second type)) (emit-type part emit))
-         (emit-type (third type) emit))))
+         (emit-type (third type) emit))
+    (:term (funcall emit 3 6) (emit-type (second type) emit))))
 
-(defun emit-value (value type emit)
+(defun emit-value (value type emit &optional scope)
+  "Write VALUE, which has TYPE. SCOPE is for a value that holds a term: the variables and holes
+in scope where the value stands. A row of a space is written as its number among that space's
+rows; the type of a row has no code, since a code does not name a space."
   (ecase (type-kind type)
     (:int (emit-positive (signed-code value) emit))
     (:bool (funcall emit 1 (if value 1 0)))
     (:gf (funcall emit (index-width (second type)) value))
-    (:tuple (loop for item in value for part in (rest type) do (emit-value item part emit)))
+    (:tuple (loop for item in value for part in (rest type) do (emit-value item part emit scope)))
     (:seq (emit-positive (1+ (length value)) emit)
-          (loop for item across value do (emit-value item (second type) emit)))
+          (loop for item across value do (emit-value item (second type) emit scope)))
+    (:term (emit-term value (second type) scope emit))
+    (:row (funcall emit (index-width (space-n (second type))) value))
     (:fn (let ((names (operator-names)))
            (funcall emit (index-width (length names))
                     (or (position (fnval-name value) names)
@@ -85,18 +94,19 @@ the name of a primitive, once solved, cost every later use of the primitive one 
     (nreverse seen)))
 
 (defun typed-variables (scope type)
-  "The variables of SCOPE, a list of variable terms, that have TYPE, in order."
+  "The leaves of SCOPE, a list of variable and hole terms, that have TYPE, in order."
   (remove-if-not (lambda (v) (equal type (term-type v))) scope))
 
 (defun emit-term (term type scope emit)
   "Write TERM, which must have TYPE, given the variables in SCOPE (innermost binding first)."
   (assert (equal type (term-type term)) () "~a does not have type ~s" term type)
   (ecase (term-kind term)
-    (:var (let ((choices (typed-variables scope type)))
-            (funcall emit 2 0)
-            (funcall emit (index-width (length choices))
-                     (or (position term choices) (error "The variable ~a is not in scope" term)))))
-    (:const (funcall emit 2 1) (emit-value (term-head term) type emit))
+    ((:var :hole)
+     (let ((choices (typed-variables scope type)))
+       (funcall emit 2 0)
+       (funcall emit (index-width (length choices))
+                (or (position term choices) (error "The leaf ~a is not in scope" term)))))
+    (:const (funcall emit 2 1) (emit-value (term-head term) type emit scope))
     (:app (let* ((op (term-head term)) (def (op-def op)) (names (operator-names))
                  (overloads (overloads-in-scope (op-name op)))
                  (bindings (match-type (opdef-args def) (op-args op) nil))
@@ -165,16 +175,21 @@ unused code, and any code that is not the one the encoder writes for the decoded
                  (3 (cons :tuple (loop repeat (1- (positive)) collect (read-type))))
                  (4 (seq-of (read-type)))
                  (5 (let ((args (loop repeat (1- (positive)) collect (read-type))))
-                      (fn-type args (read-type))))))
-             (read-value (type)
+                      (fn-type args (read-type))))
+                 (6 (term-of (read-type)))))
+             (read-value (type scope depth)
                (ecase (type-kind type)
                  (:int (signed-decode (positive)))
                  (:bool (= 1 (take 1)))
                  (:gf (let ((v (take (index-width (second type)))))
                         (assert (< v (second type)) () "Unused field element") v))
-                 (:tuple (mapcar #'read-value (rest type)))
-                 (:seq (coerce (loop repeat (1- (positive)) collect (read-value (second type)))
+                 (:tuple (mapcar (lambda (part) (read-value part scope depth)) (rest type)))
+                 (:seq (coerce (loop repeat (1- (positive))
+                                     collect (read-value (second type) scope depth))
                                'simple-vector))
+                 (:term (read-term (second type) scope depth))
+                 (:row (let ((v (take (index-width (space-n (second type))))))
+                         (assert (< v (space-n (second type))) () "Unused row number") v))
                  (:fn (let* ((names (operator-names)) (k (take (index-width (length names)))))
                         (assert (< k (length names)) () "Unused operator code")
                         (let ((op (find-op (nth k names) (second type) nil)))
@@ -187,7 +202,7 @@ unused code, and any code that is not the one the encoder writes for the decoded
                            (k (take (index-width (length choices)))))
                       (assert (< k (length choices)) () "Unused variable code")
                       (nth k choices)))
-                 (1 (const (read-value type) type))
+                 (1 (const (read-value type scope depth) type))
                  (2 (let* ((names (operator-names)) (k (take (index-width (length names)))))
                       (assert (< k (length names)) () "Unused operator code")
                       (let* ((overloads (overloads-in-scope (nth k names)))

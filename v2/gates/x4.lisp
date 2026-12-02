@@ -42,6 +42,14 @@
 ;;;   counts     the library ordered by how often each function is used in the programs that
 ;;;              the plain arm returned on the tasks kept for counts (arm 4). It needs
 ;;;              gates/results/x4-plain.txt, which the plain arm writes.
+;;;   names      early, with a fit measured by the flat code of its term and not by its place in
+;;;              the search (*PRICE-BY-NAMES*). Not an arm of the plan: a measurement of the
+;;;              evidence rule.
+;;;   use        early, with a fit measured by the code of its term with each name priced by its
+;;;              share of the uses in the programs that the plain arm returned on the tasks
+;;;              kept for counts (the plan's price of a name, section 7.1, change 5). It needs
+;;;              gates/results/x4-plain.txt. The counts enter the bits of a fit only: the
+;;;              library keeps its order and the enumeration is that of the early arm.
 ;;; The plain arm runs every task. The others run the held-out tasks only.
 ;;; Each arm writes one line for each task to gates/results/x4-ARM.txt.
 ;;;
@@ -97,9 +105,20 @@ tasks kept for counts, most used first; names never used keep their order after 
     (values (stable-sort (copy-list names) #'> :key (lambda (name) (gethash name counts 0)))
             (count-if (lambda (name) (plusp (gethash name counts 0))) names))))
 
+(defun use-counts ()
+  "The count of applications of each name, the kernel's own operators and the library's, in the
+programs the plain arm returned on the tasks kept for counts: an alist, as *NAME-COUNTS* takes."
+  (let ((counts (make-hash-table)) (*package* (find-package '#:lisploop2)) (*read-eval* nil))
+    (with-open-file (in (results-path "x4-plain.txt"))
+      (loop for line = (read-line in nil) while line
+            do (let ((program (subseq line (+ 2 (position #\| line :from-end t)))))
+                 (when (and (search " counts " line) (plusp (length program)))
+                   (count-applications (read-from-string program) counts)))))
+    (counts-alist counts)))
+
 (defun library-order (arm names)
   (ecase arm
-    ((:plain :early :bylevel :ordered :labels :types :tentative) names)
+    ((:plain :early :bylevel :ordered :labels :types :tentative :names :use) names)
     (:shuffled1 (shuffled names 20261201))
     (:shuffled2 (shuffled names 20261202))
     (:counts (by-counts names))))
@@ -108,7 +127,8 @@ tasks kept for counts, most used first; names never used keep their order after 
   "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
   (let ((*library* (copy-list names))
         (*use-early-comparison* (cond ((eq arm :bylevel) :level)
-                                      ((member arm '(:early :ordered :labels :types :tentative)) t)))
+                                      ((member arm '(:early :ordered :labels :types :tentative :names :use)) t)))
+        (*price-by-names* (case arm (:names t) (:use :use)))
         (*label-mode* (case arm (:ordered :order) (:labels :filter)))
         (*defer-mode* (case arm (:types :types) (:tentative :labels))))
     (compact-terms)
@@ -120,7 +140,7 @@ tasks kept for counts, most used first; names never used keep their order after 
       (let ((n (ignore-errors (parse-integer argument))))
         (cond (n (push n numbers))
               ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative"
-                                  "shuffled1" "shuffled2" "counts")
+                                  "shuffled1" "shuffled2" "counts" "names" "use")
                        :test #'string=)
                (push (intern (string-upcase argument) :keyword) arms)))))
     (values (or (nreverse arms) '(:plain)) (nreverse numbers))))
@@ -144,6 +164,15 @@ tasks kept for counts, most used first; names never used keep their order after 
       (let ((rows '()) (t0 (get-internal-real-time)) (kinds '())
             (names (library-order arm names))
             (tasks (if (eq arm :plain) tasks (remove-if-not #'btask-held tasks))))
+        (when (eq arm :use)
+          (setf *name-counts* (use-counts))
+          (let* ((*library* (copy-list names)) (prices (use-prices)))
+            (format t "~%use: ~d applications of ~d names in the programs of the tasks kept for counts. A name costs ~d bits flat. By use: ~{~(~a~)~^, ~}; a name never used ~,1f bits.~%"
+                    (reduce #'+ *name-counts* :key #'cdr) (length *name-counts*)
+                    (index-width (length (scope-names)))
+                    (loop for (name) in (subseq *name-counts* 0 (min 8 (length *name-counts*)))
+                          collect (format nil "~a ~,1f" name (gethash name prices (gethash :unused prices))))
+                    (gethash :unused prices))))
         (when (eq arm :counts)
           (format t "~%counts: ~d of the ~d functions are used in the programs of the tasks kept for counts; the first ten in order: ~{~(~a~)~^ ~}~%"
                   (nth-value 1 (by-counts names)) (length names) (subseq names 0 10)))

@@ -131,6 +131,7 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
          (*task-problems* '())
          (*alternates* (make-hash-table :test 'eq))
          (*names-in-scope* (and *price-by-names* (scope-names)))
+         (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (constant (and (rest rows)
                         (loop for v in (task-params task) for k from 0
                               when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
@@ -190,6 +191,7 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
                                           k other)
                                   notes)
                             (setf status :underdetermined))))))
+        (when *record* (settle-record *record*))
         (make-outcome :status status :program program
                       :evidence (problem-evidence root)
                       :work (ledger-total ledger) :search-work search-work

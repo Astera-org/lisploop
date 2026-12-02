@@ -141,9 +141,18 @@ holder of the root problem, so a search that is resumed finds the banks it made 
   "While a task is being solved: a table from the smallest term of a class to a few other terms of
 the same size that denote the same column. They are the rivals that size cannot choose between.")
 (defvar *alternates-kept* 2 "How many alternates are kept for each class.")
+(defvar *record* nil
+  "When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
+and each step as it ends (plan section 7.4). When nil nothing is written. A search does the same
+work either way.")
+(defvar *stepping* nil "The problem whose step is in progress.")
 
 (defstruct (problem (:constructor %make-problem))
   label space leaves        ; LEAVES: list of (term . column), the context
+  parent                    ; the problem in whose step this one was posed, or nil for a root
+  construct                 ; how it was posed: the requirement of PARENT with the construct
+                            ; chosen there in its hole. HOLE is one of the holes of that term.
+  row                       ; its row in the record of the search, once the record has it
   type                      ; the type of the hole that this problem fills
   requirement               ; a Boolean term with holes, which must come out true on every one
                             ; of ROWS once its holes are filled (plan section 5.6)
@@ -244,14 +253,18 @@ where that cell is an integer, and any other value is written out."
 (defun cell-of-class (class r) "The reader for a hole on the class's own space." (svref (cls-col class) r))
 
 (defun make-problem (&rest keys)
-  (let ((p (apply #'%make-problem keys)))
+  (let ((p (apply #'%make-problem :parent *stepping* keys)))
     (cond ((problem-target p)
-           (setf (problem-hole p) (hole '?h (problem-type p))
-                 (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p)))
+           ;; the hole is the one the construct left open, where the caller names it
+           (unless (problem-hole p) (setf (problem-hole p) (hole '?h (problem-type p))))
+           (setf (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p)))
                  (problem-baseline p) (column-bits (problem-target p) (problem-type p))))
-          (t (assert (and (problem-requirement p) (problem-hole p) (problem-rows p)))))
+          (t (assert (and (problem-requirement p) (problem-hole p) (problem-rows p)))
+             ;; a requirement that was pulled back is itself the parent's with the construct in it
+             (unless (problem-construct p) (setf (problem-construct p) (problem-requirement p)))))
     (unless (problem-reader p) (setf (problem-reader p) #'cell-of-class))
     (push p *task-problems*)
+    (when *record* (record-problem p))
     p))
 
 (defun note-terms-still-held ()
@@ -420,24 +433,67 @@ in the second hole where there is one: a term without holes that is true on ever
   "How the description of a fit is measured. When nil: by its place in the order of search, one
 bit and the logarithm of the count of candidates compared before it. When true: by the code of
 its term (codec.lisp), in which each operator costs the bits to name one of the operators in
-scope. The first does not look at the term; the second does not look at the search. This is a
-switch for measurement: the plan's price of a name (section 6.4) would be built on the second.")
+scope. When :USE: by the same code with each name priced from counts of use (*NAME-COUNTS*),
+which is the plan's price of a name (section 7.1, change 5). The first does not look at the
+term; the other two do not look at the search. This is a switch for measurement.")
+
+(defvar *name-counts* '()
+  "For the measure :USE: an alist from an operator's name to the number of times that accepted
+programs applied it. The counts are read once, when a task starts (SOLVE-TASK), and they enter
+nothing but the bits of a fit at acceptance. No size of a term, no level of a bank and no order
+of enumeration depends on them, so changing them between tasks cannot disturb an enumeration.")
+
+(defvar *name-prices* nil
+  "For the measure :USE, while a task is solved: a hash table from each name in scope to its
+price in bits. Under the key T it holds the price of the cheapest name, and under :UNUSED the
+price of a name with no use.")
 
 (defun scope-names ()
   "The operator names a search may produce, in the order of their codes."
-  (sort (remove-duplicates (append *grammar* *library* (list 'if 'decode 'gather 'tuple)))
+  (sort (remove-duplicates (append *grammar* *library* (list 'if 'gather 'tuple)))
         #'string< :key #'symbol-name))
 
+(defun use-prices ()
+  "The price in bits of each name in scope under a code built from counts of use: minus the
+logarithm of the name's share of the uses. Every name in scope starts with one use, so a name
+never used has a price, and the prices are the lengths of a complete prefix code."
+  (let* ((names (scope-names)) (table (make-hash-table :test 'eq))
+         (uses (mapcar (lambda (name) (1+ (or (cdr (assoc name *name-counts*)) 0))) names))
+         (total (float (reduce #'+ uses) 1d0)))
+    (loop for name in names for use in uses
+          do (setf (gethash name table) (log (/ total use) 2)))
+    (setf (gethash t table) (loop for name in names minimize (gethash name table))
+          (gethash :unused table) (log total 2))
+    table))
+
+(defun use-adjustment (term)
+  "What pricing names by use adds to the flat code of TERM: for each application in it, the
+price of its name less the flat bits to pick one name in scope."
+  (let ((flat (index-width (length (operator-names)))) (sum 0d0))
+    (labels ((walk (term)
+               (case (term-kind term)
+                 (:app (incf sum (- (gethash (op-name (term-head term)) *name-prices*
+                                             (gethash :unused *name-prices*))
+                                    flat))
+                       (mapc #'walk (term-args term)))
+                 (:lam (walk (term-body term))))))
+      (walk term))
+    sum))
+
 (defun name-bits (p term)
-  "The bits of TERM's code, given the variables in scope at P."
-  (term-bits term (union (term-variables term)
-                         (loop for (leaf) in (problem-leaves p)
-                               when (eq :var (term-kind leaf)) collect leaf))))
+  "The bits of TERM's code, given the variables in scope at P. Under the measure :USE each
+name costs its price by use, in place of the flat bits to pick one name in scope."
+  (let ((bits (term-bits term (union (term-variables term)
+                                     (loop for (leaf) in (problem-leaves p)
+                                           when (eq :var (term-kind leaf)) collect leaf)))))
+    (if *name-prices* (+ bits (use-adjustment term)) bits)))
 
 (defun least-bits (size)
   "A lower bound on the code of any term of SIZE nodes: two bits for each node, and the price of
-a name for each application, of which a term of SIZE nodes has at least a third of SIZE - 1."
-  (+ (* 2 size) (* (index-width (length (operator-names))) (ceiling (1- size) 3))))
+a name for each application, of which a term of SIZE nodes has at least a third of SIZE - 1.
+The price of a name is the flat one, or under the measure :USE that of the cheapest name."
+  (+ (* 2 size) (* (if *name-prices* (gethash t *name-prices*) (index-width (length (operator-names))))
+                   (ceiling (1- size) 3))))
 
 (defun check-determined (owner)
   "Close OWNER as not determined by its rows once naming even an exact fit would be no shorter
@@ -702,7 +758,7 @@ chooses among: the places of the two classes in the bank's order, and the solver
                                     (* (1+ (cls-id other)) (1+ (cls-id class))
                                        (length *solvers*)))))))))))))))
 
-;;; --- the decode row: (decode m ?r), a near miss and the residual that corrects it ---
+;;; --- the decode row: a near miss m, and the residual r that corrects it ---
 
 (defun constant-offset (target column)
   "The integer d with TARGET = COLUMN + d in every cell, for columns of integers or of integer
@@ -751,52 +807,76 @@ sequences of matching lengths. Nil when there is none, or when no cell shows it.
 
 (defun residual-proposals (p class)
   "The decode row for the new CLASS m, a candidate that does not denote P's target. The residual
-that would correct it is read off the two columns and is not searched for. If it is one integer
-on every row, the proposal is (decode m c) with that integer as a literal: this is how a constant
-that is not among the leaves enters a program. For integers a constant factor gives (* m c)
-likewise, when * is among the operators of the search. For sequences a residual that is itself a
-class of the bank gives (decode m d).
+that would correct it is read off the two columns and is not searched for. The corrected term is
+written with the constructs of the search, at the size those have: (+ m r) for integers, and
+(tabulate (length m) (lambda (i) (+ (at m i) r))) for sequences, where r is added to each element
+and is (at r i) when the residual is itself a sequence. So the row finds a term ahead of its size
+and does not make it any smaller. If the residual is one integer on every row, r is that integer
+as a literal: this is how a constant that is not among the leaves enters a program. For integers a
+constant factor gives (* m c) likewise. For sequences a residual that is itself a class of the
+bank is named by that class's term. Nothing is proposed that the operators of the search cannot
+write.
 Returns a list of proposals, each a term with the number of alternatives that naming it chooses
-among: the place of m in the bank's order, and the code of the literal or the place of d."
+among: the place of m in the bank's order, and the code of the literal or the place of r."
   (let ((type (problem-type p)) (proposals '()))
     (when (or (eq type :int) (equal type (seq-of :int)))
       (let* ((target (problem-target p)) (column (cls-col class)) (term (cls-term class))
              (place (1+ (cls-id class)))
-             (offset (constant-offset target column)))
-        (charge *ledger* :decode (problem-n p))
-        (when (and offset (/= offset 0))
-          (push (cons (app 'decode term (const offset :int))
-                      (* place (expt 2 (literal-bits offset))))
-                proposals))
-        (when (eq type :int)
-          (let ((scale (constant-scale target column)))
-            (when (and scale (/= scale 0) (/= scale 1) (member '* *grammar*))
-              (push (cons (app '* term (const scale :int)) (* place (expt 2 (literal-bits scale))))
-                    proposals))))
-        (when (and (null offset) (equal type (seq-of :int)))
-          (let ((residual (elementwise-difference target column)))
-            (when residual
-              ;; the residual as a sequence may be a class of the bank
-              (let ((other (lookup (problem-bank p) residual type)))
-                (when other
-                  (push (cons (app 'decode term (cls-term other)) (* place (1+ (cls-id other))))
-                        proposals)))
-              ;; or it may be one integer on each row, and that integer a small class of the
-              ;; bank. Rows with an empty sequence show no integer, so this is a scan and not a
-              ;; probe; it is kept to classes of at most three nodes, and it is paid for.
-              (let ((per-row (row-offsets residual)))
-                (when per-row
-                  (let ((other (loop for c across (bank-all (problem-bank p))
-                                     while (<= (cls-size c) 3)
-                                     do (charge *ledger* :decode (problem-n p))
-                                     when (and (eq :int (cls-type c))
-                                               (every (lambda (want have) (or (null want) (eql want have)))
-                                                      per-row (cls-col c)))
-                                       return c)))
-                    (when other
-                      (push (cons (app 'decode term (cls-term other)) (* place (1+ (cls-id other))))
-                            proposals))))))))))
+             (offset (constant-offset target column))
+             ;; can the corrected term be written, and does M sit under a new binder safely?
+             (writable (and (member '+ *grammar*)
+                            (or (eq type :int)
+                                (and (subsetp '(tabulate length at) *grammar*) (binder-free-p term))))))
+        (flet ((corrected (model residual)
+                 (if (eq type :int)
+                     (app '+ model residual)
+                     (let ((i (bound-var (problem-depth p) :int)))
+                       (app 'tabulate (app 'length model)
+                            (lam (list i)
+                                 (app '+ (app 'at model i)
+                                      (if (eq :int (term-type residual)) residual (app 'at residual i)))))))))
+          (charge *ledger* :decode (problem-n p))
+          (when (and offset (/= offset 0) writable)
+            (push (cons (corrected term (const offset :int))
+                        (* place (expt 2 (literal-bits offset))))
+                  proposals))
+          (when (eq type :int)
+            (let ((scale (constant-scale target column)))
+              (when (and scale (/= scale 0) (/= scale 1) (member '* *grammar*))
+                (push (cons (app '* term (const scale :int)) (* place (expt 2 (literal-bits scale))))
+                      proposals))))
+          (when (and (null offset) (equal type (seq-of :int)) writable)
+            (let ((residual (elementwise-difference target column)))
+              (when residual
+                ;; the residual as a sequence may be a class of the bank
+                (let ((other (lookup (problem-bank p) residual type)))
+                  (when (and other (binder-free-p (cls-term other)))
+                    (push (cons (corrected term (cls-term other)) (* place (1+ (cls-id other))))
+                          proposals)))
+                ;; or it may be one integer on each row, and that integer a small class of the
+                ;; bank. Rows with an empty sequence show no integer, so this is a scan and not a
+                ;; probe; it is kept to classes of at most three nodes, and it is paid for.
+                (let ((per-row (row-offsets residual)))
+                  (when per-row
+                    (let ((other (loop for c across (bank-all (problem-bank p))
+                                       while (<= (cls-size c) 3)
+                                       do (charge *ledger* :decode (problem-n p))
+                                       when (and (eq :int (cls-type c))
+                                                 (every (lambda (want have) (or (null want) (eql want have)))
+                                                        per-row (cls-col c)))
+                                         return c)))
+                      (when (and other (binder-free-p (cls-term other)))
+                        (push (cons (corrected term (cls-term other)) (* place (1+ (cls-id other))))
+                              proposals)))))))))))
     proposals))
+
+(defun binder-free-p (term)
+  "True when TERM holds no lambda. Bound variables are named by their depth, so only such a term
+can be put under a new binder as it stands."
+  (case (term-kind term)
+    (:lam nil)
+    (:app (every #'binder-free-p (term-args term)))
+    (t t)))
 
 (defun row-offsets (residual)
   "For a column of integer sequences each of whose rows repeats one integer: the column of those
@@ -1035,9 +1115,9 @@ for a conditional."
                ;; when names are priced: no term of a larger size can be cheap enough any more
                (when (and *price-by-names* *use-evidence* target (active-p p) (not (problem-held p))
                           (>= (least-bits (funcall next-cost)) (problem-baseline p)))
-                 (push (format nil "~a: a term of ~d nodes costs at least ~d bits to name, and the best description without one takes ~,1f bits"
+                 (push (format nil "~a: a term of ~d nodes costs at least ~,1f bits to name, and the best description without one takes ~,1f bits"
                                (problem-label p) (nodes (funcall next-cost))
-                               (nodes (least-bits (funcall next-cost))) (problem-baseline p))
+                               (least-bits (funcall next-cost)) (problem-baseline p))
                        *task-notes*)
                  (setf (problem-undetermined p) t))
                ;; a size is complete: look for a conditional among the classes so far
@@ -1173,8 +1253,12 @@ output's positions."
   (let* ((target (problem-target p)) (space (problem-space p))
          (lengths (map 'simple-vector #'length target))
          (index (bound-var (problem-depth p) :int))
+         (count (hole '?n :int)) (element (hole '?e (second (problem-type p))))
          (length-problem (make-problem :label "length" :space space :leaves (problem-leaves p)
-                                       :type :int :target lengths :depth (problem-depth p)))
+                                       :type :int :target lengths :depth (problem-depth p)
+                                       :hole count
+                                       :construct (pull-back p (app 'tabulate count
+                                                                    (lam (list index) element)))))
          (element-problem nil))
     (make-route
      :name :tabulate
@@ -1200,7 +1284,10 @@ output's positions."
                                                     (pulled-leaves positions (problem-leaves p)))
                                       :type (second (problem-type p))
                                       :target (element-column (reindex positions target) index-column)
-                                      :depth (1+ (problem-depth p))))))
+                                      :depth (1+ (problem-depth p))
+                                      :hole element
+                                      :construct (pull-back p (app 'tabulate (problem-solution length-problem)
+                                                                   (lam (list index) element)))))))
               (step-problem element-problem budget)
               (cond ((problem-solution element-problem)
                      (offer p (app 'tabulate (problem-solution length-problem)
@@ -1285,11 +1372,15 @@ share one bank."
        (lambda ()
          (multiple-value-bind (positions index-column) (funcall unnest)
            (and (plusp (space-n positions))
-                (let ((kept (map 'simple-vector #'leftmost-alignment target column)))
+                (let ((kept (map 'simple-vector #'leftmost-alignment target column))
+                      (slot (hole '?keep :bool)))
                   (make-problem :label "keep, aligned" :space positions :type :bool
                                 :leaves (cons (cons index index-column)
                                               (pulled-leaves positions (problem-leaves p)))
                                 :depth (1+ (problem-depth p))
+                                :hole slot
+                                :construct (pull-back p (app 'gather xs (app 'where (app 'length xs)
+                                                                             (lam (list index) slot))))
                                 :target (map 'simple-vector (lambda (js j) (and (member j js) t))
                                              (reindex positions kept) index-column))))))
        (lambda (sub)
@@ -1309,12 +1400,16 @@ positions of xs in increasing order: ?keep has an exact target on the positions 
          (multiple-value-bind (positions index-column)
              (explode space (map 'simple-vector #'length column) :name :input-positions)
            (and (plusp (space-n positions))
-                (make-problem :label "keep" :space positions :type :bool
-                              :leaves (cons (cons index index-column)
-                                            (pulled-leaves positions (problem-leaves p)))
-                              :depth (1+ (problem-depth p))
-                              :target (map 'simple-vector (lambda (y j) (and (find j y) t))
-                                           (reindex positions target) index-column)))))
+                (let ((slot (hole '?keep :bool)))
+                  (make-problem :label "keep" :space positions :type :bool
+                                :leaves (cons (cons index index-column)
+                                              (pulled-leaves positions (problem-leaves p)))
+                                :depth (1+ (problem-depth p))
+                                :hole slot
+                                :construct (pull-back p (app 'where (app 'length xs)
+                                                             (lam (list index) slot)))
+                                :target (map 'simple-vector (lambda (y j) (and (find j y) t))
+                                             (reindex positions target) index-column))))))
        (lambda (sub)
          (offer p (app 'where (app 'length xs) (lam (list index) (problem-solution sub)))
                 :evidence (or (problem-evidence sub) 0)))))))
@@ -1364,6 +1459,10 @@ any term of the context that, given to the step with the first element, yields t
                      (and (plusp (space-n later))
                           (make-problem
                            :label "step" :space later :type (term-type acc) :depth (+ 2 depth)
+                           :hole (hole '?step (term-type acc))
+                           :construct (pull-back p (app 'scan (hole '?start (term-type acc))
+                                                        (lam (list acc x) (hole '?step (term-type acc)))
+                                                        xs))
                            :leaves (list* (cons acc (reindex later (element-column outputs index -1)))
                                           (cons x (reindex later (element-column inputs index)))
                                           (pulled-leaves later (pulled-leaves positions (problem-leaves p))))
@@ -1523,12 +1622,16 @@ NAME over one count share one space, and so one bank of element classes (section
 ;;; --- the tuple row ---
 
 (defun tuple-route (p)
-  "(tuple ?a ?b): one requirement for each slot."
+  "(tuple ?s0 ?s1): one requirement for each slot."
   (let* ((target (problem-target p)) (types (rest (problem-type p)))
-         (parts (loop for type in types for k from 0
+         (slots (loop for type in types for k from 0
+                      collect (hole (intern (format nil "?S~d" k) '#:lisploop2) type)))
+         (construct (pull-back p (apply #'app 'tuple slots)))
+         (parts (loop for type in types for slot in slots for k from 0
                       collect (make-problem :label (format nil "slot ~d" k)
                                             :space (problem-space p) :leaves (problem-leaves p)
                                             :type type :depth (problem-depth p)
+                                            :hole slot :construct construct
                                             :target (map 'simple-vector (lambda (v) (nth k v)) target)))))
     (make-route
      :name :tuple
@@ -1601,6 +1704,7 @@ only leaves."
                      :space (make-space count :name :groups)
                      :leaves (loop for c in classes collect (cons (cls-term c) (funcall pick (cls-col c))))
                      :type (problem-type p) :depth (problem-depth p)
+                     :hole (problem-hole p) :construct (problem-requirement p)
                      :target (funcall pick (problem-target p))
                      :environments (map 'list (lambda (r) (nth r environments)) first-row)
                      :projected t))
@@ -1745,14 +1849,21 @@ ruled out, and it was wrong on 92 of 200 held-out inputs."
 (defun step-problem (p budget)
   "Take the one step under P that is predicted to be cheapest, within BUDGET. The first step
 also makes P's routes, and what that costs is part of the step."
-  (let ((before (ledger-total *ledger*)) (held (problem-held p)))
+  (let ((before (ledger-total *ledger*)) (held (problem-held p))
+        (classes *classes-stored*) (*stepping* p))
     (unless (problem-routes p) (setf (problem-routes p) (make-routes p)))
     (settle p)
+    ;; a problem that the making of its routes closed has no step: its work is a row all the same
+    (when (and *record* (closed-p p) (> (ledger-total *ledger*) before))
+      (record-step p nil nil (- (ledger-total *ledger*) before) (- *classes-stored* classes) t))
     (unless (closed-p p)
       (let* ((route (first (sort (copy-list (live-routes p)) #'<
                                  :key (lambda (r) (funcall (route-cost r))))))
-             (predicted (and *trace-steps* (funcall (route-cost route))))
+             (predicted (and (or *trace-steps* *record*) (funcall (route-cost route))))
              (status (funcall (route-step route) budget)))
+        (when *record*
+          (record-step p route predicted (- (ledger-total *ledger*) before)
+                       (- *classes-stored* classes) (eq status :exhausted)))
         (when *trace-steps*
           (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
                   (problem-label p) (route-name route) predicted (- (ledger-total *ledger*) before)
