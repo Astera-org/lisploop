@@ -101,7 +101,11 @@
       (ablate "without the evidence rule"
               (lambda () (let ((*use-evidence* nil)) (run-ladder specs :label "no evidence rule"))))
       (ablate "accepting the first fit, without confirming it against smaller terms"
-              (lambda () (let ((*confirm-ratio* 0)) (run-ladder specs :label "no confirmation")))))
+              (lambda () (let ((*confirm-ratio* 0)) (run-ladder specs :label "no confirmation"))))
+      (ablate "without the early comparison: a candidate is compared only once its level is stored"
+              (lambda () (let ((*use-early-comparison* nil)) (run-ladder specs :label "no early comparison"))))
+      (ablate "with each level in passes, ranked by type (this one adds a mechanism, and is off by default)"
+              (lambda () (let ((*defer-mode* :types)) (run-ladder specs :label "passes by type")))))
 
     ;; 4. what the size-order rule costs, with and without the look-ahead
     (format t "~%~%=== 4. The size-order rule and the look-ahead ===~%")

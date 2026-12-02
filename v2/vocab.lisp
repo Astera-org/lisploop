@@ -17,7 +17,9 @@
 
 (defstruct word
   seq-term seq-cells      ; the term over W for a sequence, and its table from a value to a label
-  int-term int-cells)     ; the same for an integer: the word matched to it (section 6.5, step 4)
+  int-term int-cells)     ; the same for an integer: the word matched to it (section 6.5, step 4).
+                          ; A two-part word has a list of two terms here, and a table from the
+                          ; value of the first to a table from the value of the second to a label
 
 (defstruct vocabulary
   words                   ; a list of WORDs
@@ -116,9 +118,8 @@ list of (term grouping cells), and the cells spent."
             do (when (plusp c) (let ((p (/ c (float total 1d0)))) (decf h (* p (log p 2d0)))))))
     h))
 
-(defun told-share (pairs)
-  "PAIRS is a list of (key . label), each one observation. The share of the uncertainty about the
-label that knowing the key removes: 1 - H(label | key) / H(label), and 0 when the label does not vary."
+(defun label-entropies (pairs)
+  "PAIRS is a list of (key . label), each one observation. Returns H(label) and H(label | key), in bits."
   (let ((by-key (make-hash-table)) (all (make-array 16 :initial-element 0)) (n 0))
     (loop for (key . label) in pairs
           do (incf n)
@@ -126,14 +127,53 @@ label that knowing the key removes: 1 - H(label | key) / H(label), and 0 when th
              (incf (svref (or (gethash key by-key)
                               (setf (gethash key by-key) (make-array 16 :initial-element 0)))
                           label)))
-    (let ((h (entropy all)))
-      (if (< h 1d-9)
-          0d0
-          (let ((conditional 0d0))
-            (maphash (lambda (key counts) (declare (ignore key))
-                       (incf conditional (* (/ (reduce #'+ counts) (float n 1d0)) (entropy counts))))
-                     by-key)
-            (- 1d0 (/ conditional h)))))))
+    (let ((conditional 0d0))
+      (maphash (lambda (key counts) (declare (ignore key))
+                 (incf conditional (* (/ (reduce #'+ counts) (float n 1d0)) (entropy counts))))
+               by-key)
+      (values (entropy all) conditional))))
+
+(defun told-share (pairs)
+  "The share of the uncertainty about the label that knowing the key removes:
+1 - H(label | key) / H(label), and 0 when the label does not vary."
+  (multiple-value-bind (h conditional) (label-entropies pairs)
+    (if (< h 1d-9) 0d0 (- 1d0 (/ conditional h)))))
+
+(defun told-bits (pairs)
+  "The bits of the label that knowing the key tells: H(label) - H(label | key). A label that
+hardly varies can have a large share of it told and still be told in very few bits."
+  (multiple-value-bind (h conditional) (label-entropies pairs)
+    (max 0d0 (- h conditional))))
+
+(defun two-part-words (candidates max-labels)
+  "The two-part words over CANDIDATES, each (term grouping cells) as CANDIDATE-WORDS gives them:
+the values of two terms of at most four nodes each, taken together (plan section 6.5, step 1).
+One is kept when it has between two and MAX-LABELS labels and groups the values as no candidate
+before it does. Returns a list of ((term term) grouping cells), where CELLS is a table from the
+value of the first term to a table from the value of the second to the label."
+  (let ((small (remove-if (lambda (c) (> (term-size (first c)) 4)) candidates))
+        (seen (make-hash-table :test 'equalp)) (out '()))
+    (dolist (c candidates) (setf (gethash (second c) seen) t))
+    (loop for (a . rest) on small
+          do (dolist (b rest)
+               (let ((ids (make-hash-table)) (groups (make-array (length (second a)))))
+                 (loop for ga across (second a) for gb across (second b) for i from 0
+                       do (setf (svref groups i)
+                                (or (gethash (+ (* 16 ga) gb) ids)
+                                    (setf (gethash (+ (* 16 ga) gb) ids) (hash-table-count ids)))))
+                 (when (and (<= 2 (hash-table-count ids) max-labels) (not (gethash groups seen)))
+                   (setf (gethash groups seen) t)
+                   (let ((cells (make-hash-table)))
+                     (maphash (lambda (key-a ga)
+                                (let ((inner (make-hash-table)))
+                                  (maphash (lambda (key-b gb)
+                                             (let ((label (gethash (+ (* 16 ga) gb) ids)))
+                                               (when label (setf (gethash key-b inner) label))))
+                                           (third b))
+                                  (setf (gethash key-a cells) inner)))
+                              (third a))
+                     (push (list (list (first a) (first b)) groups cells) out))))))
+    (nreverse out)))
 
 (defun labels-key (labels) (let ((key 0)) (dolist (l labels key) (setf key (+ (* 16 key) l)))))
 
@@ -150,10 +190,16 @@ after, so nothing is skipped. Nil: the vocabulary is not read.")
   "Candidates that the tables excluded, candidates compared, and answers that the tables had
 excluded and the fallback found: counted across searches, for measurement.")
 
-(defun build-vocabulary (names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201))
+(defun build-vocabulary (names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
+                                    (int-score :bits) (int-labels 8) (int-parts 1))
   "Choose WORDS words for the library NAMES and build their verb tables. REPEAT is the threshold
 of repetition: a word is passed over when a word already chosen removes all but that share of
-the uncertainty about its label."
+the uncertainty about its label. Three options are for the integer word that each word is given.
+INT-SCORE is how a candidate for it is scored: :BITS, by the bits of its label that the labels of
+the arguments tell, or :SHARE, by the share of the uncertainty about its label that they remove.
+The share is the plan's score (section 6.5, step 4). It chose words of two labels that hardly
+vary, such as whether the value is zero, and the bits choose words of six. INT-LABELS is the
+most labels the word may have, at most 15. INT-PARTS is 2 when two-part words are candidates as well."
   (let* ((t0 (get-internal-real-time)) (cells 0) (notes '()))
     (multiple-value-bind (samples spent) (observe-library names :rows rows :seed seed)
       (incf cells spent)
@@ -195,7 +241,7 @@ the uncertainty about its label."
                    (let* ((pool (cdr (assoc kind pools))) (v (make-array (hash-table-count pool))))
                      (maphash (lambda (value index) (setf (svref v index) value)) pool)
                      v))
-                 (score (seq-groups int-groups filter)
+                 (score (seq-groups int-groups filter &optional (measure #'told-share))
                    ;; the mean, over the operators that FILTER admits, of the share told
                    (let ((by-op (make-hash-table :test 'eq)))
                      (loop for (op kinds result places out) in observations
@@ -205,16 +251,23 @@ the uncertainty about its label."
                                   (push (cons (labels-key (mapcar #'label kinds places)) (label result out))
                                         (gethash (op-name op) by-op)))))
                      (let ((shares '()))
-                       (maphash (lambda (name pairs) (declare (ignore name)) (push (told-share pairs) shares)) by-op)
+                       (maphash (lambda (name pairs) (declare (ignore name)) (push (funcall measure pairs) shares)) by-op)
                        (if shares (/ (reduce #'+ shares) (length shares)) 0d0)))))
             (let* ((seq-values (pool-values :seq)) (int-values (pool-values :int)))
               (multiple-value-bind (seq-candidates spent) (candidate-words seq-values (seq-of :int))
                 (incf cells spent)
-                (multiple-value-bind (int-candidates spent) (candidate-words int-values :int)
+                (multiple-value-bind (int-candidates spent)
+                    (candidate-words int-values :int :max-labels (min int-labels 15))
                   (incf cells spent)
+                  (when (= int-parts 2)
+                    (setf int-candidates
+                          (append int-candidates (two-part-words int-candidates (min int-labels 15)))))
                   (push (format nil "~:d probe observations; ~:d sequence values and ~:d integers; ~:d candidate words on sequences and ~:d on integers"
                                 (length observations) (length seq-values) (length int-values)
                                 (length seq-candidates) (length int-candidates))
+                        notes)
+                  (push (format nil "integer words: scored by ~(~a~), at most ~d labels, ~:[single terms~;single terms and two-part words~]"
+                                int-score (min int-labels 15) (= int-parts 2))
                         notes)
                   ;; sequence words: scored on the operators that take sequences to a sequence
                   (let* ((scored (sort (loop for (term groups table) in seq-candidates
@@ -245,11 +298,14 @@ the uncertainty about its label."
                                             (loop for (int-term int-groups int-table) in int-candidates
                                                   do (let ((s (score groups int-groups
                                                                      (lambda (kinds result)
-                                                                       (and (eq result :int) (member :seq kinds))))))
+                                                                       (and (eq result :int) (member :seq kinds)))
+                                                                     (if (eq int-score :bits) #'told-bits #'told-share))))
                                                        (when (> s best-share)
                                                          (setf best-share s best (list int-term int-groups int-table)))))
-                                            (push (format nil "word ~a, share told ~,2f; with it on integers ~a, share told ~,2f"
-                                                          term share (first best) best-share)
+                                            (push (format nil "word ~a, share told ~,2f; with it on integers ~:[~a~;~{~a~^ and ~}~], ~:[share~;bits~] told ~,2f, ~d labels"
+                                                          term share (consp (first best)) (first best)
+                                                          (eq int-score :bits) best-share
+                                                          (if best (1+ (reduce #'max (second best))) 0))
                                                   notes)
                                             (list (make-word :seq-term term :seq-cells table
                                                              :int-term (first best) :int-cells (third best))
@@ -280,10 +336,12 @@ the uncertainty about its label."
       (cond ((simple-vector-p value) (values (word-seq-term word) (word-seq-cells word)))
             ((integerp value) (values (word-int-term word) (word-int-cells word)))
             (t (values nil nil)))
-    (if (null term)
-        +other+
-        (let ((cell (run-term term (list (cons 'w value)) :fuel 10000)))
-          (or (gethash (cell-label-key cell) cells) +other+)))))
+    (flet ((key (term) (cell-label-key (run-term term (list (cons 'w value)) :fuel 10000))))
+      (cond ((null term) +other+)
+            ;; a two-part word
+            ((consp term) (let ((inner (gethash (key (first term)) cells)))
+                            (or (and inner (gethash (key (second term)) inner)) +other+)))
+            (t (or (gethash (key term) cells) +other+))))))
 
 (defun column-labels (vocabulary column)
   "For each word of VOCABULARY, the labels of the cells of COLUMN: a list of vectors."
@@ -353,13 +411,26 @@ a column of a type that the words are not for all read +OTHER+. Returns also the
         (loop for word in words for j from 0
               do (let ((term (if (eq kind :seq) (word-seq-term word) (word-int-term word)))
                        (cells (if (eq kind :seq) (word-seq-cells word) (word-int-cells word))))
-                   (when term
-                     (multiple-value-bind (values spent) (term-column term space leaves memo)
-                       (incf work (+ spent n))
-                       (dotimes (r n)
-                         (unless (status-p (svref column r))
-                           (setf (svref out (+ (* j n) r))
-                                 (gethash (cell-label-key (svref values r)) cells +other+))))))))))
+                   (cond ((null term))
+                         ;; a two-part word
+                         ((consp term)
+                          (multiple-value-bind (a spent-a) (term-column (first term) space leaves memo)
+                            (multiple-value-bind (b spent-b) (term-column (second term) space leaves memo)
+                              (incf work (+ spent-a spent-b n))
+                              (dotimes (r n)
+                                (unless (status-p (svref column r))
+                                  (let ((inner (gethash (cell-label-key (svref a r)) cells)))
+                                    (setf (svref out (+ (* j n) r))
+                                          (if inner
+                                              (gethash (cell-label-key (svref b r)) inner +other+)
+                                              +other+))))))))
+                         (t
+                          (multiple-value-bind (values spent) (term-column term space leaves memo)
+                            (incf work (+ spent n))
+                            (dotimes (r n)
+                              (unless (status-p (svref column r))
+                                (setf (svref out (+ (* j n) r))
+                                      (gethash (cell-label-key (svref values r)) cells +other+)))))))))))
     (values out work)))
 
 (defstruct aim

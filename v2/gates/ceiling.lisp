@@ -1,7 +1,7 @@
 ;;; Not a gate: what putting off the level below the answer could save (plan section 7.2, step 2).
 ;;;
 ;;;   sbcl --dynamic-space-size 20000 --script gates/x4.lisp bylevel
-;;;   sbcl --dynamic-space-size 20000 --script gates/ceiling.lisp
+;;;   sbcl --dynamic-space-size 20000 --script gates/ceiling.lisp [words=SCORE,LABELS,PARTS]
 ;;;
 ;;; For each held-out task that the early comparison, made level by level, solved soundly with a
 ;;; term found by enumeration, a bank is built as the search builds it and enumerated to the
@@ -127,11 +127,13 @@ plist, or nil when PROGRAM is not a term that enumeration finds at a level above
 (let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
        (names (mapcar #'entry-name entries))
        (*library* (copy-list names))
-       (vocabulary (build-vocabulary names))
+       (vocabulary (apply #'build-vocabulary names (vocabulary-options)))
        (forms (make-hash-table)))
   (dolist (form (read-forms (results-path "tasks/battery.sexp")))
     (setf (gethash (getf form :name) forms) form))
   (format t "The ceiling of putting off the level below the answer, on the held-out tasks that the early comparison, made level by level, solved soundly.~%")
+  (format t "The vocabulary: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds vocabulary)
+          (vocabulary-cells vocabulary) (vocabulary-notes vocabulary))
   (let ((measured '()) (skipped 0) (t0 (get-internal-real-time)))
     (loop for (name operators verdict cells text) in (early-lines)
           do (when (eq verdict 'sound)

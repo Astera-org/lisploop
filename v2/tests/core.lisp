@@ -205,39 +205,96 @@
       (check-equal (ledger-total ledger) (ledger-total l4))
       (check-equal (bank-size whole) (bank-size bank)))))
 
-(deftest test-enumeration-in-two-passes
-  ;; A bank's DEFER function puts candidates off to a second pass of their level. The bank that
-  ;; results holds the same columns at the same sizes, and the work is the same. Between the
-  ;; passes the level is incomplete.
+(deftest test-enumeration-in-passes
+  ;; A bank's DEFER function gives each candidate a rank, and a level is enumerated in one pass
+  ;; for each rank given. The bank that results holds the same columns at the same sizes, and
+  ;; the work is the same. Between two passes the level is incomplete.
   (let* ((rows (xyz-rows 32 7))
          (whole (rows-bank rows '(x y z) '(+ * -) :constants '(0 1)))
          (ledger (make-ledger)))
     (enumerate whole 6 ledger most-positive-fixnum)
-    (dolist (slice (list most-positive-fixnum 53))
-      (let ((bank (rows-bank rows '(x y z) '(+ * -) :constants '(0 1))) (l2 (make-ledger))
-            (k 0) (first-passes 0))
-        ;; every third candidate waits
-        (setf (bank-defer bank) (lambda (op args) (declare (ignore op args)) (zerop (mod (incf k) 3))))
-        (loop for status = (enumerate bank 6 l2 slice)
-              do (when (eq status :first-pass)
-                   (incf first-passes)
-                   (check (between-passes-p bank (cursor-size (bank-cursor bank))))
-                   (check (< (bank-done bank) (cursor-size (bank-cursor bank))))
-                   (check (plusp (bank-waiting bank))))
-              until (eq status :done))
-        (check (plusp first-passes))
-        (check (plusp (bank-put-off bank)))
-        (check-equal 0 (bank-waiting bank))
-        (check-equal (ledger-total ledger) (ledger-total l2) "the same work")
-        (check-equal (bank-candidates whole) (bank-candidates bank))
-        (check-equal (bank-size whole) (bank-size bank))
-        ;; the same columns at the same sizes; only the order within a level differs
-        (check (every (lambda (c)
-                        (let ((other (lookup bank (cls-col c))))
-                          (and other (= (cls-size c) (cls-size other)))))
-                      (bank-all whole)))
-        (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all bank) (subseq (bank-all bank) 1)))
-        (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all bank)))))))
+    (loop for (ranks slice) in (list (list 2 most-positive-fixnum) (list 2 53)
+                                     (list 5 most-positive-fixnum) (list 5 53))
+          do (let ((bank (rows-bank rows '(x y z) '(+ * -) :constants '(0 1))) (l2 (make-ledger))
+                   (k 0) (passes 0) (most 0) (at nil))
+               (setf (bank-defer bank)
+                     (if (= ranks 2)
+                         ;; as a predicate: every third candidate waits for a second pass
+                         (lambda (op args) (declare (ignore op args)) (zerop (mod (incf k) 3)))
+                         ;; as a rank: five passes, and the ranks need not be consecutive
+                         (lambda (op args) (declare (ignore op args)) (* 7 (mod (incf k) ranks)))))
+               (loop for status = (enumerate bank 6 l2 slice)
+                     do (when (eq status :pass)
+                          (let ((level (cursor-size (bank-cursor bank))))
+                            (incf passes)
+                            (check (between-passes-p bank level))
+                            (check (< (bank-done bank) level))
+                            (check (plusp (bank-waiting bank)))
+                            (check-equal (passes-over bank level) (length (cdr (bank-pass-starts bank))))
+                            (setf most (max most (passes-over bank level)))
+                            ;; the classes of the passes that are over lie below the last start
+                            (check (apply #'<= (append (cdr (bank-pass-starts bank)) (list (bank-size bank)))))
+                            (setf at level)))
+                     until (eq status :done))
+               (check (plusp passes))
+               (check-equal (1- ranks) most "one pass for each rank given")
+               (check at)
+               (check (plusp (bank-put-off bank)))
+               (check-equal 0 (bank-waiting bank))
+               (check-equal (ledger-total ledger) (ledger-total l2) "the same work")
+               (check-equal (bank-candidates whole) (bank-candidates bank))
+               (check-equal (bank-size whole) (bank-size bank))
+               ;; the same columns at the same sizes; only the order within a level differs
+               (check (every (lambda (c)
+                               (let ((other (lookup bank (cls-col c))))
+                                 (and other (= (cls-size c) (cls-size other)))))
+                             (bank-all whole)))
+               (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all bank) (subseq (bank-all bank) 1)))
+               (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all bank)))))))
+
+(deftest test-a-cursor-with-a-window
+  ;; A cursor with a window gives the candidates whose newest class from one level lies in a
+  ;; range of ids. The windows of the passes of a level, taken in turn, give each candidate that
+  ;; takes a class of that level exactly once, and none besides.
+  (let* ((rows (xyz-rows 16 7))
+         (bank (rows-bank rows '(x y z) '(+ * -) :constants '(0 1)))
+         (ledger (make-ledger)) (k 0) (starts nil))
+    ;; every operator here takes two arguments, so the levels are 1, 3, 5 and 7
+    (enumerate bank 3 ledger most-positive-fixnum)
+    (setf (bank-defer bank) (lambda (op args) (declare (ignore op args)) (mod (incf k) 4)))
+    (loop for status = (enumerate bank 5 ledger most-positive-fixnum)
+          do (when (eq status :pass) (setf starts (cdr (bank-pass-starts bank))))
+          until (eq status :done))
+    (check-equal 3 (length starts) "four passes")
+    (flet ((candidates (&rest keys)
+             ;; a table from each candidate that the cursor gives to how often it gave it
+             (let ((cursor (apply #'make-cursor :size 7 :ops (copy-list (fix-operators bank)) keys))
+                   (seen (make-hash-table :test 'equal)))
+               (loop (multiple-value-bind (op args) (next-candidate bank cursor)
+                       (when (null op) (return seen))
+                       (incf (gethash (cons (op-name op) (mapcar #'cls-id args)) seen 0))))))
+           (subset-p (a b) (loop for key being the hash-keys of a always (gethash key b))))
+      (let* ((all (candidates)) (with (candidates :need 5)) (without (candidates :without 5))
+             (bounds (append (list nil) starts (list nil)))
+             (parts (loop for (lo hi) on bounds while (or hi (eq lo (car (last starts))))
+                          collect (candidates :need 5 :window (list 5 lo hi))))
+             (total (make-hash-table :test 'equal)))
+        (check-equal (hash-table-count all) (+ (hash-table-count with) (hash-table-count without)))
+        (check-equal 4 (length parts))
+        (dolist (part parts)
+          (check (plusp (hash-table-count part)))
+          (maphash (lambda (key count) (incf (gethash key total 0) count)) part))
+        (check-equal (hash-table-count with) (hash-table-count total) "the windows cover the level's candidates")
+        (check (subset-p total with))
+        (check (loop for count being the hash-values of total always (= count 1)) "each candidate once")
+        ;; a window that begins at the first class and has no NEED also gives the candidates
+        ;; that take nothing from the level
+        (let ((first-part (candidates :window (list 5 nil (first starts)))))
+          (check-equal (+ (hash-table-count without) (hash-table-count (first parts)))
+                       (hash-table-count first-part))
+          (check (subset-p without first-part)))
+        ;; a window that does not begin at the first class gives none of them
+        (check (subset-p (candidates :window (list 5 (first starts) nil)) with))))))
 
 (deftest test-enumeration-by-cost
   ;; A price need not be a whole number. Here the constant 2 counts for one and a half nodes

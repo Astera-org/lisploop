@@ -7,7 +7,7 @@
 PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
 PANDOC_FLAGS = --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
 
-DOCS = plan_v2.pdf plan_v2b.pdf plan_v2c.pdf plan_v2c_audit.pdf v2/README.pdf
+DOCS = plan_v2.pdf plan_v2b.pdf plan_v2c.pdf plan_v2c_audit.pdf plan_v2c_x4_audit.pdf v2/README.pdf
 SBCL ?= sbcl
 RESULTS_DIR = intermediate_results
 

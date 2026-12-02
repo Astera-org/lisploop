@@ -15,6 +15,25 @@
     (let ((*package* (find-package '#:lisploop2)))
       (loop for form = (read s nil :eof) until (eq form :eof) collect form))))
 
+(defun vocabulary-options ()
+  "What the command line says of the integer words of the vocabulary, in an argument of the form
+words=SCORE,LABELS,PARTS: SCORE is share or bits, LABELS the most labels an integer word may
+have, and PARTS is 2 when two-part words are candidates as well. Returns the keyword arguments
+for BUILD-VOCABULARY, and a name for these options that can be part of a file name. With no such
+argument both are nil, and the vocabulary is built as the plan has it."
+  (let ((argument (find-if (lambda (a) (and (> (length a) 6) (string= "words=" (subseq a 0 6))))
+                           sb-ext:*posix-argv*)))
+    (when argument
+      (let* ((text (subseq argument 6))
+             (parts (loop for start = 0 then (1+ comma)
+                          for comma = (position #\, text :start start)
+                          collect (subseq text start comma)
+                          while comma)))
+        (values (list :int-score (intern (string-upcase (first parts)) :keyword)
+                      :int-labels (parse-integer (second parts))
+                      :int-parts (parse-integer (third parts)))
+                (substitute #\- #\, text))))))
+
 (defun seconds-since (start)
   (/ (- (get-internal-real-time) start) (float internal-time-units-per-second)))
 

@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 vocabulary ceiling clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 vocabulary ceiling anatomy clean
 
 all: test
 
@@ -111,7 +111,9 @@ energy: tasks baseline-x3 | $(RESULTS_DIR)
 # library that `make library` wrote in scope. About seven minutes. Any other arm is run with
 # `sbcl --script gates/x4.lisp ARM ...`; the arms are listed at the head of gates/x4.lisp.
 x4: tasks baseline-x3 | $(RESULTS_DIR)
-	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp plain early tentative | tee $(RESULTS_DIR)/x4.txt
+	set -o pipefail; for arm in plain early tentative; do \
+	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp $$arm || exit 1; \
+	done | tee $(RESULTS_DIR)/x4.txt
 
 # Not a gate: the words the kernel chooses for the library it found, and their verb tables.
 vocabulary: | $(RESULTS_DIR)
@@ -122,6 +124,16 @@ vocabulary: | $(RESULTS_DIR)
 # which `sbcl --script gates/x4.lisp bylevel` writes.
 ceiling: | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/ceiling.lisp | tee $(RESULTS_DIR)/ceiling.txt
+
+# Not a gate: where arm 6 of X4 spends its cells on the held-out tasks, by bank, level and pass
+# and by the route of the root problem; then the same search with the root's leaf route alone,
+# with each other route's predicted cost weighted by how seldom that route gave an answer, and
+# with the predicted cost of every route but the leaf route multiplied by 2, 4, 8 and 16.
+# About ten minutes.
+anatomy: | $(RESULTS_DIR)
+	set -o pipefail; for mode in all leafonly counts 2 4 8 16; do \
+	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/anatomy.lisp tentative 400 $$mode || exit 1; \
+	done | tee $(RESULTS_DIR)/anatomy.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

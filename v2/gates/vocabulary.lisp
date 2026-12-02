@@ -17,7 +17,7 @@
 
 (let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
        (names (mapcar #'entry-name entries))
-       (vocabulary (build-vocabulary names)))
+       (vocabulary (apply #'build-vocabulary names (vocabulary-options))))
   (format t "The vocabulary for the ~d functions the kernel found: ~,1f s, ~:d cells~%" (length names)
           (vocabulary-seconds vocabulary) (vocabulary-cells vocabulary))
   (format t "~{   ~a~%~}" (vocabulary-notes vocabulary))

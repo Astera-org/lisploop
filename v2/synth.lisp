@@ -94,7 +94,7 @@ held term and larger as a tree than anything enumerated. A switch for measuremen
 (defvar *use-alignment* t
   "When true, the selection row first aligns the output to the input, which gives the predicate
 that says which positions survive a wanted column (ALIGNED-ROUTE).")
-(defvar *use-early-comparison* nil
+(defvar *use-early-comparison* t
   "When true, before a level of a bank is enumerated, each candidate of that level whose type is
 the wanted one is compared with the target one row at a time, stopping at the first row that
 differs, and nothing is stored. A candidate that matches every row is the answer. If none does,
@@ -108,17 +108,20 @@ then found without the level below it being stored at all. Every smaller term ha
 by then, so the answer is still a smallest one. With the value :LEVEL a level is compared only
 once the level below it is complete, which is how the early comparison was first built.")
 (defvar *defer-mode* nil
-  "When set, and the early comparison is on, the leaf route enumerates each level in two passes
-(plan section 7.2, step 2). The first pass evaluates and stores only the candidates that one
-more operator could take on to the target: with :TYPES, those whose type some operator takes to
-the target's type in one step; with :LABELS, those among them whose labels, as the verb tables
-of *VOCABULARY* foretell them, some such operator was seen to take to the target's labels. The
-level above is then compared with the target on the classes that are there. Only if that finds
-no answer does the second pass evaluate the candidates that were put off, and the rest of the
-level above is then compared. Nothing is skipped for good, so no answer is lost and an answer
-found is still a smallest one: every smaller term has been compared with the target.")
+  "When set, and the early comparison is on, the leaf route enumerates each level in passes, in
+the order of a rank that it gives each candidate before the candidate is evaluated (plan section
+7.2, step 2). Rank 0 is for a candidate that one more operator could take on to the target, and
+the first pass evaluates and stores those only. With :TYPES the rank goes by type: 0 when some
+operator takes the candidate's type to the target's type in one step, and 1 otherwise. With
+:LABELS it goes by the verb tables of *VOCABULARY* as well: 0 when some such operator was seen to
+take the labels that the tables foretell for the candidate to the target's labels, 1 when the
+type allows it and the tables say that none was, and 2 when the type does not allow it. After
+each pass the level above is compared with the target on the classes that the pass added. Only
+if that finds no answer is the next pass made. Nothing is skipped for good, so no answer is lost
+and an answer found is still a smallest one: every smaller term has been compared with the
+target. The number of passes is the number of ranks given, and the store sets no bound on it.")
 (defvar *defer-counts* (list 0 0 0)
-  "Candidates put off to a second pass, answers found between the two passes of the level below
+  "Candidates put off to a later pass, answers found between two passes of the level below
 them, and answers found before the level below them was enumerated at all: counted across
 searches, for measurement.")
 (defvar *trace-steps* nil
@@ -813,11 +816,16 @@ for a conditional."
          (target-labels nil) (signatures (make-hash-table :test 'eq))
          (signature-ids (make-hash-table :test 'equalp)) (signature-labels (make-hash-table))
          (decided (make-hash-table :test 'equal))
-         ;; two passes: see *DEFER-MODE*
+         ;; passes: see *DEFER-MODE*
          (zeroed nil)        ; (level . the level below it): the candidates of that level that take
                              ; nothing from the level below have been compared
-         (tentative nil)     ; the level that was compared between the passes of the level below
-         (split nil)         ; (level . id): the classes of that level from that id on are of its second pass
+         (tentative nil)     ; (level . k): that level has been compared on the classes that the
+                             ; first k passes of the level below it stored
+         (split nil)         ; (level . ids): that level is being enumerated in passes, and those
+                             ; are the ids at which its passes after the first began
+         (window nil)        ; (lo . hi): the ids of the classes of that level which the comparison
+                             ; in hand is for, as for a cursor's window
+         (window-passes 0)   ; how many passes of that level were over when that comparison began
          (ahead nil)         ; (level . the count of its candidates), for the cost of comparing it
          (hook nil)          ; (level . the DEFER function for it)
          (labelled (make-array 256 :initial-element nil))   ; class id -> its labels under each word
@@ -883,9 +891,12 @@ for a conditional."
                        (incf reads work)
                        (setf (svref labelled id) signature)))))
              (defer-function (level)
-               ;; the DEFER function for LEVEL: true for a candidate that no operator could take
-               ;; on to the target in one more step, by its type and, in the mode :LABELS, by
-               ;; what the verb tables foretell of its labels
+               ;; the DEFER function for LEVEL: the rank of a candidate. 0 when some operator
+               ;; could take it on to the target in one more step. Otherwise, in the mode
+               ;; :TYPES, 1. In the mode :LABELS, 1 when its type allows that step and the verb
+               ;; tables foretell labels that no operator was seen to take there, and 2 when
+               ;; its type does not allow it: the first may be a mistake of the tables, and the
+               ;; second cannot be the argument of the last operator, so the first comes first
                (unless (and hook (= level (car hook)))
                  (let* ((vocabulary (and (eq *defer-mode* :labels) *vocabulary*))
                         (aim (multiple-value-bind (aim work)
@@ -897,14 +908,14 @@ for a conditional."
                          (cons level
                                (lambda (op args)
                                  (unless (eq op last) (setf last op view (aim-view aim vocabulary op)))
-                                 (let ((off (cond ((eq view :keep) nil)
-                                                  ((eq view :put-off) t)
-                                                  (t (multiple-value-bind (reach count)
-                                                         (labels-reach-p view (mapcar #'labels-of args) n)
-                                                       (incf reads count)
-                                                       (not reach))))))
-                                   (when off (incf (first *defer-counts*)))
-                                   off))))))
+                                 (let ((rank (cond ((eq view :keep) 0)
+                                                   ((eq view :put-off) (if vocabulary 2 1))
+                                                   (t (multiple-value-bind (reach count)
+                                                          (labels-reach-p view (mapcar #'labels-of args) n)
+                                                        (incf reads count)
+                                                        (if reach 0 1))))))
+                                   (when (plusp rank) (incf (first *defer-counts*)))
+                                   rank))))))
                (cdr hook))
              (charge-reads ()
                (when (plusp reads) (charge ledger :label reads) (setf reads 0)))
@@ -915,21 +926,22 @@ for a conditional."
                ;;   :WITHOUT  those that take no argument from BELOW. They can be compared
                ;;             before BELOW is enumerated.
                ;;   :WITH     those that take one, once BELOW is complete.
-               ;;   :FIRST    those that take one, while BELOW is between its two passes: the
-               ;;             ones built on the classes that are there.
-               ;;   :REST     those that take one from the second pass of BELOW.
+               ;;   :PASSES   while the level below is between two of its passes: those whose
+               ;;             newest class from it was stored by the passes that are over and
+               ;;             have not been compared on. Given no BELOW, those that take
+               ;;             nothing from that level are among them.
+               ;;   :REST     once that level is complete: those that take a class from the
+               ;;             passes that had not been compared on.
+               ;; For the last two, SPLIT names the level below and WINDOW the ids in question.
                (let ((mode (and (eq part :all) *vocabulary* *label-mode*)))
                  (when (and mode (null target-labels))
                    (setf target-labels (column-labels *vocabulary* target)))
                  (setf in-hand (list level part below))
-                 (flet ((late-p (args)
-                          (some (lambda (c) (and (= (cls-size c) (car split)) (>= (cls-id c) (cdr split))))
-                                args))
-                        (finish (fitted)
+                 (flet ((finish (fitted)
                           (setf comparing nil pass 1 in-hand nil)
                           (case part
                             (:without (setf zeroed (cons level below)))
-                            (:first (setf tentative level))
+                            (:passes (setf tentative (cons level window-passes)))
                             (t (setf compared level)
                                ;; the filter leaves candidates uncompared, so it clears nothing
                                (unless (or fitted (eq mode :filter)) (setf cleared level))))))
@@ -939,17 +951,16 @@ for a conditional."
                      (unless comparing
                        (setf comparing
                              (make-cursor :size level
-                                          :need (and (member part '(:with :first :rest)) below)
+                                          :need (and (member part '(:with :passes :rest)) below)
                                           :without (and (eq part :without) below)
+                                          :window (and (member part '(:passes :rest))
+                                                       (list (car split) (car window) (cdr window)))
                                           :ops (remove-if-not (lambda (op) (equal type (op-res op)))
                                                               (fix-operators bank)))))
                      (multiple-value-bind (op args) (next-candidate bank comparing)
                        (cond ((null op)
                               (cond ((and (eq mode :order) (= pass 1)) (setf comparing nil pass 2))
                                     (t (finish nil) (return :working))))
-                             ;; of the candidates that take a class from BELOW, those on the
-                             ;; other side of its two passes are passed over
-                             ((case part (:first (late-p args)) (:rest (not (late-p args)))))
                              ;; in the first pass the excluded are passed over; in the second,
                              ;; which only the ordering mode has, the admitted are
                              ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
@@ -962,7 +973,7 @@ for a conditional."
                                 (charge ledger :compare (+ rows extra))
                                 (when fits
                                   (case part
-                                    (:first (incf (second *defer-counts*)))
+                                    (:passes (incf (second *defer-counts*)))
                                     (:without (incf (third *defer-counts*))))
                                   (finish t)
                                   (offer p (app-op op (mapcar #'cls-term args)))
@@ -974,6 +985,9 @@ for a conditional."
                     (let ((above (level-above bank next)))
                       (and above (<= above *max-size*)
                            (not (and zeroed (= (car zeroed) above)))))))
+             (passes-compared (level)
+               ;; how many passes of the level below LEVEL has been compared on
+               (if (and tentative (= (car tentative) level)) (cdr tentative) 0))
              (ahead-cost (level)
                ;; what comparing LEVEL will cost: a row or two of each of its candidates
                (unless (and ahead (= level (car ahead)))
@@ -1015,7 +1029,7 @@ for a conditional."
        :cost (lambda ()
                (let ((next (funcall next-cost)))
                  (cond ((< my-done (bank-done bank)) (problem-n p))
-                       ((and in-hand (member (second in-hand) '(:first :without)))
+                       ((and in-hand (member (second in-hand) '(:passes :without)))
                         (ahead-cost (first in-hand)))
                        ;; a comparison ahead looks at a row or two of each candidate
                        ((or in-hand
@@ -1025,7 +1039,7 @@ for a conditional."
                        ((between-passes-p bank next)
                         (let ((above (level-above bank next)))
                           (if (and (deferring-p) above (<= above *max-size*)
-                                   (not (and tentative (= tentative above))))
+                                   (< (passes-compared above) (passes-over bank next)))
                               (ahead-cost above)
                               (* (problem-n p) (max 1 (bank-waiting bank))))))
                        (t (predicted-level-cost shared (problem-n p))))))
@@ -1050,22 +1064,33 @@ for a conditional."
                  (in-hand (compare-level (first in-hand) start budget (second in-hand) (third in-hand)))
                  ((and *use-early-comparison* target (not (and compared (= compared next))))
                   ;; the parts of this level that were compared ahead need not be again
-                  (let ((below (and zeroed (= (car zeroed) next) (cdr zeroed))))
+                  (let ((below (and zeroed (= (car zeroed) next) (cdr zeroed)))
+                        (passes (passes-compared next)))
+                    ;; what is left are the classes from the pass after the last one compared on
+                    (when (plusp passes)
+                      (setf window (cons (nth (1- passes) (cdr split)) nil)))
                     (compare-level next start budget
-                                   (cond ((null below) :all)
-                                         ((and tentative (= tentative next)) :rest)
+                                   (cond ((plusp passes) :rest)
+                                         ((null below) :all)
                                          (t :with))
                                    below)))
                  ;; every term up to the next level has been compared. Before that level is
                  ;; enumerated: the candidates of the level after it that take nothing from it
                  ((ahead-p next) (compare-level (level-above bank next) start budget :without next))
+                 ;; a pass of the next level is over and candidates of it wait: the level
+                 ;; after it is compared on the classes that the pass added
                  ((and (deferring-p) (between-passes-p bank next)
-                       (let ((above (level-above bank next)))
+                       (let ((above (level-above bank next)) (over (passes-over bank next)))
                          (and above (<= above *max-size*)
-                              (not (and tentative (= tentative above)))
-                              (progn (setf split (bank-second-from bank))
-                                     (compare-level above start budget :first
-                                                    (and zeroed (= (car zeroed) above) next)))))))
+                              (< (passes-compared above) over)
+                              (let ((done (passes-compared above))
+                                    (starts (cdr (bank-pass-starts bank))))
+                                (setf split (cons next (copy-list starts))
+                                      window (cons (and (plusp done) (nth (1- done) starts))
+                                                   (nth (1- over) starts))
+                                      window-passes over)
+                                (compare-level above start budget :passes
+                                               (and zeroed (= (car zeroed) above) next)))))))
                  (t
                   (setf step-limit (+ start budget)
                         (bank-defer bank) (and (deferring-p) (defer-function next)))

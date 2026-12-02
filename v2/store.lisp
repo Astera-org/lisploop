@@ -148,14 +148,17 @@ already present costs one evaluation and stores nothing."
                                           ; candidate evaluated: how the probe bank is observed
   on-new                                  ; function of a new class; a true value stops enumeration
   on-collision                            ; function of (class op args) when a term hits a class
-  defer                                   ; function of (operator classes): true when the candidate
-                                          ; is to wait for the second pass of its level
-  marks                                   ; one bit for each candidate of the first pass of the
-                                          ; level in hand, in order: 1 when it was put off
-  (waiting 0)                             ; how many candidates the first pass of that level put off
+  defer                                   ; function of (operator classes): the rank of the
+                                          ; candidate. One of rank 0 is evaluated in the first
+                                          ; pass of its level; one of a higher rank waits
+  marks                                   ; the rank of each candidate of the first pass of the
+                                          ; level in hand, in order
+  (ranks '())                             ; the ranks above 0 given in that level, ascending
+  (waiting 0)                             ; how many candidates of that level still wait
   (put-off 0)                             ; candidates put off at any level, for measurement
-  second-from)                            ; (level . the id of the first class of its second pass)
-                                          ; for the last level that was enumerated in two passes
+  pass-starts)                            ; (level . ids) for the last level that was enumerated
+                                          ; in more than one pass: the id of the first class of
+                                          ; each pass after the first, in order
 
 (defun make-bank (space op-names &key types)
   "A bank on SPACE over the operators named OP-NAMES, instantiated at TYPES and at the types of
@@ -270,12 +273,20 @@ cell is a value, and the work spent beyond one unit per row."
 
 (defstruct cursor
   size ops op splits vectors index
+  starts limits  ; for each argument, where its index begins and where it ends in its vector
+  blocks         ; for a cursor with a window: the blocks of the split in hand still to go through
   (count 0)      ; how many candidates this cursor has given out
   seen           ; in a first pass: for each operator gone through, last first, a list of the
-                 ; operator, COUNT when its candidates began, and how many of them were put off
-  second         ; true for the cursor of a second pass, whose OPS are the entries of SEEN in order
+                 ; operator, COUNT when its candidates began, and a property list from a rank to
+                 ; how many of them were put off with it. In a later pass: those entries in order
+  rank           ; nil in a first pass. In a later pass, the rank that it goes through; its OPS
+                 ; are then the entries of SEEN
   need           ; when set, a level: only the splits that have a part at that level are gone through
-  without)       ; when set, a level: the splits that have a part at that level are left out
+  without        ; when set, a level: the splits that have a part at that level are left out
+  window)        ; when set, a list (level lo hi). Of the candidates that take a class of that
+                 ; level, only those are given whose newest such class has an id from LO, or
+                 ; from the first when LO is nil, to below HI, or to the last when HI is nil. A
+                 ; candidate that takes none is given only when LO is nil
 
 ;;; Enumeration goes by cost. A level is a cost at which the bank has classes. A candidate of
 ;;; cost T is an operator of price p applied to classes whose costs sum to T - p, so its
@@ -383,28 +394,70 @@ what enumerating that level will evaluate, known before any of it is done."
   "The greatest level of BANK below COST, or nil."
   (find-if (lambda (level) (< level cost)) (reverse (bank-levels bank))))
 
+(defun classes-before (vector id)
+  "How many classes of VECTOR, which is in the order of their creation, have an id below ID."
+  (let ((lo 0) (hi (length vector)))
+    (loop while (< lo hi)
+          do (let ((mid (floor (+ lo hi) 2)))
+               (if (< (cls-id (aref vector mid)) id) (setf lo (1+ mid)) (setf hi mid))))
+    lo))
+
+(defun window-blocks (window split vectors)
+  "The candidates over VECTORS, the classes at the levels of SPLIT, that WINDOW admits, as a list
+of blocks. A block is a list (vectors starts limits): one class from each vector, with its index
+from the start to below the limit. WINDOW is (level lo hi), as for a cursor. Call a class of that
+level new when its id is LO or above. The candidates admitted are sorted by the first argument
+that is new: the arguments before it are older, and those after it are any below HI. So each
+candidate lies in one block, and no block holds a candidate that the window does not admit."
+  (destructuring-bind (level lo hi) window
+    (let ((at (loop for part in split for p from 0 when (= part level) collect p))
+          (k (length vectors)))
+      (flet ((block-at (pivot)
+               (let ((starts (make-array k :initial-element 0))
+                     (limits (map 'simple-vector #'length vectors)))
+                 (dolist (q at)
+                   (let* ((vector (svref vectors q))
+                          (from (if lo (classes-before vector lo) 0))
+                          (to (if hi (classes-before vector hi) (length vector))))
+                     (cond ((< q pivot) (setf (svref limits q) from))
+                           ((= q pivot) (setf (svref starts q) from (svref limits q) to))
+                           (t (setf (svref limits q) to)))))
+                 (and (every #'< starts limits) (list vectors starts limits)))))
+        (cond (at (loop for pivot in at for found = (block-at pivot) when found collect found))
+              (lo '())
+              (t (list (list vectors (make-array k :initial-element 0)
+                             (map 'simple-vector #'length vectors)))))))))
+
 (defun next-candidate (bank cursor)
   "The next candidate of the cursor's size as an operator and a list of argument classes, or
 nil when the size is exhausted. The third value is the candidate's place among those of its pass:
-the same candidate has the same place in the first pass of a level and in the second."
+the same candidate has the same place in every pass of its level."
   (flet ((begin (op)
            (setf (cursor-op cursor) op
                  (cursor-splits cursor)
                  (level-splits (bank-levels bank)
                                (- (cursor-size cursor) (price (op-name op)))
-                               (op-arity op)))))
+                               (op-arity op))))
+         (open-block (found)
+           (destructuring-bind (vectors starts limits) found
+             (setf (cursor-vectors cursor) vectors
+                   (cursor-starts cursor) starts
+                   (cursor-limits cursor) limits
+                   (cursor-index cursor) (copy-seq starts)))))
     (loop
       (cond ((cursor-vectors cursor)
              (let* ((vectors (cursor-vectors cursor)) (index (cursor-index cursor))
+                    (starts (cursor-starts cursor)) (limits (cursor-limits cursor))
                     (k (length vectors))
                     (args (loop for v across vectors for i across index collect (aref v i))))
                ;; advance like an odometer, the last argument fastest
                (loop for p downfrom (1- k) to 0
-                     do (if (< (incf (svref index p)) (length (svref vectors p)))
+                     do (if (< (incf (svref index p)) (svref limits p))
                             (return)
-                            (setf (svref index p) 0))
+                            (setf (svref index p) (svref starts p)))
                      finally (setf (cursor-vectors cursor) nil))
                (return (values (cursor-op cursor) args (1- (incf (cursor-count cursor)))))))
+            ((cursor-blocks cursor) (open-block (pop (cursor-blocks cursor))))
             ((cursor-splits cursor)
              (let ((split (pop (cursor-splits cursor))))
                (when (and (or (null (cursor-need cursor)) (member (cursor-need cursor) split :test #'=))
@@ -413,43 +466,62 @@ the same candidate has the same place in the first pass of a level and in the se
                  (let ((vectors (map 'simple-vector (lambda (type size) (classes bank type size))
                                      (op-args (cursor-op cursor)) split)))
                    (unless (some (lambda (v) (zerop (length v))) vectors)
-                     (setf (cursor-vectors cursor) vectors
-                           (cursor-index cursor) (make-array (length vectors) :initial-element 0)))))))
+                     (if (cursor-window cursor)
+                         (setf (cursor-blocks cursor) (window-blocks (cursor-window cursor) split vectors))
+                         (open-block (list vectors (make-array (length vectors) :initial-element 0)
+                                           (map 'simple-vector #'length vectors)))))))))
             ((cursor-ops cursor)
              (let ((op (pop (cursor-ops cursor))))
-               (cond ((cursor-second cursor)
-                      ;; an entry of the first pass. An operator with nothing put off is passed
-                      ;; over whole; the splits and the classes below this level are what they
-                      ;; were, so the candidates come in the order of the first pass.
+               (cond ((cursor-rank cursor)
+                      ;; an entry of the first pass. An operator with nothing put off at this
+                      ;; rank is passed over whole; the splits and the classes below this level
+                      ;; are what they were, so the candidates come in the order of the first pass.
                       (destructuring-bind (op start put-off) op
-                        (when (plusp put-off)
+                        (when (plusp (getf put-off (cursor-rank cursor) 0))
                           (setf (cursor-count cursor) start)
                           (begin op))))
                      ((and (bank-skip-op bank) (funcall (bank-skip-op bank) op (cursor-size cursor)))
                       (incf (bank-skipped bank)))
-                     (t (push (list op (cursor-count cursor) 0) (cursor-seen cursor))
+                     (t (push (list op (cursor-count cursor) '()) (cursor-seen cursor))
                         (begin op)))))
             (t (return nil))))))
 
-(defun put-off (bank place)
-  "Record that the candidate at PLACE in the first pass of the level in hand waits for the second."
-  (let ((marks (bank-marks bank)))
+(defconstant +last-rank+ 255
+  "The highest rank a candidate can be given: a rank is kept in one byte, and a higher one counts
+as this one.")
+
+(defun put-off (bank place rank)
+  "Record that the candidate at PLACE in the first pass of the level in hand waits, with RANK."
+  (let ((marks (bank-marks bank)) (rank (min rank +last-rank+)))
     (when (or (null marks) (>= place (length marks)))
-      (let ((new (make-array (max 1024 (* 2 (1+ place))) :element-type 'bit :initial-element 0)))
+      (let ((new (make-array (max 1024 (* 2 (1+ place))) :element-type '(unsigned-byte 8)
+                                                         :initial-element 0)))
         (when marks (replace new marks))
         (setf marks (setf (bank-marks bank) new))))
-    (setf (sbit marks place) 1)
+    (setf (aref marks place) rank)
+    (unless (member rank (bank-ranks bank))
+      (setf (bank-ranks bank) (sort (cons rank (copy-list (bank-ranks bank))) #'<)))
     (incf (bank-waiting bank))
-    (incf (bank-put-off bank))))
+    (incf (bank-put-off bank))
+    rank))
 
-(defun put-off-p (bank place)
+(defun rank-at (bank place)
+  "The rank that the candidate at PLACE in the first pass of the level in hand was given."
   (let ((marks (bank-marks bank)))
-    (and marks (< place (length marks)) (= 1 (sbit marks place)))))
+    (if (and marks (< place (length marks))) (aref marks place) 0)))
 
 (defun between-passes-p (bank level)
-  "True when the first pass of LEVEL is over and its second pass is not: the level is incomplete."
+  "True when the first pass of LEVEL is over and its last pass is not: the level is incomplete."
   (let ((cursor (bank-cursor bank)))
-    (and cursor (cursor-second cursor) (= level (cursor-size cursor)))))
+    (and cursor (cursor-rank cursor) (= level (cursor-size cursor)))))
+
+(defun passes-over (bank level)
+  "How many passes of LEVEL are over while candidates of it still wait. 0 when the level is not
+between two passes."
+  (let ((starts (bank-pass-starts bank)))
+    (if (and (between-passes-p bank level) starts (= level (car starts)))
+        (length (cdr starts))
+        0)))
 
 (defun stage-candidate (bank op args)
   "Evaluate the candidate into the bank's buffer and stage it with its cost."
@@ -483,11 +555,16 @@ Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budge
 or the true value that a hook returned, which stops enumeration at that candidate. In every
 case the bank can be enumerated further by another call.
 
-A level may be enumerated in two passes. While the bank has a DEFER function, a candidate for
-which it is true is not evaluated: it is marked, and waits. When the first pass of a level ends
-with candidates waiting, ENUMERATE returns :FIRST-PASS. The level is then incomplete, and the
-classes it holds so far can be read. The next call goes through the candidates that waited, in
-their first order. Nothing is lost by putting a candidate off; only the order of work changes."
+A level may be enumerated in several passes. While the bank has a DEFER function, it gives each
+candidate a rank. A candidate of rank 0 is evaluated at once. One of a higher rank is not: its
+rank is recorded, and it waits. The level is then gone through again once for each rank that was
+given, in ascending order, and each pass evaluates the candidates of its rank in their first
+order. When a pass ends with candidates still waiting, ENUMERATE returns :PASS. The level is then
+incomplete, and the classes it holds so far can be read. The next call begins the next pass.
+The number of passes is the number of ranks given, which may be up to 256, and a function that
+gives every candidate rank 0 or 1 gives two. Nothing is lost by putting a candidate off, and every candidate of a level has the
+same cost, so the classes that result are the same; only the order of work within the level
+changes."
   (let ((left budget) (operators (fix-operators bank)))
     (flet ((pay ()
              (let ((paid (min left (bank-debt bank))))
@@ -511,28 +588,39 @@ their first order. Nothing is lost by putting a candidate off; only the order of
         (let ((cursor (bank-cursor bank)))
           (multiple-value-bind (op args place) (next-candidate bank cursor)
             (cond ((null op)
-                   (cond ((and (not (cursor-second cursor)) (bank-marks bank))
-                          ;; the first pass is over, and candidates wait
-                          (setf (bank-second-from bank) (cons (cursor-size cursor) (bank-size bank))
-                                (bank-cursor bank) (make-cursor :size (cursor-size cursor)
-                                                                :ops (reverse (cursor-seen cursor))
-                                                                :second t))
-                          (return :first-pass))
-                         (t (unless (cursor-second cursor) (setf (bank-second-from bank) nil))
-                            (setf (bank-done bank) (cursor-size cursor)
-                                  (bank-cursor bank) nil
-                                  (bank-marks bank) nil
-                                  (bank-waiting bank) 0))))
-                  ((cursor-second cursor)
-                   (when (put-off-p bank place)
+                   (let* ((rank (cursor-rank cursor))
+                          (later (find-if (lambda (r) (> r (or rank 0))) (bank-ranks bank))))
+                     (cond (later
+                            ;; this pass is over, and candidates of a later rank wait
+                            (let ((entries (if rank (cursor-seen cursor) (reverse (cursor-seen cursor)))))
+                              (setf (bank-pass-starts bank)
+                                    (cons (cursor-size cursor)
+                                          (append (and rank (cdr (bank-pass-starts bank)))
+                                                  (list (bank-size bank))))
+                                    (bank-cursor bank) (make-cursor :size (cursor-size cursor)
+                                                                    :ops entries :seen entries
+                                                                    :rank later)))
+                            (return :pass))
+                           (t (unless rank (setf (bank-pass-starts bank) nil))
+                              (setf (bank-done bank) (cursor-size cursor)
+                                    (bank-cursor bank) nil
+                                    (bank-marks bank) nil
+                                    (bank-ranks bank) '()
+                                    (bank-waiting bank) 0)))))
+                  ((cursor-rank cursor)
+                   (when (= (rank-at bank place) (cursor-rank cursor))
                      (decf (bank-waiting bank))
                      (stage-candidate bank op args)))
                   ((and (bank-skip-candidate bank) (funcall (bank-skip-candidate bank) op args))
                    (incf (bank-pruned bank)))
-                  ((and (bank-defer bank) (funcall (bank-defer bank) op args))
-                   (put-off bank place)
-                   (incf (third (first (cursor-seen cursor)))))
-                  (t (stage-candidate bank op args)))))))))
+                  (t
+                   ;; a DEFER function may also answer as a predicate: true is rank 1
+                   (let* ((answer (and (bank-defer bank) (funcall (bank-defer bank) op args)))
+                          (rank (cond ((null answer) 0) ((eq answer t) 1) (t answer))))
+                     (cond ((plusp rank)
+                            (setf rank (put-off bank place rank))
+                            (incf (getf (third (first (cursor-seen cursor))) rank 0)))
+                           (t (stage-candidate bank op args))))))))))))
 
 ;;; --- evaluating a given term on a space ---
 

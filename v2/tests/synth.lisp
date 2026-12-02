@@ -273,11 +273,11 @@
         (check (> calls 3))
         (check (eq whole (problem-solution root)))))))
 
-(deftest test-a-level-in-two-passes
-  ;; With the early comparison a level may be enumerated in two passes (*DEFER-MODE*). The first
+(deftest test-a-level-in-passes
+  ;; With the early comparison a level may be enumerated in passes (*DEFER-MODE*). The first
   ;; holds the candidates that one more operator could take to the target, by type or by the
-  ;; verb tables; the level above is compared between the two. The answer does not change, and
-  ;; one found between the passes costs less.
+  ;; verb tables; the level above is compared after each pass. The answer does not change, and
+  ;; one found between two passes costs less.
   (define-function 't2-rev '(s) (list (seq-of :int))
     '(tabulate (length s) (lambda (i) (at s (- (- (length s) 1) i)))))
   (define-function 't2-dbl '(s) (list (seq-of :int))
@@ -297,7 +297,7 @@
                (list (and program (term-size program))
                      (and program (run-on program task (vector 10 20)))
                      (outcome-search-work outcome)))))
-      (let* ((plain (solve rows '(:seq :int)))
+      (let* ((plain (let ((*use-early-comparison* nil)) (solve rows '(:seq :int))))
              (level (let ((*use-early-comparison* :level)) (solve rows '(:seq :int))))
              (early (let ((*use-early-comparison* t)) (solve rows '(:seq :int))))
              (*defer-counts* (list 0 0 0))
@@ -309,7 +309,7 @@
           (check-equal (second plain) (second other)))
         ;; the integer-valued candidates of the level below waited, and were never evaluated
         (check (plusp (first *defer-counts*)))
-        (check (plusp (second *defer-counts*)) "the answer was found between the two passes")
+        (check (plusp (second *defer-counts*)) "the answer was found between two passes")
         (check (< (third types) (third early))))
       ;; with the verb tables: the same answers, for a sequence and for an integer
       (let ((*vocabulary* (build-vocabulary *library* :words 3 :rows 48)))

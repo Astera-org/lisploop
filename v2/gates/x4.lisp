@@ -35,14 +35,19 @@
 ;;;              operator takes to the target's type in one step wait, the level above is
 ;;;              compared on what is there, and only then are the others evaluated (arm 3, as
 ;;;              the look-ahead on types that the plan's Python runs call "types only")
-;;;   tentative  the same, with the candidates that the verb tables say no operator could take
-;;;              to the target's labels waiting too (arm 6, in its second form: the tentative
-;;;              pass of section 7.2, step 2, acting on the level below the last)
+;;;   tentative  the same in three passes: the candidates that the verb tables say no operator
+;;;              could take to the target's labels wait for the second pass, and those of the
+;;;              wrong type for the third (arm 6, in its second form: the tentative pass of
+;;;              section 7.2, step 2, acting on the level below the last)
 ;;;   counts     the library ordered by how often each function is used in the programs that
 ;;;              the plain arm returned on the tasks kept for counts (arm 4). It needs
 ;;;              gates/results/x4-plain.txt, which the plain arm writes.
 ;;; The plain arm runs every task. The others run the held-out tasks only.
 ;;; Each arm writes one line for each task to gates/results/x4-ARM.txt.
+;;;
+;;; An argument words=SCORE,LABELS,PARTS changes how the integer word of each word of the
+;;; vocabulary is chosen (VOCABULARY-OPTIONS in common.lisp): for example words=bits,15,2. The
+;;; arms then write to gates/results/x4-ARM-SCORE-LABELS-PARTS.txt.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
@@ -131,7 +136,7 @@ tasks kept for counts, most used first; names never used keep their order after 
             (length all) (length tasks) (count-if #'btask-held tasks))
     (format t "In scope: the ~d functions the kernel found. Budget ~:d cells for each task.~%" (length names) budget)
     (when (intersection arms '(:ordered :labels :tentative))
-      (setf *vocabulary* (build-vocabulary names))
+      (setf *vocabulary* (apply #'build-vocabulary names (vocabulary-options)))
       (format t "~%The vocabulary, built once: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds *vocabulary*)
               (vocabulary-cells *vocabulary*) (vocabulary-notes *vocabulary*)))
     (dolist (arm arms)
@@ -142,7 +147,9 @@ tasks kept for counts, most used first; names never used keep their order after 
         (when (eq arm :counts)
           (format t "~%counts: ~d of the ~d functions are used in the programs of the tasks kept for counts; the first ten in order: ~{~(~a~)~^ ~}~%"
                   (nth-value 1 (by-counts names)) (length names) (subseq names 0 10)))
-        (with-open-file (out (results-path (format nil "x4-~(~a~).txt" arm))
+        (with-open-file (out (results-path (format nil "x4-~(~a~)~@[-~a~].txt" arm
+                                                   (and (member arm '(:ordered :labels :tentative))
+                                                        (nth-value 1 (vocabulary-options)))))
                              :direction :output :if-exists :supersede)
           (dolist (b tasks)
             (let* ((outcome (solve-with-arm arm b names budget))
@@ -165,7 +172,7 @@ tasks kept for counts, most used first; names never used keep their order after 
           (format t "candidates the tables excluded ~:d, candidates compared ~:d, answers the tables excluded and the fallback found ~d~%"
                   (first *label-counts*) (second *label-counts*) (third *label-counts*)))
         (when (member arm '(:early :types :tentative))
-          (format t "candidates put off to a second pass ~:d; answers found between the two passes of the level below ~d, and before that level was enumerated ~d~%"
+          (format t "candidates put off to a later pass ~:d; answers found between two passes of the level below ~d, and before that level was enumerated ~d~%"
                   (first *defer-counts*) (second *defer-counts*) (third *defer-counts*)))
         (format t "~28a ~6a ~6a ~10a ~9a ~9a ~16a ~9a ~8a~%" "tasks" "count" "sound" "impostors" "underdet." "unsolved"
                 "cells" "seconds" "median s")
