@@ -142,7 +142,7 @@
                         (off (let ((*use-lookahead* nil))
                                (solve-task (read-task name params :int rows) :budget 400000000)))
                         (found (stamp on "is held under")) (accepted (stamp on "is accepted")))
-                   (format t "~10a ~38a ~9:d ~12:d ~7,0fx ~14:d ~7,2fx~%" name (outcome-program on)
+                   (format t "~10a ~38a ~9:d ~12:d ~7,1fx ~14:d ~7,2fx~%" name (outcome-program on)
                            found accepted (/ accepted (max 1 found)) (stamp off "is accepted")
                            (/ (stamp off "is accepted") (max 1 accepted)))))))
     (format t "~%(b) shift-seq with TRY out of the grammar, alone, at 1,000,000,000 cells.~%")

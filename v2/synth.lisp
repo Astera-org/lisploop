@@ -754,7 +754,8 @@ sequences of matching lengths. Nil when there is none, or when no cell shows it.
 that would correct it is read off the two columns and is not searched for. If it is one integer
 on every row, the proposal is (decode m c) with that integer as a literal: this is how a constant
 that is not among the leaves enters a program. For integers a constant factor gives (* m c)
-likewise, when * is among the operators of the search. For sequences a residual that is itself a class of the bank gives (decode m d).
+likewise, when * is among the operators of the search. For sequences a residual that is itself a
+class of the bank gives (decode m d).
 Returns a list of proposals, each a term with the number of alternatives that naming it chooses
 among: the place of m in the bank's order, and the code of the literal or the place of d."
   (let ((type (problem-type p)) (proposals '()))

@@ -177,20 +177,21 @@ distinct classes of the store."
 
 ;;; 4. Memory.
 (format t "~%=== 4. What is kept ===~%")
-(dolist (bound '(7 9))
-  (sb-ext:gc :full t)
+(format t "Bytes are the growth of the heap from before the bank is made to after it is enumerated, with garbage~%")
+(format t "collected and the table of terms rebuilt at both readings.~%")
+(dolist (bound '(7 9 11))
+  ;; the table that COMPACT-TERMS replaces is garbage until the next collection
+  (compact-terms) (sb-ext:gc :full t)
   (let* ((before (sb-kernel:dynamic-usage))
-         (terms-before *term-count*)
          (bank (field-bank 3 '(+ *) '()))
          (ledger (make-ledger)))
     (enumerate bank bound ledger most-positive-fixnum)
-    (sb-ext:gc :full t)
+    (compact-terms) (sb-ext:gc :full t)
     (let ((bytes (- (sb-kernel:dynamic-usage) before)))
-      (declare (ignorable terms-before))
       (format t "x0 x1 x2, + *, ~d leaves: ~:d candidates evaluated; ~:d classes kept, each with one column and one term; ~:d bytes, ~d for each class. Baseline: ~a~%"
               (/ (1+ bound) 2) (bank-candidates bank) (bank-size bank)
               bytes (round bytes (bank-size bank))
-              (if (= bound 7) "3,477 trees kept, 2.85 MB" "57,909 trees kept, 47.9 MB"))
+              (case bound (7 "3,477 trees kept, 2.85 MB") (9 "57,909 trees kept, 47.9 MB") (t "not run")))
       (setf bank nil))))
 
 ;;; 5. Pruning by laws already found, on top of classes.
