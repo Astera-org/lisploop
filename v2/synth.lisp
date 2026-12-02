@@ -865,8 +865,10 @@ for a conditional."
                       ;; a class of a level that was compared ahead has been counted already
                       (unless (and compared (= compared (cls-size c))) (count-try p))
                       (cond ((col= (cls-col c) target)
-                             ;; an answer at a level that was compared ahead: the tables excluded it
-                             (when (and compared (= compared (cls-size c)) *vocabulary* (eq *label-mode* :filter))
+                             ;; an answer at a level that was compared ahead: the tables excluded
+                             ;; it, unless the comparison found it and P holds it for confirmation
+                             (when (and compared (= compared (cls-size c)) *vocabulary* (eq *label-mode* :filter)
+                                        (not (eq (held-term p) (cls-term c))))
                                (incf (third *label-counts*)))
                              (offer p (cls-term c)) t)
                             (t (note-near-miss p c)
