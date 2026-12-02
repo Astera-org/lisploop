@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 vocabulary ceiling clean
 
 all: test
 
@@ -106,6 +106,22 @@ constants: tasks baseline-x3 | $(RESULTS_DIR)
 # Not a gate: wrong programs beside the truth of their tasks, under four measures.
 energy: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/energy.lisp | tee $(RESULTS_DIR)/energy.txt
+
+# Experiment X4: the three arms that its gate compares, on the composition battery, with the
+# library that `make library` wrote in scope. About seven minutes. Any other arm is run with
+# `sbcl --script gates/x4.lisp ARM ...`; the arms are listed at the head of gates/x4.lisp.
+x4: tasks baseline-x3 | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/x4.lisp plain early tentative | tee $(RESULTS_DIR)/x4.txt
+
+# Not a gate: the words the kernel chooses for the library it found, and their verb tables.
+vocabulary: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/vocabulary.lisp | tee $(RESULTS_DIR)/vocabulary.txt
+
+# Not a gate: what putting off the level below an answer could save, measured on banks built
+# as the search builds them, without changing the search. Needs gates/results/x4-bylevel.txt,
+# which `sbcl --script gates/x4.lisp bylevel` writes.
+ceiling: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/ceiling.lisp | tee $(RESULTS_DIR)/ceiling.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

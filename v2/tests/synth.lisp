@@ -272,3 +272,110 @@
               do (advance root ledger 40) (incf calls))
         (check (> calls 3))
         (check (eq whole (problem-solution root)))))))
+
+(deftest test-a-level-in-two-passes
+  ;; With the early comparison a level may be enumerated in two passes (*DEFER-MODE*). The first
+  ;; holds the candidates that one more operator could take to the target, by type or by the
+  ;; verb tables; the level above is compared between the two. The answer does not change, and
+  ;; one found between the passes costs less.
+  (define-function 't2-rev '(s) (list (seq-of :int))
+    '(tabulate (length s) (lambda (i) (at s (- (- (length s) 1) i)))))
+  (define-function 't2-dbl '(s) (list (seq-of :int))
+    '(tabulate (length s) (lambda (i) (+ (at s i) (at s i)))))
+  (define-function 't2-inc '(s) (list (seq-of :int)) '(tabulate (length s) (lambda (i) (+ (at s i) 1))))
+  (define-function 't2-sum '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a e)) s))
+  (let ((*library* '(t2-rev t2-dbl t2-inc t2-sum)) (*solvers* '())
+        ;; reverse, double, add one: three functions deep, so the answer has four nodes
+        (rows '((((3 1 4)) (9 3 7)) (((2 7)) (15 5)) (((5)) (11)) (((1 1 9 2)) (5 19 3 3))
+                (((0 -3 6)) (13 -5 1)) (((4 4 -1 0 2)) (5 1 -1 9 9)) (((8 -8)) (-15 17))))
+        ;; double, add one, sum
+        (sums '((((3 1 4)) 19) (((2 7)) 20) (((5)) 11) (((1 1 9 2)) 30)
+                (((0 -3 6)) 9) (((4 4 -1 0 2)) 23) (((8 -8)) 2))))
+    (flet ((solve (rows returns)
+             (multiple-value-bind (program outcome task)
+                 (solved-program 'three-steps '((x0 (:seq :int))) returns rows)
+               (list (and program (term-size program))
+                     (and program (run-on program task (vector 10 20)))
+                     (outcome-search-work outcome)))))
+      (let* ((plain (solve rows '(:seq :int)))
+             (level (let ((*use-early-comparison* :level)) (solve rows '(:seq :int))))
+             (early (let ((*use-early-comparison* t)) (solve rows '(:seq :int))))
+             (*defer-counts* (list 0 0 0))
+             (types (let ((*use-early-comparison* t) (*defer-mode* :types)) (solve rows '(:seq :int)))))
+        (check-equal 4 (first plain))
+        (check-equal (vector 41 21) (second plain))
+        (dolist (other (list level early types))
+          (check-equal (first plain) (first other))
+          (check-equal (second plain) (second other)))
+        ;; the integer-valued candidates of the level below waited, and were never evaluated
+        (check (plusp (first *defer-counts*)))
+        (check (plusp (second *defer-counts*)) "the answer was found between the two passes")
+        (check (< (third types) (third early))))
+      ;; with the verb tables: the same answers, for a sequence and for an integer
+      (let ((*vocabulary* (build-vocabulary *library* :words 3 :rows 48)))
+        (check (vocabulary-words *vocabulary*))
+        ;; LENGTH is the kernel's own, and has tables as the library's functions have
+        (check (fast-tables *vocabulary* 'length 1))
+        (check (fast-tables *vocabulary* 't2-rev 1))
+        (let ((*use-early-comparison* t) (*defer-mode* :labels))
+          (check-equal (list 4 (vector 41 21)) (subseq (solve rows '(:seq :int)) 0 2))
+          (check-equal (list 4 62) (subseq (solve sums :int) 0 2)))
+        ;; the labels of a column read by column are those read cell by cell
+        (loop for (column type) in (list (list (vector (vector 1 2 3) (vector) (vector -4 0) (vector 7)) (seq-of :int))
+                                         (list (vector 0 3 -2 5) :int))
+              do (let ((slow (column-labels *vocabulary* column))
+                       (fast (column-signature *vocabulary* column type))
+                       (n (length column)))
+                   (check (loop for labels in slow for j from 0
+                                always (loop for r below n
+                                             always (= (svref labels r) (svref fast (+ (* j n) r))))))))))))
+
+(deftest test-the-early-comparison-runs-ahead
+  ;; A candidate is compared as soon as its arguments exist. A term of two parts takes nothing
+  ;; from the level below it, so it is found before that level is enumerated.
+  (define-function 't2-rev '(s) (list (seq-of :int))
+    '(tabulate (length s) (lambda (i) (at s (- (- (length s) 1) i)))))
+  (define-function 't2-sum '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a e)) s))
+  (define-function 't2-mul '(s u) (list (seq-of :int) (seq-of :int))
+    '(tabulate (length s) (lambda (i) (* (at s i) (at u i)))))
+  (let ((*library* '(t2-rev t2-sum t2-mul)) (*solvers* '())
+        ;; each element times its mirror image: (t2-mul x0 (t2-rev x0)), four nodes, with
+        ;; arguments of one and two nodes and none of three
+        (rows '((((3 1 4)) (12 1 12)) (((2 7)) (14 14)) (((5)) (25)) (((1 1 9 2)) (2 9 9 2))
+                (((0 -3 6)) (0 9 0)) (((4 4 -1 0 2)) (8 0 1 0 8)) (((8 -8)) (-64 -64)))))
+    (flet ((solve ()
+             (multiple-value-bind (program outcome task)
+                 (solved-program 'mirror-product '((x0 (:seq :int))) '(:seq :int) rows)
+               (list (and program (term-size program))
+                     (and program (run-on program task (vector 10 20 5)))
+                     (outcome-search-work outcome)))))
+      (let* ((level (let ((*use-early-comparison* :level)) (solve)))
+             (*defer-counts* (list 0 0 0))
+             (ahead (let ((*use-early-comparison* t)) (solve))))
+        (check-equal 4 (first level))
+        (check-equal (vector 50 400 50) (second level))
+        (check-equal (first level) (first ahead))
+        (check-equal (second level) (second ahead))
+        (check (plusp (third *defer-counts*)) "the answer was found before the level below it was enumerated")
+        (check (< (third ahead) (third level)))))))
+
+(deftest test-aggregate-routes-share-one-bank
+  ;; There is one aggregate route for each library function that takes a sequence to an
+  ;; integer. They differ only in that function: the element terms they try are the same, on
+  ;; the same positions. So they share one space of positions and one bank (section 7.2).
+  (define-function 't2-sum '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a e)) s))
+  (define-function 't2-count '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a 1)) s))
+  (let* ((*library* '(t2-sum t2-count)) (*solvers* '())
+         (*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+         ;; the sum of the squares
+         (task (read-task 'squares '((x0 (:seq :int))) :int
+                          '((((3 1 4)) 26) (((2 7)) 53) (((5)) 25) (((1 1 9 2)) 87)
+                            (((0 -3 6)) 45) (((8 -8)) 128) (((2 2 2)) 12))))
+         (program (solve-rows task (task-rows task) (make-ledger) 10000000))
+         (banks (remove nil (mapcar #'problem-bank
+                                    (remove-if-not (lambda (p) (string= "element" (problem-label p)))
+                                                   *task-problems*)))))
+    (check program)
+    (check-equal 14 (values (run-term program (list (cons 'x0 (vector 1 2 3))))))
+    (check (>= (length banks) 2) "both aggregate routes made an element problem")
+    (check (every (lambda (bank) (eq bank (first banks))) banks))))

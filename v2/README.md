@@ -7,7 +7,7 @@ Nothing here loads code from `v1/`. What was carried over is named in the file t
 ## How to run it
 
 ```
-make test         # the contracts: 36 tests, about a second
+make test         # the contracts: 40 tests, about a second
 make baselines    # regenerate and verify the v1/Stage-0 baseline data in ../baselines/
 make x1           # gate X1: classes and laws, against the recorded baseline
 make x2           # gate X2: solvers and guards from operator tables
@@ -23,6 +23,9 @@ make alignment    # not a gate: the selection row with the output aligned to the
 make sufficiency  # the rows of each library task, set by a rule; writes the task file (also run by make tasks)
 make constants    # not a gate: what a constant should count for
 make energy       # not a gate: wrong programs beside the truth, by nodes, graph size, bits and energy
+make x4           # experiment X4: the plain, early and tentative arms on the battery; about seven minutes
+make ceiling      # not a gate: what putting off the level below an answer could save
+make vocabulary   # not a gate: the words the kernel chooses for its library, and their verb tables
 make clean        # remove gates/results/ and generated baseline files/logs in ../baselines/
 ```
 
@@ -39,17 +42,18 @@ The whole structure is the four nouns of the plan's §5.2: a **space** is a fini
 | `ops.lisp` | 262 | The operators: `+ - * / mod < =`, the two that are not strict (`if`, `try`), the six that build sequences and take them apart (`length at tabulate fold scan where`), pairs, `call`, and `decode`, which corrects a value by a residual. Arithmetic works on the integers and on prime fields. Also which library definitions are in scope. | §7.1 |
 | `terms.lisp` | 292 | Hash-consed terms, with variables, constants, applications, lambdas and holes; reading and printing them. The table that stores each term once holds its terms weakly, so a long process does not keep every term it ever built, and has a hash function of its own. | §5.2 |
 | `eval.lisp` | 129 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: every requirement is checked with it, and every finished program is verified with it. | §7.1 |
-| `store.lisp` | 428 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration in order of cost that can be stopped and resumed with the same result however its budget is cut. | §5, §7.1 |
+| `store.lisp` | 560 | Spaces and the maps between them (unnest, sub-space, re-index, collect), the group-by and the dependency test, banks of classes, evaluation by column with a fuel limit for each cell, and enumeration in order of cost that can be stopped and resumed with the same result however its budget is cut. A level can be enumerated in two passes, with some of its candidates put off to the second. | §5, §7.1, §7.2 |
 | `codec.lisp` | 204 | A prefix code for terms, directed by types, with a decoder that rejects any code but the canonical one. The design is v1's; the prices are not. | §9 |
 | `laws.lisp` | 190 | Laws from collisions, exhaustive certification on finite domains with counterexamples, and rewriting by kept laws. | §5.3, §8.3 |
 | `reorient.lisp` | 224 | Inverses and their guards from a table: the dependency test, a search for the answer, the replay guard, and the uniqueness guard. It works on any term with one unknown, of which a single operator is the simplest case. | §5.3, §7.2 |
 | `evidence.lisp` | 61 | The three grades, and certificates that lapse by themselves when a definition they depend on changes. The rule is v1's. | §5.5 |
+| `vocab.lisp` | 438 | Words and verb tables: probe rows as small programs produce them, candidate words, their score, the choice of words, the tables, the labels a search reads, and the test of a candidate that is made on labels before the candidate is evaluated. | §6.4, §6.5, §7.2 |
 | `probe.lisp` | 128 | Fuzzing. Rows that the kernel makes up, from the domain that the given rows show together with boundary values, and the checks that use them: of an equality claimed from collisions, of a solver, and of a program against its rivals. | §5.5, §7.5 |
-| `synth.lisp` | 1,472 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
-| `task.lisp` | 240 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
+| `synth.lisp` | 1,717 | The synthesizer: problems and their requirements, which are terms with holes; the routes of the refinement table; the scheduler; and the rules of acceptance. | §5.6, §7.2 |
+| `task.lisp` | 242 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
 | `library.lisp` | 60 | The library as a record that outlives a process: entries with the term that defines them and where they came from, written to a file and read back. | §7.5 |
 
-That is about 3,900 lines. The present kernel is 17,647.
+That is about 4,700 lines. The present kernel is 17,647.
 
 In `gates/`, `ladder.lisp` reads the 16 specs, runs them in order and scores them on held-out rows. Gate X3 and the measurements below share it. `make-tasks.py` writes the task files that `library.lisp` and `battery.lisp` run.
 
@@ -63,13 +67,13 @@ The baselines were recorded from `v1/` and from the old `v2/` before any of this
 
 **X3, the ladder: passed, on the reading you chose.** 12 of 16 programs are sound on all 201 held-out rows, and no program is returned that fits its rows and fails held-out. The other four are reported as not determined by their rows, each for a stated reason: `foldl` because its function argument has one value in every row; `seq-corr` because two programs of the same size fit and differ on made-up rows; `best-shift` and `argmax-corr` because so many candidates had been compared that a fit would be expected by chance. Today's kernel is sound on 7 to 10. The gate's text counts a spec that is correctly reported as underdetermined as sound, and you ruled to leave that permissive reading in place for now, and to revisit it if it proves a problem. On that reading the count is 16 of 16, against the 14 asked for.
 
-The whole ladder takes 17 seconds and 358 million cells, at a budget of 400 million cells for each spec. Ten of the twelve are found within a million cells each, in a fifth of a second for all sixteen; `map-adjacent` and `shift-seq` need between ten and a hundred million. No budget from a million to a billion cells returned an impostor.
+The whole ladder takes 10 seconds and 211 million cells, at a budget of 400 million cells for each spec. (It took 238 million until the aggregate routes were made to share one bank; see the last of the defects below. The figures of 238 million and 358 million in the sections that follow were measured before that, and were not run again.) Ten of the twelve are found within a million cells each, in a fifth of a second for all sixteen; `map-adjacent` and `shift-seq` need between ten and a hundred million. No budget from a million to a billion cells returned an impostor.
 
 The size-order rule was not exercised by the ladder, because no spec needs a conditional once `try` is in the grammar. Measured apart, on five small tasks whose answer is a conditional, ruling out every smaller term cost 11 to 2,465 times the work of finding the conditional, and the look-ahead in its types-only form cut that by 1.22 to 1.28 times.
 
 ## The decode, scan and index rows
 
-These three rows of the refinement table (§7.2) were built after the gates, because the sixteen specs can be solved without them. On the ladder none of them changes a verdict: without the decode row the ladder takes 3% more work, without the scan row 0.4% less, and without the index row exactly the same. `make rows` measures each on small tasks made for it, with the row and without it, and scores each program on 200 held-out inputs.
+These three rows of the refinement table (§7.2) were built after the gates, because the sixteen specs can be solved without them. On the ladder none of them changes a verdict: without the decode row the ladder takes 3% more work, without the scan row 6% more, and without the index row exactly the same. `make rows` measures each on small tasks made for it, with the row and without it, and scores each program on 200 held-out inputs.
 
 | Task | Row | With the row | Without it |
 |:--|:--|:--|:--|
@@ -129,16 +133,16 @@ The change cost little: the ladder takes 358 million cells where it took 361 mil
 Each of these came from a result, and each has a switch and a measurement in `gates/results/x3.txt`. You have approved the first three.
 
 1. **`try` is in the grammar.** With it, `shift-seq` is `(try (at x0 (+ i k)) 0)` and no spec of the ladder needs a conditional. Without it the right conditional is found at 4.3 million cells, and at a billion cells it is still held under the size-order rule: terms without a conditional had been ruled out up to 11 of the 12 nodes required with the look-ahead, and 10 without.
-2. **The evidence rule.** A fit is accepted only if naming it, by its place in the order of search, is a shorter description of the target than the best description without it: the outputs written out, or a small class with its corrections. This is §6.3's rule 4 used as the test of acceptance. It is what stops the search on `argmax-corr`, whose three outputs carry ten bits. Without it `argmax-corr` returns an impostor that is right on 30 of 201 held-out rows, `best-shift` is unsolved, and the ladder takes 2.1 times the work. `make naming` measures a second way to price a fit; see below.
+2. **The evidence rule.** A fit is accepted only if naming it, by its place in the order of search, is a shorter description of the target than the best description without it: the outputs written out, or a small class with its corrections. This is §6.3's rule 4 used as the test of acceptance. It is what stops the search on `argmax-corr`, whose three outputs carry ten bits. Without it `argmax-corr` returns an impostor that is right on 30 of 201 held-out rows, `best-shift` is unsolved, and the ladder takes 2.7 times the work. `make naming` measures a second way to price a fit; see below.
 3. **A requirement is reoriented when the rows support it.** If a few cheap columns determine the target and every group of rows that agree on them has at least two rows, the problem is solved on those columns alone. This is §5.4's reorientation applied to a requirement. Without it the search on `map-adjacent` ends with a program that is right on 76 of 201 held-out rows. The rival check then reports the spec as not determined, so 11 specs are sound in place of 12.
-4. **Smallest first, across routes.** The first fit is held while routes that could still find a smaller term go on, until none is left or confirming has cost as much as finding. The rule is strict, with no cap, for any term that is found ahead of its size: a conditional, and a term found through an inverse, through `decode`, or through the index row. A strict term is accepted only when the plain enumeration has in fact covered every smaller size. Confirming costs 2.1 times the work of accepting the first fit (358 million cells against 168 million), and on this ladder accepting the first fit changed no verdict. The strict form is what stops `map-adjacent` from returning a term found through an inverse that is right for `+` and `-` and wrong for `*`.
+4. **Smallest first, across routes.** The first fit is held while routes that could still find a smaller term go on, until none is left or confirming has cost as much as finding. The rule is strict, with no cap, for any term that is found ahead of its size: a conditional, and a term found through an inverse, through `decode`, or through the index row. A strict term is accepted only when the plain enumeration has in fact covered every smaller size. Confirming costs about twice the work of accepting the first fit (238 million cells against 122 million), and on this ladder accepting the first fit changed no verdict. The strict form is what stops `map-adjacent` from returning a term found through an inverse that is right for `+` and `-` and wrong for `*`.
 5. **Rivals of the same size.** After a program is accepted, each sub-term is replaced in turn by another term of the same size that had the same column, and the two programs are compared on fuzzed rows. If they differ, the task is reported as not determined. This is the check of §5.5.
 6. **The scheduler** gives the next step to whichever route predicts the cheapest one. There are no shares set by hand.
 7. **A bound on stored classes for each task**, because the first run at a billion cells exhausted a 20 GB heap.
 8. **A fuel limit for each cell** when a bank evaluates by column, of 100,000 units. The plan's VM has one (§7.1); the bank did not, and nothing in the sixteen specs needed it. With library functions in scope that take a length, a candidate asked for a sequence of 77 billion elements.
 9. **The library in scope.** A function entered from a solved task is an operator of a search only while the library names it. The spec `scan` of the ladder has the name of the primitive `scan`, and its solution used to stay visible to every later search in the same process.
 
-Two rows of the table did not pay. The inverse row, fed by the solvers of gate X2, changed no verdict on the ladder and added 10% to its work (358 million cells against 326 million without it). The index row changed nothing on the ladder, to the cell, and nothing on the three tasks made for it beyond 1% more work. Both find a term ahead of its size, and both are held under the size-order rule. In the prototype the inverse row made two searches 60 to 150 times cheaper, but there a term found through an inverse was accepted at first fit.
+Two rows of the table did not pay. The inverse row, fed by the solvers of gate X2, changes no verdict on the ladder. Under the first scheduler it added 10% to the ladder's work; under the present one the ladder takes 5% less work with it than without (238 million cells against 252 million). The index row changed nothing on the ladder, to the cell, and nothing on the three tasks made for it beyond 1% more work. Both find a term ahead of its size, and both are held under the size-order rule. In the prototype the inverse row made two searches 60 to 150 times cheaper, but there a term found through an inverse was accepted at first fit.
 
 ## What the measurements showed
 
@@ -234,8 +238,12 @@ The size of a term is a cost: the sum of the prices of its nodes, held as a doub
 
 - **Sums are exact.** A price is snapped to a grid of 2^-20 of a node when it is given (`as-cost`). Every cost is then a binary fraction, and sums and differences of such numbers are exact in floating point. Two ways of reaching one cost reach the same number, so a level does not split by rounding, and the size-order rule stays exact under any prices: the enumeration that rules terms out goes in the same order as the sizes the rule compares.
 - **The graph size is still not exact.** The graph size of a term is not a sum over its parts, because two arguments that share a sub-term cost less together than apart. Enumeration by a cost that adds up cannot follow it. A repeated part gets a price that adds up only when it has a name.
-- **A limit, as built.** Prices of constants are safe in a search. Prices of operators are honoured by the store and by the sizes of terms, but where a route of the synthesizer bounds what it may still find, it counts one for each node of the construct it adds. So an operator price other than one is not yet safe in a search.
-- **Time.** The change could not be timed well, because the machine was in use when it was made. Back to back, one enumeration-heavy task took 2.8 to 3.2 seconds before and 2.9 to 3.4 after. The times elsewhere in this file were taken earlier on an idle machine and are not comparable with a run made on a busy one.
+- **The scheduler goes by cost too.** A route is given the next step when it predicts the cheapest one. For the enumeration of a bank the prediction used to be drawn from the cost of its last two levels. It is now exact: the candidates of the next level are counted from the classes already in the bank, and each costs one cell for each row. On the ladder this changed no verdict and took a third off the work, 238 million cells where there were 358 million. It also reaches both `map-adjacent` and `seq-corr` within 100 million cells for each spec, which the earlier scheduler did not.
+- **Route bounds use the prices.** Where a route bounds what it may still find, it adds the prices of the nodes of its construct, so an operator may have a price other than one. No search has been run with one yet.
+- **Still by level.** The search for a conditional runs after every level. With a fractional price there are more levels, and it runs more often. Its share of the time was 1% in the one profile taken, so it was left.
+- **Time.** The change to enumeration by cost could not be timed well, because the machine was in use. Back to back, one enumeration-heavy task took 2.8 to 3.2 seconds before and 2.9 to 3.4 after.
+
+The figures in the sections below on distractors, naming, the size of a conditional, alignment, energy and the ten unfound operators were measured before the scheduler changed. Their counts of cells would differ now; they were not run again.
 
 ## Four follow-ups on the ten
 
@@ -243,15 +251,15 @@ The size of a term is a cost: the sum of the prices of its nodes, held as a doub
 
 | Constants in scope | Ladder: sound | Ladder: cells | Library alone: sound | Library alone: impostors | `half_all` |
 |:--|--:|--:|--:|--:|:--|
-| 0 and 1, one node each (the default) | 12 | 358 million | 46 | 0 | unsolved |
-| 0, 1 and 2, one node each | 12 | 531 million | 46 | 2 | found |
-| 0, 1 at one node; -1, 2 at one and a half | 11 | 662 million | 38 | 0 | unsolved |
-| 0, 1 at one node; -1, 2 at two | 11 | 420 million | 46 | 1 | found |
-| the same, and -2, 3 at three | 11 | 371 million | 46 | 1 | found |
+| 0 and 1, one node each (the default) | 12 | 238 million | 46 | 0 | unsolved |
+| 0, 1 and 2, one node each | 12 | 422 million | 46 | 2 | found |
+| 0, 1 at one node; -1, 2 at one and a half | 12 | 370 million | 45 | 2 | found |
+| 0, 1 at one node; -1, 2 at two | 11 | 278 million | 45 | 1 | unsolved |
+| the same, and -2, 3 at three | 11 | 285 million | 45 | 1 | unsolved |
 
-Pricing the constants at whole numbers of nodes takes the ladder's extra work from 49% to 17% or less and leaves one impostor where the flat price leaves two: `running_min` starts its scan from `(+ 2 (length x0))`, which is at least the first element in every row it is shown. On the ladder `map-adjacent` goes from sound to reported as not determined, because a rival of the same size now exists for its length. When every task had ten rows the flat price gave four impostors and the priced constants two; the row rule removed the others. The default is unchanged.
+The dearer the constant, the less it costs the ladder (77% more work at one node, 55% at one and a half, 17% at two) and the fewer impostors it brings; and at two nodes `half_all` is no longer reached within its 100 million cells. One impostor stays at every price: `running_min` starts its scan from `(+ 2 (length x0))`, which is at least the first element in every row it is shown. At two nodes `map-adjacent` on the ladder goes from sound to reported as not determined, because a rival of the same size then exists for its length. The default is unchanged.
 
-The row with one and a half nodes is a warning. The store enumerates it correctly, and the search above the store does worse than with either whole-number price: 38 sound where the others have 46, with almost twice the work. A price of a half makes levels at the half sizes, each holding few terms, between the full ones. Two parts of the synthesizer are written level by level and were tuned on whole sizes: the prediction of what the next level will cost, which assumes that each level is larger than the last by a steady factor, and the search for a conditional, which runs after every level. I take these to be the cause and have not isolated it. Until they are made to go by cost, fractional prices are for the store and for measurement, not for a search.
+A price of one and a half first made the search much worse than either whole-number price (38 library tasks sound against 46). The cause was in the scheduler, which predicted the cost of the next level from the last two and assumed steady growth; a thin level between two full ones threw it. It now counts the candidates of the next level exactly (see "Enumeration by cost"), and the half-node price falls between its neighbours, as the table shows.
 
 **The size of a conditional** (`make sizes`). The size-order rule has counted a conditional's nodes as a tree. But a term is stored once, so `(if (< a b) a b)` is four nodes beyond `a` and `b` as a tree and two as a graph, since `a` and `b` each occur twice. And one evaluation of a conditional runs one branch. `*size-measure*` chooses how a held conditional is sized: `:tree`, `:dag` (distinct sub-terms), or `:path` (the distinct sub-terms one evaluation computes).
 
@@ -308,4 +316,74 @@ Each of these was in the kernel when the three gates first passed, and none chan
 - **A conditional larger than the search can confirm was accepted.** The plain enumeration stops at twelve nodes. A conditional of 22 nodes that fitted every row was accepted when the enumeration reached that limit, though terms of 13 to 21 nodes had not been ruled out, and it was right on 108 of 200 held-out inputs. Such a term now stays held and the task ends unsolved. Found by the same task with the scan row switched off. No gate run had accepted a conditional.
 - **A search saw what an earlier search in the same process had defined** (decision 9). It made the work of `map-adjacent` 3% larger in every run of the ladder after the first, so the ablation figures of the earlier `x3.txt` were each too high by under 1%.
 - **Evaluation by column had no fuel limit** (decision 8). Found by the first run with distractors in scope, which exhausted the heap.
+- **Every aggregate route enumerated its own copy of the same bank.** For a task that wants an integer there is one aggregate route for each library function that takes a sequence to an integer and each sequence in scope: sixteen of them with the 51 found functions in scope. They differ only in that function. Each made its own space of positions, so each had its own bank, and the same element terms were enumerated sixteen times over. The plan's rule is one bank for each space and set of leaves (§7.2). The routes of one sequence now share one space. Found by tracing a task of experiment X4, where these routes were taking three quarters of the cells. On the ladder it changed no verdict and took the work from 238 to 211 million cells. On the held-out tasks of X4 the plain arm went from 260 sound and 4,726 million cells to 276 sound and 4,017 million.
 - **The rival check tried a program with a variable that was not bound.** An alternate of a term is recorded in the bank where it was seen, and a term is one object in every bank, so a bound variable could be given another problem's bound variable as its alternate. Found by the task `shift1` of the library, which stopped the run with an error.
+
+## Experiment X4, as far as it is built
+
+X4 asks whether a vocabulary pays inside the kernel (plan §11.2). The tasks are the composition battery, and in scope are the 51 functions the kernel found for itself: a task uses two to four of them and the rest are distractors. Only the 679 tasks made with operators the kernel found are scored, so that every task has an answer in scope. They are split in two by their place in the file: 340 for whatever an arm learns from solved tasks, and 339 held out, on which the arms are compared. The budget is 50 million cells for each task. `gates/x4.lisp` runs the arms and writes one line for each task to `gates/results/x4-ARM.txt`.
+
+Ten arms are built. `sbcl --script gates/x4.lisp ARM ...` runs any of them, and `make x4` runs the three that the gate compares: plain, early and tentative.
+
+| Arm, on the 339 held-out tasks | Sound | Impostors | Unsolved | Cells | Seconds |
+|:--|--:|--:|--:|--:|--:|
+| Plain: no guidance (arm 1) | 276 | 5 | 50 | 4,017 million | 132 |
+| The library in a random order (two orders) | 275, 274 | 5, 10 | 52, 49 | 3,985, 3,953 million | 129, 129 |
+| The library ordered by counts of past use (arm 4) | 272 | 10 | 50 | 3,999 million | 131 |
+| Early comparison, a level at a time | 292 | 9 | 29 | 2,440 million | 77 |
+| Early comparison, as early as it can be made (arm 2) | 299 | 6 | 24 | 1,921 million | 61 |
+| A level at a time, candidates the verb tables admit compared first (arm 5) | 294 | 8 | 29 | 2,433 million | 91 |
+| A level at a time, candidates the verb tables exclude not compared (arm 6, first form) | 293 | 8 | 30 | 2,697 million | 100 |
+| Arm 2 with each level in two passes, by type (arm 3) | 301 | 6 | 22 | 1,703 million | 56 |
+| Arm 2 with each level in two passes, by type and verb tables (arm 6, second form) | 304 | 6 | 20 | 1,715 million | 53 |
+
+The tasks not counted in a row were reported as not determined by their rows. A second run of arms 2, 3 and 6 in the other order gave 60.3, 56.1 and 52.9 seconds, so the seconds repeat to within 1%.
+
+On the 273 tasks that plain, the two forms of the early comparison, arm 3 and arm 6 all solve soundly, the cells and the seconds, as multiples of plain's, are 0.303 and 0.288 for a level at a time, 0.249 and 0.239 for arm 2, 0.209 and 0.210 for arm 3, and 0.216 and 0.203 for arm 6.
+
+**What each arm is.**
+
+- *Plain.* The search as it stands.
+- *Order of the library.* A bank tries its operators in the order of the names it is given, so the order is a parameter. Counts are of how often each function is called in the programs returned on the 340 tasks kept for that.
+- *Early comparison, a level at a time* (`*use-early-comparison*` set to `:level`). Before a level of a bank is enumerated and stored, each of its candidates of the wanted type is compared with the target one row at a time, stopping at the first row that differs. A candidate that matches every row is the answer. If none does, the level is then enumerated as usual. A level that has been compared in full and holds no answer is *cleared*: nothing of that cost can be the answer, so a larger term that is being held can be accepted, and the route can stop, without that level being enumerated.
+- *Early comparison, as early as it can be made* (`*use-early-comparison*` set to `t`). A candidate can be compared as soon as its arguments exist. A term of two parts, such as `(min (last xs) (head ys))`, takes its arguments from levels well below its own. So once a level has been cleared, the candidates of the level after it that take no argument from it are compared before it is enumerated. An answer found that way is still a smallest one, because every smaller term has been compared by then.
+- *Two passes, by type* (`*defer-mode*` set to `:types`). This is what the plan's Python runs call "types only". A class of the level below the answer is of use to the answer only if one more operator can take it to the target, and for most such classes the type alone says that none can: when a sequence is wanted, no operator of one argument takes an integer to a sequence. So each level is enumerated in two passes. The first pass evaluates and stores only the candidates whose type some operator takes on to the target's type in one step. The level above is then compared on the classes that are there. Only if that finds no answer does the second pass evaluate the candidates that were put off, and the rest of the level above is compared after it. Last round this file said that arm 3 is the plain arm, because a bank only builds well-typed terms. That was wrong about what the plan means by it.
+- *The vocabulary* (`vocab.lisp`, `make vocabulary`). Nothing is listed by hand. The probe rows are what terms of up to two of the library's functions produce on made-up inputs: a bank over the library alone is enumerated on 96 made-up rows, and every candidate it evaluates is one function applied to the results of smaller terms, all read on one row. A candidate word is any term of up to five nodes over one value that gives the probe values two to eight labels. A word is scored by how far the labels of an operator's arguments tell the label of its result, averaged over the operators; the best six are taken, passing over a word that one already taken nearly determines; and each is given the integer word that it tells best. The six chosen here are `(/ 2 (length w))` (is the length 0, 1, 2 or more), `(/ (length w) 2)` (half the length), `(mod (at w 0) 2)` (the parity of the first element), `(= 1 (at w 1))`, `(mod (at w 1) 2)` and `(= 0 (at w 1))`. A verb table records, for one operator and one word, which labels of the result were seen for each combination of labels of the arguments. `length` is the kernel's own operator and can be the last step of a program, so it has tables too, made by running it on every value the probes showed. Building all of it takes 18 seconds and 581 million cells, once.
+- *Two passes, by type and verb tables* (`*defer-mode*` set to `:labels`). This is the tentative pass of the plan (§7.2, step 2), acting on the level below the last. A candidate of a library function is judged before it is evaluated. Its own result is not known yet, but its operator's tables say which labels the result can have, given the labels of its arguments. The candidate is put off when, for every operator that could come after it, there is a word and a row at which none of those labels was seen to give the label the target has there.
+- *The label arms of the first form* (`*label-mode*`). They act on the last step only, inside the comparison made a level at a time. The filtering arm does not compare a candidate that the tables exclude, and a level that then shows no answer is enumerated in full, which is its fallback. The ordering arm compares the admitted candidates first and the excluded after.
+
+**How the tentative pass differs from the plan's wording.** The plan describes rounds, each of which starts again from the leaves with a larger bound, in a working copy of the bank, under a reserve that keeps a quarter of the budget for a plain search in case the tables were wrong. The Python runs behind that wording kept no bank from one round to the next. The kernel keeps its bank, so the same idea takes a simpler form here. A candidate that the tables rule out is not dropped. It is marked, one bit for each candidate, and evaluated in a second pass of its level if the answer has not been found by then. Three things follow.
+
+- *Nothing is evaluated twice.* The classes of the first pass stay in the bank, and the second pass adds the rest. The level, while it is incomplete, is the working copy.
+- *No answer can be lost to a wrong table entry*, so there is no reserve. A wrong entry costs time and nothing else: the answer is found after the second pass and not before it.
+- *The answer is still a smallest one.* A level is compared in full before the next is begun, so when an answer is found between the two passes of the level below it, every smaller term has been compared and has failed.
+
+Every candidate that is evaluated, in either pass, is checked as a near miss, as before. A candidate that is put off is checked when the second pass evaluates it.
+
+**The gate.** The plan's gate for X4 has four clauses.
+
+- *Arm 6 takes at least three times less total wall time than arm 1 on the held-out tasks: not met.* It takes 2.5 times less (53 seconds against 132). On the 273 tasks that both solve it takes 4.9 times less. The total is held up by the tasks that no arm solves, each of which costs its whole budget in every arm: 20 unsolved tasks are 58% of arm 6's cells.
+- *No answer lost after the fallback: met.* Every task that arm 2 or arm 3 solves soundly, arm 6 solves too, with the same program.
+- *A one-off cost that is repaid within the task set: not met.* The vocabulary costs 18 seconds. Against arm 2, arm 6 saves 7.9 seconds over the 339 tasks, so it is repaid after about 770 tasks. Against arm 3, which needs no vocabulary, it saves 3.1 seconds.
+- *Arm 6 takes less total time than arm 2: met*, by 13%, and it solves five more tasks.
+
+The tasks that need a library function never used in a solved task were not scored apart.
+
+**What was found.**
+
+- **Most of what arm 6 saves does not need the tables.** Arm 3, which reads types only, solves 301 tasks in 56 seconds. The tables add three tasks and take off a further 3 seconds. They cut the enumeration by another 115 million cells and cost 139 million units of look-ups, where one table read is counted as one cell. By the clock a read is far cheaper than a cell: the arm's total fell by 3.1 seconds, where 115 million cells are about 3.5 seconds at this run's rate.
+- **The early comparison improved twice, with no vocabulary.** Clearing a level by comparison, and comparing ahead, took it from 285 tasks and 102 seconds last round to 299 tasks and 61 seconds. (The second pair of figures also has the defect in the aggregate routes removed; see the defects above.) Of the answers of arm 2, 57 were found before the level below them was enumerated at all. This is the plain control that the plan asked for, made as strong as it can be made, and it is what the tables are measured against.
+- **The tables are right, and what they can still save is small.** `make ceiling` builds, for each of 271 solved tasks, the bank that the search builds, enumerates it to the level below the answer, and judges every candidate of that level as the first pass would. The candidates that would be put off hold 52% of that level's cells: 8% by type and 44% by the tables. Where a sequence is wanted it is 85% (22% and 63%), and where an integer is wanted 33%. On none of the 271 tasks do the tables put off a class that the answer needs. But 73 of the 271 answers take no argument from the level below them, and those are the tasks with the largest levels: comparing ahead finds them with that level never enumerated, tables or no tables. On the other 198 tasks the level below the answer is small, and what the tables could put off there is 26 million cells in all.
+- **The integer words are weak.** The six integer words chosen are `(/ w w)` twice and `(< w (* w w))` four times: is the value zero, and is it 0 or 1. They are the words that the sequence words tell best on average, and they say little about a target. That is why a third of a level is put off where an integer is wanted, against 85% where a sequence is. The plan names this step, the matching of an integer word to each sequence word, as the weakest of the four (§6.5).
+- **The order of the library hardly matters, and counts of past use buy nothing.** The two random orders take 0.93 and 0.96 times the cells of plain on the tasks they all solve, and the order by counts 1.01 times. A bank finishes every candidate of a level before it starts the next, so the order can only decide how soon within the last level the answer is met.
+- **At the last step the tables are not needed** (arms 5 and 6 in the first form). They exclude 84% of the candidates of the last step, and the answer was among the excluded on 5 tasks, where the fallback found it. Ordering by them takes 0.99 times the cells of the comparison made a level at a time, and 1.2 times the seconds. Filtering by them takes 1.27 times the cells: a level in which candidates were skipped is not cleared, so it has to be enumerated.
+- **A conditional is still found, and still accepted only in size order.** The ladder of X3 gives the same sixteen verdicts with the early comparison (140 million cells against 211 million without it) and with each level in two passes by type (141 million).
+- **Where the work is now.** In arm 6, 72% of the cells go to enumerating and storing (1,227 of 1,715 million), 16% to comparisons, and 8% to look-ups.
+
+**Not built.**
+
+- *Better integer words.* This is where the tables have most to gain.
+- *Probes spread evenly over the pairs of labels that occur*, and *two-part words*, which were the best in the Python experiments. The vocabulary's grammar is thin (43 candidate words on sequences), because it has only the constants 0, 1 and 2 and five nodes to work with.
+- *A look-ahead on labels from a held answer* (§7.2, step 4). The look-ahead from a held answer reads types only.
+- *Tables for the kernel's own operators of two arguments.* A candidate of `+` or `at` is never judged. Such candidates are under 1% of the cells of the level below an answer.
+- *Arm 1 averaged over more than two orders*, and the tasks that need a never-used function scored apart.

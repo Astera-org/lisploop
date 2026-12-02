@@ -119,10 +119,12 @@ default is false because the made-up rows are drawn one parameter at a time: the
 relation between parameters that every row of the task keeps, such as two sequences having one
 length, or an index lying inside its sequence. A program that fails only there has not failed.")
 
+(defvar *last-ledger* nil "The ledger of the last SOLVE-TASK, for reading its work by kind.")
+
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn, and the outcome notes each row that the program found without it fails to predict."
-  (let* ((ledger (make-ledger)) (rows (task-rows task)) (t0 (get-internal-real-time))
+  (let* ((ledger (setf *last-ledger* (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-notes* '())
          (*classes-stored* 0)
          (*task-problems* '())

@@ -94,6 +94,36 @@ held term and larger as a tree than anything enumerated. A switch for measuremen
 (defvar *use-alignment* t
   "When true, the selection row first aligns the output to the input, which gives the predicate
 that says which positions survive a wanted column (ALIGNED-ROUTE).")
+(defvar *use-early-comparison* nil
+  "When true, before a level of a bank is enumerated, each candidate of that level whose type is
+the wanted one is compared with the target one row at a time, stopping at the first row that
+differs, and nothing is stored. A candidate that matches every row is the answer. If none does,
+the level is then enumerated as usual. This is the plain early comparison of plan section 8.7
+(arm 2 of experiment X4).
+
+A candidate can be compared as soon as its arguments exist. So when the value is T, the
+candidates of the level after next that take no argument from the next level are compared
+before the next level is enumerated: a term of two parts, such as (min (last xs) (head ys)), is
+then found without the level below it being stored at all. Every smaller term has been compared
+by then, so the answer is still a smallest one. With the value :LEVEL a level is compared only
+once the level below it is complete, which is how the early comparison was first built.")
+(defvar *defer-mode* nil
+  "When set, and the early comparison is on, the leaf route enumerates each level in two passes
+(plan section 7.2, step 2). The first pass evaluates and stores only the candidates that one
+more operator could take on to the target: with :TYPES, those whose type some operator takes to
+the target's type in one step; with :LABELS, those among them whose labels, as the verb tables
+of *VOCABULARY* foretell them, some such operator was seen to take to the target's labels. The
+level above is then compared with the target on the classes that are there. Only if that finds
+no answer does the second pass evaluate the candidates that were put off, and the rest of the
+level above is then compared. Nothing is skipped for good, so no answer is lost and an answer
+found is still a smallest one: every smaller term has been compared with the target.")
+(defvar *defer-counts* (list 0 0 0)
+  "Candidates put off to a second pass, answers found between the two passes of the level below
+them, and answers found before the level below them was enumerated at all: counted across
+searches, for measurement.")
+(defvar *trace-steps* nil
+  "When true, each step of a search is printed: the problem, the route, what the route said the
+step would cost, what it did cost, and the ledger's total after it. For diagnosis.")
 (defvar *use-size-order* t
   "When nil, a term that was found ahead of its size is held and accepted like any other fit,
 without every smaller term being ruled out first. A switch for measurement: it shows what a
@@ -146,8 +176,7 @@ the same size that denote the same column. They are the rivals that size cannot 
   bank space terms
   (goals '())               ; functions of a new class, one for each problem here
   (problems '())            ; those problems
-  (costs '())               ; the cost of each completed size, most recent first
-  (partial 0)               ; work spent on the size in progress
+  (costs '())               ; (level . its count of candidates), for the next level
   pruned)                   ; true once the look-ahead has skipped an operator here
 
 (defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
@@ -755,11 +784,14 @@ different integers, or when no row shows one."
 ;;; --- routes ---
 
 (defun predicted-level-cost (shared n)
-  "The predicted cost of enumerating the next size of a bank, from the cost of the last two."
-  (let ((costs (shared-costs shared)))
-    (cond ((null costs) n)
-          ((null (rest costs)) (* 4 (first costs)))
-          (t (* (first costs) (max 1 (/ (first costs) (second costs))))))))
+  "What enumerating the next level of the bank will cost: its candidates, counted from the classes
+already there, each evaluated on N rows. The count is made once for each level. It does not
+depend on how the levels are spaced, so a thin level between two full ones is predicted thin."
+  (let* ((bank (shared-bank shared)) (next (next-level bank)))
+    (cond ((null next) most-positive-fixnum)
+          (t (unless (and (shared-costs shared) (= next (car (shared-costs shared))))
+               (setf (shared-costs shared) (cons next (level-candidates bank next))))
+             (* n (max 1 (cdr (shared-costs shared))))))))
 
 (defun leaf-route (p ledger)
   "The route that looks for P's term among the classes of P's bank. The bank may be shared: a
@@ -771,7 +803,25 @@ for a conditional."
          ;; its first step looks for a conditional among the classes already there
          (my-done (or (level-before bank (bank-done bank)) (bank-done bank)))
          (step-limit nil)    ; the ledger total at which the step in progress must stop
-         (next-cost nil))
+         (next-cost nil)
+         (compared nil)      ; the level whose candidates have all been compared with the target
+         (cleared nil)       ; the level up to which every candidate was compared and none fitted
+         (comparing nil)     ; the cursor of a comparison in progress
+         (in-hand nil)       ; that comparison: (level . which part of it)
+         (pass 1)            ; 1: the candidates the verb tables admit; 2: the others
+         ;; labels: of the target, of each class once it is an argument, and what was decided
+         (target-labels nil) (signatures (make-hash-table :test 'eq))
+         (signature-ids (make-hash-table :test 'equalp)) (signature-labels (make-hash-table))
+         (decided (make-hash-table :test 'equal))
+         ;; two passes: see *DEFER-MODE*
+         (zeroed nil)        ; (level . the level below it): the candidates of that level that take
+                             ; nothing from the level below have been compared
+         (tentative nil)     ; the level that was compared between the passes of the level below
+         (split nil)         ; (level . id): the classes of that level from that id on are of its second pass
+         (ahead nil)         ; (level . the count of its candidates), for the cost of comparing it
+         (hook nil)          ; (level . the DEFER function for it)
+         (labelled (make-array 256 :initial-element nil))   ; class id -> its labels under each word
+         (reads 0))          ; table reads and labelling work not yet charged
     (labels ((examine (c)
                ;; compare the class C with P's requirement; true to pause the enumeration
                (cond ((not (active-p p)) nil)
@@ -779,8 +829,13 @@ for a conditional."
                      ((and step-limit (>= (ledger-total ledger) step-limit)) t)
                      ((not (equal type (cls-type c))) nil)
                      (target
-                      (count-try p)
-                      (cond ((col= (cls-col c) target) (offer p (cls-term c)) t)
+                      ;; a class of a level that was compared ahead has been counted already
+                      (unless (and compared (= compared (cls-size c))) (count-try p))
+                      (cond ((col= (cls-col c) target)
+                             ;; an answer at a level that was compared ahead: the tables excluded it
+                             (when (and compared (= compared (cls-size c)) *vocabulary* (eq *label-mode* :filter))
+                               (incf (third *label-counts*)))
+                             (offer p (cls-term c)) t)
                             (t (note-near-miss p c)
                                ;; a term put together from this class is found ahead of its
                                ;; size, as a conditional is, so it is held under the size-order rule
@@ -794,6 +849,144 @@ for a conditional."
                                (not (active-p p)))))
                      ((meets-requirement-p p c) (setf (problem-solution p) (cls-term c)) t)
                      (t (not (active-p p)))))
+             (signature (c)
+               ;; the labels of the class C under each word, as a number that stands for them
+               (or (gethash c signatures)
+                   (let ((labels (column-labels *vocabulary* (cls-col c))))
+                     (charge ledger :label (* (problem-n p) (length labels)))
+                     (setf (gethash c signatures)
+                           (or (gethash labels signature-ids)
+                               (let ((id (hash-table-count signature-ids)))
+                                 (setf (gethash id signature-labels) labels)
+                                 (setf (gethash labels signature-ids) id)))))))
+             (admitted-p (op args)
+               ;; do the verb tables allow OP on ARGS to give the target? Decided once for each
+               ;; operator and combination of argument labels.
+               (let ((key (cons (op-name op) (mapcar #'signature args))))
+                 (charge ledger :label 1)
+                 (multiple-value-bind (answer known) (gethash key decided)
+                   (if known
+                       answer
+                       (setf (gethash key decided)
+                             (labels-admit-p *vocabulary* (op-name op)
+                                             (mapcar (lambda (id) (gethash id signature-labels)) (rest key))
+                                             target-labels))))))
+             (deferring-p () (and *defer-mode* *use-early-comparison* target t))
+             (labels-of (c)
+               ;; the labels of the class C under each word, read by index (COLUMN-SIGNATURE)
+               (let ((id (cls-id c)))
+                 (when (>= id (length labelled))
+                   (setf labelled (replace (make-array (* 2 (1+ id)) :initial-element nil) labelled)))
+                 (or (svref labelled id)
+                     (multiple-value-bind (signature work)
+                         (column-signature *vocabulary* (cls-col c) (cls-type c))
+                       (incf reads work)
+                       (setf (svref labelled id) signature)))))
+             (defer-function (level)
+               ;; the DEFER function for LEVEL: true for a candidate that no operator could take
+               ;; on to the target in one more step, by its type and, in the mode :LABELS, by
+               ;; what the verb tables foretell of its labels
+               (unless (and hook (= level (car hook)))
+                 (let* ((vocabulary (and (eq *defer-mode* :labels) *vocabulary*))
+                        (aim (multiple-value-bind (aim work)
+                                 (aim-at (consumers bank level type) vocabulary target type)
+                               (incf reads work)
+                               aim))
+                        (n (problem-n p)) (last nil) (view nil))
+                   (setf hook
+                         (cons level
+                               (lambda (op args)
+                                 (unless (eq op last) (setf last op view (aim-view aim vocabulary op)))
+                                 (let ((off (cond ((eq view :keep) nil)
+                                                  ((eq view :put-off) t)
+                                                  (t (multiple-value-bind (reach count)
+                                                         (labels-reach-p view (mapcar #'labels-of args) n)
+                                                       (incf reads count)
+                                                       (not reach))))))
+                                   (when off (incf (first *defer-counts*)))
+                                   off))))))
+               (cdr hook))
+             (charge-reads ()
+               (when (plusp reads) (charge ledger :label reads) (setf reads 0)))
+             (compare-level (level start budget part &optional below)
+               ;; The early comparison: the candidates of LEVEL, of P's type, against the target.
+               ;; PART says which of them, and BELOW is the level below LEVEL.
+               ;;   :ALL      every one.
+               ;;   :WITHOUT  those that take no argument from BELOW. They can be compared
+               ;;             before BELOW is enumerated.
+               ;;   :WITH     those that take one, once BELOW is complete.
+               ;;   :FIRST    those that take one, while BELOW is between its two passes: the
+               ;;             ones built on the classes that are there.
+               ;;   :REST     those that take one from the second pass of BELOW.
+               (let ((mode (and (eq part :all) *vocabulary* *label-mode*)))
+                 (when (and mode (null target-labels))
+                   (setf target-labels (column-labels *vocabulary* target)))
+                 (setf in-hand (list level part below))
+                 (flet ((late-p (args)
+                          (some (lambda (c) (and (= (cls-size c) (car split)) (>= (cls-id c) (cdr split))))
+                                args))
+                        (finish (fitted)
+                          (setf comparing nil pass 1 in-hand nil)
+                          (case part
+                            (:without (setf zeroed (cons level below)))
+                            (:first (setf tentative level))
+                            (t (setf compared level)
+                               ;; the filter leaves candidates uncompared, so it clears nothing
+                               (unless (or fitted (eq mode :filter)) (setf cleared level))))))
+                   (loop
+                     (when (or (not (active-p p)) (>= (- (ledger-total ledger) start) budget))
+                       (return :working))
+                     (unless comparing
+                       (setf comparing
+                             (make-cursor :size level
+                                          :need (and (member part '(:with :first :rest)) below)
+                                          :without (and (eq part :without) below)
+                                          :ops (remove-if-not (lambda (op) (equal type (op-res op)))
+                                                              (fix-operators bank)))))
+                     (multiple-value-bind (op args) (next-candidate bank comparing)
+                       (cond ((null op)
+                              (cond ((and (eq mode :order) (= pass 1)) (setf comparing nil pass 2))
+                                    (t (finish nil) (return :working))))
+                             ;; of the candidates that take a class from BELOW, those on the
+                             ;; other side of its two passes are passed over
+                             ((case part (:first (late-p args)) (:rest (not (late-p args)))))
+                             ;; in the first pass the excluded are passed over; in the second,
+                             ;; which only the ordering mode has, the admitted are
+                             ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
+                              (when (= pass 1) (incf (first *label-counts*))))
+                             (t
+                              (count-try p)
+                              (incf (second *label-counts*))
+                              (multiple-value-bind (fits rows extra)
+                                  (candidate-matches-p op args target (problem-n p))
+                                (charge ledger :compare (+ rows extra))
+                                (when fits
+                                  (case part
+                                    (:first (incf (second *defer-counts*)))
+                                    (:without (incf (third *defer-counts*))))
+                                  (finish t)
+                                  (offer p (app-op op (mapcar #'cls-term args)))
+                                  (return :working))))))))))
+             (ahead-p (next)
+               ;; is the part of the level after NEXT that takes nothing from NEXT still to be compared?
+               (and (eq *use-early-comparison* t) target (null *label-mode*)
+                    compared (= compared next)
+                    (let ((above (level-above bank next)))
+                      (and above (<= above *max-size*)
+                           (not (and zeroed (= (car zeroed) above)))))))
+             (ahead-cost (level)
+               ;; what comparing LEVEL will cost: a row or two of each of its candidates
+               (unless (and ahead (= level (car ahead)))
+                 (setf ahead (cons level (level-candidates bank level))))
+               (* 2 (max 1 (cdr ahead))))
+             (bound ()
+               ;; The least cost of anything this route may still find. A level that the early
+               ;; comparison has cleared holds no answer, and what the route puts together from
+               ;; the classes of a level (a conditional, a decode, an inverse) costs more than it.
+               (let ((next (funcall next-cost)))
+                 (if (and cleared (>= cleared next))
+                     (or (level-above bank cleared) most-positive-fixnum)
+                     next)))
              (after-level ()
                ;; when names are priced: no term of a larger size can be cheap enough any more
                (when (and *price-by-names* *use-evidence* target (active-p p) (not (problem-held p))
@@ -820,17 +1013,30 @@ for a conditional."
       (make-route
        :name :leaf
        :cost (lambda ()
-               (if (< my-done (bank-done bank))
-                   (problem-n p)
-                   (predicted-level-cost shared (problem-n p))))
-       :bound (lambda () (funcall next-cost))
+               (let ((next (funcall next-cost)))
+                 (cond ((< my-done (bank-done bank)) (problem-n p))
+                       ((and in-hand (member (second in-hand) '(:first :without)))
+                        (ahead-cost (first in-hand)))
+                       ;; a comparison ahead looks at a row or two of each candidate
+                       ((or in-hand
+                            (and *use-early-comparison* target (not (and compared (= compared next)))))
+                        (predicted-level-cost shared 2))
+                       ((ahead-p next) (ahead-cost (level-above bank next)))
+                       ((between-passes-p bank next)
+                        (let ((above (level-above bank next)))
+                          (if (and (deferring-p) above (<= above *max-size*)
+                                   (not (and tentative (= tentative above))))
+                              (ahead-cost above)
+                              (* (problem-n p) (max 1 (bank-waiting bank))))))
+                       (t (predicted-level-cost shared (problem-n p))))))
+       :bound #'bound
        :step
        (lambda (budget)
          (let ((start (ledger-total ledger)) (next (funcall next-cost)))
            (cond ((not (active-p p)) :exhausted)
                  ;; nothing is left below the largest cost enumerated, or below the held term
                  ((> next *max-size*) :exhausted)
-                 ((and (problem-held p) (>= next (rule-size (problem-held p)))) :exhausted)
+                 ((and (problem-held p) (>= (bound) (rule-size (problem-held p)))) :exhausted)
                  ((< my-done (bank-done bank))
                   ;; another problem on this bank has enumerated this level already
                   (setf my-done (min next (bank-done bank)))
@@ -840,15 +1046,36 @@ for a conditional."
                   (pushnew (format nil "the task's banks reached ~:d classes, the most a task may store" *max-classes*)
                            *task-notes* :test #'string=)
                   :exhausted)
+                 ;; a comparison that the budget cut short goes on
+                 (in-hand (compare-level (first in-hand) start budget (second in-hand) (third in-hand)))
+                 ((and *use-early-comparison* target (not (and compared (= compared next))))
+                  ;; the parts of this level that were compared ahead need not be again
+                  (let ((below (and zeroed (= (car zeroed) next) (cdr zeroed))))
+                    (compare-level next start budget
+                                   (cond ((null below) :all)
+                                         ((and tentative (= tentative next)) :rest)
+                                         (t :with))
+                                   below)))
+                 ;; every term up to the next level has been compared. Before that level is
+                 ;; enumerated: the candidates of the level after it that take nothing from it
+                 ((ahead-p next) (compare-level (level-above bank next) start budget :without next))
+                 ((and (deferring-p) (between-passes-p bank next)
+                       (let ((above (level-above bank next)))
+                         (and above (<= above *max-size*)
+                              (not (and tentative (= tentative above)))
+                              (progn (setf split (bank-second-from bank))
+                                     (compare-level above start budget :first
+                                                    (and zeroed (= (car zeroed) above) next)))))))
                  (t
-                  (setf step-limit (+ start budget))
-                  (let ((result (enumerate bank next ledger budget)))
-                    (setf step-limit nil)
-                    (incf (shared-partial shared) (- (ledger-total ledger) start))
+                  (setf step-limit (+ start budget)
+                        (bank-defer bank) (and (deferring-p) (defer-function next)))
+                  (let ((result (unwind-protect (enumerate bank next ledger budget)
+                                  ;; the function is this problem's: another that shares the
+                                  ;; bank must not inherit it
+                                  (setf step-limit nil (bank-defer bank) nil))))
+                    (charge-reads)
                     (when (eq result :done)
-                      (push (max 1 (shared-partial shared)) (shared-costs shared))
-                      (setf (shared-partial shared) 0
-                            my-done (bank-done bank))
+                      (setf my-done (bank-done bank))
                       (after-level))
                     :working)))))))))
 
@@ -900,7 +1127,7 @@ output's positions."
              (cond (element-problem (problem-next-cost element-problem))
                    ((problem-solution length-problem) (problem-n p)) ; the element problem is next
                    (t (problem-next-cost length-problem))))
-     :bound (lambda () (+ 1 (problem-lower-bound length-problem)
+     :bound (lambda () (+ (price 'tabulate) (problem-lower-bound length-problem)
                           (if element-problem (problem-lower-bound element-problem) 1)))
      :step
      (lambda (budget)
@@ -944,7 +1171,7 @@ output to input is computed."
     (let* ((space (problem-space p))
            (index (bound-var (problem-depth p) :int)))
       (sub-route
-       :select p 5
+       :select p (+ (price 'gather) (price 'where) (price 'length) (* 2 (term-size xs)))
        (lambda ()
          (multiple-value-bind (positions index-column)
              (if unnest
@@ -999,7 +1226,7 @@ share one bank."
     (let ((target (problem-target p))
           (index (bound-var (problem-depth p) :int)))
       (sub-route
-       :aligned p 5
+       :aligned p (+ (price 'gather) (price 'where) (price 'length) (* 2 (term-size xs)))
        (lambda ()
          (multiple-value-bind (positions index-column) (funcall unnest)
            (and (plusp (space-n positions))
@@ -1022,7 +1249,7 @@ positions of xs in increasing order: ?keep has an exact target on the positions 
     (let* ((target (problem-target p)) (space (problem-space p))
            (index (bound-var (problem-depth p) :int)))
       (sub-route
-       :where p 3
+       :where p (+ (price 'where) (price 'length) (term-size xs))
        (lambda ()
          (multiple-value-bind (positions index-column)
              (explode space (map 'simple-vector #'length column) :name :input-positions)
@@ -1049,7 +1276,7 @@ enumerated in P's bank: it costs one comparison for each integer class and no ne
     (declare (ignore column))
     (let ((slot (hole '?j :int)))
       (sub-route
-       :index p 2
+       :index p (+ (price 'at) (term-size xs))
        (lambda ()
          (make-problem
           :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
@@ -1111,7 +1338,7 @@ any term of the context that, given to the step with the first element, yields t
                        ((and step (problem-solution step)) n)
                        (step (problem-next-cost step))
                        (t n)))
-         :bound (lambda () (+ 2 (if step (problem-lower-bound step) 1)
+         :bound (lambda () (+ (price 'scan) (term-size xs) (if step (problem-lower-bound step) 1)
                               (if start (problem-lower-bound start) 1)))
          :step
          (lambda (budget)
@@ -1163,7 +1390,7 @@ tested knowledge: two steps that agree on the probe rows are tried once."
            (acc (bound-var depth type))
            (x (bound-var (1+ depth) (second (term-type xs)))))
       (sub-route
-       :fold p 3
+       :fold p (+ (price 'fold) (term-size xs) 1)   ; and a start, which is one node at least
        (lambda ()
          (let* ((probes (let ((v (make-array n)))
                           (dotimes (r n v)
@@ -1212,17 +1439,20 @@ tested knowledge: two steps that agree on the probe rows are tried once."
         when (and op (equal result-type (op-res op)))
           collect name))
 
-(defun aggregate-route (p name count-term count-column)
+(defun aggregate-route (p name count-term count-column &optional unnest)
   "(NAME (tabulate COUNT (lambda (i) ?e))): ?e is not observed, so each element class on the
-space of COUNT positions is collected, given to the library function NAME, and compared."
+space of COUNT positions is collected, given to the library function NAME, and compared. UNNEST,
+when given, is a function that returns that space and its index column: the routes for every
+NAME over one count share one space, and so one bank of element classes (section 7.2, control)."
   (let* ((space (problem-space p))
          (index (bound-var (problem-depth p) :int)))
     (sub-route
-     (list :aggregate name) p (+ 2 (term-size count-term))
+     (list :aggregate name) p (+ (price name) (price 'tabulate) (term-size count-term))
      (lambda ()
        (when (and (every #'integerp count-column) (notany #'minusp count-column)
                   (plusp (reduce #'+ count-column)))
-         (multiple-value-bind (positions index-column) (explode space count-column)
+         (multiple-value-bind (positions index-column)
+             (if unnest (funcall unnest) (explode space count-column))
            (let ((slot (hole '?e :int)))
              (make-problem
               :label "element" :space positions :type :int :owner p
@@ -1250,7 +1480,7 @@ space of COUNT positions is collected, given to the library function NAME, and c
      :cost (lambda ()
              (let ((open (remove-if #'closed-p parts)))
                (if open (reduce #'min (mapcar #'problem-next-cost open)) 1)))
-     :bound (lambda () (1+ (reduce #'+ (mapcar #'problem-lower-bound parts))))
+     :bound (lambda () (+ (price 'tuple) (reduce #'+ (mapcar #'problem-lower-bound parts))))
      :step
      (lambda (budget)
        (let ((open (remove-if #'closed-p parts)))
@@ -1386,10 +1616,20 @@ only leaves."
                (dolist (leaf (sequence-leaves p))
                  (add (fold-route p leaf)))
                (when (eq type :int)
-                 (dolist (name (aggregate-functions :int type))
-                   (dolist (leaf (sequence-leaves p))
-                     (add (aggregate-route p name (app 'length (car leaf))
-                                           (map 'simple-vector #'length (cdr leaf)))))))))))
+                 ;; one space of positions for each sequence leaf, made when first wanted
+                 (let ((unnests
+                         (loop for leaf in (sequence-leaves p)
+                               collect (let ((counts (map 'simple-vector #'length (cdr leaf))) (made nil))
+                                         (list leaf counts
+                                               (lambda ()
+                                                 (values-list
+                                                  (or made
+                                                      (setf made (multiple-value-list
+                                                                  (explode (problem-space p) counts
+                                                                           :name :element-positions)))))))))))
+                   (dolist (name (aggregate-functions :int type))
+                     (loop for (leaf counts unnest) in unnests
+                           do (add (aggregate-route p name (app 'length (car leaf)) counts unnest))))))))))
     routes))
 
 (defun open-routes (p) (remove :exhausted (problem-routes p) :key #'route-status))
@@ -1455,7 +1695,12 @@ ruled out, and it was wrong on 92 of 200 held-out inputs."
     (let* ((route (first (sort (copy-list (live-routes p)) #'<
                                :key (lambda (r) (funcall (route-cost r))))))
            (before (ledger-total *ledger*))
+           (predicted (and *trace-steps* (funcall (route-cost route))))
            (status (funcall (route-step route) budget)))
+      (when *trace-steps*
+        (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
+                (problem-label p) (route-name route) predicted (- (ledger-total *ledger*) before)
+                (ledger-total *ledger*) (held-term p)))
       (incf (problem-spent p) (max 1 (- (ledger-total *ledger*) before)))
       (when (eq status :exhausted) (setf (route-status route) :exhausted))
       (settle p))))

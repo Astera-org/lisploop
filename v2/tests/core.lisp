@@ -205,6 +205,40 @@
       (check-equal (ledger-total ledger) (ledger-total l4))
       (check-equal (bank-size whole) (bank-size bank)))))
 
+(deftest test-enumeration-in-two-passes
+  ;; A bank's DEFER function puts candidates off to a second pass of their level. The bank that
+  ;; results holds the same columns at the same sizes, and the work is the same. Between the
+  ;; passes the level is incomplete.
+  (let* ((rows (xyz-rows 32 7))
+         (whole (rows-bank rows '(x y z) '(+ * -) :constants '(0 1)))
+         (ledger (make-ledger)))
+    (enumerate whole 6 ledger most-positive-fixnum)
+    (dolist (slice (list most-positive-fixnum 53))
+      (let ((bank (rows-bank rows '(x y z) '(+ * -) :constants '(0 1))) (l2 (make-ledger))
+            (k 0) (first-passes 0))
+        ;; every third candidate waits
+        (setf (bank-defer bank) (lambda (op args) (declare (ignore op args)) (zerop (mod (incf k) 3))))
+        (loop for status = (enumerate bank 6 l2 slice)
+              do (when (eq status :first-pass)
+                   (incf first-passes)
+                   (check (between-passes-p bank (cursor-size (bank-cursor bank))))
+                   (check (< (bank-done bank) (cursor-size (bank-cursor bank))))
+                   (check (plusp (bank-waiting bank))))
+              until (eq status :done))
+        (check (plusp first-passes))
+        (check (plusp (bank-put-off bank)))
+        (check-equal 0 (bank-waiting bank))
+        (check-equal (ledger-total ledger) (ledger-total l2) "the same work")
+        (check-equal (bank-candidates whole) (bank-candidates bank))
+        (check-equal (bank-size whole) (bank-size bank))
+        ;; the same columns at the same sizes; only the order within a level differs
+        (check (every (lambda (c)
+                        (let ((other (lookup bank (cls-col c))))
+                          (and other (= (cls-size c) (cls-size other)))))
+                      (bank-all whole)))
+        (check (every (lambda (a b) (<= (cls-size a) (cls-size b))) (bank-all bank) (subseq (bank-all bank) 1)))
+        (check (every (lambda (c) (= (cls-size c) (term-size (cls-term c)))) (bank-all bank)))))))
+
 (deftest test-enumeration-by-cost
   ;; A price need not be a whole number. Here the constant 2 counts for one and a half nodes
   ;; and multiplication for two and a quarter. Costs are double-floats on a binary grid, so

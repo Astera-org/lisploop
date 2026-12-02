@@ -1,0 +1,184 @@
+;;; Experiment X4 (plan_v2c.md section 11.2): does a vocabulary pay, inside the kernel?
+;;;
+;;;   make tasks library
+;;;   sbcl --dynamic-space-size 20000 --script gates/x4.lisp [ARM ...] [TASKS [BUDGET]]
+;;;
+;;; The tasks are the composition battery (gates/make-tasks.py): each is 8 rows whose output a
+;;; term of 2, 3 or 4 operators of the Python library computed from the inputs xs and ys. The
+;;; kernel is shown the rows only. In scope are the functions it found for itself
+;;; (gates/results/library.sexp), which stand as the "30 or more library entries" of the plan:
+;;; a task uses two to four of them and the rest are distractors. Only tasks made with
+;;; operators that the kernel found are scored, so that every task has an answer in scope.
+;;;
+;;; The tasks are split in two by their place in the file. The even ones are for whatever an
+;;; arm learns from solved tasks (counts of use). The odd ones are held out, and the arms are
+;;; compared on them.
+;;;
+;;; Arms built so far. A bank tries its operators in the order of the names it is given, the
+;;; kernel's own first and then the library's, so the order of the library is a parameter.
+;;;   plain      no guidance: the library in the order the kernel found it (arm 1 of the plan)
+;;;   shuffled1, shuffled2
+;;;              the same with the library in a random order, since the order alone changes
+;;;              the work (the plan asks for arm 1 averaged over orders)
+;;;   early      the plain arm with the early comparison: before a level is stored, each of
+;;;              its candidates is compared with the target row by row, stopping at the first
+;;;              row that differs (arm 2). A candidate is compared as soon as its arguments
+;;;              exist: one that takes nothing from the level below it, before that level is
+;;;              enumerated.
+;;;   bylevel    the early comparison as it was first built: a level is compared only once the
+;;;              level below it is complete
+;;;   ordered    early, with the candidates that the verb tables admit compared first (arm 5)
+;;;   labels     early, with the candidates that the verb tables exclude not compared at all;
+;;;              a level that then shows no answer is enumerated in full, which is the
+;;;              fallback (arm 6, in its first form: the filter acts at the last step only)
+;;;   types      early, with each level enumerated in two passes: the candidates whose type no
+;;;              operator takes to the target's type in one step wait, the level above is
+;;;              compared on what is there, and only then are the others evaluated (arm 3, as
+;;;              the look-ahead on types that the plan's Python runs call "types only")
+;;;   tentative  the same, with the candidates that the verb tables say no operator could take
+;;;              to the target's labels waiting too (arm 6, in its second form: the tentative
+;;;              pass of section 7.2, step 2, acting on the level below the last)
+;;;   counts     the library ordered by how often each function is used in the programs that
+;;;              the plain arm returned on the tasks kept for counts (arm 4). It needs
+;;;              gates/results/x4-plain.txt, which the plain arm writes.
+;;; The plain arm runs every task. The others run the held-out tasks only.
+;;; Each arm writes one line for each task to gates/results/x4-ARM.txt.
+
+(load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
+(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(in-package #:lisploop2)
+
+(defun results-path (name)
+  (merge-pathnames (concatenate 'string "results/" name) cl-user::*gates-directory*))
+
+(defstruct btask name task held-out operators made-from held)   ; HELD: true for a held-out task
+
+(defun read-battery (names)
+  "The tasks of the battery that were made only with operators among NAMES, in file order."
+  (let ((k -1))
+    (loop for form in (read-forms (results-path "tasks/battery.sexp"))
+          when (every (lambda (name) (member name names)) (getf form :uses))
+            collect (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns)
+                                            (getf form :rows)))
+                           (types (mapcar #'term-type (task-params task))))
+                      (make-btask :name (getf form :name) :task task
+                                  :operators (getf form :operators) :made-from (getf form :made-from)
+                                  :held (oddp (incf k))
+                                  :held-out (loop for (inputs output) in (getf form :held-out)
+                                                  collect (cons (mapcar #'read-value inputs types)
+                                                                (read-value output (task-returns task)))))))))
+
+(defun shuffled (names seed)
+  (let ((state (sb-ext:seed-random-state seed)) (v (coerce names 'vector)))
+    (loop for i from (1- (length v)) downto 1
+          do (rotatef (aref v i) (aref v (random (1+ i) state))))
+    (coerce v 'list)))
+
+(defun symbols-in (sexp)
+  (cond ((consp sexp) (loop for part in sexp append (symbols-in part)))
+        ((symbolp sexp) (list sexp))
+        (t '())))
+
+(defun by-counts (names)
+  "NAMES ordered by how often each is called in the programs the plain arm returned on the
+tasks kept for counts, most used first; names never used keep their order after the others."
+  (let ((counts (make-hash-table)) (*package* (find-package '#:lisploop2)))
+    (with-open-file (in (results-path "x4-plain.txt"))
+      (loop for line = (read-line in nil) while line
+            do (let ((program (subseq line (+ 2 (position #\| line :from-end t)))))
+                 (when (and (search " counts " line) (plusp (length program)))
+                   (dolist (symbol (symbols-in (read-from-string program)))
+                     (when (member symbol names) (incf (gethash symbol counts 0))))))))
+    (values (stable-sort (copy-list names) #'> :key (lambda (name) (gethash name counts 0)))
+            (count-if (lambda (name) (plusp (gethash name counts 0))) names))))
+
+(defun library-order (arm names)
+  (ecase arm
+    ((:plain :early :bylevel :ordered :labels :types :tentative) names)
+    (:shuffled1 (shuffled names 20261201))
+    (:shuffled2 (shuffled names 20261202))
+    (:counts (by-counts names))))
+
+(defun solve-with-arm (arm btask names budget)
+  "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
+  (let ((*library* (copy-list names))
+        (*use-early-comparison* (cond ((eq arm :bylevel) :level)
+                                      ((member arm '(:early :ordered :labels :types :tentative)) t)))
+        (*label-mode* (case arm (:ordered :order) (:labels :filter)))
+        (*defer-mode* (case arm (:types :types) (:tentative :labels))))
+    (compact-terms)
+    (solve-task (btask-task btask) :budget budget)))
+
+(defun arguments ()
+  (let ((arms '()) (numbers '()))
+    (dolist (argument (rest sb-ext:*posix-argv*))
+      (let ((n (ignore-errors (parse-integer argument))))
+        (cond (n (push n numbers))
+              ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative"
+                                  "shuffled1" "shuffled2" "counts")
+                       :test #'string=)
+               (push (intern (string-upcase argument) :keyword) arms)))))
+    (values (or (nreverse arms) '(:plain)) (nreverse numbers))))
+
+(multiple-value-bind (arms numbers) (arguments)
+  (let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+         (names (mapcar #'entry-name entries))
+         (all (read-battery names))
+         (tasks (if (first numbers) (subseq all 0 (min (first numbers) (length all))) all))
+         (budget (or (second numbers) 50000000)))
+    (setf *solvers* (integer-solvers))
+    (format t "Experiment X4. ~d tasks of the battery have every operator in scope; ~d are run, ~d of them held out.~%"
+            (length all) (length tasks) (count-if #'btask-held tasks))
+    (format t "In scope: the ~d functions the kernel found. Budget ~:d cells for each task.~%" (length names) budget)
+    (when (intersection arms '(:ordered :labels :tentative))
+      (setf *vocabulary* (build-vocabulary names))
+      (format t "~%The vocabulary, built once: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds *vocabulary*)
+              (vocabulary-cells *vocabulary*) (vocabulary-notes *vocabulary*)))
+    (dolist (arm arms)
+      (setf *label-counts* (list 0 0 0) *defer-counts* (list 0 0 0))
+      (let ((rows '()) (t0 (get-internal-real-time)) (kinds '())
+            (names (library-order arm names))
+            (tasks (if (eq arm :plain) tasks (remove-if-not #'btask-held tasks))))
+        (when (eq arm :counts)
+          (format t "~%counts: ~d of the ~d functions are used in the programs of the tasks kept for counts; the first ten in order: ~{~(~a~)~^ ~}~%"
+                  (nth-value 1 (by-counts names)) (length names) (subseq names 0 10)))
+        (with-open-file (out (results-path (format nil "x4-~(~a~).txt" arm))
+                             :direction :output :if-exists :supersede)
+          (dolist (b tasks)
+            (let* ((outcome (solve-with-arm arm b names budget))
+                   (program (outcome-program outcome))
+                   (score (and program
+                               (count-if (lambda (row) (cell= (cdr row) (program-value program (btask-task b) row)))
+                                         (btask-held-out b))))
+                   (verdict (verdict outcome score (length (btask-held-out b)))))
+              (push (list b verdict (outcome-work outcome) (outcome-seconds outcome)) rows)
+              (when (btask-held b)
+                (loop for (kind . amount) in (ledger-counts *last-ledger*)
+                      do (incf (getf kinds kind 0) amount)))
+              (format out "~(~a~) ~d ~:[counts~;held-out~] ~(~a~) ~d ~,3f | ~a | ~a~%" (btask-name b)
+                      (btask-operators b) (btask-held b) verdict (outcome-work outcome)
+                      (outcome-seconds outcome) (btask-made-from b) (or program "")))))
+        (setf rows (nreverse rows))
+        (format t "~%arm ~(~a~): ~,1f s in all~%" arm (seconds-since t0))
+        (format t "work on the held-out tasks, by kind:~{ ~(~a~) ~:d~^;~}~%" kinds)
+        (when (member arm '(:ordered :labels))
+          (format t "candidates the tables excluded ~:d, candidates compared ~:d, answers the tables excluded and the fallback found ~d~%"
+                  (first *label-counts*) (second *label-counts*) (third *label-counts*)))
+        (when (member arm '(:early :types :tentative))
+          (format t "candidates put off to a second pass ~:d; answers found between the two passes of the level below ~d, and before that level was enumerated ~d~%"
+                  (first *defer-counts*) (second *defer-counts*) (third *defer-counts*)))
+        (format t "~28a ~6a ~6a ~10a ~9a ~9a ~16a ~9a ~8a~%" "tasks" "count" "sound" "impostors" "underdet." "unsolved"
+                "cells" "seconds" "median s")
+        (flet ((line (label chosen)
+                 (let ((times (sort (mapcar #'fourth chosen) #'<)))
+                   (format t "~28a ~6d ~6d ~10d ~9d ~9d ~16:d ~9,1f ~8,3f~%" label (length chosen)
+                           (count :sound chosen :key #'second) (count :impostor chosen :key #'second)
+                           (count-if (lambda (r) (member (second r) '(:underdetermined :underdetermined-with-a-fit))) chosen)
+                           (count :unsolved chosen :key #'second)
+                           (reduce #'+ chosen :key #'third) (reduce #'+ chosen :key #'fourth)
+                           (if times (nth (floor (length times) 2) times) 0)))))
+          (line "held out" (remove-if-not (lambda (r) (btask-held (first r))) rows))
+          (dolist (n '(2 3 4))
+            (line (format nil "  made with ~d operators" n)
+                  (remove-if-not (lambda (r) (and (btask-held (first r)) (= n (btask-operators (first r))))) rows)))
+          (line "for counts" (remove-if (lambda (r) (btask-held (first r))) rows)))))))
