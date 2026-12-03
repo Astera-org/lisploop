@@ -6,6 +6,12 @@
 ;;; so a term is a node in a shared graph, and two terms are the same term exactly when they are
 ;;; EQ. A term has no rows. Evaluated over a space, it denotes a column (plan section 5.2).
 ;;;
+;;; A term has no cost of its own either. What it costs depends on the prices of operators and of
+;;; constants that are in force, and TERM-SIZE reads it off the term under those. So a term
+;;; written under one set of prices is the same term under another, and only its size differs.
+;;; (Until the owner's ruling of 2 December 2026 the size was kept in the term and the price was
+;;; part of its key.)
+;;;
 ;;; Kinds:
 ;;;   :var    a named variable; HEAD is its name. A leaf that names a column of a space.
 ;;;   :const  a constant; HEAD is its value
@@ -15,35 +21,15 @@
 
 (defstruct (term (:constructor %make-term))
   (id 0 :type fixnum)
-  kind head args type
-  (size 1d0 :type double-float))   ; its cost: the sum of the prices of its nodes
+  kind head args type)
 
-;;; The table that stores each term once. It holds its terms weakly: a term stays in it for as
-;;; long as something else refers to the term, and is dropped when nothing does. Without that
-;;; the table keeps the smallest term of every class of every bank ever made, and a process
-;;; that solves many tasks runs out of memory.
-;;;
-;;; The table has its own hash function. The key of an application is the list of the
-;;; operator's number and its arguments' numbers, and the hash that comes with EQUALP reads only
-;;; the first four elements of a list. Every application of a three-argument operator that
-;;; differed only in its last argument then fell in one chain: on a spec that calls a
-;;; two-argument function, 57% of the run was spent comparing keys.
-(defun term-key-hash (key)
-  (let ((h (sxhash (first key))))
-    (dolist (e (rest key) h)
-      (setf h (sb-int:mix h (if (typep e 'fixnum) (sxhash e) (sb-int:psxhash e)))))))
+;;; The table that stores each term once belongs to the kernel in force (kernel.lisp, which
+;;; says why it holds its terms weakly and has a hash function of its own).
 
-(defun make-term-table ()
-  (make-hash-table :test 'equalp :hash-function #'term-key-hash :weakness :value))
-
-(defvar *terms* (make-term-table) "the key of a term -> the term")
-(defvar *term-count* 0)
-
-(defun intern-term (key kind head args type size)
-  (or (gethash key *terms*)
-      (setf (gethash key *terms*)
-            (%make-term :id (incf *term-count*) :kind kind :head head :args args
-                        :type type :size (float size 1d0)))))
+(defun intern-term (key kind head args type)
+  (or (gethash key (kernel-terms *kernel*))
+      (setf (gethash key (kernel-terms *kernel*))
+            (%make-term :id (incf (kernel-term-count *kernel*)) :kind kind :head head :args args :type type))))
 
 (defun nodes (cost)
   "COST for printing: a whole number of nodes as an integer, and any other cost as it is."
@@ -55,11 +41,11 @@ table that has once held millions of terms keeps that capacity after they are dr
 collector walks a weak table at its full capacity on every collection."
   (sb-ext:gc :full t)
   (let ((fresh (make-term-table)))
-    (maphash (lambda (key term) (setf (gethash key fresh) term)) *terms*)
-    (setf *terms* fresh)
+    (maphash (lambda (key term) (setf (gethash key fresh) term)) (kernel-terms *kernel*))
+    (setf (kernel-terms *kernel*) fresh)
     (hash-table-count fresh)))
 
-(defun var (name type) (intern-term (list :var name type) :var name nil type 1))
+(defun var (name type) (intern-term (list :var name type) :var name nil type))
 ;;; The constants in scope, and what each one counts for. An entry is a value, which counts
 ;;; for one node, or (value . size). A constant that counts for more than one node enters a
 ;;; bank when the enumeration reaches that size (store.lisp), so it is tried after everything
@@ -94,20 +80,12 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
            (as-cost (max 1 (/ (integer-code-bits value) (integer-code-bits 1)))))
           (t 1d0))))
 
-(defun const (value type)
-  (let ((size (constant-size value type)))
-    (intern-term (list :const value type size) :const value nil type size)))
-(defun hole (name type) (intern-term (list :hole name type) :hole name nil type 1))
+(defun const (value type) (intern-term (list :const value type) :const value nil type))
+(defun hole (name type) (intern-term (list :hole name type) :hole name nil type))
 
 (defun app-op (op args)
   "The term that applies the operator OP to the terms ARGS, whose types must be OP's."
-  (let* ((price (price (op-name op)))
-         ;; The price is part of the key, so that a term made under other prices is another
-         ;; term. It is written as a whole number of grid steps, and as 0 for the price of one,
-         ;; so that the key holds no float and hashing it stays cheap.
-         (code (if (= price 1d0) 0 (round (* price 1048576d0)))))
-    (intern-term (list* :app (op-id op) code (mapcar #'term-id args)) :app op args (op-res op)
-                 (+ price (loop for a in args sum (term-size a))))))
+  (intern-term (list* :app (op-id op) (mapcar #'term-id args)) :app op args (op-res op)))
 
 (defun app (name &rest args)
   "The term that applies the operator named NAME to ARGS, at their types."
@@ -116,7 +94,18 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
 (defun lam (params body)
   "The function of the variables PARAMS whose value is BODY. The binder adds no size of its own."
   (intern-term (list* :lam (term-id body) (mapcar #'term-id params)) :lam params (list body)
-               (fn-type (mapcar #'term-type params) (term-type body)) (term-size body)))
+               (fn-type (mapcar #'term-type params) (term-type body))))
+
+(defun term-size (term)
+  "The cost of TERM under the prices in force: the sum of the prices of its nodes. An operator
+costs its price (PRICE), a constant what CONSTANT-SIZE says, a variable or a hole one node, and a
+binder nothing. A sub-term that occurs twice is counted twice."
+  (ecase (term-kind term)
+    ((:var :hole) 1d0)
+    (:const (constant-size (term-head term) (term-type term)))
+    (:lam (term-size (first (term-args term))))
+    (:app (+ (price (op-name (term-head term)))
+             (loop for a in (term-args term) sum (term-size a))))))
 
 (defun true () (const t :bool))
 (defun false () (const nil :bool))
@@ -290,7 +279,7 @@ of a numeric literal and the parameter types of a lambda."
 
 (defun parse-application (sexp env expected)
   (let* ((name (first sexp)) (written (rest sexp)) (n (length written)) (failures '()))
-    (dolist (def (or (gethash name *opdefs*) (error "Unknown operator ~a in ~s" name sexp)))
+    (dolist (def (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a in ~s" name sexp)))
       (when (= n (length (opdef-args def)))
         (handler-case
             (let ((bindings (if expected

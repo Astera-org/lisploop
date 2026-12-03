@@ -15,10 +15,12 @@
 ;;;
 ;;; A reference to a row of another space:
 ;;;   (:row S)           a row of the space S, as its number. A column of this type is a map into
-;;;                      S, and a map from S to S is an endomap. A row that has no image holds a
-;;;                      status.
+;;;                      S, and a map from S to S is an endomap. A row that has no image holds
+;;;                      NONE.
 ;;;
 ;;; Statuses, in place of a value:
+;;;   NONE      there is nothing here, and nothing went wrong: the row has no image in a map, or
+;;;             no cell in this column. It is not a FAULT.
 ;;;   FAULT     the computation failed here; it records which operator failed on which arguments
 ;;;   FUEL-OUT  the computation was cut off by its fuel limit
 ;;;   PENDING   the computation waits on a named call
@@ -26,10 +28,12 @@
 ;;; A column is typed, so NIL as "false" and NIL as "the empty tuple" never meet in one column.
 
 (defstruct status)
+(defstruct (none (:include status)))
 (defstruct (fault (:include status) (:constructor make-fault (op args))) op args)
 (defstruct (fuel-out (:include status)))
 (defstruct (pending (:include status) (:constructor make-pending (call))) call)
 
+(defvar *none* (make-none) "The one cell that holds nothing.")
 (defvar *fuel-out* (make-fuel-out) "The one out-of-fuel cell.")
 
 (defstruct (fnval (:constructor make-fnval (name arity fn)))
@@ -38,6 +42,8 @@ EQUAL. A function given as code is named by that code. FN takes ARITY values and
 or a status."
   name arity fn)
 
+(defmethod print-object ((n none) stream)
+  (format stream "#<none>"))
 (defmethod print-object ((f fault) stream)
   (format stream "#<fault ~a~{ ~s~}>" (fault-op f) (fault-args f)))
 (defmethod print-object ((f fnval) stream)
@@ -50,6 +56,9 @@ or a status."
 ;;; fail on the same rows and agree elsewhere denote the same column. The detail of a fault is
 ;;; kept in the cell as data for learning guards (plan section 7.1, change 2). Two pending cells
 ;;; are equal only when they wait on the same call.
+;;;
+;;; NONE is equal to NONE and to nothing else, a fault included. A strict operator passes it on
+;;; as it passes any status. TRY does not replace it, because nothing failed.
 
 (defun cell= (a b)
   (cond ((eql a b) t)
@@ -60,6 +69,7 @@ or a status."
                 (unless (cell= (svref a i) (svref b i)) (return nil)))))
         ((consp a)
          (and (consp b) (cell= (car a) (car b)) (cell= (cdr a) (cdr b))))
+        ((none-p a) (none-p b))
         ((fault-p a) (fault-p b))
         ((pending-p a) (and (pending-p b) (name= (pending-call a) (pending-call b))))
         ((fnval-p a) (and (fnval-p b) (name= (fnval-name a) (fnval-name b))))
@@ -108,6 +118,7 @@ vectors, by identity, so two closures of one term over equal sequences would dif
              (setf h (logand (+ (* h 37) (cell-hash e)) #xFFFFFFF)))))
         ((fault-p v) #x10000003)
         ((fuel-out-p v) #x10000004)
+        ((none-p v) #x10000005)
         ((pending-p v) (logior #x40000000 (name-hash (pending-call v))))
         ((fnval-p v) (logior #x50000000 (name-hash (fnval-name v))))
         ;; a term is stored once, so two cells hold the same term exactly when they are EQL

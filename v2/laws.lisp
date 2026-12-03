@@ -61,21 +61,47 @@ one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field certif
 
 ;;; --- an order on terms, and rewriting by laws ---
 
+(defun data-order (a b)
+  "Negative, zero or positive as A comes before, with or after B, in an order on names, types
+and plain values: integers by value, then symbols by name, then lists and sequences element by
+element. Anything else is left at zero."
+  (flet ((rank (x) (cond ((integerp x) 0) ((symbolp x) 1) ((typep x 'sequence) 2) (t 3))))
+    (let ((ra (rank a)) (rb (rank b)))
+      (cond ((/= ra rb) (- ra rb))
+            ((= ra 0) (signum (- a b)))
+            ((= ra 1) (cond ((string< (symbol-name a) (symbol-name b)) -1)
+                            ((string< (symbol-name b) (symbol-name a)) 1)
+                            (t 0)))
+            ((= ra 2) (or (some (lambda (x y) (let ((o (data-order x y))) (and (/= o 0) o))) a b)
+                          (- (length a) (length b))))
+            (t 0)))))
+
 (defun term< (a b)
-  "A total order on terms: fewer nodes first, then leaves before applications, then by the
-identity of the head, then by the arguments in order. A law rewrites its later side to its
-earlier side, so rewriting by laws always ends."
-  (cond ((eq a b) nil)
-        ((/= (term-size a) (term-size b)) (< (term-size a) (term-size b)))
-        (t (let ((ka (position (term-kind a) '(:var :const :hole :app :lam)))
-                 (kb (position (term-kind b) '(:var :const :hole :app :lam))))
-             (cond ((/= ka kb) (< ka kb))
-                   ((not (member (term-kind a) '(:app :lam))) (< (term-id a) (term-id b)))
-                   ((and (eq :app (term-kind a)) (not (eq (term-head a) (term-head b))))
-                    (< (op-id (term-head a)) (op-id (term-head b))))
-                   (t (loop for p in (term-args a) for q in (term-args b)
-                            do (cond ((term< p q) (return t)) ((term< q p) (return nil)))
-                            finally (return (< (term-id a) (term-id b))))))))))
+  "A total order on terms: fewer nodes first, then leaves before applications, then by the name
+of the head and by its type, then by the arguments in order. A law rewrites its later side to
+its earlier side, so rewriting by laws always ends. The order reads what a term is and not when
+it was made, so which side of a law is the later one is the same in every process. The one
+exception is a constant that DATA-ORDER leaves at zero, such as a function value: two of those
+are ordered by which was made first."
+  (flet ((kind (term) (position (term-kind term) '(:var :const :hole :app :lam)))
+         (name (term) (let ((head (term-head term)))
+                        (case (term-kind term) (:app (op-name head)) (:lam nil) (t head))))
+         (types (term) (if (eq :app (term-kind term)) (op-args (term-head term)) (term-type term)))
+         (parts (term) (if (eq :lam (term-kind term))
+                           (append (term-head term) (term-args term))
+                           (term-args term)))
+         (nonzero (order) (and (/= order 0) order)))
+    (and (not (eq a b))
+         ;; the size is worked out each time it is asked for (terms.lisp): once for each side
+         (let ((size-a (term-size a)) (size-b (term-size b)))
+           (if (/= size-a size-b)
+               (< size-a size-b)
+               (minusp (or (nonzero (- (kind a) (kind b)))
+                           (nonzero (data-order (name a) (name b)))
+                           (nonzero (data-order (types a) (types b)))
+                           (loop for p in (parts a) for q in (parts b)
+                                 do (cond ((term< p q) (return -1)) ((term< q p) (return 1))))
+                           (- (term-id a) (term-id b)))))))))
 
 (defun match-pattern (pattern term bindings)
   "One-way matching. A variable of PATTERN matches any term of its type, the same term at each

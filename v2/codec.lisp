@@ -45,14 +45,14 @@ every defined name is in scope.")
   "The names of the operators in scope, in a fixed order. An operator's code is its index here."
   (or *names-in-scope*
       (let ((names '()))
-        (maphash (lambda (name defs) (declare (ignore defs)) (push name names)) *opdefs*)
+        (maphash (lambda (name defs) (declare (ignore defs)) (push name names)) (kernel-opdefs *kernel*))
         (sort names #'string< :key #'symbol-name))))
 
 (defun overloads-in-scope (name)
   "The definitions of NAME that a term may use now, in the order they were made. A definition
 entered from a task counts only while the library names it (ops.lisp): without that, a task with
 the name of a primitive, once solved, cost every later use of the primitive one more bit."
-  (remove-if-not #'in-scope-p (gethash name *opdefs*)))
+  (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
 
 (defun emit-type (type emit)
   (ecase (type-kind type)

@@ -74,7 +74,11 @@ Returns a table from an operator to a sample of at most PER-OPERATOR of its cand
 
 ;;; --- 2. candidate words ---
 
-(defun cell-label-key (cell) (if (status-p cell) :none cell))
+(defun cell-label-key (cell)
+  "The key under which CELL is grouped by a word: its value, or :NO-VALUE for a cell of any
+status (a fault, out of fuel, pending, or the status NONE), so that every cell without a value
+gets one label."
+  (if (status-p cell) :no-value cell))
 
 (defun grouping (column)
   "The grouping that the cells of COLUMN make of its rows: for each row the number of its group,
@@ -84,6 +88,13 @@ groups numbered as they first appear. Also the count of groups, and the table fr
       (let ((key (cell-label-key (svref column i))))
         (setf (svref out i) (or (gethash key ids) (setf (gethash key ids) (hash-table-count ids))))))
     (values out (hash-table-count ids) ids)))
+
+(defparameter *word-constants* '((:int 0 1 2))
+  "The constants of the grammar of words, each counting one node. 2 is in the grammar of words,
+though not of programs: a word is measured, not accepted. An integer that no list names counts by
+the bits of its code (terms.lisp, CONSTANT-SIZE), so without this list the 2 would count a node
+and a quarter. The size of a term is read under the constants in force, so this list is put in
+force wherever a word is enumerated or measured.")
 
 (defun candidate-words (values type &key (max-cost 5) (max-labels 8))
   "The small terms over the variable W, of TYPE, that give the VALUES between two and MAX-LABELS
@@ -96,12 +107,8 @@ list of (term grouping cells), and the cells spent."
                           :types (list :int :bool)))
          (ledger (make-ledger)) (seen (make-hash-table :test 'equalp)) (words '()))
     (add-leaf bank (var 'w type) values)
-    ;; 2 is in the grammar of words, though not of programs: a word is measured, not accepted.
-    ;; The three constants are listed for this bank, so that each counts one node in it. An
-    ;; integer that no list names counts by the bits of its code (terms.lisp, CONSTANT-SIZE),
-    ;; and without the list the 2 of this grammar would count a node and a quarter.
-    (let ((*constants* '((:int 0 1 2))))
-      (dolist (c '(0 1 2)) (add-constant bank c :int))
+    (let ((*constants* *word-constants*))
+      (dolist (c (cdr (assoc :int *word-constants*))) (add-constant bank c :int))
       (enumerate bank max-cost ledger most-positive-fixnum))
     (loop for c across (bank-all bank)
           do (when (and (member (cls-type c) '(:int :bool))
@@ -155,7 +162,8 @@ the values of two terms of at most four nodes each, taken together (plan section
 One is kept when it has between two and MAX-LABELS labels and groups the values as no candidate
 before it does. Returns a list of ((term term) grouping cells), where CELLS is a table from the
 value of the first term to a table from the value of the second to the label."
-  (let ((small (remove-if (lambda (c) (> (term-size (first c)) 4)) candidates))
+  (let ((small (let ((*constants* *word-constants*))
+                 (remove-if (lambda (c) (> (term-size (first c)) 4)) candidates)))
         (seen (make-hash-table :test 'equalp)) (out '()))
     (dolist (c candidates) (setf (gethash (second c) seen) t))
     (loop for (a . rest) on small
@@ -190,9 +198,6 @@ value of the first term to a table from the value of the second to the label."
 tables exclude is not compared; if the level then holds no answer it is enumerated in full,
 which is the fallback. :ORDER: the candidates the tables admit are compared first and the others
 after, so nothing is skipped. Nil: the vocabulary is not read.")
-(defvar *label-counts* (list 0 0 0)
-  "Candidates that the tables excluded, candidates compared, and answers that the tables had
-excluded and the fallback found: counted across searches, for measurement.")
 
 (defun build-vocabulary (names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
                                     (int-score :bits) (int-labels 8) (int-parts 1))

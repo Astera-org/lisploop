@@ -41,7 +41,9 @@
 ;;;              section 7.2, step 2, acting on the level below the last)
 ;;;   counts     the library ordered by how often each function is used in the programs that
 ;;;              the plain arm returned on the tasks kept for counts (arm 4). It needs
-;;;              gates/results/x4-plain.txt, which the plain arm writes.
+;;;              gates/results/x4-plain.txt, which the plain arm writes. Every program that
+;;;              arm returned is counted, and the arm says how many of them were solved, how
+;;;              many were impostors, and how many were not accepted.
 ;;;   names      early, with a fit measured by the flat code of its term and not by its place in
 ;;;              the search (*PRICE-BY-NAMES*). Not an arm of the plan: a measurement of the
 ;;;              evidence rule.
@@ -92,28 +94,48 @@
         ((symbolp sexp) (list sexp))
         (t '())))
 
-(defun by-counts (names)
-  "NAMES ordered by how often each is called in the programs the plain arm returned on the
-tasks kept for counts, most used first; names never used keep their order after the others."
-  (let ((counts (make-hash-table)) (*package* (find-package '#:lisploop2)))
+(defun counted-programs ()
+  "The programs the plain arm returned on the tasks kept for counts: a list of (verdict .
+program), the program as it is read. The verdict is the fourth word of the task's line."
+  (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil) (found '()))
     (with-open-file (in (results-path "x4-plain.txt"))
       (loop for line = (read-line in nil) while line
             do (let ((program (subseq line (+ 2 (position #\| line :from-end t)))))
                  (when (and (search " counts " line) (plusp (length program)))
-                   (dolist (symbol (symbols-in (read-from-string program)))
-                     (when (member symbol names) (incf (gethash symbol counts 0))))))))
+                   (let* ((words (with-input-from-string (s line)
+                                   (loop repeat 4 collect (read s))))
+                          (verdict (intern (string-upcase (fourth words)) :keyword)))
+                     (push (cons verdict (read-from-string program)) found))))))
+    (nreverse found)))
+
+(defun counted-by-verdict ()
+  "What the counts of use are counts of: a sentence that says how many of the counted programs
+were solved, how many were impostors, and how many were not accepted."
+  (let ((programs (counted-programs)))
+    (flet ((with-verdict (verdict) (count verdict programs :key #'car)))
+      (format nil "the ~d programs counted: ~d solved, ~d impostors, ~d not accepted (the rows did not decide)~@[, ~d other~]"
+              (length programs) (with-verdict :sound) (with-verdict :impostor)
+              (with-verdict :underdetermined-with-a-fit)
+              (let ((other (count-if-not (lambda (v) (member v '(:sound :impostor :underdetermined-with-a-fit)))
+                                         programs :key #'car)))
+                (and (plusp other) other))))))
+
+(defun by-counts (names)
+  "NAMES ordered by how often each is called in the programs the plain arm returned on the
+tasks kept for counts, most used first; names never used keep their order after the others."
+  (let ((counts (make-hash-table)))
+    (loop for (nil . program) in (counted-programs)
+          do (dolist (symbol (symbols-in program))
+               (when (member symbol names) (incf (gethash symbol counts 0)))))
     (values (stable-sort (copy-list names) #'> :key (lambda (name) (gethash name counts 0)))
             (count-if (lambda (name) (plusp (gethash name counts 0))) names))))
 
 (defun use-counts ()
   "The count of applications of each name, the kernel's own operators and the library's, in the
 programs the plain arm returned on the tasks kept for counts: an alist, as *NAME-COUNTS* takes."
-  (let ((counts (make-hash-table)) (*package* (find-package '#:lisploop2)) (*read-eval* nil))
-    (with-open-file (in (results-path "x4-plain.txt"))
-      (loop for line = (read-line in nil) while line
-            do (let ((program (subseq line (+ 2 (position #\| line :from-end t)))))
-                 (when (and (search " counts " line) (plusp (length program)))
-                   (count-applications (read-from-string program) counts)))))
+  (let ((counts (make-hash-table)))
+    (loop for (nil . program) in (counted-programs)
+          do (count-applications program counts))
     (counts-alist counts)))
 
 (defun library-order (arm names)
@@ -160,7 +182,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
       (format t "~%The vocabulary, built once: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds *vocabulary*)
               (vocabulary-cells *vocabulary*) (vocabulary-notes *vocabulary*)))
     (dolist (arm arms)
-      (setf *label-counts* (list 0 0 0) *defer-counts* (list 0 0 0))
+      (setf (kernel-label-counts *kernel*) (list 0 0 0) (kernel-defer-counts *kernel*) (list 0 0 0))
       (let ((rows '()) (t0 (get-internal-real-time)) (kinds '())
             (names (library-order arm names))
             (tasks (if (eq arm :plain) tasks (remove-if-not #'btask-held tasks))))
@@ -172,10 +194,12 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
                     (index-width (length (scope-names)))
                     (loop for (name) in (subseq *name-counts* 0 (min 8 (length *name-counts*)))
                           collect (format nil "~a ~,1f" name (gethash name prices (gethash :unused prices))))
-                    (gethash :unused prices))))
+                    (gethash :unused prices))
+            (format t "   ~a~%" (counted-by-verdict))))
         (when (eq arm :counts)
           (format t "~%counts: ~d of the ~d functions are used in the programs of the tasks kept for counts; the first ten in order: ~{~(~a~)~^ ~}~%"
-                  (nth-value 1 (by-counts names)) (length names) (subseq names 0 10)))
+                  (nth-value 1 (by-counts names)) (length names) (subseq names 0 10))
+          (format t "   ~a~%" (counted-by-verdict)))
         (with-open-file (out (results-path (format nil "x4-~(~a~)~@[-~a~].txt" arm
                                                    (and (member arm '(:ordered :labels :tentative))
                                                         (nth-value 1 (vocabulary-options)))))
@@ -189,7 +213,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
                    (verdict (verdict outcome score (length (btask-held-out b)))))
               (push (list b verdict (outcome-work outcome) (outcome-seconds outcome)) rows)
               (when (btask-held b)
-                (loop for (kind . amount) in (ledger-counts *last-ledger*)
+                (loop for (kind . amount) in (ledger-counts (kernel-last-ledger *kernel*))
                       do (incf (getf kinds kind 0) amount)))
               (format out "~(~a~) ~d ~:[counts~;held-out~] ~(~a~) ~d ~,3f | ~a | ~a~%" (btask-name b)
                       (btask-operators b) (btask-held b) verdict (outcome-work outcome)
@@ -199,10 +223,10 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
         (format t "work on the held-out tasks, by kind:~{ ~(~a~) ~:d~^;~}~%" kinds)
         (when (member arm '(:ordered :labels))
           (format t "candidates the tables excluded ~:d, candidates compared ~:d, answers the tables excluded and the fallback found ~d~%"
-                  (first *label-counts*) (second *label-counts*) (third *label-counts*)))
+                  (first (kernel-label-counts *kernel*)) (second (kernel-label-counts *kernel*)) (third (kernel-label-counts *kernel*))))
         (when (member arm '(:early :types :tentative))
           (format t "candidates put off to a later pass ~:d; answers found between two passes of the level below ~d, and before that level was enumerated ~d~%"
-                  (first *defer-counts*) (second *defer-counts*) (third *defer-counts*)))
+                  (first (kernel-defer-counts *kernel*)) (second (kernel-defer-counts *kernel*)) (third (kernel-defer-counts *kernel*))))
         (format t "~28a ~6a ~6a ~10a ~9a ~9a ~16a ~9a ~8a~%" "tasks" "count" "sound" "impostors" "underdet." "unsolved"
                 "cells" "seconds" "median s")
         (flet ((line (label chosen)

@@ -7,11 +7,13 @@
 ;;;
 ;;; The second part runs the held-out tasks of the X4 battery in the default search (the early
 ;;; comparison, no vocabulary: arm 2 of X4), TASKS of them or all, with one record for the whole
-;;; run, and reads it. A step is joined to its problem, and a problem to the problem that posed
-;;; it, by moving columns along the two maps; the steps of the root problems are a sub-space;
-;;; and each table is one group-by. Its first table is the one that gates/anatomy.lisp prints
-;;; under "The steps of the root problem, by route", which that script gets by wrapping four
-;;; functions of the kernel.
+;;; run, and prints what the kernel's readers of the record give (reflect.lisp). Each table is a
+;;; space that TALLY made. Tables 3 and 4 are the readers ROUTE-CALIBRATION and CONSTRUCT-TABLE
+;;; as they stand. Tables 1 and 2 are tallies of the steps of the root problems, which are a
+;;; sub-space of the steps; the first has the verdict of each task as a key, which only this
+;;; script knows. Table 1 is the one that gates/anatomy.lisp prints under "The steps of the root
+;;; problem, by route", which that script gets by wrapping four functions of the kernel. This
+;;; script only prints: it holds no group-by of its own.
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
 (in-package #:lisploop2)
@@ -31,53 +33,41 @@
                                             collect (cons (mapcar #'read-value inputs types)
                                                           (read-value output (task-returns task)))))))))
 
-(defun column-named (name columns)
-  (cdr (or (find name columns :key (lambda (c) (term-head (car c)))) (error "No column ~a" name))))
-
 (defun print-space (title space columns)
   (format t "~%~a: ~d rows~%   row | ~{~a~^ | ~}~%" title (space-n space)
           (mapcar (lambda (c) (term-head (car c))) columns))
   (dotimes (r (space-n space))
     (format t "   ~3d | ~{~a~^ | ~}~%" r
-            (mapcar (lambda (c) (let ((cell (svref (cdr c) r))) (if (status-p cell) "-" cell))) columns))))
+            (mapcar (lambda (c) (let ((cell (svref (cdr c) r))) (if (none-p cell) "-" cell))) columns))))
 
-(defun table (title keys n name-of sums &key (least 0))
-  "Group N rows by the columns KEYS and add up each of the two columns SUMS, the cells predicted
-and the cells spent. NAME-OF gives the name of a group from one of its rows."
-  (multiple-value-bind (groups count) (group-rows keys n)
-    (let ((steps (make-array count :initial-element 0))
-          (totals (loop repeat (length sums) collect (make-array count :initial-element 0)))
-          (first-row (make-array count :initial-element nil)))
-      (dotimes (r n)
-        (let ((g (svref groups r)))
-          (unless (svref first-row g) (setf (svref first-row g) r))
-          (incf (svref steps g))
-          (loop for sum in sums for total in totals do (incf (svref total g) (svref sum r)))))
-      (format t "~%~a~%" title)
-      (let ((lines (loop for g below count
-                         collect (list (funcall name-of (svref first-row g)) (svref steps g)
-                                       (mapcar (lambda (total) (svref total g)) totals)))))
-        (dolist (line (sort lines #'string< :key #'first))
-          (when (>= (second line) least)
-            (destructuring-bind (p s) (third line)
-              (format t "   ~44a ~8:d ~16:d ~16:d ~8@a~%" (first line) (second line) p s
-                      (if (plusp p) (format nil "~,1f" (/ s p)) "-")))))))))
+(defun print-tally (title columns name-of &key (least 0))
+  "Print a table that TALLY made, in order of the names that NAME-OF gives its rows: the name,
+the count, the two sums, which are the last two columns, and the second sum over the first. A row
+whose count is under LEAST is left out."
+  (let* ((count (column-named 'count columns))
+         (sums (mapcar #'cdr (last columns 2)))
+         (lines (loop for g below (length count)
+                      collect (list (funcall name-of g) (svref count g)
+                                    (svref (first sums) g) (svref (second sums) g)))))
+    (format t "~%~a~%" title)
+    (dolist (line (sort lines #'string< :key #'first))
+      (when (>= (second line) least)
+        (destructuring-bind (name rows first-sum second-sum) line
+          (format t "   ~44a ~8:d ~16:d ~16:d ~8@a~%" name rows first-sum second-sum
+                  (if (plusp first-sum) (format nil "~,1f" (/ second-sum first-sum)) "-")))))))
 
-(defun kind-of-problem (requirement)
-  "A short name for what a problem is asked for, read off its requirement: the hole it fills,
-and whether the requirement is the solved form (= hole wanted) or was pulled back through a
-construct."
-  (let ((holes (term-holes requirement)))
-    (format nil "~{~(~a~)~^ ~}~:[, pulled back~;~]" (mapcar #'term-head holes)
-            (eq :hole (term-kind (first (term-args requirement)))))))
+(defun kind-name (kind)
+  "A kind of problem (PROBLEM-KIND) as this script prints it."
+  (format nil "~{~(~a~)~^ ~}~:[~;, pulled back~]" (remove :pulled-back kind) (member :pulled-back kind)))
 
-(defun kind-of-construct (construct library)
-  "A short name for how a problem was posed, read off the construct: its outermost operator, or
-`aggregate' where that is one of the functions named in LIBRARY."
-  (let ((inner (first (term-args construct))))
-    (cond ((eq :hole (term-kind inner)) "the same hole, on another space")
-          ((member (op-name (term-head inner)) library) "aggregate")
-          (t (string-downcase (op-name (term-head inner)))))))
+(defun way-name (way)
+  "A way of posing a problem (CONSTRUCT-KIND) as this script prints it."
+  (case way
+    (:same-hole "the same hole, on another space")
+    (:aggregate "aggregate")
+    (t (string-downcase way))))
+
+(defun move-name (move) (if (minusp move) "setup" (string-downcase (nth move *route-names*))))
 
 (defparameter *verdicts* '(:sound :impostor :underdetermined :underdetermined-with-a-fit :unsolved
                            :rejected-by-fuzzing :defect))
@@ -119,74 +109,51 @@ construct."
       (loop repeat (- (length (record-problems *record*)) before)
             do (push (or (position verdict *verdicts*) (error "No number for ~s" verdict)) verdict-of-row))))
   (multiple-value-bind (problems problem-columns steps step-columns) (derivation *record*)
-    (let* ((n (space-n steps))
-           (parent (column-named 'parent problem-columns))
-           (problem (column-named 'problem step-columns))
-           (route (column-named 'route step-columns))
-           (spent (column-named 'spent step-columns))
-           ;; columns of the problems, moved to the steps along the map PROBLEM
-           (verdict (reindex-along problem (coerce (reverse verdict-of-row) 'simple-vector)))
-           (of-a-root (map 'simple-vector #'status-p (reindex-along problem parent)))
-           (kinds '())
-           (kind (reindex-along problem
-                                (map 'simple-vector
-                                     (lambda (requirement)
-                                       (let ((name (kind-of-problem requirement)))
-                                         (or (position name kinds :test #'string=)
-                                             (progn (setf kinds (append kinds (list name)))
-                                                    (1- (length kinds))))))
-                                     (column-named 'requirement problem-columns))))
-           ;; the first step of a root problem is the one that made its routes. The anatomy
-           ;; script counts it apart, as `setup', and so does this: route number -1.
-           (seen (make-array (space-n problems) :initial-element nil))
-           (move (map 'simple-vector
-                      (lambda (p r root)
-                        (prog1 (if (or (status-p r) (and root (not (svref seen p)))) -1 r)
-                          (setf (svref seen p) t)))
-                      problem route of-a-root))
-           (predicted (map 'simple-vector
-                           (lambda (m cost) (if (minusp m) 0 (min cost 100000000)))
-                           move (column-named 'predicted step-columns))))
-      (flet ((move-name (m) (if (minusp m) "setup" (string-downcase (nth m *route-names*)))))
-        (format t "~%~%B. ~d held-out tasks of the X4 battery: ~:d cells of search, ~,1f s~%"
-                (length tasks) total-work (seconds-since t0))
-        (format t "   the record: ~:d problems, ~:d steps~%" (space-n problems) n)
-        (let* ((root-steps (subspace steps of-a-root :name :root-steps))
-               (m (space-n root-steps))
-               (v (reindex root-steps verdict)) (r (reindex root-steps move))
-               (sums (list (reindex root-steps predicted) (reindex root-steps spent))))
-          ;; every cell of a search is spent inside some step of its root problem
-          (format t "   cells in the steps of the root problems: ~:d~%" (reduce #'+ (second sums)))
-          (format t "~%Columns of the tables: steps, cells predicted, cells spent, spent over predicted~%")
-          (table "1. The steps of the root problem, by verdict and route (the table of gates/anatomy.lisp)"
-                 (list v r) m
-                 (lambda (row) (format nil "~28a ~a" (string-downcase (nth (svref v row) *verdicts*))
-                                       (move-name (svref r row))))
-                 sums)
-          (table "2. The steps of the root problem, by route alone"
-                 (list r) m (lambda (row) (move-name (svref r row))) sums))
-        (table "3. Every step, by what its problem is asked for and by route (at least 200 steps)"
-               (list kind move) n
-               (lambda (row) (format nil "~28a ~a" (nth (svref kind row) kinds) (move-name (svref move row))))
-               (list predicted spent)
-               :least 200))
-      ;; the problems themselves: how each was posed, and what became of it
-      (let* ((construct (column-named 'construct problem-columns))
-             (outcome (column-named 'outcome problem-columns))
-             (posed (subspace problems (map 'simple-vector (lambda (c) (not (status-p c))) construct)
-                              :name :posed))
-             (how '())
-             (how-column (map 'simple-vector
-                              (lambda (c requirement)
-                                (let ((name (format nil "~28a ~a" (kind-of-construct c names)
-                                                    (kind-of-problem requirement))))
-                                  (or (position name how :test #'string=)
-                                      (progn (setf how (append how (list name))) (1- (length how))))))
-                              (reindex posed construct)
-                              (reindex posed (column-named 'requirement problem-columns))))
-             (solved (map 'simple-vector (lambda (o) (if (= o 1) 1 0)) (reindex posed outcome))))
-        (format t "~%Columns of the next table: problems posed, of them solved, cells spent under them, cells for each one solved~%")
-        (table "4. The problems that a construct posed, by the construct and by what the problem is asked for"
-               (list how-column) (space-n posed)
-               (lambda (row) (nth (svref how-column row) how))
-               (list solved (reindex posed (column-named 'spent problem-columns))))))))
+    (format t "~%~%B. ~d held-out tasks of the X4 battery: ~:d cells of search, ~,1f s~%"
+            (length tasks) total-work (seconds-since t0))
+    (format t "   the record: ~:d problems, ~:d steps~%" (space-n problems) (space-n steps))
+    ;; the steps of the root problems, as the map from them into the steps
+    (multiple-value-bind (root move predicted) (step-readings problems problem-columns step-columns)
+      (let* ((root-steps (nth-value 1 (subspace steps root :name :root-steps)))
+             ;; a column of the problems, moved to the steps along the map PROBLEM, and from
+             ;; there to the steps of the roots
+             (verdict (reindex root-steps
+                               (reindex (column-named 'problem step-columns)
+                                        (coerce (reverse verdict-of-row) 'simple-vector))))
+             (route (reindex root-steps move))
+             (sums (list (cons (var 'predicted :int) (reindex root-steps predicted))
+                         (cons (var 'spent :int) (reindex root-steps (column-named 'spent step-columns))))))
+        ;; every cell of a search is spent inside some step of its root problem
+        (format t "   cells in the steps of the root problems: ~:d~%" (reduce #'+ (cdr (second sums))))
+        (format t "~%Columns of the tables: steps, cells predicted, cells spent, spent over predicted~%")
+        (multiple-value-bind (table columns)
+            (tally (list (cons (var 'verdict :int) verdict) (cons (var 'route :int) route)) sums (length root-steps))
+          (declare (ignore table))
+          (print-tally "1. The steps of the root problem, by verdict and route (the table of gates/anatomy.lisp)"
+                       columns
+                       (lambda (g) (format nil "~28a ~a"
+                                           (string-downcase (nth (svref (column-named 'verdict columns) g) *verdicts*))
+                                           (move-name (svref (column-named 'route columns) g))))))
+        (multiple-value-bind (table columns)
+            (tally (list (cons (var 'route :int) route)) sums (length root-steps))
+          (declare (ignore table))
+          (print-tally "2. The steps of the root problem, by route alone"
+                       columns (lambda (g) (move-name (svref (column-named 'route columns) g))))))))
+  (multiple-value-bind (table columns kinds) (route-calibration *record*)
+    (declare (ignore table))
+    (print-tally "3. Every step, by what its problem is asked for and by route (at least 200 steps)"
+                 columns
+                 (lambda (g) (format nil "~28a ~a" (kind-name (nth (svref (column-named 'kind columns) g) kinds))
+                                     (move-name (svref (column-named 'route columns) g))))
+                 :least 200))
+  (format t "~%Columns of the next table: problems posed, of them solved, cells spent under them, cells for each one solved~%")
+  (multiple-value-bind (table columns ways kinds) (construct-table *record* :library names)
+    (declare (ignore table))
+    (print-tally "4. The problems that a construct posed, by the construct and by what the problem is asked for"
+                 columns
+                 (lambda (g) (format nil "~28a ~a" (way-name (nth (svref (column-named 'how columns) g) ways))
+                                     (kind-name (nth (svref (column-named 'kind columns) g) kinds))))))
+  (let ((used (names-used *record*)))
+    (format t "~%5. The operators used in the answers of the root problems that were solved: ~d names, ~:d uses~%"
+            (length used) (reduce #'+ used :key #'cdr))
+    (format t "   ~{~a~^  ~}~%" (loop for (name . count) in used collect (format nil "~(~a~) ~d" name count)))))

@@ -34,7 +34,8 @@
       (and (member (term-kind term) '(:app :lam)) (some #'has-lambda-p (term-args term)))))
 
 (defstruct tally (count 0) (cells 0))
-(defun tally (tally cells) (incf (tally-count tally)) (incf (tally-cells tally) cells))
+;; Not named TALLY: that is a function of the kernel (reflect.lisp).
+(defun add-cells (tally cells) (incf (tally-count tally)) (incf (tally-cells tally) cells))
 
 (defun measure (task program vocabulary)
   "Enumerate the bank of TASK's root to the level below PROGRAM and judge that level. Returns a
@@ -85,7 +86,7 @@ plist, or nil when PROGRAM is not a term that enumeration finds at a level above
                                          (cond ((null old) (bank-size bank))
                                                ((= (cls-size old) level) (cls-id old)))))))
                       (setf last (ledger-total ledger))
-                      (tally all cost)
+                      (add-cells all cost)
                       (incf (getf groups (intern (format nil "~:[OWN~;LIBRARY~]-~a"
                                                          (member (op-name op) *library*)
                                                          (cond ((seq-type-p (op-res op)) "SEQUENCE")
@@ -94,9 +95,9 @@ plist, or nil when PROGRAM is not a term that enumeration finds at a level above
                                                  :keyword)
                                   0)
                             cost)
-                      (when (consp view) (tally library cost))
-                      (cond ((not type-keeps) (tally off-type cost))
-                            ((not labels-keep) (tally off-labels cost)))
+                      (when (consp view) (add-cells library cost))
+                      (cond ((not type-keeps) (add-cells off-type cost))
+                            ((not labels-keep) (add-cells off-labels cost)))
                       (when class
                         (when type-keeps (setf (gethash class kept-by-type) t))
                         (when labels-keep (setf (gethash class kept-by-labels) t))))))

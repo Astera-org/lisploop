@@ -25,10 +25,9 @@
 
 (deftest test-a-subspace-holds-the-rows-where-the-mask-is-true
   ;; a status in the mask is not true: IF gives no value there, and neither does the subspace
-  (let* ((space (make-space 4))
-         (sub (subspace space (vector t (make-fault '/ '(1 0)) nil t))))
+  (multiple-value-bind (sub back) (subspace (make-space 4) (vector t (make-fault '/ '(1 0)) nil t))
     (check-equal 2 (space-n sub))
-    (check-equal (vector 0 3) (space-pmap sub))))
+    (check-equal (vector 0 3) back)))
 
 (deftest test-function-cells-that-hold-equal-sequences-are-equal
   (let* ((term (parse-term '(lambda (i) (at xs i)) '((xs . (:seq :int))) '(:fn (:int) :int)))
@@ -95,8 +94,7 @@
                      ((((3 1 4)) 8) (((2 7)) 9) ((()) 0) (((5)) 5) (((9 9 9 9 2)) 38) (((0 0 6 1)) 7)))))
       (destructuring-bind (name params returns rows) case
         (let* ((task (read-task name params returns rows))
-               (ledger (make-ledger)) (*ledger* ledger) (*registry* (list '()))
-               (*task-notes* '()) (*classes-stored* 0) (*task-problems* '()) (*alternates* nil)
+               (ledger (make-ledger)) (*search* (make-search-state :ledger ledger))
                (root (root-problem task (task-rows task)))
                (holds 0))
           (loop until (or (closed-p root) (> (ledger-total ledger) 5000000))
@@ -335,8 +333,8 @@
   (let* ((task (read-task 'aud-inc '((x0 :int)) :int '(((1) 2) ((5) 6) ((-3) -2))))
          (x0 (first (task-params task)))
          (program (app '+ x0 (const 1 :int)))
-         (*alternates* (make-hash-table :test 'eq)))
-    (setf (gethash x0 *alternates*) (list (var 'v9 :int)))
+         (*search* (make-search-state :alternates (make-hash-table :test 'eq))))
+    (setf (gethash x0 (search-alternates *search*)) (list (var 'v9 :int)))
     (check-equal 1 (length (single-substitutions program)))
     (check (null (find-rival program task (task-probe-rows task 20))))))
 
@@ -356,7 +354,7 @@
   ;; The row once returned (decode m r): one node that added a whole sequence, and one unit of
   ;; work. It now writes the corrected term with + and tabulate, at the size those have, and it
   ;; proposes nothing when + is not among the operators. The operator itself is removed.
-  (check (null (gethash 'decode *opdefs*)) "the operator decode is still defined")
+  (check (null (gethash 'decode (kernel-opdefs *kernel*))) "the operator decode is still defined")
   (check (not (member 'decode (scope-names))))
   (let ((*library* '()) (*solvers* '()) (*use-scan* nil)
         (rows '(((()) ()) (((3)) (10)) (((1 3)) (8 10)) (((4 1 3)) (11 8 10)) (((5 5)) (12 12)))))
@@ -403,8 +401,14 @@
   (let ((words (candidate-words (vector 1 2 3 4 5 6 7 8 -1 -2 0 12) :int)))
     (check (some (lambda (word) (search " 2" (format nil "~a" (first word)))) words)
            "no candidate word uses the constant 2")
-    (check (every (lambda (word) (= (term-size (first word)) (ffloor (term-size (first word))))) words)
-           "a candidate word has a size that is not a whole number of nodes")))
+    ;; the size of a word is read under the constants of the grammar of words
+    (let ((*constants* *word-constants*))
+      (check (every (lambda (word) (= (term-size (first word)) (ffloor (term-size (first word))))) words)
+             "a candidate word has a size that is not a whole number of nodes")
+      (check (some (lambda (word) (and (search " 2" (format nil "~a" (first word)))
+                                       (= 5 (term-size (first word)))))
+                   words)
+             "no candidate word of five nodes uses the constant 2"))))
 
 (deftest test-names-priced-by-use
   ;; The measure :USE of *PRICE-BY-NAMES* (plan section 7.1, change 5): a name costs minus the

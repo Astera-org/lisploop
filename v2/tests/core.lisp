@@ -64,7 +64,7 @@
 (deftest test-evaluator
   (let ((env `((x . 5) (y . -2) (z . 0) (xs . ,(vector 3 4 10)) (b . t))))
     (check-equal 1 (val '(+ x (* y 2)) env))
-    (check-equal -2 (val '(/ x y) env) "integer division truncates")
+    (check-equal -3 (val '(/ x y) env) "integer division rounds down")
     (check-equal -1 (val '(mod x y) env) "mod takes the sign of the divisor")
     (check (fault-p (val '(/ x z) env)))
     (check (fault-p (val '(mod x z) env)))
@@ -132,21 +132,31 @@
       (check-equal 6 (pay-debt debt 100 ledger :c))
       (check-equal 0 debt))))
 
+(deftest test-division-rounds-down-as-mod-does
+  ;; the quotient and the remainder belong together, whatever the signs
+  (loop for a from -7 to 7
+        do (loop for b in '(-3 -2 -1 1 2 3)
+                 do (check-equal a (val '(+ (* y (/ x y)) (mod x y)) `((x . ,a) (y . ,b))))))
+  (check-equal -4 (val '(/ x y) '((x . -7) (y . 2))) "Python's -7 // 2")
+  (check-equal 1 (val '(mod x y) '((x . -7) (y . 2))) "Python's -7 % 2")
+  (check-equal -4 (val '(/ x y) '((x . 7) (y . -2))))
+  (check (fault-p (val '(/ x y) '((x . 7) (y . 0))))))
+
 (deftest test-spaces
   (let* ((space (make-space 3))
          (xs (vector (vector 3 1 4) (vector) (vector 2 2)))
          (k (vector 10 20 30)))
-    (multiple-value-bind (positions index) (explode space (map 'simple-vector #'length xs))
+    (multiple-value-bind (positions home index) (explode space (map 'simple-vector #'length xs))
       (check-equal 5 (space-n positions))
       (check-equal (vector 0 1 2 0 1) index)
-      (check-equal (vector 0 0 0 2 2) (space-pmap positions))
-      (check-equal (vector 10 10 10 30 30) (reindex positions k))
+      (check-equal (vector 0 0 0 2 2) home)
+      (check-equal (vector 10 10 10 30 30) (reindex home k))
       ;; unnesting a sequence and collecting its elements gives the sequence back
-      (check (col= xs (collect positions (element-column (reindex positions xs) index))))
-      (check (fault-p (svref (element-column (reindex positions xs) index 1) 2))))
-    (let ((sub (subspace space (vector t nil t))))
+      (check (col= xs (collect home 3 (element-column (reindex home xs) index))))
+      (check (fault-p (svref (element-column (reindex home xs) index 1) 2))))
+    (multiple-value-bind (sub back) (subspace space (vector t nil t))
       (check-equal 2 (space-n sub))
-      (check-equal (vector 10 30) (reindex sub k)))))
+      (check-equal (vector 10 30) (reindex back k)))))
 
 (deftest test-dependency
   ;; plan section 5.3: with c = a + b, the column b is a function of a and c
@@ -298,6 +308,19 @@
           (check (subset-p without first-part)))
         ;; a window that does not begin at the first class gives none of them
         (check (subset-p (candidates :window (list 5 (first starts) nil)) with))))))
+
+(deftest test-the-cost-of-a-term-is-no-part-of-what-it-is
+  ;; A term is its operator and its arguments. What it costs is read off it under the prices of
+  ;; operators and of constants that are in force, so the same term has another size under
+  ;; other prices, and it is still the same term.
+  (let ((product (pt '(* x 2))) (two (const 2 :int)))
+    (check-equal 13/4 (term-size product) "one for *, one for x, and the bits of an unlisted 2")
+    (let ((*prices* '((* . 2.25d0))) (*constants* '((:int 0 1 (2 . 1.5d0)))))
+      (check (eq product (pt '(* x 2))) "the term written under other prices is the same term")
+      (check (eq two (const 2 :int)))
+      (check-equal 19/4 (term-size product))
+      (check-equal 3/2 (term-size two)))
+    (check-equal 13/4 (term-size product) "and its size is again what the prices in force give")))
 
 (deftest test-enumeration-by-cost
   ;; A price need not be a whole number. Here the constant 2 counts for one and a half nodes

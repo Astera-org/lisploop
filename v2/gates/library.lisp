@@ -53,7 +53,7 @@
                      (short-verdict b) (outcome-work (result-outcome b)) (outcome-seconds (result-outcome b))
                      (or (outcome-program (result-outcome b)) "")))
     (format t "~%each alone: ~a~%as a ladder: ~a~%" (summary-line alone) (summary-line ladder))
-    (format t "terms that a route offered and that did not meet their requirement: ~d~%" *offers-refused*)
+    (format t "terms that a route offered and that did not meet their requirement: ~d~%" (kernel-offers-refused *kernel*))
     ;; In passes. The first pass is each task alone. Each later pass takes the tasks still
     ;; without an answer, in order, with every function found so far in scope. It stops when a
     ;; pass finds nothing. An answer is what the kernel accepted: it does not see held-out rows.

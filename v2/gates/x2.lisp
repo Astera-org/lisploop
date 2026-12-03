@@ -12,11 +12,36 @@
 ;;; operator, the two are also compared by value. A guard is compared by its truth table over
 ;;; every pair of grid values, which the baseline records, because the two kernels write
 ;;; Boolean terms differently: the baseline has IF only, and this kernel has TRY as well.
+;;;
+;;; Integer division. The baseline's kernel truncates, and its guard tables depend on that
+;;; (../baselines/x2/REPORT.md, section 7). This kernel rounds down, since the owner's ruling of
+;;; 2 December 2026. So the two baseline records for integer division are solved for an operator
+;;; with the baseline's meaning, QUOT, which is defined here and is not part of the kernel. What
+;;; reorientation finds for this kernel's own division is printed after the table. It is not
+;;; gated, because the baseline has nothing to compare it with.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (in-package #:lisploop2)
 
 (defun baseline-records () (read-forms (baseline-path "x2/x2-solvers.sexp")))
+
+(defop quot (:int :int) :int (a b)
+  (if (zerop b) (make-fault 'quot (list a b)) (values (truncate a b))))
+
+(defun baseline-division-p (record)
+  "True for a baseline record that is about the baseline's own integer division."
+  (and (string= "INT" (getf record :domain)) (eq :/ (getf record :operator))))
+
+(defun integer-solver (name position grid op-names)
+  "Reorientation of the integer operator NAME at POSITION. The rows solved on have the unknown
+in GRID; uniqueness is judged on a range twice as wide, because a finite table creates false
+dependencies at its edge."
+  (let* ((reach (reduce #'max grid))
+         (wide (loop for v from (* -2 reach) to (* 2 reach) collect v)))
+    (reorient name '(:int :int) position
+              :ranges (if (= position 0) (list wide grid) (list grid wide))
+              :inner grid :op-names op-names :constants '((:int 0 1))
+              :max-size 7 :budget 20000000)))
 
 (defun rename (sexp)
   "The baseline's variables x0 (the known argument) and x1 (the result), as this kernel's k and c."
@@ -34,17 +59,11 @@
          (name (intern (symbol-name (getf record :operator)) '#:lisploop2))
          (position (getf record :unknown))
          (grid (getf record :grid)))
-    (if (eq type :int)
-        ;; the rows solved on have the unknown in the baseline's grid; uniqueness is judged on a
-        ;; range twice as wide, because a finite table creates false dependencies at its edge
-        (let* ((reach (reduce #'max grid))
-               (wide (loop for v from (* -2 reach) to (* 2 reach) collect v)))
-          (reorient name (list type type) position
-                    :ranges (if (= position 0) (list wide grid) (list grid wide))
-                    :inner grid :op-names '(+ - * / mod < = if) :constants '((:int 0 1))
-                    :max-size 7 :budget 20000000))
-        (reorient name (list type type) position
-                  :op-names '(+ - * / = if) :constants `((,type 0 1))))))
+    (cond ((baseline-division-p record)
+           (integer-solver 'quot position grid '(+ - * quot mod < = if)))
+          ((eq type :int) (integer-solver name position grid '(+ - * / mod < = if)))
+          (t (reorient name (list type type) position
+                       :op-names '(+ - * / = if) :constants `((,type 0 1)))))))
 
 (defun guard-table (solver grid)
   "The solver's guard over every pair of grid values, in the baseline's layout: one string for
@@ -71,8 +90,9 @@ each value of the known argument, one character for each value of the result."
   (dolist (record records)
     (let* ((solver (solve-record record))
            (grid (getf record :grid))
-           (theirs (rename (let ((*package* (find-package '#:lisploop2)))
-                             (read-from-string (getf record :answer)))))
+           (theirs (let ((sexp (rename (let ((*package* (find-package '#:lisploop2)))
+                                         (read-from-string (getf record :answer))))))
+                     (if (baseline-division-p record) (subst 'quot '/ sexp) sexp)))
            (mine (and (solver-answer solver) (term->sexp (solver-answer solver))))
            (text (equal mine theirs))
            (by-value (and mine (answers-agree-p solver record)))
@@ -97,6 +117,15 @@ each value of the known argument, one character for each value of the result."
           total-work total-candidates (length records) (seconds-since t0)
           (reduce #'+ records :key (lambda (r) (+ (getf r :work-relation) (getf r :work-discover)
                                                   (getf r :work-validate)))))
+
+  ;; this kernel's own integer division, which rounds down
+  (format t "~%Integer division as this kernel has it, rounding down, which the baseline does not have (reported, not gated). In the table above the two rows for integer division are solved for the baseline's truncating division, written quot.~%")
+  (let ((grid (getf (find-if #'baseline-division-p records) :grid)))
+    (dotimes (position 2)
+      (let ((solver (integer-solver '/ position grid '(+ - * / mod < = if))))
+        (format t "  / arg ~d: answer ~a; guard ~a; uniqueness guard ~a; the unknown is determined on ~,2f of the rows; ~:d cells~%"
+                position (or (solver-answer solver) "none found") (or (solver-guard solver) "none")
+                (or (solver-unique-guard solver) "none found") (solver-share solver) (solver-work solver)))))
 
   ;; certification on the fields: the whole domain, not the table
   (format t "~%Certification on the two fields, over every pair (k, c) and every value of the unknown:~%")

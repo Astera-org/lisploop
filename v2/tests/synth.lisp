@@ -114,22 +114,136 @@
       (check-equal :underdetermined (outcome-status outcome))
       (check (outcome-rival outcome)))))
 
+(deftest test-a-rival-of-the-level-that-the-early-comparison-answered
+  (with-fresh-library
+    ;; On these rows x0 - x1 and x0 mod x1 are the same column, and each is three nodes. The
+    ;; early comparison finds one of them before the level is stored. It then compares the rest
+    ;; of the level, so the other is on record as its rival, and the made-up rows tell them apart.
+    ;; The decode row is off: it would propose x0 - x1 from the class of x0, ahead of its size,
+    ;; and a term found that way is accepted without its own level being compared.
+    (let* ((*grammar* '(+ - * mod < =)) (*use-decode* nil)
+           (task (read-task 'difference '((x0 :int) (x1 :int)) :int
+                            '(((5 3) 2) ((7 4) 3) ((9 5) 4) ((10 6) 4) ((11 7) 4) ((8 5) 3) ((13 9) 4) ((6 5) 1)))))
+      (let ((outcome (solve-task task :budget 20000000)))
+        (check-equal :underdetermined (outcome-status outcome))
+        (check (outcome-rival outcome))
+        (check (equal '((- x0 x1) (mod x0 x1))
+                      (sort (list (term->sexp (outcome-program outcome))
+                                  (and (outcome-rival outcome) (term->sexp (outcome-rival outcome))))
+                            #'string< :key #'prin1-to-string))))
+      ;; without the rule the first fit is returned and no rival of its level is seen
+      (let* ((*finish-the-level* nil) (outcome (solve-task task :budget 20000000)))
+        (check-equal :solved (outcome-status outcome))
+        (check (null (outcome-rival outcome)))))))
+
+(deftest test-a-problem-counts-its-own-candidates
+  ;; A problem that serves another one, here the element of an aggregate route, counts the
+  ;; candidates compared with its own requirement. They do not count toward the problem it
+  ;; serves, and the evidence rule closes the serving problem and leaves the other open.
+  (let* ((*search* (make-search-state)) (*record* nil)
+         (space (make-space 3))
+         (xs (var 'x0 (seq-of :int)))
+         (leaves (list (cons xs (vector (vector 1 2) (vector 3) (vector 4 5 6)))))
+         (owner (make-problem :label "owner" :space space :leaves leaves :type :int
+                              :target (vector 3 3 15)))
+         (slot (hole '?e :int))
+         (served (make-problem :label "served" :space space :leaves leaves :type :int
+                               :owner owner :ways 4 :hole slot :rows (requirement-rows owner)
+                               :requirement (pull-back owner slot))))
+    (check-equal 0 (problem-tries owner))
+    (dotimes (k 5) (count-try served))
+    (check-equal 5 (problem-tries served))
+    (check-equal 0 (problem-tries owner) "the candidates of a serving problem counted toward its owner")
+    (check-equal 20 (place served) "a fit there is one of 4 routes times 5 candidates")
+    ;; the owner's description is its three outputs written out; a place past it closes SERVED
+    (setf (problem-tries served) (ceiling (expt 2 (problem-baseline owner))))
+    (count-try served)
+    (check (problem-undetermined served))
+    (check (not (closed-p owner)) "the evidence rule closed the owner for a serving problem's candidates")
+    (check (not (active-p served)))
+    ;; the owner still counts and closes on its own candidates
+    (setf (problem-tries owner) (ceiling (expt 2 (problem-baseline owner))))
+    (count-try owner)
+    (check (problem-undetermined owner))))
+
+(deftest test-a-slot-without-an-answer-ends-the-tuple-route-only
+  ;; the second slot is three unrelated outputs, which the evidence rule closes. The tuple
+  ;; route then ends, and the problem itself is left open for its other routes.
+  (let* ((*library* '()) (*solvers* '()) (*grammar* '(+ - *))
+         (*search* (make-search-state)) (*record* nil)
+         (space (make-space 3))
+         (x (var 'x0 :int))
+         (p (make-problem :label "pair" :space space :leaves (list (cons x (vector 1 2 3)))
+                          :type '(:tuple :int :int)
+                          :target (vector (list 2 0) (list 3 1) (list 4 0))))
+         (route (tuple-route p)))
+    (loop repeat 200000
+          until (eq :exhausted (funcall (route-step route) 100000)))
+    (check (some #'problem-undetermined (search-problems *search*)) "no slot was closed by the evidence rule")
+    (check (not (problem-undetermined p)) "one slot closed the whole problem")
+    (check (not (closed-p p)))
+    ;; Nothing in scope gives a pair, so the leaf route of the pair has no candidate at any
+    ;; size and ends at its first step. The problem then ends, and the task is reported as not
+    ;; determined because a slot was.
+    (check (not (producible-p (ensure-bank p) '(:tuple :int :int))))
+    (check (producible-p (ensure-bank p) :int))
+    (check-equal :exhausted (funcall (route-step (leaf-route p (search-ledger *search*))) 100000)))
+  (with-fresh-library
+    (let* ((*grammar* '(+ - *))
+           (outcome (solve-task (read-task 'pair '((x0 :int)) '(:tuple :int :int)
+                                           '(((1) (2 0)) ((2) (3 1)) ((3) (4 0))))
+                                :budget 2000000)))
+      (check-equal :underdetermined (outcome-status outcome))
+      (check (< (outcome-work outcome) 1000000) "the search went on after its routes had nothing left"))))
+
 (deftest test-reorientation-of-a-requirement
   (with-fresh-library
     ;; a distractor in the library that reads the elements
     (let ((product (read-task 'product '((x0 (:seq :int))) :int
                               '(((()) 1) (((3)) 3) (((2 3)) 6) (((4 2 3)) 24)))))
       (define-from-task product (parse-term '(fold 1 (lambda (v0 v1) (* v0 v1)) x0) '((x0 . (:seq :int))))))
-    ;; the output depends on the length alone, and every length is seen twice, so the problem is
-    ;; solved on the lengths and its answer cannot read the elements
-    (multiple-value-bind (program outcome task)
-        (solved-program 'pairs '((x0 (:seq :int))) :int
-                        '(((()) 0) (((9)) 0) (((4 9)) 1) (((1 4 9)) 2) (((5)) 0) (((2 5)) 1) (((1 2 5)) 2) ((()) 0)))
-      (declare (ignorable outcome))
-      (check program)
-      (check (not (search "product" (string-downcase (format nil "~a" program)))))
-      (check-equal 4 (run-on program task (vector 1 1 1 1 1)))
-      (check-equal 0 (run-on program task (vector 0))))))
+    ;; The output depends on the length alone, and every length is seen twice. With the
+    ;; reorienting route taken alone the problem is solved on the lengths, and its answer
+    ;; cannot read the elements.
+    (let ((rows '(((()) 0) (((9)) 0) (((4 9)) 1) (((1 4 9)) 2) (((5)) 0) (((2 5)) 1) (((1 2 5)) 2) ((()) 0))))
+      (let ((*use-projection* :alone))
+        (multiple-value-bind (program outcome task) (solved-program 'pairs '((x0 (:seq :int))) :int rows)
+          (declare (ignorable outcome))
+          (check program)
+          (check (not (search "product" (string-downcase (format nil "~a" program)))))
+          (check-equal 4 (run-on program task (vector 1 1 1 1 1)))
+          (check-equal 0 (run-on program task (vector 0)))))
+      ;; As one route among the others, which is the default, it does not have the last word. A
+      ;; smaller term that reads the elements through the distractor fits the rows as well, and
+      ;; by the size order that one is held. It is not returned as the answer: a rival of its
+      ;; size fits too, and the task is reported as not determined.
+      (let ((outcome (solve-task (read-task 'pairs '((x0 (:seq :int))) :int rows))))
+        (check-equal :underdetermined (outcome-status outcome))
+        (check (outcome-rival outcome))
+        (check (find-if (lambda (note) (search "as a function of (length x0)" note)) (outcome-notes outcome))
+               "the requirement was not reoriented")))))
+
+(deftest test-the-reorienting-route-is-one-route-among-the-others
+  ;; The rows of TEST-REORIENTATION-OF-A-REQUIREMENT support solving the problem on the length
+  ;; alone. The route that does so stands beside the leaf route and the rest, and making the
+  ;; routes stores no level of the bank: the test for it waits until the leaf route has.
+  (let* ((*library* '()) (*solvers* '())
+         (*search* (make-search-state)) (*record* nil)
+         (task (read-task 'pairs '((x0 (:seq :int))) :int
+                          '(((()) 0) (((9)) 0) (((4 9)) 1) (((1 4 9)) 2) (((5)) 0) (((2 5)) 1) (((1 2 5)) 2) ((()) 0))))
+         (root (root-problem task (task-rows task)))
+         (routes (make-routes root))
+         (names (mapcar #'route-name routes)))
+    (check (member :leaf names))
+    (check (member :reorient names))
+    (check (member :fold names) "the reorienting route displaced the others")
+    (check (< (bank-done (problem-bank root)) 2) "making the routes enumerated the bank")
+    (check-equal 0 (search-classes *search*))
+    ;; the search goes through that route all the same: its problem is posed
+    (setf (problem-routes root) routes)
+    (advance root 10000000)
+    (check (problem-solution root))
+    (check (find-if #'problem-projected (search-problems *search*)) "the requirement was not reoriented")))
 
 (deftest test-decode-row
   (with-fresh-library
@@ -228,12 +342,12 @@
   (with-fresh-library
     ;; the two slots of a tuple are two requirements on one space with one set of leaves:
     ;; they are enumerated in one bank, with the root's own search
-    (let* ((*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+    (let* ((*search* (make-search-state))
            (task (read-task 'both '((x0 :int) (x1 :int)) '(:tuple :int :int)
                             '(((1 5) (6 5)) ((2 2) (4 4)) ((9 1) (10 9)) ((-3 4) (1 -12)) ((0 7) (7 0)) ((6 6) (12 36)))))
-           (program (solve-rows task (task-rows task) (make-ledger) 10000000))
-           (slots (remove-if-not (lambda (p) (search "slot" (problem-label p))) *task-problems*))
-           (root (find "root" *task-problems* :key #'problem-label :test #'string=)))
+           (program (solve-rows task (task-rows task) 10000000))
+           (slots (remove-if-not (lambda (p) (search "slot" (problem-label p))) (search-problems *search*)))
+           (root (find "root" (search-problems *search*) :key #'problem-label :test #'string=)))
       (check program)
       (check-equal 2 (length slots))
       (check (and (problem-bank (first slots)) (eq (problem-bank (first slots)) (problem-bank (second slots)))))
@@ -257,10 +371,10 @@
 (deftest test-requirements-are-terms
   (with-fresh-library
     (flet ((problems-of (name params returns rows)
-             (let* ((*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+             (let* ((*search* (make-search-state))
                     (task (read-task name params returns rows)))
-               (check (solve-rows task (task-rows task) (make-ledger) 20000000))
-               *task-problems*))
+               (check (solve-rows task (task-rows task) 20000000))
+               (search-problems *search*)))
            (labelled (label problems)
              (remove-if-not (lambda (p) (string= label (problem-label p))) problems)))
       (let* ((selecting (problems-of 'keep-positive '((x0 (:seq :int))) '(:seq :int)
@@ -294,11 +408,11 @@
     (let* ((task (read-task 'running-sum '((x0 (:seq :int))) '(:seq :int)
                             '(((()) ()) (((3)) (3)) (((1 3)) (1 4)) (((4 1 3)) (4 5 8))
                               (((5 6 7 8)) (5 11 18 26)) (((2 9)) (2 11)))))
-           (whole (solve-rows task (task-rows task) (make-ledger) 10000000)))
+           (whole (let ((*search* (make-search-state))) (solve-rows task (task-rows task) 10000000))))
       ;; the same search cut into small slices of budget gives the same program
-      (let ((root (root-problem task (task-rows task))) (ledger (make-ledger)) (calls 0))
+      (let* ((*search* (make-search-state)) (root (root-problem task (task-rows task))) (calls 0))
         (loop until (or (closed-p root) (> calls 100000))
-              do (advance root ledger 40) (incf calls))
+              do (advance root 40) (incf calls))
         (check (> calls 3))
         (check (eq whole (problem-solution root)))))))
 
@@ -329,16 +443,16 @@
       (let* ((plain (let ((*use-early-comparison* nil)) (solve rows '(:seq :int))))
              (level (let ((*use-early-comparison* :level)) (solve rows '(:seq :int))))
              (early (let ((*use-early-comparison* t)) (solve rows '(:seq :int))))
-             (*defer-counts* (list 0 0 0))
-             (types (let ((*use-early-comparison* t) (*defer-mode* :types)) (solve rows '(:seq :int)))))
+             (types (progn (reset-tallies)
+                           (let ((*use-early-comparison* t) (*defer-mode* :types)) (solve rows '(:seq :int))))))
         (check-equal 4 (first plain))
         (check-equal (vector 41 21) (second plain))
         (dolist (other (list level early types))
           (check-equal (first plain) (first other))
           (check-equal (second plain) (second other)))
         ;; the integer-valued candidates of the level below waited, and were never evaluated
-        (check (plusp (first *defer-counts*)))
-        (check (plusp (second *defer-counts*)) "the answer was found between two passes")
+        (check (plusp (first (kernel-defer-counts *kernel*))))
+        (check (plusp (second (kernel-defer-counts *kernel*))) "the answer was found between two passes")
         (check (< (third types) (third early))))
       ;; with the verb tables: the same answers, for a sequence and for an integer
       (let ((*vocabulary* (build-vocabulary *library* :words 3 :rows 48)))
@@ -379,13 +493,12 @@
                      (and program (run-on program task (vector 10 20 5)))
                      (outcome-search-work outcome)))))
       (let* ((level (let ((*use-early-comparison* :level)) (solve)))
-             (*defer-counts* (list 0 0 0))
-             (ahead (let ((*use-early-comparison* t)) (solve))))
+             (ahead (progn (reset-tallies) (let ((*use-early-comparison* t)) (solve)))))
         (check-equal 4 (first level))
         (check-equal (vector 50 400 50) (second level))
         (check-equal (first level) (first ahead))
         (check-equal (second level) (second ahead))
-        (check (plusp (third *defer-counts*)) "the answer was found before the level below it was enumerated")
+        (check (plusp (third (kernel-defer-counts *kernel*))) "the answer was found before the level below it was enumerated")
         (check (< (third ahead) (third level)))))))
 
 (deftest test-aggregate-routes-share-one-bank
@@ -395,15 +508,15 @@
   (define-function 't2-sum '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a e)) s))
   (define-function 't2-count '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a 1)) s))
   (let* ((*library* '(t2-sum t2-count)) (*solvers* '())
-         (*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
+         (*search* (make-search-state))
          ;; the sum of the squares
          (task (read-task 'squares '((x0 (:seq :int))) :int
                           '((((3 1 4)) 26) (((2 7)) 53) (((5)) 25) (((1 1 9 2)) 87)
                             (((0 -3 6)) 45) (((8 -8)) 128) (((2 2 2)) 12))))
-         (program (solve-rows task (task-rows task) (make-ledger) 10000000))
+         (program (solve-rows task (task-rows task) 10000000))
          (banks (remove nil (mapcar #'problem-bank
                                     (remove-if-not (lambda (p) (string= "element" (problem-label p)))
-                                                   *task-problems*)))))
+                                                   (search-problems *search*))))))
     (check program)
     (check-equal 14 (values (run-term program (list (cons 'x0 (vector 1 2 3))))))
     (check (>= (length banks) 2) "both aggregate routes made an element problem")

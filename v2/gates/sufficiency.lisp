@@ -114,11 +114,10 @@ replaced by 2 is one of them."
            (outputs (map 'simple-vector #'cdr (task-rows task)))
            ;; the small terms on the task's inputs, with their columns over every row there is.
            ;; One that is right on all of them is the truth written another way, and is left out.
-           (pool (let* ((*registry* (list '())) (*ledger* (make-ledger)) (*task-problems* '())
-                        (*task-notes* '()) (*alternates* nil) (*classes-stored* 0) (*library* '())
+           (pool (let* ((*search* (make-search-state)) (*library* '())
                         (root (root-problem task (task-rows task)))
                         (bank (ensure-bank root)))
-                   (enumerate bank 3 *ledger* most-positive-fixnum)
+                   (enumerate bank 3 (search-ledger *search*) most-positive-fixnum)
                    (loop for c across (bank-all bank)
                          when (and (equal returns (cls-type c)) (not (col= (cls-col c) outputs)))
                            collect (cons (term-bits (cls-term c) (task-params task)) (cls-col c))))))

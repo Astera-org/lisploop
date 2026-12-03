@@ -64,15 +64,15 @@
 (defun fits-rows-p (program task rows)
   (every (lambda (row) (cell= (cdr row) (program-value program task row))) rows))
 
-(defun solve-rows (task rows ledger budget)
+(defun solve-rows (task rows budget)
   "Search for a program that gives each row's output from its inputs. Returns the program or nil,
 and the root problem. When the budget ends while a term that is not a conditional is held at the
 root, that term is returned: it fits, and only the search for a smaller one was cut short."
   (let* ((root (root-problem task rows))
-         (program (advance root ledger budget)))
+         (program (advance root budget)))
     (when (and (null program) (problem-held root) (not (fit-strict (problem-held root))))
       (push (format nil "root: the budget ended before every smaller term than ~a was ruled out" (held-term root))
-            *task-notes*)
+            (search-notes *search*))
       (finalize root)
       (setf program (problem-solution root)))
     (values program root)))
@@ -92,7 +92,7 @@ root, that term is returned: it fits, and only the search for a smaller one was 
     (labels ((walk (term)
                (unless (member term seen)
                  (push term seen)
-                 (dolist (alternate (and *alternates* (gethash term *alternates*)))
+                 (dolist (alternate (and (search-alternates *search*) (gethash term (search-alternates *search*))))
                    (pushnew (substitute-term program (list (cons term alternate))) variants))
                  (when (member (term-kind term) '(:app :lam))
                    (mapc #'walk (term-args term))))))
@@ -119,17 +119,12 @@ default is false because the made-up rows are drawn one parameter at a time: the
 relation between parameters that every row of the task keeps, such as two sequences having one
 length, or an index lying inside its sequence. A program that fails only there has not failed.")
 
-(defvar *last-ledger* nil "The ledger of the last SOLVE-TASK, for reading its work by kind.")
-
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
 determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row."
-  (let* ((ledger (setf *last-ledger* (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
-         (*task-notes* '())
-         (*classes-stored* 0)
-         (*task-problems* '())
-         (*alternates* (make-hash-table :test 'eq))
+  (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
+         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (constant (and (rest rows)
@@ -137,12 +132,12 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
                               when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
                                           rows)
                                 collect v))))
-    (multiple-value-bind (program root) (solve-rows task rows ledger budget)
+    (multiple-value-bind (program root) (solve-rows task rows budget)
       (unless program (note-terms-still-held))
       (dolist (v constant)
         (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it"
                       v)
-              *task-notes*))
+              (search-notes *search*)))
       (let* ((search-work (ledger-total ledger))
              (verified (and program (fits-rows-p program task rows)))
              ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
@@ -152,14 +147,14 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
                            (when rival
                              (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
                                            rival (mapcar #'cdr env))
-                                   *task-notes*)
+                                   (search-notes *search*))
                              rival))))
              (undefined (and verified
                              (multiple-value-bind (env status) (fuzz-defined program environments)
                                (when env
                                  (push (format nil "the program has no value on the made-up input ~a: ~a"
                                                (mapcar #'cdr env) status)
-                                       *task-notes*)
+                                       (search-notes *search*))
                                  *require-defined*))))
              (status (cond ((and program (not verified)) :unverified)
                            ((or constant rival) :underdetermined)
@@ -170,19 +165,17 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
                            ;; A search that only ran out of sizes or of memory is unsolved.
                            ((or (problem-undetermined root)
                                 (and (problem-exhausted root)
-                                     (some #'problem-undetermined *task-problems*)))
+                                     (some #'problem-undetermined (search-problems *search*))))
                             :underdetermined)
                            (t :unsolved)))
-             (notes (reverse *task-notes*)))
+             (notes (reverse (search-notes *search*))))
         (when (and hold-back (eq status :solved) (>= (length rows) 3))
           (loop for held in rows for k from 0
                 ;; each of these searches is one of its own: it has its own count of classes
-                ;; stored, its own problems, and its own alternates
-                do (let* ((*task-notes* '())
-                          (*classes-stored* 0)
-                          (*task-problems* '())
-                          (*alternates* (make-hash-table :test 'eq))
-                          (other (solve-rows task (remove held rows :test #'eq) ledger
+                ;; stored, its own problems, and its own alternates. It charges the same ledger.
+                do (let* ((*search* (make-search-state :ledger ledger
+                                                       :alternates (make-hash-table :test 'eq)))
+                          (other (solve-rows task (remove held rows :test #'eq)
                                              (max 1000000 (* 4 search-work)))))
                      (cond ((null other)
                             (push (format nil "with row ~d held back, no program was found" k) notes))

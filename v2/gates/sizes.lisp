@@ -41,7 +41,7 @@
        (tasks (list (list 'magnitude '((x0 :int)) #'abs singles)
                     (list 'larger '((x0 :int) (x1 :int)) #'max pairs)
                     (list 'gap '((x0 :int) (x1 :int)) (lambda (p q) (abs (- p q))) pairs)
-                    (list 'safe-div '((x0 :int) (x1 :int)) (lambda (p q) (if (zerop q) 0 (truncate p q))) pairs))))
+                    (list 'safe-div '((x0 :int) (x1 :int)) (lambda (p q) (if (zerop q) 0 (floor p q))) pairs))))
   (format t "~%Small tasks whose answer is a conditional. Cells to accept it, and its three sizes.~%")
   (format t "~10a ~38a ~5a ~4a ~5a ~{~14a~}~%" "task" "answer under :tree" "tree" "dag" "path"
           (mapcar (lambda (m) (format nil "cells, ~(~a~)" m)) *measures*))

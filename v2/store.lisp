@@ -8,56 +8,32 @@
 
 ;;; --- spaces and maps ---
 
-(defvar *space-count* 0)
-
-(defstruct (space (:constructor %make-space))
-  "A finite set of rows. PARENT and PMAP are set when the space was made from another: PMAP is
-the map back, a column of this space of type (:row PARENT). It is the one map that the space
-itself keeps. Any other column of row references is a map as well, and a space may have any
-number of them (REINDEX-ALONG, COLLECT-ALONG). ID is the space's own number. A space is named in
-the type of a row reference, and a type is part of the key that stores a term once: the number
-keeps two spaces of one size from being taken for one space there."
-  (id (incf *space-count*) :type fixnum) (n 0 :type fixnum) parent pmap name)
+(defstruct (space (:constructor make-space (n &key name)))
+  "A finite set of rows. A space keeps no map to any other space: a map is a column (below), and
+whoever makes one holds it. ID is the space's own number. A space is named in the type of a row
+reference, and a type is part of the key that stores a term once: the number keeps two spaces of
+one size from being taken for one space there."
+  (id (incf (kernel-space-count *kernel*)) :type fixnum) (n 0 :type fixnum) name)
 
 (defmethod print-object ((s space) stream)
   (format stream "#<space ~@[~a ~]~d rows>" (space-name s) (space-n s)))
 
-(defun make-space (n &key name) (%make-space :n n :name name))
-
 (defun constant-column (space value)
   (make-array (space-n space) :initial-element value))
 
-(defun explode (space counts &key name)
-  "The space with one row for each pair (row r of SPACE, index i below COUNTS[r]), with its map
-back to SPACE. Returns the new space and its index column. This is unnesting: a sequence-valued
-column unfolds into a space of positions when COUNTS holds its lengths."
-  (let ((pmap '()) (index '()))
-    (dotimes (r (space-n space))
-      (dotimes (i (svref counts r)) (push r pmap) (push i index)))
-    (values (%make-space :n (length pmap) :parent space :name name
-                         :pmap (coerce (nreverse pmap) 'simple-vector))
-            (coerce (nreverse index) 'simple-vector))))
-
-(defun subspace (space mask &key name)
-  "The space of the rows of SPACE at which MASK is true, with its map back. A row at which MASK
-is a status is left out: a guard that has no value there selects nothing, as with IF."
-  (let ((pmap (coerce (loop for r below (space-n space) when (eq t (svref mask r)) collect r)
-                      'simple-vector)))
-    (%make-space :n (length pmap) :parent space :pmap pmap :name name)))
-
 ;;; A map is a column whose cells are rows of a space (plan section 5.2): the type (:row S). Two
 ;;; operations move a column along a map, one each way. Reindexing one map along another
-;;; composes them. A map need not be total: a row without an image holds a status.
+;;; composes them. A map need not be total: a row without an image holds NONE.
 
-(defun reindex-along (map column)
+(defun reindex (map column)
   "Move COLUMN, a column of the space that MAP leads to, along MAP: each row reads the cell of the
-row it refers to. A row without an image gets the status that stands for one."
+row it refers to. A row that holds a status in MAP gets that status: NONE where it has no image."
   (map 'simple-vector (lambda (r) (if (status-p r) r (svref column r))) map))
 
-(defun collect-along (map n column)
+(defun collect (map n column)
   "Move COLUMN back along MAP, which leads to a space of N rows: each of those rows gathers the
 cells of the rows that refer to it, in order, as a sequence. A row with a gathered cell that is a
-status gets that status. A row without an image is gathered nowhere."
+status gets that status. A row that holds a status in MAP is gathered nowhere."
   (let ((lists (make-array n :initial-element '()))
         (bad (make-array n :initial-element nil)))
     (loop for r across map for v across column
@@ -69,14 +45,24 @@ status gets that status. A row without an image is gathered nowhere."
         (setf (svref out r)
               (or (svref bad r) (coerce (reverse (svref lists r)) 'simple-vector)))))))
 
-(defun reindex (child column)
-  "Move a column of the parent space along the map: each row of CHILD reads its parent's cell."
-  (reindex-along (space-pmap child) column))
+(defun explode (space counts &key name)
+  "The space with one row for each pair (row r of SPACE, index i below COUNTS[r]). Returns the
+new space, its map back to SPACE, and its index column. This is unnesting: a sequence-valued
+column unfolds into a space of positions when COUNTS holds its lengths."
+  (let ((map '()) (index '()))
+    (dotimes (r (space-n space))
+      (dotimes (i (svref counts r)) (push r map) (push i index)))
+    (values (make-space (length map) :name name)
+            (coerce (nreverse map) 'simple-vector)
+            (coerce (nreverse index) 'simple-vector))))
 
-(defun collect (child column)
-  "Move a column of CHILD back along the map: each parent row gathers the cells of its child
-rows, in order, as a sequence. A parent row with a child cell that is a status gets that status."
-  (collect-along (space-pmap child) (space-n (space-parent child)) column))
+(defun subspace (space mask &key name)
+  "The space of the rows of SPACE at which MASK is true. Returns the new space and its map back
+to SPACE. A row at which MASK is a status is left out: a guard that has no value there selects
+nothing, as with IF."
+  (let ((map (coerce (loop for r below (space-n space) when (eq t (svref mask r)) collect r)
+                     'simple-vector)))
+    (values (make-space (length map) :name name) map)))
 
 (defun element-column (sequences index &optional (offset 0))
   "The column whose cell is element INDEX+OFFSET of the row's sequence, and a fault where that
@@ -311,10 +297,12 @@ cell is a value, and the work spent beyond one unit per row."
                  ; are then the entries of SEEN
   need           ; when set, a level: only the splits that have a part at that level are gone through
   without        ; when set, a level: the splits that have a part at that level are left out
-  window)        ; when set, a list (level lo hi). Of the candidates that take a class of that
+  window         ; when set, a list (level lo hi). Of the candidates that take a class of that
                  ; level, only those are given whose newest such class has an id from LO, or
                  ; from the first when LO is nil, to below HI, or to the last when HI is nil. A
                  ; candidate that takes none is given only when LO is nil
+  every)         ; when true, the look-ahead skips no operator for this cursor: it reads the
+                 ; level for the rivals of a term that is already held
 
 ;;; Enumeration goes by cost. A level is a cost at which the bank has classes. A candidate of
 ;;; cost T is an operator of price p applied to classes whose costs sum to T - p, so its
@@ -508,7 +496,8 @@ the same candidate has the same place in every pass of its level."
                         (when (plusp (getf put-off (cursor-rank cursor) 0))
                           (setf (cursor-count cursor) start)
                           (begin op))))
-                     ((and (bank-skip-op bank) (funcall (bank-skip-op bank) op (cursor-size cursor)))
+                     ((and (bank-skip-op bank) (not (cursor-every cursor))
+                           (funcall (bank-skip-op bank) op (cursor-size cursor)))
                       (incf (bank-skipped bank)))
                      (t (push (list op (cursor-count cursor) '()) (cursor-seen cursor))
                         (begin op)))))

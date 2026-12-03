@@ -145,7 +145,35 @@
     (dolist (a terms)
       (dolist (b terms)
         (check-equal 1 (count t (list (term< a b) (term< b a) (eq a b))))))
-    (check (term< (field-term 'x2 3) (field-term '(+ x0 x0) 3)) "fewer nodes first")))
+    (check (term< (field-term 'x2 3) (field-term '(+ x0 x0) 3)) "fewer nodes first"))
+  ;; ties are broken by name and by value, whichever term was made first
+  (let ((later (var 'order-a :int)) (earlier (var 'order-b :int)))
+    (check (term< later earlier))
+    (check (term< earlier (var 'order-c :int))))
+  (check (term< (const 2 :int) (const 3 :int)))
+  (check (term< (var 'order-c :int) (const 1 :int)) "a variable before a constant of its size")
+  (check (term< (field-term '(* x0 x1) 3) (field-term '(+ x0 x1) 3)) "operators by name"))
+
+(defun laws-of-two-variables (first second)
+  "The laws of a bank over two variables of GF(3) with + and *, to five nodes, as they print,
+when the variable named FIRST is made before the one named SECOND in a kernel of its own, which
+has no terms yet."
+  (let* ((*kernel* (fresh-kernel))
+         (type (gf 3))
+         (made (list (var first type) (var second type)))
+         (variables (sort (copy-list made) #'string< :key (lambda (v) (symbol-name (term-head v))))))
+    (multiple-value-bind (space leaves) (exhaustive-space variables)
+      (let* ((bank (make-bank space '(+ *)))
+             (book (progn (loop for v in variables for (nil . column) in leaves do (add-leaf bank v column))
+                          (dolist (c '(0 1)) (add-constant bank c type))
+                          (collect-laws bank :grade :certified))))
+        (enumerate bank 5 (make-ledger) most-positive-fixnum)
+        (map 'list #'princ-to-string (law-book-laws book))))))
+
+(deftest test-the-laws-kept-do-not-depend-on-which-term-was-made-first
+  (let ((one (laws-of-two-variables 'x0 'x1)) (other (laws-of-two-variables 'x1 'x0)))
+    (check (plusp (length one)))
+    (check-equal one other)))
 
 (deftest test-reorientation-on-a-field
   ;; the eight arithmetic solvers, from each operator's own table (plan section 8.2; gate X2)
@@ -176,7 +204,7 @@
         (let ((report (check-solver s (list (range -400 400) (range -9 9)) (range -40 40))))
           (check (getf report :sound))
           (check (getf report :exact))))
-      ;; c = u / k with truncating division: a solution is u = k * c, unique only when k is 1 or -1
+      ;; c = u / k, with division that rounds down: a solution is u = k * c, unique only when k is 1 or -1
       (let ((s (reorient '/ '(:int :int) 0 :ranges (list wide inner) :inner inner
                          :op-names scope :constants '((:int 0 1)) :max-size 7)))
         (check-equal '(* k c) (term->sexp (solver-answer s)))

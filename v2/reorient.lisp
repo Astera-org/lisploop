@@ -49,12 +49,13 @@ column of the result."
          (leaves (loop for v in variables for k from 0
                        collect (cons (term-head v)
                                      (map 'simple-vector (lambda (row) (nth k row)) rows))))
-         (value (term-column term all leaves))
-         (defined (subspace all (map 'simple-vector (lambda (c) (not (status-p c))) value)
-                            :name (list :table term))))
-    (values defined
-            (loop for (name . column) in leaves collect (cons name (reindex defined column)))
-            (reindex defined value))))
+         (value (term-column term all leaves)))
+    (multiple-value-bind (defined back)
+        (subspace all (map 'simple-vector (lambda (c) (not (status-p c))) value)
+                  :name (list :table term))
+      (values defined
+              (loop for (name . column) in leaves collect (cons name (reindex back column)))
+              (reindex back value)))))
 
 (defun find-column (bank target type max-size ledger budget)
   "Enumerate BANK until a class of TYPE has the column TARGET. Returns the class or nil. The
@@ -100,57 +101,57 @@ within MAX-SIZE and BUDGET."
                                    (space-n wide))))
         (charge ledger :dependency (space-n wide))
         ;; the rows that are solved on: all of them, or those whose unknown lies in INNER
-        (let* ((table (if inner
-                          (subspace wide (map 'simple-vector
-                                              (lambda (u) (and (member u inner :test #'cell=) t))
-                                              (cdr (assoc (term-head unknown) leaves)))
-                                    :name (list :table term))
-                          wide))
-               (pull (lambda (column) (if inner (reindex table column) column)))
-               (leaves (loop for (name . column) in leaves collect (cons name (funcall pull column))))
-               (value (funcall pull value))
-               (mask (funcall pull wide-mask))
-               (share (if (zerop (space-n table)) 0 (/ (count t mask) (space-n table))))
-               (solver (make-solver :term term :unknown unknown :result result :share share
-                                    :rows (space-n table) :candidates 0)))
-          (labels ((left () (max 0 (- budget (- (ledger-total ledger) start))))
-                   (fresh-bank (space pull types)
-                     ;; a bank over the known variables, the result, and the constants
-                     (let ((bank (make-bank space op-names :types types)))
-                       (dolist (v knowns)
-                         (add-leaf bank v (funcall pull (cdr (assoc (term-head v) leaves)))))
-                       (add-leaf bank result (funcall pull value))
-                       (loop for (type . values) in constants
-                             do (dolist (c values) (add-constant bank c type)))
-                       bank)))
-            ;; the answer: a term for the unknown, on the rows where it is determined
-            (if (zerop share)
-                (push "the unknown is determined on no row" notes)
-                (let* ((determined (if (= share 1) table (subspace table mask)))
-                       (pull2 (if (= share 1) #'identity
-                                  (lambda (column) (reindex determined column))))
-                       (bank (fresh-bank determined pull2 nil))
-                       (class (find-column bank (funcall pull2 (cdr (assoc (term-head unknown) leaves)))
-                                           (term-type unknown) max-size ledger (left))))
-                  (incf (solver-candidates solver) (bank-candidates bank))
-                  (if class
-                      (setf (solver-answer solver) (cls-term class)
-                            (solver-guard solver) (replay-guard term unknown (cls-term class) result)
-                            (solver-grade solver) :observed)
-                      (push "no term found for the unknown" notes))))
-            ;; the uniqueness guard: a Boolean term for the mask, on the whole table
-            (cond ((= share 1) (setf (solver-unique-guard solver) (true)))
-                  ((plusp share)
-                   (let ((bank (fresh-bank table #'identity '(:bool))))
-                     (add-constant bank t :bool) (add-constant bank nil :bool)
-                     (let ((class (find-column bank mask :bool max-size ledger (left))))
-                       (incf (solver-candidates solver) (bank-candidates bank))
-                       (if class
-                           (setf (solver-unique-guard solver) (cls-term class))
-                           (push "no term found for the uniqueness mask" notes))))))
-            (setf (solver-work solver) (- (ledger-total ledger) start)
-                  (solver-notes solver) (nreverse notes))
-            solver))))))
+        (multiple-value-bind (table to-wide)
+            (if inner
+                (subspace wide (map 'simple-vector
+                                    (lambda (u) (and (member u inner :test #'cell=) t))
+                                    (cdr (assoc (term-head unknown) leaves)))
+                          :name (list :table term))
+                wide)
+          (let* ((pull (lambda (column) (if to-wide (reindex to-wide column) column)))
+                 (leaves (loop for (name . column) in leaves collect (cons name (funcall pull column))))
+                 (value (funcall pull value))
+                 (mask (funcall pull wide-mask))
+                 (share (if (zerop (space-n table)) 0 (/ (count t mask) (space-n table))))
+                 (solver (make-solver :term term :unknown unknown :result result :share share
+                                      :rows (space-n table) :candidates 0)))
+            (labels ((left () (max 0 (- budget (- (ledger-total ledger) start))))
+                     (fresh-bank (space pull types)
+                       ;; a bank over the known variables, the result, and the constants
+                       (let ((bank (make-bank space op-names :types types)))
+                         (dolist (v knowns)
+                           (add-leaf bank v (funcall pull (cdr (assoc (term-head v) leaves)))))
+                         (add-leaf bank result (funcall pull value))
+                         (loop for (type . values) in constants
+                               do (dolist (c values) (add-constant bank c type)))
+                         bank)))
+              ;; the answer: a term for the unknown, on the rows where it is determined
+              (if (zerop share)
+                  (push "the unknown is determined on no row" notes)
+                  (multiple-value-bind (determined to-table) (if (= share 1) table (subspace table mask))
+                    (let* ((pull2 (if to-table (lambda (column) (reindex to-table column)) #'identity))
+                           (bank (fresh-bank determined pull2 nil))
+                           (class (find-column bank (funcall pull2 (cdr (assoc (term-head unknown) leaves)))
+                                               (term-type unknown) max-size ledger (left))))
+                      (incf (solver-candidates solver) (bank-candidates bank))
+                      (if class
+                          (setf (solver-answer solver) (cls-term class)
+                                (solver-guard solver) (replay-guard term unknown (cls-term class) result)
+                                (solver-grade solver) :observed)
+                          (push "no term found for the unknown" notes)))))
+              ;; the uniqueness guard: a Boolean term for the mask, on the whole table
+              (cond ((= share 1) (setf (solver-unique-guard solver) (true)))
+                    ((plusp share)
+                     (let ((bank (fresh-bank table #'identity '(:bool))))
+                       (add-constant bank t :bool) (add-constant bank nil :bool)
+                       (let ((class (find-column bank mask :bool max-size ledger (left))))
+                         (incf (solver-candidates solver) (bank-candidates bank))
+                         (if class
+                             (setf (solver-unique-guard solver) (cls-term class))
+                             (push "no term found for the uniqueness mask" notes))))))
+              (setf (solver-work solver) (- (ledger-total ledger) start)
+                    (solver-notes solver) (nreverse notes))
+              solver)))))))
 
 (defun reorient (name arg-types position &rest keys &key ranges &allow-other-keys)
   "Solve c = NAME(...) for the argument at POSITION. The unknown is called U and the known

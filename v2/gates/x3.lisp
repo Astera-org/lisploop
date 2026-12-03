@@ -55,7 +55,7 @@
               (+ sound claimed))
       (format t "  programs returned as answers that fit the rows and fail held-out: ~d~%"
               (count-verdict main :impostor))
-      (format t "  terms that a route offered and that did not meet their requirement: ~d~%" *offers-refused*)
+      (format t "  terms that a route offered and that did not meet their requirement: ~d~%" (kernel-offers-refused *kernel*))
       (format t "  conditionals accepted: ~d, each only after every smaller term without one was ruled out~%"
               (count-if (lambda (r)
                           (let ((p (outcome-program (result-outcome r))))
@@ -66,7 +66,7 @@
       ;; rows counts as sound". Whether a report is correct is not checked here: the count below
       ;; takes every such report as correct, which is the owner's reading (README, "Gate X3").
       (setf *gate-passed* (and (>= (+ sound claimed) 14) (zerop (count-verdict main :impostor))
-                               (zerop (count-verdict main :defect)) (zerop *offers-refused*)))
+                               (zerop (count-verdict main :defect)) (zerop (kernel-offers-refused *kernel*))))
       (format t "  ~:[FAILED~;passed~], taking each report of underdetermination as correct; with sound programs alone the count is ~d of 16~%"
               *gate-passed* sound)))
 
@@ -137,7 +137,7 @@
                          (list 'shortfall '((x0 :int) (x1 :int)) (rows-of (lambda (x goal) (if (< x goal) (- goal x) 0)) pairs))
                          (list 'gap '((x0 :int) (x1 :int)) (rows-of (lambda (p q) (abs (- p q))) pairs))
                          (list 'safe-div '((x0 :int) (x1 :int))
-                               (rows-of (lambda (p q) (if (zerop q) 0 (truncate p q))) pairs)))
+                               (rows-of (lambda (p q) (if (zerop q) 0 (floor p q))) pairs)))
               do (let* ((on (solve-task (read-task name params :int rows) :budget 400000000))
                         (off (let ((*use-lookahead* nil))
                                (solve-task (read-task name params :int rows) :budget 400000000)))

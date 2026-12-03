@@ -2,8 +2,9 @@
 
 ;;; Contracts of the two kinds of cell that reflection needs, and of the record of a search
 ;;; (plan sections 5.2 and 7.4): a cell may hold a term; a cell may refer to a row of a space,
-;;; so that a column may be a map; and a search is written down as two spaces joined by maps,
-;;; which the store reads with the operations it has for any space.
+;;; so that a column may be a map; a cell that has nothing to hold is not a fault; and a search
+;;; is written down as two spaces joined by maps, which the store reads with the operations it
+;;; has for any space.
 
 (deftest test-a-cell-holds-a-term
   (let* ((env '((x . :int) (y . :int)))
@@ -46,30 +47,49 @@
       (check-equal (+ (term-bits (svref closed 0) nil) (term-bits (svref closed 1) nil))
                    (column-bits closed (term-of :int))))))
 
+(deftest test-none-is-not-a-fault
+  (let ((fault (make-fault 'at (list (vector) 0)))
+        (env '((x . :int))))
+    ;; a cell with nothing to hold and a cell where a computation failed are two cells
+    (check (cell= *none* (make-none)))
+    (check (not (cell= *none* fault)))
+    (check (not (cell= fault *none*)))
+    (check (/= (cell-hash *none*) (cell-hash fault)))
+    (check (not (col= (vector 1 *none*) (vector 1 fault))))
+    ;; so group-by keeps them apart
+    (check-equal 3 (nth-value 1 (group-rows (list (vector 1 *none* fault *none*)) 4)))
+    ;; a strict operator passes NONE on, as it passes any status
+    (check (none-p (values (run-term (parse-term '(+ x 1) env) (list (cons 'x *none*))))))
+    ;; TRY replaces a failure. NONE is not one, so it stays
+    (check-equal 0 (values (run-term (parse-term '(try x 0) env) (list (cons 'x fault)))))
+    (check (none-p (values (run-term (parse-term '(try x 0) env) (list (cons 'x *none*))))))
+    ;; and the same on a column
+    (let ((space (make-space 3)) (leaves (list (cons 'x (vector 1 *none* fault)))))
+      (check (col= (vector 2 *none* fault) (term-column (parse-term '(+ x 1) env) space leaves)))
+      (check (col= (vector 1 *none* 0) (term-column (parse-term '(try x 0) env) space leaves))))))
+
 (deftest test-a-column-of-rows-is-a-map
   (let* ((rows (make-space 3 :name :rows))
-         (sequences (vector (vector 5 6 7) (vector) (vector 8 9)))
-         (missing (make-fault 'previous nil)))
-    (multiple-value-bind (positions index) (explode rows (map 'simple-vector #'length sequences) :name :positions)
-      (let* ((home (space-pmap positions))
-             (elements (element-column (reindex positions sequences) index))
+         (sequences (vector (vector 5 6 7) (vector) (vector 8 9))))
+    (multiple-value-bind (positions home index) (explode rows (map 'simple-vector #'length sequences) :name :positions)
+      (let* ((elements (element-column (reindex home sequences) index))
              ;; an endomap that is not total: the position before this one in its sequence
              (previous (coerce (loop for i across index for r from 0
-                                     collect (if (plusp i) (1- r) missing))
-                               'simple-vector)))
-        ;; the map a space keeps is a column of row references like any other
+                                     collect (if (plusp i) (1- r) *none*))
+                               'simple-vector))
+             (before (reindex previous elements)))
+        ;; the map that unnesting returns is a column of row references like any other
         (check (every (lambda (r) (value-of-type-p r (row-of rows))) home))
         (check (not (value-of-type-p 3 (row-of rows))))
-        (check (col= (reindex positions sequences) (reindex-along home sequences)))
-        (check (col= (collect positions elements) (collect-along home 3 elements)))
-        (check (col= sequences (collect-along home 3 elements)))
-        ;; along the endomap: the element before, and no value where there is no position before
-        (check (col= (element-column (reindex positions sequences) index -1)
-                     (reindex-along previous elements)))
-        (check-equal 2 (count-if #'status-p (reindex-along previous elements)))
+        (check (col= sequences (collect home 3 elements)))
+        ;; along the endomap: the element before. The first position of a sequence has no
+        ;; position before it, so it holds NONE; reading before the start of a sequence is a fault
+        (check-equal 2 (count-if #'none-p before))
+        (loop for b across before for e across (element-column (reindex home sequences) index -1)
+              do (check (if (none-p b) (fault-p e) (cell= b e))))
         ;; one map reindexed along another is the two composed: the row of the position before
-        (check (col= (map 'simple-vector (lambda (r p) (if (status-p p) p r)) home previous)
-                     (reindex-along previous home)))
+        (check (col= (map 'simple-vector (lambda (r p) (if (none-p p) p r)) home previous)
+                     (reindex previous home)))
         ;; a second map out of the same space, into a space made by group-by: the positions that
         ;; hold a value with the same remainder by 2
         (multiple-value-bind (groups count)
@@ -77,9 +97,9 @@
           (let ((parities (make-space count :name :parities)))
             (check-equal 2 count)
             (check (every (lambda (g) (value-of-type-p g (row-of parities))) groups))
-            (check-equal (vector (vector 5 7 9) (vector 6 8)) (collect-along groups count elements))
+            (check-equal (vector (vector 5 7 9) (vector 6 8)) (collect groups count elements))
             ;; a row without an image is gathered nowhere
-            (check-equal 3 (reduce #'+ (map 'list #'length (collect-along previous (space-n positions) elements))))
+            (check-equal 3 (reduce #'+ (map 'list #'length (collect previous (space-n positions) elements))))
             ;; a map costs the bits to name a row of the space it leads to, for each of its rows
             (check-equal (space-n positions) (column-bits groups (row-of parities)))
             (check-equal (* (space-n positions) 2) (column-bits home (row-of rows)))))))
@@ -107,10 +127,6 @@ record, the outcomes, and the outcomes of the same searches made without a recor
     (both ((x0 :int) (x1 :int)) (:tuple :int :int)
      (((1 5) (6 5)) ((2 2) (4 4)) ((9 1) (10 9)) ((-3 4) (1 -12)) ((0 7) (7 0)) ((6 6) (12 36))))))
 
-(defun column-named (name columns)
-  (cdr (or (find name columns :key (lambda (c) (term-head (car c))))
-           (error "No column ~a" name))))
-
 (deftest test-a-search-is-the-same-with-a-record
   (with-fresh-library
     (multiple-value-bind (record outcomes plain) (record-of *record-specs*)
@@ -135,28 +151,28 @@ record, the outcomes, and the outcomes of the same searches made without a recor
                (of-step (name) (column-named name step-columns)))
           (let ((parent (of-problem 'parent)) (problem (of-step 'problem))
                 (n (space-n problems)))
-            ;; every cell is a value of its column's type, or a status
+            ;; every cell is a value of its column's type, or NONE. No cell of a record is a fault
             (loop for (variable . column) in (append problem-columns step-columns)
-                  do (check (every (lambda (cell) (or (status-p cell) (value-of-type-p cell (term-type variable))))
+                  do (check (every (lambda (cell) (or (none-p cell) (value-of-type-p cell (term-type variable))))
                                    column)
                             (format nil "the column ~a" variable)))
             (check-equal (list n (space-n steps)) (list (length parent) (length problem)))
             ;; PARENT is an endomap that is not total: one root for each task, and every other
             ;; problem was posed after the problem that posed it
-            (check-equal (length *record-specs*) (count-if #'status-p parent))
-            (check (loop for r below n always (or (status-p (svref parent r)) (< (svref parent r) r))))
+            (check-equal (length *record-specs*) (count-if #'none-p parent))
+            (check (loop for r below n always (or (none-p (svref parent r)) (< (svref parent r) r))))
             ;; the work of each search is the work of the steps of its root problem. The steps
             ;; of the roots are a sub-space, and the root of a step is read along two maps.
-            (let* ((of-a-root (map 'simple-vector #'status-p (reindex-along problem parent)))
-                   (root-steps (subspace steps of-a-root))
-                   (work (collect-along (reindex root-steps problem) n (reindex root-steps (of-step 'spent)))))
+            (let* ((of-a-root (map 'simple-vector #'none-p (reindex problem parent)))
+                   (root-steps (nth-value 1 (subspace steps of-a-root)))
+                   (work (collect (reindex root-steps problem) n (reindex root-steps (of-step 'spent)))))
               (check-equal (mapcar #'outcome-search-work outcomes)
                            (loop for r below n
-                                 when (status-p (svref parent r))
+                                 when (none-p (svref parent r))
                                    collect (reduce #'+ (svref work r)))))
             ;; the classes of a root are all the classes that its search stored
             (check (loop for r below n
-                         always (or (not (status-p (svref parent r)))
+                         always (or (not (none-p (svref parent r)))
                                     (>= (svref (of-problem 'classes) r)
                                         (loop for q below n
                                               when (eql r (svref parent q))
@@ -165,10 +181,10 @@ record, the outcomes, and the outcomes of the same searches made without a recor
             (loop for r below n
                   for construct = (svref (of-problem 'construct) r)
                   for requirement = (svref (of-problem 'requirement) r)
-                  do (check (eq (status-p construct) (status-p (svref parent r))))
-                     (unless (status-p construct)
+                  do (check (eq (none-p construct) (none-p (svref parent r))))
+                     (unless (none-p construct)
                        (check (subsetp (term-holes requirement) (term-holes construct)))))
-            (flet ((written (column) (map 'list (lambda (cell) (if (status-p cell) :none (term->sexp cell))) column)))
+            (flet ((written (column) (map 'list (lambda (cell) (if (none-p cell) :none (term->sexp cell))) column)))
               (check (member '(= (tabulate ?n (lambda (v0) ?e)) wanted) (written (of-problem 'construct)) :test #'equal))
               (check (member '(= (tuple ?s0 ?s1) wanted) (written (of-problem 'construct)) :test #'equal))
               (check (member '(= ?s1 wanted) (written (of-problem 'requirement)) :test #'equal))
@@ -178,13 +194,13 @@ record, the outcomes, and the outcomes of the same searches made without a recor
               (check (member '(= (* x0 x1) wanted) (written (of-problem 'answer)) :test #'equal)))
             (loop for r below n
                   for answer = (svref (of-problem 'answer) r)
-                  do (check (eq (= 1 (svref (of-problem 'outcome) r)) (not (status-p answer))))
-                     (unless (status-p answer) (check (null (term-holes answer)))))
+                  do (check (eq (= 1 (svref (of-problem 'outcome) r)) (not (none-p answer))))
+                     (unless (none-p answer) (check (null (term-holes answer)))))
             (check-equal (loop for outcome in outcomes
                                collect (term->sexp (app '= (outcome-program outcome)
                                                         (wanted (term-type (outcome-program outcome))))))
                          (loop for r below n
-                               when (status-p (svref parent r))
+                               when (none-p (svref parent r))
                                  collect (term->sexp (svref (of-problem 'answer) r))))
             ;; group-by reads the record: the steps by route, and the problems by requirement
             (check (< 1 (nth-value 1 (group-rows (list (of-step 'route)) (space-n steps))) 12))
@@ -196,20 +212,96 @@ record, the outcomes, and the outcomes of the same searches made without a recor
         (derivation (record-of *record-specs*))
       (declare (ignore problems))
       ;; the steps that had a route, with the rows of each step's problem brought along the map
-      (let* ((stepped (subspace steps (map 'simple-vector (lambda (r) (not (status-p r)))
-                                           (column-named 'route step-columns))))
-             (leaves (append
-                      (loop for (variable . column) in step-columns
-                            when (eq :int (term-type variable))
-                              collect (cons variable (reindex stepped column)))
-                      (list (cons (var 'rows :int)
-                                  (reindex stepped (reindex-along (column-named 'problem step-columns)
-                                                                  (column-named 'rows problem-columns)))))))
-             (predicted (cdr (assoc (var 'predicted :int) leaves)))
-             (spent (cdr (assoc (var 'spent :int) leaves)))
-             (problem (make-problem :label "the record" :space stepped :leaves leaves :type :bool
-                                    :target (map 'simple-vector (lambda (p s) (< p s)) predicted spent)))
-             (*task-problems* '()) (*task-notes* '()) (*alternates* nil) (*classes-stored* 0)
-             (answer (advance problem (make-ledger) 5000000)))
-        (check (> (space-n stepped) 50))
-        (check-equal '(< predicted spent) (and answer (term->sexp answer)))))))
+      (multiple-value-bind (stepped back)
+          (subspace steps (map 'simple-vector (lambda (r) (not (none-p r))) (column-named 'route step-columns)))
+        (let* ((leaves (append
+                        (loop for (variable . column) in step-columns
+                              when (eq :int (term-type variable))
+                                collect (cons variable (reindex back column)))
+                        (list (cons (var 'rows :int)
+                                    (reindex back (reindex (column-named 'problem step-columns)
+                                                           (column-named 'rows problem-columns)))))))
+               (predicted (cdr (assoc (var 'predicted :int) leaves)))
+               (spent (cdr (assoc (var 'spent :int) leaves)))
+               (*search* (make-search-state))
+               (problem (make-problem :label "the record" :space stepped :leaves leaves :type :bool
+                                      :target (map 'simple-vector (lambda (p s) (< p s)) predicted spent)))
+               (answer (advance problem 5000000)))
+          (check (> (space-n stepped) 50))
+          (check-equal '(< predicted spent) (and answer (term->sexp answer))))))))
+
+;;; --- the readers of the record (reflect.lisp) ---
+
+(deftest test-a-tally-is-a-table-in-the-store
+  ;; six rows in three groups, by two keys
+  (let ((a (vector 1 1 2 2 1 3)) (b (vector 0 0 0 0 0 5)) (cells (vector 10 20 30 40 50 60)))
+    (multiple-value-bind (table columns map)
+        (tally (list (cons (var 'a :int) a) (cons (var 'b :int) b)) (list (cons (var 'cells :int) cells)) 6)
+      (check-equal 3 (space-n table))
+      (check (equalp (vector 1 2 3) (column-named 'a columns)) "the groups are in the order they first appear")
+      (check (equalp (vector 0 0 5) (column-named 'b columns)))
+      (check (equalp (vector 3 2 1) (column-named 'count columns)))
+      (check (equalp (vector 80 70 60) (column-named 'cells columns)))
+      ;; the third value is the map from the rows to the table: a column of the table moves along it
+      (check (equalp (vector 0 0 1 1 0 2) map))
+      (check (equalp (vector 80 80 70 70 80 60) (reindex map (column-named 'cells columns))))
+      ;; a table is a space with columns, so it can be tallied again
+      (multiple-value-bind (again again-columns)
+          (tally (list (cons (var 'b :int) (column-named 'b columns)))
+                 (list (cons (var 'cells :int) (column-named 'cells columns))) (space-n table))
+        (check-equal 2 (space-n again))
+        (check (equalp (vector 150 60) (column-named 'cells again-columns))))))
+  (multiple-value-bind (column names) (coded '(leaf fold leaf (a b) (a b) fold))
+    (check (equalp (vector 0 1 0 2 2 1) column))
+    (check-equal '(leaf fold (a b)) names)))
+
+(deftest test-the-readers-of-the-record
+  (with-fresh-library
+    (multiple-value-bind (record outcomes) (record-of *record-specs*)
+      (multiple-value-bind (problems problem-columns steps step-columns) (derivation record)
+        (let ((work (reduce #'+ outcomes :key #'outcome-search-work)))
+          ;; what the steps of each route cost: every step is in one row, and so is every cell
+          (multiple-value-bind (table columns kinds) (route-calibration record)
+            (check (plusp (space-n table)))
+            (check-equal (space-n steps) (reduce #'+ (column-named 'count columns)))
+            (check-equal (reduce #'+ (column-named 'spent step-columns))
+                         (reduce #'+ (column-named 'spent columns)))
+            (check (every (lambda (kind) (< -1 kind (length kinds))) (column-named 'kind columns)))
+            (check (member '(?h) kinds :test #'equal) "no root problem among the kinds")
+            ;; the steps of the roots hold every cell of the searches, and their first steps are apart
+            (multiple-value-bind (root move) (step-readings problems problem-columns step-columns)
+              (check-equal work (loop for of-a-root across root
+                                      for spent across (column-named 'spent step-columns)
+                                      when of-a-root sum spent))
+              (check-equal (length *record-specs*)
+                           (loop for of-a-root across root for m across move
+                                 count (and of-a-root (= m -1)))
+                           "one first step for each task"))
+            ;; a prediction is counted for a step that had a route, and for no other
+            (check (every (lambda (route predicted) (or (>= route 0) (zerop predicted)))
+                          (column-named 'route columns) (column-named 'predicted columns))))
+          ;; which constructs pose problems that get solved: every problem but the roots
+          (multiple-value-bind (table columns ways kinds) (construct-table record)
+            (declare (ignore kinds))
+            (check (plusp (space-n table)))
+            (check-equal (- (space-n problems) (length *record-specs*))
+                         (reduce #'+ (column-named 'count columns)))
+            (check (every #'<= (column-named 'solved columns) (column-named 'count columns)))
+            (check (member 'tabulate ways) "no problem was posed by a tabulate")
+            (check (plusp (reduce #'+ (column-named 'solved columns)))))
+          ;; the operators of the accepted answers, counted from the record and from the outcomes
+          (let ((from-outcomes (make-hash-table :test 'eq)) (used (names-used record)))
+            (labels ((walk (term)
+                       (when (member (term-kind term) '(:app :lam))
+                         (when (eq :app (term-kind term))
+                           (incf (gethash (op-name (term-head term)) from-outcomes 0)))
+                         (mapc #'walk (term-args term)))))
+              (dolist (outcome outcomes) (when (outcome-program outcome) (walk (outcome-program outcome)))))
+            (check (plusp (length used)))
+            (check-equal (hash-table-count from-outcomes) (length used))
+            (check (every (lambda (entry) (eql (cdr entry) (gethash (car entry) from-outcomes))) used))
+            (check (equal used (sort (copy-list used) #'> :key #'cdr)) "the most used name is not first")
+            ;; it is the form from which a name is priced by its use: the most used name is
+            ;; cheaper than a name that was never used
+            (let* ((*name-counts* used) (prices (use-prices)))
+              (check (< (gethash (car (first used)) prices) (gethash :unused prices))))))))))

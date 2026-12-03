@@ -44,14 +44,14 @@ large product, ran until the heap was exhausted.")
 (defmethod print-object ((op op) stream)
   (format stream "#<op ~a ~a -> ~a>" (op-name op) (op-args op) (op-res op)))
 
-(defvar *opdefs* (make-hash-table :test 'eq) "name -> list of definitions, one per overload")
-(defvar *ops* (make-hash-table :test 'equal) "(name . argument types) -> operator")
-(defvar *op-count* 0)
-(defvar *definition-versions* (make-hash-table :test 'eq)
-  "name -> how many times the operator has been defined. Evidence about a statement records the
-versions it was checked under, and lapses when one of them changes (evidence.lisp).")
+;;; The definitions, and the operators made from them, are tables of the kernel in force
+;;; (kernel.lisp): OPDEFS from a name to its definitions, one per overload, and OPS from a name
+;;; with concrete argument types to the operator.
 
-(defun definition-version (name) (gethash name *definition-versions* 0))
+(defun definition-version (name)
+  "How many times the operator NAME has been defined. Evidence about a statement records the
+versions it was checked under, and lapses when one of them changes (evidence.lisp)."
+  (gethash name (kernel-versions *kernel*) 0))
 
 ;;; The library in scope. A definition entered from a solved task stays in the table above after
 ;;; the search that made it, and a task may have the name of a primitive: the spec SCAN of the
@@ -65,16 +65,16 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 
 (defun define-op (name args res maker &key (strict t) library)
   (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
-    (incf (gethash name *definition-versions* 0))
+    (incf (gethash name (kernel-versions *kernel*) 0))
     ;; A redefinition replaces the overload with the same signature, and drops its instances.
     ;; The instances of the other overloads of the name stay: a new overload is tried after the
     ;; ones already there, so it changes nothing that they define, and a term built on one of
     ;; them before is still the term that is built on it after.
-    (let ((replaced (remove-if-not (lambda (d) (equal (opdef-args d) args)) (gethash name *opdefs*))))
-      (setf (gethash name *opdefs*)
-            (append (remove-if (lambda (d) (member d replaced)) (gethash name *opdefs*))
+    (let ((replaced (remove-if-not (lambda (d) (equal (opdef-args d) args)) (gethash name (kernel-opdefs *kernel*)))))
+      (setf (gethash name (kernel-opdefs *kernel*))
+            (append (remove-if (lambda (d) (member d replaced)) (gethash name (kernel-opdefs *kernel*)))
                     (list def)))
-      (maphash (lambda (key op) (when (member (op-def op) replaced) (remhash key *ops*))) *ops*))
+      (maphash (lambda (key op) (when (member (op-def op) replaced) (remhash key (kernel-ops *kernel*)))) (kernel-ops *kernel*)))
     def))
 
 ;;; --- prices ---
@@ -99,13 +99,13 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 
 (defun find-op (name arg-types &optional (errorp t))
   "The operator NAME at the concrete argument types ARG-TYPES."
-  (or (gethash (cons name arg-types) *ops*)
-      (dolist (def (gethash name *opdefs*))
+  (or (gethash (cons name arg-types) (kernel-ops *kernel*))
+      (dolist (def (gethash name (kernel-opdefs *kernel*)))
         (when (= (length arg-types) (length (opdef-args def)))
           (let ((bindings (match-type (opdef-args def) arg-types nil)))
             (unless (eq bindings :fail)
-              (return (setf (gethash (cons name arg-types) *ops*)
-                            (%make-op :id (incf *op-count*) :name name :args arg-types
+              (return (setf (gethash (cons name arg-types) (kernel-ops *kernel*))
+                            (%make-op :id (incf (kernel-op-count *kernel*)) :name name :args arg-types
                                       :res (substitute-type (opdef-res def) bindings)
                                       :fn (funcall (opdef-maker def) bindings)
                                       :arity (length arg-types)
@@ -120,7 +120,7 @@ the result types that appear. This is how a bank turns a list of names into oper
       (setf changed nil)
       (dolist (name names)
         (dolist (def (remove-if-not #'in-scope-p
-                                    (or (gethash name *opdefs*) (error "Unknown operator ~a" name))))
+                                    (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a" name))))
           (labels ((fill-args (patterns bindings chosen)
                      (if (null patterns)
                          (let ((op (find-op name (reverse chosen))))
@@ -173,13 +173,15 @@ reduction modulo p on the field of p elements."
 (define-op '* '(?n ?n) '?n (numeric-maker #'*))
 (define-op '- '(?n ?n) '?n (numeric-maker #'-))
 
-;;; Division is truncating on the integers, as in v1, and exact in a field. Division by zero is a
-;;; fault in both.
+;;; Division on the integers rounds down, as MOD does and as Python's `//` and `%` do, so
+;;; a = b * (a / b) + (a mod b) for every a and every b but 0. (v1 truncated, and this kernel did
+;;; until the owner's ruling of 2 December 2026.) Division in a field is exact. Division by zero
+;;; is a fault in both.
 (define-op '/ '(?n ?n) '?n
   (lambda (bindings)
     (let ((type (cdr (assoc '?n bindings))))
       (if (eq type :int)
-          (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (truncate a b))))
+          (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (floor a b))))
           (let ((p (field-modulus type)))
             (lambda (a b)
               (if (zerop b) (make-fault '/ (list a b)) (mod (* a (modular-inverse b p)) p))))))))

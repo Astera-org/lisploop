@@ -37,7 +37,7 @@
 ;;;   ended        :bool            true when the route had nothing left to try after it
 ;;;
 ;;; PARENT and PROBLEM are maps (store.lisp). PARENT is an endomap, and it is not total. A cell
-;;; that has nothing to hold is a fault, as it is anywhere in the store.
+;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
 
 (defparameter *route-names*
   '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :reorient)
@@ -56,21 +56,19 @@ and STEPS, after which the record no longer holds a problem or its banks."
 (defun record-step (p route predicted spent classes ended)
   (push (list p route predicted spent classes ended) (record-fresh *record*)))
 
-(defun no-cell (column) "The cell of a row that has nothing to hold in COLUMN." (make-fault column nil))
-
 (defun problem-cells (p)
   "The row of the problem P: its cells, in the order of the columns of the problems, without the
 one that is computed from the steps."
   (let ((baseline (problem-baseline p)) (evidence (problem-evidence p)) (parent (problem-parent p)))
-    (vector (or (and parent (problem-row parent)) (no-cell 'parent))
-            (or (problem-construct p) (no-cell 'construct))
+    (vector (or (and parent (problem-row parent)) *none*)
+            (or (problem-construct p) *none*)
             (problem-requirement p)
             (problem-n p)
             (length (problem-leaves p))
             (problem-spent p)
             (cond ((problem-solution p) 1) ((problem-undetermined p) 3) ((problem-exhausted p) 2) (t 0))
-            (if (problem-solution p) (solved-requirement p) (no-cell 'answer))
-            (cond ((null baseline) (no-cell 'bits))
+            (if (problem-solution p) (solved-requirement p) *none*)
+            (cond ((null baseline) *none*)
                   ((and (problem-solution p) evidence) (ceiling (- baseline evidence)))
                   (t (ceiling baseline))))))
 
@@ -90,8 +88,8 @@ earlier search wrote and this one stepped again has its row written again."
       (destructuring-bind (p route predicted spent classes ended) step
         (pushnew p (record-live record))
         (vector-push-extend (vector (problem-row p)
-                                    (if route (route-number route) (no-cell 'route))
-                                    (if route predicted (no-cell 'predicted))
+                                    (if route (route-number route) *none*)
+                                    (if route predicted *none*)
                                     spent classes ended)
                             (record-steps record))))
     (dolist (p (record-live record))
@@ -119,8 +117,7 @@ to its column, as the leaves of a problem are, so that a bank or a problem can b
                                          (term-of :bool) :int)))
              ;; each problem gathers the classes of its steps along the map, and they are added up
              (classes (map 'simple-vector (lambda (counts) (reduce #'+ counts))
-                           (collect-along (cdr (first of-steps)) (space-n problems)
-                                          (cdr (fifth of-steps))))))
+                           (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps))))))
         (values problems
                 (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
                         (subseq of-problems 6))
