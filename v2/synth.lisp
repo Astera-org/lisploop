@@ -146,6 +146,8 @@ ruling of 2 December 2026 each slot was a variable of the process.)"
   (problems '())           ; every problem made, most recent first
   (notes '())              ; what the search has to report, most recent first
   (classes 0)              ; the classes that its banks have stored so far
+  ;; what each operator has cost in this search: the table that its banks share (BANK-COSTS)
+  (costs (make-hash-table :test 'eq))
   ;; A table from the smallest term of a class to other terms of the same size that denote the
   ;; same column: the rivals that size cannot choose between. Nil: none are kept.
   (alternates nil))
@@ -215,7 +217,8 @@ work either way.")
   bank space terms
   (goals '())               ; functions of a new class, one for each problem here
   (problems '())            ; those problems
-  (costs '())               ; (level . its count of candidates), for the next level
+  (costs '())               ; (level count . cells) for the next level: its candidates, and
+                            ; what evaluating them on one row is expected to cost
   pruned)                   ; true once the look-ahead has skipped an operator here
 
 (defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
@@ -339,6 +342,7 @@ toward the targets of its present problems is not given to a new one."
   (let* ((bank (make-bank (problem-space p) (append *grammar* *library*)
                           :types (list (problem-type p) :int :bool)))
          (shared (make-shared :bank bank :space (problem-space p) :terms terms)))
+    (setf (bank-costs bank) (search-costs *search*))
     (loop for (term . column) in (problem-leaves p)
           do (let ((class (add-leaf bank term column)))
                ;; a leaf whose column another leaf already has joins that class; it is a
@@ -951,15 +955,23 @@ different integers, or when no row shows one."
 
 ;;; --- routes ---
 
-(defun predicted-level-cost (shared n)
+(defun predicted-level-cost (shared n &optional waiting)
   "What enumerating the next level of the bank will cost: its candidates, counted from the classes
-already there, each evaluated on N rows. The count is made once for each level. It does not
-depend on how the levels are spaced, so a thin level between two full ones is predicted thin."
+already there, each evaluated on N rows at the mean cost that a cell of its operator has had in
+this search (CELL-COST). A candidate that calls a library function costs the work of the
+function's body on each row, and until this was counted an enumeration cost about 14 times what
+was predicted for it on the battery of X4. The count is made once for each level. It does not
+depend on how the levels are spaced, so a thin level between two full ones is predicted thin.
+With WAITING, the cost of that many of the level's candidates, at the mean of the level."
   (let* ((bank (shared-bank shared)) (next (next-level bank)))
     (cond ((null next) most-positive-fixnum)
           (t (unless (and (shared-costs shared) (= next (car (shared-costs shared))))
-               (setf (shared-costs shared) (cons next (level-candidates bank next))))
-             (* n (max 1 (cdr (shared-costs shared))))))))
+               (setf (shared-costs shared)
+                     (cons next (multiple-value-call #'cons (level-candidates bank next)))))
+             (destructuring-bind (count . cells) (cdr (shared-costs shared))
+               (if waiting
+                   (* n (max 1 (ceiling (* waiting cells) (max 1 count))))
+                   (* n (max 1 cells))))))))
 
 (defun leaf-route (p ledger)
   "The route that looks for P's term among the classes of P's bank. The bank may be shared: a
@@ -991,7 +1003,9 @@ for a conditional."
          (window nil)        ; (lo . hi): the ids of the classes of that level which the comparison
                              ; in hand is for, as for a cursor's window
          (window-passes 0)   ; how many passes of that level were over when that comparison began
-         (ahead nil)         ; (level . the count of its candidates), for the cost of comparing it
+         (ahead nil)         ; (level classes . cells), for the cost of comparing that level: what
+                             ; one row of its candidates of P's type is expected to cost, worked
+                             ; out when the bank had that many classes
          (hook nil)          ; (level . the DEFER function for it)
          (labelled (make-array 256 :initial-element nil))   ; class id -> its labels under each word
          (reads 0)           ; table reads and labelling work not yet charged
@@ -1178,11 +1192,15 @@ for a conditional."
              (passes-compared (level)
                ;; how many passes of the level below LEVEL has been compared on
                (if (and tentative (= (car tentative) level)) (cdr tentative) 0))
-             (ahead-cost (level)
-               ;; what comparing LEVEL will cost: a row or two of each of its candidates
-               (unless (and ahead (= level (car ahead)))
-                 (setf ahead (cons level (level-candidates bank level))))
-               (* 2 (max 1 (cdr ahead))))
+             (compare-cost (level)
+               ;; What comparing LEVEL will cost. A comparison stops at the first row that
+               ;; differs, which is nearly always the first, and reads only the candidates of
+               ;; P's type: one row of each of them, at the mean cost of its operator.
+               (cond ((>= level most-positive-fixnum) most-positive-fixnum)
+                     (t (unless (and ahead (= level (car ahead)) (= (bank-size bank) (cadr ahead)))
+                          (setf ahead (list* level (bank-size bank)
+                                             (nth-value 1 (level-candidates bank level type)))))
+                        (max 1 (cddr ahead)))))
              (bound ()
                ;; The least cost of anything this route may still find. A level that the early
                ;; comparison has cleared holds no answer, and what the route puts together from
@@ -1219,19 +1237,16 @@ for a conditional."
        :cost (lambda ()
                (let ((next (funcall next-cost)))
                  (cond ((< my-done (bank-done bank)) (problem-n p))
-                       ((and in-hand (member (second in-hand) '(:passes :without)))
-                        (ahead-cost (first in-hand)))
-                       ;; a comparison ahead looks at a row or two of each candidate
-                       ((or in-hand
-                            (and *use-early-comparison* target (not (and compared (= compared next)))))
-                        (predicted-level-cost shared 2))
-                       ((ahead-p next) (ahead-cost (level-above bank next)))
+                       (in-hand (compare-cost (first in-hand)))
+                       ((and *use-early-comparison* target (not (and compared (= compared next))))
+                        (compare-cost next))
+                       ((ahead-p next) (compare-cost (level-above bank next)))
                        ((between-passes-p bank next)
                         (let ((above (level-above bank next)))
                           (if (and (deferring-p) above (<= above *max-size*)
                                    (< (passes-compared above) (passes-over bank next)))
-                              (ahead-cost above)
-                              (* (problem-n p) (max 1 (bank-waiting bank))))))
+                              (compare-cost above)
+                              (predicted-level-cost shared (problem-n p) (bank-waiting bank)))))
                        (t (predicted-level-cost shared (problem-n p))))))
        :bound #'bound
        :step

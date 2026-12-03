@@ -165,9 +165,13 @@ column is already present at its type costs one evaluation and stores nothing."
   (ranks '())                             ; the ranks above 0 given in that level, ascending
   (waiting 0)                             ; how many candidates of that level still wait
   (put-off 0)                             ; candidates put off at any level, for measurement
-  pass-starts)                            ; (level . ids) for the last level that was enumerated
+  pass-starts                             ; (level . ids) for the last level that was enumerated
                                           ; in more than one pass: the id of the first class of
                                           ; each pass after the first, in order
+  costs)                                  ; a table from an operator to (cells . rows): what its
+                                          ; candidates were charged, and the rows they were
+                                          ; evaluated on. The banks of one search share one
+                                          ; table. Nil: no such count is kept
 
 (defun make-bank (space op-names &key types)
   "A bank on SPACE over the operators named OP-NAMES, instantiated at TYPES and at the types of
@@ -389,18 +393,32 @@ spent beyond one unit for each of them."
         (unless (cell= v (svref target r))
           (return (values nil (1+ r) *spent*)))))))
 
-(defun level-candidates (bank cost)
+(defun cell-cost (bank op)
+  "The mean cost, in cells, of applying OP on one row, over the candidates of OP that were
+evaluated so far where the table of BANK is kept: one for the application, and the work inside
+it, which for a library function is the work of its body. One until OP has been applied."
+  (let ((entry (and (bank-costs bank) (gethash op (bank-costs bank)))))
+    (if entry (/ (car entry) (cdr entry)) 1)))
+
+(defun level-candidates (bank cost &optional result)
   "How many candidates the level at COST has: for each operator and each way to split what is
 left of COST among its arguments, the product of the numbers of classes at those levels. It is
-what enumerating that level will evaluate, known before any of it is done."
-  (let ((levels (bank-levels bank)) (count 0))
-    (dolist (op (fix-operators bank) count)
-      (dolist (split (level-splits levels (- cost (price (op-name op))) (op-arity op)))
-        (let ((product 1))
-          (loop for type in (op-args op) for size in split
-                do (setf product (* product (length (classes bank type size))))
-                while (plusp product))
-          (incf count product))))))
+what enumerating that level will evaluate, known before any of it is done. With RESULT, a type,
+only the candidates whose result is of that type are counted: those are the ones a comparison reads. The second
+value is what evaluating the counted candidates on one row is expected to cost, in cells, each
+at the mean cost of its operator so far (CELL-COST)."
+  (let ((levels (bank-levels bank)) (count 0) (cells 0))
+    (dolist (op (fix-operators bank) (values count (ceiling cells)))
+      (when (or (null result) (equal result (op-res op)))
+        (let ((mine 0))
+          (dolist (split (level-splits levels (- cost (price (op-name op))) (op-arity op)))
+            (let ((product 1))
+              (loop for type in (op-args op) for size in split
+                    do (setf product (* product (length (classes bank type size))))
+                    while (plusp product))
+              (incf mine product)))
+          (incf count mine)
+          (incf cells (* mine (cell-cost bank op))))))))
 
 (defun level-after (bank cost)
   "The least level of BANK above COST, or nil."
@@ -546,6 +564,11 @@ between two passes."
     (multiple-value-bind (hash any extra)
         (apply-op-column op (mapcar #'cls-col args) (bank-buffer bank) n)
       (incf (bank-candidates bank))
+      (when (bank-costs bank)
+        (let ((entry (or (gethash op (bank-costs bank))
+                         (setf (gethash op (bank-costs bank)) (cons 0 0)))))
+          (incf (car entry) (+ n extra))
+          (incf (cdr entry) n)))
       (setf (bank-staged bank) (list op args hash any)
             (bank-debt bank) (+ n extra)))))
 

@@ -9,12 +9,14 @@
 ;;; its leaves, with the operations that read anything else in the store.
 ;;;
 ;;; Every table is made by TALLY, which is the store's group-by (GROUP-ROWS) followed by its
-;;; move of a column back along a map (COLLECT). Three readers are built on it:
+;;; move of a column back along a map (COLLECT). Two readers are built on it:
 ;;;   ROUTE-CALIBRATION  what the steps of a route cost, beside what the route said they would
 ;;;   CONSTRUCT-TABLE    which constructs pose problems that get solved, and at what cost
+;;; A third reader does not return a table. It walks the answers and returns a list:
 ;;;   NAMES-USED         how often each operator is used in the answers that were accepted
-;;; No search reads any of them yet. They are what the scheduler's predictions, the order of the
-;;; routes and the price of a name by use would be set from.
+;;; No search reads any of them yet. They are what the order of the routes and the price of a
+;;; name by use would be set from. The scheduler's predictions are not set from them: a search
+;;; corrects those from its own steps (CELL-COST in store.lisp).
 
 (defun column-named (name columns)
   "The column of the variable named NAME among COLUMNS, an alist from a variable to its column."

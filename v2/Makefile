@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions clean
 
 all: test
 
@@ -157,6 +157,14 @@ anatomy: | $(RESULTS_DIR)
 # search. Needs gates/results/library.sexp, which `make library` writes. About a minute.
 record: | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 10000 --script gates/record.lisp | tee $(RESULTS_DIR)/record.txt
+
+# Not a gate: what each step of the default search of X4 cost, beside what its route predicted,
+# by what the problem is asked for, by route, and by what the step did (enumerate a level, or
+# compare one with the wanted column). The scheduler steps the route whose prediction is lowest,
+# so the predictions have to be even across these groups. Needs gates/results/library.sexp.
+# About a minute, and under 1 GB.
+predictions: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/predictions.lisp early | tee $(RESULTS_DIR)/predictions.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:
