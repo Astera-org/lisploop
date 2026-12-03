@@ -10,7 +10,7 @@
 ;;;   use     the same code with each name priced by its share of the uses in accepted programs
 ;;;           (the plan's price, section 7.1, change 5). The accepted programs are here the
 ;;;           definitions of the functions that the kernel found for the library tasks
-;;;           (gates/results/library.sexp, which `make library` writes). Every name in scope
+;;;           (gates/library.sexp; `make library` regenerates to gates/results/library.sexp). Every name in scope
 ;;;           starts with one use, so a distractor, which no program uses, has a price.
 ;;; The ladder of X3 is run under each, with no distractors, with 20 and with 40 in scope.
 ;;; Nothing else differs between the runs of one count of distractors. The counts are read
@@ -32,7 +32,7 @@
 (defun library-counts ()
   "The count of applications of each name in the definitions of the library the kernel found."
   (let ((counts (make-hash-table)))
-    (dolist (form (read-forms (merge-pathnames "results/library.sexp" cl-user::*gates-directory*)))
+    (dolist (form (read-forms (library-path)))
       (count-applications (getf form :program) counts))
     (counts-alist counts)))
 

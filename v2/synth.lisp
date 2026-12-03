@@ -29,11 +29,12 @@
 ;;;               a scalar: each element class is collected under g and compared.
 ;;;   tuple       (TUPLE ?a ?b): one requirement for each slot.
 ;;;
-;;; Before any of these, a requirement is reoriented when the rows support it (section 5.4,
-;;; "Reorientation"): if a few cheap columns determine the target, and every group of rows that
-;;; agree on them has more than one row, the problem is solved on the space of those groups,
+;;; A requirement can also be projected onto determining columns when the rows support it
+;;; (PROJECTION-ROUTE): if a few cheap columns determine the target, and every group of rows that
+;;; agree on them has more than one row, the problem can be solved on the space of those groups,
 ;;; with those columns as its only leaves. A term found there cannot read anything that the
-;;; rows show to be irrelevant.
+;;; rows show to be irrelevant. (Earlier notes called this "reorienting a requirement"; it is
+;;; functional-dependency projection, distinct from table/operator inversion in reorient.lisp.)
 ;;;
 ;;; There is one bank of classes for each space and set of leaves (section 7.2, "Control").
 ;;; Every problem on that space with those leaves enumerates the same bank and is told of each
@@ -1761,7 +1762,7 @@ is one of WAYS times its place among them."
                 :exhausted)
                (t :working)))))))
 
-;;; --- reorienting a requirement onto the columns that determine it ---
+;;; --- projecting a requirement onto the columns that determine it ---
 
 (defun determining-classes (p)
   "The coarsest supported set of cheap columns that determines the target of P, or nil. The
@@ -1826,7 +1827,7 @@ succeeded this was P's only route.)"
   (let ((bank (ensure-bank p)) (sub nil) (tested nil))
     (flet ((stored-p () (>= (bank-done bank) 2)))
       (make-route
-       :name :reorient
+       :name :project
        :cost (lambda ()
                (cond (sub (problem-next-cost sub))
                      ((stored-p) (problem-n p))
@@ -1856,7 +1857,7 @@ succeeded this was P's only route.)"
                          (when (eq *use-projection* :alone)
                            (setf (problem-held p) nil (problem-alone p) t)
                            (dolist (other (problem-routes p))
-                             (unless (eq :reorient (route-name other))
+                             (unless (eq :project (route-name other))
                                (setf (route-status other) :exhausted))))
                          :working)
                         (t :exhausted))))))))))

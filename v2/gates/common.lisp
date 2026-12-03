@@ -9,6 +9,10 @@
 (defun baseline-path (name)
   (merge-pathnames (concatenate 'string "../../baselines/" name) cl-user::*gates-directory*))
 
+(defun library-path ()
+  "The pinned library file tracked under gates/library.sexp."
+  (merge-pathnames "library.sexp" cl-user::*gates-directory*))
+
 (defun read-forms (path)
   "Every form of the file at PATH, read with this kernel's symbols."
   (with-open-file (s path)

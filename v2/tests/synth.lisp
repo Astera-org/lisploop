@@ -196,14 +196,14 @@
       (check-equal :underdetermined (outcome-status outcome))
       (check (< (outcome-work outcome) 1000000) "the search went on after its routes had nothing left"))))
 
-(deftest test-reorientation-of-a-requirement
+(deftest test-projection-of-a-requirement
   (with-fresh-library
     ;; a distractor in the library that reads the elements
     (let ((product (read-task 'product '((x0 (:seq :int))) :int
                               '(((()) 1) (((3)) 3) (((2 3)) 6) (((4 2 3)) 24)))))
       (define-from-task product (parse-term '(fold 1 (lambda (v0 v1) (* v0 v1)) x0) '((x0 . (:seq :int))))))
     ;; The output depends on the length alone, and every length is seen twice. With the
-    ;; reorienting route taken alone the problem is solved on the lengths, and its answer
+    ;; projection route taken alone the problem is solved on the lengths, and its answer
     ;; cannot read the elements.
     (let ((rows '(((()) 0) (((9)) 0) (((4 9)) 1) (((1 4 9)) 2) (((5)) 0) (((2 5)) 1) (((1 2 5)) 2) ((()) 0))))
       (let ((*use-projection* :alone))
@@ -221,10 +221,10 @@
         (check-equal :underdetermined (outcome-status outcome))
         (check (outcome-rival outcome))
         (check (find-if (lambda (note) (search "as a function of (length x0)" note)) (outcome-notes outcome))
-               "the requirement was not reoriented")))))
+               "the requirement was not projected")))))
 
-(deftest test-the-reorienting-route-is-one-route-among-the-others
-  ;; The rows of TEST-REORIENTATION-OF-A-REQUIREMENT support solving the problem on the length
+(deftest test-the-projection-route-is-one-route-among-the-others
+  ;; The rows of TEST-PROJECTION-OF-A-REQUIREMENT support solving the problem on the length
   ;; alone. The route that does so stands beside the leaf route and the rest, and making the
   ;; routes stores no level of the bank: the test for it waits until the leaf route has.
   (let* ((*library* '()) (*solvers* '())
@@ -235,15 +235,15 @@
          (routes (make-routes root))
          (names (mapcar #'route-name routes)))
     (check (member :leaf names))
-    (check (member :reorient names))
-    (check (member :fold names) "the reorienting route displaced the others")
+    (check (member :project names))
+    (check (member :fold names) "the projection route displaced the others")
     (check (< (bank-done (problem-bank root)) 2) "making the routes enumerated the bank")
     (check-equal 0 (search-classes *search*))
     ;; the search goes through that route all the same: its problem is posed
     (setf (problem-routes root) routes)
     (advance root 10000000)
     (check (problem-solution root))
-    (check (find-if #'problem-projected (search-problems *search*)) "the requirement was not reoriented")))
+    (check (find-if #'problem-projected (search-problems *search*)) "the requirement was not projected")))
 
 (deftest test-decode-row
   (with-fresh-library

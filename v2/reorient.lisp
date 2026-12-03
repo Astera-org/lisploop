@@ -1,9 +1,12 @@
 (in-package #:lisploop2)
 
-;;; Reorientation: finding inverses and their guards from a table.
+;;; Table-based operator/term inversion (one-step ends-means reorientation):
+;;; finding inverses and their guards from a forward table.
 ;;;
 ;;; Take c = t(u, k), a term in an unknown u and known variables k, and ask for u given k and c
 ;;; (plan sections 5.3, 7.2, 8.2). The simplest t is one operator, c = op(u, k).
+;;; (Conservation/symmetry-to-generator reorientation and multi-step ends-means propagation are
+;;; not implemented here.)
 ;;;
 ;;;   1. The table. A space with one row for each combination of values on which t is defined,
 ;;;      and a column for each variable and for the result.

@@ -1,6 +1,7 @@
 SBCL ?= sbcl
 REPO := $(abspath ..)
 X3_BASE_COMMIT ?= 65d1df2
+AUDIT_COMMIT ?= f4339b2
 
 .PHONY: all x1 x2 x3 rebuild-x1 rebuild-x2 rebuild-x3 full full-x1 full-x2 full-x3 clean
 
@@ -41,12 +42,13 @@ rebuild-x2:
 rebuild-x3:
 	@set -eu; \
 	W="$$PWD/x3"; \
-	VR="$(REPO)/plan_v2c_audit/verify-review"; \
 	LOG="$$(mktemp)"; \
-	trap 'rc=$$?; if [ "$$rc" -ne 0 ]; then cat "$$LOG" >&2; fi; rm -rf "$$W/boot" "$$W/kernel" "$$LOG"' EXIT; \
-	rm -rf "$$W/boot" "$$W/kernel"; \
-	mkdir -p "$$W/boot" "$$W/kernel"; \
+	trap 'rc=$$?; if [ "$$rc" -ne 0 ]; then cat "$$LOG" >&2; fi; rm -rf "$$W/boot" "$$W/kernel" "$$W/vr" "$$LOG"' EXIT; \
+	rm -rf "$$W/boot" "$$W/kernel" "$$W/vr"; \
+	mkdir -p "$$W/boot" "$$W/kernel" "$$W/vr"; \
 	git -C "$(REPO)" archive "$(X3_BASE_COMMIT)" v2 | tar -x -C "$$W/kernel"; \
+	git -C "$(REPO)" archive "$(AUDIT_COMMIT)" plan_v2c_audit/verify-review | tar -x -C "$$W/vr"; \
+	VR="$$W/vr/plan_v2c_audit/verify-review"; \
 	cp -a "$$W/kernel/v2" "$$W/boot/v2"; \
 	patch -s "$$W/boot/v2/bootstrap/build-batteries.lisp" "$$W/bootstrap-instrumentation.diff"; \
 	( cd "$$W/boot/v2" && $(SBCL) --script bootstrap/build-batteries.lisp ) >"$$LOG" 2>&1; \

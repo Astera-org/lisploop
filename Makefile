@@ -7,22 +7,21 @@
 PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
 PANDOC_FLAGS = --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
 
-DOCS = plan_v2.pdf plan_v2b.pdf plan_v2c.pdf plan_v2c_audit.pdf plan_v2c_x4_audit.pdf v2/README.pdf
+DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf v2/README.pdf symmetry.pdf
 SBCL ?= sbcl
-RESULTS_DIR = intermediate_results
 
-.PHONY: all baselines clean
+.PHONY: all test baselines clean
 
 all: $(DOCS)
 
+test:
+	$(MAKE) -C v2 test
+
 baselines:
 	$(MAKE) -C baselines
-
-figures/%.pdf: figures/%.dot
-	dot -Tpdf $< -o $@
 
 %.pdf: %.md $(PANDOC_SUPPORT)
 	pandoc $< -o $@ $(PANDOC_FLAGS)
 
 clean:
-	rm -f $(DOCS) figures/*.pdf
+	rm -f $(DOCS)

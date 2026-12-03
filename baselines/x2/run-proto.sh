@@ -6,8 +6,15 @@
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="${REPO:-$(cd "$HERE/../.." && pwd)}"
-AUDIT="$REPO/plan_v2c_audit"
+AUDIT_COMMIT="${AUDIT_COMMIT:-f4339b2}"
 mkdir -p "$HERE/proto-copy" "$HERE/logs"
+if [ -d "$REPO/plan_v2c_audit" ]; then
+  AUDIT="$REPO/plan_v2c_audit"
+else
+  git -C "$REPO" archive "$AUDIT_COMMIT" plan_v2c_audit/proto plan_v2c_audit/verify-review \
+    | tar -x -C "$HERE/proto-copy"
+  AUDIT="$HERE/proto-copy/plan_v2c_audit"
+fi
 cp "$AUDIT/proto/tg-probe.lisp" "$AUDIT/verify-review/r3-guard.lisp" "$HERE/proto-copy/"
 cd "$HERE/proto-copy"
 timeout 600 sbcl --dynamic-space-size 4GB --noinform --non-interactive \

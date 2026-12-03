@@ -15,7 +15,7 @@
 (defun results-path (name)
   (merge-pathnames (concatenate 'string "results/" name) cl-user::*gates-directory*))
 
-(let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+(let* ((entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (vocabulary (apply #'build-vocabulary names (vocabulary-options))))
   (format t "The vocabulary for the ~d functions the kernel found: ~,1f s, ~:d cells~%" (length names)

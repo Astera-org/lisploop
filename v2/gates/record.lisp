@@ -87,7 +87,7 @@ whose count is under LEAST is left out."
 ;;; --- the held-out tasks of the X4 battery ---
 
 (let* ((limit (and (second sb-ext:*posix-argv*) (parse-integer (second sb-ext:*posix-argv*))))
-       (entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+       (entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (tasks (remove-if-not (lambda (b) (getf b :held)) (read-battery names)))
        (*record* (make-record))

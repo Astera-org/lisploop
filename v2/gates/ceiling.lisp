@@ -125,7 +125,7 @@ plist, or nil when PROGRAM is not a term that enumeration finds at a level above
                   :found-type (found-among kept-by-type)
                   :found-labels (found-among kept-by-labels))))))))
 
-(let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+(let* ((entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (*library* (copy-list names))
        (vocabulary (apply #'build-vocabulary names (vocabulary-options)))

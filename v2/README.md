@@ -1,6 +1,6 @@
 # The topology-geometry kernel (`v2/`)
 
-This directory holds the kernel written from `../plan_v2c.md`. It is about 5,800 lines of Common Lisp, where the original kernel in `../v1/` is about 17,800. Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
+This directory holds the kernel written from `../docs/plan_v2c.md`. It is about 5,800 lines of Common Lisp, where the original kernel in `../v1/` is about 17,800. Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
 
 This file says what is true now: what is built, what each experiment gives today, what is open, and what is not built. How each thing was reached (your rulings in your words, figures before and after, what was tried and dropped) is in the dated notes under `notes/`, which are listed at the end. When a result changes, the figure here is changed in place and the story goes into a note.
 
@@ -32,7 +32,7 @@ The figures in this file are of the kernel with the scheduler's predictions of c
 
 Work is counted in *cells*: one cell is one operator applied on one row. Four words are used for what a search returns. A program is *sound* when it is right on every held-out row. An *impostor* is a program returned as the answer that fits the given rows and fails held-out rows. A task is *not determined* when the kernel reports that its rows do not decide the answer, and *unsolved* when the budget ends with nothing to return.
 
-The outputs behind the table are in `gates/results/predictions/`. Of the files at the top of `gates/results/`, `predictions.txt` is of this kernel. The others there (`x3.txt`, `record.txt`, `x4-*.txt`) are older than the kernel and disagree with it.
+The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`.
 
 ## Asked of you now
 
@@ -44,12 +44,9 @@ Everything open is sorted under "Open questions, sorted" below. Three things the
 
 ## How to run it
 
-The kernel needs only SBCL. `make tasks` also needs Python 3 and `../plan_v2c_audit/verify-quotients/seqlib.py`. Run one target at a time: several ask for a heap of up to 20 GB. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
+The kernel needs only SBCL. `make tasks` also needs Python 3 (using the vendored `gates/seqlib.py`). Run one target at a time: several ask for a heap of up to 20 GB. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
 
-Two targets destroy things that cannot be made again as they are.
-
-- `make clean` removes all of `gates/results/`, and with it the outputs and scripts of 2 and 3 December (`audit-3.3/`, `rulings/`, `earlier/`, `predictions/`).
-- `make library` writes `gates/results/library.sexp` anew. The file there now is the one that X4 reads: 51 functions, six of them replaced by hand on 2 December. A new run would write 52 or 53 functions, and a different set of battery tasks would then be scored.
+The pinned library of 51 functions that X4 and the other measurements read (six of them replaced by hand on 2 December) is tracked in git at `gates/library.sexp`. `make clean` removes `gates/results/` and generated baseline data safely without touching `gates/library.sexp`. `make library` writes a fresh run (52 or 53 functions) to `gates/results/library.sexp` without overwriting `gates/library.sexp`; copy it over only when intentionally updating the benchmark library.
 
 The tests, the gates and the experiments:
 
@@ -67,7 +64,7 @@ The tests, the gates and the experiments:
 | `make tasks` | Writes the task files of the library and the battery to `gates/results/tasks/`. |
 | `make baselines` | Regenerates and verifies the baseline data in `../baselines/`. `make baselines-full` does all of it. |
 
-`sbcl --script gates/x4.lisp ARM` runs one arm of X4; `plain`, `early` and `tentative` are arms 1, 2 and 6. Eight targets read `gates/results/library.sexp`: `x4`, `record`, `predictions`, `naming`, `unfound`, `vocabulary`, `ceiling` and `anatomy`.
+`sbcl --script gates/x4.lisp ARM` runs one arm of X4; `plain`, `early` and `tentative` are arms 1, 2 and 6. Eight targets read `gates/library.sexp`: `x4`, `record`, `predictions`, `naming`, `unfound`, `vocabulary`, `ceiling` and `anatomy`.
 
 The other targets are measurements, not gates. They are listed here under the note that describes them.
 
@@ -119,7 +116,7 @@ The whole structure is the four nouns of the plan's §5.2. A **space** is a fini
 | `store.lisp` | 690 | Spaces, and maps between them as ordinary columns; re-index and collect along a map; the group-by and the dependency test; banks of classes; evaluation by column; enumeration in order of cost, which can be stopped and resumed with the same result; and a count of what each operator has cost in the search in hand, from which a step is predicted. | §5, §7.2 |
 | `codec.lisp` | 230 | A prefix code for terms, directed by types. It gives a term its length in bits. The design is v1's; the prices are not. | §9 |
 | `laws.lisp` | 252 | Laws from collisions, certification on finite domains, and rewriting by kept laws. | §5.3, §8.3 |
-| `reorient.lisp` | 227 | Inverses and their guards from an operator's table. | §5.3, §7.2 |
+| `reorient.lisp` | 227 | Table-based operator/term inversion (one-step ends-means reorientation): inverses and their guards from an operator's table. | §5.3, §7.2 |
 | `evidence.lisp` | 63 | The three grades of a claim, and certificates that lapse when a definition they depend on changes. The rule is v1's. | §5.5 |
 | `vocab.lisp` | 518 | Words and verb tables: probe rows, candidate words, their score, the choice of words, the tables, and the test of a candidate on labels before it is evaluated. | §6.4, §6.5 |
 | `probe.lisp` | 143 | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
@@ -141,7 +138,7 @@ Two more files, `package.lisp` and `load.lisp` (18 lines together), name the pac
 
 - The *leaf route* enumerates terms over the problem's inputs in order of cost, in a bank that keeps one term for each class. The terms of one cost are a *level*. Before a level is evaluated in full and stored, each of its candidates of the wanted type is compared with the target, one row at a time, stopping at the first row that differs. A candidate can be compared as soon as the classes it takes as arguments are stored. This is the *early comparison*.
 - Nine *construct routes* put a construct in the hole and pose sub-problems for its parts: `tabulate` (a length and an element), `fold` (a start and a step, coupled), `scan` (a step, for which the output so far is known), an aggregate (a library function applied to a tabulated sequence, of which the element is to be found), selection in two forms (a predicate, with the output aligned leftmost to the input, or checked forward), `where` (the positions at which a predicate holds), a tuple (its slots), and the index row (`(at xs ?j)`). Where the construct allows it (a tabulate, a tuple, a scan), the requirement is split, so that each part has a wanted column of its own. Elsewhere the candidates for a part are checked forward through the construct.
-- The *reorienting route* solves the problem on a few cheap columns alone, when those columns determine the target.
+- The *projection route* (`:project`, `projection-route`) solves the problem on a few cheap columns alone, when those columns determine the target. (Earlier notes under `notes/` called this "the reorienting route"; it performs functional-dependency projection rather than ends-means or conservation-to-generator reorientation.)
 
 Three more rows of the plan's table are not routes. They are tried inside the leaf route, on the classes it stores, and each reads a term off columns instead of enumerating. The *decode row* takes a class near the target and reads the correction: a constant offset, a scale, or a small residual. The *inverse row* applies a solver found by `reorient.lisp`. The *split* builds `(if g a b)` from three classes already in the bank.
 
@@ -199,13 +196,13 @@ On the 339 held-out tasks of X4 in the default search, the record has 5,450 prob
 | root | tabulate | 5,940 | 1.1 |
 | root | aggregate | 1,363 | 0.6 |
 | root | scan | 247 | 1.1 |
-| root | reorient | 362 | 63 |
+| root | project | 362 | 63 |
 | length of a tabulate | leaf | 904 | 1.0 |
 | element of a tabulate | leaf | 885 | 0.8 |
 | element under an aggregate | leaf | 4,774 | 0.8 |
 | start and step of a fold | leaf | 633 | 1.0 |
 
-So on every line of the table but one, a step costs between 0.6 and 1.1 times what its route predicted. The scheduler only compares predictions with each other, so what matters is that these figures are close to each other, and they are within a factor of two. A prediction is for a whole level, so it is high for a step that finds the answer, or that the budget ends, before the level is done. The reorienting route is the line apart: for the step that makes its test it predicts the number of rows of its problem, which is far too low. At the root it spends 0.1% of the run, and on every kind of problem together under half a percent. The two selection routes are also predicted too low, by 100 and 4,000 times; they have 113 steps between them, too few for the table, and spend under 0.1% of the run. `notes/scheduler-predictions-2026-12-03.md` gives the cause of each. The record does not hold what a step did. `make predictions` adds that: the enumeration of a level costs 0.5 to 1.0 times its prediction, and a comparison 0.7 to 1.0 times.
+So on every line of the table but one, a step costs between 0.6 and 1.1 times what its route predicted. The scheduler only compares predictions with each other, so what matters is that these figures are close to each other, and they are within a factor of two. A prediction is for a whole level, so it is high for a step that finds the answer, or that the budget ends, before the level is done. The projection route is the line apart: for the step that makes its test it predicts the number of rows of its problem, which is far too low. At the root it spends 0.1% of the run, and on every kind of problem together under half a percent. The two selection routes are also predicted too low, by 100 and 4,000 times; they have 113 steps between them, too few for the table, and spend under 0.1% of the run. `notes/scheduler-predictions-2026-12-03.md` gives the cause of each. The record does not hold what a step did. `make predictions` adds that: the enumeration of a level costs 0.5 to 1.0 times its prediction, and a comparison 0.7 to 1.0 times.
 
 The second reader shows where problems are posed in vain. A fold posed 601 problems of which 83 were solved, with 450 million cells spent under them. An aggregate posed 4,012 of which 76 were solved, with 414 million cells. The element of a tabulate was posed 172 times and solved 18 times, with 736 million cells. (The work under a problem includes the work under its sub-problems, so these overlap.)
 
@@ -219,7 +216,7 @@ Eighteen choices were made that the plan does not make. You have ruled on all of
 |:---|:------------------------------------------------------------------------------------------------|
 | 1 | `try` is in the grammar, so no spec of the ladder needs a conditional. |
 | 2 | The evidence rule, with a fit measured by its place in the order of search. Switch: `*price-by-names*`, off. |
-| 3 | A requirement is reoriented onto the columns that determine it, as one route among the others. Switch: `*use-projection*`, on. |
+| 3 | A requirement is projected onto the cheap columns that determine it, as one route among the others (`:project`). Switch: `*use-projection*`, on. |
 | 4 | Smallest first across routes, strict for a term found ahead of its size. Switch: `*use-size-order*`, on. |
 | 5 | Rivals of the same size are checked on made-up rows, and the level is finished after a fit. Switch: `*finish-the-level*`, on. |
 | 6 | The scheduler steps the route whose predicted step is cheapest. |
@@ -240,9 +237,9 @@ Eighteen choices were made that the plan does not make. You have ruled on all of
 
 **X1, classes: passed.** All 187 baseline equations have both sides in one class of the store, and all follow from the store's own collision equations. Distributivity is found and certified. The store keeps 274 classes where the v1 kernel keeps 3,477 trees. The gate asks for ten times less work. Counted like for like, in operator applications on rows, the store does 9.9 times less at four leaves and 38.9 times less at five; you ruled that this accounting is tangential and not to be made more exact. Pruning by laws already found reaches the same classes with 3.2 to 4.6 times fewer cells, and takes far longer than classes alone (0.52 s against 0.016 s at six leaves), because on 27 rows matching a candidate against the laws costs more than evaluating it. Nothing but this gate collects laws.
 
-**X2, reorientation: passed.** All 24 baseline solvers (`+ - * /` in each argument, on GF(5), GF(7) and the integers) come out with the same answer term and a guard with the same truth table, from the operator's table and the operators in scope alone. The sixteen field solvers are certified. The eight integer solvers are fuzzed, and checked against a search for every solution. The baseline was recorded for a division that truncates, so the gate script defines that division for itself and compares on it. For the kernel's own `/`, which rounds down, the solver for the dividend is the same and none is found for the divisor.
+**X2, table-based inversion (reorientation): passed.** All 24 baseline solvers (`+ - * /` in each argument, on GF(5), GF(7) and the integers) come out with the same answer term and a guard with the same truth table, from the operator's table and the operators in scope alone. The sixteen field solvers are certified. The eight integer solvers are fuzzed, and checked against a search for every solution. The baseline was recorded for a division that truncates, so the gate script defines that division for itself and compares on it. For the kernel's own `/`, which rounds down, the solver for the dividend is the same and none is found for the divisor.
 
-**X3, the ladder: passed, on the reading you chose.** Of the 16 specs, 11 programs are sound on all 201 held-out rows, and no impostor is returned. Five are reported as not determined, each for a stated reason: `foldl` because its function argument has one value in every row; `seq-corr` and `map-adjacent` because two programs of one size fit and differ on made-up rows; `best-shift` and `argmax-corr` because a fit would be expected by chance. The gate's text counts such a report as sound, which gives 16 of 16 against the 14 asked for. Counting sound programs alone it is 11. The audit holds that only `foldl` is undetermined in fact; two of the five are in the parked list below (the reorienting route, and the narrow routes). The v1 kernel is sound on 7 to 10. The ladder takes 161 million cells and 10 seconds, at a budget of 400 million cells for each spec. No distractor is in scope in this gate.
+**X3, the ladder: passed, on the reading you chose.** Of the 16 specs, 11 programs are sound on all 201 held-out rows, and no impostor is returned. Five are reported as not determined, each for a stated reason: `foldl` because its function argument has one value in every row; `seq-corr` and `map-adjacent` because two programs of one size fit and differ on made-up rows; `best-shift` and `argmax-corr` because a fit would be expected by chance. The gate's text counts such a report as sound, which gives 16 of 16 against the 14 asked for. Counting sound programs alone it is 11. The audit holds that only `foldl` is undetermined in fact; two of the five are in the parked list below (the projection route, and the narrow routes). The v1 kernel is sound on 7 to 10. The ladder takes 161 million cells and 10 seconds, at a budget of 400 million cells for each spec. No distractor is in scope in this gate.
 
 **X4, a vocabulary inside the kernel: measured, gate relaxed.** The tasks are a battery of compositions of two to four functions of a Python library of 61. In scope are the 51 of those functions that the kernel had found for itself when the battery was made. A task uses two to four of them, and the others in scope are its distractors. Of 679 tasks that have an answer in scope, 340 are kept for whatever an arm learns and 339 are held out. The budget is 50 million cells for each task. The plan's arms are these:
 
@@ -328,7 +325,7 @@ Each of these is a choice of mine that I had flagged for you. None adds complexi
 - The tentative pass puts candidates off inside the one bank. The plan's working copy and its reserve are not built: this form is simpler, evaluates nothing twice, and can lose no answer to a wrong table entry.
 - The tallies that gates read are kept in the kernel struct and not in the search. A kernel keeps the ledger of its last search and not that search's whole state.
 - The count of what each operator costs, from which a step is predicted, belongs to one search and starts empty. Carrying it from task to task would be a first thing read from past searches, and the predictions are even without it.
-- The reorienting route still predicts the step that makes its test at one cell for each row, and a route that works through one sub-problem predicts the same for the step that makes that sub-problem. Both are a hundred times or more too low. Together those steps are under 0.6% of the cells of the default search.
+- The projection route still predicts the step that makes its test at one cell for each row, and a route that works through one sub-problem predicts the same for the step that makes that sub-problem. Both are a hundred times or more too low. Together those steps are under 0.6% of the cells of the default search.
 - For an experiment, a gate script runs the readers of the record between two halves of a task set. The agenda of §7.5, in which the kernel runs them itself, belongs to X5. (The plan's working rule, "the kernel does the next experiment", says where this should end up.)
 
 ### Parked until larger problems give the evidence
@@ -336,7 +333,7 @@ Each of these is a choice of mine that I had flagged for you. None adds complexi
 Each of these has a default that works today. None blocks reflection. Each item says what is known, and then what would decide it.
 
 - **The measure of a fit: its place, or names priced by use.** Place solves more on the ladder and the battery. With distractors in scope it returns one or two impostors on the ladder where names return none (`notes/naming.md`). *Decided by:* a run in which the library grows (X5).
-- **The reorienting route: among the others, or alone.** The two give the same verdict on all 339 battery tasks. They differ on one spec of the ladder, `map-adjacent`, which only the second keeps (`notes/rulings-2026-12-02.md`). *Decided by:* a task set on which they differ on more than one task.
+- **The projection route: among the others, or alone.** The two give the same verdict on all 339 battery tasks. They differ on one spec of the ladder, `map-adjacent`, which only the second keeps (`notes/rulings-2026-12-02.md`). *Decided by:* a task set on which they differ on more than one task.
 - **The size-order rule for a term found ahead of its size.** It is dear, and it keeps four library functions from being found. It is exact against the plain enumeration only: a term from the decode row can be accepted while another route would still find a smaller one. The graph size finds the four and admits an impostor (`notes/constants-sizes-rows-energy.md`, `notes/audit-2026-12-02.md`). *Decided by:* tasks whose answers are conditionals.
 - **Constants in the enumeration beyond 0 and 1.** With 2 in scope at one node there are impostors, and fewer at a higher price (`notes/constants-sizes-rows-energy.md`). *Decided by:* a task that needs one. None of the library's does today.
 - **Routes narrower than the plan's table.** Seven are listed in `notes/audit-2026-12-02.md`, item 3: the aggregate, inverse, `where`, fold, selection and tuple routes, and the split. `seq-corr` needs the smaller of two lengths, which the aggregate route does not read. *Decided by:* a count, on a larger set, of the tasks that need each.
@@ -381,6 +378,7 @@ These cost complexity or time, so by your rule each needs evidence and a compari
 - **The agenda** of §7.5, replay, the memo, utility accounting, and attribution by ablation (Stages C and D).
 - **Search across spaces** (X9): a map as the thing sought, colour refinement, and selection over every alignment. The aligned route takes the leftmost only.
 - **The self-call row** of the refinement table, so nothing recursive is found. Sorting is out of reach without it.
+- **Conservation/symmetry discovery and conservation-to-generator reorientation.** `reorient.lisp` currently performs one-step table-based operator/term inversion (`c = t(u, k) -> u = g(k, c)`), and `laws.lisp` collects collisions only for gate X1. Discovering conserved quantities or symmetries $(\sigma, \tau)$ on task data, symbolically reorienting them into generative processes (or vice-versa), and multi-step ends-means propagation through library functions are not built.
 - **The coarse row** of the refinement table, which would pass a requirement backward through a library function by its verb table (§7.2).
 - **Nested conditionals,** and conditionals inside a requirement that has no exact target.
 - **The splitting laws as terms.** Requirements are terms. The laws by which a construct splits one are Lisp code of the kernel, checked each time by the evaluator.
@@ -413,4 +411,4 @@ Two notes were written on 3 December and were never part of this file:
 - `notes/scheduler-predictions-2026-12-03.md`: your four answers on X4 in your words; why the scheduler's predictions were uneven; the correction and what it costs; every figure before and after; what a choice among routes would still give; passes by type and their cost in complexity; the memory that each run takes.
 - `notes/x4-gate-relaxed-2026-12-03.md`: your ruling on the gate of X4; how its four clauses stand; why the vocabulary has little to do on the battery; and what to measure again on harder tasks.
 
-The outputs behind the notes are in `gates/results/`, which is not under git: `audit-3.3/` and `rulings/` hold the scripts and outputs of 2 December, and `predictions/` those of 3 December.
+Raw unversioned log dumps from 2–3 December under `gates/results/` were pruned on 3 December 2026; the notes above carry the recorded figures and scripts, and `make tasks` / the gate targets regenerate current outputs into `gates/results/`.

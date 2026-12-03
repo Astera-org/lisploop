@@ -2,8 +2,8 @@
 
     python3 gates/make-tasks.py OUTPUT-DIRECTORY [NUMBER-OF-COMPOSITION-TASKS]
 
-Both files are made from the 61 operators of plan_v2c_audit/verify-quotients/seqlib.py, the
-library that the experiments on words and verb tables ran on (plan section 8.7). The kernel is
+Both files are made from the 61 operators of gates/seqlib.py (vendored from the
+experiments on words and verb tables, plan section 8.7). The kernel is
 given rows only. The Python definitions are used here to compute outputs and nowhere else.
 
   library-supply.sexp  for each of the 61 operators: 10 rows, 90 more drawn as the held-out rows are,
@@ -24,8 +24,8 @@ import random
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.dont_write_bytecode = True   # leave no __pycache__ beside the audit's files
-sys.path.insert(0, os.path.join(HERE, "..", "..", "plan_v2c_audit", "verify-quotients"))
+sys.dont_write_bytecode = True   # leave no __pycache__ beside the gate scripts
+sys.path.insert(0, HERE)
 import seqlib  # noqa: E402
 from seqlib import L, I, OPS, OPSIG  # noqa: E402
 

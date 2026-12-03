@@ -4,8 +4,8 @@
 # pandoc/pdf.lua adds pandoc/header.tex to the preamble (Unicode symbols that
 # pdflatex lacks, wrapped code blocks) and lets long inline code wrap inside
 # tables and paragraphs.
-PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
-PANDOC_FLAGS = --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
+PANDOC_SUPPORT = ../pandoc/pdf.lua ../pandoc/header.tex
+PANDOC_FLAGS = --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=../pandoc/pdf.lua
 
 DOCS = plan8.pdf plan9.pdf architecture2.pdf batteries-and-reflection.pdf tests/README.pdf plan7/plan7-recursion.pdf plan7/plan7-higher-order.pdf plan7/plan7-library.pdf plan7/plan7-m9-policy.pdf
 SBCL ?= sbcl

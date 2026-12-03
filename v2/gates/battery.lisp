@@ -2,12 +2,12 @@
 ;;; in scope. This is arm 1 of experiment X4 (plan section 11.2) on tasks made as the Python
 ;;; experiments made theirs, and it is the number that the other arms will be compared with.
 ;;;
-;;;   make tasks library      (the task files, and gates/results/library.sexp)
+;;;   make tasks              (the task files; library is tracked in gates/library.sexp)
 ;;;   sbcl --dynamic-space-size 20000 --script gates/battery.lisp [TASKS [BUDGET]]
 ;;;
 ;;; A task is 8 rows whose output was computed by a term of 2, 3 or 4 operators of the Python
 ;;; library over the inputs xs and ys. The kernel is shown the rows only. It has in scope the
-;;; functions of gates/results/library.sexp, which it found itself. An operator that it did not
+;;; functions of gates/library.sexp, which it found itself. An operator that it did not
 ;;; find is not in scope, so a task that was made with such an operator has to be solved some
 ;;; other way or is not solved. Each program is scored on 100 held-out rows.
 
@@ -27,7 +27,7 @@
        (count (or (first numbers) 60))
        (budget (or (second numbers) 50000000))
        (forms (subseq (read-forms (results-path "tasks/battery.sexp")) 0 count))
-       (entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+       (entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (rows '()))
   (setf *solvers* (integer-solvers))

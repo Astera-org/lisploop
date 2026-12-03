@@ -1,6 +1,14 @@
 /intermediate_results/
 /v2/gates/results/
 
+# Local editor and agent files
+/GEMINI.md
+/notebook.zim
+
+# Generated PDFs (rebuilt via `make`; keep archived annotated PDFs)
+*.pdf
+!/docs/archive/*.pdf
+
 # Generated baseline data, logs, outputs, and scratch copies (rebuilt via `make baselines`)
 /baselines/x1/v1/
 /baselines/x1/*.log

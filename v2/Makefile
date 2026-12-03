@@ -66,25 +66,26 @@ TASKS_DIR := $(RESULTS_DIR)/tasks
 # further rows until the truth of gates/references.sexp beats the best description without it
 # by MARGIN bits.
 MARGIN ?= 12
-$(TASKS_DIR)/library-tasks.sexp: gates/make-tasks.py gates/sufficiency.lisp gates/references.sexp | $(RESULTS_DIR)
+$(TASKS_DIR)/library-tasks.sexp: gates/make-tasks.py gates/seqlib.py gates/sufficiency.lisp gates/references.sexp | $(RESULTS_DIR)
 	python3 gates/make-tasks.py $(TASKS_DIR) 1200
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/sufficiency.lisp $(MARGIN) | tee $(RESULTS_DIR)/sufficiency.txt
 
 tasks: $(TASKS_DIR)/library-tasks.sexp
 
 # Not a gate: the 61 operators posed to the kernel as tasks, alone and as a ladder, with the
-# functions it solves saved to gates/results/library.sexp. About ten minutes.
+# functions it solves saved to gates/results/library.sexp (tracked copy is gates/library.sexp).
+# About ten minutes.
 library: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/library.lisp 100000000 | tee $(RESULTS_DIR)/library.txt
 
 # Not a gate: the ladder with 0, 20 and 40 distractors in scope, with a fit measured by its
 # place in the order of search, by the flat price of its names, and by names priced by use.
-# The counts of use are read from gates/results/library.sexp, which `make library` writes.
+# The counts of use are read from the tracked gates/library.sexp.
 naming: baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/naming.lisp | tee $(RESULTS_DIR)/naming.txt
 
-# Not a gate: why ten operators of the Python library are not found. Needs gates/results/library.sexp,
-# which `make library` writes. About five minutes.
+# Not a gate: why ten operators of the Python library are not found. Reads gates/library.sexp.
+# About five minutes.
 unfound: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/unfound.lisp | tee $(RESULTS_DIR)/unfound.txt
 
@@ -109,7 +110,7 @@ energy: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/energy.lisp | tee $(RESULTS_DIR)/energy.txt
 
 # Experiment X4: the three arms that its gate compares, on the composition battery, with the
-# library that `make library` wrote in scope. About seven minutes. Any other arm is run with
+# tracked library (gates/library.sexp) in scope. About seven minutes. Any other arm is run with
 # `sbcl --script gates/x4.lisp ARM ...`; the arms are listed at the head of gates/x4.lisp.
 x4: tasks baseline-x3 | $(RESULTS_DIR)
 	set -o pipefail; for arm in plain early tentative; do \
@@ -139,7 +140,7 @@ vocabulary: | $(RESULTS_DIR)
 # Not a gate: what putting off the level below an answer could save, measured on banks built
 # as the search builds them, without changing the search. Needs gates/results/x4-bylevel.txt,
 # which `sbcl --script gates/x4.lisp bylevel` writes.
-ceiling: | $(RESULTS_DIR)
+ceiling: tasks | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 20000 --script gates/ceiling.lisp | tee $(RESULTS_DIR)/ceiling.txt
 
 # Not a gate: where arm 6 of X4 spends its cells on the held-out tasks, by bank, level and pass
@@ -147,23 +148,23 @@ ceiling: | $(RESULTS_DIR)
 # with each other route's predicted cost weighted by how seldom that route gave an answer, and
 # with the predicted cost of every route but the leaf route multiplied by 2, 4, 8 and 16.
 # About ten minutes.
-anatomy: | $(RESULTS_DIR)
+anatomy: tasks | $(RESULTS_DIR)
 	set -o pipefail; for mode in all leafonly counts 2 4 8 16; do \
 	  $(SBCL) --noinform --dynamic-space-size 20000 --script gates/anatomy.lisp tentative 400 $$mode || exit 1; \
 	done | tee $(RESULTS_DIR)/anatomy.txt
 
 # Not a gate: the record of a search as two spaces of the store (plan section 7.4), read with
 # the group-by and the maps: one small task in full, then the held-out tasks of X4 in the default
-# search. Needs gates/results/library.sexp, which `make library` writes. About a minute.
-record: | $(RESULTS_DIR)
+# search. Reads gates/library.sexp. About a minute.
+record: tasks | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 10000 --script gates/record.lisp | tee $(RESULTS_DIR)/record.txt
 
 # Not a gate: what each step of the default search of X4 cost, beside what its route predicted,
 # by what the problem is asked for, by route, and by what the step did (enumerate a level, or
 # compare one with the wanted column). The scheduler steps the route whose prediction is lowest,
-# so the predictions have to be even across these groups. Needs gates/results/library.sexp.
+# so the predictions have to be even across these groups. Reads gates/library.sexp.
 # About a minute, and under 1 GB.
-predictions: | $(RESULTS_DIR)
+predictions: tasks | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/predictions.lisp early | tee $(RESULTS_DIR)/predictions.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.

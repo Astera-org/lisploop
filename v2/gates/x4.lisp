@@ -6,7 +6,7 @@
 ;;; The tasks are the composition battery (gates/make-tasks.py): each is 8 rows whose output a
 ;;; term of 2, 3 or 4 operators of the Python library computed from the inputs xs and ys. The
 ;;; kernel is shown the rows only. In scope are the functions it found for itself
-;;; (gates/results/library.sexp), which stand as the "30 or more library entries" of the plan:
+;;; (gates/library.sexp), which stand as the "30 or more library entries" of the plan:
 ;;; a task uses two to four of them and the rest are distractors. Only tasks made with
 ;;; operators that the kernel found are scored, so that every task has an answer in scope.
 ;;;
@@ -168,7 +168,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
     (values (or (nreverse arms) '(:plain)) (nreverse numbers))))
 
 (multiple-value-bind (arms numbers) (arguments)
-  (let* ((entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+  (let* ((entries (let ((*library* '())) (load-library (library-path))))
          (names (mapcar #'entry-name entries))
          (all (read-battery names))
          (tasks (if (first numbers) (subseq all 0 (min (first numbers) (length all))) all))

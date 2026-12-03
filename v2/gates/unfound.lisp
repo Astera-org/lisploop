@@ -111,7 +111,7 @@ and FALSE, have to be built, and the smallest term for each has three nodes."
 
 (format t "Why ten operators of the Python library are not found. Each run is one task alone, at ~:d cells.~%" *budget*)
 (let* ((specs (read-task-file (results-path "tasks/library-tasks.sexp")))
-       (entries (let ((*library* '())) (load-library (results-path "library.sexp")))))
+       (entries (let ((*library* '())) (load-library (library-path)))))
   (declare (ignorable entries))
   (setf *solvers* (integer-solvers))
   (loop for (name helper reference) in *unfound*

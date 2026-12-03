@@ -14,7 +14,7 @@ Each report tags its claims as measured, read from code, or read from a document
 - **X2.** The milestone code's guard is the replay guard alone, and uniqueness is a separate law. The plan's statement that the present kernel cannot solve `a*x + b = c` does not reproduce: a function that only the tests call does solve it.
 - **X3.** The gate does not say how a report of underdetermination is to be checked. The two held-out procedures each miss something the other catches, so the new kernel is scored on both.
 
-The scripts in these folders reproduce the baseline data files from `../v1/`, `../plan_v2c_audit/verify-review/`, and the pre-rewrite `v2/` tree at commit `65d1df2`. Generated data files, logs, and scratch copies are gitignored and managed via `Makefile`:
+The scripts in these folders reproduce the baseline data files from `../v1/`, the pre-rewrite `v2/` tree at commit `65d1df2`, and the archived audit prototype (`plan_v2c_audit/verify-review/` at commit `f4339b2`). Generated data files, logs, and scratch copies are gitignored and managed via `Makefile`:
 
 ```
 make            # regenerate the baseline data read by v2/gates/ (~45 s) and verify SHA256SUMS

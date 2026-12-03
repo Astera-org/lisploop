@@ -96,8 +96,8 @@
                            '("nothing"))))))
       (ablate "each spec alone, with an empty library"
               (lambda () (run-ladder specs :ladder nil :label "no ladder")))
-      (ablate "without reorienting a requirement onto the columns that determine it"
-              (lambda () (let ((*use-projection* nil)) (run-ladder specs :label "no reorientation of requirements"))))
+      (ablate "without projecting a requirement onto the columns that determine it"
+              (lambda () (let ((*use-projection* nil)) (run-ladder specs :label "no projection of requirements"))))
       (ablate "without the inverse row"
               (lambda () (let ((*use-inverses* nil)) (run-ladder specs :label "no inverse row"))))
       (ablate "without the decode row"

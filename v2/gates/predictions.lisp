@@ -80,7 +80,7 @@ through a construct, and whether P has a wanted column."
 
 (let* ((arm (intern (string-upcase (or (second sb-ext:*posix-argv*) "early")) :keyword))
        (limit (and (third sb-ext:*posix-argv*) (parse-integer (third sb-ext:*posix-argv*))))
-       (entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+       (entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (tasks (remove-if-not (lambda (b) (getf b :held)) (read-battery names)))
        (*record* (make-record)) (total 0) (sound 0))

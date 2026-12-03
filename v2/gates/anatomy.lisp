@@ -103,7 +103,7 @@
               (setf (route-cost r)
                     (lambda () (min most-positive-fixnum (* weight (funcall cost)))))))))
       (if (eq *leaf-only* :leaf)
-          (remove-if-not (lambda (r) (member (route-name r) '(:leaf :reorient))) routes)
+          (remove-if-not (lambda (r) (member (route-name r) '(:leaf :project))) routes)
           routes))))
 
 (defun read-battery (names)
@@ -123,7 +123,7 @@
 (let* ((arm (intern (string-upcase (second sb-ext:*posix-argv*)) :keyword))
        (limit (and (third sb-ext:*posix-argv*) (parse-integer (third sb-ext:*posix-argv*))))
        (routes (make-hash-table :test 'equal))
-       (entries (let ((*library* '())) (load-library (results-path "library.sexp"))))
+       (entries (let ((*library* '())) (load-library (library-path))))
        (names (mapcar #'entry-name entries))
        (tasks (remove-if-not (lambda (b) (getf b :held)) (read-battery names)))
        (sums (make-hash-table :test 'equal)) (rows '()))
