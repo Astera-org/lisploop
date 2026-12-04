@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
@@ -166,6 +166,23 @@ record: tasks | $(RESULTS_DIR)
 # About a minute, and under 1 GB.
 predictions: tasks | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/predictions.lisp early | tee $(RESULTS_DIR)/predictions.txt
+
+# The task file of the panel for symmetry and reorientation: 450 tasks in sixteen families,
+# from fixed seeds. The head of gates/make-symmetry-tasks.py says what each family is for. It
+# reads the names of the functions in scope from gates/library.sexp.
+$(TASKS_DIR)/symmetry.sexp: gates/make-symmetry-tasks.py gates/seqlib.py gates/library.sexp | $(RESULTS_DIR)
+	python3 gates/make-symmetry-tasks.py $(TASKS_DIR)
+
+symmetry-tasks: $(TASKS_DIR)/symmetry.sexp
+
+# Not a gate: the held-out half of that panel in three arms, each in a process of its own: the
+# default search, the default search with the law route (law.lisp), and the same with a term
+# from a law sized by its own nodes. `sbcl --script gates/symmetry.lisp ARM all` runs both
+# halves. Each arm writes a line for each task to gates/results/symmetry-ARM.txt.
+symmetry: symmetry-tasks | $(RESULTS_DIR)
+	set -o pipefail; for arm in off law term; do \
+	  $(SBCL) --noinform --dynamic-space-size 8000 --script gates/symmetry.lisp $$arm || exit 1; \
+	done | tee $(RESULTS_DIR)/symmetry.txt
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

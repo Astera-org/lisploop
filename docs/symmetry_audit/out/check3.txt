@@ -1,0 +1,38 @@
+(a) The note's sequence solver on all 61 library tasks, no library in scope:
+   sound 9, impostor 0, nothing returned 32, cannot be run 20; 121,216 cells
+   sound: abs_all  (tabulate (length x0) (lambda (v0) (if (< (at x0 v0) 0) (- 0 (at x0 v0)) (at x0 v0))))
+   sound: sq_all  (tabulate (length x0) (lambda (v0) (if (< (at x0 v0) 0) (* (- 0 (at x0 v0)) (- 0 (at x0 v0))) (* (at x0 v0) (at x0 v0)))))
+   sound: map_adj_add  (tabulate (fold 0 (lambda (v0 v1) (- (length x0) 1)) x0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (+ (at x0 v0) (at x0 (+ v0 1))) (+ (at x0 (+ v0 1)) (at x0 v0)))))
+   sound: map_adj_mul  (tabulate (fold 0 (lambda (v0 v1) (- (length x0) 1)) x0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (* (at x0 v0) (at x0 (+ v0 1))) (* (at x0 (+ v0 1)) (at x0 v0)))))
+   sound: map_adj_min  (tabulate (fold 0 (lambda (v0 v1) (- (length x0) 1)) x0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (at x0 v0) (at x0 (+ v0 1)))))
+   sound: map_adj_max  (tabulate (fold 0 (lambda (v0 v1) (- (length x0) 1)) x0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (at x0 (+ v0 1)) (at x0 v0))))
+   sound: zip_mul  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (* (at x0 v0) (at x1 v0)) (* (at x1 v0) (at x0 v0)))))
+   sound: zip_min  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x0 v0) (at x1 v0))))
+   sound: zip_max  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+
+(b) The kernel on the four withheld functions, 50M cells a task:
+ default (no library in scope):
+   map_adj_min  unsolved                      50,000,070 cells  
+   map_adj_max  unsolved                      50,000,000 cells  
+   zip_min      unsolved                      50,000,248 cells  
+   zip_max      unsolved                      50,000,000 cells  
+ size-order rule off:
+   map_adj_min  sound                         22,894,588 cells  (tabulate (if (< 1 (length x0)) (- (length x0) 1) 0) (lambda (v0) (if (< (at x0 (+ v0 1)) (at x0 v0)) (at x0 (+ v0 1)) (at x0 v0))))
+   map_adj_max  sound                         25,307,974 cells  (tabulate (if (< 1 (length x0)) (- (length x0) 1) 0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (at x0 (+ v0 1)) (at x0 v0))))
+   zip_min      sound                         19,926,561 cells  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (if (< (at x1 v0) (at x0 v0)) (at x1 v0) (at x0 v0))))
+   zip_max      sound                          9,309,495 cells  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+ sizes count shared parts once (:dag):
+   map_adj_min  sound                          9,578,806 cells  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (if (< (at x0 (+ v0 1)) (at x0 v0)) (at x0 (+ v0 1)) (at x0 v0))))
+   map_adj_max  sound                         10,267,651 cells  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (at x0 (+ v0 1)) (at x0 v0))))
+   zip_min      sound                          6,029,709 cells  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (if (< (at x1 v0) (at x0 v0)) (at x1 v0) (at x0 v0))))
+   zip_max      sound                          6,643,967 cells  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+ MIN and MAX in scope:
+   map_adj_min  sound                          9,748,838 cells  (tabulate (+ (max 1 (length x0)) -1) (lambda (v0) (min (at x0 v0) (at x0 (+ v0 1)))))
+   map_adj_max  sound                          9,671,276 cells  (tabulate (+ (max 1 (length x0)) -1) (lambda (v0) (max (at x0 v0) (at x0 (+ v0 1)))))
+   zip_min      sound                            935,171 cells  (tabulate (min (length x0) (length x1)) (lambda (v0) (min (at x0 v0) (at x1 v0))))
+   zip_max      sound                            631,622 cells  (tabulate (min (length x0) (length x1)) (lambda (v0) (max (at x0 v0) (at x1 v0))))
+ all 51 found functions in scope:
+   map_adj_min  unsolved                      50,000,004 cells  
+   map_adj_max  unsolved                      50,000,000 cells  
+   zip_min      unsolved                      50,000,000 cells  
+   zip_max      unsolved                      50,000,000 cells  

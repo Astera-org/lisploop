@@ -1,0 +1,37 @@
+=== EXPERIMENT 4: OPERATOR EQUIVARIANCE TABLES & X4 SYMMETRY AUDIT ===
+
+--- 4A. Symmetry Audit of the 339 X4 Held-Out Tasks ---
+  Total X4 held-out tasks: 339
+  Tasks whose TRUE target function has >=1 exact symmetry (sigma, tau): 250 / 339 (73.7%%)
+  Tasks whose 8 IID training rows make ANY symmetry observable:         2 / 339 (0.6%%)
+  Breakdown of ground-truth symmetries across the 339 X4 tasks:
+    neg        -> neg        :  85 tasks
+    neg        -> id         :  80 tasks
+    reverse    -> id         :  68 tasks
+    shift1     -> id         :  66 tasks
+    reverse    -> reverse    :  40 tasks
+    inc        -> inc        :  35 tasks
+    inc        -> id         :  29 tasks
+    shift1     -> shift1     :  22 tasks
+
+--- 4B. Discovering Operator Equivariance Tables across all 51 Library Functions ---
+  Discovery cost: 179,704 cells (0.00 s)
+  Action reverse :  6 invariant, 13 equivariant,  0 other, 17 break symmetry
+      invariant:   sum len min_el max_el count_pos count_even
+      equivariant: inc_all dbl_all abs_all neg_all dec_all sq_all map_adj_add map_adj_mul filter_pos filter_neg filter_even filter_odd reverse
+  Action neg     :  9 invariant, 25 equivariant,  0 other, 13 break symmetry
+      invariant:   abs_all sq_all map_adj_mul zip_mul len abs sq mul count_even
+      equivariant: dbl_all neg_all map_adj_add map_adj_sub zip_sub filter_even filter_odd reverse shift1 tail init take2 take3 drop2 running_sum evens_idx odds_idx sum head last dbl neg add sub zip_add
+  Action inc     :  4 invariant, 21 equivariant,  0 other, 22 break symmetry
+      invariant:   map_adj_sub zip_sub len sub
+      equivariant: inc_all dec_all reverse shift1 tail init take2 take3 drop2 running_max running_min evens_idx odds_idx head last inc dec min max min_el max_el
+  Action shift1  :  6 invariant,  7 equivariant,  0 other, 23 break symmetry
+      invariant:   sum len min_el max_el count_pos count_even
+      equivariant: inc_all dbl_all abs_all neg_all dec_all sq_all shift1
+  Binary arg-swap: 6 symmetric (zip_add max min mul add zip_mul), 2 anti-symmetric (sub zip_sub)
+
+--- 4C. Real X4 3-op & 4-op Symmetric Tasks (same 8 rows: IID vs symmetry-paired + equivariance pruning) ---
+  Sample: 40 real 1-arg 3-op/4-op X4 tasks with exact ground-truth symmetry.
+  Arm 1: Plain leaf-early (8 IID rows)          sound 31  imp  0  undet  6      57,526,433 cells
+  Arm 2: Plain leaf-early (8 sym-probed rows)   sound 30  imp  2  undet  5      54,539,038 cells
+  Arm 3: Equivariance-pruned (8 sym-probed)     sound 30  imp  2  undet  5      60,201,532 cells  (14.2%% pruned, 0.91x cells)

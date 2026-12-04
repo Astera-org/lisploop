@@ -1,0 +1,66 @@
+--- a/v2/load.lisp
++++ b/v2/load.lisp
+@@ -1,5 +1,5 @@
+ ;;; Load the kernel, relative to this file.
+ (let ((root (make-pathname :name nil :type nil :defaults *load-truename*)))
+   (with-compilation-unit ()
+-    (dolist (name '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec" "laws" "reorient" "evidence" "probe" "vocab" "synth" "record" "reflect" "task" "library"))
++    (dolist (name '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec" "laws" "reorient" "evidence" "probe" "vocab" "synth" "law" "record" "reflect" "task" "library"))
+       (load (merge-pathnames (make-pathname :name name :type "lisp") root)))))
+--- a/v2/synth.lisp
++++ b/v2/synth.lisp
+@@ -77,6 +77,9 @@
+   "The most classes that the banks of one task may store. Memory, not time, is what a deep search
+ runs out of first (plan section 8.4), so a task's banks are bounded like its work.")
+ (defvar *use-inverses* t)
++(defvar *use-laws* nil
++  "When true, a problem with a target has the law route (law.lisp).")
++(declaim (ftype function law-route))
+ (defvar *use-decode* t)
+ (defvar *use-index* t)
+ (defvar *use-scan* t)
+@@ -224,7 +227,7 @@
+ 
+ (defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
+ 
+-(defstruct fit term evidence strict)   ; STRICT: found ahead of its size, so under the size-order rule
++(defstruct fit term evidence strict size)   ; STRICT: found ahead of its size, so under the size-order rule
+ 
+ (defstruct route
+   name step
+@@ -571,6 +574,7 @@
+   "The size of the held term FIT for the size-order rule: by *SIZE-MEASURE* when the term is a
+ conditional that was found ahead of its size, and its tree size otherwise."
+   (let ((term (fit-term fit)))
++    (when (fit-size fit) (return-from rule-size (fit-size fit)))
+     (if (and (fit-strict fit) (eq :app (term-kind term)) (eq 'if (op-name (term-head term))))
+         (ecase *size-measure*
+           (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
+@@ -582,7 +586,7 @@
+   (setf (problem-confirm-limit p)
+         (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p))))))
+ 
+-(defun offer (p term &key (alternatives 1) strict evidence place)
++(defun offer (p term &key (alternatives 1) strict evidence place size)
+   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
+ baseline and it is smaller than what is held already. A term found by one comparison is described
+ by the count of comparisons before it. ALTERNATIVES is given for a term that was put together
+@@ -625,7 +629,8 @@
+              ;; find. The limit set here counts the work up to the step in hand. STEP-PROBLEM
+              ;; sets it again once the cost of that step, which found the term, is known.
+              (set-confirm-limit p)
+-             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
++             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict
++                                               :size (and strict size)))
+              (when strict
+                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
+                              (problem-label p) (ledger-total (search-ledger *search*)) term (nodes (term-size term)))
+@@ -1881,6 +1886,8 @@
+       ;; a requirement that a few supported columns determine can also be solved on those alone
+       (when (and *use-projection* target (not (problem-projected p)) (values-only-p target))
+         (add (projection-route p)))
++      (when (and *use-laws* target (values-only-p target))
++        (add (law-route p)))
+       ;; the index row needs no new space, so it applies at any depth
+       (when (and *use-index* target (values-only-p target))
+         (dolist (leaf (sequence-leaves p type))

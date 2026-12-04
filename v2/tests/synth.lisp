@@ -245,6 +245,43 @@
     (check (problem-solution root))
     (check (find-if #'problem-projected (search-problems *search*)) "the requirement was not projected")))
 
+(deftest test-a-problem-under-a-projection-binds-the-inputs
+  ;; The output counts down from the length of x0, and every length is seen twice with other
+  ;; elements, so the projection route poses the problem on (length x0) alone. Under it the
+  ;; tabulate route poses an element on the space of the output's positions. The leaves there
+  ;; are the index and the term (length x0), and x0 is no leaf. A term over (length x0) is
+  ;; still run by the evaluator when it is offered, so the rows of the element must bind x0.
+  ;; (Until 3 December 2026 they did not, and the evaluator stopped with a Lisp error.)
+  (let* ((*library* '()) (*solvers* '()) (*use-projection* :alone)
+         (*search* (make-search-state)) (*record* nil)
+         (task (read-task 'countdown '((x0 (:seq :int))) '(:seq :int)
+                          '(((()) ()) (((9)) (1)) (((4 9)) (2 1)) (((1 4 9)) (3 2 1))
+                            (((5)) (1)) (((2 5)) (2 1)) (((1 2 5)) (3 2 1)) ((()) ()))))
+         (root (root-problem task (task-rows task))))
+    (setf (problem-routes root) (make-routes root))
+    (advance root 10000000)
+    (check (problem-solution root))
+    (check-equal (vector 4 3 2 1)
+                 (run-term (problem-solution root) (list (cons 'x0 (vector 7 7 7 7)))))
+    (check (find-if (lambda (q)
+                      (and (problem-parent q) (problem-projected (problem-parent q))
+                           (not (eq (problem-space q) (problem-space (problem-parent q))))))
+                    (search-problems *search*))
+           "no problem was posed on a space of its own under the projection")
+    ;; Every problem of the search: the variables of its leaves, or of its requirement when
+    ;; it has no wanted column, have a value on its rows.
+    (dolist (q (search-problems *search*))
+      (let ((rows (requirement-rows q)))
+        (when rows
+          (check (subsetp (mapcar #'term-head
+                                  (if (problem-target q)
+                                      (loop for (term) in (problem-leaves q)
+                                            append (term-variables term))
+                                      (term-variables (problem-requirement q))))
+                          (mapcar #'car (first rows)))
+                 (format nil "the rows of ~a leave a variable without a value"
+                         (problem-label q))))))))
+
 (deftest test-decode-row
   (with-fresh-library
     (flet ((mentions (program word) (search word (string-downcase (format nil "~a" program)))))

@@ -77,6 +77,9 @@ reaches this multiple of the work spent to find it.")
   "The most classes that the banks of one task may store. Memory, not time, is what a deep search
 runs out of first (plan section 8.4), so a task's banks are bounded like its work.")
 (defvar *use-inverses* t)
+(defvar *use-laws* nil
+  "When true, a problem with a target has the law route (law.lisp).")
+(declaim (ftype function law-route))
 (defvar *use-decode* t)
 (defvar *use-index* t)
 (defvar *use-scan* t)
@@ -167,6 +170,14 @@ first: they are terms of its size that the rows cannot tell from it. The owner r
 2 December 2026. Without it a fit found by the early comparison has no rival of its own level on
 record, because nothing stores that level. The pass reaches the candidates whose arguments are
 stored. A fit found before the level below was complete has rivals that it does not reach.")
+(defvar *compare-own-level* nil
+  "When true, a term held under the size-order rule has the level of its own size compared for
+rivals before it is accepted, once every smaller term is ruled out. The comparison is allowed as
+much work as the term took to find, times *CONFIRM-RATIO*, which is the rule that confirms a held
+term. It reads only the classes that are stored already, and nothing is enumerated for it. When
+the work allowed is spent, or the task's budget is, the term is accepted as it would have been.
+The terms of that level that fit are kept as alternates of the held term. When nil the level is
+not compared, and a rival of the term's own size is never met.")
 (defvar *record* nil
   "When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
 and each step as it ends (plan section 7.4). When nil nothing is written. A search does the same
@@ -197,8 +208,11 @@ work either way.")
                             ; that problem's, and it stops when that problem closes
   (ways 1)                  ; how many routes of this one's kind OWNER has: which of them it
                             ; is, is part of naming a fit found here (see PLACE)
-  environments              ; per row, the values of the variables in scope, when the leaves
-                            ; alone do not give them (a problem on a projection)
+  bound                     ; the variables in scope that are not leaves, with their columns,
+                            ; held as LEAVES are. A problem on a projection has some: its
+                            ; leaves are terms over the inputs, it does not search over the
+                            ; inputs, and the evaluator still needs their values. So has
+                            ; every problem under it that has a wanted column of its own
   projected                 ; true for a problem that is already a projection
   alone                     ; true once the problem is solved on its projection alone (*USE-PROJECTION*)
   shared                    ; the bank of this problem's space and leaves, with those who share it
@@ -224,12 +238,18 @@ work either way.")
 
 (defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
 
-(defstruct fit term evidence strict)   ; STRICT: found ahead of its size, so under the size-order rule
+(defstruct fit
+  term evidence
+  strict                    ; found ahead of its size, so under the size-order rule
+  size
+  (own 0))                  ; the work still allowed for comparing the level of its own size
 
 (defstruct route
   name step
   cost                      ; function: the predicted cost of this route's next step
   bound                     ; function: a lower bound on the size of anything it may still find
+  own                       ; function, or nil: is a part of the held term's own level still to
+                            ; be compared by this route? (*COMPARE-OWN-LEVEL*)
   (status :open))
 
 (defun log2 (x) (/ (log (max 1 x)) (log 2)))
@@ -312,14 +332,20 @@ far the search for a smaller term without a conditional had got."
 (defun evidence-owner (p) (or (problem-owner p) p))
 (defun closed-p (p) (or (problem-solution p) (problem-exhausted p) (problem-undetermined p)))
 
+(defun context-variables (p)
+  "The variables in scope at P, each with its column: the leaves of P that are variables, and
+the variables that P has in scope without having them as leaves."
+  (append (remove :var (problem-leaves p) :test-not #'eq
+                                           :key (lambda (leaf) (term-kind (car leaf))))
+          (problem-bound p)))
+
 (defun row-environments (p)
-  "For each row of P's space, the alist from the name of each variable leaf to its value there:
-what a term over P's context is evaluated in on that row."
-  (or (problem-environments p)
-      (loop for r below (problem-n p)
-            collect (loop for (term . column) in (problem-leaves p)
-                          when (eq :var (term-kind term))
-                            collect (cons (term-head term) (svref column r))))))
+  "For each row of P's space, the alist from the name of each variable in scope to its value
+there: what a term over P's context is evaluated in on that row."
+  (let ((variables (context-variables p)))
+    (loop for r below (problem-n p)
+          collect (loop for (term . column) in variables
+                        collect (cons (term-head term) (svref column r))))))
 
 (defun pulled-leaves (map leaves)
   "LEAVES, which are columns of the space that MAP leads to, moved along MAP."
@@ -571,6 +597,7 @@ so far: its place in the search, and the corrections that turn its column into t
   "The size of the held term FIT for the size-order rule: by *SIZE-MEASURE* when the term is a
 conditional that was found ahead of its size, and its tree size otherwise."
   (let ((term (fit-term fit)))
+    (when (fit-size fit) (return-from rule-size (fit-size fit)))
     (if (and (fit-strict fit) (eq :app (term-kind term)) (eq 'if (op-name (term-head term))))
         (ecase *size-measure*
           (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
@@ -578,11 +605,13 @@ conditional that was found ahead of its size, and its tree size otherwise."
 
 (defun set-confirm-limit (p)
   "A held term is confirmed for as long again as it took to find: until P's SPENT has grown by
-*CONFIRM-RATIO* times what it is now."
-  (setf (problem-confirm-limit p)
-        (+ (problem-spent p) (* *confirm-ratio* (max (problem-spent p) (problem-n p))))))
+*CONFIRM-RATIO* times what it is now. The comparison of the term's own level is allowed the same
+work again (*COMPARE-OWN-LEVEL*), so that work is kept with the term."
+  (let ((again (* *confirm-ratio* (max (problem-spent p) (problem-n p)))))
+    (when (problem-held p) (setf (fit-own (problem-held p)) again))
+    (setf (problem-confirm-limit p) (+ (problem-spent p) again))))
 
-(defun offer (p term &key (alternatives 1) strict evidence place)
+(defun offer (p term &key (alternatives 1) strict evidence place size)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. A term found by one comparison is described
 by the count of comparisons before it. ALTERNATIVES is given for a term that was put together
@@ -624,8 +653,9 @@ TERM is now held."
           (t ;; Each term that comes to be held is confirmed for as long again as it took to
              ;; find. The limit set here counts the work up to the step in hand. STEP-PROBLEM
              ;; sets it again once the cost of that step, which found the term, is known.
+             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict
+                                               :size (and strict size)))
              (set-confirm-limit p)
-             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
              (when strict
                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
                              (problem-label p) (ledger-total (search-ledger *search*)) term (nodes (term-size term)))
@@ -989,6 +1019,7 @@ for a conditional."
          (cleared nil)       ; the level up to which every candidate was compared and none fitted
          (comparing nil)     ; the cursor of a comparison in progress
          (in-hand nil)       ; that comparison: (level . which part of it)
+         (own nil)           ; true in a step that compares the held term's own level for rivals
          (pass 1)            ; 1: the candidates the verb tables admit; 2: the others
          ;; labels: of the target, of each class once it is an argument, and what was decided
          (target-labels nil) (signatures (make-hash-table :test 'eq))
@@ -1119,12 +1150,23 @@ for a conditional."
                ;;   :REST     once that level is complete: those that take a class from the
                ;;             passes that had not been compared on.
                ;; For the last two, SPLIT names the level below and WINDOW the ids in question.
-               (let ((mode (and (eq part :all) *vocabulary* *label-mode*))
-                     (first nil))   ; the first candidate of this call that fitted
+               (let* ((mode (and (eq part :all) *vocabulary* *label-mode*))
+                      ;; the first candidate of this call that fitted. In a comparison of the
+                      ;; held term's own level the held term stands for it from the start, so
+                      ;; that every candidate that fits is kept as its rival.
+                      (first (and own (held-term p)))
+                      (rivals (and own (length (gethash first (search-alternates *search*))))))
                  (when (and mode (null target-labels))
                    (setf target-labels (column-labels *vocabulary* target)))
                  (setf in-hand (list level part below))
-                 (flet ((finish (fitted)
+                 (flet ((note-own (how)
+                          ;; what a comparison of the held term's own level came to
+                          (when own
+                            (push (format nil "~a: at ~:d cells, the level of the held term's own size (~d nodes) was compared~a: ~[no rival fits~;a rival fits~:;~:*~d rivals fit~]"
+                                          (problem-label p) (ledger-total ledger) (nodes level) how
+                                          (- (length (gethash first (search-alternates *search*))) rivals))
+                                  (search-notes *search*))))
+                        (finish (fitted)
                           (setf comparing nil pass 1 in-hand nil)
                           (case part
                             (:without (setf zeroed (cons level below)))
@@ -1136,12 +1178,16 @@ for a conditional."
                      ;; once a candidate has fitted, what is left of the pass is compared for
                      ;; its rivals, whether or not P still wants a term. The budget still holds.
                      (when (>= (- (ledger-total ledger) start) budget)
+                       (note-own " until the work allowed ran out")
                        (when first (finish t))
                        (return :working))
                      (unless (or first (active-p p)) (return :working))
                      (unless comparing
                        (setf comparing
                              (make-cursor :size level
+                                          ;; the look-ahead skips every operator at the size of
+                                          ;; the held term, and its rivals are among them
+                                          :every own
                                           :need (and (member part '(:with :passes :rest)) below)
                                           :without (and (eq part :without) below)
                                           :window (and (member part '(:passes :rest))
@@ -1151,7 +1197,11 @@ for a conditional."
                      (multiple-value-bind (op args) (next-candidate bank comparing)
                        (cond ((null op)
                               (cond ((and (eq mode :order) (= pass 1)) (setf comparing nil pass 2))
-                                    (t (finish first) (return :working))))
+                                    (t (note-own (if (eq part :without)
+                                                     ", but for the candidates that take a term of the level below"
+                                                     ""))
+                                       (finish first)
+                                       (return :working))))
                              ;; in the first pass the excluded are passed over; in the second,
                              ;; which only the ordering mode has, the admitted are
                              ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
@@ -1162,7 +1212,10 @@ for a conditional."
                                   (candidate-matches-p op args target (problem-n p))
                                 (charge ledger :compare (+ rows extra))
                                 (when fits
-                                  (push (app-op op (mapcar #'cls-term args)) (gethash first (search-alternates *search*))))))
+                                  ;; the held term is met in the comparison of its own level
+                                  (let ((term (app-op op (mapcar #'cls-term args))))
+                                    (unless (eq term first)
+                                      (push term (gethash first (search-alternates *search*))))))))
                              (t
                               (count-try p)
                               (incf (second (kernel-label-counts *kernel*)))
@@ -1183,6 +1236,20 @@ for a conditional."
                                     ;; operator that is left at this level: none can give a
                                     ;; smaller term. The rivals are among them.
                                     (setf first term (cursor-every comparing) t)))))))))))
+             (own-level-p (&optional (next (funcall next-cost)))
+               ;; Under *COMPARE-OWN-LEVEL*: P holds a term under the size-order rule, every
+               ;; smaller term is ruled out, and a part of the level of the term's own size is
+               ;; still to be compared within the work allowed for that. The parts are those that
+               ;; the classes stored allow: the whole level when the level below it is complete,
+               ;; and otherwise the candidates that take nothing from the level below.
+               (let ((held (problem-held p)))
+                 (and *compare-own-level* held (fit-strict held) (plusp (fit-own held))
+                      target (eq *use-early-comparison* t) (search-alternates *search*)
+                      (let ((size (rule-size held)))
+                        (and (>= (bound) size)
+                             (cond (in-hand (= (first in-hand) size))
+                                   ((= next size) (not (and compared (= compared next))))
+                                   (t (and (ahead-p next) (= (level-above bank next) size)))))))))
              (ahead-p (next)
                ;; is the part of the level after NEXT that takes nothing from NEXT still to be compared?
                (and (eq *use-early-comparison* t) target (null *label-mode*)
@@ -1250,10 +1317,12 @@ for a conditional."
                               (predicted-level-cost shared (problem-n p) (bank-waiting bank)))))
                        (t (predicted-level-cost shared (problem-n p))))))
        :bound #'bound
+       :own #'own-level-p
        :step
        (lambda (budget)
          (let ((start (ledger-total ledger)) (next (funcall next-cost)))
            (when (eq producible :unknown) (setf producible (producible-p bank type)))
+           (setf own (own-level-p next))
            (cond ((not (active-p p)) :exhausted)
                  ;; No term of this bank can have P's type, so no size of it holds a candidate.
                  ;; A pair of integers is such a type when nothing in scope returns a pair: the
@@ -1261,8 +1330,10 @@ for a conditional."
                  ((not producible) :exhausted)
                  ;; nothing is left below the largest cost enumerated, or below the held term
                  ((> next *max-size*) :exhausted)
-                 ((and (problem-held p) (>= (bound) (rule-size (problem-held p)))) :exhausted)
-                 ((< my-done (bank-done bank))
+                 ;; unless a part of the held term's own level is to be compared: one of the three
+                 ;; comparisons below then does it, and nothing is enumerated
+                 ((and (problem-held p) (not own) (>= (bound) (rule-size (problem-held p)))) :exhausted)
+                 ((and (not own) (< my-done (bank-done bank)))
                   ;; another problem on this bank has enumerated this level already
                   (setf my-done (min next (bank-done bank)))
                   (after-level)
@@ -1356,6 +1427,7 @@ output's positions."
          (index (bound-var (problem-depth p) :int))
          (count (hole '?n :int)) (element (hole '?e (second (problem-type p))))
          (length-problem (make-problem :label "length" :space space :leaves (problem-leaves p)
+                                       :bound (problem-bound p)
                                        :type :int :target lengths :depth (problem-depth p)
                                        :hole count
                                        :construct (pull-back p (app 'tabulate count
@@ -1383,6 +1455,7 @@ output's positions."
                         (make-problem :label "element" :space positions
                                       :leaves (cons (cons index index-column)
                                                     (pulled-leaves home (problem-leaves p)))
+                                      :bound (pulled-leaves home (problem-bound p))
                                       :type (second (problem-type p))
                                       :target (element-column (reindex home target) index-column)
                                       :depth (1+ (problem-depth p))
@@ -1479,6 +1552,7 @@ problems share one bank."
                   (make-problem :label "keep, aligned" :space positions :type :bool
                                 :leaves (cons (cons index index-column)
                                               (pulled-leaves home (problem-leaves p)))
+                                :bound (pulled-leaves home (problem-bound p))
                                 :depth (1+ (problem-depth p))
                                 :hole slot
                                 :construct (pull-back p (app 'gather xs (app 'where (app 'length xs)
@@ -1506,6 +1580,7 @@ positions of xs in increasing order: ?keep has an exact target on the positions 
                   (make-problem :label "keep" :space positions :type :bool
                                 :leaves (cons (cons index index-column)
                                               (pulled-leaves home (problem-leaves p)))
+                                :bound (pulled-leaves home (problem-bound p))
                                 :depth (1+ (problem-depth p))
                                 :hole slot
                                 :construct (pull-back p (app 'where (app 'length xs)
@@ -1532,7 +1607,7 @@ enumerated in P's bank: it costs one comparison for each integer class and no ne
        (lambda ()
          (make-problem
           :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
-          :depth (problem-depth p) :environments (problem-environments p)
+          :depth (problem-depth p) :bound (problem-bound p)
           :hole slot :rows (requirement-rows p)
           :requirement (pull-back p (app 'at xs slot))))
        ;; found ahead of its size, so held under the size-order rule
@@ -1569,6 +1644,7 @@ any term of the context that, given to the step with the first element, yields t
                              :leaves (list* (cons acc (reindex back (element-column outputs index -1)))
                                             (cons x (reindex back (element-column inputs index)))
                                             (pulled-leaves back (pulled-leaves home (problem-leaves p))))
+                             :bound (pulled-leaves back (pulled-leaves home (problem-bound p)))
                              :target (reindex back (element-column outputs index))))))))
                (make-start (step-term)
                  ;; on each row with an output, the step applied to the start and the first
@@ -1581,7 +1657,7 @@ any term of the context that, given to the step with the first element, yields t
                    (make-problem
                     :label "start" :space space :leaves (problem-leaves p)
                     :type (term-type acc) :depth depth
-                    :environments (problem-environments p)
+                    :bound (problem-bound p)
                     :baseline (column-bits (map 'simple-vector
                                                 (lambda (r) (svref (svref target r) 0)) rows)
                                            (term-type acc))
@@ -1737,6 +1813,7 @@ is one of WAYS times its place among them."
          (parts (loop for type in types for slot in slots for k from 0
                       collect (make-problem :label (format nil "slot ~d" k)
                                             :space (problem-space p) :leaves (problem-leaves p)
+                                            :bound (problem-bound p)
                                             :type type :depth (problem-depth p)
                                             :hole slot :construct construct
                                             :target (map 'simple-vector (lambda (v) (nth k v)) target)))))
@@ -1803,8 +1880,7 @@ only leaves. GROUPS gives the group of each row of P."
          (first-row (let ((rows (make-array count :initial-element nil)))
                       (dotimes (r n rows)
                         (unless (svref rows (svref groups r)) (setf (svref rows (svref groups r)) r)))))
-         (pick (lambda (column) (map 'simple-vector (lambda (r) (svref column r)) first-row)))
-         (environments (row-environments p)))
+         (pick (lambda (column) (map 'simple-vector (lambda (r) (svref column r)) first-row))))
     (make-problem :label (format nil "~a, as a function of ~{~a~^ and ~}" (problem-label p)
                                  (mapcar #'cls-term classes))
                   :space (make-space count :name :groups)
@@ -1812,7 +1888,7 @@ only leaves. GROUPS gives the group of each row of P."
                   :type (problem-type p) :depth (problem-depth p)
                   :hole (problem-hole p) :construct (problem-requirement p)
                   :target (funcall pick (problem-target p))
-                  :environments (map 'list (lambda (r) (nth r environments)) first-row)
+                  :bound (pulled-leaves first-row (context-variables p))
                   :projected t)))
 
 (defun projection-route (p)
@@ -1881,6 +1957,8 @@ nothing."
       ;; a requirement that a few supported columns determine can also be solved on those alone
       (when (and *use-projection* target (not (problem-projected p)) (values-only-p target))
         (add (projection-route p)))
+      (when (and *use-laws* target (values-only-p target))
+        (add (law-route p)))
       ;; the index row needs no new space, so it applies at any depth
       (when (and *use-index* target (values-only-p target))
         (dolist (leaf (sequence-leaves p type))
@@ -1948,15 +2026,21 @@ is held: the open routes that could still find a smaller one. They stay live unt
 the held term has cost as much as finding it. For a term held under the size-order rule there is
 one more condition, and it has no such limit: the leaf route must have ruled out every smaller
 term. While it has not, all the routes that could find a smaller term stay live, so that the
-cheapest of them is still tried first."
+cheapest of them is still tried first. When none of those is left, a route that has a part of the
+held term's own level to compare is live (*COMPARE-OWN-LEVEL*)."
   (let ((open (open-routes p)) (held (problem-held p)))
     (if (null held)
         open
         (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (rule-size held)))
                                      open)))
-          (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
-                ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
-                (t '()))))))
+          (or (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
+                    ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
+                    (t '()))
+              (remove-if-not #'own-level-pending-p open))))))
+
+(defun own-level-pending-p (route)
+  "True when ROUTE still has a part of the held term's own level to compare for rivals."
+  (and (route-own route) (funcall (route-own route))))
 
 (defun smaller-terms-ruled-out-p (p held)
   "True when P's leaf route has enumerated every size below that of the term HELD. It has not
@@ -2009,7 +2093,11 @@ also makes P's routes, and what that costs is part of the step."
       (let* ((route (first (sort (copy-list (live-routes p)) #'<
                                  :key (lambda (r) (funcall (route-cost r))))))
              (predicted (and (or *trace-steps* *record*) (funcall (route-cost route))))
-             (status (funcall (route-step route) budget)))
+             ;; A step for the held term's own level has the work still allowed for that, or
+             ;; what is left of the budget if that is less: the comparison ends with either.
+             (own (and (own-level-pending-p route) (problem-held p)))
+             (status (funcall (route-step route)
+                              (if own (setf (fit-own own) (min budget (fit-own own))) budget))))
         (when *record*
           (record-step p route predicted (- (ledger-total (search-ledger *search*)) before)
                        (- (search-classes *search*) classes) (eq status :exhausted)))
@@ -2017,7 +2105,9 @@ also makes P's routes, and what that costs is part of the step."
           (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
                   (problem-label p) (route-name route) predicted (- (ledger-total (search-ledger *search*)) before)
                   (ledger-total (search-ledger *search*)) (held-term p)))
-        (incf (problem-spent p) (max 1 (- (ledger-total (search-ledger *search*)) before)))
+        (let ((cost (max 1 (- (ledger-total (search-ledger *search*)) before))))
+          (incf (problem-spent p) cost)
+          (when own (decf (fit-own own) cost)))
         ;; A term that came to be held in this step was found by the work of this step too. The
         ;; limit that OFFER set did not count it, so a step that cost more than all the steps
         ;; before it left no confirmation at all: the term was accepted at once, with routes

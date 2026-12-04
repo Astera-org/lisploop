@@ -1,0 +1,87 @@
+The default search returns no program for 18 of the 87 held-out tasks of four functions.
+
+The conservation solver on those, both sides up to size 4, 50M cells a task:
+   task-0029    5,265,613 cells  made from zip_add(shift1(filter_even(shift1(ys))), xs)
+      nothing returned
+   task-0035    4,030,842 cells  made from max(len(zip_add(xs, ys)), count_pos(xs))
+      nothing returned
+   task-0050    3,520,947 cells  made from len(init(take_n(max_el(ys), xs)))
+      nothing returned
+   task-0074    4,071,882 cells  made from reverse(shift1(zip_add(odds_idx(xs), ys)))
+      law (= (reverse (shift1 y)) (zip_add ys (odds_idx xs)))
+      returned (reverse (shift1 (reverse (reverse (zip_add ys (odds_idx xs)))))), right on 100 of 100
+   task-0122    2,844,994 cells  made from filter_even(neg_all(mul_k(min_el(xs), xs)))
+      nothing returned
+   task-0248    4,443,575 cells  made from zip_mul(xs, map_adj_add(drop2(zip_add(ys, xs))))
+      nothing returned
+   task-0308    6,314,660 cells  made from reverse(zip_sub(add_k(head(xs), xs), ys))
+      nothing returned
+   task-0464    5,334,419 cells  made from reverse(running_max(zip_mul(xs, inc_all(ys))))
+      nothing returned
+   task-0665    2,491,626 cells  made from running_sum(zip_sub(ys, odds_idx(shift1(ys))))
+      nothing returned
+   task-0668    4,130,645 cells  made from init(abs_all(zip_add(ys, running_max(ys))))
+      nothing returned
+   task-0704    5,158,906 cells  made from filter_neg(cons(inc(head(ys)), xs))
+      nothing returned
+   task-0740    3,944,326 cells  made from sq(dbl(sum(zip_add(ys, xs))))
+      nothing returned
+   task-0902    4,493,530 cells  made from shift1(init(zip_sub(xs, zip_add(ys, ys))))
+      nothing returned
+   task-0938    2,566,908 cells  made from map_adj_add(reverse(zip_mul(xs, evens_idx(xs))))
+      nothing returned
+   task-0950    3,954,105 cells  made from sq_all(cons(max_el(sq_all(xs)), xs))
+      nothing returned
+   task-1001    4,007,859 cells  made from max(last(ys), sum(zip_mul(ys, xs)))
+      nothing returned
+   task-1034    4,447,328 cells  made from init(running_sum(zip_sub(xs, filter_odd(ys))))
+      nothing returned
+   task-1100    4,924,475 cells  made from filter_pos(mul_k(min_el(ys), zip_add(xs, xs)))
+      nothing returned
+   in all: sound 1, impostor 0, 75,946,640 cells
+
+The conservation solver on those, both sides up to size 5, 50M cells a task:
+   task-0029   50,000,000 cells  made from zip_add(shift1(filter_even(shift1(ys))), xs)
+      nothing returned
+   task-0035   50,000,000 cells  made from max(len(zip_add(xs, ys)), count_pos(xs))
+      nothing returned
+   task-0050    3,546,707 cells  made from len(init(take_n(max_el(ys), xs)))
+      law (= (- y (length (drop2 xs))) (min 1 (max_el ys)))
+      returned (+ (length (drop2 xs)) (min 1 (max_el ys))), right on 71 of 100
+   task-0074    4,071,882 cells  made from reverse(shift1(zip_add(odds_idx(xs), ys)))
+      law (= (reverse (shift1 y)) (zip_add ys (odds_idx xs)))
+      returned (reverse (shift1 (reverse (reverse (zip_add ys (odds_idx xs)))))), right on 100 of 100
+   task-0122   14,314,680 cells  made from filter_even(neg_all(mul_k(min_el(xs), xs)))
+      law (= (neg_all y) (filter_even (mul_k (min_el xs) xs)))
+      returned (neg_all (filter_even (mul_k (min_el xs) xs))), right on 100 of 100
+   task-0248   50,000,000 cells  made from zip_mul(xs, map_adj_add(drop2(zip_add(ys, xs))))
+      nothing returned
+   task-0308   50,000,000 cells  made from reverse(zip_sub(add_k(head(xs), xs), ys))
+      nothing returned
+   task-0464   48,791,369 cells  made from reverse(running_max(zip_mul(xs, inc_all(ys))))
+      law (= (reverse y) (running_max (zip_mul xs (inc_all ys))))
+      returned (reverse (running_max (zip_mul xs (inc_all ys)))), right on 100 of 100
+   task-0665   30,974,401 cells  made from running_sum(zip_sub(ys, odds_idx(shift1(ys))))
+      nothing returned
+   task-0668   50,000,000 cells  made from init(abs_all(zip_add(ys, running_max(ys))))
+      nothing returned
+   task-0704   50,000,000 cells  made from filter_neg(cons(inc(head(ys)), xs))
+      nothing returned
+   task-0740   43,455,413 cells  made from sq(dbl(sum(zip_add(ys, xs))))
+      law (= (/ y (dbl (inc 1))) (sq (sum (zip_add xs ys))))
+      returned (* (dbl (inc 1)) (sq (sum (zip_add xs ys)))), right on 100 of 100
+   task-0902   31,914,189 cells  made from shift1(init(zip_sub(xs, zip_add(ys, ys))))
+      law (= (reverse (shift1 (reverse y))) (init (zip_sub xs (dbl_all ys))))
+      returned (reverse (reverse (shift1 (reverse (reverse (init (zip_sub xs (dbl_all ys)))))))), right on 100 of 100
+   task-0938    6,060,251 cells  made from map_adj_add(reverse(zip_mul(xs, evens_idx(xs))))
+      law (= (reverse y) (map_adj_add (zip_mul xs (evens_idx xs))))
+      returned (reverse (map_adj_add (zip_mul xs (evens_idx xs)))), right on 100 of 100
+   task-0950   50,000,000 cells  made from sq_all(cons(max_el(sq_all(xs)), xs))
+      nothing returned
+   task-1001   50,000,000 cells  made from max(last(ys), sum(zip_mul(ys, xs)))
+      nothing returned
+   task-1034   50,000,000 cells  made from init(running_sum(zip_sub(xs, filter_odd(ys))))
+      nothing returned
+   task-1100   50,000,000 cells  made from filter_pos(mul_k(min_el(ys), zip_add(xs, xs)))
+      nothing returned
+   in all: sound 6, impostor 1, 683,128,892 cells

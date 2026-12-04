@@ -52,6 +52,15 @@
 ;;;              kept for counts (the plan's price of a name, section 7.1, change 5). It needs
 ;;;              gates/results/x4-plain.txt. The counts enter the bits of a fit only: the
 ;;;              library keeps its order and the enumeration is that of the early arm.
+;;;   laws       early, with the law route (*USE-LAWS*, law.lisp): a law of the task that has
+;;;              the wanted value in it is looked for, and solved for that value with the
+;;;              solvers of the integers and of the library (LAW-SOLVERS in common.lisp). Not
+;;;              an arm of the plan. The solvers of the library are found once, before the
+;;;              tasks, and their work is printed and not counted in any task.
+;;;   own        early, with the level of a held term's own size compared for rivals before a
+;;;              term held under the size-order rule is accepted (*COMPARE-OWN-LEVEL*). Not an
+;;;              arm of the plan.
+;;;   laws-own   laws, with the same comparison
 ;;; The plain arm runs every task. The others run the held-out tasks only.
 ;;; Each arm writes one line for each task to gates/results/x4-ARM.txt.
 ;;;
@@ -140,7 +149,8 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
 
 (defun library-order (arm names)
   (ecase arm
-    ((:plain :early :bylevel :ordered :labels :types :tentative :names :use) names)
+    ((:plain :early :bylevel :ordered :labels :types :tentative :names :use :laws :own :laws-own)
+     names)
     (:shuffled1 (shuffled names 20261201))
     (:shuffled2 (shuffled names 20261202))
     (:counts (by-counts names))))
@@ -149,7 +159,11 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
   "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
   (let ((*library* (copy-list names))
         (*use-early-comparison* (cond ((eq arm :bylevel) :level)
-                                      ((member arm '(:early :ordered :labels :types :tentative :names :use)) t)))
+                                      ((member arm '(:early :ordered :labels :types :tentative :names :use
+                                                     :laws :own :laws-own))
+                                       t)))
+        (*use-laws* (and (member arm '(:laws :laws-own)) t))
+        (*compare-own-level* (and (member arm '(:own :laws-own)) t))
         (*price-by-names* (case arm (:names t) (:use :use)))
         (*label-mode* (case arm (:ordered :order) (:labels :filter)))
         (*defer-mode* (case arm (:types :types) (:tentative :labels))))
@@ -162,7 +176,8 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
       (let ((n (ignore-errors (parse-integer argument))))
         (cond (n (push n numbers))
               ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative"
-                                  "shuffled1" "shuffled2" "counts" "names" "use")
+                                  "shuffled1" "shuffled2" "counts" "names" "use" "laws" "own"
+                                  "laws-own")
                        :test #'string=)
                (push (intern (string-upcase argument) :keyword) arms)))))
     (values (or (nreverse arms) '(:plain)) (nreverse numbers))))
@@ -181,9 +196,15 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
       (setf *vocabulary* (apply #'build-vocabulary names (vocabulary-options)))
       (format t "~%The vocabulary, built once: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds *vocabulary*)
               (vocabulary-cells *vocabulary*) (vocabulary-notes *vocabulary*)))
+    (when (intersection arms '(:laws :laws-own))
+      (multiple-value-bind (solvers work) (law-solvers names)
+        (setf *law-solvers* solvers)
+        (format t "~%The solvers for the law route, found once: ~d, of which ~d are of library functions (~:d cells)~%"
+                (length solvers) (- (length solvers) (length *solvers*) 1) work)))
     (dolist (arm arms)
-      (setf (kernel-label-counts *kernel*) (list 0 0 0) (kernel-defer-counts *kernel*) (list 0 0 0))
+      (reset-tallies)
       (let ((rows '()) (t0 (get-internal-real-time)) (kinds '())
+            (compared (list 0 0 0 0)) (tasks-compared 0)
             (names (library-order arm names))
             (tasks (if (eq arm :plain) tasks (remove-if-not #'btask-held tasks))))
         (when (eq arm :use)
@@ -212,6 +233,9 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
                                          (btask-held-out b))))
                    (verdict (verdict outcome score (length (btask-held-out b)))))
               (push (list b verdict (outcome-work outcome) (outcome-seconds outcome)) rows)
+              (let ((counts (own-level-notes outcome)))
+                (when (plusp (first counts)) (incf tasks-compared))
+                (setf compared (mapcar #'+ compared counts)))
               (when (btask-held b)
                 (loop for (kind . amount) in (ledger-counts (kernel-last-ledger *kernel*))
                       do (incf (getf kinds kind 0) amount)))
@@ -227,6 +251,10 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
         (when (member arm '(:early :types :tentative))
           (format t "candidates put off to a later pass ~:d; answers found between two passes of the level below ~d, and before that level was enumerated ~d~%"
                   (first (kernel-defer-counts *kernel*)) (second (kernel-defer-counts *kernel*)) (third (kernel-defer-counts *kernel*))))
+        (when (member arm '(:own :laws-own)) (print-own-level-counts compared tasks-compared))
+        (when (member arm '(:laws :laws-own))
+          (format t "laws seen ~:d, of which ~:d were solved for the wanted value and ~:d gave a term that met the rows~%"
+                  (first (kernel-law-counts *kernel*)) (second (kernel-law-counts *kernel*)) (third (kernel-law-counts *kernel*))))
         (format t "~28a ~6a ~6a ~10a ~9a ~9a ~16a ~9a ~8a~%" "tasks" "count" "sound" "impostors" "underdet." "unsolved"
                 "cells" "seconds" "median s")
         (flet ((line (label chosen)

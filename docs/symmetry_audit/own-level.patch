@@ -1,0 +1,111 @@
+--- a/v2/synth.lisp
++++ b/v2/synth.lisp
+@@ -170,6 +170,11 @@
+ 2 December 2026. Without it a fit found by the early comparison has no rival of its own level on
+ record, because nothing stores that level. The pass reaches the candidates whose arguments are
+ stored. A fit found before the level below was complete has rivals that it does not reach.")
++(defvar *compare-own-level* nil
++  "When true, a term held under the size-order rule is accepted only when the leaf route has
++compared the level of its own size as well as the levels below it, and the terms of that size
++that fit are kept as its alternates: they are its rivals. When nil only the levels below it are
++compared, and a rival of its own size is never met.")
+ (defvar *record* nil
+   "When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
+ and each step as it ends (plan section 7.4). When nil nothing is written. A search does the same
+@@ -589,6 +594,20 @@
+           (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
+         (term-size term))))
+ 
++(defun may-change-p (bound held &optional leaf)
++  "True when a route whose next term costs at least BOUND could still change what becomes of the
++held term HELD: it could find a smaller term. LEAF is true for the leaf route, which under
++*COMPARE-OWN-LEVEL* could also still meet a rival of a strict term at that term's own size."
++  (if (and leaf *compare-own-level* (fit-strict held))
++      (<= bound (rule-size held))
++      (< bound (rule-size held))))
++
++(defun lookahead-limit (held)
++  "The largest size of a term that the enumeration still has a use for while HELD is held: one
++node less than HELD, and the size of HELD itself when its own level is to be compared."
++  (let ((below (1- (term-size (fit-term held)))))
++    (if (and *compare-own-level* (fit-strict held)) (max below (rule-size held)) below)))
++
+ (defun set-confirm-limit (p)
+   "A held term is confirmed for as long again as it took to find: until P's SPENT has grown by
+ *CONFIRM-RATIO* times what it is now."
+@@ -736,7 +755,7 @@
+                                   (and (problem-target q) (problem-held q)
+                                        (let ((onward (cdr (assoc (op-res op) (reach q size) :test #'equal))))
+                                          (or (null onward)
+-                                             (> (+ size onward) (1- (term-size (held-term q))))))))
++                                             (> (+ size onward) (lookahead-limit (problem-held q)))))))
+                                 active)
+                          (setf (shared-pruned shared) t))))))))))
+ 
+@@ -1190,13 +1209,21 @@
+                                   ;; a term that is now held has the rest of the pass compared
+                                   ;; for its rivals; one that was passed over has not
+                                   (let ((term (app-op op (mapcar #'cls-term args))))
+-                                    (unless (and (offer p term) *finish-the-level* (search-alternates *search*))
+-                                      (finish t)
+-                                      (return :working))
+-                                    ;; the term is held, so the look-ahead would now skip every
+-                                    ;; operator that is left at this level: none can give a
+-                                    ;; smaller term. The rivals are among them.
+-                                    (setf first term (cursor-every comparing) t)))))))))))
++                                    (cond ((and (offer p term) *finish-the-level* (search-alternates *search*))
++                                           ;; the term is held, so the look-ahead would now skip
++                                           ;; every operator that is left at this level: none can
++                                           ;; give a smaller term. The rivals are among them.
++                                           (setf first term (cursor-every comparing) t))
++                                          ;; a term of the size of the strict term that is held
++                                          ;; is a rival of it, and so is every later one
++                                          ((and *compare-own-level* (search-alternates *search*)
++                                                (problem-held p) (fit-strict (problem-held p))
++                                                (not (eq term (held-term p)))
++                                                (>= (term-size term) (rule-size (problem-held p))))
++                                           (push term (gethash (held-term p) (search-alternates *search*)))
++                                           (setf first (held-term p) (cursor-every comparing) t))
++                                          (t (finish t)
++                                             (return :working)))))))))))))
+              (ahead-p (next)
+                ;; is the part of the level after NEXT that takes nothing from NEXT still to be compared?
+                (and (eq *use-early-comparison* t) target (null *label-mode*)
+@@ -1275,7 +1302,7 @@
+                  ((not producible) :exhausted)
+                  ;; nothing is left below the largest cost enumerated, or below the held term
+                  ((> next *max-size*) :exhausted)
+-                 ((and (problem-held p) (>= (bound) (rule-size (problem-held p)))) :exhausted)
++                 ((and (problem-held p) (not (may-change-p (bound) (problem-held p) t))) :exhausted)
+                  ((< my-done (bank-done bank))
+                   ;; another problem on this bank has enumerated this level already
+                   (setf my-done (min next (bank-done bank)))
+@@ -1973,7 +2000,9 @@
+   (let ((open (open-routes p)) (held (problem-held p)))
+     (if (null held)
+         open
+-        (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (rule-size held)))
++        (let ((rivals (remove-if-not (lambda (r)
++                                       (may-change-p (funcall (route-bound r)) held
++                                                     (eq :leaf (route-name r))))
+                                      open)))
+           (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
+                 ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
+@@ -1983,7 +2012,7 @@
+   "True when P's leaf route has enumerated every size below that of the term HELD. It has not
+ when it stopped first at the largest size a bank enumerates, or at the bound on stored classes."
+   (let ((leaf (find :leaf (problem-routes p) :key #'route-name)))
+-    (or (null leaf) (>= (funcall (route-bound leaf)) (rule-size held)))))
++    (or (null leaf) (not (may-change-p (funcall (route-bound leaf)) held t)))))
+ 
+ (defun settle (p)
+   "Close P if no route is left that could change its answer: accept the held term, or mark P
+--- a/v2/gates/common.lisp
++++ b/v2/gates/common.lisp
+@@ -117,3 +117,6 @@
+                                 :op-names '(+ - * / mod) :constants '((:int 0 1)) :max-size 7)))
+     (multiple-value-bind (library work) (library-solvers names)
+       (values (append integer (list double) library) work))))
++
++;;; scratch copy only: the switch of the own-level comparison, from the environment
++(setf *compare-own-level* (and (sb-ext:posix-getenv "OWN_LEVEL") t))

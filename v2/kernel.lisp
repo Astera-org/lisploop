@@ -54,6 +54,9 @@
   ;; Candidates that the verb tables excluded, candidates compared, and answers that the tables
   ;; had excluded and the fallback found (vocab.lisp, synth.lisp).
   (label-counts (list 0 0 0))
+  ;; Laws that the law route saw, laws that it could solve for the wanted value, and terms so
+  ;; found that met their requirement (law.lisp).
+  (law-counts (list 0 0 0))
   ;; the ledger of the last SOLVE-TASK, for reading its work by kind
   last-ledger)
 
@@ -63,7 +66,8 @@
   "Set the tallies of KERNEL back to zero."
   (setf (kernel-offers-refused kernel) 0
         (kernel-defer-counts kernel) (list 0 0 0)
-        (kernel-label-counts kernel) (list 0 0 0))
+        (kernel-label-counts kernel) (list 0 0 0)
+        (kernel-law-counts kernel) (list 0 0 0))
   kernel)
 
 (defun copy-table (table)

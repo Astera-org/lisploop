@@ -1,10 +1,10 @@
 # The topology-geometry kernel (`v2/`)
 
-This directory holds the kernel written from `../docs/plan_v2c.md`. It is about 5,800 lines of Common Lisp, where the original kernel in `../v1/` is about 17,800. Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
+This directory holds the kernel written from `../docs/plan_v2c.md`. It is about 6,000 lines of Common Lisp, where the original kernel in `../v1/` is about 17,800. Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
 
 This file says what is true now: what is built, what each experiment gives today, what is open, and what is not built. How each thing was reached (your rulings in your words, figures before and after, what was tried and dropped) is in the dated notes under `notes/`, which are listed at the end. When a result changes, the figure here is changed in place and the story goes into a note.
 
-## Where things stand (3 December 2026)
+## Where things stand (4 December 2026)
 
 The plan has nine experiments (§11.2) in four stages (§11.3). X4 is the last one measured, and you relaxed its gate on 3 December. The next work in this file's terms is X7, reflection.
 
@@ -20,27 +20,31 @@ The plan has nine experiments (§11.2) in four stages (§11.3). X4 is the last o
 | X8 | Self-description (exploratory, no gate). | | Not started. |
 | X9 | Search across spaces: a hole that has the type of a map. | C | Not started. Maps are columns now, which it needs; no operator reads one. |
 
-The figures in this file are of the kernel with the scheduler's predictions of cost corrected, at your ruling of 3 December. That is the one change to the kernel since commit `01e2eb3`. It changes the order in which every search works. What the figures were before it is in `notes/scheduler-predictions-2026-12-03.md`.
+The figures in this file are of the kernel with the scheduler's predictions of cost corrected, at your ruling of 3 December. That correction changes the order in which every search works, and what the figures were before it is in `notes/scheduler-predictions-2026-12-03.md`. Two changes made after it move none of the figures of X1 to X4: the law route, which is off by default, and a mend to the problems that are posed under a projection. With both in the kernel, the default search of X4 does the same 1,814,944,227 cells as before, and each spec of the ladder does the same cells as before (measured on 4 December, `notes/laws-and-symmetry-2026-12-03.md`).
 
 | Measure | Today |
 |:-------------------------------|:-------------------------------------------------------------------|
-| Tests | 84, all passing (`make test`) |
-| Kernel | 18 files, about 5,800 lines; 2,065 points on `../measure_complexity.sh` (the mean of cyclomatic and cognitive complexity), of which `synth.lisp` is 759 |
+| Tests | 89, all passing (`make test`) |
+| Kernel | 19 files, about 6,000 lines; 2,125 points on `../measure_complexity.sh` (the mean of cyclomatic and cognitive complexity), of which `synth.lisp` is 763 and `law.lisp` is 56 |
 | X3, the ladder of 16 specs | 11 sound, 5 not determined, 0 impostors; 161 million cells, 10 seconds |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds |
 | X4, with passes by type and verb tables (arm 6) | 298 sound, 2 impostors, 22 not determined, 17 unsolved; 1,771 million cells, 50 seconds |
+| The panel for symmetry and reorientation, the default search on 227 held-out tasks | 135 sound, 1 impostor, 4 not determined, 87 unsolved; 4,751 million cells, 188 seconds |
+| The panel, with the law route switched on | 153 sound, 3 impostors, 2 not determined, 69 unsolved; 3,924 million cells, 154 seconds |
 
 Work is counted in *cells*: one cell is one operator applied on one row. Four words are used for what a search returns. A program is *sound* when it is right on every held-out row. An *impostor* is a program returned as the answer that fits the given rows and fails held-out rows. A task is *not determined* when the kernel reports that its rows do not decide the answer, and *unsolved* when the budget ends with nothing to return.
 
-The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`.
+The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`. The two rows of the panel were measured on 4 December (`notes/laws-and-symmetry-2026-12-03.md`).
 
 ## Asked of you now
 
-Everything open is sorted under "Open questions, sorted" below. Three things there wait for a word from you.
+Everything open is sorted under "Open questions, sorted" below. Five things wait for a word from you. The last two are readings of mine of your rulings of 3 December on the law route. Neither blocks anything, because the route is off by default.
 
 1. **Whether to build a new task set for reflection, and of what kind.** It is item 1 of "To decide before reflection is built further". The battery and the ladder cannot test what reflection is for, and most of the parked questions wait on the same set.
 2. **Whether I read "grouping readers of record" as you meant it.** Your ruling of 2 December said "If this means grouping readers of record, then do that." That phrase is not in the record of my session. I took it for the audit's group-by readers of the record, and built those (`reflect.lisp`).
 3. **Whether to measure, and then retire, the arms that lost their test and are still in the kernel.** It is item 3 of the same list.
+4. **Whether a term found ahead of its size is to have the level of its own size compared for rivals.** That was the question, and you wrote "Probably better to keep the current behavior; compare for rivals." I read it as leaving the kernel as it was, in which that level is not compared, and changed no code. If you meant that it is to be compared, the exact comparison is written as a patch and measured: it removes every impostor of the panel, and on X4 it gives 283 sound tasks where the default search gives 297. A bounded form of it is not built, and I would build and measure that next at your word. The figures are under "The panel for symmetry and reorientation" below.
+5. **Whether a term from a law is sized by the law or by its own nodes.** The question was "Is a term from a law sized by the law?", and you wrote "Yes, size it by itself." I read it as a yes, so the default sizes the term by the law. Sized by its own nodes the route solves 149 tasks of the panel where it solves 153, with the same impostors. The setting is `*law-size*`, and the other value is one word.
 
 ## How to run it
 
@@ -52,7 +56,7 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 84 tests, a few seconds. |
+| `make test` | The contracts: 89 tests, a few seconds. |
 | `make gates` | X1, X2 and X3. Each exits with a code other than 0 when it does not pass. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
@@ -61,10 +65,12 @@ The tests, the gates and the experiments:
 | `make x4` | Experiment X4: arms 1, 2 and 6, each in a process of its own. Several minutes. |
 | `make x4-all` | All ten arms of X4. About seventeen minutes. |
 | `make record` | The record of a search as two spaces, and what the readers of it give. A minute. |
+| `make symmetry` | The panel for symmetry and reorientation: its held-out half in three arms, each in a process of its own. Not a gate. About ten minutes. |
 | `make tasks` | Writes the task files of the library and the battery to `gates/results/tasks/`. |
+| `make symmetry-tasks` | Writes the task file of the panel for symmetry and reorientation to the same place. `make symmetry` runs it when the file is absent. |
 | `make baselines` | Regenerates and verifies the baseline data in `../baselines/`. `make baselines-full` does all of it. |
 
-`sbcl --script gates/x4.lisp ARM` runs one arm of X4; `plain`, `early` and `tentative` are arms 1, 2 and 6. Eight targets read `gates/library.sexp`: `x4`, `record`, `predictions`, `naming`, `unfound`, `vocabulary`, `ceiling` and `anatomy`.
+`sbcl --script gates/x4.lisp ARM` runs one arm of X4; `plain`, `early` and `tentative` are arms 1, 2 and 6, and `laws` is arm 2 with the law route switched on. `sbcl --script gates/symmetry.lisp ARM` runs one arm of the panel (`off`, `law` or `term`), and with the word `all` after the arm it runs both halves of the panel. Ten targets read `gates/library.sexp`: `x4`, `record`, `predictions`, `naming`, `unfound`, `vocabulary`, `ceiling`, `anatomy`, `symmetry-tasks` and `symmetry`.
 
 The other targets are measurements, not gates. They are listed here under the note that describes them.
 
@@ -101,6 +107,10 @@ In `notes/scheduler-predictions-2026-12-03.md`:
 
 - `make predictions`: what each step of the default search cost, beside what its route predicted, by what the step did. About a minute.
 
+In `notes/laws-and-symmetry-2026-12-03.md`:
+
+- `make symmetry`: the panel, family by family, in its three arms.
+
 ## What is here
 
 The whole structure is the four nouns of the plan's §5.2. A **space** is a finite set of rows. A **column** has one cell for each row. A **term** is an operator applied to terms, and is stored once. A **class** is all the terms that denote one column on a space.
@@ -109,36 +119,38 @@ The whole structure is the four nouns of the plan's §5.2. A **space** is a fini
 |:---------------------|-------:|:-------------------------------------------------------|:-------------|
 | `ledger.lisp` | 61 | Exact accounting of work, carried over from `v1/vm.lisp`. | §9 |
 | `values.lisp` | 201 | Cells and types. A cell is a value, which may be a term; a reference to a row of a space; or a status. The statuses are `none` (nothing to hold, and nothing went wrong), a fault, out of fuel, and pending. | §5.2, §7.1 |
-| `kernel.lisp` | 84 | The tables that outlive a search, as one struct: the definitions of the operators, the table that stores each term once, the numbering of spaces, and the tallies that the gates read. `*kernel*` is the kernel in force, and `fresh-kernel` gives one with the same operators and no terms. The table of terms holds its terms weakly, so a long process does not keep every term it ever built. | §5.2 |
+| `kernel.lisp` | 88 | The tables that outlive a search, as one struct: the definitions of the operators, the table that stores each term once, the numbering of spaces, and the tallies that the gates read. `*kernel*` is the kernel in force, and `fresh-kernel` gives one with the same operators and no terms. The table of terms holds its terms weakly, so a long process does not keep every term it ever built. | §5.2 |
 | `ops.lisp` | 270 | The operators: `+ - * / mod < =`; `if` and `try`, which do not evaluate every argument; the six on sequences (`length`, `at`, `tabulate`, `fold`, `scan`, `where`); pairs and `call`. Arithmetic works on the integers and on prime fields. `/` rounds down, as Python's does. Also which library definitions are in scope. | §7.1 |
 | `terms.lisp` | 315 | Terms stored once, with variables, constants, applications, lambdas and holes. A term has no cost of its own: `term-size` reads its size under the prices in force. | §5.2 |
 | `eval.lisp` | 132 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: requirements are checked with it and every finished program is verified with it. | §7.1 |
 | `store.lisp` | 690 | Spaces, and maps between them as ordinary columns; re-index and collect along a map; the group-by and the dependency test; banks of classes; evaluation by column; enumeration in order of cost, which can be stopped and resumed with the same result; and a count of what each operator has cost in the search in hand, from which a step is predicted. | §5, §7.2 |
 | `codec.lisp` | 230 | A prefix code for terms, directed by types. It gives a term its length in bits. The design is v1's; the prices are not. | §9 |
 | `laws.lisp` | 252 | Laws from collisions, certification on finite domains, and rewriting by kept laws. | §5.3, §8.3 |
-| `reorient.lisp` | 227 | Table-based operator/term inversion (one-step ends-means reorientation): inverses and their guards from an operator's table. | §5.3, §7.2 |
+| `reorient.lisp` | 230 | Table-based operator/term inversion (one-step ends-means reorientation): inverses and their guards from an operator's table. | §5.3, §7.2 |
 | `evidence.lisp` | 63 | The three grades of a claim, and certificates that lapse when a definition they depend on changes. The rule is v1's. | §5.5 |
 | `vocab.lisp` | 518 | Words and verb tables: probe rows, candidate words, their score, the choice of words, the tables, and the test of a candidate on labels before it is evaluated. | §6.4, §6.5 |
 | `probe.lisp` | 143 | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
-| `synth.lisp` | 2,036 | The synthesizer: problems and their requirements, the routes, the scheduler, and the rules of acceptance. The state of one search is one struct, and `*search*` is the search in hand. | §5.6, §7.2 |
+| `synth.lisp` | 2,058 | The synthesizer: problems and their requirements, the routes, the scheduler, and the rules of acceptance. The state of one search is one struct, and `*search*` is the search in hand. | §5.6, §7.2 |
+| `law.lisp` | 162 | The law route, which is off by default. A relation that holds on every row of a problem and has the wanted value inside it is found as two classes with one column, and is solved for the wanted value by composing the solvers of `reorient.lisp` through a term. | §5.3; §10, risk 2 |
 | `record.lisp` | 124 | The record of a search as two spaces of the store: the problems posed and the steps taken. | §7.4 |
 | `reflect.lisp` | 173 | Readers of the record: what each route's steps cost beside what it predicted, which constructs pose problems that get solved, and how often each operator is used in accepted answers. | §7.4 |
 | `task.lisp` | 244 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
 | `library.lisp` | 61 | The library as a file that outlives a process. | §7.5 |
 
-Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order.
+Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order. `wc -l *.lisp` gives 6,033 lines in all.
 
-`tests/` holds the contracts. `gates/` holds the scripts behind the make targets. `gates/ladder.lisp` reads the 16 specs and scores them on held-out rows, and `gates/make-tasks.py` writes the task files for the library and the battery. The baselines of X1 to X3 were recorded from `v1/` before this kernel was written, and are in `../baselines/`.
+`tests/` holds the contracts. `gates/` holds the scripts behind the make targets. `gates/ladder.lisp` reads the 16 specs and scores them on held-out rows, `gates/make-tasks.py` writes the task files for the library and the battery, and `gates/make-symmetry-tasks.py` writes the panel for symmetry and reorientation. The baselines of X1 to X3 were recorded from `v1/` before this kernel was written, and are in `../baselines/`.
 
 ## How a search works
 
 **A problem and its requirement.** Every problem has a requirement, which is a Boolean term with a hole (§5.6). It must come out true on every row once the hole is filled. The root problem's requirement is `(= ?h wanted)`: the hole is to equal the column of outputs. A sub-problem's requirement is its parent's with a construct put in the hole, such as `(= (fold ?init (lambda (v0 v1) ?step) x0) wanted)`. The root's form is checked by comparing columns. Every other requirement is checked by one function, which runs the evaluator with a candidate in the hole.
 
-**Routes.** A problem is worked on by several routes at once (§7.2). Each is one way to fill the hole, and there are eleven. The plan lists them as the rows of its "refinement table", so both words are in use: the scan row is the scan route.
+**Routes.** A problem is worked on by several routes at once (§7.2). Each is one way to fill the hole. There are eleven in the default search, and a twelfth, the law route, that is off by default. The plan lists them as the rows of its "refinement table", so both words are in use: the scan row is the scan route.
 
 - The *leaf route* enumerates terms over the problem's inputs in order of cost, in a bank that keeps one term for each class. The terms of one cost are a *level*. Before a level is evaluated in full and stored, each of its candidates of the wanted type is compared with the target, one row at a time, stopping at the first row that differs. A candidate can be compared as soon as the classes it takes as arguments are stored. This is the *early comparison*.
 - Nine *construct routes* put a construct in the hole and pose sub-problems for its parts: `tabulate` (a length and an element), `fold` (a start and a step, coupled), `scan` (a step, for which the output so far is known), an aggregate (a library function applied to a tabulated sequence, of which the element is to be found), selection in two forms (a predicate, with the output aligned leftmost to the input, or checked forward), `where` (the positions at which a predicate holds), a tuple (its slots), and the index row (`(at xs ?j)`). Where the construct allows it (a tabulate, a tuple, a scan), the requirement is split, so that each part has a wanted column of its own. Elsewhere the candidates for a part are checked forward through the construct.
 - The *projection route* (`:project`, `projection-route`) solves the problem on a few cheap columns alone, when those columns determine the target. (Earlier notes under `notes/` called this "the reorienting route"; it performs functional-dependency projection rather than ends-means or conservation-to-generator reorientation.)
+- The *law route* (`:law`, `law.lisp`) is made only while `*use-laws*` is true, and that switch is off by default. A *law* of a problem is an equation `L = R` that holds on every row, where `L` reads the wanted value and `R` does not. Every other route looks for the law whose left side is the wanted value alone. This route keeps a second bank for the other left sides: the wanted value with operators around it that can each be undone, such as `(+ x1 (* x0 wanted))` or `(reverse (dec_all wanted))`. A law is a class of that bank that has the column of a class of the problem's own bank. A left side with one value on every row is a law too, with that value on its right: a conserved constant that no row shows. The law is then solved for the wanted value from the outside inward, one operator at a time, with solvers that `reorient.lisp` found: `(+ x1 (* x0 wanted)) = 12` gives `(/ (- 12 x1) x0)`. The caller gives the solvers in `*law-solvers*`. The gate scripts find them once at the start of a run, those of the integers and those of the library's functions (`law-solvers` in `gates/common.lisp`).
 
 Three more rows of the plan's table are not routes. They are tried inside the leaf route, on the classes it stores, and each reads a term off columns instead of enumerating. The *decode row* takes a class near the target and reads the correction: a constant offset, a scale, or a small residual. The *inverse row* applies a solver found by `reorient.lisp`. The *split* builds `(if g a b)` from three classes already in the bank.
 
@@ -149,7 +161,7 @@ Three more rows of the plan's table are not routes. They are tried inside the le
 **When a fit is accepted.** A term that fits every row is not yet an answer. Four rules stand between the two.
 
 1. *Evidence.* A fit is described by its place in the order of search, which costs about the logarithm of the number of candidates compared so far. It is accepted only if that is fewer bits than the best description of the target without it. Otherwise a fit would be expected by chance, and the problem is closed as not determined.
-2. *Smallest first (the size-order rule).* The first fit is held while routes that could still find a smaller term go on, until confirming has cost as much as finding. For a term found ahead of its size (a conditional, or a term from the decode, inverse or index row) the rule is strict: it is accepted only when the enumeration has covered every smaller size. When the budget ends, a held term is returned as the answer unless it is strict.
+2. *Smallest first (the size-order rule).* The first fit is held while routes that could still find a smaller term go on, until confirming has cost as much as finding. For a term found ahead of its size (a conditional, or a term from the decode, inverse or index row, or from a law) the rule is strict: it is accepted only when the enumeration has covered every smaller size. A term from a law is sized for this by the law and not by its own nodes: the nodes of both sides of the law, less one for the wanted value, so that the law `wanted = T` has the size of `T` (`*law-size*`, which is `:law`; `:term` sizes it by its own nodes). When the budget ends, a held term is returned as the answer unless it is strict.
 3. *Rivals.* After a fit, the rest of its level is compared too. Every other term of the same size that fits is tried against the answer on rows that the kernel makes up. If two differ, the task is reported as not determined.
 4. *Verification.* The finished program is run by the evaluator on the given rows.
 
@@ -210,7 +222,7 @@ No search reads a reader yet. That, and what else reflection lacks, is under "Op
 
 ## Decisions beyond the plan
 
-Eighteen choices were made that the plan does not make. You have ruled on all of them. Where a choice has a switch, the switch and its default are given. The reasons and the measurements are in `notes/decisions-beyond-the-plan.md`.
+Nineteen choices were made that the plan does not make. You have ruled on all of them. Where a choice has a switch, the switch and its default are given. The reasons and the measurements are in `notes/decisions-beyond-the-plan.md`, and for the nineteenth in `notes/laws-and-symmetry-2026-12-03.md`.
 
 | | Decision |
 |:---|:------------------------------------------------------------------------------------------------|
@@ -232,6 +244,7 @@ Eighteen choices were made that the plan does not make. You have ruled on all of
 | 16 | Every map is an ordinary column, and a space keeps none. |
 | 17 | The steps of a search are a second space, beside the problems. |
 | 18 | An integer constant that a search writes for itself counts by the bits of its code, at 4 bits to a node, so 2 counts a node and a quarter. |
+| 19 | A relation on a problem's rows that has the wanted value inside it is solved for that value, as one route among the others (the law route). Switch: `*use-laws*`, off. For the size-order rule a term from a law is sized by the law. Setting: `*law-size*`, `:law`. |
 
 ## The experiments
 
@@ -250,6 +263,8 @@ Eighteen choices were made that the plan does not make. You have ruled on all of
 - *Arm 5* (`ordered`): the verb tables used only to order the comparisons of the last step.
 - *Arm 6* (`tentative`): arm 2 with each level in three passes, ranked by type and by the verb tables. A candidate also waits when the tables say that no operator could take its labels to the labels of the target.
 
+One arm is not the plan's: `laws` is arm 2 with the law route switched on.
+
 On the 339 held-out tasks:
 
 | Arm | Sound | Impostors | Not determined | Unsolved | Cells, in millions | Seconds |
@@ -265,8 +280,9 @@ On the 339 held-out tasks:
 | Arm 5, the tables order the last step | 283 | 4 | 22 | 30 | 2,432 | 86 |
 | Arm 6 in its first form, the tables filter the last step | 282 | 4 | 21 | 32 | 2,592 | 90 |
 | Arm 6 with integer words by the plan's score | 298 | 2 | 22 | 17 | 1,784 | 49 |
+| Arm 2 with the law route | 299 | 3 | 18 | 19 | 2,045 | 66 |
 
-The first four rows are from runs that took turns in one block, and the others are from a later block, so seconds are compared within each group only. `notes/x4.md` says in full what each arm is.
+The first four rows are from runs that took turns in one block, and the next seven are from a later block, so seconds are compared within each group only. The last row was measured on 4 December in turn with arm 2, which took 55 seconds in that block. `notes/x4.md` says in full what each arm is.
 
 The plan's gate has four clauses. As measured on 3 December:
 
@@ -284,6 +300,52 @@ What was found:
 - *Passes by type alone add almost nothing to it.* Arm 3 solves the same 297 tasks as arm 2, with 0.7% fewer cells.
 - *The cost is in the choice of route.* Three fifths of the cells go to routes other than the leaf route, which finds nearly every answer of this battery. Measured in a script and not built: with each route's predicted cost weighted by counts of how often it gave an answer on the other half of the tasks, arm 6 goes from 298 to 308 sound and from 1,771 to 1,327 million cells.
 - *The order of the library hardly matters,* and counts of past use buy nothing there.
+- *The law route does not pay on this battery.* With it the default search solves 299 tasks where it solved 297, returns 3 impostors where it returned 2, and does 13% more cells. A law gave a term that met the rows on 112 of the 339 tasks, and on 107 of those the verdict is the one that the search reaches without the route. The battery's tasks are random compositions of two to four functions. Few of them have functions on the outside that can be undone, and none has a conserved constant. The panel described next is made of tasks that have them.
+
+**The panel for symmetry and reorientation: measured, and it has no gate.** It is not one of the plan's nine experiments. You asked for it on 3 December, to test the law route and to measure where the kernel stands on tasks that have a symmetry. `gates/make-symmetry-tasks.py` writes 450 tasks in sixteen families, and computes every output in Python, so the kernel is shown rows and nothing else. 227 tasks are held out, and 223 are kept for whatever a later arm learns; no arm reads those yet. A task has 8 rows and is scored on 100 held-out rows. The budget is 50 million cells for each task. A task made from library functions is solved with the 51 functions of `gates/library.sexp` in scope, and the others with no library at all.
+
+Seven families have the output inside a *law*, a relation that holds on every row. In `peel` the output is under functions that can be undone, and `blunt` is its control, with outer functions that cannot. In `implicit` the task is given as a law, such as `shift1(y) = neg_all(xs)`, and at least one function around the output has no inverse in the library. In the two `conserved` families a sum of terms equals a constant that no row shows, such as `a - b*c = 15`, and in the two `balance` families a sum equals a term. Each variable of such a law is asked for in turn, on the same rows. Nine families have a *symmetry*, and nothing in the kernel looks for one, so on those the panel measures where the kernel stands. `fold` is a conditional that the symmetry of exchanging two inputs would shorten, and `branch` is its control. `fold-seq` is the same inside a sequence. `step` and `recur` build each element from the one before. `reflect` and `period` repeat the input along the output. `paired` gives rows in pairs under a symmetry of the function, and `unpaired` is its control. A task of `fold` or `branch` whose test compares two inputs has one row in which those two are equal, and a task of either family has one or two rows more than 8 where another conditional of the same shape would otherwise fit its rows.
+
+On the 227 held-out tasks, in three arms that took turns in one block:
+
+| Arm | Sound | Impostors | Not determined | Unsolved | Cells, in millions | Seconds |
+|:--------------------------|--------:|------------:|-------------:|-----------:|-------------:|----------:|
+| `off`, the default search | 135 | 1 | 4 | 87 | 4,751 | 188 |
+| `law`, with the law route | 153 | 3 | 2 | 69 | 3,924 | 154 |
+| `term`, the same with a term from a law sized by its own nodes | 149 | 3 | 2 | 73 | 4,209 | 164 |
+
+Sound programs by family, of the held-out tasks:
+
+| Family | Tasks | `off` | `law` | `term` |
+|:---------------------|------:|------:|------:|------:|
+| `peel` | 30 | 18 | 19 | 19 |
+| `blunt` (control) | 30 | 12 | 12 | 12 |
+| `implicit` | 24 | 6 | 19 | 15 |
+| `conserved-sum` | 5 | 4 | 4 | 4 |
+| `conserved-factor` | 12 | 0 | 4 | 4 |
+| `balance-sum` | 17 | 17 | 17 | 17 |
+| `balance-factor` | 22 | 22 | 22 | 22 |
+| `fold` | 11 | 11 | 11 | 11 |
+| `branch` (control) | 11 | 11 | 11 | 11 |
+| `fold-seq` | 8 | 0 | 0 | 0 |
+| `step` | 10 | 10 | 10 | 10 |
+| `recur` | 8 | 2 | 2 | 2 |
+| `reflect` | 9 | 2 | 2 | 2 |
+| `period` | 6 | 0 | 0 | 0 |
+| `paired` | 12 | 10 | 10 | 10 |
+| `unpaired` (control) | 12 | 10 | 10 | 10 |
+
+What was found:
+
+- *The law route gains where the output is inside a law, and nowhere else.* It solves 13 more tasks of `implicit`, 4 more of `conserved-factor` and one more of `peel`. The control `blunt`, whose tasks are as large as those of `peel`, does not move. So the gain comes from the functions that can be undone and not from the size of the tasks.
+- *It saves work where the default search finds the answer by a longer way.* On `balance-factor` both solve all 22 tasks, the route in 0.5 million cells and the default search in 8.7 million. On the 134 tasks that both solve, the cells are the same within 2%.
+- *It returns two impostors that the default search does not,* and both are one function. The default search reports that function as not determined, because it meets a rival of the answer's own size. A term from a law is accepted once every smaller term is ruled out, and the level of its own size is never compared. This is the first of the two limits of the rival check in the parked list, and item 4 of "Asked of you now".
+- *Comparing that level exactly costs more than it saves.* It was measured in a scratch copy and is not in the kernel (`../docs/symmetry_audit/own-level.patch`). On the panel it leaves no impostor, and 147 sound tasks where the route as built has 153. On X4, with the law route on, it gives 283 sound tasks and 2,789 million cells, where the default search without the route gives 297 and 1,815 million. A level can be compared in full only when the level below it is stored in full, and the default search does not do that for an ordinary answer.
+- *Sizing a term by its law is the better of the two sizings here:* four more tasks of `implicit`, 7% fewer cells, the same impostors.
+- *What the route does not reach.* The two conserved laws of five variables, whose left side has 9 nodes. The five tasks of `implicit` whose right side needs 5 nodes: a right side is a class of the problem's own bank, so the default search must have stored it. And 7 tasks on which a law gave a term that met the rows, and the terms smaller than it were not all ruled out within the budget.
+- *Where the kernel stands on symmetry.* It finds a symmetric conditional of this size as readily as an unrelated one (11 of 11 each), and gains nothing from the symmetry. It finds no such conditional inside a sequence (`fold-seq`, 0 of 8), and little where the output repeats the input (`reflect` 2 of 9, `period` 0 of 6) or is built with no sequence to scan (`recur` 2 of 8). Rows that come in pairs under a symmetry help no more than four ordinary rows.
+- *A fold pays through its name, and the library has the names.* The panel poses `fold` and `fold-seq` with no library in scope. The library that the kernel found holds `min`, `max` and `abs`. With the 51 functions in scope the 11 tasks of `fold` take 224,278 cells in all where they take 31.8 million as posed, which is 140 times fewer: `(if (< x1 x0) (+ x1 x2) (+ x0 x2))` becomes `(+ x2 (min x0 x1))`. Inside a sequence those names are not enough, and `fold-seq` is 4 sound of 8. It is 8 of 8, at 20.6 million cells in all, once the four sequence folds are in scope as well: `zip_min`, `zip_max`, `map_adj_min` and `map_adj_max`, the four functions of the Python library that the kernel does not find. It does find all four, sound, when they are posed with only `min` and `max` in scope (0.6 to 9.7 million cells each), and it does not find them at 50 million cells with all 51 in scope. So the names build on one another, `max` then `zip_max` then `(sq_all (zip_max xs ys))`, and what keeps the four out of the library is the scope in which they are posed.
+- *What a mechanism for symmetry could add on these tasks, as a ceiling.* Posed with the smaller and the larger of the two inputs given as two more leaves, `fold` takes 7,165 cells and `fold-seq` is 6 sound of 8 at 2.0 million cells. That is about 30 times fewer cells than the library's names give on `fold`, and about 10 times fewer on `fold-seq`. It is a ceiling because the work of finding the symmetry is not counted, and because the fold counts as one node. A swap of two inputs cannot be seen in the rows of these tasks, since no two rows are swaps of one another.
 
 ## What has been learned
 
@@ -309,7 +371,7 @@ The rule of sorting is yours, of 3 December: a decision that costs neither compl
 
 You have ruled on each of these, and nothing in this list waits for you.
 
-- The eighteen decisions beyond the plan (the table above).
+- The nineteen decisions beyond the plan (the table above). On the nineteenth, two of my readings of your words wait for a yes or a no, under "Asked of you now".
 - The ten items that the audit left for your decision, on 2 December (`notes/rulings-2026-12-02.md`).
 - Three of the four decisions on X4, on 3 December: correct the scheduler's predictions (done); integer words scored by bits (confirmed); the gate (relaxed). On the fourth, passes by type as a default, you asked what it costs in complexity. The answer is in `notes/scheduler-predictions-2026-12-03.md`, and the item is in the parked list below.
 - Threads are not a priority. Each thread needs a kernel of its own, and that works. A kernel that threads share is not pursued, and the settings (the grammar, the library in scope, the prices, the switches) are still variables.
@@ -334,12 +396,13 @@ Each of these has a default that works today. None blocks reflection. Each item 
 
 - **The measure of a fit: its place, or names priced by use.** Place solves more on the ladder and the battery. With distractors in scope it returns one or two impostors on the ladder where names return none (`notes/naming.md`). *Decided by:* a run in which the library grows (X5).
 - **The projection route: among the others, or alone.** The two give the same verdict on all 339 battery tasks. They differ on one spec of the ladder, `map-adjacent`, which only the second keeps (`notes/rulings-2026-12-02.md`). *Decided by:* a task set on which they differ on more than one task.
-- **The size-order rule for a term found ahead of its size.** It is dear, and it keeps four library functions from being found. It is exact against the plain enumeration only: a term from the decode row can be accepted while another route would still find a smaller one. The graph size finds the four and admits an impostor (`notes/constants-sizes-rows-energy.md`, `notes/audit-2026-12-02.md`). *Decided by:* tasks whose answers are conditionals.
+- **The size-order rule for a term found ahead of its size.** It is dear, and it keeps four library functions from being found when they are posed with no library in scope, or with all of it. Posed with only `min` and `max` in scope, the four are found and sound, because each is then a term with no conditional (`notes/laws-and-symmetry-2026-12-03.md`). The rule is exact against the plain enumeration only: a term from the decode row can be accepted while another route would still find a smaller one. The graph size finds the four and admits an impostor (`notes/constants-sizes-rows-energy.md`, `notes/audit-2026-12-02.md`). *Decided by:* tasks whose answers are conditionals, and for the four functions by the scope in which the library's tasks are posed, which is X5's matter.
 - **Constants in the enumeration beyond 0 and 1.** With 2 in scope at one node there are impostors, and fewer at a higher price (`notes/constants-sizes-rows-energy.md`). *Decided by:* a task that needs one. None of the library's does today.
 - **Routes narrower than the plan's table.** Seven are listed in `notes/audit-2026-12-02.md`, item 3: the aggregate, inverse, `where`, fold, selection and tuple routes, and the split. `seq-corr` needs the smaller of two lengths, which the aggregate route does not read. *Decided by:* a count, on a larger set, of the tasks that need each.
 - **The index route keeps the look-ahead off for its bank.** That costs work and no answer. It is low priority, at your ruling. *Decided by:* its share of the cells on a larger set.
 - **X3 on the strict count.** 11 sound programs. On your reading, 16 of 16 (`notes/gates-x1-x2-x3.md`). You said to revisit it if it proves a problem.
-- **Two limits of the rival check.** A strict term's own level is never compared, and a fit found before the level below it is complete has rivals that are not yet stored. 2 impostors remain in arm 2, and 2 in arm 6 (`notes/rulings-2026-12-02.md`). *Decided by:* their number on a harder set.
+- **Two limits of the rival check.** A strict term's own level is never compared, and a fit found before the level below it is complete has rivals that are not yet stored. 2 impostors remain in arm 2, and 2 in arm 6 (`notes/rulings-2026-12-02.md`). With the law route on, the first limit lets through 2 impostors on the panel and one on X4, beside three right answers on X4. Comparing a strict term's own level in full removes them and costs 14 sound tasks on X4; comparing it for as long again as the term took to find is not built (`notes/laws-and-symmetry-2026-12-03.md`). *Decided by:* your word on item 4 of "Asked of you now", or their number on a harder set.
+- **The variables in scope under a projection.** A problem posed on a projection has only the projected terms for its leaves, and the inputs those terms mention are carried to its sub-problems as bound columns (the slot `bound` of a problem). A cleaner form is not built: fresh variable names for the leaves of a projected problem, with the terms put back when its answer is offered. It would change the sizes of terms inside such a problem (`notes/laws-and-symmetry-2026-12-03.md`). *Decided by:* a measurement on X3 and X4, if you want the slot gone.
 - **A certificate on a function whose callee is defined again.** Nothing false is certified as built. Deferred at your ruling (`notes/audit-2026-12-02.md`, item 7). *Decided by:* X5, where functions are redefined.
 - **Whether the laws could make the spelling of a term canonical** (your question on decision 12). They could, and nothing does so. `construct-table` groups by spelling. How many cells of a record would become equal was not measured (`notes/decisions-beyond-the-plan.md`). *Decided by:* that measurement, on the record of a larger set.
 - **The benchmark.** Four things: the rule that sets a task's rows reads the kernel's own programs; X4 is not run on the ladder with distractors; no task needs a function never used before; and the library file has 51 functions where the kernel now finds 52 or 53 (`notes/rulings-2026-12-02.md`, item 9). Each can be mended, and each means making the library run and X4 again. *Decided by:* doing them together, when the next task set is built.
@@ -366,7 +429,7 @@ These cost complexity or time, so by your rule each needs evidence and a compari
 3. **What stays in the kernel.** Two kinds of thing cost complexity today without paying in the default search.
 
     - *Switches whose other arm lost the test it was given:* the flat price of names, the plan's score for integer words, the first forms of the label arms, and the early comparison made a level at a time. Two more lost one test and have untested uses: the energy meter, and the graph size of a conditional. I have not measured what each costs.
-    - *Three mechanisms of the plan that no default search gains from yet.* `laws.lisp` (108 points) is read by gate X1 and by no search. `reorient.lisp` (66 points) feeds the inverse row, which changes no verdict; the ladder takes 14% fewer cells with it. `vocab.lisp` (212 points) is in the parked list above. Together they are a fifth of the kernel. Each is what a gate or an experiment was about, so I would keep all three until larger problems have had their say.
+    - *Three mechanisms of the plan that no default search gains from yet.* `laws.lisp` (108 points) is read by gate X1 and by no default search. `reorient.lisp` (66 points) feeds the inverse row, which changes no verdict; the ladder takes 14% fewer cells with it. The law route uses both, the matching of patterns from the first and the solvers of the second, and it is off by default. `vocab.lisp` (212 points) is in the parked list above. Together they are a fifth of the kernel. Each is what a gate or an experiment was about, so I would keep all three until larger problems have had their say.
 
     *Asked:* whether to measure the first kind and retire those that have had their answer.
 
@@ -378,7 +441,7 @@ These cost complexity or time, so by your rule each needs evidence and a compari
 - **The agenda** of §7.5, replay, the memo, utility accounting, and attribution by ablation (Stages C and D).
 - **Search across spaces** (X9): a map as the thing sought, colour refinement, and selection over every alignment. The aligned route takes the leftmost only.
 - **The self-call row** of the refinement table, so nothing recursive is found. Sorting is out of reach without it.
-- **Conservation/symmetry discovery and conservation-to-generator reorientation.** `reorient.lisp` currently performs one-step table-based operator/term inversion (`c = t(u, k) -> u = g(k, c)`), and `laws.lisp` collects collisions only for gate X1. Discovering conserved quantities or symmetries $(\sigma, \tau)$ on task data, symbolically reorienting them into generative processes (or vice-versa), and multi-step ends-means propagation through library functions are not built.
+- **The discovery of symmetries.** Conservation is built, as the law route: a relation that holds on a task's rows with the output inside it is found and is solved for the output, through several operators or library functions. It is off by default. What is not built is the rest of what the prompts ask under this head. Nothing finds a symmetry $(\sigma, \tau)$ of a task, such as a function unchanged when two inputs are exchanged, or an output that repeats along its positions. Nothing uses one to write a conditional in a shorter form, or to make rows. A law is found only between a term around the output and a term of the problem's own bank, so a law that needs a constant other than 0 or 1 on the side of the output is not found. And the solvers of a library function are found by a gate script at the start of a run, not by the kernel when the function is defined, which is where the plan puts them. The panel for symmetry and reorientation has nine families of tasks with a symmetry, on which this can be measured when it is built.
 - **The coarse row** of the refinement table, which would pass a requirement backward through a library function by its verb table (§7.2).
 - **Nested conditionals,** and conditionals inside a requirement that has no exact target.
 - **The splitting laws as terms.** Requirements are terms. The laws by which a construct splits one are Lisp code of the kernel, checked each time by the evaluator.
@@ -406,9 +469,10 @@ The notes are a record. They are the whole text of this file as it stood at comm
 - `notes/rulings-2026-12-02.md`: the rest of that section. "Your rulings of 2 December on the list above" and "The larger matters (item 10)".
 - `notes/x4.md`: "Experiment X4, as far as it is built". All ten arms, how the seconds were measured, what each arm is, the passes, where the cells go, integer words, the gate clause by clause.
 
-Two notes were written on 3 December and were never part of this file:
+Three notes were written on 3 and 4 December and were never part of this file:
 
 - `notes/scheduler-predictions-2026-12-03.md`: your four answers on X4 in your words; why the scheduler's predictions were uneven; the correction and what it costs; every figure before and after; what a choice among routes would still give; passes by type and their cost in complexity; the memory that each run takes.
 - `notes/x4-gate-relaxed-2026-12-03.md`: your ruling on the gate of X4; how its four clauses stand; why the vocabulary has little to do on the battery; and what to measure again on harder tasks.
+- `notes/laws-and-symmetry-2026-12-03.md`: your three rulings on the law route in your words, and how I read them; what was built; the panel for symmetry and reorientation, family by family, and what each arm gives on it; sizing by the law beside sizing by the term; what the panel says about rivals, with the comparison of a term's own level measured in a scratch copy; what a fold is worth as a leaf and as a name of the library; how the rows of the two families of conditionals are set; the defect in problems posed under a projection that the panel found, with its mend; and what it all costs in complexity. The audit that came before it is `../docs/symmetry_audit.md`, and the scripts of the note are in `../docs/symmetry_audit/panel/`.
 
 Raw unversioned log dumps from 2–3 December under `gates/results/` were pruned on 3 December 2026; the notes above carry the recorded figures and scripts, and `make tasks` / the gate targets regenerate current outputs into `gates/results/`.

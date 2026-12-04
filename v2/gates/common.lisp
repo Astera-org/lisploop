@@ -69,3 +69,67 @@ unknown in -REACH..REACH, uniqueness judged on a range wider by PAD on each side
                                               :inner inner :op-names '(+ - * / mod < = if)
                                               :constants '((:int 0 1)) :max-size 7 :budget 20000000)
                        when (solver-answer solver) collect solver))))
+
+(defun library-solvers (names &key (max-size 4) (budget 5000000) (seed 20261203))
+  "A solver for each argument of each function in NAMES that takes and gives integers or
+sequences of integers, where REORIENT finds one from the function's own table. The table of a
+function of one argument has 40 rows; that of a function of two has 12 values of each. Returns
+the solvers and the work."
+  (let* ((state (sb-ext:seed-random-state seed)) (ledger (make-ledger))
+         (*library* (copy-list names)))
+    (flet ((values-of (type count)
+             (if (eq type :int)
+                 (subseq '(0 1 -1 2 -2 3 -3 5 -5 7 -7 10 4 -4 6 -6 8 -8 9 -9 11 -11 12 -12 13 -13
+                           14 -14 15 -15 16 -16 17 -17 18 -18 19 -19 20 -20)
+                         0 count)
+                 (append (subseq (list (vector) (vector 0) (vector 1) (vector -1) (vector 2 -2)) 0
+                                 (min 5 (floor count 3)))
+                         (loop repeat (- count (min 5 (floor count 3)))
+                               collect (coerce (loop repeat (1+ (random 6 state))
+                                                     collect (- (random 15 state) 7))
+                                               'simple-vector))))))
+      (values
+       (loop for name in names
+             for def = (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
+             when (and def (<= 1 (length (opdef-args def)) 2)
+                       (every (lambda (type) (member type '(:int (:seq :int)) :test #'equal))
+                              (cons (opdef-res def) (opdef-args def))))
+               append (loop for position below (length (opdef-args def))
+                            for solver = (reorient name (opdef-args def) position
+                                                   :ranges (mapcar (lambda (type)
+                                                                     (values-of type
+                                                                                (if (rest (opdef-args def)) 12 40)))
+                                                                   (opdef-args def))
+                                                   :op-names (append '(+ - * / mod) names)
+                                                   :constants '((:int 0 1)) :max-size max-size
+                                                   :ledger ledger :budget budget)
+                            when (solver-answer solver) collect solver))
+       (ledger-total ledger)))))
+
+(defun law-solvers (names &optional (integer (integer-solvers)))
+  "The solvers that a gate gives the law route (law.lisp): those of the integers, INTEGER; the
+solver of (+ u u) = c, found from that term's table, which a law such as 2y + 1 = x needs; and a
+solver for each argument of each function in NAMES that has one. Returns the solvers, and the
+work of finding those of NAMES."
+  (let* ((u (var 'u :int))
+         (double (reorient-term (app '+ u u) u
+                                :ranges (list (loop for v from -12 to 12 collect v))
+                                :op-names '(+ - * / mod) :constants '((:int 0 1)) :max-size 7)))
+    (multiple-value-bind (library work) (library-solvers names)
+      (values (append integer (list double) library) work))))
+
+(defun own-level-notes (outcome)
+  "What the comparisons of a held term's own level came to in the search of OUTCOME
+(*COMPARE-OWN-LEVEL*), as a list of four counts: the comparisons made, those that covered the
+whole level, those that stopped when the work allowed ran out, and those in which a rival fitted."
+  (let ((notes (remove-if-not (lambda (note) (search "the level of the held term's own size" note))
+                              (outcome-notes outcome))))
+    (list (length notes)
+          (count-if (lambda (note) (search "was compared: " note)) notes)
+          (count-if (lambda (note) (search "ran out" note)) notes)
+          (count-if-not (lambda (note) (search "no rival fits" note)) notes))))
+
+(defun print-own-level-counts (counts tasks)
+  "A line for the sums COUNTS of OWN-LEVEL-NOTES over an arm, made in TASKS of its tasks."
+  (format t "a held term's own level was compared ~:d times, in ~:d tasks: ~:d times the whole level, ~:d times until the work allowed ran out, and ~:d times a rival fitted~%"
+          (first counts) tasks (second counts) (third counts) (fourth counts)))

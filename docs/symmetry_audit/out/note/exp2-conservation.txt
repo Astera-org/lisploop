@@ -1,0 +1,24 @@
+=== EXPERIMENT 2: CONSERVATION-LAW DISCOVERY & ALGEBRAIC REORIENTATION ===
+Loaded 7 arithmetic solvers + 10 discovered unary library inverses = 17 symbolic solvers.
+
+--- 2A. Scalar / Algebraic Conservation Laws (grammar: + - * / mod < =, no library) ---
+  task            | Baseline (v2 default)      | Conservation->Reorient     | speedup | conserved law / generator
+  sum_cons_10     | sound           68,762 c | sound            1,866 c |   36.8x | law=(= (+ x0 (+ x1 y)) 10)  gen=(- (- 10 x0) x1)
+  linear_ay_b_c   | sound           10,358 c | sound              792 c |   13.1x | law=(= (* x0 y) (- x2 x1))  gen=(/ (- x2 x1) x0)
+  mitm_quad_eq    | sound          168,041 c | sound            3,508 c |   47.9x | law=(= (+ 1 (+ y y)) (+ x1 (* x0 x0)))  gen=(/ (- (+ x1 (* x0 x0)) 1) (+ 1 1))
+  bilat_scaled    | sound            6,641 c | sound            1,236 c |    5.4x | law=(= (- y x0) (/ x2 x1))  gen=(+ x0 (/ x2 x1))
+  conserved_12    | unsolved    20,000,074 c | sound            2,544 c | 7861.7x | law=(= (+ x1 (* x0 y)) 12)  gen=(/ (- 12 x1) x0)
+  implicit_sq     | unsolved    20,000,077 c | implicit-law-only    34,658 c |  577.1x | law=(= (* y y) (- x1 x0))  gen=-
+
+--- 2B. Sequence Conservation -> Reorientation (51-op library in scope, budget 50M) ---
+  task               | Baseline (v2 default)      | Conservation->Reorient     | speedup | conserved law
+  shift_right1       | sound        1,667,473 c | sound            6,986 c |  238.7x | (= (shift1 y) x0)
+  shift_right1_inc   | sound        7,675,258 c | sound            6,420 c | 1195.5x | (= (shift1 y) (inc_all x0))
+  un_running_sum     | sound        1,476,272 c | sound            8,684 c |  170.0x | (= (running_sum y) x0)
+  un_rsum_rev        | sound        7,431,249 c | sound            9,064 c |  819.9x | (= (running_sum y) (reverse x0))
+  un_rsum_rev_inc    | unsolved    50,000,000 c | sound           16,381 c | 3052.3x | (= (running_sum y) (inc_all (reverse x0)))
+  shift_r_rsum_dbl   | unsolved    50,000,000 c | sound          208,207 c |  240.1x | (= (running_sum (shift1 y)) (dbl_all x0))
+
+--- 2C. Position-Space Index Conservation (reverse & cyclic shift) ---
+  reverse (full v2 search):        solved         219,908 cells  prog=(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+  reverse (index conservation):    solved             320 cells  law=(= (+ 1 y) (- n j))  idx-gen=(- (- n j) 1)
