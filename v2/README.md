@@ -24,7 +24,7 @@ The figures in this file are of the kernel with the scheduler's predictions of c
 
 | Measure | Today |
 |:-------------------------------|:-------------------------------------------------------------------|
-| Tests | 90, all passing (`make test`) |
+| Tests | 91, all passing (`make test`) |
 | Kernel | 19 files, about 6,000 lines; 2,137 points on `../measure_complexity.sh` (the mean of cyclomatic and cognitive complexity), of which `synth.lisp` is 775 and `law.lisp` is 56 |
 | X3, the ladder of 16 specs | 11 sound, 5 not determined, 0 impostors; 161 million cells, 10 seconds |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds |
@@ -55,7 +55,7 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 90 tests, a few seconds. |
+| `make test` | The contracts: 91 tests, a few seconds. |
 | `make gates` | X1, X2 and X3. Each exits with a code other than 0 when it does not pass. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
@@ -131,12 +131,12 @@ The whole structure is the four nouns of the plan's §5.2. A **space** is a fini
 | `probe.lisp` | 143 | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
 | `synth.lisp` | 2,122 | The synthesizer: problems and their requirements, the routes, the scheduler, and the rules of acceptance. The state of one search is one struct, and `*search*` is the search in hand. | §5.6, §7.2 |
 | `law.lisp` | 162 | The law route, which is off by default. A relation that holds on every row of a problem and has the wanted value inside it is found as two classes with one column, and is solved for the wanted value by composing the solvers of `reorient.lisp` through a term. | §5.3; §10, risk 2 |
-| `record.lisp` | 124 | The record of a search as two spaces of the store: the problems posed and the steps taken. | §7.4 |
+| `record.lisp` | 125 | The record of a search as two spaces of the store: the problems posed and the steps taken. | §7.4 |
 | `reflect.lisp` | 173 | Readers of the record: what each route's steps cost beside what it predicted, which constructs pose problems that get solved, and how often each operator is used in accepted answers. | §7.4 |
 | `task.lisp` | 244 | Tasks from rows, verification at the root, and the checks made with fuzzed rows. | §5.5, §7.2 |
 | `library.lisp` | 61 | The library as a file that outlives a process. | §7.5 |
 
-Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order. `wc -l *.lisp` gives 6,097 lines in all.
+Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order. `wc -l *.lisp` gives 6,098 lines in all.
 
 `tests/` holds the contracts. `gates/` holds the scripts behind the make targets. `gates/ladder.lisp` reads the 16 specs and scores them on held-out rows, `gates/make-tasks.py` writes the task files for the library and the battery, and `gates/make-symmetry-tasks.py` writes the panel for symmetry and reorientation. The baselines of X1 to X3 were recorded from `v1/` before this kernel was written, and are in `../baselines/`.
 

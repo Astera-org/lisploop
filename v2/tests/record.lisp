@@ -143,6 +143,21 @@ record, the outcomes, and the outcomes of the same searches made without a recor
       (solve-task (apply #'read-task (first *record-specs*)))
       (check-equal 0 (length (record-problems record))))))
 
+(deftest test-a-search-with-the-law-route-is-recorded
+  ;; The law route is off by default, so the specs above never step it. Every route that a
+  ;; search can step needs a number in the record (*ROUTE-NAMES*).
+  (let* ((*library* '()) (*solvers* '()) (*law-solvers* (arithmetic-solvers)) (*use-laws* t)
+         (task (read-task 'conserved '((x0 :int) (x1 :int)) :int *conserved-rows*))
+         (without (solve-task task :budget 300000))
+         (*record* (make-record))
+         (with (solve-task task :budget 300000)))
+    (check-equal :solved (outcome-status with))
+    (check (eq (outcome-program without) (outcome-program with)))
+    (check-equal (outcome-search-work without) (outcome-search-work with))
+    (let ((step-columns (nth-value 3 (derivation *record*))))
+      (check (find (position :law *route-names*) (column-named 'route step-columns))
+             "a step of the law route is in the record"))))
+
 (deftest test-the-record-is-two-spaces
   (with-fresh-library
     (multiple-value-bind (record outcomes) (record-of *record-specs*)
