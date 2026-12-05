@@ -121,15 +121,16 @@ work of finding those of NAMES."
 (defun own-level-notes (outcome)
   "What the comparisons of a held term's own level came to in the search of OUTCOME
 (*COMPARE-OWN-LEVEL*), as a list of four counts: the comparisons made, those that covered the
-whole level, those that stopped when the work allowed ran out, and those in which a rival fitted."
+whole level, those that stopped when the work allowed ran out, and those that left the held term
+with a rival on record."
   (let ((notes (remove-if-not (lambda (note) (search "the level of the held term's own size" note))
                               (outcome-notes outcome))))
     (list (length notes)
           (count-if (lambda (note) (search "was compared: " note)) notes)
           (count-if (lambda (note) (search "ran out" note)) notes)
-          (count-if-not (lambda (note) (search "no rival fits" note)) notes))))
+          (count-if-not (lambda (note) (search "no rival is on record" note)) notes))))
 
 (defun print-own-level-counts (counts tasks)
   "A line for the sums COUNTS of OWN-LEVEL-NOTES over an arm, made in TASKS of its tasks."
-  (format t "a held term's own level was compared ~:d times, in ~:d tasks: ~:d times the whole level, ~:d times until the work allowed ran out, and ~:d times a rival fitted~%"
+  (format t "a held term's own level was compared ~:d times, in ~:d tasks: ~:d times the whole level, ~:d times until the work allowed ran out, and ~:d times with a rival on record at the end~%"
           (first counts) tasks (second counts) (third counts) (fourth counts)))

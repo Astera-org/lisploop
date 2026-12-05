@@ -170,14 +170,17 @@ first: they are terms of its size that the rows cannot tell from it. The owner r
 2 December 2026. Without it a fit found by the early comparison has no rival of its own level on
 record, because nothing stores that level. The pass reaches the candidates whose arguments are
 stored. A fit found before the level below was complete has rivals that it does not reach.")
-(defvar *compare-own-level* nil
-  "When true, a term held under the size-order rule has the level of its own size compared for
-rivals before it is accepted, once every smaller term is ruled out. The comparison is allowed as
-much work as the term took to find, times *CONFIRM-RATIO*, which is the rule that confirms a held
-term. It reads only the classes that are stored already, and nothing is enumerated for it. When
-the work allowed is spent, or the task's budget is, the term is accepted as it would have been.
-The terms of that level that fit are kept as alternates of the held term. When nil the level is
-not compared, and a rival of the term's own size is never met.")
+(defvar *compare-own-level* :with-laws
+  "Says when a term held under the size-order rule has the level of its own size compared for
+rivals before it is accepted: :WITH-LAWS, the default, while the law route is on (*USE-LAWS*);
+T always; NIL never. The owner ruled the default on 4 December 2026. The leaf route makes the
+comparison when that level is the one it would compare next, which is as a rule once every
+smaller term is ruled out. The comparison is allowed as much work as the term took to find, times
+*CONFIRM-RATIO*, which is the rule that confirms a held term. It reads only the classes that are
+stored already, and nothing is enumerated for it. When the work allowed is spent, or the task's
+budget is, the term is accepted as it would have been. The terms of that level that fit are kept
+as alternates of the held term. Where the level is not compared, a rival of the term's own size
+is never met.")
 (defvar *record* nil
   "When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
 and each step as it ends (plan section 7.4). When nil nothing is written. A search does the same
@@ -248,8 +251,8 @@ work either way.")
   name step
   cost                      ; function: the predicted cost of this route's next step
   bound                     ; function: a lower bound on the size of anything it may still find
-  own                       ; function, or nil: is a part of the held term's own level still to
-                            ; be compared by this route? (*COMPARE-OWN-LEVEL*)
+  (own (constantly nil))    ; function: is a part of the held term's own level still to be
+                            ; compared by this route? (*COMPARE-OWN-LEVEL*)
   (status :open))
 
 (defun log2 (x) (/ (log (max 1 x)) (log 2)))
@@ -608,8 +611,8 @@ conditional that was found ahead of its size, and its tree size otherwise."
 *CONFIRM-RATIO* times what it is now. The comparison of the term's own level is allowed the same
 work again (*COMPARE-OWN-LEVEL*), so that work is kept with the term."
   (let ((again (* *confirm-ratio* (max (problem-spent p) (problem-n p)))))
-    (when (problem-held p) (setf (fit-own (problem-held p)) again))
-    (setf (problem-confirm-limit p) (+ (problem-spent p) again))))
+    (setf (fit-own (problem-held p)) again
+          (problem-confirm-limit p) (+ (problem-spent p) again))))
 
 (defun offer (p term &key (alternatives 1) strict evidence place size)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
@@ -1154,19 +1157,25 @@ for a conditional."
                       ;; the first candidate of this call that fitted. In a comparison of the
                       ;; held term's own level the held term stands for it from the start, so
                       ;; that every candidate that fits is kept as its rival.
-                      (first (and own (held-term p)))
-                      (rivals (and own (length (gethash first (search-alternates *search*))))))
+                      (first (and own (held-term p))))
                  (when (and mode (null target-labels))
                    (setf target-labels (column-labels *vocabulary* target)))
+                 ;; Such a comparison has the work still allowed for it, or what is left of the
+                 ;; budget if that is less. It ends with either.
+                 (when own
+                   (setf budget (setf (fit-own (problem-held p)) (min budget (fit-own (problem-held p))))))
                  (setf in-hand (list level part below))
-                 (flet ((note-own (how)
-                          ;; what a comparison of the held term's own level came to
+                 (flet ((finish (fitted)
                           (when own
-                            (push (format nil "~a: at ~:d cells, the level of the held term's own size (~d nodes) was compared~a: ~[no rival fits~;a rival fits~:;~:*~d rivals fit~]"
-                                          (problem-label p) (ledger-total ledger) (nodes level) how
-                                          (- (length (gethash first (search-alternates *search*))) rivals))
-                                  (search-notes *search*))))
-                        (finish (fitted)
+                            (decf (fit-own (problem-held p)) (- (ledger-total ledger) start))
+                            ;; the held term is met in its own level, and is not its own rival
+                            (setf (gethash first (search-alternates *search*))
+                                  (remove first (gethash first (search-alternates *search*))))
+                            (push (format nil "~a: at ~:d cells, the level of the held term's own size (~d nodes) was compared~:[~; without the candidates that take a term of the level below~]~:[~;, until the work allowed ran out~]: ~[no rival is~;a rival is~:;~:*~d rivals are~] on record"
+                                          (problem-label p) (ledger-total ledger) (nodes level)
+                                          (eq part :without) (eq fitted :cut)
+                                          (length (gethash first (search-alternates *search*))))
+                                  (search-notes *search*)))
                           (setf comparing nil pass 1 in-hand nil)
                           (case part
                             (:without (setf zeroed (cons level below)))
@@ -1178,8 +1187,7 @@ for a conditional."
                      ;; once a candidate has fitted, what is left of the pass is compared for
                      ;; its rivals, whether or not P still wants a term. The budget still holds.
                      (when (>= (- (ledger-total ledger) start) budget)
-                       (note-own " until the work allowed ran out")
-                       (when first (finish t))
+                       (when first (finish :cut))
                        (return :working))
                      (unless (or first (active-p p)) (return :working))
                      (unless comparing
@@ -1197,11 +1205,7 @@ for a conditional."
                      (multiple-value-bind (op args) (next-candidate bank comparing)
                        (cond ((null op)
                               (cond ((and (eq mode :order) (= pass 1)) (setf comparing nil pass 2))
-                                    (t (note-own (if (eq part :without)
-                                                     ", but for the candidates that take a term of the level below"
-                                                     ""))
-                                       (finish first)
-                                       (return :working))))
+                                    (t (finish first) (return :working))))
                              ;; in the first pass the excluded are passed over; in the second,
                              ;; which only the ordering mode has, the admitted are
                              ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
@@ -1212,10 +1216,7 @@ for a conditional."
                                   (candidate-matches-p op args target (problem-n p))
                                 (charge ledger :compare (+ rows extra))
                                 (when fits
-                                  ;; the held term is met in the comparison of its own level
-                                  (let ((term (app-op op (mapcar #'cls-term args))))
-                                    (unless (eq term first)
-                                      (push term (gethash first (search-alternates *search*))))))))
+                                  (push (app-op op (mapcar #'cls-term args)) (gethash first (search-alternates *search*))))))
                              (t
                               (count-try p)
                               (incf (second (kernel-label-counts *kernel*)))
@@ -1236,20 +1237,27 @@ for a conditional."
                                     ;; operator that is left at this level: none can give a
                                     ;; smaller term. The rivals are among them.
                                     (setf first term (cursor-every comparing) t)))))))))))
+             (comparison-level (next)
+               ;; the level that this route compares next, or 0 when its next step with nothing
+               ;; held is not a comparison: the one in hand, the level NEXT, or the candidates
+               ;; of the level after NEXT that take nothing from NEXT
+               (cond (in-hand (first in-hand))
+                     ((and *use-early-comparison* target (not (and compared (= compared next)))) next)
+                     ((ahead-p next) (level-above bank next))
+                     (t 0)))
              (own-level-p (&optional (next (funcall next-cost)))
-               ;; Under *COMPARE-OWN-LEVEL*: P holds a term under the size-order rule, every
-               ;; smaller term is ruled out, and a part of the level of the term's own size is
-               ;; still to be compared within the work allowed for that. The parts are those that
-               ;; the classes stored allow: the whole level when the level below it is complete,
-               ;; and otherwise the candidates that take nothing from the level below.
+               ;; Is the comparison that this route makes next of the level of the size of a term
+               ;; that P holds under the size-order rule, with work still allowed for it?
+               ;; *COMPARE-OWN-LEVEL* says when such a comparison is made at all: by default,
+               ;; while the law route is on. The comparisons of that level are those that the
+               ;; classes stored allow: the whole level when the level below it is complete, and
+               ;; otherwise the candidates that take nothing from the level below. Nothing is
+               ;; enumerated for them.
                (let ((held (problem-held p)))
-                 (and *compare-own-level* held (fit-strict held) (plusp (fit-own held))
-                      target (eq *use-early-comparison* t) (search-alternates *search*)
-                      (let ((size (rule-size held)))
-                        (and (>= (bound) size)
-                             (cond (in-hand (= (first in-hand) size))
-                                   ((= next size) (not (and compared (= compared next))))
-                                   (t (and (ahead-p next) (= (level-above bank next) size)))))))))
+                 (and (if (eq *compare-own-level* :with-laws) *use-laws* *compare-own-level*)
+                      held (fit-strict held) (plusp (fit-own held))
+                      (search-alternates *search*)
+                      (= (rule-size held) (comparison-level next)))))
              (ahead-p (next)
                ;; is the part of the level after NEXT that takes nothing from NEXT still to be compared?
                (and (eq *use-early-comparison* t) target (null *label-mode*)
@@ -1303,12 +1311,9 @@ for a conditional."
       (make-route
        :name :leaf
        :cost (lambda ()
-               (let ((next (funcall next-cost)))
+               (let* ((next (funcall next-cost)) (level (comparison-level next)))
                  (cond ((< my-done (bank-done bank)) (problem-n p))
-                       (in-hand (compare-cost (first in-hand)))
-                       ((and *use-early-comparison* target (not (and compared (= compared next))))
-                        (compare-cost next))
-                       ((ahead-p next) (compare-cost (level-above bank next)))
+                       ((plusp level) (compare-cost level))
                        ((between-passes-p bank next)
                         (let ((above (level-above bank next)))
                           (if (and (deferring-p) above (<= above *max-size*)
@@ -2036,11 +2041,7 @@ held term's own level to compare is live (*COMPARE-OWN-LEVEL*)."
           (or (cond ((< (problem-spent p) (problem-confirm-limit p)) rivals)
                     ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
                     (t '()))
-              (remove-if-not #'own-level-pending-p open))))))
-
-(defun own-level-pending-p (route)
-  "True when ROUTE still has a part of the held term's own level to compare for rivals."
-  (and (route-own route) (funcall (route-own route))))
+              (remove-if-not #'funcall open :key #'route-own))))))
 
 (defun smaller-terms-ruled-out-p (p held)
   "True when P's leaf route has enumerated every size below that of the term HELD. It has not
@@ -2093,11 +2094,7 @@ also makes P's routes, and what that costs is part of the step."
       (let* ((route (first (sort (copy-list (live-routes p)) #'<
                                  :key (lambda (r) (funcall (route-cost r))))))
              (predicted (and (or *trace-steps* *record*) (funcall (route-cost route))))
-             ;; A step for the held term's own level has the work still allowed for that, or
-             ;; what is left of the budget if that is less: the comparison ends with either.
-             (own (and (own-level-pending-p route) (problem-held p)))
-             (status (funcall (route-step route)
-                              (if own (setf (fit-own own) (min budget (fit-own own))) budget))))
+             (status (funcall (route-step route) budget)))
         (when *record*
           (record-step p route predicted (- (ledger-total (search-ledger *search*)) before)
                        (- (search-classes *search*) classes) (eq status :exhausted)))
@@ -2105,9 +2102,7 @@ also makes P's routes, and what that costs is part of the step."
           (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
                   (problem-label p) (route-name route) predicted (- (ledger-total (search-ledger *search*)) before)
                   (ledger-total (search-ledger *search*)) (held-term p)))
-        (let ((cost (max 1 (- (ledger-total (search-ledger *search*)) before))))
-          (incf (problem-spent p) cost)
-          (when own (decf (fit-own own) cost)))
+        (incf (problem-spent p) (max 1 (- (ledger-total (search-ledger *search*)) before)))
         ;; A term that came to be held in this step was found by the work of this step too. The
         ;; limit that OFFER set did not count it, so a step that cost more than all the steps
         ;; before it left no confirmation at all: the term was accepted at once, with routes

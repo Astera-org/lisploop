@@ -1,7 +1,7 @@
 ;;; Not a gate: the panel for symmetry and reorientation, with the law route off and on.
 ;;;
 ;;;   make symmetry-tasks
-;;;   sbcl --dynamic-space-size 8000 --script gates/symmetry.lisp [ARM] [own] [all] [BUDGET]
+;;;   sbcl --dynamic-space-size 8000 --script gates/symmetry.lisp [ARM] [own|no-own] [all] [BUDGET]
 ;;;
 ;;; The tasks are written by gates/make-symmetry-tasks.py, whose head says what each family is
 ;;; for. A task has 8 rows, or a few more in the fold and branch families, and each program is
@@ -20,12 +20,14 @@
 ;;; common.lisp): those of the integers for every task, and those of the library's functions
 ;;; for a task that has the library in scope. Their work is printed and is counted in no task.
 ;;;
-;;; With the word "own", a term held under the size-order rule has the level of its own size
-;;; compared for rivals before it is accepted (*COMPARE-OWN-LEVEL*). A line then says what those
+;;; While the law route is on, a term held under the size-order rule has the level of its own
+;;; size compared for rivals before it is accepted (*COMPARE-OWN-LEVEL*, whose default this is).
+;;; So the arms law and term make that comparison, and the arm off does not. The word "own"
+;;; makes it in any arm, and the word "no-own" in none. Where it is made, a line says what the
 ;;; comparisons came to.
 ;;;
-;;; Each arm writes one line for each task to gates/results/symmetry-ARM.txt, or with "own" to
-;;; gates/results/symmetry-ARM-own.txt.
+;;; Each arm writes one line for each task to gates/results/symmetry-ARM.txt, or with one of
+;;; those two words to gates/results/symmetry-ARM-own.txt or symmetry-ARM-no-own.txt.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
@@ -50,12 +52,13 @@
                                                             (read-value output (task-returns task))))))))
 
 (defun arguments ()
-  (let ((arm :off) (all nil) (budget 50000000) (own nil))
+  (let ((arm :off) (all nil) (budget 50000000) (own *compare-own-level*))
     (dolist (argument (rest sb-ext:*posix-argv*))
       (let ((n (ignore-errors (parse-integer argument))))
         (cond (n (setf budget n))
               ((string= argument "all") (setf all t))
               ((string= argument "own") (setf own t))
+              ((string= argument "no-own") (setf own nil))
               ((member argument '("off" "law" "term") :test #'string=)
                (setf arm (intern (string-upcase argument) :keyword))))))
     (values arm all budget own)))
@@ -68,12 +71,15 @@
          (integer (integer-solvers))
          (plain '()) (with-library '())
          (rows '()) (families '()) (t0 (get-internal-real-time))
-         (compared (list 0 0 0 0)) (tasks-compared 0))
+         (compared (list 0 0 0 0)) (tasks-compared 0)
+         ;; is a held term's own level compared in this run? By default, in the arms with the law route
+         (comparing (if (eq own :with-laws) (not (eq arm :off)) own))
+         (word (case own ((t) "-own") ((nil) "-no-own") (t ""))))
     (setf *solvers* integer *compare-own-level* own)
     (format t "The panel for symmetry and reorientation: ~d tasks, of which ~d are run (~:[the held-out half~;both halves~]).~%"
             (length panel) (length tasks) all)
-    (format t "Budget ~:d cells for each task. Arm ~(~a~)~:[~;, with a held term's own level compared~].~%"
-            budget arm own)
+    (format t "Budget ~:d cells for each task. Arm ~(~a~), ~:[without~;with~] a held term's own level compared.~%"
+            budget arm comparing)
     (unless (eq arm :off)
       (multiple-value-bind (solvers work) (law-solvers names integer)
         (setf with-library solvers
@@ -81,7 +87,7 @@
         (format t "The solvers for the law route, found once: ~d for a task with no library, and ~d more of library functions (~:d cells)~%"
                 (length plain) (- (length solvers) (length plain)) work)))
     (reset-tallies)
-    (with-open-file (out (results-path (format nil "symmetry-~(~a~)~:[~;-own~].txt" arm own))
+    (with-open-file (out (results-path (format nil "symmetry-~(~a~)~a.txt" arm word))
                          :direction :output :if-exists :supersede)
       (dolist (p tasks)
         (compact-terms)
@@ -111,8 +117,8 @@
           (format out "~(~a~) ~(~a~) ~:[kept~;held-out~] ~(~a~) ~d ~,3f ~d | ~a | ~a~%"
                   (ptask-name p) (ptask-family p) (ptask-held p) verdict (outcome-work outcome)
                   (outcome-seconds outcome) fitting (ptask-made-from p) (or program "")))))
-    (format t "~%arm ~(~a~)~:[~;, own level compared~]: ~,1f s in all~%" arm own (seconds-since t0))
-    (when own (print-own-level-counts compared tasks-compared))
+    (format t "~%arm ~(~a~), own level ~:[not ~;~]compared: ~,1f s in all~%" arm comparing (seconds-since t0))
+    (when comparing (print-own-level-counts compared tasks-compared))
     (unless (eq arm :off)
       (format t "laws seen ~:d, of which ~:d were solved for the wanted value and ~:d gave a term that met the rows~%"
               (first (kernel-law-counts *kernel*)) (second (kernel-law-counts *kernel*))

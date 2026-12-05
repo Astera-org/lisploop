@@ -1,0 +1,36 @@
+;;; A first look: the record of a few library tasks, printed in full.
+;;;   sbcl --dynamic-space-size 8000 --script exp/peek.lisp
+(load "@ROOT@/v2/gates/common.lisp")
+(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(in-package #:lisploop2)
+
+(defun read-task-file (path)
+  (loop for form in (read-forms path)
+        for task = (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows))
+        for types = (mapcar #'term-type (task-params task))
+        collect (make-spec :task task
+                           :held-out (loop for (inputs output) in (getf form :held-out)
+                                           collect (cons (mapcar #'read-value inputs types)
+                                                         (read-value output (task-returns task)))))))
+
+(let* ((specs (read-task-file (merge-pathnames "results/tasks/library-tasks.sexp" cl-user::*gates-directory*)))
+       (wanted-names '(inc_all zip_sub map_adj_add filter_pos sum running_sum)))
+  (setf *solvers* (integer-solvers))
+  (dolist (name wanted-names)
+    (let* ((spec (find name specs :key (lambda (s) (task-name (spec-task s)))))
+           (*library* '()) (*record* (make-record)))
+      (compact-terms)
+      (let ((outcome (solve-task (spec-task spec) :budget 20000000)))
+        (format t "~%=== ~(~a~): ~(~a~), ~:d cells~%    ~a~%" name (outcome-status outcome)
+                (outcome-work outcome) (outcome-program outcome))
+        (multiple-value-bind (problems columns steps step-columns) (derivation *record*)
+          (declare (ignore step-columns))
+          (format t "    ~d problems, ~d steps~%" (space-n problems) (space-n steps))
+          (dotimes (r (space-n problems))
+            (flet ((cell (name) (svref (column-named name columns) r)))
+              (format t "  ~3d <- ~3a rows ~3d ctx ~d spent ~10:d out ~d~%        construct ~a~%        requirement ~a~%        answer ~a~%"
+                      r (if (none-p (cell 'parent)) "-" (cell 'parent)) (cell 'rows) (cell 'context)
+                      (cell 'spent) (cell 'outcome)
+                      (if (none-p (cell 'construct)) "-" (cell 'construct))
+                      (cell 'requirement)
+                      (if (none-p (cell 'answer)) "-" (cell 'answer))))))))))

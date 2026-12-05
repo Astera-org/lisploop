@@ -6,6 +6,13 @@ Later changes are not carried into it. The current state is in `../README.md`. T
 led to this work, with the passages of the prompts and the checks of `symmetry.md`, is
 `../../docs/symmetry_audit.md`.*
 
+*One ruling of 4 December changes what the arms are when they are run today. A term held
+ahead of its size now has the level of its own size compared for rivals whenever the law
+route is on. So the arms `law`, `term` and `laws` give today the figures of the section "The
+bounded comparison of a term's own level", in its rows "own level compared". The figures of
+the sections before that one are of the route without the comparison, which the word
+`no-own` and the arm `laws-no-own` still run.*
+
 Each claim is marked with where it comes from: **[measured]** I ran it on 4 December, and the
 script is named; **[code]** I read it in the source; **[reading]** it is my reading of your
 words, and you have not confirmed it.
@@ -38,7 +45,9 @@ ruling. Your words could also mean the opposite: that comparing for rivals is th
 behaviour, and a term found ahead of its size should keep to it. So that you can choose with
 the figures in hand, I built that comparison in a scratch copy and measured it on the panel
 and on X4. It is kept as a patch and is not in the kernel. The figures are in the section
-"What the panel says about rivals".
+"What the panel says about rivals". Later on 4 December you asked for the bounded form of
+that comparison, and then ruled that it is made whenever the law route is on. It is in the
+kernel, and has the section after that one.
 
 **The third** I read as a yes to the question as it was put [reading]. The question was "Is a
 term from a law sized by the law?", so the default is that it is: `*law-size*` is `:law`.
@@ -331,6 +340,8 @@ at 2.4 million cells, with the note "the rows do not decide between the program 
 On the panel the comparison removes every impostor, the default search's own included, and
 keeps 12 of the route's 18 gained tasks. On X4 it costs 16 sound tasks and 36% more cells
 than the route as built, and it ends 14 tasks below the default search with no route at all.
+A caution on these figures, found later the same day: the patch could miss rivals. The next
+section says how, under "A flaw in the scratch patch".
 
 **Why it costs so much** [code, and one task measured]. To compare all of a level, the
 level below it must be stored in full. The default search does not do that for an ordinary
@@ -349,17 +360,196 @@ built, and 47 with the comparison.
 
 Two things I did not do. I did not measure the comparison without the law route, so I cannot
 say how much of the cost on X4 comes from the terms of the inverse and decode rows, which the
-patch also holds longer. And I did not build the bounded form that the audit named: compare
-the term's own level for as long again as the term took to find, which is the rule the
-kernel already uses to confirm a held term.
+patch also holds longer. And when this section was written I had not built the bounded form
+that the audit named: compare the term's own level for as long again as the term took to
+find, which is the rule the kernel already uses to confirm a held term. It is built now, and
+is the next section.
 
 **Where that leaves your second ruling.** The kernel is as you may have meant by "keep the
 current behavior": no code changed. If you meant that rivals are to be compared, the patch
 does it, and these are its figures. My own view, for what the figures support, has three
 parts. The patch as it stands should not go in, because of X4. The gap is real: three wrong
-answers in 566 tasks with the route on. And the bounded form is the next thing to measure if
-you want the gap closed. While the route is off by default, the gap is the one the kernel
-already had.
+answers in 566 tasks with the route on. And the bounded form, which you then asked for,
+closes it for about 1% more cells: the next section. While the route is off by default, the
+gap is the one the kernel already had.
+
+## The bounded comparison of a term's own level
+
+*Added later on 4 December, at your word.* You quoted the audit and asked:
+
+> "from the audit:
+> > A middle answer is to compare the term's own level for as long again as the term took to
+> > find, which is the rule the kernel already uses to confirm a held term.
+>
+> Can you do this?"
+
+It is built, in the kernel, under a setting: `*compare-own-level*`. When this section was
+first written the setting was off by default. You have since ruled that the comparison is
+made whenever the law route is on, and that is now the default. Your words, and what
+changed with them, are at the end of this section. Without the comparison the search is
+what it was: each of the five arms below that does not make it does the same cells as
+before, to the cell [measured: `panel/own.sh`].
+
+**The rule** [code: in `synth.lisp`, the leaf route's `own-level-p` and `compare-level`, and
+`live-routes`]. A term is *held* when it fits every row and is not yet accepted. It is held
+*under the size-order rule* when it was found ahead of its size, and it is then accepted once
+every smaller term is ruled out. A *level* is all the terms of one size. Where the comparison
+is made, this happens before the term is accepted:
+
+1. The leaf route compares the candidates of the level of the term's own size with the
+   wanted column, as the early comparison does for any level.
+2. Every candidate that fits is kept as an alternate of the held term. The rival check is
+   unchanged: it tries each alternate against the answer on made-up rows, and reports the
+   task as not determined if the two differ.
+3. The comparison is allowed a fixed amount of work: what the problem had spent when the term
+   came to be held, times `*confirm-ratio*`, which is 1. That is the amount the kernel
+   already allows for confirming a held term. It is kept with the term, and only this
+   comparison draws on it.
+4. The comparison ends when the level is compared, when the work allowed is spent, or when
+   the task's budget is. In each case the term is then accepted as it would have been. So
+   the comparison cannot leave a held term unaccepted. Its cells do come out of the task's
+   budget.
+5. It reads only classes that are stored already, and it enumerates nothing. A candidate is
+   an operator applied to classes of smaller levels. When the level below the term's own is
+   stored in full, the whole level is compared. When it is not, only the candidates that
+   take no class from the level below are. For a held term of 4 nodes, `(f (g (h xs)))`
+   takes the 3-node class `(g (h xs))`, so it is compared only if the 3-node level is
+   stored. `(+ (f xs) x0)` takes a class of 2 nodes and one of 1 node, and is always
+   compared.
+
+Point 5 is where it differs from the exact comparison of the section before, which stored
+the level below in full and then went through the level itself.
+
+Each comparison leaves a note in the outcome, such as "root: at 638,576 cells, the level of
+the held term's own size (4 nodes) was compared: 2 rivals are on record".
+
+**An example** [measured: the contract
+`test-the-own-level-of-a-term-from-a-law-is-compared` in `tests/law.lisp`]. Three functions
+are in scope: `t5-neg` negates an integer, `t5-abs` is its absolute value, and `t5-low` is
+the least element of a sequence. The task is "the least element, negated", on 8 rows in
+which the least element is never positive. So `(t5-abs (t5-low xs))` fits every row as well
+as `(t5-neg (t5-low xs))` does, and each is 3 nodes.
+
+| Search | Verdict | Cells |
+|:----------------------------|:----------------------------------------------|------:|
+| Default | Not determined: the two terms differ on the made-up input `(5 4 9)` | 9,232 |
+| Law route, without the comparison | Solved by `(t5-neg (t5-low xs))`; no rival is met | 9,579 |
+| Law route, own level compared | Not determined, with the same rival | 9,638 |
+
+The law route finds the term from the law `(t5-neg wanted) = (t5-low xs)` at 9,483 cells,
+before the leaf route has compared the level of 3 nodes. The smaller terms are ruled out at
+9,579 cells, and without the comparison the term is accepted there. With it, 59 more cells
+go to the level of 3 nodes, and the rival is met.
+
+The two impostors of the section before go the same way [measured: `panel/one.lisp law
+sym-0440 sym-0441`, and the same with the word `no-own`]. On
+`filter_even(odds_idx(reverse(xs)))` the route without the comparison accepts a
+wrong program at 916,128 cells. With the bounded comparison the task is not determined at
+1,067,229 cells, and the rival it reports is the program the task was made from. The exact
+comparison of the scratch copy reaches the same verdict at 2,441,025 cells.
+
+**The figures** [measured: `panel/own.sh tests panel x4`. Each arm has a process of its own,
+and an arm with the comparison runs straight after the same arm without it. The task-by-task
+comparisons are `panel/compare.py` and `panel/x4_compare.py`.]
+
+| | Sound | Impostors | Not determined | Unsolved | Cells, in millions | Seconds |
+|:-----------------------------------|------:|------:|------:|------:|------:|------:|
+| *The panel, 227 tasks* | | | | | | |
+| Default search | 135 | 1 | 4 | 87 | 4,751 | 190 |
+| The same, own level compared | 135 | 1 | 4 | 87 | 4,752 | 190 |
+| Law route | 153 | 3 | 2 | 69 | 3,924 | 155 |
+| The same, own level compared | 153 | 1 | 4 | 69 | 3,957 | 157 |
+| Law route, sized by the term's nodes | 149 | 3 | 2 | 73 | 4,209 | 164 |
+| The same, own level compared | 149 | 1 | 4 | 73 | 4,255 | 166 |
+| *X4, 339 tasks* | | | | | | |
+| Default search (arm `early`) | 297 | 2 | 22 | 18 | 1,815 | 51 |
+| The same, own level compared (arm `own`) | 297 | 2 | 22 | 18 | 1,819 | 51 |
+| Law route (arm `laws`) | 299 | 3 | 18 | 19 | 2,045 | 61 |
+| The same, own level compared (arm `laws-own`) | 296 | 2 | 22 | 19 | 2,076 | 62 |
+
+How far the comparisons got, in the arms that have them:
+
+| Arm | Comparisons | Tasks with one | Whole level | Only the part that takes nothing from the level below | Cut short by the work allowed | A rival on record at the end |
+|:---------------------------|------:|------:|------:|------:|------:|------:|
+| Panel, default search | 37 | 37 | 4 | 17 | 16 | 19 |
+| Panel, law route | 107 | 104 | 35 | 33 | 39 | 35 |
+| Panel, law route sized by the term | 102 | 98 | 27 | 29 | 46 | 36 |
+| X4, default search | 24 | 24 | 0 | 23 | 1 | 24 |
+| X4, law route | 89 | 88 | 63 | 26 | 0 | 64 |
+
+**What the figures say.**
+
+- *With the law route on, the comparison removes the impostors that the route adds.* They go
+  from 3 to 1 on the panel and from 3 to 2 on X4. The ones that stay are the default
+  search's own: `sym-0105` on the panel, and `task-0623` and `task-0886` on X4. On X4 those
+  two are smaller programs that fit the rows, which no rival of the same size can expose. On
+  `sym-0105` the comparison ran on the element of a `tabulate` and left three rivals on
+  record. Each fits the rows as a program, and none differs from the answer on a made-up
+  row [measured: `panel/rivals_of.lisp sym-0105`].
+- *No sound task of the panel is lost:* 153 with the route and 149 sized by the term, as
+  without the comparison. The exact comparison of the scratch copy lost 6 and 10.
+- *On X4 three sound tasks become "not determined", and the default search already calls all
+  three not determined.* One is `neg(min_el(xs))`: `(abs (min_el xs))` fits its 8 rows as
+  well, and the two differ on the made-up input `(5 4 9)`. This is the task of the example
+  above, with 51 functions in scope. In all, six verdicts move on the two sets with the
+  route on, and every one moves to the verdict that the default search gives without the
+  route. So the three right answers that the gap let through on X4 were right by the luck
+  of which term the law gave: the rows do not decide them.
+- *It follows that the law route gains nothing on X4 once its answers are held to the default
+  search's standard:* 296 sound against 297, at 14.4% more cells. On the panel it keeps all
+  18 of the tasks it gains.
+- *The cost is about one cell in a hundred.* With the route on: 0.8% more cells on the
+  panel, 1.1% sized by the term, and 1.5% on X4. Most of a run's cells go to tasks that end
+  unsolved, where nothing is held to compare. On the tasks that are sound with and without
+  the comparison, it is 7.2% more on the panel (153 tasks) and 3.1% more on X4 (296 tasks).
+- *Without the law route it changes no verdict,* on either set, and costs 0.02% more cells
+  on the panel and 0.24% on X4. The terms it then applies to are conditionals and terms
+  from the decode, inverse and index rows.
+- *The work allowed does bind on the panel, and not on X4.* With the route on, 39 of the
+  panel's 107 comparisons stopped when the work ran out, and 35 covered the whole level. On
+  X4, 63 of 89 covered the whole level and none was cut short. My reading of the difference,
+  which I did not measure apart [reading]: a term from a law is often found late, when the
+  level below its own is already stored, so the whole level can be compared; a conditional
+  is found far ahead of its size, with little work behind it, so its comparison is short.
+
+**A flaw in the scratch patch of the section before** [code]. While testing the bounded form
+I found that my first version stopped the comparison when it met the held term itself among
+the candidates of its own level, as if a rival had ended the pass. The exact patch
+(`own-level.patch`) has the same stop. After it, that patch went on to enumerate the level,
+where the bank keeps at most two alternates for a class, and keeps them under the class's
+first term, which need not be the held term. So the patch could miss rivals. Its counts in
+the section before are then a floor for the tasks "not determined", and a ceiling for the
+sound tasks and the impostors, of what an exact comparison gives. I did not measure by how
+much. The bounded form does not have the stop: the held term stands as the first fit from
+the start, and every other candidate that fits is recorded. The patch no longer applies to
+the kernel, and I did not mend it.
+
+**What I did not measure.** An arm with the work unlimited, which would say what the
+allowance costs in rivals not met. On these two sets every impostor that the gap accounts for
+is already caught, so such an arm could only move sound tasks to "not determined". The ladder
+of X3 with the switch on: with it off, the ladder prints what it printed before, but for its
+times [measured: `panel/run.sh x3-quick` and `panel/same_cells.py`]. And X4's arms with
+passes by type or with verb tables: under those, some comparisons are made between two
+passes of a level, and the switch does not read them.
+
+**What it costs in code** [measured: `panel/complexity.sh synth`]. `synth.lisp` goes from 763
+points to 774 on `measure_complexity.sh` and from 2,058 lines to 2,118, and the kernel from
+2,125 points to 2,136. The parts are: a slot on a held term for the work still
+allowed; a function on a route that says whether a comparison of the own level is still to
+be made; that function for the leaf route; and a helper that says which level the leaf
+route compares next, which the route's prediction of cost now reads as well. The tests are
+90, with the contract of the example. `gates/symmetry.lisp` takes the word `own`, and
+`gates/x4.lisp` has the arms `own` and `laws-own`.
+
+**What is yours to decide.** The switch is off, so nothing moves until you say. There are
+three settings to choose among:
+
+1. *Off, as now.* The gap stays as the section before describes it.
+2. *On whenever the law route is on.* This is what I would do. With it the route's answers
+   meet the standard of the default search's, and the cost is about 1% of the cells.
+3. *On by default.* It moves no verdict of the default search on these 566 tasks, and costs
+   0.02% to 0.24% more cells. It would move X4's reference count of cells from 1,814,944,227
+   to 1,819,309,592, and with it every figure of X4 in the README, for no measured gain.
 
 ## What the fold is worth: as leaves, and as names of the library
 
@@ -604,17 +794,19 @@ took one point back. Outside the kernel's files: `tests/law.lisp` (97 lines),
 
 ## What is open
 
-Three things are yours to rule on. None of them blocks anything, because the route is off by
+Two things are yours to rule on. Neither blocks anything, because the route is off by
 default.
 
-1. **Your second ruling.** Is a term found ahead of its size to have its own level compared
-   for rivals? As built it is not. The exact comparison is measured above and costs X4 14
-   sound tasks against the default search. If you want the gap closed, I would build the
-   bounded form next and measure it in the same arms.
-2. **Your third ruling.** The default sizes a term from a law by the law. If you meant by
+1. **Your third ruling.** The default sizes a term from a law by the law. If you meant by
    its own nodes, the change is one word, and it costs 4 tasks of `implicit` on this panel.
-3. **The cleaner form of the projection**, in which every leaf is a variable and the slot
+2. **The cleaner form of the projection**, in which every leaf is a variable and the slot
    `bound` goes. It needs a measurement on X3 and X4 before it can replace the mend.
+
+One thing that was open is settled. Your second ruling left the question of whether a term
+found ahead of its size is to have its own level compared for rivals. On 4 December you
+ruled that the bounded comparison is made whenever the law route is on (the end of the
+section "The bounded comparison of a term's own level"). In the default search, where the
+route is off, the level is not compared, as before.
 
 What the panel shows and nobody has asked for yet:
 
@@ -638,7 +830,7 @@ In the kernel's tree, all listed in the README:
 | File | What it is |
 |:--------------------------------|:------------------------------------------------|
 | `law.lisp` | The law route. |
-| `tests/law.lisp` | Its four contracts. |
+| `tests/law.lisp` | Its four contracts, and the contract of the bounded comparison of a term's own level. |
 | `gates/make-symmetry-tasks.py` | The generator of the panel. `make symmetry-tasks` runs it. |
 | `gates/symmetry.lisp` | Runs one arm on the held-out half. `make symmetry` runs the three. |
 | `gates/results/tasks/symmetry.sexp` | The panel. It is a result, so git does not keep it; the generator makes the same file on every run. |
@@ -655,12 +847,22 @@ Under `docs/symmetry_audit/`:
 | `panel/fold.sh` | Runs every setting of the section "What the fold is worth", each in a process of its own. |
 | `panel/quotient.py`, `panel/quotient.lisp` | Write the tasks with `lo` and `hi` given, run the default search on them, and compare any setting with the tasks as posed. |
 | `panel/scope.lisp` | Runs the `fold` and `fold-seq` tasks with library functions in scope. For two of its scopes it first has the kernel find the four sequence folds. |
-| `own-level.patch` | The comparison of a strict term's own level. It applies to the working tree of 4 December. |
-| `panel/rivals.sh`, `panel/final.sh` | Run the panel and X4 in a scratch copy with that patch. The head of `rivals.sh` says how to make the copy. |
+| `own-level.patch` | The exact comparison of a strict term's own level. It applied to the working tree of 4 December as it was before the bounded form was built. That tree is no commit, so the patch is a record and applies to nothing now. |
+| `panel/rivals.sh`, `panel/final.sh` | Ran the panel and X4 in a scratch copy with that patch. They need the patch to apply, so they no longer run. |
+| `panel/own.sh` | Runs the panel's three arms and X4's two, each without and with the bounded comparison, each in a process of its own, and then sets the arms side by side task by task. |
+| `panel/x4_compare.py` | Compares arms of X4 task by task, as `compare.py` does for the panel. |
+| `panel/one.lisp` | Runs named tasks of the panel or of X4's battery one at a time, and prints every note of each search. |
+| `panel/rivals_of.lisp` | For named tasks, prints what the rival check makes of each alternate of the program. |
+| `panel/same_cells.py` | Says whether two outputs of a gate are the same but for their times. |
 
 What the runs printed is under `gates/results/laws/`, which git does not keep: `tests.txt`,
 `symmetry.txt`, `x4-early.txt`, `x4-laws.txt`, `x3-quick.txt` and `x3-quick-c506ad5.txt`,
 `compare.txt` and `compare-rivals.txt`, `quotient-compare.txt` and
-`quotient-added-compare.txt`, a `scope-SCOPE-compare.txt` for each of the four scopes, and
-under `rivals/` the outputs of the scratch copy.
+`quotient-added-compare.txt`, a `scope-SCOPE-compare.txt` for each of the four scopes,
+under `rivals/` the outputs of the scratch copy, and under `own/` those of the bounded
+comparison, from the block that was run after your ruling on it. There each file has the
+name of its arm as the gates now name them: `symmetry-law.txt` is the law route with the
+comparison, and `symmetry-law-no-own.txt` the same without it. `own-before-ruling/` holds
+the block that was run before the ruling, under the names of that hour, in which `-own`
+marks the runs with the comparison.
 The line of each task in each arm is in `gates/results/symmetry-ARM.txt`.

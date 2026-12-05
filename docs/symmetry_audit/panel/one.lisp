@@ -1,12 +1,17 @@
-;;; Named tasks of the panel, one at a time, with everything that the search notes about each:
-;;; the term that is held, when it is accepted, and what the comparison of its own level came to.
+;;; Named tasks of the panel, or of X4's battery, one at a time, with everything that the
+;;; search notes about each: the term that is held, when it is accepted, and what the
+;;; comparison of its own level came to.
 ;;;
 ;;;   sbcl --noinform --dynamic-space-size 8000 --script docs/symmetry_audit/panel/one.lisp \
-;;;        [off|law|term] [own] [ratio=N] NAME...
+;;;        [off|law|term] [own|no-own] [ratio=N] NAME...
 ;;;
 ;;; The first word is the panel's arm, as in v2/gates/symmetry.lisp (the default is law). The
-;;; word `own` turns on the comparison of a held term's own level (*COMPARE-OWN-LEVEL*), and
-;;; ratio=N sets *CONFIRM-RATIO*, which is 1 by default. NAME is a task's name, such as sym-0440.
+;;; comparison of a held term's own level (*COMPARE-OWN-LEVEL*) is made as the kernel makes it
+;;; by default, which is while the law route is on: the word `own` makes it in any arm, and
+;;; the word `no-own` in none. ratio=N sets *CONFIRM-RATIO*, which is 1 by default. NAME is a
+;;; task's name: sym-0440 is a task of the panel, and task-0798 one of the battery. A task of
+;;; the battery has the library in scope, as in X4, so the arms off and law are then X4's arms
+;;; early and laws.
 ;;; It prints to the terminal and writes no file.
 
 (defparameter cl-user::*panel-directory*
@@ -25,12 +30,16 @@
        (solvers (and (string/= arm "off") (law-solvers names integer)))
        (plain (and solvers (subseq solvers 0 (1+ (length integer))))))
   (setf *solvers* integer)
-  (setf *compare-own-level* (and (member "own" words :test #'string=) t))
-  (format t "arm ~a, own level compared: ~:[no~;yes~], confirm ratio ~d~%" arm *compare-own-level* ratio)
-  (dolist (form (read-forms (merge-pathnames "results/tasks/symmetry.sexp" cl-user::*gates-directory*)))
+  (cond ((member "own" words :test #'string=) (setf *compare-own-level* t))
+        ((member "no-own" words :test #'string=) (setf *compare-own-level* nil)))
+  (format t "arm ~a, own level compared: ~:[no~;yes~], confirm ratio ~d~%" arm
+          (if (eq *compare-own-level* :with-laws) (string/= arm "off") *compare-own-level*)
+          ratio)
+  (dolist (form (append (read-forms (merge-pathnames "results/tasks/symmetry.sexp" cl-user::*gates-directory*))
+                        (read-forms (merge-pathnames "results/tasks/battery.sexp" cl-user::*gates-directory*))))
     (when (member (string-downcase (getf form :name)) words :test #'string=)
       (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)))
-             (library (eq :library (getf form :scope)))
+             (library (not (eq :none (getf form :scope))))
              (*library* (if library (copy-list names) '()))
              (*use-laws* (string/= arm "off"))
              (*law-size* (if (string= arm "term") :term :law))

@@ -1,0 +1,106 @@
+53 programs, 552 nodes in all
+
+A. Patterns over whole programs: uses, the pattern's own nodes, holes, saving
+
+   10 uses   6 nodes  2 holes  saves  42   (gather $0 (where (length $0) (lambda (v0) (< ?0 ?1))))
+      in: filter_pos filter_neg filter_even filter_odd tail take2 take3 drop2 evens_idx take_n
+      ?0: no shared reading
+      ?1: no shared reading
+
+    5 uses  11 nodes  1 holes  saves  38   (tabulate (if (< (length $0) (length $1)) (length $0) (length $1)) (lambda (v0) ?0))
+      in: zip_add zip_sub zip_mul zip_min zip_max
+      ?0: every filling reads (at $1 v0), (at $0 v0)
+
+    6 uses   9 nodes  1 holes  saves  38   (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) ?0))
+      in: map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max init
+      ?0: every filling reads (at $0 v0)
+
+    2 uses  23 nodes  2 holes  saves  19   (tabulate (if (< (length $0) (length $1)) (length $0) (length $1)) (lambda (v0) (if (< (at ?0 v0) (at ?1 v0)) (at $1 v0) (at $0 v0))))
+      in: zip_min zip_max
+      ?0: no shared reading
+      ?1: no shared reading
+
+    2 uses  23 nodes  2 holes  saves  19   (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (if (< (at $0 ?0) (at $0 ?1)) (at $0 (+ v0 1)) (at $0 v0))))
+      in: map_adj_min map_adj_max
+      ?0: no shared reading
+      ?1: no shared reading
+
+    8 uses   3 nodes  1 holes  saves  12   (scan 0 (lambda (v0 v1) ?0) $0)
+      in: inc_all dbl_all abs_all neg_all dec_all sq_all half_all running_sum
+      ?0: no shared reading
+
+    3 uses   7 nodes  1 holes  saves  10   (gather $0 (where (length $0) (lambda (v0) (< v0 ?0))))
+      in: take2 take3 take_n
+      ?0: no shared reading
+
+    2 uses  13 nodes  1 holes  saves  10   (gather $0 (where (length $0) (lambda (v0) (< ?0 (mod (at $0 v0) (+ 1 1))))))
+      in: filter_neg filter_odd
+      ?0: no shared reading
+
+    3 uses   7 nodes  1 holes  saves  10   (gather $0 (where (length $0) (lambda (v0) (< 0 ?0))))
+      in: filter_pos filter_odd tail
+      ?0: no shared reading
+
+    4 uses   5 nodes  1 holes  saves  10   (scan 0 (lambda (v0 v1) (+ v1 ?0)) $0)
+      in: inc_all dbl_all dec_all running_sum
+      ?0: no shared reading
+
+    2 uses  11 nodes  1 holes  saves   8   (gather $0 (where (length $0) (lambda (v0) (< (mod ?0 (+ 1 1)) 1))))
+      in: filter_even evens_idx
+      ?0: no shared reading
+
+    2 uses  11 nodes  2 holes  saves   7   (scan (try (at $0 0) 0) (lambda (v0 v1) (if (< ?0 ?1) v1 v0)) $0)
+      in: running_max running_min
+      ?0: no shared reading
+      ?1: no shared reading
+
+    2 uses   9 nodes  1 holes  saves   6   (gather $0 (where (length $0) (lambda (v0) (< v0 (+ 1 ?0)))))
+      in: take2 take3
+      ?0: no shared reading
+
+    2 uses  11 nodes  3 holes  saves   6   (tabulate ?0 (lambda (v0) (if (< (at $0 v0) (at ?1 ?2)) (at ?1 ?2) (at $0 v0))))
+      in: map_adj_max zip_max
+      ?0: every filling reads (length $0)
+      ?1: no shared reading
+      ?2: no shared reading
+
+
+B. Patterns over the 77 distinct sub-terms of the programs: tasks, nodes, holes, saving (at least 3 tasks)
+   10 tasks   6 nodes  2 holes  saves  42   (gather $0 (where (length $0) (lambda (v0) (< ?0 ?1))))
+      in: take_n evens_idx drop2 take3 take2 tail filter_odd filter_even filter_neg filter_pos
+    5 tasks  11 nodes  1 holes  saves  38   (tabulate (if (< (length $0) (length $1)) (length $0) (length $1)) (lambda (v0) ?0))
+      in: zip_max zip_min zip_mul zip_sub zip_add
+    6 tasks   9 nodes  1 holes  saves  38   (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) ?0))
+      in: init map_adj_max map_adj_min map_adj_mul map_adj_sub map_adj_add
+   10 tasks   4 nodes  2 holes  saves  24   (where (length $0) (lambda (v0) (< ?0 ?1)))
+      in: take_n evens_idx drop2 take3 take2 tail filter_odd filter_even filter_neg filter_pos
+    8 tasks   3 nodes  1 holes  saves  12   (scan 0 (lambda (v0 v1) ?0) $0)
+      in: running_sum half_all sq_all dec_all neg_all abs_all dbl_all inc_all
+    3 tasks   7 nodes  1 holes  saves  10   (gather $0 (where (length $0) (lambda (v0) (< v0 ?0))))
+      in: take_n take3 take2
+    3 tasks   7 nodes  1 holes  saves  10   (gather $0 (where (length $0) (lambda (v0) (< 0 ?0))))
+      in: tail filter_odd filter_pos
+    4 tasks   5 nodes  1 holes  saves  10   (scan 0 (lambda (v0 v1) (+ v1 ?0)) $0)
+      in: running_sum dec_all dbl_all inc_all
+   10 tasks   2 nodes  1 holes  saves   7   (+ ?0 1)
+      in: cons inc half_all filter_neg filter_even filter_odd take2 take3 evens_idx odds_idx
+    3 tasks   5 nodes  1 holes  saves   6   (where (length $0) (lambda (v0) (< v0 ?0)))
+      in: take_n take3 take2
+    3 tasks   5 nodes  1 holes  saves   6   (where (length $0) (lambda (v0) (< 0 ?0)))
+      in: tail filter_odd filter_pos
+   10 tasks   2 nodes  2 holes  saves   6   (scan ?0 (lambda (v0 v1) ?1) $0)
+      in: running_min running_max running_sum half_all sq_all dec_all neg_all abs_all dbl_all inc_all
+    9 tasks   2 nodes  1 holes  saves   6   (try ?0 0)
+      in: running_max running_min head map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max init
+    8 tasks   2 nodes  1 holes  saves   5   (+ 1 ?0)
+      in: take3 half_all filter_neg filter_even filter_odd take2 evens_idx odds_idx
+    4 tasks   3 nodes  2 holes  saves   3   (tabulate ?0 (lambda (v0) (at $0 ?1)))
+      in: odds_idx init shift1 reverse
+    6 tasks   2 nodes  2 holes  saves   2   (if (< ?0 ?1) ?0 ?1)
+      in: min zip_add zip_sub zip_mul zip_min zip_max
+    4 tasks   2 nodes  1 holes  saves   1   (+ $0 ?0)
+      in: add dbl dec inc
+    3 tasks   2 nodes  1 holes  saves   0   (* $0 ?0)
+      in: mul sq neg
+    3 tasks   3 nodes  3 holes  saves   0   (scan ?0 (lambda (v0 v1) (* v1 ?1)) ?2)
+      in: mul_k sq_all neg_all

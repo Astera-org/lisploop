@@ -89,6 +89,52 @@
                             (parse-term 'x0 env))))
       (check-equal '(t3-dec (t3-dec x0)) (and term (term->sexp term))))))
 
+(deftest test-the-own-level-of-a-term-from-a-law-is-compared
+  (define-function 't5-neg '(x) '(:int) '(- 0 x))
+  (define-function 't5-abs '(x) '(:int) '(if (< x 0) (- 0 x) x))
+  (define-function 't5-low '(s) (list (seq-of :int))
+    '(fold (try (at s 0) 0) (lambda (a v) (if (< v a) v a)) s))
+  ;; The output is the least element negated. The least element is never positive on these
+  ;; rows, so its absolute value fits them as well, and it is a term of the same size.
+  (let* ((*library* '(t5-neg t5-abs t5-low)) (*solvers* '())
+         (solver (reorient 't5-neg '(:int) 0 :ranges (list (loop for v from -12 to 12 collect v))
+                           :op-names '(+ - t5-neg t5-abs) :constants '((:int 0 1)) :max-size 3))
+         (*law-solvers* (cons solver (arithmetic-solvers)))
+         (task (read-task 'least-negated '((xs (:seq :int))) :int
+                          '((((-1 -4 -8 -2 -6 7 -5)) 8) (((3 -4 6)) 4) (((-2 -2 5 8 2)) 2)
+                            (((-7 -7 9)) 7) (((-4 -1 8 -8 -2)) 8) (((-9 0)) 9) (((5 -4 -9 -9)) 9)
+                            (((4 -5 -1 2)) 5)))))
+    (flet ((solve () (solve-task task :budget 2000000))
+           (sexp (term) (and term (term->sexp term))))
+      ;; the default search meets both terms in one comparison and says that the rows do not decide
+      (let ((outcome (solve)))
+        (check-equal :underdetermined (outcome-status outcome))
+        (check-equal '(t5-abs (t5-low xs)) (sexp (outcome-rival outcome))))
+      ;; The law route finds the term from the law (t5-neg wanted) = (t5-low xs), ahead of its
+      ;; size. While the route is on, the level of the term's own size is compared before the
+      ;; term is accepted: that is the default, which the owner ruled on 4 December 2026. So
+      ;; the rival is met, and the verdict is the default search's.
+      (check-equal :with-laws *compare-own-level*)
+      (let* ((*use-laws* t) (compared (solve)))
+        (check-equal :underdetermined (outcome-status compared))
+        (check-equal '(t5-neg (t5-low xs)) (sexp (outcome-program compared)))
+        (check-equal '(t5-abs (t5-low xs)) (sexp (outcome-rival compared)))
+        (check (find-if (lambda (note) (search "own size (3 nodes) was compared: a rival is on record" note))
+                        (outcome-notes compared)))
+        ;; without the comparison the term is accepted once the smaller terms are ruled out,
+        ;; and its rival is not met
+        (let* ((*compare-own-level* nil) (plain (solve)))
+          (check-equal :solved (outcome-status plain))
+          (check-equal '(t5-neg (t5-low xs)) (sexp (outcome-program plain)))
+          (check (null (outcome-rival plain)))
+          ;; the comparison is allowed the work that the term took to find, and no more
+          (check (< (outcome-work plain) (outcome-work compared) (* 2 (outcome-work plain)))))
+        ;; and with no work allowed the term is accepted as it is without the comparison
+        (let* ((*confirm-ratio* 0) (unpaid (solve)))
+          (check-equal :solved (outcome-status unpaid))
+          (check-equal '(t5-neg (t5-low xs)) (sexp (outcome-program unpaid)))
+          (check (null (outcome-rival unpaid))))))))
+
 (deftest test-a-term-from-a-law-is-sized-by-the-law
   (let ((term (parse-term '(/ (- x1 x0) x0) '((x0 . :int) (x1 . :int)))))
     ;; the size-order rule reads the size that a fit carries, and the term's own otherwise

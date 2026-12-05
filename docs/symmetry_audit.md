@@ -14,6 +14,12 @@ not here. `docs/symmetry_audit/panel/` holds the scripts that measured the panel
 `docs/symmetry_audit/own-level.patch` is the "exact answer" to question 2 of section 8,
 built in a scratch copy and measured; it is not in the kernel.*
 
+*Later on 4 December: you asked for the "middle answer" of that question, which is to compare
+the term's own level for as long again as the term took to find. It is in `v2/synth.lisp`
+under the setting `*compare-own-level*`, and is described in the same note under "The bounded
+comparison of a term's own level". You then ruled that it is made whenever the law route is
+on, which is the setting's default. The patch of the exact answer no longer applies.*
+
 You asked for three things: a check of the results in `symmetry.md`, a trial of its suggested
 changes on the kernel, and a draft of how the ideas could enter the kernel cleanly. This note
 gives them in that order, after a short summary.

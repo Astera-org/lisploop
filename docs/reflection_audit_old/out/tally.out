@@ -1,0 +1,189 @@
+A. The kinds of problem in the record of the 61 tasks: posed, solved, cells spent under them
+   fold ?init ?step pulled-back                          72     2    227,841,634
+   root                                                  61    48    978,273,392
+   tabulate ?n                                           41    29     39,148,578
+   tabulate ?e                                           29    11    473,669,203
+   scan ?step                                            16    12    119,273,992
+   at ?j pulled-back                                     16     4         17,426
+   gather ?keep                                          13    11     47,316,566
+   gather ?keep pulled-back                              13     1        500,070
+   scan ?start pulled-back                               12    12              0
+   same-hole ?keep                                        4     0             53
+
+B. Readings that two or more tasks share, by kind of problem and hole (28 in all)
+
+   tabulate ?e, hole ?e
+       6 tasks   3 nodes  (at $0 v0)   map_adj_add map_adj_sub map_adj_mul zip_sub zip_mul concat
+       6 tasks   3 nodes  (+ v0 1)   map_adj_add map_adj_sub map_adj_mul reverse shift1 odds_idx
+       3 tasks   5 nodes  (at $0 (+ v0 1))   map_adj_add map_adj_sub map_adj_mul
+       3 tasks   2 nodes  (length $0)   reverse shift1 concat
+
+   gather ?keep, hole ?keep
+       5 tasks   3 nodes  (+ 1 1)   filter_even filter_odd take2 take3 evens_idx
+       4 tasks   3 nodes  (at $0 v0)   filter_pos filter_neg filter_even filter_odd
+       2 tasks   7 nodes  (mod (at $0 v0) (+ 1 1))   filter_even filter_odd
+
+   at ?j pulled-back, hole ?j
+       3 tasks   3 nodes  (+ v0 1)   reverse shift1 odds_idx
+       2 tasks   2 nodes  (length $0)   reverse shift1
+
+   scan ?start pulled-back, hole ?start
+       2 tasks   5 nodes  (try (at $0 0) 0)   running_max running_min
+       2 tasks   3 nodes  (at $0 0)   running_max running_min
+
+   tabulate ?n, hole ?n
+      29 tasks   2 nodes  (length $0)   inc_all dbl_all abs_all neg_all dec_all sq_all half_all map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max zip_sub zip_mul zip_min zip_max sort sort_desc reverse shift1 concat running_sum running_max running_min evens_idx odds_idx cons add_k mul_k
+       5 tasks   8 nodes  (try (mod (- 0 1) (length $0)) 0)   map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max
+       5 tasks   6 nodes  (mod (- 0 1) (length $0))   map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max
+       5 tasks   3 nodes  (- 0 1)   map_adj_add map_adj_sub map_adj_mul map_adj_min map_adj_max
+       4 tasks  10 nodes  (if (< (length $0) (length $1)) (length $0) (length $1))   zip_sub zip_mul zip_min zip_max
+       4 tasks   5 nodes  (< (length $0) (length $1))   zip_sub zip_mul zip_min zip_max
+       2 tasks   3 nodes  (+ 1 1)   evens_idx odds_idx
+
+   root, hole ?h
+      22 tasks   2 nodes  (length $0)   map_adj_add map_adj_sub map_adj_mul zip_sub zip_mul filter_pos filter_neg filter_even filter_odd reverse shift1 tail init take2 take3 drop2 concat evens_idx odds_idx len cons take_n
+       7 tasks   3 nodes  (+ 1 1)   half_all filter_even filter_odd take2 take3 evens_idx odds_idx
+       3 tasks   8 nodes  (try (mod (- 0 1) (length $0)) 0)   map_adj_add map_adj_sub map_adj_mul
+       3 tasks   6 nodes  (mod (- 0 1) (length $0))   map_adj_add map_adj_sub map_adj_mul
+       3 tasks   3 nodes  (- 0 1)   map_adj_add map_adj_sub map_adj_mul
+       3 tasks   5 nodes  (try (at $0 0) 0)   running_max running_min head
+       3 tasks   3 nodes  (at $0 0)   running_max running_min head
+       2 tasks  10 nodes  (if (< (length $0) (length $1)) (length $0) (length $1))   zip_sub zip_mul
+       2 tasks   5 nodes  (< (length $0) (length $1))   zip_sub zip_mul
+       2 tasks   3 nodes  (< $0 $1)   min max
+
+C. Each solved problem's answer: nodes, and nodes over the readings that two or more other tasks share
+   inc_all         root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (+ v1 1)) x0)
+   inc_all         tabulate ?n ?n                     2 ->   1  (length x0)
+   inc_all         scan ?step ?step                   3 ->   3  (+ v1 1)
+   inc_all         scan ?start pulled-back ?start     1 ->   1  0
+   dbl_all         root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (+ v1 v1)) x0)
+   dbl_all         tabulate ?n ?n                     2 ->   1  (length x0)
+   dbl_all         scan ?step ?step                   3 ->   3  (+ v1 v1)
+   dbl_all         scan ?start pulled-back ?start     1 ->   1  0
+   abs_all         root ?h                           10 ->  10  (scan 0 (lambda (v0 v1) (try (/ v1 (/ 1 v1)) v1)) x0)
+   abs_all         tabulate ?n ?n                     2 ->   1  (length x0)
+   abs_all         scan ?step ?step                   7 ->   7  (try (/ v1 (/ 1 v1)) v1)
+   abs_all         scan ?start pulled-back ?start     1 ->   1  0
+   neg_all         root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (* v1 -1)) x0)
+   neg_all         tabulate ?n ?n                     2 ->   1  (length x0)
+   neg_all         scan ?step ?step                   3 ->   3  (* v1 -1)
+   neg_all         scan ?start pulled-back ?start     1 ->   1  0
+   dec_all         root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (+ v1 -1)) x0)
+   dec_all         tabulate ?n ?n                     2 ->   1  (length x0)
+   dec_all         scan ?step ?step                   3 ->   3  (+ v1 -1)
+   dec_all         scan ?start pulled-back ?start     1 ->   1  0
+   sq_all          root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+   sq_all          tabulate ?n ?n                     2 ->   1  (length x0)
+   sq_all          scan ?step ?step                   3 ->   3  (* v1 v1)
+   sq_all          scan ?start pulled-back ?start     1 ->   1  0
+   half_all        root ?h                            8 ->   6  (scan 0 (lambda (v0 v1) (/ v1 (+ 1 1))) x0)
+   half_all        tabulate ?n ?n                     2 ->   1  (length x0)
+   half_all        scan ?step ?step                   5 ->   5  (/ v1 (+ 1 1))
+   half_all        scan ?start pulled-back ?start     1 ->   1  0
+   map_adj_add     root ?h                           18 ->  11  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1)))))
+   map_adj_add     tabulate ?n ?n                     8 ->   1  (try (mod (- 0 1) (length x0)) 0)
+   map_adj_add     tabulate ?e ?e                     9 ->   3  (+ (at x0 v0) (at x0 (+ v0 1)))
+   map_adj_sub     root ?h                           18 ->  11  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 (+ v0 1)) (at x0 v0))))
+   map_adj_sub     tabulate ?n ?n                     8 ->   1  (try (mod (- 0 1) (length x0)) 0)
+   map_adj_sub     tabulate ?e ?e                     9 ->   3  (- (at x0 (+ v0 1)) (at x0 v0))
+   map_adj_mul     root ?h                           18 ->  11  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (* (at x0 v0) (at x0 (+ v0 1)))))
+   map_adj_mul     tabulate ?n ?n                     8 ->   1  (try (mod (- 0 1) (length x0)) 0)
+   map_adj_mul     tabulate ?e ?e                     9 ->   3  (* (at x0 v0) (at x0 (+ v0 1)))
+   map_adj_min     tabulate ?n ?n                     8 ->   1  (try (mod (- 0 1) (length x0)) 0)
+   map_adj_max     tabulate ?n ?n                     8 ->   1  (try (mod (- 0 1) (length x0)) 0)
+   zip_sub         root ?h                           18 ->  14  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (- (at x0 v0) (at x1 v0))))
+   zip_sub         tabulate ?n ?n                    10 ->   1  (if (< (length x1) (length x0)) (length x1) (length x0))
+   zip_sub         tabulate ?e ?e                     7 ->   3  (- (at x0 v0) (at x1 v0))
+   zip_mul         root ?h                           18 ->  14  (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (* (at x0 v0) (at x1 v0))))
+   zip_mul         tabulate ?n ?n                    10 ->   1  (if (< (length x1) (length x0)) (length x1) (length x0))
+   zip_mul         tabulate ?e ?e                     7 ->   3  (* (at x0 v0) (at x1 v0))
+   zip_min         tabulate ?n ?n                    10 ->   1  (if (< (length x1) (length x0)) (length x1) (length x0))
+   zip_max         tabulate ?n ?n                    10 ->   1  (if (< (length x1) (length x0)) (length x1) (length x0))
+   filter_pos      root ?h                           10 ->   9  (gather x0 (where (length x0) (lambda (v0) (< 0 (at x0 v0)))))
+   filter_pos      gather ?keep ?keep                 5 ->   3  (< 0 (at x0 v0))
+   filter_neg      root ?h                           10 ->   9  (gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) 0))))
+   filter_neg      gather ?keep ?keep                 5 ->   3  (< (at x0 v0) 0)
+   filter_even     root ?h                           14 ->  11  (gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+   filter_even     gather ?keep ?keep                 9 ->   5  (< (mod (at x0 v0) (+ 1 1)) 1)
+   filter_odd      root ?h                           14 ->  11  (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+   filter_odd      gather ?keep ?keep                 9 ->   5  (< 0 (mod (at x0 v0) (+ 1 1)))
+   sort            tabulate ?n ?n                     2 ->   1  (length x0)
+   sort_desc       tabulate ?n ?n                     2 ->   1  (length x0)
+   reverse         root ?h                           11 ->   9  (tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+   reverse         tabulate ?n ?n                     2 ->   1  (length x0)
+   reverse         tabulate ?e ?e                     8 ->   5  (at x0 (- (length x0) (+ v0 1)))
+   reverse         at ?j pulled-back ?j               6 ->   4  (- (length x0) (+ v0 1))
+   shift1          root ?h                           11 ->   9  (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+   shift1          tabulate ?n ?n                     2 ->   1  (length x0)
+   shift1          tabulate ?e ?e                     8 ->   5  (at x0 (mod (+ v0 1) (length x0)))
+   shift1          at ?j pulled-back ?j               6 ->   4  (mod (+ v0 1) (length x0))
+   tail            root ?h                            8 ->   7  (gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+   tail            gather ?keep ?keep                 3 ->   3  (< 0 v0)
+   init            root ?h                           11 ->   9  (gather x0 (where (length x0) (lambda (v0) (< v0 (- (length x0) 1)))))
+   init            gather ?keep ?keep                 6 ->   6  (< v0 (- (length x0) 1))
+   take2           root ?h                           10 ->   7  (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+   take2           gather ?keep ?keep                 5 ->   3  (< v0 (+ 1 1))
+   take3           root ?h                           12 ->   9  (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 (+ 1 1))))))
+   take3           gather ?keep ?keep                 7 ->   5  (< v0 (+ 1 (+ 1 1)))
+   drop2           root ?h                            8 ->   7  (gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+   drop2           gather ?keep ?keep                 3 ->   3  (< 1 v0)
+   concat          root ?h                           16 ->  13  (tabulate (+ (length x0) (length x1)) (lambda (v0) (try (at x0 v0) (at x1 (- v0 (length x0))))))
+   concat          tabulate ?n ?n                     5 ->   3  (+ (length x0) (length x1))
+   concat          tabulate ?e ?e                    10 ->   7  (try (at x0 v0) (at x1 (- v0 (length x0))))
+   running_sum     root ?h                            6 ->   6  (scan 0 (lambda (v0 v1) (+ v1 v0)) x0)
+   running_sum     tabulate ?n ?n                     2 ->   1  (length x0)
+   running_sum     scan ?step ?step                   3 ->   3  (+ v1 v0)
+   running_sum     scan ?start pulled-back ?start     1 ->   1  0
+   running_max     root ?h                           13 ->   9  (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+   running_max     tabulate ?n ?n                     2 ->   1  (length x0)
+   running_max     scan ?step ?step                   6 ->   6  (if (< v0 v1) v1 v0)
+   running_max     scan ?start pulled-back ?start     5 ->   5  (try (at x0 0) 0)
+   running_min     root ?h                           13 ->   9  (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+   running_min     tabulate ?n ?n                     2 ->   1  (length x0)
+   running_min     scan ?step ?step                   6 ->   6  (if (< v1 v0) v1 v0)
+   running_min     scan ?start pulled-back ?start     5 ->   5  (try (at x0 0) 0)
+   evens_idx       root ?h                           12 ->   9  (gather x0 (where (length x0) (lambda (v0) (< (mod v0 (+ 1 1)) 1))))
+   evens_idx       tabulate ?n ?n                     8 ->   7  (/ (+ 1 (length x0)) (+ 1 1))
+   evens_idx       gather ?keep ?keep                 7 ->   5  (< (mod v0 (+ 1 1)) 1)
+   evens_idx       tabulate ?e ?e                     5 ->   5  (at x0 (+ v0 v0))
+   evens_idx       at ?j pulled-back ?j               3 ->   3  (+ v0 v0)
+   odds_idx        root ?h                           14 ->  11  (tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (at x0 (+ v0 (+ v0 1)))))
+   odds_idx        tabulate ?n ?n                     6 ->   5  (/ (length x0) (+ 1 1))
+   odds_idx        gather ?keep pulled-back ?keep     7 ->   7  (< 0 (mod v0 (+ 1 1)))
+   odds_idx        tabulate ?e ?e                     7 ->   5  (at x0 (+ v0 (+ v0 1)))
+   odds_idx        at ?j pulled-back ?j               5 ->   3  (+ v0 (+ v0 1))
+   sum             root ?h                            6 ->   6  (fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+   sum             fold ?init ?step pulled-back ?init   1 ->   1  0
+   sum             fold ?init ?step pulled-back ?step   3 ->   3  (+ v0 v1)
+   len             root ?h                            2 ->   1  (length x0)
+   head            root ?h                            5 ->   1  (try (at x0 0) 0)
+   last            root ?h                            4 ->   4  (fold 0 (lambda (v0 v1) v1) x0)
+   last            fold ?init ?step pulled-back ?init   1 ->   1  0
+   last            fold ?init ?step pulled-back ?step   1 ->   1  v1
+   inc             root ?h                            3 ->   3  (+ x0 1)
+   dec             root ?h                            3 ->   3  (+ x0 -1)
+   dbl             root ?h                            3 ->   3  (+ x0 x0)
+   neg             root ?h                            3 ->   3  (* x0 -1)
+   abs             root ?h                            7 ->   7  (try (/ x0 (/ 1 x0)) x0)
+   sq              root ?h                            3 ->   3  (* x0 x0)
+   add             root ?h                            3 ->   3  (+ x1 x0)
+   sub             root ?h                            3 ->   3  (- x0 x1)
+   mul             root ?h                            3 ->   3  (* x0 x1)
+   min             root ?h                            6 ->   6  (if (< x1 x0) x1 x0)
+   max             root ?h                            6 ->   6  (if (< x0 x1) x1 x0)
+   cons            root ?h                           12 ->  11  (tabulate (+ (length x1) 1) (lambda (v0) (try (at x1 (- v0 1)) x0)))
+   cons            tabulate ?n ?n                     4 ->   3  (+ (length x1) 1)
+   cons            tabulate ?e ?e                     7 ->   7  (try (at x1 (- v0 1)) x0)
+   add_k           root ?h                            6 ->   6  (scan x0 (lambda (v0 v1) (+ x0 v1)) x1)
+   add_k           tabulate ?n ?n                     2 ->   1  (length x1)
+   add_k           scan ?step ?step                   3 ->   3  (+ x0 v1)
+   add_k           scan ?start pulled-back ?start     1 ->   1  x0
+   mul_k           root ?h                            6 ->   6  (scan x0 (lambda (v0 v1) (* v1 x0)) x1)
+   mul_k           tabulate ?n ?n                     2 ->   1  (length x1)
+   mul_k           scan ?step ?step                   3 ->   3  (* v1 x0)
+   mul_k           scan ?start pulled-back ?start     1 ->   1  x0
+   take_n          root ?h                            8 ->   7  (gather x1 (where (length x1) (lambda (v0) (< v0 x0))))
+   take_n          gather ?keep ?keep                 3 ->   3  (< v0 x0)
+
+   Over the 84 solved problems that a construct posed: 384 nodes as counted, 231 over the shared readings; 25 answers are a shared reading whole

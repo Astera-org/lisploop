@@ -1,0 +1,201 @@
+--- a/v2/synth.lisp	2026-12-03 14:19:45.000000000 -0800
++++ b/v2/synth.lisp	2026-12-03 15:26:28.215454045 -0800
+@@ -200,6 +200,7 @@
+   environments              ; per row, the values of the variables in scope, when the leaves
+                             ; alone do not give them (a problem on a projection)
+   projected                 ; true for a problem that is already a projection
++  flat                      ; EXPERIMENT: true for a problem that has the leaf route only
+   alone                     ; true once the problem is solved on its projection alone (*USE-PROJECTION*)
+   shared                    ; the bank of this problem's space and leaves, with those who share it
+   routes
+@@ -224,7 +225,8 @@
+ 
+ (defun problem-bank (p) (and (problem-shared p) (shared-bank (problem-shared p))))
+ 
+-(defstruct fit term evidence strict)   ; STRICT: found ahead of its size, so under the size-order rule
++(defstruct fit term evidence strict size)   ; SIZE (EXPERIMENT): in the units of the problem that holds it
++;   ; STRICT: found ahead of its size, so under the size-order rule
+ 
+ (defstruct route
+   name step
+@@ -567,14 +569,29 @@
+ 
+ (defun held-term (p) (and (problem-held p) (fit-term (problem-held p))))
+ 
++(defun size-in (p term)
++  "EXPERIMENT. The size of TERM in the units of P: TERM-SIZE, except that in a problem over shared
++readings each sub-term that is one of P's leaves counts for one node."
++  (if (problem-flat p)
++      (let ((leaves (mapcar #'car (problem-leaves p))))
++        (labels ((size (term)
++                   (cond ((member term leaves :test #'eq) 1d0)
++                         ((eq :app (term-kind term))
++                          (+ (price (op-name (term-head term)))
++                             (loop for a in (term-args term) sum (size a))))
++                         ((eq :lam (term-kind term)) (size (first (term-args term))))
++                         (t (term-size term)))))
++          (size term)))
++      (term-size term)))
++
+ (defun rule-size (fit)
+   "The size of the held term FIT for the size-order rule: by *SIZE-MEASURE* when the term is a
+ conditional that was found ahead of its size, and its tree size otherwise."
+   (let ((term (fit-term fit)))
+     (if (and (fit-strict fit) (eq :app (term-kind term)) (eq 'if (op-name (term-head term))))
+         (ecase *size-measure*
+-          (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
+-        (term-size term))))
++          (:tree (or (fit-size fit) (term-size term))) (:dag (term-dag-size term)) (:path (term-path-size term)))
++        (or (fit-size fit) (term-size term)))))
+ 
+ (defun set-confirm-limit (p)
+   "A held term is confirmed for as long again as it took to find: until P's SPENT has grown by
+@@ -592,7 +609,7 @@
+ given, is the evidence already established for the parts of a composite term. Returns true when
+ TERM is now held."
+   (unless *use-size-order* (setf strict nil))
+-  (when (and (problem-held p) (>= (term-size term) (term-size (held-term p))))
++  (when (and (problem-held p) (>= (size-in p term) (size-in p (held-term p))))
+     (return-from offer nil))
+   (unless (satisfies-p p term)
+     (incf (kernel-offers-refused *kernel*))
+@@ -620,12 +637,12 @@
+                    (search-notes *search*))
+              (setf (problem-undetermined p) t))
+            nil)
+-          ((and (problem-held p) (>= (term-size term) (term-size (held-term p)))) nil)
++          ((and (problem-held p) (>= (size-in p term) (size-in p (held-term p)))) nil)
+           (t ;; Each term that comes to be held is confirmed for as long again as it took to
+              ;; find. The limit set here counts the work up to the step in hand. STEP-PROBLEM
+              ;; sets it again once the cost of that step, which found the term, is known.
+              (set-confirm-limit p)
+-             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict))
++             (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict :size (size-in p term)))
+              (when strict
+                (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
+                              (problem-label p) (ledger-total (search-ledger *search*)) term (nodes (term-size term)))
+@@ -1862,6 +1879,75 @@
+                          :working)
+                         (t :exhausted))))))))))
+ 
++;;; --- EXPERIMENT, not in the kernel: solving a problem over readings that other tasks share ---
++
++(defvar *readings-of* nil
++  "EXPERIMENT. When set, a function from a problem to written terms over the problem's context:
++the readings that solved problems of its kind share in the record of other tasks.")
++(defvar *context-keeps-leaves* nil
++  "EXPERIMENT. True when the problem over readings also has the leaves of the problem it serves.")
++
++(defun reading-leaves (p)
++  "The readings proposed for P, as leaves: (term . column) for each proposal that has a value on
++every row and whose column no earlier one has. Evaluating them is charged."
++  (let ((types (loop for (leaf) in (problem-leaves p)
++                     when (eq :var (term-kind leaf)) collect (cons (term-head leaf) (term-type leaf))))
++        (environments (row-environments p))
++        (leaves '()))
++    (dolist (sexp (funcall *readings-of* p) (nreverse leaves))
++      (let ((term (ignore-errors (parse-term sexp types))))
++        (when term
++          (let ((column (map 'simple-vector
++                             (lambda (env)
++                               (multiple-value-bind (value work) (run-term term env :fuel 100000)
++                                 (charge (search-ledger *search*) :reading (max 1 work))
++                                 value))
++                             environments)))
++            (unless (or (some #'status-p column)
++                        (find-if (lambda (other) (every #'cell= column (cdr other))) leaves))
++              (push (cons term column) leaves))))))))
++
++(defun context-route (p)
++  "EXPERIMENT. The route that solves P over the readings proposed for it, each of which is a leaf
++of one node there. It applies when the proposals together determine P's target on its rows."
++  (let ((sub nil) (tested nil))
++    (make-route
++     :name :context
++     :cost (lambda () (if sub (problem-next-cost sub) (problem-n p)))
++     :bound (lambda () (if sub (problem-lower-bound sub) 1))
++     :step
++     (lambda (budget)
++       (cond (sub
++              (step-problem sub budget)
++              (cond ((problem-solution sub)
++                     (offer p (problem-solution sub) :evidence (or (problem-evidence sub) 0))
++                     :exhausted)
++                    ((closed-p sub) :exhausted)
++                    (t :working)))
++             (tested :exhausted)
++             (t
++              (setf tested t)
++              (let* ((readings (reading-leaves p))
++                     (leaves (if *context-keeps-leaves*
++                                 (append (problem-leaves p)
++                                         (remove-if (lambda (leaf)
++                                                      (find-if (lambda (other) (every #'cell= (cdr leaf) (cdr other)))
++                                                               (problem-leaves p)))
++                                                    readings))
++                                 readings)))
++                (charge (search-ledger *search*) :dependency (problem-n p))
++                (cond ((and readings
++                            (= 1 (nth-value 1 (dependency (problem-target p) (mapcar #'cdr leaves) (problem-n p)))))
++                       (setf sub (make-problem :label (format nil "~a, over shared readings" (problem-label p))
++                                               :space (problem-space p) :leaves leaves
++                                               :type (problem-type p) :depth (problem-depth p)
++                                               :hole (problem-hole p) :construct (problem-requirement p)
++                                               :target (problem-target p)
++                                               :environments (row-environments p)
++                                               :projected t :flat t))
++                       :working)
++                      (t :exhausted)))))))))
++
+ ;;; --- which routes apply, and the scheduler ---
+ 
+ (defun sequence-leaves (p &optional element-type)
+@@ -1881,12 +1967,15 @@
+       ;; a requirement that a few supported columns determine can also be solved on those alone
+       (when (and *use-projection* target (not (problem-projected p)) (values-only-p target))
+         (add (projection-route p)))
++      ;; EXPERIMENT: and over the readings that other tasks share
++      (when (and *readings-of* target (not (problem-projected p)) (values-only-p target))
++        (add (context-route p)))
+       ;; the index row needs no new space, so it applies at any depth
+-      (when (and *use-index* target (values-only-p target))
++      (when (and *use-index* target (values-only-p target) (not (problem-flat p)))
+         (dolist (leaf (sequence-leaves p type))
+           (when (every (lambda (y s) (find y s :test #'cell=)) target (cdr leaf))
+             (add (index-route p leaf)))))
+-      (when (and target (values-only-p target) (< (problem-depth p) 2))
++      (when (and target (values-only-p target) (< (problem-depth p) 2) (not (problem-flat p)))
+         (cond ((seq-type-p type)
+                (add (tabulate-route p))
+                (when *use-scan*
+--- a/v2/task.lisp	2026-12-03 14:19:45.000000000 -0800
++++ b/v2/task.lisp	2026-12-03 15:32:03.654093357 -0800
+@@ -99,6 +99,9 @@
+       (walk program))
+     (remove program variants)))
+ 
++(defvar *rivals-by-true-size* nil
++  "EXPERIMENT. When true, a variant that is larger than the program in nodes is not its rival.")
++
+ (defun find-rival (program task environments)
+   "A program of PROGRAM's size that fits every row of TASK and gives a different result on one of
+ the made-up ENVIRONMENTS. Returns the rival and that environment, or nil."
+@@ -107,6 +110,7 @@
+     ;; bank. So an alternate of a bound variable may be another variable that is bound only in
+     ;; some other part of the search. A variant with such a variable is not a program.
+     (when (and (subsetp (term-variables variant) (task-params task))
++               (or (not *rivals-by-true-size*) (<= (term-size variant) (term-size program)))   ; EXPERIMENT
+                (fits-rows-p variant task (task-rows task)))
+       (dolist (env environments)
+         (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
+--- a/v2/record.lisp	2026-12-03 14:19:45.000000000 -0800
++++ b/v2/record.lisp	2026-12-03 15:24:43.868489662 -0800
+@@ -40,7 +40,7 @@
+ ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
+ 
+ (defparameter *route-names*
+-  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project)
++  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :context)
+   "The names of the routes, in the order of their numbers in the record of a search.")
+ 
+ (defstruct record

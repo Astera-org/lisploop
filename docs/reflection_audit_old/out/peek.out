@@ -1,0 +1,148 @@
+
+=== inc_all: solved, 3,908 cells
+    (scan 0 (lambda (v0 v1) (+ v1 1)) x0)
+    6 problems, 37 steps
+    0 <- -   rows  10 ctx 1 spent      3,915 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (scan 0 (lambda (v0 v1) (+ v1 1)) x0) wanted)
+    1 <- 0   rows  10 ctx 1 spent        220 out 1
+        construct (= (tabulate ?n (lambda (v0) ?e)) wanted)
+        requirement (= ?n wanted)
+        answer (= (length x0) wanted)
+    2 <- 0   rows  29 ctx 2 spent      2,263 out 0
+        construct (= (tabulate (length x0) (lambda (v0) ?e)) wanted)
+        requirement (= ?e wanted)
+        answer -
+    3 <- 0   rows  20 ctx 3 spent      1,001 out 1
+        construct (= (scan ?start (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= ?step wanted)
+        answer (= (+ v1 1) wanted)
+    4 <- 2   rows 544 ctx 4 spent        601 out 0
+        construct (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        answer -
+    5 <- 0   rows  10 ctx 1 spent          0 out 1
+        construct (= (scan ?start (lambda (v0 v1) (+ v1 1)) x0) wanted)
+        requirement (= (scan ?start (lambda (v0 v1) (+ v1 1)) x0) wanted)
+        answer (= (scan 0 (lambda (v0 v1) (+ v1 1)) x0) wanted)
+
+=== zip_sub: solved, 3,745,674 cells
+    (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (- (at x0 v0) (at x1 v0))))
+    7 problems, 126 steps
+    0 <- -   rows  17 ctx 2 spent  3,745,700 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (- (at x0 v0) (at x1 v0)))) wanted)
+    1 <- 0   rows  17 ctx 2 spent    249,785 out 1
+        construct (= (tabulate ?n (lambda (v0) ?e)) wanted)
+        requirement (= ?n wanted)
+        answer (= (if (< (length x1) (length x0)) (length x1) (length x0)) wanted)
+    2 <- 1   rows 262 ctx 4 spent     73,735 out 0
+        construct (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        answer -
+    3 <- 1   rows 195 ctx 4 spent     55,120 out 0
+        construct (= (fold ?init (lambda (v0 v1) ?step) x1) wanted)
+        requirement (= (fold ?init (lambda (v0 v1) ?step) x1) wanted)
+        answer -
+    4 <- 0   rows  33 ctx 3 spent    115,654 out 1
+        construct (= (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) ?e)) wanted)
+        requirement (= ?e wanted)
+        answer (= (- (at x0 v0) (at x1 v0)) wanted)
+    5 <- 4   rows 646 ctx 5 spent      1,361 out 0
+        construct (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        answer -
+    6 <- 4   rows 570 ctx 5 spent      1,209 out 0
+        construct (= (fold ?init (lambda (v1 v2) ?step) x1) wanted)
+        requirement (= (fold ?init (lambda (v1 v2) ?step) x1) wanted)
+        answer -
+
+=== map_adj_add: solved, 1,706,253 cells
+    (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1)))))
+    5 problems, 118 steps
+    0 <- -   rows  10 ctx 1 spent  1,706,280 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1))))) wanted)
+    1 <- 0   rows  10 ctx 1 spent     25,727 out 1
+        construct (= (tabulate ?n (lambda (v0) ?e)) wanted)
+        requirement (= ?n wanted)
+        answer (= (try (mod (- 0 1) (length x0)) 0) wanted)
+    2 <- 1   rows 138 ctx 3 spent     18,994 out 0
+        construct (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        answer -
+    3 <- 0   rows  20 ctx 2 spent    578,096 out 1
+        construct (= (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) ?e)) wanted)
+        requirement (= ?e wanted)
+        answer (= (+ (at x0 v0) (at x0 (+ v0 1))) wanted)
+    4 <- 3   rows 415 ctx 4 spent    121,745 out 0
+        construct (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        answer -
+
+=== filter_pos: solved, 28,631 cells
+    (gather x0 (where (length x0) (lambda (v0) (< 0 (at x0 v0)))))
+    5 problems, 77 steps
+    0 <- -   rows  11 ctx 1 spent     28,650 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (gather x0 (where (length x0) (lambda (v0) (< 0 (at x0 v0))))) wanted)
+    1 <- 0   rows  11 ctx 1 spent      7,714 out 0
+        construct (= (tabulate ?n (lambda (v0) ?e)) wanted)
+        requirement (= ?n wanted)
+        answer -
+    2 <- 1   rows 143 ctx 3 spent        191 out 0
+        construct (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        answer -
+    3 <- 0   rows  34 ctx 2 spent      4,218 out 1
+        construct (= (gather x0 (where (length x0) (lambda (v0) ?keep))) wanted)
+        requirement (= ?keep wanted)
+        answer (= (< 0 (at x0 v0)) wanted)
+    4 <- 0   rows  34 ctx 2 spent      1,752 out 0
+        construct (= (gather x0 (where (length x0) (lambda (v0) ?keep))) wanted)
+        requirement (= (gather x0 (where (length x0) (lambda (v0) ?keep))) wanted)
+        answer -
+
+=== sum: solved, 53,950 cells
+    (fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+    2 problems, 25 steps
+    0 <- -   rows  10 ctx 1 spent     53,956 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (fold 0 (lambda (v0 v1) (+ v0 v1)) x0) wanted)
+    1 <- 0   rows 145 ctx 3 spent        565 out 1
+        construct (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v0 v1) ?step) x0) wanted)
+        answer (= (fold 0 (lambda (v0 v1) (+ v0 v1)) x0) wanted)
+
+=== running_sum: solved, 4,219 cells
+    (scan 0 (lambda (v0 v1) (+ v1 v0)) x0)
+    6 problems, 37 steps
+    0 <- -   rows  10 ctx 1 spent      4,226 out 1
+        construct -
+        requirement (= ?h wanted)
+        answer (= (scan 0 (lambda (v0 v1) (+ v1 v0)) x0) wanted)
+    1 <- 0   rows  10 ctx 1 spent        220 out 1
+        construct (= (tabulate ?n (lambda (v0) ?e)) wanted)
+        requirement (= ?n wanted)
+        answer (= (length x0) wanted)
+    2 <- 0   rows  32 ctx 2 spent      2,528 out 0
+        construct (= (tabulate (length x0) (lambda (v0) ?e)) wanted)
+        requirement (= ?e wanted)
+        answer -
+    3 <- 0   rows  23 ctx 3 spent      1,151 out 1
+        construct (= (scan ?start (lambda (v0 v1) ?step) x0) wanted)
+        requirement (= ?step wanted)
+        answer (= (+ v1 v0) wanted)
+    4 <- 2   rows 624 ctx 4 spent        696 out 0
+        construct (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        requirement (= (fold ?init (lambda (v1 v2) ?step) x0) wanted)
+        answer -
+    5 <- 0   rows  10 ctx 1 spent          0 out 1
+        construct (= (scan ?start (lambda (v0 v1) (+ v1 v0)) x0) wanted)
+        requirement (= (scan ?start (lambda (v0 v1) (+ v1 v0)) x0) wanted)
+        answer (= (scan 0 (lambda (v0 v1) (+ v1 v0)) x0) wanted)
