@@ -8,7 +8,7 @@ header-includes:
 
 *4 December 2026.*
 
-> **Note.** All experiments reported here ran in an isolated scratch workspace against `v2/` read-only, metered in `v2`'s deterministic cell ledger and scored on 100--200 held-out rows per task. Complexity is reported throughout in `measure_complexity.sh` (`cccc`) points (mean of cyclomatic and cognitive complexity), where `v2/` currently stands at **2,136 points** (`max: 74`). This analysis also accounts for the parallel notes in `docs/reflection_audit.md` and `docs/symmetry_audit.md` without duplicating their runs.
+> **Note.** All experiments reported here run in memory against `v2/` read-only via `bash docs/reflection/run.sh` (with no patches to `v2/` and no log dumps written to disk), metered in `v2`'s deterministic cell ledger and scored on 100--200 held-out rows per task. Complexity is reported throughout in `measure_complexity.sh` (`cccc`) points (mean of cyclomatic and cognitive complexity), where `v2/` currently stands at **2,136 points** (`max: 74`). This analysis also accounts for the parallel notes in `docs/reflection_audit_old.md` and `docs/symmetry_audit.md` without duplicating their runs.
 
 ---
 
@@ -101,9 +101,9 @@ Every edge of the search graph carries a piece of an execution graph (`construct
 
 > **Important (Checking the CADET hypothesis).** Ground CDCL operates on one level (0/1 truth assignments on edges). CADET solving $\forall X.\,\exists Y.\,\Phi(X,Y)$ *must* jump levels: at the topological level it tracks which existential nodes $y \in Y$ belong to the deterministic set $D$ via unique-consequence clauses, while along those edges it carries *Skolem function descriptions and domain guards over $X$*. A conflict occurs when two implication paths force opposite Skolem values on an *overlapping subset of the $X$-space*. In `v2/`, $\forall x \in S.\,\exists h.\, R(x, h, \text{wanted})$ has the exact same quantifier structure, and `store.lisp`'s `dependency` + `*none*` + `subspace` already provides the exact machinery CADET needs.
 
-### 2.3 Reconciling with today's earlier `docs/reflection_audit.md` findings
+### 2.3 Reconciling with today's earlier `docs/reflection_audit_old.md` findings
 
-Earlier today, `docs/reflection_audit.md` tested extracting bottom-up shared subterms ("readings", such as `(at $0 v0)` and `(try (mod (- 0 1) (length $0)) 0)`) grouped by 1-step `problem-kind` and feeding them back as leaves of a side-problem:
+Earlier today, `docs/reflection_audit_old.md` tested extracting bottom-up shared subterms ("readings", such as `(at $0 v0)` and `(try (mod (- 0 1) (length $0)) 0)`) grouped by 1-step `problem-kind` and feeding them back as leaves of a side-problem:
 
 - On the **61 library tasks** (solved from primitives): `48 -> 53` sound (`978M -> 549M` cells), unlocking `map_adj_min/max` and `zip_min/max` because `(if (< a b) a b)` shrinks from 14 nodes to 6 nodes over the two learned readings.
 - On **X4 (339 held-out tasks)**: unguarded readings **regressed** from `297 -> 292` sound, `2 -> 5` impostors, and `+12%` to `+28%` cells.
@@ -116,7 +116,7 @@ Through the Witness Harvesting lens, **unguarded readings are half of a witness*
 
 ### 3.1 Experiment 1: Bridging Neo's Equivalence Modulo Conflict with `vocab.lisp` Words
 
-- **Complexity:** `64` `cccc` points for word/quotient discovery; `112` `cccc` points including the end-to-end X4 runner (~60 points of kernel hook logic).
+- **Script & complexity:** `docs/reflection/exp1-emc-words.lisp` (`111` `cccc` points including the end-to-end X4 runner; ~60 points of kernel hook logic).
 - **What `vocab.lisp` + `dependency` discover with zero hand-coded properties:**
   1. `build-vocabulary` on `gates/library.sexp` automatically synthesizes **two length-only sequence words**---`(/ 2 (length w))` (separating length `0` via `:fault`, `1`, `2`, and $\ge 3$) and `(/ (length w) 2)`---paired with integer words like `(/ (+ 2 2) w)` (separating `0` via `:fault`, negative values, `1`, `2`, `3..4`, and $\ge 5$).
   2. Running `store.lisp`'s `dependency` on 200 random probe sequences automatically discovers exact **input-quotient equivalences** for 5 of the 8 integer aggregates in scope: `len -> :none` (depends only on length), `head -> :first`, `last -> :last`, `count_pos -> :pos` (`> 0`), and `count_even -> :even` (`mod 2`).
@@ -135,7 +135,7 @@ Through the Witness Harvesting lens, **unguarded readings are half of a witness*
 
 ### 3.2 Experiment 2: CADET-Style Partial Determinization (`*none*` + Unique-Consequence Subspaces)
 
-- **Complexity:** `73` `cccc` points total; **~35 points** of kernel logic.
+- **Script & complexity:** `docs/reflection/exp2-cadet-determinize.lisp` (`73` `cccc` points total; **~35 points** of kernel logic).
 - **Mechanism:**
   - **For `select` (`(gather xs (where (length xs) (lambda (j) ?keep)))`):** Computing both `leftmost-alignment` $L[k]$ and `rightmost-alignment` $R[k]$ ($2n$ cell comparisons per row) yields the **exact** CADET unique consequences across *all* valid subsequence alignments: position $j$ is forced `T` iff $\exists k.\, L[k]=R[k]=j$, forced `NIL` iff $\neg\exists k.\, (L[k]\le j\le R[k] \wedge xs[j]=\text{wanted}[k])$, and `*none*` otherwise.
   - **For `index` (`(at xs ?j)`):** Rows where `wanted[r]` appears once in `xs[r]` get that unique index $j_0$; rows with duplicate occurrences get `*none*`.
@@ -160,7 +160,7 @@ Through the Witness Harvesting lens, **unguarded readings are half of a witness*
 
 ### 3.3 Experiment 3A: Level-Crossing Map Discovery (`(:row positions)` Endomaps) on the Held-Out Symmetry Panel
 
-- **Complexity:** `127` `cccc` points total; **~85 points** of route logic, **zero hardcoded symmetry templates**, **zero new VM primitives**.
+- **Script & complexity:** `docs/reflection/exp3a-endomaps.lisp` (`125` `cccc` points total; **~85 points** of route logic, **zero hardcoded symmetry templates**, **zero new VM primitives**).
 - **Mechanism:** On the exploded output-position space `positions`, enumerate small integer coordinate terms $c(r, i)$ up to size 5 over `{idx, out-len, (length xs), int-params}`. Without naming "step", "recurrence", "period", or "reflection", **one single well-foundedness guard** $M = \{k \mid 0 \le c[k] < \text{idx}[k]\}$ defines a partial endomap $\phi : \text{positions} \to \text{positions}$:
   - When $c = i - 1$: $M = \{i \ge 1\}$, $\bar{M} = \{i = 0\}$ (**step & recurrence**).
   - When $c = i - \text{length}(xs)$: $M = \{i \ge |xs|\}$, $\bar{M} = \{0 \le i < |xs|\}$ (**2-copy, 3-copy, $K$-copy periodicity**).
@@ -186,7 +186,7 @@ Through the Witness Harvesting lens, **unguarded readings are half of a witness*
 
 ### 3.4 Experiment 3B: 1-WL Color Refinement + Backward Implication Slicing on `AMO(9)` & `v2` Term DAGs
 
-- **Complexity:** `201` `cccc` points total; **~25 points** for `wl-canonical-signature`.
+- **Script & complexity:** `docs/reflection/exp3b-wl-amo.lisp` (`200` `cccc` points total; **~25 points** for `wl-canonical-signature`).
 - **Part 1 --- Discovering Sudoku rules from pure `AMO+ALO(9)` unit propagation:**
   - Given *only* the bipartite `(cell, unit)` graph and the two defining laws of `AMO+ALO(9)` (zero Sudoku templates), we ran 1-step assumption probes (`assume cell u0 = d`, run unit propagation) across 40 boards containing randomly placed row-oriented and column-oriented X-Wings and Swordfish (`221` col-oriented and `194` row-oriented refutations).
   - Taking the **backward causal slice** from the `ALO` conflict unit $\bot$ back to `u0` and running **3 rounds of 1-WL color refinement** (anonymizing digit IDs, row/col indices, and row$\leftrightarrow$col transpose) automatically grouped the ground conflict traces into exact human deductive schemas:
@@ -220,7 +220,7 @@ Rather than treating reflection as a passive reporting file (`reflect.lisp`) or 
    - *Within a single task*, CADET partial determinization (**Exp 2**) and `(:row S)` endomap discovery (**Exp 3A**) require **zero** cross-task state, add **0 impostors**, and unlock `recur` (8/8), `reflect` (9/9), `period` (6/6), and non-leftmost selections (`8.8x` speedup).
    - *Across tasks*, Witness Harvesting (guarded basis readings + guarded construct deferral/weights from `:problems`) requires carrying a learned table between tasks (X7 / X5). Should we land the **within-task level-crossing mechanisms (CADET + Endomaps)** first so the search trace itself is rich, and then layer cross-task **Guarded Witness Harvesting** on top?
 2. **Pricing & Confirmation of Lifted / Macro-Expanded Terms (Backing Up on Pure Tree `size-order`):**
-   Every level-crossing mechanism (`law.lisp`, `docs/reflection_audit.md`'s learned readings, symmetry-folded conditionals, and **Exp 3A**'s `fold+tabulate` endomaps) hits the **same bottleneck**: `v2`'s acceptance rules (`rule-size` and `confirm-limit`) measure **expanded AST tree size** rather than **description complexity / free degrees of freedom**.
+   Every level-crossing mechanism (`law.lisp`, `docs/reflection_audit_old.md`'s learned readings, symmetry-folded conditionals, and **Exp 3A**'s `fold+tabulate` endomaps) hits the **same bottleneck**: `v2`'s acceptance rules (`rule-size` and `confirm-limit`) measure **expanded AST tree size** rather than **description complexity / free degrees of freedom**.
    - Option A: Adopt **model/derivation-bits sizing** consistently across all routes (`fit-size` = sum of synthesized component sizes + log-choice of witness/law, priced by prior usage so rare witnesses cost more bits than ubiquitous ones like `(at $0 v0)`).
    - Option B: Add one small well-founded sequence primitive `(build n (lambda (prev i) ...))` (where `prev` is the prefix built so far, $O(1)$ read via `at`) to `v2/ops.lisp`, so general recurrences/periods/reflections are natively 5--7 nodes instead of 15-node `fold+tabulate` encodings. (Or both.)
 3. **Shared Sub-Bank Quotienting vs. Early Route Guards (Solving the Exp 1B Bottleneck):**
