@@ -448,24 +448,27 @@ wrong program at 916,128 cells. With the bounded comparison the task is not dete
 1,067,229 cells, and the rival it reports is the program the task was made from. The exact
 comparison of the scratch copy reaches the same verdict at 2,441,025 cells.
 
-**The figures** [measured: `panel/own.sh tests panel x4`. Each arm has a process of its own,
-and an arm with the comparison runs straight after the same arm without it. The task-by-task
-comparisons are `panel/compare.py` and `panel/x4_compare.py`.]
+**The figures** [measured: `panel/own.sh tests panel x4 compare`. Each arm has a process of
+its own, and an arm with the comparison runs straight after the same arm without it. The
+task-by-task comparisons are `panel/compare.py` and `panel/x4_compare.py`.] The table is of
+the block that was run after your ruling, and each row names its arm as the gates name it
+now. The block that was run before the ruling gave the same verdict, cells and program on
+every task of every arm, and seconds within 3 of these.
 
 | | Sound | Impostors | Not determined | Unsolved | Cells, in millions | Seconds |
 |:-----------------------------------|------:|------:|------:|------:|------:|------:|
 | *The panel, 227 tasks* | | | | | | |
-| Default search | 135 | 1 | 4 | 87 | 4,751 | 190 |
-| The same, own level compared | 135 | 1 | 4 | 87 | 4,752 | 190 |
-| Law route | 153 | 3 | 2 | 69 | 3,924 | 155 |
-| The same, own level compared | 153 | 1 | 4 | 69 | 3,957 | 157 |
-| Law route, sized by the term's nodes | 149 | 3 | 2 | 73 | 4,209 | 164 |
-| The same, own level compared | 149 | 1 | 4 | 73 | 4,255 | 166 |
+| Default search (`off`) | 135 | 1 | 4 | 87 | 4,751 | 192 |
+| The same, own level compared (`off own`) | 135 | 1 | 4 | 87 | 4,752 | 192 |
+| Law route, own level not compared (`law no-own`) | 153 | 3 | 2 | 69 | 3,924 | 156 |
+| Law route, own level compared (`law`) | 153 | 1 | 4 | 69 | 3,957 | 156 |
+| Law route sized by the term's nodes, own level not compared (`term no-own`) | 149 | 3 | 2 | 73 | 4,209 | 165 |
+| The same, own level compared (`term`) | 149 | 1 | 4 | 73 | 4,255 | 167 |
 | *X4, 339 tasks* | | | | | | |
 | Default search (arm `early`) | 297 | 2 | 22 | 18 | 1,815 | 51 |
 | The same, own level compared (arm `own`) | 297 | 2 | 22 | 18 | 1,819 | 51 |
-| Law route (arm `laws`) | 299 | 3 | 18 | 19 | 2,045 | 61 |
-| The same, own level compared (arm `laws-own`) | 296 | 2 | 22 | 19 | 2,076 | 62 |
+| Law route, own level not compared (arm `laws-no-own`) | 299 | 3 | 18 | 19 | 2,045 | 61 |
+| Law route, own level compared (arm `laws`) | 296 | 2 | 22 | 19 | 2,076 | 63 |
 
 How far the comparisons got, in the arms that have them:
 
@@ -527,10 +530,11 @@ the kernel, and I did not mend it.
 **What I did not measure.** An arm with the work unlimited, which would say what the
 allowance costs in rivals not met. On these two sets every impostor that the gap accounts for
 is already caught, so such an arm could only move sound tasks to "not determined". The ladder
-of X3 with the switch on: with it off, the ladder prints what it printed before, but for its
-times [measured: `panel/run.sh x3-quick` and `panel/same_cells.py`]. And X4's arms with
-passes by type or with verb tables: under those, some comparisons are made between two
-passes of a level, and the switch does not read them.
+of X3 with the comparison made: without it, which is how the ladder runs, it prints what it
+printed before, but for its times [measured: `panel/run.sh x3-quick` and
+`panel/same_cells.py`]. And X4's arms with passes by type or with verb tables, each with
+the law route on: under those, some comparisons are made between two passes of a level, and
+the comparison of a held term's own level does not read them.
 
 **What it costs in code** [measured: `panel/complexity.sh synth`]. `synth.lisp` goes from 763
 points to 774 on `measure_complexity.sh` and from 2,058 lines to 2,118, and the kernel from
@@ -538,18 +542,42 @@ points to 774 on `measure_complexity.sh` and from 2,058 lines to 2,118, and the 
 allowed; a function on a route that says whether a comparison of the own level is still to
 be made; that function for the leaf route; and a helper that says which level the leaf
 route compares next, which the route's prediction of cost now reads as well. The tests are
-90, with the contract of the example. `gates/symmetry.lisp` takes the word `own`, and
-`gates/x4.lisp` has the arms `own` and `laws-own`.
+90, with the contract of the example. Your ruling, next, added one point to these and
+changed the names of the gates' arms.
 
-**What is yours to decide.** The switch is off, so nothing moves until you say. There are
-three settings to choose among:
+**Your ruling.** I put three settings to you: the comparison off, as it then was; on
+whenever the law route is on, which I recommended; or on in every search. The third moves
+no verdict of the default search on these 566 tasks, costs it 0.02% to 0.24% more cells,
+and would move X4's reference count of cells from 1,814,944,227 to 1,819,309,592. You
+answered, on 4 December:
 
-1. *Off, as now.* The gap stays as the section before describes it.
-2. *On whenever the law route is on.* This is what I would do. With it the route's answers
-   meet the standard of the default search's, and the cost is about 1% of the cells.
-3. *On by default.* It moves no verdict of the default search on these 566 tasks, and costs
-   0.02% to 0.24% more cells. It would move X4's reference count of cells from 1,814,944,227
-   to 1,819,309,592, and with it every figure of X4 in the README, for no measured gain.
+> "Please 2 - on whenever the law route is on.  it pays."
+
+What changed with it:
+
+- *The setting* [code]. `*compare-own-level*` has three values. `:with-laws`, the default,
+  makes the comparison while `*use-laws*` is true. `t` makes it in every search, and `nil`
+  in none. The contract of the example now reads the default: with the law route on the
+  rival is met, and with the setting at `nil` the term is accepted without it.
+- *The arms.* An arm with the law route now makes the comparison unless it is told not to.
+  For the panel (`gates/symmetry.lisp`), the word `no-own` after the arm turns the
+  comparison off, and the word `own` turns it on in any arm. For X4 (`gates/x4.lisp`), the
+  arm `laws` makes it, `laws-no-own` is the route without it, and `own` is the default
+  search with it. The arm that was called `laws-own` is now `laws`.
+- *The figures* [measured: `panel/own.sh tests panel x4 compare`, and `panel/same_cells.py`
+  on each pair of files]. The block was run again under the new default: six runs of the
+  panel and four of X4. On every task of every run it gives the verdict, the cells and the
+  program of the block before it. The quick ladder of X3, which does not use the law
+  route, prints what it printed before but for its times.
+- *The cost in code* [measured: `panel/complexity.sh synth`]. One point: `synth.lisp` goes
+  from 774 to 775, and the kernel from 2,136 to 2,137. The tests are 90, with 40,032
+  checks and no failure.
+- *What the route is worth as it now runs.* On the panel it gives 153 sound against the
+  default search's 135, with the same one impostor, at 3,957 million cells against 4,751
+  million. On X4 it gives 296 sound against 297, with the same two impostors, at 14.4%
+  more cells. The verdicts of the two differ on three tasks of X4: the route solves one
+  that the default search leaves unsolved, and two that the default search solves end
+  unsolved at the budget [measured: `panel/x4_compare.py early laws`].
 
 ## What the fold is worth: as leaves, and as names of the library
 

@@ -29,9 +29,8 @@ The figures in this file are of the kernel with the scheduler's predictions of c
 | X3, the ladder of 16 specs | 11 sound, 5 not determined, 0 impostors; 161 million cells, 10 seconds |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds |
 | X4, with passes by type and verb tables (arm 6) | 298 sound, 2 impostors, 22 not determined, 17 unsolved; 1,771 million cells, 50 seconds |
-| The panel for symmetry and reorientation, the default search on 227 held-out tasks | 135 sound, 1 impostor, 4 not determined, 87 unsolved; 4,751 million cells, 188 seconds |
-| The panel, with the law route switched on | 153 sound, 3 impostors, 2 not determined, 69 unsolved; 3,924 million cells, 154 seconds |
-| The panel, with the law route and with a held term's own level compared | 153 sound, 1 impostor, 4 not determined, 69 unsolved; 3,957 million cells, 0.8% more than the row above in the same block |
+| The panel for symmetry and reorientation, the default search on 227 held-out tasks | 135 sound, 1 impostor, 4 not determined, 87 unsolved; 4,751 million cells, 192 seconds |
+| The panel, with the law route switched on | 153 sound, 1 impostor, 4 not determined, 69 unsolved; 3,957 million cells, 156 seconds |
 
 Work is counted in *cells*: one cell is one operator applied on one row. Four words are used for what a search returns. A program is *sound* when it is right on every held-out row. An *impostor* is a program returned as the answer that fits the given rows and fails held-out rows. A task is *not determined* when the kernel reports that its rows do not decide the answer, and *unsolved* when the budget ends with nothing to return.
 
@@ -281,9 +280,9 @@ On the 339 held-out tasks:
 | Arm 5, the tables order the last step | 283 | 4 | 22 | 30 | 2,432 | 86 |
 | Arm 6 in its first form, the tables filter the last step | 282 | 4 | 21 | 32 | 2,592 | 90 |
 | Arm 6 with integer words by the plan's score | 298 | 2 | 22 | 17 | 1,784 | 49 |
-| Arm 2 with the law route | 299 | 3 | 18 | 19 | 2,045 | 66 |
+| Arm 2 with the law route | 296 | 2 | 22 | 19 | 2,076 | 63 |
 
-The first four rows are from runs that took turns in one block, and the next seven are from a later block, so seconds are compared within each group only. The last row was measured on 4 December in turn with arm 2, which took 55 seconds in that block. `notes/x4.md` says in full what each arm is.
+The first four rows are from runs that took turns in one block, and the next seven are from a later block, so seconds are compared within each group only. The last row was measured on 4 December in turn with arm 2, which took 51 seconds in that block. `notes/x4.md` says in full what each arm is.
 
 The plan's gate has four clauses. As measured on 3 December:
 
@@ -301,7 +300,7 @@ What was found:
 - *Passes by type alone add almost nothing to it.* Arm 3 solves the same 297 tasks as arm 2, with 0.7% fewer cells.
 - *The cost is in the choice of route.* Three fifths of the cells go to routes other than the leaf route, which finds nearly every answer of this battery. Measured in a script and not built: with each route's predicted cost weighted by counts of how often it gave an answer on the other half of the tasks, arm 6 goes from 298 to 308 sound and from 1,771 to 1,327 million cells.
 - *The order of the library hardly matters,* and counts of past use buy nothing there.
-- *The law route does not pay on this battery.* With it the default search solves 299 tasks where it solved 297, returns 3 impostors where it returned 2, and does 13% more cells. A law gave a term that met the rows on 112 of the 339 tasks, and on 107 of those the verdict is the one that the search reaches without the route. The battery's tasks are random compositions of two to four functions. Few of them have functions on the outside that can be undone, and none has a conserved constant. The panel described next is made of tasks that have them. With a held term's own level compared as well (`laws-own`), the route gives 296 sound, 2 impostors, 22 not determined, 19 unsolved, at 2,076 million cells: three of its sound answers and one of its impostors become "not determined", which is the default search's verdict on all four.
+- *The law route does not pay on this battery.* With it the search solves 296 tasks where the default search solves 297, returns the same 2 impostors, and does 14% more cells. The verdict differs from the default search's on 3 of the 339 tasks: the route solves one task that the default search leaves unsolved, and two tasks that the default search solves end unsolved at the budget. The battery's tasks are random compositions of two to four functions. Few of them have functions on the outside that can be undone, and none has a conserved constant. The panel described next is made of tasks that have them. Without the comparison of a held term's own level (`laws-no-own`), the route gives 299 sound, 3 impostors, 18 not determined and 19 unsolved, at 2,045 million cells. Three of those sound answers and one of the impostors are answers that the rows do not decide: with the comparison each is reported as not determined, which is the default search's verdict on all four.
 
 **The panel for symmetry and reorientation: measured, and it has no gate.** It is not one of the plan's nine experiments. You asked for it on 3 December, to test the law route and to measure where the kernel stands on tasks that have a symmetry. `gates/make-symmetry-tasks.py` writes 450 tasks in sixteen families, and computes every output in Python, so the kernel is shown rows and nothing else. 227 tasks are held out, and 223 are kept for whatever a later arm learns; no arm reads those yet. A task has 8 rows and is scored on 100 held-out rows. The budget is 50 million cells for each task. A task made from library functions is solved with the 51 functions of `gates/library.sexp` in scope, and the others with no library at all.
 
@@ -311,9 +310,9 @@ On the 227 held-out tasks, in three arms that took turns in one block:
 
 | Arm | Sound | Impostors | Not determined | Unsolved | Cells, in millions | Seconds |
 |:--------------------------|--------:|------------:|-------------:|-----------:|-------------:|----------:|
-| `off`, the default search | 135 | 1 | 4 | 87 | 4,751 | 188 |
-| `law`, with the law route | 153 | 3 | 2 | 69 | 3,924 | 154 |
-| `term`, the same with a term from a law sized by its own nodes | 149 | 3 | 2 | 73 | 4,209 | 164 |
+| `off`, the default search | 135 | 1 | 4 | 87 | 4,751 | 192 |
+| `law`, with the law route | 153 | 1 | 4 | 69 | 3,957 | 156 |
+| `term`, the same with a term from a law sized by its own nodes | 149 | 1 | 4 | 73 | 4,255 | 167 |
 
 Sound programs by family, of the held-out tasks:
 
@@ -339,9 +338,9 @@ Sound programs by family, of the held-out tasks:
 What was found:
 
 - *The law route gains where the output is inside a law, and nowhere else.* It solves 13 more tasks of `implicit`, 4 more of `conserved-factor` and one more of `peel`. The control `blunt`, whose tasks are as large as those of `peel`, does not move. So the gain comes from the functions that can be undone and not from the size of the tasks.
-- *It saves work where the default search finds the answer by a longer way.* On `balance-factor` both solve all 22 tasks, the route in 0.5 million cells and the default search in 8.7 million. On the 134 tasks that both solve, the cells are the same within 2%.
-- *It returns two impostors that the default search does not,* and both are one function. The default search reports that function as not determined, because it meets a rival of the answer's own size. A term from a law is accepted once every smaller term is ruled out, and by default the level of its own size is not compared. This is the first of the two limits of the rival check in the parked list.
-- *Comparing that level for as long again as the term took to find removes both, for about 1% more cells.* This is the switch `*compare-own-level*`, built on 4 December at your word and off by default (item 4 of "Asked of you now"). With it the law route gives 153 sound, 1 impostor, 4 not determined, 69 unsolved at 3,957 million cells: the two impostors are reported as not determined, as the default search reports them, and no sound task is lost. The impostor that stays is the default search's own. The comparison reads only the classes already stored. Of its 107 comparisons in this arm, 35 covered the whole level, 33 covered the part that takes nothing from the level below, and 39 stopped when the work allowed ran out. Without the law route it changes no verdict of the panel.
+- *It saves work where the default search finds the answer by a longer way.* On `balance-factor` both solve all 22 tasks, the route in 1.0 million cells and the default search in 8.7 million. On the six tasks of `implicit` that both solve, the route takes 4.2 million cells and the default search 39.3 million. Over all 134 tasks that both solve, the route takes 4% more cells (347 million against 334 million). Without the comparison of a held term's own level, which the next two items describe, the two are within 2%.
+- *Its answers are held to the default search's standard on rivals.* A term from a law is found ahead of its size. Such a term is accepted once every smaller term is ruled out, and the level of its own size was never compared, so a rival of its own size would not be met. While the route is on, that level is compared before the term is accepted, for as long again as the term took to find and from the classes already stored. This is the setting `*compare-own-level*`, and you ruled on 4 December that the comparison is made whenever the route is on. Without it the route returns two impostors that the default search does not. Both are one function, which the default search reports as not determined because it meets a rival of the answer's own size. With the comparison the route reports both as not determined too, and loses no sound task. The one impostor that stays is the default search's own.
+- *That comparison costs about 1% of the cells.* The arm `law` does 3,957 million cells with it and 3,924 million without it, which is 0.8% more. On the 153 tasks that are sound either way it is 7% more. Of its 107 comparisons, 35 covered the whole level, 33 covered the part that takes nothing from the level below, and 39 stopped when the work allowed ran out. In the default search the comparison is not made, and making it there would change no verdict of the panel.
 - *Comparing that level exactly costs more than it saves.* It was measured in a scratch copy and is not in the kernel (`../docs/symmetry_audit/own-level.patch`). On the panel it leaves no impostor, and 147 sound tasks where the route as built has 153. On X4, with the law route on, it gives 283 sound tasks and 2,789 million cells, where the default search without the route gives 297 and 1,815 million. A level can be compared in full only when the level below it is stored in full, and the default search does not do that for an ordinary answer. The patch could also miss rivals, as the note says, so these counts of sound tasks are a ceiling.
 - *Sizing a term by its law is the better of the two sizings here:* four more tasks of `implicit`, 7% fewer cells, the same impostors.
 - *What the route does not reach.* The two conserved laws of five variables, whose left side has 9 nodes. The five tasks of `implicit` whose right side needs 5 nodes: a right side is a class of the problem's own bank, so the default search must have stored it. And 7 tasks on which a law gave a term that met the rows, and the terms smaller than it were not all ruled out within the budget.
