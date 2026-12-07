@@ -1,0 +1,49 @@
+=== EXPERIMENT 1: ENDS-MEANS REORIENTATION (LIBRARY INVERSES & BIDIRECTIONAL SEARCH) ===
+
+--- 1A. Discovering unary inverses of the 51 library functions from probe tables ---
+Discovered 10 verified unary inverses in 37,609,513 cells (1.10 s):
+   inc_all        : (seq int)  -> (seq int)   inverse = (dec_all c)                       exact=t  share=1.00
+   neg_all        : (seq int)  -> (seq int)   inverse = (neg_all c)                       exact=t  share=1.00
+   dec_all        : (seq int)  -> (seq int)   inverse = (inc_all c)                       exact=t  share=1.00
+   reverse        : (seq int)  -> (seq int)   inverse = (reverse c)                       exact=t  share=1.00
+   shift1         : (seq int)  -> (seq int)   inverse = (reverse (shift1 (reverse c)))    exact=t  share=1.00
+   running_sum    : (seq int)  -> (seq int)   inverse = (map_adj_sub (cons 0 c))          exact=t  share=1.00
+   inc            : int        -> int         inverse = (dec c)                           exact=t  share=1.00
+   dec            : int        -> int         inverse = (inc c)                           exact=t  share=1.00
+   dbl            : int        -> int         inverse = (/ c (inc 1))                     exact=nil  share=1.00
+   neg            : int        -> int         inverse = (neg c)                           exact=t  share=1.00
+
+--- 1B. X4 Held-out Battery (339 tasks, budget 50,000,000 cells each) ---
+  Baseline (v2 default early)         sound 297  imp  2  undet 22  unsolv 18   1,814,944,227 cells    62.5 s
+      2-op (130 tasks): sound 127, imp  0,   104,175,505 cells
+      3-op (122 tasks): sound 109, imp  1,   285,096,996 cells
+      4-op ( 87 tasks): sound  61, imp  1, 1,425,671,726 cells
+  Bidirectional depth-1 (ends-means)  sound 301  imp  2  undet 18  unsolv 18   1,731,073,118 cells    61.6 s
+      2-op (130 tasks): sound 129, imp  0,    50,979,322 cells
+      3-op (122 tasks): sound 111, imp  1,   257,319,109 cells
+      4-op ( 87 tasks): sound  61, imp  1, 1,422,774,687 cells
+  Bidirectional depth-2 (ends-means)  sound 301  imp  2  undet 18  unsolv 18   1,716,340,172 cells    61.1 s
+      2-op (130 tasks): sound 129, imp  0,    51,865,723 cells
+      3-op (122 tasks): sound 111, imp  1,   257,887,406 cells
+      4-op ( 87 tasks): sound  61, imp  1, 1,406,587,043 cells
+
+  Tasks solved soundly by Bidirectional-2 that Baseline left UNSOLVED:
+  Total newly solved over baseline: 0
+  Tasks where Baseline was sound and Bidirectional-2 differed:
+  Total lost vs baseline: 0
+  Tasks where Bidirectional-2 was an IMPOSTOR:
+    task-0623    (4-op) made-from=len(filter_pos(dec_all(take3(xs)))) -> (count_pos (take3 xs))
+    task-0886    (3-op) made-from=take3(take_n(max_el(xs), xs)) -> (take3 xs)
+
+--- 1C. Asymmetric-Inverse & Deeper 5-op Compositions (budget 50,000,000 cells) ---
+  task               | Baseline (v2 early)          | Bidirectional-2              | speedup
+  shift_right1       | sound          1,301,076 c | sound             18,529 c | 70.2x  (reverse (shift1 (reverse x0)))
+  shift_right1_inc   | sound         10,006,790 c | sound             39,583 c | 252.8x  (inc_all (reverse (shift1 (reverse x0))))
+  shift_right2       | sound         10,130,265 c | sound             40,575 c | 249.7x  (reverse (shift1 (shift1 (reverse x0))))
+  comp5_a            | unsolved      50,000,000 c | sound            390,710 c | 128.0x  (inc_all (neg_all (reverse (dbl_all (filter_pos x0)))))
+  comp5_b            | unsolved      50,000,000 c | sound            402,645 c | 124.2x  (dec_all (reverse (shift1 (sq_all (running_sum x0)))))
+  comp5_c            | unsolved      50,000,000 c | sound            298,791 c | 167.3x  (neg_all (inc_all (reverse (map_adj_add (abs_all x0)))))
+  comp5_d            | unsolved      50,000,000 c | sound            277,863 c | 179.9x  (inc_all (shift1 (reverse (dbl_all (filter_even x0)))))
+  comp5_e            | unsolved      50,000,000 c | sound            353,770 c | 141.3x  (dec_all (shift1 (running_min (neg_all (inc_all x0)))))
+  ctrl4_sum          | sound          4,422,633 c | sound            218,596 c | 20.2x  (dbl (sum (abs_all (map_adj_sub x0))))
+  ctrl4_filt         | impostor         805,071 c | impostor         352,114 c | 2.3x  (filter_pos (map_adj_add (dec_all x0)))

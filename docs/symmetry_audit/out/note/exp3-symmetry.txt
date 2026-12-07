@@ -1,0 +1,28 @@
+=== EXPERIMENT 3: SYMMETRY DISCOVERY -> GENERATIVE PROCESS & CONDITIONALS ===
+
+--- 3A-1. Scalar Symmetric Conditionals (X3 benchmarks + negative controls) ---
+  task         | Baseline (v2 size-order)   | Symmetry-Folded Cond       | speedup | symmetry / program
+  magnitude    | sound           16,867 c | sound               40 c |  421.7x | sign-flip(x0 -> -x0)  (if (< x0 0) (- 0 x0) x0)
+  larger       | sound            8,307 c | sound            2,544 c |    3.3x | swap(x0 <-> x1)  (if (< x0 x1) x1 x0)
+  gap          | sound        1,837,570 c | sound            2,702 c |  680.1x | swap(x0 <-> x1)  (if (< x0 x1) (- x1 x0) (- x0 x1))
+  shortfall    | sound          106,135 c | none-found       3,248 c |   32.7x | (no symmetry - clean abstain)  
+  safe-div     | sound          113,332 c | none-found       3,248 c |   34.9x | (no symmetry - clean abstain)  
+
+--- 3A-2. Real v2 Library Tasks: the 4 UNFOUND symmetric ops + 2 asymmetric controls ---
+  library task   | Baseline (v2 default)      | Symmetry-Folded Cond       | speedup | symmetry / program
+  map_adj_min    | unsolved    50,000,070 c | sound            2,922 c | 17111.6x | len:plain  el:swap(a <-> b)
+  map_adj_max    | unsolved    50,000,000 c | sound            3,084 c | 16212.7x | len:plain  el:swap(a <-> b)
+  zip_min        | unsolved    50,000,248 c | sound            6,052 c | 8261.8x | len:swap(|LEN_x0| <-> |LEN_x1|)  el:swap(a <-> b)
+  zip_max        | unsolved    50,000,000 c | sound            3,487 c | 14339.0x | len:swap(|LEN_x0| <-> |LEN_x1|)  el:swap(a <-> b)
+  map_adj_sub    | sound        5,778,970 c | none-found       3,925 c | 1472.3x | (no symmetry - clean abstain)
+  zip_sub        | sound        3,745,674 c | none-found       6,986 c |  536.2x | (no symmetry - clean abstain)
+
+--- 3B. Data Symmetries (sigma, tau) -> Generative Programs (raw primitives, no library) ---
+  task           | Baseline (v2 default)      | Symmetry->Generator        | speedup | discovered symmetry
+  arith_prog     | sound           31,234 c | sound              116 c |  269.3x | step-symmetry: y(i+1) = (+ v0 x1)
+  affine_recur   | unsolved    50,000,156 c | sound            4,313 c | 11592.9x | step-symmetry: y(i+1) = (+ v0 (+ v0 1))
+  mirror_palin   | unsolved    50,000,345 c | sound               40 c | 1250008.6x | reflection-symmetry: y(n-1-i) = u
+  anti_mirror    | unsolved    50,000,196 c | sound              365 c | 136986.8x | reflection-symmetry: y(n-1-i) = (- 0 u)
+  periodic_tile  | sound           56,507 c | sound               80 c |  706.3x | period-symmetry: y(i+p) = y(i)
+  rev_sq         | unsolved    50,000,000 c | sound              458 c | 109170.3x | cross-symmetry(reflect): y(i) = (* u u)
+  shiftr_inc     | sound       17,508,556 c | sound            2,737 c | 6397.0x | cross-symmetry(shift-right): y(i) = (+ u 1)

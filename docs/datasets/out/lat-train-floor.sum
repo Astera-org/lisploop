@@ -1,0 +1,4 @@
+latent-train.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/4: sound 16, impostors 4, not determined 5, unsolved 16, other 0; cells 1,062,180,995; 44.8 s
+latent-train.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/4: sound 17, impostors 1, not determined 7, unsolved 16, other 0; cells 987,498,726; 42.6 s
+latent-train.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=2/4: sound 16, impostors 5, not determined 7, unsolved 12, other 0; cells 953,305,670; 41.0 s
+latent-train.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=3/4: sound 13, impostors 2, not determined 9, unsolved 16, other 0; cells 1,096,212,927; 42.5 s

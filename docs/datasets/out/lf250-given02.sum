@@ -1,0 +1,2 @@
+lf250-given02.sexp scope=none budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 39, impostors 23, not determined 11, unsolved 52, other 0; cells 2,762,251,658; 189.1 s
+lf250-given02.sexp scope=none budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 42, impostors 24, not determined 5, unsolved 54, other 0; cells 2,909,517,456; 180.1 s

@@ -1,0 +1,4 @@
+# Downloaded third-party data and the task files made from it. The List Function 250 carries a
+# canary string and asks not to be republished; keep it out of the repository.
+data/
+__pycache__/

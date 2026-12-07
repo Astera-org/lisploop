@@ -1,0 +1,146 @@
+Solvers of library functions found by REORIENT: 24, in 163,307,999 cells.
+   (inc_all u) = c  gives  u = (dec_all c)
+   (neg_all u) = c  gives  u = (neg_all c)
+   (dec_all u) = c  gives  u = (inc_all c)
+   (reverse u) = c  gives  u = (reverse c)
+   (shift1 u) = c  gives  u = (reverse (shift1 (reverse c)))
+   (running_sum u) = c  gives  u = (map_adj_sub (cons 0 c))
+   (inc u) = c  gives  u = (dec c)
+   (dec u) = c  gives  u = (inc c)
+   (dbl u) = c  gives  u = (/ c (inc 1))
+   (neg u) = c  gives  u = (neg c)
+   (abs u) = c  gives  u = c   (determined on 0.05 of the table)
+   (add u k) = c  gives  u = (- c k)
+   (add k u) = c  gives  u = (- c k)
+   (sub u k) = c  gives  u = (+ k c)
+   (sub k u) = c  gives  u = (- k c)
+   (mul u k) = c  gives  u = (/ c k)   (determined on 0.92 of the table)
+   (mul k u) = c  gives  u = (/ c k)   (determined on 0.92 of the table)
+   (min u k) = c  gives  u = c   (determined on 0.47 of the table)
+   (min k u) = c  gives  u = c   (determined on 0.47 of the table)
+   (max u k) = c  gives  u = c   (determined on 0.47 of the table)
+   (max k u) = c  gives  u = c   (determined on 0.47 of the table)
+   (cons u k) = c  gives  u = (head c)
+   (cons k u) = c  gives  u = (tail c)
+   (take_n u k) = c  gives  u = (len c)   (determined on 0.11 of the table)
+Solvers of the integer operators: 7
+   (+ u k) = c  gives  u = (- c k)
+   (+ k u) = c  gives  u = (- c k)
+   (- u k) = c  gives  u = (+ k c)
+   (- k u) = c  gives  u = (- k c)
+   (* u k) = c  gives  u = (/ c k)   (determined on 0.92 of the table)
+   (* k u) = c  gives  u = (/ c k)   (determined on 0.92 of the table)
+   (/ u k) = c  gives  u = (* k c)   (determined on 0.17 of the table)
+   (+ u u) = c  gives  u = (/ c (+ 1 1))
+
+=== The note's scalar tasks (2A): grammar + - * / mod < =, no library, 20M cells ===
+
+ sum_cons_10: x0 + x1 + y = 10
+   route off              sound                           68,762 cells  (+ (- 0 (+ x0 x1)) 10)
+   on, sized by term      sound                           14,184 cells  (- (- 10 x0) x1)   laws seen, solved, fitting: (49 29 1 447 167)
+   on, sized by law       sound                           14,184 cells  (- (- 10 x0) x1)   laws seen, solved, fitting: (49 29 1 447 167)
+   on, not strict         sound                           14,184 cells  (- (- 10 x0) x1)   laws seen, solved, fitting: (49 29 1 447 167)
+
+ linear: x0*y + x1 = x2
+   route off              sound                           10,358 cells  (/ (- x2 x1) x0)
+   on, sized by term      sound                            7,522 cells  (/ (- x2 x1) x0)   laws seen, solved, fitting: (4 3 1 33 71)
+   on, sized by law       sound                            7,522 cells  (/ (- x2 x1) x0)   laws seen, solved, fitting: (4 3 1 33 71)
+   on, not strict         sound                            7,522 cells  (/ (- x2 x1) x0)   laws seen, solved, fitting: (4 3 1 33 71)
+
+ mitm_quad: y + y + 1 = x0*x0 + x1
+   route off              sound                          168,041 cells  (/ (+ x1 (* x0 x0)) (+ 1 1))
+   on, sized by term      sound                          214,481 cells  (/ (+ x1 (* x0 x0)) (+ 1 1))   laws seen, solved, fitting: (337 185 1 4425 1372)
+   on, sized by law       sound                          117,674 cells  (/ (- (+ x1 (* x0 x0)) 1) (+ 1 1))   laws seen, solved, fitting: (337 185 1 4425 1372)
+   on, not strict         sound                          214,481 cells  (/ (+ x1 (* x0 x0)) (+ 1 1))   laws seen, solved, fitting: (337 185 1 4425 1372)
+
+ bilat: (y - x0) * x1 = x2
+   route off              sound                            6,641 cells  (+ x0 (/ x2 x1))
+   on, sized by term      sound                            7,072 cells  (+ x0 (/ x2 x1))   laws seen, solved, fitting: (4 3 1 33 67)
+   on, sized by law       sound                            7,072 cells  (+ x0 (/ x2 x1))   laws seen, solved, fitting: (4 3 1 33 67)
+   on, not strict         sound                            7,072 cells  (+ x0 (/ x2 x1))   laws seen, solved, fitting: (4 3 1 33 67)
+
+ conserved_12: y*x0 + x1 = 12
+   route off              unsolved                    20,000,074 cells  
+   on, sized by term      sound                           12,172 cells  (/ (- 12 x1) x0)   laws seen, solved, fitting: (49 29 1 447 158)
+   on, sized by law       sound                           12,172 cells  (/ (- 12 x1) x0)   laws seen, solved, fitting: (49 29 1 447 158)
+   on, not strict         sound                           12,172 cells  (/ (- 12 x1) x0)   laws seen, solved, fitting: (49 29 1 447 158)
+
+ implicit_sq: y*y + x0 = x1 (no generator in the grammar)
+   route off              unsolved                    20,000,077 cells  
+   on, sized by term      unsolved                    20,000,000 cells     laws seen, solved, fitting: (13629 4254 0 288324 119683)
+   on, sized by law       unsolved                    20,000,000 cells     laws seen, solved, fitting: (13629 4254 0 288324 119683)
+   on, not strict         unsolved                    20,000,000 cells     laws seen, solved, fitting: (13629 4254 0 288324 119683)
+
+=== The note's sequence tasks (2B, 1C): 51 functions in scope, 50M cells ===
+
+ (reverse (shift1 (reverse x0)))
+   route off              sound                        1,667,473 cells  (reverse (shift1 (reverse x0)))
+   on, sized by term      sound                        1,377,150 cells  (reverse (shift1 (reverse x0)))   laws seen, solved, fitting: (5 5 1 38 184)
+   on, sized by law       sound                        1,363,503 cells  (reverse (shift1 (reverse x0)))   laws seen, solved, fitting: (2 2 1 6 162)
+   on, not strict         sound                        1,377,150 cells  (reverse (shift1 (reverse x0)))   laws seen, solved, fitting: (5 5 1 38 184)
+
+ (reverse (shift1 (reverse (inc_all x0))))
+   route off              sound                        7,675,258 cells  (inc_all (reverse (shift1 (reverse x0))))
+   on, sized by term      sound                        1,549,775 cells  (reverse (shift1 (reverse (inc_all x0))))   laws seen, solved, fitting: (78 54 1 926 914)
+   on, sized by law       sound                          999,256 cells  (reverse (shift1 (reverse (inc_all x0))))   laws seen, solved, fitting: (2 2 1 6 76)
+   on, not strict         sound                        1,549,775 cells  (reverse (shift1 (reverse (inc_all x0))))   laws seen, solved, fitting: (78 54 1 926 914)
+
+ (map_adj_sub (cons 0 x0))
+   route off              sound                        1,476,272 cells  (map_adj_sub (cons 0 x0))
+   on, sized by term      sound                          967,739 cells  (map_adj_sub (cons 0 x0))   laws seen, solved, fitting: (3 3 1 38 95)
+   on, sized by law       sound                          948,263 cells  (map_adj_sub (cons 0 x0))   laws seen, solved, fitting: (2 2 1 6 75)
+   on, not strict         sound                          967,739 cells  (map_adj_sub (cons 0 x0))   laws seen, solved, fitting: (3 3 1 38 95)
+
+ (map_adj_sub (cons 0 (reverse (inc_all x0))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                        5,747,778 cells  (map_adj_sub (cons 0 (inc_all (reverse x0))))   laws seen, solved, fitting: (117 93 1 1582 7777)
+   on, sized by law       sound                          908,648 cells  (map_adj_sub (cons 0 (inc_all (reverse x0))))   laws seen, solved, fitting: (15 11 1 182 145)
+   on, not strict         sound                        3,489,399 cells  (map_adj_sub (cons 0 (inc_all (reverse x0))))   laws seen, solved, fitting: (117 93 1 1582 7777)
+
+ (reverse (shift1 (reverse (map_adj_sub (cons 0 (dbl_all x0))))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      unsolved                    50,000,005 cells     laws seen, solved, fitting: (1027 752 1 27392 129730)
+   on, sized by law       sound                          949,757 cells  (reverse (shift1 (reverse (map_adj_sub (cons 0 (dbl_all x0))))))   laws seen, solved, fitting: (14 10 1 182 145)
+   on, not strict         sound                        1,894,356 cells  (reverse (shift1 (reverse (map_adj_sub (cons 0 (dbl_all x0))))))   laws seen, solved, fitting: (277 178 1 4255 2020)
+
+ (inc_all (reverse (dbl_all (neg_all (filter_pos x0)))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                        6,230,063 cells  (reverse (neg_all (dec_all (dbl_all (filter_pos x0)))))   laws seen, solved, fitting: (130 85 1 2270 8185)
+   on, sized by law       sound                        6,230,063 cells  (reverse (neg_all (dec_all (dbl_all (filter_pos x0)))))   laws seen, solved, fitting: (130 85 1 2270 8185)
+   on, not strict         sound                        3,484,805 cells  (reverse (neg_all (dec_all (dbl_all (filter_pos x0)))))   laws seen, solved, fitting: (130 85 1 2270 8185)
+
+ (reverse (dec_all (shift1 (sq_all (running_sum x0)))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                       11,456,662 cells  (reverse (dec_all (sq_all (shift1 (running_sum x0)))))   laws seen, solved, fitting: (839 564 2 27392 19865)
+   on, sized by law       sound                        6,485,056 cells  (reverse (dec_all (sq_all (shift1 (running_sum x0)))))   laws seen, solved, fitting: (275 176 2 4255 8895)
+   on, not strict         sound                        4,116,540 cells  (reverse (shift1 (reverse (reverse (dec_all (sq_all (running_sum x0)))))))   laws seen, solved, fitting: (818 558 1 17338 5701)
+
+ (neg_all (inc_all (reverse (map_adj_add (abs_all x0)))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                        4,934,802 cells  (reverse (dec_all (neg_all (map_adj_add (abs_all x0)))))   laws seen, solved, fitting: (164 107 2 2523 7979)
+   on, sized by law       sound                        4,934,802 cells  (reverse (dec_all (neg_all (map_adj_add (abs_all x0)))))   laws seen, solved, fitting: (164 107 2 2523 7979)
+   on, not strict         sound                        3,044,502 cells  (reverse (dec_all (neg_all (map_adj_add (abs_all x0)))))   laws seen, solved, fitting: (164 107 2 2523 7979)
+
+ (shift1 (reverse (inc_all (dbl_all (filter_even x0)))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                       29,828,099 cells  (inc_all (dbl_all (shift1 (filter_even (reverse x0)))))   laws seen, solved, fitting: (405 278 2 18877 92953)
+   on, sized by law       sound                        4,962,410 cells  (reverse (reverse (shift1 (reverse (inc_all (dbl_all (filter_even x0)))))))   laws seen, solved, fitting: (130 85 1 2270 10019)
+   on, not strict         sound                        1,575,778 cells  (reverse (reverse (shift1 (reverse (inc_all (dbl_all (filter_even x0)))))))   laws seen, solved, fitting: (355 234 1 8911 3891)
+
+ (dec_all (neg_all (shift1 (inc_all (running_max x0)))))
+   route off              unsolved                    50,000,000 cells  
+   on, sized by term      sound                        5,701,910 cells  (dec_all (dec_all (neg_all (shift1 (running_max x0)))))   laws seen, solved, fitting: (279 180 1 4255 8616)
+   on, sized by law       sound                        5,701,910 cells  (dec_all (dec_all (neg_all (shift1 (running_max x0)))))   laws seen, solved, fitting: (279 180 1 4255 8616)
+   on, not strict         sound                        3,894,332 cells  (dec_all (dec_all (neg_all (shift1 (running_max x0)))))   laws seen, solved, fitting: (279 180 1 4255 8616)
+
+ (sum (abs_all (map_adj_sub (dbl_all x0))))
+   route off              sound                        4,959,117 cells  (sum (dbl_all (abs_all (map_adj_sub x0))))
+   on, sized by term      sound                        8,175,743 cells  (sum (dbl_all (abs_all (map_adj_sub x0))))   laws seen, solved, fitting: (1367 536 0 35315 19414)
+   on, sized by law       sound                        8,175,743 cells  (sum (dbl_all (abs_all (map_adj_sub x0))))   laws seen, solved, fitting: (1367 536 0 35315 19414)
+   on, not strict         sound                        8,175,743 cells  (sum (dbl_all (abs_all (map_adj_sub x0))))   laws seen, solved, fitting: (1367 536 0 35315 19414)
+
+ (filter_pos (map_adj_add (dec_all (reverse x0))))
+   route off              sound                        7,462,431 cells  (filter_pos (map_adj_add (dec_all (reverse x0))))
+   on, sized by term      sound                       11,097,955 cells  (reverse (filter_pos (map_adj_add (dec_all x0))))   laws seen, solved, fitting: (3369 1904 1 94534 35150)
+   on, sized by law       sound                       11,097,955 cells  (reverse (filter_pos (map_adj_add (dec_all x0))))   laws seen, solved, fitting: (3369 1904 1 94534 35150)
+   on, not strict         sound                       11,097,955 cells  (reverse (filter_pos (map_adj_add (dec_all x0))))   laws seen, solved, fitting: (3369 1904 1 94534 35150)

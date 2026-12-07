@@ -1,0 +1,65 @@
+Arm readings, a rival is no larger than the program, 100,000,000 cells for each task, learned with the task left out
+A reading is shared by at least 2 other tasks, and the kind of problem is ignored
+inc_all         sound                               9,998 cells    0.00 s  (scan 0 (lambda (v0 v1) (+ v1 1)) x0)
+dbl_all         sound                               8,045 cells    0.00 s  (scan 0 (lambda (v0 v1) (+ v1 v1)) x0)
+abs_all         sound                             735,872 cells    0.03 s  (scan 0 (lambda (v0 v1) (try (/ v1 (/ 1 v1)) v1)) x0)
+neg_all         sound                               8,142 cells    0.00 s  (scan 0 (lambda (v0 v1) (* v1 -1)) x0)
+dec_all         sound                               7,555 cells    0.00 s  (scan 0 (lambda (v0 v1) (+ v1 -1)) x0)
+sq_all          sound                              10,623 cells    0.00 s  (scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+half_all        sound                              34,564 cells    0.00 s  (scan 0 (lambda (v0 v1) (/ v1 (+ 1 1))) x0)
+map_adj_add     sound                              54,291 cells    0.00 s  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (at x0 (+ v0 1)) (at x0 v0))))
+map_adj_sub     sound                              53,934 cells    0.00 s  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 (+ v0 1)) (at x0 v0))))
+map_adj_mul     sound                              54,808 cells    0.00 s  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (* (at x0 v0) (at x0 (+ v0 1)))))
+map_adj_min     sound                           1,857,728 cells    0.08 s  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (if (< (at x0 (+ v0 1)) (at x0 v0)) (at x0 (+ v0 1)) (at x0 v0))))
+map_adj_max     sound                           1,956,697 cells    0.08 s  (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (if (< (at x0 v0) (at x0 (+ v0 1))) (at x0 (+ v0 1)) (at x0 v0))))
+zip_add         sound                              54,380 cells    0.00 s  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (+ (at x1 v0) (at x0 v0))))
+zip_sub         sound                              99,569 cells    0.00 s  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (- (at x0 v0) (at x1 v0))))
+zip_mul         sound                              63,262 cells    0.00 s  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (* (at x1 v0) (at x0 v0))))
+zip_min         sound                          15,632,603 cells    0.54 s  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (if (< (at x1 v0) (at x0 v0)) (at x1 v0) (at x0 v0))))
+zip_max         sound                           7,194,825 cells    0.34 s  (tabulate (if (< (length x0) (length x1)) (length x0) (length x1)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+filter_pos      sound                              45,596 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< 0 (at x0 v0)))))
+filter_neg      sound                              41,376 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (mod (at x0 v0) (+ 1 1))))))
+filter_even     sound                           2,249,715 cells    0.08 s  (gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+filter_odd      sound                           4,593,457 cells    0.21 s  (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+sort            unsolved                      100,000,142 cells    4.50 s  
+sort_desc       unsolved                      100,000,199 cells    4.44 s  
+reverse         sound                             950,202 cells    0.05 s  (tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+shift1          sound                             715,399 cells    0.02 s  (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+tail            sound                               4,547 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+init            sound                              53,269 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< (+ v0 1) (length x0)))))
+take2           sound                              40,241 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+take3           sound                             758,343 cells    0.04 s  (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 (+ 1 1))))))
+drop2           sound                               4,832 cells    0.00 s  (gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+concat          sound                          36,459,767 cells    1.22 s  (tabulate (+ (length x1) (length x0)) (lambda (v0) (try (at x0 v0) (at x1 (- v0 (length x0))))))
+running_sum     sound                               9,825 cells    0.00 s  (scan 0 (lambda (v0 v1) (+ v1 v0)) x0)
+running_max     sound                             126,134 cells    0.00 s  (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+running_min     sound                             134,127 cells    0.00 s  (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+dedup_adj       unsolved                      100,000,000 cells    4.42 s  
+evens_idx       sound                             117,746 cells    0.01 s  (tabulate (/ (+ 1 (length x0)) (+ 1 1)) (lambda (v0) (at x0 (+ v0 v0))))
+odds_idx        sound                             176,940 cells    0.01 s  (tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (at x0 (+ v0 (+ v0 1)))))
+sum             sound                              76,315 cells    0.01 s  (fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+len             sound                                 840 cells    0.00 s  (length x0)
+head            sound                               5,407 cells    0.00 s  (try (at x0 0) 0)
+last            sound                               1,687 cells    0.00 s  (fold 0 (lambda (v0 v1) v1) x0)
+min_el          unsolved                       26,627,378 cells    1.52 s  
+max_el          unsolved                       23,665,234 cells    0.72 s  
+count_pos       unsolved                       30,872,469 cells    1.70 s  
+count_even      unsolved                       22,451,502 cells    1.48 s  
+count_distinct  unsolved                      100,000,000 cells    1.83 s  
+inc             sound                                 340 cells    0.00 s  (+ x0 1)
+dec             sound                                 370 cells    0.00 s  (+ x0 -1)
+dbl             sound                                 370 cells    0.00 s  (+ x0 x0)
+neg             sound                                 360 cells    0.00 s  (* x0 -1)
+abs             sound                              29,339 cells    0.00 s  (try (/ x0 (/ 1 x0)) x0)
+sq              sound                                 470 cells    0.00 s  (* x0 x0)
+add             sound                                 510 cells    0.00 s  (+ x1 x0)
+sub             sound                                 520 cells    0.00 s  (- x0 x1)
+mul             sound                                 695 cells    0.00 s  (* x0 x1)
+min             sound                               6,722 cells    0.00 s  (if (< x1 x0) x1 x0)
+max             sound                               6,976 cells    0.00 s  (if (< x0 x1) x1 x0)
+cons            sound                             937,590 cells    0.04 s  (tabulate (+ (length x1) 1) (lambda (v0) (try (at x1 (- v0 1)) x0)))
+add_k           sound                              10,167 cells    0.00 s  (scan x0 (lambda (v0 v1) (+ x0 v1)) x1)
+mul_k           sound                              11,165 cells    0.00 s  (scan x0 (lambda (v0 v1) (* v1 x0)) x1)
+take_n          sound                               6,092 cells    0.00 s  (gather x1 (where (length x1) (lambda (v0) (< v0 x0))))
+
+53 sound, 0 impostors, 579,031,271 cells, 24.8 s

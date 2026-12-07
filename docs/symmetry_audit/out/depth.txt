@@ -1,0 +1,60 @@
+
+task-0074  made from reverse(shift1(zip_add(odds_idx(xs), ys)))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 37,887,543 compare 10,147,384 inverse 787,952 check 621,932 split 250,647 decode 226,416 dependency 76,386 verify 1,740
+      done through cost 4.0d0, next level 5.0d0, 19,600 classes, 37,236 candidates, 297,888 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,214 4.0d0:18,314
+   law route on : solved, 22,145,152 cells, program (reverse (shift1 (reverse (reverse (zip_add ys (odds_idx xs))))))
+      the work by category: enumerate 15,208,209 compare 6,050,352 inverse 298,400 check 172,154 decode 156,528 split 131,032 law 84,965 dependency 37,536 verify 5,976
+      done through cost 4.0d0, next level 5.0d0, 19,600 classes, 37,236 candidates, 297,888 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,214 4.0d0:18,314
+
+task-0122  made from filter_even(neg_all(mul_k(min_el(xs), xs)))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 41,698,472 compare 6,612,218 check 587,227 decode 488,496 inverse 454,496 split 130,705 dependency 25,920 verify 2,466
+      done through cost 4.0d0, next level 5.0d0, 56,769 classes, 109,742 candidates, 877,928 cells
+      classes at each cost: 1.0d0:3 2.0d0:35 3.0d0:594 4.0d0:8,163 5.0d0:47,974
+   law route on : unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 42,343,182 compare 6,612,218 inverse 454,496 check 154,882 law 147,207 split 130,705 decode 116,032 dependency 25,920 verify 15,358
+      done through cost 4.0d0, next level 5.0d0, 8,795 classes, 17,909 candidates, 143,272 cells
+      classes at each cost: 1.0d0:3 2.0d0:35 3.0d0:594 4.0d0:8,163
+
+task-0464  made from reverse(running_max(zip_mul(xs, inc_all(ys))))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 29,058,931 compare 20,076,400 inverse 238,964 check 220,820 decode 151,403 split 140,841 dependency 112,461 verify 180
+      done through cost 4.0d0, next level 5.0d0, 19,247 classes, 37,280 candidates, 298,240 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,212 4.0d0:17,963
+   law route on : unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 42,667,463 compare 6,556,256 check 220,820 split 140,841 decode 129,641 dependency 112,461 inverse 86,225 law 79,049 verify 7,244
+      done through cost 4.0d0, next level 5.0d0, 19,247 classes, 37,280 candidates, 298,240 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,212 4.0d0:17,963
+
+task-0740  made from sq(dbl(sum(zip_add(ys, xs))))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 46,416,863 compare 1,959,313 check 1,269,747 inverse 258,672 split 39,749 decode 36,888 dependency 18,768
+      done through cost 4.0d0, next level 5.0d0, 19,089 classes, 37,026 candidates, 296,208 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,207 4.0d0:17,810
+   law route on : unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 47,164,353 compare 1,959,313 check 421,235 inverse 258,672 law 94,506 split 39,749 decode 36,888 dependency 18,768 verify 6,516
+      done through cost 4.0d0, next level 5.0d0, 19,089 classes, 37,026 candidates, 296,208 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,207 4.0d0:17,810
+
+task-0902  made from shift1(init(zip_sub(xs, zip_add(ys, ys))))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 40,331,579 compare 7,809,651 inverse 823,400 check 482,186 split 248,584 decode 222,144 dependency 81,936 verify 520
+      done through cost 4.0d0, next level 5.0d0, 18,287 classes, 36,982 candidates, 295,856 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,209 4.0d0:17,006
+   law route on : unsolved, 50,000,001 cells, program nil
+      the work by category: enumerate 43,466,672 compare 4,679,559 inverse 823,400 check 371,018 decode 222,144 split 208,580 law 133,432 dependency 81,936 verify 13,260
+      done through cost 4.0d0, next level 5.0d0, 18,287 classes, 36,982 candidates, 295,856 cells
+      classes at each cost: 1.0d0:4 2.0d0:68 3.0d0:1,209 4.0d0:17,006
+
+task-0938  made from map_adj_add(reverse(zip_mul(xs, evens_idx(xs))))
+   law route off: unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 42,612,458 compare 6,009,122 decode 578,036 check 468,132 inverse 215,376 split 96,828 dependency 19,360 verify 688
+      done through cost 4.0d0, next level 5.0d0, 72,399 classes, 141,683 candidates, 1,133,456 cells
+      classes at each cost: 1.0d0:3 2.0d0:35 3.0d0:612 4.0d0:9,017 5.0d0:62,732
+   law route on : unsolved, 50,000,000 cells, program nil
+      the work by category: enumerate 43,338,069 compare 5,954,048 inverse 215,376 law 185,424 split 94,868 decode 88,700 check 84,051 verify 20,104 dependency 19,360
+      done through cost 4.0d0, next level 5.0d0, 9,667 classes, 18,437 candidates, 147,496 cells
+      classes at each cost: 1.0d0:3 2.0d0:35 3.0d0:612 4.0d0:9,017

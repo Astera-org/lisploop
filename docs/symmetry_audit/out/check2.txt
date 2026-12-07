@@ -1,0 +1,99 @@
+
+Conservation solver, both sides up to size 3, 20M cells a task, 339 held-out tasks:
+   sound 69, impostor 3, nothing returned 267; 58,771,689 cells
+   tasks made from 1 function: sound 0, impostor 0, nothing 0
+   tasks made from 2 functions: sound 34, impostor 0, nothing 96
+   tasks made from 3 functions: sound 31, impostor 3, nothing 88
+   tasks made from 4 functions: sound 4, impostor 0, nothing 83
+   The impostors (a program that fits the task's rows and fails held-out rows):
+     task-0229, made from neg(min_el(filter_pos(ys)))
+        law (= (neg y) (min_el (abs_all ys)))
+        returned (neg (min_el (abs_all ys))), right on 44 of 100
+     task-0406, made from shift1(filter_odd(odds_idx(xs)))
+        law (= (reverse y) (filter_odd (odds_idx xs)))
+        returned (reverse (filter_odd (odds_idx xs))), right on 96 of 100
+     task-0886, made from take3(take_n(max_el(xs), xs))
+        law (= (inc_all y) (take3 (inc_all xs)))
+        returned (dec_all (take3 (inc_all xs))), right on 85 of 100
+   The first twelve sound answers and the laws they came from:
+     task-0001: law (= (inc_all y) (init (running_sum xs))), returned (dec_all (init (running_sum xs)))
+     task-0011: law (= (neg y) (head (abs_all xs))), returned (neg (head (abs_all xs)))
+     task-0022: law (= (dec y) (last (dbl_all xs))), returned (inc (last (dbl_all xs)))
+     task-0048: law (= (reverse y) (init xs)), returned (reverse (init xs))
+     task-0053: law (= (dec_all y) (filter_odd (odds_idx xs))), returned (inc_all (filter_odd (odds_idx xs)))
+     task-0063: law (= (inc_all y) (zip_sub xs xs)), returned (dec_all (zip_sub xs xs))
+     task-0097: law (= (inc_all y) (filter_odd (take2 xs))), returned (dec_all (filter_odd (take2 xs)))
+     task-0114: law (= (inc y) (count_pos xs)), returned (dec (count_pos xs))
+     task-0183: law (= (neg_all y) (running_sum ys)), returned (neg_all (running_sum ys))
+     task-0189: law (= (inc_all y) (init xs)), returned (dec_all (init xs))
+     task-0192: law (= (neg y) (head xs)), returned (neg (head xs))
+     task-0213: law (= (neg y) (count_pos xs)), returned (neg (count_pos xs))
+
+Conservation solver, both sides up to size 4, 20M cells a task, 339 held-out tasks:
+   sound 195, impostor 16, nothing returned 128; 595,849,214 cells
+   tasks made from 1 function: sound 0, impostor 0, nothing 0
+   tasks made from 2 functions: sound 108, impostor 4, nothing 18
+   tasks made from 3 functions: sound 54, impostor 8, nothing 60
+   tasks made from 4 functions: sound 33, impostor 4, nothing 50
+   The impostors (a program that fits the task's rows and fails held-out rows):
+     task-0016, made from max(count_even(ys), count_pos(xs))
+        law (= (- y (count_even ys)) (head (filter_pos (drop2 xs))))
+        returned (+ (count_even ys) (head (filter_pos (drop2 xs)))), right on 37 of 100
+     task-0135, made from abs(min_el(xs))
+        law (= (/ y (min_el xs)) (/ 1 (min_el xs)))
+        returned (* (min_el xs) (/ 1 (min_el xs))), right on 91 of 100
+     task-0229, made from neg(min_el(filter_pos(ys)))
+        law (= (neg y) (min_el (abs_all ys)))
+        returned (neg (min_el (abs_all ys))), right on 44 of 100
+     task-0352, made from last(init(drop2(xs)))
+        law (= (* y (last xs)) (last (map_adj_mul (drop2 xs))))
+        returned (/ (last (map_adj_mul (drop2 xs))) (last xs)), right on 95 of 100
+     task-0400, made from head(running_max(filter_odd(xs)))
+        law (= (inc y) (head (inc_all (filter_odd xs))))
+        returned (dec (head (inc_all (filter_odd xs)))), right on 92 of 100
+     task-0406, made from shift1(filter_odd(odds_idx(xs)))
+        law (= (reverse y) (filter_odd (odds_idx xs)))
+        returned (reverse (filter_odd (odds_idx xs))), right on 96 of 100
+     task-0506, made from init(abs_all(filter_even(filter_neg(xs))))
+        law (= (neg_all y) (filter_even (init (filter_neg xs))))
+        returned (neg_all (filter_even (init (filter_neg xs)))), right on 78 of 100
+     task-0516, made from abs(max_el(xs))
+        law (= (/ y (max_el xs)) (mod 1 (max_el xs)))
+        returned (* (max_el xs) (mod 1 (max_el xs))), right on 91 of 100
+     task-0534, made from filter_pos(map_adj_mul(xs))
+        law (= (inc_all y) (filter_pos (inc_all (map_adj_mul xs))))
+        returned (dec_all (filter_pos (inc_all (map_adj_mul xs)))), right on 83 of 100
+     task-0589, made from count_pos(mul_k(len(ys), xs))
+        law (= (dec y) (length (map_adj_add (filter_pos xs))))
+        returned (inc (length (map_adj_add (filter_pos xs)))), right on 92 of 100
+     task-0623, made from len(filter_pos(dec_all(take3(xs))))
+        law (= (- (count_pos xs) y) (count_pos (tail (drop2 xs))))
+        returned (- (count_pos xs) (count_pos (tail (drop2 xs)))), right on 85 of 100
+     task-0755, made from filter_pos(shift1(init(filter_even(xs))))
+        law (= (reverse y) (filter_pos (init (filter_even xs))))
+        returned (reverse (filter_pos (init (filter_even xs)))), right on 97 of 100
+     task-0761, made from abs(neg(dec(min_el(ys))))
+        law (= (- 1 (dec y)) (min_el (inc_all (filter_neg ys))))
+        returned (inc (- 1 (min_el (inc_all (filter_neg ys))))), right on 97 of 100
+     task-0886, made from take3(take_n(max_el(xs), xs))
+        law (= (inc_all y) (take3 (inc_all xs)))
+        returned (dec_all (take3 (inc_all xs))), right on 85 of 100
+     task-1069, made from max(count_pos(xs), max_el(xs))
+        law (= (- y (max_el xs)) (max 0 (min_el xs)))
+        returned (+ (max_el xs) (max 0 (min_el xs))), right on 88 of 100
+     task-1173, made from filter_neg(map_adj_add(xs))
+        law (= (inc_all y) (filter_neg (inc_all (map_adj_add xs))))
+        returned (dec_all (filter_neg (inc_all (map_adj_add xs)))), right on 85 of 100
+   The first twelve sound answers and the laws they came from:
+     task-0001: law (= (inc_all y) (init (running_sum xs))), returned (dec_all (init (running_sum xs)))
+     task-0011: law (= (neg y) (head (abs_all xs))), returned (neg (head (abs_all xs)))
+     task-0022: law (= (dec y) (last (dbl_all xs))), returned (inc (last (dbl_all xs)))
+     task-0027: law (= (inc y) (head (inc_all (abs_all ys)))), returned (dec (head (inc_all (abs_all ys))))
+     task-0045: law (= (neg_all y) (running_sum (neg_all (filter_even xs)))), returned (neg_all (running_sum (neg_all (filter_even xs))))
+     task-0048: law (= (reverse y) (init xs)), returned (reverse (init xs))
+     task-0053: law (= (dec_all y) (filter_odd (odds_idx xs))), returned (inc_all (filter_odd (odds_idx xs)))
+     task-0057: law (= (- (sum xs) y) (sum (filter_neg xs))), returned (- (sum xs) (sum (filter_neg xs)))
+     task-0063: law (= (inc_all y) (zip_sub xs xs)), returned (dec_all (zip_sub xs xs))
+     task-0074: law (= (reverse (shift1 y)) (zip_add ys (odds_idx xs))), returned (reverse (shift1 (reverse (reverse (zip_add ys (odds_idx xs))))))
+     task-0081: law (= (inc_all y) (odds_idx (inc_all (shift1 ys)))), returned (dec_all (odds_idx (inc_all (shift1 ys))))
+     task-0089: law (= (- (length xs) y) (length (filter_odd xs))), returned (- (length xs) (length (filter_odd xs)))

@@ -1,0 +1,5 @@
+40 tasks, the note's solver with its filter off:
+  eight rows                                         sound 31  impostor  0  57,526,433 cells
+  eight rows + 4 reversed or negated (the note's)    sound 34  impostor  0  74,415,401 cells
+  eight rows + 4 drawn at random                     sound 35  impostor  0  72,995,225 cells
+  eight rows + 4 of the held-out rows                sound 36  impostor  0  74,804,650 cells

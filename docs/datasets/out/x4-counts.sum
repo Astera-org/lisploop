@@ -1,0 +1,3 @@
+battery.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/3: sound 107, impostors 1, not determined 4, unsolved 2, other 0; cells 502,893,675; 37.3 s
+battery.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/3: sound 100, impostors 1, not determined 5, unsolved 7, other 0; cells 725,088,788; 36.4 s
+battery.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=2/3: sound 98, impostors 4, not determined 4, unsolved 7, other 0; cells 656,192,390; 35.6 s

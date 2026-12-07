@@ -1,0 +1,8 @@
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=0/8: sound 7, impostors 0, not determined 1, unsolved 0, other 0; cells 391,636,105; 24.6 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=1/8: sound 7, impostors 1, not determined 0, unsolved 0, other 0; cells 599,900,434; 50.3 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=2/8: sound 6, impostors 0, not determined 2, unsolved 0, other 0; cells 344,263,848; 32.6 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=3/8: sound 6, impostors 0, not determined 2, unsolved 0, other 0; cells 265,648,221; 22.6 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=4/8: sound 6, impostors 1, not determined 0, unsolved 0, other 0; cells 445,263,693; 40.4 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=5/8: sound 4, impostors 2, not determined 1, unsolved 0, other 0; cells 356,408,593; 27.0 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=6/8: sound 7, impostors 0, not determined 0, unsolved 0, other 0; cells 26,982,477; 1.6 s
+deep-4.sexp scope=all budget=500,000,000 extra-rows=0 noise=0 shard=7/8: sound 5, impostors 1, not determined 1, unsolved 0, other 0; cells 642,862,082; 64.0 s

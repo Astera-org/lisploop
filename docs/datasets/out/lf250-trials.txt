@@ -1,0 +1,30 @@
+kernel (v2 default search, no library, 50M cells a trial, ordering 1):
+   best guess: all 250 0.319; c001-c100 0.396.   accepted programs only: all 250 0.312; c001-c100 0.387
+   by trial (best guess, all 250): 1:0.00 2:0.18 3:0.34 4:0.37 5:0.38 6:0.38 7:0.38 8:0.37 9:0.37 10:0.37 11:0.36
+   functions never right on any trial: 132 of 250, 41 of the first 100; right on the last trial: 91 of 250
+   cells: 269.2 million a function for its 10 searches, on average
+
+humans: 250 functions with data; mean of per-function accuracy 0.387 (c001-c100: 0.445)
+   by trial: 1:0.01 2:0.19 3:0.32 4:0.39 5:0.42 6:0.46 7:0.47 8:0.47 9:0.50 10:0.50 11:0.50
+mpl, 10 steps                100 functions   mean per-function accuracy 0.169   never right 30
+mpl, 100 steps               100 functions   mean per-function accuracy 0.256   never right 21
+mpl, 20 steps                100 functions   mean per-function accuracy 0.205   never right 26
+mpl, 200 steps               100 functions   mean per-function accuracy 0.264   never right 21
+mpl, 30 steps                100 functions   mean per-function accuracy 0.219   never right 25
+mpl, 300 steps               100 functions   mean per-function accuracy 0.276   never right 20
+mpl, 40 steps                100 functions   mean per-function accuracy 0.228   never right 26
+mpl, 400 steps               100 functions   mean per-function accuracy 0.288   never right 18
+mpl, 5 steps                 100 functions   mean per-function accuracy 0.107   never right 30
+mpl, 50 steps                100 functions   mean per-function accuracy 0.236   never right 25
+mpl, 500 steps               100 functions   mean per-function accuracy 0.286   never right 22
+mpl, 5000 steps              100 functions   mean per-function accuracy 0.431   never right 12
+mpl, 500000 steps            100 functions   mean per-function accuracy 0.514   never right 9
+fleet, 5000 steps            100 functions   mean per-function accuracy 0.246   never right 46
+fleet, 500000 steps          100 functions   mean per-function accuracy 0.485   never right 14
+codex, codex_code_G          100 functions   mean per-function accuracy 0.322   never right 36
+codex, codex_code_P          100 functions   mean per-function accuracy 0.449   never right 8
+enumeration                  100 functions   mean per-function accuracy 0.181   never right 69
+metagol                      100 functions   mean per-function accuracy 0.173   never right 64
+robustfill                   100 functions   mean per-function accuracy 0.157   never right 72
+
+correlation of per-function accuracy, kernel against humans, 250 functions: r = 0.28

@@ -1,0 +1,12 @@
+=== F1. All 87 4-op X4 Held-Out Tasks: Baseline vs Bidirectional (max-fwd-size 4) ===
+  Baseline (v2 default early)          sound 61  imp  1  undet  7  unsolv 18   1,425,671,726 cells   47.0 s
+  Bidirectional depth-1 (fwd<=4)       sound 61  imp  2  undet  6  unsolv 18   1,386,351,545 cells   49.9 s
+  Bidirectional depth-2 (fwd<=4)       sound 62  imp  2  undet  6  unsolv 17   1,319,892,556 cells   47.1 s
+  Newly solved over baseline by Bidir-2 (fwd<=4):
+    task-0074    was unsolved   -> SOUND (   690,634 c) (reverse (shift1 (zip_add (odds_idx xs) ys)))  [made-from: reverse(shift1(zip_add(odds_idx(xs), ys)))]
+
+=== F2. Two-Pass Equivariance Filter (zero bank restart, >=2 pairs per symmetry) ===
+  Tasks with detected symmetry (>=2 pairs): 38 / 40
+  Plain leaf-early (8 IID rows)                sound 31  imp  0      57,526,433 cells
+  Plain leaf-early (8 IID + 4 sym probes)      sound 34  imp  0      74,415,401 cells
+  Two-pass equivariance filter (8 + 4 probes)  sound 34  imp  0      69,699,042 cells  (deferred 21.9%%, pass2 79, 1.07x vs plain-probed)

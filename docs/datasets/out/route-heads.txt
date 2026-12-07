@@ -1,0 +1,31 @@
+x4-all.txt: 297 sound
+   a library function                  255   86%
+   -                                     9    3%
+   +                                     8    3%
+   *                                     7    2%
+   length                                5    2%
+   max                                   5    2%
+   min                                   4    1%
+   tabulate                              2    1%
+   fold                                  1    0%
+   scan                                  1    0%
+lat-held-floor.txt: 63 sound
+   a library function                   54   86%
+   length                                6   10%
+   at                                    2    3%
+   tabulate                              1    2%
+lf250-none.txt: 92 sound
+   tabulate                             66   72%
+   gather                               15   16%
+   scan                                  8    9%
+   a leaf (a parameter or constant)      2    2%
+   where                                 1    1%
+eclist-none.txt: 150 sound
+   tabulate                             62   41%
+   scan                                 36   24%
+   a leaf (a parameter or constant)     21   14%
+   gather                               17   11%
+   at                                    7    5%
+   fold                                  4    3%
+   <                                     2    1%
+   length                                1    1%

@@ -1,0 +1,17 @@
+strokes_evaluation: 20 alphabets, 659 characters, 13180 drawings; tolerance 3.0
+
+1. size of a drawing: points mean 183 median 175; strokes mean 2.75 median 2; segments mean 9.3 median 9
+   bits: points on a 105-grid 2566; direction-and-length code with a start for each stroke 103 (24.8x fewer)
+
+2. two drawers of one character agree on: the number of strokes 49.8%; the code as drawn 3.4%; the code with order and direction forgotten 5.6%
+   the commonest value among a character's 20 drawers covers: stroke count 64%, code as drawn 12%, code forgotten 15%; distinct forgotten codes for a character: mean 17.1 of 20
+
+3. 36257 strokes, 6805 distinct stroke codes; 12 codes cover half of all strokes and 3180 cover 90%; entropy 7.8 bits a stroke
+   the commonest: 0 (16.0%, in 480 characters), 2 (15.6%, in 499 characters), . (4.6%, in 399 characters), 1 (4.0%, in 305 characters), 3 (3.4%, in 232 characters), 06 (1.4%, in 164 characters), 42 (1.0%, in 144 characters), 01 (0.9%, in 115 characters)
+
+4. one-shot 20-way classification within an alphabet, 80 runs (4 for each alphabet), error:
+   code, as drawn                                   59.2%
+   code, order and direction forgotten              64.7%
+   geometry alone (modified Hausdorff on points)    42.1%
+   code to choose 5, then geometry                  54.0%
+   code and geometry added                          42.5%

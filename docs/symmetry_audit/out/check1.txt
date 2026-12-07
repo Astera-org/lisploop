@@ -1,0 +1,35 @@
+default search                           sound 297  impostor  2  not determined 22  unsolved 18  1,814,944,227 cells
+the note's arm, depth 1                  sound 301  impostor  2  not determined 18  unsolved 18  1,731,073,118 cells
+default, *finish-the-level* off          sound 307  impostor  7  not determined  7  unsolved 18  1,714,091,665 cells
+
+Tasks whose verdict differs between the default search and the note's arm:
+
+task-0295 (3 functions), made from shift1(filter_odd(filter_pos(xs)))
+   default:     underdetermined-with-a-fit, 1,301,569 cells, program (filter_pos (shift1 (filter_odd xs)))
+                rival (filter_odd (shift1 (filter_pos xs)))
+   note's arm:  sound, 25,384 cells, program (shift1 (filter_odd (filter_pos xs)))
+   finish off:  impostor
+
+task-0343 (3 functions), made from dec(count_pos(sq_all(xs)))
+   default:     underdetermined-with-a-fit, 356,138 cells, program (dec (count_pos (abs_all xs)))
+                rival (count_pos (abs_all (map_adj_mul xs)))
+   note's arm:  sound, 10,895 cells, program (dec (count_pos (sq_all xs)))
+   finish off:  sound
+
+task-0798 (2 functions), made from neg(min_el(xs))
+   default:     underdetermined-with-a-fit, 173,983 cells, program (neg (min_el xs))
+                rival (abs (min_el xs))
+   note's arm:  sound, 528 cells, program (neg (min_el xs))
+   finish off:  sound
+
+task-1044 (2 functions), made from neg(min_el(ys))
+   default:     underdetermined-with-a-fit, 202,215 cells, program (neg (min_el ys))
+                rival (abs (min_el ys))
+   note's arm:  sound, 516 cells, program (neg (min_el ys))
+   finish off:  sound
+
+For those tasks: does the default search's rival pass the held-out rows?
+   task-0295: the rival (filter_odd (shift1 (filter_pos xs))) is right on 94 of 100 held-out rows
+   task-0343: the rival (count_pos (abs_all (map_adj_mul xs))) is right on 87 of 100 held-out rows
+   task-0798: the rival (abs (min_el xs)) is right on 95 of 100 held-out rows
+   task-1044: the rival (abs (min_el ys)) is right on 96 of 100 held-out rows
