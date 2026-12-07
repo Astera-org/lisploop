@@ -1,0 +1,2 @@
+factor-b.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 39, impostors 0, not determined 1, unsolved 0, other 0; cells 57,806,672; 2.8 s
+factor-b.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 40, impostors 0, not determined 0, unsolved 0, other 0; cells 59,427,755; 2.6 s

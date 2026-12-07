@@ -1,0 +1,12 @@
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=0/12: sound 1, impostors 0, not determined 1, unsolved 82, other 0; cells 368,036,393; 14.3 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=10/12: sound 0, impostors 0, not determined 0, unsolved 83, other 0; cells 370,637,585; 15.0 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=11/12: sound 0, impostors 1, not determined 0, unsolved 82, other 0; cells 368,836,050; 15.6 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=1/12: sound 0, impostors 2, not determined 0, unsolved 82, other 0; cells 367,433,565; 14.7 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=2/12: sound 0, impostors 0, not determined 0, unsolved 84, other 0; cells 378,639,463; 12.8 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=3/12: sound 0, impostors 1, not determined 0, unsolved 83, other 0; cells 374,477,704; 14.9 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=4/12: sound 1, impostors 2, not determined 1, unsolved 79, other 0; cells 357,234,480; 12.4 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=5/12: sound 1, impostors 1, not determined 0, unsolved 81, other 0; cells 364,546,357; 14.9 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=6/12: sound 0, impostors 1, not determined 0, unsolved 82, other 0; cells 369,825,328; 13.6 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=7/12: sound 1, impostors 0, not determined 0, unsolved 82, other 0; cells 366,962,495; 15.1 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=8/12: sound 0, impostors 2, not determined 0, unsolved 81, other 0; cells 363,226,612; 12.5 s
+oeis-1000.sexp scope=none budget=20,000,000 extra-rows=0 noise=0 shard=9/12: sound 1, impostors 1, not determined 0, unsolved 81, other 0; cells 366,206,393; 14.7 s

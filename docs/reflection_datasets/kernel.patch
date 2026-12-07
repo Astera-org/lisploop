@@ -1,0 +1,150 @@
+diff -ruN k0/v2/load.lisp k1/v2/load.lisp
+--- a/v2/load.lisp
++++ b/v2/load.lisp
+@@ -1,5 +1,5 @@
+ ;;; Load the kernel, relative to this file.
+ (let ((root (make-pathname :name nil :type nil :defaults *load-truename*)))
+   (with-compilation-unit ()
+-    (dolist (name '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec" "laws" "reorient" "evidence" "probe" "vocab" "synth" "law" "record" "reflect" "task" "library"))
++    (dolist (name '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec" "laws" "reorient" "evidence" "probe" "vocab" "synth" "law" "record" "reflect" "task" "library" "extensions"))
+       (load (merge-pathnames (make-pathname :name name :type "lisp") root)))))
+diff -ruN k0/v2/synth.lisp k1/v2/synth.lisp
+--- a/v2/synth.lisp
++++ b/v2/synth.lisp
+@@ -79,7 +79,14 @@
+ (defvar *use-inverses* t)
+ (defvar *use-laws* nil
+   "When true, a problem with a target has the law route (law.lisp).")
+-(declaim (ftype function law-route))
++(defvar *two-mode-residuals* nil "When true, CORRECTION-BITS uses Kraft two-mode (sparse vs. dense) sequence/int deltas.")
++(defvar *residual-mdl* nil "When true, track bounded-exception near-misses and resolve by Kraft noisy-channel MDL.")
++(defvar *use-staged-residuals* nil "When true, pose coarse-to-fine additive residual sub-problems.")
++(defvar *use-prefix-inverses* nil "When true, TRY-INVERSES also probes table-discovered binary/prefix/concat solvers.")
++(defvar *use-determinize* nil "When true, pose CADET unique-consequence determinized index/select routes.")
++(defvar *use-endomap* nil "When true, pose coordinate/cross-space endomap discovery on tabulate.")
++(declaim (ftype function law-route two-mode-correction-bits consider-residual-class
++                compare-candidate-with-residual extended-try-inverses extra-reflection-routes))
+ (defvar *use-decode* t)
+ (defvar *use-index* t)
+ (defvar *use-scan* t)
+@@ -228,7 +235,8 @@
+   evidence                  ; bits by which the accepted term beat the baseline
+   undetermined              ; true once a fit could no longer beat the baseline
+   (spent 0)                 ; work spent under this problem
+-  confirm-limit)            ; the value of SPENT at which a held term is accepted
++  confirm-limit             ; the value of SPENT at which a held term is accepted
++  best-residual)            ; best bounded-exception RES-CAND under *RESIDUAL-MDL*
+ 
+ (defstruct shared
+   "The one bank of classes for a space and a set of leaves, and the problems that enumerate it."
+@@ -269,6 +277,8 @@
+ does not cost zero: section 6.3, rule 5). If they do: the number of rows that differ, and for
+ each its index and its value. An integer is written as its difference from the column's cell
+ where that cell is an integer, and any other value is written out."
++  (when *two-mode-residuals*
++    (return-from correction-bits (two-mode-correction-bits target column type)))
+   (let* ((n (length target)) (bits 1) (exceptions 0))
+     (flet ((emit (width v) (declare (ignore v)) (incf bits width)))
+       (dotimes (r n)
+@@ -1062,15 +1072,17 @@
+                                (incf (third (kernel-label-counts *kernel*))))
+                              (offer p (cls-term c)) t)
+                             (t (note-near-miss p c)
++                               (when *residual-mdl* (consider-residual-class p c))
+                                ;; a term put together from this class is found ahead of its
+                                ;; size, as a conditional is, so it is held under the size-order rule
+                                (when (and *use-decode* (active-p p))
+                                  (loop for (term . alternatives) in (residual-proposals p c)
+                                        do (offer p term :alternatives alternatives :strict t)))
+-                               (when (and *use-inverses* *solvers* (active-p p))
+-                                 (let ((found (try-inverses p c ledger)))
++                               (when (and *use-inverses* (or *solvers* *use-prefix-inverses*) (active-p p))
++                                 (let ((found (extended-try-inverses p c ledger)))
+                                    (when found
+-                                     (offer p (car found) :alternatives (cdr found) :strict t))))
++                                     (offer p (first found) :alternatives (second found)
++                                            :strict t :size (third found)))))
+                                (not (active-p p)))))
+                      ((meets-requirement-p p c) (setf (problem-solution p) (cls-term c)) t)
+                      (t (not (active-p p)))))
+@@ -1221,8 +1233,12 @@
+                               (count-try p)
+                               (incf (second (kernel-label-counts *kernel*)))
+                               (multiple-value-bind (fits rows extra)
+-                                  (candidate-matches-p op args target (problem-n p))
+-                                (charge ledger :compare (+ rows extra))
++                                  (if *residual-mdl*
++                                      (compare-candidate-with-residual p op args target (problem-n p) ledger)
++                                      (multiple-value-bind (f r e) (candidate-matches-p op args target (problem-n p))
++                                        (charge ledger :compare (+ r e))
++                                        (values f r e)))
++                                (declare (ignore rows extra))
+                                 (when fits
+                                   (case part
+                                     (:passes (incf (second (kernel-defer-counts *kernel*))))
+@@ -2021,7 +2037,9 @@
+                        (loop for (leaf counts unnest) in unnests
+                              do (add (aggregate-route p name (app 'length (car leaf)) counts unnest
+                                                       (* (length names) (length unnests)))))))))))))
+-    routes))
++    (if (or *use-staged-residuals* *use-determinize* *use-endomap*)
++        (extra-reflection-routes p routes)
++        routes)))
+ 
+ (defun open-routes (p) (remove :exhausted (problem-routes p) :key #'route-status))
+ 
+diff -ruN k0/v2/task.lisp k1/v2/task.lisp
+--- a/v2/task.lisp
++++ b/v2/task.lisp
+@@ -112,6 +112,8 @@
+         (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
+           (return-from find-rival (values variant env)))))))
+ 
++(declaim (ftype function resolve-residual-mdl))
++
+ (defvar *require-defined* nil
+   "When true, a program is returned as an answer only if it has a value on every made-up row.
+ When false, a made-up row on which it has none is noted and the program is still returned. The
+@@ -139,16 +141,23 @@
+                       v)
+               (search-notes *search*)))
+       (let* ((search-work (ledger-total ledger))
+-             (verified (and program (fits-rows-p program task rows)))
++             (res-override (and *residual-mdl*
++                                (resolve-residual-mdl task rows program root check-rivals probes)))
++             (program (if res-override (first res-override) program))
++             (verified (if res-override
++                           (second res-override)
++                           (and program (fits-rows-p program task rows))))
+              ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
+              (environments (and verified (task-probe-rows task probes)))
+-             (rival (and verified check-rivals
+-                         (multiple-value-bind (rival env) (find-rival program task environments)
+-                           (when rival
+-                             (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
+-                                           rival (mapcar #'cdr env))
+-                                   (search-notes *search*))
+-                             rival))))
++             (rival (if res-override
++                        (third res-override)
++                        (and verified check-rivals
++                             (multiple-value-bind (rival env) (find-rival program task environments)
++                               (when rival
++                                 (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
++                                               rival (mapcar #'cdr env))
++                                       (search-notes *search*))
++                                 rival)))))
+              (undefined (and verified
+                              (multiple-value-bind (env status) (fuzz-defined program environments)
+                                (when env
+diff -ruN k0/v2/tests/run.lisp k1/v2/tests/run.lisp
+--- a/v2/tests/run.lisp
++++ b/v2/tests/run.lisp
+@@ -6,6 +6,6 @@
+   (handler-bind ((warning (lambda (w) (format t "WARNING: ~a~%" w) (muffle-warning w))))
+     (load (merge-pathnames "load.lisp" root))
+     (with-compilation-unit ()
+-      (dolist (name '("support" "core" "codec" "algebra" "synth" "law" "audit" "record" "kernel"))
++      (dolist (name '("support" "core" "codec" "algebra" "synth" "law" "audit" "record" "kernel" "extensions"))
+         (load (merge-pathnames (make-pathname :name name :type "lisp") here))))))
+ (sb-ext:exit :code (if (lisploop2::run-tests) 0 1))

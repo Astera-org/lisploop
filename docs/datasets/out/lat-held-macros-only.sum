@@ -1,0 +1,2 @@
+latent-held.sexp +latent-macros.sexp scope=none budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 61, impostors 5, not determined 9, unsolved 6, other 0; cells 480,432,426; 19.4 s
+latent-held.sexp +latent-macros.sexp scope=none budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 69, impostors 2, not determined 5, unsolved 5, other 0; cells 537,124,958; 21.4 s

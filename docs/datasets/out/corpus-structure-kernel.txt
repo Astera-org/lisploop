@@ -1,0 +1,9 @@
+corpus                 progs   ops  med  max vocab | bits a node: u/1/ctx | bits a program: u/1/ctx |   gap | fragments: programs touched, operators saved
+kernel answers: X4       299   2.6    2    6    60 |  5.91  4.76  4.76 |   23.3   18.8   18.8 |   4.5 |    6%    2%
+                       median bits a program: uniform 23.6, context 17.5
+kernel answers: latent   146   3.4    3    9    47 |  5.55  4.61  3.90 |   26.2   21.7   18.4 |   7.8 |   41%   15%
+                       median bits a program: uniform 27.8, context 16.4
+kernel answers: LF250     93   6.2    6   12    22 |  4.46  3.76  2.02 |   52.5   44.3   23.8 |  28.8 |   91%   27%
+                       median bits a program: uniform 49.1, context 21.6
+kernel answers: EC list   155   4.5    5   11    22 |  4.46  3.77  1.73 |   41.0   34.7   15.9 |  25.1 |   75%   29%
+                       median bits a program: uniform 40.1, context 15.0

@@ -1,0 +1,2 @@
+factor-tuple.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 39, impostors 0, not determined 1, unsolved 0, other 0; cells 321,207,523; 11.2 s
+factor-tuple.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 39, impostors 0, not determined 1, unsolved 0, other 0; cells 289,126,604; 9.9 s

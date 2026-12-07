@@ -1,0 +1,2 @@
+factor-zipadd.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 3, impostors 0, not determined 0, unsolved 37, other 0; cells 1,973,647,456; 58.5 s
+factor-zipadd.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 3, impostors 0, not determined 0, unsolved 37, other 0; cells 1,991,314,010; 61.2 s

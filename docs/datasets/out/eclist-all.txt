@@ -1,0 +1,217 @@
+ec000 add-k sound 10 0.000 5/5 guess=5 | add-k with k=0 | x0 | 
+ec003 add-k sound 963142 0.032 5/5 guess=5 | add-k with k=3 | (inc_all (inc_all (inc_all x0))) | 
+ec006 append-index-k sound 2448235 0.068 5/5 guess=5 | append-index-k with k=1 | (cons (head x0) (shift1 x0)) | 
+ec009 append-index-k unsolved 50000000 1.356 /5 guess=0 | append-index-k with k=4 |  | 
+ec012 append-k sound 2237315 0.072 5/5 guess=5 | append-k with k=1 | (shift1 (cons 1 x0)) | 
+ec015 append-k unsolved 50000000 1.552 /5 guess=0 | append-k with k=4 |  | 
+ec018 bool-identify-geq-k sound 505719 0.020 5/5 guess=5 | bool-identify-geq-k with k=1 | (scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0) | 
+ec021 bool-identify-geq-k unsolved 50000000 2.236 /5 guess=0 | bool-identify-geq-k with k=4 |  | 
+ec024 bool-identify-is-mod-k sound 14691484 0.516 5/5 guess=5 | bool-identify-is-mod-k with k=2 | (scan (< 0 0) (lambda (v0 v1) (< (mod v1 (inc 1)) 1)) x0) | 
+ec027 bool-identify-is-mod-k unsolved 50000000 1.768 /5 guess=0 | bool-identify-is-mod-k with k=5 |  | 
+ec030 bool-identify-k sound 549391 0.024 5/5 guess=5 | bool-identify-k with k=1 | (scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0) | 
+ec033 bool-identify-k sound 10601338 0.400 5/5 guess=5 | bool-identify-k with k=4 | (scan (< 0 0) (lambda (v0 v1) (= v1 (dbl (inc 1)))) x0) | 
+ec036 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=0 and n=2 | x0 | 
+ec039 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=0 and n=5 | x0 | 
+ec042 caesar-cipher-k-modulo-n unsolved 50000000 1.604 /5 guess=0 | caesar-cipher-k-modulo-n with k=1 and n=3 |  | 
+ec045 caesar-cipher-k-modulo-n sound 10 0.004 5/5 guess=5 | caesar-cipher-k-modulo-n with k=2 and n=1 | x0 | 
+ec048 caesar-cipher-k-modulo-n unsolved 50000000 3.772 /5 guess=0 | caesar-cipher-k-modulo-n with k=2 and n=4 |  | 
+ec051 caesar-cipher-k-modulo-n sound 1321220 0.044 5/5 guess=5 | caesar-cipher-k-modulo-n with k=3 and n=2 | (inc_all (neg_all x0)) | 
+ec054 caesar-cipher-k-modulo-n sound 48121396 1.908 5/5 guess=5 | caesar-cipher-k-modulo-n with k=3 and n=5 | (scan 0 (lambda (v0 v1) (mod (dec (dec v1)) (inc (dbl (inc 1))))) x0) | 
+ec057 caesar-cipher-k-modulo-n unsolved 50000000 1.632 /5 guess=0 | caesar-cipher-k-modulo-n with k=4 and n=3 |  | 
+ec060 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=5 and n=1 | x0 | 
+ec063 caesar-cipher-k-modulo-n sound 4720141 0.192 5/5 guess=5 | caesar-cipher-k-modulo-n with k=5 and n=4 | (scan 0 (lambda (v0 v1) (mod (inc v1) (dbl (inc 1)))) x0) | 
+ec066 count-k sound 187626 0.012 5/5 guess=5 | count-k with k=0 | (length (filter_neg (dec_all x0))) | 
+ec069 count-k unsolved 50000000 2.480 /5 guess=0 | count-k with k=3 |  | 
+ec072 drop-k sound 10 0.000 5/5 guess=5 | drop-k with k=0 | x0 | 
+ec075 drop-k sound 963477 0.044 5/5 guess=5 | drop-k with k=3 | (tail (drop2 x0)) | 
+ec078 dup sound 31678554 1.668 5/5 guess=5 | dup | (tabulate (dbl (length x0)) (lambda (v0) (at x0 (/ v0 (inc 1))))) | 
+ec081 fibonacci unsolved 50327689 3.856 /5 guess=3 | fibonacci |  | (+ (- 1 (sq (dec (dec x0)))) (/ (sq (sq x0)) (dbl (dbl (dbl (inc x0))))))
+ec084 has-k sound 12557 0.004 5/5 guess=5 | has-k with k=1 | (= 1 (min_el x0)) | 
+ec087 has-k underdetermined 129315 0.008 /5 guess=0 | has-k with k=4 |  | 
+ec090 index-head sound 16839 0.004 5/5 guess=5 | index-head | (at x0 (head x0)) | 
+ec093 index-k sound 23859 0.004 5/5 guess=5 | index-k with k=3 | (head (drop2 x0)) | 
+ec096 is-evens sound 13282 0.004 5/5 guess=5 | is-evens | (= x0 (filter_even x0)) | 
+ec099 is-mod-k underdetermined 150686 0.004 /5 guess=0 | is-mod-k with k=3 |  | 
+ec102 is-odds underdetermined-with-a-fit 14227 0.004 4/5 guess=4 | is-odds | (< 0 (min_el x0)) | 
+ec105 keep-mod-head unsolved 50000013 2.096 /5 guess=0 | keep-mod-head |  | 
+ec108 keep-mod-k unsolved 50000000 2.504 /5 guess=0 | keep-mod-k with k=3 |  | 
+ec111 kth-largest sound 14650 0.004 5/5 guess=5 | kth-largest with k=1 | (max_el x0) | 
+ec114 kth-largest unsolved 50000000 1.632 /5 guess=0 | kth-largest with k=4 |  | 
+ec117 kth-smallest unsolved 50000006 2.276 /5 guess=0 | kth-smallest with k=2 |  | 
+ec120 kth-smallest unsolved 50000000 1.356 /5 guess=0 | kth-smallest with k=5 |  | 
+ec123 max sound 12898 0.004 5/5 guess=5 | max | (max_el x0) | 
+ec126 modulo-k sound 2993285 0.132 5/5 guess=5 | modulo-k with k=2 | (scan 0 (lambda (v0 v1) (mod v1 (inc 1))) x0) | 
+ec129 modulo-k sound 25583232 1.312 5/5 guess=5 | modulo-k with k=5 | (scan 0 (lambda (v0 v1) (mod v1 (inc (dbl (inc 1))))) x0) | 
+ec132 mult-k sound 1879 0.000 5/5 guess=5 | mult-k with k=2 | (dbl_all x0) | 
+ec135 mult-k sound 1980247 0.080 5/5 guess=5 | mult-k with k=5 | (zip_add x0 (dbl_all (dbl_all x0))) | 
+ec138 pow-k sound 10 0.004 5/5 guess=5 | pow-k with k=1 | x0 | 
+ec141 pow-k sound 564963 0.024 5/5 guess=5 | pow-k with k=4 | (sq_all (sq_all x0)) | 
+ec144 prepend-index-k sound 3395686 0.116 5/5 guess=5 | prepend-index-k with k=2 | (cons (at x0 1) x0) | 
+ec147 prepend-index-k sound 19885228 0.676 5/5 guess=5 | prepend-index-k with k=5 | (cons (head (drop2 (drop2 x0))) x0) | 
+ec150 prepend-k sound 464340 0.028 5/5 guess=5 | prepend-k with k=2 | (cons (inc 1) x0) | 
+ec153 prepend-k sound 6235445 0.300 5/5 guess=5 | prepend-k with k=5 | (cons (inc (dbl (inc 1))) x0) | 
+ec156 remove-index-k sound 363063 0.020 5/5 guess=5 | remove-index-k with k=1 | (tail x0) | 
+ec159 remove-index-k unsolved 50000000 1.404 /5 guess=0 | remove-index-k with k=4 |  | 
+ec162 remove-mod-k sound 241155 0.016 5/5 guess=5 | remove-mod-k with k=2 | (filter_odd x0) | 
+ec165 remove-mod-k unsolved 50000000 2.364 /5 guess=0 | remove-mod-k with k=5 |  | 
+ec168 repeat-k sound 49170120 2.084 5/5 guess=5 | repeat-k with k=2 | (tabulate (dbl (length x0)) (lambda (v0) (at x0 (mod v0 (length x0))))) | 
+ec171 repeat-k unsolved 50000003 1.800 /5 guess=0 | repeat-k with k=5 |  | 
+ec174 replace-all-with-index-k sound 242756 0.020 5/5 guess=5 | replace-all-with-index-k with k=2 | (tabulate (length x0) (lambda (v0) (at x0 1))) | 
+ec177 replace-all-with-index-k sound 17755000 0.628 5/5 guess=5 | replace-all-with-index-k with k=5 | (tabulate (length x0) (lambda (v0) (head (drop2 (drop2 x0))))) | 
+ec180 rotate-k sound 30331612 0.828 5/5 guess=5 | rotate-k with k=2 | (reverse (shift1 (shift1 (reverse x0)))) | 
+ec183 rotate-k unsolved 50000000 1.276 /5 guess=0 | rotate-k with k=5 |  | 
+ec186 slice-k-n sound 131247 0.008 5/5 guess=5 | slice-k-n with k=1 and n=3 | (take3 x0) | 
+ec189 slice-k-n sound 118597 0.008 5/5 guess=5 | slice-k-n with k=2 and n=1 | (tail (take2 x0)) | 
+ec192 slice-k-n sound 1075927 0.056 5/5 guess=5 | slice-k-n with k=2 and n=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at x0 (inc v0)))) | 
+ec195 slice-k-n sound 1760263 0.072 5/5 guess=5 | slice-k-n with k=3 and n=2 | (take2 (drop2 x0)) | 
+ec198 slice-k-n sound 19494034 0.564 5/5 guess=5 | slice-k-n with k=3 and n=5 | (tabulate (+ 0 5) (lambda (v0) (at (drop2 x0) v0))) | 
+ec201 slice-k-n sound 4441388 0.160 5/5 guess=5 | slice-k-n with k=4 and n=3 | (take3 (shift1 (drop2 x0))) | 
+ec204 slice-k-n sound 1987083 0.084 5/5 guess=5 | slice-k-n with k=5 and n=1 | (drop2 (take3 (drop2 x0))) | 
+ec207 slice-k-n sound 22124612 0.640 5/5 guess=5 | slice-k-n with k=5 and n=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at (drop2 (drop2 x0)) v0))) | 
+ec210 sum sound 67812 0.004 5/5 guess=5 | sum | (sum x0) | 
+ec213 take-k sound 59655 0.004 5/5 guess=5 | take-k with k=2 | (take2 x0) | 
+ec216 take-k sound 585546 0.036 5/5 guess=5 | take-k with k=5 | (tabulate (+ 0 5) (lambda (v0) (at x0 v0))) | 
+ec001 add-k sound 1894 0.004 5/5 guess=5 | add-k with k=1 | (inc_all x0) | 
+ec004 add-k sound 1886769 0.060 5/5 guess=5 | add-k with k=4 | (add_k (dbl (inc 1)) x0) | 
+ec007 append-index-k unsolved 50000000 1.632 /5 guess=0 | append-index-k with k=2 |  | 
+ec010 append-index-k unsolved 50000000 1.396 /5 guess=0 | append-index-k with k=5 |  | 
+ec013 append-k sound 4747543 0.192 5/5 guess=5 | append-k with k=2 | (shift1 (cons (inc 1) x0)) | 
+ec016 append-k unsolved 50000000 2.168 /5 guess=0 | append-k with k=5 |  | 
+ec019 bool-identify-geq-k sound 801857 0.036 5/5 guess=5 | bool-identify-geq-k with k=2 | (scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0) | 
+ec022 bool-identify-geq-k underdetermined-with-a-fit 919894 0.040 3/5 guess=3 | bool-identify-geq-k with k=5 | (scan (< 0 0) (lambda (v0 v1) (< 1 (dec (dec v1)))) x0) | 
+ec025 bool-identify-is-mod-k unsolved 50000000 1.984 /5 guess=0 | bool-identify-is-mod-k with k=3 |  | 
+ec028 bool-identify-is-prime unsolved 50000000 2.040 /5 guess=0 | bool-identify-is-prime |  | 
+ec031 bool-identify-k sound 883633 0.036 5/5 guess=5 | bool-identify-k with k=2 | (scan (< 0 0) (lambda (v0 v1) (= v1 (inc 1))) x0) | 
+ec034 bool-identify-k sound 11567824 0.508 5/5 guess=5 | bool-identify-k with k=5 | (scan (< 0 0) (lambda (v0 v1) (= v1 (inc (dbl (inc 1))))) x0) | 
+ec037 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=0 and n=3 | x0 | 
+ec040 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=1 and n=1 | x0 | 
+ec043 caesar-cipher-k-modulo-n sound 4055555 0.160 5/5 guess=5 | caesar-cipher-k-modulo-n with k=1 and n=4 | (scan 0 (lambda (v0 v1) (mod (inc v1) (dbl (inc 1)))) x0) | 
+ec046 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=2 and n=2 | x0 | 
+ec049 caesar-cipher-k-modulo-n sound 50000000 1.580 5/5 guess=5 | caesar-cipher-k-modulo-n with k=2 and n=5 | (scan 0 (lambda (v0 v1) (mod (inc (inc v1)) (inc (dbl (inc 1))))) x0) | 
+ec052 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=3 and n=3 | x0 | 
+ec055 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=4 and n=1 | x0 | 
+ec058 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=4 and n=4 | x0 | 
+ec061 caesar-cipher-k-modulo-n sound 824150 0.028 5/5 guess=5 | caesar-cipher-k-modulo-n with k=5 and n=2 | (inc_all (neg_all x0)) | 
+ec064 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=5 and n=5 | x0 | 
+ec067 count-k sound 2459139 0.112 5/5 guess=5 | count-k with k=1 | (length (filter_neg (dec_all (dec_all x0)))) | 
+ec070 count-k unsolved 50000000 2.444 /5 guess=3 | count-k with k=4 |  | (- (count_pos (dec_all (dec_all x0))) (length (filter_neg (map_adj_sub (shift1 x0)))))
+ec073 drop-k sound 305718 0.016 5/5 guess=5 | drop-k with k=1 | (tail x0) | 
+ec076 drop-k sound 550479 0.028 5/5 guess=5 | drop-k with k=4 | (drop2 (drop2 x0)) | 
+ec079 empty underdetermined-with-a-fit 10614 0.004 5/5 guess=5 | empty | (< (length x0) 1) | 
+ec082 has-head-in-tail underdetermined 136496 0.008 /5 guess=0 | has-head-in-tail |  | 
+ec085 has-k underdetermined 122703 0.008 /5 guess=0 | has-k with k=2 |  | 
+ec088 has-k underdetermined 137768 0.008 /5 guess=0 | has-k with k=5 |  | 
+ec091 index-k sound 571 0.000 5/5 guess=5 | index-k with k=1 | (head x0) | 
+ec094 index-k sound 568190 0.028 5/5 guess=5 | index-k with k=4 | (at (drop2 x0) 1) | 
+ec097 is-mod-k sound 75 0.000 5/5 guess=5 | is-mod-k with k=1 | (< 0 1) | 
+ec100 is-mod-k sound 11907 0.004 5/5 guess=5 | is-mod-k with k=4 | (= x0 (filter_even x0)) | 
+ec103 is-primes underdetermined 120904 0.008 /5 guess=0 | is-primes |  | 
+ec106 keep-mod-k sound 10 0.000 5/5 guess=5 | keep-mod-k with k=1 | x0 | 
+ec109 keep-mod-k unsolved 50000017 2.760 /5 guess=0 | keep-mod-k with k=4 |  | 
+ec112 kth-largest unsolved 50000006 2.348 /5 guess=3 | kth-largest with k=2 |  | (if (< 0 (head (map_adj_sub x0))) (max_el (tail (shift1 x0))) (last (take3 (shift1 (reverse x0)))))
+ec115 kth-largest unsolved 50000000 1.400 /5 guess=0 | kth-largest with k=5 |  | 
+ec118 kth-smallest unsolved 50000000 1.728 /5 guess=0 | kth-smallest with k=3 |  | 
+ec121 last sound 13373 0.004 5/5 guess=5 | last | (last x0) | 
+ec124 min sound 13029 0.004 5/5 guess=5 | min | (min_el x0) | 
+ec127 modulo-k sound 4168621 0.188 5/5 guess=5 | modulo-k with k=3 | (scan 0 (lambda (v0 v1) (mod v1 (inc (inc 1)))) x0) | 
+ec130 mult-k sound 7197 0.000 5/5 guess=5 | mult-k with k=0 | (zip_sub x0 x0) | 
+ec133 mult-k sound 1786650 0.064 5/5 guess=5 | mult-k with k=3 | (zip_add x0 (dbl_all x0)) | 
+ec136 odds sound 200144 0.012 5/5 guess=5 | odds | (filter_odd x0) | 
+ec139 pow-k sound 2426 0.000 5/5 guess=5 | pow-k with k=2 | (sq_all x0) | 
+ec142 pow-k sound 1679998 0.068 5/5 guess=5 | pow-k with k=5 | (zip_mul x0 (sq_all (sq_all x0))) | 
+ec145 prepend-index-k sound 5214778 0.180 5/5 guess=5 | prepend-index-k with k=3 | (cons (head (drop2 x0)) x0) | 
+ec148 prepend-k sound 133936 0.008 5/5 guess=5 | prepend-k with k=0 | (cons 0 x0) | 
+ec151 prepend-k sound 1767561 0.076 5/5 guess=5 | prepend-k with k=3 | (cons (inc (inc 1)) x0) | 
+ec154 product sound 3009002 0.160 5/5 guess=5 | product | (fold 1 (lambda (v0 v1) (* v0 v1)) x0) | 
+ec157 remove-index-k sound 1244946 0.052 5/5 guess=5 | remove-index-k with k=2 | (cons (head x0) (drop2 x0)) | 
+ec160 remove-index-k unsolved 50000000 1.500 /5 guess=0 | remove-index-k with k=5 |  | 
+ec163 remove-mod-k unsolved 50000043 2.512 /5 guess=0 | remove-mod-k with k=3 |  | 
+ec166 repeat sound 15507 0.004 5/5 guess=5 | repeat | (tabulate (head x0) (lambda (v0) (last x0))) | 
+ec169 repeat-k sound 50000015 2.476 5/5 guess=5 | repeat-k with k=3 | (tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0))))) | 
+ec172 repeat-many unsolved 50250761 2.180 /5 guess=0 | repeat-many |  | 
+ec175 replace-all-with-index-k sound 415967 0.040 5/5 guess=5 | replace-all-with-index-k with k=3 | (tabulate (length x0) (lambda (v0) (head (drop2 x0)))) | 
+ec178 reverse sound 1672 0.004 5/5 guess=5 | reverse | (reverse x0) | 
+ec181 rotate-k unsolved 50000000 1.416 /5 guess=0 | rotate-k with k=3 |  | 
+ec184 slice-k-n sound 87314 0.008 5/5 guess=5 | slice-k-n with k=1 and n=1 | (take_n 1 x0) | 
+ec187 slice-k-n sound 648620 0.040 5/5 guess=5 | slice-k-n with k=1 and n=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at x0 v0))) | 
+ec190 slice-k-n sound 198293 0.020 5/5 guess=5 | slice-k-n with k=2 and n=2 | (tail (take3 x0)) | 
+ec193 slice-k-n sound 1235007 0.064 5/5 guess=5 | slice-k-n with k=2 and n=5 | (tabulate (+ 0 5) (lambda (v0) (at x0 (inc v0)))) | 
+ec196 slice-k-n sound 2912928 0.116 5/5 guess=5 | slice-k-n with k=3 and n=3 | (take3 (drop2 x0)) | 
+ec199 slice-k-n sound 1637010 0.080 5/5 guess=5 | slice-k-n with k=4 and n=1 | (tail (take2 (drop2 x0))) | 
+ec202 slice-k-n sound 19006068 0.628 5/5 guess=5 | slice-k-n with k=4 and n=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at (drop2 x0) (inc v0)))) | 
+ec205 slice-k-n sound 3187947 0.136 5/5 guess=5 | slice-k-n with k=5 and n=2 | (take2 (drop2 (drop2 x0))) | 
+ec208 slice-k-n sound 27374030 0.832 5/5 guess=5 | slice-k-n with k=5 and n=5 | (tabulate (+ 0 5) (lambda (v0) (at (drop2 (drop2 x0)) v0))) | 
+ec211 tail sound 235181 0.016 5/5 guess=5 | tail | (tail x0) | 
+ec214 take-k sound 66968 0.008 5/5 guess=5 | take-k with k=3 | (take3 x0) | 
+ec002 add-k sound 1087238 0.028 5/5 guess=5 | add-k with k=2 | (inc_all (inc_all x0)) | 
+ec005 add-k sound 2427195 0.092 5/5 guess=5 | add-k with k=5 | (scan 0 (lambda (v0 v1) (+ v1 5)) x0) | 
+ec008 append-index-k unsolved 50236786 1.380 /5 guess=0 | append-index-k with k=3 |  | 
+ec011 append-k sound 1185122 0.040 5/5 guess=5 | append-k with k=0 | (shift1 (cons 0 x0)) | 
+ec014 append-k unsolved 50000005 1.744 /5 guess=5 | append-k with k=3 |  | (tabulate (length (shift1 (cons 1 (neg_all x0)))) (lambda (v0) (+ (at (shift1 (cons 1 (neg_all x0))) v0) (at (dbl_all (shift1 (cons 1 x0))) v0))))
+ec017 bool-identify-geq-k impostor 20471 0.004 4/5 guess=4 | bool-identify-geq-k with k=0 | (tabulate (length x0) (lambda (v0) (< 0 1))) | 
+ec020 bool-identify-geq-k sound 752918 0.028 5/5 guess=5 | bool-identify-geq-k with k=3 | (scan (< 0 0) (lambda (v0 v1) (< 1 (dec v1))) x0) | 
+ec023 bool-identify-is-mod-k sound 18189 0.004 5/5 guess=5 | bool-identify-is-mod-k with k=1 | (tabulate (length x0) (lambda (v0) (< 0 1))) | 
+ec026 bool-identify-is-mod-k unsolved 50000000 1.776 /5 guess=0 | bool-identify-is-mod-k with k=4 |  | 
+ec029 bool-identify-k sound 209385 0.012 5/5 guess=5 | bool-identify-k with k=0 | (scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0) | 
+ec032 bool-identify-k unsolved 50000000 2.156 /5 guess=0 | bool-identify-k with k=3 |  | 
+ec035 caesar-cipher-k-modulo-n sound 10 0.004 5/5 guess=5 | caesar-cipher-k-modulo-n with k=0 and n=1 | x0 | 
+ec038 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=0 and n=4 | x0 | 
+ec041 caesar-cipher-k-modulo-n sound 1006800 0.040 5/5 guess=5 | caesar-cipher-k-modulo-n with k=1 and n=2 | (inc_all (neg_all x0)) | 
+ec044 caesar-cipher-k-modulo-n sound 5095068 0.200 5/5 guess=5 | caesar-cipher-k-modulo-n with k=1 and n=5 | (scan 0 (lambda (v0 v1) (mod (inc v1) (inc (dbl (inc 1))))) x0) | 
+ec047 caesar-cipher-k-modulo-n unsolved 50000000 1.648 /5 guess=0 | caesar-cipher-k-modulo-n with k=2 and n=3 |  | 
+ec050 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=3 and n=1 | x0 | 
+ec053 caesar-cipher-k-modulo-n sound 4525355 0.176 5/5 guess=5 | caesar-cipher-k-modulo-n with k=3 and n=4 | (scan 0 (lambda (v0 v1) (mod (dec v1) (dbl (inc 1)))) x0) | 
+ec056 caesar-cipher-k-modulo-n sound 10 0.000 5/5 guess=5 | caesar-cipher-k-modulo-n with k=4 and n=2 | x0 | 
+ec059 caesar-cipher-k-modulo-n sound 5072338 0.200 5/5 guess=5 | caesar-cipher-k-modulo-n with k=4 and n=5 | (scan 0 (lambda (v0 v1) (mod (dec v1) (inc (dbl (inc 1))))) x0) | 
+ec062 caesar-cipher-k-modulo-n sound 49034104 1.896 5/5 guess=5 | caesar-cipher-k-modulo-n with k=5 and n=3 | (scan 0 (lambda (v0 v1) (mod (dec v1) (inc (inc 1)))) x0) | 
+ec065 count-head-in-tail underdetermined-with-a-fit 4821091 0.180 3/5 guess=3 | count-head-in-tail | (/ (dec (count_pos x0)) (last x0)) | 
+ec068 count-k unsolved 50000000 2.304 /5 guess=5 | count-k with k=2 |  | (- (count_pos (dec_all x0)) (count_pos (dec_all (dec_all x0))))
+ec071 count-k unsolved 50000000 2.276 /5 guess=2 | count-k with k=5 |  | (- (length (filter_odd x0)) (length (filter_odd (map_adj_add (shift1 x0)))))
+ec074 drop-k sound 415611 0.016 5/5 guess=5 | drop-k with k=2 | (drop2 x0) | 
+ec077 drop-k sound 6383687 0.232 5/5 guess=5 | drop-k with k=5 | (tail (drop2 (drop2 x0))) | 
+ec080 evens sound 142694 0.008 5/5 guess=5 | evens | (filter_even x0) | 
+ec083 has-k underdetermined-with-a-fit 101336 0.008 5/5 guess=5 | has-k with k=0 | (< (min_el x0) (count_even x0)) | 
+ec086 has-k underdetermined 116720 0.004 /5 guess=0 | has-k with k=3 |  | 
+ec089 head sound 534 0.004 5/5 guess=5 | head | (head x0) | 
+ec092 index-k sound 489 0.000 5/5 guess=5 | index-k with k=2 | (at x0 1) | 
+ec095 index-k sound 1331122 0.052 5/5 guess=5 | index-k with k=5 | (head (drop2 (drop2 x0))) | 
+ec098 is-mod-k sound 11167 0.004 5/5 guess=5 | is-mod-k with k=2 | (= x0 (filter_even x0)) | 
+ec101 is-mod-k underdetermined 130820 0.008 /5 guess=0 | is-mod-k with k=5 |  | 
+ec104 is-squares underdetermined 98147 0.004 /5 guess=0 | is-squares |  | 
+ec107 keep-mod-k sound 198233 0.012 5/5 guess=5 | keep-mod-k with k=2 | (filter_even x0) | 
+ec110 keep-mod-k unsolved 50000002 2.924 /5 guess=0 | keep-mod-k with k=5 |  | 
+ec113 kth-largest unsolved 50000000 1.400 /5 guess=0 | kth-largest with k=3 |  | 
+ec116 kth-smallest sound 11575 0.000 5/5 guess=5 | kth-smallest with k=1 | (min_el x0) | 
+ec119 kth-smallest unsolved 50000000 1.604 /5 guess=0 | kth-smallest with k=4 |  | 
+ec122 len sound 720 0.000 5/5 guess=5 | len | (length x0) | 
+ec125 modulo-k sound 8402 0.000 5/5 guess=5 | modulo-k with k=1 | (zip_sub x0 x0) | 
+ec128 modulo-k sound 4478457 0.180 5/5 guess=5 | modulo-k with k=4 | (scan 0 (lambda (v0 v1) (mod v1 (dbl (inc 1)))) x0) | 
+ec131 mult-k sound 10 0.004 5/5 guess=5 | mult-k with k=1 | x0 | 
+ec134 mult-k sound 911772 0.032 5/5 guess=5 | mult-k with k=4 | (dbl_all (dbl_all x0)) | 
+ec137 pop sound 213013 0.012 5/5 guess=5 | pop | (init x0) | 
+ec140 pow-k sound 1272059 0.048 5/5 guess=5 | pow-k with k=3 | (zip_mul x0 (sq_all x0)) | 
+ec143 prepend-index-k sound 2386776 0.080 5/5 guess=5 | prepend-index-k with k=1 | (cons (head x0) x0) | 
+ec146 prepend-index-k sound 24099345 0.772 5/5 guess=5 | prepend-index-k with k=4 | (cons (at (drop2 x0) 1) x0) | 
+ec149 prepend-k sound 192102 0.012 5/5 guess=5 | prepend-k with k=1 | (cons 1 x0) | 
+ec152 prepend-k sound 1647062 0.072 5/5 guess=5 | prepend-k with k=4 | (cons (dbl (inc 1)) x0) | 
+ec155 range sound 2130 0.000 5/5 guess=5 | range | (tabulate x0 (lambda (v0) v0)) | 
+ec158 remove-index-k unsolved 50000000 1.396 /5 guess=0 | remove-index-k with k=3 |  | 
+ec161 remove-mod-head unsolved 50000000 1.600 /5 guess=0 | remove-mod-head |  | 
+ec164 remove-mod-k unsolved 50000000 2.080 /5 guess=0 | remove-mod-k with k=4 |  | 
+ec167 repeat-k sound 10 0.000 5/5 guess=5 | repeat-k with k=1 | x0 | 
+ec170 repeat-k unsolved 50000002 2.248 /5 guess=0 | repeat-k with k=4 |  | 
+ec173 replace-all-with-index-k sound 23758 0.004 5/5 guess=5 | replace-all-with-index-k with k=1 | (running_max (running_min x0)) | 
+ec176 replace-all-with-index-k sound 16885648 0.556 5/5 guess=5 | replace-all-with-index-k with k=4 | (tabulate (length x0) (lambda (v0) (at (drop2 x0) 1))) | 
+ec179 rotate-k sound 18490485 0.544 5/5 guess=5 | rotate-k with k=1 | (reverse (shift1 (reverse x0))) | 
+ec182 rotate-k unsolved 50000021 1.292 /5 guess=0 | rotate-k with k=4 |  | 
+ec185 slice-k-n sound 90077 0.008 5/5 guess=5 | slice-k-n with k=1 and n=2 | (take2 x0) | 
+ec188 slice-k-n sound 611222 0.036 5/5 guess=5 | slice-k-n with k=1 and n=5 | (tabulate (+ 0 5) (lambda (v0) (at x0 v0))) | 
+ec191 slice-k-n sound 384978 0.032 5/5 guess=5 | slice-k-n with k=2 and n=3 | (take3 (shift1 x0)) | 
+ec194 slice-k-n sound 206070 0.016 5/5 guess=5 | slice-k-n with k=3 and n=1 | (drop2 (take3 x0)) | 
+ec197 slice-k-n sound 11031677 0.396 5/5 guess=5 | slice-k-n with k=3 and n=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at (drop2 x0) v0))) | 
+ec200 slice-k-n sound 2944905 0.120 5/5 guess=5 | slice-k-n with k=4 and n=2 | (tail (take3 (drop2 x0))) | 
+ec203 slice-k-n sound 28122200 0.844 5/5 guess=5 | slice-k-n with k=4 and n=5 | (tabulate (+ 0 5) (lambda (v0) (at (drop2 x0) (inc v0)))) | 
+ec206 slice-k-n sound 5538502 0.200 5/5 guess=5 | slice-k-n with k=5 and n=3 | (take3 (drop2 (drop2 x0))) | 
+ec209 sort unsolved 50000000 2.016 /5 guess=0 | sort |  | 
+ec212 take-k sound 38732 0.004 5/5 guess=5 | take-k with k=1 | (take_n 1 x0) | 
+ec215 take-k sound 405619 0.024 5/5 guess=5 | take-k with k=4 | (tabulate (dbl (inc 1)) (lambda (v0) (at x0 v0))) | 

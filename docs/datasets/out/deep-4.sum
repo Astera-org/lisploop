@@ -1,0 +1,2 @@
+deep-4.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=0/2: sound 20, impostors 1, not determined 3, unsolved 6, other 0; cells 454,355,614; 18.7 s
+deep-4.sexp scope=all budget=50,000,000 extra-rows=0 noise=0 shard=1/2: sound 15, impostors 4, not determined 3, unsolved 8, other 0; cells 560,088,931; 21.7 s

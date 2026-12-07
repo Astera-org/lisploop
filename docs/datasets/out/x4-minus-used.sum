@@ -1,0 +1,8 @@
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=0/8: sound 18, impostors 5, not determined 1, unsolved 19, other 0; cells 1,370,488,193; 73.2 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=1/8: sound 18, impostors 0, not determined 2, unsolved 23, other 0; cells 1,438,565,366; 66.5 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=2/8: sound 18, impostors 1, not determined 2, unsolved 22, other 0; cells 1,276,196,408; 63.8 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=3/8: sound 17, impostors 2, not determined 2, unsolved 21, other 0; cells 1,251,911,368; 56.5 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=4/8: sound 18, impostors 3, not determined 3, unsolved 18, other 0; cells 1,184,182,666; 66.7 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=5/8: sound 13, impostors 1, not determined 2, unsolved 26, other 0; cells 1,486,293,925; 69.4 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=6/8: sound 22, impostors 4, not determined 2, unsolved 14, other 0; cells 1,114,776,107; 53.7 s
+battery.sexp scope=minus-used budget=50,000,000 extra-rows=0 noise=0 shard=7/8: sound 18, impostors 2, not determined 2, unsolved 20, other 0; cells 1,187,701,656; 65.8 s
