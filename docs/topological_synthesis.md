@@ -351,11 +351,33 @@ To directly test `Y = f(g(xs))` where `docs/datasets.md:218` claims `"f(g(x)) do
 
 1. **Promote Chart Transport `(Phi, Psi)` Alongside `reorient` (`~70`--`90` `cccc` points):** Upgrade `v2/law.lisp` from 1-hop root peeling to **chart discovery**: audit unary/tuple transforms on probe vectors for invertibility (`dependency(u, [Phi(u)]) = 1`) and conserved norms/homomorphisms, and trigger dual transport whenever `Phi` lifts exploded fiber `dependency` (`Exp A1`).
 2. **Isolate Variable-Clique Banks Before Binary Quotient Joins (`~60` `cccc` points):** Rather than running prefix/concat quotient solvers inside one coupled multi-argument bank, partition leaf subsets (`{xs}`, `{ys}`) into isolated banks and join across quotient fibers (`Exp B1`, lifting `factor-zipadd` from `57/80 -> 71/80` while saving `446M` cells).
-3. **Replace `vocab.lisp`'s `581M`-Cell Pool Bank with Probe-Built Multi-Step Proxy DFTA (`net -20` `cccc` points):** Build word transition graphs on stratified probes in `<0.5M` cells (`0.012 s`) and run multi-step backward reachability $h_{\text{bwd}}$ across intermediate bank layers (`Exp C2`).
+3. **Upgrade `vocab.lisp` from 1-Step Unary Filtering to an Adaptive, Library-Shifting Factored Multi-Step DFTA (`net +55`--`+70` `cccc` points):** Keep `vocab.lisp`'s automatic word discovery (`candidate-words` + `told-share`/`told-bits`), replace `observe-library`'s `581M`-cell size-5 bank enumeration with direct sampled depth-2 stratified probes (`<1M` cells), open `candidate-words` to cheap reflected library projections with two-speed incremental/drift re-anchoring as the library grows, and replace 1-step unary `aim-at` with multi-step backward reachability $h_{\text{bwd}}$ over factored per-word transition hypergraphs across intermediate bank layers (§6.2).
 4. **Price Solutions by Chart / Component MDL Rather Than Expanded `ops.lisp` Wrapper Size (`~25` `cccc` points):** Use model-component bits (`fit-size` + Kraft residual MDL) in `confirm-limit` so decomposed endomap, dual-chart, and clique-cut solutions are not penalized for macro-expanding into 15-node `fold`/`tabulate` wrappers.
 5. **Unify Witness Reflection as `(Guard, Map/Chart/Skeleton)` Pairs:** Require every reflected artifact---whether a Stitch-style lambda skeleton with holes, an intrinsic object coordinate reading (`first-nonzero`, $d_{\text{box}}$), an endomap, or a 1-WL conflict nogood---to carry an $O(\text{rows})$ store guard and $+\frac{\text{nodes}}{64}$ tie-break pricing.
 
-### 6.2 Upgrading the Dataset Taxonomy Beyond `(b, d, d_1 + d_2)`
+### 6.2 Explainer: Adaptive Factored Proxy Vocabularies as the Library Shifts (and `cccc` Accounting)
+
+In plain English, `Exp C2` (§4.3, `docs/topological_synthesis/exp_cdcl_and_proxy.lisp:117-140`) used a fixed 4-feature state function (`len_cap4` $\times$ `parity` $\times$ `sign` $\times$ `order`) only to isolate the *horizon* question (1-step `aim-at` vs.\ multi-step backward reachability). Hardcoding words inside the kernel would be a regression: committed `v2/vocab.lisp` (`212` `cccc` points, `max: 42`) **learns** its words from scratch by enumerating small terms (`candidate-words`), deduplicating equivalent partitions, and scoring how predictably each operator maps input labels to output labels (`told-share` / `told-bits`). Earlier `net -20` `cccc` estimates implicitly assumed replacing that ~115-point word-discovery pipeline with fixed features; keeping vocabulary *learned and library-adaptive* while adding multi-step graph guidance requires three mechanisms:
+
+1. **Factored per-word transition hypergraphs instead of one monolithic joint product:** `Exp C2` took the Cartesian product of 4 features into a single 75-state unary graph $\widehat{G}$. Over 6--8 *learned* words of up to 8 labels each---and binary operators mapping state *pairs* $(\hat{s}_1, \hat{s}_2) \to \hat{s}_{\text{out}}$---a single joint product explodes into thousands of states, starving finite probes of rare valid transitions (`docs/measurements-words.md:57` measured `8%` lost answers even at `3,000`--`10,000` probes on a 38-state 3-word merge). Keeping **one 16-bit transition hypergraph per learned word** (plus 2-part coupled words only where single words miss interactions) keeps every table tiny ($\le 16$ labels), supports binary operators without `aim-free` disabling all filtering (`docs/plan_v2c_x4_audit.md:50-52`), and combines multi-step bitmask Bellman--Ford / Knuth hyperpath distances across words via $h_{\text{bwd}}(c) = \max_j h_{\text{bwd}}^{(j)}(w_j(c))$.
+2. **Two-speed library adaptation (fast $O(\lvert\text{probes}\rvert)$ extension + drift-triggered re-anchoring):**
+   - *Fast path (every new library operator $f$):* Run $f$ on the cached stratified probe pool and append $f$'s transition bitmasks to each current word's table in $O(\lvert\text{probes}\rvert)$. Newly reflected primitives get multi-step backward guidance immediately with zero solved-task training traces (solving cold-start).
+   - *Re-anchoring path (when the library shifts):* Track `told-share` on newly added operators. Whenever new operators are poorly predicted by current words (mean `told-share` falls below a drift floor) or cumulative library growth crosses a milestone (e.g.\ $+25\%$ operators; `docs/measurements-words.md:98` observed 4 of 6 learned words turn over across `26 -> 45 -> 61` ops), re-run `build-vocabulary`---which costs `<1M` cells (`<0.03 s`) once `observe-library`'s `581M`-cell exhaustive size-5 bank is replaced by direct depth-2 program sampling.
+3. **Unfreezing the word grammar itself:** `candidate-words` (`v2/vocab.lisp:104-106`) currently freezes candidate word syntax to `'(length at + - * / mod < = try)`. Admitting cheap unary `:seq -> :int/:bool` projections from the active `*library*` (such as reflected `first_nonzero`, `span`, `count_pos`, or delimiter readers) lets the *feature language itself* shift when reflection enters a new domain (`1D-ARC`, `SyGuS`).
+
+| Component (`measure_complexity.sh` `mean_sum` = `round((cognitive + cyclomatic) / 2)`) | `cccc` Delta vs.\ Committed `v2/` (`vocab.lisp` = `212`) |
+|:---------------------------------------------------------------------------------------|---------------------------------------------------------:|
+| Retain learned partition-canonical word discovery (`candidate-words`, `two-part-words`, `told-share`/`told-bits`, `build-vocabulary`, `column-signature`) | `0` *(~156.5 existing pts kept)* |
+| Remove `observe-library` exhaustive size-5 bank reservoir sampler (`v2/vocab.lisp:40-73`) | `-8.5` |
+| Remove 1-step unary-only `aim-at` + `aim-view` + `labels-reach-p` (`v2/vocab.lisp:452-518`) | `-47.0` |
+| Add direct stratified + depth-2 program probe sampler (`sample-library-probes`) | `+24` to `+27` |
+| Open `candidate-words` grammar to live `:seq -> :int/:bool` library projections + sequence 2-part words | `+8` to `+10` |
+| Add two-speed `extend-vocabulary` fast-path + lumpability-drift re-anchoring | `+18` to `+22` |
+| Add multi-step arity-1/2 factored 16-bit backward reachability (`step-backward-masks`, `build-horizon-masks`, `horizon-reach-p`) | `+48` to `+52` *(near-wash vs.\ `-47.0`)* |
+| Wire remaining-horizon lookup `rem = bound - level` across intermediate bank layers in `v2/synth.lisp` | `+10` to `+15` |
+| **Net Kernel Complexity Cost** | **`net +55` to `+70` `cccc` points** |
+
+### 6.3 Upgrading the Dataset Taxonomy Beyond `(b, d, d_1 + d_2)`
 
 To prevent `docs/datasets.md:210-238` from steering reflection toward narrow tree-parameter tuning, the benchmark matrix should explicitly include **four topological rungs** alongside `make_latent`, `make_factor`, `LF250`, `DreamCoder`, `1D-ARC`, and `Omniglot`:
 
@@ -364,7 +386,7 @@ To prevent `docs/datasets.md:210-238` from steering reflection toward narrow tre
 3. **Serial Sufficient-Statistic & Diamond-Cut Suite (`Exp B2` prototype):** Tasks $Y = f(g(X))$ and $Y = f(g(X), h(g(X)))$ with low-entropy intermediate bottlenecks $\ker(X) \prec \ker(Z) \preceq \ker(Y)$.
 4. **Active Probe / Vary-One-Hold-Rest & Latent-Fiber Suite:** Separable multi-input laws under simulator querying (`symmetry.md`'s hidden `73.7%` symmetries) and graded 17-clue Sudoku / latent-accumulator tasks testing 1-WL conflict quotienting and Regime-III fiber inference.
 
-### 6.3 Summary of Supporting Literature & Theoretical Perspectives
+### 6.4 Summary of Supporting Literature & Theoretical Perspectives
 
 | Perspective / Lineage | Key References | Synthesis with `lisploop` Kernel & Experiments |
 |:----------------------|:---------------|:-----------------------------------------------|
@@ -374,7 +396,7 @@ To prevent `docs/datasets.md:210-238` from steering reflection toward narrow tre
 | **Divorced Heuristic Geometries & Quasi-Metrics** | Pearl (1984) *Heuristics*; Lake et al. (*Science* 2015) *BPL*; Meyer & Tepe (POPL 2026) *Lawvere Quasi-Metrics* | Auxiliary relaxed or cross-modal spaces ($d(u,v) \neq d(v,u)$, Omniglot $7\times 7$ PNG inertia fields on $\mathbb{RP}^1$) safely guide search when backed by `v2`'s fallback reserve and exact root Kraft-MDL check. |
 | **Witness Cuts, Active Separability & Subgoals** | Polozov & Gulwani (OOPSLA 2015) *FlashMeta*; Langley *BACON* / Udrescu & Tegmark (2020) *AI-Feynman*; Bowers et al. & Cao et al. (POPL 2023) *Stitch / Babble*; Shi et al. (ICLR 2023) *ExeDec* | Guarded higher-order skeletons cure Minton's (1990) utility problem; prefix-quotient witness cuts + isolated variable-clique banks lift `factor-zipadd` to `71/80`, while $\ker(Z) \preceq \ker(Y)$ cuts serial and diamond wires (`Exp B2`). |
 
-### 6.4 Reproducibility & Audit Runner (`docs/topological_synthesis/`)
+### 6.5 Reproducibility & Audit Runner (`docs/topological_synthesis/`)
 
 Every experiment in sections 2--5 can be reproduced and audited from `docs/topological_synthesis/` (`457` `cccc` points, `max: 98`; zero modifications to `v2/`):
 
