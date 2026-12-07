@@ -7,7 +7,7 @@
 PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
 PANDOC_FLAGS = --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
 
-DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf v2/README.pdf symmetry.pdf
+DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf docs/topological_synthesis.pdf v2/README.pdf symmetry.pdf
 SBCL ?= sbcl
 
 .PHONY: all test baselines clean
