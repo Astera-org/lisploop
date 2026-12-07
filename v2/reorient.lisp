@@ -20,6 +20,11 @@
 ;;;      through t, it gives the result back. That replay is the solver's guard.
 ;;;   5. The uniqueness guard. On the whole table, a Boolean term that denotes the mask of
 ;;;      step 2. Where it holds as well, the answer is the only solution.
+;;;   6. The reading, when the unknown is not determined on every row. Something of it is still
+;;;      fixed there: a term over the unknown and the result that the answer equals on every row
+;;;      of the table. It is found as the answer is, by enumeration. With one, the solver serves
+;;;      for any value of the unknown that reads as the answer does; that value is then checked
+;;;      forward through t, so a reading narrows a search and claims nothing.
 ;;;
 ;;; A finite table creates false dependencies at its boundary: a value of the unknown can look
 ;;; unique only because its rivals lie outside the range. So the range of the unknown used to
@@ -30,6 +35,8 @@
   result                        ; the variable that stands for c
   share                         ; the share of table rows on which the unknown is determined
   answer                        ; a term over the known variables and the result, or nil
+  reading                       ; a term over the unknown and the result that ANSWER equals on
+                                ; every row, when the unknown is not determined on all, or nil
   guard                         ; the replay guard: where it holds, ANSWER is a solution
   unique-guard                  ; a term for the mask of the dependency test, TRUE when it holds
                                 ; on every row, or nil when no term was found
@@ -79,15 +86,16 @@ fails counts as false."
 
 (defun reorient-term (term unknown
                       &key ranges inner op-names constants (result-name 'c) (max-size 9)
-                           (ledger (make-ledger)) (budget 5000000))
+                           (ledger (make-ledger)) (budget 5000000) (reading-budget 0))
   "Solve c = TERM for its variable UNKNOWN.
 
 RANGES gives one list of values for each variable of TERM, in the order of TERM-VARIABLES; for
 a finite type it defaults to every value. INNER, when given, lists the values of the unknown
 that the rows solved on may have; RANGES then gives the wider range used to judge uniqueness.
 OP-NAMES are the operators in scope for the answer and the uniqueness guard, and CONSTANTS is
-an alist from type to constant values. Returns a SOLVER; its ANSWER is nil when none was found
-within MAX-SIZE and BUDGET."
+an alist from type to constant values. READING-BUDGET is the work allowed for the search for a
+reading, beyond BUDGET; none is looked for when it is 0. Returns a SOLVER; its ANSWER is nil when
+none was found within MAX-SIZE and BUDGET."
   (let* ((variables (term-variables term))
          (ranges (or ranges (mapcar (lambda (v) (type-values (term-type v))) variables)))
          (result (var result-name (term-type term)))
@@ -119,10 +127,10 @@ within MAX-SIZE and BUDGET."
                  (solver (make-solver :term term :unknown unknown :result result :share share
                                       :rows (space-n table) :candidates 0)))
             (labels ((left () (max 0 (- budget (- (ledger-total ledger) start))))
-                     (fresh-bank (space pull types)
-                       ;; a bank over the known variables, the result, and the constants
+                     (fresh-bank (space pull types &optional (over knowns))
+                       ;; a bank over the variables OVER, the result, and the constants
                        (let ((bank (make-bank space op-names :types types)))
-                         (dolist (v knowns)
+                         (dolist (v over)
                            (add-leaf bank v (funcall pull (cdr (assoc (term-head v) leaves)))))
                          (add-leaf bank result (funcall pull value))
                          (loop for (type . values) in constants
@@ -152,6 +160,18 @@ within MAX-SIZE and BUDGET."
                          (if class
                              (setf (solver-unique-guard solver) (cls-term class))
                              (push "no term found for the uniqueness mask" notes))))))
+              ;; the reading: a term over the unknown and the result for the answer's column, on
+              ;; the whole table
+              (when (and (solver-answer solver) (< share 1) (plusp reading-budget))
+                (let ((bank (fresh-bank table #'identity nil (list unknown))))
+                  (multiple-value-bind (wanted work)
+                      (term-column (solver-answer solver) table (acons (term-head result) value leaves))
+                    (charge ledger :reading work)
+                    (let ((class (find-column bank wanted (term-type unknown) max-size ledger
+                                              reading-budget)))
+                      (incf (solver-candidates solver) (bank-candidates bank))
+                      (when (and class (member unknown (term-variables (cls-term class))))
+                        (setf (solver-reading solver) (cls-term class)))))))
               (setf (solver-work solver) (- (ledger-total ledger) start)
                     (solver-notes solver) (nreverse notes))
               solver)))))))

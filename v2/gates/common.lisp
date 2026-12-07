@@ -70,24 +70,38 @@ unknown in -REACH..REACH, uniqueness judged on a range wider by PAD on each side
                                               :constants '((:int 0 1)) :max-size 7 :budget 20000000)
                        when (solver-answer solver) collect solver))))
 
-(defun library-solvers (names &key (max-size 4) (budget 5000000) (seed 20261203))
+(defun library-solvers (names &key (max-size 4) (budget 5000000) (seed 20261203) (reading-budget 0))
   "A solver for each argument of each function in NAMES that takes and gives integers or
 sequences of integers, where REORIENT finds one from the function's own table. The table of a
 function of one argument has 40 rows; that of a function of two has 12 values of each. Returns
-the solvers and the work."
+the solvers and the work.
+
+With a READING-BUDGET, a reading is looked for as well (reorient.lisp, step 6), and the sequences
+of a table are every prefix of a few random ones, about as many values as before. Sequences drawn
+apart share no prefix, so a function that truncates meets no two of them that it cannot tell
+apart, and its unknown looks determined on rows where it is not: the false dependency of
+reorient.lisp, which a range of integers avoids by being whole."
   (let* ((state (sb-ext:seed-random-state seed)) (ledger (make-ledger))
          (*library* (copy-list names)))
     (flet ((values-of (type count)
-             (if (eq type :int)
-                 (subseq '(0 1 -1 2 -2 3 -3 5 -5 7 -7 10 4 -4 6 -6 8 -8 9 -9 11 -11 12 -12 13 -13
-                           14 -14 15 -15 16 -16 17 -17 18 -18 19 -19 20 -20)
-                         0 count)
-                 (append (subseq (list (vector) (vector 0) (vector 1) (vector -1) (vector 2 -2)) 0
-                                 (min 5 (floor count 3)))
-                         (loop repeat (- count (min 5 (floor count 3)))
-                               collect (coerce (loop repeat (1+ (random 6 state))
-                                                     collect (- (random 15 state) 7))
-                                               'simple-vector))))))
+             (cond ((eq type :int)
+                    (subseq '(0 1 -1 2 -2 3 -3 5 -5 7 -7 10 4 -4 6 -6 8 -8 9 -9 11 -11 12 -12 13 -13
+                              14 -14 15 -15 16 -16 17 -17 18 -18 19 -19 20 -20)
+                            0 count))
+                   ((plusp reading-budget)
+                    (remove-duplicates
+                     (loop repeat (floor count 4)
+                           append (let ((xs (coerce (loop repeat (+ 3 (random 2 state))
+                                                          collect (- (random 15 state) 7))
+                                                    'simple-vector)))
+                                    (loop for n from 0 to (length xs) collect (subseq xs 0 n))))
+                     :test #'equalp))
+                   (t (append (subseq (list (vector) (vector 0) (vector 1) (vector -1) (vector 2 -2)) 0
+                                      (min 5 (floor count 3)))
+                              (loop repeat (- count (min 5 (floor count 3)))
+                                    collect (coerce (loop repeat (1+ (random 6 state))
+                                                          collect (- (random 15 state) 7))
+                                                    'simple-vector)))))))
       (values
        (loop for name in names
              for def = (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
@@ -102,7 +116,8 @@ the solvers and the work."
                                                                    (opdef-args def))
                                                    :op-names (append '(+ - * / mod) names)
                                                    :constants '((:int 0 1)) :max-size max-size
-                                                   :ledger ledger :budget budget)
+                                                   :ledger ledger :budget budget
+                                                   :reading-budget reading-budget)
                             when (solver-answer solver) collect solver))
        (ledger-total ledger)))))
 

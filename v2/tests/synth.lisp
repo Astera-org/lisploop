@@ -558,3 +558,41 @@
     (check-equal 14 (values (run-term program (list (cons 'x0 (vector 1 2 3))))))
     (check (>= (length banks) 2) "both aggregate routes made an element problem")
     (check (every (lambda (bank) (eq bank (first banks))) banks))))
+
+(deftest test-the-inverse-row-reads-an-argument
+  ;; (t6-zip-add (t6-rev xs) (t6-inc ys)), with xs the longer on some rows and ys on others. The
+  ;; exact inverse asks for a class whose column is (t6-zip-sub target k), and neither argument
+  ;; is that: each is longer than the target on some row. The reading asks for a class that
+  ;; begins as that column does, and the two classes are then checked forward.
+  (t6-define-truncating-functions)
+  (define-function 't6-rev '(s) (list (seq-of :int))
+    '(tabulate (length s) (lambda (i) (at s (- (- (length s) 1) i)))))
+  (define-function 't6-inc '(s) (list (seq-of :int)) '(tabulate (length s) (lambda (i) (+ (at s i) 1))))
+  (let* ((*library* '(t6-zip-add t6-zip-sub t6-take t6-rev t6-inc))
+         (read (list (t6-solver 0 t) (t6-solver 1 t)))
+         (exact (list (t6-solver 0 t :reading-budget 0) (t6-solver 1 t :reading-budget 0)))
+         (rows '((((1 2 3 4) (10 20)) (15 24)) (((5 0 -1) (2 3 4 9)) (2 4 10))
+                 (((2 8) (1 1 1 1)) (10 4)) (((-3 4 2 1) (5 -2 0)) (7 1 5))
+                 (((0 1 2) (9 8)) (12 10)) (((7 3 1 0 2) (4 5 6)) (7 6 8))
+                 (((4) (3 3 3)) (8)) (((6 -2 5) (1)) (7)))))
+    (flet ((solve (solvers budget)
+             (let* ((*solvers* solvers)
+                    (task (read-task 'zip-of-two '((xs (:seq :int)) (ys (:seq :int))) '(:seq :int) rows))
+                    (outcome (solve-task task :budget budget)))
+               (list (outcome-status outcome)
+                     (and (outcome-program outcome)
+                          (run-on (outcome-program outcome) task (vector 1 2 3) (vector 10 20)))
+                     (outcome-search-work outcome)))))
+      (let ((none (solve '() 200000)) (with (solve read 200000)) (without (solve exact 200000)))
+        ;; the same answer each way; with the reading it is put together from its two arguments
+        ;; of two nodes, held under the size-order rule as before, and accepted when the sizes
+        ;; below its own are done, without the enumeration of its own
+        (dolist (found (list none with without))
+          (check-equal :solved (first found))
+          (check-equal (vector 14 23) (second found)))
+        (check (< (third with) (third none)))
+        ;; the exact inverse finds nothing here, and costs its probes
+        (check (>= (third without) (third none))))
+      ;; work that reaches the two arguments and not the term of five nodes
+      (check-equal :solved (first (solve read 30000)))
+      (check-equal :unsolved (first (solve '() 30000))))))

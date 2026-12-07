@@ -242,3 +242,66 @@ has no terms yet."
         (check-equal 1 (solver-share s))
         (check-equal nil (values (run-term (solver-guard s) '((c . 7)))) "an odd number is not x + x")
         (check (getf (check-solver s (list (range -60 60)) (range -30 30)) :exact))))))
+
+(defun t6-define-truncating-functions ()
+  "Two functions that stop at the end of their shorter argument, and the one that takes a prefix."
+  (define-function 't6-zip-add '(s u) (list (seq-of :int) (seq-of :int))
+    '(tabulate (if (< (length u) (length s)) (length u) (length s)) (lambda (i) (+ (at s i) (at u i)))))
+  (define-function 't6-zip-sub '(s u) (list (seq-of :int) (seq-of :int))
+    '(tabulate (if (< (length u) (length s)) (length u) (length s)) (lambda (i) (- (at s i) (at u i)))))
+  (define-function 't6-take '(n s) (list :int (seq-of :int))
+    '(tabulate (if (< n (length s)) n (length s)) (lambda (i) (at s i)))))
+
+(defun t6-solver (position prefixes &key (reading-budget 200000))
+  "The solver of c = (t6-zip-add s u) for the argument at POSITION. With PREFIXES the table holds
+every prefix of a few sequences; without, sequences that share none."
+  (flet ((closed (&rest lists)
+           (remove-duplicates
+            (loop for xs in lists
+                  append (loop for n from (if prefixes 0 (length xs)) to (length xs)
+                               collect (coerce (subseq xs 0 n) 'simple-vector)))
+            :test #'equalp)))
+    (reorient 't6-zip-add (list (seq-of :int) (seq-of :int)) position
+              :ranges (list (closed '(3 -1 4) '(-2 5 0 7) '(6 1)) (closed '(1 7 -3) '(4 -5 2 2) '(-6 0)))
+              :op-names '(t6-zip-add t6-zip-sub t6-take length) :max-size 4 :budget 200000
+              :reading-budget reading-budget)))
+
+(deftest test-reorientation-finds-a-reading
+  ;; c = s + u, element by element, as far as the shorter of the two goes. Given u and c, s is
+  ;; determined only when it is the shorter; when it is the longer, its first (length c) elements
+  ;; are. The solver says so: the answer, and beside it what of the unknown the answer equals.
+  (t6-define-truncating-functions)
+  (let ((*library* '(t6-zip-add t6-zip-sub t6-take)))
+    (dotimes (position 2)
+      (let ((s (t6-solver position t)))
+        (check (< 0 (solver-share s) 1))
+        (check-equal '(t6-zip-sub c k) (term->sexp (solver-answer s)))
+        (check-equal '(t6-take (length c) u) (term->sexp (solver-reading s)))))
+    ;; none is looked for unless work is allowed for it, and the rest of the solver is the same
+    (let ((plain (t6-solver 0 t :reading-budget 0)) (read (t6-solver 0 t)))
+      (check (null (solver-reading plain)))
+      (check-equal (list (solver-share plain) (solver-answer plain) (solver-guard plain))
+                   (list (solver-share read) (solver-answer read) (solver-guard read))))
+    ;; sequences that share no prefix: no two rows of the table differ in the unknown alone, so
+    ;; it looks determined on every row, and no term gives it. The false dependency of a range
+    ;; that is not whole
+    (let ((apart (t6-solver 0 nil)))
+      (check-equal 1 (solver-share apart))
+      (check (null (solver-answer apart)))
+      (check (null (solver-reading apart)))))
+  ;; an unknown that is determined on every row has no reading: it is read whole
+  (let ((s (reorient '+ '(:int :int) 0 :ranges (list (list -2 -1 0 1 2) (list -2 -1 0 1 2))
+                     :op-names '(+ -) :max-size 3 :reading-budget 200000)))
+    (check-equal '(- c k) (term->sexp (solver-answer s)))
+    (check (null (solver-reading s))))
+  ;; the limit: a reading is found from the answer, and the answer on the rows where the unknown
+  ;; is determined. In c = u/2 + k it is determined on no row, since u and its neighbour give the
+  ;; same c. Half of it is fixed by k and c on every row, as (- c k), and that is not found
+  (flet ((range (lo hi) (loop for v from lo to hi collect v)))
+    (let ((s (reorient-term (parse-term '(+ (/ u 2) k) '((u . :int) (k . :int))) (var 'u :int)
+                            :ranges (list (range -12 12) (range -6 6)) :inner (range -6 6)
+                            :op-names '(+ - * / mod) :constants '((:int 0 1 2)) :max-size 5
+                            :budget 200000 :reading-budget 200000)))
+      (check-equal 0 (solver-share s))
+      (check (null (solver-answer s)))
+      (check (null (solver-reading s))))))

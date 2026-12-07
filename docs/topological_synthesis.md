@@ -34,7 +34,7 @@ header-includes:
 >
 > Can you examine these claims, carefully cross-reference to all the (growingly extensive) list of markdown documentation here, and find syntheses?  As always, I welcome any experiments that can be run, along with literature support + different perspectives on the problem.
 
-> **Note on methodology and metering.** Nothing under `v2/`, `v1/`, `baselines/`, or `docs/datasets/` was modified for the experiments reported here. All four new Common Lisp experiment suites (`460` `cccc` points total, `max: 99` via `measure_complexity.sh`) load committed `v2/` (`d4d54ee`) read-only, meter every candidate evaluation in `v2`'s deterministic cell ledger, and verify every synthesized program on `100`--`200` held-out rows.
+> **Note on methodology and metering.** Nothing under `v2/`, `v1/`, `baselines/`, or `docs/datasets/` was modified for the experiments reported here. All four Common Lisp experiment suites live in `docs/topological_synthesis/` (`457` `cccc` points total, `max: 98` via `./measure_complexity.sh docs/topological_synthesis`), load committed `v2/` (`d4d54ee`) read-only via `bash docs/topological_synthesis/run.sh parallel`, meter every candidate evaluation in `v2`'s deterministic cell ledger, and verify every synthesized program on `100`--`200` held-out rows.
 
 ---
 
@@ -243,7 +243,7 @@ Why did committed `v2/vocab.lisp` deliver only `2.4%` on `X4`? `docs/plan_v2c_x4
 
 ### 4.3 Experiment C2 (`exp_cdcl_and_proxy.lisp`): Multi-Step Backward BFS in the Generated Proxy Space vs. 1-Step Horizon
 
-We built a 4-word abstract sequence quotient `(len_cap5, sign(x[0]), sign(x[last]), sign(x[1]-x[0]))` over 25 unary `(:seq :int) -> (:seq :int)` library functions using 1,200 stratified probe vectors:
+We built a 4-word abstract sequence quotient `(len_cap4, parity, sign, order)` over 25 unary `(:seq :int) -> (:seq :int)` library functions using 1,200 stratified probe vectors:
 
 - **Proxy space construction cost:** **`436,545` cells (`0.012 s`)** --- **$1,332\times$ cheaper** than `v2/vocab.lisp`'s `581.3M` cells (`18.0 s`), yielding a 75-state abstract transition graph $\widehat{G}$.
 - For each task, we run exact backward BFS inside $\widehat{G}$ from $W(\text{wanted})$ on all 8 rows to compute an abstract multi-step distance heuristic $h_{\text{bwd}}(\hat{s})$ at *every* intermediate layer $s \in \{1 \dots D-1\}$ (`h_bwd(s) <= D - size`), charging the **full plain-OE fallback cost** whenever the lossy proxy space causes a tentative miss:
@@ -335,11 +335,11 @@ In `exp_clique_cuts.lisp`, we performed a **true execution-clique cut**:
 
 ### 5.4 Experiment B2 (`exp_clique_cuts.lisp`): Serial Bottleneck Cuts & Diamond Shared-Wire Cuts
 
-To directly test `Y = f(g(xs))` where `docs/datasets.md:218` claims `"f(g(x)) does not split"`, `exp_clique_cuts.lisp` enumerates a small scalar bank up to size 4 (`2M` cells) to find candidate bottleneck columns $Z = g(xs)$ satisfying the topological sufficient-statistic guard `1 < card(unique(Z)) < N` and **`dependency(Y, [Z]) = 1.0`** ($\ker(Z) \preceq \ker(Y)$), quotients the 16 rows down to the $\lvert S/\ker(Z)\rvert$ unique fibers of $Z$, and solves `Y = f(Z)` on the quotient space:
+To directly test `Y = f(g(xs))` where `docs/datasets.md:218` claims `"f(g(x)) does not split"`, `docs/topological_synthesis/exp_clique_cuts.lisp` enumerates a small scalar bank up to size 4 (`2M` cells) to find candidate bottleneck columns $Z = g(xs)$ satisfying the topological sufficient-statistic guard `1 < card(unique(Z)) < N - 4` and **`dependency(Y, [Z]) = 1.0`** ($\ker(Z) \preceq \ker(Y)$), quotients the 28 given rows down to the $\lvert S/\ker(Z)\rvert$ unique fibers of $Z$, and solves `Y = f(Z)` on the quotient space:
 
-| Serial / Diamond Task (`16` given rows, `100` held-out rows, `15M` cap) | Baseline `v2` Default | Serial Fiber-Cut $Z$ (`dependency(Y,[Z])=1`) | Speedup & Synthesized Factored Program |
+| Serial / Diamond Task (`28` given rows, `100` held-out rows, `15M` cap) | Baseline `v2` Default | Serial Fiber-Cut $Z$ (`dependency(Y,[Z])=1`) | Speedup & Synthesized Factored Program |
 |:------------------------------------------------------------------------|:----------------------|:---------------------------------------------|:---------------------------------------|
-| **`serial-bottleneck-1`:** `tabulate(4, i -> (i+1) * count_pos(abs_all(map_adj_sub(xs))))` | `unsolved` (`15,000,008` cells) | **`sound` (`100/100`) in `2,011,694` cells** | **`> 7.46x`** --- `(tabulate (+ 1 3) (lambda (v0) (* (count_pos (map_adj_sub xs)) (+ v0 1))))` *(also discovered algebraic simplification `count_pos(abs_all(u)) -> count_pos(u)` when nonzero!)* |
+| **`serial-bottleneck-1`:** `tabulate(4, i -> (i+1) * count_pos(neg_all(map_adj_sub(reverse(xs)))))` | `unsolved` (`15,000,008` cells) | **`sound` (`100/100`) in `2,011,694` cells** | **`> 7.46x`** --- `(tabulate (+ 1 3) (lambda (v0) (* (count_pos (map_adj_sub xs)) (+ v0 1))))` *(also discovered reversal cancellation `count_pos(neg_all(map_adj_sub(reverse(u)))) = count_pos(map_adj_sub(u))`!)* |
 | **`serial-bottleneck-3` (Diamond Shared-Wire Cut):** `tabulate(Z+1, i -> Z-i)` where $Z =$ `count_even(inc_all(xs))` drives *both* length and body | `sound` (`12,305,130` cells) | **`sound` (`100/100`) in `2,002,891` cells** | **`6.14x`** --- `(tabulate (+ (len (filter_odd xs)) 1) (lambda (v0) (- (len (filter_odd xs)) v0)))` *(cuts shared diamond wire $Z$ once for both length and element fibers!)* |
 | **`serial-bottleneck-2` (Negative Reach Control):** $Z =$ `sum(sq_all(filter_odd(xs))) mod 7` (requires size 6 $>$ size-4 bottleneck scan) | `unsolved` (`15,000,000` cells) | `unsolved` (`2,005,348` cells) | Honest boundary: when no size-$\le 4$ column satisfies $\ker(Z) \preceq \ker(Y)$, the guard fires zero false cuts and stops cleanly at `2.00M` cells. |
 
@@ -373,4 +373,14 @@ To prevent `docs/datasets.md:210-238` from steering reflection toward narrow tre
 | **Abstract Interpretation & Proxy Search Spaces** | Cousot & Cousot (1977) Galois abstractions; Wang, Polozov & Raza (OOPSLA 2017) *Abstract DFTA* | Learned `words` + verb tables define a finite quotient automaton $\widehat{G}$; multi-step backward BFS in $\widehat{G}$ accelerates with depth (`2.44x -> 3.29x` in `Exp C2`, built $1,332\times$ cheaper than `vocab.lisp`). |
 | **Divorced Heuristic Geometries & Quasi-Metrics** | Pearl (1984) *Heuristics*; Lake et al. (*Science* 2015) *BPL*; Meyer & Tepe (POPL 2026) *Lawvere Quasi-Metrics* | Auxiliary relaxed or cross-modal spaces ($d(u,v) \neq d(v,u)$, Omniglot $7\times 7$ PNG inertia fields on $\mathbb{RP}^1$) safely guide search when backed by `v2`'s fallback reserve and exact root Kraft-MDL check. |
 | **Witness Cuts, Active Separability & Subgoals** | Polozov & Gulwani (OOPSLA 2015) *FlashMeta*; Langley *BACON* / Udrescu & Tegmark (2020) *AI-Feynman*; Bowers et al. & Cao et al. (POPL 2023) *Stitch / Babble*; Shi et al. (ICLR 2023) *ExeDec* | Guarded higher-order skeletons cure Minton's (1990) utility problem; prefix-quotient witness cuts + isolated variable-clique banks lift `factor-zipadd` to `71/80`, while $\ker(Z) \preceq \ker(Y)$ cuts serial and diamond wires (`Exp B2`). |
+
+### 6.4 Reproducibility & Audit Runner (`docs/topological_synthesis/`)
+
+Every experiment in sections 2--5 can be reproduced and audited from `docs/topological_synthesis/` (`457` `cccc` points, `max: 98`; zero modifications to `v2/`):
+
+- `bash docs/topological_synthesis/run.sh parallel` --- runs all four suites concurrently (~3m on multi-core SBCL; generates `factor-zipadd.sexp` on demand via `docs/datasets/make_factor.py` if absent).
+- `docs/topological_synthesis/exp_cdcl_and_proxy.lisp` (`cdcl-proxy`) --- Experiments C1 (§2.3) and C2 (§4.3).
+- `docs/topological_synthesis/exp_dual_topology.lisp` (`dual`) --- Experiments A1 (§3.3) and A2 (§3.4).
+- `docs/topological_synthesis/exp_1darc_sdf.lisp` (`levelset`) --- Experiment A2b (§3.4).
+- `docs/topological_synthesis/exp_clique_cuts.lisp` (`cuts`) --- Experiments B1 (§5.3) and B2 (§5.4).
 

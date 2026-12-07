@@ -219,6 +219,8 @@ work either way.")
   projected                 ; true for a problem that is already a projection
   alone                     ; true once the problem is solved on its projection alone (*USE-PROJECTION*)
   shared                    ; the bank of this problem's space and leaves, with those who share it
+  readings                  ; for the inverse row: (reading classes-read . table), one for each
+                            ; reading of a solver in use here (see READ-CLASS)
   routes
   solution                  ; the accepted term
   held                      ; a FIT that awaits acceptance
@@ -825,13 +827,42 @@ found by one hash probe, since a Boolean class with that column is a class of th
 
 ;;; --- the inverse row: (f ?z k), through a solver found by reorientation ---
 
+(defun read-class (p solver wanted leaves ledger)
+  "The oldest class of P's bank that SOLVER's reading, with P's target for the result, reads as
+the column WANTED, and that gives the target when it is put for the unknown in the solver's term
+beside the known of LEAVES. P keeps, for each reading, the classes of the unknown's type under
+the hash of what they read as; the classes entered since the last call are read first. The
+reading only narrows the search: the forward check decides."
+  (let* ((bank (problem-bank p)) (space (problem-space p)) (unknown (solver-unknown solver))
+         (result (assoc (term-head (solver-result solver)) leaves))
+         (entry (or (assoc (solver-reading solver) (problem-readings p))
+                    (first (push (list* (solver-reading solver) 0 (make-hash-table))
+                                 (problem-readings p))))))
+    (flet ((column (term leaves)
+             (multiple-value-bind (column work) (term-column term space leaves)
+               (charge ledger :inverse work)
+               column)))
+      (loop for i from (second entry) below (bank-size bank)
+            for c = (aref (bank-all bank) i)
+            when (equal (term-type unknown) (cls-type c))
+              do (push c (gethash (col-hash (column (solver-reading solver)
+                                                    (list (cons (term-head unknown) (cls-col c)) result)))
+                                  (cddr entry))))
+      (setf (second entry) (bank-size bank))
+      (find-if (lambda (c)
+                 (col= (problem-target p)
+                       (column (solver-term solver) (acons (term-head unknown) (cls-col c) leaves))))
+               (reverse (gethash (col-hash wanted) (cddr entry)))))))
+
 (defun try-inverses (p class ledger)
   "For the new CLASS k of P's bank and each solver of an operator f: the column that the other
 argument of f must have for f to give the target, read off the solver's answer. If that column
 is a class of the bank and the replay guard holds on every row, f applied to the two classes is
 a solution. The probe comes first, because it is cheap and nearly always fails; the guard is
-evaluated only when it succeeds. Returns the term with the number of alternatives that naming it
-chooses among: the places of the two classes in the bank's order, and the solver."
+evaluated only when it succeeds. A solver with a reading asks less of the other argument: that it
+read as the answer does, and that f applied to the two classes give the target (READ-CLASS).
+Returns the term with the number of alternatives that naming it chooses among: the places of the
+two classes in the bank's order, and the solver."
   (let* ((bank (problem-bank p)) (target (problem-target p)) (space (problem-space p)))
     (dolist (solver *solvers*)
       (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
@@ -845,16 +876,19 @@ chooses among: the places of the two classes in the bank's order, and the solver
                  (memo (make-hash-table :test 'eq)))
             (multiple-value-bind (wanted work) (term-column (solver-answer solver) space leaves memo)
               (charge ledger :inverse work)
-              (let ((other (lookup bank wanted (term-type unknown))))
+              (let ((other (if (solver-reading solver)
+                               (read-class p solver wanted leaves ledger)
+                               (let ((exact (lookup bank wanted (term-type unknown))))
+                                 (when exact
+                                   (multiple-value-bind (guard guard-work)
+                                       (term-column (solver-guard solver) space leaves memo)
+                                     (charge ledger :inverse guard-work)
+                                     (and (every (lambda (g) (eq g t)) guard) exact)))))))
                 (when other
-                  (multiple-value-bind (guard guard-work)
-                      (term-column (solver-guard solver) space leaves memo)
-                    (charge ledger :inverse guard-work)
-                    (when (every (lambda (g) (eq g t)) guard)
-                      (return (cons (substitute-term term (list (cons unknown (cls-term other))
-                                                                (cons (first knowns) (cls-term class))))
-                                    (* (1+ (cls-id other)) (1+ (cls-id class))
-                                       (length *solvers*)))))))))))))))
+                  (return (cons (substitute-term term (list (cons unknown (cls-term other))
+                                                            (cons (first knowns) (cls-term class))))
+                                (* (1+ (cls-id other)) (1+ (cls-id class))
+                                   (length *solvers*)))))))))))))
 
 ;;; --- the decode row: a near miss m, and the residual r that corrects it ---
 
