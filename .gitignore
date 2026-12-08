@@ -1,5 +1,8 @@
 /intermediate_results/
 /v2/gates/results/
+# The four task sets from outside, as downloaded (`make -C v2 public-tasks`). The List Function
+# 250 asks not to be republished.
+/v2/gates/public/data/
 
 # Local editor and agent files
 /GEMINI.md

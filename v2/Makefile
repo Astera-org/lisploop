@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
@@ -47,7 +47,40 @@ x3: baseline-x3 | $(RESULTS_DIR)
 x3-quick: baseline-x3
 	$(SBCL) --noinform --dynamic-space-size 20000 --script gates/x3.lisp quick
 
-gates: x1 x2 x3
+gates: x1 x2 x3 public
+
+# The four task sets from outside: the List Function 250, DreamCoder's list tasks, the SyGuS
+# strings by example, and 1D-ARC. 1,476 tasks, each solved alone with no library in scope.
+# fetch.sh downloads them (7 MB, each at a pinned commit) to gates/public/data/, which `make
+# clean` leaves alone, and the task files made from them are checked against SHA256SUMS.
+PUBLIC_TASKS_DIR := $(RESULTS_DIR)/tasks/public
+# One process for each two hardware threads: with one for each thread the same run takes twice
+# the processor time and is no sooner done.
+JOBS ?= $(shell echo $$(( ($$(nproc) + 1) / 2 )))
+$(PUBLIC_TASKS_DIR)/lf250.sexp: gates/public/fetch.sh gates/make-public-tasks.py gates/public/SHA256SUMS
+	bash gates/public/fetch.sh
+	python3 -I gates/make-public-tasks.py gates/public/data $(PUBLIC_TASKS_DIR)
+	cd $(PUBLIC_TASKS_DIR) && sha256sum -c --quiet $(CURDIR)/gates/public/SHA256SUMS
+
+public-tasks: $(PUBLIC_TASKS_DIR)/lf250.sexp
+
+# A gate for each set: the default search on every task, compared task by task with the set's
+# record under gates/public/. It fails when sound programs fall or impostors rise, and prints
+# every verdict, program and count of cells that moved. About 26 billion cells: a minute and a
+# half on 16 cores, in JOBS processes of under 1 GB each. `make public SETS=lf250` runs one set.
+# `sbcl --script gates/public.lisp SET with='(setf *SWITCH* nil)'` runs an ablation against the
+# record; the head of gates/public.lisp lists the options.
+SETS ?=
+public: public-tasks
+	set -o pipefail; $(SBCL) --noinform --script gates/public.lisp $(SETS) jobs=$(JOBS) | tee $(RESULTS_DIR)/public.txt
+
+# Each tenth task of each set, compared with its lines of the record. A quarter of a minute.
+public-quick: public-tasks
+	$(SBCL) --noinform --script gates/public.lisp $(SETS) jobs=$(JOBS) every=10 label=quick
+
+# Write the records again, when a change is meant to move them. Commit them with the change.
+public-record: public-tasks
+	$(SBCL) --noinform --script gates/public.lisp $(SETS) record jobs=$(JOBS)
 
 # Not a gate: what the index, scan and decode rows of the refinement table buy, each on small
 # tasks that need it, solved with the row and without it. There is no baseline for these tasks.

@@ -31,10 +31,11 @@ The figures in this file are of the kernel with the scheduler's predictions of c
 | X4, with passes by type and verb tables (arm 6) | 298 sound, 2 impostors, 22 not determined, 17 unsolved; 1,771 million cells, 50 seconds |
 | The panel for symmetry and reorientation, the default search on 227 held-out tasks | 135 sound, 1 impostor, 4 not determined, 87 unsolved; 4,751 million cells, 192 seconds |
 | The panel, with the law route switched on | 153 sound, 1 impostor, 4 not determined, 69 unsolved; 3,957 million cells, 156 seconds |
+| The four task sets from outside, the default search with no library (`make public`) | List Function 250: 116 sound and 10 impostors of 250. DreamCoder's list tasks: 168 and 13 of 217. SyGuS strings: 34 and 1 of 109. 1D-ARC: 118 and 28 of 900. 26,201 million cells in all |
 
 Work is counted in *cells*: one cell is one operator applied on one row. Four words are used for what a search returns. A program is *sound* when it is right on every held-out row. An *impostor* is a program returned as the answer that fits the given rows and fails held-out rows. A task is *not determined* when the kernel reports that its rows do not decide the answer, and *unsolved* when the budget ends with nothing to return.
 
-The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`. The two rows of the panel were measured on 4 December (`notes/laws-and-symmetry-2026-12-03.md`).
+The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`. The two rows of the panel were measured on 4 December (`notes/laws-and-symmetry-2026-12-03.md`). The row of the four sets from outside is the record of 8 December 2026, made at commit `8518320`; `make public` compares the kernel with it.
 
 ## Asked of you now
 
@@ -48,7 +49,7 @@ Everything open is sorted under "Open questions, sorted" below. Five things wait
 
 ## How to run it
 
-The kernel needs only SBCL. `make tasks` also needs Python 3 (using the vendored `gates/seqlib.py`). Run one target at a time: several ask for a heap of up to 20 GB. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
+The kernel needs only SBCL. `make tasks` also needs Python 3 (using the vendored `gates/seqlib.py`). `make public-tasks` needs Python 3, git and, the first time, the network: it downloads 7 MB. Run one target at a time: several ask for a heap of up to 20 GB. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
 
 The pinned library of 51 functions that X4 and the other measurements read (six of them replaced by hand on 2 December) is tracked in git at `gates/library.sexp`. `make clean` removes `gates/results/` and generated baseline data safely without touching `gates/library.sexp`. `make library` writes a fresh run (52 or 53 functions) to `gates/results/library.sexp` without overwriting `gates/library.sexp`; copy it over only when intentionally updating the benchmark library.
 
@@ -57,11 +58,15 @@ The tests, the gates and the experiments:
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
 | `make test` | The contracts: 91 tests, a few seconds. |
-| `make gates` | X1, X2 and X3. Each exits with a code other than 0 when it does not pass. |
+| `make gates` | X1, X2, X3 and the four task sets from outside. Each exits with a code other than 0 when it does not pass. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
 | `make x3` | Gate X3: the 16-spec ladder, with its ablations. Several minutes. |
 | `make x3-quick` | The gate's own run of the ladder only. Under a minute. |
+| `make public` | The four task sets from outside, each compared task by task with its record under `gates/public/`. A minute and a half on 16 cores. `make public SETS=lf250` runs one set. |
+| `make public-quick` | Each tenth task of those sets, compared with its lines of the record. A quarter of a minute. |
+| `make public-record` | Writes the records again. Run it when a change is meant to move them, and commit them with the change. |
+| `make public-tasks` | Downloads the four sets, each at a pinned commit, and writes their task files to `gates/results/tasks/public/`. `make public` runs it when the files are absent. |
 | `make x4` | Experiment X4: arms 1, 2 and 6, each in a process of its own. Several minutes. |
 | `make x4-all` | All ten arms of X4. About seventeen minutes. |
 | `make record` | The record of a search as two spaces, and what the readers of it give. A minute. |
@@ -351,6 +356,32 @@ What was found:
 - *Where the kernel stands on symmetry.* It finds a symmetric conditional of this size as readily as an unrelated one (11 of 11 each), and gains nothing from the symmetry. It finds no such conditional inside a sequence (`fold-seq`, 0 of 8), and little where the output repeats the input (`reflect` 2 of 9, `period` 0 of 6) or is built with no sequence to scan (`recur` 2 of 8). Rows that come in pairs under a symmetry help no more than four ordinary rows.
 - *A fold pays through its name, and the library has the names.* The panel poses `fold` and `fold-seq` with no library in scope. The library that the kernel found holds `min`, `max` and `abs`. With the 51 functions in scope the 11 tasks of `fold` take 224,278 cells in all where they take 31.8 million as posed, which is 140 times fewer: `(if (< x1 x0) (+ x1 x2) (+ x0 x2))` becomes `(+ x2 (min x0 x1))`. Inside a sequence those names are not enough, and `fold-seq` is 4 sound of 8. It is 8 of 8, at 20.6 million cells in all, once the four sequence folds are in scope as well: `zip_min`, `zip_max`, `map_adj_min` and `map_adj_max`, the four functions of the Python library that the kernel does not find. It does find all four, sound, when they are posed with only `min` and `max` in scope (0.6 to 9.7 million cells each), and it does not find them at 50 million cells with all 51 in scope. So the names build on one another, `max` then `zip_max` then `(sq_all (zip_max xs ys))`, and what keeps the four out of the library is the scope in which they are posed.
 - *What a mechanism for symmetry could add on these tasks, as a ceiling.* Posed with the smaller and the larger of the two inputs given as two more leaves, `fold` takes 7,165 cells and `fold-seq` is 6 sound of 8 at 2.0 million cells. That is about 30 times fewer cells than the library's names give on `fold`, and about 10 times fewer on `fold-seq`. It is a ceiling because the work of finding the symmetry is not counted, and because the fold counts as one node. A swap of two inputs cannot be seen in the rows of these tasks, since no two rows are swaps of one another.
+
+**The four task sets from outside: gated on a record.** These are not among the plan's nine experiments. They are the sets that `../docs/datasets.md` and `../docs/reflection_datasets.md` measured on, and that the figures of 7 December under "What has been learned" were taken on. On 8 December 2026 you asked for them to be fixtures of the kernel: gates that are run when something is added, and against which an ablation is read. `gates/make-public-tasks.py` says what each set is and how its rows are split, and its task files are the files of those measurements byte for byte. A task is solved alone by the default search, from its rows and nothing else. No library function is in scope, and the solvers of the inverse row are those of gate X3.
+
+| Set | What it is | Tasks | Rows given and held out | Cells a task | Sound | Impostors | Not determined | Unsolved | Cells, in millions |
+|:---------|:--------------------------|------:|:----------------|------:|------:|------:|------:|------:|-------:|
+| `lf250` | The List Function 250 | 250 | 8 and 3 | 50 million | 116 | 10 | 2 | 122 | 6,984 |
+| `eclist` | DreamCoder's list tasks | 217 | 10 and 5 | 50 million | 168 | 13 | 16 | 20 | 1,561 |
+| `sygus` | The SyGuS strings by example | 109 | 3 to 8, and the rest | 20 million | 34 | 1 | 2 | 72 | 1,449 |
+| `1darc` | 1D-ARC | 900 | 3 and 1 | 20 million | 118 | 28 | 16 | 738 | 16,207 |
+
+These are the record, made at commit `8518320`. Each set has one under git, `gates/public/SET-record.sexp`, with a line for each task: its verdict, its cells and the program returned. Cells are exact and repeat from run to run, and the number of processes changes nothing but the time, so `make public` compares a run with the record task by task and prints every difference: the verdicts that moved and on which tasks, the programs that changed, and the cells that changed. A change that is meant to be mechanical leaves no difference.
+
+The gate of a set passes when the run has no fewer sound programs than the record, no more impostors, and no defect. Work may drift: a difference in cells is printed and fails nothing. When a change is meant to move the figures, `make public-record` writes the records again, and they are committed with the change, so that their diff says what moved.
+
+An ablation or an arm is run against the same record, with a form that each process evaluates once the kernel is loaded:
+
+    sbcl --script gates/public.lisp lf250 sygus jobs=16 label=off with='(setf *use-determined* nil)'
+
+That run gives 108 sound and 13 impostors on the List Function 250 and 20 and 3 on the strings, which are the figures of 7 December for that switch, and it fails both gates. It lists the 12 and the 14 tasks whose verdict moved. The lines of a run are written to `gates/results/` in the form of `../docs/datasets/bench.lisp`, so the scripts there read them (`summ.py` gives the counts by family).
+
+What the gate does not do:
+
+- *It has no limit on time.* A search that does not end stops the run. At commit `d924c21`, before a product was bounded by the fuel that is left ("Asked of you now", item 5), one process of sixteen on 1D-ARC had not ended after seven minutes.
+- *It runs one arm.* The List Function 250 in the paper's form of trials, the arms with the library in scope, and the ladder of functions accepted are still run from `../docs/datasets/`.
+- *The held-out rows are few:* 3, 5 and 1 on three of the sets. An impostor can pass as sound there, as `../docs/datasets/README.md` says.
+- *ARC-AGI-1 is not among the sets.* No run of this kernel on its grids of two dimensions exists. `../docs/datasets.md`, section 6.3, gives the reasons it was not run, and 1D-ARC is the set that stands for it here.
 
 ## What has been learned
 
