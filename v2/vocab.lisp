@@ -37,12 +37,14 @@
 (defun probe-sequence (state)
   (coerce (loop repeat (random 8 state) collect (- (random 19 state) 9)) 'simple-vector))
 
-(defun observe-library (names &key (rows 96) (max-cost 5) (per-operator 8) (seed 20261201))
+(defun observe-library (names &key (rows 96) (max-cost 3) (per-operator 8) (seed 20261201))
   "Run the functions NAMES as small programs would run them. A bank is made on ROWS made-up rows
 of two sequences and two integers and enumerated to MAX-COST over NAMES alone, so each candidate
 it evaluates is one function applied to the results of smaller terms, all read on one row.
 Returns a table from an operator to a sample of at most PER-OPERATOR of its candidates, each as
-(argument columns . result column), and the cells spent."
+(argument columns . result column), and the cells spent. MAX-COST was 5 until 7 December 2026:
+at 3 the bank costs a hundredth of the cells for the 51 functions of X4, and the tables that come
+of it serve the search as well (docs/multistep_reach.md, section 5.1)."
   (let* ((state (sb-ext:seed-random-state seed))
          (space (make-space rows :name :probes))
          (bank (make-bank space names))

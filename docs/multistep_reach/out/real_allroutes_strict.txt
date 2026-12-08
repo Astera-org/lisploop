@@ -1,0 +1,112 @@
+The kernel's own arms, all routes, 50,000,000 cells a task. A = the default search.
+
+== X4 held-out, library in scope
+-- x4-types
+A: 339 tasks, sound 297, impostors 2, not determined 22, unsolved 18; cells 1,814,944,227
+B: 339 tasks, sound 297, impostors 2, not determined 22, unsolved 18; cells 1,802,583,719
+moves: {}
+sound in A and not in B: []
+on the 297 tasks sound in both: cells A 759,318,366, B 749,600,896
+same program on 297 of them
+x4-types       sound in both 297: A   759,318,366  B   749,600,896 (0.987)  of which label work           0 (0.000 of A); B without it 0.987
+-- x4-arm6
+A: 339 tasks, sound 297, impostors 2, not determined 22, unsolved 18; cells 1,814,944,227
+B: 339 tasks, sound 298, impostors 2, not determined 22, unsolved 17; cells 1,770,904,258
+moves: {(':unsolved', ':sound'): 1}
+sound in A and not in B: []
+on the 297 tasks sound in both: cells A 759,318,366, B 721,831,884
+same program on 291 of them
+x4-arm6        sound in both 297: A   759,318,366  B   721,831,884 (0.951)  of which label work  34,114,319 (0.045 of A); B without it 0.906
+-- x4-arm6p3
+A: 339 tasks, sound 297, impostors 2, not determined 22, unsolved 18; cells 1,814,944,227
+B: 339 tasks, sound 298, impostors 2, not determined 22, unsolved 17; cells 1,743,887,194
+moves: {(':unsolved', ':sound'): 1}
+sound in A and not in B: []
+on the 297 tasks sound in both: cells A 759,318,366, B 709,349,553
+same program on 290 of them
+x4-arm6p3      sound in both 297: A   759,318,366  B   709,349,553 (0.934)  of which label work  35,550,255 (0.047 of A); B without it 0.887
+-- x4-arm6p2
+A: 339 tasks, sound 297, impostors 2, not determined 22, unsolved 18; cells 1,814,944,227
+B: 339 tasks, sound 298, impostors 2, not determined 22, unsolved 17; cells 1,743,821,638
+moves: {(':unsolved', ':sound'): 1}
+sound in A and not in B: []
+on the 297 tasks sound in both: cells A 759,318,366, B 701,229,783
+same program on 285 of them
+x4-arm6p2      sound in both 297: A   759,318,366  B   701,229,783 (0.923)  of which label work  27,098,227 (0.036 of A); B without it 0.888
+x4-types         cells  1,802,583,719; label            0 (0.0%); enumerate 70.1%, compare 26.6%, check 1.1%, inverse 0.8%, decode 0.6%, dependency 0.5%, split 0.3%
+x4-arm6          cells  1,770,904,258; label   97,972,135 (5.5%); enumerate 65.7%, compare 25.6%, label 5.5%, check 1.1%, inverse 0.8%, dependency 0.5%, decode 0.4%
+x4-arm6p3        cells  1,743,887,194; label  101,379,537 (5.8%); enumerate 65.7%, compare 25.4%, label 5.8%, check 1.1%, inverse 0.8%, dependency 0.5%, decode 0.4%
+x4-arm6p2        cells  1,743,821,638; label   77,214,344 (4.4%); enumerate 66.6%, compare 25.8%, label 4.4%, check 1.1%, inverse 0.8%, dependency 0.5%, decode 0.4%
+
+== deep battery, library in scope
+-- a-deep-types
+A: 300 tasks, sound 170, impostors 18, not determined 18, unsolved 94; cells 5,948,558,472
+B: 300 tasks, sound 171, impostors 18, not determined 19, unsolved 92; cells 5,878,425,585
+moves: {(':unsolved', ':underdetermined'): 1, (':unsolved', ':sound'): 1}
+sound in A and not in B: []
+on the 170 tasks sound in both: cells A 843,115,608, B 832,986,380
+same program on 170 of them
+a-deep-types   sound in both 170: A   843,115,608  B   832,986,380 (0.988)  of which label work           0 (0.000 of A); B without it 0.988
+-- a-deep-arm6
+A: 300 tasks, sound 170, impostors 18, not determined 18, unsolved 94; cells 5,948,558,472
+B: 300 tasks, sound 173, impostors 18, not determined 19, unsolved 90; cells 5,830,970,325
+moves: {(':unsolved', ':sound'): 6, (':sound', ':unsolved'): 3, (':unsolved', ':underdetermined'): 1}
+sound in A and not in B: ['deep5-024', 'deep6-027', 'deep6-055']
+on the 167 tasks sound in both: cells A 705,724,779, B 669,723,824
+same program on 164 of them
+a-deep-arm6    sound in both 167: A   705,724,779  B   669,723,824 (0.949)  of which label work  51,329,354 (0.073 of A); B without it 0.876
+-- a-deep-arm6p3
+A: 300 tasks, sound 170, impostors 18, not determined 18, unsolved 94; cells 5,948,558,472
+B: 300 tasks, sound 172, impostors 18, not determined 19, unsolved 91; cells 5,791,800,344
+moves: {(':unsolved', ':sound'): 6, (':sound', ':unsolved'): 4, (':unsolved', ':underdetermined'): 1}
+sound in A and not in B: ['deep5-024', 'deep5-018', 'deep6-027', 'deep6-055']
+on the 166 tasks sound in both: cells A 658,502,239, B 611,693,057
+same program on 164 of them
+a-deep-arm6p3  sound in both 166: A   658,502,239  B   611,693,057 (0.929)  of which label work  48,190,657 (0.073 of A); B without it 0.856
+a-deep-types     cells  5,878,425,585; label            0 (0.0%); enumerate 75.3%, compare 21.2%, inverse 1.3%, check 1.0%, decode 0.8%, split 0.3%, dependency 0.2%
+a-deep-arm6      cells  5,830,970,325; label  533,066,440 (9.1%); enumerate 66.8%, compare 21.0%, label 9.1%, inverse 1.1%, check 1.0%, decode 0.5%, split 0.3%
+a-deep-arm6p3    cells  5,791,800,344; label  558,137,591 (9.6%); enumerate 66.5%, compare 20.8%, label 9.6%, inverse 1.1%, check 1.0%, decode 0.5%, split 0.3%
+
+== LF250, library in scope
+-- a-lf-arm6
+A: 250 tasks, sound 84, impostors 0, not determined 5, unsolved 161; cells 8,562,994,632
+B: 250 tasks, sound 84, impostors 0, not determined 5, unsolved 161; cells 8,496,482,807
+moves: {(':unsolved', ':sound'): 1, (':sound', ':unsolved'): 1}
+sound in A and not in B: ['c098']
+on the 83 tasks sound in both: cells A 407,278,792, B 357,899,622
+same program on 82 of them
+a-lf-arm6      sound in both  83: A   407,278,792  B   357,899,622 (0.879)  of which label work  24,932,209 (0.061 of A); B without it 0.818
+-- a-lf-arm6p3
+A: 250 tasks, sound 84, impostors 0, not determined 5, unsolved 161; cells 8,562,994,632
+B: 250 tasks, sound 83, impostors 0, not determined 5, unsolved 162; cells 8,512,435,375
+moves: {(':sound', ':unsolved'): 1}
+sound in A and not in B: ['c098']
+on the 83 tasks sound in both: cells A 407,278,792, B 357,143,415
+same program on 82 of them
+a-lf-arm6p3    sound in both  83: A   407,278,792  B   357,143,415 (0.877)  of which label work  27,094,292 (0.067 of A); B without it 0.810
+a-lf-arm6        cells  8,496,482,807; label  541,109,130 (6.4%); enumerate 75.0%, compare 15.7%, label 6.4%, inverse 1.6%, decode 0.6%, split 0.4%, check 0.3%
+a-lf-arm6p3      cells  8,512,435,375; label  567,851,435 (6.7%); enumerate 74.8%, compare 15.5%, label 6.7%, inverse 1.5%, decode 0.6%, split 0.4%, check 0.3%
+
+== DreamCoder lists, library in scope
+-- a-dc-arm6
+A: 217 tasks, sound 154, impostors 1, not determined 14, unsolved 48; cells 3,141,808,081
+B: 217 tasks, sound 157, impostors 1, not determined 14, unsolved 45; cells 3,113,955,281
+moves: {(':unsolved', ':sound'): 3}
+sound in A and not in B: []
+on the 154 tasks sound in both: cells A 733,961,535, B 717,459,657
+same program on 154 of them
+a-dc-arm6      sound in both 154: A   733,961,535  B   717,459,657 (0.978)  of which label work  32,337,969 (0.044 of A); B without it 0.933
+-- a-dc-arm6p3
+A: 217 tasks, sound 154, impostors 1, not determined 14, unsolved 48; cells 3,141,808,081
+B: 217 tasks, sound 157, impostors 1, not determined 14, unsolved 45; cells 3,119,867,571
+moves: {(':unsolved', ':sound'): 3}
+sound in A and not in B: []
+on the 154 tasks sound in both: cells A 733,961,535, B 721,992,351
+same program on 153 of them
+a-dc-arm6p3    sound in both 154: A   733,961,535  B   721,992,351 (0.984)  of which label work  35,778,607 (0.049 of A); B without it 0.935
+a-dc-arm6        cells  3,113,955,281; label  174,137,660 (5.6%); enumerate 76.8%, compare 14.2%, label 5.6%, inverse 1.7%, check 0.6%, decode 0.5%, split 0.3%
+a-dc-arm6p3      cells  3,119,867,571; label  195,883,095 (6.3%); enumerate 76.4%, compare 13.9%, label 6.3%, inverse 1.6%, check 0.6%, decode 0.5%, split 0.3%
+
+the vocabulary: 6,774,614 cells, 0.6 s
+the vocabulary: 1,408,169 cells, 0.1 s
+the vocabulary: 598,592,781 cells, 31.0 s

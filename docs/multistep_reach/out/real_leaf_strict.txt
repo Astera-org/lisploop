@@ -1,0 +1,145 @@
+Leaf route alone, 50,000,000 cells a task. A = the first run of each table.
+Columns: sound, impostors, not determined, unsolved | cells, label reads | cells/A, with reads | tasks sound in both, cells of A, of B, reads of B, ratio, with reads | sound lost, programs that differ, answers larger, smaller | the last round alone over A, with reads
+
+== X4 held-out (339 tasks), library in scope
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+ix4-leaf                302   2  20   15 |  1,387,760,068            0 |  1.000  1.000 |  302   587,973,478   587,973,478           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0
+ix4-arm6                308   3  20    8 |  1,185,157,729            0 |  0.854  0.854 |  302   587,973,478   451,963,661           0  0.769  0.769 | lost  0 other   4 larger  0 smaller  0
+ix4-arm6p3              308   2  23    6 |  1,141,280,527            0 |  0.822  0.822 |  302   587,973,478   434,672,698           0  0.739  0.739 | lost  0 other   5 larger  0 smaller  0
+jx4-types               302   2  20   15 |  1,568,305,673            0 |  1.130  1.130 |  302   587,973,478   760,266,896           0  1.293  1.293 | lost  0 other   0 larger  0 smaller  0 | last round  0.971  0.971
+jx4-hand                303   2  20   14 |  1,423,846,948  133,515,648 |  1.026  1.122 |  302   587,973,478   632,344,253  48,344,248  1.075  1.158 | lost  0 other   0 larger  0 smaller  0 | last round  0.856  0.914
+jx4-handj1              303   2  20   14 |  1,359,086,668  112,196,168 |  0.979  1.060 |  302   587,973,478   588,825,303  34,621,552  1.001  1.060 | lost  0 other   2 larger  0 smaller  0 | last round  0.805  0.842
+jx4-handj               307   2  23    7 |  1,082,403,511  105,534,632 |  0.780  0.856 |  302   587,973,478   398,133,714  33,770,368  0.677  0.735 | lost  0 other   3 larger  0 smaller  0 | last round  0.534  0.574
+jx4-learnedj            305   4  18   12 |  1,227,773,705  183,742,200 |  0.885  1.017 |  302   587,973,478   488,527,596  64,709,872  0.831  0.941 | lost  0 other  14 larger  0 smaller  0 | last round  0.593  0.663
+jx4-types-a6            306   2  21   10 |  1,403,515,272            0 |  1.011  1.011 |  302   587,973,478   641,122,676           0  1.090  1.090 | lost  0 other   5 larger  0 smaller  0 | last round  0.739  0.739
+jx4-handj-a6            308   2  23    6 |  1,001,037,547   66,449,128 |  0.721  0.769 |  302   587,973,478   400,777,820  27,665,656  0.682  0.729 | lost  0 other   8 larger  0 smaller  0 | last round  0.512  0.542
+ix4-arm6       programs in both 324: differ 5, larger 0, smaller 0; moves und->imp 1, uns->sou 6, uns->und 1
+ix4-arm6p3     programs in both 324: differ 5, larger 0, smaller 0; moves uns->sou 6, uns->und 3
+jx4-types      programs in both 324: differ 0, larger 0, smaller 0; moves 
+jx4-hand       programs in both 324: differ 0, larger 0, smaller 0; moves uns->sou 1
+jx4-handj1     programs in both 324: differ 2, larger 0, smaller 0; moves uns->sou 1
+jx4-handj      programs in both 324: differ 3, larger 0, smaller 0; moves uns->sou 5, uns->und 3
+jx4-learnedj   programs in both 324: differ 17, larger 0, smaller 0; moves und->imp 2, uns->sou 3
+jx4-types-a6   programs in both 324: differ 5, larger 0, smaller 0; moves uns->sou 4, uns->und 1
+jx4-handj-a6   programs in both 324: differ 8, larger 0, smaller 0; moves uns->sou 6, uns->und 3
+
+== deep battery (300 tasks, depths 2 to 6), library in scope
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+id-leaf                 181  13  19   87 |  5,778,229,426            0 |  1.000  1.000 |  181 1,101,700,705 1,101,700,705           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+id-arm6p3               187  14  20   79 |  5,328,151,172            0 |  0.922  0.922 |  179 1,015,509,480   690,604,851           0  0.680  0.680 | lost  2 other   2 larger  0 smaller  0 | last round  0.680  0.680
+id-types                176  11  18   95 |  6,031,559,140            0 |  1.044  1.044 |  176   904,401,557 1,010,077,897           0  1.117  1.117 | lost  5 other   0 larger  0 smaller  0 | last round  0.951  0.951
+id-hand                 177  12  18   93 |  5,822,131,002  606,125,320 |  1.008  1.112 |  176   904,401,557   832,501,033  70,724,808  0.920  0.999 | lost  5 other   0 larger  0 smaller  0 | last round  0.809  0.876
+id-handj1               177  12  18   93 |  5,691,016,846  491,780,736 |  0.985  1.070 |  176   904,401,557   735,139,964  60,745,360  0.813  0.880 | lost  5 other   1 larger  0 smaller  0 | last round  0.715  0.771
+id-handj                184  12  18   86 |  5,301,561,262  557,941,208 |  0.918  1.014 |  176   904,401,557   472,635,746  45,460,688  0.523  0.573 | lost  5 other   2 larger  0 smaller  0 | last round  0.453  0.495
+id-learnedj             178  13  17   92 |  5,504,220,866  889,930,488 |  0.953  1.107 |  175   854,401,544   549,373,612  81,722,072  0.643  0.739 | lost  6 other  10 larger  0 smaller  0 | last round  0.534  0.611
+id-handj-a6             186  12  18   84 |  5,146,264,767  405,263,200 |  0.891  0.961 |  176   904,401,557   413,741,294  28,722,024  0.457  0.489 | lost  5 other   3 larger  0 smaller  0 | last round  0.377  0.401
+id-arm6p3      programs in both 209: differ 3, larger 0, smaller 0; moves sou->imp 1, sou->uns 1, und->uns 1, uns->sou 8, uns->und 2
+id-types       programs in both 203: differ 0, larger 0, smaller 0; moves imp->uns 2, sou->uns 5, und->uns 1
+id-hand        programs in both 204: differ 0, larger 0, smaller 0; moves imp->uns 1, sou->uns 5, und->uns 1, uns->sou 1
+id-handj1      programs in both 204: differ 1, larger 0, smaller 0; moves imp->uns 1, sou->uns 5, und->uns 1, uns->sou 1
+id-handj       programs in both 204: differ 2, larger 0, smaller 0; moves imp->uns 1, sou->uns 5, und->uns 1, uns->sou 8
+id-learnedj    programs in both 203: differ 12, larger 0, smaller 0; moves imp->uns 1, sou->uns 6, und->imp 1, und->uns 1, uns->sou 3
+id-handj-a6    programs in both 204: differ 3, larger 0, smaller 0; moves imp->uns 1, sou->uns 5, und->uns 2, uns->sou 10, uns->und 1
+
+== DreamCoder lists (217), library in scope
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+idc-leaf                122   0  13   82 |  3,445,635,749            0 |  1.000  1.000 |  122   292,017,354   292,017,354           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+idc-arm6p3              125   0  13   79 |  3,252,690,208            0 |  0.944  0.944 |  122   292,017,354   185,458,003           0  0.635  0.635 | lost  0 other   1 larger  0 smaller  0 | last round  0.635  0.635
+idc-types               120   0  13   84 |  3,533,453,748            0 |  1.025  1.025 |  120   192,017,353   268,453,371           0  1.398  1.398 | lost  2 other   0 larger  0 smaller  0 | last round  1.000  1.000
+idc-handj1              122   0  13   82 |  3,468,865,490  202,045,630 |  1.007  1.065 |  121   242,017,353   257,645,991  13,294,690  1.065  1.120 | lost  1 other   3 larger  0 smaller  0 | last round  0.843  0.884
+idc-handj               124   0  13   80 |  3,328,959,753  277,488,120 |  0.966  1.047 |  122   292,017,354   210,874,808  12,071,120  0.722  0.763 | lost  0 other   3 larger  0 smaller  0 | last round  0.549  0.578
+idc-learnedj            119   0  13   85 |  3,558,382,619  452,526,760 |  1.033  1.164 |  118   240,280,698   200,577,371  23,235,200  0.835  0.931 | lost  4 other   2 larger  0 smaller  0 | last round  0.578  0.643
+idc-handj-a6            126   0  13   78 |  3,270,788,051  234,391,700 |  0.949  1.017 |  122   292,017,354   202,823,419  10,177,070  0.695  0.729 | lost  0 other   4 larger  0 smaller  0 | last round  0.510  0.533
+idc-arm6p3     programs in both 126: differ 2, larger 0, smaller 0; moves uns->sou 3
+idc-types      programs in both 124: differ 0, larger 0, smaller 0; moves sou->uns 2
+idc-handj1     programs in both 125: differ 3, larger 0, smaller 0; moves sou->uns 1, uns->sou 1
+idc-handj      programs in both 126: differ 3, larger 0, smaller 0; moves uns->sou 2
+idc-learnedj   programs in both 122: differ 2, larger 0, smaller 0; moves sou->uns 4, uns->sou 1
+idc-handj-a6   programs in both 126: differ 5, larger 0, smaller 0; moves uns->sou 4
+
+== LF250 (250), library in scope
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+ilf-leaf                 63   0   7  180 |  9,159,295,149            0 |  1.000  1.000 |   63   146,583,261   146,583,261           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+ilf-arm6p3               65   0   7  178 |  9,078,220,274            0 |  0.991  0.991 |   63   146,583,261   103,702,167           0  0.707  0.707 | lost  0 other   0 larger  0 smaller  0 | last round  0.707  0.707
+ilf-types                63   0   7  180 |  9,207,906,427            0 |  1.005  1.005 |   63   146,583,261   186,862,057           0  1.275  1.275 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+ilf-handj1               64   0   7  179 |  9,142,701,542  483,690,000 |  0.998  1.051 |   63   146,583,261   134,178,485   7,011,064  0.915  0.963 | lost  0 other   0 larger  0 smaller  0 | last round  0.747  0.782
+ilf-handj                64   0   7  179 |  9,084,244,162  615,559,288 |  0.992  1.059 |   63   146,583,261    96,319,467   5,739,096  0.657  0.696 | lost  0 other   0 larger  0 smaller  0 | last round  0.446  0.469
+ilf-learnedj             65   0   7  178 |  9,141,637,844  906,975,728 |  0.998  1.097 |   63   146,583,261   162,196,870  16,121,120  1.107  1.216 | lost  0 other   0 larger  0 smaller  0 | last round  0.626  0.685
+ilf-handj-a6             65   0   7  178 |  9,058,214,099  545,477,584 |  0.989  1.049 |   63   146,583,261    91,460,910   4,606,504  0.624  0.655 | lost  0 other   0 larger  0 smaller  0 | last round  0.397  0.413
+ilf-arm6p3     programs in both 70: differ 1, larger 0, smaller 0; moves uns->sou 2
+ilf-types      programs in both 70: differ 0, larger 0, smaller 0; moves 
+ilf-handj1     programs in both 70: differ 0, larger 0, smaller 0; moves uns->sou 1
+ilf-handj      programs in both 70: differ 0, larger 0, smaller 0; moves uns->sou 1
+ilf-learnedj   programs in both 70: differ 0, larger 0, smaller 0; moves uns->sou 2
+ilf-handj-a6   programs in both 70: differ 1, larger 0, smaller 0; moves uns->sou 2
+
+== DreamCoder lists (217), no library
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+ndc-leaf                 38   3  14  162 |    291,747,151            0 |  1.000  1.000 |   38        38,270        38,270           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+ndc-types                38   3  14  162 |     94,377,119            0 |  0.323  0.323 |   38        38,270       100,345           0  2.622  2.622 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+ndc-handj1               38   3  14  162 |    171,335,689   37,297,680 |  0.587  0.715 |   38        38,270       107,600      12,010  2.812  3.125 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.057
+ndc-handj                38   3  14  162 |     94,364,289   36,510,720 |  0.323  0.449 |   38        38,270        89,642      27,770  2.342  3.068 | lost  0 other   0 larger  0 smaller  0 | last round  0.920  1.211
+ndc-learnedj             38   3  14  162 |     94,245,646   72,153,010 |  0.323  0.570 |   38        38,270       154,281      85,830  4.031  6.274 | lost  0 other   0 larger  0 smaller  0 | last round  0.962  1.529
+ndc-types      programs in both 41: differ 0, larger 0, smaller 0; moves 
+ndc-handj1     programs in both 41: differ 0, larger 0, smaller 0; moves 
+ndc-handj      programs in both 41: differ 0, larger 0, smaller 0; moves 
+ndc-learnedj   programs in both 41: differ 0, larger 0, smaller 0; moves 
+
+== LF250 (250), no library
+run                     snd imp  nd  uns |          cells  label reads |    c/A  +rd/A | both       A cells       B cells     B reads  ratio +reads |
+nlf-leaf                  3   0   0  247 |    302,270,972            0 |  1.000  1.000 |    3           384           384           0  1.000  1.000 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+nlf-types                 3   0   0  247 |     70,931,271            0 |  0.235  0.235 |    3           384         1,855           0  4.831  4.831 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.000
+nlf-handj1                3   0   0  247 |    173,755,139   41,592,784 |  0.575  0.712 |    3           384         2,111         296  5.497  6.268 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.417
+nlf-handj                 3   0   0  247 |     70,929,435   36,939,312 |  0.235  0.357 |    3           384         1,855         960  4.831  7.331 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  1.771
+nlf-learnedj              3   0   0  247 |     70,930,029   73,186,376 |  0.235  0.477 |    3           384         1,855       1,680  4.831  9.206 | lost  0 other   0 larger  0 smaller  0 | last round  1.000  2.333
+nlf-types      programs in both 3: differ 0, larger 0, smaller 0; moves 
+nlf-handj1     programs in both 3: differ 0, larger 0, smaller 0; moves 
+nlf-handj      programs in both 3: differ 0, larger 0, smaller 0; moves 
+nlf-learnedj   programs in both 3: differ 0, larger 0, smaller 0; moves 
+
+== deep battery by depth
+deep2: 60 tasks
+   leaf       sound  59 imp  0 nd  1 uns   0 | cells      2,278,064  1.000 +reads  1.000 | both  59:  1.000 +reads  1.000; last round  1.000 +reads  1.000 | lost 0
+   arm6p3     sound  59 imp  0 nd  1 uns   0 | cells      1,604,762  0.704 +reads  0.704 | both  59:  0.703 +reads  0.703; last round  0.703 +reads  0.703 | lost 0
+   types      sound  59 imp  0 nd  1 uns   0 | cells      2,669,923  1.172 +reads  1.172 | both  59:  1.173 +reads  1.173; last round  1.000 +reads  1.000 | lost 0
+   hand       sound  59 imp  0 nd  1 uns   0 | cells      2,044,226  0.897 +reads  0.972 | both  59:  0.897 +reads  0.972; last round  0.783 +reads  0.847 | lost 0
+   handj1     sound  59 imp  0 nd  1 uns   0 | cells      1,763,650  0.774 +reads  0.838 | both  59:  0.775 +reads  0.838; last round  0.683 +reads  0.735 | lost 0
+   handj      sound  59 imp  0 nd  1 uns   0 | cells      1,844,692  0.810 +reads  0.896 | both  59:  0.810 +reads  0.896; last round  0.596 +reads  0.655 | lost 0
+   learnedj   sound  59 imp  0 nd  1 uns   0 | cells      2,871,617  1.261 +reads  1.472 | both  59:  1.264 +reads  1.475; last round  0.661 +reads  0.756 | lost 0
+   handj-a6   sound  59 imp  0 nd  1 uns   0 | cells      1,699,659  0.746 +reads  0.809 | both  59:  0.746 +reads  0.809; last round  0.505 +reads  0.541 | lost 0
+deep3: 60 tasks
+   leaf       sound  53 imp  2 nd  5 uns   0 | cells     66,372,474  1.000 +reads  1.000 | both  53:  1.000 +reads  1.000; last round  1.000 +reads  1.000 | lost 0
+   arm6p3     sound  53 imp  2 nd  5 uns   0 | cells     43,265,527  0.652 +reads  0.652 | both  53:  0.647 +reads  0.647; last round  0.647 +reads  0.647 | lost 0
+   types      sound  53 imp  2 nd  5 uns   0 | cells     79,383,483  1.196 +reads  1.196 | both  53:  1.193 +reads  1.193; last round  1.000 +reads  1.000 | lost 0
+   hand       sound  53 imp  2 nd  5 uns   0 | cells     60,316,633  0.909 +reads  0.987 | both  53:  0.903 +reads  0.981; last round  0.776 +reads  0.842 | lost 0
+   handj1     sound  53 imp  2 nd  5 uns   0 | cells     53,307,381  0.803 +reads  0.868 | both  53:  0.799 +reads  0.865; last round  0.697 +reads  0.750 | lost 0
+   handj      sound  53 imp  2 nd  5 uns   0 | cells     39,677,171  0.598 +reads  0.657 | both  53:  0.595 +reads  0.654; last round  0.477 +reads  0.523 | lost 0
+   learnedj   sound  53 imp  2 nd  5 uns   0 | cells     47,938,945  0.722 +reads  0.835 | both  53:  0.726 +reads  0.840; last round  0.530 +reads  0.607 | lost 0
+   handj-a6   sound  53 imp  2 nd  5 uns   0 | cells     37,454,053  0.564 +reads  0.607 | both  53:  0.562 +reads  0.605; last round  0.429 +reads  0.459 | lost 0
+deep4: 60 tasks
+   leaf       sound  39 imp  3 nd  7 uns  11 | cells    984,950,264  1.000 +reads  1.000 | both  39:  1.000 +reads  1.000; last round  1.000 +reads  1.000 | lost 0
+   arm6p3     sound  45 imp  3 nd  8 uns   4 | cells    744,876,169  0.756 +reads  0.756 | both  39:  0.577 +reads  0.577; last round  0.577 +reads  0.577 | lost 0
+   types      sound  39 imp  3 nd  7 uns  11 | cells  1,104,828,713  1.122 +reads  1.122 | both  39:  1.149 +reads  1.149; last round  0.959 +reads  0.959 | lost 0
+   hand       sound  39 imp  3 nd  7 uns  11 | cells  1,008,367,080  1.024 +reads  1.122 | both  39:  0.922 +reads  0.997; last round  0.802 +reads  0.866 | lost 0
+   handj1     sound  39 imp  3 nd  7 uns  11 | cells    970,845,829  0.986 +reads  1.067 | both  39:  0.849 +reads  0.912; last round  0.736 +reads  0.788 | lost 0
+   handj      sound  46 imp  3 nd  7 uns   4 | cells    746,214,658  0.758 +reads  0.832 | both  39:  0.499 +reads  0.542; last round  0.430 +reads  0.466 | lost 0
+   learnedj   sound  41 imp  4 nd  6 uns   9 | cells    866,766,843  0.880 +reads  1.010 | both  38:  0.639 +reads  0.725; last round  0.511 +reads  0.575 | lost 1
+   handj-a6   sound  47 imp  3 nd  7 uns   3 | cells    640,151,795  0.650 +reads  0.693 | both  39:  0.438 +reads  0.466; last round  0.360 +reads  0.381 | lost 0
+deep5: 60 tasks
+   leaf       sound  22 imp  1 nd  3 uns  34 | cells  2,331,393,011  1.000 +reads  1.000 | both  22:  1.000 +reads  1.000; last round  1.000 +reads  1.000 | lost 0
+   arm6p3     sound  22 imp  2 nd  3 uns  33 | cells  2,146,573,478  0.921 +reads  0.921 | both  21:  0.729 +reads  0.729; last round  0.729 +reads  0.729 | lost 1
+   types      sound  19 imp  1 nd  2 uns  38 | cells  2,406,227,333  1.032 +reads  1.032 | both  19:  1.077 +reads  1.077; last round  0.930 +reads  0.930 | lost 3
+   hand       sound  20 imp  1 nd  2 uns  37 | cells  2,331,853,570  1.000 +reads  1.107 | both  19:  0.932 +reads  1.011; last round  0.825 +reads  0.894 | lost 3
+   handj1     sound  20 imp  1 nd  2 uns  37 | cells  2,261,272,722  0.970 +reads  1.056 | both  19:  0.782 +reads  0.851; last round  0.694 +reads  0.753 | lost 3
+   handj      sound  20 imp  1 nd  2 uns  37 | cells  2,129,185,497  0.913 +reads  1.009 | both  19:  0.505 +reads  0.556; last round  0.441 +reads  0.485 | lost 3
+   learnedj   sound  19 imp  1 nd  2 uns  38 | cells  2,201,692,364  0.944 +reads  1.098 | both  19:  0.613 +reads  0.708; last round  0.536 +reads  0.617 | lost 3
+   handj-a6   sound  20 imp  1 nd  2 uns  37 | cells  2,107,544,181  0.904 +reads  0.978 | both  19:  0.444 +reads  0.476; last round  0.368 +reads  0.393 | lost 3
+deep6: 60 tasks
+   leaf       sound   8 imp  7 nd  3 uns  42 | cells  2,393,235,613  1.000 +reads  1.000 | both   8:  1.000 +reads  1.000; last round  1.000 +reads  1.000 | lost 0
+   arm6p3     sound   8 imp  7 nd  3 uns  42 | cells  2,391,831,236  0.999 +reads  0.999 | both   7:  0.891 +reads  0.891; last round  0.891 +reads  0.891 | lost 1
+   types      sound   6 imp  5 nd  3 uns  46 | cells  2,438,449,688  1.019 +reads  1.019 | both   6:  1.081 +reads  1.081; last round  1.000 +reads  1.000 | lost 2
+   hand       sound   6 imp  6 nd  3 uns  45 | cells  2,419,549,493  1.011 +reads  1.118 | both   6:  0.847 +reads  0.942; last round  0.782 +reads  0.870 | lost 2
+   handj1     sound   6 imp  6 nd  3 uns  45 | cells  2,403,827,264  1.004 +reads  1.091 | both   6:  0.791 +reads  0.879; last round  0.732 +reads  0.813 | lost 2
+   handj      sound   6 imp  6 nd  3 uns  45 | cells  2,384,639,244  0.996 +reads  1.104 | both   6:  0.740 +reads  0.829; last round  0.682 +reads  0.764 | lost 2
+   learnedj   sound   6 imp  6 nd  3 uns  45 | cells  2,384,951,097  0.997 +reads  1.162 | both   6:  0.773 +reads  0.914; last round  0.677 +reads  0.800 | lost 2
+   handj-a6   sound   7 imp  6 nd  3 uns  44 | cells  2,359,415,079  0.986 +reads  1.064 | both   6:  0.570 +reads  0.614; last round  0.499 +reads  0.536 | lost 2

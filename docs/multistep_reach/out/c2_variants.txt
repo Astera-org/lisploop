@@ -1,0 +1,35 @@
+25 unary operators from a sequence to a sequence; 100 tasks for each depth
+
+probes 600 of each kind, one merged graph: built in 436,545 cells
+   part 0: 75 states; pairs of states further apart than 1, 2, 3 steps: 78.3% 50.6% 37.9%
+   depth 4: plain with every layer compared 15,326,211 cells, and against it the rounds give 1.93x
+   depth 4: plain 17,225,233 cells; one step 1.50x (5 lost); every layer, depth given 2.05x (5 lost), classes 8.98x; every layer, in rounds 2.17x
+   depth 5: plain with every layer compared 160,722,023 cells, and against it the rounds give 2.25x
+   depth 5: plain 223,800,185 cells; one step 1.36x (4 lost); every layer, depth given 2.08x (4 lost), classes 7.83x; every layer, in rounds 3.13x
+
+probes 600 of each kind, one graph for each word: built in 436,545 cells
+   part 0: 5 states; pairs of states further apart than 1, 2, 3 steps: 40.0% 40.0% 40.0%
+   part 1: 4 states; pairs of states further apart than 1, 2, 3 steps: 25.0% 18.8% 18.8%
+   part 2: 4 states; pairs of states further apart than 1, 2, 3 steps: 18.8% 18.8% 18.8%
+   part 3: 4 states; pairs of states further apart than 1, 2, 3 steps: 6.3% 0.0% 0.0%
+   depth 4: plain with every layer compared 15,326,211 cells, and against it the rounds give 1.30x
+   depth 4: plain 17,225,233 cells; one step 1.21x (0 lost); every layer, depth given 1.38x (0 lost), classes 2.27x; every layer, in rounds 1.46x
+   depth 5: plain with every layer compared 160,722,023 cells, and against it the rounds give 1.48x
+   depth 5: plain 223,800,185 cells; one step 1.15x (2 lost); every layer, depth given 1.44x (2 lost), classes 2.37x; every layer, in rounds 2.06x
+
+probes 2400 of each kind, one merged graph: built in 1,729,408 cells
+   part 0: 88 states; pairs of states further apart than 1, 2, 3 steps: 78.3% 49.1% 36.2%
+   depth 4: plain with every layer compared 15,326,211 cells, and against it the rounds give 2.11x
+   depth 4: plain 17,225,233 cells; one step 1.60x (1 lost); every layer, depth given 2.24x (1 lost), classes 8.55x; every layer, in rounds 2.37x
+   depth 5: plain with every layer compared 160,722,023 cells, and against it the rounds give 2.38x
+   depth 5: plain 223,800,185 cells; one step 1.40x (2 lost); every layer, depth given 2.21x (2 lost), classes 8.07x; every layer, in rounds 3.32x
+
+probes 2400 of each kind, one graph for each word: built in 1,729,408 cells
+   part 0: 5 states; pairs of states further apart than 1, 2, 3 steps: 40.0% 40.0% 40.0%
+   part 1: 4 states; pairs of states further apart than 1, 2, 3 steps: 25.0% 18.8% 18.8%
+   part 2: 4 states; pairs of states further apart than 1, 2, 3 steps: 18.8% 18.8% 18.8%
+   part 3: 4 states; pairs of states further apart than 1, 2, 3 steps: 6.3% 0.0% 0.0%
+   depth 4: plain with every layer compared 15,326,211 cells, and against it the rounds give 1.30x
+   depth 4: plain 17,225,233 cells; one step 1.21x (0 lost); every layer, depth given 1.38x (0 lost), classes 2.27x; every layer, in rounds 1.46x
+   depth 5: plain with every layer compared 160,722,023 cells, and against it the rounds give 1.48x
+   depth 5: plain 223,800,185 cells; one step 1.15x (2 lost); every layer, depth given 1.44x (2 lost), classes 2.37x; every layer, in rounds 2.06x

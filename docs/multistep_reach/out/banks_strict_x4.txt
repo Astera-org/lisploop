@@ -1,0 +1,14 @@
+339 tasks, 1,814,944,227 cells, enumeration 1,270,509,209
+  open       444,303,393  24.5%  step
+  open       399,510,591  22.0%  element
+  target     205,205,889  11.3%  length + root
+  target     125,347,343   6.9%  element
+  target      86,428,531   4.8%  root
+  target       4,315,690   0.2%  step
+  open         2,953,183   0.2%  element + index
+  open         1,741,557   0.1%  length + root + start
+  open           604,716   0.0%  keep
+  open            41,498   0.0%  index + root
+  target          24,646   0.0%  keep
+  open            23,550   0.0%  index + step
+  target           8,622   0.0%  length

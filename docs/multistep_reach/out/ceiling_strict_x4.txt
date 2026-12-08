@@ -1,0 +1,116 @@
+339 tasks: {':sound': 297, ':unsolved': 18, ':underdetermined': 22, ':impostor': 2}; cells 1,814,944,227
+ledger: :check 19,994,112, :compare 479,806,828, :decode 10,514,246, :dependency 8,744,523, :enumerate 1,270,543,057, :inverse 17,550,147, :split 7,389,290, :verify 402,024
+banks: enumeration 1,270,509,209 (of which in banks with no target 849,178,488); target banks 538: enumeration 421,330,721, comparison 478,191,902, classes 1,841,911; banks that gave an answer 342: enumeration 233,453,314, comparison 390,153,161
+enumeration while a look-ahead was installed (a term held under the size-order rule): 195,230,354
+abstraction filter           enum kept     compare kept kept/base answer banks   whole       stored  lost    label reads net whole
+types      one-post       421,330,721      478,191,902     1.000        1.000   1.00x    1,828,394     0              0    1.000x
+types      all-post       421,330,721      478,191,902     1.000        1.000   1.00x    1,826,779     0              0    1.000x
+types      one-pre        419,071,770      478,191,902     0.997        0.997   1.00x    1,828,394     0              0    1.001x
+types      all-pre        418,914,683      478,191,902     0.997        0.997   1.00x    1,826,779     0              0    1.001x
+hand       one-post       421,330,721      421,374,282     0.937        0.909   1.03x    1,269,928     0     46,081,857    1.006x
+hand       all-post       421,330,721      421,374,282     0.937        0.909   1.03x    1,268,313     0     46,061,428    1.006x
+hand       one-pre        311,696,617      421,374,282     0.815        0.783   1.10x    1,269,928     0     46,081,857    1.071x
+hand       all-pre        311,539,530      421,374,282     0.815        0.783   1.10x    1,268,313     0     46,061,428    1.071x
+hand+      one-post       421,330,721      421,376,421     0.937        0.909   1.03x    1,272,785     0     46,401,766    1.006x
+hand+      all-post       410,556,995      385,075,293     0.885        0.846   1.06x    1,161,799     0     43,343,021    1.035x
+hand+      one-pre        314,006,272      421,376,421     0.818        0.783   1.10x    1,272,785     0     46,401,766    1.069x
+hand+      all-pre        294,067,227      385,075,293     0.755        0.709   1.14x    1,161,799     0     43,343,021    1.108x
+handj      one-post       421,330,721      384,608,310     0.896        0.850   1.05x    1,028,574     7     38,156,232    1.032x
+handj      all-post       388,692,437      265,653,703     0.727        0.647   1.16x      759,034    14     28,744,667    1.135x
+handj      one-pre        264,940,708      384,608,310     0.722        0.679   1.16x    1,028,574     7     38,156,232    1.132x
+handj      all-pre        204,469,704      265,653,703     0.523        0.451   1.31x      759,034    14     28,744,667    1.283x
+handj+     one-post       421,330,721      384,610,548     0.896        0.850   1.05x    1,030,141     7     38,331,554    1.031x
+handj+     all-post       377,314,726      227,447,623     0.672        0.573   1.19x      698,529    28     27,377,584    1.173x
+handj+     one-pre        266,561,154      384,610,548     0.724        0.679   1.16x    1,030,141     7     38,331,554    1.131x
+handj+     all-pre        194,243,813      227,447,623     0.469        0.381   1.36x      698,529    28     27,377,584    1.330x
+learned    one-post       421,330,721      430,448,441     0.947        0.924   1.03x    1,308,840     0     75,748,253    0.985x
+learned    all-post       421,324,340      429,368,008     0.946        0.922   1.03x    1,303,058     0     75,527,808    0.986x
+learned    one-pre        327,268,297      430,448,441     0.842        0.809   1.08x    1,308,840     0     75,748,253    1.038x
+learned    all-pre        326,334,232      429,368,008     0.840        0.806   1.09x    1,303,058     0     75,527,808    1.039x
+learned+   one-post       421,330,721      430,450,441     0.947        0.924   1.03x    1,312,062     0     76,287,311    0.985x
+learned+   all-post       416,000,243      395,861,757     0.903        0.874   1.05x    1,178,787    17     69,174,354    1.010x
+learned+   one-pre        329,635,928      430,450,441     0.845        0.809   1.08x    1,312,062     0     76,287,311    1.036x
+learned+   all-pre        300,505,652      395,861,757     0.774        0.734   1.13x    1,178,787    17     69,174,354    1.080x
+learnedj   one-post       421,330,721      388,204,877     0.900        0.856   1.05x    1,039,536    89     61,290,743    1.016x
+learnedj   all-post       393,894,930      276,679,872     0.745        0.671   1.14x      766,601   112     46,503,108    1.112x
+learnedj   one-pre        266,470,141      388,204,877     0.728        0.687   1.16x    1,039,536    89     61,290,743    1.113x
+learnedj   all-pre        205,148,018      276,679,872     0.536        0.468   1.30x      766,601   112     46,503,108    1.257x
+learnedj+  one-post       421,330,721      388,206,186     0.900        0.856   1.05x    1,040,510    89     61,452,089    1.016x
+learnedj+  all-post       374,414,025      206,711,499     0.646        0.547   1.21x      675,063   129     41,054,694    1.180x
+learnedj+  one-pre        267,282,849      388,206,186     0.729        0.687   1.16x    1,040,510    89     61,452,089    1.112x
+learnedj+  all-pre        180,613,979      206,711,499     0.431        0.356   1.39x      675,063   129     41,054,694    1.351x
+kernel6    one-post       421,330,721      430,465,173     0.947        0.924   1.03x    1,309,913     0     68,728,880    0.989x
+kernel6    all-post       421,330,721      429,500,697     0.946        0.922   1.03x    1,304,984     0     68,549,379    0.989x
+kernel6    one-pre        327,474,435      430,465,173     0.843        0.809   1.08x    1,309,913     0     68,728,880    1.042x
+kernel6    all-pre        326,638,798      429,500,697     0.841        0.806   1.09x    1,304,984     0     68,549,379    1.043x
+classes by slack (bound less size) and bound H: share with H > slack (cannot be in an answer of the bound's size), and of those the share that a one-step filter also drops (slack <= 1)
+ types: 2,932,531 class-problem pairs, 19.85% dropped, 19.79% by one step alone
+    slack 0: 598,067 classes, 82.3% dropped; H=0..3,4+,none: 17.7% 82.1% 0.0% 0.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 6.6% dropped; H=0..3,4+,none: 53.2% 40.2% 6.5% 0.2% 0.0% 0.0%
+    slack 2: 938,930 classes, 0.2% dropped; H=0..3,4+,none: 43.7% 46.9% 9.2% 0.2% 0.0% 0.0%
+    slack 3: 63,468 classes, 0.0% dropped; H=0..3,4+,none: 44.6% 45.4% 9.7% 0.3% 0.0% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 47.3% 41.3% 11.4% 0.0% 0.0% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 55.6% 24.6% 19.8% 0.0% 0.0% 0.0%
+ hand: 2,932,531 class-problem pairs, 51.13% dropped, 51.07% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 43.5% 56.3% 0.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 67.7% dropped; H=0..3,4+,none: 0.0% 32.2% 67.6% 0.2% 0.0% 0.0%
+    slack 2: 938,930 classes, 0.2% dropped; H=0..3,4+,none: 0.0% 24.4% 75.4% 0.2% 0.0% 0.0%
+    slack 3: 63,468 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 33.1% 66.6% 0.3% 0.0% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 44.1% 55.9% 0.0% 0.0% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 34.5% 65.5% 0.0% 0.0% 0.0%
+ hand+: 2,932,531 class-problem pairs, 55.79% dropped, 50.97% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 43.5% 56.3% 0.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 67.5% dropped; H=0..3,4+,none: 0.0% 32.5% 42.7% 24.8% 0.0% 0.0%
+    slack 2: 938,930 classes, 15.1% dropped; H=0..3,4+,none: 0.0% 24.8% 60.1% 15.1% 0.0% 0.0%
+    slack 3: 63,468 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 33.6% 53.7% 12.6% 0.0% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 44.7% 44.6% 10.7% 0.0% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 34.9% 47.0% 18.1% 0.0% 0.0%
+ handj: 2,932,531 class-problem pairs, 72.34% dropped, 61.88% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 13.7% 79.2% 7.1% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 91.6% dropped; H=0..3,4+,none: 0.0% 8.4% 54.6% 37.0% 0.0% 0.0%
+    slack 2: 938,930 classes, 32.6% dropped; H=0..3,4+,none: 0.0% 6.7% 60.6% 32.5% 0.1% 0.0%
+    slack 3: 63,468 classes, 0.1% dropped; H=0..3,4+,none: 0.0% 10.4% 61.3% 28.2% 0.1% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 17.1% 64.0% 18.9% 0.1% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 16.4% 72.0% 11.6% 0.0% 0.0%
+ handj+: 2,932,531 class-problem pairs, 75.01% dropped, 61.83% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 13.7% 75.9% 10.4% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 91.5% dropped; H=0..3,4+,none: 0.0% 8.5% 45.2% 39.8% 6.5% 0.0%
+    slack 2: 938,930 classes, 40.7% dropped; H=0..3,4+,none: 0.0% 7.0% 52.3% 33.0% 7.8% 0.0%
+    slack 3: 63,468 classes, 6.5% dropped; H=0..3,4+,none: 0.0% 10.7% 52.6% 30.2% 6.5% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 17.6% 53.8% 24.2% 4.3% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 16.8% 56.5% 21.6% 5.2% 0.0%
+ learned: 2,932,531 class-problem pairs, 48.85% dropped, 48.65% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 43.1% 56.7% 0.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 62.4% dropped; H=0..3,4+,none: 0.0% 37.6% 62.1% 0.3% 0.0% 0.0%
+    slack 2: 938,930 classes, 0.6% dropped; H=0..3,4+,none: 0.0% 34.9% 64.5% 0.6% 0.0% 0.0%
+    slack 3: 63,468 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 44.2% 55.1% 0.7% 0.0% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 52.6% 47.0% 0.4% 0.0% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 37.9% 62.1% 0.0% 0.0% 0.0%
+ learned+: 2,932,531 class-problem pairs, 54.16% dropped, 48.54% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 43.1% 55.7% 1.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 62.2% dropped; H=0..3,4+,none: 0.0% 37.8% 41.6% 20.5% 0.0% 0.0%
+    slack 2: 938,930 classes, 17.6% dropped; H=0..3,4+,none: 0.0% 35.1% 47.3% 17.5% 0.1% 0.0%
+    slack 3: 63,468 classes, 0.1% dropped; H=0..3,4+,none: 0.0% 44.4% 39.1% 16.5% 0.1% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 52.7% 30.0% 17.1% 0.1% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 37.9% 24.6% 37.5% 0.0% 0.0%
+ learnedj: 2,932,531 class-problem pairs, 71.87% dropped, 61.22% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 17.4% 76.7% 5.8% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 90.2% dropped; H=0..3,4+,none: 0.0% 9.8% 56.7% 33.0% 0.4% 0.0%
+    slack 2: 938,930 classes, 33.2% dropped; H=0..3,4+,none: 0.0% 4.9% 61.9% 32.3% 0.9% 0.0%
+    slack 3: 63,468 classes, 0.8% dropped; H=0..3,4+,none: 0.0% 5.6% 65.6% 28.0% 0.8% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 5.7% 72.9% 21.0% 0.5% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 3.0% 81.9% 15.1% 0.0% 0.0%
+ learnedj+: 2,932,531 class-problem pairs, 75.52% dropped, 61.19% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 17.4% 73.9% 8.6% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 90.1% dropped; H=0..3,4+,none: 0.0% 9.9% 45.7% 18.2% 26.2% 0.0%
+    slack 2: 938,930 classes, 43.5% dropped; H=0..3,4+,none: 0.0% 5.0% 51.5% 21.6% 21.9% 0.0%
+    slack 3: 63,468 classes, 18.2% dropped; H=0..3,4+,none: 0.0% 5.7% 53.6% 22.5% 18.2% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 5.8% 58.0% 22.2% 14.1% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 3.0% 53.4% 25.9% 17.7% 0.0%
+ kernel6: 2,932,531 class-problem pairs, 48.78% dropped, 48.61% by one step alone
+    slack 0: 598,067 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 43.4% 56.4% 0.2% 0.0% 0.0%
+    slack 1: 1,328,099 classes, 62.3% dropped; H=0..3,4+,none: 0.0% 37.7% 62.1% 0.2% 0.0% 0.0%
+    slack 2: 938,930 classes, 0.5% dropped; H=0..3,4+,none: 0.2% 35.1% 64.2% 0.5% 0.0% 0.0%
+    slack 3: 63,468 classes, 0.0% dropped; H=0..3,4+,none: 0.2% 44.5% 54.7% 0.6% 0.0% 0.0%
+    slack 4: 3,735 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 53.0% 46.7% 0.2% 0.0% 0.0%
+    slack 5: 232 classes, 0.0% dropped; H=0..3,4+,none: 0.0% 37.9% 62.1% 0.0% 0.0% 0.0%

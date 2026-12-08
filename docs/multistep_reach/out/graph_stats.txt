@@ -1,0 +1,19 @@
+65 operators: 51 library functions, of which 25 take one sequence to a sequence. 27,601 distinct sequences from the probes; 400 x 200 pairs.
+
+operators                            abstraction            same    1       2       3       4       more    none    
+   [32 nodes, 270 edges, 270 of cost 1]
+sequence to sequence, one argument   one graph per word         8.6%   51.2%   12.3%    0.0%    0.0%    0.0%   27.9%
+   [105 nodes, 2117 edges, 2117 of cost 1]
+sequence to sequence, one argument   the words merged           8.6%   38.8%   27.4%   12.7%    1.5%    0.0%   11.1%
+   [32 nodes, 791 edges, 550 of cost 1]
+the 51 library functions             one graph per word         8.6%   51.2%   32.2%    8.1%    0.0%    0.0%    0.0%
+   [105 nodes, 6049 edges, 2854 of cost 1]
+the 51 library functions             the words merged           8.6%   38.8%   34.9%   17.8%    0.0%    0.0%    0.0%
+   [32 nodes, 936 edges, 550 of cost 1]
+the bank's: library and kernel       one graph per word         8.6%   51.2%   40.2%    0.0%    0.0%    0.0%    0.0%
+   [105 nodes, 6767 edges, 2854 of cost 1]
+the bank's: library and kernel       the words merged           8.6%   38.8%   39.1%   13.6%    0.0%    0.0%    0.0%
+   [32 nodes, 990 edges, 550 of cost 1]
+the same, and a conditional          one graph per word         8.6%   51.2%   40.2%    0.0%    0.0%    0.0%    0.0%
+   [105 nodes, 10204 edges, 2854 of cost 1]
+the same, and a conditional          the words merged           8.6%   38.8%   39.1%   13.6%    0.0%    0.0%    0.0%

@@ -1,0 +1,54 @@
+217 tasks: {':sound': 161, ':impostor': 14, ':underdetermined': 15, ':unsolved': 27}; cells 2,036,992,103
+ledger: :check 25,324,062, :compare 79,780,691, :decode 53,161,053, :dependency 83,597, :enumerate 1,357,190,872, :inverse 396,789,348, :split 124,590,111, :verify 72,369
+banks: enumeration 1,357,183,423 (of which in banks with no target 1,050,661,939); target banks 286: enumeration 306,521,484, comparison 28,829,058, classes 2,683,869; banks that gave an answer 187: enumeration 119,298,615, comparison 10,687,652
+enumeration while a look-ahead was installed (a term held under the size-order rule): 158,881,955
+abstraction filter           enum kept     compare kept kept/base answer banks   whole       stored  lost    label reads net whole
+types      one-post       306,521,484       28,829,058     1.000        1.000   1.00x    1,756,502     0              0    1.000x
+types      all-post       283,022,974       28,829,058     0.930        0.819   1.01x    1,552,333     0              0    1.012x
+types      one-pre        191,723,646       28,829,058     0.658        0.772   1.06x    1,756,502     0              0    1.060x
+types      all-pre        176,462,785       28,829,058     0.612        0.675   1.07x    1,552,333     0              0    1.068x
+hand       one-post       306,521,484       28,829,057     1.000        1.000   1.00x    1,459,188     1     87,827,410    0.959x
+hand       all-post       283,003,484       28,829,057     0.930        0.819   1.01x    1,232,190     1     81,220,769    0.972x
+hand       one-pre        158,853,485       28,829,057     0.560        0.772   1.08x    1,459,188     1     87,827,410    1.030x
+hand       all-pre        134,620,281       28,829,057     0.487        0.674   1.09x    1,232,190     1     81,220,769    1.047x
+handj      one-post       306,521,484       28,829,057     1.000        1.000   1.00x    1,459,187     2     87,827,380    0.959x
+handj      all-post       283,003,209       28,828,968     0.930        0.819   1.01x    1,232,176     2     81,219,591    0.972x
+handj      one-pre        158,853,485       28,829,057     0.560        0.772   1.08x    1,459,187     2     87,827,380    1.030x
+handj      all-pre        134,620,003       28,828,968     0.487        0.674   1.09x    1,232,176     2     81,219,591    1.047x
+learnedj   one-post       306,521,484       28,829,057     1.000        1.000   1.00x    1,458,537     7    172,838,556    0.922x
+learnedj   all-post       282,284,255       28,708,401     0.927        0.819   1.01x    1,228,713     7    160,082,423    0.938x
+learnedj   one-pre        158,806,442       28,829,057     0.560        0.772   1.08x    1,458,537     7    172,838,556    0.988x
+learnedj   all-pre        134,268,781       28,708,401     0.486        0.673   1.09x    1,228,713     7    160,082,423    1.006x
+classes by slack (bound less size) and bound H: share with H > slack (cannot be in an answer of the bound's size), and of those the share that a one-step filter also drops (slack <= 1)
+ types: 3,717,850 class-problem pairs, 42.50% dropped, 33.64% by one step alone
+    slack 0: 571,317 classes, 5.2% dropped; H=0..3,4+,none: 94.8% 0.0% 0.0% 5.2% 0.0% 0.0%
+    slack 1: 1,519,170 classes, 80.4% dropped; H=0..3,4+,none: 19.6% 0.0% 36.5% 2.7% 41.1% 0.0%
+    slack 2: 656,975 classes, 36.7% dropped; H=0..3,4+,none: 24.3% 0.0% 38.9% 3.2% 33.5% 0.0%
+    slack 3: 239,466 classes, 36.9% dropped; H=0..3,4+,none: 24.2% 0.0% 34.4% 4.5% 36.9% 0.0%
+    slack 4: 69,120 classes, 0.0% dropped; H=0..3,4+,none: 24.5% 0.0% 26.0% 6.7% 42.8% 0.0%
+    slack 5: 41,356 classes, 0.0% dropped; H=0..3,4+,none: 44.4% 0.0% 16.1% 10.4% 29.2% 0.0%
+    slack 6: 620,446 classes, 0.0% dropped; H=0..3,4+,none: 91.3% 0.0% 0.4% 7.2% 1.2% 0.0%
+ hand: 3,717,850 class-problem pairs, 65.55% dropped, 56.08% by one step alone
+    slack 0: 571,317 classes, 99.2% dropped; H=0..3,4+,none: 0.8% 0.0% 94.0% 5.2% 0.0% 0.0%
+    slack 1: 1,519,170 classes, 99.9% dropped; H=0..3,4+,none: 0.1% 0.0% 54.1% 2.7% 43.1% 0.0%
+    slack 2: 656,975 classes, 39.2% dropped; H=0..3,4+,none: 0.1% 0.0% 60.7% 3.2% 36.0% 0.0%
+    slack 3: 239,466 classes, 39.5% dropped; H=0..3,4+,none: 0.1% 0.0% 55.9% 4.5% 39.5% 0.0%
+    slack 4: 69,120 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 48.2% 6.7% 44.9% 0.0%
+    slack 5: 41,356 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 58.6% 10.4% 30.9% 0.0%
+    slack 6: 620,446 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 91.5% 7.2% 1.2% 0.0%
+ handj: 3,717,850 class-problem pairs, 65.55% dropped, 56.08% by one step alone
+    slack 0: 571,317 classes, 99.2% dropped; H=0..3,4+,none: 0.8% 0.0% 94.0% 5.2% 0.0% 0.0%
+    slack 1: 1,519,170 classes, 99.9% dropped; H=0..3,4+,none: 0.1% 0.0% 54.1% 2.7% 43.1% 0.0%
+    slack 2: 656,975 classes, 39.2% dropped; H=0..3,4+,none: 0.1% 0.0% 60.7% 3.2% 36.0% 0.0%
+    slack 3: 239,466 classes, 39.5% dropped; H=0..3,4+,none: 0.1% 0.0% 55.8% 4.5% 39.5% 0.0%
+    slack 4: 69,120 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 48.2% 6.7% 44.9% 0.0%
+    slack 5: 41,356 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 58.6% 10.4% 30.9% 0.0%
+    slack 6: 620,446 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 91.5% 7.2% 1.2% 0.0%
+ learnedj: 3,717,850 class-problem pairs, 65.74% dropped, 56.19% by one step alone
+    slack 0: 571,317 classes, 99.8% dropped; H=0..3,4+,none: 0.2% 0.0% 87.5% 5.2% 7.1% 0.0%
+    slack 1: 1,519,170 classes, 100.0% dropped; H=0..3,4+,none: 0.0% 0.0% 53.7% 2.7% 43.5% 0.0%
+    slack 2: 656,975 classes, 39.5% dropped; H=0..3,4+,none: 0.0% 0.0% 60.5% 3.2% 36.3% 0.0%
+    slack 3: 239,466 classes, 39.9% dropped; H=0..3,4+,none: 0.1% 0.0% 55.6% 4.5% 39.9% 0.0%
+    slack 4: 69,120 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 48.1% 6.7% 45.2% 0.0%
+    slack 5: 41,356 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 58.3% 10.4% 31.2% 0.0%
+    slack 6: 620,446 classes, 0.0% dropped; H=0..3,4+,none: 0.1% 0.0% 82.2% 7.2% 10.5% 0.0%
