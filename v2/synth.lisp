@@ -96,6 +96,11 @@ held term and larger as a tree than anything enumerated. A switch for measuremen
 (defvar *use-alignment* t
   "When true, the selection row first aligns the output to the input, which gives the predicate
 that says which positions survive a wanted column (ALIGNED-ROUTE).")
+(defvar *use-determined* t
+  "When true, the index row and the aligned selection give their hole a wanted column on the rows
+where the requirement determines the hole, and on those rows alone (DETERMINED-PROBLEM). When nil,
+as it was until 7 December 2026: the index is checked forward and has no wanted column, and the
+selection takes the leftmost alignment for the only one.")
 (defvar *use-early-comparison* t
   "When true, before a level of a bank is enumerated, each candidate of that level whose type is
 the wanted one is compared with the target one row at a time, stopping at the first row that
@@ -1440,7 +1445,8 @@ that any open route may still find."
 (defun sub-route (name p overhead make-sub finish)
   "A route of P that works through one sub-problem. OVERHEAD is the size of the construct around
 the sub-problem's solution. MAKE-SUB builds the sub-problem, or returns nil when the route does
-not apply. FINISH offers P the term built from the sub-problem's solution."
+not apply. FINISH offers P the term built from the sub-problem's solution. Where it returns a
+problem instead, the route goes on with that one."
   (let ((sub nil) (dead nil))
     (make-route
      :name name
@@ -1453,7 +1459,10 @@ not apply. FINISH offers P the term built from the sub-problem's solution."
          (unless sub (setf dead t)))
        (cond (dead :exhausted)
              (t (step-problem sub budget)
-                (cond ((problem-solution sub) (funcall finish sub) :exhausted)
+                (cond ((problem-solution sub)
+                       (let ((next (funcall finish sub)))
+                         (cond ((problem-p next) (setf sub next) :working)
+                               (t :exhausted))))
                       ((closed-p sub) :exhausted)
                       (t :working))))))))
 
@@ -1557,14 +1566,19 @@ output to input is computed."
 ;;; has no wanted column, and whatever reads a wanted column cannot act on it: near misses,
 ;;; conditionals, the dependency test.
 ;;;
-;;; This route answers the question in the simplest way. It takes the leftmost alignment: each
+;;; This route gives ?keep a wanted column. An alignment is a way of taking the output from xs
+;;; in order. A position that every alignment keeps must be kept, and one that none keeps must
+;;; be dropped: there the requirement determines ?keep, and the route asks for it there first
+;;; (DETERMINED-PROBLEM). The predicate the rows were made from is among the answers, whichever
+;;; alignment it describes. The answer found may still fail at the other positions. Then the
+;;; route asks again at every position, with the leftmost alignment taken for the only one: each
 ;;; element of the output is matched to the first position of xs that holds it and lies after
 ;;; the position matched before. That is one member of the set of alignments, chosen by a rule
-;;; about the container and not about any function. It gives ?keep a wanted column on the
-;;; positions of xs. When the leftmost alignment is not the one a short predicate describes,
-;;; this route finds nothing and SELECT-ROUTE is still there. The fuller treatment is a search
-;;; over the alignments, which is the search for a map between two position spaces of plan
-;;; section 5.9 and experiment X9. It is not built.
+;;; about the container and not about any function, and it is the right one for a predicate
+;;; that keeps the first of several equal elements. Until 7 December 2026 it was all the route
+;;; asked (*USE-DETERMINED* off). The fuller treatment is a search over the alignments, which is
+;;; the search for a map between two position spaces of plan section 5.9 and experiment X9. It
+;;; is not built.
 
 (defun leftmost-alignment (short long)
   "The positions of LONG whose elements, in order, are SHORT: each as far left as it can be."
@@ -1575,35 +1589,77 @@ output to input is computed."
                (incf k)))
     (nreverse found)))
 
+(defun rightmost-alignment (short long)
+  "The positions of LONG whose elements, in order, are SHORT: each as far right as it can be."
+  (let ((n (length long)))
+    (nreverse (mapcar (lambda (j) (- n 1 j)) (leftmost-alignment (reverse short) (reverse long))))))
+
+(defun kept-positions (short long every-way)
+  "For each position of LONG, whether a way of taking SHORT from LONG in order keeps it: T when
+every way does, NIL when none does, and NONE when some do and some do not. Element k of SHORT can
+come from any position that holds it between its place in the leftmost way and its place in the
+rightmost. With EVERY-WAY nil the leftmost way is taken for the only one, and nothing is NONE."
+  (let* ((left (leftmost-alignment short long))
+         (right (if every-way (rightmost-alignment short long) left)))
+    (coerce (loop for x across long for j from 0
+                  collect (cond ((some (lambda (l r) (= l j r)) left right) t)
+                                ((some (lambda (l r y) (and (<= l j r) (cell= x y))) left right short) *none*)
+                                (t nil)))
+            'simple-vector)))
+
+(defun determined-problem (space wanted leaves bound &rest keys)
+  "The problem for a hole that its requirement determines on some rows of SPACE. WANTED holds the
+hole's value on those rows and NONE on the others; LEAVES and BOUND are the context on SPACE. The
+problem has its wanted column on the determined rows alone. Where they are every row it is on
+SPACE itself, and so in the bank that SPACE has. Otherwise it is on their subspace, which has a
+bank of its own. Nil when no row is determined. On the other rows nothing was asked, so a term
+that solves the problem may fail there: OFFER-DETERMINED checks it."
+  (let ((known (map 'simple-vector (lambda (value) (not (none-p value))) wanted)))
+    (cond ((notany #'identity known) nil)
+          ((every #'identity known)
+           (apply #'make-problem :space space :leaves leaves :bound bound :target wanted keys))
+          (t (multiple-value-bind (rows back) (subspace space known :name :determined)
+               (apply #'make-problem :space rows :leaves (pulled-leaves back leaves)
+                      :bound (pulled-leaves back bound) :target (reindex back wanted) keys))))))
+
+(defun offer-determined (p sub space term otherwise &rest keys)
+  "Offer P the TERM built on the solution of SUB, which DETERMINED-PROBLEM made for a hole on
+SPACE. Unless SUB is on SPACE itself, TERM is first checked on every row of P. One that fails
+there is noted and not offered, and what is returned is the problem that OTHERWISE makes: the
+one the route asked before there was this one, for the route to go on with."
+  (cond ((or (eq space (problem-space sub)) (satisfies-p p term))
+         (apply #'offer p term :evidence (or (problem-evidence sub) 0) keys))
+        (t (push (format nil "~a: ~a fits the ~d rows that determine it and not every row"
+                         (problem-label sub) term (problem-n sub))
+                 (search-notes *search*))
+           (funcall otherwise))))
+
 (defun aligned-route (p leaf unnest)
   "(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS, with ?keep given
-a wanted column by the leftmost alignment of the output to xs. UNNEST returns the space of the
-positions of xs, its map back and its index column; SELECT-ROUTE is given the same one, so the two
-problems share one bank."
+a wanted column: first on the positions of xs at which the output determines it, and then, if
+what is found there fails elsewhere, on every position by the leftmost alignment
+(KEPT-POSITIONS). UNNEST returns the space of the positions of xs, its map back and its index
+column; SELECT-ROUTE is given the same one, so a problem on every position shares its bank."
   (destructuring-bind (xs . column) leaf
-    (let ((target (problem-target p))
-          (index (bound-var (problem-depth p) :int)))
-      (sub-route
-       :aligned p (+ (price 'gather) (price 'where) (price 'length) (* 2 (term-size xs)))
-       (lambda ()
-         (multiple-value-bind (positions home index-column) (funcall unnest)
-           (and (plusp (space-n positions))
-                (let ((kept (map 'simple-vector #'leftmost-alignment target column))
-                      (slot (hole '?keep :bool)))
-                  (make-problem :label "keep, aligned" :space positions :type :bool
-                                :leaves (cons (cons index index-column)
-                                              (pulled-leaves home (problem-leaves p)))
-                                :bound (pulled-leaves home (problem-bound p))
-                                :depth (1+ (problem-depth p))
-                                :hole slot
-                                :construct (pull-back p (app 'gather xs (app 'where (app 'length xs)
-                                                                             (lam (list index) slot))))
-                                :target (map 'simple-vector (lambda (js j) (and (member j js) t))
-                                             (reindex home kept) index-column))))))
-       (lambda (sub)
-         (offer p (app 'gather xs (app 'where (app 'length xs)
-                                       (lam (list index) (problem-solution sub))))
-                :evidence (or (problem-evidence sub) 0)))))))
+    (let* ((index (bound-var (problem-depth p) :int))
+           (slot (hole '?keep :bool))
+           (build (lambda (keep) (app 'gather xs (app 'where (app 'length xs) (lam (list index) keep))))))
+      (flet ((ask (every-way)
+               (multiple-value-bind (positions home index-column) (funcall unnest)
+                 (let ((kept (map 'simple-vector (lambda (y s) (kept-positions y s every-way))
+                                  (problem-target p) column)))
+                   (determined-problem positions (map 'simple-vector #'svref (reindex home kept) index-column)
+                                       (cons (cons index index-column) (pulled-leaves home (problem-leaves p)))
+                                       (pulled-leaves home (problem-bound p))
+                                       :label (if every-way "keep, determined" "keep, aligned")
+                                       :type :bool :depth (1+ (problem-depth p))
+                                       :hole slot :construct (pull-back p (funcall build slot)))))))
+        (sub-route
+         :aligned p (+ (price 'gather) (price 'where) (price 'length) (* 2 (term-size xs)))
+         (lambda () (or (and *use-determined* (ask t)) (ask nil)))
+         (lambda (sub)
+           (offer-determined p sub (funcall unnest) (funcall build (problem-solution sub))
+                             (lambda () (ask nil)))))))))
 
 (defun where-route (p leaf)
   "(where (length xs) (lambda (j) ?keep)) for the sequence leaf XS, when the target is a list of
@@ -1634,25 +1690,44 @@ positions of xs in increasing order: ?keep has an exact target on the positions 
 
 ;;; --- the index row: (at xs ?j) ---
 
+(defun only-position (y xs)
+  "The position of XS that holds Y when one alone does, and NONE otherwise."
+  (let ((j (position y xs :test #'cell=)))
+    (if (and j (not (position y xs :test #'cell= :start (1+ j)))) j *none*)))
+
 (defun index-route (p leaf)
-  "(at xs ?j) for the sequence leaf XS: the requirement passes back through AT to the index. A
-class will do as ?j when, on every row, it is a position of xs at which xs has the wanted value.
-Under a tabulate the wanted value is an element of the output and ?j says where in xs it comes
-from, which is the plan's gather row. The index problem has P's space and leaves, so it is
-enumerated in P's bank: it costs one comparison for each integer class and no new enumeration."
+  "(at xs ?j) for the sequence leaf XS: the requirement passes back through AT to the index. On a
+row where one position alone of xs holds the wanted value, ?j is determined: it is that position.
+The index problem first has its wanted column on those rows (DETERMINED-PROBLEM). Where no row
+determines ?j, or what is found on those rows fails on another, or with *USE-DETERMINED* off, the
+problem has no wanted column: a class will do as ?j when, on every row, it is a position of xs
+at which xs has the wanted value. That problem has P's space and leaves, so it is enumerated in
+P's bank, at one comparison for each integer class. Under a tabulate the wanted value is an
+element of the output and ?j says where in xs it comes from, which is the plan's gather row."
   (destructuring-bind (xs . column) leaf
-    (declare (ignore column))
     (let ((slot (hole '?j :int)))
-      (sub-route
-       :index p (+ (price 'at) (term-size xs))
-       (lambda ()
-         (make-problem
-          :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
-          :depth (problem-depth p) :bound (problem-bound p)
-          :hole slot :rows (requirement-rows p)
-          :requirement (pull-back p (app 'at xs slot))))
-       ;; found ahead of its size, so held under the size-order rule
-       (lambda (sub) (offer p (app 'at xs (problem-solution sub)) :strict t :place (place sub)))))))
+      (flet ((forward ()
+               (make-problem
+                :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
+                :depth (problem-depth p) :bound (problem-bound p)
+                :hole slot :rows (requirement-rows p)
+                :requirement (pull-back p (app 'at xs slot)))))
+        (sub-route
+         :index p (+ (price 'at) (term-size xs))
+         (lambda ()
+           (or (and *use-determined*
+                    (determined-problem (problem-space p)
+                                        (map 'simple-vector #'only-position (problem-target p) column)
+                                        (problem-leaves p) (problem-bound p)
+                                        :label "index, determined" :type :int :depth (problem-depth p)
+                                        :hole slot :construct (pull-back p (app 'at xs slot))))
+               (forward)))
+         ;; found ahead of its size, so held under the size-order rule
+         (lambda (sub)
+           (let ((term (app 'at xs (problem-solution sub))))
+             (if (problem-target sub)
+                 (offer-determined p sub (problem-space p) term #'forward :strict t)
+                 (offer p term :strict t :place (place sub))))))))))
 
 ;;; --- the scan row ---
 

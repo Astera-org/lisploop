@@ -16,8 +16,8 @@
 ;;; (one for each row, word and class stored) are counted beside the cells.
 ;;;
 ;;;   sbcl --noinform --dynamic-space-size 16000 --script ida_bench.lisp kernel=DIR tasks=FILE out=FILE
-;;;        mode=leaf|rounds [absn=types|hand|handj|learned|learnedj|kernel6] [arm=types|tentative]
-;;;        [probe-cost=N] [scope=all|none] [filter=all|x4held] [budget=N] [shard=I/N] [limit=N]
+;;;        mode=leaf|rounds [absn=types|hand|handj|learned|learnedj|kernel6|words words=FILE] [arm=types|tentative]
+;;;        [probe-cost=N] [scope=all|none] [filter=all|x4held|x4kept] [budget=N] [shard=I/N] [limit=N]
 ;;;        [domain=kernel|tasks] [horizon=N]
 ;;;
 ;;;   horizon=N   in mode=rounds: a class is judged only when it is within N nodes of the bound
@@ -35,6 +35,7 @@
 (load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
 (load (merge-pathnames "reach.lisp" cl-user::*here*))
 (load (merge-pathnames "pool.lisp" cl-user::*here*))
+(load (merge-pathnames "words.lisp" cl-user::*here*))
 (in-package #:lisploop2)
 
 (defun arg (key &optional default) (cl-user::cmd-arg key default))
@@ -144,11 +145,13 @@ one round to the next would have spent at the least."
                 (and s (let ((slash (position #\/ s)))
                          (cons (parse-integer s :end slash) (parse-integer s :start (1+ slash)))))))
        (forms (read-forms (arg "tasks")))
-       (forms (if (string= (arg "filter" "all") "x4held")
-                  (let ((k -1))
+       ;; x4held: the held-out half of the battery tasks that the library covers (the odd ones);
+       ;; x4kept: the other half, kept for whatever an arm learns
+       (forms (if (member (arg "filter" "all") '("x4held" "x4kept") :test #'string=)
+                  (let ((k -1) (held (string= (arg "filter") "x4held")))
                     (loop for form in forms
                           when (every (lambda (name) (member name names)) (getf form :uses))
-                            when (oddp (incf k)) collect form))
+                            when (eq held (oddp (incf k))) collect form))
                   forms))
        (forms (if limit (subseq forms 0 (min limit (length forms))) forms))
        (*library* (cond ((string= scope "all") (copy-list names))
@@ -191,6 +194,7 @@ one round to the next would have spent at the least."
                                   ((string= name "handj") (merged (hand-features)))
                                   ((string= name "learned") (cons (boolean-feature) (learned)))
                                   ((string= name "learnedj") (merged (learned)))
+                                  ((string= name "words") (read-word-features (arg "words")))
                                   ((string= name "kernel6")
                                    (cons (boolean-feature) (vocabulary-features (build-vocabulary names))))
                                   (t (error "absn ~a?" name)))

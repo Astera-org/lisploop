@@ -4,7 +4,8 @@
 ;;;   sbcl --dynamic-space-size 20000 --script gates/alignment.lisp
 ;;;
 ;;; The route gives the predicate "which positions survive" a wanted column, by aligning the
-;;; output to the input leftmost (synth.lisp, ALIGNED-ROUTE). It is switched on and off on the
+;;; output to the input: where every alignment agrees, and after that leftmost (synth.lisp,
+;;; ALIGNED-ROUTE; before 7 December 2026 leftmost alone). It is switched on and off on the
 ;;; 16-spec ladder, on the 61 library tasks each alone, and on dedup_adj posed on rows that have
 ;;; equal neighbours (values 0, 1 and 2), where the conditional it finds is sized as a tree and
 ;;; by its distinct sub-terms.

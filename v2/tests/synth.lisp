@@ -386,6 +386,133 @@
       (check (or (null (outcome-program outcome))
                  (fits-rows-p (outcome-program outcome) task (task-rows task)))))))
 
+;;; Where a requirement determines its hole, the hole is asked for on those rows (*USE-DETERMINED*).
+
+(defun every-way-of-taking (short long)
+  "Each increasing list of positions of LONG whose elements, in order, are SHORT."
+  (labels ((walk (k from)
+             (if (= k (length short))
+                 (list '())
+                 (loop for j from from below (length long)
+                       when (cell= (svref long j) (svref short k))
+                         append (mapcar (lambda (rest) (cons j rest)) (walk (1+ k) (1+ j)))))))
+    (walk 0 0)))
+
+(deftest test-the-positions-that-an-output-determines
+  ;; the index: a position is determined where the wanted value stands once
+  (check-equal 1 (only-position 3 (vector 1 3 2)))
+  (check (none-p (only-position 3 (vector 3 1 3))))
+  (check (none-p (only-position 9 (vector 1 2))))
+  ;; selection: (1 2) is taken from (1 2 2 3) in two ways. Both keep the 1 and drop the 3, and
+  ;; they differ on the two 2s
+  (check-equal (vector t *none* *none* nil) (kept-positions (vector 1 2) (vector 1 2 2 3) t))
+  (check-equal (vector) (kept-positions (vector) (vector) t))
+  ;; the leftmost way alone, which is what the route asked before and falls back to
+  (check-equal (vector t t nil nil) (kept-positions (vector 1 2) (vector 1 2 2 3) nil))
+  ;; against every way written out, on sequences of few values so that most have several ways
+  (let ((state (sb-ext:seed-random-state 7)) (several 0))
+    (dotimes (trial 2000)
+      (let* ((long (coerce (loop repeat (random 8 state) collect (random 3 state)) 'simple-vector))
+             (short (coerce (loop for x across long when (zerop (random 2 state)) collect x) 'simple-vector))
+             (ways (every-way-of-taking short long))
+             (kept (kept-positions short long t)))
+        (when (rest ways) (incf several))
+        (check (loop for j below (length long)
+                     always (let ((in (count-if (lambda (way) (member j way)) ways)))
+                              (eq (svref kept j) (cond ((= in (length ways)) t) ((zerop in) nil) (t *none*))))))))
+    (check (> several 500))))
+
+(deftest test-a-problem-on-the-rows-that-determine-its-hole
+  (with-fresh-library
+    (let* ((*search* (make-search-state))
+           (space (make-space 4))
+           (x (var 'x :int))
+           (leaves (list (cons x (vector 10 11 12 13))))
+           (keys (list :label "part" :type :int)))
+      ;; two rows of four are determined: the problem is on those two, with the leaf moved to them
+      (let ((p (apply #'determined-problem space (vector 5 *none* 7 *none*) leaves '() keys)))
+        (check-equal 2 (problem-n p))
+        (check-equal (vector 5 7) (problem-target p))
+        (check-equal (vector 10 12) (cdr (first (problem-leaves p)))))
+      ;; every row: the problem is on the space itself, and so in its bank
+      (let ((p (apply #'determined-problem space (vector 5 6 7 8) leaves '() keys)))
+        (check (eq space (problem-space p)))
+        (check (eq leaves (problem-leaves p))))
+      ;; no row: there is nothing to ask
+      (check (null (apply #'determined-problem space (make-array 4 :initial-element *none*) leaves '() keys))))))
+
+(deftest test-the-index-is-asked-for-where-it-is-determined
+  (with-fresh-library
+    ;; The fourth element from the end. On the second, fifth and seventh rows the wanted value
+    ;; stands at several positions, so those rows do not say which. The others give ?j a wanted
+    ;; column, and the offset from the length is read off it. The answer holds on every row.
+    (let ((rows '((((4 4 4 4 9 1 2 3)) 9) (((1 2 1 2 1 2)) 1) (((7 5 3 1)) 7) (((0 8 6 2 5)) 8)
+                  (((3 3 9 3 3 3)) 9) (((2 6 4 1 7 5 8)) 1) (((5 1 5 1 5)) 1) (((9 2 8 3 7 4)) 8))))
+      (multiple-value-bind (program outcome task)
+          (solved-program 'fourth-last '((x0 (:seq :int))) :int rows :budget 100000)
+        (declare (ignorable outcome))
+        (check-equal '(at x0 (+ (length x0) -4)) (and program (term->sexp program)))
+        (check-equal 6 (and program (run-on program task (vector 5 6 6 6 6)))))
+      ;; checked forward alone, the index has to be spelled out, which that budget does not reach
+      (let ((*use-determined* nil))
+        (check (null (solved-program 'fourth-last '((x0 (:seq :int))) :int rows :budget 100000)))))
+    ;; A term that fits the rows that determine the index and fails on another is not offered,
+    ;; and that is no defect. It is noted, and the route goes on with the problem that has no
+    ;; wanted column, which looks at every row.
+    (let* ((*search* (make-search-state))
+           (refused (kernel-offers-refused *kernel*))
+           (task (read-task 'first-or-next '((x0 (:seq :int))) :int
+                            '((((5 7)) 5) (((4 9 2)) 4) (((8 1)) 8) (((1 6 6)) 6) (((2 7 7 3)) 7) (((9 0 3)) 9)
+                              (((3 8 8)) 8))))
+           (program (solve-rows task (task-rows task) 2000000))
+           (labels (mapcar #'problem-label (search-problems *search*))))
+      (check (and program (fits-rows-p program task (task-rows task))))
+      (check (find-if (lambda (note) (search "fits the 4 rows that determine it and not every row" note))
+                      (search-notes *search*)))
+      (check (member "index, determined" labels :test #'string=))
+      (check (member "index" labels :test #'string=))
+      (check-equal refused (kernel-offers-refused *kernel*)))))
+
+(deftest test-selection-is-asked-for-where-it-is-determined
+  (with-fresh-library
+    ;; All but the first element. Where the first value comes again, the leftmost way of taking
+    ;; the output keeps the first position, which is the one that was dropped. What is asked on
+    ;; the positions that every way keeps or drops is true of the predicate the rows were made
+    ;; from; what the leftmost way asks is not.
+    (flet ((asked (use)
+             (let* ((*search* (make-search-state)) (*use-determined* use)
+                    (task (read-task 'rest '((x0 (:seq :int))) '(:seq :int)
+                                     '((((3 3 5)) (3 5)) (((1 2 3 4)) (2 3 4)) (((7 7 7)) (7 7)) (((4 9)) (9))
+                                       (((6)) ()) (((2 8 2 8 1)) (8 2 8 1)) (((5 5 0 5)) (5 0 5)))))
+                    (program (solve-rows task (task-rows task) 2000000))
+                    (keep (find (if use "keep, determined" "keep, aligned") (search-problems *search*)
+                                :key #'problem-label :test #'string=)))
+               (values (and program (run-term program (list (cons 'x0 (vector 1 1 1 4)))))
+                       (problem-n keep)
+                       (every (lambda (wanted j) (eq wanted (plusp j)))
+                              (problem-target keep) (cdr (first (problem-leaves keep))))))))
+      (multiple-value-bind (value positions true) (asked t)
+        (check-equal (vector 1 1 4) value)
+        (check-equal 15 positions "of 22: the other seven could go either way")
+        (check true))
+      (multiple-value-bind (value positions true) (asked nil)
+        (check-equal (vector 1 1 4) value "the route that checks forward still finds it")
+        (check-equal 22 positions)
+        (check (not true))))
+    ;; The first element alone, on rows where its value comes again at once. No way of taking
+    ;; the output keeps a later position, and the first two could each be the one kept: what is
+    ;; determined is all "drop", and the predicate found on it keeps nothing, which is wrong.
+    ;; The route then asks by the leftmost way, which is the right one here.
+    (let* ((*search* (make-search-state))
+           (task (read-task 'first '((x0 (:seq :int))) '(:seq :int)
+                            '((((3 3 5)) (3)) (((7 7)) (7)) (((2 2 2 4)) (2)) (((5 5 1)) (5)) (((6 6 0 6)) (6))
+                              (((1 1)) (1)))))
+           (program (solve-rows task (task-rows task) 2000000))
+           (labels (mapcar #'problem-label (search-problems *search*))))
+      (check-equal (vector 9) (and program (run-term program (list (cons 'x0 (vector 9 9 8))))))
+      (check (find-if (lambda (note) (search "keep, determined" note)) (search-notes *search*)))
+      (check (member "keep, aligned" labels :test #'string=)))))
+
 (deftest test-one-bank-for-a-space-and-its-leaves
   (with-fresh-library
     ;; the two slots of a tuple are two requirements on one space with one set of leaves:

@@ -10,6 +10,9 @@ to nil and changes no other kernel source. The real runs were made under both: "
 rule at `a337350`, "off" is the same snapshot with the switch set to nil, which gives the cells of
 `56235e4` exactly (checked on X4: 1,629,470,704). The two give the same picture.
 
+Later the same day: the cheap-probe change was made in the kernel and committed (`d924c21`), and
+experiment 1 of the plan, a chooser for the words, was run on that commit. It is §8.
+
 ## 1. Verdict
 
 Item 3 bundles four proposals. They do not stand or fall together.
@@ -39,6 +42,15 @@ Three things the proposal did not see:
 
 Recommendation: take the cheap-probe change; do not put multi-step reach in the kernel yet; run
 the three overlay experiments of §7 first.
+
+**Since then (§8).** The cheap-probe change is in the kernel. Experiment 1 is done: a chooser that
+sees only the library finds merged words that do, on the mean of the four task sets, what the hand
+words do (0.65 and 0.66 of the leaf route's work against 0.66), with the same impostors, where
+the words scored the kernel's way gave 0.79. It is not even: 21% behind the hand words on the deep
+battery, 29% ahead on LF250. It needs the library functions in the grammar of words; the kernel's
+grammar alone gives 0.80. With restarts it still only matches arm 6 (0.66); with arm 6 on as well
+it gives 0.57. The recommendation stands: nothing for the kernel until the wake-up store
+(experiment 2) is measured.
 
 ## 2. Setup
 
@@ -325,7 +337,9 @@ is known, which is the part that is missing.
 **Now (no change to acceptance).** `observe-library` takes its probes from a bank of size 3: one
 token, 0 `cccc`, the vocabulary 88x cheaper, search cells against stock probes 0.2% worse at most
 (LF250, DreamCoder) and 1.5% to 1.7% better (X4). Gate with the bootstrap byte-compare and the X4
-baselines as usual. It only matters where arm 6 is switched on. I have not made the edit.
+baselines as usual. It only matters where arm 6 is switched on. *Done on 7 December, commit
+`d924c21`: tests pass, complexity unchanged at 2148, and the X4 gate with arm 6 gives 300 sound and
+2 impostors in 1,547,832,544 cells with the vocabulary at 6,774,614.*
 
 **Before any kernel work on multi-step reach, three overlay experiments, in this order.**
 
@@ -334,6 +348,10 @@ baselines as usual. It only matters where arm 6 is switched on. I have not made 
 | 1 | Can the kernel choose merged words as good as the hand ones? The learned ones are scored for one-step prediction and make 912 states. | Score a word set by what its merged bound drops for each read on sampled probe pairs (the measure of `graph_stats.lisp`), keeping the states few. Rerun §5.2. | learnedj reaches handj within 10% on all four datasets, with no more impostors than handj. |
 | 2 | Is the last-round figure real? | An overlay that wakes sleeping classes when the bound rises, in place of restarting. | Cells within 10% of the last-round rows. |
 | 3 | Can label work be cut? It takes back a third or more of what arm 6 saves today. | Label only the classes a pass will consult; one table read a value. | Arm 6's label share halves. |
+
+*Experiment 1 is done (§8): the test as written fails on the deep battery and passes on the other
+three sets; on the mean the chosen words equal the hand words. Experiments 2 and 3 wait, at your
+word.*
 
 If 1 fails, stop: the gain is a property of hand-written words. If 1 and 2 pass, the kernel change is
 a bound in the leaf route's store plus the word chooser. It then changes which program of a size is
@@ -344,6 +362,231 @@ guarantee is already gone, so the cost is the few changed programs counted in §
 many, because their answers come from banks with no wanted column. Reaching those needs a wanted
 column for the fold "step" and "keep" problems, which is a different mechanism from a vocabulary.
 
-## 8. Reproduction
+## 8. Experiment 1: words chosen from the library
+
+Kernel `d924c21` (probes of size 3, size order off), read from `git archive`. Everything here is
+an overlay: `words.lisp`, `words_bench.lisp`, and one more value of `absn=` in `ida_bench.lisp`.
+The leaf-route baselines and the four reference arms of §5.2 were run again on this commit and
+give the figures of §5.2 to the last digit.
+
+### 8.1 The chooser
+
+It sees the library and nothing else: no task, no answer.
+
+- **Candidates.** A word is a small term over one value `w` that gives between two and eight
+  labels on 512 values drawn from the probes. Pool K is `candidate-words` of `vocab.lisp` as it
+  stands (`length at + - * / mod < = try`, constants 0, 1, 2, five nodes): 39 words for a sequence,
+  72 for an integer, 0.7 million cells. Pool KL adds the 51 library functions to that grammar and
+  lets a part of a word be a sequence, to four nodes: 584 and 75 words, 121 million cells. This is
+  the "unfreezing" of `topological_synthesis.md` §6.2 item 3. A Boolean has one candidate, itself.
+- **The judge: the search, replayed on tasks the library makes.** Twenty banks are built as
+  `new-shared-bank` builds one (grammar and library), each on 8 made-up rows with the leaves of
+  `observe-library` (two sequences, two integers), and enumerated to size 4 with every candidate
+  recorded: 67 million cells, 397,141 classes. From each bank 25 classes of size 4 are drawn to be
+  the wanted column in turn. For each one the judge replays the round R = 4 with the filter on:
+  a class is stored when the classes of its own term are awake, is labelled then, and sleeps when
+  its size and H exceed R; a smaller candidate is evaluated when its arguments are awake; a
+  candidate of size 4 and of the wanted type is compared row by row to the first difference when
+  its arguments are awake. **Cost** is the cells still spent and the label reads, over the cells
+  with no filter. **Loss** is the share of the 500 wanted columns that a class of their own term,
+  asleep, puts out of reach. The graph is drawn from the probes of §5.2 and the banks from other
+  random rows, so the loss is measured on programs the graph has not seen.
+- **The choice.** Greedy: add the word that lowers the cost most among those that keep the loss
+  within a limit; stop when none lowers it. The words of a kind are merged into one state, as
+  `handj` is.
+
+What is set by hand: the limit on loss (0, 0.02 and 0.05 are all shown; 0 needs no number and is
+the one I would keep); 20 banks, 8 rows, size 4, 25 wanted columns a bank; 512 sampled values; four
+nodes for a word with the library in it; a ceiling of 700 states on a set, for speed, which passed
+over one candidate in one of the eleven choices made here. The kernel's own limits (eight labels, five nodes,
+the constants) are as they were. There is no threshold of repetition and no count of words.
+
+### 8.2 The judge agrees with the real test
+
+| Words | Judge: cost | Judge: loss | Real, X4 held-out | Real, deep |
+|:--|--:|--:|--:|--:|
+| Types only | 1.000 | 0 | 1.147 | 1.028 |
+| Hand words (`handj`) | 0.425 | 2.6% | 0.703 | 0.526 |
+| Kernel-scored words (`learnedj`) | 0.474 | 19.0% | 0.833 | 0.685 |
+| Chosen from K, loss 0 | 0.619 | 0 | 0.883 | 0.797 |
+| Chosen from K, loss within 0.02 | 0.588 | 1.6% | 0.886 | 0.830 |
+| Chosen from K, loss within 0.05 | 0.491 | 5.0% | 0.804 | 0.700 |
+| Chosen from KL, loss 0 | 0.484 | 0 | 0.721 | 0.639 |
+| Chosen from KL, loss within 0.02 | 0.461 | 1.8% | 0.717 | 0.628 |
+| Chosen from KL, loss within 0.05 | 0.402 | 5.0% | 0.681 | 0.518 |
+
+The real columns are §8.4's. The judge puts the six chosen sets and the hand words in nearly the
+order the real test does on these two sets, and its loss for the hand words (2.6%; 4.0% and 3.4%
+on two other draws) is what the ceiling audit of §4 counted on X4 (14 answers of 347). It does not
+price loss: the words scored the kernel's way cost little on the judge and a great deal in the
+search, and that is why the limit on loss is needed. A first judge, built on random pools of
+columns in place of banks, gave no signal at all (hand words 0.994 against 0.998 for none).
+
+### 8.3 The words it chose
+
+From KL with no loss, the main run:
+
+| Word | What it reads | Labels |
+|:--|:--|--:|
+| `(length (take3 (init w)))` | the length less one, to 3 | 4 |
+| `(/ 2 (min_el w))` | the least element: -2 or less, -1, 0 or none, 1, 2, 3 or more | 6 |
+| `(count_even (filter_neg w))` | how many elements are negative and even | 6 |
+| `(length (drop2 (evens_idx w)))` | a second, coarser reading of the length | 3 |
+| `(/ (+ 2 2) w)`, for an integer | its sign, and its size to 5 | 8 |
+
+56 states for a sequence (the hand words make 89) and 8 for an integer (11). With another seed for
+the play banks: `(length (take3 (init w)))`, `(length (filter_odd w))`, `(< (min_el w) 0)`,
+`(length (take3 (filter_even w)))`, `(length (take3 (drop2 w)))`, and for an integer
+`(/ (+ 2 2) w)` and `(/ w (/ w 2))`: 63 and 11 states. Both sets read what three of the four hand
+words read: a capped length, the sign of the elements through the least of them, their parity
+through a count. The fourth, order, is in the pool as `(= w (running_max w))` and was never taken;
+it is also the hand word that does least alone (0.92 on the judge). From K the choice is
+`(/ (length w) 2)`, `(/ 2 (at w 0))`, `(mod (at w 1) 2)` and `(/ (+ 2 2) w)`: that grammar can
+read an element at a place, and nothing about all of them.
+
+### 8.4 The real test
+
+Leaf route, rounds with restarts as in §5.2, 50,000,000 cells a task, label reads counted. Cells
+and reads over the leaf route's cells, on the tasks sound in both:
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 | Mean |
+|:--|--:|--:|--:|--:|--:|
+| Leaf route: sound / impostors | 306 / 2 | 193 / 18 | 122 / 2 | 74 / 1 | |
+| Leaf route: cells | 1,295,781,543 | 5,389,547,307 | 3,394,634,640 | 8,846,630,870 | |
+| Arm 6 (one step, no restarts) | 0.686 | 0.697 | 0.546 | 0.695 | 0.656 |
+| Rounds, types only | 1.147 | 1.028 | 1.372 | 1.027 | 1.144 |
+| Rounds, hand words | 0.703 | 0.526 | 0.679 | 0.722 | 0.658 |
+| Rounds, kernel-scored words | 0.833 | 0.685 | 0.831 | 0.790 | 0.785 |
+| Rounds, chosen from K, loss 0 | 0.883 | 0.797 | 1.011 | 0.525 | 0.804 |
+| **Rounds, chosen from KL, loss 0** | **0.721** | **0.639** | **0.721** | **0.511** | **0.648** |
+| The same, second seed of play banks | 0.766 | 0.624 | 0.761 | 0.484 | 0.659 |
+| Rounds, chosen from KL, loss within 0.02 | 0.717 | 0.628 | 0.754 | 0.721 | 0.705 |
+| Rounds, chosen from KL, loss within 0.05 | 0.681 | 0.518 | 0.882 | 0.674 | 0.689 |
+| Rounds, chosen from KL (loss 0), and arm 6 | 0.692 | 0.543 | 0.565 | 0.459 | 0.565 |
+| Rounds, hand words, and arm 6 (§5.2) | 0.659 | 0.463 | 0.637 | 0.691 | 0.613 |
+
+The last round alone, over the last round of the types-only rounds, on the tasks sound in all three
+(an estimate of what a store that kept its classes between rounds would spend):
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Hand words | 0.591 | 0.511 | 0.597 | 0.668 |
+| Kernel-scored words | 0.694 | 0.644 | 0.711 | 0.596 |
+| Chosen from KL, loss 0 | 0.622 | 0.589 | 0.508 | 0.412 |
+| The same, second seed | 0.657 | 0.611 | 0.567 | 0.407 |
+| Chosen from KL (loss 0), and arm 6 | 0.569 | 0.518 | 0.503 | 0.448 |
+
+Whole sets, sound / impostors, then programs that differ from the leaf route's and how many of
+those are larger:
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|:--|:--|:--|:--|
+| Leaf route | 306 / 2 | 193 / 18 | 122 / 2 | 74 / 1 |
+| Arm 6 | 309 / 2; 12, 2 larger | 197 / 18; 8, 2 | 125 / 2; 4, 1 | 73 / 1; 3, 2 |
+| Hand words | 308 / 3; 8, 4 larger | 193 / 17; 10, 6 | 125 / 2; 4, 1 | 75 / 1; 2, 2 |
+| Kernel-scored words | 305 / 6; 28, 10 larger | 188 / 19; 20, 8 | 120 / 2; 5, 3 | 76 / 1; 3, 3 |
+| Chosen from KL, loss 0 | 307 / 3; 7, 4 larger | 192 / 18; 7, 4 | 125 / 2; 2, 1 | 76 / 1; 3, 2 |
+| The same, second seed | 307 / 3; 7, 5 larger | 191 / 18; 6, 5 | 126 / 2; 4, 3 | 77 / 1; 2, 2 |
+| Chosen from KL, loss within 0.05 | 307 / 3; 10, 5 larger | 192 / 21; 11, 5 | 125 / 2; 7, 3 | 76 / 1; 2, 2 |
+| Chosen from KL (loss 0), and arm 6 | 307 / 4; 14, 4 larger | 194 / 17; 10, 4 | 126 / 1; 4, 1 | 75 / 1; 4, 2 |
+
+Two practice sets, used to choose between variants of the judge so that the choice was not made on
+the test sets: the kept half of X4 (340 tasks) and 300 fresh deep tasks that share no program with
+the deep battery.
+
+| Arm | X4 kept | Deep practice |
+|:--|--:|--:|
+| Leaf route: sound / impostors; cells | 311 / 6; 1,302,740,697 | 204 / 13; 4,926,133,192 |
+| Arm 6 | 0.776 | 0.723 |
+| Rounds, hand words | 0.764 | 0.691 |
+| Rounds, kernel-scored words | 0.943 | 0.927 |
+| Chosen from KL, loss 0 (banks as above) | 0.832 | 0.728 |
+| The same, second seed | 0.875 | 0.757 |
+| Chosen, loss within 0.05 | 0.775 | 0.690 |
+| Chosen, loss 0, banks of one sequence to size 4 | 0.873 | 0.764 |
+| Chosen, loss 0, banks of one sequence to size 5 | 0.842 | 0.733 |
+| Chosen from KL (loss 0), and arm 6 | 0.813 | 0.673 |
+
+All but two of the tasks take sequences and no integer (the two are DreamCoder's), and three in
+four take a single sequence: 895 of the 1,200 in the X4 battery file, 214 of the 300 deep, 215 of
+DreamCoder's 217, all of LF250. So I tried play banks of one sequence in place of the leaves of
+`observe-library`. They chose no better on the practice sets and I did not take them to the test
+sets.
+
+### 8.5 Reading
+
+- **Against the test I set** (within 10% of the hand words on all four sets, no more impostors):
+  it fails. The main run is 3% behind on X4, 6% behind on DreamCoder, 29% ahead on LF250, and 21%
+  behind on the deep battery, with 18 impostors there against 17 (the leaf route has 18). The
+  second seed is 9% and 12% behind on X4 and DreamCoder and 19% behind on deep. On the practice
+  sets the two seeds are 9% and 15%, 5% and 10% behind.
+- **Against the question** (are the gains a property of hand-written words?): no. On the mean of
+  the four sets the chosen words give 0.648 and 0.659, the hand words 0.658, the kernel-scored
+  words 0.785. The chooser was given no task and it arrived at length, sign and parity.
+- **The library has to be in the word grammar.** Chosen from the kernel's grammar the mean is 0.80.
+- **Loss 0 is the setting to keep.** Allowing loss lowers the judge's cost and the cells on X4 and
+  deep, and it costs elsewhere: at 0.05, 0.882 on DreamCoder and 21 impostors on deep.
+- **It still only matches arm 6 with restarts** (0.648 against 0.656). The chosen words with arm 6
+  on give 0.565, which is 14% under arm 6 alone, all of it on deep and LF250 (0.692 against 0.686
+  on X4, 0.565 against 0.546 on DreamCoder). Only the deep gain is solid: 0.543 against 0.697,
+  0.533 against 0.680 without the five largest tasks, 0.72 against 0.86 at the median. On LF250
+  it is 0.459 against 0.695 and, without the five largest tasks, 0.635 against 0.646. The
+  last-round rows say a store that kept its classes would do better than that; they are an
+  estimate, and experiment 2 is what would test it.
+- **Three tasks carry DreamCoder and LF250.** The three largest are 39% to 53% of the cells of the
+  tasks sound in both. Without them the rounds arms cost more than the leaf route on DreamCoder
+  (hand words 1.10, chosen 1.27; arm 6 is 0.89), and the median DreamCoder task costs 6% to 10%
+  more under the rounds arms. The advantage of the chosen words on LF250 does hold without its
+  largest one, three or five tasks (0.52, 0.58, 0.50 against 0.73, 0.69, 0.63). X4 and deep do
+  not hang on a few tasks: the gap on deep is the same without the largest five (0.63 against
+  0.54) and at the median (0.75 against 0.67).
+- **Seeds matter by 2% to 6%.** The two seeds of play banks give different words and 0.721 and
+  0.766 on X4. A rerun with the same seed gives the same files.
+
+**Cost of choosing.** Probes 2.1 million cells (any rounds arm needs them); play banks 67 million;
+candidates of KL 121 million, and 146 million evaluations of a word's nodes to label the 62,546
+sequences in hand; then six passes over the 660 candidates, about 3,900 judgings of a set, 32
+seconds on 24 threads, which no ledger counts. In all about 340 million cells and ten to fifteen
+minutes of one processor, once for a library, against 6.8 million cells and 0.3 seconds for the
+kernel's vocabulary, and against the 1,296 million cells and about two minutes of the whole leaf
+route on X4 held-out. From K it is 12 million cells and 5 seconds. The judging is the cost to cut
+first: it grows with the wanted columns and the candidates.
+
+**Complexity.** `words.lisp` is 213 points (`cccc`, largest function 79); `vocab.lisp`, the whole
+of the kernel's vocabulary, is 212. The replay is 50, the play banks 35, the greedy choice 18, the
+library's words 10. About 60 of the 213 repeat the graph, the distances and the merging of labels
+of `reach.lisp` in a faster form. So in the kernel the chooser would be about 150 points on top of
+the bound and the rounds of §6 (about 235): near 385 in all, 18% of the kernel, for a mechanism
+that so far matches arm 6.
+
+### 8.6 Are these only one-argument functions?
+
+No, but the functions of two arguments count for little.
+
+- A **word** always reads one value.
+- **Exp C2** used 25 library functions of one argument and nothing else.
+- **Arm 6** in the kernel keeps a table for a candidate's own operator whatever its arity (one to
+  three arguments, read on all their labels together), and looks at the next step only when that
+  step has one argument. A type that a two-argument function accepts passes freely.
+- **The bound of this report** has every operator of the bank: 40 of one argument and 25 of two
+  (12 of the 51 library functions take two). A two-argument operator gives an edge for each
+  argument, and the other argument's label is ignored: the edge says only that some partner was
+  seen to take this label there. That is why one such operator joins nearly every label to every
+  other at two nodes, and why the per-word bound of §3 is empty. The play banks of the chooser hold
+  the same 65 operators.
+- A bound that also asks for a partner in the bank with a label the probes showed is written
+  (`handj+` in the ceiling audit). On X4 it kept 0.672 where `handj` kept 0.727 and lost 28
+  answers where `handj` lost 14. It has not been run in the rounds test.
+
+### 8.7 What this changes
+
+Experiment 1 no longer blocks: words of hand quality can be had from the library, at a price. What
+is unproven is the larger claim, that many-step reach beats the one-step arm the kernel already
+has. With restarts it does not. The two things that could show it are experiment 2 (a store that
+wakes classes in place of restarting) and the combination with arm 6, which is already 14% under
+arm 6 on the mean. I would run experiment 2 next, on the chosen words and not the hand ones, and
+would not write the chooser into the kernel before it.
+
+## 9. Reproduction
 
 `docs/multistep_reach/README.md` lists the files and the commands. Cells are exact and repeat.

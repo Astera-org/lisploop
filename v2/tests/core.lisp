@@ -111,6 +111,15 @@
     (check (fuel-out-p (run-term (pt '(try (fold 0 (lambda (acc e) (+ acc e)) xs) 0)) env :fuel 3)))
     ;; a length that no fuel could pay for is cut off, and no sequence of that length is allocated
     (check (fuel-out-p (run-term (pt '(tabulate (* 1000000 (* 1000000 x)) (lambda (i) i))) env :fuel 1000)))
+    ;; a product that no fuel could pay for is not made: a step that squares what it is given
+    ;; doubles its length at each element, and 40 doublings is more memory than there is
+    (let ((squares (pt '(fold 3 (lambda (acc e) (* acc acc)) xs)))
+          (forty (make-array 40 :initial-element 0)))
+      (check (fuel-out-p (run-term squares `((xs . ,forty)))))
+      (check-equal (expt 3 (expt 2 10)) (values (run-term squares `((xs . ,(subseq forty 0 10)))))
+                   "a long product within the fuel is made")
+      (check-equal 21 (nth-value 1 (run-term squares `((xs . ,(subseq forty 0 10)))))
+                   "and costs one unit, as any product does"))
     ;; the same when a bank evaluates by column, where each cell has its own fuel
     (define-function 'count-up '(n) '(:int) '(tabulate n (lambda (i) i)))
     (let ((buffer (make-array 3)))

@@ -159,18 +159,28 @@ not a field, and division by MODULAR-INVERSE would be wrong there."
       (error "~s is not a field: ~s is not a prime" type p))
     p))
 
-(defun numeric-maker (int-fn)
-  "A maker for a two-argument arithmetic operator: INT-FN on the integers, and INT-FN followed by
-reduction modulo p on the field of p elements."
+(defun numeric-maker (field-fn &optional (int-fn field-fn))
+  "A maker for a two-argument arithmetic operator: INT-FN on the integers, and FIELD-FN followed
+by reduction modulo p on the field of p elements."
   (lambda (bindings)
     (let ((type (cdr (assoc '?n bindings))))
       (if (eq type :int)
           int-fn
           (let ((p (field-modulus type)))
-            (lambda (a b) (mod (funcall int-fn a b) p)))))))
+            (lambda (a b) (mod (funcall field-fn a b) p)))))))
+
+(defun times (a b)
+  "A times B on the integers. Multiplying takes the words of A times the words of B, and a product
+that would take more than the fuel that is left is not made: it is the out-of-fuel cell. A step
+that squares its accumulator doubles its length at each element, and at one unit a step a fold of
+it over 30 elements ran for minutes within the fuel of one cell. No product is charged for its
+length, so a search that makes no such product costs what it did."
+  (if (> (* (ash (integer-length a) -6) (ash (integer-length b) -6)) (- *fuel* *spent*))
+      *fuel-out*
+      (* a b)))
 
 (define-op '+ '(?n ?n) '?n (numeric-maker #'+))
-(define-op '* '(?n ?n) '?n (numeric-maker #'*))
+(define-op '* '(?n ?n) '?n (numeric-maker #'* #'times))
 (define-op '- '(?n ?n) '?n (numeric-maker #'-))
 
 ;;; Division on the integers rounds down, as MOD does and as Python's `//` and `%` do, so
