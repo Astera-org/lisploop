@@ -1,0 +1,71 @@
+[0.1 s] probes: 141,599 observations, 2,089,850 cells; values #(27762 360 2); 65 operators, 90 slots
+[2.2 s] play: 20 banks to size 4, 67,463,748 cells, 397,141 classes, 816,970 candidates, 500 wanted columns; values (62546 439 2)
+[2.2 s] bound by types: #2A((1 1) (2 1) (3 3))
+[2.2 s] pool k, seq: 39 candidates, 244,736 cells
+[2.4 s] pool k, int: 72 candidates, 463,680 cells
+[2.4 s] pool k: 112 words labelled, 11,782,816 word nodes evaluated
+[4.8 s] pool kl, seq: 584 candidates, 119,695,529 cells
+[43.5 s] pool kl, int: 75 candidates, 1,406,695 cells
+[43.5 s] pool kl: 660 words labelled, 146,199,438 word nodes evaluated
+types                  cost 1.0000 (kept 1.0000, reads 0.0000), loss 0.0000, labels (1 1 1)
+truth                  cost 1.0002 (kept 1.0000, reads 0.0002), loss 0.0000, labels (1 1 2)
+handj                  cost 0.4245 (kept 0.3707, reads 0.0538), loss 0.0260, labels (89 11 2)
+handj, sequences       cost 0.4671 (kept 0.4262, reads 0.0409), loss 0.0220, labels (89 1 2)
+  length to 4          cost 0.7111 (kept 0.6966, reads 0.0145), loss 0.0000, labels (5 1 2)
+  parities present     cost 0.7521 (kept 0.7376, reads 0.0145), loss 0.0000, labels (4 1 2)
+  signs present        cost 0.8133 (kept 0.7988, reads 0.0145), loss 0.0000, labels (4 1 2)
+  order                cost 0.9217 (kept 0.9072, reads 0.0145), loss 0.0000, labels (4 1 2)
+  parity               cost 1.0066 (kept 1.0000, reads 0.0066), loss 0.0000, labels (1 2 2)
+  sign                 cost 1.0066 (kept 1.0000, reads 0.0066), loss 0.0000, labels (1 3 2)
+  size to 4            cost 1.0037 (kept 0.9971, reads 0.0066), loss 0.0000, labels (1 5 2)
+learnedj               cost 0.4741 (kept 0.3844, reads 0.0898), loss 0.1900, labels (912 34 2)
+learned words: (/ (length w) 2); (/ 2 (length w)); (/ 2 (at w 0)); (/ 2 (at w 1)); (/ 2 (at w 2)); (mod (at w 2) 2); (/ (+ 2 2) w); (mod w (+ 2 2)); (/ (mod w 2) w); (mod w (mod 2 w)); (mod w (+ 1 2)); (= 2 (/ w 2))
+[46.4 s] references
+pool k, 112 candidates (12,491,232 cells to make and label them), loss within 0:
+  + seq (/ (length w) 2): cost 0.7580 (kept 0.7437, reads 0.0143), loss 0.0000, labels (5 1 1)
+  + seq (/ 2 (at w 0)): cost 0.7093 (kept 0.6819, reads 0.0274), loss 0.0000, labels (30 1 1)
+  + int (/ (+ 2 2) w): cost 0.6442 (kept 0.6139, reads 0.0302), loss 0.0000, labels (30 8 1)
+  + seq (mod (at w 1) 2): cost 0.6191 (kept 0.5793, reads 0.0397), loss 0.0000, labels (54 8 1)
+chosen                 cost 0.6191 (kept 0.5793, reads 0.0397), loss 0.0000, labels (54 8 1)
+4 words in 5.2 s
+pool k, 112 candidates (12,491,232 cells to make and label them), loss within 0.02:
+  + seq (/ (length w) 2): cost 0.7580 (kept 0.7437, reads 0.0143), loss 0.0000, labels (5 1 1)
+  + seq (/ 2 (at w 0)): cost 0.7093 (kept 0.6819, reads 0.0274), loss 0.0000, labels (30 1 1)
+  + int (/ (+ 2 2) w): cost 0.6442 (kept 0.6139, reads 0.0302), loss 0.0000, labels (30 8 1)
+  + seq (< (at w 2) 0): cost 0.5888 (kept 0.5507, reads 0.0381), loss 0.0060, labels (59 8 1)
+  + seq (= 1 (at w 2)): cost 0.5876 (kept 0.5389, reads 0.0487), loss 0.0160, labels (81 8 1)
+chosen                 cost 0.5876 (kept 0.5389, reads 0.0487), loss 0.0160, labels (81 8 1)
+5 words in 6.1 s
+pool k, 112 candidates (12,491,232 cells to make and label them), loss within 0.05:
+  + seq (/ (length w) 2): cost 0.7580 (kept 0.7437, reads 0.0143), loss 0.0000, labels (5 1 1)
+  + seq (/ 2 (at w 0)): cost 0.7093 (kept 0.6819, reads 0.0274), loss 0.0000, labels (30 1 1)
+  + seq (/ 2 (at w 1)): cost 0.6059 (kept 0.5702, reads 0.0357), loss 0.0240, labels (144 1 1)
+  + int (/ (+ 2 2) w): cost 0.5346 (kept 0.4981, reads 0.0365), loss 0.0320, labels (144 8 1)
+  + seq (= 2 (at w 2)): cost 0.4912 (kept 0.4458, reads 0.0454), loss 0.0500, labels (279 8 1)
+    (1 candidates passed over: more labels than the limit)
+chosen                 cost 0.4912 (kept 0.4458, reads 0.0454), loss 0.0500, labels (279 8 1)
+5 words in 6.4 s
+pool kl, 660 candidates (267,301,662 cells to make and label them), loss within 0:
+  + seq (length (take3 (init w))): cost 0.7437 (kept 0.7294, reads 0.0143), loss 0.0000, labels (4 1 1)
+  + seq (/ 2 (min_el w)): cost 0.6339 (kept 0.6084, reads 0.0255), loss 0.0000, labels (24 1 1)
+  + int (/ (+ 2 2) w): cost 0.5641 (kept 0.5361, reads 0.0280), loss 0.0000, labels (24 8 1)
+  + seq (count_even (filter_neg w)): cost 0.5125 (kept 0.4773, reads 0.0351), loss 0.0000, labels (35 8 1)
+  + seq (length (drop2 (evens_idx w))): cost 0.4842 (kept 0.4410, reads 0.0432), loss 0.0000, labels (56 8 1)
+chosen                 cost 0.4842 (kept 0.4410, reads 0.0432), loss 0.0000, labels (56 8 1)
+5 words in 31.7 s
+pool kl, 660 candidates (267,301,662 cells to make and label them), loss within 0.02:
+  + seq (length (take3 (init w))): cost 0.7437 (kept 0.7294, reads 0.0143), loss 0.0000, labels (4 1 1)
+  + seq (/ 2 (min_el w)): cost 0.6339 (kept 0.6084, reads 0.0255), loss 0.0000, labels (24 1 1)
+  + seq (count_even (take3 (shift1 w))): cost 0.5183 (kept 0.4856, reads 0.0328), loss 0.0180, labels (67 1 1)
+  + int (/ (+ 2 2) w): cost 0.4705 (kept 0.4335, reads 0.0371), loss 0.0180, labels (67 8 1)
+  + int (mod w 2): cost 0.4606 (kept 0.4203, reads 0.0403), loss 0.0180, labels (67 12 1)
+chosen                 cost 0.4606 (kept 0.4203, reads 0.0403), loss 0.0180, labels (67 12 1)
+5 words in 32.3 s
+pool kl, 660 candidates (267,301,662 cells to make and label them), loss within 0.05:
+  + seq (length (take3 (init w))): cost 0.7437 (kept 0.7294, reads 0.0143), loss 0.0000, labels (4 1 1)
+  + seq (/ 2 (min_el w)): cost 0.6339 (kept 0.6084, reads 0.0255), loss 0.0000, labels (24 1 1)
+  + seq (count_even w): cost 0.4980 (kept 0.4657, reads 0.0323), loss 0.0360, labels (88 1 1)
+  + int (/ (+ 2 2) w): cost 0.4496 (kept 0.4130, reads 0.0366), loss 0.0360, labels (88 8 1)
+  + seq (length (take2 (filter_pos w))): cost 0.4022 (kept 0.3575, reads 0.0447), loss 0.0500, labels (145 8 1)
+chosen                 cost 0.4022 (kept 0.3575, reads 0.0447), loss 0.0500, labels (145 8 1)
+5 words in 34.3 s

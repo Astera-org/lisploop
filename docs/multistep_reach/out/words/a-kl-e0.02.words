@@ -1,0 +1,5 @@
+(:kind :seq :term (length (take3 (init w))) :cells ((2 . 0) (3 . 1) (1 . 2) (0 . 3)))
+(:kind :seq :term (/ 2 (min_el w)) :cells ((-1 . 0) (1 . 1) (:no-value . 2) (2 . 3) (0 . 4) (-2 . 5)))
+(:kind :seq :term (count_even (take3 (shift1 w))) :cells ((0 . 0) (1 . 1) (3 . 2) (2 . 3)))
+(:kind :int :term (/ (+ 2 2) w) :cells ((:no-value . 0) (4 . 1) (1 . 2) (0 . 3) (2 . 4) (-2 . 5) (-1 . 6) (-4 . 7)))
+(:kind :int :term (mod w 2) :cells ((0 . 0) (1 . 1)))

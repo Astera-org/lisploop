@@ -1,0 +1,4 @@
+(:kind :seq :term (/ (length w) 2) :cells ((1 . 0) (2 . 1) (3 . 2) (0 . 3) (4 . 4)))
+(:kind :seq :term (/ 2 (at w 0)) :cells ((-1 . 0) (-2 . 1) (0 . 2) (1 . 3) (2 . 4) (:no-value . 5)))
+(:kind :int :term (/ (+ 2 2) w) :cells ((:no-value . 0) (4 . 1) (1 . 2) (0 . 3) (2 . 4) (-2 . 5) (-1 . 6) (-4 . 7)))
+(:kind :seq :term (mod (at w 1) 2) :cells ((1 . 0) (0 . 1) (:no-value . 2)))

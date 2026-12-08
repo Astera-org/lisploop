@@ -1,0 +1,154 @@
+Leaf-route rounds test with chosen words. Kernel d924c21 (size order off, probes of size 3), 50,000,000 cells a task.
+Baseline of every ratio: the leaf route alone. Test sets, then practice sets (the kept half of X4; 300 fresh deep tasks).
+
+| Cells and label reads over the leaf route, tasks sound in both | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route: sound / impostors / not determined / unsolved | 306 / 2 / 22 / 9 | 193 / 18 / 23 / 66 | 122 / 2 / 15 / 78 | 74 / 1 / 8 / 167 |
+| Leaf route: cells | 1,295,781,543 | 5,389,547,307 | 3,394,634,640 | 8,846,630,870 |
+| Arm 6 (one step, no restarts) | 0.686 | 0.697 | 0.546 | 0.695 |
+| Rounds, types only | 1.147 | 1.028 | 1.372 | 1.027 |
+| Rounds, hand words | 0.703 | 0.526 | 0.679 | 0.722 |
+| Rounds, kernel-scored words | 0.833 | 0.685 | 0.831 | 0.790 |
+| Rounds, chosen, kernel grammar, loss 0 | 0.883 | 0.797 | 1.011 | 0.525 |
+| Rounds, chosen, kernel grammar, loss 0.02 | 0.886 | 0.830 | 1.102 | 0.656 |
+| Rounds, chosen, kernel grammar, loss 0.05 | 0.804 | 0.700 | 0.775 | 0.841 |
+| Rounds, chosen, library grammar, loss 0 | 0.721 | 0.639 | 0.721 | 0.511 |
+| the same, second self-play seed | 0.766 | 0.624 | 0.761 | 0.484 |
+| Rounds, chosen, library grammar, loss 0.02 | 0.717 | 0.628 | 0.754 | 0.721 |
+| Rounds, chosen, library grammar, loss 0.05 | 0.681 | 0.518 | 0.882 | 0.674 |
+| Rounds, chosen (library grammar, loss 0) and arm 6 | 0.692 | 0.543 | 0.565 | 0.459 |
+
+| Last round alone, over the last round of the control | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Control: rounds, types only (over the leaf route) | 0.909 | 0.889 | 0.991 | 0.879 |
+| Rounds, hand words | 0.591 | 0.511 | 0.597 | 0.668 |
+| Rounds, kernel-scored words | 0.694 | 0.644 | 0.711 | 0.596 |
+| Rounds, chosen, kernel grammar, loss 0 | 0.782 | 0.750 | 0.704 | 0.506 |
+| Rounds, chosen, kernel grammar, loss 0.02 | 0.790 | 0.767 | 0.766 | 0.611 |
+| Rounds, chosen, kernel grammar, loss 0.05 | 0.706 | 0.626 | 0.633 | 0.651 |
+| Rounds, chosen, library grammar, loss 0 | 0.622 | 0.589 | 0.508 | 0.412 |
+| the same, second self-play seed | 0.657 | 0.611 | 0.567 | 0.407 |
+| Rounds, chosen, library grammar, loss 0.02 | 0.626 | 0.560 | 0.550 | 0.554 |
+| Rounds, chosen, library grammar, loss 0.05 | 0.576 | 0.509 | 0.539 | 0.504 |
+| Rounds, chosen (library grammar, loss 0) and arm 6 | 0.569 | 0.518 | 0.503 | 0.448 |
+
+| Whole set: sound / impostors, cells and reads over the leaf route | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route | 306 / 2, 1.000 | 193 / 18, 1.000 | 122 / 2, 1.000 | 74 / 1, 1.000 |
+| Arm 6 (one step, no restarts) | 309 / 2, 0.777 | 197 / 18, 0.910 | 125 / 2, 0.942 | 73 / 1, 0.990 |
+| Rounds, types only | 304 / 3, 1.008 | 185 / 18, 0.994 | 121 / 2, 1.007 | 74 / 1, 1.001 |
+| Rounds, hand words | 308 / 3, 0.735 | 193 / 17, 0.918 | 125 / 2, 1.020 | 75 / 1, 1.047 |
+| Rounds, kernel-scored words | 305 / 6, 0.878 | 188 / 19, 1.017 | 120 / 2, 1.134 | 76 / 1, 1.078 |
+| Rounds, chosen, kernel grammar, loss 0 | 307 / 4, 0.873 | 190 / 18, 0.966 | 123 / 2, 1.044 | 75 / 1, 1.024 |
+| Rounds, chosen, kernel grammar, loss 0.02 | 305 / 4, 0.888 | 190 / 18, 0.985 | 124 / 2, 1.043 | 75 / 1, 1.037 |
+| Rounds, chosen, kernel grammar, loss 0.05 | 308 / 5, 0.828 | 192 / 19, 0.948 | 124 / 2, 1.034 | 76 / 1, 1.044 |
+| Rounds, chosen, library grammar, loss 0 | 307 / 3, 0.756 | 192 / 18, 0.926 | 125 / 2, 1.016 | 76 / 1, 1.026 |
+| the same, second self-play seed | 307 / 3, 0.805 | 191 / 18, 0.966 | 126 / 2, 1.022 | 77 / 1, 1.039 |
+| Rounds, chosen, library grammar, loss 0.02 | 306 / 5, 0.763 | 192 / 18, 0.910 | 125 / 2, 0.998 | 76 / 1, 1.024 |
+| Rounds, chosen, library grammar, loss 0.05 | 307 / 3, 0.728 | 192 / 21, 0.908 | 125 / 2, 1.028 | 76 / 1, 1.032 |
+| Rounds, chosen (library grammar, loss 0) and arm 6 | 307 / 4, 0.731 | 194 / 17, 0.927 | 126 / 1, 0.992 | 75 / 1, 1.021 |
+
+| Programs that differ from the leaf route's, and how many are larger | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Arm 6 (one step, no restarts) | 12 of 330, 2 larger | 8 of 227, 2 larger | 4 of 129, 1 larger | 3 of 80, 2 larger |
+| Rounds, types only | 3 of 329, 3 larger | 5 of 225, 5 larger | 1 of 129, 1 larger | 2 of 82, 2 larger |
+| Rounds, hand words | 8 of 330, 4 larger | 10 of 226, 6 larger | 4 of 130, 1 larger | 2 of 83, 2 larger |
+| Rounds, kernel-scored words | 28 of 330, 10 larger | 20 of 225, 8 larger | 5 of 126, 3 larger | 3 of 83, 3 larger |
+| Rounds, chosen, kernel grammar, loss 0 | 6 of 330, 3 larger | 4 of 227, 4 larger | 2 of 128, 1 larger | 3 of 82, 2 larger |
+| Rounds, chosen, kernel grammar, loss 0.02 | 7 of 330, 3 larger | 5 of 228, 4 larger | 2 of 129, 1 larger | 2 of 82, 2 larger |
+| Rounds, chosen, kernel grammar, loss 0.05 | 11 of 330, 4 larger | 9 of 227, 5 larger | 2 of 129, 2 larger | 3 of 83, 2 larger |
+| Rounds, chosen, library grammar, loss 0 | 7 of 330, 4 larger | 7 of 227, 4 larger | 2 of 129, 1 larger | 3 of 83, 2 larger |
+| the same, second self-play seed | 7 of 330, 5 larger | 6 of 226, 5 larger | 4 of 130, 3 larger | 2 of 83, 2 larger |
+| Rounds, chosen, library grammar, loss 0.02 | 10 of 330, 6 larger | 7 of 228, 5 larger | 2 of 130, 2 larger | 3 of 83, 2 larger |
+| Rounds, chosen, library grammar, loss 0.05 | 10 of 330, 5 larger | 11 of 226, 5 larger | 7 of 129, 3 larger | 2 of 83, 2 larger |
+| Rounds, chosen (library grammar, loss 0) and arm 6 | 14 of 330, 4 larger | 10 of 223, 4 larger | 4 of 128, 1 larger | 4 of 82, 2 larger |
+
+| Label reads as a share of the leaf route's cells, tasks sound in both | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Rounds, hand words | 0.062 | 0.046 | 0.032 | 0.040 |
+| Rounds, kernel-scored words | 0.111 | 0.087 | 0.084 | 0.063 |
+| Rounds, chosen, kernel grammar, loss 0 | 0.053 | 0.047 | 0.039 | 0.023 |
+| Rounds, chosen, kernel grammar, loss 0.02 | 0.061 | 0.059 | 0.055 | 0.032 |
+| Rounds, chosen, kernel grammar, loss 0.05 | 0.058 | 0.052 | 0.036 | 0.043 |
+| Rounds, chosen, library grammar, loss 0 | 0.054 | 0.047 | 0.030 | 0.023 |
+| the same, second self-play seed | 0.076 | 0.062 | 0.040 | 0.029 |
+| Rounds, chosen, library grammar, loss 0.02 | 0.045 | 0.042 | 0.025 | 0.027 |
+| Rounds, chosen, library grammar, loss 0.05 | 0.054 | 0.041 | 0.037 | 0.032 |
+| Rounds, chosen (library grammar, loss 0) and arm 6 | 0.038 | 0.030 | 0.019 | 0.020 |
+
+Practice sets
+
+| Cells and label reads over the leaf route, tasks sound in both | X4 kept | Deep practice |
+|:--|--:|--:|
+| Leaf route: sound / impostors / not determined / unsolved | 311 / 6 / 14 / 9 | 204 / 13 / 19 / 64 |
+| Leaf route: cells | 1,302,740,697 | 4,926,133,192 |
+| Arm 6 (one step, no restarts) | 0.776 | 0.723 |
+| Rounds, types only | 1.224 | 1.140 |
+| Rounds, hand words | 0.764 | 0.691 |
+| Rounds, kernel-scored words | 0.943 | 0.927 |
+| Chosen, library shape, depth 4, loss 0 | 0.832 | 0.728 |
+| the same, second self-play seed | 0.875 | 0.757 |
+| Chosen, library shape, depth 4, loss 0.02 | 0.820 | 0.708 |
+| Chosen, library shape, depth 4, loss 0.05 | 0.775 | 0.690 |
+| Chosen, one sequence, depth 4, loss 0 | 0.873 | 0.764 |
+| Chosen, one sequence, depth 4, loss 0.02 | 0.799 | 0.705 |
+| Chosen, one sequence, depth 5, loss 0 | 0.842 | 0.733 |
+| Chosen (library shape, loss 0) and arm 6 | 0.813 | 0.673 |
+
+| Last round alone, over the last round of the control | X4 kept | Deep practice |
+|:--|--:|--:|
+| Control: rounds, types only (over the leaf route) | 0.953 | 0.939 |
+| Rounds, hand words | 0.643 | 0.598 |
+| Rounds, kernel-scored words | 0.778 | 0.776 |
+| Chosen, library shape, depth 4, loss 0 | 0.708 | 0.635 |
+| the same, second self-play seed | 0.735 | 0.690 |
+| Chosen, library shape, depth 4, loss 0.02 | 0.701 | 0.612 |
+| Chosen, library shape, depth 4, loss 0.05 | 0.650 | 0.603 |
+| Chosen, one sequence, depth 4, loss 0 | 0.743 | 0.664 |
+| Chosen, one sequence, depth 4, loss 0.02 | 0.668 | 0.620 |
+| Chosen, one sequence, depth 5, loss 0 | 0.712 | 0.672 |
+| Chosen (library shape, loss 0) and arm 6 | 0.667 | 0.584 |
+
+| Whole set: sound / impostors, cells and reads over the leaf route | X4 kept | Deep practice |
+|:--|--:|--:|
+| Leaf route | 311 / 6, 1.000 | 204 / 13, 1.000 |
+| Arm 6 (one step, no restarts) | 317 / 5, 0.840 | 208 / 12, 0.924 |
+| Rounds, types only | 310 / 6, 1.187 | 201 / 15, 1.024 |
+| Rounds, hand words | 310 / 7, 0.945 | 205 / 13, 0.966 |
+| Rounds, kernel-scored words | 310 / 6, 1.066 | 200 / 15, 1.069 |
+| Chosen, library shape, depth 4, loss 0 | 313 / 7, 0.940 | 204 / 14, 0.968 |
+| the same, second self-play seed | 311 / 6, 1.006 | 203 / 14, 1.007 |
+| Chosen, library shape, depth 4, loss 0.02 | 314 / 7, 0.919 | 204 / 14, 0.949 |
+| Chosen, library shape, depth 4, loss 0.05 | 312 / 6, 0.941 | 203 / 14, 0.960 |
+| Chosen, one sequence, depth 4, loss 0 | 312 / 7, 0.971 | 204 / 14, 0.985 |
+| Chosen, one sequence, depth 4, loss 0.02 | 313 / 6, 0.938 | 203 / 14, 0.985 |
+| Chosen, one sequence, depth 5, loss 0 | 312 / 7, 0.953 | 203 / 14, 0.981 |
+| Chosen (library shape, loss 0) and arm 6 | 315 / 6, 0.891 | 205 / 13, 0.955 |
+
+| Programs that differ from the leaf route's, and how many are larger | X4 kept | Deep practice |
+|:--|--:|--:|
+| Arm 6 (one step, no restarts) | 5 of 329, 1 larger | 7 of 231, 2 larger |
+| Rounds, types only | 3 of 329, 3 larger | 4 of 231, 4 larger |
+| Rounds, hand words | 8 of 329, 4 larger | 9 of 232, 4 larger |
+| Rounds, kernel-scored words | 26 of 329, 9 larger | 21 of 230, 10 larger |
+| Chosen, library shape, depth 4, loss 0 | 4 of 329, 3 larger | 8 of 233, 3 larger |
+| the same, second self-play seed | 3 of 329, 3 larger | 5 of 232, 3 larger |
+| Chosen, library shape, depth 4, loss 0.02 | 3 of 329, 3 larger | 6 of 233, 3 larger |
+| Chosen, library shape, depth 4, loss 0.05 | 6 of 328, 4 larger | 8 of 232, 3 larger |
+| Chosen, one sequence, depth 4, loss 0 | 4 of 329, 3 larger | 5 of 233, 3 larger |
+| Chosen, one sequence, depth 4, loss 0.02 | 5 of 329, 3 larger | 7 of 232, 3 larger |
+| Chosen, one sequence, depth 5, loss 0 | 3 of 329, 3 larger | 5 of 232, 3 larger |
+| Chosen (library shape, loss 0) and arm 6 | 6 of 329, 2 larger | 8 of 231, 1 larger |
+
+| Label reads as a share of the leaf route's cells, tasks sound in both | X4 kept | Deep practice |
+|:--|--:|--:|
+| Rounds, hand words | 0.071 | 0.061 |
+| Rounds, kernel-scored words | 0.125 | 0.122 |
+| Chosen, library shape, depth 4, loss 0 | 0.064 | 0.056 |
+| the same, second self-play seed | 0.087 | 0.077 |
+| Chosen, library shape, depth 4, loss 0.02 | 0.053 | 0.048 |
+| Chosen, library shape, depth 4, loss 0.05 | 0.063 | 0.055 |
+| Chosen, one sequence, depth 4, loss 0 | 0.075 | 0.064 |
+| Chosen, one sequence, depth 4, loss 0.02 | 0.081 | 0.072 |
+| Chosen, one sequence, depth 5, loss 0 | 0.070 | 0.062 |
+| Chosen (library shape, loss 0) and arm 6 | 0.050 | 0.041 |

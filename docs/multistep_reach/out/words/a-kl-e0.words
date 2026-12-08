@@ -1,0 +1,5 @@
+(:kind :seq :term (length (take3 (init w))) :cells ((2 . 0) (3 . 1) (1 . 2) (0 . 3)))
+(:kind :seq :term (/ 2 (min_el w)) :cells ((-1 . 0) (1 . 1) (:no-value . 2) (2 . 3) (0 . 4) (-2 . 5)))
+(:kind :int :term (/ (+ 2 2) w) :cells ((:no-value . 0) (4 . 1) (1 . 2) (0 . 3) (2 . 4) (-2 . 5) (-1 . 6) (-4 . 7)))
+(:kind :seq :term (count_even (filter_neg w)) :cells ((0 . 0) (2 . 1) (1 . 2) (3 . 3) (6 . 4) (4 . 5)))
+(:kind :seq :term (length (drop2 (evens_idx w))) :cells ((0 . 0) (1 . 1) (2 . 2)))
