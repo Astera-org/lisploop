@@ -3,7 +3,7 @@
 The baseline of every figure is the leaf route (ARM leaf); the control of the last-round figures is
 the rounds with types only (ARM types)."""
 import sys, glob, collections
-from summ import load
+from summ import load, shards
 SETS=[('x4','X4 held-out'),('deep','Deep'),('dc','DreamCoder'),('lf','LF250')]
 import os
 if os.environ.get('WSETS'): SETS=[tuple(x.split(':',1)) for x in os.environ['WSETS'].split(';')]
@@ -13,7 +13,7 @@ if os.path.exists(log):
     SETS=[(p,n) for p,n in SETS if f'batch {p} done' in done]
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 arms=[a.split(':',1) for a in sys.argv[1:]] or [['arm6','Arm 6'],['types','Rounds, types only'],['handj','Rounds, hand words'],['learnedj','Rounds, kernel-scored words']]

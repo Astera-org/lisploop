@@ -2,10 +2,10 @@
 """bydepth.py PREFIX A B ...: the deep battery by depth: for each arm sound count, cells (and with label
 reads) over the cells of arm A, and the last round over A on the tasks sound in both."""
 import sys, glob, collections
-from summ import load
+from summ import load, shards
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 pre=sys.argv[1]; arms=sys.argv[2:]

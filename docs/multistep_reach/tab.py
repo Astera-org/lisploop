@@ -2,10 +2,10 @@
 """tab.py PREFIX:NAME ...: markdown rows for the leaf-route tables. For each dataset the runs are
 runs/PREFIX-ARM.*.out (or, for X4 under the strict rule, the ix4-/jx4- names)."""
 import sys, glob, collections
-from summ import load
+from summ import load, shards
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 ARMS=[('leaf','Leaf route'),('arm6p3','Arm 6, cheap probes'),('types','Rounds, types only'),('hand','Rounds, hand, per word'),('handj1','Rounds, handj, one step only'),('handj','Rounds, handj, any horizon'),('learnedj','Rounds, learnedj, any horizon'),('handj-a6','Rounds, handj and arm 6')]

@@ -92,3 +92,15 @@ if __name__=='__main__':
                 out.append(f"slack {slack}: {n:,} classes, {drop/n:.1%} dropped; H=0..3,4+,none: "+" ".join(f"{x/n:.1%}" for x in row))
             print(f" {name}: {total:,} class-problem pairs, {dropped/total:.2%} dropped, {one/total:.2%} by one step alone")
             for o in out: print("    "+o)
+
+def shards(pattern):
+    """The files of one run. Where PATTERN ends in .[0-9]*.out it is NAME.SHARD.out alone: as a
+    glob it would also take the files of a run whose name goes on with a number, a-kl-e0.02 for
+    a-kl-e0, and their lines would replace the run's own."""
+    import glob, re
+    files = sorted(glob.glob(pattern))
+    tail = '.[0-9]*.out'
+    if pattern.endswith(tail) and not glob.has_magic(pattern[:-len(tail)]):
+        stem = len(pattern) - len(tail)
+        files = [f for f in files if re.fullmatch(r'\.\d+\.out', f[stem:])]
+    return files

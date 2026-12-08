@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """verdicts.py A-GLOB B-GLOB: the tasks whose verdict differs between two runs, and the totals."""
 import sys, glob, collections
-from summ import load
+from summ import load, shards
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 a=read(sys.argv[1]); b=read(sys.argv[2])

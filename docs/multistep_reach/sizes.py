@@ -2,10 +2,10 @@
 """sizes.py A-GLOB B-GLOB ...: against run A, for each run B: verdicts, cells, label reads, and on the
 tasks sound in both the cells, the programs that differ and the answers that are larger or smaller."""
 import sys, glob, collections
-from summ import load
+from summ import load, shards
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 a=read(sys.argv[1])

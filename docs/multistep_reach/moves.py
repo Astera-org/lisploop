@@ -2,10 +2,10 @@
 """moves.py A-GLOB B-GLOB ...: over every task with a program in A and in B: programs that differ,
 answers larger or smaller; and the verdicts that moved."""
 import sys,glob,collections
-from summ import load
+from summ import load, shards
 def read(pattern):
     out={}
-    for t in load(sorted(glob.glob(pattern))):
+    for t in load(shards(pattern)):
         name=t[':name']; out[name if not isinstance(name,tuple) else name[1]]=t
     return out
 a=read(sys.argv[1])

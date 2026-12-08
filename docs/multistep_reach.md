@@ -13,6 +13,11 @@ rule at `a337350`, "off" is the same snapshot with the switch set to nil, which 
 Later the same day: the cheap-probe change was made in the kernel and committed (`d924c21`), and
 experiment 1 of the plan, a chooser for the words, was run on that commit. It is §8.
 
+8 December: experiment 2, a store that wakes classes in place of restarting, was built as an
+overlay and run on commit `7d60528`, on the four sets of §5.2 and on the four public sets. It is
+§9. While making it I found a fault in the script that drew §8's tables: two of their rows held
+lines of another run. They are corrected, with a note at the head of §8.4.
+
 ## 1. Verdict
 
 Item 3 bundles four proposals. They do not stand or fall together.
@@ -21,7 +26,7 @@ Item 3 bundles four proposals. They do not stand or fall together.
 |:--|:--|:--|
 | Replace the 581M-cell probe bank of `observe-library` with cheap probes | **Holds, and for less than proposed.** One keyword (`:max-cost 3`) builds the vocabulary in 6.8M cells instead of 598.6M, and the search does as well: fewer cells on X4 and the deep battery, within 0.2% on LF250 and DreamCoder. No new sampler is needed. | §5.1 |
 | Multi-step reach over **one graph per word**, largest distance taken (what §6.2 specifies) | **Does not hold in the kernel.** With the kernel's operators every label of a word reaches every other in two cheap steps, so looking further than one step drops nothing more. | §3, §4, §5.2 |
-| Multi-step reach at all (words **merged** into one state, as Exp C2 actually ran) | **A real effect in the leaf route, with conditions.** As tested (restarts, label reads counted) it only matches the kernel's existing one-step arm: 0.53 to 0.76 of the leaf route's cells on tasks solved both ways, against 0.55 to 0.74. A store that kept its classes between rounds would reach about 0.47 to 0.69. It needs hand-quality merged words, it cannot be exact, and it is diluted in the whole search. | §5.2 |
+| Multi-step reach at all (words **merged** into one state, as Exp C2 actually ran) | **A real effect in the leaf route, with conditions.** As tested (restarts, label reads counted) it only matches the kernel's existing one-step arm: 0.53 to 0.76 of the leaf route's cells on tasks solved both ways, against 0.55 to 0.74. A store that kept its classes between rounds was estimated at about 0.47 to 0.69; built, it gives 0.52 to 0.89 (§9). It needs hand-quality merged words, it cannot be exact, and it is diluted in the whole search. | §5.2, §9 |
 | Cost `net +55` to `+70` `cccc` | **Too low.** The bound alone is about 180 points as I wrote it, and the estimate leaves out the store change that an unknown answer size forces. | §6 |
 
 Three things the proposal did not see:
@@ -45,12 +50,22 @@ the three overlay experiments of §7 first.
 
 **Since then (§8).** The cheap-probe change is in the kernel. Experiment 1 is done: a chooser that
 sees only the library finds merged words that do, on the mean of the four task sets, what the hand
-words do (0.65 and 0.66 of the leaf route's work against 0.66), with the same impostors, where
-the words scored the kernel's way gave 0.79. It is not even: 21% behind the hand words on the deep
-battery, 29% ahead on LF250. It needs the library functions in the grammar of words; the kernel's
-grammar alone gives 0.80. With restarts it still only matches arm 6 (0.66); with arm 6 on as well
-it gives 0.57. The recommendation stands: nothing for the kernel until the wake-up store
-(experiment 2) is measured.
+words do (0.64 and 0.66 of the leaf route's work against 0.66), where the words scored the
+kernel's way gave 0.79. It is not even: 31% behind the hand words on the deep battery, 27% ahead
+on LF250, and one impostor more on X4 and on the deep battery. It needs the library functions in
+the grammar of words; the kernel's grammar alone gives 0.82. With restarts it still only matches
+arm 6 (0.66); with arm 6 on as well it gives 0.57. *These figures were corrected on 8 December:
+see the note at the head of §8.4.*
+
+**Since then (§9).** Experiment 2 is done: the wake-up store is built, as an overlay, and it fails
+the test as I wrote it. On the answers the search meets whole its cells are within 0.2% of the
+last round, so what the bound saves is real: 0.42 to 0.57 of the leaf route with the hand words.
+The rest of the last-round figure was not a store's to have. Part was a confirmation that the
+rounds cut short, which is a change to acceptance. Part was distances that were too large, which
+the rounds did not pay for. In all the store spends 0.52 to 0.89 of the leaf route (mean 0.67)
+against arm 6's 0.55 to 0.70 (0.66), for about 385 points with its bound. In the default search
+on the four public sets it costs 0.1% to 4.0% and saves nothing. The recommendation is now: do
+not put multi-step reach or the store in the kernel. Experiment 3 has not been started.
 
 ## 2. Setup
 
@@ -211,7 +226,8 @@ round R a class of size s is put to sleep when s + H > R, and nothing is built o
 with it. Nothing is kept between rounds, so every round's cells count. Label reads (one a row and
 word for each class judged) are counted beside the cells. "Last round" is the final round alone:
 what a store that kept its classes between rounds would spend, bookkeeping aside. Its control is the
-last round with types only, which should be 1 and is not always.
+last round with types only, which should be 1 and is not always. (§9.4 says why, and what the
+store spends when it is built.)
 
 Cells plus label reads, over the leaf route's cells, **on the tasks sound in both**; library in scope.
 
@@ -293,6 +309,7 @@ Reading:
    with arm 6 on X4 and LF250, behind it on DreamCoder.
 3. **Without restarts it would be ahead.** The last round over its control is 0.47 to 0.69, and 0.41
    to 0.65 with arm 6. This is an estimate from an overlay: wake-up bookkeeping is not in it.
+   *§9 built the store: this holds for answers the search meets whole, and not overall.*
 4. **Solved counts barely move**: 0 to +5 sound over the leaf route with handj, -1 to +6 with arm 6.
    On whole batteries the unsolved tasks at their budget swamp the saving.
 5. **Learned words do worse on every count.** Less gain (0.69 to 1.22 with restarts), 1.5 to 1.7
@@ -326,7 +343,7 @@ Tables: `out/real_leaf_off.txt`, `out/real_leaf_strict.txt`, `out/real_allroutes
 | Cheap probes: a default of `observe-library` | 0 |
 | Label graph from probes and the bound, as written in `reach.lisp` (`build-absn` 31.5, `ops-graph` 59.5, distances 58, row bound 23.5, merged feature 9) | about 180 |
 | The judge and the rounds driver, as written in `ida_bench.lisp` | about 55 |
-| A store that wakes classes instead of restarting | not written, not measured |
+| A store that wakes classes instead of restarting, as written in `wake.lisp` (§9.7) | 226.5 |
 
 A kernel version would reuse the tables `vocab.lisp` already has and be smaller than 180; I have not
 written it, so I give no figure. §6.2's "+10 to +15 to wire `rem = bound - level`" assumes the bound
@@ -350,11 +367,14 @@ baselines as usual. It only matters where arm 6 is switched on. *Done on 7 Decem
 | 3 | Can label work be cut? It takes back a third or more of what arm 6 saves today. | Label only the classes a pass will consult; one table read a value. | Arm 6's label share halves. |
 
 *Experiment 1 is done (§8): the test as written fails on the deep battery and passes on the other
-three sets; on the mean the chosen words equal the hand words. Experiments 2 and 3 wait, at your
-word.*
+three sets by cells, with one impostor more than the hand words on X4 and on the deep battery; on
+the mean the chosen words equal the hand words. Experiment 2 is done (§9): the test as written
+fails on the deep battery and LF250, and the figure it was set against was not a store's.
+Experiment 3 waits, at your word.*
 
 If 1 fails, stop: the gain is a property of hand-written words. If 1 and 2 pass, the kernel change is
-a bound in the leaf route's store plus the word chooser. It then changes which program of a size is
+a bound in the leaf route's store plus the word chooser. *(After §9: 2 does not pass, and I do not
+recommend the change.)* It then changes which program of a size is
 returned, and under the strict rule it would also weaken "smallest"; with size order off that
 guarantee is already gone, so the cost is the few changed programs counted in §5.2.
 
@@ -408,15 +428,15 @@ the constants) are as they were. There is no threshold of repetition and no coun
 | Types only | 1.000 | 0 | 1.147 | 1.028 |
 | Hand words (`handj`) | 0.425 | 2.6% | 0.703 | 0.526 |
 | Kernel-scored words (`learnedj`) | 0.474 | 19.0% | 0.833 | 0.685 |
-| Chosen from K, loss 0 | 0.619 | 0 | 0.883 | 0.797 |
+| Chosen from K, loss 0 | 0.619 | 0 | 0.913 | 0.839 |
 | Chosen from K, loss within 0.02 | 0.588 | 1.6% | 0.886 | 0.830 |
 | Chosen from K, loss within 0.05 | 0.491 | 5.0% | 0.804 | 0.700 |
-| Chosen from KL, loss 0 | 0.484 | 0 | 0.721 | 0.639 |
+| Chosen from KL, loss 0 | 0.484 | 0 | 0.733 | 0.688 |
 | Chosen from KL, loss within 0.02 | 0.461 | 1.8% | 0.717 | 0.628 |
 | Chosen from KL, loss within 0.05 | 0.402 | 5.0% | 0.681 | 0.518 |
 
-The real columns are §8.4's. The judge puts the six chosen sets and the hand words in nearly the
-order the real test does on these two sets, and its loss for the hand words (2.6%; 4.0% and 3.4%
+The real columns are §8.4's. The judge puts the six chosen sets and the hand words in the order
+the real test does on these two sets, and its loss for the hand words (2.6%; 4.0% and 3.4%
 on two other draws) is what the ceiling audit of §4 counted on X4 (14 answers of 347). It does not
 price loss: the words scored the kernel's way cost little on the judge and a great deal in the
 search, and that is why the limit on loss is needed. A first judge, built on random pools of
@@ -446,6 +466,19 @@ read an element at a place, and nothing about all of them.
 
 ### 8.4 The real test
 
+*Corrected on 8 December.* The script that drew these tables took a run's files by the pattern
+`ARM.[0-9]*.out`. For a loss-0 run that pattern also takes the files of the loss-0.02 and
+loss-0.05 runs of the same name, and the lines of shard 0 of the last of them replaced the run's
+own. So the rows "chosen from K, loss 0" and "chosen from KL, loss 0" were wrong on every set, by
+up to 0.12, and so were the two loss-0 rows of the practice table that had such a neighbour. I
+ran those arms again on `d924c21`. Putting the wrong lines back gives the old rows to the digit
+(0.721 and 0.721, 0.883 and 1.011 on X4 and DreamCoder; 0.832, 0.728, 0.873 and 0.764 on the
+practice sets), and the neighbouring rows I ran again came out as printed. The old figures were
+0.883, 0.797, 1.011, 0.525 (mean 0.804) for K and 0.721, 0.639, 0.721, 0.511 (0.648) for KL. No
+conclusion of §8 turns over. Three things move: the chosen words are 31% behind the hand words on
+the deep battery where I had 21%, they are ahead of them on DreamCoder where I had them behind,
+and the two seeds differ by more than I said. The scripts now take `ARM.SHARD.out` alone.
+
 Leaf route, rounds with restarts as in §5.2, 50,000,000 cells a task, label reads counted. Cells
 and reads over the leaf route's cells, on the tasks sound in both:
 
@@ -457,8 +490,8 @@ and reads over the leaf route's cells, on the tasks sound in both:
 | Rounds, types only | 1.147 | 1.028 | 1.372 | 1.027 | 1.144 |
 | Rounds, hand words | 0.703 | 0.526 | 0.679 | 0.722 | 0.658 |
 | Rounds, kernel-scored words | 0.833 | 0.685 | 0.831 | 0.790 | 0.785 |
-| Rounds, chosen from K, loss 0 | 0.883 | 0.797 | 1.011 | 0.525 | 0.804 |
-| **Rounds, chosen from KL, loss 0** | **0.721** | **0.639** | **0.721** | **0.511** | **0.648** |
+| Rounds, chosen from K, loss 0 | 0.913 | 0.839 | 1.018 | 0.497 | 0.817 |
+| **Rounds, chosen from KL, loss 0** | **0.733** | **0.688** | **0.602** | **0.524** | **0.637** |
 | The same, second seed of play banks | 0.766 | 0.624 | 0.761 | 0.484 | 0.659 |
 | Rounds, chosen from KL, loss within 0.02 | 0.717 | 0.628 | 0.754 | 0.721 | 0.705 |
 | Rounds, chosen from KL, loss within 0.05 | 0.681 | 0.518 | 0.882 | 0.674 | 0.689 |
@@ -472,7 +505,7 @@ The last round alone, over the last round of the types-only rounds, on the tasks
 |:--|--:|--:|--:|--:|
 | Hand words | 0.591 | 0.511 | 0.597 | 0.668 |
 | Kernel-scored words | 0.694 | 0.644 | 0.711 | 0.596 |
-| Chosen from KL, loss 0 | 0.622 | 0.589 | 0.508 | 0.412 |
+| Chosen from KL, loss 0 | 0.645 | 0.615 | 0.532 | 0.437 |
 | The same, second seed | 0.657 | 0.611 | 0.567 | 0.407 |
 | Chosen from KL (loss 0), and arm 6 | 0.569 | 0.518 | 0.503 | 0.448 |
 
@@ -485,7 +518,7 @@ those are larger:
 | Arm 6 | 309 / 2; 12, 2 larger | 197 / 18; 8, 2 | 125 / 2; 4, 1 | 73 / 1; 3, 2 |
 | Hand words | 308 / 3; 8, 4 larger | 193 / 17; 10, 6 | 125 / 2; 4, 1 | 75 / 1; 2, 2 |
 | Kernel-scored words | 305 / 6; 28, 10 larger | 188 / 19; 20, 8 | 120 / 2; 5, 3 | 76 / 1; 3, 3 |
-| Chosen from KL, loss 0 | 307 / 3; 7, 4 larger | 192 / 18; 7, 4 | 125 / 2; 2, 1 | 76 / 1; 3, 2 |
+| Chosen from KL, loss 0 | 307 / 4; 7, 4 larger | 193 / 18; 7, 4 | 126 / 2; 1, 1 | 76 / 1; 3, 2 |
 | The same, second seed | 307 / 3; 7, 5 larger | 191 / 18; 6, 5 | 126 / 2; 4, 3 | 77 / 1; 2, 2 |
 | Chosen from KL, loss within 0.05 | 307 / 3; 10, 5 larger | 192 / 21; 11, 5 | 125 / 2; 7, 3 | 76 / 1; 2, 2 |
 | Chosen from KL (loss 0), and arm 6 | 307 / 4; 14, 4 larger | 194 / 17; 10, 4 | 126 / 1; 4, 1 | 75 / 1; 4, 2 |
@@ -500,33 +533,35 @@ the deep battery.
 | Arm 6 | 0.776 | 0.723 |
 | Rounds, hand words | 0.764 | 0.691 |
 | Rounds, kernel-scored words | 0.943 | 0.927 |
-| Chosen from KL, loss 0 (banks as above) | 0.832 | 0.728 |
+| Chosen from KL, loss 0 (banks as above) | 0.851 | 0.739 |
 | The same, second seed | 0.875 | 0.757 |
 | Chosen, loss within 0.05 | 0.775 | 0.690 |
-| Chosen, loss 0, banks of one sequence to size 4 | 0.873 | 0.764 |
+| Chosen, loss 0, banks of one sequence to size 4 | 0.908 | 0.792 |
 | Chosen, loss 0, banks of one sequence to size 5 | 0.842 | 0.733 |
 | Chosen from KL (loss 0), and arm 6 | 0.813 | 0.673 |
 
 All but two of the tasks take sequences and no integer (the two are DreamCoder's), and three in
 four take a single sequence: 895 of the 1,200 in the X4 battery file, 214 of the 300 deep, 215 of
 DreamCoder's 217, all of LF250. So I tried play banks of one sequence in place of the leaves of
-`observe-library`. They chose no better on the practice sets and I did not take them to the test
-sets.
+`observe-library`. Banks to size 4 chose worse on the practice sets and banks to size 5 chose 1%
+better. I did not take them to the test sets; that was decided on the uncorrected row, where
+neither was better.
 
 ### 8.5 Reading
 
 - **Against the test I set** (within 10% of the hand words on all four sets, no more impostors):
-  it fails. The main run is 3% behind on X4, 6% behind on DreamCoder, 29% ahead on LF250, and 21%
-  behind on the deep battery, with 18 impostors there against 17 (the leaf route has 18). The
+  it fails. The main run is 4% behind on X4, 11% ahead on DreamCoder, 27% ahead on LF250, and 31%
+  behind on the deep battery, and it has one impostor more than the hand words on X4 (4 against
+  3; the leaf route has 2) and on the deep battery (18 against 17; the leaf route has 18). The
   second seed is 9% and 12% behind on X4 and DreamCoder and 19% behind on deep. On the practice
-  sets the two seeds are 9% and 15%, 5% and 10% behind.
+  sets the two seeds are 11% and 15%, 7% and 10% behind.
 - **Against the question** (are the gains a property of hand-written words?): no. On the mean of
-  the four sets the chosen words give 0.648 and 0.659, the hand words 0.658, the kernel-scored
+  the four sets the chosen words give 0.637 and 0.659, the hand words 0.658, the kernel-scored
   words 0.785. The chooser was given no task and it arrived at length, sign and parity.
-- **The library has to be in the word grammar.** Chosen from the kernel's grammar the mean is 0.80.
+- **The library has to be in the word grammar.** Chosen from the kernel's grammar the mean is 0.82.
 - **Loss 0 is the setting to keep.** Allowing loss lowers the judge's cost and the cells on X4 and
   deep, and it costs elsewhere: at 0.05, 0.882 on DreamCoder and 21 impostors on deep.
-- **It still only matches arm 6 with restarts** (0.648 against 0.656). The chosen words with arm 6
+- **It still only matches arm 6 with restarts** (0.637 against 0.656). The chosen words with arm 6
   on give 0.565, which is 14% under arm 6 alone, all of it on deep and LF250 (0.692 against 0.686
   on X4, 0.565 against 0.546 on DreamCoder). Only the deep gain is solid: 0.543 against 0.697,
   0.533 against 0.680 without the five largest tasks, 0.72 against 0.86 at the median. On LF250
@@ -534,14 +569,15 @@ sets.
   last-round rows say a store that kept its classes would do better than that; they are an
   estimate, and experiment 2 is what would test it.
 - **Three tasks carry DreamCoder and LF250.** The three largest are 39% to 53% of the cells of the
-  tasks sound in both. Without them the rounds arms cost more than the leaf route on DreamCoder
-  (hand words 1.10, chosen 1.27; arm 6 is 0.89), and the median DreamCoder task costs 6% to 10%
-  more under the rounds arms. The advantage of the chosen words on LF250 does hold without its
-  largest one, three or five tasks (0.52, 0.58, 0.50 against 0.73, 0.69, 0.63). X4 and deep do
-  not hang on a few tasks: the gap on deep is the same without the largest five (0.63 against
-  0.54) and at the median (0.75 against 0.67).
-- **Seeds matter by 2% to 6%.** The two seeds of play banks give different words and 0.721 and
-  0.766 on X4. A rerun with the same seed gives the same files.
+  tasks sound in both. Without them the hand words cost more than the leaf route on DreamCoder
+  (1.10) and the chosen words nearly as much (0.95; arm 6 is 0.89), and the median DreamCoder
+  task costs 6% to 10% more under the rounds arms. The advantage of the chosen words on LF250
+  does hold without its largest one, three or five tasks (0.52, 0.58, 0.49 against 0.73, 0.69,
+  0.63). X4 and deep do not hang on a few tasks: the gap on deep is the same without the largest
+  five (0.69 against 0.54) and at the median (0.76 against 0.67).
+- **Seeds matter: 3% on the mean, 4% to 26% on a set.** The two seeds of play banks give
+  different words: 0.733 and 0.766 on X4, 0.688 and 0.624 on deep, 0.602 and 0.761 on DreamCoder,
+  0.524 and 0.484 on LF250. A rerun with the same seed gives the same files.
 
 **Cost of choosing.** Probes 2.1 million cells (any rounds arm needs them); play banks 67 million;
 candidates of KL 121 million, and 146 million evaluations of a word's nodes to label the 62,546
@@ -587,6 +623,354 @@ wakes classes in place of restarting) and the combination with arm 6, which is a
 arm 6 on the mean. I would run experiment 2 next, on the chosen words and not the hand ones, and
 would not write the chooser into the kernel before it.
 
-## 9. Reproduction
+## 9. Experiment 2: the wake-up store
+
+Asked on 8 December: build the store that §7 named, and test it on the four public sets as well.
+Kernel `7d60528` (97 tests, 2,176 points; `*use-determined*` on, `*use-size-order*` nil), read
+from `git archive`. `wake.lisp` is an overlay: nothing in `v2/` is edited. The leaf route, arm 6
+and the rounds of §5.2 were run again on this commit and give §5.2's figures to the third digit.
+
+**Result.** The test as written fails. On the tasks sound three ways the store spends 1.02 to
+1.48 times the last round with the hand words, and 1.03 to 1.88 with the chosen ones. The
+last-round rows held three things, and a store has one of them.
+
+| In the last-round figure | In a store? | Size |
+|:--|:--|:--|
+| What the bound saves on an answer the search meets whole | Yes, all of it | The store is 0.998 of the last round on these tasks, in all four sets and with either set of words: 0.42 to 0.57 of the leaf route with the hand words. They are 77% to 93% of the tasks. |
+| No price for an H that is too large | No | On 1 to 9 tasks a set a class that the answer takes wakes a level late. The store spends 2.1 to 5.6 times the leaf route there, and the last round spent 1.0 to 1.2. These tasks are under 2% of the cells. |
+| A shorter confirmation | No, and it is a change to acceptance | On 7 to 19 tasks a set the answer is a term the kernel puts together and holds ahead of its size. The kernel confirms a held term for as long again as it took to find. A round stops at its cap and takes it. With no word at all that puts the last round at 0.66 to 0.84 of the leaf route on these tasks. They hold 2% to 78% of the cells. |
+
+Over all the tasks sound in both, the store with the hand words spends 0.60, 0.68, 0.52 and 0.89
+of the leaf route (mean 0.67). The rounds with their restarts spend 0.70, 0.53, 0.68 and 0.72
+(0.66) and arm 6 spends 0.69, 0.70, 0.55 and 0.70 (0.66). In the default search on the four
+public sets the store saves nothing: 1.001 to 1.040 of the record. I would not put it in the
+kernel (§9.8).
+
+### 9.1 What was built
+
+One search in place of the rounds. A bank that serves a problem with a wanted column keeps a
+**bound**: the level that is being compared with that column. A class of size s whose labels are
+at distance H from the wanted labels (H is what `reach.lisp` computes, unchanged) is **asleep**
+while s + H exceeds the bound.
+
+- **Asleep** means stored and not indexed. The class stays in the bank's table, so a term that
+  denotes its column still falls into it. It is in no `(type . size)` index, so no candidate is
+  built on it and none that takes it is compared. Nothing is filtered candidate by candidate.
+- **The bound rises** when a comparison of a level above it begins, or when a level is begun.
+- **Waking.** The classes that the new bound admits are appended to their indexes, and the levels
+  already stored are **caught up**: every candidate of those levels that takes a class new in the
+  catch-up, and no class still asleep, is evaluated and filed. The candidates come from the
+  kernel's own cursor over blocks sorted by the first new argument, so none is made twice.
+- **A catch-up compares before it stores**, level by level, in the kernel's order: the level
+  above without this one, this one stored, the level above with it. §9.4 says why.
+- **Shared banks.** A second problem with a wanted column is one more aim, and a class is as far
+  as its nearest aim. A problem with no wanted column switches the bank's bound off.
+- **Cost.** A catch-up is charged as the kernel charges, enumeration and comparison, inside the
+  budget of the step in hand. When that budget ends, or a problem takes a term, the step ends and
+  the catch-up goes on in the next. A label read is one cell for each row and word of each class
+  judged, charged to the ledger, so a search's cells hold them.
+
+Four kernel functions are wrapped (`new-shared-bank`, `enumerate`, `next-candidate`,
+`make-routes`). Nothing new is set by hand: the constants are the bound's (§9.7). Arm 6 is not
+combined with the store, because its windows need indexes in the order of creation.
+
+### 9.2 Controls
+
+| Control | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route: sound / impostors / not determined / unsolved | 306 / 2 / 22 / 9 | 193 / 18 / 23 / 66 | 122 / 2 / 15 / 78 | 74 / 1 / 8 / 167 |
+| Leaf route: cells | 1,295,781,543 | 5,389,547,307 | 3,394,634,640 | 8,846,630,870 |
+| The four wrappers, no bank given a bound | every task the same | every task the same | every task the same | every task the same |
+| Store, types only: cells | 1,295,781,506 | 5,389,547,186 | 3,394,638,440 | 8,846,630,853 |
+| Store, types only: programs that differ, of those both found | 5 of 330 | 2 of 232 | 2 of 130 | 1 of 83 |
+
+- **The wrappers alone** give every task the verdict, the program and the cells of the leaf
+  route. Through `gates/public.lisp` they give every task of the four public sets the verdict,
+  the program and the cells of the record (26,200,527,906 cells in all).
+- **Types only** is the control the last round never had: 1.000 on every set. It is off by tens
+  to thousands of cells because a woken class joins its index after the classes that never
+  slept, so the candidates of a level come in another order. That alone returns another program
+  of the same size on 1 to 5 tasks, and turns one DreamCoder task (ec103) from not determined
+  to impostor. It is the third impostor of most DreamCoder rows below.
+- **An audit** (`audit=1`) evaluates again every candidate of every finished level that takes
+  awake classes only, and asks that the bank hold its column at no more than its size. Nothing
+  was missing on the 38 small tasks it was run on.
+- **The rounds** of §5.2 give the same ratios on this commit, and the same cells as on `d924c21`
+  where I compared them task by task (the chosen words, all four sets).
+
+### 9.3 The test
+
+Cells and label reads over the leaf route's cells, on the tasks sound in both. Budget 50,000,000
+cells a task, library in scope.
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 | Mean |
+|:--|--:|--:|--:|--:|--:|
+| Arm 6 (one step, in the kernel) | 0.686 | 0.697 | 0.546 | 0.695 | 0.656 |
+| Rounds, types only: every round | 1.147 | 1.028 | 1.372 | 1.027 | 1.144 |
+| Rounds, types only: the last round | 0.909 | 0.889 | 0.991 | 0.879 | 0.917 |
+| Store, types only | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Rounds, hand words: every round | 0.703 | 0.526 | 0.679 | 0.722 | 0.658 |
+| Rounds, hand words: the last round | 0.574 | 0.463 | 0.505 | 0.606 | 0.537 |
+| Store, hand words, catch-ups that only store | 0.623 | 0.661 | 0.448 | 0.832 | 0.641 |
+| **Store, hand words** | **0.596** | **0.683** | **0.517** | **0.893** | **0.672** |
+| Rounds, chosen words: every round | 0.733 | 0.688 | 0.602 | 0.524 | 0.637 |
+| Rounds, chosen words: the last round | 0.606 | 0.590 | 0.466 | 0.457 | 0.530 |
+| Store, chosen words, catch-ups that only store | 0.681 | 0.710 | 0.456 | 0.833 | 0.670 |
+| **Store, chosen words** | **0.663** | **0.728** | **0.479** | **0.856** | **0.682** |
+| Store, chosen words, second seed | 0.656 | 0.740 | 0.584 | 0.846 | 0.707 |
+| Store, kernel-scored words | 0.723 | 0.807 | 0.653 | 1.035 | 0.805 |
+
+The test of §7: the store over the last round, on the tasks sound in the leaf route, the rounds
+and the store. "Within 10%" is 1.10 or less.
+
+| Words | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Types only | 1.100 | 1.125 | 1.009 | 1.138 |
+| Hand words | 1.102 | 1.289 | 1.023 | 1.475 |
+| Chosen words | 1.087 | 1.147 | 1.028 | 1.875 |
+| Hand words, without the three largest tasks | 1.125 | 1.336 | 1.030 | 1.527 |
+| Chosen words, without the three largest tasks | 1.110 | 1.172 | 1.037 | 1.552 |
+| Tasks, hand words | 304 | 185 | 122 | 74 |
+
+It passes on DreamCoder, sits at the line on X4, and fails on the deep battery and LF250. The
+median task is at 1.000 in every cell of the table. The types-only row says the test was set
+against the wrong figure: with no word at all the store, which then equals the leaf route, is
+1% to 14% over the last round.
+
+### 9.4 What the last-round rows left out
+
+The same tasks, split by what the rounds did with them. The bound of the last round is the size
+the rounds believed the answer to have.
+
+| Hand words | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| **Plain** (the answer has the size of the last bound): tasks; share of the cells | 281; 0.910 | 161; 0.793 | 113; 0.979 | 57; 0.205 |
+| Plain: every round, last round, store, arm 6 | 0.698, 0.569, 0.568, 0.689 | 0.547, 0.482, 0.482, 0.610 | 0.688, 0.512, 0.511, 0.548 | 0.554, 0.424, 0.423, 0.664 |
+| **Late** (the rounds went a round past the answer's size): tasks; share | 9; 0.005 | 5; 0.002 | 2; 0.000 | 1; 0.016 |
+| Late: every round, last round, store, arm 6 | 3.183, 1.015, 2.220, 0.978 | 3.101, 1.021, 2.106, 1.008 | 6.817, 1.186, 5.605, 1.000 | 3.587, 1.036, 2.502, 1.022 |
+| **Held ahead** (the answer is larger than the last bound): tasks; share | 14; 0.085 | 19; 0.205 | 7; 0.021 | 16; 0.778 |
+| Held ahead: every round, last round, store, arm 6 | 0.189, 0.172, 0.751, 0.299 | 0.426, 0.386, 1.033, 0.706 | 0.230, 0.208, 0.779, 0.442 | 0.707, 0.645, 0.984, 0.696 |
+| Held ahead under types only (15, 19, 7 and 15 tasks): every round, last round | 0.842, 0.728 | 0.746, 0.668 | 0.711, 0.660 | 0.937, 0.838 |
+
+Every figure is over the leaf route's cells on the same tasks. Arm 6's is on the tasks of the
+group that arm 6 also solves: all but two of LF250's held-ahead tasks. With the chosen words the
+plain tasks give the same: 287, 168, 111 and 58 tasks, last round 0.638, 0.624, 0.470 and 0.439,
+store 0.638, 0.623, 0.469 and 0.438.
+
+**Plain answers: the bound's saving is real.** The store spends what the last round spent, to
+0.2%, with its catch-ups charged. On these tasks it is 12% to 26% under the rounds with their
+restarts and 7% to 36% under arm 6.
+
+**Late wake-ups: an H that is too large has a price.** H comes from a graph drawn from 300
+probe rows. Where the probes never showed an edge that the answer uses, H is one too many for a
+class the answer takes, and the class wakes one level late. The rounds pay a whole round more
+for it, and the last-round figure shows only that round. The first store I wrote paid far more: by the time the class woke, the
+level of the answer had been compared, so the answer was met only as a larger term a level or
+two on (task-0223 of X4: 25,169,392 cells against the leaf route's 1,142,607). So a catch-up now
+compares what it wakes, in the kernel's order, and ends the step when a term is taken:
+
+| The store with those comparisons over the store without | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Hand words: all tasks sound three ways | 0.957 | 1.031 | 1.154 | 1.042 |
+| Hand words: on the late tasks | 0.131 (9 tasks) | 0.197 (4) | 0.254 (2) | (none sound in both) |
+| Hand words: on the rest | 1.097 | 1.048 | 1.156 | 1.042 |
+| Chosen words: all | 0.974 | 1.025 | 1.050 | 1.028 |
+| Chosen words: on the late tasks | 0.122 (4 tasks) | 0.237 (1) | 0.124 (4) | (none) |
+| Chosen words: on the rest | 1.061 | 1.027 | 1.126 | 1.028 |
+
+It is insurance: 3% to 16% more work where nothing is late, a quarter of the work or less where
+something is. The one late task of LF250 is unsolved at its budget without it. The other way to
+buy the same thing is more probes, and it does not carry over from one set to the next (each
+column on the tasks sound in every arm of that column):
+
+| Hand words, catch-ups that only store, by probe rows | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| 300 rows (2,089,850 probe cells): work over the leaf route; tasks over three times the leaf route | 0.621; 7 | 0.608; 5 | 0.448; 2 | 0.832; 1 |
+| 1,200 rows (4,538,172) | 0.548; 0 | 0.641; 3 | 0.505; 0 | 0.832; 1 |
+| 4,800 rows (14,354,842) | 0.638; 0 | | 0.583; 0 | |
+
+More probes fill the graph in, so fewer classes wake late, and a fuller graph is a weaker
+bound. X4 is best at 1,200 rows, DreamCoder and the deep battery at 300. The 300 is a constant
+set by hand, and it moves the result by more than a tenth either way.
+
+**Answers held ahead of their size: the rounds changed acceptance.** These answers are
+`(tabulate (length m) (lambda (i) (+ (at m i) r)))`, where m is a class of the bank and r a
+correction read off the two columns (`residual-proposals`), and conditionals. They have 6 to 22
+nodes and were taken in rounds with a cap of 2 to 6. The kernel holds such a term as soon as m
+is compared, then goes on looking for a smaller one for as long again as the term took to find
+(`set-confirm-limit`, `*confirm-ratio*` 1), or to the budget. A round ends when its cap is
+reached, and the held term is accepted there. So the rounds cut the confirmation short. That is
+a change to the acceptance rule and it needs no word (the types-only row above). It is nearly
+all of the distance between the store and the last round: 0.049 of 0.055 on X4, 0.133 of 0.134
+on the deep battery, 0.012 of 0.012 on DreamCoder and 0.264 of 0.287 on LF250, in units of the
+leaf route's cells. On the deep battery and LF250 two and five of these tasks run to their
+budget in the one search, with the bound or without, and they hold 45% and 84% of these tasks'
+cells. That is why the store is at 1.03 and 0.98 there.
+
+The cut has a price in answers, and it is the one §5.2 counted. Every program that the rounds
+return larger than the leaf route's (3, 5, 1 and 2 with types only; 4, 6, 1 and 2 with the hand
+words) was taken above the cap of its round. Of the eleven with types only, two were sound in
+the leaf route and are impostors in the rounds, two more are not determined, and one that was
+not determined is sound. The store keeps the kernel's confirmation and returns one larger
+program in the four sets.
+
+Two readings of §5.2 change with this. "Rounds, types only" was called the cost of restarting,
+1.03 to 1.37. On plain answers restarting costs 1.10 to 1.39, and the row was pulled down by
+the shorter confirmation on the others (0.71 to 0.94 for every round together). And "without
+restarts it would be ahead" (reading 3) rested on the last round, so it holds for plain answers
+only.
+
+### 9.5 Whole sets, answers, the store's own counts, time
+
+Every task, the unsolved ones at their budget: sound / impostors, then cells and reads over the
+leaf route's cells.
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|:--|:--|:--|:--|
+| Leaf route | 306 / 2; 1.000 | 193 / 18; 1.000 | 122 / 2; 1.000 | 74 / 1; 1.000 |
+| Arm 6 | 309 / 2; 0.777 | 197 / 18; 0.910 | 125 / 2; 0.942 | 73 / 1; 0.990 |
+| Rounds, hand words | 308 / 3; 0.735 | 193 / 17; 0.918 | 125 / 2; 1.020 | 75 / 1; 1.047 |
+| Store, hand words, catch-ups that only store | 308 / 2; 0.740 | 201 / 19; 0.876 | 125 / 3; 0.946 | 75 / 1; 0.997 |
+| **Store, hand words** | 308 / 2; 0.736 | 201 / 18; 0.896 | 125 / 3; 0.951 | 76 / 1; 0.995 |
+| Rounds, chosen words | 307 / 4; 0.775 | 193 / 18; 0.939 | 126 / 2; 0.995 | 76 / 1; 1.026 |
+| **Store, chosen words** | 309 / 3; 0.781 | 198 / 20; 0.911 | 126 / 3; 0.940 | 75 / 1; 0.992 |
+| Store, chosen words, second seed | 308 / 2; 0.793 | 198 / 19; 0.918 | 126 / 3; 0.944 | 76 / 1; 0.991 |
+| Store, kernel-scored words | 309 / 4; 0.836 | 196 / 21; 0.942 | 121 / 2; 1.022 | 75 / 1; 1.001 |
+
+Programs that differ from the leaf route's, of those both found:
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|:--|:--|:--|:--|
+| Arm 6 | 12 of 330, 2 larger, 5 smaller | 8 of 227, 2 larger, 1 smaller | 4 of 129, 1 larger | 3 of 80, 2 larger |
+| Rounds, hand words | 8 of 330, 4 larger, 2 smaller | 10 of 226, 6 larger, 1 smaller | 4 of 130, 1 larger | 2 of 83, 2 larger |
+| Store, hand words | 36 of 329, 0 larger, 7 smaller | 20 of 231, 1 larger, 4 smaller | 8 of 130, 0 larger, 1 smaller | 2 of 83, 0 larger, 1 smaller |
+| Store, chosen words | 32 of 330, 0 larger, 8 smaller | 21 of 230, 0 larger, 4 smaller | 7 of 130, 0 larger, 1 smaller | 4 of 83, 0 larger, 1 smaller |
+
+- **The store keeps the kernel's answers better than the rounds do.** One larger program in the
+  four sets with the hand words, against 13 for the rounds and 7 for arm 6, and 13 smaller
+  ones. It returns another program of the same size more often (the order inside a level, as
+  with types only).
+- **Solved counts.** With the hand words 2, 8, 3 and 2 more sound than the leaf route, and as
+  many impostors, but for ec103. On X4 three unsolved tasks become sound, two become
+  not determined, and one sound task (task-0740) is lost at its budget.
+- **On whole sets it is level with arm 6**: 0.74, 0.90, 0.95 and 0.99 against 0.78, 0.91, 0.94
+  and 0.99.
+
+What the store did, hand words:
+
+| | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Label reads, share of its work | 0.089 | 0.091 | 0.072 | 0.053 |
+| Classes put to sleep, of those judged | 0.943 | 0.939 | 0.896 | 0.887 |
+| Classes woken, of those put to sleep | 0.136 | 0.275 | 0.321 | 0.375 |
+| Enumeration in catch-ups, share of its work | 0.043 | 0.121 | 0.156 | 0.238 |
+| Comparisons in catch-ups; terms taken from them | 4,923,484; 10 | 49,264,649; 7 | 24,602,845; 2 | 84,891,591; 1 |
+| Steps ended by a catch-up | 10 | 34 | 8 | 63 |
+| Bounds raised inside a level; bounds switched off; classes given a smaller term on waking | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 |
+
+**Time.** X4 held-out, an idle machine, three processes, seconds summed:
+
+| Arm | Seconds | Over the leaf route | Cells and reads over the leaf route |
+|:--|--:|--:|--:|
+| Leaf route | 49.8 | 1.00 | 1.000 |
+| The wrappers, no bank given a bound | 60.8 | 1.22 | 1.000 |
+| Store, types only | 63.9 | 1.28 | 1.000 |
+| Store, hand words | 48.1 | 0.97 | 0.736 |
+| Store, chosen words | 95.6 | 1.92 | 0.781 |
+| Rounds, hand words | 47.7 | 0.96 | 0.735 |
+| Arm 6 | 34.0 | 0.68 | 0.777 |
+
+By the clock the store with the hand words equals the leaf route and arm 6 is a third faster.
+Two things are behind that. The wrappers cost 22% with nothing to do, which a kernel version
+would not pay. And a read is charged one cell: a hand word is a compiled function and comes
+near that, a chosen word is a term of three or four nodes that the overlay interprets, and it
+takes many times a cell's time. The cell figures of the chosen words, here and in §8, flatter
+them by the clock.
+
+### 9.6 The four public sets
+
+`make public` as it stands: the default search with no library, integer solvers, budgets of
+50M, 50M, 20M and 20M cells. The overlay goes in through the gate's own `with=`. The graph of
+labels is drawn from probes of the operators in scope, which here are the grammar's alone. The
+chosen words are those of §8; the library's definitions are loaded so that they can be read,
+and none is put in scope. Sound / impostors / not determined / unsolved, then cells over the
+record.
+
+| Arm | LF250 | DreamCoder | SyGuS | 1D-ARC |
+|:--|:--|:--|:--|:--|
+| The record | 116 / 10 / 2 / 122; 6,983,852,180 | 168 / 13 / 16 / 20; 1,561,277,270 | 34 / 1 / 2 / 72; 1,448,626,081 | 118 / 28 / 16 / 738; 16,206,772,375 |
+| The wrappers, no bank given a bound | the record, every task | the record, every task | the record, every task | the record, every task |
+| Store, types only | 116 / 10 / 2 / 122; 1.000 | 168 / 13 / 16 / 20; 1.000 | 34 / 1 / 2 / 72; 1.000 | 118 / 28 / 16 / 738; 1.000 |
+| Store, hand words | 115 / 10 / 2 / 123; 1.012 | 168 / 13 / 16 / 20; 1.040 | 34 / 1 / 2 / 72; 1.003 | 117 / 28 / 16 / 739; 1.001 |
+| Store, chosen words | 116 / 10 / 2 / 122; 1.003 | 168 / 13 / 16 / 20; 1.003 | 34 / 1 / 2 / 72; 1.002 | 116 / 28 / 17 / 739; 1.001 |
+| Hand words: label reads, share of all cells | 0.111 | 0.119 | 0.122 | 0.033 |
+| Hand words: cells without the reads, over the record | 0.899 | 0.916 | 0.881 | 0.968 |
+| Chosen words: label reads, share of all cells | 0.039 | 0.044 | 0.044 | 0.012 |
+| Chosen words: cells without the reads, over the record | 0.963 | 0.958 | 0.957 | 0.989 |
+| Enumeration in banks with a bound in force, with one switched off, with none (types only) | 0.390, 0.079, 0.532 | 0.403, 0.107, 0.490 | 0.478, 0.054, 0.467 | 0.216, 0.582, 0.202 |
+| Enumeration in banks with a bound in force, share of all cells | 0.213 | 0.262 | 0.278 | 0.083 |
+
+- **It never saves.** With the hand words the bound takes 3% to 12% off the cells and the label
+  reads put 3% to 12% back. With either set of words the net is 0.1% to 4.0% more.
+- **Little is in reach.** Enumeration in banks whose bound is in force is 8% to 28% of all
+  cells. About half of the enumeration of LF250, DreamCoder and SyGuS is in banks that never
+  have a wanted column, and 58% of 1D-ARC's is in banks where a problem with no wanted column
+  switched the bound off. This is §1's third point, measured in the default search.
+- **Verdicts.** Types only moves none. The hand words lose one sound task of LF250 (c022) to
+  its budget, and move five of 1D-ARC: one sound task to unsolved, one to not determined, and
+  three between not determined, impostor and sound. The chosen words move four of 1D-ARC and
+  none elsewhere. The impostor counts are the record's.
+
+### 9.7 Complexity and constants
+
+| Piece | `cccc` |
+|:--|--:|
+| `wake.lisp`, the whole overlay (514 lines; largest function 23) | 226.5 |
+| of which the audit and the counts of §9.6, which measure and do nothing else | 21 |
+| of which the comparisons in catch-ups | 33.5 |
+| The bound it needs (`reach.lisp`, §6) | about 180 |
+| The word chooser, if the words are to be chosen (§8.5) | about 150 |
+
+The store and the bound together are about 385 points, 18% of the kernel's 2,176; with the
+chooser about 535, a quarter. The rounds driver it replaces was 55. A kernel version would lose
+the wrappers and little else: the catch-up, with its stages and its blocks, is where the points
+are (`catch-up-next` 23, `wake-enumerate` 20, `wake-next-candidate` 15, `wake-catch-up` 13).
+
+Set by hand: nothing in the store. In the bound: 300 probe rows (§9.4 shows what it moves), and
+one cell for a read.
+
+### 9.8 Reading
+
+- **The question of experiment 2** was whether the last-round figure is real. A part of it is:
+  what the bound saves on an answer the search meets whole, which a store collects in full. The
+  rest was a shorter confirmation, which is a change to acceptance and should be judged as one,
+  and an unpriced fault of H.
+- **The larger claim is still unproven.** §8.7 asked whether many-step reach beats the one-step
+  arm the kernel has. On the mean of the four sets the store is at 0.67 with the hand words and
+  0.68 with the chosen ones, arm 6 at 0.66, the rounds at 0.66 and 0.64. On whole sets the
+  store and arm 6 are within 5% of each other everywhere. By the clock arm 6 is ahead.
+- **Where it does win.** On plain answers the store is 7% to 36% under arm 6 with the hand
+  words and 5% to 37% with the chosen ones, it solves eight more of the deep battery than the
+  leaf route (arm 6: four more), and it returns almost no larger program.
+- **Where it cannot.** In the default search with no library, which is where the public sets
+  are run, it has nothing to give.
+- **Recommendation: do not put the wake-up store in the kernel.** It is about 385 points for a
+  tie with an arm that is there already, on the one route where it works. I would keep
+  `wake.lisp` as an instrument.
+- **Two things came out that the plan did not have.** First, cutting a confirmation short at a
+  size cap is worth 6% to 29% of the leaf route's cells on the tasks whose answer is held
+  ahead of its size, the restarts paid for, with no vocabulary and no store. It also turned two
+  sound answers into impostors and returned eleven larger programs (§9.4). Whether that trade
+  is wanted is a question about the acceptance rule, which is to be revisited, so I have
+  measured it and not followed it.
+  Second, label reads are what is left to cut: 5% to 9% of the store's work on the library
+  sets, and all of its saving on the public sets. That is experiment 3's subject. Its ceiling
+  on the public sets is the "without the reads" row of §9.6, 0.88 to 0.99 of the record, and
+  only if a read came free.
+
+Tables: `out/wake_leaf_tables.txt`, `out/wake_public_tables.txt`; what the gate printed for
+each arm, `out/wake_public_*.txt`.
+
+## 10. Reproduction
 
 `docs/multistep_reach/README.md` lists the files and the commands. Cells are exact and repeat.

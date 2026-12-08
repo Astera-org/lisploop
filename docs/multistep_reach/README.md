@@ -14,13 +14,17 @@ changes nothing in it: the instruments are overlays (wrapped functions and the k
 | `graph_stats.lisp` | Control: how far apart two values are in each label graph under four sets of operators. |
 | `c2_variants.lisp` | Exp C2 of `topological_synthesis.md` §4.3 again, on 100 tasks, with one graph per word, with the depth not given, and with the answers lost counted. |
 | `pool.lisp` | Probe rows drawn from the inputs of a task file (`domain=tasks`). |
-| `summ.py` | Table of a ceiling audit: for each abstraction and filter, work kept, answers lost, label reads. |
+| `summ.py` | Table of a ceiling audit: for each abstraction and filter, work kept, answers lost, label reads. Also `shards`, which every table script uses to take the files of one run: `NAME.SHARD.out` and no other. Until 8 December they took `NAME.[0-9]*.out`, which gave the run `a-kl-e0` the files of `a-kl-e0.02` as well (the note at the head of §8.4 of the report). |
 | `openbanks.py` | Enumeration by the problem a bank serves, with or without a wanted column. |
 | `sizes.py`, `moves.py`, `bydepth.py`, `verdicts.py`, `ledger.py`, `labelshare.py` | Comparisons of real runs: verdicts, cells, label reads, cells on the tasks sound in both, programs that changed or grew, the kernel's ledger by kind of work. |
 | `tab.py` | The leaf-route tables of the report as markdown (expects the run names of my scratch directory; adapt the paths). |
 | `words.lisp` | The word chooser of §8 of the report. Candidate words from the kernel's grammar of words, or from that grammar with the library in it; a judge that replays the bounded search, with the filter on, over banks the library makes on made-up rows; a greedy choice. Also reads a word file back as features. |
 | `words_bench.lisp` | Runs the chooser and writes the chosen words: `PREFIX-POOL-eLOSS.words`. `pools=k,kl`, `epsilons=`, `shape=library\|one`, `top=`, `targets=`, `play-seed=`, `show=N` (the runners-up of each step). |
 | `wtab.py` | The tables of §8 as markdown, from runs named `wSET-ARM` (`WDIR`, `WSETS` in the environment). |
+| `wake.lisp` | The wake-up store of §9 of the report: one search in place of the rounds. A bank that serves a problem with a wanted column keeps a bound; a class whose size and bound exceed it stays stored and is taken out of the indexes; when the bound rises the classes it admits are put back and the stored levels are caught up, each compared before it is stored. Four kernel functions are wrapped. `(install-wake)` and `*wake-absn*`; `*wake-compare*` nil leaves the comparisons of catch-ups out; `*wake-audit*` checks the store against its definition. |
+| `wake_public.lisp` | Loads the store into `v2/gates/public.lisp` (`with='(load ".../wake_public.lisp")'`, with `absn=none\|types\|handj\|words` and `words=FILE` beside it). With `WAKE_COUNTS=PREFIX` in the environment it writes the store's counts for each task. |
+| `waketab.py` | The tables of §9 as markdown, from runs named `SET-ARM` (`WSETS` in the environment). |
+| `pubtab.py` | The public-set table of §9: `pubtab.py DIR ARM ...` reads what `gates/public.lisp` printed for each arm (`DIR/ARM.txt`) and the counts files. |
 | `make_deep_practice.py` | 300 fresh deep tasks that share no program with the deep battery: the practice set of §8. |
 | `run.sh` | `run.sh LABEL NSHARDS SCRIPT key=value ...` writes `out/LABEL.txt` and `out/LABEL.sum`. |
 | `out/` | Compact outputs: `ceiling_*.txt`, `banks_*.txt`, `graph_stats.txt`, `c2_variants.txt`, `real_*.txt`. `strict` in a name is the acceptance rule at `a337350`; `off` is `*use-size-order*` nil, the default from `56235e4`. For §8: `words/` (the chosen words; `a-` is the main run, `b-` the same with another self-play seed, `o4-` and `o5-` the banks of one sequence to size 4 and 5; `k` the kernel's grammar, `kl` with the library in it; `eN` the loss allowed), `chooser_*.txt` (what each run chose, step by step), `real_words.txt` (the rounds test on the four test sets and the two practice sets). |
@@ -99,6 +103,47 @@ WDIR=$R/out WSETS="x4:X4 held-out" python3 $R/wtab.py arm6:"Arm 6" handj:"Hand w
 
 # the practice sets: the kept half of X4 (filter=x4kept), and fresh deep tasks
 python3 $R/make_deep_practice.py docs/datasets deep-23456.sexp deep-practice.sexp
+```
+
+The wake-up store (§9 of the report; kernel `7d60528` or later). `ida_bench.lisp` takes
+`mode=wake` with the same `absn=` and `words=` as `mode=rounds`; `compare=0` for catch-ups that
+only store, `audit=1` for the check (small tasks), `only=NAME,NAME` for single tasks,
+`probe-rows=N` for the rows behind the label graph (300). Outputs of §9: `out/wake_leaf_tables.txt`
+(all of `waketab.py`), `out/wake_public_tables.txt` (`pubtab.py`), `out/wake_public_*.txt` (what
+the gate printed for each arm).
+
+```bash
+E=docs/datasets                 # wherever deep-23456.sexp is
+P=v2/gates/results/tasks/public # eclist.sexp and lf250.sexp: make -C v2 public-tasks
+run() {                         # run SET NSHARDS ARM key=value ...: with the set's tasks
+  local s=$1 n=$2 arm=$3; shift 3
+  case $s in kx4) t="tasks=$B filter=x4held";; kdeep) t="tasks=$E/deep-23456.sexp";;
+             kdc) t="tasks=$P/eclist.sexp";;   klf) t="tasks=$P/lf250.sexp";; esac
+  bash $R/run.sh $s-$arm $n ida_bench.lisp $t "$@"
+}
+for s in kx4 kdeep kdc klf; do
+  run $s 3 leaf     mode=leaf
+  run $s 3 arm6     mode=leaf arm=tentative
+  run $s 3 c-none   mode=wake absn=none            # the control: the leaf route to the cell
+  for w in "types absn=types" "handj absn=handj" "kl0 absn=words words=$W/a-kl-e0.words" \
+           "klb absn=words words=$W/b-kl-e0.words" "learnedj absn=learnedj"; do
+    set -- $w; name=$1; shift
+    run $s 3 r-$name mode=rounds "$@"
+    run $s 3 c-$name mode=wake "$@"
+  done
+  run $s 3 n-handj  mode=wake absn=handj compare=0
+  run $s 3 n-kl0    mode=wake absn=words words=$W/a-kl-e0.words compare=0
+done
+WSETS="kx4:X4 held-out;kdeep:Deep;kdc:DreamCoder;klf:LF250" python3 $R/waketab.py $R/out
+# the probe-rows rows of §9.4: the same with a suffix on the run's name
+run kx4 3 n-handj-p1200 mode=wake absn=handj compare=0 probe-rows=1200
+
+# the four public sets, default search, no library: the control must give the record
+A="(load \"$PWD/$R/wake_public.lisp\")"
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-none  absn=none  with="$A")
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-types absn=types with="$A")
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-handj absn=handj with="$A")
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-kl0   absn=words words=$W/a-kl-e0.words with="$A")
 ```
 
 `run.sh` makes its copy of the kernel once: delete `out/kernel/` after a commit to `v2/` to read the

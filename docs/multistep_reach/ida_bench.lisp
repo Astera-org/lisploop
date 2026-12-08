@@ -36,6 +36,16 @@
 (load (merge-pathnames "reach.lisp" cl-user::*here*))
 (load (merge-pathnames "pool.lisp" cl-user::*here*))
 (load (merge-pathnames "words.lisp" cl-user::*here*))
+;; an overlay must not take a name the kernel has: the kernel would go on with the overlay's function
+(with-open-file (in (merge-pathnames "wake.lisp" cl-user::*here*))
+  (let ((*package* (find-package '#:lisploop2)))
+    (loop for form = (read in nil in) until (eq form in)
+          do (when (consp form)
+               (let ((name (if (consp (second form)) (first (second form)) (second form))))
+                 (when (or (and (member (car form) '(defun defmacro)) (fboundp name))
+                           (and (eq (car form) 'defstruct) (find-class name nil)))
+                   (error "wake.lisp defines ~a, which is defined already" name)))))))
+(load (merge-pathnames "wake.lisp" cl-user::*here*))
 (in-package #:lisploop2)
 
 (defun arg (key &optional default) (cl-user::cmd-arg key default))
@@ -154,6 +164,13 @@ one round to the next would have spent at the least."
                             when (eq held (oddp (incf k))) collect form))
                   forms))
        (forms (if limit (subseq forms 0 (min limit (length forms))) forms))
+       ;; only=NAME,NAME: those tasks alone
+       (forms (if (arg "only")
+                  (remove-if-not (lambda (form)
+                                   (search (format nil ",~(~a~)," (getf form :name))
+                                           (format nil ",~a," (arg "only"))))
+                                 forms)
+                  forms))
        (*library* (cond ((string= scope "all") (copy-list names))
                         ((string= scope "none") '())
                         (t (error "scope?"))))
@@ -173,8 +190,12 @@ one round to the next would have spent at the least."
            (setf *vocabulary* (build-vocabulary (copy-list *library*)) *defer-mode* :labels)
            (format t "the vocabulary: ~:d cells, ~,1f s~%" (vocabulary-cells *vocabulary*) (vocabulary-seconds *vocabulary*)))
           (t (error "arm?"))))
-  (when (string= mode "rounds")
-    (install-rounds)
+  (when (string= mode "wake")
+    (install-wake)
+    (setf *wake-audit* (string= (arg "audit" "0") "1")
+          *wake-compare* (string= (arg "compare" "1") "1")))
+  (when (and (member mode '("rounds" "wake") :test #'string=) (not (string= (arg "absn" "types") "none")))
+    (when (string= mode "rounds") (install-rounds))
     (setf *horizon* (int-arg "horizon" nil))
     (let ((ops (op-instances (append *grammar* *library*) (list (seq-of :int) :int :bool)))
           (name (arg "absn" "types")))
@@ -199,6 +220,7 @@ one round to the next would have spent at the least."
                                    (cons (boolean-feature) (vocabulary-features (build-vocabulary names))))
                                   (t (error "absn ~a?" name)))
                             observations))
+          (when (string= mode "wake") (setf *wake-absn* *filter-absn*))
           (format t "~a: ~:d probe cells; ~{~a~^; ~}~%" name probe-cells
                   (loop for (kind . feats) in (absn-feats *filter-absn*)
                         collect (format nil "~(~a~) ~{~d~^+~}" kind (mapcar #'feat-size feats))))))))
@@ -215,6 +237,14 @@ one round to the next would have spent at the least."
                (t0 (get-internal-real-time)))
           (multiple-value-bind (outcome work label-reads rounds last-work last-reads)
               (cond ((string= mode "rounds") (solve-in-rounds task budget))
+                    ((string= mode "wake")
+                     ;; one search; its label reads are in the ledger, and are taken out of the
+                     ;; cells here so that a line reads as a line of the rounds does
+                     (compact-terms)
+                     (reset-wake-counts)
+                     (let* ((outcome (solve-task task :budget budget)) (reads (wake-count :reads)))
+                       (values outcome (- (outcome-work outcome) reads) reads 1
+                               (- (outcome-work outcome) reads) reads)))
                     (t (compact-terms)
                        (let ((outcome (solve-task task :budget budget)))
                          (values outcome (outcome-work outcome) 0 1 (outcome-work outcome) 0))))
@@ -235,10 +265,11 @@ one round to the next would have spent at the least."
                         (list :name (getf form :name) :verdict key :cells work :reads label-reads
                               :rounds rounds :last last-work :lastreads last-reads
                               :size (and program (round (term-size program)))
-                              :program (and program (format nil "~a" program)))))
+                              :program (and program (format nil "~a" program))
+                              :wake (and (string= mode "wake") (coerce *wake-counts* 'list)))))
               (finish-output out)))))))
   (format t "~a mode=~a~@[ absn=~a~]~@[ arm=~a~] scope=~a~@[ shard=~a~]: sound ~d, impostors ~d, not determined ~d, unsolved ~d, other ~d; cells ~:d; label reads ~:d; rounds ~d; ~,1f s~%"
-          (file-namestring (arg "tasks")) mode (and (string= mode "rounds") (arg "absn" "types")) (arg "arm")
+          (file-namestring (arg "tasks")) mode (and (member mode '("rounds" "wake") :test #'string=) (arg "absn" "types")) (arg "arm")
           scope (arg "shard")
           (getf counts :sound) (getf counts :impostor) (getf counts :underdetermined)
           (getf counts :unsolved) (getf counts :other) cells reads rounds-made seconds))
