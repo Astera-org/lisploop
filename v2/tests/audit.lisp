@@ -317,10 +317,12 @@
     (check-equal :refuted (values (fuzz-equal fast (parse-term '(* x0 400) '((x0 . :int))) :count 20)))))
 
 (deftest test-a-conditional-larger-than-the-search-can-confirm-is-not-accepted
-  ;; (if (< x0 0) (- 0 x0) x0) has eight nodes. A bank that enumerates to six nodes cannot rule
-  ;; out the terms of seven, so the conditional stays held and the task ends unsolved. (The
-  ;; README has listed this defect, with "each has a test now", since the rows measurement.)
-  (let ((*library* '()) (*solvers* '()) (*grammar* '(+ - * < =)) (*max-size* 6))
+  ;; (if (< x0 0) (- 0 x0) x0) has eight nodes. With the size-order rule strict, a bank that
+  ;; enumerates to six nodes cannot rule out the terms of seven, so the conditional stays held
+  ;; and the task ends unsolved. (The README has listed this defect, with "each has a test now",
+  ;; since the rows measurement.) The rule is off by default since 7 December 2026.
+  (let ((*library* '()) (*solvers* '()) (*grammar* '(+ - * < =)) (*max-size* 6)
+        (*use-size-order* t))
     (let ((outcome (solve-task (read-task 'magnitude '((x0 :int)) :int *abs-rows*) :budget 5000000)))
       (check (null (outcome-program outcome)))
       (check-equal :unsolved (outcome-status outcome))

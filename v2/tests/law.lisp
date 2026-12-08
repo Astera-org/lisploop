@@ -113,9 +113,11 @@
       ;; The law route finds the term from the law (t5-neg wanted) = (t5-low xs), ahead of its
       ;; size. While the route is on, the level of the term's own size is compared before the
       ;; term is accepted: that is the default, which the owner ruled on 4 December 2026. So
-      ;; the rival is met, and the verdict is the default search's.
+      ;; the rival is met, and the verdict is the default search's. The comparison is made for
+      ;; a term held under the size-order rule, so it needs that rule on (*USE-SIZE-ORDER*,
+      ;; which is off by default since 7 December 2026).
       (check-equal :with-laws *compare-own-level*)
-      (let* ((*use-laws* t) (compared (solve)))
+      (let* ((*use-laws* t) (*use-size-order* t) (compared (solve)))
         (check-equal :underdetermined (outcome-status compared))
         (check-equal '(t5-neg (t5-low xs)) (sexp (outcome-program compared)))
         (check-equal '(t5-abs (t5-low xs)) (sexp (outcome-rival compared)))

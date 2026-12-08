@@ -125,10 +125,12 @@ target. The number of passes is the number of ranks given, and the store sets no
 (defvar *trace-steps* nil
   "When true, each step of a search is printed: the problem, the route, what the route said the
 step would cost, what it did cost, and the ledger's total after it. For diagnosis.")
-(defvar *use-size-order* t
-  "When nil, a term that was found ahead of its size is held and accepted like any other fit,
-without every smaller term being ruled out first. A switch for measurement: it shows what a
-search finds and the size-order rule withholds.")
+(defvar *use-size-order* nil
+  "When nil, the default, a term that was found ahead of its size is held and accepted like any
+other fit: confirmed for as long again as it took to find, without every smaller term being ruled
+out first. When true the size-order rule is strict for such a term. The owner ruled the default
+on 7 December 2026, to be revisited: with the rule strict, a row that finds a term ahead of its
+size changes almost no verdict.")
 (defvar *use-projection* t
   "Whether a problem has the route that solves it on a few cheap columns which determine its
 target (PROJECTION-ROUTE). T: it is one route among the others, and the smallest fit of any route

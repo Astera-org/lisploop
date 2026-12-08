@@ -213,11 +213,22 @@
           (check (not (search "product" (string-downcase (format nil "~a" program)))))
           (check-equal 4 (run-on program task (vector 1 1 1 1 1)))
           (check-equal 0 (run-on program task (vector 0)))))
-      ;; As one route among the others, which is the default, it does not have the last word. A
-      ;; smaller term that reads the elements through the distractor fits the rows as well, and
-      ;; by the size order that one is held. It is not returned as the answer: a rival of its
-      ;; size fits too, and the task is reported as not determined.
-      (let ((outcome (solve-task (read-task 'pairs '((x0 (:seq :int))) :int rows))))
+      ;; As one route among the others, which is the default, its answer is a conditional on
+      ;; the length, found ahead of its size. By default such a term is confirmed like any
+      ;; other fit, and it is the answer.
+      (let* ((task (read-task 'pairs '((x0 (:seq :int))) :int rows))
+             (outcome (solve-task task)))
+        (check-equal :solved (outcome-status outcome))
+        (check (not (search "product" (string-downcase (format nil "~a" (outcome-program outcome))))))
+        (check-equal 4 (run-on (outcome-program outcome) task (vector 1 1 1 1 1)))
+        (check (find-if (lambda (note) (search "as a function of (length x0)" note)) (outcome-notes outcome))
+               "the requirement was not projected"))
+      ;; With the size-order rule strict the route does not have the last word. The conditional
+      ;; is held, a smaller term that reads the elements through the distractor fits the rows
+      ;; as well, and by the size order that one is taken. It is not returned as the answer: a
+      ;; rival of its size fits too, and the task is reported as not determined.
+      (let* ((*use-size-order* t)
+             (outcome (solve-task (read-task 'pairs '((x0 (:seq :int))) :int rows))))
         (check-equal :underdetermined (outcome-status outcome))
         (check (outcome-rival outcome))
         (check (find-if (lambda (note) (search "as a function of (length x0)" note)) (outcome-notes outcome))
