@@ -1,0 +1,39 @@
+
+| Default search, no library: sound / impostors / not determined / unsolved; cells | LF250 | DreamCoder | SyGuS | 1D-ARC |
+|:--|--:|--:|--:|--:|
+| The record | 116 / 10 / 2 / 122; 6,983,852,180 | 168 / 13 / 16 / 20; 1,561,277,270 | 34 / 1 / 2 / 72; 1,448,626,081 | 118 / 28 / 16 / 738; 16,206,772,375 |
+| The wrappers, no bank filtered | 116 / 10 / 2 / 122; 6,983,852,180 (1.000) | 168 / 13 / 16 / 20; 1,561,277,270 (1.000) | 34 / 1 / 2 / 72; 1,448,626,081 (1.000) | 118 / 28 / 16 / 738; 16,206,772,375 (1.000) |
+| Types only | 116 / 10 / 2 / 122; 6,983,789,242 (1.000) | 168 / 13 / 16 / 20; 1,561,717,417 (1.000) | 34 / 1 / 2 / 72; 1,448,624,817 (1.000) | 118 / 28 / 16 / 738; 16,206,772,579 (1.000) |
+| Hand words | 115 / 10 / 2 / 123; 7,064,937,438 (1.012) | 168 / 13 / 16 / 20; 1,623,416,906 (1.040) | 34 / 1 / 2 / 72; 1,453,116,740 (1.003) | 117 / 28 / 16 / 739; 16,224,367,989 (1.001) |
+| Chosen words | 116 / 10 / 2 / 122; 7,001,719,442 (1.003) | 168 / 13 / 16 / 20; 1,565,229,520 (1.003) | 34 / 1 / 2 / 72; 1,451,286,697 (1.002) | 116 / 28 / 17 / 739; 16,225,107,035 (1.001) |
+
+| Against the record, task by task | LF250 | DreamCoder | SyGuS | 1D-ARC |
+|:--|--:|--:|--:|--:|
+| The wrappers, no bank filtered | no difference: every task has the verdict, the program and the cells of the record | no difference: every task has the verdict, the program and the cells of the record | no difference: every task has the verdict, the program and the cells of the record | no difference: every task has the verdict, the program and the cells of the record |
+| Types only | verdicts that moved: 0; the same verdict with another program: 11 (c002 c025 c082 c134 c137 c138 c145 c183 c184 c204 c249); the same verdict and program in other cells: 77, which took 1,400,819,992 cells in the record and 1,400,823,532 now | verdicts that moved: 0; the same verdict with another program: 15 (ec018 ec019 ec020 ec021 ec022 ec024 ec025 ec026 ec029 ec030 ec031 ec032 ec033 ec173 ec174); the same verdict and program in other cells: 56, which took 208,608,097 cells in the record and 208,606,899 now | verdicts that moved: 0; the same verdict with another program: 0; the same verdict and program in other cells: 28, which took 280,130,514 cells in the record and 280,129,250 now | verdicts that moved: 0; the same verdict with another program: 0; the same verdict and program in other cells: 1, which took 29,239 cells in the record and 29,443 now |
+| Hand words | verdicts that moved: 1; sound -> unsolved (1): c022; the same verdict with another program: 45 (c002 c004 c012 c015 c025 c026 c031 c034 c042 c050 c053 c056 c066 c073 c080 c082 c087 c098 c100 c116 c129 c132 c134 c137 c138 c141 c145 c146 c149 c155 c156 c158 c160 c161 c168 c170 c176 c183 c184 c204 c207 c215 c219 c229 c249); the same verdict and program in other cells: 157, which took 4,151,069,400 ce | verdicts that moved: 0; the same verdict with another program: 34 (ec018 ec019 ec020 ec021 ec022 ec024 ec025 ec026 ec029 ec030 ec031 ec032 ec033 ec042 ec043 ec044 ec048 ec049 ec054 ec057 ec063 ec068 ec111 ec123 ec124 ec143 ec148 ec157 ec158 ec159 ec160 ec173 ec174 ec178); the same verdict and program in other cells: 172, which took 858,121,285 cells in the record and 902,473,177 now | verdicts that moved: 0; the same verdict with another program: 0; the same verdict and program in other cells: 77, which took 808,626,081 cells in the record and 813,116,740 now | verdicts that moved: 5; impostor -> underdetermined-with-a-fit (1): 1d-move-3p-23; sound -> underdetermined-with-a-fit (1): 1d-scale-dp-46; sound -> unsolved (1): 1d-scale-dp-10; underdetermined-with-a-fit -> impostor (1): 1d-scale-dp-19; underdetermined-with-a-fit -> sound (1): 1d-scale-dp-21; the same verdict with another program: 88 (1d-denoising-mc-0 1d-denoising-mc-1 1d-denoising-mc-2 1d-deno |
+| Chosen words | verdicts that moved: 0; the same verdict with another program: 46 (c002 c004 c012 c015 c022 c025 c026 c031 c034 c042 c050 c053 c056 c066 c073 c080 c082 c087 c098 c100 c116 c129 c132 c134 c137 c138 c141 c145 c146 c149 c155 c156 c158 c160 c161 c168 c170 c176 c183 c184 c204 c207 c215 c219 c229 c249); the same verdict and program in other cells: 158, which took 4,201,069,400 cells in the record and 4, | verdicts that moved: 0; the same verdict with another program: 33 (ec018 ec019 ec020 ec021 ec022 ec024 ec025 ec026 ec029 ec030 ec031 ec032 ec033 ec042 ec043 ec044 ec048 ec049 ec054 ec057 ec063 ec111 ec123 ec124 ec143 ec148 ec157 ec158 ec159 ec160 ec173 ec174 ec178); the same verdict and program in other cells: 172, which took 809,881,113 cells in the record and 823,168,400 now | verdicts that moved: 0; the same verdict with another program: 0; the same verdict and program in other cells: 75, which took 768,626,081 cells in the record and 771,286,697 now | verdicts that moved: 4; impostor -> underdetermined-with-a-fit (1): 1d-move-3p-23; sound -> underdetermined-with-a-fit (1): 1d-scale-dp-46; sound -> unsolved (1): 1d-scale-dp-10; underdetermined-with-a-fit -> impostor (1): 1d-scale-dp-19; the same verdict with another program: 88 (1d-denoising-mc-0 1d-denoising-mc-1 1d-denoising-mc-2 1d-denoising-mc-3 1d-denoising-mc-9 1d-denoising-mc-10 1d-denois |
+
+| Where the store could act | LF250 | DreamCoder | SyGuS | 1D-ARC |
+|:--|--:|--:|--:|--:|
+| Types only: banks with the bound in force, switched off, never given one | 706, 47, 452 | 564, 63, 232 | 317, 15, 267 | 1920, 1405, 1007 |
+| Types only: their shares of the enumeration | 0.390, 0.079, 0.532 | 0.403, 0.107, 0.490 | 0.478, 0.054, 0.467 | 0.216, 0.582, 0.202 |
+| Types only: enumeration in bounded banks, share of all cells | 0.213 | 0.262 | 0.278 | 0.083 |
+| Types only: label reads, share of all cells | 0.000 | 0.000 | 0.000 | 0.000 |
+| Types only: cells without the label reads, over the record | 1.000 | 1.000 | 1.000 | 1.000 |
+| Types only: classes put to sleep of those judged; woken of those | 0.125; 0.563 | 0.341; 0.403 | 0.015; 0.330 | 0.034; 0.521 |
+| Types only: comparisons of catch-ups; terms taken; steps ended; raises inside a level; filters switched off | 0; 0; 0; 0; 47 | 0; 0; 18; 0; 63 | 0; 0; 0; 0; 15 | 0; 0; 0; 0; 1405 |
+| Hand words: banks with the bound in force, switched off, never given one | 693, 46, 440 | 548, 61, 219 | 312, 15, 255 | 1923, 1406, 1005 |
+| Hand words: their shares of the enumeration | 0.380, 0.085, 0.535 | 0.376, 0.109, 0.515 | 0.460, 0.057, 0.484 | 0.197, 0.601, 0.201 |
+| Hand words: enumeration in bounded banks, share of all cells | 0.188 | 0.214 | 0.237 | 0.073 |
+| Hand words: label reads, share of all cells | 0.111 | 0.119 | 0.122 | 0.033 |
+| Hand words: cells without the label reads, over the record | 0.899 | 0.916 | 0.881 | 0.968 |
+| Hand words: classes put to sleep of those judged; woken of those | 0.985; 0.541 | 0.995; 0.487 | 0.979; 0.425 | 0.959; 0.616 |
+| Hand words: comparisons of catch-ups; terms taken; steps ended; raises inside a level; filters switched off | 1,491; 9; 9; 0; 46 | 965; 22; 37; 0; 61 | 205; 0; 0; 0; 15 | 7,604; 1; 1; 0; 1406 |
+| Chosen words: banks with the bound in force, switched off, never given one | 691, 46, 441 | 548, 61, 219 | 312, 15, 261 | 1923, 1406, 1006 |
+| Chosen words: their shares of the enumeration | 0.386, 0.081, 0.534 | 0.398, 0.107, 0.496 | 0.476, 0.055, 0.470 | 0.210, 0.590, 0.201 |
+| Chosen words: enumeration in bounded banks, share of all cells | 0.204 | 0.245 | 0.266 | 0.079 |
+| Chosen words: label reads, share of all cells | 0.039 | 0.044 | 0.044 | 0.012 |
+| Chosen words: cells without the label reads, over the record | 0.963 | 0.958 | 0.957 | 0.989 |
+| Chosen words: classes put to sleep of those judged; woken of those | 0.962; 0.551 | 0.969; 0.467 | 0.663; 0.446 | 0.855; 0.635 |
+| Chosen words: comparisons of catch-ups; terms taken; steps ended; raises inside a level; filters switched off | 1,113; 9; 9; 0; 46 | 815; 15; 33; 0; 61 | 52; 0; 0; 0; 15 | 0; 0; 0; 0; 1406 |

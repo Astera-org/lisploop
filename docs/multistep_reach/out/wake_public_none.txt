@@ -1,0 +1,20 @@
+lf250, the List Function 250: 250 tasks at 50,000,000 cells, with (load "docs/multistep_reach/wake_public.lisp")
+  sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells; 496.1 s of search in 12 processes, 73.4 s elapsed
+  the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
+  no difference: every task has the verdict, the program and the cells of the record
+GATE public lf250: passed
+eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells, with (load "docs/multistep_reach/wake_public.lisp")
+  sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells; 132.3 s of search in 12 processes, 40.2 s elapsed
+  the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
+  no difference: every task has the verdict, the program and the cells of the record
+GATE public eclist: passed
+sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells, with (load "docs/multistep_reach/wake_public.lisp")
+  sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells; 119.3 s of search in 12 processes, 21.3 s elapsed
+  the record, on the same 109 tasks: sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells
+  no difference: every task has the verdict, the program and the cells of the record
+GATE public sygus: passed
+1darc, 1D-ARC: 900 tasks at 20,000,000 cells, with (load "docs/multistep_reach/wake_public.lisp")
+  sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells; 907.9 s of search in 12 processes, 116.5 s elapsed
+  the record, on the same 900 tasks: sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells
+  no difference: every task has the verdict, the program and the cells of the record
+GATE public 1darc: passed

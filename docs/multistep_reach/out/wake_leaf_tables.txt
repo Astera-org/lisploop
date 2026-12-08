@@ -1,0 +1,127 @@
+
+| Control | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route: sound / impostors / not determined / unsolved | 306 / 2 / 22 / 9 | 193 / 18 / 23 / 66 | 122 / 2 / 15 / 78 | 74 / 1 / 8 / 167 |
+| Leaf route: cells | 1,295,781,543 | 5,389,547,307 | 3,394,634,640 | 8,846,630,870 |
+| The wrappers of the store with no bank filtered | every task the same | every task the same | every task the same | every task the same |
+
+| Cells and label reads over the leaf route's cells, tasks sound in both | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Arm 6 (one step, in the kernel) | 0.686 | 0.697 | 0.546 | 0.695 |
+| Rounds, types only: every round | 1.147 | 1.028 | 1.372 | 1.027 |
+| Rounds, types only: the last round alone | 0.909 | 0.889 | 0.991 | 0.879 |
+| **Wake-up store, types only** | **1.000** | **1.000** | **1.000** | **1.000** |
+| Rounds, hand words: every round | 0.703 | 0.526 | 0.679 | 0.722 |
+| Rounds, hand words: the last round alone | 0.574 | 0.463 | 0.505 | 0.606 |
+| Wake-up store, hand words, catch-ups that only store | 0.623 | 0.661 | 0.448 | 0.832 |
+| **Wake-up store, hand words** | **0.596** | **0.683** | **0.517** | **0.893** |
+| Rounds, chosen words: every round | 0.733 | 0.688 | 0.602 | 0.524 |
+| Rounds, chosen words: the last round alone | 0.606 | 0.590 | 0.466 | 0.457 |
+| Wake-up store, chosen words, catch-ups that only store | 0.681 | 0.710 | 0.456 | 0.833 |
+| **Wake-up store, chosen words** | **0.663** | **0.728** | **0.479** | **0.856** |
+| **Wake-up store, chosen words, second seed** | **0.656** | **0.740** | **0.584** | **0.846** |
+| **Wake-up store, kernel-scored words** | **0.723** | **0.807** | **0.653** | **1.035** |
+
+| The test: the store over the last round, on the tasks sound in the leaf route, the rounds and the store | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Types only | 1.100 (1.000; last round 0.909, every round 1.147; 304 tasks) | 1.125 (1.000; last round 0.889, every round 1.028; 185 tasks) | 1.009 (1.000; last round 0.991, every round 1.372; 121 tasks) | 1.138 (1.000; last round 0.879, every round 1.027; 73 tasks) |
+| Hand words | 1.102 (0.592; last round 0.537, every round 0.668; 304 tasks) | 1.289 (0.597; last round 0.463, every round 0.526; 185 tasks) | 1.023 (0.517; last round 0.505, every round 0.679; 122 tasks) | 1.475 (0.893; last round 0.606, every round 0.722; 74 tasks) |
+| Chosen words | 1.087 (0.659; last round 0.606, every round 0.733; 304 tasks) | 1.147 (0.677; last round 0.590, every round 0.688; 188 tasks) | 1.028 (0.479; last round 0.466, every round 0.602; 122 tasks) | 1.875 (0.856; last round 0.457, every round 0.524; 74 tasks) |
+| Chosen words, second seed |  |  |  |  |
+| Kernel-scored words |  |  |  |  |
+
+| The same without the three largest tasks of the leaf route; and the median task's store over last round | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Types only | 1.094; 1.000 | 1.124; 1.000 | 1.016; 1.000 | 1.150; 1.000 |
+| Hand words | 1.125; 1.000 | 1.336; 1.000 | 1.030; 1.000 | 1.527; 1.000 |
+| Chosen words | 1.110; 1.000 | 1.172; 1.000 | 1.037; 1.000 | 1.552; 1.000 |
+| Chosen words, second seed |  |  |  |  |
+| Kernel-scored words |  |  |  |  |
+
+| The same by kind of task: tasks; the store over the last round; the last round and the store over the leaf route | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Types only: answer of the size of the last round's bound | 289; 1.035; 0.966, 1.000 | 166; 1.053; 0.949, 1.000 | 114; 1.000; 1.000, 1.000 | 58; 1.000; 1.000, 1.000 |
+| Types only: the rounds went past the size of their answer | 0 | 0 | 0 | 0 |
+| Types only: answer larger than the bound of its round (composed) | 15; 1.373; 0.728, 1.000 | 19; 1.496; 0.668, 1.000 | 7; 1.516; 0.660, 1.000 | 15; 1.194; 0.838, 1.000 |
+| Hand words: answer of the size of the last round's bound | 281; 0.998; 0.569, 0.568 | 161; 0.998; 0.482, 0.482 | 113; 0.998; 0.512, 0.511 | 57; 0.998; 0.424, 0.423 |
+| Hand words: the rounds went past the size of their answer | 9; 2.187; 1.015, 2.220 | 5; 2.064; 1.021, 2.106 | 2; 4.727; 1.186, 5.605 | 1; 2.416; 1.036, 2.502 |
+| Hand words: answer larger than the bound of its round (composed) | 14; 4.363; 0.172, 0.751 | 19; 2.677; 0.386, 1.033 | 7; 3.751; 0.208, 0.779 | 16; 1.527; 0.645, 0.984 |
+| Chosen words: answer of the size of the last round's bound | 287; 1.001; 0.638, 0.638 | 168; 0.999; 0.624, 0.623 | 111; 0.997; 0.470, 0.469 | 58; 0.997; 0.439, 0.438 |
+| Chosen words: the rounds went past the size of their answer | 4; 2.305; 1.030, 2.373 | 1; 0.853; 0.960, 0.818 | 4; 2.455; 1.045, 2.566 | 0 |
+| Chosen words: answer larger than the bound of its round (composed) | 13; 3.910; 0.212, 0.829 | 19; 2.019; 0.446, 0.900 | 7; 3.778; 0.202, 0.762 | 16; 2.112; 0.462, 0.975 |
+| Chosen words, second seed: answer of the size of the last round's bound |  |  |  |  |
+| Chosen words, second seed: the rounds went past the size of their answer |  |  |  |  |
+| Chosen words, second seed: answer larger than the bound of its round (composed) |  |  |  |  |
+| Kernel-scored words: answer of the size of the last round's bound |  |  |  |  |
+| Kernel-scored words: the rounds went past the size of their answer |  |  |  |  |
+| Kernel-scored words: answer larger than the bound of its round (composed) |  |  |  |  |
+
+| The comparisons of catch-ups: the store with them over the store without, tasks sound in the leaf route and both; on the tasks where the rounds went past their answer; on the rest | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Hand words | 0.957; 0.131 (9 tasks); 1.097 | 1.031; 0.197 (4 tasks); 1.048 | 1.154; 0.254 (2 tasks); 1.156 | 1.042; - (0 tasks); 1.042 |
+| Chosen words | 0.974; 0.122 (4 tasks); 1.061 | 1.025; 0.237 (1 tasks); 1.027 | 1.050; 0.124 (4 tasks); 1.126 | 1.028; - (0 tasks); 1.028 |
+
+| Whole set: sound / impostors; cells and reads over the leaf route's cells | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route | 306 / 2; 1.000 | 193 / 18; 1.000 | 122 / 2; 1.000 | 74 / 1; 1.000 |
+| Arm 6 | 309 / 2; 0.777 | 197 / 18; 0.910 | 125 / 2; 0.942 | 73 / 1; 0.990 |
+| Rounds, types only | 304 / 3; 1.008 | 185 / 18; 0.994 | 121 / 2; 1.007 | 74 / 1; 1.001 |
+| Wake-up store, types only | 306 / 2; 1.000 | 193 / 18; 1.000 | 122 / 3; 1.000 | 74 / 1; 1.000 |
+| Rounds, hand words | 308 / 3; 0.735 | 193 / 17; 0.918 | 125 / 2; 1.020 | 75 / 1; 1.047 |
+| Wake-up store, hand words, catch-ups that only store | 308 / 2; 0.740 | 201 / 19; 0.876 | 125 / 3; 0.946 | 75 / 1; 0.997 |
+| Wake-up store, hand words | 308 / 2; 0.736 | 201 / 18; 0.896 | 125 / 3; 0.951 | 76 / 1; 0.995 |
+| Rounds, chosen words | 307 / 4; 0.775 | 193 / 18; 0.939 | 126 / 2; 0.995 | 76 / 1; 1.026 |
+| Wake-up store, chosen words, catch-ups that only store | 309 / 3; 0.783 | 200 / 19; 0.896 | 126 / 3; 0.938 | 75 / 1; 0.991 |
+| Wake-up store, chosen words | 309 / 3; 0.781 | 198 / 20; 0.911 | 126 / 3; 0.940 | 75 / 1; 0.992 |
+| Wake-up store, chosen words, second seed | 308 / 2; 0.793 | 198 / 19; 0.918 | 126 / 3; 0.944 | 76 / 1; 0.991 |
+| Wake-up store, kernel-scored words | 309 / 4; 0.836 | 196 / 21; 0.942 | 121 / 2; 1.022 | 75 / 1; 1.001 |
+
+| Programs that differ from the leaf route's, of the tasks where both found one; how many are larger | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Arm 6 | 12 of 330, 2 larger, 5 smaller | 8 of 227, 2 larger, 1 smaller | 4 of 129, 1 larger, 0 smaller | 3 of 80, 2 larger, 0 smaller |
+| Rounds, types only | 3 of 329, 3 larger, 0 smaller | 5 of 225, 5 larger, 0 smaller | 1 of 129, 1 larger, 0 smaller | 2 of 82, 2 larger, 0 smaller |
+| Wake-up store, types only | 5 of 330, 0 larger, 0 smaller | 2 of 232, 0 larger, 0 smaller | 2 of 130, 0 larger, 0 smaller | 1 of 83, 0 larger, 0 smaller |
+| Rounds, hand words | 8 of 330, 4 larger, 2 smaller | 10 of 226, 6 larger, 1 smaller | 4 of 130, 1 larger, 0 smaller | 2 of 83, 2 larger, 0 smaller |
+| Wake-up store, hand words | 36 of 329, 0 larger, 7 smaller | 20 of 231, 1 larger, 4 smaller | 8 of 130, 0 larger, 1 smaller | 2 of 83, 0 larger, 1 smaller |
+| Rounds, chosen words | 7 of 330, 4 larger, 3 smaller | 7 of 228, 4 larger, 1 smaller | 1 of 130, 1 larger, 0 smaller | 3 of 83, 2 larger, 0 smaller |
+| Wake-up store, chosen words | 32 of 330, 0 larger, 8 smaller | 21 of 230, 0 larger, 4 smaller | 7 of 130, 0 larger, 1 smaller | 4 of 83, 0 larger, 1 smaller |
+| Wake-up store, chosen words, second seed | 33 of 329, 0 larger, 7 smaller | 16 of 230, 1 larger, 4 smaller | 9 of 130, 0 larger, 1 smaller | 7 of 83, 0 larger, 1 smaller |
+| Wake-up store, kernel-scored words | 52 of 329, 1 larger, 5 smaller | 32 of 230, 1 larger, 3 smaller | 9 of 126, 0 larger, 1 smaller | 3 of 83, 0 larger, 1 smaller |
+
+| What the store did, whole set | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| types only: label reads, share of its work | 0.000 | 0.000 | 0.000 | 0.000 |
+| types only: classes put to sleep, of those judged | 0.085 | 0.087 | 0.114 | 0.200 |
+| types only: classes woken, of those put to sleep | 0.300 | 0.296 | 0.578 | 0.358 |
+| types only: catch-up enumeration, share of its work | 0.000 | 0.000 | 0.000 | 0.000 |
+| types only: comparisons of catch-ups; terms taken from them | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| types only: classes given a smaller term (awake at the time) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| types only: steps ended by a catch-up; bounds raised inside a level; filters switched off | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 | 0; 0; 0 |
+| hand words: label reads, share of its work | 0.089 | 0.091 | 0.072 | 0.053 |
+| hand words: classes put to sleep, of those judged | 0.943 | 0.939 | 0.896 | 0.887 |
+| hand words: classes woken, of those put to sleep | 0.136 | 0.275 | 0.321 | 0.375 |
+| hand words: catch-up enumeration, share of its work | 0.043 | 0.121 | 0.156 | 0.238 |
+| hand words: comparisons of catch-ups; terms taken from them | 4,923,484; 10 | 49,264,649; 7 | 24,602,845; 2 | 84,891,591; 1 |
+| hand words: classes given a smaller term (awake at the time) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| hand words: steps ended by a catch-up; bounds raised inside a level; filters switched off | 10; 0; 0 | 34; 0; 0 | 8; 0; 0 | 63; 0; 0 |
+| chosen words: label reads, share of its work | 0.076 | 0.079 | 0.063 | 0.047 |
+| chosen words: classes put to sleep, of those judged | 0.854 | 0.859 | 0.763 | 0.837 |
+| chosen words: classes woken, of those put to sleep | 0.154 | 0.296 | 0.261 | 0.275 |
+| chosen words: catch-up enumeration, share of its work | 0.050 | 0.112 | 0.189 | 0.265 |
+| chosen words: comparisons of catch-ups; terms taken from them | 4,357,030; 5 | 37,250,494; 1 | 19,575,444; 4 | 59,779,718; 0 |
+| chosen words: classes given a smaller term (awake at the time) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| chosen words: steps ended by a catch-up; bounds raised inside a level; filters switched off | 6; 0; 0 | 32; 0; 0 | 10; 0; 0 | 38; 0; 0 |
+| chosen words, second seed: label reads, share of its work | 0.102 | 0.104 | 0.081 | 0.061 |
+| chosen words, second seed: classes put to sleep, of those judged | 0.901 | 0.905 | 0.860 | 0.935 |
+| chosen words, second seed: classes woken, of those put to sleep | 0.153 | 0.312 | 0.282 | 0.228 |
+| chosen words, second seed: catch-up enumeration, share of its work | 0.030 | 0.082 | 0.206 | 0.334 |
+| chosen words, second seed: comparisons of catch-ups; terms taken from them | 5,346,909; 9 | 48,019,846; 3 | 20,640,578; 9 | 58,051,175; 2 |
+| chosen words, second seed: classes given a smaller term (awake at the time) | 0 (0) | 0 (0) | 0 (0) | 0 (0) |
+| chosen words, second seed: steps ended by a catch-up; bounds raised inside a level; filters switched off | 9; 0; 0 | 29; 0; 0 | 17; 0; 0 | 48; 0; 0 |
+| kernel-scored words: label reads, share of its work | 0.133 | 0.135 | 0.105 | 0.082 |
+| kernel-scored words: classes put to sleep, of those judged | 0.943 | 0.946 | 0.912 | 0.929 |
+| kernel-scored words: classes woken, of those put to sleep | 0.166 | 0.276 | 0.290 | 0.260 |
+| kernel-scored words: catch-up enumeration, share of its work | 0.047 | 0.097 | 0.166 | 0.229 |
+| kernel-scored words: comparisons of catch-ups; terms taken from them | 6,379,295; 68 | 47,550,834; 38 | 23,412,833; 30 | 64,895,709; 11 |
+| kernel-scored words: classes given a smaller term (awake at the time) | 4 (0) | 261 (0) | 193 (0) | 824 (0) |
+| kernel-scored words: steps ended by a catch-up; bounds raised inside a level; filters switched off | 69; 0; 0 | 68; 0; 0 | 43; 0; 0 | 77; 0; 0 |
