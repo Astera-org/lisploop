@@ -1,18 +1,31 @@
---- Base unmodified v2/ ---
+--- Whole in-tree kernel (/home/tlh24/lisploop/v2) ---
 /home/tlh24/lisploop/v2
 {
-  "mean_sum": 2176,
-  "max": 74
+  "mean_sum": 2701,
+  "max": 55
 }
---- Phase 1 _sandbox/v2_phase1/ ---
-/home/tlh24/lisploop/docs/claim_c_phase2/_sandbox/v2_phase1
+--- /home/tlh24/lisploop/v2/record.lisp ---
 {
-  "mean_sum": 2298,
-  "max": 74
+  "mean_sum": 61,
+  "max": 13
 }
---- Phase 2 _sandbox/v2/ ---
-/home/tlh24/lisploop/docs/claim_c_phase2/_sandbox/v2
+--- /home/tlh24/lisploop/v2/reorient.lisp ---
 {
-  "mean_sum": 2640,
-  "max": 74
+  "mean_sum": 136,
+  "max": 25
+}
+--- /home/tlh24/lisploop/v2/law.lisp ---
+{
+  "mean_sum": 104,
+  "max": 22
+}
+--- /home/tlh24/lisploop/v2/synth.lisp ---
+{
+  "mean_sum": 1164,
+  "max": 50
+}
+--- /home/tlh24/lisploop/v2/task.lisp ---
+{
+  "mean_sum": 88,
+  "max": 37
 }

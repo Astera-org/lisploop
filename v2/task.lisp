@@ -99,18 +99,45 @@ root, that term is returned: it fits, and only the search for a smaller one was 
       (walk program))
     (remove program variants)))
 
-(defun find-rival (program task environments)
-  "A program of PROGRAM's size that fits every row of TASK and gives a different result on one of
-the made-up ENVIRONMENTS. Returns the rival and that environment, or nil."
-  (dolist (variant (single-substitutions program))
+(defun find-rival (program task environments &key (rows (task-rows task)) extras)
+  "A program of at most PROGRAM's size that fits ROWS of TASK and gives a different result on one
+of the made-up ENVIRONMENTS (claim_c_reflection_plan.md section 5 Phase 1.2). Returns the rival and
+that environment, or nil."
+  (dolist (variant (union extras (single-substitutions program)))
     ;; An alternate is recorded in the bank where it was seen, and a term is one object in every
     ;; bank. So an alternate of a bound variable may be another variable that is bound only in
     ;; some other part of the search. A variant with such a variable is not a program.
     (when (and (subsetp (term-variables variant) (task-params task))
-               (fits-rows-p variant task (task-rows task)))
+               (<= (term-size variant) (term-size program))
+               (fits-rows-p variant task rows))
       (dolist (env environments)
         (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
           (return-from find-rival (values variant env)))))))
+
+(defun prefer-residual-p (root program cand baseline clean-count)
+  (and (>= clean-count 5)
+       (< (+ (res-cand-bits cand) 14d0) baseline)
+       (or (null program)
+           (and (or (conditional-term-p program)
+                    (>= (term-size program) (max 7 (+ 3 (term-size (res-cand-term cand))))))
+                (< (+ (res-cand-bits cand) 3d0)
+                   (+ 1 (let ((*names-in-scope* (scope-names))) (name-bits root program))))))))
+
+(defun adopt-residual-fit (rows program root)
+  "Adopt a bounded-exception Kraft MDL candidate at ROOT when it beats the exact fit and baseline
+by margin (claim_c_reflection_plan.md section 5 Phase 1.3)."
+  (let* ((cand (and *residual-mdl* root (problem-best-residual root)))
+         (target (and cand (problem-target root)))
+         (baseline (and target (column-bits target (problem-type root))))
+         (clean (and cand (loop for row in rows for y across target for h across (res-cand-col cand)
+                                when (cell= y h) collect row))))
+    (if (not (and cand (prefer-residual-p root program cand baseline (length clean))))
+        (values program rows '() nil)
+        (progn
+          (push (format nil "root: bounded-residual MDL ~a (~d row diff, ~,1f vs ~,1f bits)"
+                        (res-cand-term cand) (res-cand-row-diffs cand) (res-cand-bits cand) baseline)
+                (search-notes *search*))
+          (values (res-cand-term cand) clean (res-cand-rivals cand) (- baseline (res-cand-bits cand)))))))
 
 (defvar *require-defined* nil
   "When true, a program is returned as an answer only if it has a value on every made-up row.
@@ -138,61 +165,68 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
         (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it"
                       v)
               (search-notes *search*)))
-      (let* ((search-work (ledger-total ledger))
-             (verified (and program (fits-rows-p program task rows)))
-             ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
-             (environments (and verified (task-probe-rows task probes)))
-             (rival (and verified check-rivals
-                         (multiple-value-bind (rival env) (find-rival program task environments)
-                           (when rival
-                             (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
-                                           rival (mapcar #'cdr env))
-                                   (search-notes *search*))
-                             rival))))
-             (undefined (and verified
-                             (multiple-value-bind (env status) (fuzz-defined program environments)
-                               (when env
-                                 (push (format nil "the program has no value on the made-up input ~a: ~a"
-                                               (mapcar #'cdr env) status)
+      (let ((search-work (ledger-total ledger)))
+        (multiple-value-bind (program fit-rows rival-extras res-evidence)
+            (adopt-residual-fit rows program root)
+          (let* ((verified (and program (fits-rows-p program task fit-rows)))
+                 ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
+                 (environments (and verified (task-probe-rows task probes)))
+                 (rival (and verified check-rivals
+                             (multiple-value-bind (rival env)
+                                 (find-rival program task environments :rows fit-rows :extras rival-extras)
+                               (when rival
+                                 (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
+                                               rival (mapcar #'cdr env))
                                        (search-notes *search*))
-                                 *require-defined*))))
-             (status (cond ((and program (not verified)) :unverified)
-                           ((or constant rival) :underdetermined)
-                           (undefined :partial)
-                           (program :solved)
-                           ;; the rows do not determine an answer when the evidence rule closed
-                           ;; the root, or closed a part and every route then came to an end.
-                           ;; A search that only ran out of sizes or of memory is unsolved.
-                           ((or (problem-undetermined root)
-                                (and (problem-exhausted root)
-                                     (some #'problem-undetermined (search-problems *search*))))
-                            :underdetermined)
-                           (t :unsolved)))
-             (notes (reverse (search-notes *search*))))
-        (when (and hold-back (eq status :solved) (>= (length rows) 3))
-          (loop for held in rows for k from 0
-                ;; each of these searches is one of its own: it has its own count of classes
-                ;; stored, its own problems, and its own alternates. It charges the same ledger.
-                do (let* ((*search* (make-search-state :ledger ledger
-                                                       :alternates (make-hash-table :test 'eq)))
-                          (other (solve-rows task (remove held rows :test #'eq)
-                                             (max 1000000 (* 4 search-work)))))
-                     (cond ((null other)
-                            (push (format nil "with row ~d held back, no program was found" k) notes))
-                           ((not (cell= (cdr held) (program-value other task held)))
-                            (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
-                                          k other)
-                                  notes)
-                            (setf status :underdetermined))))))
-        (when *record* (settle-record *record*))
-        (make-outcome :status status :program program
-                      :evidence (problem-evidence root)
-                      :work (ledger-total ledger) :search-work search-work
-                      :seconds (/ (- (get-internal-real-time) t0)
-                                  (float internal-time-units-per-second))
-                      :held (and (not program) (problem-held root) (held-term root))
-                      :rival rival
-                      :notes notes)))))
+                                 rival)))))
+            (when (and res-evidence verified)
+              (setf (problem-undetermined root) (and rival t)
+                    (problem-evidence root) (and (not rival) res-evidence)
+                    (problem-solution root) (and (not rival) program)))
+            (let* ((undefined (and verified
+                                   (multiple-value-bind (env status) (fuzz-defined program environments)
+                                     (when env
+                                       (push (format nil "the program has no value on the made-up input ~a: ~a"
+                                                     (mapcar #'cdr env) status)
+                                             (search-notes *search*))
+                                       *require-defined*))))
+                   (status (cond ((and program (not verified)) :unverified)
+                                 ((or constant rival) :underdetermined)
+                                 (undefined :partial)
+                                 (program :solved)
+                                 ;; the rows do not determine an answer when the evidence rule closed
+                                 ;; the root, or closed a part and every route then came to an end.
+                                 ;; A search that only ran out of sizes or of memory is unsolved.
+                                 ((or (problem-undetermined root)
+                                      (and (problem-exhausted root)
+                                           (some #'problem-undetermined (search-problems *search*))))
+                                  :underdetermined)
+                                 (t :unsolved)))
+                   (notes (reverse (search-notes *search*))))
+              (when (and hold-back (eq status :solved) (>= (length rows) 3))
+                (loop for held in rows for k from 0
+                      ;; each of these searches is one of its own: it has its own count of classes
+                      ;; stored, its own problems, and its own alternates. It charges the same ledger.
+                      do (let* ((*search* (make-search-state :ledger ledger
+                                                             :alternates (make-hash-table :test 'eq)))
+                                (other (solve-rows task (remove held rows :test #'eq)
+                                                   (max 1000000 (* 4 search-work)))))
+                           (cond ((null other)
+                                  (push (format nil "with row ~d held back, no program was found" k) notes))
+                                 ((not (cell= (cdr held) (program-value other task held)))
+                                  (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
+                                                k other)
+                                        notes)
+                                  (setf status :underdetermined))))))
+              (when *record* (settle-record *record*))
+              (make-outcome :status status :program program
+                            :evidence (problem-evidence root)
+                            :work (ledger-total ledger) :search-work search-work
+                            :seconds (/ (- (get-internal-real-time) t0)
+                                        (float internal-time-units-per-second))
+                            :held (and (not program) (problem-held root) (held-term root))
+                            :rival rival
+                            :notes notes))))))))
 
 ;;; --- reading rows written as plain Lisp data ---
 ;;;

@@ -248,3 +248,171 @@ list of CHECK-SOLVER."
                    (remove nil (list term (solver-answer solver) (solver-guard solver)
                                      (solver-unique-guard solver))))))
     report))
+
+;;; --- Sequence quotient solvers & dual charts (claim_c_reflection_plan.md §5 Phase 2.3; claim_c_audit.md §3.1) ---
+
+(defstruct qsolver kind op arg-types res-type pos answer)
+(defstruct dual-chart phi psi)
+
+(defvar *dual-charts* :auto
+  "When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.")
+(defvar *kernel-reorient-cache* (make-hash-table :test 'eq :weakness :key))
+
+(defun random-int-vec (len span state)
+  (coerce (loop repeat len collect (- (random (1+ (* 2 span)) state) span)) 'simple-vector))
+
+(defun probe-seq-pool (count seed &optional fixed-len)
+  (let ((state (sb-ext:seed-random-state seed)))
+    (if fixed-len
+        (loop repeat count collect (random-int-vec fixed-len 4 state))
+        (append (list #() #(0) #(1 -1) #(2 -2 3))
+                (loop repeat (max 0 (- count 4))
+                      collect (random-int-vec (1+ (random 5 state)) 7 state))))))
+
+(defun synth-one-col (space ops leaves target type max-size ledger &optional (budget 400000))
+  (let ((bank (make-bank space ops :types (list (seq-of :int) :int))))
+    (loop for (v . col) in leaves do (add-leaf bank v col))
+    (add-constant bank 0 :int) (add-constant bank 1 :int)
+    (let ((hit (find-column bank target type max-size ledger budget)))
+      (and hit (cls-term hit)))))
+
+(defun subst-var-by-name (tm var-name repl)
+  "Substitute REPL for free variable VAR-NAME by symbol name (robust across COMPACT-TERMS)."
+  (ecase (term-kind tm)
+    (:var (if (eq (term-head tm) var-name) repl (var (term-head tm) (term-type tm))))
+    (:const (const (term-head tm) (term-type tm)))
+    (:app (app-op (term-head tm)
+                  (mapcar (lambda (a) (subst-var-by-name a var-name repl)) (term-args tm))))
+    (:lam (lam (term-head tm) (subst-var-by-name (term-body tm) var-name repl)))))
+
+(defun qsolver-length-spec (sub ucol kcol ccol kvar cvar ledger)
+  "Determine on probe space SUB whether |u| is an exact function of (|k|, |c|) (:EXACT) or
+determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md section 3.1)."
+  (let* ((n (space-n sub))
+         (lu (map 'simple-vector #'length ucol))
+         (lk (map 'simple-vector #'length kcol))
+         (lc (map 'simple-vector #'length ccol))
+         (lk-v (var 'lk :int)) (lc-v (var 'lc :int)))
+    (charge ledger :dependency n)
+    (if (= 1 (nth-value 1 (dependency lu (list lk lc) n)))
+        (let ((ltm (synth-one-col sub '(+ - / mod) (list (cons lk-v lk) (cons lc-v lc)) lu :int 3 ledger)))
+          (when ltm
+            (values :exact
+                    (subst-var-by-name (subst-var-by-name ltm 'lk (app 'length kvar)) 'lc (app 'length cvar))
+                    sub ucol kcol ccol lu)))
+        (let ((pmask (map 'simple-vector (lambda (u-l k-l c-l) (and (plusp c-l) (>= u-l c-l) (>= k-l c-l) t))
+                          lu lk lc)))
+          (when (>= (count t pmask) 12)
+            (multiple-value-bind (psub back) (subspace sub pmask)
+              (values :prefix (app 'length cvar) psub
+                      (reindex back ucol) (reindex back kcol) (reindex back ccol) (reindex back lc))))))))
+
+(defun exploded-qsolver (name arg-types res-type pos seqs ops ledger)
+  "Audit c = NAME(u, k) (or NAME(k, u) at POS = 1) by unnesting over the determined positions of u,
+checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient solver."
+  (let* ((u (var 'u (seq-of :int))) (k (var 'k (seq-of :int))) (c (var 'c (seq-of :int)))
+         (iv (var 'i :int))
+         (term (if (= pos 0) (app name u k) (app name k u))))
+    (multiple-value-bind (sp leaves val) (term-table term (list u k) (list seqs seqs))
+      (charge ledger :reorient (space-n sp))
+      (let ((vmask (map 'simple-vector #'simple-vector-p val)))
+        (when (>= (count t vmask) 16)
+          (multiple-value-bind (sub back) (subspace sp vmask)
+            (let ((us (reindex back (cdr (assoc 'u leaves))))
+                  (ks (reindex back (cdr (assoc 'k leaves))))
+                  (cs (reindex back val)))
+              (or (multiple-value-bind (kind len-tm rsub ru rk rc counts)
+                      (qsolver-length-spec sub us ks cs k c ledger)
+                    (when kind
+                      (multiple-value-bind (pos-sp home idx) (explode rsub counts)
+                        (when (>= (space-n pos-sp) 16)
+                          (let ((ue (element-column (reindex home ru) idx))
+                                (kp (reindex home rk)) (cp (reindex home rc)))
+                            (charge ledger :dependency (space-n pos-sp))
+                            (when (= 1 (nth-value 1 (dependency ue (list kp cp idx) (space-n pos-sp))))
+                              (let ((etm (synth-one-col pos-sp '(+ - / mod length at)
+                                                        (list (cons k kp) (cons c cp) (cons iv idx))
+                                                        ue :int 7 ledger 800000)))
+                                (and etm (make-qsolver :kind kind :op name :arg-types arg-types
+                                                       :res-type res-type :pos pos
+                                                       :answer (app 'tabulate len-tm
+                                                                    (lam (list iv) etm)))))))))))
+                  (and (progn (charge ledger :dependency (space-n sub))
+                              (= 1 (nth-value 1 (dependency us (list ks cs) (space-n sub)))))
+                       (let ((ans (synth-one-col sub ops (list (cons k ks) (cons c cs)) us (seq-of :int) 3 ledger)))
+                         (and ans (make-qsolver :kind :exact :op name :arg-types arg-types
+                                                :res-type res-type :pos pos :answer ans))))))))))))
+
+(defun audit-binary-op (name def seqs ops ledger)
+  (let ((args (opdef-args def)) (res (opdef-res def)))
+    (when (and (equal res (seq-of :int)) (equal args (list (seq-of :int) (seq-of :int))))
+      (loop for pos below 2
+            for qs = (exploded-qsolver name args res pos seqs ops ledger)
+            when qs collect qs))))
+
+(defun non-local-bijection-p (sp ucol out n ledger)
+  (and (every (lambda (u y) (and (simple-vector-p y) (= (length u) (length y)))) ucol out)
+       (progn (charge ledger :dependency n) (= 1 (nth-value 1 (dependency ucol (list out) n))))
+       (some (lambda (u y) (not (equalp (sort (copy-seq u) #'<) (sort (copy-seq y) #'<)))) ucol out)
+       (multiple-value-bind (pos home idx) (explode sp (map 'simple-vector #'length ucol))
+         (charge ledger :dependency (space-n pos))
+         (< (nth-value 1 (dependency (element-column (reindex home out) idx)
+                                     (list (element-column (reindex home ucol) idx))
+                                     (space-n pos)))
+            1))))
+
+(defun unary-seq-ops (names)
+  (loop for name in names
+        for op = (find-op name (list (seq-of :int)) nil)
+        when (and op (equal (op-res op) (seq-of :int))) collect name))
+
+(defun audit-one-dual-chart (name sp ucol n cvar uops ledger)
+  (let ((op (find-op name (list (seq-of :int)) nil)) (out (make-array n)))
+    (when (and op (equal (op-res op) (seq-of :int)))
+      (multiple-value-bind (h any ex) (apply-op-column op (list ucol) out n)
+        (declare (ignore h))
+        (charge ledger :reorient (+ n ex))
+        (when (and any (non-local-bijection-p sp ucol out n ledger))
+          (let ((psi (synth-one-col sp uops (list (cons cvar (copy-seq out))) ucol (seq-of :int) 3 ledger)))
+            (and psi (make-dual-chart :phi name :psi psi))))))))
+
+(defun audit-dual-charts (names ledger)
+  (let* ((ucol (coerce (probe-seq-pool 20 20261208 4) 'simple-vector))
+         (uops (unary-seq-ops names))
+         (n (length ucol)) (sp (make-space n :name :chart-audit)) (cvar (var 'c (seq-of :int))))
+    (loop for name in uops
+          for dc = (audit-one-dual-chart name sp ucol n cvar uops ledger)
+          when dc collect dc)))
+
+(defun audit-qsolvers (ledger)
+  (let ((seqs (probe-seq-pool 8 20261208))
+        (ops (append '(+ - * / mod) *library*)))
+    (loop for name in *library*
+          for def = (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
+          when (and def (= 2 (length (opdef-args def))))
+            append (audit-binary-op name def seqs ops ledger))))
+
+(defun ensure-scope-kind (kind)
+  (if (null *library*)
+      '(nil . 0)
+      (let* ((ktable (or (gethash *kernel* *kernel-reorient-cache*)
+                         (setf (gethash *kernel* *kernel-reorient-cache*) (make-hash-table :test 'equal))))
+             (key (cons kind (loop for n in *library*
+                                   collect (cons n (gethash n (kernel-versions *kernel*) 0))))))
+        (or (gethash key ktable)
+            (let* ((probe-ledger (make-ledger))
+                   (val (ecase kind
+                          (:qsolvers (audit-qsolvers probe-ledger))
+                          (:dual-charts (audit-dual-charts *library* probe-ledger)))))
+              (setf (gethash key ktable) (cons val (ledger-total probe-ledger))))))))
+
+(defun scope-qsolvers () (car (ensure-scope-kind :qsolvers)))
+
+(defun scope-dual-charts ()
+  (if (eq *dual-charts* :auto) (car (ensure-scope-kind :dual-charts)) *dual-charts*))
+
+(defun scope-reorient-work ()
+  (let ((ktable (gethash *kernel* *kernel-reorient-cache*)) (total 0))
+    (when ktable
+      (maphash (lambda (k v) (declare (ignore k)) (incf total (cdr v))) ktable))
+    total))

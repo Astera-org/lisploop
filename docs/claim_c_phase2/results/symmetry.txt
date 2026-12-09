@@ -1,16 +1,16 @@
-P2 [sym-floor       ] tasks=227 | sound=143  imp= 3  undet= 4  unsolved= 77 | search=4,560,291,417  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,560,291,417 | 34.7s
+P2 [sym-floor       ] tasks=227 | sound=149  imp= 3  undet= 6  unsolved= 69 | search=4,393,776,794  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,393,776,794 | 30.3s
    [recur           ] n=  8 | sound=  2  imp= 0  undet= 0  unsolved=  6 | search=  300,059,601 (mean=37,507,450/task)
-   [reflect         ] n=  9 | sound=  2  imp= 0  undet= 0  unsolved=  7 | search=  380,544,311 (mean=42,282,701/task)
-   [period          ] n=  6 | sound=  3  imp= 0  undet= 0  unsolved=  3 | search=  168,684,054 (mean=28,114,009/task)
-   [blunt           ] n= 30 | sound= 14  imp= 1  undet= 0  unsolved= 15 | search=  855,969,668 (mean=28,532,322/task)
-   [peel            ] n= 30 | sound= 20  imp= 0  undet= 0  unsolved= 10 | search=  753,360,872 (mean=25,112,029/task)
+   [reflect         ] n=  9 | sound=  4  imp= 0  undet= 0  unsolved=  5 | search=  335,645,199 (mean=37,293,911/task)
+   [period          ] n=  6 | sound=  4  imp= 0  undet= 0  unsolved=  2 | search=  161,759,133 (mean=26,959,856/task)
+   [blunt           ] n= 30 | sound= 14  imp= 1  undet= 0  unsolved= 15 | search=  861,663,662 (mean=28,722,122/task)
+   [peel            ] n= 30 | sound= 20  imp= 0  undet= 0  unsolved= 10 | search=  754,128,443 (mean=25,137,615/task)
    [branch          ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   26,569,336 (mean=2,415,394/task)
    [fold            ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   31,831,326 (mean=2,893,757/task)
-P2 [sym-p2          ] tasks=227 | sound=161  imp= 3  undet= 4  unsolved= 59 | search=3,651,622,007  learn=1,175,232 (reorient=1,175,232, vocab=0, rec=0)  TOTAL=3,652,797,239 | 30.9s
+P2 [sym-p2          ] tasks=227 | sound=164  imp= 3  undet= 6  unsolved= 54 | search=3,533,196,004  learn=1,197,157 (reorient=1,197,157, vocab=0, rec=0)  TOTAL=3,534,393,161 | 25.5s
    [recur           ] n=  8 | sound=  8  imp= 0  undet= 0  unsolved=  0 | search=    8,137,960 (mean=1,017,245/task)
-   [reflect         ] n=  9 | sound=  9  imp= 0  undet= 0  unsolved=  0 | search=    4,925,646 (mean=  547,294/task)
-   [period          ] n=  6 | sound=  6  imp= 0  undet= 0  unsolved=  0 | search=    7,107,929 (mean=1,184,655/task)
-   [blunt           ] n= 30 | sound= 14  imp= 1  undet= 0  unsolved= 15 | search=  854,424,686 (mean=28,480,823/task)
-   [peel            ] n= 30 | sound= 22  imp= 0  undet= 0  unsolved=  8 | search=  671,777,264 (mean=22,392,575/task)
-   [branch          ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   26,569,336 (mean=2,415,394/task)
-   [fold            ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   31,831,326 (mean=2,893,757/task)
+   [reflect         ] n=  9 | sound=  9  imp= 0  undet= 0  unsolved=  0 | search=    4,936,461 (mean=  548,496/task)
+   [period          ] n=  6 | sound=  6  imp= 0  undet= 0  unsolved=  0 | search=    7,554,257 (mean=1,259,043/task)
+   [blunt           ] n= 30 | sound= 14  imp= 1  undet= 0  unsolved= 15 | search=  856,762,905 (mean=28,558,764/task)
+   [peel            ] n= 30 | sound= 22  imp= 0  undet= 0  unsolved=  8 | search=  671,162,302 (mean=22,372,077/task)
+   [branch          ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   26,578,352 (mean=2,416,214/task)
+   [fold            ] n= 11 | sound= 11  imp= 0  undet= 0  unsolved=  0 | search=   31,839,658 (mean=2,894,514/task)

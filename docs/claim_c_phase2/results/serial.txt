@@ -1,12 +1,12 @@
-P2 [serial-floor    ] tasks= 80 | sound= 43  imp= 0  undet= 0  unsolved= 37 | search=1,138,919,685  learn=1,175,232 (reorient=1,175,232, vocab=0, rec=0)  TOTAL=1,140,094,917 | 5.6s
+P2 [serial-floor    ] tasks= 80 | sound= 43  imp= 0  undet= 0  unsolved= 37 | search=1,139,159,475  learn=1,197,157 (reorient=1,197,157, vocab=0, rec=0)  TOTAL=1,140,356,632 | 5.3s
    [serial-40       ] n= 40 | sound= 19  imp= 0  undet= 0  unsolved= 21 | search=  571,125,963 (mean=14,278,149/task)
-   [diamond-40      ] n= 40 | sound= 24  imp= 0  undet= 0  unsolved= 16 | search=  567,793,722 (mean=14,194,843/task)
-P2 [serial-ladder1  ] tasks= 80 | sound= 30  imp= 0  undet= 0  unsolved= 50 | search=1,070,615,871  learn=14,986,300 (reorient=14,986,300, vocab=0, rec=0)  TOTAL=1,085,602,171 | 26.1s
+   [diamond-40      ] n= 40 | sound= 24  imp= 0  undet= 0  unsolved= 16 | search=  568,033,512 (mean=14,200,838/task)
+P2 [serial-ladder1  ] tasks= 80 | sound= 30  imp= 0  undet= 0  unsolved= 50 | search=1,070,615,884  learn=14,360,651 (reorient=14,360,651, vocab=0, rec=0)  TOTAL=1,084,976,535 | 26.3s
    [serial-40       ] n= 40 | sound= 27  imp= 0  undet= 0  unsolved= 13 | search=  482,222,795 (mean=12,055,570/task)
-   [diamond-40      ] n= 40 | sound=  3  imp= 0  undet= 0  unsolved= 37 | search=  588,393,076 (mean=14,709,827/task)
-P2 [serial-p2       ] tasks= 80 | sound= 75  imp= 0  undet= 0  unsolved=  5 | search=  969,084,437  learn=1,175,232 (reorient=1,175,232, vocab=0, rec=0)  TOTAL=  970,259,669 | 5.3s
-   [serial-40       ] n= 40 | sound= 35  imp= 0  undet= 0  unsolved=  5 | search=  569,614,400 (mean=14,240,360/task)
-   [diamond-40      ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=  399,470,037 (mean=9,986,751/task)
+   [diamond-40      ] n= 40 | sound=  3  imp= 0  undet= 0  unsolved= 37 | search=  588,393,089 (mean=14,709,827/task)
+P2 [serial-p2       ] tasks= 80 | sound= 75  imp= 0  undet= 0  unsolved=  5 | search=  963,690,779  learn=1,197,157 (reorient=1,197,157, vocab=0, rec=0)  TOTAL=  964,887,936 | 4.8s
+   [serial-40       ] n= 40 | sound= 35  imp= 0  undet= 0  unsolved=  5 | search=  564,204,219 (mean=14,105,105/task)
+   [diamond-40      ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=  399,486,560 (mean=9,987,164/task)
 P2 [serial-ceiling  ] tasks= 80 | sound= 80  imp= 0  undet= 0  unsolved=  0 | search=    2,543,920  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=    2,543,920 | 1.2s
    [serial-40       ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=    1,353,265 (mean=   33,832/task)
    [diamond-40      ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=    1,190,655 (mean=   29,766/task)

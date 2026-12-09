@@ -1,8 +1,8 @@
-P2 [zipadd-floor    ] tasks= 80 | sound=  8  imp= 2  undet= 1  unsolved= 69 | search=3,881,996,126  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,881,996,126 | 19.2s
-P2 [zipadd-ladder1  ] tasks= 80 | sound=  6  imp= 2  undet= 1  unsolved= 71 | search=3,946,012,135  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,946,012,135 | 106.6s
-P2 [zipadd-p2       ] tasks= 80 | sound= 75  imp= 2  undet= 3  unsolved=  0 | search=1,079,922,688  learn=1,175,232 (reorient=1,175,232, vocab=0, rec=0)  TOTAL=1,081,097,920 | 6.9s
-P2 [zipadd-ceiling  ] tasks= 80 | sound= 78  imp= 0  undet= 2  unsolved=  0 | search=  201,321,731  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  201,321,731 | 2.4s
-P2 [concat-floor    ] tasks= 80 | sound=  0  imp= 0  undet= 0  unsolved= 80 | search=4,000,000,479  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,000,000,479 | 17.9s
-P2 [concat-ladder1  ] tasks= 80 | sound=  0  imp= 0  undet= 0  unsolved= 80 | search=4,000,000,479  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,000,000,479 | 108.0s
-P2 [concat-p2       ] tasks= 80 | sound= 79  imp= 0  undet= 1  unsolved=  0 | search=1,083,661,602  learn=1,175,296 (reorient=1,175,296, vocab=0, rec=0)  TOTAL=1,084,836,898 | 7.0s
-P2 [concat-ceiling  ] tasks= 80 | sound= 78  imp= 0  undet= 2  unsolved=  0 | search=  201,321,731  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  201,321,731 | 2.4s
+P2 [zipadd-floor    ] tasks= 80 | sound=  8  imp= 2  undet= 1  unsolved= 69 | search=3,883,731,235  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,883,731,235 | 17.0s
+P2 [zipadd-ladder1  ] tasks= 80 | sound=  6  imp= 2  undet= 1  unsolved= 71 | search=3,945,770,032  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,945,770,032 | 106.5s
+P2 [zipadd-p2       ] tasks= 80 | sound= 75  imp= 2  undet= 3  unsolved=  0 | search=1,062,691,165  learn=1,197,157 (reorient=1,197,157, vocab=0, rec=0)  TOTAL=1,063,888,322 | 6.4s
+P2 [zipadd-ceiling  ] tasks= 80 | sound= 78  imp= 0  undet= 2  unsolved=  0 | search=  204,653,447  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  204,653,447 | 2.2s
+P2 [concat-floor    ] tasks= 80 | sound=  0  imp= 0  undet= 0  unsolved= 80 | search=4,000,000,479  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,000,000,479 | 16.0s
+P2 [concat-ladder1  ] tasks= 80 | sound=  0  imp= 0  undet= 0  unsolved= 80 | search=4,000,000,479  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,000,000,479 | 110.1s
+P2 [concat-p2       ] tasks= 80 | sound= 79  imp= 0  undet= 1  unsolved=  0 | search=1,231,699,107  learn=1,382,621 (reorient=1,382,621, vocab=0, rec=0)  TOTAL=1,233,081,728 | 7.0s
+P2 [concat-ceiling  ] tasks= 80 | sound= 78  imp= 0  undet= 2  unsolved=  0 | search=  204,653,447  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  204,653,447 | 2.3s

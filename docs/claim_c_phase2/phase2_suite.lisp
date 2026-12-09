@@ -15,11 +15,11 @@
 
 (defparameter cl-user::*here*
   (make-pathname :name nil :type nil :defaults *load-truename*))
-(defparameter cl-user::*sbx-v2*
-  (merge-pathnames "_sandbox/v2/" cl-user::*here*))
+(defparameter cl-user::*v2-dir*
+  (merge-pathnames "../../v2/" cl-user::*here*))
 
-(load (merge-pathnames "gates/common.lisp" cl-user::*sbx-v2*))
-(load (merge-pathnames "gates/ladder.lisp" cl-user::*sbx-v2*))
+(load (merge-pathnames "gates/common.lisp" cl-user::*v2-dir*))
+(load (merge-pathnames "gates/ladder.lisp" cl-user::*v2-dir*))
 (in-package #:lisploop2)
 
 (defun opt (k &optional d) (cl-user::opt k d))
@@ -28,6 +28,8 @@
 (defun p2-path (rel) (merge-pathnames rel cl-user::*here*))
 (defun topo-data-path (rel)
   (merge-pathnames (concatenate 'string "../topological_synthesis/data/" rel) cl-user::*here*))
+(defun gate-task-file (rel)
+  (merge-pathnames rel cl-user::*v2-dir*))
 
 (defun set-phase1-floor ()
   (setf *max-chart-size* 2
@@ -36,7 +38,7 @@
         *use-dual-charts* nil))
 
 (defun x4-held-forms (names)
-  (let ((forms (read-forms (merge-pathnames "gates/results/tasks/battery.sexp" cl-user::*sbx-v2*)))
+  (let ((forms (read-forms (gate-task-file "gates/results/tasks/battery.sexp")))
         (k -1))
     (loop for form in forms
           when (every (lambda (n) (member n names)) (getf form :uses))
@@ -44,7 +46,7 @@
 
 (defun symmetry-held-forms ()
   (remove-if-not (lambda (f) (getf f :held))
-                 (read-forms (merge-pathnames "gates/results/tasks/symmetry.sexp" cl-user::*sbx-v2*))))
+                 (read-forms (gate-task-file "gates/results/tasks/symmetry.sexp"))))
 
 (defun eval-one-task-form (form lib-names budget &key params rows-key held-key)
   (let* ((p-spec (or params (getf form :params)))

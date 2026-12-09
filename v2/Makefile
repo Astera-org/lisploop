@@ -57,6 +57,7 @@ PUBLIC_TASKS_DIR := $(RESULTS_DIR)/tasks/public
 # One process for each two hardware threads: with one for each thread the same run takes twice
 # the processor time and is no sooner done.
 JOBS ?= $(shell echo $$(( ($$(nproc) + 1) / 2 )))
+#JOBS ?= $(shell echo $$(( $$(nproc) )))
 $(PUBLIC_TASKS_DIR)/lf250.sexp: gates/public/fetch.sh gates/make-public-tasks.py gates/public/SHA256SUMS
 	bash gates/public/fetch.sh
 	python3 -I gates/make-public-tasks.py gates/public/data $(PUBLIC_TASKS_DIR)

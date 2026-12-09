@@ -1,6 +1,6 @@
 (in-package #:lisploop2)
 
-;;; Phase 1 contract tests for Claim (c) reflection prerequisites:
+;;; Phase 1 contract tests for Claim (c) reflection prerequisites (claim_c_reflection_plan.md §5 Phase 1):
 ;;;   1. Store record enrichment (:problems columns PATH, SIG, and REASON + *VOCABULARY* bridge)
 ;;;   2. Amortized component FIT-SIZE, conditional-only strictness, and DETERMINED-PROBLEM support
 ;;;   3. Kraft-valid two-mode quasi-metric CORRECTION-BITS over :INT, :BOOL, (:SEQ T), (:TUPLE ...)
@@ -145,26 +145,21 @@
              (dolist (y candidates)
                (incf sum (expt 2d0 (- (correction-bits y base type)))))
              (check (<= sum 1.0000001d0) (format nil "Kraft sum ~,6f > 1 for ~a" sum label)))))
-    ;; (a) :INT 2-row grid [-10..10]^2 around #(0 0) and around status #(*none* 0)
     (let ((int-cols (loop for a from -10 to 10
                           append (loop for b from -10 to 10 collect (vector a b)))))
       (kraft-check int-cols #(0 0) :int ":int clean base")
       (kraft-check int-cols (vector *none* 0) :int ":int partial base"))
-    ;; (b) :BOOL exhaustive over all 2^4 = 16 4-row columns
     (let ((bool-cols (loop for m below 16
                            collect (coerce (loop for r below 4 collect (logbitp r m)) 'simple-vector))))
       (kraft-check bool-cols #(t nil t nil) :bool ":bool exhaustive"))
-    ;; (c) (:SEQ :BOOL) exhaustive over all variable-length sequences of length 0..2 across 2 rows (7^2 = 49)
     (let* ((bseqs (list #() #(nil) #(t) #(nil nil) #(nil t) #(t nil) #(t t)))
            (seq-bool-cols (loop for a in bseqs append (loop for b in bseqs collect (vector a b)))))
       (kraft-check seq-bool-cols (vector #(t nil) #(nil)) '(:seq :bool) "(:seq :bool) variable-length"))
-    ;; (d) (:SEQ :INT) over empty, length-1, and length-2 sequences in [-2..2] (1 + 5 + 25 = 31 -> 961 2-row cols)
     (let* ((iseqs (append (list #())
                           (loop for a from -2 to 2 collect (vector a))
                           (loop for a from -2 to 2 append (loop for b from -2 to 2 collect (vector a b)))))
            (seq-int-cols (loop for u in iseqs append (loop for v in iseqs collect (vector u v)))))
       (kraft-check seq-int-cols (vector #(0 1) #(-1)) '(:seq :int) "(:seq :int) variable-length"))
-    ;; (e) (:TUPLE :INT :BOOL) over ([-4..4] x {NIL, T})^2 (18^2 = 324 2-row tuple columns)
     (let* ((tuples (loop for a from -4 to 4 append (list (list a nil) (list a t))))
            (tuple-cols (loop for u in tuples append (loop for v in tuples collect (vector u v)))))
       (kraft-check tuple-cols (vector '(0 t) '(2 nil)) '(:tuple :int :bool) "(:tuple :int :bool)")))
@@ -182,10 +177,8 @@
                        collect (list (list xs)
                                      (if (= r 11) (cons (+ 1 (first ys)) (rest ys)) ys))))
            (task (read-task 'noisy-32 '((xs (:seq :int))) '(:seq :int) rows)))
-      ;; Without *RESIDUAL-MDL*, 1 corrupted cell out of 32 rows prevents solving the 3-node truth
       (let ((plain (let ((*residual-mdl* nil)) (solve-task task :budget 500000))))
         (check (not (eq :solved (outcome-status plain)))))
-      ;; With default Phase 1 settings, exact underlying truth is recovered on 32 noisy rows
       (let* ((out (solve-task task :budget 500000))
              (prog (outcome-program out)))
         (check-equal :solved (outcome-status out))

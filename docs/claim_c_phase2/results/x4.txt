@@ -1,3 +1,3 @@
-P2 [x4-floor        ] tasks=339 | sound=298  imp= 3  undet=24  unsolved= 14 | search=1,671,258,514  learn=7,025,862 (reorient=0, vocab=6,774,614, rec=251,248)  TOTAL=1,678,284,376 | 12.4s
-P2 [x4-dual-only    ] tasks=339 | sound=298  imp= 3  undet=24  unsolved= 14 | search=1,671,256,502  learn=7,246,622 (reorient=221,936, vocab=6,774,614, rec=250,072)  TOTAL=1,678,503,124 | 12.5s
-P2 [x4-p2           ] tasks=339 | sound=297  imp= 4  undet=23  unsolved= 15 | search=1,696,356,046  learn=8,214,966 (reorient=1,175,232, vocab=6,774,614, rec=265,120)  TOTAL=1,704,571,012 | 13.2s
+P2 [x4-floor        ] tasks=339 | sound=298  imp= 3  undet=24  unsolved= 14 | search=1,699,755,282  learn=7,025,862 (reorient=0, vocab=6,774,614, rec=251,248)  TOTAL=1,706,781,144 | 10.1s
+P2 [x4-dual-only    ] tasks=339 | sound=298  imp= 3  undet=24  unsolved= 14 | search=1,699,753,270  learn=7,246,622 (reorient=221,936, vocab=6,774,614, rec=250,072)  TOTAL=1,706,999,892 | 10.2s
+P2 [x4-p2           ] tasks=339 | sound=297  imp= 4  undet=24  unsolved= 14 | search=1,679,584,105  learn=8,235,259 (reorient=1,197,157, vocab=6,774,614, rec=263,488)  TOTAL=1,687,819,364 | 11.1s

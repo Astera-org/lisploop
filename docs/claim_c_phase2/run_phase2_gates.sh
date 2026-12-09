@@ -4,19 +4,18 @@ set -euo pipefail
 export PYTHONDONTWRITEBYTECODE=1
 
 ROOT="/home/tlh24/lisploop"
+V2="$ROOT/v2"
 OUT="$ROOT/docs/claim_c_phase2"
-SBX="$OUT/_sandbox/v2"
 RES="$OUT/results"
-JOBS="${1:-8}"
+JOBS="${1:-10}"
 shift || true
 if [ "$#" -eq 0 ]; then
-  SECTIONS=(anti-smuggle core x4 spectral serial symmetry factor)
+  SECTIONS=(anti-smuggle core public x4 spectral serial symmetry factor)
 else
   SECTIONS=("$@")
 fi
 
-rm -rf "$ROOT/v2/gates/__pycache__"
-rm -f "$OUT/diag_spectral.lisp"
+rm -rf "$V2/gates/__pycache__"
 mkdir -p "$RES"
 
 has_section() {
@@ -35,55 +34,63 @@ free -h
 
 if has_section anti-smuggle; then
   echo ""
-  echo "=== [A] Section 4.1 Rule 1 Anti-Smuggling Audit (Zero Domain Terms in Kernel & Harness) ==="
+  echo "=== [A] Section 4.1 Rule 1 & Audit Anti-Smuggling Check (In-Tree v2/ & Harness) ==="
   FORBIDDEN='(^|[^a-zA-Z0-9_-])(wht4|diff_chart|div4_all|zip_add|zip_sub|running_sum|odds_idx|map_adj_mul|filter_even|l-term|d_box|first-nonzero|last-nonzero)($|[^a-zA-Z0-9_-])'
+  SHORTCUTS='(^|[^a-zA-Z0-9_-])(concat-table-p|concat-op-p|strip-prefix-col|join-clique-concat|subsequence-p|leftmost-alignment|rightmost-alignment)($|[^a-zA-Z0-9_-])'
   if grep -En "$FORBIDDEN" \
        "$OUT/phase2_suite.lisp" \
-       "$OUT/overlay.lisp" \
-       "$SBX/reorient.lisp" \
-       "$SBX/law.lisp" \
-       "$SBX/synth.lisp" \
-       "$SBX/record.lisp" \
-       "$SBX/task.lisp"; then
-    echo "FAIL: Forbidden domain term found in kernel or harness!" >&2
+       "$V2"/*.lisp \
+       "$V2"/tests/phase1.lisp \
+       "$V2"/tests/phase2.lisp; then
+    echo "FAIL: Forbidden domain term found in kernel, contract tests, or harness!" >&2
     exit 1
   fi
-  echo "PASS: Zero domain terms or hardcoded benchmark operator names in kernel, overlay, or harness." | tee "$RES/anti-smuggle.txt"
+  if grep -En "$SHORTCUTS" "$V2"/*.lisp; then
+    echo "FAIL: Legacy shortcut or un-unified alignment helper still present in v2/*.lisp!" >&2
+    exit 1
+  fi
+  echo "PASS: Zero domain terms, hardcoded benchmark names, or concat/alignment shortcuts in v2/ or harness." | tee "$RES/anti-smuggle.txt"
 fi
 
 if has_section core; then
   echo ""
-  echo "=== [1] Regenerate Datasets, Patches, Verify Patch Dry-Run & Measure cccc Complexity ==="
+  echo "=== [1] Regenerate Synthetic Datasets & Measure In-Tree cccc Complexity ==="
   python3 "$OUT/make_serial.py" "$OUT/data"
   python3 "$OUT/make_spectral.py" "$OUT/data"
-  rm -rf "$ROOT/v2/gates/__pycache__"
-  bash "$OUT/make_patch.sh"
-  patch -d "$ROOT" --dry-run -p1 < "$OUT/phase2-cumulative.patch"
+  rm -rf "$V2/gates/__pycache__"
   {
-    echo "--- Base unmodified v2/ ---"
-    "$ROOT/measure_complexity.sh" "$ROOT/v2"
-    echo "--- Phase 1 _sandbox/v2_phase1/ ---"
-    "$ROOT/measure_complexity.sh" "$OUT/_sandbox/v2_phase1"
-    echo "--- Phase 2 _sandbox/v2/ ---"
-    "$ROOT/measure_complexity.sh" "$SBX"
+    echo "--- Whole in-tree kernel ($V2) ---"
+    "$ROOT/measure_complexity.sh" "$V2"
+    for f in record.lisp reorient.lisp law.lisp synth.lisp task.lisp; do
+      echo "--- $V2/$f ---"
+      cccc "$V2/$f" | jq '.summary | {
+        mean_sum: (((.cyclomatic.sum + .cognitive.sum) / 2) | round),
+        max: ([.cyclomatic.max, .cognitive.max] | max)
+      }'
+    done
   } | tee "$RES/cccc.txt"
 
   echo ""
-  echo "=== [1b] Sandbox Unit & Contract Tests (103 tests) + Runtime Overlay Verification ==="
-  sbcl --noinform --script "$SBX/tests/run.lisp" | tee "$RES/tests-sandbox.txt"
-  sbcl --noinform --script "$OUT/verify_overlay.lisp" | tee "$RES/tests-overlay.txt"
+  echo "=== [1b] In-Tree Unit & Phase 1/2 Contract Tests (103 tests) ==="
+  (cd "$V2" && sbcl --noinform --script tests/run.lisp) | tee "$RES/tests.txt"
 
   echo ""
   echo "=== [2] Gate X1 (GF(3) Classes & Collision Laws) ==="
-  (cd "$SBX" && sbcl --noinform --dynamic-space-size 4000 --script gates/x1.lisp) | tee "$RES/x1.txt"
+  (cd "$V2" && sbcl --noinform --dynamic-space-size 4000 --script gates/x1.lisp) | tee "$RES/x1.txt"
 
   echo ""
   echo "=== [3] Gate X2 (Table-Based Reorientation) ==="
-  (cd "$SBX" && sbcl --noinform --dynamic-space-size 4000 --script gates/x2.lisp) | tee "$RES/x2.txt"
+  (cd "$V2" && sbcl --noinform --dynamic-space-size 4000 --script gates/x2.lisp) | tee "$RES/x2.txt"
 
   echo ""
   echo "=== [4] Gate X3 (16-Spec Ladder --- Verifying 0 Impostors) ==="
-  (cd "$SBX" && sbcl --noinform --dynamic-space-size 8000 --script gates/x3.lisp quick) | tee "$RES/x3.txt"
+  (cd "$V2" && sbcl --noinform --dynamic-space-size 8000 --script gates/x3.lisp quick) | tee "$RES/x3.txt"
+fi
+
+if has_section public; then
+  echo ""
+  echo "=== [4b] External Public Benchmark Gate (lf250, eclist, sygus, 1darc = 1,476 tasks) ==="
+  (cd "$V2" && sbcl --noinform --script gates/public.lisp jobs="$JOBS") | tee "$RES/public.txt"
 fi
 
 if has_section x4; then
@@ -136,6 +143,6 @@ if has_section factor; then
   done
 fi
 
-rm -rf "$ROOT/v2/gates/__pycache__"
+rm -rf "$V2/gates/__pycache__"
 echo ""
 echo "=== REQUESTED PHASE 2 SECTIONS COMPLETE (${SECTIONS[*]}) ==="

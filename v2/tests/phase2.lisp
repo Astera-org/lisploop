@@ -1,58 +1,77 @@
 (in-package #:lisploop2)
 
-;;; Phase 2 contract tests for within-task topological unification:
-;;;   2.1 Unified CHART-ROUTE: scalar bottleneck & diamond shared-wire cuts + *CHART-READINGS* & :LANDMARKS
+;;; Phase 2 contract tests for within-task topological unification (claim_c_reflection_plan.md §5 Phase 2;
+;;; claim_c_audit.md §3.1, §4, §6):
+;;;   2.1 Unified CHART-ROUTE: passive scalar bottleneck cuts (including 8-row tasks under >= 2:1 & >= 4-row
+;;;       compression), plus unseeded Stage-1 WHERE-INDEX-ROUTE landmark synthesis -> *CHART-READINGS*
 ;;;   2.2 TABULATE-ROUTE: shared LENGTH-PROBLEM (no duplicate length search), cross-space AT pullbacks,
 ;;;       and well-founded (:row positions) 1-step & iterated stride endomaps
-;;;   2.3 REORIENT + LAW: automatic probe-table discovery of :PREFIX / :CONCAT binary quotients,
-;;;       isolated 1-parameter clique banks, and non-local invertible dual charts (Phi, Psi).
+;;;   2.3 REORIENT + LAW: exploded-table discovery of :PREFIX and :EXACT binary sequence quotients
+;;;       (with zero hand-coded concat special cases), isolated 1-parameter clique banks, and non-local
+;;;       invertible dual charts (Phi, Psi) supporting general active-*GRAMMAR* (including conditional) fibres.
 
 (deftest test-phase2-chart-route-bottlenecks-and-readings
-  ;; 1. Diamond shared-wire cut on 24 rows: Y = tabulate(Z + 1, i -> Z - i) where Z = count_pos(inc_all(xs))
+  ;; 1. Diamond shared-wire cut on an 8-row task (4:1 group compression, every group >= 2 rows):
+  ;;    Y = tabulate(Z + 1, i -> Z - i) where Z = count_pos(inc_all(xs)) (size-3 scalar bottleneck)
   (with-fresh-library
     (define-function 'p2-inc-all '(s) (list (seq-of :int))
       '(tabulate (length s) (lambda (i) (+ (at s i) 1))))
     (define-function 'p2-count-pos '(s) (list (seq-of :int))
       '(length (where (length s) (lambda (i) (< 0 (at s i))))))
     (let* ((*library* '(p2-inc-all p2-count-pos))
-           (rng (sb-ext:seed-random-state 20261208))
-           (rows (loop repeat 24
-                       for xs = (loop repeat (+ 2 (random 4 rng)) collect (- (random 9 rng) 4))
+           (inputs '((-5 -4) (-3 -2 -1) (0 -5) (-4 1 -2) (0 2 -3) (-2 3 4) (0 1 2) (3 4 5 -9)))
+           (rows (loop for xs in inputs
                        for z = (count-if #'plusp (mapcar #'1+ xs))
                        collect (list (list xs) (loop for i to z collect (- z i)))))
-           (task (read-task 'p2-diamond '((xs (:seq :int))) '(:seq :int) rows))
-           (out (solve-task task :budget 2000000)))
+           (task (read-task 'p2-diamond-8row '((xs (:seq :int))) '(:seq :int) rows))
+           (out (solve-task task :budget 1500000)))
       (check-equal :solved (outcome-status out))
       (check-equal #(3 2 1 0) (run-on (outcome-program out) task #(0 1 -5 2))))
-    ;; 2. Reflected *CHART-READINGS* + :LANDMARKS root->positions pullback via PROBLEM-HOME
+    ;; 2. Unseeded (*LIBRARY* = '()) Stage-1 landmark synthesis via WHERE-INDEX-ROUTE, followed by
+    ;;    harvesting the genuinely synthesized landmark ASTs into *CHART-READINGS* for Stage-2 interval fill.
     (let* ((*library* '())
            (*chart-readings* (make-hash-table :test 'equal))
-           (rng (sb-ext:seed-random-state 20261209))
-           (rows (loop repeat 6
-                       collect (let* ((xs (make-array 10 :initial-element 0))
-                                      (ys (make-array 10 :initial-element 0))
-                                      (l (+ 1 (random 3 rng)))
-                                      (r (+ l 2 (random 3 rng)))
-                                      (c (+ 1 (random 7 rng))))
-                                 (setf (svref xs l) c (svref xs r) c)
-                                 (loop for j from l to r do (setf (svref ys j) c))
-                                 (list (list (coerce xs 'list)) (coerce ys 'list))))))
-      ;; Register Stage-1-style root landmarks and exploded element interval/color readings
-      (setf (gethash :landmarks *chart-readings*)
-            '((try (at (where (length xs) (lambda (j) (< 0 (at xs j)))) 0) (length xs)))
-            (gethash '((tabulate . ?e)) *chart-readings*)
-            '((< 0 (* (+ (- v0 (try (at (where (length xs) (lambda (j) (< 0 (at xs j)))) 0) (length xs))) 1)
-                      (+ (- (try (at (where (length xs) (lambda (j) (< 0 (at xs j))))
-                                     (- (length (where (length xs) (lambda (j) (< 0 (at xs j))))) 1))
-                                 -1)
-                            v0)
-                         1)))
-              (try (at xs (try (at (where (length xs) (lambda (j) (< 0 (at xs j)))) 0) 0)) 0)))
-      (let* ((task (read-task 'p2-fill '((xs (:seq :int))) '(:seq :int) rows))
-             (out (solve-task task :budget 1500000)))
-        (check-equal :solved (outcome-status out))
-        (check-equal #(0 0 5 5 5 5 0 0)
-                     (run-on (outcome-program out) task #(0 0 5 0 0 5 0 0)))))))
+           (left-rows '((((0 0 1 0 1 0)) 2) (((0 5 0 0 5)) 1) (((4 0 4 0)) 0)
+                        (((0 0 0 1)) 3) (((0 0 0 0)) 4) (((0 2 0 2 0 0)) 1)
+                        (((0 0 0 6 0 6)) 3) (((0 0 0)) 3)))
+           (right-rows '((((0 0 1 0 1 0)) 4) (((0 5 0 0 5)) 4) (((4 0 4 0)) 2)
+                         (((0 0 0 1)) 3) (((0 0 0 0)) -1) (((0 2 0 2 0 0)) 3)
+                         (((0 0 0 6 0 6)) 5) (((8 0 0)) 0)))
+           (left-task (read-task 'p2-left-edge '((xs (:seq :int))) :int left-rows))
+           (right-task (read-task 'p2-right-edge '((xs (:seq :int))) :int right-rows))
+           (left-out (solve-task left-task :budget 500000))
+           (right-out (solve-task right-task :budget 500000)))
+      ;; Both landmarks are synthesized from scratch with *LIBRARY* = '()!
+      (check-equal :solved (outcome-status left-out))
+      (check-equal :solved (outcome-status right-out))
+      (let ((left-tm (outcome-program left-out))
+            (right-tm (outcome-program right-out)))
+        (check-equal 2 (run-on left-tm left-task #(0 0 9 0 9 0)))
+        (check-equal 5 (run-on left-tm left-task #(0 0 0 0 0)))
+        (check-equal 4 (run-on right-tm right-task #(0 0 9 0 9 0)))
+        (check-equal -1 (run-on right-tm right-task #(0 0 0 0 0)))
+        ;; Harvest the synthesized landmarks (no hand-written landmark ASTs!) into *CHART-READINGS*
+        (let ((left-sexp (term->sexp left-tm))
+              (right-sexp (term->sexp right-tm)))
+          (setf (gethash :landmarks *chart-readings*) (list left-tm right-tm)
+                (gethash '((tabulate . ?e)) *chart-readings*)
+                (list `(< 0 (* (+ (- v0 ,left-sexp) 1) (+ (- ,right-sexp v0) 1)))
+                      `(try (at xs ,left-sexp) 0))))
+        (let* ((rng (sb-ext:seed-random-state 20261209))
+               (fill-rows (loop for k below 6
+                                collect (let* ((xs (make-array 10 :initial-element 0))
+                                               (ys (make-array 10 :initial-element 0))
+                                               (l (+ 1 (random 3 rng)))
+                                               (r (+ l 2 (random 3 rng)))
+                                               (c (if (zerop k) 1 (+ 1 (random 7 rng)))))
+                                          (setf (svref xs l) c (svref xs r) c)
+                                          (loop for j from l to r do (setf (svref ys j) c))
+                                          (list (list (coerce xs 'list)) (coerce ys 'list)))))
+               (task (read-task 'p2-fill '((xs (:seq :int))) '(:seq :int) fill-rows))
+               (out (solve-task task :budget 1500000)))
+          (check-equal :solved (outcome-status out))
+          (check-equal #(0 0 5 5 5 5 0 0)
+                       (run-on (outcome-program out) task #(0 0 5 0 0 5 0 0))))))))
 
 (deftest test-phase2-tabulate-endomaps-and-shared-length
   (with-fresh-library
@@ -66,7 +85,6 @@
            (out (solve-task task :budget 2000000)))
       (check-equal :solved (outcome-status out))
       (check-equal #(3 7 15 31) (run-on (outcome-program out) task 4 3 1))
-      ;; Verify single length problem when stepping root directly
       (let* ((*search* (make-search-state))
              (root (root-problem task (task-rows task))))
         (advance root 2000000)
@@ -103,16 +121,18 @@
            (qsolvers (scope-qsolvers))
            (charts (scope-dual-charts))
            (phis (mapcar #'dual-chart-phi charts)))
-      ;; 1. Probe audit finds :prefix for p2-zadd/p2-zsub, :concat for p2-cat,
-      ;;    and non-local dual charts p2-csum/p2-cdiff while filtering out pointwise p2-inc & permutation p2-rev!
+      ;; 1. Exploded probe audit finds :prefix TABULATE solver for p2-zadd/p2-zsub, :exact TABULATE
+      ;;    solver for p2-cat (at both pos 0 and pos 1!), and non-local dual charts p2-csum/p2-cdiff.
       (check (plusp (scope-reorient-work)))
       (check (find-if (lambda (q) (and (eq :prefix (qsolver-kind q)) (eq 'p2-zadd (qsolver-op q)))) qsolvers))
-      (check (find-if (lambda (q) (and (eq :concat (qsolver-kind q)) (eq 'p2-cat (qsolver-op q)))) qsolvers))
+      (check (find-if (lambda (q) (and (eq :exact (qsolver-kind q)) (eq 'p2-cat (qsolver-op q)) (= 0 (qsolver-pos q)))) qsolvers))
+      (check (find-if (lambda (q) (and (eq :exact (qsolver-kind q)) (eq 'p2-cat (qsolver-op q)) (= 1 (qsolver-pos q)))) qsolvers))
       (check (member 'p2-cdiff phis))
       (check (member 'p2-csum phis))
       (check (not (member 'p2-inc phis)))
       (check (not (member 'p2-rev phis)))
-      ;; 2. Output-chart linearization solves cumulative quadratic y[i] = sum_{j<=i} (xs[j]^2 + xs[j]) in <50k cells
+      ;; 2. Output-chart linearization solves cumulative quadratic in <50k cells, AND also solves
+      ;;    a piecewise/conditional dual-space law y[i] = sum_{j<=i} max(0, xs[j])!
       (let* ((rng (sb-ext:seed-random-state 20261210))
              (rows (loop repeat 8
                          for xs = (loop repeat 4 collect (- (random 9 rng) 4))
@@ -124,6 +144,16 @@
         (check-equal :solved (outcome-status out))
         (check (< (outcome-work out) 50000))
         (check-equal #(2 8 20) (run-on (outcome-program out) task #(1 2 3))))
+      (let* ((rng (sb-ext:seed-random-state 20261212))
+             (relu-rows (loop repeat 12
+                              for xs = (loop repeat 5 collect (- (random 11 rng) 5))
+                              collect (list (list xs)
+                                            (let ((acc 0))
+                                              (loop for x in xs do (incf acc (max 0 x)) collect acc)))))
+             (rtask (read-task 'p2-cum-relu '((xs (:seq :int))) '(:seq :int) relu-rows))
+             (rout (solve-task rtask :budget 1500000)))
+        (check-equal :solved (outcome-status rout))
+        (check-equal #(3 3 7 7) (run-on (outcome-program rout) rtask #(3 -2 4 -5))))
       ;; 3. Isolated 1-parameter clique join solves 7-op factored p2-cat and non-commutative p2-zsub compositions
       (let* ((rng (sb-ext:seed-random-state 20261211))
              (rows (loop repeat 8
@@ -136,7 +166,6 @@
              (*search* (make-search-state))
              (root (root-problem task (task-rows task)))
              (cr (clique-route root)))
-        ;; Exercise clique-route directly ( exhausting leaf-route so clique-route steps immediately )
         (dolist (r (problem-routes root))
           (when (eq :leaf (route-name r)) (setf (route-status r) :exhausted)))
         (loop repeat 4 until (eq :exhausted (funcall (route-step cr) 200000)))
@@ -145,7 +174,6 @@
           (check-equal :solved (outcome-status out))
           (check-equal #(-1 0 -2 -3 1)
                        (run-on (outcome-program out) task #(3 1 2) #(0 4))))
-        ;; Also check non-commutative :prefix join p2-zsub(A(xs), B(ys))
         (let* ((zrows (loop for ((xs ys)) in rows
                             for a = (mapcar #'1+ (reverse (mapcar #'- xs)))
                             for b = (reverse (mapcar #'1+ (mapcar #'- ys)))
