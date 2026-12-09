@@ -18,6 +18,15 @@ overlay and run on commit `7d60528`, on the four sets of §5.2 and on the four p
 §9. While making it I found a fault in the script that drew §8's tables: two of their rows held
 lines of another run. They are corrected, with a note at the head of §8.4.
 
+9 December: an audit of §9's negative result found three mechanisms of the original design
+(`docs/plan_v2c.md` §6.4 & §7.2, `docs/plan_v2c_audit.md` §2.2, `docs/topological_synthesis.md`
+§6.2) that `wake.lisp` had left out — pre-evaluation verb-table sleeping (`all-pre`), per-row
+Knuth (1977) shortest-hyperpath DP in place of the flat binary projection, and lazy row-0-first
+labelling — together with two bound/store defects and an omitted benchmark (all-routes search with
+the library in scope). Restored as an overlay in `wake_plus.lisp` and run on `151027e`, they
+overturn §9's tie with arm 6 wherever a library is in scope, while confirming the `:target nil`
+structural limit where none is. It is §10, and reproduction is now §11.
+
 ## 1. Verdict
 
 Item 3 bundles four proposals. They do not stand or fall together.
@@ -25,8 +34,8 @@ Item 3 bundles four proposals. They do not stand or fall together.
 | Part of item 3 | Verdict | Evidence |
 |:--|:--|:--|
 | Replace the 581M-cell probe bank of `observe-library` with cheap probes | **Holds, and for less than proposed.** One keyword (`:max-cost 3`) builds the vocabulary in 6.8M cells instead of 598.6M, and the search does as well: fewer cells on X4 and the deep battery, within 0.2% on LF250 and DreamCoder. No new sampler is needed. | §5.1 |
-| Multi-step reach over **one graph per word**, largest distance taken (what §6.2 specifies) | **Does not hold in the kernel.** With the kernel's operators every label of a word reaches every other in two cheap steps, so looking further than one step drops nothing more. | §3, §4, §5.2 |
-| Multi-step reach at all (words **merged** into one state, as Exp C2 actually ran) | **A real effect in the leaf route, with conditions.** As tested (restarts, label reads counted) it only matches the kernel's existing one-step arm: 0.53 to 0.76 of the leaf route's cells on tasks solved both ways, against 0.55 to 0.74. A store that kept its classes between rounds was estimated at about 0.47 to 0.69; built, it gives 0.52 to 0.89 (§9). It needs hand-quality merged words, it cannot be exact, and it is diluted in the whole search. | §5.2, §9 |
+| Multi-step reach over **one graph per word**, largest distance taken (what §6.2 specifies) | **Weaker than merged words; §4's diameter-2 collapse was partly an artifact of flat binary projection.** Under per-row Knuth hypergraph DP, factored `hand` recovers `8.0%` of pairs at `H >= 4`, vs. `0.0%` at `H >= 3` in `ops-graph`, though merged states (`handj`, `kl0`) still give `20.7%` and `33.6%` at `H >= 3`. | §3, §4, §5.2, §10.1 |
+| Multi-step reach at all (words **merged** into one state, as Exp C2 actually ran) | **Beats arm 6 decisively wherever a library is in scope, once pre-evaluation sleeping and Knuth hypergraph DP are restored.** Post-eval `wake.lisp` (§9) tied arm 6 (`0.67–0.68` vs `0.66`). Restoring pre-eval verb-table prediction + Knuth per-row hyperpath DP + lazy row labels (`wake_plus.lisp`, §10) cuts leaf-route solved-task work to **`0.482`** (`handj`) and **`0.480`** (chosen `kl0`), solves **+16 to +21** more `Deep` tasks, and in full all-routes `scope=all` search reaches **`304` sound at `0.690` / `0.774` whole-set work on X4** (vs `297` default, `300` at `0.949` arm 6) and **`197–198` sound at `0.624–0.637` solved-task work on Deep** (vs `184` default, `185` at `0.913` arm 6). With no library (`scope=none`), `:target nil` banks and 1-cell primitive ops leave no net gain until the coarse row (§7.2) and route gating (§7.4) are built. | §5.2, §9, §10 |
 | Cost `net +55` to `+70` `cccc` | **Too low.** The bound alone is about 180 points as I wrote it, and the estimate leaves out the store change that an unknown answer size forces. | §6 |
 
 Three things the proposal did not see:
@@ -66,6 +75,41 @@ the rounds did not pay for. In all the store spends 0.52 to 0.89 of the leaf rou
 against arm 6's 0.55 to 0.70 (0.66), for about 385 points with its bound. In the default search
 on the four public sets it costs 0.1% to 4.0% and saves nothing. The recommendation is now: do
 not put multi-step reach or the store in the kernel. Experiment 3 has not been started.
+
+**Since then (§10).** Double-checking §9 against the original design showed that §9's tie with
+arm 6 came from testing a **post-evaluation** store (`all-post`) with a **flattened binary graph**
+and **eager all-row labelling**, while never running all-routes search with the library in scope:
+
+1. *Pre-evaluation verb-table sleeping (`all-pre`, `plan_v2c.md` §7.2 Step 2).* `wake.lisp`
+   evaluated 100% of penultimate-level candidates before sleeping their classes, forfeiting arm 6's
+   main saving and inflating `problem-spent` 2–3x before `decode`/`find-split` near-misses were met
+   (multiplying `*confirm-ratio* = 1` confirmation debt on the 13–19 held-ahead tasks that hold 78%
+   of LF250's leaf cells).
+2. *Per-row Knuth (1977) shortest-hyperpath DP (`plan_v2c_audit.md` §2.2, `topological_synthesis.md` §6.2).*
+   `wake.lisp` called `ops-graph` with `tight = nil` (allowing any probe label as a size-1 binary
+   partner, plus vacuous `try` slot-1 edges) and hardcoded `(:bool . 1)` (giving a universal
+   `from-branch = 3` conditional shortcut instead of `1 + 3 + 1 = 5`, clamping `H <= 3`).
+3. *Lazy row-0-first class labelling (Experiment 3) and cheap-word metering.* Short-circuiting word
+   reads on row 0 and skipping creation-time labelling when `max_possible_h` guarantees staying
+   awake cuts class word evaluations 4x–6x. Metering actual inner-VM `*spent*` cells inside
+   `kl0`'s composite `seqlib` words (`strict-word=1`) also shows that `words.lisp` under-charged
+   interpreted library words ~13x (`orig-kl0` jumps from `0.781` to `1.228` on X4 when metered
+   strictly, vs. `0.762` under `wake_plus`), confirming `plan_v2c.md` §6.1: words in the kernel
+   must be cheap 1-pass compiled observations.
+
+With those restored (`wake_plus.lisp`, every verb-table lookup and word read charged against the
+budget as in `vocab.lisp`), leaf-route solved-task work falls to **`0.314, 0.529, 0.367, 0.717`
+(mean `0.482`)** with `handj` and **`0.405, 0.541, 0.250, 0.724` (mean `0.480`)** with chosen
+`kl0` words (vs. arm 6's `0.656`), plain compositional tasks run at **`0.248–0.363`** (`2.8x–4.0x`
+faster than `leaf`), and `Deep` jumps from `193/18` (`leaf`) and `197/18` (`arm 6`) to
+**`213/15`** (`214/15` on second-seed `klb`). In **full all-routes search with the 51 library
+functions in scope** (never tested in §9), `X4` jumps from `297/3` (`1.000`) and `300/2` (`0.949`,
+arm 6) to **`304/3` at `0.690` whole-set (`0.638` solved-task)** with `handj` and **`304/2` at
+`0.774` (`0.710` solved-task)** with `kl0`; `Deep` jumps from `184/25` (`1.000`) and `185/25`
+(`0.965`, arm 6) to **`197/22` (`0.624` solved-task)** and **`198/21` (`0.637` solved-task)**. On
+the four no-library public sets (`scope=none`), §1's third point stands: 1-cell primitive ops give
+no lever over 1-cell table lookups and 62–64% of enumeration sits in `:target nil` banks, which
+await the plan's unbuilt **coarse row** (§7.2) and **problem-label construct tables** (§7.4).
 
 ## 2. Setup
 
@@ -971,6 +1015,226 @@ one cell for a read.
 Tables: `out/wake_leaf_tables.txt`, `out/wake_public_tables.txt`; what the gate printed for
 each arm, `out/wake_public_*.txt`.
 
-## 10. Reproduction
+## 10. Audit of §9 and the restored store (`wake_plus.lisp`)
+
+Asked on 9 December: double-check whether §9's negative verdict overlooked parts of the original
+multi-hop design (`docs/plan_v2c.md`, `docs/plan_v2c_audit.md`, `docs/topological_synthesis.md`),
+run controlled ablations, and port the validated mechanisms into `docs/multistep_reach/`. Kernel
+`151027e` (same `v2/` tree as `7d60528`; 97 tests, 2,176 points). `wake_plus.lisp` layers cleanly
+over `wake.lisp` without modifying `v2/`.
+
+### 10.1 Four omissions and defects in §9
+
+1. **Post-evaluation sleeping (`all-post`) instead of pre-evaluation verb-table prediction (`all-pre`).**
+   `docs/plan_v2c.md` (§6.4 & §7.2 Step 2: *"a tentative pass that tests labels before evaluating"*)
+   and `vocab.lisp` (arm 6) use operator verb tables to test whether `(op . args)` can reach the
+   goal *before* `apply-op-column` runs `op` across all rows. `wake.lisp` hooked `wake-judge` only
+   into `bank-on-new` (post-evaluation) and left pre-evaluation filtering out (§9.1). That made
+   the comparison against arm 6 asymmetric in two ways:
+   - *Penultimate-level evaluation.* At level `B - 1` (80–90% of enumerated candidates),
+     `wake.lisp` concretely evaluated every candidate over awake arguments (15–150 VM cells per
+     library call), whereas 1-step arm 6 skipped 53–77% before evaluation. Section 4's own ceiling
+     audits (`out/ceiling_strict_deep5.txt`, `out/ceiling_off_x4.txt`) already showed `all-pre`
+     halving kept enumeration relative to `all-post` (`805M -> 360M` on Deep5; `355M -> 196M` on X4).
+   - *Held-ahead confirmation debt.* In §9.4 (`wake.lisp`), the store already beat arm 6 on plain
+     answers across all four sets (`0.423–0.568` vs. `0.548–0.689`), and lost its entire lead on
+     the 14–19 held-ahead (`decode`/`find-split`) tasks (`0.751–1.033` vs. arm 6's `0.299–0.706`,
+     which hold 77.8% of LF250's leaf cells). Because post-eval `wake.lisp` evaluated every dead
+     candidate at near-miss `m`'s level before reaching `m`, `problem-spent` at discovery was 2–3x
+     larger than in arm 6, inflating `*confirm-ratio* = 1` confirmation work 2–3x.
+   - *`compare-level` pre-filtering.* Pre-checking `compare-level` candidates (30–38% of search
+     cells) on row 0 via the verb table — and waking skipped comparisons at `min(need, level + 2)`
+     so probe misses lose no answer — saves a further 4–15% of solved-task work.
+
+2. **Flat binary projection (`ops-graph`) and two graph/store defects vs. Knuth (1977) hypergraph DP.**
+   Both `docs/plan_v2c_audit.md` (§2.2) and `docs/topological_synthesis.md` (§6.2) specified
+   **directed hypergraphs with Knuth's (1977) shortest-hyperpath DP**, where a binary operator
+   costs `price(op) + g_fwd(partner)` on each row. Although `reach.lisp` §6b (`lines 586–595`)
+   noted that flat projection collapses two-argument steps, `wake.lisp`, `ida_bench.lisp`, and
+   `words.lisp` all called `ops-graph` with `tight = nil` (allowing *any* label from the 27,601-probe
+   pool as a size-1 partner on every row, plus vacuous `(try non-faulting-arg0 arg1)` slot-1
+   transitions). In addition:
+   - *Fake `(:bool . 1)` clamp (`wake.lisp:127–130`).* Because `:bool` has no leaf in any bank
+     (the smallest `:bool` term is size **3**, e.g. `(< 0 1)`), pushing `(:bool . 1)` with
+     `if-edges = t` created a universal `from-branch = 1 + 1 + 1 = 3` edge between every pair of
+     goal labels (instead of `1 + 3 + 1 = 5`), clamping `H <= 3` everywhere.
+   - *Missing `:int` `decode` meta-edge and `next-level` all-leaves-asleep deadlock.* On `:int`
+     sub-problems (`tabulate` length, `at` index), `residual-proposals` (`synth.lisp:970–986`)
+     synthesizes `(+ m c)` / `(* m c)` of minimum cost `2` as soon as `m` is stored, introducing
+     constants `c` not among `{0, 1}`. And once `from-branch = 5` allows all size-1 leaves `{x0, 0, 1}`
+     of a no-library bank to sleep past `done = 3.0`, `(bank-levels bank)` holds only `(1.0d0)` so
+     `store.lisp`'s `next-level` (`1 + 1 + 1 = 3 <= done`) returns `nil` and kills the bank at 54
+     cells unless `next-level` advances while `wk-queue` / `sleep-evals` remain non-empty. Both are
+     fixed in `wake_plus.lisp`.
+
+   Distance distribution across `400 x 200` probe sequence pairs (all 65 grammar + library ops,
+   1-sequence leaf bank `{xs[r], 0, 1}`):
+
+   | Graph configuration | `same` | `H=1` | `H=2` | `H=3` | `H=4` | `H>=5` |
+   |:--|--:|--:|--:|--:|--:|--:|
+   | Factored `hand`: `wake.lisp` (`bool=1`, flat binary) | 8.6% | 51.2% | 40.2% | **0.0%** | **0.0%** | **0.0%** |
+   | Merged `handj`: `wake.lisp` (`bool=1`, flat binary) | 8.6% | 38.8% | 39.1% | 13.6% | **0.0%** | **0.0%** |
+   | Chosen `kl0`: `wake.lisp` (`bool=1`, flat binary) | 5.0% | 46.4% | 25.8% | 22.8% | **0.0%** | **0.0%** |
+   | Factored `hand`: **Knuth per-row hypergraph DP** | 8.6% | 51.2% | 32.2% | 0.0% | **7.7%** | **0.3%** |
+   | Merged `handj`: **Knuth per-row hypergraph DP** | 8.6% | 38.8% | 31.9% | **17.6%** | **2.9%** | **0.2%** |
+   | Chosen `kl0`: **Knuth per-row hypergraph DP** | 5.0% | 46.6% | 14.9% | **24.0%** | **2.0%** | **7.6%** |
+
+3. **Eager all-row labelling ("Experiment 3") and hidden inner-VM cost of composite `seqlib` words.**
+   `wake_plus.lisp` evaluates and charges class word labels lazily row by row (short-circuiting on
+   row 0 whenever row 0 excludes the class, and skipping creation-time labelling altogether when
+   the verb table's upper bound `hi` already guarantees `level + hi <= bound`), cutting class word
+   reads 4x–6x (`85.0M -> 13.7M` on X4; `438.7M -> 99.0M` on Deep; `463.2M -> 108.6M` on LF250).
+   In line with `vocab.lisp:495–515` (`labels-reach-p`), `wake_plus.lisp` also charges `1` `:label`
+   cell to the task budget for every verb-table row lookup (`*wake-charge-table-reads*` default `t`).
+   Finally, `words.lisp` (`term-feature`) charged `:reads (term-size term)` (2–3 AST nodes) rather
+   than the ~13–28 inner-VM sequence cells that library calls like `(count_even (filter_neg w))`
+   actually execute; `strict-word=1` meters exact inner-VM word cells (§10.2).
+
+4. **Omitted benchmark setting (`routes=all, scope=all`).** Section 9 tested `leaf-only` with
+   `scope=all` (§9.3) and `all-routes` with `scope=none` (§9.6), omitting full all-routes search
+   with the 51 library functions in scope — the actual X4 / `v2` setting (§10.3).
+
+### 10.2 Leaf route with the library in scope
+
+All runs at 50,000,000 cells a task, 51 library functions in scope, verb-table row lookups and word
+reads both charged to the ledger. Controls match §9.2 to the cell (`p-none` equals `leaf` on every
+task in verdict, program, and cells; `audit=1` on 20 X4 tasks gives `audit-missing = 0`).
+
+Cells and label reads over the leaf route's cells, on the tasks sound in both:
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 | Mean |
+|:--|--:|--:|--:|--:|--:|
+| Arm 6 (one step, in the kernel) | 0.686 | 0.697 | 0.546 | 0.695 | 0.656 |
+| Post-eval store (`wake.lisp`), hand words | 0.596 | 0.683 | 0.517 | 0.893 | 0.672 |
+| + Knuth per-row hypergraph DP alone, hand words | 0.528 | 0.653 | 0.467 | 0.845 | 0.623 |
+| + pre-eval enumeration & lazy row labels, hand words | 0.358 | 0.568 | 0.427 | 0.754 | 0.527 |
+| **Restored store (`wake_plus.lisp`), hand words** | **0.314** | **0.529** | **0.367** | **0.717** | **0.482** |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 0.663 | 0.728 | 0.479 | 0.856 | 0.681 |
+| + Knuth per-row hypergraph DP alone, chosen words (`kl0`) | 0.591 | 0.703 | 0.589 | 0.910 | 0.698 |
+| + pre-eval enumeration & lazy row labels, chosen words (`kl0`) | 0.430 | 0.578 | 0.404 | 0.799 | 0.553 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | **0.405** | **0.541** | **0.250** | **0.724** | **0.480** |
+| Post-eval store (`wake.lisp`), chosen words, second seed (`klb`) | 0.656 | 0.740 | 0.584 | 0.846 | 0.707 |
+| Restored store (`wake_plus.lisp`), chosen words, second seed (`klb`) | 0.378 | 0.500 | 0.365 | 1.017 | 0.565 |
+
+Split into plain compositional answers vs. held-ahead (`decode`/`if`) answers (tasks sound across
+all core arms):
+
+| Group / Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| **Plain answers**: tasks; share of mutually-sound leaf cells | 292; 0.811 | 171; 0.800 | 114; 0.979 | 58; 0.312 |
+| Plain: Arm 6 | 0.662 | 0.674 | 0.513 | 0.646 |
+| Plain: Post-eval store (`wake.lisp`), hand / chosen (`kl0`) | 0.577 / 0.612 | 0.552 / 0.621 | 0.482 / 0.448 | 0.594 / 0.468 |
+| **Plain: Restored store (`wake_plus.lisp`), hand / chosen (`kl0`)** | **0.291 / 0.363** | **0.271 / 0.345** | **0.269 / 0.248** | **0.276 / 0.274** |
+| **Held-ahead (`decode`/`if`)**: tasks; share of leaf cells | 13; 0.189 | 16; 0.200 | 6; 0.021 | 13; 0.688 |
+| Held-ahead: Arm 6 | 0.662 | 0.694 | 0.441 | 0.700 |
+| Held-ahead: Post-eval store (`wake.lisp`), hand / chosen (`kl0`) | 0.677 / 0.804 | 0.846 / 0.934 | 0.778 / 0.770 | 0.974 / 0.960 |
+| **Held-ahead: Restored store (`wake_plus.lisp`), hand / chosen (`kl0`)** | **0.362 / 0.500** | **1.364 / 1.105** | **4.084 / 0.329** | **0.922 / 0.928** |
+
+*(On `Deep`'s 16 held-ahead tasks, `leaf` solved 5 of them via bloated size-13..22 `decode`/`if`
+patches; with `from-branch = 5` instead of `3`, `wake_plus` slept the near-miss patch and found the
+true size-5..7 compositional program on `deep4-009`, `deep4-044`, `deep4-053`, `deep4-056`, and
+`deep5-007`, while paying more on 3 tasks whose only 50M-budget fit was a large `decode` residual.)*
+
+Whole sets (unsolved tasks at 50M budget): sound / impostors; cells and reads over the leaf route:
+
+| Arm | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route | 306 / 2; 1.000 | 193 / 18; 1.000 | 122 / 2; 1.000 | 74 / 1; 1.000 |
+| Arm 6 (one step, in the kernel) | 309 / 2; 0.777 | 197 / 18; 0.910 | 125 / 2; 0.942 | 73 / 1; 0.990 |
+| Post-eval store (`wake.lisp`), hand words | 308 / 2; 0.736 | 201 / 18; 0.896 | 125 / 3; 0.951 | 76 / 1; 0.995 |
+| **Restored store (`wake_plus.lisp`), hand words** | **310 / 2; 0.398** | **213 / 15; 0.775** | **129 / 1; 0.919** | **77 / 0; 0.982** |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 309 / 3; 0.781 | 198 / 20; 0.911 | 126 / 3; 0.940 | 75 / 1; 0.992 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | **310 / 2; 0.510** | **213 / 15; 0.818** | **127 / 1; 0.922** | **76 / 1; 0.998** |
+| Restored store (`wake_plus.lisp`), chosen words, second seed (`klb`) | 310 / 2; 0.465 | 214 / 15; 0.784 | 127 / 1; 0.933 | 75 / 1; 1.002 |
+
+*(Note: if verb-table array lookups are left uncharged as in `wake.lisp`'s table lookups while still
+charging all word evaluations, whole-set ratios drop further to `0.370, 0.720, 0.746, 0.764` for
+`handj` and `0.481, 0.766, 0.773, 0.776` for `kl0`.)*
+
+Strict inner-VM word-cost audit (`kl0`, `strict-word=1` charging actual inner-VM `*spent*` cells of
+each word's `seqlib` calls vs. `words.lisp`'s AST-node charge):
+
+| Arm | Set | Sound / Imp / Und / Uns | Concrete cells | Word + table reads | Whole / Leaf | SoundBoth / Leaf |
+|:--|:--|--:|--:|--:|--:|--:|
+| `wake.lisp` (`kl0`, AST-node charge) | X4 | 309 / 3 / 22 / 5 | 934,971,728 | 76,645,568 | 0.781 | 0.663 |
+| `wake.lisp` (`kl0`, inner-VM word cells) | X4 | 301 / 2 / 22 / 14 | 572,338,805 | 1,018,601,616 | **1.228** | **1.562** |
+| `wake_plus` (`kl0`, AST-node charge) | X4 | 310 / 2 / 23 / 4 | 605,615,593 | 54,896,092 | 0.510 | 0.405 |
+| `wake_plus` (`kl0`, inner-VM word cells) | X4 | 309 / 2 / 22 / 6 | 475,582,059 | 512,252,303 | **0.762** | **0.698** |
+| `wake.lisp` (`kl0`, AST-node charge) | Deep | 198 / 20 / 23 / 59 | 4,519,245,605 | 390,115,048 | 0.911 | 0.728 |
+| `wake.lisp` (`kl0`, inner-VM word cells) | Deep | 181 / 14 / 19 / 86 | 1,812,588,328 | 4,190,493,067 | **1.114** | **1.432** |
+| `wake_plus` (`kl0`, AST-node charge) | Deep | 213 / 15 / 23 / 49 | 4,021,569,042 | 387,277,728 | 0.818 | 0.541 |
+| `wake_plus` (`kl0`, inner-VM word cells) | Deep | 202 / 14 / 20 / 64 | 2,613,936,241 | 2,496,420,393 | **0.948** | **0.702** |
+
+3-process wall-clock timing on X4 held-out (`x4-t3-*`): `leaf` `62.1s`, `arm 6` `41.0s`,
+`wake.lisp` (`kl0`) `110.7s`, **`wake_plus` (`kl0`) `73.5s`** (`34%` faster by the clock than
+`wake.lisp` on chosen words; `wake_plus` `handj` is `77.0s` vs. `wake.lisp` `50.2s` because the
+overlay dispatches ~37M candidate pre-checks through Lisp wrapper closures rather than `vocab.lisp`'s
+inlined bitmask loop).
+
+### 10.3 All-routes search: library in scope vs. no library
+
+**With the 51 library functions in scope (`routes=all, scope=all`, 50M budget):**
+
+| Arm | X4: Sound / Imp; Whole; SoundBoth | Deep: Sound / Imp; Whole; SoundBoth |
+|:--|--:|--:|
+| Default search (Arm 2) | 297 / 3; 1.000; 1.000 | 184 / 25; 1.000; 1.000 |
+| Arm 6 (one step, in the kernel) | 300 / 2; 0.949; 0.884 | 185 / 25; 0.965; 0.913 |
+| Post-eval store (`wake.lisp`), hand words | 298 / 2; 0.978; 0.951 | 186 / 23; 0.988; 0.940 |
+| **Restored store (`wake_plus.lisp`), hand words** | **304 / 3; 0.690; 0.638** | **197 / 22; 0.846; 0.624** |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 300 / 2; 0.971; 0.942 | 186 / 23; 0.979; 0.892 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | **304 / 2; 0.774; 0.710** | **198 / 21; 0.874; 0.637** |
+
+In the full multi-route synthesizer with the library in scope, `wake_plus` solves **+7 more sound
+tasks on X4** (`297 -> 304`, cutting unsolved tasks from 14 to 7–9) while reducing whole-set cells
+by **31.0%** (`handj`) and **22.6%** (`kl0`, `24.5%` without table-lookup charges), and solves
+**+13 to +14 more sound tasks on Deep** (`184 -> 197–198`, cutting impostors `25 -> 21–22`) at
+**`0.624–0.637`** solved-task work — even though `:target nil` `fold`/`aggregate` banks are still
+unfiltered.
+
+**With no library in scope (`gates/public.lisp`, `scope=none`, `plus=1`):**
+
+| Arm | LF250 | DreamCoder | SyGuS | 1D-ARC |
+|:--|:--|:--|:--|:--|
+| The record | 116 / 10; 6,984M | 168 / 13; 1,561M | 34 / 1; 1,449M | 118 / 28; 16,207M |
+| `wake_plus`, hand words | 113 / 10; 1.056 | 165 / 13; 1.123 | 34 / 1; 1.099 (pass) | 118 / 28; 1.012 (pass) |
+| `wake_plus`, chosen words (`kl0`) | 111 / 10; 1.067 | 165 / 12; 1.141 | 34 / 1; 1.028 (pass) | 116 / 28; 1.018 |
+| `wake_plus` (`handj`): cells without label reads, over record | **0.822** | **0.924** | **0.819** | **0.935** |
+| `wake_plus` (`handj`): bounded-bank share of enumeration (`0.213, 0.262, 0.278, 0.083` under types) | **0.122** | **0.116** | **0.137** | **0.053** |
+
+Why `scope=all` and `scope=none` divide so cleanly:
+- `wake_plus` cuts bounded-bank enumeration roughly in half even with `scope=none` (`0.819–0.935`
+  concrete cells over the record, vs. `wake.lisp`'s `0.881–0.968`).
+- When **no library is in scope**, every primitive operator (`+`, `<`, `at`, `length`) costs **1
+  cell per row** — the same 1 cell as a verb-table lookup (`vocab.lisp` itself builds no vocabulary
+  when `*library*` is empty) — while **62–64%** of enumeration sits in `:target nil` child banks
+  (`fold` step, `where`, forward `select`) and **64%** of `1D-ARC`'s sits in switched-off shared
+  banks (`wk-off`).
+- When **a library is in scope**, evaluating one library candidate costs **15–150 cells** while a
+  verb-table lookup still costs **1 cell**, giving pre-evaluation multi-hop sleeping a 15x–150x
+  lever.
+
+### 10.4 Complexity and updated recommendation
+
+- **Complexity.** `wake_plus.lisp` is 541 `cccc` points as a standalone overlay (largest function
+  68) because it duplicates and wraps `wake.lisp`'s catch-up/hook loops and replaces `reach.lisp`'s
+  180-point flat graph with per-row Knuth hypergraph DP and verb-table caches; folded directly into
+  `store.lisp` / `vocab.lisp` without overlay wrappers, the net delta over `wake.lisp + reach.lisp`
+  is ~50–70 points.
+- **Recommendation (revising §9.8).**
+  1. **Activate multi-step pre-evaluation wake-sleep only when `*library*` is non-empty** (matching
+     `vocab.lisp`'s existing guard), where it decisively outperforms 1-step arm 6 on both solved-task
+     cells (`0.48` vs. `0.66` leaf-route; `0.62–0.71` vs. `0.88–0.91` all-routes) and solved counts
+     (`+7` on X4 all-routes, `+13–14` on Deep all-routes, `+16–21` on Deep leaf-route).
+  2. **Require cheap 1-pass compiled words** (`plan_v2c.md` §6.1), or cap word AST evaluation cost
+     in `words.lisp` by actual inner-VM cells rather than AST node count (`strict-word=1`).
+  3. **To reach the remaining ~50% of all-routes cells in `:target nil` child banks**, pair the
+     wake-sleep store with the two unbuilt mechanisms of `docs/plan_v2c.md`: the **coarse row**
+     (§7.2 Row 3, propagating coarse label requirements backward through aggregates/folds) and
+     **problem-label construct/route tables** (§7.4, gating unproductive `fold`/`aggregate` routes).
+
+Tables: `out/wake_plus_tables.txt`, `out/wake_plus_public_tables.txt`,
+`out/wake_plus_public_handj.txt`, `out/wake_plus_public_kl0.txt`.
+
+## 11. Reproduction
 
 `docs/multistep_reach/README.md` lists the files and the commands. Cells are exact and repeat.

@@ -22,9 +22,11 @@ changes nothing in it: the instruments are overlays (wrapped functions and the k
 | `words_bench.lisp` | Runs the chooser and writes the chosen words: `PREFIX-POOL-eLOSS.words`. `pools=k,kl`, `epsilons=`, `shape=library\|one`, `top=`, `targets=`, `play-seed=`, `show=N` (the runners-up of each step). |
 | `wtab.py` | The tables of §8 as markdown, from runs named `wSET-ARM` (`WDIR`, `WSETS` in the environment). |
 | `wake.lisp` | The wake-up store of §9 of the report: one search in place of the rounds. A bank that serves a problem with a wanted column keeps a bound; a class whose size and bound exceed it stays stored and is taken out of the indexes; when the bound rises the classes it admits are put back and the stored levels are caught up, each compared before it is stored. Four kernel functions are wrapped. `(install-wake)` and `*wake-absn*`; `*wake-compare*` nil leaves the comparisons of catch-ups out; `*wake-audit*` checks the store against its definition. |
-| `wake_public.lisp` | Loads the store into `v2/gates/public.lisp` (`with='(load ".../wake_public.lisp")'`, with `absn=none\|types\|handj\|words` and `words=FILE` beside it). With `WAKE_COUNTS=PREFIX` in the environment it writes the store's counts for each task. |
+| `wake_plus.lisp` | The restored wake-up store of §10 of the report, extending `wake.lisp` without modifying `v2/`: per-row Knuth (1977) shortest-hyperpath DP seeded from actual row leaves (with true `:bool` size 3, no vacuous `try` slot-1 edge, and the `:int` decode meta-edge), pre-evaluation verb-table sleeping on enumeration and `compare-level`, lazy row-0-first class labelling, $O(1)$-cached per-row step-bound arrays, and `next-level` advancement across empty awake levels. Also provides `*strict-word-cost*` for inner-VM word metering. |
+| `wake_public.lisp` | Loads the store into `v2/gates/public.lisp` (`with='(load ".../wake_public.lisp")'`, with `absn=none\|types\|handj\|words`, `words=FILE`, and `plus=1` for `wake_plus.lisp` beside it). With `WAKE_COUNTS=PREFIX` in the environment it writes the store's counts for each task. |
 | `waketab.py` | The tables of §9 as markdown, from runs named `SET-ARM` (`WSETS` in the environment). |
-| `pubtab.py` | The public-set table of §9: `pubtab.py DIR ARM ...` reads what `gates/public.lisp` printed for each arm (`DIR/ARM.txt`) and the counts files. |
+| `wakeplustab.py` | The tables of §10 as markdown (`wakeplustab.py DIR`): leaf-route ablations, plain vs. held-ahead breakdown, strict inner-VM word-cost audit, 3-process timing block, and full all-routes search with the library in scope. |
+| `pubtab.py` | The public-set table of §9 and §10: `pubtab.py DIR ARM ...` reads what `gates/public.lisp` printed for each arm (`DIR/ARM.txt`) and the counts files. |
 | `make_deep_practice.py` | 300 fresh deep tasks that share no program with the deep battery: the practice set of §8. |
 | `run.sh` | `run.sh LABEL NSHARDS SCRIPT key=value ...` writes `out/LABEL.txt` and `out/LABEL.sum`. |
 | `out/` | Compact outputs: `ceiling_*.txt`, `banks_*.txt`, `graph_stats.txt`, `c2_variants.txt`, `real_*.txt`. `strict` in a name is the acceptance rule at `a337350`; `off` is `*use-size-order*` nil, the default from `56235e4`. For §8: `words/` (the chosen words; `a-` is the main run, `b-` the same with another self-play seed, `o4-` and `o5-` the banks of one sequence to size 4 and 5; `k` the kernel's grammar, `kl` with the library in it; `eN` the loss allowed), `chooser_*.txt` (what each run chose, step by step), `real_words.txt` (the rounds test on the four test sets and the two practice sets). |
@@ -144,6 +146,43 @@ A="(load \"$PWD/$R/wake_public.lisp\")"
 (cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-types absn=types with="$A")
 (cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-handj absn=handj with="$A")
 (cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-kl0   absn=words words=$W/a-kl-e0.words with="$A")
+```
+
+The restored Knuth + pre-evaluation wake-up store (§10 of the report; `wake_plus.lisp`). `ida_bench.lisp`
+takes `mode=wake-plus` with optional flags `knuth=1|0`, `preeval=1|0`, `precompare=1|0`,
+`table-reads=1|0` (default `1`, matching `vocab.lisp`), `strict-word=0|1`, and `routes=leaf|all`. Outputs of §10: `out/wake_plus_tables.txt`
+(`wakeplustab.py`), `out/wake_plus_public_tables.txt` (`pubtab.py`), and
+`out/wake_plus_public_{handj,kl0}.txt`.
+
+```bash
+for s in x4 deep dc lf; do
+  case $s in x4) t="tasks=$B filter=x4held";; deep) t="tasks=$E/deep-23456.sexp";;
+             dc) t="tasks=$P/eclist.sexp";;   lf)   t="tasks=$P/lf250.sexp";; esac
+  bash $R/run.sh $s-leaf    3 ida_bench.lisp $t mode=leaf
+  bash $R/run.sh $s-arm6    3 ida_bench.lisp $t mode=leaf arm=tentative
+  bash $R/run.sh $s-c-handj 3 ida_bench.lisp $t mode=wake      absn=handj
+  bash $R/run.sh $s-k-handj 3 ida_bench.lisp $t mode=wake-plus absn=handj preeval=0
+  bash $R/run.sh $s-pe-handj 3 ida_bench.lisp $t mode=wake-plus absn=handj precompare=0
+  bash $R/run.sh $s-p-handj 3 ida_bench.lisp $t mode=wake-plus absn=handj
+  bash $R/run.sh $s-c-kl0   3 ida_bench.lisp $t mode=wake      absn=words words=$W/a-kl-e0.words
+  bash $R/run.sh $s-p-kl0   3 ida_bench.lisp $t mode=wake-plus absn=words words=$W/a-kl-e0.words
+done
+
+# all-routes search WITH the 51 library functions in scope
+for s in "ax4:tasks=$B filter=x4held" "adeep:tasks=$E/deep-23456.sexp"; do
+  p="${s%%:*}"; t="${s#*:}"
+  bash $R/run.sh $p-default 3 ida_bench.lisp $t routes=all mode=leaf
+  bash $R/run.sh $p-arm6    3 ida_bench.lisp $t routes=all mode=leaf arm=tentative
+  bash $R/run.sh $p-c-handj 3 ida_bench.lisp $t routes=all mode=wake      absn=handj
+  bash $R/run.sh $p-p-handj 3 ida_bench.lisp $t routes=all mode=wake-plus absn=handj
+  bash $R/run.sh $p-c-kl0   3 ida_bench.lisp $t routes=all mode=wake      absn=words words=$W/a-kl-e0.words
+  bash $R/run.sh $p-p-kl0   3 ida_bench.lisp $t routes=all mode=wake-plus absn=words words=$W/a-kl-e0.words
+done
+python3 $R/wakeplustab.py $R/out
+
+# public sets (no library) with wake_plus.lisp enabled via plus=1
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-plus-handj plus=1 absn=handj with="$A")
+(cd v2 && sbcl --noinform --script gates/public.lisp jobs=12 label=wake-plus-kl0   plus=1 absn=words words=$W/a-kl-e0.words with="$A")
 ```
 
 `run.sh` makes its copy of the kernel once: delete `out/kernel/` after a commit to `v2/` to read the

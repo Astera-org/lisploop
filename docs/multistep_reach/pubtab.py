@@ -8,7 +8,13 @@ from summ import parse, plist
 DIR=sys.argv[1]; ARMS=sys.argv[2:]
 SETS=[('lf250','LF250'),('eclist','DreamCoder'),('sygus','SyGuS'),('1darc','1D-ARC')]
 NAMES='reads judged slept woken caught caught-cells shrunk shrunk-awake pauses mid-level off audit-missing compared taken'.split()
-LABEL={'none':'The wrappers, no bank filtered','types':'Types only','handj':'Hand words','kl0':'Chosen words','k0':'Chosen from the kernel grammar'}
+LABEL={'none':'The wrappers, no bank filtered','types':'Types only','handj':'Hand words','kl0':'Chosen words',
+       'k0':'Chosen from the kernel grammar',
+       'wake_public_none':'The wrappers, no bank filtered','wake_public_types':'Types only',
+       'wake_public_handj':'Hand words (post-eval store)','wake_public_kl0':'Chosen words (post-eval store)',
+       'wake_plus_public_handj':'Hand words (Knuth + pre-eval store)',
+       'wake_plus_public_kl0':'Chosen words (Knuth + pre-eval store)',
+       'plus_handj':'Hand words (Knuth + pre-eval store)','plus_kl0':'Chosen words (Knuth + pre-eval store)'}
 def gate(arm):
     out={}; cur=None
     for line in open(f"{DIR}/{arm}.txt"):

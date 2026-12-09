@@ -1,0 +1,45 @@
+
+lf250, the List Function 250: 250 tasks at 50,000,000 cells, with (load "/home/tlh24/lisploop/docs/multistep_reach/wake_public.lisp")
+  sound 111, impostors 10, not determined 0, unsolved 129; 7,452,025,279 cells; 488.4 s of search in 8 processes, 79.3 s elapsed
+  the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
+  verdicts that moved: 12
+    impostor -> unsolved (2): c245 c246
+    sound -> impostor (1): c012
+    sound -> unsolved (6): c022 c056 c088 c134 c146 c154
+    underdetermined-with-a-fit -> impostor (1): c078
+    underdetermined-with-a-fit -> sound (1): c116
+    unsolved -> sound (1): c188
+  the same verdict with another program: 47 (c002 c004 c014 c015 c020 c025 c026 c031 c034 c039 c042 c050 c053 c054 c066 c067 c073 c080 c082 c087 c098 c100 c129 c132 c137 c138 c141 c145 c149 c155 c156 c158 c160 c161 c168 c170 c176 c183 c184 c190 c204 c207 c215 c219 c226 c229 c249)
+  the same verdict and program in other cells: 146, which took 4,046,106,383 cells in the record and 4,209,614,710 now
+GATE public lf250: FAILED: sound programs fell from 116 to 111
+
+eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells, with (load "/home/tlh24/lisploop/docs/multistep_reach/wake_public.lisp")
+  sound 165, impostors 12, not determined 15, unsolved 25; 1,782,000,015 cells; 130.5 s of search in 8 processes, 26.7 s elapsed
+  the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
+  verdicts that moved: 5
+    impostor -> unsolved (1): ec070
+    sound -> unsolved (3): ec016 ec153 ec160
+    underdetermined-with-a-fit -> unsolved (1): ec111
+  the same verdict with another program: 32 (ec008 ec013 ec030 ec031 ec032 ec033 ec042 ec043 ec044 ec047 ec048 ec049 ec054 ec057 ec062 ec063 ec065 ec068 ec123 ec143 ec144 ec145 ec148 ec157 ec158 ec159 ec173 ec174 ec175 ec178 ec179 ec180)
+  the same verdict and program in other cells: 169, which took 751,180,302 cells in the record and 800,225,593 now
+GATE public eclist: FAILED: sound programs fell from 168 to 165
+
+sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells, with (load "/home/tlh24/lisploop/docs/multistep_reach/wake_public.lisp")
+  sound 34, impostors 1, not determined 2, unsolved 72; 1,488,734,218 cells; 110.6 s of search in 8 processes, 19.4 s elapsed
+  the record, on the same 109 tasks: sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells
+  verdicts that moved: 0
+  the same verdict with another program: 0
+  the same verdict and program in other cells: 79, which took 848,626,081 cells in the record and 888,734,218 now
+GATE public sygus: passed
+
+1darc, 1D-ARC: 900 tasks at 20,000,000 cells, with (load "/home/tlh24/lisploop/docs/multistep_reach/wake_public.lisp")
+  sound 116, impostors 28, not determined 17, unsolved 739; 16,495,491,471 cells; 904.7 s of search in 8 processes, 127.9 s elapsed
+  the record, on the same 900 tasks: sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells
+  verdicts that moved: 4
+    impostor -> underdetermined-with-a-fit (1): 1d-move-3p-23
+    sound -> underdetermined-with-a-fit (1): 1d-scale-dp-46
+    sound -> unsolved (1): 1d-scale-dp-10
+    underdetermined-with-a-fit -> impostor (1): 1d-scale-dp-19
+  the same verdict with another program: 133 (1d-denoising-mc-0 1d-denoising-mc-1 1d-denoising-mc-2 1d-denoising-mc-3 1d-denoising-mc-7 1d-denoising-mc-9 1d-denoising-mc-10 1d-denoising-mc-11 1d-denoising-mc-14 1d-denoising-mc-16 1d-denoising-mc-17 1d-denoising-mc-19 1d-denoising-mc-20 1d-denoising-mc-21 1d-denoising-mc-22 1d-denoising-mc-23 1d-denoising-mc-24 1d-denoising-mc-25 1d-denoising-mc-27 1d-denoising-mc-28 1d-denoising-mc-29 1d-denoising-mc-30 1d-denoising-mc-31 1d-denoising-mc-33 1d-denoising-mc-34 1d-denoising-mc-36 1d-denoising-mc-39 1d-denoising-mc-40 1d-denoising-mc-41 1d-denoising-mc-43 1d-denoising-mc-44 1d-denoising-mc-46 1d-denoising-mc-47 1d-denoising-mc-48 1d-hollow-28 1d-mirror-31 1d-move-1p-0 1d-move-1p-1 1d-move-1p-2 1d-move-1p-3 1d-move-1p-4 1d-move-1p-5 1d-move-1p-6 1d-move-1p-7 1d-move-1p-8 1d-move-1p-9 1d-move-1p-10 1d-move-1p-11 1d-move-1p-12 1d-move-1p-13 1d-move-1p-14 1d-move-1p-15 1d-move-1p-16 1d-move-1p-17 1d-move-1p-18 1d-move-1p-19 1d-move-1p-20 1d-move-1p-21 1d-move-1p-22 1d-move-1p-23 1d-move-1p-24 1d-move-1p-25 1d-move-1p-26 1d-move-1p-27 1d-move-1p-28 1d-move-1p-29 1d-move-1p-30 1d-move-1p-31 1d-move-1p-32 1d-move-1p-33 1d-move-1p-34 1d-move-1p-35 1d-move-1p-36 1d-move-1p-37 1d-move-1p-38 1d-move-1p-39 1d-move-1p-40 1d-move-1p-41 1d-move-1p-42 1d-move-1p-43 1d-move-1p-44 1d-move-1p-45 1d-move-1p-46 1d-move-1p-47 1d-move-1p-48 1d-move-1p-49 1d-move-2p-0 1d-move-2p-1 1d-move-2p-2 1d-move-2p-3 1d-move-2p-4 1d-move-2p-5 1d-move-2p-7 1d-move-2p-8 1d-move-2p-9 1d-move-2p-10 1d-move-2p-11 1d-move-2p-12 1d-move-2p-13 1d-move-2p-14 1d-move-2p-15 1d-move-2p-16 1d-move-2p-18 1d-move-2p-19 1d-move-2p-20 1d-move-2p-21 1d-move-2p-24 1d-move-2p-25 1d-move-2p-27 1d-move-2p-28 1d-move-2p-29 1d-move-2p-31 1d-move-2p-32 1d-move-2p-33 1d-move-2p-35 1d-move-2p-36 1d-move-2p-37 1d-move-2p-40 1d-move-2p-42 1d-move-2p-44 1d-move-2p-46 1d-move-2p-47 1d-move-2p-48 1d-move-2p-49 1d-move-2p-dp-7 1d-move-3p-7 1d-move-3p-44 1d-move-dp-7 1d-scale-dp-8 1d-scale-dp-23 1d-scale-dp-29 1d-scale-dp-34 1d-scale-dp-39)
+  the same verdict and program in other cells: 542, which took 10,539,574,317 cells in the record and 10,510,542,473 now
+GATE public 1darc: FAILED: sound programs fell from 118 to 116
