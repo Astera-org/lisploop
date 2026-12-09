@@ -1,0 +1,2 @@
+1D-ARC determined-index audit [guard=nil]: posed=604, failed-on-other-rows (wasted)=499
+1D-ARC determined-index audit [guard=t]: posed=3, failed-on-other-rows (wasted)=0

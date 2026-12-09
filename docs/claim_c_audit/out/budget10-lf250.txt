@@ -1,0 +1,122 @@
+c017 1 status=unsolved cells=500000000 recorded-cells=52331078 score=nil held=3 same=0 grammar=17 | 
+c021 1 status=unsolved cells=500000015 recorded-cells=50000125 score=nil held=3 same=0 grammar=17 | 
+c033 1 status=solved cells=328204775 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (if (= v0 (- (* v0 v0) (+ v0 v0))) (+ 1 (+ 1 (- 1 v0))) v0))))
+c057 1 status=unsolved cells=500000051 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c065 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c069 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c089 2 status=unsolved cells=500000080 recorded-cells=50000217 score=nil held=3 same=0 grammar=17 | 
+c097 2 status=unsolved cells=500000000 recorded-cells=50000537 score=nil held=3 same=0 grammar=17 | 
+c101 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c113 3 status=unsolved cells=500000000 recorded-cells=50000070 score=nil held=3 same=0 grammar=17 | 
+c117 3 status=solved cells=291734589 recorded-cells=50000046 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 (+ 1 (+ 1 1))) (length x0)))))
+c125 3 status=unsolved cells=500000106 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c133 3 status=solved cells=187725891 recorded-cells=50000103 score=3 held=3 same=0 grammar=17 | (gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 (+ 1 1)))) (< 0 v0) (< v0 1)))))
+c153 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c157 3 status=unsolved cells=550252448 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c165 3 status=unsolved cells=500000000 recorded-cells=50000275 score=nil held=3 same=0 grammar=17 | 
+c169 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c177 3 status=unsolved cells=523318489 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c181 3 status=solved cells=307196341 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (if (< (mod v0 (+ 1 1)) 1) (+ v0 (mod v0 (+ 1 1))) (- (length x0) v0)))))
+c185 3 status=unsolved cells=500000000 recorded-cells=50000026 score=nil held=3 same=0 grammar=17 | 
+c189 3 status=unsolved cells=500000000 recorded-cells=50000344 score=nil held=3 same=0 grammar=17 | 
+c193 3 status=unsolved cells=500000349 recorded-cells=50000318 score=nil held=3 same=0 grammar=17 | 
+c197 3 status=unsolved cells=500000000 recorded-cells=50000050 score=nil held=3 same=0 grammar=17 | 
+c201 3 status=unsolved cells=500000028 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c205 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c209 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c213 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c217 3 status=unsolved cells=519266386 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c221 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c233 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c237 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c018 1 status=unsolved cells=500000418 recorded-cells=50078607 score=nil held=3 same=0 grammar=17 | 
+c038 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c046 1 status=unsolved cells=500000074 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c074 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c086 2 status=unsolved cells=500000146 recorded-cells=50000024 score=nil held=3 same=0 grammar=17 | 
+c090 2 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c094 2 status=solved cells=239500486 recorded-cells=50000382 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (if (< 1 v0) (/ v0 (/ (+ v0 1) (- v0 1))) (+ v0 (+ 1 1))))))
+c106 3 status=unsolved cells=500000000 recorded-cells=50000371 score=nil held=3 same=0 grammar=17 | 
+c110 3 status=unsolved cells=500000000 recorded-cells=50000075 score=nil held=3 same=0 grammar=17 | 
+c118 3 status=solved cells=304222100 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 (at x0 (- (length x0) 1))) (length x0)))))
+c142 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c150 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c166 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c174 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c178 3 status=solved cells=500000000 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (gather x0 (where (length x0) (lambda (v0) (if (< v0 (- (length x0) 1)) (< (mod (at x0 (+ v0 1)) (+ 1 1)) 1) (< v0 v0)))))
+c198 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c202 3 status=unsolved cells=500000000 recorded-cells=50000066 score=nil held=3 same=0 grammar=17 | 
+c206 3 status=solved cells=500000000 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (gather x0 (where (length x0) (lambda (v0) (if (< (try (at x0 (mod 1 v0)) v0) (at x0 v0)) (< (at x0 v0) (at x0 0)) (< (at x0 0) (at x0 v0))))))
+c210 3 status=unsolved cells=500000321 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c218 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c230 3 status=unsolved cells=500000000 recorded-cells=50000013 score=nil held=3 same=0 grammar=17 | 
+c234 3 status=unsolved cells=508396007 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c238 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c242 3 status=unsolved cells=500000098 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c250 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c019 1 status=unsolved cells=530217800 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c023 1 status=unsolved cells=500000319 recorded-cells=50000107 score=nil held=3 same=0 grammar=17 | 
+c027 1 status=solved cells=178583830 recorded-cells=50000000 score=2 held=3 same=0 grammar=17 | (tabulate (- (length x0) 1) (lambda (v0) (if (= (at x0 v0) (* v0 (at x0 0))) (* v0 (at x0 (+ v0 v0))) (at x0 (+ v0 (try (mod 1 v0) v0))))))
+c035 1 status=solved cells=319239187 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (at x0 v0) (at x0 (+ 1 (+ 1 (- 1 v0)))))))
+c043 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c047 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c051 1 status=unsolved cells=550379858 recorded-cells=50000282 score=nil held=3 same=0 grammar=17 | 
+c055 1 status=solved cells=337710005 recorded-cells=50000149 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (if (< 1 v0) (/ v0 (/ (+ v0 1) (- v0 1))) (+ v0 (+ 1 1))))))
+c059 1 status=unsolved cells=500000306 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c091 2 status=unsolved cells=500000466 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c099 2 status=unsolved cells=500000001 recorded-cells=50000041 score=nil held=3 same=0 grammar=17 | 
+c107 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c111 3 status=unsolved cells=500000000 recorded-cells=50000208 score=nil held=3 same=0 grammar=17 | 
+c115 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c119 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c131 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c135 3 status=unsolved cells=500000303 recorded-cells=50000073 score=nil held=3 same=0 grammar=17 | 
+c139 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c143 3 status=unsolved cells=500000080 recorded-cells=50000167 score=nil held=3 same=0 grammar=17 | 
+c151 3 status=unsolved cells=500000371 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c159 3 status=unsolved cells=500000348 recorded-cells=54739593 score=nil held=3 same=0 grammar=17 | 
+c175 3 status=unsolved cells=500000518 recorded-cells=50000404 score=nil held=3 same=0 grammar=17 | 
+c179 3 status=unsolved cells=500000177 recorded-cells=50000027 score=nil held=3 same=0 grammar=17 | 
+c191 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c195 3 status=unsolved cells=500000780 recorded-cells=50000110 score=nil held=3 same=0 grammar=17 | 
+c199 3 status=unsolved cells=500000000 recorded-cells=50000505 score=nil held=3 same=0 grammar=17 | 
+c203 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c211 3 status=unsolved cells=500000335 recorded-cells=50000054 score=nil held=3 same=0 grammar=17 | 
+c223 3 status=unsolved cells=500000000 recorded-cells=50000250 score=nil held=3 same=0 grammar=17 | 
+c227 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c231 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c235 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c247 3 status=solved cells=182696716 recorded-cells=50000000 score=1 held=3 same=0 grammar=17 | (tabulate (if (< (at x0 1) 1) 1 (+ 1 (mod (- 1 (at x0 (+ 1 1))) (length x0)))) (lambda (v0) (at x0 v0)))
+c016 1 status=unsolved cells=588978684 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c024 1 status=unsolved cells=500000215 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c028 1 status=solved cells=158491447 recorded-cells=50000000 score=3 held=3 same=0 grammar=17 | (tabulate (- (length x0) 1) (lambda (v0) (if (< 1 (* v0 (at x0 (+ v0 1)))) (at x0 (+ v0 1)) (* (at x0 v0) (try (/ 1 v0) 1)))))
+c032 1 status=underdetermined cells=500000000 recorded-cells=54743480 score=3 held=3 same=0 grammar=17 | (tabulate (+ (length x0) -2) (lambda (v0) (if (< (at x0 (- (length x0) 1)) (at x0 0)) (at x0 (+ v0 (+ 1 1))) (at x0 v0))))
+c036 1 status=unsolved cells=500000130 recorded-cells=50013532 score=nil held=3 same=0 grammar=17 | 
+c040 1 status=solved cells=255508451 recorded-cells=50000080 score=0 held=3 same=0 grammar=17 | (tabulate (+ (length x0) (mod 1 (- (length x0) 1))) (lambda (v0) (if (< (at x0 0) (at x0 (/ v0 (length x0)))) (try (at x0 (+ 1 (+ 1 1))) v0) (try (at x0 v0) (+ v0 (at x0 1))))))
+c044 1 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c060 1 status=unsolved cells=500000150 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c068 1 status=unsolved cells=593842658 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c076 1 status=unsolved cells=500000000 recorded-cells=50000278 score=nil held=3 same=0 grammar=17 | 
+c092 2 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c096 2 status=unsolved cells=500000000 recorded-cells=50000132 score=nil held=3 same=0 grammar=17 | 
+c128 3 status=unsolved cells=500000135 recorded-cells=50000275 score=nil held=3 same=0 grammar=17 | 
+c136 3 status=unsolved cells=500000000 recorded-cells=50000020 score=nil held=3 same=0 grammar=17 | 
+c140 3 status=unsolved cells=500000000 recorded-cells=50000111 score=nil held=3 same=0 grammar=17 | 
+c144 3 status=unsolved cells=500000000 recorded-cells=50000128 score=nil held=3 same=0 grammar=17 | 
+c148 3 status=unsolved cells=599919358 recorded-cells=50000341 score=nil held=3 same=0 grammar=17 | 
+c152 3 status=unsolved cells=500000207 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c164 3 status=solved cells=500000000 recorded-cells=50000366 score=3 held=3 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (/ v1 (+ 1 (+ 1 (+ 1 1)))) 5)) x0)
+c180 3 status=unsolved cells=500000368 recorded-cells=50000028 score=nil held=3 same=0 grammar=17 | 
+c188 3 status=solved cells=230941378 recorded-cells=50000314 score=3 held=3 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (- 1 (mod (* v1 v1) (+ 1 (+ 1 1))))) x0)
+c192 3 status=unsolved cells=500000282 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c196 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c200 3 status=unsolved cells=500000228 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c212 3 status=unsolved cells=500000006 recorded-cells=50000166 score=nil held=3 same=0 grammar=17 | 
+c216 3 status=unsolved cells=500000017 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c220 3 status=solved cells=256626009 recorded-cells=50000170 score=3 held=3 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (+ v1 v1) (* v1 (mod (length x0) (+ 1 1))))) x0)
+c224 3 status=solved cells=329454911 recorded-cells=50000039 score=3 held=3 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (if (< v0 (- (length x0) v0)) (- (length x0) (+ v0 (+ v0 1))) (+ v0 (- v0 (length x0)))))))
+c228 3 status=unsolved cells=500000316 recorded-cells=51407666 score=nil held=3 same=0 grammar=17 | 
+c232 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c236 3 status=unsolved cells=501769175 recorded-cells=50000278 score=nil held=3 same=0 grammar=17 | 
+c244 3 status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=3 same=0 grammar=17 | 
+c248 3 status=unsolved cells=500000000 recorded-cells=50000036 score=nil held=3 same=0 grammar=17 | 

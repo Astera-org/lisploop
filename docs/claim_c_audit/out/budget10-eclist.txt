@@ -1,0 +1,20 @@
+ec028 bool-identify-is-prime status=underdetermined cells=215619416 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec120 kth-smallest status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec164 remove-mod-k status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec069 count-k status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec081 fibonacci status=unsolved cells=1121480 recorded-cells=1121480 score=nil held=5 same=0 grammar=17 | 
+ec109 keep-mod-k status=underdetermined cells=517777580 recorded-cells=50000000 score=1 held=5 same=0 grammar=17 | (tabulate (+ (try (mod (+ 1 (at x0 1)) (length x0)) (length x0)) (try (mod (+ 1 (- 1 (at x0 0))) (length x0)) 0)) (lambda (v0) (at x0 (if (< (try (at x0 (at x0 0)) v0) 1) 0 (+ v0 (/ (+ (length x0) (length x0)) (at x0 1)))))))
+ec113 kth-largest status=unsolved cells=500000029 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec129 modulo-k status=unsolved cells=500000000 recorded-cells=50000038 score=nil held=5 same=0 grammar=17 | 
+ec165 remove-mod-k status=unsolved cells=500000014 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec181 rotate-k status=solved cells=500000170 recorded-cells=50000000 score=5 held=5 same=0 grammar=17 | (tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 (+ 1 (+ 1 1))) (length x0)))))
+ec209 sort status=unsolved cells=500000000 recorded-cells=50000034 score=nil held=5 same=0 grammar=17 | 
+ec034 bool-identify-k status=underdetermined cells=254939876 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec110 keep-mod-k status=underdetermined cells=265989235 recorded-cells=51109867 score=1 held=5 same=0 grammar=17 | (tabulate (if (< 1 (- (length x0) 1)) (* (+ 1 1) (mod (at x0 1) (length x0))) (try (mod 1 (- (at x0 1) 1)) (length x0))) (lambda (v0) (if (< 1 (+ v0 (mod (at x0 0) (length x0)))) 0 (at x0 (mod (- 1 (length x0)) (+ v0 (+ 1 1)))))))
+ec114 kth-largest status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec118 kth-smallest status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec182 rotate-k status=unsolved cells=500000443 recorded-cells=50000372 score=nil held=5 same=0 grammar=17 | 
+ec027 bool-identify-is-mod-k status=unsolved cells=492731929 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec071 count-k status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec119 kth-smallest status=unsolved cells=500000000 recorded-cells=50000000 score=nil held=5 same=0 grammar=17 | 
+ec183 rotate-k status=unsolved cells=500000158 recorded-cells=50000631 score=nil held=5 same=0 grammar=17 | 

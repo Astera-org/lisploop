@@ -1,0 +1,57 @@
+law book to size 3: done, 90 classes, 105 collisions, 21 laws kept, 25 rules, 12,800 cells, 0.0 s
+lf250: 116 sound programs read; 32 changed by the rules, of which 9 no longer give their task's rows; nodes 1585 -> 1562; distinct programs 98 -> 98
+    (tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (if (< v0 (mod (length x0) (+ 1 1))) (at x0 (- (length x0) 1)) (try (at x0 (at x0 1)) v0))))  ->  (tabulate (mod 1 (- (length x0) (+ 1 1))) (lambda (v0) (if (< v0 (mod (length x0) (+ 1 1))) (at x0 (- (length x0) 1)) (at x0 (at x0 1)))))
+    (tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 1) (+ v0 (+ v0 (+ v0 (+ 1 1)))) (try (at x0 (- v0 1)) (at x0 v0)))))  ->  (tabulate (+ 1 (length x0)) (lambda (v0) (if (= v0 1) (+ v0 (+ v0 (+ v0 (+ 1 1)))) (at x0 (- v0 1)))))
+    (tabulate (- (length x0) 1) (lambda (v0) (at x0 (+ v0 (try (mod 1 v0) v0)))))  ->  (tabulate (- (length x0) 1) (lambda (v0) (at x0 (+ v0 (mod 1 v0)))))
+eclist: 168 sound programs read; 36 changed by the rules, of which 6 no longer give their task's rows; nodes 1694 -> 1680; distinct programs 132 -> 129
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))  ->  (tabulate (length x0) (lambda (v0) (+ 1 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))  ->  (tabulate (length x0) (lambda (v0) (+ 2 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))  ->  (tabulate (length x0) (lambda (v0) (+ 3 (at x0 v0))))
+sygus: 34 sound programs read; 16 changed by the rules, of which 0 no longer give their task's rows; nodes 392 -> 392; distinct programs 9 -> 9
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+1darc: 118 sound programs read; 97 changed by the rules, of which 97 no longer give their task's rows; nodes 1464 -> 1270; distinct programs 20 -> 20
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+all four: distinct programs 238 -> 235; 436 programs normalized in 0.02 s
+
+law book to size 5: done, 1701 classes, 2832 collisions, 199 laws kept, 311 rules, 299,520 cells, 0.0 s
+lf250: 116 sound programs read; 38 changed by the rules, of which 9 no longer give their task's rows; nodes 1585 -> 1560; distinct programs 98 -> 98
+    (tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (if (< v0 (mod (length x0) (+ 1 1))) (at x0 (- (length x0) 1)) (try (at x0 (at x0 1)) v0))))  ->  (tabulate (mod 1 (- (length x0) (+ 1 1))) (lambda (v0) (if (< v0 (mod (length x0) (+ 1 1))) (at x0 (- (length x0) 1)) (at x0 (at x0 1)))))
+    (tabulate (- (+ 1 (at x0 1)) (at x0 0)) (lambda (v0) (at x0 (+ (+ v0 1) (at x0 0)))))  ->  (tabulate (+ 1 (- (at x0 1) (at x0 0))) (lambda (v0) (at x0 (+ (+ v0 1) (at x0 0)))))
+    (tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 1) (+ v0 (+ v0 (+ v0 (+ 1 1)))) (try (at x0 (- v0 1)) (at x0 v0)))))  ->  (tabulate (+ 1 (length x0)) (lambda (v0) (if (= v0 1) (+ v0 (+ v0 (+ v0 (+ 1 1)))) (at x0 (- v0 1)))))
+eclist: 168 sound programs read; 37 changed by the rules, of which 6 no longer give their task's rows; nodes 1694 -> 1680; distinct programs 132 -> 129
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))  ->  (tabulate (length x0) (lambda (v0) (+ 1 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))  ->  (tabulate (length x0) (lambda (v0) (+ 2 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))  ->  (tabulate (length x0) (lambda (v0) (+ 3 (at x0 v0))))
+sygus: 34 sound programs read; 16 changed by the rules, of which 0 no longer give their task's rows; nodes 392 -> 392; distinct programs 9 -> 9
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+1darc: 118 sound programs read; 98 changed by the rules, of which 98 no longer give their task's rows; nodes 1464 -> 1268; distinct programs 20 -> 20
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (mod v0 (* v0 v1))) x0)
+all four: distinct programs 238 -> 235; 436 programs normalized in 0.03 s
+
+law book to size 7: done, 48385 classes, 76655 collisions, 1254 laws kept, 1950 rules, 8,208,320 cells, 6.1 s
+lf250: 116 sound programs read; 69 changed by the rules, of which 43 no longer give their task's rows; nodes 1585 -> 1283; distinct programs 98 -> 82
+    (gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))  ->  (gather x0 (where (length x0) (lambda (v0) (< 0 0))))
+    (tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (if (< v0 (mod (length x0) (+ 1 1))) (at x0 (- (length x0) 1)) (try (at x0 (at x0 1)) v0))))  ->  (tabulate (mod 1 (- (length x0) (+ 1 1))) (lambda (v0) (at x0 (at x0 1))))
+    (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))  ->  (gather x0 (where (length x0) (lambda (v0) (< v0 v0))))
+eclist: 168 sound programs read; 80 changed by the rules, of which 63 no longer give their task's rows; nodes 1694 -> 1358; distinct programs 132 -> 99
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))  ->  (tabulate (length x0) (lambda (v0) (+ 1 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))  ->  (tabulate (length x0) (lambda (v0) (+ 2 (at x0 v0))))
+    (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))  ->  (tabulate (length x0) (lambda (v0) (+ 3 (at x0 v0))))
+sygus: 34 sound programs read; 16 changed by the rules, of which 0 no longer give their task's rows; nodes 392 -> 392; distinct programs 9 -> 9
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+    (tabulate (+ (length x0) -3) (lambda (v0) (at x0 v0)))  ->  (tabulate (+ -3 (length x0)) (lambda (v0) (at x0 v0)))
+1darc: 118 sound programs read; 116 changed by the rules, of which 116 no longer give their task's rows; nodes 1464 -> 1099; distinct programs 20 -> 15
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (* v0 (mod 1 v1))) x0)
+    (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)  ->  (scan 0 (lambda (v0 v1) (* v0 (mod 1 v1))) x0)
+    (scan 0 (lambda (v0 v1) (if (< v1 1) 0 (at x0 v1))) x0)  ->  (scan 0 (lambda (v0 v1) (at x0 v1)) x0)
+all four: distinct programs 238 -> 180; 436 programs normalized in 0.05 s
+

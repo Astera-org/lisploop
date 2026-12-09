@@ -1,0 +1,4 @@
+lf250: 250 tasks whose first input is a sequence; a row's input is a non-empty proper prefix of another's in 16, a suffix in 24; an empty input among the rows in 30
+eclist: 215 tasks whose first input is a sequence; a row's input is a non-empty proper prefix of another's in 85, a suffix in 83; an empty input among the rows in 97
+sygus: 109 tasks whose first input is a sequence; a row's input is a non-empty proper prefix of another's in 1, a suffix in 0; an empty input among the rows in 0
+1darc: 900 tasks whose first input is a sequence; a row's input is a non-empty proper prefix of another's in 0, a suffix in 0; an empty input among the rows in 0

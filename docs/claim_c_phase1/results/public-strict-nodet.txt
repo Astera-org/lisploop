@@ -1,0 +1,24 @@
+
+lf250, the List Function 250: 250 tasks at 50,000,000 cells, with (setf *use-size-order* t *use-determined* nil)
+  sound 92, impostors 1, not determined 1, unsolved 156; 7,859,495,278 cells; 206.2 s of search in 8 processes, 32.0 s elapsed
+  the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
+  verdicts that moved: 36
+    impostor -> sound (1): c184
+    impostor -> underdetermined-with-a-fit (1): c084
+    impostor -> unsolved (7): c014 c039 c104 c239 c240 c245 c246
+    sound -> unsolved (25): c012 c020 c022 c031 c034 c054 c056 c058 c067 c087 c088 c105 c134 c137 c141 c146 c147 c154 c156 c168 c190 c208 c214 c215 c249
+    underdetermined-with-a-fit -> unsolved (2): c078 c116
+  the same verdict with another program: 25 (c003 c004 c013 c015 c025 c026 c037 c050 c053 c063 c071 c075 c082 c083 c122 c123 c124 c129 c132 c138 c170 c182 c183 c219 c225)
+  the same verdict and program in other cells: 91, which took 2,483,162,649 cells in the record and 2,161,470,866 now
+GATE public lf250: FAILED: sound programs fell from 116 to 92
+
+eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells, with (setf *use-size-order* t *use-determined* nil)
+  sound 150, impostors 5, not determined 15, unsolved 47; 2,657,048,450 cells; 70.9 s of search in 8 processes, 14.1 s elapsed
+  the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
+  verdicts that moved: 27
+    impostor -> unsolved (8): ec066 ec068 ec070 ec112 ec115 ec117 ec123 ec124
+    sound -> unsolved (18): ec009 ec010 ec016 ec048 ec049 ec053 ec054 ec059 ec077 ec105 ec145 ec146 ec147 ec152 ec153 ec160 ec180 ec208
+    underdetermined-with-a-fit -> unsolved (1): ec111
+  the same verdict with another program: 39 (ec001 ec002 ec003 ec004 ec005 ec008 ec013 ec014 ec015 ec047 ec062 ec065 ec076 ec094 ec095 ec132 ec143 ec144 ec150 ec151 ec157 ec158 ec159 ec172 ec176 ec177 ec195 ec196 ec197 ec198 ec199 ec200 ec201 ec202 ec203 ec204 ec205 ec206 ec207)
+  the same verdict and program in other cells: 56, which took 368,125,276 cells in the record and 360,674,495 now
+GATE public eclist: FAILED: sound programs fell from 168 to 150

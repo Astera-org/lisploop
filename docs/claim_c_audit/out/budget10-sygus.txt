@@ -1,0 +1,72 @@
+dr-name-small sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=1 same=0 grammar=17 | 
+initials-small sygus-pbe status=unsolved cells=200000000 recorded-cells=20000046 score=nil held=1 same=0 grammar=17 | 
+lastname-small sygus-pbe status=underdetermined cells=193232572 recorded-cells=20000000 score=0 held=1 same=0 grammar=17 | (gather x0 (where (length x0) (lambda (v0) (if (= v0 (/ (at x0 1) (length x0))) (< 0 v0) (< (mod 1 (- (length x0) (+ v0 v0))) 1)))))
+name-combine-2-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=1 same=0 grammar=17 | 
+name-combine-3-short sygus-pbe status=unsolved cells=200000268 recorded-cells=20000013 score=nil held=2 same=0 grammar=17 | 
+name-combine-4-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000231 score=nil held=2 same=0 grammar=17 | 
+name-combine-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+phone-10-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+phone-3-short sygus-pbe status=unsolved cells=200000195 recorded-cells=20000409 score=nil held=3 same=0 grammar=17 | 
+phone-4-short sygus-pbe status=solved cells=200000067 recorded-cells=20000107 score=2 held=2 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (- v1 (/ v1 (+ 1 (length x0)))) 4)) x0)
+phone-9-short sygus-pbe status=unsolved cells=200000802 recorded-cells=20000190 score=nil held=3 same=0 grammar=17 | 
+reverse-name-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-1-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-2-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-4-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+univ-5-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+univ-6-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+dr-name-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=42 same=0 grammar=17 | 
+firstname-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+initials-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20276205 score=nil held=46 same=0 grammar=17 | 
+lastname-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+name-combine-2-long-repeat sygus-pbe status=unsolved cells=200000110 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+name-combine-3-long-repeat sygus-pbe status=unsolved cells=200000313 recorded-cells=20000555 score=nil held=42 same=0 grammar=17 | 
+name-combine-4-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=42 same=0 grammar=17 | 
+name-combine-long-repeat sygus-pbe status=unsolved cells=200000842 recorded-cells=20000855 score=nil held=46 same=0 grammar=17 | 
+phone-10-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+phone-3-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+phone-4-long-repeat sygus-pbe status=solved cells=200000000 recorded-cells=20000381 score=92 held=92 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (- v1 (/ v1 (+ 1 (length x0)))) 4)) x0)
+phone-9-long-repeat sygus-pbe status=unsolved cells=200000332 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+reverse-name-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000691 score=nil held=42 same=0 grammar=17 | 
+univ-1-long-repeat sygus-pbe status=unsolved cells=200001322 recorded-cells=20000000 score=nil held=11 same=0 grammar=17 | 
+univ-2-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=11 same=0 grammar=17 | 
+univ-3-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000090 score=nil held=13 same=0 grammar=17 | 
+univ-4-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000046 score=nil held=13 same=0 grammar=17 | 
+univ-5-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000046 score=nil held=13 same=0 grammar=17 | 
+univ-6-long-repeat sygus-pbe status=unsolved cells=200000000 recorded-cells=20000046 score=nil held=13 same=0 grammar=17 | 
+dr-name-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=42 same=0 grammar=17 | 
+firstname-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+initials-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20276205 score=nil held=46 same=0 grammar=17 | 
+lastname-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+name-combine-2-long sygus-pbe status=unsolved cells=200000110 recorded-cells=20000000 score=nil held=46 same=0 grammar=17 | 
+name-combine-3-long sygus-pbe status=unsolved cells=200000313 recorded-cells=20000555 score=nil held=42 same=0 grammar=17 | 
+name-combine-4-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=42 same=0 grammar=17 | 
+name-combine-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000778 score=nil held=42 same=0 grammar=17 | 
+phone-10 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+phone-3-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+phone-4-long sygus-pbe status=solved cells=200000000 recorded-cells=20000381 score=92 held=92 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (- v1 (/ v1 (+ 1 (length x0)))) 4)) x0)
+phone-9-long sygus-pbe status=unsolved cells=200000332 recorded-cells=20000000 score=nil held=92 same=0 grammar=17 | 
+reverse-name-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000691 score=nil held=42 same=0 grammar=17 | 
+univ-1-long sygus-pbe status=unsolved cells=200000048 recorded-cells=20000000 score=nil held=11 same=0 grammar=17 | 
+univ-2-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=11 same=0 grammar=17 | 
+univ-3-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000009 score=nil held=11 same=0 grammar=17 | 
+univ-4-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000035 score=nil held=11 same=0 grammar=17 | 
+univ-5-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000035 score=nil held=11 same=0 grammar=17 | 
+univ-6-long sygus-pbe status=unsolved cells=200000000 recorded-cells=20000035 score=nil held=11 same=0 grammar=17 | 
+dr-name sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=1 same=0 grammar=17 | 
+initials sygus-pbe status=unsolved cells=200000000 recorded-cells=20000046 score=nil held=1 same=0 grammar=17 | 
+lastname sygus-pbe status=underdetermined cells=193232572 recorded-cells=20000000 score=0 held=1 same=0 grammar=17 | (gather x0 (where (length x0) (lambda (v0) (if (= v0 (/ (at x0 1) (length x0))) (< 0 v0) (< (mod 1 (- (length x0) (+ v0 v0))) 1)))))
+name-combine-2 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=1 same=0 grammar=17 | 
+name-combine-3 sygus-pbe status=unsolved cells=200000268 recorded-cells=20000013 score=nil held=2 same=0 grammar=17 | 
+name-combine-4 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000231 score=nil held=2 same=0 grammar=17 | 
+name-combine sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+phone-10-short sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+phone-3 sygus-pbe status=unsolved cells=200000195 recorded-cells=20000409 score=nil held=3 same=0 grammar=17 | 
+phone-4 sygus-pbe status=solved cells=200000067 recorded-cells=20000107 score=2 held=2 same=0 grammar=17 | (scan 0 (lambda (v0 v1) (+ (- v1 (/ v1 (+ 1 (length x0)))) 4)) x0)
+phone-9 sygus-pbe status=unsolved cells=200000802 recorded-cells=20000190 score=nil held=3 same=0 grammar=17 | 
+reverse-name sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-1 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-2 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=2 same=0 grammar=17 | 
+univ-4 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+univ-5 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 
+univ-6 sygus-pbe status=unsolved cells=200000000 recorded-cells=20000000 score=nil held=3 same=0 grammar=17 | 

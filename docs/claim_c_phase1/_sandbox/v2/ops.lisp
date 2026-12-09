@@ -1,0 +1,280 @@
+(in-package #:lisploop2)
+
+;;; Operators.
+;;;
+;;; An operator definition (OPDEF) has a name, a signature that may contain type variables, and a
+;;; way to make its cell function once the type variables are known. An operator (OP) is a
+;;; definition at one concrete signature: + on :int and + on (:gf 3) are two operators.
+;;;
+;;; A cell function works on single cells. The store applies it down a column, and the evaluator
+;;; applies it at one node. A strict operator's function sees only values: if any argument is a
+;;; status, the result is the first such status and the function is not called. IF and TRY are the
+;;; two operators that are not strict.
+;;;
+;;; The primitives are those of v1 (+ * - / mod < = if), the six that build sequences and take
+;;; them apart (plan section 7.1, change 3), and TRY and CALL. A primitive may encode the shape of
+;;; a container, never the content of a domain.
+
+(defvar *spent* 0
+  "Work spent inside cell functions beyond the one unit per application that the caller charges:
+the work of the functions a higher-order operator calls, and of a library function's body.")
+(declaim (type fixnum *spent*))
+
+(defvar *fuel* most-positive-fixnum
+  "The value of *SPENT* past which an evaluation is cut off and yields the out-of-fuel cell.")
+(declaim (type fixnum *fuel*))
+
+(defvar *cell-fuel* 100000
+  "The fuel for one cell when a bank evaluates a candidate by column. A cell that would cost more
+is the out-of-fuel cell. Without a limit, a library function that takes a length, applied to a
+large product, ran until the heap was exhausted.")
+(declaim (type fixnum *cell-fuel*))
+
+(defstruct opdef
+  name     ; a symbol
+  args     ; list of type patterns
+  res      ; type pattern
+  maker    ; function of the type bindings, returning the cell function
+  strict   ; true when a status argument is passed through without calling the cell function
+  library) ; true for a definition that is in scope only while its name is in *LIBRARY*
+
+(defstruct (op (:constructor %make-op))
+  id name args res fn (arity 0 :type fixnum) strict def)
+
+(defmethod print-object ((op op) stream)
+  (format stream "#<op ~a ~a -> ~a>" (op-name op) (op-args op) (op-res op)))
+
+;;; The definitions, and the operators made from them, are tables of the kernel in force
+;;; (kernel.lisp): OPDEFS from a name to its definitions, one per overload, and OPS from a name
+;;; with concrete argument types to the operator.
+
+(defun definition-version (name)
+  "How many times the operator NAME has been defined. Evidence about a statement records the
+versions it was checked under, and lapses when one of them changes (evidence.lisp)."
+  (gethash name (kernel-versions *kernel*) 0))
+
+;;; The library in scope. A definition entered from a solved task stays in the table above after
+;;; the search that made it, and a task may have the name of a primitive: the spec SCAN of the
+;;; ladder defines a second operator under the name of the primitive SCAN. So such a definition
+;;; is marked, and a bank takes it only while its name is in the library. Without the mark, a
+;;; search saw the functions that an earlier search in the same process had defined.
+(defvar *library* '() "Names of the library functions in scope, oldest first.")
+
+(defun in-scope-p (def)
+  (or (not (opdef-library def)) (member (opdef-name def) *library*)))
+
+(defun define-op (name args res maker &key (strict t) library)
+  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
+    (incf (gethash name (kernel-versions *kernel*) 0))
+    ;; A redefinition replaces the overload with the same signature, and drops its instances.
+    ;; The instances of the other overloads of the name stay: a new overload is tried after the
+    ;; ones already there, so it changes nothing that they define, and a term built on one of
+    ;; them before is still the term that is built on it after.
+    (let ((replaced (remove-if-not (lambda (d) (equal (opdef-args d) args)) (gethash name (kernel-opdefs *kernel*)))))
+      (setf (gethash name (kernel-opdefs *kernel*))
+            (append (remove-if (lambda (d) (member d replaced)) (gethash name (kernel-opdefs *kernel*)))
+                    (list def)))
+      (maphash (lambda (key op) (when (member (op-def op) replaced) (remhash key (kernel-ops *kernel*)))) (kernel-ops *kernel*)))
+    def))
+
+;;; --- prices ---
+;;;
+;;; The size of a term is the sum of the prices of its nodes. Every node costs one unless a
+;;; price says otherwise: an operator by its name here, a constant in *CONSTANTS* (terms.lisp).
+;;; A cost is a double-float. A price is snapped, when it is given, to a grid of 2^-20 of a
+;;; node. Every cost is then a binary fraction, and sums and differences of costs are exact in
+;;; floating point, so two ways of reaching the same cost reach the same number and the levels
+;;; of the enumeration do not split by rounding. The store enumerates terms in order of cost.
+(defvar *prices* '() "The price of an operator in nodes, by name: an alist. Not listed: one.")
+
+(defun as-cost (x)
+  "X as a cost: the nearest double-float on the grid of 2^-20."
+  (/ (fround (* (float x 1d0) 1048576d0)) 1048576d0))
+
+(defun price (name)
+  (if (null *prices*)
+      1d0
+      (let ((entry (assoc name *prices*)))
+        (if entry (as-cost (cdr entry)) 1d0))))
+
+(defun find-op (name arg-types &optional (errorp t))
+  "The operator NAME at the concrete argument types ARG-TYPES."
+  (or (gethash (cons name arg-types) (kernel-ops *kernel*))
+      (dolist (def (gethash name (kernel-opdefs *kernel*)))
+        (when (= (length arg-types) (length (opdef-args def)))
+          (let ((bindings (match-type (opdef-args def) arg-types nil)))
+            (unless (eq bindings :fail)
+              (return (setf (gethash (cons name arg-types) (kernel-ops *kernel*))
+                            (%make-op :id (incf (kernel-op-count *kernel*)) :name name :args arg-types
+                                      :res (substitute-type (opdef-res def) bindings)
+                                      :fn (funcall (opdef-maker def) bindings)
+                                      :arity (length arg-types)
+                                      :strict (opdef-strict def) :def def)))))))
+      (and errorp (error "No operator ~a at argument types ~s" name arg-types))))
+
+(defun op-instances (names types)
+  "Every operator named in NAMES whose argument types can all be drawn from TYPES, closed under
+the result types that appear. This is how a bank turns a list of names into operators."
+  (let ((types (copy-list types)) (found '()) (changed t))
+    (loop while changed do
+      (setf changed nil)
+      (dolist (name names)
+        (dolist (def (remove-if-not #'in-scope-p
+                                    (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a" name))))
+          (labels ((fill-args (patterns bindings chosen)
+                     (if (null patterns)
+                         (let ((op (find-op name (reverse chosen))))
+                           (unless (member op found) (push op found) (setf changed t))
+                           (unless (member (op-res op) types :test #'equal)
+                             (setf types (append types (list (op-res op))) changed t)))
+                         (dolist (type types)
+                           (let ((b (match-type (first patterns) type bindings)))
+                             (unless (eq b :fail)
+                               (fill-args (rest patterns) b (cons type chosen))))))))
+            (fill-args (opdef-args def) nil nil)))))
+    ;; keep the order of NAMES, then of first appearance, so that enumeration order is stable
+    (stable-sort (reverse found) #'< :key (lambda (op) (position (op-name op) names)))))
+
+(defmacro defop (name (&rest args) res (&rest lambda-list) &body body)
+  "Define a strict operator whose cell function does not depend on the type bindings."
+  `(define-op ',name ',args ',res
+     (lambda (bindings) (declare (ignore bindings)) (lambda ,lambda-list ,@body))))
+
+;;; --- arithmetic ---
+
+(defun modular-inverse (a p)
+  "The inverse of A modulo the prime P, for A not divisible by P."
+  (let ((r0 p) (r1 (mod a p)) (s0 0) (s1 1))
+    (loop until (zerop r1)
+          do (let ((q (floor r0 r1)))
+               (psetf r0 r1 r1 (- r0 (* q r1)))
+               (psetf s0 s1 s1 (- s0 (* q s1)))))
+    (mod s0 p)))
+
+(defun field-modulus (type)
+  "The p of the field type (:gf p), which must be a prime: the integers modulo anything else are
+not a field, and division by MODULAR-INVERSE would be wrong there."
+  (let ((p (second type)))
+    (unless (and (integerp p) (> p 1) (loop for d from 2 to (isqrt p) never (zerop (mod p d))))
+      (error "~s is not a field: ~s is not a prime" type p))
+    p))
+
+(defun numeric-maker (field-fn &optional (int-fn field-fn))
+  "A maker for a two-argument arithmetic operator: INT-FN on the integers, and FIELD-FN followed
+by reduction modulo p on the field of p elements."
+  (lambda (bindings)
+    (let ((type (cdr (assoc '?n bindings))))
+      (if (eq type :int)
+          int-fn
+          (let ((p (field-modulus type)))
+            (lambda (a b) (mod (funcall field-fn a b) p)))))))
+
+(defun times (a b)
+  "A times B on the integers. Multiplying takes the words of A times the words of B, and a product
+that would take more than the fuel that is left is not made: it is the out-of-fuel cell. A step
+that squares its accumulator doubles its length at each element, and at one unit a step a fold of
+it over 30 elements ran for minutes within the fuel of one cell. No product is charged for its
+length, so a search that makes no such product costs what it did."
+  (if (> (* (ash (integer-length a) -6) (ash (integer-length b) -6)) (- *fuel* *spent*))
+      *fuel-out*
+      (* a b)))
+
+(define-op '+ '(?n ?n) '?n (numeric-maker #'+))
+(define-op '* '(?n ?n) '?n (numeric-maker #'* #'times))
+(define-op '- '(?n ?n) '?n (numeric-maker #'-))
+
+;;; Division on the integers rounds down, as MOD does and as Python's `//` and `%` do, so
+;;; a = b * (a / b) + (a mod b) for every a and every b but 0. (v1 truncated, and this kernel did
+;;; until the owner's ruling of 2 December 2026.) Division in a field is exact. Division by zero
+;;; is a fault in both.
+(define-op '/ '(?n ?n) '?n
+  (lambda (bindings)
+    (let ((type (cdr (assoc '?n bindings))))
+      (if (eq type :int)
+          (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (floor a b))))
+          (let ((p (field-modulus type)))
+            (lambda (a b)
+              (if (zerop b) (make-fault '/ (list a b)) (mod (* a (modular-inverse b p)) p))))))))
+
+(defop mod (:int :int) :int (a b)
+  (if (zerop b) (make-fault 'mod (list a b)) (mod a b)))
+
+(defop < (:int :int) :bool (a b) (< a b))
+(defop = (?a ?a) :bool (a b) (cell= a b))
+
+;;; --- the two operators that are not strict ---
+
+(define-op 'if '(:bool ?a ?a) '?a
+  (lambda (bindings) (declare (ignore bindings))
+    (lambda (g a b) (cond ((status-p g) g) (g a) (t b))))
+  :strict nil)
+
+;;; (try e fallback): the value of E, or of FALLBACK where E fails. It lets a guard that was
+;;; learned from failures be written in the object language. It applies to faults, not to
+;;; running out of fuel (plan section 7.1, change 4).
+(define-op 'try '(?a ?a) '?a
+  (lambda (bindings) (declare (ignore bindings))
+    (lambda (e fallback) (if (fault-p e) fallback e)))
+  :strict nil)
+
+;;; --- sequences: three that take them apart, three that build them ---
+
+(defop length ((:seq ?a)) :int (s) (length s))
+
+(defop at ((:seq ?a) :int) ?a (s i)
+  (if (and (<= 0 i) (< i (length s))) (svref s i) (make-fault 'at (list s i))))
+
+(defun apply-fn (f &rest args)
+  "Apply the function value F. The call itself costs one unit; what F does inside is charged by F."
+  (if (> (incf *spent*) *fuel*) *fuel-out* (apply (fnval-fn f) args)))
+
+;;; (tabulate n f): the sequence f(0), f(1), ..., f(n-1).
+(defop tabulate (:int (:fn (:int) ?a)) (:seq ?a) (n f)
+  (if (minusp n)
+      (make-fault 'tabulate (list n))
+      ;; built one element at a time, so that a length which no fuel could pay for is never
+      ;; allocated: the calls run out of fuel, or fail, first
+      (let ((out '()))
+        (dotimes (i n (coerce (nreverse out) 'simple-vector))
+          (let ((v (apply-fn f i)))
+            (when (status-p v) (return v))
+            (push v out))))))
+
+;;; (fold init f xs): f(... f(f(init, xs[0]), xs[1]) ..., xs[n-1]).
+(defop fold (?b (:fn (?b ?a) ?b) (:seq ?a)) ?b (init f xs)
+  (let ((acc init))
+    (dotimes (i (length xs) acc)
+      (setf acc (apply-fn f acc (svref xs i)))
+      (when (status-p acc) (return acc)))))
+
+;;; (scan init f xs): every intermediate value of the accumulator of FOLD, as a sequence.
+(defop scan (?b (:fn (?b ?a) ?b) (:seq ?a)) (:seq ?b) (init f xs)
+  (let ((acc init) (out (make-array (length xs))))
+    (dotimes (i (length xs) out)
+      (setf acc (apply-fn f acc (svref xs i)))
+      (when (status-p acc) (return acc))
+      (setf (svref out i) acc))))
+
+;;; (where n f): the positions i below n at which f(i) is true, in increasing order.
+(defop where (:int (:fn (:int) :bool)) (:seq :int) (n f)
+  (if (minusp n)
+      (make-fault 'where (list n))
+      (let ((out '()))
+        (dotimes (i n (coerce (nreverse out) 'simple-vector))
+          (let ((v (apply-fn f i)))
+            (when (status-p v) (return v))
+            (when v (push i out)))))))
+
+;;; Pairs. A tuple is built by the tuple row of the refinement table and read with LEFT and RIGHT.
+(defop tuple (?a ?b) (:tuple ?a ?b) (a b) (list a b))
+(defop left ((:tuple ?a ?b)) ?a (pair) (first pair))
+(defop right ((:tuple ?a ?b)) ?b (pair) (second pair))
+
+;;; There was an operator (decode m r) here, which added a residual R to an integer M, or to
+;;; every element of a sequence M, in one node. It was removed on 2 December 2026: the decode row
+;;; writes its correction with + and TABULATE (synth.lisp, RESIDUAL-PROPOSALS). A library file
+;;; written before that, with DECODE in a definition, can no longer be read.
+
+;;; (call f a ...): apply a function-valued input.
+(defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))
+(defop call ((:fn (?a ?b) ?r) ?a ?b) ?r (f a b) (apply-fn f a b))

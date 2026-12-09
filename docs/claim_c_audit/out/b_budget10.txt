@@ -1,0 +1,23 @@
+lf250: 122 tasks unsolved in the record; now sound 15, impostors 3, {'unsolved': 103, 'solved': 18, 'underdetermined': 1}; cells 6,113M -> 57,874M
+    sound c033 328M
+    sound c117 292M
+    sound c133 188M
+    sound c181 307M
+    sound c094 240M
+    sound c118 304M
+    sound c178 500M
+    sound c206 500M
+    sound c035 319M
+    sound c055 338M
+    sound c028 158M
+    sound c164 500M
+    sound c188 231M
+    sound c220 257M
+    sound c224 329M
+eclist: 20 tasks unsolved in the record; now sound 1, impostors 0, {'underdetermined': 4, 'unsolved': 15, 'solved': 1}; cells 952M -> 8,748M
+    sound ec181 500M
+sygus: 72 tasks unsolved in the record; now sound 4, impostors 0, {'unsolved': 66, 'underdetermined': 2, 'solved': 4}; cells 1,441M -> 14,386M
+    sound phone-4-short 200M
+    sound phone-4-long-repeat 200M
+    sound phone-4-long 200M
+    sound phone-4 200M

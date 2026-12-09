@@ -1,0 +1,1 @@
+PASS: Zero domain terms or hardcoded benchmark operator names in kernel, overlay, or harness.

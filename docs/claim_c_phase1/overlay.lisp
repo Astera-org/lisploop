@@ -1,0 +1,896 @@
+(in-package #:lisploop2)
+
+;;; Runtime out-of-tree overlay for Claim (c) Phase 1.
+;;; Can be loaded directly into an unmodified, already-loaded `v2/` image:
+;;;   (load "/home/tlh24/lisploop/docs/claim_c_phase1/overlay.lisp")
+;;; or via `v2/gates/public.lisp`:
+;;;   with='(load "/home/tlh24/lisploop/docs/claim_c_phase1/overlay.lisp")'
+;;;
+;;; Uses weak EQ side-tables when loaded over an unmodified `v2/` image so existing `problem`
+;;; and `record` struct layouts are not incompatibly redefined at runtime, while providing the
+;;; exact same API and cell-exact behavior as `docs/claim_c_phase1/phase1.patch`.
+
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  #+sbcl (declaim (sb-ext:muffle-conditions sb-kernel:redefinition-warning style-warning)))
+
+;;; --- Weak side-table accessors when struct slots are not patched in-tree ---
+
+(defvar *overlay-problem-reasons* (make-hash-table :test 'eq :weakness :key))
+(defvar *overlay-problem-residuals* (make-hash-table :test 'eq :weakness :key))
+(defvar *overlay-record-meta* (make-hash-table :test 'eq :weakness :key))
+
+(defstruct overlay-rec-meta
+  (paths (make-array 1 :adjustable t :fill-pointer 1 :initial-element '()))
+  (path-ids (let ((table (make-hash-table :test 'equal))) (setf (gethash '() table) 0) table))
+  (work 0))
+
+(defun ensure-overlay-rec-meta (record)
+  (or (gethash record *overlay-record-meta*)
+      (setf (gethash record *overlay-record-meta*) (make-overlay-rec-meta))))
+
+(unless (fboundp 'problem-reason)
+  (defun problem-reason (p) (gethash p *overlay-problem-reasons*))
+  (defun (setf problem-reason) (val p) (setf (gethash p *overlay-problem-reasons*) val)))
+
+(unless (fboundp 'problem-best-residual)
+  (defun problem-best-residual (p) (gethash p *overlay-problem-residuals*))
+  (defun (setf problem-best-residual) (val p) (setf (gethash p *overlay-problem-residuals*) val)))
+
+(unless (fboundp 'record-paths)
+  (defun record-paths (record) (overlay-rec-meta-paths (ensure-overlay-rec-meta record)))
+  (defun record-path-ids (record) (overlay-rec-meta-path-ids (ensure-overlay-rec-meta record)))
+  (defun record-work (record) (overlay-rec-meta-work (ensure-overlay-rec-meta record)))
+  (defun (setf record-work) (val record)
+    (setf (overlay-rec-meta-work (ensure-overlay-rec-meta record)) val)))
+
+;;; --- Phase 1 switches and structs ---
+
+(defvar *strict-conditionals-only* t
+  "When true and *USE-SIZE-ORDER* is nil, hold unguarded (if g a b) conditionals under the strict
+size-order rule while confirming non-conditional ahead-of-size fits by *CONFIRM-RATIO*.")
+(defvar *min-determined-rows* 3
+  "Least determined rows required before posing a proper determined subspace.")
+(defvar *min-determined-share* 1/4
+  "Least share of determined rows required before posing a proper determined subspace.")
+(defvar *residual-mdl* t
+  "When true, root problems with at least *MIN-RESIDUAL-ROWS* rows track bounded-exception fits by Kraft MDL.")
+(defvar *min-residual-rows* 16
+  "Least rows required before bounded-exception noisy-channel MDL activates.")
+(defvar *component-priors* (make-hash-table :test 'equal)
+  "Empirical priors (path . key) -> P(R | path) in (0, 1] for amortized component FIT-SIZE.")
+
+(unless (fboundp 'make-res-cand)
+  (defstruct res-cand
+    bits corr-bits term col row-diffs cell-diffs (rivals '())))
+
+(defparameter *reason-names*
+  '(:solved :empty-fiber :word-refuted :underdetermined :cutoff)
+  "Why a problem in :PROBLEMS closed or ended, in the order of its numbers in REASON.")
+
+;;; --- 1.3 Kraft two-mode quasi-metric correction-bits ---
+
+(defun elias-delta-bits (positive-int)
+  (let ((bits 0))
+    (emit-positive positive-int (lambda (w v) (declare (ignore v)) (incf bits w)))
+    bits))
+
+(defun raw-value-bits (value type)
+  (let ((bits 0))
+    (emit-value value type (lambda (w v) (declare (ignore v)) (incf bits w)))
+    bits))
+
+(declaim (ftype function value-delta-bits two-mode-correction-bits))
+
+(defun seq-two-mode-bits (want have elem-type sparse-p)
+  (if (/= (length want) (length have))
+      (+ 1 (raw-value-bits want (seq-of elem-type)))
+      (+ 1 (two-mode-correction-bits want have elem-type sparse-p))))
+
+(defun tuple-slot-delta-bits (want have type sparse-p)
+  (cond ((not sparse-p) (value-delta-bits want have type nil))
+        ((cell= want have) 1)
+        (t (+ 1 (value-delta-bits want have type t)))))
+
+(defun value-delta-bits (want have type sparse-p)
+  "Prefix-free code length for WANT of TYPE given prediction HAVE (SPARSE-P: WANT != HAVE)."
+  (cond ((status-p want) 4)
+        ((status-p have) (raw-value-bits want type))
+        (t (case (type-kind type)
+             (:int (elias-delta-bits (signed-code (- want have))))
+             (:bool 1)
+             (:gf (index-width (second type)))
+             (:seq (seq-two-mode-bits want have (second type) sparse-p))
+             (:tuple (loop for w in want for h in have for part in (rest type)
+                           sum (tuple-slot-delta-bits w h part sparse-p)))
+             (t (raw-value-bits want type))))))
+
+(defun two-mode-correction-bits (target column type &optional known-diff)
+  "Kraft-valid two-mode (sparse vs. dense) quasi-metric residual code ('0'=exact, '10'=sparse, '11'=dense)."
+  (if (and (not known-diff) (col= target column))
+      1
+      (let ((n (length target)) (exceptions 0) (sparse-payload 0) (dense 0))
+        (dotimes (r n (+ (if known-diff 1 2)
+                         (min (+ (elias-delta-bits (max 1 exceptions)) sparse-payload) dense)))
+          (let ((want (svref target r)) (have (svref column r)))
+            (incf dense (value-delta-bits want have type nil))
+            (unless (cell= want have)
+              (incf exceptions)
+              (incf sparse-payload (+ (index-width n) (value-delta-bits want have type t)))))))))
+
+(defun correction-bits (target column type)
+  (two-mode-correction-bits target column type))
+
+;;; --- 1.2 Amortized component fit-size, conditional-only strictness, and determined-row support ---
+
+(defun mark-problem-reason (p reason)
+  (unless (problem-reason p) (setf (problem-reason p) reason)))
+
+(defun refute-problem-by-words (p)
+  (setf (problem-reason p) :word-refuted (problem-exhausted p) t))
+
+(defun conditional-term-p (term)
+  (and (eq :app (term-kind term)) (eq 'if (op-name (term-head term)))))
+
+(defun component-prior (key &optional (path '()) (default 1d0))
+  (gethash (cons path key) *component-priors* default))
+
+(defun component-overhead (expanded-nodes &optional (prior 1d0))
+  (+ 1d0 (as-cost (+ (/ (- (log (max (float prior 1d0) 1.52587890625d-5) 2d0)) 4d0)
+                     (/ (float expanded-nodes 1d0) 64d0)))))
+
+(defun component-fit-size (expanded-nodes hole-sizes &key (prior 1d0))
+  (reduce #'+ hole-sizes :initial-value (component-overhead expanded-nodes prior)))
+
+(defun effective-fit-size (term &optional size)
+  (if size (as-cost size) (term-size term)))
+
+(defun max-row-exceptions (p)
+  (let ((n (problem-n p)))
+    (if (and *residual-mdl* (null (problem-parent p)) (>= n *min-residual-rows*))
+        (max 1 (floor n 16))
+        0)))
+
+(defun row-cell-diffs (want have)
+  (cond ((not (and (simple-vector-p want) (simple-vector-p have))) 1)
+        ((/= (length want) (length have)) (+ 2 (abs (- (length want) (length have)))))
+        (t (loop for w across want for h across have count (not (cell= w h))))))
+
+(defun clean-rows-equal-p (target col1 col2)
+  (every (lambda (y a b) (eq (cell= y a) (cell= y b))) target col1 col2))
+
+(defun record-residual-candidate (p term col)
+  (let ((max-ex (max-row-exceptions p)) (target (problem-target p)))
+    (when (and (plusp max-ex) target (values-only-p col))
+      (let ((rdiffs 0) (cdiffs 0))
+        (loop for y across target for h across col
+              unless (cell= y h) do (incf rdiffs) (incf cdiffs (row-cell-diffs y h)))
+        (when (and (<= 1 rdiffs max-ex) (<= cdiffs max-ex))
+          (let* ((cbits (two-mode-correction-bits target col (problem-type p)))
+                 (total (+ 4d0 (let ((*names-in-scope* (scope-names))) (name-bits p term))
+                           cbits (* 0.01d0 (term-size term))))
+                 (cur (problem-best-residual p)))
+            (cond ((or (null cur) (< (+ total 0.5d0) (res-cand-bits cur)))
+                   (setf (problem-best-residual p)
+                         (make-res-cand :bits total :corr-bits cbits :term term
+                                        :col (copy-seq col) :row-diffs rdiffs :cell-diffs cdiffs)))
+                  ((and (= (term-size term) (term-size (res-cand-term cur)))
+                        (<= (abs (- total (res-cand-bits cur))) 1d0)
+                        (clean-rows-equal-p target (res-cand-col cur) col))
+                   (pushnew term (res-cand-rivals cur))))))))))
+
+(defun compare-problem-candidate (p op args target n)
+  (let ((max-ex (max-row-exceptions p)))
+    (if (zerop max-ex)
+        (candidate-matches-p op args target n)
+        (let ((cols (mapcar #'cls-col args)) (buf (make-array n)) (diffs 0) (*spent* 0) (*fuel* 0))
+          (dotimes (r n (progn (record-residual-candidate p (app-op op (mapcar #'cls-term args)) buf)
+                               (values (zerop diffs) n *spent*)))
+            (setf *fuel* (+ *spent* *cell-fuel*))
+            (let* ((cells (mapcar (lambda (c) (svref c r)) cols))
+                   (v (or (and (op-strict op) (find-if #'status-p cells)) (apply (op-fn op) cells))))
+              (setf (svref buf r) v)
+              (when (and (not (cell= v (svref target r))) (or (status-p v) (> (incf diffs) max-ex)))
+                (return (values nil (1+ r) *spent*)))))))))
+
+(defun note-near-miss (p class)
+  (record-residual-candidate p (cls-term class) (cls-col class))
+  (when (and *use-evidence* (<= (cls-size class) 3))
+    (setf (problem-baseline p)
+          (min (problem-baseline p)
+               (+ (if *price-by-names* (name-bits p (cls-term class)) (log2 (problem-tries p)))
+                  (correction-bits (problem-target p) (cls-col class) (problem-type p)))))
+    (check-determined p)))
+
+(defun rule-size (fit)
+  (let ((term (fit-term fit)))
+    (when (fit-size fit) (return-from rule-size (fit-size fit)))
+    (if (and (fit-strict fit) (conditional-term-p term))
+        (ecase *size-measure*
+          (:tree (term-size term)) (:dag (term-dag-size term)) (:path (term-path-size term)))
+        (term-size term))))
+
+(defun offer (p term &key (alternatives 1) strict evidence place size)
+  (unless (or *use-size-order*
+              (and *strict-conditionals-only* (not (problem-projected p)) (conditional-term-p term)))
+    (setf strict nil))
+  (let ((candidate-size (effective-fit-size term size)))
+    (when (and (problem-held p) (>= candidate-size (rule-size (problem-held p))))
+      (return-from offer nil))
+    (unless (satisfies-p p term)
+      (incf (kernel-offers-refused *kernel*))
+      (push (format nil "~a: DEFECT: ~a was offered and does not meet the requirement ~a"
+                    (problem-label p) term (problem-requirement p))
+            (search-notes *search*))
+      (return-from offer nil))
+    (let* ((bits (if *price-by-names*
+                     (name-bits p term)
+                     (+ 1 (log2 (cond (place place)
+                                      ((> alternatives 1) alternatives)
+                                      (t (max 1 (problem-tries p))))))))
+           (evidence (if *price-by-names*
+                         (and (problem-baseline p) (- (problem-baseline p) bits))
+                         (or evidence (and (problem-baseline p) (- (problem-baseline p) bits))))))
+      (cond ((and *use-evidence* evidence (<= evidence 0))
+             (unless (or (problem-held p) strict (> alternatives 1) place *price-by-names*)
+               (push (format nil "~a: ~a fits, but it is one of ~:d candidates (~,1f bits) and the best description without it takes ~,1f bits"
+                             (problem-label p) term (max 1 (problem-tries p)) bits
+                             (problem-baseline p))
+                     (search-notes *search*))
+               (setf (problem-undetermined p) t))
+             nil)
+            ((and (problem-held p) (>= candidate-size (rule-size (problem-held p)))) nil)
+            (t (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict
+                                                 :size (and size candidate-size)))
+               (set-confirm-limit p)
+               (when strict
+                 (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
+                               (problem-label p) (ledger-total (search-ledger *search*)) term (nodes candidate-size))
+                       (search-notes *search*)))
+               (install-lookahead p)
+               t)))))
+
+(defun install-lookahead (p)
+  (let ((shared (problem-shared p)))
+    (when (and *use-lookahead* shared)
+      (let ((bank (shared-bank shared)) (reaches '()) (level nil))
+        (flet ((reach (q size)
+                 (unless (eql level size) (setf reaches '() level size))
+                 (cdr (or (assoc q reaches)
+                          (first (push (cons q (type-reach bank (problem-type q) size)) reaches))))))
+          (setf (bank-skip-op bank)
+                (lambda (op size)
+                  (let ((active (remove-if-not #'active-p (shared-problems shared))))
+                    (and active
+                         (every (lambda (q)
+                                  (and (problem-target q) (problem-held q)
+                                       (let ((onward (cdr (assoc (op-res op) (reach q size) :test #'equal))))
+                                         (or (null onward)
+                                             (> (+ size onward) (1- (rule-size (problem-held q))))))))
+                                active)
+                         (setf (shared-pruned shared) t))))))))))
+
+(defun supported-determined-problem (space wanted leaves bound &rest keys)
+  (let* ((n (length wanted))
+         (known (count-if-not #'none-p wanted)))
+    (when (or (and (plusp n) (= known n))
+              (and (>= known *min-determined-rows*)
+                   (>= (/ known (max 1 n)) *min-determined-share*)))
+      (apply #'determined-problem space wanted leaves bound keys))))
+
+(defun index-route (p leaf)
+  (destructuring-bind (xs . column) leaf
+    (let ((slot (hole '?j :int)))
+      (flet ((forward ()
+               (make-problem
+                :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
+                :depth (problem-depth p) :bound (problem-bound p)
+                :hole slot :rows (requirement-rows p)
+                :requirement (pull-back p (app 'at xs slot)))))
+        (sub-route
+         :index p (+ (price 'at) (term-size xs))
+         (lambda ()
+           (or (and *use-determined*
+                    (supported-determined-problem
+                     (problem-space p)
+                     (map 'simple-vector #'only-position (problem-target p) column)
+                     (problem-leaves p) (problem-bound p)
+                     :label "index, determined" :type :int :depth (problem-depth p)
+                     :hole slot :construct (pull-back p (app 'at xs slot))))
+               (forward)))
+         (lambda (sub)
+           (let ((term (app 'at xs (problem-solution sub))))
+             (if (problem-target sub)
+                 (offer-determined p sub (problem-space p) term #'forward :strict t)
+                 (offer p term :strict t :place (place sub))))))))))
+
+(defun tabulate-route (p)
+  (let* ((target (problem-target p)) (space (problem-space p))
+         (lengths (map 'simple-vector #'length target))
+         (index (bound-var (problem-depth p) :int))
+         (count (hole '?n :int)) (element (hole '?e (second (problem-type p))))
+         (length-problem (make-problem :label "length" :space space :leaves (problem-leaves p)
+                                       :bound (problem-bound p)
+                                       :type :int :target lengths :depth (problem-depth p)
+                                       :hole count
+                                       :construct (pull-back p (app 'tabulate count
+                                                                    (lam (list index) element)))))
+         (element-problem nil))
+    (make-route
+     :name :tabulate
+     :cost (lambda ()
+             (cond (element-problem (problem-next-cost element-problem))
+                   ((problem-solution length-problem) (problem-n p))
+                   (t (problem-next-cost length-problem))))
+     :bound (lambda () (+ (price 'tabulate) (problem-lower-bound length-problem)
+                          (if element-problem (problem-lower-bound element-problem) 1)))
+     :step
+     (lambda (budget)
+       (cond ((zerop (reduce #'+ lengths)) (mark-problem-reason p :empty-fiber) :exhausted)
+             ((not (problem-solution length-problem))
+              (step-problem length-problem budget)
+              (if (and (closed-p length-problem) (not (problem-solution length-problem)))
+                  :exhausted :working))
+             (t
+              (unless element-problem
+                (multiple-value-bind (positions home index-column) (explode space lengths :name :positions)
+                  (setf element-problem
+                        (make-problem :label "element" :space positions
+                                      :leaves (cons (cons index index-column)
+                                                    (pulled-leaves home (problem-leaves p)))
+                                      :bound (pulled-leaves home (problem-bound p))
+                                      :type (second (problem-type p))
+                                      :target (element-column (reindex home target) index-column)
+                                      :depth (1+ (problem-depth p))
+                                      :hole element
+                                      :construct (pull-back p (app 'tabulate (problem-solution length-problem)
+                                                                   (lam (list index) element)))))))
+              (step-problem element-problem budget)
+              (cond ((problem-solution element-problem)
+                     (offer p (app 'tabulate (problem-solution length-problem)
+                                   (lam (list index) (problem-solution element-problem)))
+                            :evidence (+ (or (problem-evidence length-problem) 0)
+                                         (or (problem-evidence element-problem) 0)))
+                     :exhausted)
+                    ((closed-p element-problem) :exhausted)
+                    (t :working))))))))
+
+;;; Load updated LEAF-ROUTE, RECORD.LISP, and TASK.LISP routines directly from the patched sandbox
+;;; or inline definitions below.
+
+(defun leaf-route (p ledger)
+  (let* ((bank (ensure-bank p)) (shared (problem-shared p))
+         (target (problem-target p)) (type (problem-type p))
+         (my-done (or (level-before bank (bank-done bank)) (bank-done bank)))
+         (step-limit nil) (next-cost nil) (compared nil) (cleared nil)
+         (comparing nil) (in-hand nil) (own nil) (pass 1)
+         (target-labels nil) (signatures (make-hash-table :test 'eq))
+         (signature-ids (make-hash-table :test 'equalp)) (signature-labels (make-hash-table))
+         (decided (make-hash-table :test 'equal))
+         (zeroed nil) (tentative nil) (split nil) (window nil) (window-passes 0)
+         (ahead nil) (hook nil)
+         (labelled (make-array 256 :initial-element nil))
+         (reads 0) (producible :unknown))
+    (labels ((examine (c)
+               (cond ((not (active-p p)) nil)
+                     ((and step-limit (>= (ledger-total ledger) step-limit)) t)
+                     ((not (equal type (cls-type c))) nil)
+                     (target
+                      (unless (and compared (= compared (cls-size c))) (count-try p))
+                      (cond ((col= (cls-col c) target)
+                             (when (and compared (= compared (cls-size c)) *vocabulary* (eq *label-mode* :filter)
+                                        (not (eq (held-term p) (cls-term c))))
+                               (incf (third (kernel-label-counts *kernel*))))
+                             (offer p (cls-term c)) t)
+                            (t (note-near-miss p c)
+                               (when (and *use-decode* (active-p p))
+                                 (loop for (term . alternatives) in (residual-proposals p c)
+                                       do (offer p term :alternatives alternatives :strict t)))
+                               (when (and *use-inverses* *solvers* (active-p p))
+                                 (let ((found (try-inverses p c ledger)))
+                                   (when found
+                                     (offer p (car found) :alternatives (cdr found) :strict t))))
+                               (not (active-p p)))))
+                     ((meets-requirement-p p c) (setf (problem-solution p) (cls-term c)) t)
+                     (t (not (active-p p)))))
+             (signature (c)
+               (or (gethash c signatures)
+                   (let ((labels (column-labels *vocabulary* (cls-col c))))
+                     (charge ledger :label (* (problem-n p) (length labels)))
+                     (setf (gethash c signatures)
+                           (or (gethash labels signature-ids)
+                               (let ((id (hash-table-count signature-ids)))
+                                 (setf (gethash id signature-labels) labels)
+                                 (setf (gethash labels signature-ids) id)))))))
+             (admitted-p (op args)
+               (let ((key (cons (op-name op) (mapcar #'signature args))))
+                 (charge ledger :label 1)
+                 (multiple-value-bind (answer known) (gethash key decided)
+                   (if known
+                       answer
+                       (setf (gethash key decided)
+                             (labels-admit-p *vocabulary* (op-name op)
+                                             (mapcar (lambda (id) (gethash id signature-labels)) (rest key))
+                                             target-labels))))))
+             (deferring-p () (and *defer-mode* *use-early-comparison* target t))
+             (labels-of (c)
+               (let ((id (cls-id c)))
+                 (when (>= id (length labelled))
+                   (setf labelled (replace (make-array (* 2 (1+ id)) :initial-element nil) labelled)))
+                 (or (svref labelled id)
+                     (multiple-value-bind (signature work)
+                         (column-signature *vocabulary* (cls-col c) (cls-type c))
+                       (incf reads work)
+                       (setf (svref labelled id) signature)))))
+             (defer-function (level)
+               (unless (and hook (= level (car hook)))
+                 (let* ((vocabulary (and (eq *defer-mode* :labels) *vocabulary*))
+                        (aim (multiple-value-bind (aim work)
+                                 (aim-at (consumers bank level type) vocabulary target type)
+                               (incf reads work)
+                               aim))
+                        (n (problem-n p)) (last nil) (view nil))
+                   (setf hook
+                         (cons level
+                               (lambda (op args)
+                                 (unless (eq op last) (setf last op view (aim-view aim vocabulary op)))
+                                 (let ((rank (cond ((eq view :keep) 0)
+                                                   ((eq view :put-off) (if vocabulary 2 1))
+                                                   (t (multiple-value-bind (reach count)
+                                                          (labels-reach-p view (mapcar #'labels-of args) n)
+                                                        (incf reads count)
+                                                        (if reach 0 1))))))
+                                   (when (plusp rank) (incf (first (kernel-defer-counts *kernel*))))
+                                   (charge-reads 1024)
+                                   rank))))))
+               (cdr hook))
+             (charge-reads (&optional (least 1))
+               (when (>= reads least) (charge ledger :label reads) (setf reads 0)))
+             (compare-level (level start budget part &optional below)
+               (let* ((mode (and (eq part :all) *vocabulary* *label-mode*))
+                      (first (and own (held-term p))))
+                 (when (and mode (null target-labels))
+                   (setf target-labels (column-labels *vocabulary* target)))
+                 (when own
+                   (setf budget (setf (fit-own (problem-held p)) (min budget (fit-own (problem-held p))))))
+                 (setf in-hand (list level part below))
+                 (flet ((finish (fitted)
+                          (when own
+                            (decf (fit-own (problem-held p)) (- (ledger-total ledger) start))
+                            (setf (gethash first (search-alternates *search*))
+                                  (remove first (gethash first (search-alternates *search*))))
+                            (push (format nil "~a: at ~:d cells, the level of the held term's own size (~d nodes) was compared~:[~; without the candidates that take a term of the level below~]~:[~;, until the work allowed ran out~]: ~[no rival is~;a rival is~:;~:*~d rivals are~] on record"
+                                          (problem-label p) (ledger-total ledger) (nodes level)
+                                          (eq part :without) (eq fitted :cut)
+                                          (length (gethash first (search-alternates *search*))))
+                                  (search-notes *search*)))
+                          (setf comparing nil pass 1 in-hand nil)
+                          (case part
+                            (:without (setf zeroed (cons level below)))
+                            (:passes (setf tentative (cons level window-passes)))
+                            (t (setf compared level)
+                               (unless (or fitted (eq mode :filter)) (setf cleared level))))))
+                   (loop
+                     (when (>= (- (ledger-total ledger) start) budget)
+                       (when first (finish :cut))
+                       (return :working))
+                     (unless (or first (active-p p)) (return :working))
+                     (unless comparing
+                       (setf comparing
+                             (make-cursor :size level
+                                          :every own
+                                          :need (and (member part '(:with :passes :rest)) below)
+                                          :without (and (eq part :without) below)
+                                          :window (and (member part '(:passes :rest))
+                                                       (list (car split) (car window) (cdr window)))
+                                          :ops (remove-if-not (lambda (op) (equal type (op-res op)))
+                                                              (fix-operators bank)))))
+                     (multiple-value-bind (op args) (next-candidate bank comparing)
+                       (cond ((null op)
+                              (cond ((and (eq mode :order) (= pass 1)) (setf comparing nil pass 2))
+                                    (t (finish first) (return :working))))
+                             ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
+                              (when (and (= pass 1) (null first)) (incf (first (kernel-label-counts *kernel*)))))
+                             (first
+                              (multiple-value-bind (fits rows extra)
+                                  (candidate-matches-p op args target (problem-n p))
+                                (charge ledger :compare (+ rows extra))
+                                (when fits
+                                  (push (app-op op (mapcar #'cls-term args)) (gethash first (search-alternates *search*))))))
+                             (t
+                              (count-try p)
+                              (incf (second (kernel-label-counts *kernel*)))
+                              (multiple-value-bind (fits rows extra)
+                                  (compare-problem-candidate p op args target (problem-n p))
+                                (charge ledger :compare (+ rows extra))
+                                (when fits
+                                  (case part
+                                    (:passes (incf (second (kernel-defer-counts *kernel*))))
+                                    (:without (incf (third (kernel-defer-counts *kernel*)))))
+                                  (let ((term (app-op op (mapcar #'cls-term args))))
+                                    (unless (and (offer p term) *finish-the-level* (search-alternates *search*))
+                                      (finish t)
+                                      (return :working))
+                                    (setf first term (cursor-every comparing) t)))))))))))
+             (comparison-level (next)
+               (cond (in-hand (first in-hand))
+                     ((and *use-early-comparison* target (not (and compared (= compared next)))) next)
+                     ((ahead-p next) (level-above bank next))
+                     (t 0)))
+             (own-level-p (&optional (next (funcall next-cost)))
+               (let ((held (problem-held p)))
+                 (and (if (eq *compare-own-level* :with-laws) *use-laws* *compare-own-level*)
+                      held (fit-strict held) (plusp (fit-own held))
+                      (search-alternates *search*)
+                      (= (rule-size held) (comparison-level next)))))
+             (ahead-p (next)
+               (and (eq *use-early-comparison* t) target (null *label-mode*)
+                    compared (= compared next)
+                    (let ((above (level-above bank next)))
+                      (and above (<= above *max-size*)
+                           (not (and zeroed (= (car zeroed) above)))))))
+             (passes-compared (level)
+               (if (and tentative (= (car tentative) level)) (cdr tentative) 0))
+             (compare-cost (level)
+               (cond ((>= level most-positive-fixnum) most-positive-fixnum)
+                     (t (unless (and ahead (= level (car ahead)) (= (bank-size bank) (cadr ahead)))
+                          (setf ahead (list* level (bank-size bank)
+                                             (nth-value 1 (level-candidates bank level type)))))
+                        (max 1 (cddr ahead)))))
+             (bound ()
+               (let ((next (funcall next-cost)))
+                 (if (and cleared (>= cleared next))
+                     (or (level-above bank cleared) most-positive-fixnum)
+                     next)))
+             (after-level ()
+               (when (and *price-by-names* *use-evidence* target (active-p p) (not (problem-held p))
+                          (>= (least-bits (funcall next-cost)) (problem-baseline p)))
+                 (push (format nil "~a: a term of ~d nodes costs at least ~,1f bits to name, and the best description without one takes ~,1f bits"
+                               (problem-label p) (nodes (funcall next-cost))
+                               (least-bits (funcall next-cost)) (problem-baseline p))
+                       (search-notes *search*))
+                 (setf (problem-undetermined p) t))
+               (when (and target (active-p p))
+                 (multiple-value-bind (split alternatives) (find-split p ledger)
+                   (when split (offer p split :alternatives alternatives :strict t))))))
+      (push #'examine (shared-goals shared))
+      (push p (shared-problems shared))
+      (setf next-cost
+            (lambda ()
+              (if (< my-done (bank-done bank))
+                  (or (level-after bank my-done) (bank-done bank))
+                  (or (next-level bank) most-positive-fixnum))))
+      (loop for c across (bank-all bank) do (examine c))
+      (make-route
+       :name :leaf
+       :cost (lambda ()
+               (let* ((next (funcall next-cost)) (level (comparison-level next)))
+                 (cond ((< my-done (bank-done bank)) (problem-n p))
+                       ((plusp level) (compare-cost level))
+                       ((between-passes-p bank next)
+                        (let ((above (level-above bank next)))
+                          (if (and (deferring-p) above (<= above *max-size*)
+                                   (< (passes-compared above) (passes-over bank next)))
+                              (compare-cost above)
+                              (predicted-level-cost shared (problem-n p) (bank-waiting bank)))))
+                       (t (predicted-level-cost shared (problem-n p))))))
+       :bound #'bound
+       :own #'own-level-p
+       :step
+       (lambda (budget)
+         (let ((start (ledger-total ledger)) (next (funcall next-cost)))
+           (when (eq producible :unknown) (setf producible (producible-p bank type)))
+           (setf own (own-level-p next))
+           (cond ((not (active-p p)) :exhausted)
+                 ((not producible) (mark-problem-reason p :empty-fiber) :exhausted)
+                 ((> next *max-size*) :exhausted)
+                 ((and (problem-held p) (not own) (>= (bound) (rule-size (problem-held p)))) :exhausted)
+                 ((and (not own) (< my-done (bank-done bank)))
+                  (setf my-done (min next (bank-done bank)))
+                  (after-level)
+                  :working)
+                 ((> (search-classes *search*) *max-classes*)
+                  (pushnew (format nil "the task's banks reached ~:d classes, the most a task may store" *max-classes*)
+                           (search-notes *search*) :test #'string=)
+                  :exhausted)
+                 (in-hand (compare-level (first in-hand) start budget (second in-hand) (third in-hand)))
+                 ((and *use-early-comparison* target (not (and compared (= compared next))))
+                  (let ((below (and zeroed (= (car zeroed) next) (cdr zeroed)))
+                        (passes (passes-compared next)))
+                    (when (plusp passes)
+                      (setf window (cons (nth (1- passes) (cdr split)) nil)))
+                    (compare-level next start budget
+                                   (cond ((plusp passes) :rest)
+                                         ((null below) :all)
+                                         (t :with))
+                                   below)))
+                 ((ahead-p next) (compare-level (level-above bank next) start budget :without next))
+                 ((and (deferring-p) (between-passes-p bank next)
+                       (let ((above (level-above bank next)) (over (passes-over bank next)))
+                         (and above (<= above *max-size*)
+                              (< (passes-compared above) over)
+                              (let ((done (passes-compared above))
+                                    (starts (cdr (bank-pass-starts bank))))
+                                (setf split (cons next (copy-list starts))
+                                      window (cons (and (plusp done) (nth (1- done) starts))
+                                                   (nth (1- over) starts))
+                                      window-passes over)
+                                (compare-level above start budget :passes
+                                               (and zeroed (= (car zeroed) above) next)))))))
+                 (t
+                  (setf step-limit (+ start budget)
+                        (bank-defer bank) (and (deferring-p) (defer-function next)))
+                  (let ((result (unwind-protect (enumerate bank next ledger budget)
+                                  (setf step-limit nil (bank-defer bank) nil))))
+                    (charge-reads)
+                    (when (eq result :done)
+                      (setf my-done (bank-done bank))
+                      (after-level))
+                    :working)))))))))
+
+;;; --- 1.1 Store record enrichment (PATH, SIG, REASON) ---
+
+(defun library-op-p (op)
+  (or (opdef-library (op-def op)) (member (op-name op) *library*)))
+
+(defun problem-step-tag (p)
+  (let* ((construct (or (problem-construct p) (problem-requirement p)))
+         (inner (first (term-args construct)))
+         (how (cond ((eq :hole (term-kind inner)) :same-hole)
+                    ((not (eq :app (term-kind inner))) (term-kind inner))
+                    ((library-op-p (term-head inner)) :aggregate)
+                    (t (op-name (term-head inner))))))
+    (cons how (term-head (problem-hole p)))))
+
+(defun problem-path-chain (p)
+  (if (null (problem-parent p))
+      '()
+      (append (problem-path-chain (problem-parent p)) (list (problem-step-tag p)))))
+
+(defun intern-problem-path (p record)
+  (let* ((chain (problem-path-chain p))
+         (table (record-path-ids record)))
+    (or (gethash chain table)
+        (let ((id (length (record-paths record))))
+          (vector-push-extend chain (record-paths record))
+          (setf (gethash chain table) id)))))
+
+(defun problem-reason-code (p)
+  (position (cond ((problem-solution p) :solved)
+                  ((problem-undetermined p) :underdetermined)
+                  ((member (problem-reason p) '(:word-refuted :empty-fiber)) (problem-reason p))
+                  ((and (problem-exhausted p) (zerop (problem-tries p))) :empty-fiber)
+                  (t :cutoff))
+            *reason-names*))
+
+(defun seq-len-match-p (target xs delta)
+  (and (some (lambda (s) (> (length s) (max 0 (- delta)))) xs)
+       (every (lambda (y s) (= (length y) (max 0 (+ (length s) delta)))) target xs)))
+
+(defun pack-flags (flags &optional (offset 0))
+  (let ((bits 0))
+    (loop for flag in flags for k from offset when flag do (setf bits (logior bits (ash 1 k))))
+    bits))
+
+(defun word-invariant-bits (tsig lsig n j)
+  (let* ((start (* j n)) (end (+ start n)))
+    (if (find +other+ tsig :start start :end end)
+        0
+        (pack-flags (list (and (>= n 2) (= n (count (svref tsig start) tsig :start start :end end)))
+                          (not (find 0 tsig :start start :end end))
+                          (and lsig (not (mismatch tsig lsig :start1 start :end1 end :start2 start :end2 end))))
+                    (+ 12 (* 3 j))))))
+
+(defun primary-vocab-leaf (p type)
+  (find-if (lambda (l)
+             (and (values-only-p (cdr l))
+                  (member (term-type (car l)) (list type (seq-of :int)) :test #'equal)))
+           (problem-leaves p)))
+
+(defun metered-col-sig (col type record)
+  (multiple-value-bind (sig work) (column-signature *vocabulary* col type)
+    (when record (incf (record-work record) work))
+    sig))
+
+(defun vocab-signature-bits (p target type n record)
+  (if (not (and *vocabulary* (plusp n) (member type (list :int (seq-of :int)) :test #'equal)))
+      0
+      (let* ((tsig (metered-col-sig target type record))
+             (leaf (primary-vocab-leaf p type))
+             (lsig (and leaf (metered-col-sig (cdr leaf) (term-type (car leaf)) record)))
+             (bits 0))
+        (dotimes (j (min 6 (length (vocabulary-words *vocabulary*))) bits)
+          (setf bits (logior bits (word-invariant-bits tsig lsig n j)))))))
+
+(defun target-relation-flags (p target type seqs)
+  (cond ((seq-type-p type)
+         (list (some (lambda (xs) (seq-len-match-p target xs 0)) seqs)
+               (some (lambda (xs) (seq-len-match-p target xs -1)) seqs)
+               (and (rest seqs)
+                    (every (lambda (y a b) (= (length y) (min (length a) (length b))))
+                           target (first seqs) (second seqs)))
+               (some (lambda (xs) (every #'subsequence-p target xs))
+                     (mapcar #'cdr (sequence-leaves p (second type))))
+               nil))
+        ((eq type :int)
+         (list nil nil nil nil
+               (some (lambda (xs) (every (lambda (y s) (find y s :test #'cell=)) target xs))
+                     (mapcar #'cdr (sequence-leaves p :int)))))
+        (t '())))
+
+(defun problem-signature (p &optional record)
+  (let* ((type (problem-type p)) (target (problem-target p))
+         (has-target (and target (values-only-p target)))
+         (seqs (mapcar #'cdr (sequence-leaves p)))
+         (has-int (some (lambda (l) (eq :int (term-type (car l))))
+                        (remove-if-not (lambda (l) (values-only-p (cdr l))) (problem-leaves p))))
+         (base (pack-flags (list has-target (eq type :int) (eq type :bool) (seq-type-p type)
+                                 seqs (rest seqs) has-int))))
+    (if (not has-target)
+        base
+        (logior base
+                (pack-flags (target-relation-flags p target type seqs) 7)
+                (vocab-signature-bits p target type (problem-n p) record)))))
+
+(defun problem-cells (p &optional (record *record*))
+  (let ((baseline (problem-baseline p)) (evidence (problem-evidence p)) (parent (problem-parent p)))
+    (vector (or (and parent (problem-row parent)) *none*)
+            (or (problem-construct p) *none*)
+            (problem-requirement p)
+            (problem-n p)
+            (length (problem-leaves p))
+            (problem-spent p)
+            (cond ((problem-solution p) 1) ((problem-undetermined p) 3) ((problem-exhausted p) 2) (t 0))
+            (if (problem-solution p) (solved-requirement p) *none*)
+            (cond ((null baseline) *none*)
+                  ((and (problem-solution p) evidence) (ceiling (- baseline evidence)))
+                  (t (ceiling baseline)))
+            (if record (intern-problem-path p record) 0)
+            (problem-signature p record)
+            (problem-reason-code p))))
+
+(defun settle-record (record)
+  (let ((rows (record-problems record)))
+    (dolist (p (reverse (record-live record)))
+      (setf (problem-row p) (length rows))
+      (vector-push-extend nil rows))
+    (dolist (step (reverse (record-fresh record)))
+      (destructuring-bind (p route predicted spent classes ended) step
+        (pushnew p (record-live record))
+        (vector-push-extend (vector (problem-row p)
+                                    (if route (route-number route) *none*)
+                                    (if route predicted *none*)
+                                    spent classes ended)
+                            (record-steps record))))
+    (dolist (p (record-live record))
+      (setf (aref rows (problem-row p)) (problem-cells p record)))
+    (setf (record-live record) '() (record-fresh record) '())
+    record))
+
+(defun derivation (record)
+  (settle-record record)
+  (let ((problems (make-space (length (record-problems record)) :name :problems))
+        (steps (make-space (length (record-steps record)) :name :steps)))
+    (flet ((columns (rows names types)
+             (loop for name in names for type in types for k from 0
+                   collect (cons (var name type)
+                                 (map 'simple-vector (lambda (row) (svref row k)) rows)))))
+      (let* ((of-steps (columns (record-steps record)
+                                '(problem route predicted spent classes ended)
+                                (list (row-of problems) :int :int :int :int :bool)))
+             (of-problems (columns (record-problems record)
+                                   '(parent construct requirement rows context spent outcome answer bits path sig reason)
+                                   (list (row-of problems) (term-of :bool) (term-of :bool) :int :int :int :int
+                                         (term-of :bool) :int :int :int :int)))
+             (classes (map 'simple-vector (lambda (counts) (reduce #'+ counts))
+                           (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps))))))
+        (values problems
+                (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
+                        (subseq of-problems 6))
+                steps of-steps)))))
+
+;;; --- Task acceptance & clean-row rival resolution ---
+
+(defun find-rival (program task environments &key (rows (task-rows task)) extras)
+  (dolist (variant (union extras (single-substitutions program)))
+    (when (and (subsetp (term-variables variant) (task-params task))
+               (<= (term-size variant) (term-size program))
+               (fits-rows-p variant task rows))
+      (dolist (env environments)
+        (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
+          (return-from find-rival (values variant env)))))))
+
+(defun prefer-residual-p (root program cand baseline clean-count)
+  (and (>= clean-count 5)
+       (< (+ (res-cand-bits cand) 14d0) baseline)
+       (or (null program)
+           (and (or (conditional-term-p program)
+                    (>= (term-size program) (max 7 (+ 3 (term-size (res-cand-term cand))))))
+                (< (+ (res-cand-bits cand) 3d0)
+                   (+ 1 (let ((*names-in-scope* (scope-names))) (name-bits root program))))))))
+
+(defun adopt-residual-fit (rows program root)
+  (let* ((cand (and *residual-mdl* root (problem-best-residual root)))
+         (target (and cand (problem-target root)))
+         (baseline (and target (column-bits target (problem-type root))))
+         (clean (and cand (loop for row in rows for y across target for h across (res-cand-col cand)
+                                when (cell= y h) collect row))))
+    (if (not (and cand (prefer-residual-p root program cand baseline (length clean))))
+        (values program rows '() nil)
+        (progn
+          (push (format nil "root: bounded-residual MDL ~a (~d row diff, ~,1f vs ~,1f bits)"
+                        (res-cand-term cand) (res-cand-row-diffs cand) (res-cand-bits cand) baseline)
+                (search-notes *search*))
+          (values (res-cand-term cand) clean (res-cand-rivals cand) (- baseline (res-cand-bits cand)))))))
+
+(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
+  (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
+         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
+         (*names-in-scope* (and *price-by-names* (scope-names)))
+         (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
+         (constant (and (rest rows)
+                        (loop for v in (task-params task) for k from 0
+                              when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
+                                          rows)
+                                collect v))))
+    (multiple-value-bind (program root) (solve-rows task rows budget)
+      (unless program (note-terms-still-held))
+      (dolist (v constant)
+        (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it"
+                      v)
+              (search-notes *search*)))
+      (let ((search-work (ledger-total ledger)))
+        (multiple-value-bind (program fit-rows rival-extras res-evidence)
+            (adopt-residual-fit rows program root)
+          (let* ((verified (and program (fits-rows-p program task fit-rows)))
+                 (environments (and verified (task-probe-rows task probes)))
+                 (rival (and verified check-rivals
+                             (multiple-value-bind (rival env)
+                                 (find-rival program task environments :rows fit-rows :extras rival-extras)
+                               (when rival
+                                 (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
+                                               rival (mapcar #'cdr env))
+                                       (search-notes *search*))
+                                 rival)))))
+            (when (and res-evidence verified)
+              (setf (problem-undetermined root) (and rival t)
+                    (problem-evidence root) (and (not rival) res-evidence)
+                    (problem-solution root) (and (not rival) program)))
+            (let* ((undefined (and verified
+                                   (multiple-value-bind (env status) (fuzz-defined program environments)
+                                     (when env
+                                       (push (format nil "the program has no value on the made-up input ~a: ~a"
+                                                     (mapcar #'cdr env) status)
+                                             (search-notes *search*))
+                                       *require-defined*))))
+                   (status (cond ((and program (not verified)) :unverified)
+                                 ((or constant rival) :underdetermined)
+                                 (undefined :partial)
+                                 (program :solved)
+                                 ((or (problem-undetermined root)
+                                      (and (problem-exhausted root)
+                                           (some #'problem-undetermined (search-problems *search*))))
+                                  :underdetermined)
+                                 (t :unsolved)))
+                   (notes (reverse (search-notes *search*))))
+              (when (and hold-back (eq status :solved) (>= (length rows) 3))
+                (loop for held in rows for k from 0
+                      do (let* ((*search* (make-search-state :ledger ledger
+                                                             :alternates (make-hash-table :test 'eq)))
+                                (other (solve-rows task (remove held rows :test #'eq)
+                                                   (max 1000000 (* 4 search-work)))))
+                           (cond ((null other)
+                                  (push (format nil "with row ~d held back, no program was found" k) notes))
+                                 ((not (cell= (cdr held) (program-value other task held)))
+                                  (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
+                                                k other)
+                                        notes)
+                                  (setf status :underdetermined))))))
+              (when *record* (settle-record *record*))
+              (make-outcome :status status :program program
+                            :evidence (problem-evidence root)
+                            :work (ledger-total ledger) :search-work search-work
+                            :seconds (/ (- (get-internal-real-time) t0)
+                                        (float internal-time-units-per-second))
+                            :held (and (not program) (problem-held root) (held-term root))
+                            :rival rival
+                            :notes notes))))))))

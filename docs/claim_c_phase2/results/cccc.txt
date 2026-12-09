@@ -1,0 +1,18 @@
+--- Base unmodified v2/ ---
+/home/tlh24/lisploop/v2
+{
+  "mean_sum": 2176,
+  "max": 74
+}
+--- Phase 1 _sandbox/v2_phase1/ ---
+/home/tlh24/lisploop/docs/claim_c_phase2/_sandbox/v2_phase1
+{
+  "mean_sum": 2298,
+  "max": 74
+}
+--- Phase 2 _sandbox/v2/ ---
+/home/tlh24/lisploop/docs/claim_c_phase2/_sandbox/v2
+{
+  "mean_sum": 2640,
+  "max": 74
+}

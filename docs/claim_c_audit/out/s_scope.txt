@@ -1,0 +1,4 @@
+lf250: 115 tasks sound in the record, grammar cut from 17 operators to 4.3 on the mean; sound 115, impostors 0, the recorded program again 110; cells 680.5M -> 128.1M (5.31x); a task: median 3.17x, upper quartile 8.46x
+eclist: 168 tasks sound in the record, grammar cut from 17 operators to 3.2 on the mean; sound 168, impostors 0, the recorded program again 162; cells 491.9M -> 50.9M (9.67x); a task: median 1.43x, upper quartile 4.44x
+sygus: 34 tasks sound in the record, grammar cut from 17 operators to 3.8 on the mean; sound 32, impostors 2, the recorded program again 32; cells 3.6M -> 3.9M (0.93x); a task: median 1.27x, upper quartile 3.80x
+1darc: 118 tasks sound in the record, grammar cut from 17 operators to 5.1 on the mean; sound 116, impostors 1, the recorded program again 116; cells 1,051.7M -> 297.0M (3.54x); a task: median 3.39x, upper quartile 5.09x

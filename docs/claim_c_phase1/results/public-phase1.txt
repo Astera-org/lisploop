@@ -1,0 +1,47 @@
+
+lf250, the List Function 250: 250 tasks at 50,000,000 cells
+  sound 101, impostors 5, not determined 2, unsolved 142; 7,389,321,493 cells; 200.0 s of search in 8 processes, 30.8 s elapsed
+  the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
+  verdicts that moved: 23
+    impostor -> underdetermined-with-a-fit (1): c084
+    impostor -> unsolved (5): c104 c184 c240 c245 c246
+    sound -> underdetermined-with-a-fit (1): c012
+    sound -> unsolved (14): c022 c031 c034 c054 c067 c087 c134 c137 c141 c146 c147 c154 c168 c215
+    underdetermined-with-a-fit -> impostor (1): c078
+    underdetermined-with-a-fit -> unsolved (1): c116
+  the same verdict with another program: 8 (c004 c014 c025 c037 c056 c132 c138 c183)
+  the same verdict and program in other cells: 19, which took 581,146,942 cells in the record and 356,096,680 now
+GATE public lf250: FAILED: sound programs fell from 116 to 101
+
+eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells
+  sound 159, impostors 7, not determined 15, unsolved 36; 2,119,423,475 cells; 59.9 s of search in 8 processes, 11.7 s elapsed
+  the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
+  verdicts that moved: 16
+    impostor -> unsolved (6): ec068 ec070 ec112 ec115 ec117 ec123
+    sound -> unsolved (9): ec009 ec010 ec016 ec145 ec146 ec147 ec152 ec153 ec160
+    underdetermined-with-a-fit -> unsolved (1): ec111
+  the same verdict with another program: 13 (ec013 ec014 ec015 ec047 ec048 ec059 ec062 ec065 ec144 ec150 ec151 ec157 ec159)
+  the same verdict and program in other cells: 8, which took 246,381,686 cells in the record and 237,011,404 now
+GATE public eclist: FAILED: sound programs fell from 168 to 159
+
+sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells
+  sound 34, impostors 1, not determined 2, unsolved 72; 1,449,100,307 cells; 45.1 s of search in 8 processes, 7.6 s elapsed
+  the record, on the same 109 tasks: sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells
+  verdicts that moved: 0
+  the same verdict with another program: 1 (11440431)
+  the same verdict and program in other cells: 2, which took 4,339,510 cells in the record and 4,418,968 now
+GATE public sygus: passed
+
+1darc, 1D-ARC: 900 tasks at 20,000,000 cells
+  sound 109, impostors 23, not determined 19, unsolved 749; 16,422,394,444 cells; 383.2 s of search in 8 processes, 53.0 s elapsed
+  the record, on the same 900 tasks: sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells
+  verdicts that moved: 17
+    impostor -> sound (1): 1d-denoising-mc-32
+    impostor -> underdetermined-with-a-fit (1): 1d-denoising-mc-11
+    impostor -> unsolved (3): 1d-denoising-mc-7 1d-hollow-28 1d-move-3p-23
+    sound -> underdetermined-with-a-fit (4): 1d-denoising-mc-16 1d-denoising-mc-22 1d-denoising-mc-29 1d-denoising-mc-40
+    sound -> unsolved (6): 1d-denoising-mc-28 1d-denoising-mc-33 1d-move-2p-dp-7 1d-move-dp-7 1d-scale-dp-10 1d-scale-dp-46
+    underdetermined-with-a-fit -> unsolved (2): 1d-scale-dp-19 1d-scale-dp-21
+  the same verdict with another program: 11 (1d-denoising-mc-3 1d-denoising-mc-19 1d-denoising-mc-21 1d-denoising-mc-23 1d-denoising-mc-25 1d-denoising-mc-31 1d-denoising-mc-34 1d-denoising-mc-46 1d-denoising-mc-48 1d-scale-dp-23 1d-scale-dp-34)
+  the same verdict and program in other cells: 242, which took 4,723,934,300 cells in the record and 4,751,911,506 now
+GATE public 1darc: FAILED: sound programs fell from 118 to 109

@@ -1,0 +1,5 @@
+P2 [zipadd-floor    ] tasks= 80 | sound=  8  imp= 2  undet= 1  unsolved= 69 | search=3,881,996,126  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,881,996,126 | 19.2s
+P2 [zipadd-ladder1  ] tasks= 80 | sound=  6  imp= 2  undet= 1  unsolved= 71 | search=3,946,012,135  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=3,946,012,135 | 106.6s
+P2 [zipadd-p2       ] tasks= 80 | sound= 75  imp= 2  undet= 3  unsolved=  0 | search=1,079,922,688  learn=1,175,232 (reorient=1,175,232, vocab=0, rec=0)  TOTAL=1,081,097,920 | 6.9s
+P2 [zipadd-ceiling  ] tasks= 80 | sound= 78  imp= 0  undet= 2  unsolved=  0 | search=  201,321,731  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  201,321,731 | 2.4s
+P2 [concat-floor    ] tasks= 80 | sound=  0  imp= 0  undet= 0  unsolved= 80 | search=4,000,000,479  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=4,000,000,479 | 17.9s

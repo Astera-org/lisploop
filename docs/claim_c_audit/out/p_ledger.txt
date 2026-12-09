@@ -1,0 +1,47 @@
+
+lf250: 250 tasks, 6,984M cells; cells differ from record on 0; steps not placed 0; tasks with more than one root 0
+  all tasks  250 tasks     6,984M  wanted-column problems  69.7%  | leaf/wanted 69.7%, leaf/open 30.3%, project/wanted 0.0%, tabulate/wanted 0.0%, index/wanted 0.0%, setup/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?e 39.3%, ?init+?step+pulled-back 28.1%, ?step 11.3%, ?j 7.8%, ?keep 7.4%, ?h 3.7%, ?keep+pulled-back 2.2%, ?n 0.2%
+  sound      116 tasks       680M  wanted-column problems  76.3%  | leaf/wanted 76.3%, leaf/open 23.7%, project/wanted 0.0%, tabulate/wanted 0.0%, index/wanted 0.0%, setup/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?e 32.4%, ?step 19.6%, ?init+?step+pulled-back 15.9%, ?keep 8.9%, ?j 7.9%, ?keep+pulled-back 7.7%, ?h 7.3%, ?n 0.2%
+  unsolved   122 tasks     6,113M  wanted-column problems  69.0%  | leaf/wanted 69.0%, leaf/open 31.0%, project/wanted 0.0%, index/wanted 0.0%, fold/wanted 0.0%, setup/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?e 40.9%, ?init+?step+pulled-back 29.6%, ?step 10.8%, ?j 8.0%, ?keep 5.9%, ?h 3.2%, ?keep+pulled-back 1.3%, ?n 0.2%
+  on the answer's path (sound, 116): 229.1M of 680.5M cells = 33.7%; so a route oracle saves at most 2.97x
+    per task total/path: median 7.76, upper quartile 18.53, max 426.0
+    tasks of 1M cells or more (43): 34.0% on the path
+    route of the root on the path: {'((tabulate))': 87, '((aligned))': 16, '((scan))': 7, '((scan_tabulate))': 2, '((leaf))': 2, '((select))': 1}
+
+eclist: 217 tasks, 1,561M cells; cells differ from record on 0; steps not placed 0; tasks with more than one root 0
+  all tasks  217 tasks     1,561M  wanted-column problems  65.9%  | leaf/wanted 65.9%, leaf/open 34.1%, project/wanted 0.0%, index/wanted 0.0%, setup/wanted 0.0%, tabulate/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?init+?step+pulled-back 31.6%, ?e 29.9%, ?j 11.6%, ?h 10.5%, ?step 8.3%, ?keep 5.2%, ?keep+pulled-back 2.4%, ?n 0.3%
+  sound      168 tasks       492M  wanted-column problems  81.3%  | leaf/wanted 81.3%, leaf/open 18.7%, project/wanted 0.0%, index/wanted 0.0%, setup/wanted 0.0%, tabulate/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?e 47.5%, ?h 11.6%, ?init+?step+pulled-back 11.0%, ?j 9.6%, ?keep+pulled-back 7.7%, ?step 6.3%, ?keep 5.8%, ?n 0.5%
+  unsolved    20 tasks       952M  wanted-column problems  60.8%  | leaf/wanted 60.8%, leaf/open 39.2%, project/wanted 0.0%, index/wanted 0.0%, fold/wanted 0.0%, scan/wanted 0.0%, tabulate/wanted 0.0%
+            by what the problem is asked for: ?init+?step+pulled-back 39.2%, ?e 24.4%, ?j 13.6%, ?step 10.3%, ?h 6.6%, ?keep 5.6%, ?n 0.2%, ?start+pulled-back 0.0%
+  on the answer's path (sound, 168): 131.4M of 491.9M cells = 26.7%; so a route oracle saves at most 3.74x
+    per task total/path: median 5.37, upper quartile 18.29, max 487.0
+    tasks of 1M cells or more (37): 26.8% on the path
+    route of the root on the path: {'((tabulate))': 83, '((scan))': 34, '((leaf))': 24, '((aligned))': 13, '((index))': 7, '((fold))': 4}
+
+sygus: 109 tasks, 1,449M cells; cells differ from record on 0; steps not placed 0; tasks with more than one root 0
+  all tasks  109 tasks     1,449M  wanted-column problems  72.3%  | leaf/wanted 72.3%, leaf/open 27.7%, project/wanted 0.0%, index/wanted 0.0%, setup/wanted 0.0%, tabulate/wanted 0.0%, select/wanted 0.0%
+            by what the problem is asked for: ?e 47.6%, ?init+?step+pulled-back 27.6%, ?h 16.6%, ?keep 3.6%, ?step 2.7%, ?j 0.9%, ?n 0.9%, ?keep+pulled-back 0.0%
+  sound       34 tasks         4M  wanted-column problems  88.4%  | leaf/wanted 87.6%, leaf/open 11.6%, project/wanted 0.5%, index/wanted 0.1%, setup/wanted 0.1%, tabulate/wanted 0.1%, select/wanted 0.0%
+            by what the problem is asked for: ?keep 55.3%, ?e 19.0%, ?keep+pulled-back 10.1%, ?h 8.2%, ?j 5.0%, ?init+?step+pulled-back 1.5%, ?n 0.9%
+  unsolved    72 tasks     1,441M  wanted-column problems  72.2%  | leaf/wanted 72.2%, leaf/open 27.8%, project/wanted 0.0%, fold/wanted 0.0%, tabulate/wanted 0.0%, select/wanted 0.0%, aligned/wanted 0.0%
+            by what the problem is asked for: ?e 47.8%, ?init+?step+pulled-back 27.8%, ?h 16.4%, ?keep 3.4%, ?step 2.7%, ?j 0.9%, ?n 0.9%, ?keep+pulled-back 0.0%
+  on the answer's path (sound, 34): 0.2M of 3.6M cells = 5.8%; so a route oracle saves at most 17.21x
+    per task total/path: median 15.96, upper quartile 29.32, max 46.6
+    route of the root on the path: {'((tabulate))': 34}
+
+1darc: 900 tasks, 16,207M cells; cells differ from record on 0; steps not placed 0; tasks with more than one root 0
+  all tasks  900 tasks    16,207M  wanted-column problems  92.2%  | leaf/wanted 92.2%, leaf/open 7.8%, project/wanted 0.0%, setup/wanted 0.0%, tabulate/wanted 0.0%, scan/wanted 0.0%, index/wanted 0.0%
+            by what the problem is asked for: ?step 53.8%, ?e 35.1%, ?init+?step+pulled-back 7.8%, ?j 2.7%, ?h 0.5%, ?j+pulled-back 0.0%, ?n 0.0%, ?start+pulled-back 0.0%
+  sound      118 tasks     1,052M  wanted-column problems  78.4%  | leaf/wanted 78.4%, leaf/open 21.6%, project/wanted 0.0%, tabulate/wanted 0.0%, setup/wanted 0.0%, scan/wanted 0.0%, index/wanted 0.0%
+            by what the problem is asked for: ?step 58.5%, ?init+?step+pulled-back 21.6%, ?e 18.7%, ?h 1.1%, ?j 0.1%, ?j+pulled-back 0.0%, ?start+pulled-back 0.0%, ?n 0.0%
+  unsolved   738 tasks    14,785M  wanted-column problems  93.1%  | leaf/wanted 93.1%, leaf/open 6.9%, project/wanted 0.0%, setup/wanted 0.0%, index/wanted 0.0%, fold/wanted 0.0%, scan/wanted 0.0%
+            by what the problem is asked for: ?step 53.9%, ?e 35.8%, ?init+?step+pulled-back 6.9%, ?j 3.0%, ?h 0.4%, ?j+pulled-back 0.0%, ?n 0.0%
+  on the answer's path (sound, 118): 175.4M of 1,051.7M cells = 16.7%; so a route oracle saves at most 5.99x
+    per task total/path: median 10.66, upper quartile 20.93, max 84033.9
+    tasks of 1M cells or more (109): 16.7% on the path
+    route of the root on the path: {'((tabulate))': 93, '((scan))': 24, '((scan_tabulate))': 1}

@@ -1,0 +1,38 @@
+lf250: 116 sound programs, 98 distinct, 6.0 operators on the mean
+eclist: 168 sound programs, 132 distinct, 4.2 operators on the mean
+sygus: 34 sound programs, 9 distinct, 5.1 operators on the mean
+1darc: 118 sound programs, 20 distinct, 5.4 operators on the mean
+
+learned on -> scored on              closed: occurs / saves    holes: occurs / saves   candidates
+lf250, even places -> odd places           34% /  7.4%           81% / 28.6%     18 / 121
+eclist, even places -> odd places          37% / 12.7%           60% / 34.6%     19 / 165
+sygus, even places -> odd places           94% / 69.0%          100% / 71.3%     20 / 33
+1darc, even places -> odd places           86% / 68.1%           98% / 70.9%     16 / 33
+lf250 -> eclist                             8% /  3.8%           60% / 31.7%     62 / 322
+eclist -> lf250                            24% /  5.8%           66% / 21.1%     51 / 322
+lf250 + eclist -> 1darc                     3% /  0.5%           80% / 15.5%     132 / 688
+lf250 + eclist -> sygus                    18% /  4.6%          100% / 57.5%     132 / 688
+
+the first 10 patterns with holes, lf250 -> eclist:
+   (tabulate ?0 (lambda (at x0 ?1)))
+   (tabulate ?0 (lambda (at x0 (+ ?1 ?2))))
+   (tabulate (+ ?0 ?1) (lambda (at x0 ?2)))
+   (gather x0 (where (length x0) (lambda ?0)))
+   (gather x0 (where (length x0) (lambda (< ?0 ?1))))
+   (tabulate (+ (length x0) ?0) (lambda (at x0 ?1)))
+   (tabulate (+ (length x0) ?0) (lambda ?1))
+   (at x0 (+ ?0 ?1))
+   (- (length x0) ?0)
+   (tabulate ?0 (lambda (at x0 (+ v0 ?1))))
+
+the first 10 patterns with holes, eclist -> lf250:
+   (tabulate (+ ?0 ?1) (lambda (at x0 ?2)))
+   (tabulate ?0 (lambda (at x0 ?1)))
+   (tabulate (+ ?0 ?1) (lambda (at x0 (+ v0 ?2))))
+   (tabulate ?0 (lambda (at x0 (+ ?1 ?2))))
+   (tabulate (+ ?0 ?1) (lambda ?2))
+   (tabulate (+ (length x0) ?0) (lambda ?1))
+   (tabulate (+ (length x0) 1) (lambda ?0))
+   (tabulate ?0 (lambda (at x0 (+ v0 ?1))))
+   (gather x0 (where (length x0) (lambda (< ?0 ?1))))
+   (tabulate (+ (length x0) ?0) (lambda (at x0 ?1)))

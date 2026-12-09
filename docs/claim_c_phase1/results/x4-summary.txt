@@ -1,0 +1,7 @@
+X4 [clean8-floor  ] tasks=339 | sound=297  imp= 4  undet=24  unsolved= 14 | search=1,661,900,191  learn=0 (vocab=0, rec=0, probs=0)  TOTAL=1,661,900,191 | 12.1s
+X4 [clean8-p1     ] tasks=339 | sound=298  imp= 3  undet=24  unsolved= 14 | search=1,664,353,120  learn=7,027,398 (vocab=6,774,614, rec=252,784, probs=5,505)  TOTAL=1,671,380,518 | 12.4s
+X4 [clean8-arm6-floor] tasks=339 | sound=300  imp= 2  undet=25  unsolved= 12 | search=1,539,924,890  learn=6,774,614 (vocab=6,774,614, rec=0, probs=0)  TOTAL=1,546,699,504 | 11.3s
+X4 [clean8-arm6   ] tasks=339 | sound=300  imp= 2  undet=24  unsolved= 13 | search=1,558,512,429  learn=7,026,654 (vocab=6,774,614, rec=252,040, probs=5,489)  TOTAL=1,565,539,083 | 11.2s
+X4 [noisy32-floor ] tasks=339 | sound=  2  imp=11  undet=17  unsolved=309 | search=16,270,804,308  learn=0 (vocab=0, rec=0, probs=0)  TOTAL=16,270,804,308 | 66.3s
+X4 [noisy32-p1    ] tasks=339 | sound=308  imp= 2  undet= 4  unsolved= 25 | search=16,487,466,821  learn=7,808,162 (vocab=6,774,614, rec=1,033,548, probs=5,925)  TOTAL=16,495,274,983 | 68.3s
+X4 [clean32-p1    ] tasks=339 | sound=314  imp= 0  undet= 4  unsolved= 21 | search=3,217,399,316  learn=7,768,564 (vocab=6,774,614, rec=993,950, probs=5,353)  TOTAL=3,225,167,880 | 17.4s

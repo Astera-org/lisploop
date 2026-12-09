@@ -1,0 +1,25 @@
+domain	operator	unknown_argument	answer_term	guard	witness_law	uniqueness_law	certified	guard_true_on_grid	frame_rows	rows_satisfied	candidates	work_observe_relation	work_discover	work_validate	work_two_retained_ledgers
+GF(5)	+	0	(- x1 x0)	T	validated/exhaustive	validated/exhaustive	yes	25	50	50	203	225940	2764253	23749	703758
+GF(5)	+	1	(- x1 x0)	T	validated/exhaustive	validated/exhaustive	yes	25	50	50	203	225940	2760503	23749	703758
+GF(5)	-	0	(+ x0 x1)	T	validated/exhaustive	validated/exhaustive	yes	25	50	50	203	225940	2755632	23749	703755
+GF(5)	-	1	(- x0 x1)	T	validated/exhaustive	validated/exhaustive	yes	25	50	50	203	225940	2760503	23749	703758
+GF(5)	*	0	(/ x1 x0)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	20	50	40	203	225940	2272283	29432	703516
+GF(5)	*	1	(/ x1 x0)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	20	50	40	203	225940	2291677	29432	703516
+GF(5)	/	0	(* x0 x1)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	20	45	40	203	43525	3019037	36950	645521
+GF(5)	/	1	(/ x0 x1)	(if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)	validated/exhaustive	validated/exhaustive	yes	16	45	32	203	43525	2793503	43519	648325
+GF(7)	+	0	(- x1 x0)	T	validated/exhaustive	validated/exhaustive	yes	49	98	98	333	417132	7451836	62599	2262427
+GF(7)	+	1	(- x1 x0)	T	validated/exhaustive	validated/exhaustive	yes	49	98	98	333	417132	7446610	62599	2262427
+GF(7)	-	0	(+ x0 x1)	T	validated/exhaustive	validated/exhaustive	yes	49	98	98	333	417132	7441412	62599	2262421
+GF(7)	-	1	(- x0 x1)	T	validated/exhaustive	validated/exhaustive	yes	49	98	98	333	417132	7446605	62599	2262422
+GF(7)	*	0	(/ x1 x0)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	42	98	84	333	417132	6556138	80002	2261905
+GF(7)	*	1	(/ x1 x0)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	42	98	84	333	417132	6584124	80002	2261905
+GF(7)	/	0	(* x0 x1)	(if (if (= x0 0) NIL T) T NIL)	validated/exhaustive	validated/exhaustive	yes	42	91	84	333	50677	8751937	100912	2120865
+GF(7)	/	1	(/ x0 x1)	(if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)	validated/exhaustive	validated/exhaustive	yes	36	91	72	333	50677	8635747	121157	2125553
+INT	+	0	(- x1 x0)	T	conjecture/sampled	conjecture/sampled	no	81	162	162	89	642759	4786717	270099	697677
+INT	+	1	(- x1 x0)	T	conjecture/sampled	conjecture/sampled	no	81	162	162	89	642759	4782817	270099	697677
+INT	-	0	(+ x0 x1)	T	conjecture/sampled	conjecture/sampled	no	81	162	162	89	642759	4777133	270099	697648
+INT	-	1	(- x0 x1)	T	conjecture/sampled	conjecture/sampled	no	81	162	162	89	642759	4776948	270099	697685
+INT	*	0	(/ x1 x0)	(if (if (= x0 0) NIL T) (= x1 (* (/ x1 x0) x0)) NIL)	conjecture/sampled	conjecture/sampled	no	40	162	112	89	642951	2792788	751515	705821
+INT	*	1	(/ x1 x0)	(if (if (= x0 0) NIL T) (= x1 (* x0 (/ x1 x0))) NIL)	conjecture/sampled	conjecture/sampled	no	40	162	112	89	642951	3003794	751515	705821
+INT	/	0	(* x0 x1)	(if (if (= x0 0) NIL T) T NIL)	conjecture/sampled	refuted/nil	no	72	153	144	89	77993	5130432	182657	656186
+INT	/	1	(/ x0 x1)	(if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) (= x1 (/ x0 (/ x0 x1))) NIL) NIL)	conjecture/sampled	refuted/nil	no	32	153	72	89	77993	2987909	295116	653520

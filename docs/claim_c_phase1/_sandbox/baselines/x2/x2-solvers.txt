@@ -1,0 +1,1381 @@
+X2 baseline: the eight arithmetic solvers found by v1/milestones/algebra-discovery.lisp
+Produced by x2-dump.lisp from a private copy of v1. One block per solver and domain: 8 x 3 = 24 blocks.
+Fixture: tests/milestones/support.lisp:198-208 (arithmetic-controls).
+
+================================================================================
+SOLVER  operator +   unknown = argument 0   domain GF(5)
+================================================================================
+equation            : (+ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- (:GF 5)) (:VAR 1 (:GF 5)) (:VAR 0 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [50 rows, 418232 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [50 rows, 678848 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [50 rows, 2763 work, replay]
+  guard on grid     : true on 25 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      11111
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 50 of 50 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        50   50  (- x1 x0)
+        10   41  x0
+        10   41  x1
+        10   43  0
+        10   43  1
+        10   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ (- x1 x0) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 25
+  uniqueness law    : (if T (= (= (+ x2 x0) x1) (= x2 (- x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 125
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 99860
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0093 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    2764253 units, 0.1833 s
+  validate          :      23749 units, 0.0012 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99860, enumeration ledger 603898
+  discover categories: evaluation 2117300, checking 326352, outcomes 78660, support-comparison 59920, indexing 58668, scheduling 44197, construction 28035, solve-ranking 15514, solve-selection 10150, enumeration 9598, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 1075, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator +   unknown = argument 1   domain GF(5)
+================================================================================
+equation            : (+ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- (:GF 5)) (:VAR 1 (:GF 5)) (:VAR 0 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [50 rows, 418568 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [50 rows, 674272 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [50 rows, 2763 work, replay]
+  guard on grid     : true on 25 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      11111
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 50 of 50 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        50   50  (- x1 x0)
+        10   41  x0
+        10   41  x1
+        10   43  0
+        10   43  1
+        10   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ x0 (- x1 x0)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 25
+  uniqueness law    : (if T (= (= (+ x0 x2) x1) (= x2 (- x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 125
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 99860
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0093 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    2760503 units, 0.1263 s
+  validate          :      23749 units, 0.0009 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99860, enumeration ledger 603898
+  discover categories: evaluation 2114990, checking 325008, outcomes 78660, support-comparison 59920, indexing 58668, scheduling 44101, construction 28035, solve-ranking 15514, solve-selection 10150, enumeration 9598, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 1075, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 0   domain GF(5)
+================================================================================
+equation            : (- z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (+ x0 x1)
+  kernel syntax     : (:APP (:OP :+ (:GF 5)) (:VAR 0 (:GF 5)) (:VAR 1 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [50 rows, 413848 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [50 rows, 669072 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [50 rows, 2763 work, replay]
+  guard on grid     : true on 25 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      11111
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 50 of 50 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        50   50  (+ x0 x1)
+        50   50  (+ x1 x0)
+        10   41  x0
+        10   41  x1
+        10   43  0
+        10   43  1
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- (+ x0 x1) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 25
+  uniqueness law    : (if T (= (= (- x2 x0) x1) (= x2 (+ x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 125
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 99857
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0135 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    2755632 units, 0.1089 s
+  validate          :      23749 units, 0.0010 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99857, enumeration ledger 603898
+  discover categories: evaluation 2109460, checking 325720, outcomes 78660, support-comparison 59920, indexing 58668, scheduling 44010, construction 28053, solve-ranking 15511, solve-selection 10150, enumeration 9599, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 1075, proposal-setup 50, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 1   domain GF(5)
+================================================================================
+equation            : (- k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x0 x1)
+  kernel syntax     : (:APP (:OP :- (:GF 5)) (:VAR 0 (:GF 5)) (:VAR 1 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [50 rows, 418568 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [50 rows, 674272 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [50 rows, 2763 work, replay]
+  guard on grid     : true on 25 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      11111
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 50 of 50 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        50   50  (- x0 x1)
+        10   41  x0
+        10   41  x1
+        10   43  0
+        10   43  1
+        10   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- x0 (- x0 x1)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 25
+  uniqueness law    : (if T (= (= (- x0 x2) x1) (= x2 (- x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 125
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 99860
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0135 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    2760503 units, 0.1541 s
+  validate          :      23749 units, 0.0011 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99860, enumeration ledger 603898
+  discover categories: evaluation 2114990, checking 325008, outcomes 78660, support-comparison 59920, indexing 58668, scheduling 44101, construction 28035, solve-ranking 15514, solve-selection 10150, enumeration 9598, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 1075, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator *   unknown = argument 0   domain GF(5)
+================================================================================
+equation            : (* z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ (:GF 5)) (:VAR 1 (:GF 5)) (:VAR 0 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 5)) (:VAR 0 (:GF 5)) (:LIT (:GF 5) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [50 rows, 46756 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [40 rows, 557066 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [50 rows, 5941 work, replay]
+  guard on grid     : true on 20 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      00000
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 40 of 50 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        40   50  (/ x1 x0)
+        30   50  (* x0 x1)
+        30   50  (* x1 x0)
+        22   41  x1
+        22   50  (+ x1 x1)
+        22   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* (/ x1 x0) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 20
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x2 x0) x1) (= x2 (/ x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 100
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 99842
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0128 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    2272283 units, 0.0847 s
+  validate          :      29432 units, 0.0009 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99842, enumeration ledger 603674
+  discover categories: evaluation 1793242, checking 170020, outcomes 78452, support-comparison 59864, indexing 58460, scheduling 32973, construction 28074, solve-ranking 15702, solve-selection 10150, enumeration 9598, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 925, proposal-setup 67, composition 4
+
+================================================================================
+SOLVER  operator *   unknown = argument 1   domain GF(5)
+================================================================================
+equation            : (* k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 50 rows = 25 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ (:GF 5)) (:VAR 1 (:GF 5)) (:VAR 0 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 5)) (:VAR 0 (:GF 5)) (:LIT (:GF 5) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [50 rows, 74712 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [40 rows, 547976 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [50 rows, 5941 work, replay]
+  guard on grid     : true on 20 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      00000
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 40 of 50 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        40   50  (/ x1 x0)
+        30   50  (* x0 x1)
+        30   50  (* x1 x0)
+        22   41  x1
+        22   50  (+ x1 x1)
+        22   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x0 (/ x1 x0)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 20
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x0 x2) x1) (= x2 (/ x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 100
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 99842
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     225940 units, 0.0128 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    2291677 units, 0.1010 s
+  validate          :      29432 units, 0.0012 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 99842, enumeration ledger 603674
+  discover categories: evaluation 1805436, checking 176740, outcomes 78452, support-comparison 59864, indexing 58460, scheduling 33453, construction 28074, solve-ranking 15702, solve-selection 10150, enumeration 9598, solve-proposal 9297, guard-frame 2100, relational-frame 1800, setup 1555, orientation 925, proposal-setup 67, composition 4
+
+================================================================================
+SOLVER  operator /   unknown = argument 0   domain GF(5)
+================================================================================
+equation            : (/ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 45 rows = 20 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (* x0 x1)
+  kernel syntax     : (:APP (:OP :* (:GF 5)) (:VAR 0 (:GF 5)) (:VAR 1 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 5)) (:VAR 0 (:GF 5)) (:LIT (:GF 5) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [45 rows, 380969 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [40 rows, 557066 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [45 rows, 5356 work, replay]
+  guard on grid     : true on 20 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      00000
+      11111
+      11111
+      11111
+      11111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 40 of 45 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        40   50  (* x0 x1)
+        40   50  (* x1 x0)
+        24   50  (/ x1 x0)
+        16   41  x1
+        16   50  (+ x1 x1)
+        16   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ (* x0 x1) x0) x1) NIL) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 20
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ x2 x0) x1) NIL) (= x2 (* x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 100
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 101252
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      43525 units, 0.0069 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    3019037 units, 0.1276 s
+  validate          :      36950 units, 0.0012 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 101252, enumeration ledger 544269
+  discover categories: evaluation 2421266, checking 286340, outcomes 71096, support-comparison 54138, indexing 53144, scheduling 38822, construction 36009, solve-proposal 17214, solve-ranking 14501, enumeration 9599, solve-selection 9135, relational-frame 3510, guard-frame 1890, setup 1420, orientation 860, proposal-setup 89, composition 4
+
+================================================================================
+SOLVER  operator /   unknown = argument 1   domain GF(5)
+================================================================================
+equation            : (/ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 5 x 5 pairs, values (0 1 2 3 4)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 45 rows = 20 forward rows (k, c observed) + 25 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 203 terms enumerated (203 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x0 x1)
+  kernel syntax     : (:APP (:OP :/ (:GF 5)) (:VAR 0 (:GF 5)) (:VAR 1 (:GF 5)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 5)) (:VAR 1 (:GF 5)) (:LIT (:GF 5) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 5)) (:APP (:OP :/ (:GF 5)) (:VAR 0 (:GF 5)) (:VAR 1 (:GF 5))) (:LIT (:GF 5) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL)) (:LIT :BOOL NIL))
+  size              : body 98 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x1 0) NIL T)   [45 rows, 69771 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [32 rows, 458300 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)   [45 rows, 8689 work, replay]
+  guard on grid     : true on 16 of 25 (k, c) pairs; rows k = (0 1 2 3 4), columns c likewise
+      00000
+      01111
+      01111
+      01111
+      01111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 32 of 45 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        32   50  (/ x0 x1)
+        16   50  (* x0 x1)
+        16   50  (* x1 x0)
+        16   50  (/ x1 x0)
+        13   43  1
+        13   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL) (= (if (if (= (/ x0 x1) 0) NIL T) (= (/ x0 (/ x0 x1)) x1) NIL) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 25, active 16
+  uniqueness law    : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL) (= (if (if (= x2 0) NIL T) (= (/ x0 x2) x1) NIL) (= x2 (/ x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 125, active 80
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 110
+  solver arguments  : attested-p T, unique-p T, work 104280
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      43525 units, 0.0069 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    2793503 units, 0.1112 s
+  validate          :      43519 units, 0.0008 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 104280, enumeration ledger 544045
+  discover categories: evaluation 2335545, checking 150348, outcomes 70742, support-comparison 53928, indexing 52790, construction 39249, scheduling 29413, solve-proposal 20421, solve-ranking 14787, enumeration 9598, solve-selection 9135, relational-frame 3375, guard-frame 1890, setup 1420, orientation 740, proposal-setup 118, composition 4
+
+================================================================================
+SOLVER  operator +   unknown = argument 0   domain GF(7)
+================================================================================
+equation            : (+ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- (:GF 7)) (:VAR 1 (:GF 7)) (:VAR 0 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [98 rows, 794200 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [98 rows, 1290600 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [98 rows, 5403 work, replay]
+  guard on grid     : true on 49 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 98 of 98 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        98   50  (- x1 x0)
+        14   41  x0
+        14   41  x1
+        14   43  0
+        14   43  1
+        14   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ (- x1 x0) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 49
+  uniqueness law    : (if T (= (= (+ x2 x0) x1) (= x2 (- x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 343
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 292849
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0269 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    7451836 units, 0.4325 s
+  validate          :      62599 units, 0.0019 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292849, enumeration ledger 1969578
+  discover categories: evaluation 5925476, checking 627312, outcomes 255052, support-comparison 193536, indexing 190256, scheduling 110881, solve-ranking 41513, construction 37143, solve-selection 32634, solve-proposal 15411, enumeration 9858, guard-frame 4116, relational-frame 3528, setup 2981, orientation 2107, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator +   unknown = argument 1   domain GF(7)
+================================================================================
+equation            : (+ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- (:GF 7)) (:VAR 1 (:GF 7)) (:VAR 0 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [98 rows, 794704 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [98 rows, 1283736 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [98 rows, 5403 work, replay]
+  guard on grid     : true on 49 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 98 of 98 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        98   50  (- x1 x0)
+        14   41  x0
+        14   41  x1
+        14   43  0
+        14   43  1
+        14   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ x0 (- x1 x0)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 49
+  uniqueness law    : (if T (= (= (+ x0 x2) x1) (= x2 (- x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 343
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 292849
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0269 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    7446610 units, 0.2944 s
+  validate          :      62599 units, 0.0022 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292849, enumeration ledger 1969578
+  discover categories: evaluation 5922410, checking 625296, outcomes 255052, support-comparison 193536, indexing 190256, scheduling 110737, solve-ranking 41513, construction 37143, solve-selection 32634, solve-proposal 15411, enumeration 9858, guard-frame 4116, relational-frame 3528, setup 2981, orientation 2107, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 0   domain GF(7)
+================================================================================
+equation            : (- z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (+ x0 x1)
+  kernel syntax     : (:APP (:OP :+ (:GF 7)) (:VAR 0 (:GF 7)) (:VAR 1 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [98 rows, 787624 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [98 rows, 1275936 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [98 rows, 5403 work, replay]
+  guard on grid     : true on 49 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 98 of 98 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        98   50  (+ x0 x1)
+        98   50  (+ x1 x0)
+        14   41  x0
+        14   41  x1
+        14   43  0
+        14   43  1
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- (+ x0 x1) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 49
+  uniqueness law    : (if T (= (= (- x2 x0) x1) (= x2 (+ x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 343
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 292843
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0323 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    7441412 units, 0.2931 s
+  validate          :      62599 units, 0.0025 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292843, enumeration ledger 1969578
+  discover categories: evaluation 5914636, checking 627928, outcomes 255052, support-comparison 193536, indexing 190256, scheduling 110646, solve-ranking 41507, construction 37161, solve-selection 32634, solve-proposal 15411, enumeration 9859, guard-frame 4116, relational-frame 3528, setup 2981, orientation 2107, proposal-setup 50, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 1   domain GF(7)
+================================================================================
+equation            : (- k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x0 x1)
+  kernel syntax     : (:APP (:OP :- (:GF 7)) (:VAR 0 (:GF 7)) (:VAR 1 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [98 rows, 794704 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [98 rows, 1283736 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [98 rows, 5403 work, replay]
+  guard on grid     : true on 49 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 98 of 98 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        98   50  (- x0 x1)
+        14   41  x0
+        14   41  x1
+        14   43  0
+        14   43  1
+        14   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- x0 (- x0 x1)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 49
+  uniqueness law    : (if T (= (= (- x0 x2) x1) (= x2 (- x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 343
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 15
+  solver arguments  : attested-p T, unique-p T, work 292844
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0323 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    7446605 units, 0.4129 s
+  validate          :      62599 units, 0.0020 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292844, enumeration ledger 1969578
+  discover categories: evaluation 5922410, checking 625296, outcomes 255052, support-comparison 193536, indexing 190256, scheduling 110737, solve-ranking 41508, construction 37143, solve-selection 32634, solve-proposal 15411, enumeration 9858, guard-frame 4116, relational-frame 3528, setup 2981, orientation 2107, proposal-setup 28, composition 4
+
+================================================================================
+SOLVER  operator *   unknown = argument 0   domain GF(7)
+================================================================================
+equation            : (* z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ (:GF 7)) (:VAR 1 (:GF 7)) (:VAR 0 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 7)) (:VAR 0 (:GF 7)) (:LIT (:GF 7) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [98 rows, 56828 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [84 rows, 1129186 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [98 rows, 11557 work, replay]
+  guard on grid     : true on 42 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      0000000
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 84 of 98 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        84   50  (/ x1 x0)
+        44   50  (* x0 x1)
+        44   50  (* x1 x0)
+        32   41  x1
+        32   50  (+ x1 x1)
+        32   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* (/ x1 x0) x0) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 42
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x2 x0) x1) (= x2 (/ x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 294
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 292759
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0242 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    6556138 units, 0.2668 s
+  validate          :      80002 units, 0.0029 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292759, enumeration ledger 1969146
+  discover categories: evaluation 5338306, checking 340116, outcomes 254672, support-comparison 193428, indexing 189876, scheduling 90321, solve-ranking 41741, construction 37182, solve-selection 32634, solve-proposal 15411, enumeration 9858, guard-frame 4116, relational-frame 3528, setup 2981, orientation 1897, proposal-setup 67, composition 4
+
+================================================================================
+SOLVER  operator *   unknown = argument 1   domain GF(7)
+================================================================================
+equation            : (* k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 98 rows = 49 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ (:GF 7)) (:VAR 1 (:GF 7)) (:VAR 0 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 7)) (:VAR 0 (:GF 7)) (:LIT (:GF 7) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [98 rows, 98762 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [84 rows, 1114036 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [98 rows, 11557 work, replay]
+  guard on grid     : true on 42 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      0000000
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 84 of 98 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        84   50  (/ x1 x0)
+        44   50  (* x0 x1)
+        44   50  (* x1 x0)
+        32   41  x1
+        32   50  (+ x1 x1)
+        32   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x0 (/ x1 x0)) x1) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 42
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (= (* x0 x2) x1) (= x2 (/ x1 x0))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 294
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 292759
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     417132 units, 0.0242 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    6584124 units, 0.2929 s
+  validate          :      80002 units, 0.0019 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 292759, enumeration ledger 1969146
+  discover categories: evaluation 5355912, checking 349804, outcomes 254672, support-comparison 193428, indexing 189876, scheduling 91013, solve-ranking 41741, construction 37182, solve-selection 32634, solve-proposal 15411, enumeration 9858, guard-frame 4116, relational-frame 3528, setup 2981, orientation 1897, proposal-setup 67, composition 4
+
+================================================================================
+SOLVER  operator /   unknown = argument 0   domain GF(7)
+================================================================================
+equation            : (/ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 91 rows = 42 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (* x0 x1)
+  kernel syntax     : (:APP (:OP :* (:GF 7)) (:VAR 0 (:GF 7)) (:VAR 1 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 7)) (:VAR 0 (:GF 7)) (:LIT (:GF 7) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 46 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [91 rows, 746351 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [84 rows, 1129186 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [91 rows, 10738 work, replay]
+  guard on grid     : true on 42 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      0000000
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+      1111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 84 of 91 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        84   50  (* x0 x1)
+        84   50  (* x1 x0)
+        36   50  (/ x1 x0)
+        24   41  x1
+        24   50  (+ x1 x1)
+        24   50  (* x1 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ (* x0 x1) x0) x1) NIL) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 42
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ x2 x0) x1) NIL) (= x2 (* x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 294
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 58
+  solver arguments  : attested-p T, unique-p T, work 290914
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      50677 units, 0.0087 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    8751937 units, 0.3423 s
+  validate          :     100912 units, 0.0017 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 290914, enumeration ledger 1829951
+  discover categories: evaluation 7300994, checking 580580, outcomes 237400, support-comparison 180090, indexing 177280, scheduling 101842, construction 50187, solve-ranking 39393, solve-selection 30303, solve-proposal 28398, enumeration 9859, relational-frame 7098, guard-frame 3822, setup 2792, orientation 1806, proposal-setup 89, composition 4
+
+================================================================================
+SOLVER  operator /   unknown = argument 1   domain GF(7)
+================================================================================
+equation            : (/ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 7 x 7 pairs, values (0 1 2 3 4 5 6)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : T
+solver frame        : 91 rows = 42 forward rows (k, c observed) + 49 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals :ALL, variables x0 x1; body bound 16 bits (description bound 54)
+candidates          : 333 terms enumerated (333 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x0 x1)
+  kernel syntax     : (:APP (:OP :/ (:GF 7)) (:VAR 0 (:GF 7)) (:VAR 1 (:GF 7)))
+  size              : body 12 bits, description 50 bits
+GUARD               : (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 7)) (:VAR 1 (:GF 7)) (:LIT (:GF 7) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := (:GF 7)) (:APP (:OP :/ (:GF 7)) (:VAR 0 (:GF 7)) (:VAR 1 (:GF 7))) (:LIT (:GF 7) 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL)) (:LIT :BOOL NIL))
+  size              : body 98 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x1 0) NIL T)   [91 rows, 97457 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [72 rows, 990740 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL)   [91 rows, 17509 work, replay]
+  guard on grid     : true on 36 of 49 (k, c) pairs; rows k = (0 1 2 3 4 5 6), columns c likewise
+      0000000
+      0111111
+      0111111
+      0111111
+      0111111
+      0111111
+      0111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 72 of 91 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        72   50  (/ x0 x1)
+        24   50  (* x0 x1)
+        24   50  (* x1 x0)
+        24   50  (/ x1 x0)
+        19   43  1
+        19   43  2
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL) (= (if (if (= (/ x0 x1) 0) NIL T) (= (/ x0 (/ x0 x1)) x1) NIL) T) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 49, active 36
+  uniqueness law    : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) T NIL) NIL) (= (if (if (= x2 0) NIL T) (= (/ x0 x2) x1) NIL) (= x2 (/ x0 x1))) T)
+      status :VALIDATED, grade :EXHAUSTIVE, assignments 343, active 252
+  certified-solve-discovery-p : T
+  recorded as       : :solver entry, status :VALIDATED, certificate :EXHAUSTIVE (:WITNESS :UNIQUENESS), unique-p T, certified-p T, bits 110
+  solver arguments  : attested-p T, unique-p T, work 296034
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      50677 units, 0.0087 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    8635747 units, 0.3444 s
+  validate          :     121157 units, 0.0024 s   (validate-arithmetic-solver: exhaustive)
+  kernel's own ledgers: discovery ledger 296034, enumeration ledger 1829519
+  discover categories: evaluation 7457859, checking 316380, outcomes 236758, support-comparison 179712, indexing 176638, scheduling 83669, construction 55641, solve-ranking 39923, solve-proposal 33819, solve-selection 30303, enumeration 9858, relational-frame 6825, guard-frame 3822, setup 2792, orientation 1626, proposal-setup 118, composition 4
+
+================================================================================
+SOLVER  operator +   unknown = argument 0   domain INT
+================================================================================
+equation            : (+ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- :INT) (:VAR 1 :INT) (:VAR 0 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [162 rows, 1249579 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [162 rows, 1901435 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [162 rows, 7931 work, replay]
+  guard on grid     : true on 81 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 162 of 162 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       162   35  (- x1 x0)
+        18   26  x1
+        18   26  0
+        18   35  (+ x0 x1)
+        18   35  (+ x1 x0)
+        18   35  (+ x1 0)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ (- x1 x0) x0) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 79, active 79
+  uniqueness law    : (if T (= (= (+ x2 x0) x1) (= x2 (- x1 x0))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1507
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 15
+  solver arguments  : attested-p NIL, unique-p T, work 130418
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642759 units, 0.0353 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    4786717 units, 0.3085 s
+  validate          :     270099 units, 0.0086 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130418, enumeration ledger 567259
+  discover categories: evaluation 3242131, checking 1095062, scheduling 107529, outcomes 105760, support-comparison 84528, indexing 76780, solve-ranking 15851, construction 14973, solve-selection 14418, enumeration 9640, guard-frame 6764, setup 4405, orientation 3450, relational-frame 3382, solve-proposal 2021, proposal-setup 19, composition 4
+
+================================================================================
+SOLVER  operator +   unknown = argument 1   domain INT
+================================================================================
+equation            : (+ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x1 x0)
+  kernel syntax     : (:APP (:OP :- :INT) (:VAR 1 :INT) (:VAR 0 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [162 rows, 1249889 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [162 rows, 1896235 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [162 rows, 7931 work, replay]
+  guard on grid     : true on 81 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 162 of 162 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       162   35  (- x1 x0)
+        18   26  x1
+        18   26  0
+        18   35  (+ x0 x1)
+        18   35  (+ x1 x0)
+        18   35  (+ x1 0)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (+ x0 (- x1 x0)) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 79, active 79
+  uniqueness law    : (if T (= (= (+ x0 x2) x1) (= x2 (- x1 x0))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1507
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 15
+  solver arguments  : attested-p NIL, unique-p T, work 130418
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642759 units, 0.0353 s   (shared by both positions of +; forward guard T)
+  discover + guard  :    4782817 units, 0.2862 s
+  validate          :     270099 units, 0.0100 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130418, enumeration ledger 567259
+  discover categories: evaluation 3240151, checking 1093270, scheduling 107401, outcomes 105760, support-comparison 84528, indexing 76780, solve-ranking 15851, construction 14973, solve-selection 14418, enumeration 9640, guard-frame 6764, setup 4405, orientation 3450, relational-frame 3382, solve-proposal 2021, proposal-setup 19, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 0   domain INT
+================================================================================
+equation            : (- z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (+ x0 x1)
+  kernel syntax     : (:APP (:OP :+ :INT) (:VAR 0 :INT) (:VAR 1 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [162 rows, 1243324 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [162 rows, 1887461 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [162 rows, 7931 work, replay]
+  guard on grid     : true on 81 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 162 of 162 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       162   35  (+ x0 x1)
+       162   35  (+ x1 x0)
+        18   26  x0
+        18   26  x1
+        18   26  0
+        18   35  (+ x0 0)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- (+ x0 x1) x0) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 79, active 79
+  uniqueness law    : (if T (= (= (- x2 x0) x1) (= x2 (+ x0 x1))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1507
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 15
+  solver arguments  : attested-p NIL, unique-p T, work 130389
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642759 units, 0.0395 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    4777133 units, 0.4043 s
+  validate          :     270099 units, 0.0117 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130389, enumeration ledger 567259
+  discover categories: evaluation 3230438, checking 1097284, scheduling 107422, outcomes 105760, support-comparison 84528, indexing 76780, solve-ranking 15822, construction 14982, solve-selection 14418, enumeration 9641, guard-frame 6764, setup 4405, orientation 3450, relational-frame 3382, solve-proposal 2021, proposal-setup 32, composition 4
+
+================================================================================
+SOLVER  operator -   unknown = argument 1   domain INT
+================================================================================
+equation            : (- k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (- x0 x1)
+  kernel syntax     : (:APP (:OP :- :INT) (:VAR 0 :INT) (:VAR 1 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : T
+  kernel syntax     : (:LIT :BOOL T)
+  size              : body 3 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [162 rows, 1248996 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [162 rows, 1894005 work, search]
+      composed guard replayed against the selected support (check only)
+        -> T   [162 rows, 7931 work, replay]
+  guard on grid     : true on 81 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+      111111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 162 of 162 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       162   35  (- x0 x1)
+        18   26  x0
+        18   26  0
+        18   35  (+ x0 x1)
+        18   35  (+ x0 0)
+        18   35  (+ x1 x0)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if T (= (= (- x0 (- x0 x1)) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 79, active 79
+  uniqueness law    : (if T (= (= (- x0 x2) x1) (= x2 (- x0 x1))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1507
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 15
+  solver arguments  : attested-p NIL, unique-p T, work 130426
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642759 units, 0.0395 s   (shared by both positions of -; forward guard T)
+  discover + guard  :    4776948 units, 0.2464 s
+  validate          :     270099 units, 0.0048 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130426, enumeration ledger 567259
+  discover categories: evaluation 3234634, checking 1092934, scheduling 107377, outcomes 105760, support-comparison 84528, indexing 76780, solve-ranking 15859, construction 14973, solve-selection 14418, enumeration 9640, guard-frame 6764, setup 4405, orientation 3450, relational-frame 3382, solve-proposal 2021, proposal-setup 19, composition 4
+
+================================================================================
+SOLVER  operator *   unknown = argument 0   domain INT
+================================================================================
+equation            : (* z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ :INT) (:VAR 1 :INT) (:VAR 0 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : (if (if (= x0 0) NIL T) (= x1 (* (/ x1 x0) x0)) NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := :INT) (:VAR 0 :INT) (:LIT :INT 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP := :INT) (:VAR 1 :INT) (:APP (:OP :* :INT) (:APP (:OP :/ :INT) (:VAR 1 :INT) (:VAR 0 :INT)) (:VAR 0 :INT))) (:LIT :BOOL NIL))
+  size              : body 69 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [162 rows, 98340 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> (= x1 x2)   [144 rows, 1008435 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) (= x1 (* (/ x1 x0) x0)) NIL)   [162 rows, 22015 work, replay]
+  guard on grid     : true on 40 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      100010001
+      010010010
+      101010101
+      111111111
+      000000000
+      111111111
+      101010101
+      010010010
+      100010001
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 112 of 162 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       112   35  (/ x1 x0)
+        58   35  (* x0 x1)
+        58   35  (* x1 x0)
+        42   26  x1
+        42   35  (+ x1 0)
+        42   35  (+ 0 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) (= x1 (* (/ x1 x0) x0)) NIL) (= (= (* (/ x1 x0) x0) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 65, active 42
+  uniqueness law    : (if (if (if (= x0 0) NIL T) (= x1 (* (/ x1 x0) x0)) NIL) (= (= (* x2 x0) x1) (= x2 (/ x1 x0))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1050
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 81
+  solver arguments  : attested-p NIL, unique-p T, work 130354
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642951 units, 0.0145 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    2792788 units, 0.0796 s
+  validate          :     751515 units, 0.0063 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130354, enumeration ledger 575467
+  discover categories: evaluation 2027765, checking 365840, outcomes 106634, support-comparison 84448, indexing 77654, scheduling 55280, solve-ranking 15834, construction 15019, solve-selection 14418, enumeration 9640, guard-frame 6852, setup 4537, relational-frame 3426, orientation 3334, solve-proposal 2021, proposal-setup 65, composition 21
+
+================================================================================
+SOLVER  operator *   unknown = argument 1   domain INT
+================================================================================
+equation            : (* k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : T   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 162 rows = 81 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x1 x0)
+  kernel syntax     : (:APP (:OP :/ :INT) (:VAR 1 :INT) (:VAR 0 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : (if (if (= x0 0) NIL T) (= x1 (* x0 (/ x1 x0))) NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := :INT) (:VAR 0 :INT) (:LIT :INT 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP := :INT) (:VAR 1 :INT) (:APP (:OP :* :INT) (:VAR 0 :INT) (:APP (:OP :/ :INT) (:VAR 1 :INT) (:VAR 0 :INT)))) (:LIT :BOOL NIL))
+  size              : body 69 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x0 0) NIL T)   [162 rows, 331028 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> (= x1 x2)   [144 rows, 985705 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) (= x1 (* x0 (/ x1 x0))) NIL)   [162 rows, 22015 work, replay]
+  guard on grid     : true on 40 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      100010001
+      010010010
+      101010101
+      111111111
+      000000000
+      111111111
+      101010101
+      010010010
+      100010001
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 112 of 162 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       112   35  (/ x1 x0)
+        58   35  (* x0 x1)
+        58   35  (* x1 x0)
+        42   26  x1
+        42   35  (+ x1 0)
+        42   35  (+ 0 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) (= x1 (* x0 (/ x1 x0))) NIL) (= (= (* x0 (/ x1 x0)) x1) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 65, active 42
+  uniqueness law    : (if (if (if (= x0 0) NIL T) (= x1 (* x0 (/ x1 x0))) NIL) (= (= (* x0 x2) x1) (= x2 (/ x1 x0))) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 1507, active 1050
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate :DERIVED (:UNIQUENESS), unique-p T, certified-p NIL, bits 81
+  solver arguments  : attested-p NIL, unique-p T, work 130354
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :     642951 units, 0.0145 s   (shared by both positions of *; forward guard T)
+  discover + guard  :    3003794 units, 0.0877 s
+  validate          :     751515 units, 0.0057 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130354, enumeration ledger 575467
+  discover categories: evaluation 2156571, checking 442560, outcomes 106634, support-comparison 84448, indexing 77654, scheduling 60760, solve-ranking 15834, construction 15019, solve-selection 14418, enumeration 9640, guard-frame 6852, setup 4537, relational-frame 3426, orientation 3334, solve-proposal 2021, proposal-setup 65, composition 21
+
+================================================================================
+SOLVER  operator /   unknown = argument 0   domain INT
+================================================================================
+equation            : (/ z k) = c, solved for z; k is the known argument (argument 1)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 153 rows = 72 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (* x0 x1)
+  kernel syntax     : (:APP (:OP :* :INT) (:VAR 0 :INT) (:VAR 1 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : (if (if (= x0 0) NIL T) T NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := :INT) (:VAR 0 :INT) (:LIT :INT 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:LIT :BOOL T) (:LIT :BOOL NIL))
+  size              : body 39 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> T   [153 rows, 1193384 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> T   [144 rows, 1703319 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x0 0) NIL T) T NIL)   [153 rows, 15139 work, replay]
+  guard on grid     : true on 72 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      111111111
+      111111111
+      111111111
+      111111111
+      000000000
+      111111111
+      111111111
+      111111111
+      111111111
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 144 of 153 rows; 2 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+       144   35  (* x0 x1)
+       144   35  (* x1 x0)
+        72   35  (/ x1 x0)
+        56   26  x1
+        56   35  (+ x1 0)
+        56   35  (+ 0 x1)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ (* x0 x1) x0) x1) NIL) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 53, active 46
+  uniqueness law    : (if (if (if (= x0 0) NIL T) T NIL) (= (if (if (= x0 0) NIL T) (= (/ x2 x0) x1) NIL) (= x2 (* x0 x1))) T)
+      status :REFUTED, grade NIL, assignments 1419, active 10
+      counterexample (k c z) = (-3 1 -4)
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate NIL NIL, unique-p NIL, certified-p NIL, bits 51
+  solver arguments  : attested-p NIL, unique-p NIL, work 130357
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      77993 units, 0.0054 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    5130432 units, 0.2081 s
+  validate          :     182657 units, 0.0037 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 130357, enumeration ledger 525829
+  discover categories: evaluation 3660043, checking 1039044, scheduling 100506, outcomes 98268, support-comparison 79862, indexing 70908, construction 17592, solve-ranking 15040, solve-selection 13617, enumeration 9641, relational-frame 8030, guard-frame 6286, solve-proposal 4602, setup 4012, orientation 2916, proposal-setup 61, composition 4
+
+================================================================================
+SOLVER  operator /   unknown = argument 1   domain INT
+================================================================================
+equation            : (/ k z) = c, solved for z; k is the known argument (argument 0)
+variables           : x0 = k (known argument), x1 = c (result)
+forward grid        : 9 x 9 pairs, values (-4 -3 -2 -1 0 1 2 3 4)
+forward definedness : (if (= x1 0) NIL T)   [learned, over x0 = argument 0, x1 = argument 1]
+forward exhaustive  : NIL
+solver frame        : 153 rows = 72 forward rows (k, c observed) + 81 query rows (k, c in grid x grid)
+answer language     : operators (:+ :- :* :/), literals (-1 0 1), variables x0 x1; body bound 16 bits (description bound 39)
+candidates          : 89 terms enumerated (89 of the domain type); job mode :ENUMERATION
+ANSWER TERM         : (/ x0 x1)
+  kernel syntax     : (:APP (:OP :/ :INT) (:VAR 0 :INT) (:VAR 1 :INT))
+  size              : body 12 bits, description 35 bits
+GUARD               : (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) (= x1 (/ x0 (/ x0 x1))) NIL) NIL)
+  kernel syntax     : (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := :INT) (:VAR 1 :INT) (:LIT :INT 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP :IF :BOOL) (:APP (:OP :IF :BOOL) (:APP (:OP := :INT) (:APP (:OP :/ :INT) (:VAR 0 :INT) (:VAR 1 :INT)) (:LIT :INT 0)) (:LIT :BOOL NIL) (:LIT :BOOL T)) (:APP (:OP := :INT) (:VAR 1 :INT) (:APP (:OP :/ :INT) (:VAR 0 :INT) (:APP (:OP :/ :INT) (:VAR 0 :INT) (:VAR 1 :INT)))) (:LIT :BOOL NIL)) (:LIT :BOOL NIL))
+  size              : body 114 bits
+  learned parts     :
+      where the answer term is defined (over k, c)
+        -> (if (= x1 0) NIL T)   [153 rows, 114806 work, search]
+      does the forward replay equal c (over x0 = k, x1 = c, x2 = replayed value)
+        -> (= x1 x2)   [80 rows, 566293 work, search]
+      composed guard replayed against the selected support (check only)
+        -> (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) (= x1 (/ x0 (/ x0 x1))) NIL) NIL)   [153 rows, 27679 work, replay]
+  guard on grid     : true on 32 of 81 (k, c) pairs; rows k = (-4 -3 -2 -1 0 1 2 3 4), columns c likewise
+      101101101
+      010101010
+      001101100
+      000101000
+      000000000
+      000101000
+      001101100
+      010101010
+      101101101
+selection           : the term satisfying most rows wins, ties by smaller description, then enumeration order
+  support           : 72 of 153 rows; 1 terms share exactly this support
+  top of ranking    : (rows satisfied, description bits, term)
+        72   35  (/ x0 x1)
+        40   35  (* x0 x1)
+        40   35  (* x1 x0)
+        33   38  (+ x0 -1)
+        33   38  (+ x0 1)
+        33   38  (+ -1 x0)
+  recomputed top = kernel's answer term: T
+CERTIFICATION (a solver is two laws)
+  witness law       : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) (= x1 (/ x0 (/ x0 x1))) NIL) NIL) (= (if (if (= (/ x0 x1) 0) NIL T) (= (/ x0 (/ x0 x1)) x1) NIL) T) T)
+      status :CONJECTURE, grade :SAMPLED, assignments 53, active 28
+  uniqueness law    : (if (if (if (= x1 0) NIL T) (if (if (= (/ x0 x1) 0) NIL T) (= x1 (/ x0 (/ x0 x1))) NIL) NIL) (= (if (if (= x2 0) NIL T) (= (/ x0 x2) x1) NIL) (= x2 (/ x0 x1))) T)
+      status :REFUTED, grade NIL, assignments 1419, active 2
+      counterexample (k c z) = (-4 1 -3)
+  certified-solve-discovery-p : NIL
+  recorded as       : :solver entry, status :CONJECTURE, certificate NIL NIL, unique-p NIL, certified-p NIL, bits 126
+  solver arguments  : attested-p NIL, unique-p NIL, work 129415
+WORK (ledger units charged to any ledger) and wall time
+  observe relation  :      77993 units, 0.0054 s   (shared by both positions of /; forward guard (if (= x1 0) NIL T))
+  discover + guard  :    2987909 units, 0.0877 s
+  validate          :     295116 units, 0.0028 s   (integer-solver-held-out: sampled)
+  kernel's own ledgers: discovery ledger 129415, enumeration ledger 524105
+  discover categories: evaluation 2379691, checking 235136, outcomes 97412, support-comparison 79592, indexing 70052, scheduling 44154, construction 18321, solve-ranking 15015, solve-selection 13617, enumeration 9640, relational-frame 7572, guard-frame 6270, solve-proposal 5288, setup 3988, orientation 2040, proposal-setup 100, composition 21
+
+================================================================================
+TOTAL over the 24 discoveries (12 relations observed, 24 solvers discovered and validated):
+  122728215 ledger units, 5.693 s wall (metered run; the meter adds overhead, see logs/x2-time.log)
+Per domain (8 solvers each): all ledgers | discovery ledger + enumeration ledger only | wall
+  GF(5)      22373065 |    5515907 | 1.048 s
+  GF(7)      62248951 |   17819925 | 2.789 s
+  INT        38106199 |    5512035 | 1.857 s

@@ -1,0 +1,19 @@
+
+1. c = (at k u), solved for u. Table: 238 rows (60 sequences, every index).
+  dependency of u on (k, c): share 0.408. Rows where its mask agrees with ONLY-POSITION: 238 of 238
+  at-answer: solved, 20,000,000 cells, 0.8 s
+    program (if (= c (at k 0)) 0 (- 1 (mod (* c c) (- 1 (length k)))))
+    right on 50 of 85 other rows of the table
+  at-guard: underdetermined, 228,805 cells, 0.0 s
+    program (< (try (at k c) 0) (at k 0))
+    right on 127 of 222 other rows of the table
+
+2. c = (gather k (where (length k) keep)), solved for keep at each position i of k.
+  Table: 534 rows of (k, kept), 2198 rows unnested over positions.
+  dependency of keep on (k, c, i): share 0.696. Rows where its mask agrees with KEPT-POSITIONS: 2198 of 2198
+  keep-answer: unsolved, 20,000,000 cells, 0.6 s
+    program none
+    right on nil of 1506 other rows of the table
+  keep-guard: unsolved, 20,000,000 cells, 0.6 s
+    program none
+    right on nil of 2174 other rows of the table

@@ -1,0 +1,20 @@
+P2 [spectral-floor  ] tasks= 80 | sound= 30  imp= 0  undet= 0  unsolved= 50 | search=1,011,356,155  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=1,011,356,155 | 5.1s
+   [spectral-40     ] n= 40 | sound=  6  imp= 0  undet= 0  unsolved= 34 | search=  568,781,262 (mean=14,219,532/task)
+   [spectral-wht    ] n= 20 | sound=  0  imp= 0  undet= 0  unsolved= 20 | search=  300,000,475 (mean=15,000,024/task)
+   [spectral-diff   ] n= 20 | sound=  6  imp= 0  undet= 0  unsolved= 14 | search=  268,780,787 (mean=13,439,039/task)
+   [control-40      ] n= 40 | sound= 24  imp= 0  undet= 0  unsolved= 16 | search=  442,574,893 (mean=11,064,372/task)
+P2 [spectral-ladder1] tasks= 80 | sound= 20  imp= 0  undet= 0  unsolved= 60 | search=1,026,206,334  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=1,026,206,334 | 27.9s
+   [spectral-40     ] n= 40 | sound= 16  imp= 0  undet= 0  unsolved= 24 | search=  441,111,486 (mean=11,027,787/task)
+   [spectral-wht    ] n= 20 | sound=  0  imp= 0  undet= 0  unsolved= 20 | search=  300,000,475 (mean=15,000,024/task)
+   [spectral-diff   ] n= 20 | sound= 16  imp= 0  undet= 0  unsolved=  4 | search=  141,111,011 (mean=7,055,551/task)
+   [control-40      ] n= 40 | sound=  4  imp= 0  undet= 0  unsolved= 36 | search=  585,094,848 (mean=14,627,371/task)
+P2 [spectral-p2     ] tasks= 80 | sound= 65  imp= 0  undet= 0  unsolved= 15 | search=  442,127,170  learn=1,335,682 (reorient=1,335,682, vocab=0, rec=0)  TOTAL=  443,462,852 | 3.2s
+   [spectral-40     ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=    1,587,154 (mean=   39,679/task)
+   [spectral-wht    ] n= 20 | sound= 20  imp= 0  undet= 0  unsolved=  0 | search=    1,259,873 (mean=   62,994/task)
+   [spectral-diff   ] n= 20 | sound= 20  imp= 0  undet= 0  unsolved=  0 | search=      327,281 (mean=   16,364/task)
+   [control-40      ] n= 40 | sound= 25  imp= 0  undet= 0  unsolved= 15 | search=  440,540,016 (mean=11,013,500/task)
+P2 [spectral-ceiling] tasks= 80 | sound= 65  imp= 0  undet= 0  unsolved= 15 | search=  441,972,930  learn=        0 (reorient=0, vocab=0, rec=0)  TOTAL=  441,972,930 | 3.1s
+   [spectral-40     ] n= 40 | sound= 40  imp= 0  undet= 0  unsolved=  0 | search=    1,432,914 (mean=   35,823/task)
+   [spectral-wht    ] n= 20 | sound= 20  imp= 0  undet= 0  unsolved=  0 | search=    1,232,353 (mean=   61,618/task)
+   [spectral-diff   ] n= 20 | sound= 20  imp= 0  undet= 0  unsolved=  0 | search=      200,561 (mean=   10,028/task)
+   [control-40      ] n= 40 | sound= 25  imp= 0  undet= 0  unsolved= 15 | search=  440,540,016 (mean=11,013,500/task)
