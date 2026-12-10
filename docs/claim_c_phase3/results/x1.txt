@@ -11,7 +11,7 @@ of the 187 baseline equations: 187 have both sides in one class of the store; 18
 baseline classes kept whole and apart: all
 
 === 2. Distributivity (x0 x1 x2 with + and *, no literals, four leaves) ===
-the store: 274 classes, 755 collisions, 27,702 cells, 0.020 s (baseline: 274 classes, 3,203 equations, 6,831,983 ledger units, 0.075 s)
+the store: 274 classes, 755 collisions, 27,702 cells, 0.016 s (baseline: 274 classes, 3,203 equations, 6,831,983 ledger units, 0.075 s)
 the baseline's 3203 equations at this bound: 3203 have both sides in one class; 3203 follow from the store's collisions
 distributivity: one class t; stated by the store as a collision: (+ (* x0 x1) (* x0 x2)) = (* x0 (+ x1 x2)); certified on all 27 assignments: certified
 laws kept after dropping instances of earlier laws: 47 of 755 collisions
@@ -34,17 +34,17 @@ Reading 3 (one column for each tree): what classes alone save over an enumerator
 === 4. What is kept ===
 Bytes are the growth of the heap from before the bank is made to after it is enumerated, with garbage
 collected and the table of terms rebuilt at both readings.
-x0 x1 x2, + *, 4 leaves: 1,026 candidates evaluated; 274 classes kept, each with one column and one term; 166,032 bytes, 606 for each class. Baseline: 3,477 trees kept, 2.85 MB
-x0 x1 x2, + *, 5 leaves: 5,862 candidates evaluated; 1,241 classes kept, each with one column and one term; 727,424 bytes, 586 for each class. Baseline: 57,909 trees kept, 47.9 MB
-x0 x1 x2, + *, 6 leaves: 32,202 candidates evaluated; 5,802 classes kept, each with one column and one term; 3,248,112 bytes, 560 for each class. Baseline: not run
+x0 x1 x2, + *, 4 leaves: 1,026 candidates evaluated; 274 classes kept, each with one column and one term; 185,136 bytes, 676 for each class. Baseline: 3,477 trees kept, 2.85 MB
+x0 x1 x2, + *, 5 leaves: 5,862 candidates evaluated; 1,241 classes kept, each with one column and one term; 706,656 bytes, 569 for each class. Baseline: 57,909 trees kept, 47.9 MB
+x0 x1 x2, + *, 6 leaves: 32,202 candidates evaluated; 5,802 classes kept, each with one column and one term; 3,240,368 bytes, 558 for each class. Baseline: not run
 
 === 5. What pruning by laws already found adds on top of classes ===
 A candidate is skipped, before it is evaluated, when a law already kept rewrites it at the root.
 Times are the best of five runs. The time of pruning includes collecting the laws that it prunes by;
 the time of classes alone includes no laws. The time of collecting laws without pruning by them is given beside it.
 4 leaves: classes alone 1,026 candidates, 27,702 cells, 0.0000 s (0.0160 s when the laws are collected as well). With pruning 322 evaluated and 704 skipped, 8,694 cells, 0.0000 s, 46 laws kept. Same classes: yes. Cells 3.2x fewer; both too short to time. Against the baseline, like for like: 31.6x.
-5 leaves: classes alone 5,862 candidates, 158,274 cells, 0.0000 s (0.2760 s when the laws are collected as well). With pruning 1,466 evaluated and 4,396 skipped, 39,582 cells, 0.0280 s, 185 laws kept. Same classes: yes. Cells 4.0x fewer; 0.028 s with pruning against 0.000 s for classes alone (the clock ticks every 0.004 s). Against the baseline, like for like: 155.5x.
-6 leaves: classes alone 32,202 candidates, 869,454 cells, 0.0120 s (5.7560 s when the laws are collected as well). With pruning 7,030 evaluated and 25,172 skipped, 189,810 cells, 0.4320 s, 1038 laws kept. Same classes: yes. Cells 4.6x fewer; 0.432 s with pruning against 0.012 s for classes alone (the clock ticks every 0.004 s).
+5 leaves: classes alone 5,862 candidates, 158,274 cells, 0.0000 s (0.2800 s when the laws are collected as well). With pruning 1,466 evaluated and 4,396 skipped, 39,582 cells, 0.0320 s, 185 laws kept. Same classes: yes. Cells 4.0x fewer; 0.032 s with pruning against 0.000 s for classes alone (the clock ticks every 0.004 s). Against the baseline, like for like: 155.5x.
+6 leaves: classes alone 32,202 candidates, 869,454 cells, 0.0120 s (5.8359 s when the laws are collected as well). With pruning 7,030 evaluated and 25,172 skipped, 189,810 cells, 0.4320 s, 1038 laws kept. Same classes: yes. Cells 4.6x fewer; 0.432 s with pruning against 0.012 s for classes alone (the clock ticks every 0.004 s).
 
 GATE X1
   the 187 equations: all in the store's classes and implied by its collision equations
@@ -58,6 +58,6 @@ GATE X1
      x0 x1 x2, + *, 4 leaves        246.6x by the ledger,    9.9x like for like,   3.4x against one column for each tree
      x0 x1 x2, + *, 5 leaves        855.7x by the ledger,   38.9x like for like,   9.9x against one column for each tree
   memory: one column and one term for each class; candidates that collide are not kept
-  pruning by laws already found, on top of classes: 4 leaves 3.2x fewer cells, both too short to time; 5 leaves 4.0x fewer cells, 0.028 s with pruning against 0.000 s for classes alone (the clock ticks every 0.004 s); 6 leaves 4.6x fewer cells, 0.432 s with pruning against 0.012 s for classes alone (the clock ticks every 0.004 s)
+  pruning by laws already found, on top of classes: 4 leaves 3.2x fewer cells, both too short to time; 5 leaves 4.0x fewer cells, 0.032 s with pruning against 0.000 s for classes alone (the clock ticks every 0.004 s); 6 leaves 4.6x fewer cells, 0.432 s with pruning against 0.012 s for classes alone (the clock ticks every 0.004 s)
   like for like, the work is 10x less at 4 of the 7 bounds measured (least 2.6x)
   passed: the 187 equations, distributivity, and the same classes with pruning as without

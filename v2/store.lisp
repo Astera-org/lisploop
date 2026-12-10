@@ -115,6 +115,217 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
         (dotimes (r n) (setf (svref mask r) (svref single (svref groups r))))
         (values mask (if (zerop n) 1 (/ (count t mask) n)))))))
 
+;;; --- 1-WL colour refinement and capped cross-space map search (X9) ---
+;;;
+;;; A relational domain is a node SPACE together with initial unary attribute columns INIT-COLS and
+;;; a list of binary incidence RELATIONS ((FROM-MAP . TO-MAP) ...), where FROM-MAP and TO-MAP are
+;;; (:row node-space) columns on an edge/incidence space (docs/plan_v2c.md section 5.9;
+;;; docs/research/cross-space.md section M3; docs/claim_c_audit.md section 10.3).
+;;;
+;;; One 1-WL round pulls node colours to each incidence space via REINDEX, gathers neighbour colour
+;;; multisets back to nodes via COLLECT, sorts each multiset into a (:seq :int) column, and
+;;; partitions (own-colour, neighbour-multisets) with GROUP-ROWS, ranking groups canonically so
+;;; colour IDs and motif signatures are invariant under arbitrary node and edge permutations
+;;; (docs/claim_c_reflection_plan.md section 5 Phase 4.2). When ambiguous orbits remain,
+;;; FIND-SPACE-MAP branches on the smallest colour class >= 2 under an isolated backtrack cap
+;;; and ledger work limit (docs/plan_v2c.md section 10 Risk 11).
+
+(defun canonical-cell-tag (v)
+  (cond ((status-p v) 0)
+        ((or (null v) (eq v t)) 1)
+        ((integerp v) 2)
+        ((or (symbolp v) (stringp v)) 3)
+        ((simple-vector-p v) 4)
+        (t 5)))
+
+(defun canonical-cell< (a b)
+  "Deterministic strict total order on non-CELL= store cells for canonical 1-WL colour ranking."
+  (unless (cell= a b)
+    (let ((ta (canonical-cell-tag a)) (tb (canonical-cell-tag b)))
+      (if (/= ta tb)
+          (< ta tb)
+          (case ta
+            (1 (and (null a) (eq b t)))
+            (2 (< a b))
+            (3 (string< (string a) (string b)))
+            (4 (if (/= (length a) (length b))
+                   (< (length a) (length b))
+                   (loop for x across a for y across b
+                         unless (cell= x y) return (canonical-cell< x y))))
+            (t (string< (prin1-to-string a) (prin1-to-string b))))))))
+
+(defun canonical-tuple< (t1 t2)
+  (loop for a in t1 for b in t2
+        unless (cell= a b) return (canonical-cell< a b)))
+
+(defun rank-canonical-groups (columns n ledger)
+  "Partition N rows by COLUMNS via GROUP-ROWS and assign canonical lexicographic group IDs 0..K-1.
+Returns (VALUES COLORS K SORTED-KEYS COUNTS)."
+  (when (zerop n)
+    (return-from rank-canonical-groups (values #() 0 #() #())))
+  (when (null columns)
+    (return-from rank-canonical-groups
+      (values (make-array n :initial-element 0) 1 (vector '()) (vector n))))
+  (charge ledger :wl (* n (length columns)))
+  (multiple-value-bind (groups k) (group-rows columns n)
+    (let ((reps (make-array k :initial-element nil)))
+      (dotimes (r n)
+        (let ((g (svref groups r)))
+          (unless (svref reps g)
+            (setf (svref reps g) (mapcar (lambda (c) (svref c r)) columns)))))
+      (let* ((order (sort (loop for g below k collect g)
+                          (lambda (g1 g2) (canonical-tuple< (svref reps g1) (svref reps g2)))))
+             (old-to-rank (make-array k))
+             (sorted-keys (make-array k))
+             (counts (make-array k :initial-element 0))
+             (colors (make-array n)))
+        (loop for old in order for rank from 0 do
+          (setf (svref old-to-rank old) rank
+                (svref sorted-keys rank) (svref reps old)))
+        (dotimes (r n (values colors k sorted-keys counts))
+          (let ((rk (svref old-to-rank (svref groups r))))
+            (setf (svref colors r) rk)
+            (incf (svref counts rk))))))))
+
+(defun wl-channel-column (n colors from-map to-map ledger)
+  "Pull node COLORS along TO-MAP, COLLECT back along FROM-MAP onto N nodes, and sort each node's
+neighbour colour multiset into a canonical (:seq :int) column."
+  (let* ((m (length from-map))
+         (eff-from (if (some #'status-p to-map)
+                       (map 'simple-vector (lambda (u v) (if (status-p v) *none* u)) from-map to-map)
+                       from-map))
+         (raw (collect eff-from n (reindex to-map colors))))
+    (charge ledger :wl (+ (* 2 m) n))
+    (map 'simple-vector (lambda (s) (sort (copy-seq s) #'<)) raw)))
+
+(defun wl-round (n colors relations ledger)
+  "Execute one 1-WL colour refinement round over RELATIONS ((FROM-MAP . TO-MAP) ...)."
+  (let ((channels (loop for (from-map . to-map) in relations
+                        collect (wl-channel-column n colors from-map to-map ledger))))
+    (rank-canonical-groups (cons colors channels) n ledger)))
+
+(defun wl-sexp (x)
+  "Convert any vectors in X to lists so canonical 1-WL signatures compare structurally under EQUAL."
+  (cond ((simple-vector-p x) (map 'list #'wl-sexp x))
+        ((consp x) (mapcar #'wl-sexp x))
+        (t x)))
+
+(defun wl-refine (space init-cols relations &key (ledger (make-ledger)))
+  "Refine SPACE under 1-WL from INIT-COLS across RELATIONS until the partition stabilizes.
+Returns (VALUES COLORS NUM-CLASSES CANONICAL-SIGNATURE ROUNDS), where CANONICAL-SIGNATURE is a
+pure s-expression list invariant under row/edge permutations (usable in :TEST 'EQUAL hash tables)."
+  (let ((n (space-n space)))
+    (when (zerop n)
+      (return-from wl-refine (values #() 0 '(0 () () ()) 0)))
+    (multiple-value-bind (colors k init-keys counts) (rank-canonical-groups init-cols n ledger)
+      (declare (ignore counts))
+      (loop for rounds from 1 do
+        (multiple-value-bind (next-colors next-k step-keys next-counts)
+            (wl-round n colors relations ledger)
+          (when (= next-k k)
+            (return (values next-colors next-k
+                            (wl-sexp (list n init-keys step-keys next-counts))
+                            rounds)))
+          (setf colors next-colors k next-k))))))
+
+(defun pick-ambiguous-color (counts)
+  "Index of the smallest colour class in COUNTS with at least 2 rows (lowest ID on ties), or NIL."
+  (let ((best nil))
+    (dotimes (c (length counts) best)
+      (let ((cnt (svref counts c)))
+        (when (and (> cnt 1) (or (null best) (< cnt (svref counts best))))
+          (setf best c))))))
+
+(defun verify-relation-map-p (perm d-src d-dst c-src c-dst)
+  "Check via REINDEX that PERM : dom -> cod maps edge multiset (D-SRC, D-DST) onto (C-SRC, C-DST)."
+  (let ((m (length d-src)))
+    (and (= m (length c-src))
+         (let ((msrc (reindex d-src perm))
+               (mdst (reindex d-dst perm))
+               (tab (make-hash-table :test 'equal)))
+           (dotimes (e m) (incf (gethash (cons (svref msrc e) (svref mdst e)) tab 0)))
+           (dotimes (e m) (decf (gethash (cons (svref c-src e) (svref c-dst e)) tab 0)))
+           (loop for cnt being the hash-values of tab always (zerop cnt))))))
+
+(defun verify-space-map (n perm dom-init cod-init dom-rels cod-rels ledger)
+  "Verify that bijection PERM : (:row cod-space) preserves all INIT-COLS and incidence RELATIONS."
+  (charge ledger :wl (+ (* n (max 1 (length dom-init)))
+                        (loop for rel in dom-rels sum (* 2 (length (car rel))))))
+  (and (every (lambda (dc cc) (col= dc (reindex perm cc))) dom-init cod-init)
+       (every (lambda (dr cr) (verify-relation-map-p perm (car dr) (cdr dr) (car cr) (cdr cr)))
+              dom-rels cod-rels)))
+
+(defun wl-refine-pair (n cg ch ncol dom-rels cod-rels ledger)
+  "Synchronized 1-WL refinement on (CG, DOM-RELS) and (CH, COD-RELS); returns (VALUES CG CH K COUNTS ROUNDS)
+or NIL immediately when canonical key palettes or class histograms diverge."
+  (loop for r from 1 do
+    (multiple-value-bind (ng kg keys-g cnt-g) (wl-round n cg dom-rels ledger)
+      (multiple-value-bind (nh kh keys-h cnt-h) (wl-round n ch cod-rels ledger)
+        (unless (and (= kg kh) (equalp keys-g keys-h) (equalp cnt-g cnt-h))
+          (return nil))
+        (when (= kg ncol)
+          (return (values ng nh kg cnt-g r)))
+        (setf cg ng ch nh ncol kg)))))
+
+(defun discrete-bijection (n ncol cg ch)
+  (let ((inv (make-array ncol)) (perm (make-array n)))
+    (dotimes (v n) (setf (svref inv (svref ch v)) v))
+    (dotimes (u n perm) (setf (svref perm u) (svref inv (svref cg u))))))
+
+(defun same-space-shape-p (dom-space cod-space dom-init cod-init dom-rels cod-rels)
+  (and (= (space-n dom-space) (space-n cod-space))
+       (= (length dom-init) (length cod-init))
+       (= (length dom-rels) (length cod-rels))
+       (every (lambda (dr cr) (= (length (car dr)) (length (car cr)))) dom-rels cod-rels)))
+
+(defun find-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
+                       &key (max-backtracks 4096) (ledger (make-ledger)))
+  "Find an attribute- and relation-preserving bijection (:row COD-SPACE) on DOM-SPACE via 1-WL
+colour refinement + smallest-orbit individualization and backtracking, capped at MAX-BACKTRACKS
+(docs/plan_v2c.md section 5.9, section 10 Risk 11; docs/research/cross-space.md section M3)."
+  (let ((n (space-n dom-space)))
+    (unless (same-space-shape-p dom-space cod-space dom-init cod-init dom-rels cod-rels)
+      (return-from find-space-map
+        (list :status :not-isomorphic :map nil :rounds0 0 :classes0 0 :unique0 0
+              :rounds 0 :individualizations 0 :backtracks 0)))
+    (when (zerop n)
+      (return-from find-space-map
+        (list :status :isomorphic :map #() :rounds0 0 :classes0 0 :unique0 0
+              :rounds 0 :individualizations 0 :backtracks 0)))
+    (multiple-value-bind (cg0 kg0 ik-g cnt-g) (rank-canonical-groups dom-init n ledger)
+      (multiple-value-bind (ch0 kh0 ik-h cnt-h) (rank-canonical-groups cod-init n ledger)
+        (unless (and (= kg0 kh0) (equalp ik-g ik-h) (equalp cnt-g cnt-h))
+          (return-from find-space-map
+            (list :status :not-isomorphic :map nil :rounds0 0 :classes0 0 :unique0 0
+                  :rounds 0 :individualizations 0 :backtracks 0)))
+        (let ((first-pass t) (r0 0) (k0 0) (u0 0) (rounds 0) (indiv 0) (back 0) (cutoff nil))
+          (labels ((dfs (cg ch ncol)
+                     (multiple-value-bind (ng nh k cnt r) (wl-refine-pair n cg ch ncol dom-rels cod-rels ledger)
+                       (incf rounds (or r 1))
+                       (when first-pass
+                         (setf first-pass nil r0 (or r 1) k0 (or k 0) u0 (if cnt (count 1 cnt) 0)))
+                       (when ng
+                         (let ((cls (pick-ambiguous-color cnt)))
+                           (if (null cls)
+                               (let ((cand (discrete-bijection n k ng nh)))
+                                 (and (verify-space-map n cand dom-init cod-init dom-rels cod-rels ledger) cand))
+                               (let ((u (position cls ng)))
+                                 (dotimes (v n nil)
+                                   (when (= (svref nh v) cls)
+                                     (incf indiv)
+                                     (let ((cg1 (copy-seq ng)) (ch1 (copy-seq nh)))
+                                       (setf (svref cg1 u) k (svref ch1 v) k)
+                                       (let ((hit (dfs cg1 ch1 (1+ k))))
+                                         (when (or hit cutoff) (return hit)))
+                                       (incf back)
+                                       (when (> back max-backtracks)
+                                         (setf cutoff t)
+                                         (return nil))))))))))))
+            (let ((perm (dfs cg0 ch0 kg0)))
+              (list :status (cond (perm :isomorphic) (cutoff :cutoff) (t :not-isomorphic))
+                    :map perm :rounds0 r0 :classes0 k0 :unique0 u0
+                    :rounds rounds :individualizations indiv :backtracks back))))))))
+
 ;;; --- classes and banks ---
 
 (defstruct (cls (:constructor %make-cls))

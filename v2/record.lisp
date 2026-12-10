@@ -47,7 +47,7 @@
 ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
 
 (defparameter *route-names*
-  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law)
+  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton)
   "The names of the routes, in the order of their numbers in the record of a search. A new route
 is added at the end, so that the others keep their numbers.")
 

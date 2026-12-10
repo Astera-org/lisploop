@@ -416,3 +416,131 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
     (when ktable
       (maphash (lambda (k v) (declare (ignore k)) (incf total (cdr v))) ktable))
     total))
+
+;;; --- Operator-table analogies / homomorphisms (docs/plan_v2c.md §11.1 Gate X9; docs/research/cross-space.md §M2) ---
+;;;
+;;; A homomorphism f : (T1, op1) -> (T2, op2) satisfies f(op1(a, b)) = op2(f(a), f(b)).
+;;; Deduplicating {a_i} U {b_i} U {op1(a_i, b_i)} with GROUP-ROWS builds one probe base SPACE with
+;;; three (:row base) maps (MAP-A, MAP-B, MAP-C), so every unary class f enumerated in FBANK is
+;;; evaluated once and pulled via REINDEX across all operator pairs, rejecting non-homomorphisms
+;;; by 1-row early counterexample exit without unsound flag pre-filters (cross-space.md §M2).
+
+(defun analogy-probe-maps (op1-inst a-col b-col ledger)
+  "Evaluate C = OP1(A, B), keep value-only rows, and build (VALUES BASE-SPACE BASE-COL MAP-A MAP-B MAP-C N)."
+  (let* ((raw-n (length a-col))
+         (raw-c (make-array raw-n)))
+    (multiple-value-bind (hash any extra) (apply-op-column op1-inst (list a-col b-col) raw-c raw-n)
+      (declare (ignore hash any))
+      (charge ledger :analogy (+ raw-n extra)))
+    (let ((keep (loop for i below raw-n
+                      unless (or (status-p (svref a-col i))
+                                 (status-p (svref b-col i))
+                                 (status-p (svref raw-c i)))
+                        collect i)))
+      (when keep
+        (let* ((n (length keep))
+               (va (map 'simple-vector (lambda (i) (svref a-col i)) keep))
+               (vb (map 'simple-vector (lambda (i) (svref b-col i)) keep))
+               (vc (map 'simple-vector (lambda (i) (svref raw-c i)) keep))
+               (all (concatenate 'simple-vector va vb vc)))
+          (charge ledger :analogy (* 3 n))
+          (multiple-value-bind (groups nbase) (group-rows (list all) (* 3 n))
+            (let ((base-col (make-array nbase :initial-element *none*)))
+              (dotimes (k (* 3 n))
+                (let ((g (svref groups k)))
+                  (when (none-p (svref base-col g)) (setf (svref base-col g) (svref all k)))))
+              (values (make-space nbase :name :analogy-base) base-col
+                      (subseq groups 0 n) (subseq groups n (* 2 n)) (subseq groups (* 2 n) (* 3 n))
+                      n))))))))
+
+(defun shuffled-row-order (n seed)
+  (let ((rs (sb-ext:seed-random-state seed))
+        (order (make-array n)))
+    (dotimes (i n) (setf (svref order i) i))
+    (loop for i from (1- n) downto 1
+          do (rotatef (svref order i) (svref order (random (1+ i) rs))))
+    order))
+
+(defun homomorphism-holds-on-order-p (op2-fn fa fb fz order ledger)
+  "Test FZ[i] = OP2(FA[i], FB[i]) along shuffled ORDER with 1-row early counterexample exit."
+  (let ((checked 0))
+    (loop for idx across order do
+      (incf checked)
+      (let* ((*spent* 0) (*fuel* *cell-fuel*)
+             (rhs (funcall op2-fn (svref fa idx) (svref fb idx))))
+        (charge ledger :analogy (1+ *spent*))
+        (when (or (status-p rhs) (not (cell= (svref fz idx) rhs)))
+          (return-from homomorphism-holds-on-order-p (values nil checked)))))
+    (values t checked)))
+
+(defun verify-homomorphism-fresh-p (f-term op1-inst op2-inst fresh-a fresh-b ledger)
+  "Verify f(op1(a, b)) = op2(f(a), f(b)) on FRESH-A, FRESH-B via RUN-TERM."
+  (let ((m (length fresh-a))
+        (op1-fn (op-fn op1-inst))
+        (op2-fn (op-fn op2-inst)))
+    (dotimes (i m t)
+      (let* ((a (svref fresh-a i)) (b (svref fresh-b i))
+             (*spent* 0) (*fuel* *cell-fuel*)
+             (ab (funcall op1-fn a b)))
+        (charge ledger :analogy (1+ *spent*))
+        (unless (status-p ab)
+          (multiple-value-bind (fa wa) (run-term f-term (list (cons 'x a)))
+            (multiple-value-bind (fb wb) (run-term f-term (list (cons 'x b)))
+              (multiple-value-bind (fab wab) (run-term f-term (list (cons 'x ab)))
+                (charge ledger :analogy (+ wa wb wab 1))
+                (when (or (status-p fa) (status-p fb) (status-p fab)) (return nil))
+                (let* ((*spent* 0) (*fuel* *cell-fuel*)
+                       (rhs (funcall op2-fn fa fb)))
+                  (charge ledger :analogy *spent*)
+                  (unless (and (not (status-p rhs)) (cell= fab rhs))
+                    (return nil)))))))))))
+
+(defun discover-operator-analogies (op1 ops2 domain-type codomain-type pair-cols
+                                    &key (grammar '(+ - * < = if length at fold tabulate))
+                                      (constants '(0 1 2)) (max-size 4)
+                                      fresh-cols (ledger (make-ledger)) (budget 500000))
+  "Discover non-constant unary VM terms f : DOMAIN-TYPE -> CODOMAIN-TYPE satisfying
+f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early exit
+(docs/plan_v2c.md section 11.1 Gate X9; docs/research/cross-space.md section M2)."
+  (let ((op1-inst (find-op op1 (list domain-type domain-type) nil)))
+    (unless op1-inst (return-from discover-operator-analogies nil))
+    (multiple-value-bind (base-space base-col map-a map-b map-c n)
+        (analogy-probe-maps op1-inst (car pair-cols) (cdr pair-cols) ledger)
+      (unless (and base-space (plusp n)) (return-from discover-operator-analogies nil))
+      (let* ((xvar (var 'x domain-type))
+             (fbank (make-bank base-space (append grammar *library*)
+                               :types (remove-duplicates (list domain-type codomain-type :int :bool)
+                                                         :test #'equal)))
+             (order (shuffled-row-order n 20261210))
+             (op2-insts (loop for o2 in ops2
+                              for inst = (find-op o2 (list codomain-type codomain-type) nil)
+                              when inst collect (cons o2 inst)))
+             (found '()))
+        (add-leaf fbank xvar base-col)
+        (dolist (c constants) (add-constant fbank c :int))
+        (enumerate fbank max-size ledger budget)
+        (loop for fc across (bank-all fbank)
+              for fcol = (cls-col fc)
+              for ftm = (cls-term fc)
+              when (and (equal (cls-type fc) codomain-type)
+                        (values-only-p fcol)
+                        (not (every (lambda (v) (cell= v (svref fcol 0))) fcol)))
+                do (let ((fa (reindex map-a fcol))
+                         (fb (reindex map-b fcol))
+                         (fz (reindex map-c fcol)))
+                     (charge ledger :analogy (* 3 n))
+                     (dolist (pair op2-insts)
+                       (let ((o2 (car pair)) (o2-inst (cdr pair)))
+                         (unless (and (eq ftm xvar) (equal domain-type codomain-type) (eq op1 o2))
+                           (multiple-value-bind (holds checked)
+                               (homomorphism-holds-on-order-p (op-fn o2-inst) fa fb fz order ledger)
+                             (when holds
+                               (let ((ver (or (null fresh-cols)
+                                              (verify-homomorphism-fresh-p ftm op1-inst o2-inst
+                                                                           (car fresh-cols) (cdr fresh-cols)
+                                                                           ledger))))
+                                 (when ver
+                                   (push (list :term ftm :sexp (term->sexp ftm)
+                                               :op1 op1 :op2 o2 :verified-p ver :rows-checked checked)
+                                         found))))))))))
+        (nreverse found)))))

@@ -1,6 +1,6 @@
 
 lf250, the List Function 250: 250 tasks at 50,000,000 cells
-  sound 118, impostors 6, not determined 3, unsolved 123; 6,818,177,090 cells; 186.0 s of search in 12 processes, 23.5 s elapsed
+  sound 118, impostors 6, not determined 3, unsolved 123; 6,818,177,090 cells; 193.5 s of search in 14 processes, 19.2 s elapsed
   the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
   verdicts that moved: 9
     impostor -> underdetermined-with-a-fit (1): c084
@@ -13,7 +13,7 @@ lf250, the List Function 250: 250 tasks at 50,000,000 cells
 GATE public lf250: passed
 
 eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells
-  sound 168, impostors 7, not determined 15, unsolved 27; 1,660,732,956 cells; 50.9 s of search in 12 processes, 10.4 s elapsed
+  sound 168, impostors 7, not determined 15, unsolved 27; 1,660,732,956 cells; 51.6 s of search in 14 processes, 10.3 s elapsed
   the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
   verdicts that moved: 7
     impostor -> unsolved (6): ec068 ec070 ec112 ec115 ec117 ec123
@@ -23,7 +23,7 @@ eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells
 GATE public eclist: passed
 
 sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells
-  sound 36, impostors 1, not determined 2, unsolved 70; 1,436,338,192 cells; 46.6 s of search in 12 processes, 6.6 s elapsed
+  sound 36, impostors 1, not determined 2, unsolved 70; 1,436,338,192 cells; 47.9 s of search in 14 processes, 5.7 s elapsed
   the record, on the same 109 tasks: sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells
   verdicts that moved: 2
     unsolved -> sound (2): firstname-long-repeat firstname-long
@@ -32,7 +32,7 @@ sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells
 GATE public sygus: passed
 
 1darc, 1D-ARC: 900 tasks at 20,000,000 cells
-  sound 129, impostors 26, not determined 16, unsolved 729; 15,666,182,236 cells; 337.3 s of search in 12 processes, 33.2 s elapsed
+  sound 129, impostors 26, not determined 16, unsolved 729; 15,666,182,236 cells; 343.9 s of search in 14 processes, 29.3 s elapsed
   the record, on the same 900 tasks: sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells
   verdicts that moved: 20
     impostor -> sound (1): 1d-denoising-mc-11

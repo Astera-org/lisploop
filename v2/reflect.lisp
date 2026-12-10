@@ -250,8 +250,9 @@ step-exclusive OWN cells by (KIND, ROUTE, WANTED) via TALLY, and sums exact answ
 ;;;   2. REFLECT-SKELETONS  Module 3C: two-boundary leaf-restricted TABULATE skeletons (L(X), G(X))
 ;;;                         paired across outer length L and 1..3-element inner access basis G.
 ;;;   3. REFLECT-POLICY     Module 3B: empirical (PATH-CHAIN . ROUTE) deferral multipliers for
-;;;                         low-yield :TARGET NIL routes (:FOLD, :AGGREGATE, :SELECT) with 100%
-;;;                         fallback and FCA LOGAND universal word-invariant masks over SIG.
+;;;                         low-yield :TARGET NIL routes (:FOLD, :AGGREGATE, :SELECT) from Step-0
+;;;                         step-exclusive OWN cells, with 100% unscaled confirmation fallback
+;;;                         (docs/claim_c_audit.md section 6 Steps 0, 2 & 4, section 9.5).
 
 (defparameter *probe-edge-seq0*
   (vector #() #(0) #(0 0 0 0) #(0 0 4 4 0) #(0 3 0 7 0 0) #(5 -2 0 8) #(-3 -1 -4) #(2 9 2 9 2))
@@ -307,7 +308,8 @@ equivalence via GROUP-ROWS is independent of arity or discovery order (claim_c_a
             (cond ((and (< r 8) (eq name '$0) (equal type (seq-of :int))) (svref *probe-edge-seq0* r))
                   ((and (< r 8) (eq name '$1) (equal type (seq-of :int))) (svref *probe-edge-seq1* r))
                   ((and (< r 8) (eq name 'v0) (eq type :int)) (svref *probe-edge-idx* r))
-                  ((and (eq name 'v0) (eq type :int)) (mod (+ (* r 3) 1) 6))
+                  ((and (eq name 'v0) (eq type :int)) (mod (+ (* r 5) 1) 11))
+                  ((and (eq name 'v1) (eq type :int)) (mod (+ (* r 7) 2) 11))
                   ((and (equal type (seq-of :int)) (zerop (mod r 3))) (make-padded-probe-seq state))
                   (t (made-up-value type state)))))))
 
@@ -505,8 +507,8 @@ and well-scoped compound coordinate subterms for semantic PATH-CHAIN into PATH-H
 (defun reflect-readings (record &key (min-tasks 2) (max-per-path 12) (max-landmarks 12)
                                   (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
   "Harvest probe-canonicalized coordinate readings by PATH-CHAIN and root/sequence :LANDMARKS from
-RECORD's solved ON-ANSWER-PATH problems (claim_c_reflection_plan.md §5 Phase 3; claim_c_audit.md §6
-Step 3). Returns (VALUES READINGS-TABLE PRIORS-TABLE LEDGER)."
+RECORD's solved ON-ANSWER-PATH problems (docs/claim_c_reflection_plan.md section 5 Phase 3;
+docs/claim_c_audit.md section 6 Step 3). Returns (VALUES READINGS-TABLE LEDGER)."
   (multiple-value-bind (problems pcols) (derivation record)
     (let* ((np (space-n problems))
            (parent (column-named 'parent pcols))
@@ -517,8 +519,7 @@ Step 3). Returns (VALUES READINGS-TABLE PRIORS-TABLE LEDGER)."
            (on-p (on-answer-path problems pcols))
            (lm-box (list '()))
            (raw-by-path (make-hash-table :test 'equal))
-           (readings-ht (make-hash-table :test 'equal))
-           (priors-ht (make-hash-table :test 'equal)))
+           (readings-ht (make-hash-table :test 'equal)))
       (multiple-value-bind (root-of root-vars solved-roots)
           (problem-roots-and-vars np parent req ans on-p)
         (dotimes (p np)
@@ -531,20 +532,14 @@ Step 3). Returns (VALUES READINGS-TABLE PRIORS-TABLE LEDGER)."
         (let ((lms (rank-canonical-readings
                     (probe-canonicalize (nreverse (car lm-box)) ledger probe-cache)
                     solved-roots min-tasks max-landmarks)))
-          (when lms
-            (setf (gethash :landmarks readings-ht) lms)
-            (dolist (e lms)
-              (setf (gethash (cons :landmarks (getf e :sexp)) priors-ht) (getf e :prior)))))
+          (when lms (setf (gethash :landmarks readings-ht) lms)))
         (maphash (lambda (path raw)
                    (let ((kept (rank-canonical-readings
                                 (probe-canonicalize (nreverse raw) ledger probe-cache)
                                 solved-roots min-tasks max-per-path)))
-                     (when kept
-                       (setf (gethash path readings-ht) kept)
-                       (dolist (e kept)
-                         (setf (gethash (cons path (getf e :sexp)) priors-ht) (getf e :prior))))))
+                     (when kept (setf (gethash path readings-ht) kept))))
                  raw-by-path)
-        (values readings-ht priors-ht ledger)))))
+        (values readings-ht ledger)))))
 
 ;;; --- Module 3C: Two-boundary leaf-restricted TABULATE skeletons (docs/claim_c_phase3/README.md §5 3C) ---
 
@@ -604,13 +599,6 @@ Step 3). Returns (VALUES READINGS-TABLE PRIORS-TABLE LEDGER)."
       (multiple-value-bind (anons places) (joint-anonymize-terms (cons len-tm basis) root-vars)
         (when anons
           (list root-id (term-type elem-tm) (first anons) (rest anons) places))))))
-
-(defun union-place-specs (place-lists)
-  (let ((seen '()))
-    (dolist (pl place-lists)
-      (dolist (spec pl)
-        (unless (assoc (first spec) seen) (push spec seen))))
-    (sort seen #'string< :key (lambda (s) (symbol-name (first s))))))
 
 (defun index-canonical-members (canon-items)
   (let ((table (make-hash-table :test 'eq)))
@@ -699,16 +687,44 @@ roots in RECORD, canonicalizing both L and G via shared probe evaluation (claim_
           (setf out (sort out #'> :key (lambda (s) (getf s :score))))
           (values (subseq out 0 (min max-skeletons (length out))) ledger))))))
 
-;;; --- Module 3B: Route calibration policy & :TARGET NIL deferral (docs/claim_c_phase3/README.md §5 3B) ---
+;;; --- Module 3B: Direct route calibration policy & :TARGET NIL deferral (docs/claim_c_audit.md §6 Steps 0, 2 & 4, §9.5) ---
 
-(defun reflect-policy (record &key (prior-cells 50000) (max-mult 24))
-  "Learn (PATH-CHAIN . ROUTE-KEY) -> (COST-MULTIPLIER . POS-SIG-MASK) from RECORD's step PREDICTED
-and SPENT cells (plan §7.4 ROUTE-CALIBRATION) and ON-ANSWER-PATH WINNER routes, deferring low-yield
-:TARGET NIL routes (:FOLD, :AGGREGATE, :SELECT) with 100% fallback (claim_c_audit.md §6 Steps 2 & 4)."
+(defparameter *deferred-routes* '(:fold :aggregate :select)
+  "Low-yield :TARGET NIL routes eligible for soft cost deferral under REFLECT-POLICY.")
+
+(defun best-constructive-cpw (path wins own-spent prior-cells)
+  "Lowest smoothed cells-per-win among winning non-deferred routes at semantic PATH, or NIL."
+  (let ((best nil))
+    (dolist (rkey *route-names* best)
+      (unless (member rkey *deferred-routes*)
+        (let ((w (gethash (cons path rkey) wins 0)))
+          (when (plusp w)
+            (let ((cpw (/ (+ (gethash (cons path rkey) own-spent 0) prior-cells) (+ w 1d0))))
+              (when (or (null best) (< cpw best)) (setf best cpw)))))))))
+
+(defun deferred-route-multiplier (path rkey best-cpw wins own-spent pred prior-cells max-mult)
+  "Empirical deferral multiplier (> 1) for RKEY at PATH from step-exclusive OWN cells vs PREDICTED
+and constructive BEST-CPW, or NIL when RKEY needs no deferral."
+  (let* ((key (cons path rkey))
+         (sp (gethash key own-spent 0)))
+    (when (>= sp prior-cells)
+      (let* ((pr (max 1 (gethash key pred 0)))
+             (w (gethash key wins 0))
+             (cap-m (if (null path) (min 6 max-mult) max-mult))
+             (calib (min 32d0 (max 1d0 (/ (float sp 1d0) pr))))
+             (cpw (/ (+ sp prior-cells) (+ w 1d0)))
+             (yield-m (min 16d0 (max 1d0 (/ cpw best-cpw))))
+             (mult (min cap-m (max 1 (round (* calib yield-m))))))
+        (and (> mult 1) mult)))))
+
+(defun reflect-policy (record &key (prior-cells 50000) (max-mult 24) (ledger (make-ledger)))
+  "Learn (PATH-CHAIN . ROUTE-KEY) -> COST-MULTIPLIER (> 1) from RECORD's step PREDICTED and SPENT
+cells at each semantic PATH (plan section 7.4 ROUTE-CALIBRATION; docs/claim_c_audit.md section 6
+Steps 2 & 4, section 9.5), omitting SIG bitmask FCA and preserving 100% confirmation fallback."
   (multiple-value-bind (problems pcols steps scols) (derivation record)
     (let* ((np (space-n problems))
+           (ns (space-n steps))
            (path-col (column-named 'path pcols))
-           (sig-col (column-named 'sig pcols))
            (win-col (column-named 'winner pcols))
            (sprob (column-named 'problem scols))
            (sroute (column-named 'route scols))
@@ -718,86 +734,57 @@ and SPENT cells (plan §7.4 ROUTE-CALIBRATION) and ON-ANSWER-PATH WINNER routes,
            (on-p (on-answer-path problems pcols))
            (path-wins (make-hash-table :test 'equal))
            (wins (make-hash-table :test 'equal))
-           (spent (make-hash-table :test 'equal))
+           (rspent (make-hash-table :test 'equal))
            (pred (make-hash-table :test 'equal))
-           (masks (make-hash-table :test 'equal))
            (policy (make-hash-table :test 'equal)))
+      (charge ledger :reflect (+ np ns))
       (dotimes (p np)
         (when (and (svref on-p p) (not (none-p (svref win-col p))))
-          (let* ((path (semantic-path-chain (aref paths-vec (svref path-col p))))
-                 (rkey (nth (svref win-col p) *route-names*))
-                 (key (cons path rkey))
-                 (sig (svref sig-col p)))
+          (let ((path (semantic-path-chain (aref paths-vec (svref path-col p))))
+                (rkey (nth (svref win-col p) *route-names*)))
             (incf (gethash path path-wins 0))
-            (incf (gethash key wins 0))
-            (setf (gethash key masks)
-                  (if (nth-value 1 (gethash key masks))
-                      (logand (gethash key masks) sig)
-                      sig)))))
-      (dotimes (s (space-n steps))
+            (incf (gethash (cons path rkey) wins 0)))))
+      (dotimes (s ns)
         (let ((r (svref sroute s)))
           (unless (none-p r)
-            (let* ((p (svref sprob s))
-                   (path (semantic-path-chain (aref paths-vec (svref path-col p))))
+            (let* ((path (semantic-path-chain (aref paths-vec (svref path-col (svref sprob s)))))
                    (key (cons path (nth r *route-names*)))
                    (pr (svref spred s)))
-              (incf (gethash key spent 0) (svref sspent s))
-              (unless (none-p pr)
-                (incf (gethash key pred 0) (min pr 100000000)))))))
+              (incf (gethash key rspent 0) (svref sspent s))
+              (unless (none-p pr) (incf (gethash key pred 0) (min pr 100000000)))))))
       (maphash (lambda (path total-w)
                  (when (>= total-w 2)
-                   (let ((best-cpw nil))
-                     (dolist (rkey *route-names*)
-                       (unless (member rkey '(:fold :aggregate :select))
-                         (let ((w (gethash (cons path rkey) wins 0)))
-                           (when (plusp w)
-                             (let ((cpw (/ (+ (gethash (cons path rkey) spent 0) prior-cells)
-                                           (+ w 1d0))))
-                               (when (or (null best-cpw) (< cpw best-cpw))
-                                 (setf best-cpw cpw)))))))
+                   (let ((best-cpw (best-constructive-cpw path wins rspent prior-cells)))
                      (when best-cpw
-                       (dolist (rkey '(:fold :aggregate :select))
-                         (let* ((key (cons path rkey))
-                                (sp (gethash key spent 0))
-                                (pr (max 1 (gethash key pred 0)))
-                                (w (gethash key wins 0)))
-                           (when (>= sp prior-cells)
-                             (let* ((cap-m (if (null path) (min 6 max-mult) max-mult))
-                                    (calib (min 32d0 (max 1d0 (/ (float sp 1d0) pr))))
-                                    (cpw (/ (+ sp prior-cells) (+ w 1d0)))
-                                    (yield-m (min 16d0 (max 1d0 (/ cpw best-cpw))))
-                                    (mult (min cap-m (max 1 (round (* calib yield-m)))))
-                                    (mask (if (>= w 3) (gethash key masks 0) 0)))
-                               (when (or (> mult 1) (plusp mask))
-                                 (setf (gethash key policy) (cons mult mask)))))))))))
+                       (dolist (rkey *deferred-routes*)
+                         (let ((mult (deferred-route-multiplier path rkey best-cpw wins
+                                                                rspent pred prior-cells max-mult)))
+                           (when mult (setf (gethash (cons path rkey) policy) mult))))))))
                path-wins)
-      policy)))
+      (values policy ledger))))
 
-(defun clear-reflection ()
-  "Reset all Phase 3 cross-task reflection tables in the current dynamic scope."
-  (clrhash *chart-readings*)
-  (clrhash *component-priors*)
-  (clrhash *route-policy*)
-  (setf *learned-skeletons* '())
+(defun clear-reflection (&optional (kernel *kernel*))
+  "Reset all Phase 3 cross-task reflection tables on KERNEL (isolated per kernel; kernel.lisp)."
+  (clrhash (kernel-chart-readings kernel))
+  (clrhash (kernel-route-policy kernel))
+  (setf (kernel-learned-skeletons kernel) '())
   nil)
 
 (defun reflect-record (record &key (min-tasks 2) (max-per-path 12) (max-landmarks 12)
                                 (max-skeletons 12) (prior-cells 50000) (install t))
   "Run Phase 3 offline store reflection (Modules 3A, 3B, and 3C) over RECORD on one unified learning
-ledger, optionally installing into *CHART-READINGS*, *COMPONENT-PRIORS*, *LEARNED-SKELETONS*, and
-*ROUTE-POLICY*. Returns (VALUES READINGS SKELETONS POLICY LEARNING-CELLS)."
-  (let ((ledger (make-ledger))
-        (probe-cache (make-hash-table :test 'equal)))
-    (multiple-value-bind (readings priors)
-        (reflect-readings record :min-tasks min-tasks :max-per-path max-per-path
-                                 :max-landmarks max-landmarks :ledger ledger :probe-cache probe-cache)
-      (let ((skeletons (reflect-skeletons record :min-tasks min-tasks :max-skeletons max-skeletons
-                                                 :ledger ledger :probe-cache probe-cache))
-            (policy (reflect-policy record :prior-cells prior-cells)))
-        (when install
-          (clear-reflection)
-          (maphash (lambda (k v) (setf (gethash k *chart-readings*) v)) readings)
-          (maphash (lambda (k v) (setf (gethash k *component-priors*) v)) priors)
-          (maphash (lambda (k v) (setf (gethash k *route-policy*) v)) policy)
-          (setf *learned-skeletons* skeletons))
-        (values readings skeletons policy (+ (record-work record) (ledger-total ledger)))))))
+ledger, optionally installing into *KERNEL*'s reflection tables.
+Returns (VALUES READINGS SKELETONS POLICY LEARNING-CELLS)."
+  (let* ((ledger (make-ledger))
+         (probe-cache (make-hash-table :test 'equal))
+         (readings (reflect-readings record :min-tasks min-tasks :max-per-path max-per-path
+                                            :max-landmarks max-landmarks :ledger ledger :probe-cache probe-cache))
+         (skeletons (reflect-skeletons record :min-tasks min-tasks :max-skeletons max-skeletons
+                                              :ledger ledger :probe-cache probe-cache))
+         (policy (reflect-policy record :prior-cells prior-cells :ledger ledger)))
+    (when install
+      (clear-reflection)
+      (maphash (lambda (k v) (setf (gethash k (kernel-chart-readings *kernel*)) v)) readings)
+      (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
+      (setf (kernel-learned-skeletons *kernel*) skeletons))
+    (values readings skeletons policy (+ (record-work record) (ledger-total ledger)))))

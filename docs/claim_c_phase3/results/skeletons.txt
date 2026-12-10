@@ -1,33 +1,33 @@
-P3 [skel-floor          ] tasks=120 | sound= 46  imp= 0  undet=  0  unsolved= 74 | search= 2,553,066,878  learn=20,817,992  TOTAL= 2,573,884,870 | 0.0s
-   [comb-affine       ] n= 20 | sound= 13  imp= 0  unsolved=  7 | search=  416,766,026
-   [comb-anchor       ] n= 20 | sound= 13  imp= 0  unsolved=  7 | search=  338,787,853
-   [comb-branch       ] n= 20 | sound=  4  imp= 0  unsolved= 16 | search=  444,820,915
-   [comb-norm         ] n= 20 | sound=  2  imp= 0  unsolved= 18 | search=  492,295,260
-   [comb-order        ] n= 20 | sound=  4  imp= 0  unsolved= 16 | search=  422,662,428
-   [comb-quad         ] n= 20 | sound= 10  imp= 0  unsolved= 10 | search=  437,734,396
-P3 [skel-ladder1        ] tasks=120 | sound= 25  imp= 0  undet=  0  unsolved= 95 | search= 2,784,516,864  learn=76,173,772  TOTAL= 2,860,690,636 | 64.9s
+P3 [skel-floor          ] tasks=120 | sound= 46  imp= 0  undet=  0  unsolved= 74 | search= 2,553,069,908  learn=20,817,992  TOTAL= 2,573,887,900 | 10.6s
+   [comb-affine       ] n= 20 | sound= 13  imp= 0  unsolved=  7 | search=  416,766,500
+   [comb-anchor       ] n= 20 | sound= 13  imp= 0  unsolved=  7 | search=  338,789,115
+   [comb-branch       ] n= 20 | sound=  4  imp= 0  unsolved= 16 | search=  444,821,218
+   [comb-norm         ] n= 20 | sound=  2  imp= 0  unsolved= 18 | search=  492,295,331
+   [comb-order        ] n= 20 | sound=  4  imp= 0  unsolved= 16 | search=  422,662,932
+   [comb-quad         ] n= 20 | sound= 10  imp= 0  unsolved= 10 | search=  437,734,812
+P3 [skel-ladder1        ] tasks=120 | sound= 25  imp= 0  undet=  0  unsolved= 95 | search= 2,784,516,864  learn=76,173,772  TOTAL= 2,860,690,636 | 64.6s
    [comb-affine       ] n= 20 | sound=  6  imp= 0  unsolved= 14 | search=  464,390,493
    [comb-anchor       ] n= 20 | sound= 13  imp= 0  unsolved=  7 | search=  395,084,804
    [comb-branch       ] n= 20 | sound=  3  imp= 0  unsolved= 17 | search=  425,037,011
    [comb-norm         ] n= 20 | sound=  3  imp= 0  unsolved= 17 | search=  500,000,729
    [comb-order        ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  500,001,557
    [comb-quad         ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  500,002,270
-P3 [skel-wf-p3          ] tasks=120 | sound= 79  imp= 0  undet=  0  unsolved= 41 | search= 1,522,248,348  learn=20,834,003  TOTAL= 1,543,082,351 | 25.5s | folds=2 reflect=16,011 reorient=20,817,992
-   [shared-sound= 46] floor=  703,066,406 -> p3=  214,923,071 (3.27x) | +gained=33 (c1-adj-anchor-2)  -lost= 0
-   [comb-affine       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  198,145,408
-   [comb-anchor       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  156,838,987
-   [comb-branch       ] n= 20 | sound= 10  imp= 0  unsolved= 10 | search=  385,958,760
-   [comb-norm         ] n= 20 | sound= 11  imp= 0  unsolved=  9 | search=  303,597,466
-   [comb-order        ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  258,591,123
-   [comb-quad         ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  219,116,604
-P3 [skel-lfo-p3         ] tasks=100 | sound= 63  imp= 0  undet=  0  unsolved= 37 | search= 1,405,168,298  learn=20,874,730  TOTAL= 1,426,043,028 | 34.9s | folds=5 reflect=56,738 reorient=20,817,992
-   [shared-sound= 33] floor=  539,278,570 -> p3=  232,024,498 (2.32x) | +gained=30 (c1-adj-order-0)  -lost= 0
-   [comb-affine       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  223,353,187
-   [comb-branch       ] n= 20 | sound=  9  imp= 0  unsolved= 11 | search=  386,341,111
-   [comb-norm         ] n= 20 | sound= 11  imp= 0  unsolved=  9 | search=  287,307,965
-   [comb-order        ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  259,302,448
-   [comb-quad         ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  248,863,587
-P3 [skel-ceiling        ] tasks=120 | sound=117  imp= 2  undet=  1  unsolved=  0 | search=    29,463,708  learn=         0  TOTAL=    29,463,708 | 1.8s
+P3 [skel-wf-p3          ] tasks=120 | sound= 79  imp= 0  undet=  0  unsolved= 41 | search= 1,323,667,619  learn=20,846,517  TOTAL= 1,344,514,136 | 25.1s | folds=2 reflect=28,525 reorient=20,817,992
+   [shared-sound= 46] floor=  703,069,425 -> p3=  147,718,133 (4.76x) | +gained=33 (c1-adj-anchor-2 c1-adj-order-0 c1-adj-order-1 c1-adj-order-2 c1-adj-order-3 c1-adj-order-4 c1-adj-branch-1 c1-adj-norm-0 c1-adj-norm-1 c1-adj-norm-2 c1-adj-norm-3 c1-adj-norm-4)  -lost= 0
+   [comb-affine       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  174,399,441
+   [comb-anchor       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  156,742,168
+   [comb-branch       ] n= 20 | sound= 10  imp= 0  unsolved= 10 | search=  338,767,997
+   [comb-norm         ] n= 20 | sound= 11  imp= 0  unsolved=  9 | search=  264,923,764
+   [comb-order        ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  197,665,657
+   [comb-quad         ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  191,168,592
+P3 [skel-lfo-p3         ] tasks=100 | sound= 65  imp= 0  undet=  0  unsolved= 35 | search= 1,151,420,427  learn=20,926,795  TOTAL= 1,172,347,222 | 33.7s | folds=5 reflect=108,803 reorient=20,817,992
+   [shared-sound= 33] floor=  539,280,380 -> p3=  113,490,822 (4.75x) | +gained=32 (c1-adj-order-0 c1-adj-order-1 c1-adj-order-2 c1-adj-order-3 c1-adj-order-4 c1-adj-branch-1 c1-adj-norm-0 c1-adj-norm-1 c1-adj-norm-2 c1-adj-norm-3 c1-adj-norm-4 c1-adj-affine-1)  -lost= 0
+   [comb-affine       ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=  176,331,028
+   [comb-branch       ] n= 20 | sound= 11  imp= 0  unsolved=  9 | search=  335,310,021
+   [comb-norm         ] n= 20 | sound= 11  imp= 0  unsolved=  9 | search=  263,432,366
+   [comb-order        ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  199,002,372
+   [comb-quad         ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  177,344,640
+P3 [skel-ceiling        ] tasks=120 | sound=117  imp= 2  undet=  1  unsolved=  0 | search=    29,463,708  learn=         0  TOTAL=    29,463,708 | 1.7s
    [comb-affine       ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=      329,991
    [comb-anchor       ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=       85,034
    [comb-branch       ] n= 20 | sound= 17  imp= 2  unsolved=  0 | search=   26,687,738

@@ -1,0 +1,15 @@
+P3 [sygus-floor         ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,436,338,192  learn=         0  TOTAL= 1,436,338,192 | 5.8s | fold+agg=396,208,607
+P3 [sygus-wf-p3         ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,404,685,307  learn=    26,089  TOTAL= 1,404,711,396 | 7.6s | folds=2 reflect=26,089
+   [shared-sound= 36] floor=   30,061,794 -> p3=    6,995,582 (4.30x) | +gained= 0  -lost= 0
+P3 [sygus-lfo-p3        ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,410,786,646  learn=    90,576  TOTAL= 1,410,877,222 | 14.3s | folds=5 reflect=90,576
+   [shared-sound= 36] floor=   30,061,794 -> p3=   11,674,945 (2.57x) | +gained= 0  -lost= 0
+P3 [eclist-floor        ] tasks=217 | sound=168  imp= 7  undet= 15  unsolved= 27 | search= 1,660,732,956  learn=         0  TOTAL= 1,660,732,956 | 11.1s | fold+agg=493,182,355
+P3 [eclist-wf-p3        ] tasks=217 | sound=169  imp= 7  undet= 15  unsolved= 26 | search= 1,433,653,689  learn=    42,619  TOTAL= 1,433,696,308 | 12.4s | folds=2 reflect=42,619 fold+agg=362,956,094
+   [shared-sound=168] floor=  489,387,939 -> p3=  310,528,803 (1.58x) | +gained= 1 (ec181)  -lost= 0
+P3 [eclist-lfo-p3       ] tasks=217 | sound=169  imp= 7  undet= 15  unsolved= 26 | search= 1,424,390,946  learn=   201,491  TOTAL= 1,424,592,437 | 21.5s | folds=6 reflect=201,491 fold+agg=358,828,968
+   [shared-sound=168] floor=  489,387,939 -> p3=  301,283,612 (1.62x) | +gained= 1 (ec181)  -lost= 0
+P3 [lf250-floor         ] tasks=250 | sound=118  imp= 6  undet=  3  unsolved=123 | search= 6,818,177,090  learn=         0  TOTAL= 6,818,177,090 | 19.2s | fold+agg=1,994,806,198
+P3 [lf250-wf-p3         ] tasks=250 | sound=123  imp= 7  undet=  4  unsolved=116 | search= 6,581,089,564  learn=   110,016  TOTAL= 6,581,199,580 | 22.1s | folds=2 reflect=110,016 fold+agg=1,026,924,924
+   [shared-sound=117] floor=  783,004,083 -> p3=  611,381,061 (1.28x) | +gained= 6 (c033 c055 c117 c133 c181 c188)  -lost= 1 (c243)
+P3 [lf250-lfo-p3        ] tasks=250 | sound=123  imp= 7  undet=  4  unsolved=116 | search= 6,571,771,193  learn=   110,763  TOTAL= 6,571,881,956 | 24.7s | folds=2 reflect=110,763 fold+agg=988,917,277
+   [shared-sound=117] floor=  783,004,083 -> p3=  595,881,954 (1.31x) | +gained= 6 (c033 c055 c117 c133 c181 c188)  -lost= 1 (c243)

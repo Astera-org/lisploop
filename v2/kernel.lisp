@@ -58,7 +58,13 @@
   ;; found that met their requirement (law.lisp).
   (law-counts (list 0 0 0))
   ;; the ledger of the last SOLVE-TASK, for reading its work by kind
-  last-ledger)
+  last-ledger
+  ;; Cross-task reflection tables installed by REFLECT-RECORD (reflect.lisp;
+  ;; docs/claim_c_reflection_plan.md section 5 Phase 3; docs/claim_c_phase3/README.md section 4.3).
+  ;; Kept per-kernel so FRESH-KERNEL and worker threads share no mutable tables.
+  (chart-readings (make-hash-table :test 'equal))
+  (route-policy (make-hash-table :test 'equal))
+  (learned-skeletons '()))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
 

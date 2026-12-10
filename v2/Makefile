@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
@@ -46,6 +46,9 @@ x3: baseline-x3 | $(RESULTS_DIR)
 # The gate's own run only, without the budget ladder, the ablations and the size-order section.
 x3-quick: baseline-x3
 	$(SBCL) --noinform --dynamic-space-size 20000 --script gates/x3.lisp quick
+
+x9: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 4000 --script gates/x9.lisp | tee $(RESULTS_DIR)/x9.txt
 
 gates: x1 x2 x3 public
 

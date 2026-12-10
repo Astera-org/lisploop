@@ -135,11 +135,21 @@
         (check (plusp (length skeletons)))
         (check (plusp learn-cells)))
       ;; Held-out adjacent-max (unsolved at 50M cold on library-61!) now solves in < 500K cells
-      (let* ((*record* nil)
+      ;; and records winning route :SKELETON (distinct from built-in :TABULATE).
+      (let* ((hi-rec (make-record))
+             (*record* hi-rec)
              (hi-task (read-task 'p3-adj-hi '((x0 (:seq :int))) '(:seq :int) hi-rows))
              (out (solve-task hi-task :budget 500000)))
         (check-equal :solved (outcome-status out))
-        (check-equal #(7 7 4 9) (run-on (outcome-program out) hi-task #(3 7 -2 4 9))))
+        (check-equal #(7 7 4 9) (run-on (outcome-program out) hi-task #(3 7 -2 4 9)))
+        (multiple-value-bind (problems pcols) (derivation hi-rec)
+          (declare (ignore problems))
+          (check-equal (position :skeleton *route-names*) (svref (column-named 'winner pcols) 0))))
+      ;; Kernel isolation (kernel.lisp 2 Dec 2026 ruling): FRESH-KERNEL starts with empty reflection tables.
+      (let ((*kernel* (fresh-kernel)))
+        (check (null (kernel-learned-skeletons *kernel*)))
+        (check-equal 0 (hash-table-count (kernel-chart-readings *kernel*)))
+        (check-equal 0 (hash-table-count (kernel-route-policy *kernel*))))
       ;; Audit §4 Guarded Construct Rule: when Guard 2 (DEPENDENCY = 1) fails on positions,
       ;; INSTANTIATE-SKELETON-ON must return NIL and allocate ZERO banks.
       (let* ((*search* (make-search-state))
@@ -152,7 +162,7 @@
           (let* ((telem (element-column (reindex home (problem-target root)) idx-col))
                  (idx (bound-var 0 :int))
                  (banks-before (length (search-banks *search*)))
-                 (hits (instantiate-skeleton-on root (first *learned-skeletons*) lengths
+                 (hits (instantiate-skeleton-on root (first (kernel-learned-skeletons *kernel*)) lengths
                                                 positions home idx idx-col telem (search-ledger *search*))))
             (check (null hits))
             (check-equal banks-before (length (search-banks *search*)))))))))
@@ -189,8 +199,8 @@
         (let ((cold-fold-cells (fold-step-spent-of cold-rec)))
           (check (plusp cold-fold-cells))
           (reflect-record *record* :prior-cells 10000)
-          (let ((entry (gethash (cons '() :fold) *route-policy*)))
-            (check (and entry (> (car entry) 1))))
+          (let ((mult (gethash (cons '() :fold) (kernel-route-policy *kernel*))))
+            (check (and (integerp mult) (> mult 1))))
           (let ((warm-rec (make-record)))
             (let ((*record* warm-rec))
               (check-equal :solved (outcome-status (solve-task held-nf :budget 1500000))))

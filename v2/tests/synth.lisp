@@ -6,13 +6,20 @@
 ;;; as such and not answered.
 
 (defmacro with-fresh-library (&body body)
-  `(let ((*library* '())
-         (*solvers* '())
-         (*chart-readings* (make-hash-table :test 'equal))
-         (*component-priors* (make-hash-table :test 'equal))
-         (*route-policy* (make-hash-table :test 'equal))
-         (*learned-skeletons* '()))
-     ,@body))
+  (let ((cr (gensym)) (rp (gensym)) (ls (gensym)))
+    `(let ((*library* '())
+           (*solvers* '())
+           (,cr (kernel-chart-readings *kernel*))
+           (,rp (kernel-route-policy *kernel*))
+           (,ls (kernel-learned-skeletons *kernel*)))
+       (unwind-protect
+            (progn (setf (kernel-chart-readings *kernel*) (make-hash-table :test 'equal)
+                         (kernel-route-policy *kernel*) (make-hash-table :test 'equal)
+                         (kernel-learned-skeletons *kernel*) '())
+                   ,@body)
+         (setf (kernel-chart-readings *kernel*) ,cr
+               (kernel-route-policy *kernel*) ,rp
+               (kernel-learned-skeletons *kernel*) ,ls)))))
 
 (defun solved-program (name params returns rows &rest keys)
   "Solve the task and return its program, having checked that the evaluator confirms it."

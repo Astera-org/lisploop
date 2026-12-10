@@ -30,7 +30,6 @@
     ;; 2. Unseeded (*LIBRARY* = '()) Stage-1 landmark synthesis via WHERE-INDEX-ROUTE, followed by
     ;;    harvesting the genuinely synthesized landmark ASTs into *CHART-READINGS* for Stage-2 interval fill.
     (let* ((*library* '())
-           (*chart-readings* (make-hash-table :test 'equal))
            (left-rows '((((0 0 1 0 1 0)) 2) (((0 5 0 0 5)) 1) (((4 0 4 0)) 0)
                         (((0 0 0 1)) 3) (((0 0 0 0)) 4) (((0 2 0 2 0 0)) 1)
                         (((0 0 0 6 0 6)) 3) (((0 0 0)) 3)))
@@ -50,11 +49,13 @@
         (check-equal 5 (run-on left-tm left-task #(0 0 0 0 0)))
         (check-equal 4 (run-on right-tm right-task #(0 0 9 0 9 0)))
         (check-equal -1 (run-on right-tm right-task #(0 0 0 0 0)))
-        ;; Harvest the synthesized landmarks (no hand-written landmark ASTs!) into *CHART-READINGS*
+        ;; Harvest the synthesized landmarks (no hand-written landmark ASTs!) into *KERNEL*'s chart readings
         (let ((left-sexp (term->sexp left-tm))
-              (right-sexp (term->sexp right-tm)))
-          (setf (gethash :landmarks *chart-readings*) (list left-tm right-tm)
-                (gethash '((tabulate . ?e)) *chart-readings*)
+              (right-sexp (term->sexp right-tm))
+              (readings (kernel-chart-readings *kernel*)))
+          (clrhash readings)
+          (setf (gethash :landmarks readings) (list left-tm right-tm)
+                (gethash '((tabulate . ?e)) readings)
                 (list `(< 0 (* (+ (- v0 ,left-sexp) 1) (+ (- ,right-sexp v0) 1)))
                       `(try (at xs ,left-sexp) 0))))
         (let* ((rng (sb-ext:seed-random-state 20261209))

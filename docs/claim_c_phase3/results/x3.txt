@@ -1,7 +1,7 @@
 Gate X3: the 16-spec ladder
 kernel: 2.6.4.debian
 specs 16; rows per spec 4 4 4 4 4 4 9 7 8 11 9 13 7 9 3 7; held-out rows per spec 201
-solvers found from operator tables for the inverse row: 7 (0.06 s)
+solvers found from operator tables for the inverse row: 7 (0.07 s)
    (+ u k) = c, for u: (- c k)
    (+ k u) = c, for u: (- c k)
    (- u k) = c, for u: (+ k c)
@@ -25,7 +25,7 @@ map-adjacent   underdetermined-with-a-fit   52/201         1,906,342      0.08
 positions      sound                        201/201            4,037      0.00
 scan           sound                        201/201            7,129      0.00
 shift-seq      sound                        201/201        2,312,956      0.08
-seq-corr       underdetermined-with-a-fit   109/201      140,144,194      7.48
+seq-corr       underdetermined-with-a-fit   109/201      140,144,194      7.49
 best-shift     underdetermined              -                 38,651      0.00
 argmax-corr    underdetermined              -                 15,110      0.00
 last-or        sound                        201/201              777      0.00
@@ -81,7 +81,7 @@ scan: sound, held-out 201/201, evidence 62.8 bits; work 7,129, 0.00 s
 shift-seq: sound, held-out 201/201, evidence 149.6 bits; work 2,312,956, 0.08 s
    (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 x1)) 0)))
 
-seq-corr: underdetermined-with-a-fit, held-out 109/201, evidence 20.6 bits; work 140,144,194, 7.48 s
+seq-corr: underdetermined-with-a-fit, held-out 109/201, evidence 20.6 bits; work 140,144,194, 7.49 s
    (sum-all (tabulate (length x1) (lambda (v0) (* (at x1 v0) (try (at x0 v0) v0)))))
    note: root: at 10,089,447 cells, (if (< 1 (length x1)) (+ (sum-all (dbl-all x1)) (at (inc-all x1) 0)) (* (sum-all x1) (try (at x0 0) 0))) (21 nodes) fits and is held under the size-order rule
    note: root: (sum-all (tabulate (length x1) (lambda (v0) (* (at x1 v0) (try (at x0 v0) v0))))) was accepted before every smaller term was ruled out (leaf reached size 11, fold reached size 10, fold reached size 10)
@@ -106,4 +106,4 @@ GATE X3
   conditionals accepted: 0, each confirmed like any other fit (the size-order rule is off)
   passed, taking each report of underdetermination as correct; with sound programs alone the count is 11 of 16
 
-total time 8.1 s
+total time 8.2 s
