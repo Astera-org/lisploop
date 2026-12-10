@@ -1,0 +1,41 @@
+
+lf250, the List Function 250: 250 tasks at 50,000,000 cells, with (*strict-conditionals-only* nil)
+  sound 118, impostors 10, not determined 3, unsolved 119; 6,905,959,289 cells; 189.8 s of search in 12 processes, 21.9 s elapsed
+  the record, on the same 250 tasks: sound 116, impostors 10, not determined 2, unsolved 122; 6,983,852,180 cells
+  verdicts that moved: 5
+    impostor -> unsolved (1): c240
+    unsolved -> impostor (1): c189
+    unsolved -> sound (2): c035 c094
+    unsolved -> underdetermined-with-a-fit (1): c247
+  the same verdict with another program: 8 (c001 c042 c050 c054 c132 c170 c187 c219)
+  the same verdict and program in other cells: 181, which took 4,007,002,058 cells in the record and 3,993,039,099 now
+GATE public lf250: passed
+
+eclist, DreamCoder's list tasks: 217 tasks at 50,000,000 cells, with (*strict-conditionals-only* nil)
+  sound 168, impostors 12, not determined 16, unsolved 21; 1,630,007,148 cells; 50.5 s of search in 12 processes, 9.8 s elapsed
+  the record, on the same 217 tasks: sound 168, impostors 13, not determined 16, unsolved 20; 1,561,277,270 cells
+  verdicts that moved: 1
+    impostor -> unsolved (1): ec070
+  the same verdict with another program: 7 (ec116 ec143 ec157 ec159 ec172 ec194 ec199)
+  the same verdict and program in other cells: 173, which took 785,914,522 cells in the record and 823,046,570 now
+GATE public eclist: passed
+
+sygus, the SyGuS strings by example: 109 tasks at 20,000,000 cells, with (*strict-conditionals-only* nil)
+  sound 36, impostors 1, not determined 2, unsolved 70; 1,436,346,624 cells; 46.3 s of search in 12 processes, 6.4 s elapsed
+  the record, on the same 109 tasks: sound 34, impostors 1, not determined 2, unsolved 72; 1,448,626,081 cells
+  verdicts that moved: 2
+    unsolved -> sound (2): firstname-long-repeat firstname-long
+  the same verdict with another program: 3 (11440431 phone-8-long-repeat phone-8-long)
+  the same verdict and program in other cells: 68, which took 687,577,931 cells in the record and 689,298,184 now
+GATE public sygus: passed
+
+1darc, 1D-ARC: 900 tasks at 20,000,000 cells, with (*strict-conditionals-only* nil)
+  sound 133, impostors 32, not determined 18, unsolved 717; 15,645,535,741 cells; 335.4 s of search in 12 processes, 32.6 s elapsed
+  the record, on the same 900 tasks: sound 118, impostors 28, not determined 16, unsolved 738; 16,206,772,375 cells
+  verdicts that moved: 21
+    unsolved -> impostor (4): 1d-fill-37 1d-hollow-17 1d-mirror-17 1d-move-2p-dp-37
+    unsolved -> sound (15): 1d-denoising-1c-44 1d-hollow-36 1d-move-2p-6 1d-move-2p-17 1d-move-2p-22 1d-move-2p-23 1d-move-2p-26 1d-move-2p-30 1d-move-2p-34 1d-move-2p-38 1d-move-2p-39 1d-move-2p-41 1d-move-2p-43 1d-move-2p-45 1d-move-3p-27
+    unsolved -> underdetermined-with-a-fit (2): 1d-fill-42 1d-hollow-42
+  the same verdict with another program: 0
+  the same verdict and program in other cells: 720, which took 12,606,101,149 cells in the record and 12,094,860,223 now
+GATE public 1darc: FAILED: impostors rose from 28 to 32

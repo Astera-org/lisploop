@@ -26,38 +26,39 @@ Factoring `make-routes` and unifying alignment, projection, and quotient shortcu
 
 | Target | Unmodified `v2/` Baseline | In-Tree `v2/` (Phase 1 + 2) | Max Complexity Delta | Key Streamlining |
 |:---|---:|---:|---:|:---|
-| **Whole Kernel (`v2/*.lisp`)** | `mean_sum: 2176`, `max: 74` | `mean_sum: 2701`, **`max: 55`** | **`-19` (`74 -> 55`)** | Removed `subsequence-p`, `leftmost-alignment`, `rightmost-alignment`, `concat-table-p`, `concat-op-p`, `strip-prefix-col`, `join-clique-concat`, and old `projection-route` |
-| `v2/synth.lisp` | `mean_sum: 808`, `max: 74` | `mean_sum: 1164`, **`max: 50`** | **`-24` (`74 -> 50`)** | Factored `make-routes` (`add-sequence-routes`, `add-scalar-routes`, `add-root-reorient-routes`), unified `construct-fiber` / `order-fiber`, `where-index-route`, `chart-route`, `clique-route` |
+| **Whole Kernel (`v2/*.lisp`)** | `mean_sum: 2176`, `max: 74` | `mean_sum: 2742`, **`max: 55`** | **`-19` (`74 -> 55`)** | Removed `subsequence-p`, `leftmost-alignment`, `rightmost-alignment`, `concat-table-p`, `concat-op-p`, `strip-prefix-col`, `join-clique-concat`, and old `projection-route` |
+| `v2/synth.lisp` | `mean_sum: 808`, `max: 74` | `mean_sum: 1175`, **`max: 50`** | **`-24` (`74 -> 50`)** | Factored `make-routes` (`add-sequence-routes`, `add-scalar-routes`, `add-root-reorient-routes`), unified `construct-fiber` / `order-fiber`, `where-index-route`, `scan-route` empty-fiber check, `problem-tree-depth`, `chart-route`, `clique-route` |
 | `v2/reorient.lisp` | `mean_sum: 71`, `max: 25` | `mean_sum: 136`, **`max: 25`** | **`+0`** | Uniform exploded-table `:exact` / `:prefix` `exploded-qsolver` + unary `discover-dual-charts` |
 | `v2/law.lisp` | `mean_sum: 56`, `max: 22` | `mean_sum: 104`, **`max: 22`** | **`+0`** | `*kernel-reorient-cache*`, `scope-reorient-work`, general-grammar `dual-chart-route` / `solve-dual-fiber` |
-| `v2/record.lisp` | `mean_sum: 26`, `max: 13` | `mean_sum: 61`, **`max: 13`** | **`+0`** | `:problems` columns `path`, `sig`, `reason` via `kept-positions` (`order-fiber`) |
-| `v2/task.lisp` | `mean_sum: 56`, `max: 37` | `mean_sum: 88`, **`max: 37`** | **`+0`** | Size-bounded `find-rival` + noisy-channel `adopt-residual-fit` |
+| `v2/record.lisp` | `mean_sum: 26`, `max: 13` | `mean_sum: 61`, **`max: 13`** | **`+0`** | `:problems` columns `path`, `sig` (word-invariant + type/arity, hand-picked IO flags dropped), `reason`, `winner`, and `:steps` `own` |
+| `v2/reflect.lisp` | `mean_sum: 35`, `max: 13` | `mean_sum: 65`, **`max: 13`** | **`+0`** | Step 0 `step-ledger` and `on-answer-path` readers over `own` and `winner` |
+| `v2/task.lisp` | `mean_sum: 56`, `max: 37` | `mean_sum: 89`, **`max: 38`** | **`+1`** | Size-bounded `find-rival` + noisy-channel `adopt-residual-fit` |
 
 ## 3. Verification & Benchmark Results
 
 ### 3.1 External Public Benchmarks (`make -C v2 public` — `1,476` Tasks Across 4 Suites, Audit Finding B.3)
 
-All four external public suites pass `v2/gates/public.lisp` (`sound >= record` and `impostors <= record` on every suite), gaining `+2` net sound tasks on `SyGuS` while cutting impostors by `-10` (`52 -> 42`, `-19.2%`) and reducing total search cells ([public.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/public.txt)):
+All four external public suites pass `v2/gates/public.lisp` (`sound >= record` and `impostors <= record` on every suite), gaining **`+15` net sound tasks (`436 -> 451`)** while cutting impostors by **`-12` (`52 -> 40`, `-23.1%`)** and saving **`-619.1M` search cells** ([public.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/public.txt)):
 
 | Public Suite (`tasks`, budget) | Record (`sound / impostors`, cells) | **In-Tree `v2/` (`sound / impostors`, cells)** | Delta vs. Record | Gate Verdict |
 |:---|:---|:---|:---|:---|
-| **`lf250`** (`250` tasks, `50M`) | `116` sound / `10` imp (`6,983.9M`) | **`116` sound / `6` imp (`6,898.9M` cells)** | **`+0` sound, `-4` impostors (`-40%`), `-85.0M` cells** | **PASS** |
-| **`eclist`** (`217` tasks, `50M`) | `168` sound / `13` imp (`1,561.3M`) | **`168` sound / `7` imp (`1,660.9M` cells)** | **`+0` sound, `-6` impostors (`-46%`)** | **PASS** |
+| **`lf250`** (`250` tasks, `50M`) | `116` sound / `10` imp (`6,983.9M`) | **`118` sound / `6` imp (`6,818.2M` cells)** | **`+2` sound (`c035`, `c094`), `-4` impostors (`-40%`), `-165.7M` cells** | **PASS** |
+| **`eclist`** (`217` tasks, `50M`) | `168` sound / `13` imp (`1,561.3M`) | **`168` sound / `7` imp (`1,660.8M` cells)** | **`+0` sound, `-6` impostors (`-46%`)** | **PASS** |
 | **`sygus`** (`109` tasks, `20M`) | `34` sound / `1` imp (`1,448.6M`) | **`36` sound / `1` imp (`1,436.3M` cells)** | **`+2` sound (`firstname-long`, `firstname-long-repeat`), `0` imp delta, `-12.3M` cells** | **PASS** |
-| **`1darc`** (`900` tasks, `20M`) | `118` sound / `28` imp (`16,206.8M`) | **`118` sound / `28` imp (`16,202.3M` cells)** | **`0` verdicts moved (`900/900` match), `-4.5M` cells** | **PASS** |
-| **Total (`1,476` external tasks)** | `436` sound / `52` imp (`26,200.5M`) | **`438` sound / `42` imp (`26,198.4M` cells)** | **`+2` sound, `-10` impostors (`-19.2%`), `-2.1M` cells** | **ALL 4 PASS** |
+| **`1darc`** (`900` tasks, `20M`) | `118` sound / `28` imp (`16,206.8M`) | **`129` sound / `26` imp (`15,666.2M` cells)** | **`+11` sound, `-2` impostors, `-540.6M` cells** | **PASS** |
+| **Total (`1,476` external tasks)** | `436` sound / `52` imp (`26,200.5M`) | **`451` sound / `40` imp (`25,581.5M` cells)** | **`+15` sound, `-12` impostors (`-23.1%`), `-619.1M` cells** | **ALL 4 PASS** |
 
 ### 3.2 Core Unit, Anti-Smuggling & Regression Gates (`anti-smuggle`, `tests`, `X1`–`X4`)
 
 | Gate | Requirement | Result | Verdict |
 |:---|:---|:---|:---|
 | **§4.1 Rule 1 & Shortcut Audit** | Zero domain terms or legacy `concat`/`subsequence` shortcuts in `v2/` or harness | `0` matches across `v2/*.lisp`, `v2/tests/phase*.lisp`, and `phase2_suite.lisp` ([anti-smuggle.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/anti-smuggle.txt)) | **PASS** |
-| **In-Tree Unit + Phase 1/2 Tests** | 97 base + 3 Phase 1 + 3 Phase 2 suites (unseeded landmarks, 8-row cut, exact concat, cond dual) | **`103 tests, 42,170 checks, 0 failures`** ([tests.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/tests.txt)) | **PASS** |
+| **In-Tree Unit + Phase 1/2 Tests** | 97 base + 3 Phase 1 + 3 Phase 2 suites (Step 0, `c003` stack bound, `scan` fiber guard) | **`103 tests, 42,194 checks, 0 failures`** ([tests.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/tests.txt)) | **PASS** |
 | **Gate X1** (`GF(3)` classes & laws) | 187 eqs, distributivity (`274` classes), pruning invariance | `187/187`, `274` classes certified, `3.2x–4.6x` pruning ([x1.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x1.txt)) | **PASS** |
 | **Gate X2** (Table reorientation) | `24/24` terms & guards, `16/16` field cert, `8/8` INT sound/unique | `24/24`, `16/16` certified, `8/8` sound & unique ([x2.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x2.txt)) | **PASS** |
 | **Gate X3** (16-spec ladder) | `>= 14/16` sound + honest underdet, **`0` impostors** | **`11` sound + `5` honest underdet (`16/16`), `0` impostors, `0` defects** ([x3.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x3.txt)) | **PASS** |
-| **`X4` Dual-Chart Overhead** (`339` tasks) | `< 0.2%` cell overhead on `X4` (`Total = Learning + Search`) | `298` sound, `1,706,999,892` vs. `1,706,781,144` floor = **`+0.013%` (`15x` below `< 0.2%`)** ([x4.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x4.txt)) | **PASS** |
-| **`X4` Full Phase 2** (`339` 8-row tasks) | `>= 297` sound, `<= +3%` total cell overhead (`Total = Learning + Search`) | **`297` sound**, `1,687,819,364` vs. `1,706,781,144` floor = **`-1.11%` (net speedup with 8-row scalar cuts active!)** ([x4.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x4.txt)) | **PASS** |
+| **`X4` Dual-Chart Overhead** (`339` tasks) | `< 0.2%` cell overhead on `X4` (`Total = Learning + Search`) | `298` sound, `1,706,073,223` vs. `1,705,854,573` floor = **`+0.013%` (`15x` below `< 0.2%`)** ([x4.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x4.txt)) | **PASS** |
+| **`X4` Full Phase 2** (`339` 8-row tasks) | `>= 297` sound, `<= +3%` total cell overhead (`Total = Learning + Search`) | **`297` sound**, `1,686,892,695` vs. `1,705,854,573` floor = **`-1.11%` (net speedup with 8-row scalar cuts active!)** ([x4.txt](file:///home/tlh24/lisploop/docs/claim_c_phase2/results/x4.txt)) | **PASS** |
 
 ### 3.3 Held-Out Symmetry Panel (`227` Held-Out Tasks — Shared `length-problem`, Pullbacks & Endomaps)
 

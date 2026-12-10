@@ -186,4 +186,26 @@
             (when (eq :leaf (route-name r)) (setf (route-status r) :exhausted)))
           (loop repeat 4 until (eq :exhausted (funcall (route-step zcr) 200000)))
           (check (problem-held zroot))
-          (check-equal #(2 -1) (run-on (held-term zroot) ztask #(3 1 2) #(0 4))))))))
+          (check-equal #(2 -1) (run-on (held-term zroot) ztask #(3 1 2) #(0 4)))))
+      ;; 4. Audit §9.4 & §7 Decision 5 checks:
+      ;;    (a) scan-route rejects provably empty scan fibres immediately (dependency < 1 on :later-positions)
+      ;;    (b) narrow grammar (+ at tabulate) on permutation/index tasks never overflows the stack
+      (let* ((*library* '())
+             (*record* (make-record))
+             ;; On row ((0 0 0 0)) -> (0 0 5 0), positions i=1 and i=3 share (acc=0, x=0) and row xs,
+             ;; yet demand out[1]=0 vs out[3] (or i=1 out=0 vs i=2 out=5 both with acc=0, x=0)!
+             (no-scan (read-task 'p2-empty-scan '((xs (:seq :int))) '(:seq :int)
+                                 '((((0 0 0 0)) (0 0 5 0)) (((0 0 0 0)) (0 0 5 0)))))
+             (*search* (make-search-state))
+             (sroot (root-problem no-scan (task-rows no-scan)))
+             (sr (scan-route sroot (first (problem-leaves sroot)))))
+        (check-equal :exhausted (funcall (route-step sr) 100000))
+        (check (not (find "step" (search-problems *search*) :key #'problem-label :test #'string=))))
+      (let* ((*library* '())
+             (*grammar* '(+ at tabulate))
+             (*min-determined-rows* 1)
+             (*min-determined-share* 0)
+             (perm-rows '((((2 0 3 1)) (1)) (((3 2 0 1)) (1)) (((1 3 2 0)) (0)) (((0 1 2 3)) (3))))
+             (ptask (read-task 'p2-narrow-perm '((x0 (:seq :int))) '(:seq :int) perm-rows))
+             (pout (solve-task ptask :budget 150000)))
+        (check (member (outcome-status pout) '(:solved :unsolved :underdetermined)))))))

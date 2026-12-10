@@ -1,0 +1,74 @@
+P3 [sygus-floor         ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,436,337,290  learn=         0  TOTAL= 1,436,337,290 | 0.0s | fold+agg=396,208,607
+P3 [sygus-wf-p3         ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,404,303,186  learn=     9,938  TOTAL= 1,404,313,124 | 8.0s | folds=2 reflect=9,938
+   [shared-sound= 36] floor=   30,061,378 -> p3=    7,550,385 (3.98x) | +gained= 0  -lost= 0
+P3 [sygus-lfo-p3        ] tasks=109 | sound= 36  imp= 1  undet=  2  unsolved= 70 | search= 1,411,941,783  learn=    25,956  TOTAL= 1,411,967,739 | 13.8s | folds=5 reflect=25,956
+   [shared-sound= 36] floor=   30,061,378 -> p3=   13,640,470 (2.20x) | +gained= 0  -lost= 0
+P3 [eclist-floor        ] tasks=217 | sound=168  imp= 7  undet= 15  unsolved= 27 | search= 1,660,730,065  learn=         0  TOTAL= 1,660,730,065 | 0.0s | fold+agg=493,182,355
+P3 [eclist-wf-p3        ] tasks=217 | sound=169  imp= 8  undet= 14  unsolved= 26 | search= 1,632,534,326  learn=    17,285  TOTAL= 1,632,551,611 | 11.8s | folds=2 reflect=17,285 fold+agg=353,210,281
+   [shared-sound=167] floor=  487,553,455 -> p3=  486,335,906 (1.00x) | +gained= 2 (ec033)  -lost= 1 (ec067)
+P3 [eclist-lfo-p3       ] tasks=217 | sound=169  imp= 8  undet= 14  unsolved= 26 | search= 1,620,405,806  learn=    74,741  TOTAL= 1,620,480,547 | 23.7s | folds=6 reflect=74,741 fold+agg=349,298,291
+   [shared-sound=167] floor=  487,553,455 -> p3=  474,151,538 (1.03x) | +gained= 2 (ec033)  -lost= 1 (ec067)
+P3 [lf250-floor         ] tasks=250 | sound=118  imp= 6  undet=  3  unsolved=123 | search= 6,818,174,919  learn=         0  TOTAL= 6,818,174,919 | 0.0s | fold+agg=1,994,806,557
+P3 [lf250-wf-p3         ] tasks=250 | sound=120  imp= 7  undet=  4  unsolved=119 | search= 6,750,300,345  learn=    43,972  TOTAL= 6,750,344,317 | 27.3s | folds=2 reflect=43,972 fold+agg=1,020,040,098
+   [shared-sound=116] floor=  733,001,303 -> p3=  672,683,770 (1.09x) | +gained= 4 (c117)  -lost= 2 (c094)
+P3 [lf250-lfo-p3        ] tasks=250 | sound=120  imp= 7  undet=  4  unsolved=119 | search= 6,747,932,305  learn=    44,719  TOTAL= 6,747,977,024 | 26.1s | folds=2 reflect=44,719 fold+agg=982,007,710
+   [shared-sound=116] floor=  733,001,303 -> p3=  669,316,050 (1.10x) | +gained= 4 (c117)  -lost= 2 (c094)
+P3 [1darc-floor         ] tasks=900 | sound=129  imp=26  undet= 16  unsolved=729 | search=15,666,169,288  learn=         0  TOTAL=15,666,169,288 | 0.0s | fold+agg=2,664,934,047
+   [1d-denoising-1c   ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,008,041
+   [1d-denoising-mc   ] n= 50 | sound= 19  imp=18  unsolved=  2 | search=  324,006,544
+   [1d-fill           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,686,893
+   [1d-flip           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,001,891,763
+   [1d-hollow         ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,649,876
+   [1d-mirror         ] n= 50 | sound=  0  imp= 2  unsolved= 48 | search=  983,869,757
+   [1d-move-1p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=   82,443,243
+   [1d-move-2p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=  388,755,222
+   [1d-move-2p-dp     ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,004,850,231
+   [1d-move-3p        ] n= 50 | sound=  2  imp= 0  unsolved= 47 | search=  972,541,572
+   [1d-move-dp        ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,002,969,071
+   [1d-padded-fill    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,024,895
+   [1d-pcopy-1c       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,014,913
+   [1d-pcopy-mc       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,014,792
+   [1d-recolor-cmp    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,002,755,298
+   [1d-recolor-cnt    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,591,734
+   [1d-recolor-oe     ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,726,597
+   [1d-scale-dp       ] n= 50 | sound=  8  imp= 6  unsolved= 32 | search=  887,368,846
+P3 [1darc-wf-p3         ] tasks=900 | sound=139  imp=28  undet= 15  unsolved=718 | search=14,998,731,479  learn=     4,544  TOTAL=14,998,736,023 | 34.7s | folds=2 reflect=4,544
+   [shared-sound=129] floor=  740,236,585 -> p3=  269,832,980 (2.74x) | +gained=10 (1d-denoising-mc-37)  -lost= 0
+   [1d-denoising-1c   ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,005,696
+   [1d-denoising-mc   ] n= 50 | sound= 20  imp=19  unsolved=  0 | search=  324,019,724
+   [1d-fill           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,705,654
+   [1d-flip           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,001,913,027
+   [1d-hollow         ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,677,710
+   [1d-mirror         ] n= 50 | sound=  0  imp= 2  unsolved= 48 | search=  973,482,068
+   [1d-move-1p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=      431,331
+   [1d-move-2p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=      531,084
+   [1d-move-2p-dp     ] n= 50 | sound=  8  imp= 0  unsolved= 42 | search=  859,246,241
+   [1d-move-3p        ] n= 50 | sound=  2  imp= 0  unsolved= 47 | search=  971,766,511
+   [1d-move-dp        ] n= 50 | sound=  0  imp= 1  unsolved= 49 | search=  983,130,027
+   [1d-padded-fill    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,031,790
+   [1d-pcopy-1c       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,011,932
+   [1d-pcopy-mc       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,017,510
+   [1d-recolor-cmp    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,002,770,877
+   [1d-recolor-cnt    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,600,649
+   [1d-recolor-oe     ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,741,641
+   [1d-scale-dp       ] n= 50 | sound=  9  imp= 6  unsolved= 32 | search=  866,648,007
+P3 [1darc-lfo-p3        ] tasks=900 | sound=136  imp=28  undet= 17  unsolved=719 | search=15,044,947,229  learn=    14,944  TOTAL=15,044,962,173 | 40.7s | folds=6 reflect=14,944
+   [shared-sound=128] floor=  720,236,315 -> p3=  270,023,511 (2.67x) | +gained= 8 (1d-denoising-mc-37)  -lost= 1 (1d-scale-dp-10)
+   [1d-denoising-1c   ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,003,022
+   [1d-denoising-mc   ] n= 50 | sound= 20  imp=19  unsolved=  0 | search=  345,637,488
+   [1d-fill           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,002,994,556
+   [1d-flip           ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,001,918,771
+   [1d-hollow         ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,004,162,276
+   [1d-mirror         ] n= 50 | sound=  0  imp= 2  unsolved= 48 | search=  973,435,110
+   [1d-move-1p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=    9,625,409
+   [1d-move-2p        ] n= 50 | sound= 50  imp= 0  unsolved=  0 | search=   11,346,466
+   [1d-move-2p-dp     ] n= 50 | sound=  6  imp= 0  unsolved= 42 | search=  858,725,575
+   [1d-move-3p        ] n= 50 | sound=  2  imp= 0  unsolved= 47 | search=  971,771,810
+   [1d-move-dp        ] n= 50 | sound=  0  imp= 1  unsolved= 49 | search=  983,531,716
+   [1d-padded-fill    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,028,883
+   [1d-pcopy-1c       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,013,563
+   [1d-pcopy-mc       ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,000,012,504
+   [1d-recolor-cmp    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,247,333
+   [1d-recolor-cnt    ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,003,602,791
+   [1d-recolor-oe     ] n= 50 | sound=  0  imp= 0  unsolved= 50 | search=1,004,007,622
+   [1d-scale-dp       ] n= 50 | sound=  8  imp= 6  unsolved= 33 | search=  870,882,334

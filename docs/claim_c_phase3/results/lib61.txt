@@ -1,0 +1,5 @@
+P3 [lib61-floor         ] tasks= 61 | sound= 52  imp= 1  undet=  1  unsolved=  7 | search=   473,279,915  learn=         0  TOTAL=   473,279,915 | 0.0s
+P3 [lib61-wf-p3         ] tasks= 61 | sound= 53  imp= 1  undet=  1  unsolved=  6 | search=   339,071,350  learn=    16,134  TOTAL=   339,087,484 | 7.6s | folds=2 reflect=16,134
+   [shared-sound= 52] floor=  129,451,784 -> p3=   46,965,823 (2.76x) | +gained= 1 (map_adj_max)  -lost= 0
+P3 [lib61-lgo-p3        ] tasks= 61 | sound= 52  imp= 1  undet=  1  unsolved=  7 | search=   475,968,890  learn=    40,564  TOTAL=   476,009,454 | 11.1s | folds=4 reflect=40,564
+   [shared-sound= 52] floor=  129,451,784 -> p3=  134,248,121 (0.96x) | +gained= 0  -lost= 0

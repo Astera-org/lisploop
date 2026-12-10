@@ -1,0 +1,1 @@
+PASS: Zero domain terms, hardcoded benchmark names, or legacy shortcuts in v2/, tests, or Phase 3 harness.

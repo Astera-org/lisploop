@@ -1,0 +1,3 @@
+P3 [x4-floor            ] tasks=339 | sound=297  imp= 4  undet= 24  unsolved= 14 | search= 1,681,341,437  learn= 8,234,691  TOTAL= 1,689,576,128 | 0.0s | vocab=6,774,614 reorient=1,197,157 rec=262,920
+P3 [x4-p3               ] tasks=339 | sound=301  imp= 4  undet= 24  unsolved= 10 | search= 1,562,396,580  learn= 8,648,917  TOTAL= 1,571,045,497 | 173.7s | folds=2 reflect=414,226 vocab=6,774,614 reorient=1,197,157 rec=262,920
+   [shared-sound=297] floor=  699,570,413 -> p3=  672,793,351 (1.04x) | +gained= 4 (task-0122)  -lost= 0

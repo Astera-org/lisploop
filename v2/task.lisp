@@ -182,7 +182,8 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
             (when (and res-evidence verified)
               (setf (problem-undetermined root) (and rival t)
                     (problem-evidence root) (and (not rival) res-evidence)
-                    (problem-solution root) (and (not rival) program)))
+                    (problem-solution root) (and (not rival) program)
+                    (problem-winner root) (and (not rival) :leaf)))
             (let* ((undefined (and verified
                                    (multiple-value-bind (env status) (fuzz-defined program environments)
                                      (when env

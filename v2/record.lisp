@@ -1,7 +1,7 @@
 (in-package #:lisploop2)
 
 ;;; The record of a search, as spaces of the store (plan section 7.4; claim_c_reflection_plan.md
-;;; section 5 Phase 1.1; claim_c_audit.md section 6 Step 0).
+;;; section 5 Phase 1.1; claim_c_audit.md section 6 Step 0 & section 9.5).
 ;;;
 ;;; While *RECORD* holds a RECORD, MAKE-PROBLEM adds each problem as it is posed and STEP-PROBLEM
 ;;; adds each step as it ends. DERIVATION gives what was written as two spaces.
@@ -26,19 +26,22 @@
 ;;;                                 answer once there is one. A problem without a wanted column
 ;;;                                 has none.
 ;;;   path         :int             its coded parent (construct . hole) chain in RECORD-PATHS (0 at root)
-;;;   sig          :int             30-bit universal IO and *VOCABULARY* word-invariant bitmask
+;;;   sig          :int             universal type/arity and *VOCABULARY* word-invariant bitmask
 ;;;   reason       :int             why it closed, as its number in *REASON-NAMES*
+;;;   winner       :int             the route that gave a solved problem its answer (*ROUTE-NAMES*), or NONE
 ;;;
 ;;; The steps: one row for each step of the scheduler, in the order the steps ended. The step of
 ;;; a problem contains the steps of the sub-problem that its route advanced, so the work of a
-;;; search is the sum of SPENT over the steps of its root problem. Its columns:
+;;; search is the sum of SPENT over the steps of its root problem (and equally the sum of OWN over
+;;; all steps). Its columns:
 ;;;   problem      (:row problems)  the problem it was a step of
 ;;;   route        :int             the route that was stepped, as its number in *ROUTE-NAMES*.
 ;;;                                 There is none where making the routes closed the problem.
 ;;;   predicted    :int             what the route said the step would cost. As for ROUTE.
-;;;   spent        :int             what it cost
+;;;   spent        :int             what it cost (including any child steps inside it)
 ;;;   classes      :int             the classes stored during it
 ;;;   ended        :bool            true when the route had nothing left to try after it
+;;;   own          :int             its step-exclusive cells: SPENT less direct child steps (Step 0)
 ;;;
 ;;; PARENT and PROBLEM are maps (store.lisp). PARENT is an endomap, and it is not total. A cell
 ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
@@ -68,6 +71,11 @@ and STEPS, after which the record no longer holds a problem or its banks."
 (defun record-step (p route predicted spent classes ended)
   (push (list p route predicted spent classes ended) (record-fresh *record*)))
 
+(defun route-number (route)
+  (let ((name (if (route-p route) (route-name route) route)))
+    (or (position (if (consp name) (first name) name) *route-names*)
+        (error "The route ~s has no number in *ROUTE-NAMES*" name))))
+
 (defun intern-problem-path (p record)
   (let* ((chain (problem-path-chain p))
          (table (record-path-ids record)))
@@ -84,9 +92,10 @@ and STEPS, after which the record no longer holds a problem or its banks."
                   (t :cutoff))
             *reason-names*))
 
-(defun seq-len-match-p (target xs delta)
-  (and (some (lambda (s) (> (length s) (max 0 (- delta)))) xs)
-       (every (lambda (y s) (= (length y) (max 0 (+ (length s) delta)))) target xs)))
+(defun problem-winner-code (p)
+  (if (and (problem-solution p) (problem-winner p))
+      (route-number (problem-winner p))
+      *none*))
 
 (defun pack-flags (flags &optional (offset 0))
   (let ((bits 0))
@@ -111,7 +120,8 @@ and STEPS, after which the record no longer holds a problem or its banks."
 
 (defun metered-col-sig (col type record)
   (multiple-value-bind (sig work) (column-signature *vocabulary* col type)
-    (when record (incf (record-work record) work))
+    (cond (record (incf (record-work record) work))
+          (*search* (charge (search-ledger *search*) :label work)))
     sig))
 
 (defun vocab-signature-bits (p target type n record)
@@ -124,24 +134,9 @@ and STEPS, after which the record no longer holds a problem or its banks."
         (dotimes (j (min 6 (length (vocabulary-words *vocabulary*))) bits)
           (setf bits (logior bits (word-invariant-bits tsig lsig n j)))))))
 
-(defun target-relation-flags (p target type seqs)
-  (cond ((seq-type-p type)
-         (list (some (lambda (xs) (seq-len-match-p target xs 0)) seqs)
-               (some (lambda (xs) (seq-len-match-p target xs -1)) seqs)
-               (and (rest seqs)
-                    (every (lambda (y a b) (= (length y) (min (length a) (length b))))
-                           target (first seqs) (second seqs)))
-               (some (lambda (xs) (every (lambda (y s) (kept-positions y s nil)) target xs))
-                     (mapcar #'cdr (sequence-leaves p (second type))))
-               nil))
-        ((eq type :int)
-         (list nil nil nil nil
-               (some (lambda (xs) (every (lambda (y s) (find y s :test #'cell=)) target xs))
-                     (mapcar #'cdr (sequence-leaves p :int)))))
-        (t '())))
-
 (defun problem-signature (p &optional record)
-  "30-bit universal structural IO and *VOCABULARY* word-invariant bitmask of (leaves, target)."
+  "Universal type/arity and *VOCABULARY* word-invariant bitmask of (leaves, target); hand-picked
+structural IO relation flags are omitted (claim_c_audit.md section 9.5)."
   (let* ((type (problem-type p)) (target (problem-target p))
          (has-target (and target (values-only-p target)))
          (seqs (mapcar #'cdr (sequence-leaves p)))
@@ -151,9 +146,7 @@ and STEPS, after which the record no longer holds a problem or its banks."
                                  seqs (rest seqs) has-int))))
     (if (not has-target)
         base
-        (logior base
-                (pack-flags (target-relation-flags p target type seqs) 7)
-                (vocab-signature-bits p target type (problem-n p) record)))))
+        (logior base (vocab-signature-bits p target type (problem-n p) record)))))
 
 (defun problem-cells (p &optional (record *record*))
   "The row of the problem P: its cells, in the order of the columns of the problems, without the
@@ -172,12 +165,25 @@ one that is computed from the steps."
                   (t (ceiling baseline)))
             (if record (intern-problem-path p record) 0)
             (problem-signature p record)
-            (problem-reason-code p))))
+            (problem-reason-code p)
+            (problem-winner-code p))))
 
-(defun route-number (route)
-  (let ((name (route-name route)))
-    (or (position (if (consp name) (first name) name) *route-names*)
-        (error "The route ~s has no number in *ROUTE-NAMES*" name))))
+(defun step-own-cells (step-problem step-spent parent-col)
+  "For each step in :STEPS, its own cells: SPENT less the SPENT of direct child-problem steps
+that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
+  (let* ((ns (length step-spent))
+         (own (make-array ns :initial-element 0))
+         (unclaimed '()))
+    (dotimes (s ns own)
+      (let ((p (svref step-problem s)) (sub-sum 0) (rest '()))
+        (dolist (u unclaimed)
+          (if (eql p (svref parent-col (svref step-problem u)))
+              (incf sub-sum (svref step-spent u))
+              (push u rest)))
+        (setf unclaimed (if (none-p (svref parent-col p))
+                            (nreverse rest)
+                            (cons s (nreverse rest)))
+              (svref own s) (- (svref step-spent s) sub-sum))))))
 
 (defun settle-record (record)
   "Turn the problems and the steps of the search in hand into rows of cells. A problem that an
@@ -214,13 +220,15 @@ to its column, as the leaves of a problem are, so that a bank or a problem can b
                                 '(problem route predicted spent classes ended)
                                 (list (row-of problems) :int :int :int :int :bool)))
              (of-problems (columns (record-problems record)
-                                   '(parent construct requirement rows context spent outcome answer bits path sig reason)
+                                   '(parent construct requirement rows context spent outcome answer bits path sig reason winner)
                                    (list (row-of problems) (term-of :bool) (term-of :bool) :int :int :int :int
-                                         (term-of :bool) :int :int :int :int)))
+                                         (term-of :bool) :int :int :int :int :int)))
+             (own (step-own-cells (cdr (first of-steps)) (cdr (fourth of-steps)) (cdr (first of-problems))))
              ;; each problem gathers the classes of its steps along the map, and they are added up
              (classes (map 'simple-vector (lambda (counts) (reduce #'+ counts))
                            (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps))))))
         (values problems
                 (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
                         (subseq of-problems 6))
-                steps of-steps)))))
+                steps
+                (append of-steps (list (cons (var 'own :int) own))))))))

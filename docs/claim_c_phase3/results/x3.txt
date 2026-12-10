@@ -1,0 +1,109 @@
+Gate X3: the 16-spec ladder
+kernel: 2.6.4.debian
+specs 16; rows per spec 4 4 4 4 4 4 9 7 8 11 9 13 7 9 3 7; held-out rows per spec 201
+solvers found from operator tables for the inverse row: 7 (0.06 s)
+   (+ u k) = c, for u: (- c k)
+   (+ k u) = c, for u: (- c k)
+   (- u k) = c, for u: (+ k c)
+   (- k u) = c, for u: (- k c)
+   (* u k) = c, for u: (/ c k)
+   (* k u) = c, for u: (/ c k)
+   (/ u k) = c, for u: (* k c)
+
+--- 1. the gate's run: budget 400,000,000 cells per spec, ladder; 8.1 s ---
+
+spec           outcome                      held-out  work (cells)   seconds  
+copy           sound                        201/201                4      0.00
+inc-all        sound                        201/201              126      0.00
+dbl-all        sound                        201/201              141      0.00
+sum-all        sound                        201/201           17,193      0.00
+len-all        sound                        201/201               94      0.00
+prd-all        sound                        201/201           26,470      0.00
+foldl          underdetermined-with-a-fit   81/201             4,009      0.00
+filter         sound                        201/201          386,242      0.02
+map-adjacent   underdetermined-with-a-fit   52/201         1,906,342      0.08
+positions      sound                        201/201            4,037      0.00
+scan           sound                        201/201            7,129      0.00
+shift-seq      sound                        201/201        2,312,956      0.08
+seq-corr       underdetermined-with-a-fit   109/201      140,144,194      7.48
+best-shift     underdetermined              -                 38,651      0.00
+argmax-corr    underdetermined              -                 15,110      0.00
+last-or        sound                        201/201              777      0.00
+
+sound 11, underdetermined 5 (with a fit 3), unsolved 0, impostors 0, defects 0; work 144,863,475
+
+copy: sound, held-out 201/201, evidence 44.0 bits; work 4, 0.00 s
+   x0
+
+inc-all: sound, held-out 201/201, evidence 32.0 bits; work 126, 0.00 s
+   (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+   note: root: (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1))) was accepted before every smaller term was ruled out (leaf reached size 2, project reached size 0, tabulate reached size 2, scan reached size 3)
+
+dbl-all: sound, held-out 201/201, evidence 43.0 bits; work 141, 0.00 s
+   (tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+   note: root: (tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0)))) was accepted before every smaller term was ruled out (leaf reached size 2, project reached size 0, tabulate reached size 2, scan reached size 3)
+
+sum-all: sound, held-out 201/201, evidence 18.2 bits; work 17,193, 0.00 s
+   (fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+   note: root: at 5,655 cells, (if (< 1 (length x0)) (at (inc-all (dbl-all x0)) 0) (try (at x0 0) 0)) (15 nodes) fits and is held under the size-order rule
+
+len-all: sound, held-out 201/201, evidence 12.4 bits; work 94, 0.00 s
+   (length x0)
+
+prd-all: sound, held-out 201/201, evidence 18.4 bits; work 26,470, 0.00 s
+   (fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+
+foldl: underdetermined-with-a-fit, held-out 81/201, evidence 35.0 bits; work 4,009, 0.00 s
+   (- x1 (sum-all x0))
+   note: the parameter x2 has the same value in every row, so the rows cannot show how the output depends on it
+
+filter: sound, held-out 201/201, evidence 43.6 bits; work 386,242, 0.02 s
+   (gather x0 (where (length x0) (lambda (v0) (call x1 (at x0 v0)))))
+   note: where-first, determined: after 256 candidates a fit would not be evidence; the best description without one takes 9.0 bits
+   note: keep, determined: after 256 candidates a fit would not be evidence; the best description without one takes 9.0 bits
+   note: root: (gather x0 (where (length x0) (lambda (v0) (call x1 (at x0 v0))))) was accepted before every smaller term was ruled out (leaf reached size 7)
+
+map-adjacent: underdetermined-with-a-fit, held-out 52/201, evidence 25.4 bits; work 1,906,342, 0.08 s
+   (tabulate (- (length x0) (mod 1 (prd-all x0))) (lambda (v0) (+ (at x0 (+ v0 1)) (call x1 0 (at x0 v0)))))
+   note: where-first, determined, as a function of v0 and (length x0): after 32 candidates a fit would not be evidence; the best description without one takes 6.0 bits
+   note: length, as a function of (length x0): (if (< 1 (length x0)) (- (length x0) 1) 0) was accepted before every smaller term was ruled out (leaf reached size 6)
+   note: element: (+ (at x0 (+ v0 1)) (call x1 0 (at x0 v0))) was accepted before every smaller term was ruled out (leaf reached size 7, fold reached size 7, (aggregate sum-all) reached size 9, (aggregate len-all) reached size 9, (aggregate prd-all) reached size 9)
+   note: root: (tabulate (- (length x0) (mod 1 (prd-all x0))) (lambda (v0) (+ (at x0 (+ v0 1)) (call x1 0 (at x0 v0))))) was accepted before every smaller term was ruled out (leaf reached size 9)
+   note: the rows do not decide between the program and (tabulate (mod (- (length x0) 1) (prd-all x0)) (lambda (v0) (+ (at x0 (+ v0 1)) (call x1 0 (at x0 v0))))): both fit every row, and they differ on the made-up input (#(1) #<fn ((lambda (x0 x1) (- x0 x1)) nil)>)
+   note: the program has no value on the made-up input (#(1) #<fn ((lambda (x0 x1) (- x0 x1)) nil)>): #<fault at #(1) 1>
+
+positions: sound, held-out 201/201, evidence 57.6 bits; work 4,037, 0.00 s
+   (tabulate (length x0) (lambda (v0) (+ x1 v0)))
+
+scan: sound, held-out 201/201, evidence 62.8 bits; work 7,129, 0.00 s
+   (scan x1 x2 x0)
+
+shift-seq: sound, held-out 201/201, evidence 149.6 bits; work 2,312,956, 0.08 s
+   (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 x1)) 0)))
+
+seq-corr: underdetermined-with-a-fit, held-out 109/201, evidence 20.6 bits; work 140,144,194, 7.48 s
+   (sum-all (tabulate (length x1) (lambda (v0) (* (at x1 v0) (try (at x0 v0) v0)))))
+   note: root: at 10,089,447 cells, (if (< 1 (length x1)) (+ (sum-all (dbl-all x1)) (at (inc-all x1) 0)) (* (sum-all x1) (try (at x0 0) 0))) (21 nodes) fits and is held under the size-order rule
+   note: root: (sum-all (tabulate (length x1) (lambda (v0) (* (at x1 v0) (try (at x0 v0) v0))))) was accepted before every smaller term was ruled out (leaf reached size 11, fold reached size 10, fold reached size 10)
+   note: the rows do not decide between the program and (sum-all (tabulate (length x1) (lambda (v0) (* (at x1 v0) (try (at x0 v0) 0))))): both fit every row, and they differ on the made-up input (#(3 3 3 2) #(3 2 2 2 3))
+
+best-shift: underdetermined; work 38,651, 0.00 s
+   note: slot 1: after 1,024 candidates a fit would not be evidence; the best description without one takes 11.0 bits
+
+argmax-corr: underdetermined; work 15,110, 0.00 s
+   note: root: after 512 candidates a fit would not be evidence; the best description without one takes 10.0 bits
+
+last-or: sound, held-out 201/201, evidence 32.0 bits; work 777, 0.00 s
+   (fold x1 (lambda (v0 v1) v1) x0)
+   note: root: (fold x1 (lambda (v0 v1) v1) x0) was accepted before every smaller term was ruled out (leaf reached size 2, project reached size 0)
+
+GATE X3
+  held-out-sound programs: 11 of 16
+  reported as underdetermined by their rows: 5 (foldl, map-adjacent, seq-corr, best-shift, argmax-corr)
+  sound, counting a correct report of underdetermination as sound: 16 of 16 (the gate asks for 14; today's kernel has 7 to 10)
+  programs returned as answers that fit the rows and fail held-out: 0
+  terms that a route offered and that did not meet their requirement: 0
+  conditionals accepted: 0, each confirmed like any other fit (the size-order rule is off)
+  passed, taking each report of underdetermination as correct; with sound programs alone the count is 11 of 16
+
+total time 8.1 s

@@ -1,0 +1,24 @@
+P3 [charts-floor        ] tasks=100 | sound=  5  imp= 0  undet=  0  unsolved= 95 | search=   477,304,220  learn=         0  TOTAL=   477,304,220 | 2.5s
+   [c2-fill           ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,011,035
+   [c2-flip           ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,379,959
+   [c2-hollow         ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,014,587
+   [c2-recolor        ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,114,143
+   [c2-slice          ] n= 20 | sound=  5  imp= 0  unsolved= 15 | search=   76,784,496
+P3 [charts-ladder1      ] tasks=100 | sound= 15  imp= 0  undet=  0  unsolved= 85 | search=   440,440,073  learn=         0  TOTAL=   440,440,073 | 12.9s
+   [c2-fill           ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,006,680
+   [c2-flip           ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,006,679
+   [c2-hollow         ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,007,083
+   [c2-recolor        ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  100,009,609
+   [c2-slice          ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=   40,410,022
+P3 [charts-p3           ] tasks=100 | sound= 90  imp= 0  undet=  0  unsolved= 10 | search=   328,005,396  learn=     3,961  TOTAL=   328,009,357 | 2.4s | stage1=37/40 (20,815,473 cells) landmarks=5
+   [c2-fill           ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=   94,425,660
+   [c2-flip           ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=   19,451,889
+   [c2-hollow         ] n= 20 | sound= 15  imp= 0  unsolved=  5 | search=   80,045,966
+   [c2-recolor        ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=   83,732,895
+   [c2-slice          ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=   50,348,986
+P3 [charts-ceiling      ] tasks=100 | sound= 83  imp= 0  undet= 10  unsolved=  7 | search=   190,638,746  learn=         0  TOTAL=   190,638,746 | 2.1s
+   [c2-fill           ] n= 20 | sound= 10  imp= 0  unsolved=  5 | search=   46,194,373
+   [c2-flip           ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=   16,008,895
+   [c2-hollow         ] n= 20 | sound= 14  imp= 0  unsolved=  1 | search=   36,375,886
+   [c2-recolor        ] n= 20 | sound= 19  imp= 0  unsolved=  1 | search=   81,209,498
+   [c2-slice          ] n= 20 | sound= 20  imp= 0  unsolved=  0 | search=   10,850,094

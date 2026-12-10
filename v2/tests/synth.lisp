@@ -6,7 +6,13 @@
 ;;; as such and not answered.
 
 (defmacro with-fresh-library (&body body)
-  `(let ((*library* '()) (*solvers* '())) ,@body))
+  `(let ((*library* '())
+         (*solvers* '())
+         (*chart-readings* (make-hash-table :test 'equal))
+         (*component-priors* (make-hash-table :test 'equal))
+         (*route-policy* (make-hash-table :test 'equal))
+         (*learned-skeletons* '()))
+     ,@body))
 
 (defun solved-program (name params returns rows &rest keys)
   "Solve the task and return its program, having checked that the evaluator confirms it."

@@ -1,0 +1,66 @@
+
+--- library-61 alone at 50M: budget 50,000,000 cells per spec, each spec alone; 15.4 s ---
+=== library-61 (61 tasks, 50,000,000 cells, *library* = '()) ===
+summary: sound 52, underdetermined 1 (with a fit 1), unsolved 7, impostors 1, defects 0; work 473,284,061
+
+inc_all          | sound                        |         479 | (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+dbl_all          | sound                        |         500 | (tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+abs_all          | sound                        |     431,290 | (scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 v1) v1)) x0)
+neg_all          | sound                        |       4,134 | (scan 0 (lambda (v0 v1) (* v1 -1)) x0)
+dec_all          | sound                        |         470 | (tabulate (length x0) (lambda (v0) (+ (at x0 v0) -1)))
+sq_all           | sound                        |       5,082 | (scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+half_all         | sound                        |      68,867 | (scan 0 (lambda (v0 v1) (/ v1 (+ 1 1))) x0)
+map_adj_add      | sound                        |   4,302,317 | (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1)))))
+map_adj_sub      | sound                        |   4,180,684 | (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (+ (- 0 (at x0 v0)) (at x0 (+ v0 1)))))
+map_adj_mul      | sound                        |   6,878,153 | (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (* (at x0 v0) (at x0 (+ v0 1)))))
+map_adj_min      | sound                        |  39,990,396 | (tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (if (< (at x0 (+ v0 1)) (at x0 v0)) (at x0 (+ v0 1)) (at x0 v0))))
+map_adj_max      | unsolved                     |  50,000,112 | 
+zip_add          | sound                        |   2,395,764 | (tabulate (try (at (where (length x1) (lambda (v0) (= v0 (length x0)))) 0) (length x1)) (lambda (v0) (+ (at x0 v0) (at x1 v0))))
+zip_sub          | sound                        |   3,653,532 | (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (- (at x0 v0) (at x1 v0))))
+zip_mul          | sound                        |   7,336,495 | (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (* (at x0 v0) (at x1 v0))))
+zip_min          | sound                        |  20,138,166 | (tabulate (if (< (length x1) (length x0)) (length x1) (length x0)) (lambda (v0) (if (< (at x1 v0) (at x0 v0)) (at x1 v0) (at x0 v0))))
+zip_max          | sound                        |  22,600,839 | (tabulate (try (at (where (length x0) (lambda (v0) (= v0 (length x1)))) 0) (length x0)) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+filter_pos       | sound                        |      65,302 | (gather x0 (where (length x0) (lambda (v0) (< 0 (at x0 v0)))))
+filter_neg       | sound                        |      57,942 | (gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) 0))))
+filter_even      | sound                        |   2,343,863 | (gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+filter_odd       | sound                        |   4,139,104 | (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+sort             | unsolved                     |  50,000,281 | 
+sort_desc        | unsolved                     |  50,000,202 | 
+reverse          | sound                        |     892,170 | (tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+shift1           | sound                        |     119,956 | (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+tail             | sound                        |       4,038 | (gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+init             | sound                        |      70,396 | (gather x0 (where (length x0) (lambda (v0) (< v0 (- (length x0) 1)))))
+take2            | sound                        |      27,422 | (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+take3            | sound                        |     431,183 | (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 (+ 1 1))))))
+drop2            | sound                        |       3,839 | (gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+concat           | sound                        |   6,476,658 | (tabulate (+ (length x0) (length x1)) (lambda (v0) (if (< v0 (length x0)) (at x0 v0) (at x1 (- v0 (length x0))))))
+running_sum      | sound                        |       4,747 | (scan 0 (lambda (v0 v1) (+ v1 v0)) x0)
+running_max      | sound                        |     160,391 | (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+running_min      | sound                        |     153,788 | (scan (try (at x0 0) 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+dedup_adj        | unsolved                     |  50,000,000 | 
+evens_idx        | sound                        |     165,766 | (gather x0 (where (length x0) (lambda (v0) (< (mod v0 (+ 1 1)) 1))))
+odds_idx         | sound                        |   1,104,182 | (gather x0 (where (length x0) (lambda (v0) (< 0 (mod v0 (+ 1 1))))))
+sum              | sound                        |      54,140 | (fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+len              | sound                        |         240 | (length x0)
+head             | sound                        |       4,276 | (try (at x0 0) 0)
+last             | sound                        |         538 | (fold 0 (lambda (v0 v1) v1) x0)
+min_el           | unsolved                     |  23,444,207 | 
+max_el           | unsolved                     |  23,665,284 | 
+count_pos        | impostor                     |  27,939,557 | (+ (/ (length x0) (+ 1 1)) (try (/ 1 (+ 1 (/ (at x0 1) (length x0)))) 0))
+count_even       | underdetermined-with-a-fit   |  18,778,488 | (- (- 1 (try (/ 1 (- (length x0) (at x0 1))) 0)) (/ 1 (- 1 (try (at x0 (+ 1 1)) 0))))
+count_distinct   | unsolved                     |  50,000,000 | 
+inc              | sound                        |         320 | (+ x0 1)
+dec              | sound                        |         350 | (+ x0 -1)
+dbl              | sound                        |         350 | (+ x0 x0)
+neg              | sound                        |         340 | (* x0 -1)
+abs              | sound                        |      26,295 | (if (< x0 0) (- 0 x0) x0)
+sq               | sound                        |         450 | (* x0 x0)
+add              | sound                        |         490 | (+ x1 x0)
+sub              | sound                        |         500 | (- x0 x1)
+mul              | sound                        |         675 | (* x0 x1)
+min              | sound                        |       7,342 | (if (< x1 x0) x1 x0)
+max              | sound                        |       7,516 | (if (< x0 x1) x1 x0)
+cons             | sound                        |   1,132,585 | (tabulate (+ (length x1) 1) (lambda (v0) (try (at x1 (- v0 1)) x0)))
+add_k            | sound                        |         300 | (tabulate (length x1) (lambda (v0) (+ (at x1 v0) x0)))
+mul_k            | sound                        |       5,353 | (scan x0 (lambda (v0 v1) (* v1 x0)) x1)
+take_n           | sound                        |       5,955 | (gather x1 (where (length x1) (lambda (v0) (< v0 x0))))

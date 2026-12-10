@@ -1,0 +1,24 @@
+P3 [dead-floor          ] tasks=100 | sound= 79  imp= 0  undet=  0  unsolved= 21 | search=   412,394,506  learn=         0  TOTAL=   412,394,506 | 2.6s | fold+agg=113,289,725
+   [de-boundary       ] n= 35 | sound= 35  imp= 0  unsolved=  0 | search=  159,061,668
+   [de-fold           ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=    2,296,167
+   [de-select         ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=   14,210,588
+   [de-tabulate       ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  116,823,931
+   [de-where          ] n= 15 | sound=  0  imp= 0  unsolved= 15 | search=  120,002,152
+P3 [dead-ladder1        ] tasks=100 | sound= 70  imp= 0  undet=  0  unsolved= 30 | search=   274,415,098  learn=         0  TOTAL=   274,415,098 | 19.9s | fold+agg=219,679,552
+   [de-boundary       ] n= 35 | sound= 35  imp= 0  unsolved=  0 | search=    5,529,178
+   [de-fold           ] n= 15 | sound= 12  imp= 0  unsolved=  3 | search=   27,166,598
+   [de-select         ] n= 15 | sound= 12  imp= 0  unsolved=  3 | search=   24,058,222
+   [de-tabulate       ] n= 20 | sound=  0  imp= 0  unsolved= 20 | search=  160,002,225
+   [de-where          ] n= 15 | sound= 11  imp= 0  unsolved=  4 | search=   57,658,875
+P3 [dead-p3             ] tasks=100 | sound= 79  imp= 0  undet=  0  unsolved= 21 | search=   210,799,450  learn=     8,114  TOTAL=   210,807,564 | 2.5s | fold+agg=16,847,381
+   [de-boundary       ] n= 35 | sound= 35  imp= 0  unsolved=  0 | search=   21,354,069
+   [de-fold           ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=    8,059,797
+   [de-select         ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=    7,108,929
+   [de-tabulate       ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=   52,759,171
+   [de-where          ] n= 15 | sound=  0  imp= 0  unsolved= 15 | search=  121,517,484
+P3 [dead-ceiling        ] tasks=100 | sound= 79  imp= 0  undet=  0  unsolved= 21 | search=   405,433,373  learn=         0  TOTAL=   405,433,373 | 2.6s | fold+agg=23,827,611
+   [de-boundary       ] n= 35 | sound= 35  imp= 0  unsolved=  0 | search=  151,580,274
+   [de-fold           ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=    2,296,167
+   [de-select         ] n= 15 | sound= 15  imp= 0  unsolved=  0 | search=   11,843,907
+   [de-tabulate       ] n= 20 | sound= 14  imp= 0  unsolved=  6 | search=  113,109,765
+   [de-where          ] n= 15 | sound=  0  imp= 0  unsolved= 15 | search=  126,603,260

@@ -61,7 +61,7 @@ if has_section core; then
   {
     echo "--- Whole in-tree kernel ($V2) ---"
     "$ROOT/measure_complexity.sh" "$V2"
-    for f in record.lisp reorient.lisp law.lisp synth.lisp task.lisp; do
+    for f in record.lisp reflect.lisp reorient.lisp law.lisp synth.lisp task.lisp; do
       echo "--- $V2/$f ---"
       cccc "$V2/$f" | jq '.summary | {
         mean_sum: (((.cyclomatic.sum + .cognitive.sum) / 2) | round),

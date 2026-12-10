@@ -1,0 +1,79 @@
+Gate X2: reorientation
+
+domain  op  arg  answer       text   values   uniqueness guard (extra)   guard     work      baseline  
+GF(5)   +     0  (- c k)      same   same     always                     same            550  3,013,942
+GF(5)   +     1  (- c k)      same   same     always                     same            550  3,010,192
+GF(5)   -     0  (+ k c)      same   same     always                     same             75  3,005,321
+GF(5)   -     1  (- k c)      same   same     always                     same            475  3,010,192
+GF(5)   *     0  (/ c k)      same   same     (= false (= k 0))          same         25,160  2,527,655
+GF(5)   *     1  (/ c k)      same   same     (= false (= k 0))          same         25,160  2,547,049
+GF(5)   /     0  (* k c)      same   same     always                     same            700  3,099,512
+GF(5)   /     1  (/ k c)      same   same     (= false (= k 0))          same         18,780  2,880,547
+GF(7)   +     0  (- c k)      same   same     always                     same          1,078  7,931,567
+GF(7)   +     1  (- c k)      same   same     always                     same          1,078  7,926,341
+GF(7)   -     0  (+ k c)      same   same     always                     same            147  7,921,143
+GF(7)   -     1  (- k c)      same   same     always                     same            931  7,926,336
+GF(7)   *     0  (/ c k)      same   same     (= false (= k 0))          same         49,462  7,053,272
+GF(7)   *     1  (/ c k)      same   same     (= false (= k 0))          same         49,462  7,081,258
+GF(7)   /     0  (* k c)      same   same     always                     same          1,470  8,903,526
+GF(7)   /     1  (/ k c)      same   same     (= false (= k 0))          same         39,558  8,807,581
+INT     +     0  (- c k)      same   same     always                     same          1,854  5,699,575
+INT     +     1  (- c k)      same   same     always                     same          1,854  5,695,675
+INT     -     0  (+ k c)      same   same     always                     same            315  5,689,991
+INT     -     1  (- k c)      same   same     always                     same          1,611  5,689,806
+INT     *     0  (/ c k)      same   same     (< 0 (* k k))              same        116,559  4,187,254
+INT     *     1  (/ c k)      same   same     (< 0 (* k k))              same        116,559  4,398,260
+INT     /     0  (* k c)      same   same     (= k (quot 1 k))           same        114,148  5,391,082
+INT     /     1  (quot k c)   same   same     none found (share 0.33)    same      2,020,800  3,361,018
+
+answer terms the same as the baseline's: 24 of 24
+guards with the baseline's truth table over the grid: 24 of 24
+work: 2,588,336 cells and 38,807 candidates for all 24, in 0.03 s. The baseline spent 126,758,095 ledger units by the same count (relation, discovery and validation), in units that are not cells.
+
+Integer division as this kernel has it, rounding down, which the baseline does not have (reported, not gated). In the table above the two rows for integer division are solved for the baseline's truncating division, written quot.
+  / arg 0: answer (* k c); guard (try (= (/ (* k c) k) c) false); uniqueness guard (= k (/ 1 k)); the unknown is determined on 0.25 of the rows; 114,148 cells
+  / arg 1: answer none found; guard none; uniqueness guard none found; the unknown is determined on 0.28 of the rows; 2,703,516 cells
+
+Certification on the two fields, over every pair (k, c) and every value of the unknown:
+  GF(5): 8 of 8 solvers sound (where the guard holds, the answer is a solution); 8 of 8 exact (the guard and the uniqueness guard hold together exactly where one solution exists)
+  GF(7): 8 of 8 solvers sound (where the guard holds, the answer is a solution); 8 of 8 exact (the guard and the uniqueness guard hold together exactly where one solution exists)
+
+The eight integer solvers, fuzzed on 2,000 made-up rows each (boundary values and -9 to 9):
+  + arg 0: the guard held on 2000 rows, and the answer was a solution on all of them; the uniqueness guard held on 2000 rows, and the answer was the value started from on all of them; grade tested
+  + arg 1: the guard held on 2000 rows, and the answer was a solution on all of them; the uniqueness guard held on 2000 rows, and the answer was the value started from on all of them; grade tested
+  - arg 0: the guard held on 2000 rows, and the answer was a solution on all of them; the uniqueness guard held on 2000 rows, and the answer was the value started from on all of them; grade tested
+  - arg 1: the guard held on 2000 rows, and the answer was a solution on all of them; the uniqueness guard held on 2000 rows, and the answer was the value started from on all of them; grade tested
+  * arg 0: the guard held on 1881 rows, and the answer was a solution on all of them; the uniqueness guard held on 1881 rows, and the answer was the value started from on all of them; grade tested
+  * arg 1: the guard held on 1857 rows, and the answer was a solution on all of them; the uniqueness guard held on 1857 rows, and the answer was the value started from on all of them; grade tested
+  / arg 0: the guard held on 1881 rows, and the answer was a solution on all of them; the uniqueness guard held on 278 rows, and the answer was the value started from on all of them; grade tested
+  / arg 1: the guard held on 943 rows, and the answer was a solution on all of them; no uniqueness guard was found, so uniqueness is not claimed; grade tested
+
+The eight integer solvers against a search for every solution: the known argument in -6..6, the result in -12..12, the unknown searched in -80..80:
+  + arg 0: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete yes (the guard holds wherever a solution exists); exact yes
+  + arg 1: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete yes (the guard holds wherever a solution exists); exact yes
+  - arg 0: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete yes (the guard holds wherever a solution exists); exact yes
+  - arg 1: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete yes (the guard holds wherever a solution exists); exact yes
+  * arg 0: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete no (the guard holds wherever a solution exists); exact yes
+  * arg 1: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete no (the guard holds wherever a solution exists); exact yes
+  / arg 0: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete yes (the guard holds wherever a solution exists); exact yes
+  / arg 1: sound yes (where the guard holds, the answer is a solution); unique yes (where both guards hold, it is the only one); complete no (the guard holds wherever a solution exists); exact no
+
+The two composite cases (reported, not gated). Each is solved from its own table.
+  a*x + b = c, for x
+     answer (/ (- c b) a)
+     guard (try (= (+ (* a (/ (- c b) a)) b) c) false)
+     uniqueness guard (< 0 (* a a))
+     on a wider grid: sound t, exact t; work 3,690,036 cells, 0.07 s
+  x + x = c, for x
+     answer (/ c (+ 1 1))
+     guard (try (= (+ (/ c (+ 1 1)) (/ c (+ 1 1))) c) false)
+     uniqueness guard true
+     on a wider grid: sound t, exact t; work 2,555 cells, 0.00 s
+
+GATE X2
+  the same answer terms: 24 of 24
+  the same guards: 24 of 24
+  including the unknown-divisor solver and the integer divisibility guard: yes
+  certified on GF(5) and GF(7), sound with the uniqueness claim: 16 of 16
+  on the integers, the claims held on made-up rows where the guard held: 8 of 8; against a search for every solution, sound and unique: 8 of 8
+  passed

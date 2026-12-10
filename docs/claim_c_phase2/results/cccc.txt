@@ -1,12 +1,17 @@
 --- Whole in-tree kernel (/home/tlh24/lisploop/v2) ---
 /home/tlh24/lisploop/v2
 {
-  "mean_sum": 2701,
+  "mean_sum": 2742,
   "max": 55
 }
 --- /home/tlh24/lisploop/v2/record.lisp ---
 {
   "mean_sum": 61,
+  "max": 13
+}
+--- /home/tlh24/lisploop/v2/reflect.lisp ---
+{
+  "mean_sum": 65,
   "max": 13
 }
 --- /home/tlh24/lisploop/v2/reorient.lisp ---
@@ -21,11 +26,11 @@
 }
 --- /home/tlh24/lisploop/v2/synth.lisp ---
 {
-  "mean_sum": 1164,
+  "mean_sum": 1175,
   "max": 50
 }
 --- /home/tlh24/lisploop/v2/task.lisp ---
 {
-  "mean_sum": 88,
-  "max": 37
+  "mean_sum": 89,
+  "max": 38
 }
