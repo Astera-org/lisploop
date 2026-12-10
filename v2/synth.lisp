@@ -362,7 +362,9 @@ such as nested INDEX-ROUTE under narrow grammars; claim_c_audit.md §3.5, §7 De
 
 (defun value-delta-bits (want have type sparse-p)
   "Prefix-free code length for WANT of TYPE given prediction HAVE (SPARSE-P: WANT != HAVE)."
-  (cond ((status-p want) 4)
+  ;; Charge 16 bits when WANT is a status cell so status discrepancies never under-charge
+  ;; (docs/claim_c_phase3_4_audit.md section 1.1.1).
+  (cond ((status-p want) 16)
         ((status-p have) (raw-value-bits want type))
         (t (case (type-kind type)
              (:int (elias-delta-bits (signed-code (- want have))))
@@ -801,6 +803,20 @@ work again (*COMPARE-OWN-LEVEL*), so that work is kept with the term."
     (setf (fit-own (problem-held p)) again
           (problem-confirm-limit p) (+ (problem-spent p) again))))
 
+(defun problem-term-size (p term)
+  "Size of TERM in P's own leaf basis: 1 per leaf of P on projected quotient problems (matching
+ADD-LEAF in store.lisp), and full TERM-SIZE otherwise (docs/claim_c_phase3_4_audit.md section 1.2 M1)."
+  (if (not (problem-projected p))
+      (term-size term)
+      (let ((leaves (mapcar #'car (problem-leaves p))))
+        (labels ((sz (tm)
+                   (cond ((member tm leaves :test #'eq) 1d0)
+                         ((eq :const (term-kind tm)) (term-size tm))
+                         ((not (consp (term-args tm))) 1d0)
+                         (t (+ (if (eq :app (term-kind tm)) (price (op-name (term-head tm))) 1d0)
+                               (reduce #'+ (term-args tm) :key #'sz :initial-value 0d0))))))
+          (sz term)))))
+
 (defun offer (p term &key (alternatives 1) strict evidence place size)
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. A term found by one comparison is described
@@ -810,12 +826,22 @@ places of a conditional's three parts in the order of search. PLACE is given for
 problem that serves P and counts its own candidates: its place there (see PLACE). EVIDENCE, when
 given, is the evidence already established for the parts of a composite term. Returns true when
 TERM is now held."
-  (unless (or *use-size-order*
-              (and *strict-conditionals-only* (not (problem-projected p)) (top-conditional-p term)
-                   (or (< (problem-n p) 16)
-                       (and (< (problem-root-n p) 8) (> (term-size term) *max-size*)))))
-    (setf strict nil))
-  (let ((candidate-size (effective-fit-size term size)))
+  ;; Enforce conditional strictness on unprojected <16-row problems and on projected quotient
+  ;; subproblems whose conditional combiner exceeds *MAX-SIZE*, while preserving non-strict
+  ;; confirmation on 8-row passive projections (TEST-PROJECTION-OF-A-REQUIREMENT;
+  ;; docs/claim_c_phase3_4_audit.md section 1.2 Defect M1, Directive D1.1).
+  (let* ((local-size (problem-term-size p term))
+         (proj-strict-p (and (problem-projected p) (< (problem-root-n p) 5)
+                             (> local-size *max-size*)))
+         (size-override (or size (and proj-strict-p local-size)))
+         (candidate-size (effective-fit-size term size-override)))
+    (unless (or *use-size-order*
+                (and *strict-conditionals-only* (top-conditional-p term)
+                     (if (problem-projected p)
+                         proj-strict-p
+                         (or (< (problem-n p) 16)
+                             (and (< (problem-root-n p) 8) (> local-size *max-size*))))))
+      (setf strict nil))
     (when (and (problem-held p) (>= (term-size term) (term-size (held-term p))))
       (return-from offer nil))
     (unless (satisfies-p p term)
@@ -849,7 +875,7 @@ TERM is now held."
                ;; find. The limit set here counts the work up to the step in hand. STEP-PROBLEM
                ;; sets it again once the cost of that step, which found the term, is known.
                (setf (problem-held p) (make-fit :term term :evidence evidence :strict strict
-                                                 :size (and size candidate-size))
+                                                :size (and size-override candidate-size))
                      (problem-winner p) :leaf)
                (set-confirm-limit p)
                (when strict
@@ -954,65 +980,100 @@ needs every class, so nothing is skipped while one is active."
 
 ;;; --- the conditional row: (if ?g ?a ?b), from classes already in the bank ---
 
+(defun small-bool-masks (bank n)
+  "Bitmasks (GM . CLS) for size-<=4 Boolean classes on row-sufficient (>=16-row) problems."
+  (when (>= n 16)
+    (loop for c across (bank-all bank)
+          when (and (eq :bool (cls-type c)) (<= (cls-size c) 4)
+                    (every (lambda (v) (or (null v) (eq v t))) (cls-col c)))
+            collect (let ((gm 0) (col (cls-col c)))
+                      (dotimes (r n (cons gm c))
+                        (when (svref col r) (setf gm (logior gm (ash 1 r)))))))))
+
+(defun find-overlap-guard (small-bools not-a not-b)
+  "Return (VALUES GUARD-CLS SWAP-P CHECKED) when some small Boolean guard separates NOT-B from NOT-A
+across overlapping boundary rows (e.g. (if (< 0 a) b (- 0 b)) when b = 0 occurs on both signs)."
+  (let ((checked 0))
+    (dolist (entry small-bools (values nil nil checked))
+      (incf checked)
+      (let ((gm (car entry)) (gc (cdr entry)))
+        (cond ((and (zerop (logand gm not-a)) (= not-b (logand gm not-b)))
+               (return (values gc nil checked)))
+              ((and (zerop (logand gm not-b)) (= not-a (logand gm not-a)))
+               (return (values gc t checked))))))))
+
+(defun try-overlap-splits (mask a not-a masks by-mask full small-bools best-size on-hit)
+  "Check overlapping branch pairs (MASK, OTHER) against SMALL-BOOLS; returns work spent."
+  (let ((work 0))
+    (dolist (other masks work)
+      (incf work)
+      (when (and (< mask other) (= full (logior mask other)) (plusp (logand mask other)))
+        (let ((b (gethash other by-mask)))
+          (when (and (<= (cls-size b) 4)
+                     (or (null best-size) (< (+ (price 'if) 1 (cls-size a) (cls-size b)) best-size)))
+            (multiple-value-bind (gc swap-p k)
+                (find-overlap-guard small-bools not-a (logxor full other))
+              (incf work k)
+              (when gc
+                (if swap-p (funcall on-hit gc b a) (funcall on-hit gc a b))
+                (setf best-size (min (or best-size most-positive-fixnum)
+                                     (+ (price 'if) (cls-size gc) (cls-size a) (cls-size b))))))))))))
+
 (defun find-split (p ledger)
   "The smallest conditional (if g a b) that denotes the target of P, with g, a and b classes of
-P's bank: a is a class that matches the target exactly on the rows where the Boolean class g is
-true, and b one that matches on the rest. Returns the term, or nil, and the number of
-alternatives that naming it chooses among: the product of the places of g, a and b in the order
-in which the bank made its classes.
+P's bank: a is a class that matches the target where the Boolean class g is true, and b one that
+matches on the rest. Returns the term, or nil, and the number of alternatives that naming it
+chooses among: the product of the places of g, a and b in the order in which the bank made its classes.
 
 Each class of the hole's type is reduced to the set of rows on which it matches the target, as
 a bit mask, and only the smallest class of each distinct mask is kept. A guard for a mask is
-found by one hash probe, since a Boolean class with that column is a class of the bank."
+found by one hash probe, falling back on >=16-row tasks to small Boolean masks when branches overlap."
   (let* ((bank (problem-bank p)) (target (problem-target p)) (type (problem-type p))
          (n (problem-n p)) (full (1- (ash 1 n)))
-         (by-mask (make-hash-table)) (masks '()) (best nil) (best-alternatives 1) (work 0)
-         ;; the least that a conditional costs beside its first branch: the IF, the smallest
-         ;; guard there could be, and the smallest other branch
+         (by-mask (make-hash-table)) (masks '()) (best nil) (best-alternatives 1)
+         (small-bools (small-bool-masks bank n))
+         (work (* n (length small-bools)))
          (least-rest (+ (price 'if)
                         (loop for c across (bank-all bank)
                               when (eq :bool (cls-type c)) minimize (cls-size c) into guard
                               when (equal type (cls-type c)) minimize (cls-size c) into branch
                               finally (return (+ (or guard 0) (or branch 0)))))))
-    ;; one pass over the classes, smallest first: the rows each matches
     (loop for c across (bank-all bank)
-          do (cond ((equal type (cls-type c))
-                    (let ((mask 0) (column (cls-col c)))
-                      (dotimes (r n)
-                        (when (cell= (svref column r) (svref target r))
-                          (setf mask (logior mask (ash 1 r)))))
-                      (incf work n)
-                      (unless (or (zerop mask) (= mask full) (gethash mask by-mask))
-                        (setf (gethash mask by-mask) c)
-                        (push mask masks))))))
+          when (equal type (cls-type c))
+            do (let ((mask 0) (column (cls-col c)))
+                 (dotimes (r n)
+                   (when (cell= (svref column r) (svref target r))
+                     (setf mask (logior mask (ash 1 r)))))
+                 (incf work n)
+                 (unless (or (zerop mask) (= mask full) (gethash mask by-mask))
+                   (setf (gethash mask by-mask) c)
+                   (push mask masks))))
     (setf masks (nreverse masks))
     (flet ((guard-for (mask)
-             ;; the Boolean class that is true exactly on the rows of MASK, if the bank has one
              (let ((column (make-array n)))
                (dotimes (r n) (setf (svref column r) (logbitp r mask)))
                (incf work n)
-               (lookup bank column :bool))))
+               (lookup bank column :bool)))
+           (record-split (guard th el)
+             (let ((form (app 'if (cls-term guard) (cls-term th) (cls-term el))))
+               (when (or (null best) (< (term-size form) (term-size best)))
+                 (setf best form
+                       best-alternatives (* (1+ (cls-id guard)) (1+ (cls-id th)) (1+ (cls-id el))))))))
       (dolist (mask masks)
-        (let ((a (gethash mask by-mask)))
-          ;; only a class of at most this size could make a smaller conditional than the best so far
+        (let ((a (gethash mask by-mask)) (not-a (logxor full mask)))
           (when (or (null best) (< (+ least-rest (cls-size a)) (term-size best)))
-            ;; the guard first: few masks have one, and the search for b below is the dear part
-            (let ((g (guard-for mask)) (not-g (guard-for (logxor full mask))))
-              (when (or g not-g)
-                ;; b: the smallest class that matches on every row that a does not
-                (let ((b (loop for other in masks
-                               do (incf work)
-                               when (= full (logior mask other))
-                                 return (gethash other by-mask))))
-                  (when b
-                    (loop for (guard form)
-                            in (list (list g (and g (app 'if (cls-term g) (cls-term a) (cls-term b))))
-                                     (list not-g (and not-g (app 'if (cls-term not-g) (cls-term b)
-                                                                 (cls-term a)))))
-                          do (when (and form (or (null best) (< (term-size form) (term-size best))))
-                               (setf best form
-                                     best-alternatives
-                                     (* (1+ (cls-id guard)) (1+ (cls-id a)) (1+ (cls-id b))))))))))))))
+            (let ((g (guard-for mask)) (not-g (guard-for not-a)))
+              (cond ((or g not-g)
+                     (let ((b (loop for other in masks
+                                    do (incf work)
+                                    when (= full (logior mask other))
+                                      return (gethash other by-mask))))
+                       (when b
+                         (when g (record-split g a b))
+                         (when not-g (record-split not-g b a)))))
+                    ((and small-bools (<= (cls-size a) 4))
+                     (incf work (try-overlap-splits mask a not-a masks by-mask full small-bools
+                                                    (and best (term-size best)) #'record-split)))))))))
     (charge ledger :split work)
     (values best best-alternatives)))
 
@@ -1675,25 +1736,40 @@ SUB has spent that many cells."
         (finalize sub))
       (values (problem-solution sub) (or (problem-evidence sub) 0)))))
 
-(defun pullback-column-for (ccol xs-pos allow-oob-p)
-  "Pull XS-POS along index column CCOL: returns (VALUES PULLED-COL EXACT-P), using exact (AT xs c)
-when every index is in-bounds, or 0-padded (TRY (AT xs c) 0) when ALLOW-OOB-P holds on >= 1/3 rows."
+(defun infer-oob-fill-constant (ccol xs-pos target-elem)
+  "Infer a small in-language integer fallback constant (in {-1, 0, 1}, default 0) from TARGET-ELEM
+on positions where CCOL falls outside XS-POS (docs/claim_c_phase3_4_audit.md section 2.2 S4)."
+  (let ((c0 0) (c1 0) (cm1 0))
+    (loop for j across ccol for s across xs-pos for y across target-elem
+          unless (and (<= 0 j) (< j (length s)))
+            do (cond ((eql y 0) (incf c0))
+                     ((eql y 1) (incf c1))
+                     ((eql y -1) (incf cm1))))
+    (cond ((and (> cm1 c0) (>= cm1 c1)) -1)
+          ((and (> c1 c0) (> c1 cm1)) 1)
+          (t 0))))
+
+(defun pullback-column-for (ccol xs-pos allow-oob-p &optional target-elem)
+  "Pull XS-POS along index column CCOL: returns (VALUES PULLED-COL EXACT-P OOB-FILL), using exact
+(AT xs c) when every index is in-bounds, or (TRY (AT xs c) fill) when ALLOW-OOB-P holds on >= 1/3 rows."
   (when (every #'integerp ccol)
     (let ((in-b (loop for j across ccol for s across xs-pos count (and (<= 0 j) (< j (length s)))))
           (npos (length ccol)))
-      (cond ((= in-b npos) (values (map 'simple-vector #'svref xs-pos ccol) t))
+      (cond ((= in-b npos) (values (map 'simple-vector #'svref xs-pos ccol) t 0))
             ((and allow-oob-p (>= in-b (max 3 (floor npos 3))))
-             (values (map 'simple-vector
-                          (lambda (s j) (if (and (<= 0 j) (< j (length s))) (svref s j) 0))
-                          xs-pos ccol)
-                     nil))))))
+             (let ((fill (if target-elem (infer-oob-fill-constant ccol xs-pos target-elem) 0)))
+               (values (map 'simple-vector
+                            (lambda (s j) (if (and (<= 0 j) (< j (length s))) (svref s j) fill))
+                            xs-pos ccol)
+                       nil fill)))))))
 
 (defun try-one-pullback (p len-prob positions idx idx-col target-elem pulled-bound xs-term xs-pos cls left-fn)
   (let* ((npos (space-n positions)) (ccol (cls-col cls)) (ledger (search-ledger *search*))
-         (readings (kernel-chart-readings *kernel*))
-         (allow-oob (and (gethash :landmarks readings) (member 'try *grammar*))))
+         ;; Decouple OOB TRY pullback from :LANDMARKS table presence so cold and reflected searches
+         ;; obey identical construct rules (docs/claim_c_phase3_4_audit.md section 2.2 S4, D2.3).
+         (allow-oob (and (member 'try *grammar*) (eq :int (second (problem-type p))) (>= npos 24))))
     (when (and (eq :int (cls-type cls)) (> (cls-size cls) 1))
-      (multiple-value-bind (pulled-x exact-p) (pullback-column-for ccol xs-pos allow-oob)
+      (multiple-value-bind (pulled-x exact-p fill-c) (pullback-column-for ccol xs-pos allow-oob target-elem)
         (when (and pulled-x (or exact-p (non-constant-col-p pulled-x)))
           (multiple-value-bind (groups ngroups) (group-rows (list pulled-x) npos)
             (charge ledger :dependency (* 2 npos))
@@ -1702,7 +1778,7 @@ when every index is in-bounds, or 0-padded (TRY (AT xs c) 0) when ALLOW-OOB-P ho
                        (= 1 (nth-value 1 (dependency target-elem (list pulled-x) npos))))
               (let ((pull-tm (if exact-p
                                  (app 'at xs-term (cls-term cls))
-                                 (app 'try (app 'at xs-term (cls-term cls)) (const 0 :int)))))
+                                 (app 'try (app 'at xs-term (cls-term cls)) (const fill-c :int)))))
                 (multiple-value-bind (msol mev)
                     (solve-map-subproblem positions (list (cons pull-tm pulled-x))
                                           (cons (cons idx idx-col) pulled-bound)
@@ -2099,61 +2175,104 @@ target on positions from ORDER-FIBER."
          (offer p (app 'where (app 'length xs) (lam (list index) (problem-solution sub)))
                 :evidence (or (problem-evidence sub) 0)))))))
 
-(defun where-boundary-valid-p (target counts mode)
-  "True when TARGET is a non-trivial boundary index of (WHERE (LENGTH xs) ...) on every row."
-  (ecase mode
-    (:first (and (every (lambda (y n) (and (integerp y) (<= 0 y n))) target counts)
-                 (some #'< target counts)
-                 (some #'plusp target)))
-    (:last (and (member 'fold *grammar*)
-                (every (lambda (y n) (and (integerp y) (<= -1 y (1- n)))) target counts)
-                (some (lambda (y) (>= y 0)) target)
-                (some (lambda (y n) (< y (1- n))) target counts)))))
+(defun where-empty-fallback-term (p xs target counts oob-rows)
+  "Synthesize the empty-match fallback term F on OOB-ROWS (rows where TARGET lies outside 0..LEN-1):
+returns (LENGTH xs), a constant integer C, or an :INT leaf variable V of P when unique and consistent,
+or NIL when OOB-ROWS have no consistent leaf/constant reading (docs/claim_c_phase3_4_audit.md S2)."
+  (cond ((and (some (lambda (r) (plusp (svref counts r))) oob-rows)
+              (every (lambda (r) (= (svref target r) (svref counts r))) oob-rows))
+         (app 'length xs))
+        ((let ((y0 (svref target (first oob-rows))))
+           (every (lambda (r) (= (svref target r) y0)) (rest oob-rows)))
+         (const (svref target (first oob-rows)) :int))
+        (t (let ((hit (find-if (lambda (lf)
+                                 (and (eq :int (term-type (car lf)))
+                                      (values-only-p (cdr lf))
+                                      (every (lambda (r) (= (svref target r) (svref (cdr lf) r))) oob-rows)))
+                               (problem-leaves p))))
+             (and hit (car hit))))))
+
+(defun where-boundary-fallback (p xs target counts mode)
+  "Validate TARGET as a non-trivial :FIRST or :LAST index of (WHERE (LENGTH xs) ...) with arbitrary
+consistent empty-match fallback (e.g. -1, (LENGTH xs), 0 on OOB rows, or an :INT parameter leaf).
+Returns (VALUES VALID-P FALLBACK-TERM), where FALLBACK-TERM is NIL when every row matched in-bounds."
+  (when (and (every #'integerp target)
+             (if (eq mode :first)
+                 (member 'at *grammar*)
+                 (or (member 'fold *grammar*)
+                     (and (member 'try *grammar*) (member 'at *grammar*)
+                          (member '- *grammar*) (member 'length *grammar*)))))
+    (let ((inb-rows '()) (oob-rows '()))
+      (dotimes (r (length target))
+        (let ((y (svref target r)) (n (svref counts r)))
+          (if (and (<= 0 y) (< y n))
+              (push r inb-rows)
+              (push r oob-rows))))
+      (when (and inb-rows
+                 (ecase mode
+                   (:first (some (lambda (r) (plusp (svref target r))) inb-rows))
+                   (:last (some (lambda (r) (< (svref target r) (1- (svref counts r)))) inb-rows))))
+        (if (null oob-rows)
+            (values t nil)
+            (let ((fb (where-empty-fallback-term p xs target counts (nreverse oob-rows))))
+              (when (and fb (or (not (eq mode :first)) (member 'try *grammar*)))
+                (values t fb))))))))
+
+(defun where-boundary-valid-p (p leaf target counts mode)
+  "True when TARGET is a non-trivial :FIRST or :LAST index of (WHERE (LENGTH xs) ...) on P."
+  (nth-value 0 (where-boundary-fallback p (car leaf) target counts mode)))
 
 (defun where-index-route (p leaf unnest mode &optional (ways 1))
   "Synthesize first or last matching index of (WHERE (LENGTH xs) (lambda (j) ?keep)) via its
-determined prefix/suffix position fibre (claim_c_audit.md §3.1; Phase 3 landmark bootstrap)."
+determined prefix/suffix position fibre, deriving any empty-match fallback directly from empty-fibre
+rows rather than hardcoding benchmark sentinels (claim_c_audit.md §3.1; claim_c_phase3_4_audit.md S2)."
   (destructuring-bind (xs . column) leaf
     (let* ((target (problem-target p))
            (counts (map 'simple-vector #'length column))
            (depth (problem-depth p))
            (index (bound-var depth :int))
            (slot (hole '?keep :bool))
-           (partial-p (if (eq mode :first) (some #'= target counts) (some #'minusp target)))
+           (fallback (nth-value 1 (where-boundary-fallback p xs target counts mode)))
+           (fb-size (if fallback (term-size fallback) 1))
            (overhead (+ (price 'where) (price 'length) (term-size xs)
                         (if (eq mode :first)
-                            (if partial-p
-                                (+ (price 'try) (price 'at) (price 'length) (term-size xs) 1)
+                            (if fallback
+                                (+ (price 'try) (price 'at) 1 fb-size)
                                 (+ (price 'at) 1))
-                            (+ (price 'fold) 3)))))
+                            (if (member 'fold *grammar*)
+                                (+ (price 'fold) 2 fb-size)
+                                (+ (price 'try) (price 'at) (price '-) (price 'length) 2 fb-size))))))
       (flet ((build (keep)
                (let ((w (app 'where (app 'length xs) (lam (list index) keep))))
                  (if (eq mode :first)
-                     (if partial-p
-                         (app 'try (app 'at w (const 0 :int)) (app 'length xs))
+                     (if fallback
+                         (app 'try (app 'at w (const 0 :int)) fallback)
                          (app 'at w (const 0 :int)))
-                     (let ((acc (bound-var depth :int))
-                           (jv (bound-var (1+ depth) :int)))
-                       (app 'fold (const (if partial-p -1 0) :int) (lam (list acc jv) jv) w))))))
+                     (if (member 'fold *grammar*)
+                         (let ((acc (bound-var depth :int))
+                               (jv (bound-var (1+ depth) :int)))
+                           (app 'fold (or fallback (const 0 :int)) (lam (list acc jv) jv) w))
+                         (app 'try (app 'at w (app '- (app 'length w) (const 1 :int)))
+                              (or fallback (const -1 :int))))))))
         (sub-route
          :where p overhead
          (lambda ()
-           (when (or (not (and (eq mode :first) partial-p)) (member 'try *grammar*))
-             (multiple-value-bind (positions home idx-col) (funcall unnest)
-               (let ((wanted (map 'simple-vector
-                                  (lambda (y j)
-                                    (if (eq mode :first)
-                                        (cond ((< j y) nil) ((= j y) t) (t *none*))
-                                        (cond ((> j y) nil) ((= j y) t) (t *none*))))
-                                  (reindex home target) idx-col)))
-                 (and (position t wanted) (position nil wanted)
-                      (supported-determined-problem
-                       positions wanted
-                       (cons (cons index idx-col) (pulled-leaves home (problem-leaves p)))
-                       (pulled-leaves home (problem-bound p))
-                       :label (if (eq mode :first) "where-first, determined" "where-last, determined")
-                       :type :bool :depth (1+ depth)
-                       :hole slot :construct (pull-back p (build slot))))))))
+           (multiple-value-bind (positions home idx-col) (funcall unnest)
+             (let ((wanted (map 'simple-vector
+                                (lambda (y n j)
+                                  (cond ((or (< y 0) (>= y n)) nil)
+                                        ((eq mode :first)
+                                         (cond ((< j y) nil) ((= j y) t) (t *none*)))
+                                        (t (cond ((> j y) nil) ((= j y) t) (t *none*)))))
+                                (reindex home target) (reindex home counts) idx-col)))
+               (and (position t wanted) (position nil wanted)
+                    (supported-determined-problem
+                     positions wanted
+                     (cons (cons index idx-col) (pulled-leaves home (problem-leaves p)))
+                     (pulled-leaves home (problem-bound p))
+                     :label (if (eq mode :first) "where-first, determined" "where-last, determined")
+                     :type :bool :depth (1+ depth)
+                     :hole slot :construct (pull-back p (build slot)))))))
          (lambda (sub)
            (let ((term (build (problem-solution sub))))
              (when (satisfies-p p term)
@@ -2572,7 +2691,13 @@ interactions between P's local position index, sequence leaves, and pulled-back 
       (enumerate lbank 3 ledger (min 50000 (* 40 (max 1 (problem-n p)))))
       (append pulled
               (loop for c across (bank-all lbank)
-                    when (and (> (cls-size c) 1) (non-constant-col-p (cls-col c)))
+                    ;; Keep :INT landmark reads such as (AT XS L) for interval fill, while requiring
+                    ;; :BOOL predicates on exploded positions to depend on IDX-LF (preventing
+                    ;; row-constant landmark-vs-landmark booleans from memorizing <5 training rows).
+                    when (and (> (cls-size c) 1)
+                              (or (not (eq :bool (cls-type c)))
+                                  (member (car idx-lf) (term-variables (cls-term c)) :test #'eq))
+                              (non-constant-col-p (cls-col c)))
                       collect (%make-cls :col (cls-col c) :type (cls-type c) :size 1d0 :term (cls-term c)))))))
 
 (defun scalar-landmark-classes (p lms ledger)
@@ -3145,7 +3270,7 @@ exploded-table quotient solvers once P's coupled bank finishes small sizes."
         (let ((w-entries
                 (loop for (leaf counts unnest) in unnests
                       append (loop for mode in '(:first :last)
-                                   when (where-boundary-valid-p target counts mode)
+                                   when (where-boundary-valid-p p leaf target counts mode)
                                      collect (list leaf unnest mode)))))
           (dolist (entry w-entries)
             (funcall add-fn (where-index-route p (first entry) (second entry) (third entry)
@@ -3275,10 +3400,13 @@ also makes P's routes, and what that costs is part of the step."
                (if (and (confirming-under-policy-p p) (not (funcall (route-own route))))
                    (min budget (max (problem-n p) (- (problem-confirm-limit p) (problem-spent p))))
                    budget))
-             (predicted (and (or *trace-steps* *record*) (effective-route-cost p route)))
+             ;; Record the route's intrinsic unscaled prediction in *RECORD* so multi-pass
+             ;; REFLECT-POLICY calibration never compounds its own multipliers (Defect M5).
+             (raw-predicted (and *record* (funcall (route-cost route))))
+             (predicted (and *trace-steps* (effective-route-cost p route)))
              (status (funcall (route-step route) step-budget)))
         (when *record*
-          (record-step p route predicted (- (ledger-total (search-ledger *search*)) before)
+          (record-step p route raw-predicted (- (ledger-total (search-ledger *search*)) before)
                        (- (search-classes *search*) classes) (eq status :exhausted)))
         (when *trace-steps*
           (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"

@@ -65,6 +65,73 @@ def make_asymmetric_digraph_with_degree_ties(n, rng):
     raise RuntimeError("Failed to generate asymmetric degree-tied digraph")
 
 
+def run_1wl_digraph(n, edge_list):
+    out_deg = [0] * n
+    in_deg = [0] * n
+    out_nbrs = [[] for _ in range(n)]
+    in_nbrs = [[] for _ in range(n)]
+    for u, v in edge_list:
+        out_deg[u] += 1
+        in_deg[v] += 1
+        out_nbrs[u].append(v)
+        in_nbrs[v].append(u)
+    cols = [0] * n
+    for _ in range(n + 1):
+        keys = [
+            (cols[i], tuple(sorted(cols[j] for j in out_nbrs[i])), tuple(sorted(cols[j] for j in in_nbrs[i])))
+            for i in range(n)
+        ]
+        uniq = sorted(set(keys))
+        new_cols = [uniq.index(k) for k in keys]
+        if new_cols == cols:
+            break
+        cols = new_cols
+    return cols, out_deg, in_deg
+
+
+def make_symmetric_orbit_digraph_with_degree_ties(n, rng):
+    """Build an n-node digraph (n >= 7) with non-trivial automorphism group Z_2 x Z_2 swapping
+    disjoint twin pairs (0, 1) and (2, 3), plus cross-orbit degree ties (audit section 2.2 S3).
+    1-WL stabilizes at n - 2 colour classes, requiring FIND-SPACE-MAP orbit individualization."""
+    assert n >= 7
+    for _ in range(300):
+        edges = set()
+        # Twin pair A = {0, 1}, twin pair B = {2, 3}, asymmetric backbone = {4..n-1}
+        edges.update([(4, 0), (4, 1), (0, 5), (1, 5)])
+        edges.update([(5, 2), (5, 3), (2, 6), (3, 6)])
+        # Optional symmetric cross-edges so twin pairs have out-degree in {1, 2}
+        if rng.random() < 0.6:
+            tgt_a = rng.choice(range(4, n))
+            if tgt_a != 5:
+                edges.update([(0, tgt_a), (1, tgt_a)])
+        if rng.random() < 0.6:
+            tgt_b = rng.choice(range(4, n))
+            if tgt_b != 6:
+                edges.update([(2, tgt_b), (3, tgt_b)])
+        # Directed cycle + random chords on backbone 4..n-1
+        for i in range(4, n - 1):
+            edges.add((i, i + 1))
+        edges.add((n - 1, 4))
+        for u in rng.sample(range(4, n), k=max(1, (n - 4) // 2)):
+            cands = [v for v in range(4, n) if v != u and (u, v) not in edges]
+            if cands:
+                edges.add((u, rng.choice(cands)))
+        edge_list = sorted(edges)
+        cols, out_deg, in_deg = run_1wl_digraph(n, edge_list)
+        deg_pairs = [(out_deg[i], in_deg[i]) for i in range(n)]
+        # Require: (0,1) form an exact 2-orbit, (2,3) form a distinct 2-orbit, backbone nodes are
+        # discrete, and cross-orbit degree collisions exist beyond the two twin pairs!
+        if (
+            cols[0] == cols[1]
+            and cols[2] == cols[3]
+            and cols[0] != cols[2]
+            and len(set(cols)) == n - 2
+            and len(set(deg_pairs)) <= n - 3
+        ):
+            return edge_list, out_deg, [(0, 1), (2, 3)]
+    raise RuntimeError("Failed to generate symmetric-orbit degree-tied digraph")
+
+
 FAMILIES = [
     # (family_name, task_specs: list of (task_name, fn(a, b, deg)))
     (
@@ -116,8 +183,12 @@ FAMILIES = [
 ]
 
 
-def make_instance(fn, rng, n_nodes=8):
-    edges_g, out_deg = make_asymmetric_digraph_with_degree_ties(n_nodes, rng)
+def make_instance(fn, rng, n_nodes=8, symmetric_orbits=False):
+    if symmetric_orbits:
+        edges_g, out_deg, twin_orbits = make_symmetric_orbit_digraph_with_degree_ties(n_nodes, rng)
+    else:
+        edges_g, out_deg = make_asymmetric_digraph_with_degree_ties(n_nodes, rng)
+        twin_orbits = []
     perm = list(range(n_nodes))
     # Ensure non-identity permutation
     while perm == list(range(n_nodes)):
@@ -128,9 +199,14 @@ def make_instance(fn, rng, n_nodes=8):
     a_vals = [rng.randint(-6, 6) for _ in range(n_nodes)]
     b_true_on_g = [rng.randint(-6, 6) for _ in range(n_nodes)]
     # Ensure at least 2 nodes test equality a == b != 0 so equality branches are well-supported
-    if n_nodes >= 4:
-        a_vals[0] = b_true_on_g[0] = rng.choice([-5, -3, 2, 4, 6])
-        a_vals[1] = b_true_on_g[1] = rng.choice([-4, -2, 3, 5])
+    eq_nodes = [4, 5] if symmetric_orbits and n_nodes >= 6 else ([0, 1] if n_nodes >= 4 else [])
+    if len(eq_nodes) == 2:
+        a_vals[eq_nodes[0]] = b_true_on_g[eq_nodes[0]] = rng.choice([-5, -3, 2, 4, 6])
+        a_vals[eq_nodes[1]] = b_true_on_g[eq_nodes[1]] = rng.choice([-4, -2, 3, 5])
+    # On graphs with non-trivial Aut(G), partner signal b must be Aut(G)-invariant on each orbit
+    # so y_v = f(a_v, b_{pi(v)}, deg(v)) is gauge-invariant across all valid isomorphisms pi: G -> H.
+    for u, v in twin_orbits:
+        b_true_on_g[v] = b_true_on_g[u]
     b_on_h = [0] * n_nodes
     for u in range(n_nodes):
         b_on_h[perm[u]] = b_true_on_g[u]
@@ -174,9 +250,10 @@ def main():
     total = 0
     for fam_Raw, specs in FAMILIES:
         fam = fam_Raw.lower()
+        sym_p = fam == "rel-sym-orbit"
         for tname, fn in specs:
-            train = [make_instance(fn, rng, n_nodes=7) for _ in range(6)]
-            held = [make_instance(fn, rng, n_nodes=8) for _ in range(30)]
+            train = [make_instance(fn, rng, n_nodes=7, symmetric_orbits=sym_p) for _ in range(6)]
+            held = [make_instance(fn, rng, n_nodes=8, symmetric_orbits=sym_p) for _ in range(30)]
             tr_str = " ".join(fmt_inst(x) for x in train)
             he_str = " ".join(fmt_inst(x) for x in held)
             lines.append(f"(:name {tname} :family {fam} :train ({tr_str}) :held-out ({he_str}))")

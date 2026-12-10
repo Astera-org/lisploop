@@ -250,17 +250,19 @@ step-exclusive OWN cells by (KIND, ROUTE, WANTED) via TALLY, and sums exact answ
 ;;;   2. REFLECT-SKELETONS  Module 3C: two-boundary leaf-restricted TABULATE skeletons (L(X), G(X))
 ;;;                         paired across outer length L and 1..3-element inner access basis G.
 ;;;   3. REFLECT-POLICY     Module 3B: empirical (PATH-CHAIN . ROUTE) deferral multipliers for
-;;;                         low-yield :TARGET NIL routes (:FOLD, :AGGREGATE, :SELECT) from Step-0
-;;;                         step-exclusive OWN cells, with 100% unscaled confirmation fallback
-;;;                         (docs/claim_c_audit.md section 6 Steps 0, 2 & 4, section 9.5).
+;;;                         low-yield :TARGET NIL routes (:FOLD, :AGGREGATE, :SELECT) from route
+;;;                         SPENT-per-win normalized by intrinsic PREDICTED cost (linear in SPENT),
+;;;                         with 100% unscaled confirmation fallback
+;;;                         (docs/claim_c_phase3_4_audit.md section 1.2 Defect M5).
 
 (defparameter *probe-edge-seq0*
-  (vector #() #(0) #(0 0 0 0) #(0 0 4 4 0) #(0 3 0 7 0 0) #(5 -2 0 8) #(-3 -1 -4) #(2 9 2 9 2))
-  "Eight deterministic edge sequences for $0 covering empty, zero-padded objects, negatives, and ties.")
+  (vector #() #(0) #(1) #(-1) #(0 0 0) #(1 -1 2) #(2 0 -2 2) #(3 1 4 1 5))
+  "Eight universal boundary sequences for $0 (empty, singletons 0/1/-1, constant, signed/ties;
+docs/plan_v2c.md section 7.5 Rule 4).")
 
 (defparameter *probe-edge-seq1*
-  (vector #(1 2) #() #(5 6) #(1 2 3 4 5 6 7) #(0 0 8 0) #(5 -2 0 8) #(10 20) #(-1 4 0 2 7))
-  "Eight deterministic edge sequences for $1 testing unequal, empty, and matching lengths against $0.")
+  (vector #(1 2) #() #(0) #(-1 0 1 2) #(0 0) #(1 -1 2) #(5 -3) #(-2 4 0 3 1))
+  "Eight universal boundary sequences for $1 testing unequal, empty, singleton, and matching lengths.")
 
 (defparameter *probe-edge-idx*
   #(0 0 1 2 1 3 0 4)
@@ -288,13 +290,28 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
   (multiple-value-bind (anon places) (joint-anonymize-terms (list term) root-vars)
     (when anon (values (first anon) places))))
 
-(defun make-padded-probe-seq (state)
-  "Zero-padded floating-object sequence for canonical probe rows, exercising landmark boundaries."
-  (let* ((lp (random 4 state)) (rp (random 4 state)) (w (1+ (random 4 state)))
-         (c1 (1+ (random 9 state))) (c2 (1+ (random 9 state)))
-         (vec (make-array (+ lp w rp) :initial-element 0)))
-    (dotimes (i w vec)
-      (setf (svref vec (+ lp i)) (if (zerop (mod i 2)) c1 c2)))))
+(defun program-generated-probe-seq (row-idx state)
+  "Generate a (:seq :int) probe input by evaluating small language programs (TABULATE over arithmetic
+and conditionals) rather than task-shaped distributions (docs/plan_v2c.md section 7.5 Rule 4;
+docs/claim_c_phase3_4_audit.md section 2.2 S4, Directive D2.3)."
+  (let* ((n (+ 2 (random 7 state)))
+         (a (random (max 1 n) state))
+         (b (- (random 11 state) 5))
+         (c (+ a (random (max 1 (- n a)) state)))
+         (k (+ 2 (random 3 state)))
+         (prog-kind (mod row-idx 8))
+         (vec (make-array n)))
+    (dotimes (i n vec)
+      (setf (svref vec i)
+            (ecase prog-kind
+              (0 (- i a))                                              ; (tabulate n (i -> (- i a)))
+              (1 (* b (mod i k)))                                      ; (tabulate n (i -> (* b (mod i k))))
+              (2 (if (< i a) 0 (- b i)))                               ; (tabulate n (i -> (if (< i a) 0 (- b i))))
+              (3 (if (< c i) 0 (+ b i)))                               ; (tabulate n (i -> (if (< c i) 0 (+ b i))))
+              (4 (if (= i a) (if (zerop b) 1 b) 0))                    ; (tabulate n (i -> (if (= i a) b 0)))
+              (5 (if (< (mod i 2) 1) a b))                             ; (tabulate n (i -> (if (< (mod i 2) 1) a b)))
+              (6 (- (* i i) a))                                        ; (tabulate n (i -> (- (* i i) a)))
+              (7 (if (< i a) 0 (if (< c i) 0 (+ 1 (mod (+ i b) k)))))))))) ; two-step conditional
 
 (defun canonical-var-column (var &optional (nrows 32))
   "Deterministic NROWS probe column for variable VAR, shared across all candidates so behavioral
@@ -310,7 +327,7 @@ equivalence via GROUP-ROWS is independent of arity or discovery order (claim_c_a
                   ((and (< r 8) (eq name 'v0) (eq type :int)) (svref *probe-edge-idx* r))
                   ((and (eq name 'v0) (eq type :int)) (mod (+ (* r 5) 1) 11))
                   ((and (eq name 'v1) (eq type :int)) (mod (+ (* r 7) 2) 11))
-                  ((and (equal type (seq-of :int)) (zerop (mod r 3))) (make-padded-probe-seq state))
+                  ((and (equal type (seq-of :int)) (zerop (mod r 2))) (program-generated-probe-seq r state))
                   (t (made-up-value type state)))))))
 
 (defun canonical-probe-envs (vars col-cache &optional (nrows 32))
@@ -692,38 +709,44 @@ roots in RECORD, canonicalizing both L and G via shared probe evaluation (claim_
 (defparameter *deferred-routes* '(:fold :aggregate :select)
   "Low-yield :TARGET NIL routes eligible for soft cost deferral under REFLECT-POLICY.")
 
-(defun best-constructive-cpw (path wins own-spent prior-cells)
-  "Lowest smoothed cells-per-win among winning non-deferred routes at semantic PATH, or NIL."
+(defun route-cost-per-win-rate (key wins rspent pred prior-cells)
+  "Smoothed empirical cells-per-win per predicted cell for KEY = (PATH . RKEY):
+(SPENT + PRIOR-CELLS) / (MAX(1, PREDICTED) * (WINS + 1)). Linear in SPENT so multiplying a route's
+intrinsic predicted cost by RATE / BEST-RATE orders routes by true cells-per-win without squaring
+SPENT (docs/claim_c_phase3_4_audit.md section 1.2 Defect M5)."
+  (/ (+ (gethash key rspent 0) prior-cells)
+     (* (float (max 1 (gethash key pred 0)) 1d0) (+ (gethash key wins 0) 1d0))))
+
+(defun best-constructive-rate (path wins rspent pred prior-cells)
+  "Lowest smoothed cells-per-win per predicted cell among winning non-deferred routes at PATH, or NIL."
   (let ((best nil))
     (dolist (rkey *route-names* best)
       (unless (member rkey *deferred-routes*)
-        (let ((w (gethash (cons path rkey) wins 0)))
-          (when (plusp w)
-            (let ((cpw (/ (+ (gethash (cons path rkey) own-spent 0) prior-cells) (+ w 1d0))))
-              (when (or (null best) (< cpw best)) (setf best cpw)))))))))
+        (let ((key (cons path rkey)))
+          (when (plusp (gethash key wins 0))
+            (let ((rate (route-cost-per-win-rate key wins rspent pred prior-cells)))
+              (when (or (null best) (< rate best)) (setf best rate)))))))))
 
-(defun deferred-route-multiplier (path rkey best-cpw wins own-spent pred prior-cells max-mult)
-  "Empirical deferral multiplier (> 1) for RKEY at PATH from step-exclusive OWN cells vs PREDICTED
-and constructive BEST-CPW, or NIL when RKEY needs no deferral."
+(defun deferred-route-multiplier (path rkey best-rate wins rspent pred prior-cells max-mult)
+  "Empirical deferral multiplier (> 1) for RKEY at PATH from route SPENT-per-win normalized by
+intrinsic PREDICTED cost relative to constructive BEST-RATE, or NIL when RKEY needs no deferral."
   (let* ((key (cons path rkey))
-         (sp (gethash key own-spent 0)))
+         (sp (gethash key rspent 0)))
     (when (>= sp prior-cells)
-      (let* ((pr (max 1 (gethash key pred 0)))
-             (w (gethash key wins 0))
-             (cap-m (if (null path) (min 6 max-mult) max-mult))
-             (calib (min 32d0 (max 1d0 (/ (float sp 1d0) pr))))
-             (cpw (/ (+ sp prior-cells) (+ w 1d0)))
-             (yield-m (min 16d0 (max 1d0 (/ cpw best-cpw))))
-             (mult (min cap-m (max 1 (round (* calib yield-m))))))
+      (let* ((cap-m (if (null path) (min 6 max-mult) max-mult))
+             (rate (route-cost-per-win-rate key wins rspent pred prior-cells))
+             (mult (min cap-m (max 1 (round (/ rate (max 1d-9 best-rate)))))))
         (and (> mult 1) mult)))))
 
 (defun reflect-policy (record &key (prior-cells 50000) (max-mult 24) (ledger (make-ledger)))
-  "Learn (PATH-CHAIN . ROUTE-KEY) -> COST-MULTIPLIER (> 1) from RECORD's step PREDICTED and SPENT
-cells at each semantic PATH (plan section 7.4 ROUTE-CALIBRATION; docs/claim_c_audit.md section 6
-Steps 2 & 4, section 9.5), omitting SIG bitmask FCA and preserving 100% confirmation fallback."
+  "Learn (PATH-CHAIN . ROUTE-KEY) -> COST-MULTIPLIER (> 1) from RECORD's intrinsic step PREDICTED
+and route SPENT cells at each semantic PATH (plan section 7.4 ROUTE-CALIBRATION;
+docs/claim_c_phase3_4_audit.md section 1.2 Defect M5), preserving 100% confirmation fallback."
   (multiple-value-bind (problems pcols steps scols) (derivation record)
     (let* ((np (space-n problems))
            (ns (space-n steps))
+           (parent-col (column-named 'parent pcols))
+           (construct-col (column-named 'construct pcols))
            (path-col (column-named 'path pcols))
            (win-col (column-named 'winner pcols))
            (sprob (column-named 'problem scols))
@@ -738,26 +761,29 @@ Steps 2 & 4, section 9.5), omitting SIG bitmask FCA and preserving 100% confirma
            (pred (make-hash-table :test 'equal))
            (policy (make-hash-table :test 'equal)))
       (charge ledger :reflect (+ np ns))
-      (dotimes (p np)
-        (when (and (svref on-p p) (not (none-p (svref win-col p))))
-          (let ((path (semantic-path-chain (aref paths-vec (svref path-col p))))
-                (rkey (nth (svref win-col p) *route-names*)))
-            (incf (gethash path path-wins 0))
-            (incf (gethash (cons path rkey) wins 0)))))
-      (dotimes (s ns)
-        (let ((r (svref sroute s)))
-          (unless (none-p r)
-            (let* ((path (semantic-path-chain (aref paths-vec (svref path-col (svref sprob s)))))
-                   (key (cons path (nth r *route-names*)))
-                   (pr (svref spred s)))
-              (incf (gethash key rspent 0) (svref sspent s))
-              (unless (none-p pr) (incf (gethash key pred 0) (min pr 100000000)))))))
+      (flet ((projected-side-problem-p (pid)
+               ;; PROJECTED-PROBLEM sets :CONSTRUCT without :PARENT; exclude from root '() tallies.
+               (and (none-p (svref parent-col pid)) (not (none-p (svref construct-col pid))))))
+        (dotimes (p np)
+          (when (and (svref on-p p) (not (none-p (svref win-col p))) (not (projected-side-problem-p p)))
+            (let ((path (semantic-path-chain (aref paths-vec (svref path-col p))))
+                  (rkey (nth (svref win-col p) *route-names*)))
+              (incf (gethash path path-wins 0))
+              (incf (gethash (cons path rkey) wins 0)))))
+        (dotimes (s ns)
+          (let ((r (svref sroute s)) (pid (svref sprob s)))
+            (unless (or (none-p r) (projected-side-problem-p pid))
+              (let* ((path (semantic-path-chain (aref paths-vec (svref path-col pid))))
+                     (key (cons path (nth r *route-names*)))
+                     (pr (svref spred s)))
+                (incf (gethash key rspent 0) (svref sspent s))
+                (unless (none-p pr) (incf (gethash key pred 0) (min pr 100000000))))))))
       (maphash (lambda (path total-w)
                  (when (>= total-w 2)
-                   (let ((best-cpw (best-constructive-cpw path wins rspent prior-cells)))
-                     (when best-cpw
+                   (let ((best-rate (best-constructive-rate path wins rspent pred prior-cells)))
+                     (when best-rate
                        (dolist (rkey *deferred-routes*)
-                         (let ((mult (deferred-route-multiplier path rkey best-cpw wins
+                         (let ((mult (deferred-route-multiplier path rkey best-rate wins
                                                                 rspent pred prior-cells max-mult)))
                            (when mult (setf (gethash (cons path rkey) policy) mult))))))))
                path-wins)

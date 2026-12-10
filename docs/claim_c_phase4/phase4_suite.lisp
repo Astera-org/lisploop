@@ -182,46 +182,54 @@ with two (:row nodes) map columns (src, dst)."
 
 (defun align-instance-b (inst align-p ledger)
   "Align scrambled node signal B-H on H back to G's node space via FIND-SPACE-MAP + REINDEX
-when ALIGN-P is true; otherwise read unaligned B-H as-is (floor arm)."
+when ALIGN-P is true; otherwise read unaligned B-H as-is (floor arm). Returns (VALUES B-LIST INDIV)."
   (let ((n (getf inst :n))
         (b-h (coerce (getf inst :b-h) 'simple-vector)))
     (if (not align-p)
-        (coerce b-h 'list)
+        (values (coerce b-h 'list) 0)
         (multiple-value-bind (g grels) (make-digraph-spaces n (getf inst :g-src) (getf inst :g-dst))
           (multiple-value-bind (h hrels) (make-digraph-spaces n (getf inst :h-src) (getf inst :h-dst))
             (let* ((res (find-space-map g h '() '() grels hrels :max-backtracks 512 :ledger ledger))
-                   (perm (getf res :map)))
-              (if perm
-                  (coerce (reindex perm b-h) 'list)
-                  (coerce b-h 'list))))))))
+                   (perm (getf res :map))
+                   (indiv (or (getf res :individualizations) 0)))
+              (values (if perm (coerce (reindex perm b-h) 'list) (coerce b-h 'list))
+                      indiv)))))))
 
 (defun eval-relational-port-suite (align-p)
   (let* ((forms (read-forms (p4-path "data/relational-ports.sexp")))
          (t0 (fine-ms))
          (align-ledger (make-ledger))
          (search-cells 0)
+         (total-indiv 0)
+         (sym-indiv 0)
          (sound 0) (imp 0) (undet 0) (unsolved 0)
          (*library* '())
-         (*residual-mdl* nil)
          (*solvers* (integer-solvers)))
     (clear-reflection)
     (dolist (f forms)
-      (let* ((train-rows
+      (let* ((sym-fam-p (string= "rel-sym-orbit" (string-downcase (string (getf f :family)))))
+             (train-rows
                (loop for inst in (getf f :train)
-                     for b-aligned = (align-instance-b inst align-p align-ledger)
-                     append (loop for a in (getf inst :a)
-                                  for b in b-aligned
-                                  for d in (getf inst :deg)
-                                  for y in (getf inst :y)
-                                  collect (list (list a b d) y))))
+                     append (multiple-value-bind (b-aligned indiv)
+                                (align-instance-b inst align-p align-ledger)
+                              (incf total-indiv indiv)
+                              (when sym-fam-p (incf sym-indiv indiv))
+                              (loop for a in (getf inst :a)
+                                    for b in b-aligned
+                                    for d in (getf inst :deg)
+                                    for y in (getf inst :y)
+                                    collect (list (list a b d) y)))))
              (held-rows
                (loop for inst in (getf f :held-out)
-                     for b-aligned = (align-instance-b inst align-p align-ledger)
-                     append (loop for a in (getf inst :a)
-                                  for b in b-aligned
-                                  for d in (getf inst :deg)
-                                  for y in (getf inst :y)
-                                  collect (cons (list a b d) y))))
+                     append (multiple-value-bind (b-aligned indiv)
+                                (align-instance-b inst align-p align-ledger)
+                              (incf total-indiv indiv)
+                              (when sym-fam-p (incf sym-indiv indiv))
+                              (loop for a in (getf inst :a)
+                                    for b in b-aligned
+                                    for d in (getf inst :deg)
+                                    for y in (getf inst :y)
+                                    collect (cons (list a b d) y)))))
              (task (read-task (getf f :name) '((a :int) (b :int) (deg :int)) :int train-rows))
              (out (solve-task task :budget 4000000))
              (prog (outcome-program out))
@@ -234,18 +242,21 @@ when ALIGN-P is true; otherwise read unaligned B-H as-is (floor arm)."
           ((:underdetermined :underdetermined-with-a-fit) (incf undet))
           (t (incf unsolved)))))
     (let ((ac (ledger-total align-ledger)))
-      (format t "X9-PORTS [~14a] tasks=~2d | sound=~2d  imp=~2d  undet=~2d  unsolved=~2d | search=~11:d  wl=~8:d  TOTAL=~11:d | ~,1f ms~%"
+      (format t "X9-PORTS [~14a] tasks=~2d | sound=~2d  imp=~2d  undet=~2d  unsolved=~2d | indiv=~4d | search=~11:d  wl=~8:d  TOTAL=~11:d | ~,1f ms~%"
               (if align-p "x9-wl-reindex" "floor-unaligned")
-              (length forms) sound imp undet unsolved search-cells ac (+ search-cells ac) (- (fine-ms) t0))
-      (list :sound sound :imp imp :total (+ search-cells ac)))))
+              (length forms) sound imp undet unsolved total-indiv search-cells ac (+ search-cells ac) (- (fine-ms) t0))
+      (list :sound sound :imp imp :indiv total-indiv :sym-indiv sym-indiv :total (+ search-cells ac)))))
 
 (defun run-m3-port-suite ()
   (format t "~%=== [X9-M3B] Keyless Multi-Space Relational Port-Alignment Synthesis (24 tasks, 240 held-out rows/task) ===~%")
   (let* ((fl (eval-relational-port-suite nil))
          (x9 (eval-relational-port-suite t))
-         (ok (and (= 24 (getf x9 :sound)) (zerop (getf x9 :imp)) (> (getf x9 :sound) (getf fl :sound)))))
-    (format t "X9-M3B VERDICT: ~:[FAIL~;PASS~] (floor ~d/24 -> x9 ~d/24 sound, ~d impostors)~%"
-            ok (getf fl :sound) (getf x9 :sound) (getf x9 :imp))
+         (ok (and (= 24 (getf x9 :sound))
+                  (zerop (getf x9 :imp))
+                  (plusp (getf x9 :sym-indiv))
+                  (> (getf x9 :sound) (getf fl :sound)))))
+    (format t "X9-M3B VERDICT: ~:[FAIL~;PASS~] (floor ~d/24 -> x9 ~d/24 sound, ~d impostors, ~d orbit individualizations)~%"
+            ok (getf fl :sound) (getf x9 :sound) (getf x9 :imp) (getf x9 :sym-indiv))
     ok))
 
 ;;; ===========================================================================
@@ -317,8 +328,12 @@ when ALIGN-P is true; otherwise read unaligned B-H as-is (floor arm)."
     (values t (nreverse edges))))
 
 (defun build-slice-store-graph (cells units base-masks bit root-cell)
-  "Represent a bipartite (cell, unit) implication slice natively as a v2/store.lisp SPACE
-with role attribute column and two (:row slice-space) incidence maps."
+  "Represent a bipartite (literal, clause) implication slice natively as a v2/store.lisp SPACE
+using purely propositional domain-blind roles:
+  0 = root target literal, 1 = active support literal,
+  2 = open AMO clause,     3 = closed ALO clause (active board degree == slice degree).
+Zero Sudoku geometry (:box/:line) is encoded, and closed-ALO tags prevent empty-board false matches
+(docs/claim_c_phase3_4_audit.md section 1.2 Defect M4 & section 2.2 Smuggling S1, Directive D2.1)."
   (let* ((nc (length cells))
          (nu (length units))
          (n (+ nc nu))
@@ -328,11 +343,13 @@ with role attribute column and two (:row slice-space) incidence maps."
     (loop for c in cells for ci from 0 do
       (setf (svref roles ci) (if (= c root-cell) 0 1)))
     (loop for u in units for k from 0 for ui = (+ nc k) do
-      (setf (svref roles ui) (if (eq :box (car u)) 2 3))
-      (let ((u-members (cdr (svref *amo-units* (gethash u *amo-unit-index*)))))
+      (let* ((u-members (cdr (svref *amo-units* (gethash u *amo-unit-index*))))
+             (board-deg (count-if (lambda (c) (plusp (logand (svref base-masks c) bit))) u-members))
+             (slice-deg 0))
         (loop for c in cells for ci from 0
               when (and (member c u-members) (plusp (logand (svref base-masks c) bit)))
-                do (push ci src) (push ui dst))))
+                do (incf slice-deg) (push ci src) (push ui dst))
+        (setf (svref roles ui) (if (= board-deg slice-deg) 3 2))))
     (let ((src-v (coerce (nreverse src) 'simple-vector))
           (dst-v (coerce (nreverse dst) 'simple-vector)))
       (values space (list roles) (list (cons src-v dst-v) (cons dst-v src-v))))))
@@ -369,10 +386,10 @@ with role attribute column and two (:row slice-space) incidence maps."
                  (setf (gethash src needed-force) t)
                  (pushnew src cells)
                  (pushnew dst cells)
-                 (let* ((shared (intersection (amo-cell-units src) (amo-cell-units dst) :test #'equal))
-                        (line-u (or (find-if (lambda (u) (member (car u) '(:row :col))) shared)
-                                    (first shared))))
-                   (when line-u (pushnew line-u units :test #'equal))))))))
+                 (let* ((u2s (amo-cell-units dst))
+                        (amo-u (find-if (lambda (u) (member u u2s :test #'equal))
+                                        (amo-cell-units src))))
+                   (when amo-u (pushnew amo-u units :test #'equal))))))))
         (setf cells (sort (copy-list cells) #'<))
         (when (<= (+ (length cells) (length units)) 14)
           (multiple-value-bind (sp init rels)
@@ -382,24 +399,37 @@ with role attribute column and two (:row slice-space) incidence maps."
               (list :sig sig :nc (length cells) :nu (length units)
                     :space sp :init init :rels rels))))))))
 
-(defstruct amo-motif sig kind nc nu support space init rels)
+(defstruct amo-motif
+  "Compiled domain-blind 1-WL conflict motif over bipartite (literal, clause) incidences."
+  sig nc nu support root-idx u-closed u-cells u-order space init rels)
 
-(defun classify-discovered-motif (nc nu space init rels)
-  "Inspect the relational topology of a frequent 1-WL motif class purely from its store graph
-(roles 0=root, 1=support-cell, 2=box-unit, 3=line-unit) so lifted forward propagation applies
-ONLY the motifs genuinely discovered and supported on the training boards."
-  (let* ((roles (first init))
-         (n-box (count 2 roles))
-         (n-line (count 3 roles))
-         (m (length (car (first rels)))))
-    (cond
-      ;; Pointing / Claiming Locked-Candidate motif: 1 root + 2..3 support cells, 1 box + 1 line unit
-      ((and (= nu 2) (= n-box 1) (= n-line 1) (<= 3 nc 4) (>= m 5)) :locked-candidates)
-      ;; X-Wing motif: 1 root + 4 corner support cells (5 cells), 4 line units (2 base + 2 cover), E=9..10
-      ((and (= nc 5) (= nu 4) (= n-box 0) (= n-line 4) (<= 9 m 10)) :x-wing)
-      ;; Swordfish / generalized 3-line fish: 1 root + 6..9 cells, 6 line units
-      ((and (<= 7 nc 10) (= nu 6) (= n-box 0) (= n-line 6)) :swordfish)
-      (t :general))))
+(defun compile-amo-motif (sig sup sl)
+  "Compile a harvested store-graph slice SL into an AMO-MOTIF for generic subgraph matching,
+ordering closed-ALO clauses (smallest degree first) ahead of open-AMO clauses."
+  (let* ((nc (getf sl :nc))
+         (nu (getf sl :nu))
+         (init (getf sl :init))
+         (rels (getf sl :rels))
+         (roles (first init))
+         (sv (car (first rels)))
+         (dv (cdr (first rels)))
+         (u-cells (make-array nu :initial-element '()))
+         (u-closed (make-array nu :initial-element nil))
+         (root-idx (position 0 roles)))
+    (dotimes (k nu)
+      (setf (svref u-closed k) (= 3 (svref roles (+ nc k)))))
+    (loop for c across sv for u across dv do
+      (push c (svref u-cells (- u nc))))
+    (dotimes (k nu)
+      (setf (svref u-cells k) (nreverse (svref u-cells k))))
+    (let ((u-order (sort (loop for k below nu collect k)
+                         (lambda (a b)
+                           (if (eq (svref u-closed a) (svref u-closed b))
+                               (< (length (svref u-cells a)) (length (svref u-cells b)))
+                               (svref u-closed a))))))
+      (make-amo-motif :sig sig :nc nc :nu nu :support sup :root-idx root-idx
+                      :u-closed u-closed :u-cells u-cells :u-order u-order
+                      :space (getf sl :space) :init init :rels rels))))
 
 (defun amo-single-digit-shave (base-masks u0 d ledger)
   "Propagate single-digit AMO + ALO(9) implications from forcing cell U0 to digit D on BASE-MASKS,
@@ -482,100 +512,97 @@ charging all trial propagation and 1-WL canonicalization work to LEARN-LEDGER."
                  (let ((sup (length (first val)))
                        (sl (second val)))
                    (when (>= sup min-boards)
-                     (push (make-amo-motif
-                            :sig sig
-                            :kind (classify-discovered-motif (getf sl :nc) (getf sl :nu)
-                                                             (getf sl :space) (getf sl :init) (getf sl :rels))
-                            :nc (getf sl :nc) :nu (getf sl :nu) :support sup
-                            :space (getf sl :space) :init (getf sl :init) :rels (getf sl :rels))
-                           motifs))))
+                     (push (compile-amo-motif sig sup sl) motifs))))
                by-sig)
       (setf motifs (sort motifs #'> :key #'amo-motif-support))
       (values motifs ledger))))
 
 (defun verify-motif-instance-by-wl (masks cells units bit root-cell motif-table ledger)
-  "Verify a candidate relational conflict slice on MASKS by constructing its store graph and
-checking that its 1-WL canonical signature matches a learned training motif in MOTIF-TABLE."
+  "Verify a candidate relational conflict slice on MASKS by constructing its store graph (including
+closed-ALO degree tags) and checking its 1-WL canonical signature against MOTIF-TABLE."
   (multiple-value-bind (sp init rels)
       (build-slice-store-graph (sort (copy-list cells) #'<) units masks bit root-cell)
     (multiple-value-bind (cols k sig) (wl-refine sp init rels :ledger ledger)
       (declare (ignore cols k))
       (gethash sig motif-table))))
 
-(defun apply-learned-wl-motifs! (masks motif-table active-kinds ledger)
-  "Apply lifted relational candidate eliminations matching learned 1-WL motif classes in MOTIF-TABLE,
-verifying every elimination slice through store WL-REFINE signature matching (metered on LEDGER)."
+(defun apply-learned-wl-motifs! (masks motifs ledger)
+  "Generic domain-blind bipartite subgraph matcher applying ALL harvested 1-WL AMO/closed-ALO
+conflict motifs with zero hardcoded puzzle rules (:x-wing/:locked-candidates/:box/:line removed;
+docs/claim_c_phase3_4_audit.md section 2.2 Smuggling S1, Directive D2.1)."
   (let ((changed nil))
-    ;; 1. Locked-candidates (Pointing / Claiming: 1 box + 1 line unit)
-    (when (member :locked-candidates active-kinds)
-      (charge ledger :propagate (* 27 9))
-      (dotimes (ui 27)
-        (let* ((u1 (car (svref *amo-units* ui)))
-               (u1-cells (cdr (svref *amo-units* ui))))
-          (dotimes (d 9)
-            (let* ((bit (ash 1 d))
-                   (places (loop for c in u1-cells when (plusp (logand (svref masks c) bit)) collect c)))
-              (when (<= 2 (length places) 3)
-                ;; Check if all places share another unit u2 != u1 (box <-> line)
-                (dolist (u2 (amo-cell-units (first places)))
-                  (when (and (not (equal u1 u2))
-                             (not (eq (eq :box (car u1)) (eq :box (car u2))))
-                             (every (lambda (c) (member u2 (amo-cell-units c) :test #'equal)) (rest places)))
-                    (let ((u2-cells (cdr (svref *amo-units* (gethash u2 *amo-unit-index*)))))
-                      (dolist (root u2-cells)
-                        (when (and (not (member root places))
-                                   (plusp (logand (svref masks root) bit))
-                                   (verify-motif-instance-by-wl masks (cons root places) (list u1 u2)
-                                                                bit root motif-table ledger))
-                          (setf (svref masks root) (logandc2 (svref masks root) bit)
-                                changed t))))))))))))
-    ;; 2. 2-Line Fish (X-Wing across rows->cols and cols->rows, quotiented into 1 WL class!)
-    (when (member :x-wing active-kinds)
-      (charge ledger :propagate (* 2 9 9))
-      (dolist (axis '(:row :col))
-        (let ((cover-axis (if (eq axis :row) :col :row)))
-          (dotimes (d 9)
-            (let ((bit (ash 1 d)) (two-lines '()))
-              (dotimes (idx 9)
-                (let* ((uk (cons axis idx))
-                       (u-cells (cdr (svref *amo-units* (gethash uk *amo-unit-index*))))
-                       (places (loop for c in u-cells when (plusp (logand (svref masks c) bit)) collect c)))
-                  (when (= 2 (length places))
-                    (let ((coords (sort (mapcar (lambda (c) (if (eq axis :row) (mod c 9) (floor c 9))) places) #'<)))
-                      (push (list uk places coords) two-lines)))))
-              (loop for ((u1 p1 c1) . rest) on two-lines do
-                (dolist (other rest)
-                  (destructuring-bind (u2 p2 c2) other
-                    (when (equal c1 c2)
-                      (let ((cu1 (cons cover-axis (first c1)))
-                            (cu2 (cons cover-axis (second c1)))
-                            (corners (append p1 p2)))
-                        (dolist (cu (list cu1 cu2))
-                          (dolist (root (cdr (svref *amo-units* (gethash cu *amo-unit-index*))))
-                            (when (and (not (member root corners))
-                                       (plusp (logand (svref masks root) bit))
-                                       (verify-motif-instance-by-wl masks (cons root corners)
-                                                                    (list u1 u2 cu1 cu2)
-                                                                    bit root motif-table ledger))
-                              (setf (svref masks root) (logandc2 (svref masks root) bit)
-                                    changed t))))))))))))))
-    changed))
+    (dotimes (d 9 changed)
+      (let ((bit (ash 1 d))
+            (unit-active (make-array 27)))
+        (charge ledger :propagate (* 27 9))
+        (dotimes (ui 27)
+          (setf (svref unit-active ui)
+                (loop for c in (cdr (svref *amo-units* ui))
+                      when (plusp (logand (svref masks c) bit)) collect c)))
+        (dolist (gm motifs)
+          (let* ((nc (amo-motif-nc gm))
+                 (nu (amo-motif-nu gm))
+                 (r-idx (amo-motif-root-idx gm))
+                 (u-closed (amo-motif-u-closed gm))
+                 (u-cells (amo-motif-u-cells gm))
+                 (u-order (amo-motif-u-order gm))
+                 (c-map (make-array nc :initial-element -1))
+                 (u-map (make-array nu :initial-element -1)))
+            (labels
+                ((bind-cells (mcells bcells next-fn)
+                   (if (null mcells)
+                       (funcall next-fn)
+                       (let* ((mc (first mcells))
+                              (cur (svref c-map mc)))
+                         (if (>= cur 0)
+                             (when (member cur bcells)
+                               (bind-cells (rest mcells) (remove cur bcells) next-fn))
+                             (dolist (bc bcells)
+                               (when (and (plusp (logand (svref masks bc) bit))
+                                          (not (find bc c-map)))
+                                 (setf (svref c-map mc) bc)
+                                 (bind-cells (rest mcells) (remove bc bcells) next-fn)
+                                 (setf (svref c-map mc) -1)))))))
+                 (match-unit (step)
+                   (charge ledger :wl 1)
+                   (if (= step nu)
+                       (let ((rcell (svref c-map r-idx)))
+                         (when (plusp (logand (svref masks rcell) bit))
+                           (setf (svref masks rcell) (logandc2 (svref masks rcell) bit)
+                                 changed t)))
+                       (let* ((uk (nth step u-order))
+                              (mcells (svref u-cells uk))
+                              (deg (length mcells))
+                              (closed-p (svref u-closed uk))
+                              (anchor (find-if (lambda (mc) (>= (svref c-map mc) 0)) mcells))
+                              (cand-uis (if anchor
+                                            (mapcar (lambda (u) (gethash u *amo-unit-index*))
+                                                    (amo-cell-units (svref c-map anchor)))
+                                            (loop for ui below 27 collect ui))))
+                         (dolist (ui cand-uis)
+                           (unless (find ui u-map)
+                             (let ((act (svref unit-active ui)))
+                               (when (if closed-p (= (length act) deg) (>= (length act) deg))
+                                 (setf (svref u-map uk) ui)
+                                 (bind-cells mcells act (lambda () (match-unit (1+ step))))
+                                 (setf (svref u-map uk) -1)))))))))
+              (match-unit 0))))))))
 
-(defun propagate-with-motifs! (masks motif-table active-kinds use-motifs-p ledger)
+(defun propagate-with-motifs! (masks motifs use-motifs-p ledger)
   (loop
     (unless (amo-unit-propagate! masks ledger) (return nil))
-    (unless (and use-motifs-p motif-table (apply-learned-wl-motifs! masks motif-table active-kinds ledger))
+    (unless (and use-motifs-p motifs (apply-learned-wl-motifs! masks motifs ledger))
       (return t))))
 
-(defun solve-amo-board (init-masks motif-table active-kinds ledger)
+(defun solve-amo-board (init-masks motifs ledger)
   "Find AND certify uniqueness of the 9x9 AMO+ALO solution across the complete CSP search tree
-(100% invariant to digit ordering), using metered unit propagation + learned 1-WL motifs at
-shallow stalled nodes (depth <= 1) when MOTIF-TABLE is provided. Returns (VALUES SOLVED-VEC BRANCHES)."
+(100% invariant to digit ordering), using metered unit propagation + generic learned 1-WL motifs at
+shallow stalled nodes (depth = 0) when MOTIFS is non-nil. Returns (VALUES SOLVED-VEC BRANCHES)."
   (let ((root (copy-seq init-masks))
         (branches 0)
         (first-sol nil)
         (sol-count 0))
-    (unless (propagate-with-motifs! root motif-table active-kinds t ledger)
+    (unless (propagate-with-motifs! root motifs t ledger)
       (return-from solve-amo-board (values nil 0)))
     (labels ((dfs (cur depth)
                (let ((best-i nil) (best-cnt 10))
@@ -596,7 +623,7 @@ shallow stalled nodes (depth <= 1) when MOTIF-TABLE is provided. Returns (VALUES
                              (incf branches)
                              (let ((nxt (copy-seq cur)))
                                (setf (svref nxt best-i) bit)
-                               (when (propagate-with-motifs! nxt motif-table active-kinds (zerop depth) ledger)
+                               (when (propagate-with-motifs! nxt motifs (zerop depth) ledger)
                                  (dfs nxt (1+ depth))))))))))))
       (dfs root 0)
       (values (and (= sol-count 1) first-sol) branches))))
@@ -612,57 +639,65 @@ shallow stalled nodes (depth <= 1) when MOTIF-TABLE is provided. Returns (VALUES
     (dolist (f test-forms)
       (let ((masks (coerce (getf f :masks) 'simple-vector))
             (truth (coerce (getf f :solution) 'simple-vector)))
-        (multiple-value-bind (ans br) (solve-amo-board masks nil nil floor-ledger)
+        (multiple-value-bind (ans br) (solve-amo-board masks nil floor-ledger)
           (incf floor-branches br)
           (when ans
             (incf floor-solved)
             (when (equalp ans truth) (incf floor-sound))))))
     (let* ((floor-ms (- (fine-ms) t0))
            (floor-cells (ledger-total floor-ledger))
-           ;; 2. Learn 1-WL conflict motifs on 100 training boards (metered!)
+           ;; 2. Learn 1-WL conflict motifs on training boards (metered!)
            (t1 (fine-ms)))
       (multiple-value-bind (motifs learn-ledger)
           (learn-amo-wl-motifs train-forms :min-boards 3 :max-shave-boards 12)
         (let* ((learn-ms (- (fine-ms) t1))
                (learn-cells (ledger-total learn-ledger))
                (motif-table (make-hash-table :test 'equal))
-               (active-kinds '())
+               (empty-board (make-array 81 :initial-element #x1FF))
                (t2 (fine-ms))
                (wl-search-ledger (make-ledger))
                (wl-solved 0) (wl-sound 0) (wl-branches 0))
           (dolist (m motifs)
-            (setf (gethash (amo-motif-sig m) motif-table) m)
-            (pushnew (amo-motif-kind m) active-kinds))
-          (format t "  Harvested ~d frequent 1-WL motif classes (active relational families: ~{~(~a~)~^, ~}) in ~:d learn cells (~,1f ms):~%"
-                  (length motifs) (reverse active-kinds) learn-cells learn-ms)
-          (dolist (m (subseq motifs 0 (min 6 (length motifs))))
-            (format t "    support=~2d boards | kind=~18a | cells=~d units=~d~%"
-                    (amo-motif-support m) (string-downcase (symbol-name (amo-motif-kind m)))
-                    (amo-motif-nc m) (amo-motif-nu m)))
-          ;; 3. Evaluate on 100 disjoint held-out test boards
-          (dolist (f test-forms)
-            (let ((masks (coerce (getf f :masks) 'simple-vector))
-                  (truth (coerce (getf f :solution) 'simple-vector)))
-              (multiple-value-bind (ans br) (solve-amo-board masks motif-table active-kinds wl-search-ledger)
-                (incf wl-branches br)
-                (when ans
-                  (incf wl-solved)
-                  (when (equalp ans truth) (incf wl-sound))))))
-          (let* ((wl-ms (- (fine-ms) t2))
-                 (wl-search-cells (ledger-total wl-search-ledger))
-                 (wl-total-cells (+ learn-cells wl-search-cells))
-                 (net-speedup (/ (float floor-cells 1d0) (max 1 wl-total-cells)))
-                 (search-speedup (/ (float floor-cells 1d0) (max 1 wl-search-cells)))
-                 (branch-speedup (/ (float floor-branches 1d0) (max 1 wl-branches)))
-                 (ok (and (= 100 floor-sound) (= 100 wl-sound) (>= net-speedup 3.0d0))))
-            (format t "  AMO [amo-floor   ] boards=100 | sound=~3d/100 | branches=~8:d | search=~12:d  learn=         0  TOTAL=~12:d | ~,1f ms~%"
-                    floor-sound floor-branches floor-cells floor-cells floor-ms)
-            (format t "  AMO [amo-x9-wl   ] boards=100 | sound=~3d/100 | branches=~8:d | search=~12:d  learn=~10:d  TOTAL=~12:d | ~,1f ms~%"
-                    wl-sound wl-branches wl-search-cells learn-cells wl-total-cells (+ learn-ms wl-ms))
-            (format t "  Speedup: search-only=~,2fx | branches=~,2fx | NET (Total = Learn + Search)=~,2fx (gate >= 3.00x)~%"
-                    search-speedup branch-speedup net-speedup)
-            (format t "X9-AMO VERDICT: ~:[FAIL~;PASS~]~%" ok)
-            ok))))))
+            (setf (gethash (amo-motif-sig m) motif-table) m))
+          ;; Audit Defect M4 regression check: an unclosed 2x2 rectangle on an empty board MUST NOT
+          ;; match any learned motif signature OR eliminate any candidate under generic propagation!
+          (let* ((empty-wl-match (verify-motif-instance-by-wl
+                                  empty-board '(0 3 18 27 30)
+                                  '((:row . 0) (:row . 3) (:col . 0) (:col . 3))
+                                  1 18 motif-table (make-ledger)))
+                 (empty-copy (copy-seq empty-board))
+                 (empty-changed (apply-learned-wl-motifs! empty-copy motifs (make-ledger)))
+                 (sound-empty-p (and (null empty-wl-match) (null empty-changed) (equalp empty-board empty-copy))))
+            (format t "  Harvested ~d domain-blind 1-WL motif classes (100%% applied generically; empty-board soundness=~a) in ~:d learn cells (~,1f ms):~%"
+                    (length motifs) (if sound-empty-p "PASS" "FAIL") learn-cells learn-ms)
+            (dolist (m motifs)
+              (format t "    support=~2d boards | cells=~d units=~d (closed-ALO=~d/~d)~%"
+                      (amo-motif-support m) (amo-motif-nc m) (amo-motif-nu m)
+                      (count t (amo-motif-u-closed m)) (amo-motif-nu m)))
+            ;; 3. Evaluate on 100 disjoint held-out test boards
+            (dolist (f test-forms)
+              (let ((masks (coerce (getf f :masks) 'simple-vector))
+                    (truth (coerce (getf f :solution) 'simple-vector)))
+                (multiple-value-bind (ans br) (solve-amo-board masks motifs wl-search-ledger)
+                  (incf wl-branches br)
+                  (when ans
+                    (incf wl-solved)
+                    (when (equalp ans truth) (incf wl-sound))))))
+            (let* ((wl-ms (- (fine-ms) t2))
+                   (wl-search-cells (ledger-total wl-search-ledger))
+                   (wl-total-cells (+ learn-cells wl-search-cells))
+                   (net-speedup (/ (float floor-cells 1d0) (max 1 wl-total-cells)))
+                   (search-speedup (/ (float floor-cells 1d0) (max 1 wl-search-cells)))
+                   (branch-speedup (/ (float floor-branches 1d0) (max 1 wl-branches)))
+                   (ok (and sound-empty-p (= 100 floor-sound) (= 100 wl-sound) (>= net-speedup 3.0d0))))
+              (format t "  AMO [amo-floor   ] boards=100 | sound=~3d/100 | branches=~8:d | search=~12:d  learn=         0  TOTAL=~12:d | ~,1f ms~%"
+                      floor-sound floor-branches floor-cells floor-cells floor-ms)
+              (format t "  AMO [amo-x9-wl   ] boards=100 | sound=~3d/100 | branches=~8:d | search=~12:d  learn=~10:d  TOTAL=~12:d | ~,1f ms~%"
+                      wl-sound wl-branches wl-search-cells learn-cells wl-total-cells (+ learn-ms wl-ms))
+              (format t "  Speedup: search-only=~,2fx | branches=~,2fx | NET (Total = Learn + Search)=~,2fx (gate >= 3.00x)~%"
+                      search-speedup branch-speedup net-speedup)
+              (format t "X9-AMO VERDICT: ~:[FAIL~;PASS~]~%" ok)
+              ok)))))))
 
 (let* ((mode (p4-opt "mode" "all"))
        (ok1 (if (or (string= mode "all") (string= mode "m3a")) (run-m3-scaling-suite) t))

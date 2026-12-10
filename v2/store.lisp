@@ -130,13 +130,23 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
 ;;; FIND-SPACE-MAP branches on the smallest colour class >= 2 under an isolated backtrack cap
 ;;; and ledger work limit (docs/plan_v2c.md section 10 Risk 11).
 
+(defun symbol-cell< (a b)
+  "Strict total order on distinct symbols across packages and uninterned symbols."
+  (let ((pa (symbol-package a)) (pb (symbol-package b)))
+    (cond ((not (eq (null pa) (null pb))) (null pa))
+          ((and pa pb (not (eq pa pb))) (string< (package-name pa) (package-name pb)))
+          (t (string< (symbol-name a) (symbol-name b))))))
+
 (defun canonical-cell-tag (v)
+  ;; Separate SYMBOLP and STRINGP so mixed symbol/string columns satisfy strict weak ordering
+  ;; (docs/claim_c_phase3_4_audit.md section 1.1.2, Directive D1.4).
   (cond ((status-p v) 0)
         ((or (null v) (eq v t)) 1)
         ((integerp v) 2)
-        ((or (symbolp v) (stringp v)) 3)
-        ((simple-vector-p v) 4)
-        (t 5)))
+        ((symbolp v) 3)
+        ((stringp v) 4)
+        ((simple-vector-p v) 5)
+        (t 6)))
 
 (defun canonical-cell< (a b)
   "Deterministic strict total order on non-CELL= store cells for canonical 1-WL colour ranking."
@@ -147,8 +157,9 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
           (case ta
             (1 (and (null a) (eq b t)))
             (2 (< a b))
-            (3 (string< (string a) (string b)))
-            (4 (if (/= (length a) (length b))
+            (3 (symbol-cell< a b))
+            (4 (string< a b))
+            (5 (if (/= (length a) (length b))
                    (< (length a) (length b))
                    (loop for x across a for y across b
                          unless (cell= x y) return (canonical-cell< x y))))

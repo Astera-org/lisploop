@@ -193,7 +193,7 @@ fibre DEPENDENCY to 1.0."
                               :leaves (mapcar (lambda (zv ic) (cons zv (funcall pick ic))) zvars in-elems)
                               :type :int :target (funcall pick t-elem) :depth (1+ (problem-depth p))
                               :projected t))))
-    (let ((*library* '()) (*confirm-ratio* 0)) (advance sub (min budget 80000)))
+    (let ((*library* '())) (advance sub (min budget 80000)))
     (when (and (null (problem-solution sub)) (problem-held sub) (not (fit-strict (problem-held sub))))
       (finalize sub))
     (let ((fsol (problem-solution sub)))
@@ -203,9 +203,22 @@ fibre DEPENDENCY to 1.0."
                (wrapped (mapcar (lambda (tm) (if dual-ins-p (app phi tm) tm)) in-terms))
                (elem (substitute-term fsol (mapcar (lambda (zv w) (cons zv (app 'at w kv))) zvars wrapped)))
                (seq-dual (app 'tabulate (app 'length (first wrapped)) (lam (list kv) elem)))
-               (primal (subst-var-by-name (dual-chart-psi chart) 'c seq-dual)))
-          (offer p primal :evidence (or (problem-evidence sub) 0)
-                          :size (as-cost 1)))))))
+               (primal (subst-var-by-name (dual-chart-psi chart) 'c seq-dual))
+               (ncharts (max 1 (length (scope-dual-charts))))
+               (cond-p (conditional-term-p fsol))
+               (fit-sz (and (not cond-p)
+                            (min 4d0
+                                 (max 3.5d0
+                                      (component-fit-size (nodes (term-size fsol))
+                                                          (cons 1d0 (mapcar #'term-size in-terms))
+                                                          :prior (/ 1d0 (max 2 (* 2 ncharts)))))))))
+          ;; Offer PRIMAL with amortized component FIT-SIZE in [3.5, 4.0] (not :size 1) and price
+          ;; against P's primal baseline so size-2..3 leaf compositions (e.g. (csum (inc_all xs)))
+          ;; are confirmed before settling without waking bound-4 TABULATE/SCAN banks
+          ;; (docs/claim_c_phase3_4_audit.md section 1.2 Defect M3, Directive D1.3).
+          (offer p primal
+                 :alternatives (* 2 ncharts (max 1 (problem-tries sub)))
+                 :size fit-sz))))))
 
 (defun apply-seq-chart-col (phi col n ledger)
   (let ((op (find-op phi (list (seq-of :int)) nil)) (buf (make-array n)))

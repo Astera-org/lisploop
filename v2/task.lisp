@@ -64,13 +64,21 @@
 (defun fits-rows-p (program task rows)
   (every (lambda (row) (cell= (cdr row) (program-value program task row))) rows))
 
+(defun confirmed-enough-at-cutoff-p (root held)
+  "True when non-strict fit HELD completed at least 1/10 of its confirmation window before budget
+exhaustion, preventing last-moment unconfirmed fits from bypassing rival checks (Defect M1)."
+  (and (not (fit-strict held))
+       (let ((done (- (fit-own held) (- (problem-confirm-limit root) (problem-spent root)))))
+         (>= (* 10 done) (fit-own held)))))
+
 (defun solve-rows (task rows budget)
   "Search for a program that gives each row's output from its inputs. Returns the program or nil,
-and the root problem. When the budget ends while a term that is not a conditional is held at the
-root, that term is returned: it fits, and only the search for a smaller one was cut short."
+and the root problem. When the budget ends while a partially confirmed non-strict fit is held at
+the root, that term is returned: it fits, and only the search for a smaller one was cut short."
   (let* ((root (root-problem task rows))
          (program (advance root budget)))
-    (when (and (null program) (problem-held root) (not (fit-strict (problem-held root))))
+    (when (and (null program) (problem-held root)
+               (confirmed-enough-at-cutoff-p root (problem-held root)))
       (push (format nil "root: the budget ended before every smaller term than ~a was ruled out" (held-term root))
             (search-notes *search*))
       (finalize root)
@@ -114,24 +122,34 @@ that environment, or nil."
         (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
           (return-from find-rival (values variant env)))))))
 
-(defun prefer-residual-p (root program cand baseline clean-count)
-  (and (>= clean-count 5)
+(defun exact-program-residual-bits (root program)
+  "Kraft two-mode description length of a 0-exception exact PROGRAM in the same currency as
+RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag + 0.01*size)."
+  (+ 5d0
+     (let ((*names-in-scope* (scope-names))) (name-bits root program))
+     (* 0.01d0 (term-size program))))
+
+(defun prefer-residual-p (root program cand baseline clean-count &key noisy)
+  ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was explicitly
+  ;; requested by the caller (docs/claim_c_phase3_4_audit.md section 1.2 Defect M2, Directive D1.2).
+  (and (or (null program) noisy)
+       (>= clean-count 5)
        (< (+ (res-cand-bits cand) 14d0) baseline)
        (or (null program)
            (and (or (conditional-term-p program)
                     (>= (term-size program) (max 7 (+ 3 (term-size (res-cand-term cand))))))
                 (< (+ (res-cand-bits cand) 3d0)
-                   (+ 1 (let ((*names-in-scope* (scope-names))) (name-bits root program))))))))
+                   (exact-program-residual-bits root program))))))
 
-(defun adopt-residual-fit (rows program root)
-  "Adopt a bounded-exception Kraft MDL candidate at ROOT when it beats the exact fit and baseline
-by margin (claim_c_reflection_plan.md section 5 Phase 1.3)."
-  (let* ((cand (and *residual-mdl* root (problem-best-residual root)))
+(defun adopt-residual-fit (rows program root &key noisy)
+  "Adopt a bounded-exception Kraft MDL candidate at ROOT when PROGRAM is NIL (or NOISY is true and
+CAND beats PROGRAM in unified Kraft MDL bits; claim_c_phase3_4_audit.md section 1.2 Defect M2)."
+  (let* ((cand (and *residual-mdl* (or (null program) noisy) root (problem-best-residual root)))
          (target (and cand (problem-target root)))
          (baseline (and target (column-bits target (problem-type root))))
          (clean (and cand (loop for row in rows for y across target for h across (res-cand-col cand)
                                 when (cell= y h) collect row))))
-    (if (not (and cand (prefer-residual-p root program cand baseline (length clean))))
+    (if (not (and cand (prefer-residual-p root program cand baseline (length clean) :noisy noisy)))
         (values program rows '() nil)
         (progn
           (push (format nil "root: bounded-residual MDL ~a (~d row diff, ~,1f vs ~,1f bits)"
@@ -146,10 +164,11 @@ default is false because the made-up rows are drawn one parameter at a time: the
 relation between parameters that every row of the task keeps, such as two sequences having one
 length, or an index lying inside its sequence. A program that fails only there has not failed.")
 
-(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200))
+(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy)
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
-determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row."
+determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row. With NOISY,
+bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
@@ -167,7 +186,7 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
               (search-notes *search*)))
       (let ((search-work (ledger-total ledger)))
         (multiple-value-bind (program fit-rows rival-extras res-evidence)
-            (adopt-residual-fit rows program root)
+            (adopt-residual-fit rows program root :noisy noisy)
           (let* ((verified (and program (fits-rows-p program task fit-rows)))
                  ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
                  (environments (and verified (task-probe-rows task probes)))
