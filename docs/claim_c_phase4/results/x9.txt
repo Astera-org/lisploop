@@ -1,0 +1,31 @@
+=== Clause 1: Selective Specs Without a Hand-Written Aligner (8 specs, 200 held-out rows) ===
+  sel-positives      sound         105,240 cells  (gather xs (where (length xs) (lambda (v0) (< 0 (at xs v0)))))
+  sel-negatives      sound         105,445 cells  (gather xs (where (length xs) (lambda (v0) (< (at xs v0) 0))))
+  sel-nonzero        sound       2,016,368 cells  (gather xs (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 1)))))
+  sel-evens          sound       8,896,726 cells  (gather xs (where (length xs) (lambda (v0) (< (mod (at xs v0) (+ 1 1)) 1))))
+  sel-gt-first       sound       1,041,124 cells  (gather xs (where (length xs) (lambda (v0) (< (at xs 0) (at xs v0)))))
+  sel-gt-len         sound         119,260 cells  (gather xs (where (length xs) (lambda (v0) (< (length xs) (at xs v0)))))
+  sel-even-idx       sound         459,815 cells  (gather xs (where (length xs) (lambda (v0) (< (mod v0 (+ 1 1)) 1))))
+  sel-tail-ties      sound           6,926 cells  (gather xs (where (length xs) (lambda (v0) (< 0 v0))))
+
+=== Clause 2: Operator-Table Analogies as Synthesized VM Terms (1,000 fresh pairs) ===
+  integer analogies found: 23 (0 false on 1,000 fresh rows in -1000..1000)
+    (+ x x)                : + -> +
+    (- 0 x)                : + -> +
+    (+ x x)                : - -> -
+    (- 0 x)                : - -> -
+    (* x x)                : * -> *
+    (+ x x)                : imax -> imax
+    (+ x 1)                : imax -> imax
+    (- x 1)                : imax -> imax
+  sequence->int analogies found: 4 ((length x): cat->+, (ssum x): cat->+, (smax x): cat->imax, (smin x): cat->imin)
+
+=== Clause 3: Store-Native 1-WL & Capped Orbit Backtracking (WL-REFINE / FIND-SPACE-MAP) ===
+  isomorphic 4xC6 (n=24): status=isomorphic indiv=4 backtracks=0
+  adversarial 5xC6 vs 4xC6+2xC3 (n=30, cap=256): status=cutoff backtracks=257
+
+GATE X9
+  selective specs without hand-written aligner: 8 of 8 sound, 0 impostors (12,750,904 cells)
+  operator-table analogies as VM terms: int=yes, seq->int=yes, 0 false on fresh rows (801,748 cells)
+  store 1-WL + capped orbit map search: yes (332,652 cells); elapsed 0.41 s
+  passed

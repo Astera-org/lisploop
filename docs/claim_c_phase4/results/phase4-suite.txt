@@ -1,0 +1,35 @@
+
+=== [X9-M3A] Store-Native 1-WL + Capped Orbit Backtracking (v2/store.lisp) ===
+Case                                     | V     | E      | Status         | Cls0  | Rnd   | Indiv  | Backtr  | Cells      | ms     
+------------------------------------------------------------------------------------------------------------------------------
+sparse digraph m=3n (n=100)              |   100 |    300 | isomorphic     |   100 |     3 |      0 |       0 |     11,500 |    0.3
+sparse digraph m=3n (n=500)              |   500 |   1500 | isomorphic     |   500 |     3 |      0 |       0 |     57,500 |    1.7
+sparse digraph m=3n (n=1000)             |  1000 |   3000 | isomorphic     |   999 |     5 |      1 |       0 |    183,000 |    5.9
+random recursive tree (n=100)            |   100 |     99 | isomorphic     |    84 |    23 |     14 |       0 |     41,712 |    1.4
+random recursive tree (n=500)            |   500 |    499 | isomorphic     |   410 |    98 |     76 |       0 |    883,712 |   32.9
+grid 20x20 undirected (automorphism)     |   400 |   1520 | isomorphic     |    55 |    58 |      2 |       0 |    943,760 |   19.3
+grid 20x20 directed (0 backtracks)       |   400 |    760 | isomorphic     |   210 |    30 |      1 |       0 |    305,840 |    7.5
+3-regular multigraph (n=120, orbits)     |   120 |    360 | isomorphic     |     1 |    66 |     61 |      60 |    470,760 |    8.5
+regular mixed orbits C3+C3+C6            |    12 |     24 | isomorphic     |     1 |    16 |     10 |       4 |      6,348 |    0.2
+symmetric 4 x C6 (interchangeable)       |    24 |     24 | isomorphic     |     1 |    16 |      4 |       0 |      7,032 |    0.2
+NON-iso 2xC6 vs C6+2xC3 (exact)          |    12 |     12 | not-isomorphic |     1 |    67 |     48 |      48 |     23,544 |    0.6
+Risk-11 cap: 5xC6 vs 4xC6+2xC3 (cap=512) |    30 |     30 | cutoff         |     1 |   742 |    516 |     513 |    638,820 |   18.2
+X9-M3A VERDICT: PASS
+
+=== [X9-M3B] Keyless Multi-Space Relational Port-Alignment Synthesis (24 tasks, 240 held-out rows/task) ===
+X9-PORTS [floor-unaligned] tasks=24 | sound= 0  imp= 0  undet= 0  unsolved=24 | search= 96,003,189  wl=       0  TOTAL= 96,003,189 | 3421.9 ms
+X9-PORTS [x9-wl-reindex ] tasks=24 | sound=24  imp= 0  undet= 0  unsolved= 0 | search=  2,469,127  wl= 505,992  TOTAL=  2,975,119 | 137.2 ms
+X9-M3B VERDICT: PASS (floor 0/24 -> x9 24/24 sound, 0 impostors)
+
+=== [X9-AMO] Closed-Loop Relational AMO+ALO(9) 1-WL Motif Quotienting (100 Train -> 100 Held-Out) ===
+  Harvested 8 frequent 1-WL motif classes (active relational families: x-wing, general, locked-candidates) in 270,845 learn cells (8.3 ms):
+    support=12 boards | kind=x-wing             | cells=5 units=4
+    support=11 boards | kind=general            | cells=3 units=3
+    support= 7 boards | kind=locked-candidates  | cells=3 units=2
+    support= 7 boards | kind=general            | cells=4 units=3
+    support= 5 boards | kind=general            | cells=6 units=5
+    support= 5 boards | kind=locked-candidates  | cells=4 units=2
+  AMO [amo-floor   ] boards=100 | sound=100/100 | branches=  20,850 | search=  15,103,805  learn=         0  TOTAL=  15,103,805 | 235.3 ms
+  AMO [amo-x9-wl   ] boards=100 | sound=100/100 | branches=   1,728 | search=   2,326,902  learn=   270,845  TOTAL=   2,597,747 | 61.2 ms
+  Speedup: search-only=6.49x | branches=12.07x | NET (Total = Learn + Search)=5.81x (gate >= 3.00x)
+X9-AMO VERDICT: PASS
