@@ -60,7 +60,7 @@ PUBLIC_TASKS_DIR := $(RESULTS_DIR)/tasks/public
 # One process for each two hardware threads: with one for each thread the same run takes twice
 # the processor time and is no sooner done.
 JOBS ?= $(shell echo $$(( ($$(nproc) + 1) / 2 )))
-#JOBS ?= $(shell echo $$(( $$(nproc) )))
+#JOBS ?= $(shell echo $$(( $$(nproc) ))) # this is about 10% faster on the 7950X3D - but uses twice the memory.
 $(PUBLIC_TASKS_DIR)/lf250.sexp: gates/public/fetch.sh gates/make-public-tasks.py gates/public/SHA256SUMS
 	bash gates/public/fetch.sh
 	python3 -I gates/make-public-tasks.py gates/public/data $(PUBLIC_TASKS_DIR)
