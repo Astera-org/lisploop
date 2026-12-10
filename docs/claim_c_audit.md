@@ -372,9 +372,9 @@ only step I would take without a further experiment.
   No ceiling is known for this; the census is what gives one.
 - 1b, mechanical. In an overlay, `determined-problem` for the index takes its wanted column
   from a general function: candidates from `explode`, the construct evaluated on them, the
-  matches grouped by row. The guard of the index route is the same function's count. Gate: rule
-  5. Judged on points: if the general function costs more than `only-position` and the guard it
-  replaces, it stays a reading of the code and is not merged.
+  matches grouped by row. The guard of the index route is the same function's count.
+  Gate: rule 5. Judged on points: if the general function costs more than `only-position` and the
+  guard it replaces, it stays a reading of the code and is not merged.
 - 1c, new behaviour. The same function on the arguments 1a found. Sets: X4, library-61 (49
   sound, 4 impostors at 50M), the hidden library (floor 63 and 61, true macros 100 and 117).
   Gate: no fewer sound, no more impostors, fewer cells, on all three.

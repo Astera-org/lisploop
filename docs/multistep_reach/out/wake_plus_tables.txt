@@ -1,0 +1,105 @@
+
+| Control | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route: sound / impostors / not determined / unsolved | 306 / 2 / 22 / 9 | 193 / 18 / 23 / 66 | 122 / 2 / 15 / 78 | 74 / 1 / 8 / 167 |
+| Leaf route: cells | 1,295,781,543 | 5,389,547,307 | 3,394,634,640 | 8,846,630,870 |
+| wake_plus wrappers with no bank filtered (`p-none`) | every task the same |  |  |  |
+
+| Cells and label reads over the leaf route's cells, tasks sound in both | X4 held-out | Deep | DreamCoder | LF250 | Mean |
+|:--|--:|--:|--:|--:|--:|
+| Arm 6 (one step, in the kernel) | 0.686 | 0.697 | 0.546 | 0.695 | 0.656 |
+| Post-eval store (`wake.lisp`), hand words | 0.596 | 0.683 | 0.517 | 0.893 | 0.672 |
+| + Knuth per-row hypergraph DP alone, hand words | 0.528 | 0.653 | 0.467 | 0.845 | 0.623 |
+| + pre-eval enumeration & lazy row labels, hand words | 0.358 | 0.568 | 0.427 | 0.754 | 0.527 |
+| **Restored store (`wake_plus.lisp`), hand words** | **0.314** | **0.529** | **0.367** | **0.717** | **0.482** |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 0.663 | 0.728 | 0.479 | 0.856 | 0.681 |
+| + Knuth per-row hypergraph DP alone, chosen words (`kl0`) | 0.591 | 0.703 | 0.589 | 0.910 | 0.698 |
+| + pre-eval enumeration & lazy row labels, chosen words (`kl0`) | 0.430 | 0.578 | 0.404 | 0.799 | 0.553 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | **0.405** | **0.541** | **0.250** | **0.724** | **0.480** |
+| Post-eval store (`wake.lisp`), chosen words, second seed (`klb`) | 0.656 | 0.740 | 0.584 | 0.846 | 0.707 |
+| Restored store (`wake_plus.lisp`), chosen words, second seed (`klb`) | 0.378 | 0.500 | 0.365 | 1.017 | 0.565 |
+
+| Plain compositional answers (no `decode`/`if`): work over the leaf route (tasks sound in all core arms) | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Tasks; share of mutually-sound leaf cells | 292; 0.811 | 171; 0.800 | 114; 0.979 | 58; 0.312 |
+| Arm 6 | 0.662 | 0.674 | 0.513 | 0.646 |
+| Post-eval store (`wake.lisp`), hand words | 0.577 | 0.552 | 0.482 | 0.594 |
+| **Restored store (`wake_plus.lisp`), hand words** | 0.291 | 0.271 | 0.269 | 0.276 |
+| Post-eval store (`wake.lisp`), chosen words | 0.612 | 0.621 | 0.448 | 0.468 |
+| **Restored store (`wake_plus.lisp`), chosen words** | 0.363 | 0.345 | 0.248 | 0.274 |
+
+| Held-ahead answers (`decode`/`if`): work over the leaf route (tasks sound in all core arms) | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Tasks; share of mutually-sound leaf cells | 13; 0.189 | 16; 0.200 | 6; 0.021 | 13; 0.688 |
+| Arm 6 | 0.662 | 0.694 | 0.441 | 0.700 |
+| Post-eval store (`wake.lisp`), hand words | 0.677 | 0.846 | 0.778 | 0.974 |
+| **Restored store (`wake_plus.lisp`), hand words** | 0.362 | 1.364 | 4.084 | 0.922 |
+| Post-eval store (`wake.lisp`), chosen words | 0.804 | 0.934 | 0.770 | 0.960 |
+| **Restored store (`wake_plus.lisp`), chosen words** | 0.500 | 1.105 | 0.329 | 0.928 |
+
+| Whole set: sound / impostors; cells and reads over the leaf route's cells | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Leaf route | 306 / 2; 1.000 | 193 / 18; 1.000 | 122 / 2; 1.000 | 74 / 1; 1.000 |
+| Arm 6 (one step, in the kernel) | 309 / 2; 0.777 | 197 / 18; 0.910 | 125 / 2; 0.942 | 73 / 1; 0.990 |
+| Post-eval store (`wake.lisp`), hand words | 308 / 2; 0.736 | 201 / 18; 0.896 | 125 / 3; 0.951 | 76 / 1; 0.995 |
+| + Knuth per-row hypergraph DP alone, hand words | 308 / 2; 0.683 | 204 / 20; 0.877 | 127 / 2; 0.945 | 76 / 1; 0.990 |
+| + pre-eval enumeration & lazy row labels, hand words | 310 / 2; 0.438 | 212 / 15; 0.795 | 129 / 1; 0.917 | 76 / 0; 0.983 |
+| **Restored store (`wake_plus.lisp`), hand words** | **310 / 2; 0.398** | **213 / 15; 0.775** | **129 / 1; 0.919** | **77 / 0; 0.982** |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 309 / 3; 0.781 | 198 / 20; 0.911 | 126 / 3; 0.940 | 75 / 1; 0.992 |
+| + Knuth per-row hypergraph DP alone, chosen words (`kl0`) | 308 / 2; 0.740 | 203 / 19; 0.900 | 127 / 2; 0.943 | 77 / 1; 0.994 |
+| + pre-eval enumeration & lazy row labels, chosen words (`kl0`) | 310 / 2; 0.534 | 211 / 16; 0.834 | 128 / 1; 0.913 | 76 / 1; 0.983 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | **310 / 2; 0.510** | **213 / 15; 0.818** | **127 / 1; 0.922** | **76 / 1; 0.998** |
+| Post-eval store (`wake.lisp`), chosen words, second seed (`klb`) | 308 / 2; 0.793 | 198 / 19; 0.918 | 126 / 3; 0.944 | 76 / 1; 0.991 |
+| Restored store (`wake_plus.lisp`), chosen words, second seed (`klb`) | 310 / 2; 0.465 | 214 / 15; 0.784 | 127 / 1; 0.933 | 75 / 1; 1.002 |
+
+| Programs that differ from the leaf route's, of the tasks where both found one | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| Arm 6 (one step, in the kernel) | 12 of 330, 2 larger, 5 smaller | 8 of 227, 2 larger, 1 smaller | 4 of 129, 1 larger, 0 smaller | 3 of 80, 2 larger, 0 smaller |
+| Post-eval store (`wake.lisp`), hand words | 36 of 329, 0 larger, 7 smaller | 20 of 231, 1 larger, 4 smaller | 8 of 130, 0 larger, 1 smaller | 2 of 83, 0 larger, 1 smaller |
+| **Restored store (`wake_plus.lisp`), hand words** | 32 of 329, 1 larger, 11 smaller | 28 of 227, 5 larger, 10 smaller | 8 of 127, 0 larger, 2 smaller | 8 of 80, 0 larger, 5 smaller |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 32 of 330, 0 larger, 8 smaller | 21 of 230, 0 larger, 4 smaller | 7 of 130, 0 larger, 1 smaller | 4 of 83, 0 larger, 1 smaller |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | 23 of 329, 0 larger, 9 smaller | 18 of 227, 4 larger, 8 smaller | 3 of 126, 1 larger, 0 smaller | 7 of 79, 1 larger, 3 smaller |
+
+| What the restored store did, whole set | X4 held-out | Deep | DreamCoder | LF250 |
+|:--|--:|--:|--:|--:|
+| wake.lisp, hand: label reads, share of work (millions) | 0.089 (85.0M) | 0.091 (438.7M) | 0.072 (231.3M) | 0.053 (463.2M) |
+| wake_plus, hand: label reads, share of work (millions) | 0.099 (50.9M) | 0.095 (397.4M) | 0.110 (344.1M) | 0.111 (963.1M) |
+| wake_plus, hand: of which word reads; verb-table lookups (millions) | 13.7M; 37.1M | 99.0M; 298.4M | 76.2M; 267.8M | 108.6M; 854.6M |
+| wake_plus, hand: candidates slept pre-eval; woken | 5.74M; 1.76M | 45.56M; 14.02M | 37.80M; 11.47M | 101.47M; 13.96M |
+| wake_plus, hand: comparisons slept pre-eval; woken | 5.78M; 0.82M | 71.11M; 7.96M | 36.56M; 9.33M | 453.01M; 26.57M |
+| wake_plus, hand: classes judged; slept share; lazy creation saves | 396,485; 0.744; 718,642 | 2,412,395; 0.729; 5,471,497 | 1,397,111; 0.636; 2,193,679 | 2,774,042; 0.641; 3,906,986 |
+| wake.lisp, chosen: label reads, share of work (millions) | 0.076 (76.6M) | 0.079 (390.1M) | 0.063 (199.6M) | 0.047 (411.0M) |
+| wake_plus, chosen: label reads, share of work (millions) | 0.083 (54.9M) | 0.088 (387.3M) | 0.126 (395.7M) | 0.116 (1022.7M) |
+| wake_plus, chosen: of which word reads; verb-table lookups (millions) | 17.1M; 37.8M | 104.6M; 282.7M | 70.6M; 325.1M | 106.5M; 916.2M |
+| wake_plus, chosen: candidates slept pre-eval; woken | 5.26M; 1.46M | 38.60M; 12.34M | 37.23M; 6.68M | 87.18M; 11.56M |
+| wake_plus, chosen: comparisons slept pre-eval; woken | 4.03M; 0.54M | 58.76M; 6.64M | 87.10M; 9.17M | 351.12M; 30.34M |
+| wake_plus, chosen: classes judged; slept share; lazy creation saves | 577,677; 0.613; 701,736 | 2,805,354; 0.618; 5,272,321 | 1,507,252; 0.485; 2,131,338 | 2,864,324; 0.507; 3,993,329 |
+
+| Strict inner-VM word-cost audit (`kl0`) | Set | Sound / Imp / Und / Uns | Concrete cells | Word reads | Whole / Leaf | SoundBoth / Leaf |
+|:--|--:|--:|--:|--:|--:|--:|
+| wake.lisp (`kl0`, AST-node read charge) | X4 held-out | 309 / 3 / 22 / 5 | 934,971,728 | 76,645,568 | 0.781 | 0.663 |
+| wake.lisp (`kl0`, inner-VM word cells charged) | X4 held-out | 301 / 2 / 22 / 14 | 572,338,805 | 1,018,601,616 | 1.228 | 1.562 |
+| wake_plus (`kl0`, AST-node read charge) | X4 held-out | 310 / 2 / 23 / 4 | 605,615,593 | 54,896,092 | 0.510 | 0.405 |
+| wake_plus (`kl0`, inner-VM word cells charged) | X4 held-out | 309 / 2 / 22 / 6 | 475,582,059 | 512,252,303 | 0.762 | 0.698 |
+| wake.lisp (`kl0`, AST-node read charge) | Deep | 198 / 20 / 23 / 59 | 4,519,245,605 | 390,115,048 | 0.911 | 0.728 |
+| wake.lisp (`kl0`, inner-VM word cells charged) | Deep | 181 / 14 / 19 / 86 | 1,812,588,328 | 4,190,493,067 | 1.114 | 1.432 |
+| wake_plus (`kl0`, AST-node read charge) | Deep | 213 / 15 / 23 / 49 | 4,021,569,042 | 387,277,728 | 0.818 | 0.541 |
+| wake_plus (`kl0`, inner-VM word cells charged) | Deep | 202 / 14 / 20 / 64 | 2,613,936,241 | 2,496,420,393 | 0.948 | 0.702 |
+
+| Time on X4 held-out (3 processes, seconds summed) | Seconds | Seconds / Leaf | Work / Leaf |
+|:--|--:|--:|--:|
+| Leaf route | 62.1 | 1.00 | 1.000 |
+| Arm 6 | 41.0 | 0.66 | 0.777 |
+| Post-eval store (`wake.lisp`), hand words | 50.2 | 0.81 | 0.736 |
+| **Restored store (`wake_plus.lisp`), hand words** | 77.0 | 1.24 | 0.398 |
+| Post-eval store (`wake.lisp`), chosen words | 110.7 | 1.78 | 0.781 |
+| **Restored store (`wake_plus.lisp`), chosen words** | 73.5 | 1.18 | 0.510 |
+
+| All-routes search with the 51 library functions in scope | X4: Sound/Imp; Whole; SoundBoth | Deep: Sound/Imp; Whole; SoundBoth |
+|:--|--:|--:|
+| Default search (Arm 2) | 297 / 3; 1.000; 1.000 | 184 / 25; 1.000; 1.000 |
+| Arm 6 (one step, in the kernel) | 300 / 2; 0.949; 0.884 | 185 / 25; 0.965; 0.913 |
+| Post-eval store (`wake.lisp`), hand words | 298 / 2; 0.978; 0.951 | 186 / 23; 0.988; 0.940 |
+| **Restored store (`wake_plus.lisp`), hand words** | 304 / 3; 0.690; 0.638 | 197 / 22; 0.846; 0.624 |
+| Post-eval store (`wake.lisp`), chosen words (`kl0`) | 300 / 2; 0.971; 0.942 | 186 / 23; 0.979; 0.892 |
+| **Restored store (`wake_plus.lisp`), chosen words (`kl0`)** | 304 / 2; 0.774; 0.710 | 198 / 21; 0.874; 0.637 |

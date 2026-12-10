@@ -24,26 +24,26 @@ header-includes:
 | **6. Phase 4 & Reflection Directives** | **7 concrete directives (`D1`--`D7`)** | Fix M1--M3 & S1--S4 first (`D1`--`D2`), streamline `v2/` back under `~3,100` `cccc` (`D3`), wire `(:row S)` holes + orbital pruning + pattern maps inside `v2/` for true `X9` (`D4`), land Audit Steps 2 & 4 (`D5`), and connect operator analogies + Minton utility eviction for `X5`/`X6` ahead of `X8` (`D6`--`D7`). |
 
 \begin{center}
-\resizebox{\textwidth}{!}{%
+\resizebox{0.99\textwidth}{!}{%
 \begin{tikzpicture}[
   >=Latex,
-  box/.style={draw, rounded corners=2pt, fill=white, align=center, font=\footnotesize, inner sep=5pt, minimum height=1.75cm},
-  warnbox/.style={draw, dashed, rounded corners=2pt, fill=gray!7, align=center, font=\footnotesize, inner sep=5pt, minimum height=1.75cm}
+  box/.style={draw, rounded corners=2pt, fill=white, align=center, font=\footnotesize, inner sep=6pt, minimum height=2.45cm},
+  warnbox/.style={draw, dashed, rounded corners=2pt, fill=gray!7, align=center, font=\footnotesize, inner sep=6pt, minimum height=2.45cm}
 ]
-  % Column 1: Store & Record Substrates
-  \node[box, text width=4.8cm] (rec) {\textbf{1. Search Record (\texttt{record.lisp})}\\\texttt{:problems} \& \texttt{:steps} spaces;\\drop dead \texttt{sig} column (\texttt{-28 cccc}, \texttt{D3})};
-  \node[warnbox, text width=4.8cm, below=0.55cm of rec] (wl) {\textbf{2. Store 1-WL \& Maps (\texttt{store.lisp})}\\\texttt{wl-refine}, \texttt{find-space-map} (0 \texttt{v2/} callers);\\add McKay orbits \& \texttt{:pattern} maps (\texttt{D4})};
-  \node[warnbox, text width=4.8cm, below=0.55cm of wl] (oa) {\textbf{3. Probe Analogies (\texttt{reorient.lisp})}\\\texttt{discover-operator-analogies}\\(0 \texttt{v2/} callers; wire via \texttt{D6})};
+  % Row 1 (anchored off center column so all 3 columns share uniform row baselines & gaps)
+  \node[box, text width=5.3cm] (ref) {\textbf{4. Unified Store Reflection (\texttt{D3}/\texttt{D6})}\\Replace AST walkers w/ \texttt{(:term T)} space\\+ Stitch MDL; fix \texttt{reflect-policy} \texttt{spent}$^2$\\via \texttt{step-ledger}; Minton utility eviction};
+  \node[box, text width=5.15cm, left=0.80cm of ref] (rec) {\textbf{1. Search Record (\texttt{record.lisp})}\\\texttt{:problems} \& \texttt{:steps} spaces;\\drop dead \texttt{sig} column (\texttt{-28 cccc}, \texttt{D3})};
+  \node[box, text width=5.2cm, right=0.85cm of ref] (cond) {\textbf{7. Soundness Fixes (\texttt{D1.1}--\texttt{D1.2})}\\Enforce \texttt{<16}-row conditional strictness on\\\texttt{:projected t} (\texttt{1darc} \texttt{30} $\to$ ${\le}\,$\texttt{28} imp);\\protect 0-error fits from \texttt{*residual-mdl*}};
 
-  % Column 2: Reflection & Cross-Space Bridge
-  \node[box, text width=5.2cm, right=0.85cm of rec] (ref) {\textbf{4. Unified Store Reflection (\texttt{D3}/\texttt{D6})}\\Replace AST walkers w/ \texttt{(:term T)} space\\+ Stitch MDL; fix \texttt{reflect-policy} \texttt{spent}$^2$\\via \texttt{step-ledger}; Minton utility eviction};
-  \node[box, text width=5.2cm, right=0.85cm of wl] (x9h) {\textbf{5. In-Kernel \texttt{X9} \& Motifs (\texttt{D2}/\texttt{D4})}\\Pose \texttt{(:row S)} map holes inside \texttt{synth};\\domain-blind \texttt{closed-ALO} motif matcher\\(\texttt{3.09x} net, \texttt{13.18x} branches, 0 rules)};
-  \node[box, text width=5.2cm, right=0.85cm of oa] (dual) {\textbf{6. Dual \& Analogy Transport (\texttt{D1.3}/\texttt{D6})}\\Restore honest \texttt{term-size} confirmation in\\\texttt{solve-dual-fiber}; transport analogies};
+  % Row 2
+  \node[box, text width=5.3cm, below=0.60cm of ref] (x9h) {\textbf{5. In-Kernel \texttt{X9} \& Motifs (\texttt{D2}/\texttt{D4})}\\Pose \texttt{(:row S)} map holes inside \texttt{synth};\\domain-blind \texttt{closed-ALO} motif matcher\\(\texttt{3.09x} net, \texttt{13.18x} branches, 0 rules)};
+  \node[warnbox, text width=5.15cm, left=0.80cm of x9h] (wl) {\textbf{2. Store 1-WL \& Maps (\texttt{store.lisp})}\\\texttt{wl-refine}, \texttt{find-space-map} (0 \texttt{v2/} callers);\\add McKay orbits \& \texttt{:pattern} maps (\texttt{D4})};
+  \node[box, text width=5.2cm, right=0.85cm of x9h] (routes) {\textbf{8. Skipped Audit Levers (\texttt{D5})}\\Step 2: 2-stage \texttt{names-used} operator scope;\\Step 4: prefix/tail-row \texttt{fold} determinization\\(\texttt{85/215} DreamCoder, \texttt{16/250} LF250)};
 
-  % Column 3: Online Synthesis & Gate Sequence
-  \node[box, text width=5.1cm, right=0.85cm of ref] (cond) {\textbf{7. Soundness Fixes (\texttt{D1.1}--\texttt{D1.2})}\\Enforce \texttt{<16}-row conditional strictness on\\\texttt{:projected t} (\texttt{1darc} \texttt{30} $\to \le$ \texttt{28} imp);\\protect 0-error fits from \texttt{*residual-mdl*}};
-  \node[box, text width=5.1cm, right=0.85cm of x9h] (routes) {\textbf{8. Skipped Audit Levers (\texttt{D5})}\\Step 2: 2-stage \texttt{names-used} operator scope;\\Step 4: prefix/tail-row \texttt{fold} determinization\\(\texttt{85/215} DreamCoder, \texttt{16/250} LF250)};
-  \node[box, text width=5.1cm, right=0.85cm of dual] (gates) {\textbf{9. Stage C--D Completion (\texttt{D6}--\texttt{D7})}\\True in-kernel \texttt{X9} (\texttt{24/24}) $\to$\\\texttt{X5} (compounding) $\to$ \texttt{X6}/\texttt{X7} $\to$ \texttt{X8} last};
+  % Row 3
+  \node[box, text width=5.3cm, below=0.60cm of x9h] (dual) {\textbf{6. Dual \& Analogy Transport (\texttt{D1.3}/\texttt{D6})}\\Restore honest \texttt{term-size} confirmation in\\\texttt{solve-dual-fiber}; transport analogies};
+  \node[warnbox, text width=5.15cm, left=0.80cm of dual] (oa) {\textbf{3. Probe Analogies (\texttt{reorient.lisp})}\\\texttt{discover-operator-analogies}\\(0 \texttt{v2/} callers; wire via \texttt{D6})};
+  \node[box, text width=5.2cm, right=0.85cm of dual] (gates) {\textbf{9. Stage C--D Completion (\texttt{D6}--\texttt{D7})}\\True in-kernel \texttt{X9} (\texttt{24/24}) $\to$\\\texttt{X5} (compounding) $\to$ \texttt{X6}/\texttt{X7} $\to$ \texttt{X8} last};
 
   % Edges
   \draw[->] (rec.east) -- (ref.west);
@@ -51,14 +51,13 @@ header-includes:
   \draw[->, dashed] (oa.east) -- (dual.west);
 
   \draw[->] (ref.east) -- (cond.west);
-  \draw[->] ([yshift=-0.25cm]ref.east) -- ([yshift=0.35cm]routes.west);
-  \draw[->] (x9h.east) -- ([yshift=0.25cm]gates.west);
+  \draw[->] ([yshift=-0.45cm]ref.east) -- ([yshift=0.45cm]routes.west);
+  \draw[->] ([yshift=-0.45cm]x9h.east) -- ([yshift=0.45cm]gates.west);
   \draw[->] (dual.east) -- (gates.west);
 
   \draw[->] (cond.south) -- (routes.north);
   \draw[->] (routes.south) -- (gates.north);
-\end{tikzpicture}%
-}
+\end{tikzpicture}}%
 \end{center}
 
 ---
@@ -73,7 +72,7 @@ header-includes:
 
 2. **Store-Native 1-WL Refinement & Verified Backtracking (`v2/store.lisp:133-327`):**
    - `wl-refine` (`v2/store.lisp:221-246`) terminates when `(= next-k k)`. Because `wl-round` (`v2/store.lisp:196-219`) prepends the current canonical rank column `colors` (`0..k-1`) as element `0` of `(cons colors channels)` and `rank-canonical-groups` sorts groups lexicographically by their keys, `next-k = k` implies every previous color class remained unsplit *and* retained its exact canonical order (`next-colors = colors` pointwise). Thus `wl-refine` stops only at true partition *and* canonical-rank stabilization.
-   - Every candidate bijection emitted by `find-space-map` (`v2/store.lisp:270-327`) passes `verify-space-map` (`v2/store.lisp:248-268`) across all `:row` and value columns, guaranteeing **zero false positives** even on Cai-F\"urer-Immerman (CFI) counterexamples to $k$-WL.
+   - Every candidate bijection emitted by `find-space-map` (`v2/store.lisp:270-327`) passes `verify-space-map` (`v2/store.lisp:248-268`) across all `:row` and value columns, guaranteeing **zero false positives** even on Cai-Fürer-Immerman (CFI) counterexamples to $k$-WL.
    - *Minor total-order edge defect in `canonical-cell<` (`v2/store.lisp:133-155`):* `cell-kind-tag` assigns tag `3` to both `symbol` and `string`, and line 150 compares them via `(string< (string a) (string b))`. For a symbol `'|foo|` vs string `"foo"` (or `pkg1::x` vs `pkg2::x`), `canonical-cell<` returns `NIL` in both directions while `equal` is `NIL`, violating strict weak ordering if mixed symbol/string `init-cols` are passed. Separating `symbol` (comparing `package-name` then `symbol-name`) and `string` into distinct tags fixes this in 3 lines.
 
 3. **Shared 32-Row Probe-Space Canonicalization vs.\ `laws.lisp` Self-Poisoning (`v2/reflect.lisp:299-410`):**
