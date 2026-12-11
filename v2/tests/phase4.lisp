@@ -385,3 +385,22 @@
         (check-equal :solved st1)
         (check-equal :solved st2)
         (check-equal 29 val2)))))
+
+(deftest test-a-vocabulary-is-built-with-no-library
+  ;; With no library the probes show no sequence value, so one kind of the wake store's bundle has
+  ;; no labelled value. BUILD-VOCABULARY signalled an error there from bbdb48c on, with *USE-WAKE*
+  ;; on or off (docs/x7_audit.md section 9.5). The public sets are run with no library.
+  (with-fresh-library
+    (let* ((*vocabulary* (build-vocabulary '() :rows 48))
+           (task (read-task 'no-library-inc '((xs (:seq :int))) '(:seq :int)
+                            '((((3 -1 4)) (4 0 5)) (((2 7)) (3 8)) (((0 5 -2 9)) (1 6 -1 10))
+                              (((6)) (7)) (((-4 1 8 2 -3)) (-3 2 9 3 -2)) (((5 5 0)) (6 6 1)))))
+           (plain (solve-task task :budget 2000000)))
+      (check (vocabulary-p *vocabulary*))
+      (check (vocabulary-vbundle *vocabulary*))
+      (check-equal :solved (outcome-status plain))
+      ;; neither reader of the vocabulary changes the answer when the vocabulary has nothing to say
+      (check-equal (term->sexp (outcome-program plain))
+                   (term->sexp (outcome-program (let ((*defer-mode* :labels)) (solve-task task :budget 2000000)))))
+      (check-equal (term->sexp (outcome-program plain))
+                   (term->sexp (outcome-program (let ((*use-wake* t)) (solve-task task :budget 2000000))))))))

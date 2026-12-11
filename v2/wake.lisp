@@ -105,7 +105,11 @@
                        (coerce (loop for ac in acols collect (aref ac i)) 'simple-vector)
                        id->tuple)
                       (setf (gethash packed tuple->id) nid)))))))
-    (values acols mcol (coerce id->tuple 'simple-vector) tuple->id (max 1 (hash-table-count tuple->id)))))
+    ;; A kind of which no value was labelled (an empty library shows no sequence) still has one
+    ;; state. Its tuple is all +OTHER+, which constrains nothing in KW-PAIR-MASK.
+    (when (zerop (length id->tuple))
+      (vector-push-extend (make-array (length atoms) :initial-element +other+) id->tuple))
+    (values acols mcol (coerce id->tuple 'simple-vector) tuple->id (length id->tuple))))
 
 (defun kw-sample-op-obs (op aks rk vecs state place-fn)
   (let ((obs '()) (spent 0))

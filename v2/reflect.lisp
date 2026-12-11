@@ -14,9 +14,13 @@
 ;;;   CONSTRUCT-TABLE    which constructs pose problems that get solved, and at what cost
 ;;; A third reader does not return a table. It walks the answers and returns a list:
 ;;;   NAMES-USED         how often each operator is used in the answers that were accepted
-;;; No search reads any of them yet. They are what the order of the routes and the price of a
-;;; name by use would be set from. The scheduler's predictions are not set from them: a search
-;;; corrects those from its own steps (CELL-COST in store.lisp).
+;;; No search reads the first two. NAMES-USED is read: REFLECT-POLICY stores it as :NAME-COUNTS,
+;;; from which the price of a name by use is set. The learners further down (REFLECT-READINGS,
+;;; REFLECT-SKELETONS, REFLECT-POLICY, REFLECT-REPLAY) are readers of the same record whose
+;;; results a search does read (synth.lisp): the chart, skeleton and replay routes, the cost
+;;; multiplier of a target-less route, and the order of operators in a bank. The scheduler's
+;;; predictions are not set from any of them: a search corrects those from its own steps
+;;; (CELL-COST in store.lisp).
 
 (defun column-named (name columns)
   "The column of the variable named NAME among COLUMNS, an alist from a variable to its column."
@@ -751,7 +755,7 @@ of RECORD's unnested (:TERM T) :SUBTERMS store space (claim_c_audit.md §4)."
 ;;;      history) gets a Simon-Kadane efficiency score P(win | PATH, RKEY) / calibrated-cost.
 ;;;      Target-less routes start from prior win weight 1/4 (reproducing D4's 4x default prior when
 ;;;      empty) and move down toward 1x where they win or up to 12x/24x where other routes win.
-;;;   2. Every semantic PATH with >= 4 solved problems records (:OPS . PATH) -> #(OP1 OP2 ...) from
+;;;   2. Every semantic PATH with >= 3 solved problems records (:OPS . PATH) -> #(OP1 OP2 ...) from
 ;;;      TALLY over :SUBTERMS, plus :SEEN-SCOPE -> #(NAME ...), so LEAF-ROUTE tries empirically active
 ;;;      and newly learned *LIBRARY* operators in pass 1 and falls back to the full grammar in pass 2.
 
@@ -841,7 +845,9 @@ over :SUBTERMS (claim_c_audit.md section 6 Step 2)."
 (defun reflect-policy (record &key (prior-cells 50000) (max-mult 24) (ledger (make-ledger)))
   "Compute one store-derived table for choices inside a bank (claim_c_audit.md §6 Step 2; second
 audit §8.1, §10 D4): Simon-Kadane route multipliers across ALL routes at each semantic PATH (keying
-individual (:AGGREGATE F) library routes separately) plus (:OPS . PATH) pass-1 operator scope vectors."
+individual (:AGGREGATE F) library routes separately) plus (:OPS . PATH) pass-1 operator scope vectors.
+A multiplier is stored for every route seen. POLICY-ROUTE-MULTIPLIER reads it for target-less routes
+only, and every other route runs at 1."
   (multiple-value-bind (problems pcols steps scols) (derivation record)
     (let* ((np (space-n problems)) (ns (space-n steps))
            (parent-col (column-named 'parent pcols))

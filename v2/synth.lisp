@@ -2951,8 +2951,10 @@ without mutating input CLS structs shared across callers."
       out)))
 
 (defun commit-minton-utility (program status nrows search-work)
-  "Update KERNEL-ITEM-UTILITY once SOLVE-TASK completes, attributing counterfactual cell savings to
-items along a :SOLVED answer and evicting items below -*MINTON-GRACE-CELLS* after *MINTON-MIN-TRIALS*."
+  "Update KERNEL-ITEM-UTILITY once SOLVE-TASK completes, crediting each item along a :SOLVED answer
+with max(50000, 4 x SEARCH-WORK, 2500 x NROWS x (nodes - 4)) cells and evicting items below
+-*MINTON-GRACE-CELLS* after *MINTON-MIN-TRIALS*. The credit is a formula: no search is run without
+the item, so it is not a measured saving."
   (let ((spent-ht (and *search* (search-item-spent *search*))))
     (when (and *use-minton-utility* spent-ht (plusp (hash-table-count spent-ht)))
       (let* ((util-ht (kernel-item-utility *kernel*))

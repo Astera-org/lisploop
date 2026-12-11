@@ -24,8 +24,8 @@ The figures in this file are of the kernel with the scheduler's predictions of c
 
 | Measure | Today |
 |:-------------------------------|:-------------------------------------------------------------------|
-| Tests | 118, all passing (`make test`: 42,367 checks, 0 failures) |
-| Kernel | 22 `.lisp` files; `4,381` points (`max = 55`) on `../measure_complexity.sh v2/` (the mean of cyclomatic and cognitive complexity; `3,870` excluding `wake.lisp` at `511`), of which `synth.lisp` is `1,829`, `store.lisp` is `364`, and `reflect.lisp` is `345` |
+| Tests | 119, all passing (`make test`: 42,372 checks, 0 failures) |
+| Kernel | 22 `.lisp` files; `4,382` points (`max = 55`) on `../measure_complexity.sh v2/` (the mean of cyclomatic and cognitive complexity; `3,870` excluding `wake.lisp` at `512`), of which `synth.lisp` is `1,829`, `store.lisp` is `364`, and `reflect.lisp` is `345` |
 | X3, the ladder of 16 specs | Default (`*use-size-order*` off, `*strict-conditionals-only*` on): 11 sound, 5 not determined, 0 impostors; 44 million cells, 2.4 seconds (`make x3-quick`) |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds (strict); with size order off and `*use-determined*` on: 297 sound, 3 impostors, 25 not determined, 14 unsolved; 1,642 million cells |
 | X4, with passes by type and verb tables (arm 6) | 298 sound, 2 impostors, 22 not determined, 17 unsolved; 1,771 million cells, 50 seconds (strict); current default + cheap probes (`:max-cost 3`): 300 sound, 2 impostors, 24 not determined, 13 unsolved; 1,559 million cells |
@@ -59,7 +59,7 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 118 tests (42,367 checks), about two seconds. |
+| `make test` | The contracts: 119 tests (42,372 checks), about two seconds. |
 | `make gates` | X1, X2, X3 and the four task sets from outside. Each exits with a code other than 0 when it does not pass. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
@@ -142,7 +142,7 @@ The whole structure is the four nouns of the plan's §5.2. A **space** is a fini
 | `vocab.lisp` | 518 | Words and verb tables: probe rows, candidate words, their score, the choice of words, the tables, and the test of a candidate on labels before it is evaluated. | §6.4, §6.5 |
 | `probe.lisp` | 143 | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
 | `synth.lisp` | `1,829` pts | The synthesizer: problems and their requirements, routes (including `:replay`, `:chart`, `:learned-skeleton`, `:pullback`, prefix `:fold`), the canonical problem memo (`:memo`), Minton per-item utility eviction, two-mode Kraft conditional evidence guard, and scheduler. | §5.6, §7.2, §7.4 |
-| `wake.lisp` | `511` pts | Post-evaluation multi-step wake-sleep bank extension (`*use-wake*`, off by default; kept in-tree for ablations). | §6.5, §7.2 |
+| `wake.lisp` | `512` pts | Post-evaluation multi-step wake-sleep bank extension (`*use-wake*`, off by default; kept in-tree for ablations). | §6.5, §7.2 |
 | `law.lisp` | `109` pts | The law route, which is off by default. A relation that holds on every row of a problem and has the wanted value inside it is found as two classes with one column, and is solved for the wanted value by composing the solvers of `reorient.lisp` through a term. | §5.3; §10, risk 2 |
 | `record.lisp` | `62` pts | The record of a search as two spaces of the store: the problems posed (with interned semantic paths, invariant signatures, reason codes, and winners) and the steps taken. | §7.4 |
 | `reflect.lisp` | `345` pts | Readers and learners over the record: `route-calibration`, `construct-table`, `names-used`, `unnest-answer-subterms`, `reflect-readings`, `reflect-skeletons`, `reflect-policy`, `reflect-replay`, and `reflect-record`. | §7.4, §11.2 X7 |
@@ -230,7 +230,7 @@ So on every line of the table but one, a step costs between 0.6 and 1.1 times wh
 
 The second reader shows where problems are posed in vain. A fold posed 601 problems of which 83 were solved, with 450 million cells spent under them. An aggregate posed 4,012 of which 76 were solved, with 414 million cells. The element of a tabulate was posed 172 times and solved 18 times, with 736 million cells. (The work under a problem includes the work under its sub-problems, so these overlap.)
 
-No search reads a reader yet. That, and what else reflection lacks, is under "Open questions, sorted". How the record was built and checked is in `notes/record-of-a-search.md`.
+No search reads these two readers. Since X7 a search does read what four later readers of the same record compute (`reflect-readings`, `reflect-skeletons`, `reflect-policy`, `reflect-replay`; see X7 below). What else reflection lacks is under "Open questions, sorted". How the record was built and checked is in `notes/record-of-a-search.md`.
 
 ## Decisions beyond the plan
 

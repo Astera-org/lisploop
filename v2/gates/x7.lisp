@@ -112,7 +112,13 @@
                                           (push idx tr)))
                              (cons (nreverse tr) (nreverse te))))))))))
 
-;;; --- Lossless per-task derivation record & reflection snapshot serialization ---
+;;; --- Per-task summary of the derivation record & reflection snapshot serialization ---
+;;;
+;;; The summary is not the whole record. Of a problem it keeps PARENT, PATH, SPENT, SIG, REASON,
+;;; the WINNER and the fill of a problem on the answer, and of CONSTRUCT one of two tags. The steps
+;;; are kept whole. X7-MERGE-RECORDS puts placeholders for the rest (REQUIREMENT, ROWS, CONTEXT,
+;;; BITS) and derives OUTCOME and ANSWER from the fill and REASON. The learners of reflect.lisp
+;;; read none of the columns that are replaced, so they return the same on the rebuilt record.
 
 (defun x7-construct-tag (construct parent)
   (cond ((aggregate-key-of-construct construct))
