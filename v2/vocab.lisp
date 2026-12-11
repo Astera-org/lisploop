@@ -27,6 +27,7 @@
                           ; bit mask of the result labels seen
   library                 ; the names the tables were built for
   (fast (make-hash-table :test 'eq))   ; operator name -> its tables in the form read by index
+  vbundle                 ; multi-step Knuth hypergraph bundle over learned WORDs (wake.lisp)
   cells seconds           ; what building it cost
   notes)
 
@@ -334,25 +335,39 @@ most labels the word may have, at most 15. INT-PARTS is 2 when two-part words ar
                                               (setf (gethash (labels-key (mapcar #'label kinds places)) table)
                                                     (logior (gethash (labels-key (mapcar #'label kinds places)) table 0)
                                                             (ash 1 (label result out))))))))
-                        (make-vocabulary :words (mapcar #'first made) :tables tables :library names
-                                         :cells cells :seconds (/ (- (get-internal-real-time) t0)
-                                                                  (float internal-time-units-per-second))
-                                         :notes (nreverse notes))))))))))))))
+                        (let* ((wlist (mapcar #'first made))
+                               (all-obs (append observations own))
+                               (vb nil))
+                          (when (fboundp 'build-vbundle)
+                            (multiple-value-bind (bundle vb-spent)
+                                (funcall 'build-vbundle wlist all-obs seq-values int-values names)
+                              (setf vb bundle)
+                              (incf cells vb-spent)))
+                          (make-vocabulary :words wlist :tables tables :library names :vbundle vb
+                                           :cells cells :seconds (/ (- (get-internal-real-time) t0)
+                                                                    (float internal-time-units-per-second))
+                                           :notes (nreverse notes)))))))))))))))
 
 ;;; --- 5. labels in a search ---
 
 (defun value-label (word value)
-  "The label that WORD gives VALUE, or +OTHER+ for a value whose label the probes never showed."
+  "The label that WORD gives VALUE, or +OTHER+ for a value whose label the probes never showed.
+Returns also the VM cells spent evaluating WORD."
   (multiple-value-bind (term cells)
       (cond ((simple-vector-p value) (values (word-seq-term word) (word-seq-cells word)))
             ((integerp value) (values (word-int-term word) (word-int-cells word)))
             (t (values nil nil)))
-    (flet ((key (term) (cell-label-key (run-term term (list (cons 'w value)) :fuel 10000))))
-      (cond ((null term) +other+)
-            ;; a two-part word
-            ((consp term) (let ((inner (gethash (key (first term)) cells)))
-                            (or (and inner (gethash (key (second term)) inner)) +other+)))
-            (t (or (gethash (key term) cells) +other+))))))
+    (let ((work 0) (env (list (cons 'w value))))
+      (flet ((key (tm)
+               (multiple-value-bind (v c) (run-term tm env :fuel 10000)
+                 (incf work c)
+                 (cell-label-key v))))
+        (values (cond ((null term) +other+)
+                      ;; a two-part word
+                      ((consp term) (let ((inner (gethash (key (first term)) cells)))
+                                      (or (and inner (gethash (key (second term)) inner)) +other+)))
+                      (t (or (gethash (key term) cells) +other+)))
+                work)))))
 
 (defun column-labels (vocabulary column)
   "For each word of VOCABULARY, the labels of the cells of COLUMN: a list of vectors."

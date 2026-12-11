@@ -3,7 +3,7 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x7 x7-quick x7-tasks x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
@@ -49,6 +49,19 @@ x3-quick: baseline-x3
 
 x9: | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 4000 --script gates/x9.lisp | tee $(RESULTS_DIR)/x9.txt
+
+# Gate X7 (plan_v2c.md section 7.4, section 11.2): reflection under orthogonal 4-stage ablation
+# across both the multi-route 51-operator lifted battery and whole-family-holdout public suites.
+$(TASKS_DIR)/x7-lifted.sexp $(TASKS_DIR)/x7-replay.sexp: gates/make-x7-tasks.py | $(RESULTS_DIR)
+	python3 -I gates/make-x7-tasks.py $(TASKS_DIR)
+
+x7-tasks: $(TASKS_DIR)/x7-lifted.sexp
+
+x7: x7-tasks public-tasks | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/x7.lisp jobs=$(JOBS) | tee $(RESULTS_DIR)/x7.txt
+
+x7-quick: x7-tasks public-tasks | $(RESULTS_DIR)
+	$(SBCL) --noinform --dynamic-space-size 6000 --script gates/x7.lisp quick jobs=$(JOBS)
 
 gates: x1 x2 x3 public
 

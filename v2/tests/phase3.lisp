@@ -210,3 +210,51 @@
                  (fout (solve-task held-fold :budget 1000000)))
             (check-equal :solved (outcome-status fout))
             (check-equal 10 (run-on (outcome-program fout) held-fold #(4 -1 7)))))))))
+
+(deftest test-phase3-step2-step4-learned-library-interaction
+  (with-fresh-library
+    ;; 1. Define an unproductive aggregate BAD-AGG in training scope, run 3 non-fold tasks, and reflect
+    (define-function 'p3-bad-agg '(xs) '((:seq :int)) '(try (at xs 99) -777))
+    (let* ((*library* '(p3-bad-agg))
+           (*record* (make-record))
+           (rng (sb-ext:seed-random-state 20261221))
+           (seqs (loop repeat 10 collect (loop repeat (+ 3 (random 3 rng)) collect (- (random 11 rng) 5)))))
+      (dolist (spec (list (cons 'p3-tr-0 (lambda (s) (+ (* (first s) (second s)) (length s))))
+                          (cons 'p3-tr-1 (lambda (s) (- (* (first s) (second s)) (length s))))
+                          (cons 'p3-tr-2 (lambda (s) (+ (* (first s) (length s)) (second s))))))
+        (let ((tk (read-task (car spec) '((x0 (:seq :int))) :int
+                             (loop for s in seqs collect (list (list s) (funcall (cdr spec) s))))))
+          (check-equal :solved (outcome-status (solve-task tk :budget 1500000)))))
+      (reflect-record *record* :prior-cells 5000)
+      ;; 2. Learn TWO new library functions AFTER reflection: binary P3-HORNER and aggregate P3-SUM2
+      (define-function 'p3-horner '(acc x) '(:int :int) '(+ (* acc 3) x))
+      (define-function 'p3-sum2 '(xs) '((:seq :int)) '(fold 0 (lambda (a b) (+ a b)) xs))
+      (let* ((*library* '(p3-bad-agg p3-horner p3-sum2))
+             (*search* (make-search-state))
+             (dummy (read-task 'p3-dummy '((x0 (:seq :int))) :int '((((1 2)) 3) (((3 4)) 7))))
+             (root (root-problem dummy (task-rows dummy)))
+             (policy (kernel-route-policy *kernel*)))
+        ;; Newly learned P3-HORNER gets pass-0 rank 0 (never deferred behind training scope)
+        (check-equal 0 (path-scope-rank root (find-op 'p3-horner '(:int :int))))
+        ;; Newly learned (:AGGREGATE P3-SUM2) stays at neutral *TARGETLESS-ROUTE-PRIOR* while
+        ;; unproductive training aggregate (:AGGREGATE P3-BAD-AGG) is deferred further
+        (let ((r-bad (make-route :name '(:aggregate p3-bad-agg) :step #'identity
+                                 :cost (constantly 10) :bound (constantly 3) :targetless (constantly t)))
+              (r-new (make-route :name '(:aggregate p3-sum2) :step #'identity
+                                 :cost (constantly 10) :bound (constantly 3) :targetless (constantly t))))
+          (check-equal *targetless-route-prior* (policy-route-multiplier root r-new policy))
+          (check (>= (policy-route-multiplier root r-bad policy) *targetless-route-prior*)))
+        ;; 3. Audit Step 4 prefix-row FOLD synthesizes ?step calling newly learned P3-HORNER with a conditional!
+        (labels ((horner-pos (xs)
+                   (let ((acc 0))
+                     (dolist (x xs acc)
+                       (setf acc (if (> x 0) (+ (* acc 3) x) acc))))))
+          (let* ((p-inputs '(() (2) (2 -4) (2 -4 5) (1) (1 0) (1 3) (1 3 -2) (1 3 -2 4)
+                             (3) (3 2) (3 2 -1) (3 2 -1 5)))
+                 (p-rows (loop for s in p-inputs collect (list (list s) (horner-pos s))))
+                 (ptask (read-task 'p3-prefix-horner '((x0 (:seq :int))) :int p-rows))
+                 (*record* nil)
+                 (pout (solve-task ptask :budget 800000)))
+            (check-equal :solved (outcome-status pout))
+            (check-equal (horner-pos '(4 -1 2 0 5))
+                         (run-on (outcome-program pout) ptask #(4 -1 2 0 5)))))))))

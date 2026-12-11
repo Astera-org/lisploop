@@ -152,7 +152,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
 
 (defun library-order (arm names)
   (ecase arm
-    ((:plain :early :bylevel :ordered :labels :types :tentative :names :use :laws :own :laws-no-own)
+    ((:plain :early :bylevel :ordered :labels :types :tentative :wake :names :use :laws :own :laws-no-own)
      names)
     (:shuffled1 (shuffled names 20261201))
     (:shuffled2 (shuffled names 20261202))
@@ -162,9 +162,10 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
   "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
   (let ((*library* (copy-list names))
         (*use-early-comparison* (cond ((eq arm :bylevel) :level)
-                                      ((member arm '(:early :ordered :labels :types :tentative :names :use
+                                      ((member arm '(:early :ordered :labels :types :tentative :wake :names :use
                                                      :laws :own :laws-no-own))
                                        t)))
+        (*use-wake* (eq arm :wake))
         (*use-laws* (and (member arm '(:laws :laws-no-own)) t))
         (*compare-own-level* (case arm (:own t) (:laws-no-own nil) (t *compare-own-level*)))
         (*price-by-names* (case arm (:names t) (:use :use)))
@@ -178,7 +179,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
     (dolist (argument (rest sb-ext:*posix-argv*))
       (let ((n (ignore-errors (parse-integer argument))))
         (cond (n (push n numbers))
-              ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative"
+              ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative" "wake"
                                   "shuffled1" "shuffled2" "counts" "names" "use" "laws" "own"
                                   "laws-no-own")
                        :test #'string=)
@@ -195,7 +196,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
     (format t "Experiment X4. ~d tasks of the battery have every operator in scope; ~d are run, ~d of them held out.~%"
             (length all) (length tasks) (count-if #'btask-held tasks))
     (format t "In scope: the ~d functions the kernel found. Budget ~:d cells for each task.~%" (length names) budget)
-    (when (intersection arms '(:ordered :labels :tentative))
+    (when (intersection arms '(:ordered :labels :tentative :wake))
       (setf *vocabulary* (apply #'build-vocabulary names (vocabulary-options)))
       (format t "~%The vocabulary, built once: ~,1f s, ~:d cells~%~{   ~a~%~}" (vocabulary-seconds *vocabulary*)
               (vocabulary-cells *vocabulary*) (vocabulary-notes *vocabulary*)))
@@ -225,7 +226,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
                   (nth-value 1 (by-counts names)) (length names) (subseq names 0 10))
           (format t "   ~a~%" (counted-by-verdict)))
         (with-open-file (out (results-path (format nil "x4-~(~a~)~@[-~a~].txt" arm
-                                                   (and (member arm '(:ordered :labels :tentative))
+                                                   (and (member arm '(:ordered :labels :tentative :wake))
                                                         (nth-value 1 (vocabulary-options)))))
                              :direction :output :if-exists :supersede)
           (dolist (b tasks)

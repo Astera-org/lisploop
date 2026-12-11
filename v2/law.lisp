@@ -204,21 +204,11 @@ fibre DEPENDENCY to 1.0."
                (elem (substitute-term fsol (mapcar (lambda (zv w) (cons zv (app 'at w kv))) zvars wrapped)))
                (seq-dual (app 'tabulate (app 'length (first wrapped)) (lam (list kv) elem)))
                (primal (subst-var-by-name (dual-chart-psi chart) 'c seq-dual))
-               (ncharts (max 1 (length (scope-dual-charts))))
-               (cond-p (conditional-term-p fsol))
-               (fit-sz (and (not cond-p)
-                            (min 4d0
-                                 (max 3.5d0
-                                      (component-fit-size (nodes (term-size fsol))
-                                                          (cons 1d0 (mapcar #'term-size in-terms))
-                                                          :prior (/ 1d0 (max 2 (* 2 ncharts)))))))))
-          ;; Offer PRIMAL with amortized component FIT-SIZE in [3.5, 4.0] (not :size 1) and price
-          ;; against P's primal baseline so size-2..3 leaf compositions (e.g. (csum (inc_all xs)))
-          ;; are confirmed before settling without waking bound-4 TABULATE/SCAN banks
-          ;; (docs/claim_c_phase3_4_audit.md section 1.2 Defect M3, Directive D1.3).
+               (ncharts (max 1 (length (scope-dual-charts)))))
+          ;; Offer PRIMAL under its honest TERM-SIZE (no :size shortcut) and price against P's
+          ;; primal baseline so smallest-first confirmation holds (second audit section 2.2 S3, D8).
           (offer p primal
-                 :alternatives (* 2 ncharts (max 1 (problem-tries sub)))
-                 :size fit-sz))))))
+                 :alternatives (* 2 ncharts (max 1 (problem-tries sub)))))))))
 
 (defun apply-seq-chart-col (phi col n ledger)
   (let ((op (find-op phi (list (seq-of :int)) nil)) (buf (make-array n)))
@@ -260,12 +250,22 @@ fibre DEPENDENCY to 1.0."
   :exhausted)
 
 (defun dual-chart-route (p)
-  "Test discovered non-local dual charts (Phi, Psi) on equal-length root sequence problems."
-  (let ((seq-leaves (sequence-leaves p :int)) (n (problem-n p)) (tried nil))
-    (make-route
-     :name :law
-     :cost (lambda () (if tried most-positive-fixnum (max 1 (1- n))))
-     :bound (lambda () (if tried most-positive-fixnum 2))
-     :step (lambda (budget)
-             (setf tried t)
-             (step-dual-charts p seq-leaves (problem-target p) n budget)))))
+  "Test discovered non-local dual charts (Phi, Psi) on equal-length root sequence problems once P's
+own bank has completed size 2 (and early-compared size 3), preserving smallest-first order."
+  (let ((main-bank (ensure-bank p)) (seq-leaves (sequence-leaves p :int)) (n (problem-n p)) (tried nil))
+    (flet ((leaf-r () (find :leaf (problem-routes p) :key #'route-name)))
+      (make-route
+       :name :law
+       :cost (lambda ()
+               (cond (tried most-positive-fixnum)
+                     ((>= (bank-done main-bank) 3) n)
+                     (t (let ((lr (leaf-r)))
+                          (if (and lr (eq :open (route-status lr)))
+                              (1+ (funcall (route-cost lr)))
+                              n)))))
+       :bound (lambda () (if tried most-positive-fixnum 6))
+       :step (lambda (budget)
+               (if (< (bank-done main-bank) 3)
+                   :working
+                   (progn (setf tried t)
+                          (step-dual-charts p seq-leaves (problem-target p) n budget))))))))
