@@ -91,17 +91,16 @@ are ordered by which was made first."
                            (append (term-head term) (term-args term))
                            (term-args term)))
          (nonzero (order) (and (/= order 0) order)))
-    (and (not (eq a b))
-         ;; the size is worked out each time it is asked for (terms.lisp): once for each side
-         (let ((size-a (term-size a)) (size-b (term-size b)))
-           (if (/= size-a size-b)
-               (< size-a size-b)
-               (minusp (or (nonzero (- (kind a) (kind b)))
-                           (nonzero (data-order (name a) (name b)))
-                           (nonzero (data-order (types a) (types b)))
-                           (loop for p in (parts a) for q in (parts b)
-                                 do (cond ((term< p q) (return -1)) ((term< q p) (return 1))))
-                           (- (term-id a) (term-id b)))))))))
+    (when (eq a b) (return-from term< nil))
+    ;; the size is worked out each time it is asked for (terms.lisp): once for each side
+    (let ((size-a (term-size a)) (size-b (term-size b)))
+      (when (/= size-a size-b) (return-from term< (< size-a size-b)))
+      (minusp (or (nonzero (- (kind a) (kind b)))
+                  (nonzero (data-order (name a) (name b)))
+                  (nonzero (data-order (types a) (types b)))
+                  (loop for p in (parts a) for q in (parts b)
+                        do (cond ((term< p q) (return -1)) ((term< q p) (return 1))))
+                  (- (term-id a) (term-id b)))))))
 
 (defun match-pattern (pattern term bindings)
   "One-way matching. A variable of PATTERN matches any term of its type, the same term at each
@@ -113,16 +112,10 @@ from variable to term, or :FAIL."
            (cond (bound (if (eq (cdr bound) term) bindings :fail))
                  ((equal (term-type pattern) (term-type term)) (acons pattern term bindings))
                  (t :fail))))
-        ;; a pattern that is not an application has no variables in it: it matches itself only.
-        ;; An application is matched argument by argument even when it is the very term in hand,
-        ;; because the variables inside it must still be bound.
         ((not (eq :app (term-kind pattern))) (if (eq pattern term) bindings :fail))
-        ((not (and (eq :app (term-kind term)) (eq (term-head pattern) (term-head term))))
-         :fail)
-        (t (loop for p in (term-args pattern) for q in (term-args term)
-                 do (setf bindings (match-pattern p q bindings))
-                    (when (eq bindings :fail) (return :fail))
-                 finally (return bindings)))))
+        ((not (and (eq :app (term-kind term)) (eq (term-head pattern) (term-head term)))) :fail)
+        (t (reduce (lambda (b pq) (match-pattern (car pq) (cdr pq) b))
+                   (mapcar #'cons (term-args pattern) (term-args term)) :initial-value bindings))))
 
 (defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed))))
   "The equation LHS = RHS, with RHS the earlier side under TERM<."
@@ -143,10 +136,10 @@ variable that the first lacks."
 (defun rewrite-at-root (term rules)
   "A term earlier than TERM that one instance of a rule gives at the root, or nil."
   (loop for (from . to) in rules
-        do (let ((b (match-pattern from term nil)))
-             (unless (eq b :fail)
-               (let ((new (substitute-term to b)))
-                 (when (term< new term) (return new)))))))
+        for b = (match-pattern from term nil)
+        unless (eq b :fail)
+          do (let ((new (substitute-term to b)))
+               (if (term< new term) (return new)))))
 
 (defun rewrite-step (term rules)
   "A term earlier than TERM reached by one instance of a rule, at the root or inside, or nil."

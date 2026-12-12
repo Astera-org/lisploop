@@ -278,26 +278,25 @@ of a numeric literal and the parameter types of a lambda."
         (t (parse-application sexp env expected))))
 
 (defun parse-application (sexp env expected)
-  (let* ((name (first sexp)) (written (rest sexp)) (n (length written)) (failures '()))
-    (dolist (def (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a in ~s" name sexp)))
-      (when (= n (length (opdef-args def)))
-        (handler-case
-            (let ((bindings (if expected
-                                (let ((b (match-partial (opdef-res def) expected nil)))
-                                  (if (eq b :fail) (error "result type mismatch") b))
-                                nil))
-                  (args (make-list n)))
-              ;; arguments whose type can be read off them first, then the deferred ones
-              (dolist (deferred '(nil t))
-                (loop for w in written for pattern in (opdef-args def) for k from 0
-                      when (eq deferred (and (deferred-argument-p w) t))
-                        do (let ((arg (parse-term w env (partial-substitute pattern bindings))))
-                             (setf bindings (match-type pattern (term-type arg) bindings))
-                             (when (eq bindings :fail) (error "argument type mismatch"))
-                             (setf (nth k args) arg))))
-              (return-from parse-application
-                (app-op (find-op name (mapcar #'term-type args)) args)))
-          (error (e) (push e failures)))))
+  (let* ((name (first sexp)) (written (rest sexp)) (n (length written)) (failures '())
+         (defs (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a in ~s" name sexp))))
+    (dolist (def (remove n defs :test-not #'= :key (lambda (d) (length (opdef-args d)))))
+      (handler-case
+          (let ((bindings (and expected
+                               (let ((b (match-partial (opdef-res def) expected nil)))
+                                 (if (eq b :fail) (error "result type mismatch") b))))
+                (args (make-list n)))
+            ;; arguments whose type can be read off them first, then the deferred ones
+            (dolist (deferred '(nil t))
+              (loop for w in written for pattern in (opdef-args def) for k from 0
+                    when (eq deferred (and (deferred-argument-p w) t))
+                      do (let ((arg (parse-term w env (partial-substitute pattern bindings))))
+                           (setf bindings (match-type pattern (term-type arg) bindings))
+                           (if (eq bindings :fail) (error "argument type mismatch"))
+                           (setf (nth k args) arg))))
+            (return-from parse-application
+              (app-op (find-op name (mapcar #'term-type args)) args)))
+        (error (e) (push e failures))))
     (error "Cannot type ~s~@[: ~a~]" sexp (first failures))))
 
 (defun match-partial (pattern type bindings)
@@ -307,9 +306,6 @@ of a numeric literal and the parameter types of a lambda."
         ((type-variable-p pattern)
          (if (ground-type-p type) (match-type pattern type bindings) bindings))
         ((atom pattern) (if (eq pattern type) bindings :fail))
-        ((atom type) :fail)
-        ((/= (length pattern) (length type)) :fail)
-        (t (loop for p in pattern for q in type
-                 do (setf bindings (match-partial p q bindings))
-                    (when (eq bindings :fail) (return :fail))
-                 finally (return bindings)))))
+        ((or (atom type) (/= (length pattern) (length type))) :fail)
+        (t (reduce (lambda (b pq) (match-partial (car pq) (cdr pq) b))
+                   (mapcar #'cons pattern type) :initial-value bindings))))

@@ -59,15 +59,13 @@
   (law-counts (list 0 0 0))
   ;; the ledger of the last SOLVE-TASK, for reading its work by kind
   last-ledger
-  ;; Cross-task reflection & X7 tables installed by REFLECT-RECORD and search memoization
-  ;; (reflect.lisp, synth.lisp; docs/plan_v2c.md section 7.4 & section 11.2 X7).
+  ;; Dual-representation *LIBRARY* entries (compiled forward native closures + inspectable ASTs +
+  ;; Stage 3 compiled scope guards) and cross-task search policy/memo tables
+  ;; (library.lisp, reflect.lisp, synth.lisp; docs/coarsening_physics_and_biology.md §4.2-§4.4).
   ;; Kept per-kernel so FRESH-KERNEL and worker threads share no mutable tables.
-  (chart-readings (make-hash-table :test 'equal))
+  (library-entries (make-hash-table :test 'eq))
   (route-policy (make-hash-table :test 'equal))
-  (learned-skeletons '())
-  (replay-programs (make-hash-table :test 'equal))
-  (problem-memo (make-hash-table :test 'eql))
-  (item-utility (make-hash-table :test 'equal)))
+  (problem-memo (make-hash-table :test 'eql)))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
 
@@ -94,4 +92,5 @@ from FROM holds."
                 :op-count (kernel-op-count from)
                 :versions (copy-table (kernel-versions from))
                 :term-count (kernel-term-count from)
-                :space-count (kernel-space-count from)))
+                :space-count (kernel-space-count from)
+                :library-entries (copy-table (kernel-library-entries from))))

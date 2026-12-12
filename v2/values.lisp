@@ -139,9 +139,7 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 
 (defun col= (a b)
   "Exact equality of two columns. Every hash hit is confirmed with this."
-  (and (= (length a) (length b))
-       (dotimes (r (length a) t)
-         (unless (cell= (svref a r) (svref b r)) (return nil)))))
+  (and (= (length a) (length b)) (every #'cell= a b)))
 
 ;;; --- types ---
 
@@ -170,12 +168,9 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
                  ((and (eq pattern '?n) (not (numeric-type-p type))) :fail)
                  (t (acons pattern type bindings)))))
         ((atom pattern) (if (eq pattern type) bindings :fail))
-        ((atom type) :fail)
-        ((/= (length pattern) (length type)) :fail)
-        (t (loop for p in pattern for q in type
-                 do (setf bindings (match-type p q bindings))
-                    (when (eq bindings :fail) (return :fail))
-                 finally (return bindings)))))
+        ((or (atom type) (/= (length pattern) (length type))) :fail)
+        (t (reduce (lambda (b pq) (match-type (car pq) (cdr pq) b))
+                   (mapcar #'cons pattern type) :initial-value bindings))))
 
 (defun substitute-type (pattern bindings)
   (cond ((type-variable-p pattern)
@@ -189,13 +184,13 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
   (declare (notinline term-p term-type space-n))   ; TERM and SPACE are defined after this file
   (case (type-kind type)
     (:int (integerp value))
-    (:bool (or (eq value t) (null value)))
-    (:gf (and (integerp value) (<= 0 value) (< value (second type))))
+    (:bool (typep value 'boolean))
+    (:gf (and (integerp value) (< -1 value (second type))))
     (:seq (and (simple-vector-p value)
                (every (lambda (v) (value-of-type-p v (second type))) value)))
     (:tuple (and (listp value) (= (length value) (length (rest type)))
                  (every #'value-of-type-p value (rest type))))
     (:fn (and (fnval-p value) (= (fnval-arity value) (length (second type)))))
     (:term (and (term-p value) (equal (term-type value) (second type))))
-    (:row (and (integerp value) (<= 0 value) (< value (space-n (second type)))))
+    (:row (and (integerp value) (< -1 value (space-n (second type)))))
     (t nil)))

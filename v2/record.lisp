@@ -47,7 +47,7 @@
 ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
 
 (defparameter *route-names*
-  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay :memo)
+  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay :memo :hof)
   "The names of the routes, in the order of their numbers in the record of a search. A new route
 is added at the end, so that the others keep their numbers.")
 
@@ -64,6 +64,7 @@ and STEPS, after which the record no longer holds a problem or its banks."
   (steps (make-array 0 :adjustable t :fill-pointer 0))
   (paths (make-array 1 :adjustable t :fill-pointer 1 :initial-element '()))
   (path-ids (let ((table (make-hash-table :test 'equal))) (setf (gethash '() table) 0) table))
+  (roots (make-hash-table :test 'eql))
   (work 0))
 
 (defun record-problem (p) (push p (record-live *record*)))
@@ -201,7 +202,11 @@ earlier search wrote and this one stepped again has its row written again."
                                     spent classes ended)
                             (record-steps record))))
     (dolist (p (record-live record))
-      (setf (aref rows (problem-row p)) (problem-cells p record)))
+      (setf (aref rows (problem-row p)) (problem-cells p record))
+      (when (null (problem-parent p))
+        (setf (gethash (problem-row p) (record-roots record))
+              (%make-problem :space (problem-space p) :leaves (problem-leaves p)
+                             :type (problem-type p) :target (problem-target p)))))
     (setf (record-live record) '() (record-fresh record) '())
     record))
 

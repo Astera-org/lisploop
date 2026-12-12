@@ -118,13 +118,11 @@ on results that were not computed from a solution, is CHECK-SOLVER."
   (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
          (result (term-head (solver-result solver)))
          (solution t) (unique t) (guarded 0) (uniquely 0) (counterexample nil))
-    (dolist (env (made-up-rows (term-variables term) count :seed seed))
-      (let ((c (run-term term env)))
-        (unless (status-p c)
-          (let* ((known (acons result c (remove (term-head unknown) env :key #'car)))
-                 (guard (eq t (run-term (solver-guard solver) known)))
-                 (answer (and guard (run-term (solver-answer solver) known))))
-            (when guard
+    (loop for env in (made-up-rows (term-variables term) count :seed seed)
+          for c = (run-term term env)
+          for known = (unless (status-p c) (acons result c (remove (term-head unknown) env :key #'car)))
+          when known when (eq t (run-term (solver-guard solver) known)) do
+            (let ((answer (run-term (solver-answer solver) known)))
               (incf guarded)
               (unless (cell= c (run-term term (acons (term-head unknown) answer known)))
                 (setf solution nil counterexample (or counterexample (list :not-a-solution env))))
@@ -132,7 +130,7 @@ on results that were not computed from a solution, is CHECK-SOLVER."
                          (eq t (run-term (solver-unique-guard solver) known)))
                 (incf uniquely)
                 (unless (cell= answer (cdr (assoc (term-head unknown) env)))
-                  (setf unique nil counterexample (or counterexample (list :not-unique env))))))))))
+                  (setf unique nil counterexample (or counterexample (list :not-unique env)))))))
     (when (and solution unique (plusp guarded) (not (eq :certified (solver-grade solver))))
       (setf (solver-grade solver) :tested
             (solver-certificate solver)

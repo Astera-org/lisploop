@@ -71,12 +71,28 @@ exhaustion, preventing last-moment unconfirmed fits from bypassing rival checks 
        (let ((done (- (fit-own held) (- (problem-confirm-limit root) (problem-spent root)))))
          (>= (* 10 done) (fit-own held)))))
 
+(defun run-guard-reserve-pass (task rows root start budget)
+  (when (and *use-scope-guards* (null (problem-held root)) (problem-exhausted root)
+             (<= (search-classes *search*) *max-classes*)
+             (rassoc nil (problem-guards root)))
+    (let ((*use-scope-guards* nil)
+          (rem (ash (- budget (- (ledger-total (search-ledger *search*)) start)) -2)))
+      (if (plusp rem)
+          (let ((r2 (root-problem task rows)))
+            (values (advance r2 rem) r2))))))
+
 (defun solve-rows (task rows budget)
   "Search for a program that gives each row's output from its inputs. Returns the program or nil,
 and the root problem. When the budget ends while a partially confirmed non-strict fit is held at
-the root, that term is returned: it fits, and only the search for a smaller one was cut short."
-  (let* ((root (root-problem task rows))
+the root, that term is returned: it fits, and only the search for a smaller one was cut short.
+When Stage 3 scope guards deferred entries and the primary pass exhausted cleanly, runs the
+reserve pass with all *LIBRARY* entries enabled (§4.1, §4.4)."
+  (let* ((start (ledger-total (search-ledger *search*)))
+         (root (root-problem task rows))
          (program (advance root budget)))
+    (unless program
+      (multiple-value-bind (p2 r2) (run-guard-reserve-pass task rows root start budget)
+        (if r2 (setf program p2 root r2))))
     (when (and (null program) (problem-held root)
                (confirmed-enough-at-cutoff-p root (problem-held root)))
       (push (format nil "root: the budget ended before every smaller term than ~a was ruled out" (held-term root))
@@ -107,20 +123,37 @@ the root, that term is returned: it fits, and only the search for a smaller one 
       (walk program))
     (remove program variants)))
 
+(defun base-term-size (tm &optional env)
+  "Expanded base-grammar tree size of TM after unfolding :REFLECTED macro calls (§4.2)."
+  (case (term-kind tm)
+    (:var (or (cdr (assoc (term-head tm) env)) 1))
+    (:lam (+ 1 (base-term-size (term-body tm) env)))
+    (:app (let* ((nm (op-name (term-head tm)))
+                 (e (if (reflected-name-p nm) (gethash nm (kernel-library-entries *kernel*))))
+                 (as (mapcar (lambda (a) (base-term-size a env)) (term-args tm))))
+            (if e
+                (base-term-size (library-entry-ast nm)
+                                (mapcar (lambda (p sz) (cons (first p) sz)) (entry-params e) as))
+                (reduce #'+ as :initial-value (price nm)))))
+    (t (term-size tm))))
+
+(defun fitting-program-variants (program task rows extras)
+  (remove-if-not (lambda (v) (and (subsetp (term-variables v) (task-params task))
+                                  (fits-rows-p v task rows)))
+                 (union extras (single-substitutions program))))
+
 (defun find-rival (program task environments &key (rows (task-rows task)) extras)
-  "A program of at most PROGRAM's size that fits ROWS of TASK and gives a different result on one
-of the made-up ENVIRONMENTS (claim_c_reflection_plan.md section 5 Phase 1.2). Returns the rival and
-that environment, or nil."
-  (dolist (variant (union extras (single-substitutions program)))
-    ;; An alternate is recorded in the bank where it was seen, and a term is one object in every
-    ;; bank. So an alternate of a bound variable may be another variable that is bound only in
-    ;; some other part of the search. A variant with such a variable is not a program.
-    (when (and (subsetp (term-variables variant) (task-params task))
-               (<= (term-size variant) (term-size program))
-               (fits-rows-p variant task rows))
-      (dolist (env environments)
-        (unless (cell= (run-term program env :fuel 200000) (run-term variant env :fuel 200000))
-          (return-from find-rival (values variant env)))))))
+  "A program of at most PROGRAM's size (and expanded base-grammar size) that fits ROWS of TASK and
+gives a different result on one of the made-up ENVIRONMENTS (claim_c_reflection_plan.md §5 Phase 1.2)."
+  (let ((psz (term-size program)) (pbsz (base-term-size program)))
+    (dolist (variant (remove-if (lambda (v)
+                                  (or (eq v program) (> (term-size v) psz) (> (base-term-size v) pbsz)))
+                                (fitting-program-variants program task rows extras)))
+      (let ((hit (find-if (lambda (env)
+                            (not (cell= (run-term program env :fuel 200000)
+                                        (run-term variant env :fuel 200000))))
+                          environments)))
+        (if hit (return-from find-rival (values variant hit)))))))
 
 (defun exact-program-residual-bits (root program)
   "Kraft two-mode description length of a 0-exception exact PROGRAM in the same currency as
@@ -129,11 +162,9 @@ RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag 
      (let ((*names-in-scope* (scope-names))) (name-bits root program))
      (* 0.01d0 (term-size program))))
 
-(defun prefer-residual-p (root program cand baseline clean-count &key noisy)
-  ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was explicitly
-  ;; requested by the caller (docs/claim_c_phase3_4_audit.md section 1.2 Defect M2, Directive D1.2).
-  (and (or (null program) noisy)
-       (>= clean-count 5)
+(defun prefer-residual-p (root program cand baseline clean-count)
+  ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was checked by caller.
+  (and (>= clean-count 5)
        (< (+ (res-cand-bits cand) 14d0) baseline)
        (or (null program)
            (and (or (conditional-term-p program)
@@ -144,18 +175,20 @@ RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag 
 (defun adopt-residual-fit (rows program root &key noisy)
   "Adopt a bounded-exception Kraft MDL candidate at ROOT when PROGRAM is NIL (or NOISY is true and
 CAND beats PROGRAM in unified Kraft MDL bits; claim_c_phase3_4_audit.md section 1.2 Defect M2)."
-  (let* ((cand (and *residual-mdl* (or (null program) noisy) root (problem-best-residual root)))
-         (target (and cand (problem-target root)))
-         (baseline (and target (column-bits target (problem-type root))))
-         (clean (and cand (loop for row in rows for y across target for h across (res-cand-col cand)
-                                when (cell= y h) collect row))))
-    (if (not (and cand (prefer-residual-p root program cand baseline (length clean) :noisy noisy)))
-        (values program rows '() nil)
-        (progn
-          (push (format nil "root: bounded-residual MDL ~a (~d row diff, ~,1f vs ~,1f bits)"
-                        (res-cand-term cand) (res-cand-row-diffs cand) (res-cand-bits cand) baseline)
-                (search-notes *search*))
-          (values (res-cand-term cand) clean (res-cand-rivals cand) (- baseline (res-cand-bits cand)))))))
+  (let ((cand (if (and *residual-mdl* (or (null program) noisy) root) (problem-best-residual root))))
+    (unless (and cand (problem-target root))
+      (return-from adopt-residual-fit (values program rows '() nil)))
+    (let* ((target (problem-target root))
+           (baseline (column-bits target (problem-type root)))
+           (clean (loop for row in rows for y across target for h across (res-cand-col cand)
+                        when (cell= y h) collect row)))
+      (if (not (prefer-residual-p root program cand baseline (length clean)))
+          (values program rows '() nil)
+          (progn
+            (push (format nil "root: bounded-residual MDL ~a (~d row diff, ~,1f vs ~,1f bits)"
+                          (res-cand-term cand) (res-cand-row-diffs cand) (res-cand-bits cand) baseline)
+                  (search-notes *search*))
+            (values (res-cand-term cand) clean (res-cand-rivals cand) (- baseline (res-cand-bits cand))))))))
 
 (defvar *require-defined* nil
   "When true, a program is returned as an answer only if it has a value on every made-up row.
@@ -168,43 +201,62 @@ length, or an index lying inside its sequence. A program that fails only there h
   "Count all integer cells in VAL (returning total integer count) and record distinct non-{0,1}
 integers into OUT-HT."
   (cond ((integerp val)
-         (unless (or (= val 0) (= val 1)) (incf (gethash val out-ht 0)))
+         (unless (member val '(0 1)) (incf (gethash val out-ht 0)))
          1)
-        ((simple-vector-p val)
-         (loop for x across val sum (collect-cell-ints x out-ht)))
-        ((consp val)
-         (loop for x in val sum (collect-cell-ints x out-ht)))
+        ((or (simple-vector-p val) (consp val))
+         (reduce #'+ val :key (lambda (x) (collect-cell-ints x out-ht))))
         (t 0)))
 
 (defun extract-recurring-int-constants (rows)
   "Select at most one dominant non-{0,1} integer recurring in >= 3/4 of ROWS and accounting for
->= 1/4 of all integer cells (with >= 8 occurrences and Elias CONSTANT-SIZE <= 4) so non-zero
-background/canvas values enter BANK-LATE-LEAVES at their honest Elias bit cost without privileging 0
-or picking uniform-draw integers by chance (second audit section 10 D7)."
+>= 1/4 of all integer cells (with >= 8 occurrences and Elias CONSTANT-SIZE <= 4) (second audit §10 D7)."
   (let ((nrows (length rows)))
-    (when (>= nrows 4)
-      (let ((row-cnt (make-hash-table :test 'eql))
-            (cell-cnt (make-hash-table :test 'eql))
-            (total-cells 0)
-            (best nil) (best-cells 0))
-        (dolist (row rows)
-          (let ((seen (make-hash-table :test 'eql)))
-            (dolist (in-v (car row)) (incf total-cells (collect-cell-ints in-v seen)))
-            (incf total-cells (collect-cell-ints (cdr row) seen))
-            (maphash (lambda (v c)
-                       (incf (gethash v row-cnt 0))
-                       (incf (gethash v cell-cnt 0) c))
-                     seen)))
-        (maphash (lambda (v rcnt)
-                   (let ((ccnt (gethash v cell-cnt 0)))
-                     (when (and (>= (* 4 rcnt) (* 3 nrows))
-                                (>= ccnt 8)
-                                (>= (* 4 ccnt) total-cells)
-                                (<= (constant-size v :int) 4d0)
-                                (> ccnt best-cells))
-                       (setf best v best-cells ccnt))))
-                 row-cnt)
-        (and best (list best))))))
+    (when (< nrows 4) (return-from extract-recurring-int-constants nil))
+    (let ((row-cnt (make-hash-table :test 'eql)) (cell-cnt (make-hash-table :test 'eql))
+          (total-cells 0) (best nil) (best-cells 0))
+      (dolist (row rows)
+        (let ((seen (make-hash-table :test 'eql)))
+          (incf total-cells (collect-cell-ints (cons (cdr row) (car row)) seen))
+          (maphash (lambda (v c) (incf (gethash v row-cnt 0)) (incf (gethash v cell-cnt 0) c)) seen)))
+      (maphash (lambda (v rcnt)
+                 (let ((ccnt (gethash v cell-cnt 0)))
+                   (when (and (>= (* 4 rcnt) (* 3 nrows)) (<= (max 8 (ceiling total-cells 4)) ccnt)
+                              (<= (constant-size v :int) 4d0) (> ccnt best-cells))
+                     (setf best v best-cells ccnt))))
+               row-cnt)
+      (if best (list best)))))
+
+(defun check-hold-back-rows (task rows search-work ledger notes)
+  (let ((status :solved))
+    (loop for held in rows for k from 0 do
+      (let* ((*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
+             (other (solve-rows task (remove held rows :test #'eq) (max 1000000 (* 4 search-work)))))
+        (cond ((null other) (push (format nil "with row ~d held back, no program was found" k) notes))
+              ((not (cell= (cdr held) (program-value other task held)))
+               (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
+                             k other)
+                     notes)
+               (setf status :underdetermined)))))
+    (values status notes)))
+
+(defun classify-task-status (program verified constant rival undefined fit-rows rows root)
+  (cond ((and program (not verified)) :unverified)
+        ((or constant rival) :underdetermined)
+        (undefined :partial)
+        ((and program (< (length fit-rows) (length rows))) :solved-with-residual)
+        (program :solved)
+        ((or (problem-undetermined root)
+             (and (problem-exhausted root) (some #'problem-undetermined (search-problems *search*))))
+         :underdetermined)
+        (t :unsolved)))
+
+(defun check-fuzz-undefined (program verified environments)
+  (when verified
+    (multiple-value-bind (env status) (fuzz-defined program environments)
+      (when env
+        (push (format nil "the program has no value on the made-up input ~a: ~a" (mapcar #'cdr env) status)
+              (search-notes *search*))
+        *require-defined*))))
 
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy)
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
@@ -214,9 +266,7 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-problem-memo* (and (eq *use-problem-memo* :task) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
-                                      :extra-constants (extract-recurring-int-constants rows)
-                                      :item-spent (and *use-minton-utility* (make-hash-table :test 'equal))
-                                      :item-sources (and *use-minton-utility* (make-hash-table :test 'eq))))
+                                      :extra-constants (extract-recurring-int-constants rows)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (constant (and (rest rows)
@@ -233,6 +283,9 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
       (let ((search-work (ledger-total ledger)))
         (multiple-value-bind (program fit-rows rival-extras res-evidence)
             (adopt-residual-fit rows program root :noisy noisy)
+          (if (and program (some #'reflected-name-p (term-operators program)))
+              (setf program (first (stable-sort (cons program (fitting-program-variants program task fit-rows rival-extras))
+                                                #'< :key #'base-term-size))))
           (let* ((verified (and program (fits-rows-p program task fit-rows)))
                  ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
                  (environments (and verified (task-probe-rows task probes)))
@@ -244,58 +297,25 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                                                rival (mapcar #'cdr env))
                                        (search-notes *search*))
                                  rival)))))
-            (when (and res-evidence verified)
-              (setf (problem-undetermined root) (and rival t)
-                    (problem-evidence root) (and (not rival) res-evidence)
-                    (problem-solution root) (and (not rival) program)
-                    (problem-winner root) (and (not rival) :leaf)))
-            (let* ((undefined (and verified
-                                   (multiple-value-bind (env status) (fuzz-defined program environments)
-                                     (when env
-                                       (push (format nil "the program has no value on the made-up input ~a: ~a"
-                                                     (mapcar #'cdr env) status)
-                                             (search-notes *search*))
-                                       *require-defined*))))
-                   (status (cond ((and program (not verified)) :unverified)
-                                 ((or constant rival) :underdetermined)
-                                 (undefined :partial)
-                                 ;; Never report :SOLVED when ADOPT-RESIDUAL-FIT dropped a given row
-                                 ;; (second audit section 2.2 S2, section 10 D8).
-                                 ((and program (< (length fit-rows) (length rows))) :solved-with-residual)
-                                 (program :solved)
-                                 ;; the rows do not determine an answer when the evidence rule closed
-                                 ;; the root, or closed a part and every route then came to an end.
-                                 ;; A search that only ran out of sizes or of memory is unsolved.
-                                 ((or (problem-undetermined root)
-                                      (and (problem-exhausted root)
-                                           (some #'problem-undetermined (search-problems *search*))))
-                                  :underdetermined)
-                                 (t :unsolved)))
+            (if (and res-evidence verified)
+                (if rival
+                    (setf (problem-undetermined root) t (problem-evidence root) nil
+                          (problem-solution root) nil (problem-winner root) nil)
+                    (setf (problem-evidence root) res-evidence
+                          (problem-solution root) program (problem-winner root) :leaf)))
+            (let* ((undefined (check-fuzz-undefined program verified environments))
+                   (status (classify-task-status program verified constant rival undefined fit-rows rows root))
                    (notes (reverse (search-notes *search*))))
               (when (and hold-back (eq status :solved) (>= (length rows) 3))
-                (loop for held in rows for k from 0
-                      ;; each of these searches is one of its own: it has its own count of classes
-                      ;; stored, its own problems, and its own alternates. It charges the same ledger.
-                      do (let* ((*search* (make-search-state :ledger ledger
-                                                             :alternates (make-hash-table :test 'eq)))
-                                (other (solve-rows task (remove held rows :test #'eq)
-                                                   (max 1000000 (* 4 search-work)))))
-                           (cond ((null other)
-                                  (push (format nil "with row ~d held back, no program was found" k) notes))
-                                 ((not (cell= (cdr held) (program-value other task held)))
-                                  (push (format nil "with row ~d held back the search returns ~a, which does not predict that row"
-                                                k other)
-                                        notes)
-                                  (setf status :underdetermined))))))
-              (when *use-minton-utility*
-                (commit-minton-utility program status (length rows) search-work))
+                (multiple-value-setq (status notes)
+                  (check-hold-back-rows task rows search-work ledger notes)))
               (when *record* (settle-record *record*))
               (make-outcome :status status :program program
                             :evidence (problem-evidence root)
                             :work (ledger-total ledger) :search-work search-work
                             :seconds (/ (- (get-internal-real-time) t0)
                                         (float internal-time-units-per-second))
-                            :held (and (not program) (problem-held root) (held-term root))
+                            :held (if program nil (held-term root))
                             :rival rival
                             :notes notes))))))))
 

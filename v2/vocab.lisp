@@ -1,505 +1,541 @@
 (in-package #:lisploop2)
 
-;;; Words and verb tables (plan sections 6.4 and 6.5).
+;;; Words and verb tables (docs/plan_v2c.md §§6.4-6.5; docs/coarsening_physics_and_biology.md §4.5).
 ;;;
-;;; A word is a small term that gives a value one of a few labels: of a sequence, say, whether
-;;; its first element is negative. A verb table, for one operator and one word, records which
-;;; labels the operator's result was seen to have for each combination of the labels of its
-;;; arguments. It is what the operator does to descriptions. With the tables, a candidate can be
-;;; judged before it is evaluated: if on some row the target's label is not among those the table
-;;; has seen follow the labels of the candidate's arguments, the candidate is passed over.
-;;;
-;;; Nothing here is listed by hand. The probe rows are what small programs over the library
-;;; produce (section 7.5, rule 4). The words are chosen among all small terms by how well the
-;;; label of an operator's result can be told from the labels of its arguments (section 6.5).
-;;; A table is tested knowledge, of the grade TESTED and no more: it has held on the probe rows.
-;;; So a search that skips a candidate on the word of a table must have a fallback that does not.
+;;; Stage 4 extensions (§4.5 Steps 4a and 4c):
+;;;   - Step 4a: Dynamic concrete data types beyond ((:seq :int) :int :bool) indexed uniformly,
+;;;     plus cross-signature word scoring backed by a canonical <=8-bucket partition so
+;;;     (:seq -> :int) landmarks and mixed-arity ((:seq, :int) -> :seq) ops choose nondegenerate words.
+;;;   - Step 4c: VM-metered 1-pass scalar *library* summaries in CANDIDATE-WORDS (capped on a
+;;;     96-value probe subsample), paired with a 12-bank Knuth replay chooser on >=8-op libraries.
 
 (defstruct word
-  seq-term seq-cells      ; the term over W for a sequence, and its table from a value to a label
-  int-term int-cells)     ; the same for an integer: the word matched to it (section 6.5, step 4).
-                          ; A two-part word has a list of two terms here, and a table from the
-                          ; value of the first to a table from the value of the second to a label
+  seq-term seq-cells
+  int-term int-cells
+  (by-type '()))
+
+(defun word-entry-for-type (word type)
+  (let ((hit (assoc type (append (word-by-type word)
+                                 (list (list* (seq-of :int) (word-seq-term word) (word-seq-cells word))
+                                       (list* :int (word-int-term word) (word-int-cells word))))
+                    :test #'equal)))
+    (values (second hit) (cddr hit))))
 
 (defstruct vocabulary
-  words                   ; a list of WORDs
-  tables                  ; (operator name, index of a word) -> table from argument labels to a
-                          ; bit mask of the result labels seen
-  library                 ; the names the tables were built for
-  (fast (make-hash-table :test 'eq))   ; operator name -> its tables in the form read by index
-  vbundle                 ; multi-step Knuth hypergraph bundle over learned WORDs (wake.lisp)
-  cells seconds           ; what building it cost
-  notes)
+  words tables library
+  (fast (make-hash-table :test 'eq))
+  vbundle cells seconds notes)
 
 (defconstant +other+ 15 "The label of a value that the probes never showed.")
+(defvar *use-wake* nil)
+(defvar *use-replay-words* t
+  "When true, admit 1-pass scalar *LIBRARY* summaries into CANDIDATE-WORDS and select word tuples
+on >=8-op libraries via the 12-bank Knuth replay judge (§4.5 Step 4c).")
 
-;;; --- 1. probe rows, as small programs produce them ---
+;;; --- 1. Dynamic active types and synthetic probe rows (§4.5 Step 4a) ---
 
 (defun probe-sequence (state)
   (coerce (loop repeat (random 8 state) collect (- (random 19 state) 9)) 'simple-vector))
 
-(defun observe-library (names &key (rows 96) (max-cost 3) (per-operator 8) (seed 20261201))
-  "Run the functions NAMES as small programs would run them. A bank is made on ROWS made-up rows
-of two sequences and two integers and enumerated to MAX-COST over NAMES alone, so each candidate
-it evaluates is one function applied to the results of smaller terms, all read on one row.
-Returns a table from an operator to a sample of at most PER-OPERATOR of its candidates, each as
-(argument columns . result column), and the cells spent. MAX-COST was 5 until 7 December 2026:
-at 3 the bank costs a hundredth of the cells for the 51 functions of X4, and the tables that come
-of it serve the search as well (docs/multistep_reach.md, section 5.1)."
+(defun default-vocab-type (pattern)
+  (cond ((type-variable-p pattern) :int)
+        ((atom pattern) pattern)
+        (t (mapcar #'default-vocab-type pattern))))
+
+(defun probeable-vocab-type-p (type)
+  (case (type-kind type)
+    ((:int :bool :gf) t)
+    (:seq (probeable-vocab-type-p (second type)))
+    (:tuple (every #'probeable-vocab-type-p (rest type)))))
+
+(defun library-vocab-types (names &optional extra-types include-bool-args)
+  "Ordered concrete non-function data types active across NAMES and EXTRA-TYPES, keeping
+(:SEQ :INT) and :INT first so standard libraries preserve exact probe PRNG streams (§4.5 Step 4a)."
+  (let* ((defs (loop for nm in names append (remove-if-not #'in-scope-p (gethash nm (kernel-opdefs *kernel*)))))
+         (arg-tps (mapcar #'default-vocab-type (loop for d in defs append (opdef-args d))))
+         (res-tps (mapcar #'default-vocab-type (append (mapcar #'opdef-res defs) (remove nil extra-types))))
+         (raw (append (if include-bool-args arg-tps (remove :bool arg-tps)) (remove :bool res-tps))))
+    (remove-duplicates (append (list (seq-of :int) :int) (remove-if #'fn-type-p raw))
+                       :test #'equal :from-end t)))
+
+(defun observe-library (names &key (rows 96) (max-cost 3) (per-operator 8) (seed 20261201) types)
+  "Run NAMES on ROWS made-up rows of two sequences, two integers, and any extra active data types."
   (let* ((state (sb-ext:seed-random-state seed))
-         (space (make-space rows :name :probes))
-         (bank (make-bank space names))
+         (probe-types (library-vocab-types names types t))
+         (bank (make-bank (make-space rows :name :probes) names))
          (seen (make-hash-table :test 'eq)) (kept (make-hash-table :test 'eq))
          (ledger (make-ledger)))
-    (flet ((column (make) (let ((v (make-array rows))) (dotimes (r rows v) (setf (svref v r) (funcall make))))))
-      (add-leaf bank (var 'xs (seq-of :int)) (column (lambda () (probe-sequence state))))
-      (add-leaf bank (var 'ys (seq-of :int)) (column (lambda () (probe-sequence state))))
-      (add-leaf bank (var 'n :int) (column (lambda () (- (random 19 state) 9))))
-      (add-leaf bank (var 'm :int) (column (lambda () (- (random 19 state) 9)))))
-    ;; a uniform sample of each operator's candidates, kept as they go by
+    (flet ((col (fn) (let ((v (make-array rows))) (dotimes (r rows v) (setf (svref v r) (funcall fn))))))
+      (add-leaf bank (var 'xs (seq-of :int)) (col (lambda () (probe-sequence state))))
+      (add-leaf bank (var 'ys (seq-of :int)) (col (lambda () (probe-sequence state))))
+      (add-leaf bank (var 'n :int) (col (lambda () (- (random 19 state) 9))))
+      (add-leaf bank (var 'm :int) (col (lambda () (- (random 19 state) 9))))
+      (loop for tp in (cddr probe-types) for k from 0 when (probeable-vocab-type-p tp) do
+        (dotimes (side 2)
+          (add-leaf bank (var (intern (format nil "E~d_~d" k side) '#:lisploop2) tp)
+                    (col (lambda () (made-up-value tp state)))))))
     (setf (bank-on-evaluate bank)
           (lambda (op args buffer)
-            (let ((count (incf (gethash op seen 0))) (sample (gethash op kept)))
-              (unless sample
-                (setf sample (setf (gethash op kept) (make-array per-operator :fill-pointer 0))))
-              (let ((entry (cons (mapcar #'cls-col args) nil)))
-                (cond ((< (length sample) per-operator)
-                       (setf (cdr entry) (copy-seq buffer))
-                       (vector-push entry sample))
-                      (t (let ((slot (random count state)))
-                           (when (< slot per-operator)
-                             (setf (cdr entry) (copy-seq buffer))
-                             (setf (aref sample slot) entry)))))))))
-    ;; the functions are in scope for this bank whatever the library in scope outside is
-    (let ((*library* names))
-      (enumerate bank max-cost ledger most-positive-fixnum))
+            (let ((count (incf (gethash op seen 0)))
+                  (sample (or (gethash op kept)
+                              (setf (gethash op kept) (make-array per-operator :fill-pointer 0)))))
+              (if (< (length sample) per-operator)
+                  (vector-push (cons (mapcar #'cls-col args) (copy-seq buffer)) sample)
+                  (let ((slot (random count state)))
+                    (if (< slot per-operator)
+                        (setf (aref sample slot) (cons (mapcar #'cls-col args) (copy-seq buffer)))))))))
+    (let ((*library* names)) (enumerate bank max-cost ledger most-positive-fixnum))
     (values kept (ledger-total ledger))))
 
-;;; --- 2. candidate words ---
+;;; --- 2. Candidate words with VM-metered 1-pass *library* summaries (§4.5 Steps 4a & 4c) ---
 
-(defun cell-label-key (cell)
-  "The key under which CELL is grouped by a word: its value, or :NO-VALUE for a cell of any
-status (a fault, out of fuel, pending, or the status NONE), so that every cell without a value
-gets one label."
-  (if (status-p cell) :no-value cell))
+(defun cell-label-key (cell) (if (status-p cell) :no-value cell))
 
 (defun grouping (column)
-  "The grouping that the cells of COLUMN make of its rows: for each row the number of its group,
-groups numbered as they first appear. Also the count of groups, and the table from cell to group."
   (let ((ids (make-hash-table)) (out (make-array (length column))))
-    (dotimes (i (length column))
+    (dotimes (i (length column) (values out (hash-table-count ids) ids))
       (let ((key (cell-label-key (svref column i))))
-        (setf (svref out i) (or (gethash key ids) (setf (gethash key ids) (hash-table-count ids))))))
-    (values out (hash-table-count ids) ids)))
+        (setf (svref out i) (or (gethash key ids) (setf (gethash key ids) (hash-table-count ids))))))))
 
-(defparameter *word-constants* '((:int 0 1 2))
-  "The constants of the grammar of words, each counting one node. 2 is in the grammar of words,
-though not of programs: a word is measured, not accepted. An integer that no list names counts by
-the bits of its code (terms.lisp, CONSTANT-SIZE), so without this list the 2 would count a node
-and a quarter. The size of a term is read under the constants in force, so this list is put in
-force wherever a word is enumerated or measured.")
+(defparameter *word-constants* '((:int 0 1 2)))
 
-(defun candidate-words (values type &key (max-cost 5) (max-labels 8))
-  "The small terms over the variable W, of TYPE, that give the VALUES between two and MAX-LABELS
-labels. Two terms that group the values alike count as one, and the smaller is kept. Returns a
-list of (term grouping cells), and the cells spent."
-  (let* ((space (make-space (length values) :name :values))
-         (bank (make-bank space (if (seq-type-p type)
-                                    '(length at + - * / mod < = try)
-                                    '(+ - * / mod < =))
-                          :types (list :int :bool)))
-         (ledger (make-ledger)) (seen (make-hash-table :test 'equalp)) (words '()))
-    (add-leaf bank (var 'w type) values)
-    (let ((*constants* *word-constants*))
-      (dolist (c (cdr (assoc :int *word-constants*))) (add-constant bank c :int))
+(defun collect-type-parts (type &optional acc)
+  (when (member type acc :test #'equal) (return-from collect-type-parts acc))
+  (let ((next (cons type acc)))
+    (cond ((seq-type-p type) (collect-type-parts (second type) next))
+          ((eq :tuple (type-kind type))
+           (dolist (p (rest type) next) (setf next (collect-type-parts p next))))
+          (t next))))
+
+(defun word-vm-cost-avg (term p96 &optional (mult 2) (base 4))
+  "Meter inner-VM cells of TERM across 96 probe values P96; returns mean VM cells per value when
+within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.5, §4.5 Step 4c)."
+  (let ((n (length p96)))
+    (when (zerop n) (return-from word-vm-cost-avg 1d0))
+    (let ((budget (loop for v across p96 sum (max base (* mult (if (simple-vector-p v) (length v) 1)))))
+          (spent 0))
+      (dotimes (i n (/ (float spent 1d0) n))
+        (incf spent (nth-value 1 (run-term term (list (cons 'w (svref p96 i))) :fuel 2000)))
+        (when (> spent budget) (return-from word-vm-cost-avg nil))))))
+
+(defun eval-candidate-word-col (c u-lib p96 values full-sp memo ledger)
+  (when (member (type-kind (cls-type c)) '(:int :bool :gf :row :term))
+    (if (null u-lib)
+        (cls-col c)
+        (when (word-vm-cost-avg (cls-term c) p96)
+          (multiple-value-bind (fc fs) (term-column (cls-term c) full-sp (list (cons 'w values)) memo)
+            (incf (ledger-total ledger) fs)
+            fc)))))
+
+(defun eligible-word-lib-ops (library type p96)
+  (when (and *use-replay-words* library (seq-type-p type))
+    (let ((*library* library) (wvar (var 'w type)))
+      (loop for nm in library for op = (find-op nm (list type) nil)
+            when op when (member (op-res op) '(:int :bool))
+            when (word-vm-cost-avg (app-op op (list wvar)) p96) collect nm))))
+
+(defun candidate-words (values type &key (max-cost 5) (max-labels 8) library)
+  "Small terms over W of TYPE that give VALUES between 2 and MAX-LABELS labels (§4.5 Steps 4a, 4c)."
+  (when (zerop (length values)) (return-from candidate-words (values '() 0)))
+  (let* ((p96 (subseq values 0 (min 96 (length values))))
+         (u-lib (eligible-word-lib-ops library type p96))
+         (btypes (remove (seq-of :int)
+                         (remove-duplicates (append (nreverse (collect-type-parts type)) '(:int :bool))
+                                            :test #'equal)
+                         :test #'equal))
+         (base-ops (if (eq type :int) '(+ - * / mod < =) '(length at left right + - * / mod < = try)))
+         (ev (if u-lib p96 values))
+         (bank (make-bank (make-space (length ev) :name :values) (append base-ops u-lib) :types btypes))
+         (ledger (make-ledger))
+         (full-sp (make-space (length values) :name :full-values))
+         (memo (make-hash-table :test 'eq))
+         (seen (make-hash-table :test 'equalp)) (words '()))
+    (add-leaf bank (var 'w type) ev)
+    (if u-lib
+        (setf (bank-skip-op bank) (lambda (op size) (and (> size 2) (member (op-name op) u-lib :test #'eq)))))
+    (let ((*constants* *word-constants*) (*library* (or library *library*)))
+      (mapc (lambda (c) (add-constant bank c :int)) (cdr (assoc :int *word-constants*)))
+      (loop for bt in btypes when (gf-type-p bt) do
+        (dotimes (c (min 3 (second bt))) (add-constant bank c bt)))
       (enumerate bank max-cost ledger most-positive-fixnum))
     (loop for c across (bank-all bank)
-          do (when (and (member (cls-type c) '(:int :bool))
-                        ;; the table from a word's value to its label is read with EQL
-                        (every (lambda (cell) (or (status-p cell) (integerp cell) (symbolp cell))) (cls-col c)))
-               (multiple-value-bind (groups count cells) (grouping (cls-col c))
-                 (when (and (<= 2 count max-labels) (not (gethash groups seen)))
-                   (setf (gethash groups seen) t)
-                   (push (list (cls-term c) groups cells) words)))))
+          for col = (eval-candidate-word-col c u-lib p96 values full-sp memo ledger)
+          when col do
+            (multiple-value-bind (groups count cells) (grouping col)
+              (when (and (<= 2 count max-labels) (not (gethash groups seen)))
+                (setf (gethash groups seen) t)
+                (push (list (cls-term c) groups cells) words))))
     (values (nreverse words) (ledger-total ledger))))
 
-;;; --- 3. the score of a word: how far the labels of the arguments tell the label of the result ---
+;;; --- 3. Word scoring and canonical <=8-bucket partition (§4.5 Step 4a) ---
 
 (defun entropy (counts)
-  (let ((total (reduce #'+ counts)) (h 0d0))
-    (when (plusp total)
-      (loop for c across counts
-            do (when (plusp c) (let ((p (/ c (float total 1d0)))) (decf h (* p (log p 2d0)))))))
-    h))
+  (let ((total (reduce #'+ counts)))
+    (if (zerop total)
+        0d0
+        (- (loop for c across counts when (plusp c)
+                 sum (let ((p (/ c (float total 1d0)))) (* p (log p 2d0))))))))
 
 (defun label-entropies (pairs)
-  "PAIRS is a list of (key . label), each one observation. Returns H(label) and H(label | key), in bits."
-  (let ((by-key (make-hash-table)) (all (make-array 16 :initial-element 0)) (n 0))
-    (loop for (key . label) in pairs
-          do (incf n)
-             (incf (svref all label))
-             (incf (svref (or (gethash key by-key)
-                              (setf (gethash key by-key) (make-array 16 :initial-element 0)))
-                          label)))
-    (let ((conditional 0d0))
-      (maphash (lambda (key counts) (declare (ignore key))
-                 (incf conditional (* (/ (reduce #'+ counts) (float n 1d0)) (entropy counts))))
-               by-key)
-      (values (entropy all) conditional))))
+  (let ((by-key (make-hash-table)) (all (make-array 16 :initial-element 0)) (n 0) (cond-h 0d0))
+    (loop for (key . label) in pairs do
+      (incf n) (incf (svref all label))
+      (incf (svref (or (gethash key by-key) (setf (gethash key by-key) (make-array 16 :initial-element 0)))
+                   label)))
+    (maphash (lambda (k counts) (declare (ignore k))
+               (incf cond-h (* (/ (reduce #'+ counts) (float n 1d0)) (entropy counts))))
+             by-key)
+    (values (entropy all) cond-h)))
 
 (defun told-share (pairs)
-  "The share of the uncertainty about the label that knowing the key removes:
-1 - H(label | key) / H(label), and 0 when the label does not vary."
   (multiple-value-bind (h conditional) (label-entropies pairs)
     (if (< h 1d-9) 0d0 (- 1d0 (/ conditional h)))))
 
 (defun told-bits (pairs)
-  "The bits of the label that knowing the key tells: H(label) - H(label | key). A label that
-hardly varies can have a large share of it told and still be told in very few bits."
   (multiple-value-bind (h conditional) (label-entropies pairs)
     (max 0d0 (- h conditional))))
 
+(defun two-part-cell-table (ca cb ids)
+  (let ((cells (make-hash-table)))
+    (maphash (lambda (ka ga)
+               (let ((inner (make-hash-table)))
+                 (maphash (lambda (kb gb)
+                            (let ((lab (gethash (+ (* 16 ga) gb) ids)))
+                              (if lab (setf (gethash kb inner) lab))))
+                          cb)
+                 (setf (gethash ka cells) inner)))
+             ca)
+    cells))
+
 (defun two-part-words (candidates max-labels)
-  "The two-part words over CANDIDATES, each (term grouping cells) as CANDIDATE-WORDS gives them:
-the values of two terms of at most four nodes each, taken together (plan section 6.5, step 1).
-One is kept when it has between two and MAX-LABELS labels and groups the values as no candidate
-before it does. Returns a list of ((term term) grouping cells), where CELLS is a table from the
-value of the first term to a table from the value of the second to the label."
   (let ((small (let ((*constants* *word-constants*))
                  (remove-if (lambda (c) (> (term-size (first c)) 4)) candidates)))
         (seen (make-hash-table :test 'equalp)) (out '()))
     (dolist (c candidates) (setf (gethash (second c) seen) t))
-    (loop for (a . rest) on small
-          do (dolist (b rest)
-               (let ((ids (make-hash-table)) (groups (make-array (length (second a)))))
-                 (loop for ga across (second a) for gb across (second b) for i from 0
-                       do (setf (svref groups i)
-                                (or (gethash (+ (* 16 ga) gb) ids)
-                                    (setf (gethash (+ (* 16 ga) gb) ids) (hash-table-count ids)))))
-                 (when (and (<= 2 (hash-table-count ids) max-labels) (not (gethash groups seen)))
-                   (setf (gethash groups seen) t)
-                   (let ((cells (make-hash-table)))
-                     (maphash (lambda (key-a ga)
-                                (let ((inner (make-hash-table)))
-                                  (maphash (lambda (key-b gb)
-                                             (let ((label (gethash (+ (* 16 ga) gb) ids)))
-                                               (when label (setf (gethash key-b inner) label))))
-                                           (third b))
-                                  (setf (gethash key-a cells) inner)))
-                              (third a))
-                     (push (list (list (first a) (first b)) groups cells) out))))))
+    (loop for (a . rest) on small do
+      (dolist (b rest)
+        (let ((ids (make-hash-table)) (groups (make-array (length (second a)))))
+          (loop for ga across (second a) for gb across (second b) for i from 0
+                for k = (+ (* 16 ga) gb)
+                do (setf (svref groups i) (or (gethash k ids) (setf (gethash k ids) (hash-table-count ids)))))
+          (when (and (<= 2 (hash-table-count ids) max-labels) (not (gethash groups seen)))
+            (setf (gethash groups seen) t)
+            (push (list (list (first a) (first b)) groups (two-part-cell-table (third a) (third b) ids)) out)))))
     (nreverse out)))
 
 (defun labels-key (labels) (let ((key 0)) (dolist (l labels key) (setf key (+ (* 16 key) l)))))
 
-;;; --- 4. choosing the words, and building the tables ---
+(defun canonical-type-groups (values type)
+  "Canonical <=8-bucket partition over VALUES of TYPE (§4.5 Step 4a)."
+  (values
+   (grouping
+    (map 'simple-vector
+         (lambda (v)
+           (cond ((status-p v) :no-value)
+                 ((eq type :int) (* (signum v) (min 3 (integer-length (abs v)))))
+                 ((eq type :bool) (if v 1 0))
+                 ((seq-type-p type) (min 7 (length v)))
+                 (t (mod (cell-hash v) 8))))
+         values))))
 
-(defvar *grammar*)   ; the operators a search may use: given its value in synth.lisp
+(defun score-word-observations (observations gvecs pred &optional (measure #'told-share))
+  (let ((by-op (make-hash-table :test 'eq)) (sum 0d0))
+    (loop for (op kinds result places out) in observations
+          when (svref gvecs result) when (funcall pred kinds result)
+          when (every (lambda (k) (svref gvecs k)) kinds)
+            do (push (cons (labels-key (loop for k in kinds for pl in places collect (svref (svref gvecs k) pl)))
+                           (svref (svref gvecs result) out))
+                     (gethash (op-name op) by-op)))
+    (maphash (lambda (nm pairs) (declare (ignore nm)) (incf sum (funcall measure pairs))) by-op)
+    (if (zerop (hash-table-count by-op)) 0d0 (/ sum (hash-table-count by-op)))))
+
+(defun choose-words-for-tid (candidates tid observations canon-vecs max-words repeat
+                             &optional (measure #'told-share))
+  "Score CANDIDATES for type index TID on pure TID^k -> TID ops when >= 2 exist, falling back to
+all TID-touching operators (§4.5 Step 4a)."
+  (let ((pure-ops '()) (gvecs (copy-seq canon-vecs)) (chosen '()))
+    (loop for (op kinds res) in observations
+          when (= res tid) when (every (lambda (k) (= k tid)) kinds)
+            do (pushnew (op-name op) pure-ops :test #'eq))
+    (let* ((pred (if (cdr pure-ops)
+                     (lambda (ks r) (and (= r tid) (every (lambda (k) (= k tid)) ks)))
+                     (lambda (ks r) (or (= r tid) (member tid ks)))))
+           (scored (sort (loop for (term groups table) in candidates
+                               do (setf (svref gvecs tid) groups)
+                               collect (list (score-word-observations observations gvecs pred measure)
+                                             term groups table))
+                         #'> :key #'first)))
+      (loop for cand in scored
+            while (< (length chosen) max-words)
+            when (> (first cand) 0d0)
+            unless (some (lambda (tk)
+                           (> (told-share (map 'list #'cons (third tk) (third cand))) (- 1d0 repeat)))
+                         chosen)
+              do (push cand chosen))
+      (nreverse chosen))))
+
+(defun pair-seq-int-words (seq-picks int-cands observations canon-vecs measure nt &optional with-notes)
+  "Pair each chosen sequence word (SHARE TERM GROUPS TABLE) with its best companion integer word."
+  (let* ((has-s2i (some (lambda (o) (and (= (third o) 1) (member 0 (second o)))) observations))
+         (ipred (if has-s2i
+                    (lambda (ks r) (and (= r 1) (member 0 ks)))
+                    (lambda (ks r) (and (member 1 (cons r ks)) (member 0 (cons r ks))))))
+         (notes '())
+         (made (loop for (share term groups table) in seq-picks
+                     for gv = (copy-seq canon-vecs)
+                     for scored = (progn (setf (svref gv 0) groups)
+                                         (stable-sort
+                                          (mapcar (lambda (ic)
+                                                    (setf (svref gv 1) (second ic))
+                                                    (cons (score-word-observations observations gv ipred measure) ic))
+                                                  int-cands)
+                                          #'> :key #'car))
+                     for (best-s . best) = (or (first scored) '(-1d0))
+                     do (if with-notes
+                            (push (format nil "word ~a, share told ~,2f; with it on integers ~a, ~,2f"
+                                          term share (first best) best-s)
+                                  notes))
+                     collect (let ((gv-out (make-array nt :initial-element nil))
+                                   (by-tp (cons (list* (seq-of :int) term table)
+                                                (if (first best) (list (list* :int (first best) (third best)))))))
+                               (setf (svref gv-out 0) groups (svref gv-out 1) (second best))
+                               (list (make-word :seq-term term :seq-cells table
+                                                :int-term (first best) :int-cells (third best)
+                                                :by-type by-tp)
+                                     gv-out)))))
+    (values made (nreverse notes))))
+
+;;; --- 4. Choosing words and building 1-step & multi-step verb tables ---
+
+(defvar *grammar*)
 (defvar *vocabulary* nil "The vocabulary that a search may read, or nil.")
-(defvar *label-mode* nil
-  "How a search uses the vocabulary in its early comparison. :FILTER: a candidate that the verb
-tables exclude is not compared; if the level then holds no answer it is enumerated in full,
-which is the fallback. :ORDER: the candidates the tables admit are compared first and the others
-after, so nothing is skipped. Nil: the vocabulary is not read.")
+(defvar *label-mode* nil)
 
-(defun build-vocabulary (names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
-                                    (int-score :bits) (int-labels 8) (int-parts 1))
-  "Choose WORDS words for the library NAMES and build their verb tables. REPEAT is the threshold
-of repetition: a word is passed over when a word already chosen removes all but that share of
-the uncertainty about its label. Three options are for the integer word that each word is given.
-INT-SCORE is how a candidate for it is scored: :BITS, by the bits of its label that the labels of
-the arguments tell, or :SHARE, by the share of the uncertainty about its label that they remove.
-The share is the plan's score (section 6.5, step 4). It chose words of two labels that hardly
-vary, such as whether the value is zero, and the bits choose words of six. INT-LABELS is the
-most labels the word may have, at most 15. INT-PARTS is 2 when two-part words are candidates as well."
-  (let* ((t0 (get-internal-real-time)) (cells 0) (notes '()))
-    (multiple-value-bind (samples spent) (observe-library names :rows rows :seed seed)
+(defun attach-extra-vocab-words (made int-cands vals-vec tvec observations canon-vecs cap-labels words repeat names)
+  "Fallback :INT words on sequence-free libraries plus dynamic extra-type word attachment (§4.5 4a)."
+  (let ((nt (length tvec)) (spent 0))
+    (when (and (null made) int-cands)
+      (setf made (loop for (nil it ig itbl) in (choose-words-for-tid int-cands 1 observations canon-vecs words repeat)
+                       for gv = (make-array nt :initial-element nil) do (setf (svref gv 1) ig)
+                       collect (list (make-word :int-term it :int-cells itbl :by-type (list (list* :int it itbl))) gv))))
+    (loop for k from 3 below nt for etp = (svref tvec k) do
+      (multiple-value-bind (ecands espent) (candidate-words (svref vals-vec k) etp :max-labels cap-labels :library names)
+        (incf spent espent)
+        (loop for (nil et eg etbl) in (choose-words-for-tid ecands k observations canon-vecs words repeat)
+              for j from 0 do
+                (if (>= j (length made))
+                    (setf made (append made (list (list (make-word) (make-array nt :initial-element nil))))))
+                (push (list* etp et etbl) (word-by-type (first (nth j made))))
+                (setf (svref (second (nth j made)) k) eg))))
+    (if (plusp (length (svref vals-vec 2)))
+        (dolist (slot made) (setf (svref (second slot) 2) (svref canon-vecs 2))))
+    (values made spent)))
+
+(defun collect-vocab-observations (samples names vtypes tvec)
+  (let* ((nt (length tvec))
+         (pools (coerce (loop repeat nt collect (make-hash-table :test 'equalp)) 'simple-vector))
+         (observations '()) (own '()))
+    (flet ((tid (tp) (position tp tvec :test #'equal))
+           (place (k val)
+             (let ((ht (svref pools k)))
+               (or (gethash val ht) (setf (gethash val ht) (hash-table-count ht))))))
+      (maphash (lambda (op sample)
+                 (let ((ks (mapcar #'tid (op-args op))) (rk (tid (op-res op))))
+                   (when (and rk (notany #'null ks))
+                     (loop for (cols . out) across sample do
+                       (loop for val across out for r from 0 unless (status-p val) do
+                         (push (list op ks rk (loop for col in cols for k in ks collect (place k (svref col r)))
+                                     (place rk val))
+                               observations))))))
+               samples)
+      (loop for op in (op-instances *grammar* vtypes)
+            for fk = (if (= 1 (op-arity op)) (tid (first (op-args op))))
+            and tk = (tid (op-res op))
+            when fk when tk when (/= fk 2) when (/= tk 2) unless (member (op-name op) names) do
+              (let ((vals '()))
+                (maphash (lambda (v i) (declare (ignore i)) (push v vals)) (svref pools fk))
+                (loop for v in vals for out = (funcall (op-fn op) v) unless (status-p out) do
+                  (push (list op (list fk) tk (list (place fk v)) (place tk out)) own)))))
+    (values observations own
+            (coerce (loop for k below nt for ht = (svref pools k)
+                          for v = (make-array (hash-table-count ht))
+                          do (maphash (lambda (val idx) (setf (svref v idx) val)) ht)
+                          collect v)
+                    'simple-vector))))
+
+(defun build-verb-tables (ext-made all-obs)
+  (let ((tables (make-hash-table :test 'equal)))
+    (loop for (nil gv) in ext-made for j from 0 do
+      (loop for (op ks rk places out) in all-obs
+            when (svref gv rk) when (every (lambda (k) (svref gv k)) ks) do
+              (let ((tbl (or (gethash (cons (op-name op) j) tables)
+                             (setf (gethash (cons (op-name op) j) tables) (make-hash-table))))
+                    (akey (labels-key (mapcar (lambda (k pl) (svref (svref gv k) pl)) ks places))))
+                (setf (gethash akey tbl) (logior (gethash akey tbl 0) (ash 1 (svref (svref gv rk) out)))))))
+    tables))
+
+(defun build-vocabulary (raw-names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
+                                         (int-score :bits) (int-labels 8) (int-parts 1)
+                                         (replay *use-replay-words*) types)
+  "Choose WORDS words for RAW-NAMES and build 1-step verb tables + multi-step VBUNDLE (§4.5)."
+  (let* ((names (remove-if (lambda (nm)
+                             (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                               (and e (member (entry-origin e) '(:replay :hof)))))
+                           raw-names))
+         (t0 (get-internal-real-time)) (cells 0) (notes '())
+         (vtypes (library-vocab-types names types))
+         (tvec (coerce (list* (seq-of :int) :int :bool (cddr vtypes)) 'simple-vector))
+         (nt (length tvec)) (cap-labels (min int-labels 15))
+         (measure (if (eq int-score :bits) #'told-bits #'told-share))
+         (*use-replay-words* replay))
+    (multiple-value-bind (samples spent) (observe-library names :rows rows :seed seed :types types)
       (incf cells spent)
-      ;; the values the probes show, of each type, and each observation as places in those pools
-      (let ((pools (list (cons :seq (make-hash-table :test 'equalp)) (cons :int (make-hash-table :test 'equalp))))
-            (observations '()) (own '()))
-        (flet ((kind (type) (cond ((seq-type-p type) :seq) ((eq type :int) :int) (t nil)))
-               (place (kind value)
-                 (let ((pool (cdr (assoc kind pools))))
-                   (or (gethash value pool) (setf (gethash value pool) (hash-table-count pool))))))
-          (maphash
-           (lambda (op sample)
-             (let ((kinds (mapcar #'kind (op-args op))) (result (kind (op-res op))))
-               (when (and result (notany #'null kinds))
-                 (loop for (columns . out) across sample
-                       do (dotimes (r rows)
-                            (let ((value (svref out r)))
-                              (unless (status-p value)
-                                (push (list op kinds result
-                                            (loop for column in columns for k in kinds
-                                                  collect (place k (svref column r)))
-                                            (place result value))
-                                      observations))))))))
-           samples)
-          ;; The kernel's own operators of one argument (LENGTH) can also be the last step of a
-          ;; program, so they need tables too. Each is run on every value the probes showed.
-          ;; These observations make tables only: the words are scored on the library, as above.
-          (dolist (op (op-instances *grammar* (list (seq-of :int) :int)))
-            (let ((from (kind (first (op-args op)))) (to (kind (op-res op))))
-              (when (and (= 1 (op-arity op)) from to (not (member (op-name op) names)))
-                (let ((values '()))
-                  (maphash (lambda (value index) (declare (ignore index)) (push value values))
-                           (cdr (assoc from pools)))
-                  (dolist (value values)
-                    (let ((out (funcall (op-fn op) value)))
-                      (unless (status-p out)
-                        (push (list op (list from) to (list (place from value)) (place to out)) own))))))))
-          (flet ((pool-values (kind)
-                   (let* ((pool (cdr (assoc kind pools))) (v (make-array (hash-table-count pool))))
-                     (maphash (lambda (value index) (setf (svref v index) value)) pool)
-                     v))
-                 (score (seq-groups int-groups filter &optional (measure #'told-share))
-                   ;; the mean, over the operators that FILTER admits, of the share told
-                   (let ((by-op (make-hash-table :test 'eq)))
-                     (loop for (op kinds result places out) in observations
-                           do (when (funcall filter kinds result)
-                                (flet ((label (kind place)
-                                         (svref (if (eq kind :seq) seq-groups int-groups) place)))
-                                  (push (cons (labels-key (mapcar #'label kinds places)) (label result out))
-                                        (gethash (op-name op) by-op)))))
-                     (let ((shares '()))
-                       (maphash (lambda (name pairs) (declare (ignore name)) (push (funcall measure pairs) shares)) by-op)
-                       (if shares (/ (reduce #'+ shares) (length shares)) 0d0)))))
-            (let* ((seq-values (pool-values :seq)) (int-values (pool-values :int)))
-              (multiple-value-bind (seq-candidates spent) (candidate-words seq-values (seq-of :int))
-                (incf cells spent)
-                (multiple-value-bind (int-candidates spent)
-                    (candidate-words int-values :int :max-labels (min int-labels 15))
-                  (incf cells spent)
-                  (when (= int-parts 2)
-                    (setf int-candidates
-                          (append int-candidates (two-part-words int-candidates (min int-labels 15)))))
-                  (push (format nil "~:d probe observations; ~:d sequence values and ~:d integers; ~:d candidate words on sequences and ~:d on integers"
-                                (length observations) (length seq-values) (length int-values)
-                                (length seq-candidates) (length int-candidates))
-                        notes)
-                  (push (format nil "integer words: scored by ~(~a~), at most ~d labels, ~:[single terms~;single terms and two-part words~]"
-                                int-score (min int-labels 15) (= int-parts 2))
-                        notes)
-                  ;; sequence words: scored on the operators that take sequences to a sequence
-                  (let* ((scored (sort (loop for (term groups table) in seq-candidates
-                                             collect (list (score groups nil
-                                                                  (lambda (kinds result)
-                                                                    (and (eq result :seq) (every (lambda (k) (eq k :seq)) kinds))))
-                                                           term groups table))
-                                       #'> :key #'first))
-                         (chosen '()))
-                    (dolist (candidate scored)
-                      (when (>= (length chosen) words) (return))
-                      (destructuring-bind (share term groups table) candidate
-                        (declare (ignorable term table))
-                        (unless (or (<= share 0d0)
-                                    (some (lambda (taken)
-                                            ;; knowing the taken word's label nearly fixes this one's
-                                            (> (told-share (loop for a across (third taken) for b across groups
-                                                                 collect (cons a b)))
-                                               (- 1d0 repeat)))
-                                          chosen))
-                          (push candidate chosen))))
-                    (setf chosen (nreverse chosen))
-                    ;; each sequence word is given the integer word that it tells best, on the
-                    ;; operators that take a sequence to an integer
-                    (let ((made
-                            (loop for (share term groups table) in chosen
-                                  collect (let ((best nil) (best-share -1d0))
-                                            (loop for (int-term int-groups int-table) in int-candidates
-                                                  do (let ((s (score groups int-groups
-                                                                     (lambda (kinds result)
-                                                                       (and (eq result :int) (member :seq kinds)))
-                                                                     (if (eq int-score :bits) #'told-bits #'told-share))))
-                                                       (when (> s best-share)
-                                                         (setf best-share s best (list int-term int-groups int-table)))))
-                                            (push (format nil "word ~a, share told ~,2f; with it on integers ~:[~a~;~{~a~^ and ~}~], ~:[share~;bits~] told ~,2f, ~d labels"
-                                                          term share (consp (first best)) (first best)
-                                                          (eq int-score :bits) best-share
-                                                          (if best (1+ (reduce #'max (second best))) 0))
-                                                  notes)
-                                            (list (make-word :seq-term term :seq-cells table
-                                                             :int-term (first best) :int-cells (third best))
-                                                  groups (second best))))))
-                      ;; the tables: for each operator and word, the result labels seen for each
-                      ;; combination of argument labels
-                      (let ((tables (make-hash-table :test 'equal)))
-                        (loop for (word seq-groups int-groups) in made for j from 0
-                              do (loop for (op kinds result places out) in (append observations own)
-                                       do (flet ((label (kind place)
-                                                   (svref (if (eq kind :seq) seq-groups int-groups) place)))
-                                            (let ((table (or (gethash (cons (op-name op) j) tables)
-                                                             (setf (gethash (cons (op-name op) j) tables)
-                                                                   (make-hash-table)))))
-                                              (setf (gethash (labels-key (mapcar #'label kinds places)) table)
-                                                    (logior (gethash (labels-key (mapcar #'label kinds places)) table 0)
-                                                            (ash 1 (label result out))))))))
-                        (let* ((wlist (mapcar #'first made))
-                               (all-obs (append observations own))
-                               (vb nil))
-                          (when (fboundp 'build-vbundle)
-                            (multiple-value-bind (bundle vb-spent)
-                                (funcall 'build-vbundle wlist all-obs seq-values int-values names)
-                              (setf vb bundle)
-                              (incf cells vb-spent)))
-                          (make-vocabulary :words wlist :tables tables :library names :vbundle vb
-                                           :cells cells :seconds (/ (- (get-internal-real-time) t0)
-                                                                    (float internal-time-units-per-second))
-                                           :notes (nreverse notes)))))))))))))))
+      (multiple-value-bind (observations own vals-vec) (collect-vocab-observations samples names vtypes tvec)
+        (let ((canon-vecs (map 'simple-vector #'canonical-type-groups vals-vec tvec))
+              (seq-values (svref vals-vec 0)) (int-values (svref vals-vec 1)) (made nil) (vb nil))
+          (multiple-value-bind (seq-cands s-spent) (candidate-words seq-values (seq-of :int) :library names)
+            (multiple-value-bind (int-cands i-spent) (candidate-words int-values :int :max-labels cap-labels)
+              (incf cells (+ s-spent i-spent))
+              (if (= int-parts 2) (setf int-cands (append int-cands (two-part-words int-cands cap-labels))))
+              (push (format nil "~:d probe observations; ~:d sequence values and ~:d integers; ~:d candidate words on sequences and ~:d on integers"
+                            (length observations) (length seq-values) (length int-values)
+                            (length seq-cands) (length int-cands))
+                    notes)
+              (when (and replay (>= (length names) 8) (>= (length seq-cands) 4) (fboundp 'kw-choose-replay-words))
+                (multiple-value-bind (rmade rspent rnote)
+                    (funcall 'kw-choose-replay-words seq-cands int-cands observations canon-vecs
+                             seq-values int-values names words seed nt)
+                  (incf cells rspent)
+                  (if rmade (setf made rmade notes (remove nil (cons rnote notes))))))
+              (unless made
+                (multiple-value-bind (pmade pnotes)
+                    (pair-seq-int-words (choose-words-for-tid seq-cands 0 observations canon-vecs words repeat)
+                                        int-cands observations canon-vecs measure nt t)
+                  (setf made pmade notes (nconc (nreverse pnotes) notes))))
+              (multiple-value-bind (ext-made ext-spent)
+                  (attach-extra-vocab-words made int-cands vals-vec tvec observations canon-vecs cap-labels words repeat names)
+                (incf cells ext-spent)
+                (let ((all-obs (append observations own))
+                      (wlist (mapcar #'first ext-made))
+                      (val-alist (map 'list #'cons tvec vals-vec)))
+                  (when (fboundp 'build-vbundle)
+                    (multiple-value-bind (bundle vb-spent)
+                        (funcall 'build-vbundle wlist all-obs seq-values int-values names val-alist tvec)
+                      (setf vb bundle) (incf cells vb-spent)))
+                  (make-vocabulary :words wlist :tables (build-verb-tables ext-made all-obs)
+                                   :library names :vbundle vb :cells cells
+                                   :seconds (/ (- (get-internal-real-time) t0) (float internal-time-units-per-second))
+                                   :notes (nreverse notes)))))))))))
 
-;;; --- 5. labels in a search ---
+;;; --- 5. Labels in a search ---
 
-(defun value-label (word value)
-  "The label that WORD gives VALUE, or +OTHER+ for a value whose label the probes never showed.
-Returns also the VM cells spent evaluating WORD."
-  (multiple-value-bind (term cells)
-      (cond ((simple-vector-p value) (values (word-seq-term word) (word-seq-cells word)))
-            ((integerp value) (values (word-int-term word) (word-int-cells word)))
-            (t (values nil nil)))
-    (let ((work 0) (env (list (cons 'w value))))
-      (flet ((key (tm)
-               (multiple-value-bind (v c) (run-term tm env :fuel 10000)
-                 (incf work c)
-                 (cell-label-key v))))
-        (values (cond ((null term) +other+)
-                      ;; a two-part word
-                      ((consp term) (let ((inner (gethash (key (first term)) cells)))
-                                      (or (and inner (gethash (key (second term)) inner)) +other+)))
-                      (t (or (gethash (key term) cells) +other+)))
-                work)))))
+(defun value-label (word value &optional type)
+  "The label that WORD gives VALUE (of optional concrete TYPE), or +OTHER+, and VM cells spent."
+  (let ((tp (or type
+                (cond ((simple-vector-p value) (seq-of :int))
+                      ((integerp value) :int)
+                      (t (first (find-if (lambda (e) (value-of-type-p value (first e)))
+                                         (word-by-type word))))))))
+    (multiple-value-bind (term cells) (word-entry-for-type word tp)
+      (when (null term) (return-from value-label (values +other+ 0)))
+      (let ((work 0) (env (list (cons 'w value))))
+        (flet ((key (tm)
+                 (multiple-value-bind (v c) (run-term tm env :fuel 10000)
+                   (incf work c) (cell-label-key v))))
+          (values (if (consp term)
+                      (let ((inner (gethash (key (first term)) cells)))
+                        (if inner (gethash (key (second term)) inner +other+) +other+))
+                      (gethash (key term) cells +other+))
+                  work))))))
 
-(defun column-labels (vocabulary column)
-  "For each word of VOCABULARY, the labels of the cells of COLUMN: a list of vectors."
-  (loop for word in (vocabulary-words vocabulary)
-        collect (map 'simple-vector (lambda (cell) (if (status-p cell) +other+ (value-label word cell))) column)))
+(defun column-labels (vocabulary column &optional type)
+  (mapcar (lambda (word)
+            (map 'simple-vector (lambda (cell) (if (status-p cell) +other+ (value-label word cell type))) column))
+          (vocabulary-words vocabulary)))
+
+(defconstant +any-label+ #xFFFF)
 
 (defun labels-admit-p (vocabulary name argument-labels target-labels)
-  "False when, for some word and some row, the table of the operator NAME has seen the labels of
-the arguments and has never seen them give the label the target has there. ARGUMENT-LABELS is,
-for each argument, what COLUMN-LABELS gives; TARGET-LABELS the same for the target."
   (loop for j from 0 below (length (vocabulary-words vocabulary))
         for wanted in target-labels
-        always (let ((table (gethash (cons name j) (vocabulary-tables vocabulary))))
-                 (or (null table)
-                     (dotimes (r (length wanted) t)
-                       (let ((want (svref wanted r)))
-                         (unless (= want +other+)
-                           (let ((seen (gethash (labels-key (loop for labels in argument-labels
-                                                                  collect (svref (nth j labels) r)))
-                                                table)))
-                             (when (and seen (not (logbitp want seen)))
-                               (return nil))))))))))
+        for table = (gethash (cons name j) (vocabulary-tables vocabulary))
+        always (or (null table)
+                   (loop for want across wanted for r from 0
+                         always (or (= want +other+)
+                                    (logbitp want
+                                             (gethash (labels-key (mapcar (lambda (ls) (svref (nth j ls) r))
+                                                                          argument-labels))
+                                                      table +any-label+)))))))
 
-;;; --- 6. the test made before a candidate is evaluated (section 7.2, step 2) ---
-;;;
-;;; For a candidate one step below the target the question is whether one more operator can
-;;; take its result to the target's labels. The candidate has not been evaluated, so all that is
-;;; known of its result is what the tables say: for each word and row, the labels that its
-;;; operator was seen to give for the labels of its arguments. The candidate fails when, for
-;;; every operator that could come after it, there is a word and a row at which none of those
-;;; labels was seen to give the label the target has there.
-;;;
-;;; The test is made for every candidate of a level, so the tables are first put in a form that
-;;; is read by index and the answer is worked out with bit masks.
-
-(defconstant +any-label+ #xFFFF "The mask of every label: what is known where nothing was seen.")
+;;; --- 6. Fast bitmask 1-step reachability (plan_v2c.md §7.2 step 2) ---
 
 (defun fast-tables (vocabulary name arity)
-  "The tables of the operator NAME in the form read by index: one vector for each word, indexed
-by LABELS-KEY of the labels of the arguments, holding the mask of the result labels seen, and
-every label where that combination was never seen. Nil when there is no table for NAME."
   (let ((cached (gethash name (vocabulary-fast vocabulary) :unset)))
-    (if (not (eq cached :unset))
-        cached
-        (setf (gethash name (vocabulary-fast vocabulary))
-              (and (<= 1 arity 3)
-                   (gethash (cons name 0) (vocabulary-tables vocabulary))
-                   (coerce (loop for j below (length (vocabulary-words vocabulary))
-                                 collect (let ((out (make-array (expt 16 arity) :initial-element +any-label+))
-                                               (table (gethash (cons name j) (vocabulary-tables vocabulary))))
-                                           (when table
-                                             (maphash (lambda (key mask) (setf (svref out key) mask)) table))
-                                           out))
-                           'simple-vector))))))
+    (unless (eq cached :unset) (return-from fast-tables cached))
+    (setf (gethash name (vocabulary-fast vocabulary))
+          (when (and (<= 1 arity 3) (gethash (cons name 0) (vocabulary-tables vocabulary)))
+            (coerce (loop for j below (length (vocabulary-words vocabulary))
+                          for out = (make-array (expt 16 arity) :initial-element +any-label+)
+                          and table = (gethash (cons name j) (vocabulary-tables vocabulary))
+                          do (if table (maphash (lambda (key mask) (setf (svref out key) mask)) table))
+                          collect out)
+                    'simple-vector)))))
+
+(defun fill-word-signature (term cells column out base space leaves memo)
+  (let ((n (length column)))
+    (if (not (consp term))
+        (multiple-value-bind (vals s) (term-column term space leaves memo)
+          (loop for r below n unless (status-p (svref column r))
+                do (setf (svref out (+ base r)) (gethash (cell-label-key (svref vals r)) cells +other+)))
+          (+ s n))
+        (multiple-value-bind (a sa) (term-column (first term) space leaves memo)
+          (multiple-value-bind (b sb) (term-column (second term) space leaves memo)
+            (loop for r below n
+                  for inner = (gethash (cell-label-key (svref a r)) cells)
+                  unless (status-p (svref column r)) when inner
+                    do (setf (svref out (+ base r)) (gethash (cell-label-key (svref b r)) inner +other+)))
+            (+ sa sb n))))))
 
 (defun column-signature (vocabulary column type)
-  "The labels of the cells of COLUMN, of TYPE, under each word, as one vector: the label of row
-r under word j is at j * n + r. The words are evaluated by column, so a part that two words
-share is evaluated once. A cell with no value, a value whose label the probes never showed, and
-a column of a type that the words are not for all read +OTHER+. Returns also the work spent."
   (let* ((n (length column)) (words (vocabulary-words vocabulary))
-         (out (make-array (* n (length words)) :initial-element +other+))
-         (kind (cond ((equal type (seq-of :int)) :seq) ((eq type :int) :int)))
-         (work 0))
-    (when kind
+         (out (make-array (* n (length words)) :initial-element +other+)) (work 0))
+    (when (some (lambda (w) (nth-value 0 (word-entry-for-type w type))) words)
       (let ((space (make-space n)) (memo (make-hash-table :test 'eq)) (leaves (list (cons 'w column))))
-        (loop for word in words for j from 0
-              do (let ((term (if (eq kind :seq) (word-seq-term word) (word-int-term word)))
-                       (cells (if (eq kind :seq) (word-seq-cells word) (word-int-cells word))))
-                   (cond ((null term))
-                         ;; a two-part word
-                         ((consp term)
-                          (multiple-value-bind (a spent-a) (term-column (first term) space leaves memo)
-                            (multiple-value-bind (b spent-b) (term-column (second term) space leaves memo)
-                              (incf work (+ spent-a spent-b n))
-                              (dotimes (r n)
-                                (unless (status-p (svref column r))
-                                  (let ((inner (gethash (cell-label-key (svref a r)) cells)))
-                                    (setf (svref out (+ (* j n) r))
-                                          (if inner
-                                              (gethash (cell-label-key (svref b r)) inner +other+)
-                                              +other+))))))))
-                         (t
-                          (multiple-value-bind (values spent) (term-column term space leaves memo)
-                            (incf work (+ spent n))
-                            (dotimes (r n)
-                              (unless (status-p (svref column r))
-                                (setf (svref out (+ (* j n) r))
-                                      (gethash (cell-label-key (svref values r)) cells +other+)))))))))))
+        (loop for word in words for j from 0 do
+          (multiple-value-bind (term cells) (word-entry-for-type word type)
+            (if term (incf work (fill-word-signature term cells column out (* j n) space leaves memo)))))))
     (values out work)))
 
-(defstruct aim
-  "What the target of a problem asks of a class one operator below it."
-  types      ; the types such a class may have: those that some operator takes on to the target's
-  free       ; those of them for which some such operator has no table, so that any labels pass
-  masks)     ; type -> vector. At (j * n + r) * 16 + a: the operators, as bits, that were seen to
-             ; take an argument with label a under word j to the label the target has on row r
+(defstruct aim types free masks)
+
+(defun build-aim-reach (from consumers vocabulary wanted n places)
+  (let ((reach (make-array (* places 16) :initial-element 0)) (bit 0))
+    (loop for (op) in consumers
+          when (= 1 (op-arity op)) when (equal from (first (op-args op))) do
+            (let ((tables (fast-tables vocabulary (op-name op) 1)))
+              (dotimes (i places)
+                (let ((want (svref wanted i)) (table (svref tables (floor i n))))
+                  (loop for a below 16 when (or (= want +other+) (logbitp want (svref table a)))
+                        do (setf (svref reach (+ (* i 16) a))
+                                 (logior (svref reach (+ (* i 16) a)) (ash 1 bit)))))))
+            (incf bit))
+    reach))
 
 (defun aim-at (consumers vocabulary target type)
-  "The aim for a target column TARGET of TYPE. CONSUMERS is a list of (operator . position): each
-operator that could take a class, as its argument at that position, to a term of TYPE in one
-more step. With no VOCABULARY the aim knows the types only. Returns also the work spent."
   (let ((types '()) (free '()) (masks '()) (work 0))
-    (loop for (op . k) in consumers
-          do (let ((from (nth k (op-args op))))
-               (pushnew from types :test #'equal)
-               (unless (and vocabulary (= 1 (op-arity op)) (fast-tables vocabulary (op-name op) 1))
-                 (pushnew from free :test #'equal))))
+    (loop for (op . k) in consumers for from = (nth k (op-args op)) do
+      (pushnew from types :test #'equal)
+      (unless (and vocabulary (= 1 (op-arity op)) (fast-tables vocabulary (op-name op) 1))
+        (pushnew from free :test #'equal)))
     (when vocabulary
       (multiple-value-bind (wanted spent) (column-signature vocabulary target type)
         (setf work spent)
-        (let ((n (length target)) (places (length wanted)))
-          (dolist (from types)
-            (unless (member from free :test #'equal)
-              (let ((reach (make-array (* places 16) :initial-element 0)) (bit 0))
-                (loop for (op) in consumers
-                      do (when (and (= 1 (op-arity op)) (equal from (first (op-args op))))
-                           (let ((tables (fast-tables vocabulary (op-name op) 1)))
-                             (dotimes (i places)
-                               (let ((want (svref wanted i)) (table (svref tables (floor i n))))
-                                 (dotimes (a 16)
-                                   (when (or (= want +other+) (logbitp want (svref table a)))
-                                     (setf (svref reach (+ (* i 16) a))
-                                           (logior (svref reach (+ (* i 16) a)) (ash 1 bit))))))))
-                           (incf bit)))
-                (push (cons from reach) masks)))))))
+        (loop for from in types unless (member from free :test #'equal) do
+          (push (cons from (build-aim-reach from consumers vocabulary wanted (length target) (length wanted)))
+                masks))))
     (values (make-aim :types types :free free :masks masks) work)))
 
 (defun aim-view (aim vocabulary op)
-  "How the candidates of the operator OP are judged against AIM. :PUT-OFF: no operator takes
-their type on to the target's. :KEEP: the tables can say nothing of them. Otherwise a pair, the
-tables of OP and the masks for its result type, for LABELS-REACH-P."
   (let ((type (op-res op)))
     (cond ((not (member type (aim-types aim) :test #'equal)) :put-off)
           ((or (null vocabulary) (member type (aim-free aim) :test #'equal)) :keep)
@@ -507,10 +543,15 @@ tables of OP and the masks for its result type, for LABELS-REACH-P."
                    (reach (cdr (assoc type (aim-masks aim) :test #'equal))))
                (if (and tables reach) (cons tables reach) :keep))))))
 
+(defun expand-reach-bits (seen reach base)
+  (declare (type fixnum seen base) (type simple-vector reach))
+  (let ((some 0))
+    (loop while (plusp seen)
+          do (setf some (logior some (svref reach (+ base (1- (integer-length (logand seen (- seen)))))))
+                   seen (logand seen (1- seen))))
+    some))
+
 (defun labels-reach-p (view signatures n)
-  "True unless the tables say that no operator could take the result of the candidate to the
-target's labels. VIEW is what AIM-VIEW gave for the candidate's operator, SIGNATURES the
-signature of each argument class, N the number of rows. Returns also the table reads made."
   (declare (type fixnum n) (optimize (speed 2)))
   (let ((tables (car view)) (reach (cdr view)) (live -1) (i 0))
     (declare (type simple-vector tables reach) (type fixnum i))
@@ -525,11 +566,6 @@ signature of each argument class, N the number of rows. Returns also the table r
             (let ((seen (svref table key)))
               (declare (type fixnum seen))
               (unless (= seen +any-label+)
-                (let ((some 0) (base (* i 16)))
-                  (declare (type fixnum base))
-                  (loop while (plusp seen)
-                        do (setf some (logior some (svref reach (+ base (1- (integer-length (logand seen (- seen)))))))
-                                 seen (logand seen (1- seen))))
-                  (setf live (logand live some))
-                  (when (eql live 0) (return-from labels-reach-p (values nil (1+ i))))))))
+                (setf live (logand live (expand-reach-bits seen reach (* i 16))))
+                (if (eql live 0) (return-from labels-reach-p (values nil (1+ i)))))))
           (incf i))))))

@@ -57,7 +57,8 @@
                       (:fill
                        (let ((c (+ 1 (mod k 7)))
                              (ys (make-array n :initial-element 0)))
-                         (setf (svref xs lp) c (svref xs (+ lp w -1)) c)
+                         (setf (svref xs lp) c
+                               (svref xs (+ lp w -1)) (if (= k 1) 1 c))
                          (dotimes (i w) (setf (svref ys (+ lp i)) c))
                          (list (list (coerce xs 'list)) (coerce ys 'list))))
                       (:crop
@@ -96,11 +97,11 @@
                                    (make-floating-obj-rows 20261212 10 :crop)))
              (cold-flip (let ((*record* nil)) (solve-task flip-task :budget 600000))))
         (check (not (eq :solved (outcome-status cold-flip))))
-        ;; Run Phase 3 offline store reflection (zero hand-coded coordinates!)
-        (multiple-value-bind (readings skeletons policy learn-cells)
+        ;; Run Stage 1 offline store reflection into *LIBRARY* (zero hand-coded coordinates!)
+        (multiple-value-bind (entries skeletons policy learn-cells)
             (reflect-record *record* :min-tasks 2)
           (declare (ignore skeletons policy))
-          (check (>= (length (gethash :landmarks readings)) 2))
+          (check (>= (count :landmark entries :key #'entry-origin) 2))
           (check (plusp learn-cells)))
         ;; Stage 2 (*LIBRARY* = '(), parameter X0 != XS/ARR): solves flip, fill, and crop!
         (let ((*record* nil))
@@ -129,43 +130,36 @@
                                                        :budget 8000000)))
       (check-equal :solved (outcome-status (solve-task (read-task 'p3-adj-prod '((arr (:seq :int))) '(:seq :int) mul-rows)
                                                        :budget 10000000)))
-      (multiple-value-bind (readings skeletons policy learn-cells)
+      (multiple-value-bind (entries hofs policy learn-cells)
           (reflect-record *record* :min-tasks 2)
-        (declare (ignore readings policy))
-        (check (plusp (length skeletons)))
-        (check (plusp learn-cells)))
-      ;; Held-out adjacent-max (unsolved at 50M cold on library-61!) now solves in < 500K cells
-      ;; and records winning route :SKELETON (distinct from built-in :TABULATE).
-      (let* ((hi-rec (make-record))
-             (*record* hi-rec)
-             (hi-task (read-task 'p3-adj-hi '((x0 (:seq :int))) '(:seq :int) hi-rows))
-             (out (solve-task hi-task :budget 500000)))
-        (check-equal :solved (outcome-status out))
-        (check-equal #(7 7 4 9) (run-on (outcome-program out) hi-task #(3 7 -2 4 9)))
-        (multiple-value-bind (problems pcols) (derivation hi-rec)
-          (declare (ignore problems))
-          (check-equal (position :skeleton *route-names*) (svref (column-named 'winner pcols) 0))))
-      ;; Kernel isolation (kernel.lisp 2 Dec 2026 ruling): FRESH-KERNEL starts with empty reflection tables.
-      (let ((*kernel* (fresh-kernel)))
-        (check (null (kernel-learned-skeletons *kernel*)))
-        (check-equal 0 (hash-table-count (kernel-chart-readings *kernel*)))
-        (check-equal 0 (hash-table-count (kernel-route-policy *kernel*))))
-      ;; Audit §4 Guarded Construct Rule: when Guard 2 (DEPENDENCY = 1) fails on positions,
-      ;; INSTANTIATE-SKELETON-ON must return NIL and allocate ZERO banks.
-      (let* ((*search* (make-search-state))
-             ;; Two positions share adjacent pair (1, 2) but output differs (0 vs 1 = index i)
-             (bad-rows '((((1 2 1 2)) (0 1 2)) (((5 6)) (0))))
-             (bad-task (read-task 'p3-bad-dep '((x0 (:seq :int))) '(:seq :int) bad-rows))
-             (root (root-problem bad-task (task-rows bad-task)))
-             (lengths (map 'simple-vector #'length (problem-target root))))
-        (multiple-value-bind (positions home idx-col) (explode (problem-space root) lengths)
-          (let* ((telem (element-column (reindex home (problem-target root)) idx-col))
-                 (idx (bound-var 0 :int))
-                 (banks-before (length (search-banks *search*)))
-                 (hits (instantiate-skeleton-on root (first (kernel-learned-skeletons *kernel*)) lengths
-                                                positions home idx idx-col telem (search-ledger *search*))))
-            (check (null hits))
-            (check-equal banks-before (length (search-banks *search*)))))))))
+        (declare (ignore entries policy))
+        (check (plusp (length hofs)))
+        (check (plusp learn-cells))
+        ;; Held-out adjacent-max (unsolved at 50M cold on library-61!) now solves in < 500K cells
+        ;; via HOF-LIBRARY-ROUTE (:HOF) on the learned higher-order *LIBRARY* entry (§4.3 Stage 2).
+        (let* ((hi-rec (make-record))
+               (*record* hi-rec)
+               (hi-task (read-task 'p3-adj-hi '((x0 (:seq :int))) '(:seq :int) hi-rows))
+               (out (solve-task hi-task :budget 500000)))
+          (check-equal :solved (outcome-status out))
+          (check-equal #(7 7 4 9) (run-on (outcome-program out) hi-task #(3 7 -2 4 9)))
+          (multiple-value-bind (problems pcols) (derivation hi-rec)
+            (declare (ignore problems))
+            (check-equal (position :hof *route-names*) (svref (column-named 'winner pcols) 0))))
+        ;; Kernel isolation: FRESH-KERNEL starts with empty route-policy table.
+        (let ((*kernel* (fresh-kernel)))
+          (check-equal 0 (hash-table-count (kernel-route-policy *kernel*))))
+        ;; Audit §4 Guarded Construct Rule: when DEPENDENCY = 1 fails on positions,
+        ;; PULLBACK-AST-FIBER must return NIL and allocate ZERO banks.
+        (let* ((*search* (make-search-state))
+               ;; Two positions share adjacent pair (1, 2) but output differs (0 vs 2 = index i)
+               (bad-rows '((((1 2 1 2)) (0 1 2)) (((5 6)) (0))))
+               (bad-task (read-task 'p3-bad-dep '((x0 (:seq :int))) '(:seq :int) bad-rows))
+               (root (root-problem bad-task (task-rows bad-task)))
+               (banks-before (length (search-banks *search*)))
+               (hits (pullback-ast-fiber root (first hofs) (search-ledger *search*))))
+          (check (null hits))
+          (check-equal banks-before (length (search-banks *search*))))))))
 
 (defun fold-step-spent-of (record)
   (multiple-value-bind (problems pcols steps scols) (derivation record)
@@ -258,3 +252,108 @@
             (check-equal :solved (outcome-status pout))
             (check-equal (horner-pos '(4 -1 2 0 5))
                          (run-on (outcome-program pout) ptask #(4 -1 2 0 5)))))))))
+
+(deftest test-stage2-au-and-compositional-hof-pullbacks
+  ;; 1. Arity-<=2 store-native anti-unification (§4.3.1):
+  ;;    (a) Direct Plotkin DAG merge check: DROP_1 and DROP_2 merge both (1 . 2) sites into $1
+  ;;        while rejecting inner binder capture.
+  (let* ((env '(($0 . (:seq :int))))
+         (drop1 (parse-term '(tabulate (- (length $0) 1) (lambda (v0) (at $0 (+ v0 1)))) env))
+         (drop2 (parse-term '(tabulate (- (length $0) 2) (lambda (v0) (at $0 (+ v0 2)))) env))
+         (cap1  (parse-term '(tabulate (length $0) (lambda (v0) (+ v0 1))) env))
+         (cap2  (parse-term '(tabulate (length $0) (lambda (v0) (* v0 2))) env))
+         (au-drop (anti-unify-terms drop1 drop2)))
+    (check (= 1 (length au-drop)))
+    (check-equal '(($0 (:seq :int)) ($1 :int)) (cdr (first au-drop)))
+    (check-equal '(tabulate (- (length $0) $1) (lambda (v0) (at $0 (+ v0 $1))))
+                 (term->sexp (car (first au-drop))))
+    ;; Inner disagreements mentioning bound V0 cannot leak as free library parameters
+    (check (null (anti-unify-terms cap1 cap2))))
+  ;;    (b) End-to-end store anti-unification across 3 solved tasks (FILTER_GT_0, FILTER_GT_1,
+  ;;        FILTER_GT_2, none taking a threshold parameter K!) synthesizes binary FILTER_GT($0, $1).
+  (with-fresh-library
+    (let* ((*record* (make-record))
+           (seqs '((4 -1 2 0 5) (3 -2 8 1) (-5 6 0 4 2 3) (9 1 2 3) (8 0 6 2 -3) (1 5 0 2 7))))
+      (dolist (k '(0 1 2))
+        (let* ((rows (loop for s in seqs
+                           collect (list (list s) (remove-if-not (lambda (x) (> x k)) s))))
+               (tk (read-task (intern (format nil "S2-FILT-GT-~d" k) '#:lisploop2)
+                              '((xs (:seq :int))) '(:seq :int) rows)))
+          (check-equal :solved (outcome-status (solve-task tk :budget 3000000)))))
+      (multiple-value-bind (entries hofs policy learn-cells)
+          (reflect-record *record* :min-tasks 3 :au-min-tasks 3)
+        (declare (ignore hofs policy))
+        (check (plusp learn-cells))
+        (check (some (lambda (e) (= 2 (length (entry-params e)))) entries))
+        (let* ((frows '((((4 -1 2 0 5) 2) (4 5))
+                        (((3 -2 8 1) 1) (3 8))
+                        (((-5 6 0 4 2 3) 3) (6 4))
+                        (((9 1 2 3) 0) (9 1 2 3))
+                        (((8 0 6 2 -3) 5) (8 6))
+                        (((1 5 0 2 7) 7) ())))
+               (ftask (read-task 's2-filt-gt-k '((xs (:seq :int)) (k :int)) '(:seq :int) frows))
+               (*record* nil)
+               (fout (solve-task ftask :budget 100000)))
+          (check-equal :solved (outcome-status fout))
+          (check-equal #(10 8) (run-on (outcome-program fout) ftask #(3 10 -1 4 8) 4))))))
+  ;; 2. Compositional AST fiber pullbacks (§4.3.2, Exp 1 table) across REV_WINDOW2, DROP1_WINDOW2,
+  ;;    SCAN0, and KEEP_WHERE — zero host spy closures!
+  (with-fresh-library
+    (define-entry (make-entry :name 's2-rev :params '((s (:seq :int))) :returns '(:seq :int)
+                              :program '(tabulate (length s) (lambda (i) (at s (- (- (length s) 1) i))))))
+    (define-entry (make-entry :name 's2-drop1 :params '((s (:seq :int))) :returns '(:seq :int)
+                              :program '(tabulate (- (length s) 1) (lambda (i) (at s (+ i 1))))))
+    (define-entry (make-entry :name 's2-rev-win2
+                              :params '((f (:fn (:int :int) :int)) (xs (:seq :int)))
+                              :returns '(:seq :int)
+                              :program '(s2-rev (tabulate (- (length xs) 1)
+                                                          (lambda (i) (call f (at xs i) (at xs (+ i 1))))))))
+    (define-entry (make-entry :name 's2-drop1-win2
+                              :params '((f (:fn (:int :int) :int)) (xs (:seq :int)))
+                              :returns '(:seq :int)
+                              :program '(s2-drop1 (tabulate (- (length xs) 1)
+                                                            (lambda (i) (call f (at xs i) (at xs (+ i 1))))))))
+    (define-entry (make-entry :name 's2-scan0
+                              :params '((f (:fn (:int :int) :int)) (xs (:seq :int)))
+                              :returns '(:seq :int)
+                              :program '(scan 0 (lambda (a x) (call f a x)) xs)))
+    (define-entry (make-entry :name 's2-keep-where
+                              :params '((f (:fn (:int) :bool)) (xs (:seq :int)))
+                              :returns '(:seq :int)
+                              :program '(gather xs (where (length xs) (lambda (i) (call f (at xs i)))))))
+    (let ((inputs '((3 7 -2 4 9) (-5 2 8 -1) (6 -3 1 5) (0 4 -4 2 8) (9 1 3 -2 6) (-1 -6 4 7))))
+      ;; (a) REV_WINDOW2 with adjacent max
+      (let* ((rows (loop for xs in inputs
+                         collect (list (list xs)
+                                       (reverse (loop for (a b) on xs while b collect (max a b))))))
+             (tk (read-task 's2-test-rev-win2 '((x0 (:seq :int))) '(:seq :int) rows))
+             (out (solve-task tk :budget 400000)))
+        (check-equal :solved (outcome-status out))
+        (check-equal #(9 4 7 7) (run-on (outcome-program out) tk #(3 7 -2 4 9))))
+      ;; (b) DROP1_WINDOW2 with 2*a - b (position 0 dropped -> *NONE* wildcard slot!)
+      (let* ((rows (loop for xs in inputs
+                         collect (list (list xs)
+                                       (rest (loop for (a b) on xs while b collect (- (* 2 a) b))))))
+             (tk (read-task 's2-test-drop1-win2 '((x0 (:seq :int))) '(:seq :int) rows))
+             (out (solve-task tk :budget 400000)))
+        (check-equal :solved (outcome-status out))
+        (check-equal #(16 -8 -1) (run-on (outcome-program out) tk #(3 7 -2 4 9))))
+      ;; (c) SCAN0 feedback recurrence acc' = 2*acc + x
+      (let* ((rows (loop for xs in inputs
+                         collect (list (list xs)
+                                       (let ((acc 0))
+                                         (loop for x in xs do (setf acc (+ (* 2 acc) x)) collect acc)))))
+             (tk (read-task 's2-test-scan0 '((x0 (:seq :int))) '(:seq :int) rows))
+             (out (solve-task tk :budget 400000)))
+        (check-equal :solved (outcome-status out))
+        (check-equal #(3 13 24 52 113) (run-on (outcome-program out) tk #(3 7 -2 4 9))))
+      ;; (d) KEEP_WHERE non-divisible by 3: (< 0 (mod x 3))
+      (let* ((rows (loop for xs in inputs
+                         collect (list (list xs)
+                                       (remove-if (lambda (x) (zerop (mod x 3))) xs))))
+             (tk (read-task 's2-test-keep-where '((x0 (:seq :int))) '(:seq :int) rows))
+             (cold (let ((*use-hof-routes* nil)) (solve-task tk :budget 800000)))
+             (out (solve-task tk :budget 800000)))
+        (check (not (eq :solved (outcome-status cold))))
+        (check-equal :solved (outcome-status out))
+        (check-equal #(7 -2 4) (run-on (outcome-program out) tk #(3 7 -2 4 9)))))))

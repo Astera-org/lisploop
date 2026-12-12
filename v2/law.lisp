@@ -47,21 +47,18 @@ RESULT does not. Each solver is a pattern: its term, with its own unknown standi
 of TERM that reads UNKNOWN and its other variables for parts that do not. Where one matches, its
 answer gives what that part must equal, and the same question is asked of the part. No guard is
 evaluated here: the caller checks the term that comes back against the rows."
-  (if (eq term unknown)
-      result
-      (dolist (solver *law-solvers*)
-        (let ((bindings (match-pattern (solver-term solver) term nil)))
-          (unless (eq bindings :fail)
-            (let ((inner (cdr (assoc (solver-unknown solver) bindings))))
-              (when (and (member unknown (term-variables inner))
-                         (loop for (variable . part) in bindings
-                               always (or (eq variable (solver-unknown solver))
-                                          (not (member unknown (term-variables part))))))
-                (let ((solved (solve-for inner unknown
-                                         (substitute-term (solver-answer solver)
-                                                          (acons (solver-result solver) result
-                                                                 bindings)))))
-                  (when solved (return solved))))))))))
+  (when (eq term unknown) (return-from solve-for result))
+  (dolist (solver *law-solvers*)
+    (let* ((bindings (match-pattern (solver-term solver) term nil))
+           (inner (unless (eq bindings :fail) (cdr (assoc (solver-unknown solver) bindings)))))
+      (when (and inner (member unknown (term-variables inner))
+                 (every (lambda (vp) (or (eq (car vp) (solver-unknown solver))
+                                         (not (member unknown (term-variables (cdr vp))))))
+                        bindings))
+        (let ((solved (solve-for inner unknown
+                                 (substitute-term (solver-answer solver)
+                                                  (acons (solver-result solver) result bindings)))))
+          (if solved (return solved)))))))
 
 (defun law-route (p)
   "The route that looks for a law of P between a term around the wanted value and a class of P's
@@ -71,14 +68,17 @@ own bank, and offers P the term that the law gives when it is solved for the wan
          (own (ensure-bank p))
          (solvable '())      ; (operator name . position): an argument that a solver can undo
          (reads (make-hash-table :test 'eq))   ; the classes here whose term reads the wanted value
-         (bank nil) (shared nil) (dead nil))
+         (bank nil) (shared nil) (dead nil) (any-on-y nil))
     (dolist (solver *law-solvers*)
       (let ((term (solver-term solver)))
         (when (and (>= (solver-share solver) 9/10)
                    (every (lambda (a) (eq :var (term-kind a))) (term-args term)))
+          (when (equal (term-type (solver-unknown solver)) (problem-type p))
+            (setf any-on-y t))
           (pushnew (cons (op-name (term-head term))
                          (position (solver-unknown solver) (term-args term)))
                    solvable :test #'equal))))
+    (unless any-on-y (setf dead t))
     (setf solvable (nreverse solvable)
           bank (make-bank (problem-space p) (remove-duplicates (mapcar #'car solvable))
                           :types (list (problem-type p) :int :bool))
@@ -188,12 +188,16 @@ fibre DEPENDENCY to 1.0."
          (pick (lambda (col) (map 'simple-vector (lambda (r) (svref col r)) reps)))
          (zvars (loop for k below (length in-terms)
                       collect (var (intern (format nil "Z~d" k) '#:lisploop2) :int)))
-         (sub (let ((*library* '()))
+         (slib (remove-if (lambda (nm)
+                            (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                              (and e (member (entry-origin e) '(:replay :hof)))))
+                          *library*))
+         (sub (let ((*library* slib))
                 (make-problem :label "dual-fiber" :space (make-space ngroups :name :dual-groups)
                               :leaves (mapcar (lambda (zv ic) (cons zv (funcall pick ic))) zvars in-elems)
                               :type :int :target (funcall pick t-elem) :depth (1+ (problem-depth p))
                               :projected t))))
-    (let ((*library* '())) (advance sub (min budget 80000)))
+    (let ((*library* slib)) (advance sub (min budget 80000)))
     (when (and (null (problem-solution sub)) (problem-held sub) (not (fit-strict (problem-held sub))))
       (finalize sub))
     (let ((fsol (problem-solution sub)))
@@ -220,20 +224,17 @@ fibre DEPENDENCY to 1.0."
 
 (defun try-one-dual-chart (p dc in-terms in-cols target n budget ledger)
   (let ((dtarg (apply-seq-chart-col (dual-chart-phi dc) target n ledger)))
-    (when dtarg
-      (dolist (dual-ins-p '(t nil))
-        (let ((dins (if dual-ins-p
-                        (mapcar (lambda (c) (apply-seq-chart-col (dual-chart-phi dc) c n ledger)) in-cols)
-                        in-cols)))
-          (when (every #'identity dins)
-            (multiple-value-bind (dep groups ngroups dpos t-elem in-elems)
-                (exploded-fiber-dep dins dtarg n ledger)
-              (when (and (= dep 1)
-                         (if (= 1 (length in-terms))
-                             (< ngroups (floor (* 3 dpos) 4))
-                             (< ngroups (- dpos 2)))
-                         (solve-dual-fiber p dc in-terms dual-ins-p t-elem in-elems groups ngroups budget))
-                (return t)))))))))
+    (dolist (dual-ins-p (and dtarg '(t nil)))
+      (let ((dins (if dual-ins-p
+                      (mapcar (lambda (c) (apply-seq-chart-col (dual-chart-phi dc) c n ledger)) in-cols)
+                      in-cols)))
+        (when (every #'identity dins)
+          (multiple-value-bind (dep groups ngroups dpos t-elem in-elems)
+              (exploded-fiber-dep dins dtarg n ledger)
+            (when (and (= dep 1)
+                       (< ngroups (if (= 1 (length in-terms)) (floor (* 3 dpos) 4) (- dpos 2)))
+                       (solve-dual-fiber p dc in-terms dual-ins-p t-elem in-elems groups ngroups budget))
+              (return t))))))))
 
 (defun step-dual-charts (p seq-leaves target n budget)
   (let ((charts (scope-dual-charts))

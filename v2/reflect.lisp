@@ -46,23 +46,13 @@ a space with one row for each group, in the order in which the groups first appe
 columns, which are the keys, then COUNT, the number of rows in the group, then the sums. The
 third value is the map from the N rows to the rows of the table. A cell of SUMS must be a number."
   (multiple-value-bind (groups count) (group-rows (mapcar #'cdr keys) n)
-    (flet ((gathered (column reduce)
-             (map 'simple-vector reduce (collect groups count column))))
+    (flet ((gathered (column fn) (map 'simple-vector fn (collect groups count column))))
       (values (make-space count :name :groups)
-              (append (loop for (variable . column) in keys
-                            ;; every row of a group has the same cell here: the first stands for all
-                            collect (cons variable
-                                          (let ((cells (make-array count :initial-element nil))
-                                                (filled (make-array count :initial-element nil)))
-                                            (dotimes (r n cells)
-                                              (let ((g (svref groups r)))
-                                                (unless (svref filled g)
-                                                  (setf (svref filled g) t (svref cells g) (svref column r))))))))
+              (append (mapcar (lambda (kc) (cons (car kc) (gathered (cdr kc) (lambda (cs) (svref cs 0))))) keys)
                       (list (cons (var 'count :int)
                                   (let ((counts (make-array count :initial-element 0)))
                                     (dotimes (r n counts) (incf (svref counts (svref groups r)))))))
-                      (loop for (variable . column) in sums
-                            collect (cons variable (gathered column (lambda (cells) (reduce #'+ cells))))))
+                      (mapcar (lambda (sc) (cons (car sc) (gathered (cdr sc) (lambda (cs) (reduce #'+ cs))))) sums))
               groups))))
 
 ;;; --- what a problem is asked for, and how it was posed ---
@@ -178,16 +168,13 @@ root's accepted program (claim_c_audit.md section 2, section 6 Step 0)."
          (root-subs (make-array np :initial-element nil))
          (on (make-array np :initial-element nil)))
     (dotimes (p np on)
-      (when (and (= 1 (svref outcome p)) (not (none-p (svref ans p))))
-        (let ((fill (hole-fill-term (svref req p) (svref ans p)))
-              (par (svref parent p)))
-          (cond ((none-p par)
-                 (when fill
-                   (setf (svref on p) t
-                         (svref root-subs p) (collect-subterms fill))))
-                ((and fill (svref on par) (gethash fill (svref root-subs par)))
-                 (setf (svref on p) t
-                       (svref root-subs p) (svref root-subs par)))))))))
+      (let* ((par (svref parent p))
+             (fill (and (= 1 (svref outcome p)) (not (none-p (svref ans p)))
+                        (hole-fill-term (svref req p) (svref ans p)))))
+        (cond ((and fill (none-p par))
+               (setf (svref on p) t (svref root-subs p) (collect-subterms fill)))
+              ((and fill (svref on par) (gethash fill (svref root-subs par)))
+               (setf (svref on p) t (svref root-subs p) (svref root-subs par))))))))
 
 (defun problem-roots-and-vars (np parent req ans on-p)
   "Compute (VALUES ROOT-OF ROOT-VARS TOTAL-SOLVED-ROOTS) across settled :PROBLEMS rows."
@@ -196,31 +183,25 @@ root's accepted program (claim_c_audit.md section 2, section 6 Step 0)."
         (solved-roots 0))
     (dotimes (p np (values root-of root-vars solved-roots))
       (let ((par (svref parent p)))
-        (if (none-p par)
+        (if (not (none-p par))
+            (setf (svref root-of p) (svref root-of par) (svref root-vars p) (svref root-vars par))
             (let ((fill (and (svref on-p p) (hole-fill-term (svref req p) (svref ans p)))))
               (setf (svref root-of p) p)
-              (when fill
-                (incf solved-roots)
-                (setf (svref root-vars p) (term-variables fill))))
-            (setf (svref root-of p) (svref root-of par)
-                  (svref root-vars p) (svref root-vars par)))))))
+              (when fill (incf solved-roots) (setf (svref root-vars p) (term-variables fill)))))))))
 
 (defun joint-anonymize-terms (terms root-vars &key (max-places 2))
   "Replace free variables of TERMS that belong to ROOT-VARS with positional placeholders $0, $1 in
 order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C). Returns
 (VALUES ANON-TERMS PLACE-SPECS), or NIL if any term contains holes or > MAX-PLACES root variables."
   (when (some #'term-holes terms) (return-from joint-anonymize-terms nil))
-  (let ((rvars '()))
-    (dolist (tm terms)
-      (dolist (v (term-variables tm))
-        (when (and (member v root-vars :test #'eq) (not (member v rvars :test #'eq)))
-          (push v rvars))))
-    (setf rvars (nreverse rvars))
-    (when (> (length rvars) max-places) (return-from joint-anonymize-terms nil))
-    (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
-           (subst (mapcar #'cons rvars places)))
-      (values (if subst (mapcar (lambda (tm) (substitute-term tm subst)) terms) terms)
-              (loop for pv in places collect (list (term-head pv) (term-type pv)))))))
+  (let* ((fvars (remove-duplicates (mapcan (lambda (tm) (copy-list (term-variables tm))) terms)
+                                   :test #'eq :from-end t))
+         (rvars (remove-if-not (lambda (v) (member v root-vars :test #'eq)) fvars)))
+    (when (<= (length rvars) max-places)
+      (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
+             (subst (mapcar #'cons rvars places)))
+        (values (if subst (mapcar (lambda (tm) (substitute-term tm subst)) terms) terms)
+                (mapcar (lambda (pv) (list (term-head pv) (term-type pv))) places))))))
 
 (defun anonymize-term (term root-vars)
   "Anonymize a single candidate TERM against ROOT-VARS into (VALUES ANON-TERM PLACE-SPECS)."
@@ -229,11 +210,11 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
 
 (defun place-specs-of-anon (anon-tm)
   "Recover sorted ($k type) place specifications directly from an anonymized (:TERM T) cell."
-  (let ((used '()))
-    (dolist (v (term-variables anon-tm))
-      (when (and (place-var-p v) (not (assoc (term-head v) used)))
-        (push (list (term-head v) (term-type v)) used)))
-    (sort used #'string< :key (lambda (s) (symbol-name (first s))))))
+  (sort (remove-duplicates
+         (mapcar (lambda (v) (list (term-head v) (term-type v)))
+                 (remove-if-not #'place-var-p (term-variables anon-tm)))
+         :key #'first)
+        #'string< :key (lambda (s) (symbol-name (first s)))))
 
 ;;; --- Unnested (:TERM T) answer space (plan_v2c.md §5.4; claim_c_audit.md §4 "Of answers") ---
 ;;;
@@ -243,23 +224,32 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
 ;;; spine columns (TERM, ANON, ARG0, ARG1), so NAMES-USED, REFLECT-READINGS, and REFLECT-SKELETONS
 ;;; all read one flat store table via SUBSPACE, GROUP-ROWS, and TALLY.
 
+(defun emit-subterm-node (sub top-p seen pid rid sem-path rvars dedup-p rows-box)
+  (when (and seen (gethash sub seen)) (return-from emit-subterm-node nil))
+  (if seen (setf (gethash sub seen) t))
+  (push (list pid rid sem-path top-p
+              (if (eq :app (term-kind sub)) (op-name (term-head sub)))
+              sub (or (and dedup-p (anonymize-term sub rvars)) *none*))
+        (car rows-box))
+  (case (term-kind sub)
+    (:app (dolist (a (term-args sub))
+            (emit-subterm-node a nil seen pid rid sem-path rvars dedup-p rows-box)))
+    (:lam (emit-subterm-node (term-body sub) nil seen pid rid sem-path rvars dedup-p rows-box))))
+
 (defun unnest-subterm-tree (fill sem-path pid rid rvars dedup-p rows-box)
-  (let ((seen (and dedup-p (make-hash-table :test 'eq))))
-    (labels ((emit (sub inner-bound top-p)
-               (when (or (null seen) (not (gethash sub seen)))
-                 (when seen (setf (gethash sub seen) t))
-                 (let* ((args (and (eq :app (term-kind sub)) (term-args sub)))
-                        (scoped (null (intersection (term-variables sub) inner-bound :test #'eq)))
-                        (anon (and dedup-p (or (anonymize-term sub rvars) *none*))))
-                   (push (list pid rid sem-path top-p scoped
-                               (if (eq :app (term-kind sub)) (op-name (term-head sub)) nil)
-                               sub (or anon *none*)
-                               (or (first args) *none*) (or (second args) *none*))
-                         (car rows-box)))
-                 (case (term-kind sub)
-                   (:app (dolist (a (term-args sub)) (emit a inner-bound nil)))
-                   (:lam (emit (term-body sub) (append (term-head sub) inner-bound) nil))))))
-      (emit fill '() t))))
+  (emit-subterm-node fill t (if dedup-p (make-hash-table :test 'eq))
+                     pid rid sem-path rvars dedup-p rows-box))
+
+(defun unnest-one-problem-fill (p fill sem rid rv roots-only dedup-per-fill rows-box)
+  (unless fill (return-from unnest-one-problem-fill nil))
+  (unnest-subterm-tree fill sem p rid rv dedup-per-fill rows-box)
+  (when (and (not roots-only) (null sem) (eq :app (term-kind fill))
+             (eq 'tabulate (op-name (term-head fill))))
+    (unnest-subterm-tree (first (term-args fill)) '((tabulate . ?n)) p rid rv t rows-box)
+    (let ((fn (second (term-args fill))))
+      (if (and (eq :lam (term-kind fn)) (= 1 (length (term-head fn)))
+               (eq 'v0 (term-head (first (term-head fn)))))
+          (unnest-subterm-tree (term-body fn) '((tabulate . ?e)) p rid rv t rows-box)))))
 
 (defun unnest-answer-subterms (record &key roots-only (dedup-per-fill t) (ledger (make-ledger)))
   "Unnest ON-ANSWER-PATH hole-fill (:TERM T) cells of RECORD into a flat :SUBTERMS store space.
@@ -275,24 +265,14 @@ Returns (VALUES SPACE COLUMNS PATHS OP-NAMES SOLVED-ROOTS)."
            (rows-box (list '())))
       (multiple-value-bind (root-of root-vars solved-roots)
           (problem-roots-and-vars np parent req ans on-p)
-        (dotimes (p np)
-          (when (and (svref on-p p) (or (not roots-only) (none-p (svref parent p))))
-            (let ((fill (hole-fill-term (svref req p) (svref ans p))))
-              (when fill
-                (let ((sem (semantic-path-chain (aref paths-vec (svref path-col p))))
-                      (rid (svref root-of p)) (rv (svref root-vars p)))
-                  (unnest-subterm-tree fill sem p rid rv dedup-per-fill rows-box)
-                  (when (and (not roots-only) (null sem)
-                             (eq :app (term-kind fill)) (eq 'tabulate (op-name (term-head fill))))
-                    (unnest-subterm-tree (first (term-args fill)) '((tabulate . ?n)) p rid rv t rows-box)
-                    (let ((fn (second (term-args fill))))
-                      (when (and (eq :lam (term-kind fn)) (= 1 (length (term-head fn)))
-                                 (eq 'v0 (term-head (first (term-head fn)))))
-                        (unnest-subterm-tree (term-body fn) '((tabulate . ?e)) p rid rv t rows-box)))))))))
-        (let* ((rows (nreverse (car rows-box)))
-               (m (length rows))
-               (raw-ops (mapcar #'sixth rows))
-               (present-ops (remove nil raw-ops)))
+        (loop for p below np
+              when (svref on-p p) when (or (not roots-only) (none-p (svref parent p))) do
+                (unnest-one-problem-fill p (hole-fill-term (svref req p) (svref ans p))
+                                         (semantic-path-chain (aref paths-vec (svref path-col p)))
+                                         (svref root-of p) (svref root-vars p)
+                                         roots-only dedup-per-fill rows-box))
+        (let* ((rows (nreverse (car rows-box))) (m (length rows))
+               (raw-ops (mapcar #'fifth rows)) (present-ops (remove nil raw-ops)))
           (charge ledger :reflect (max 1 m))
           (multiple-value-bind (path-ids paths) (coded (mapcar #'third rows))
             (multiple-value-bind (op-codes op-names) (coded present-ops :test #'eq)
@@ -304,12 +284,9 @@ Returns (VALUES SPACE COLUMNS PATHS OP-NAMES SOLVED-ROOTS)."
                               (cons (var 'root (list :row problems)) (map 'simple-vector #'second rows))
                               (cons (var 'path :int) path-ids)
                               (cons (var 'fill :bool) (map 'simple-vector #'fourth rows))
-                              (cons (var 'scoped :bool) (map 'simple-vector #'fifth rows))
                               (cons (var 'head :int) head-col)
-                              (cons (var 'term '(:term t)) (map 'simple-vector #'seventh rows))
-                              (cons (var 'anon '(:term t)) (map 'simple-vector #'eighth rows))
-                              (cons (var 'arg0 '(:term t)) (map 'simple-vector #'ninth rows))
-                              (cons (var 'arg1 '(:term t)) (map 'simple-vector #'tenth rows)))
+                              (cons (var 'term '(:term t)) (map 'simple-vector #'sixth rows))
+                              (cons (var 'anon '(:term t)) (map 'simple-vector #'seventh rows)))
                         paths op-names solved-roots)))))))))
 
 (defun names-used (record &key (ledger (make-ledger)))
@@ -322,19 +299,17 @@ unnested (:TERM T) :SUBTERMS store space (plan section 5.4, section 7.4; claim_c
     (let* ((head (column-named 'head sub-cols))
            (apps (nth-value 1 (subspace sub-space (map 'simple-vector (lambda (h) (>= h 0)) head)
                                         :name :app-nodes))))
-      (if (zerop (length apps))
-          '()
-          (multiple-value-bind (table tcols)
-              (tally (list (cons (var 'head :int) (reindex apps head))) '() (length apps))
-            (declare (ignore table))
-            (let ((codes (column-named 'head tcols))
-                  (counts (column-named 'count tcols)))
-              (sort (loop for code across codes for cnt across counts
-                          collect (cons (nth code op-names) cnt))
-                    (lambda (a b)
-                      (or (> (cdr a) (cdr b))
-                          (and (= (cdr a) (cdr b))
-                               (string< (symbol-name (car a)) (symbol-name (car b)))))))))))))
+      (when (zerop (length apps)) (return-from names-used '()))
+      (multiple-value-bind (table tcols)
+          (tally (list (cons (var 'head :int) (reindex apps head))) '() (length apps))
+        (declare (ignore table))
+        (let ((codes (column-named 'head tcols)) (counts (column-named 'count tcols)))
+          (sort (loop for code across codes for cnt across counts
+                      collect (cons (nth code op-names) cnt))
+                (lambda (a b)
+                  (or (> (cdr a) (cdr b))
+                      (and (= (cdr a) (cdr b))
+                           (string< (symbol-name (car a)) (symbol-name (car b))))))))))))
 
 (defun step-ledger (record)
   "Step 0 ledger reader (claim_c_audit.md section 2, section 3.4-3.5, section 6 Step 0): tallies
@@ -351,10 +326,8 @@ step-exclusive OWN cells by (KIND, ROUTE, WANTED) via TALLY, and sums exact answ
            (move (map 'simple-vector (lambda (r) (if (none-p r) -1 r)) sr))
            (on-p (on-answer-path problems pcols))
            (path-cells (loop for s below (space-n steps)
-                             for p = (svref sp s)
-                             for r = (svref sr s)
-                             when (and (svref on-p p)
-                                       (or (none-p r) (eql r (svref winner p))))
+                             for p = (svref sp s) and r = (svref sr s)
+                             when (svref on-p p) when (or (none-p r) (eql r (svref winner p)))
                                sum (svref own s)))
            (total-cells (reduce #'+ own)))
       (multiple-value-bind (kind kinds)
@@ -413,49 +386,34 @@ shared across all candidates so GROUP-ROWS canonicalization is order-independent
                           (setf (gethash key col-cache) (canonical-var-column v nrows))))))
 
 (defun informative-probe-vec-p (vec require-non-constant)
-  (let ((first-val *none*) (varied nil) (any-val nil))
-    (loop for v across vec
-          unless (status-p v)
-            do (setf any-val t)
-               (if (none-p first-val)
-                   (setf first-val v)
-                   (unless (cell= v first-val) (setf varied t))))
-    (and any-val (or (not require-non-constant) varied))))
+  (let ((vals (remove-if #'status-p vec)))
+    (and (plusp (length vals))
+         (or (not require-non-constant)
+             (some (lambda (v) (not (cell= v (svref vals 0)))) vals)))))
 
 (defun eval-probe-vector (term col-cache ledger &key (nrows 24) (require-non-constant t))
-  "Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space—column-wise via TERM-COLUMN when
-binder-free, otherwise via RUN-TERM—charging LEDGER (:REFLECT)."
-  (let* ((vcols (probe-var-columns (term-variables term) col-cache nrows))
-         (vec (if (binder-free-p term)
-                  (multiple-value-bind (col work)
-                      (term-column term (make-space nrows :name :probe) vcols)
-                    (charge ledger :reflect (max 1 work))
-                    col)
-                  (let ((out (make-array nrows)))
-                    (dotimes (r nrows out)
-                      (let ((env (loop for (nm . col) in vcols collect (cons nm (svref col r)))))
-                        (multiple-value-bind (val work) (run-term term env :fuel 20000)
-                          (charge ledger :reflect (max 1 work))
-                          (setf (svref out r) val))))))))
-    (and (informative-probe-vec-p vec require-non-constant) vec)))
+  "Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space, charging LEDGER (:REFLECT)."
+  (multiple-value-bind (col work)
+      (term-column term (make-space nrows :name :probe)
+                   (probe-var-columns (term-variables term) col-cache nrows)
+                   (make-hash-table :test 'eq) t)
+    (charge ledger :reflect (max 1 work))
+    (and (informative-probe-vec-p col require-non-constant) col)))
 
 (defun group-identical-term-items (items ledger)
   "Deduplicate ITEMS = ((TERM PLACES ROOT-ID) ...) in the store by GROUP-ROWS on their (:TERM T)
 column before probe evaluation (values.lisp hashes hash-consed TERM cells directly)."
   (let ((n (length items)))
-    (when (plusp n)
-      (let ((term-col (map 'simple-vector #'first items)))
-        (multiple-value-bind (groups ngroups) (group-rows (list term-col) n)
-          (charge ledger :reflect n)
-          (let ((rep-tm (make-array ngroups :initial-element nil))
-                (rep-pl (make-array ngroups :initial-element nil))
-                (roots (make-array ngroups :initial-element '())))
-            (loop for (tm pl rid) in items for i from 0
-                  for g = (svref groups i)
-                  do (unless (svref rep-tm g) (setf (svref rep-tm g) tm (svref rep-pl g) pl))
-                     (pushnew rid (svref roots g)))
-            (loop for g below ngroups
-                  collect (list (svref rep-tm g) (svref rep-pl g) (svref roots g)))))))))
+    (when (zerop n) (return-from group-identical-term-items nil))
+    (multiple-value-bind (groups ngroups) (group-rows (list (map 'simple-vector #'first items)) n)
+      (charge ledger :reflect n)
+      (let ((rep-tm (make-array ngroups :initial-element nil))
+            (rep-pl (make-array ngroups :initial-element nil))
+            (roots (make-array ngroups :initial-element '())))
+        (loop for (tm pl rid) in items for i from 0 for g = (svref groups i) do
+          (unless (svref rep-tm g) (setf (svref rep-tm g) tm (svref rep-pl g) pl))
+          (pushnew rid (svref roots g)))
+        (loop for g below ngroups collect (list (svref rep-tm g) (svref rep-pl g) (svref roots g)))))))
 
 (defun better-rep-term-p (cand-tm best-tm)
   (let ((cs (term-size cand-tm)) (bs (term-size best-tm)))
@@ -467,34 +425,27 @@ column before probe evaluation (values.lisp hashes hash-consed TERM cells direct
 (defun probe-canonicalize-same-type (items ledger col-cache &key (nrows 24) (require-non-constant t))
   "Quotient (:TERM T) ITEMS of one type first by exact (:TERM T) GROUP-ROWS and then by extensional
 GROUP-ROWS on NROWS probe columns, keeping the smallest deterministic AST representative."
-  (let ((evaled '()))
-    (dolist (entry (group-identical-term-items items ledger))
-      (let ((vec (eval-probe-vector (first entry) col-cache ledger
-                                    :nrows nrows :require-non-constant require-non-constant)))
-        (when vec (push (cons vec entry) evaled))))
-    (setf evaled (nreverse evaled))
+  (let ((evaled (loop for entry in (group-identical-term-items items ledger)
+                      for vec = (eval-probe-vector (first entry) col-cache ledger
+                                                   :nrows nrows :require-non-constant require-non-constant)
+                      when vec collect (cons vec entry))))
     (unless evaled (return-from probe-canonicalize-same-type nil))
     (let* ((m (length evaled))
            (arr (coerce evaled 'simple-vector))
            (obs-cols (loop for r below nrows
-                           collect (let ((c (make-array m)))
-                                     (dotimes (i m c) (setf (svref c i) (svref (car (svref arr i)) r)))))))
+                           collect (map 'simple-vector (lambda (e) (svref (car e) r)) arr))))
       (multiple-value-bind (groups ngroups) (group-rows obs-cols m)
         (charge ledger :reflect (* nrows m))
         (let ((best-tm (make-array ngroups :initial-element nil))
               (best-pl (make-array ngroups :initial-element nil))
               (roots (make-array ngroups :initial-element '()))
               (members (make-array ngroups :initial-element '())))
-          (dotimes (i m)
-            (destructuring-bind (vec tm places rids) (svref arr i)
-              (declare (ignore vec))
-              (let ((g (svref groups i)))
-                (push tm (svref members g))
-                (dolist (rid rids) (pushnew rid (svref roots g)))
-                (when (or (null (svref best-tm g)) (better-rep-term-p tm (svref best-tm g)))
-                  (setf (svref best-tm g) tm (svref best-pl g) places)))))
-          (loop for g below ngroups
-                for tm = (svref best-tm g)
+          (loop for (nil tm places rids) across arr for i from 0 for g = (svref groups i) do
+            (push tm (svref members g))
+            (setf (svref roots g) (union rids (svref roots g)))
+            (if (or (null (svref best-tm g)) (better-rep-term-p tm (svref best-tm g)))
+                (setf (svref best-tm g) tm (svref best-pl g) places)))
+          (loop for g below ngroups for tm = (svref best-tm g)
                 collect (list :term tm :sexp (term->sexp tm) :type (term-type tm)
                               :places (svref best-pl g) :roots (svref roots g)
                               :members (svref members g)
@@ -502,262 +453,345 @@ GROUP-ROWS on NROWS probe columns, keeping the smallest deterministic AST repres
 
 (defun probe-canonicalize (items ledger col-cache &key (nrows 24) (require-non-constant t))
   "Partition ITEMS by TERM-TYPE and canonicalize each type bucket via store GROUP-ROWS."
-  (let ((by-type (make-hash-table :test 'equal)) (types '()))
-    (dolist (it items)
-      (let ((tp (term-type (first it))))
-        (unless (nth-value 1 (gethash tp by-type)) (push tp types))
-        (push it (gethash tp by-type))))
-    (loop for tp in (nreverse types)
-          append (probe-canonicalize-same-type (nreverse (gethash tp by-type)) ledger col-cache
-                                               :nrows nrows :require-non-constant require-non-constant))))
+  (loop for tp in (remove-duplicates (mapcar (lambda (it) (term-type (first it))) items)
+                                     :test #'equal :from-end t)
+        append (probe-canonicalize-same-type
+                (remove-if-not (lambda (it) (equal (term-type (first it)) tp)) items)
+                ledger col-cache :nrows nrows :require-non-constant require-non-constant)))
 
-;;; --- Module 3A: Bottom-cut coordinate readings & landmarks over :SUBTERMS (claim_c_audit.md §4, §6 Step 3) ---
+;;; --- Stage 1: Unified *LIBRARY* extraction over :SUBTERMS (docs/coarsening_physics_and_biology.md §4.2) ---
+
+(declaim (ftype function define-entry))
 
 (defun scalar-reading-type-p (type)
-  (and (member (type-kind type) '(:int :bool :gf)) t))
-
-(defun uses-place-sequence-p (anon-tm)
-  (some (lambda (v) (and (place-var-p v) (seq-type-p (term-type v))))
-        (term-variables anon-tm)))
+  (typep (type-kind type) '(member :int :bool :gf)))
 
 (defun compound-place-reading-p (anon-tm)
-  "True when anonymized (:TERM T) cell ANON-TM references >= 1 place variable ($0, $1) and contracts
->= 2 variable-bearing levels of AST structure."
+  "True when anonymized (:TERM T) cell ANON-TM references >= 1 place variable ($0, $1), does not use
+a bare free integer parameter as an outer TABULATE/WHERE count, and contracts >= 2 AST levels."
   (and (some #'place-var-p (term-variables anon-tm))
        (eq :app (term-kind anon-tm))
+       (not (and (member (op-name (term-head anon-tm)) '(tabulate where))
+                 (place-var-p (first (term-args anon-tm)))))
        (some (lambda (a) (and (member (term-kind a) '(:app :lam)) (term-variables a)))
              (term-args anon-tm))))
 
-(defun rank-canonical-readings (canon-items total-roots min-tasks cap)
-  "Select readings with SUPPORT >= MIN-TASKS, ranked by support * (size - 1.5), capped at CAP."
-  (let* ((supported (remove-if (lambda (it) (< (getf it :support) min-tasks)) canon-items))
-         (scored (mapcar (lambda (it)
-                           (let* ((sup (getf it :support))
-                                  (sz (float (term-size (getf it :term)) 1d0))
-                                  (prior (/ (float sup 1d0) (max 1 total-roots)))
-                                  (score (* sup (max 0.5d0 (- sz 1.5d0)))))
-                             (list score sz (prin1-to-string (getf it :sexp))
-                                   (list :sexp (getf it :sexp) :type (getf it :type)
-                                         :places (getf it :places) :prior prior :support sup))))
-                         supported))
-         (sorted (sort scored (lambda (a b)
-                                (cond ((/= (first a) (first b)) (> (first a) (first b)))
-                                      ((/= (second a) (second b)) (< (second a) (second b)))
-                                      (t (string< (third a) (third b))))))))
-    (mapcar #'fourth (subseq sorted 0 (min cap (length sorted))))))
+(defun positional-landmark-term-p (tm places)
+  "True when unary sequence->scalar TERM computes a positional index/count coordinate via WHERE
+without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 Stage 1, Exp 3B)."
+  (and (= 1 (length places))
+       (seq-type-p (second (first places)))
+       (scalar-reading-type-p (term-type tm))
+       (let ((ops (term-operators tm)))
+         (and (member 'where ops :test #'eq) (not (member 'gather ops :test #'eq))))))
 
-(defun collect-subterm-readings (sub-space sub-cols paths)
-  "Scan flat :SUBTERMS columns (ANON, PATH, ROOT, FILL, SCOPED) into (VALUES LM-ITEMS RAW-BY-PATH)."
+(defun fresh-reflected-name (prefix counter)
+  (loop for k from counter
+        for sym = (intern (format nil "~a~d" prefix k) '#:lisploop2)
+        unless (gethash sym (kernel-opdefs *kernel*))
+          return (values sym (1+ k))))
+
+(defun entry-mdl-gain (support size arity)
+  "Two-part MDL net node savings across SUPPORT tasks: K * (S - (1 + A)) - (S + 4)
+(docs/coarsening_physics_and_biology.md §3.1 & §4.2-4.3)."
+  (- (* support (- size (+ 1d0 arity))) (+ size 4d0)))
+
+(defun rank-canonical-entries (canon-items min-tasks cap prefix replay-p seen-sexps)
+  "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs."
+  (let ((scored (loop for it in canon-items
+                      for sup = (getf it :support) and pl = (getf it :places) and sexp = (getf it :sexp)
+                      for sz = (float (term-size (getf it :term)) 1d0)
+                      for gain = (if replay-p (+ (* 1000d0 sup) (- 100d0 sz)) (entry-mdl-gain sup sz (length pl)))
+                      for req-sup = (if replay-p min-tasks (max min-tasks (1+ (length pl))))
+                      when (>= sup req-sup) when (<= 1 (length pl) 2) when (> gain 0d0)
+                      unless (gethash sexp seen-sexps)
+                        collect (cons (- gain (* 1d-4 sz)) it)))
+        (ctr 0))
+    (loop for (nil . it) in (subseq (sort scored #'> :key #'car) 0 (min cap (length scored)))
+          for tm = (getf it :term) and places = (getf it :places) and sexp = (getf it :sexp)
+          do (setf (gethash sexp seen-sexps) t)
+          collect (multiple-value-bind (nm next-c) (fresh-reflected-name prefix ctr)
+                    (setf ctr next-c)
+                    (make-entry :name nm :params places :returns (getf it :type) :program sexp
+                                :origin (cond (replay-p :replay)
+                                              ((positional-landmark-term-p tm places) :landmark)
+                                              (t :found))
+                                :work (getf it :roots) :evidence (float (getf it :support) 1d0)
+                                :note :reflected)))))
+
+(defun contains-lam-p (tm)
+  (and (term-p tm)
+       (or (eq :lam (term-kind tm))
+           (and (eq :app (term-kind tm)) (some #'contains-lam-p (term-args tm))))))
+
+(defun au-disagreement-var (a b bound pairs-box ctr-box)
+  (unless (and (equal (term-type a) (term-type b))
+               (not (member :lam (list (term-kind a) (term-kind b))))
+               (not (eq :fn (type-kind (term-type a))))
+               (null (intersection (append (term-variables a) (term-variables b)) bound :test #'eq)))
+    (throw 'au-fail nil))
+  (or (cdr (assoc (cons a b) (car pairs-box) :test #'equal))
+      (cdar (push (cons (cons a b)
+                        (var (intern (format nil "%AU~d" (incf (car ctr-box))) '#:lisploop2) (term-type a)))
+                  (car pairs-box)))))
+
+(defun sentinel-only-au-p (op xa ya)
+  "True when OP is TRY or FOLD and (XA, YA) differ on an OOB/empty-only sentinel default (§4.3.1)."
+  (let ((nm (op-name op)))
+    (or (and (eq nm 'try) (eq (first xa) (first ya)))
+        (and (eq nm 'fold) (not (eq (first xa) (first ya))) (eq :lam (term-kind (second xa)))
+             (not (member (first (term-head (second xa)))
+                          (term-variables (term-body (second xa))) :test #'eq))))))
+
+(defun au-walk (a b bound pairs-box ctr-box)
+  (cond ((eq a b) a)
+        ((and (eq :app (term-kind a)) (eq :app (term-kind b)) (eq (term-head a) (term-head b))
+              (not (sentinel-only-au-p (term-head a) (term-args a) (term-args b))))
+         (app-op (term-head a)
+                 (mapcar (lambda (x y) (au-walk x y bound pairs-box ctr-box))
+                         (term-args a) (term-args b))))
+        ((and (eq :lam (term-kind a)) (eq :lam (term-kind b)) (equal (term-head a) (term-head b)))
+         (lam (term-head a)
+              (au-walk (term-body a) (term-body b) (append (term-head a) bound) pairs-box ctr-box)))
+        (t (au-disagreement-var a b bound pairs-box ctr-box))))
+
+(defun curry-ternary-au (raw pairs)
+  (loop for ((a . b) . v) in pairs
+        append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
+                       (remove :const (list a b) :key #'term-kind :test-not #'eq))))
+
+(defun anti-unify-terms (t1 t2)
+  "Plotkin (1970) first-order anti-unification over hash-consed (:TERM T) cells T1 and T2
+(docs/coarsening_physics_and_biology.md §4.3 Stage 2): merges identical (SUB1 . SUB2) disagreements
+into shared variables, rejects inner binder capture, curries 3-hole patterns when one hole is a
+constant, and caps free arity at <= 2."
+  (unless (and (equal (term-type t1) (term-type t2))
+               (eq :app (term-kind t1)) (eq :app (term-kind t2))
+               (eq (term-head t1) (term-head t2)))
+    (return-from anti-unify-terms nil))
+  (let* ((pairs-box (list '())) (ctr-box (list 0))
+         (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
+         (nvars (if raw (length (term-variables raw)) 0))
+         (cands (cond ((<= 1 nvars 2) (list raw))
+                      ((= nvars 3) (curry-ternary-au raw (car pairs-box))))))
+    (loop for cand in cands
+          for pat = (anonymize-term cand (term-variables cand))
+          when pat when (>= (term-size pat) 5d0) when (compound-place-reading-p pat)
+            collect (cons pat (place-specs-of-anon pat)))))
+
+(defun pattern-matches-term-p (pat tm &optional bound (sbox (list '())))
+  "True when PAT (over $0, $1) matches TM consistently with zero inner binder capture."
+  (cond ((place-var-p pat)
+         (and (null (intersection (term-variables tm) bound :test #'eq))
+              (let ((hit (assoc pat (car sbox) :test #'eq)))
+                (if hit (eq (cdr hit) tm) (progn (push (cons pat tm) (car sbox)) t)))))
+        ((eq :app (term-kind pat))
+         (and (eq :app (term-kind tm)) (eq (term-head pat) (term-head tm))
+              (every (lambda (pa xa) (pattern-matches-term-p pa xa bound sbox))
+                     (term-args pat) (term-args tm))))
+        ((eq :lam (term-kind pat))
+         (and (eq :lam (term-kind tm)) (equal (term-head pat) (term-head tm))
+              (pattern-matches-term-p (term-body pat) (term-body tm) (append (term-head pat) bound) sbox)))
+        (t (eq pat tm))))
+
+(defun extract-au-items (pool min-au-tasks)
+  "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
+returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS tasks (§4.3 Stage 2)."
+  (let ((buckets (make-hash-table :test 'equal))
+        (pats (make-hash-table :test 'eq))
+        (out '()))
+    (loop for it in pool for tm = (first it)
+          when (eq :app (term-kind tm))
+            do (push it (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))
+    (maphash (lambda (k items)
+               (declare (ignore k))
+               (let* ((dedup (remove-duplicates (reverse items) :key #'first :test #'eq :from-end t))
+                      (uniq (subseq dedup 0 (min 20 (length dedup)))))
+                 (loop for (a . rest) on uniq do
+                   (loop for b in rest unless (eql (third a) (third b)) do
+                     (dolist (pp (anti-unify-terms (first a) (first b)))
+                       (setf (gethash (car pp) pats) (cdr pp)))))))
+             buckets)
+    (maphash (lambda (pat places)
+               (let ((rids (remove-duplicates
+                            (loop for (tm nil rid) in pool
+                                  when (equal (term-type pat) (term-type tm))
+                                  when (pattern-matches-term-p pat tm)
+                                    collect rid))))
+                 (when (>= (length rids) min-au-tasks)
+                   (dolist (rid rids) (push (list pat places rid) out)))))
+             pats)
+    out))
+
+(defun hof-coord-access-p (tm body)
+  (and (not (eq tm body)) (eq :app (term-kind tm))
+       (scalar-reading-type-p (term-type tm)) (<= (term-size tm) 10d0)
+       (some #'place-var-p (term-variables tm))
+       (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+         (or (member nm '(at length) :test #'eq)
+             (and (eq nm 'try) (eq :const (term-kind (second args)))
+                  (eq :app (term-kind (first args))) (eq 'at (op-name (term-head (first args)))))
+             (and (= 1 (length args)) (gethash nm (kernel-library-entries *kernel*)))))))
+
+(defun split-hof-spine (tm)
+  "Locate a unique inner (:LAM BVARS BODY) along TM's outer container/combinator spine
+(TABULATE, WHERE, GATHER+WHERE, SCAN, or composed *LIBRARY* calls; §4.3 Stage 2)."
+  (unless (and (eq :app (term-kind tm))
+               (not (member (op-name (term-head tm)) '(if try fold) :test #'eq)))
+    (return-from split-hof-spine nil))
+  (let ((largs (remove-if-not #'contains-lam-p (term-args tm))))
+    (when (= 1 (length largs))
+      (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
+        (multiple-value-bind (bvars body tag sub-b)
+            (if (eq :lam (term-kind larg))
+                (values (term-head larg) (term-body larg) '() (lambda (nb) (lam (term-head larg) nb)))
+                (split-hof-spine larg))
+          (when bvars
+            (values bvars body (cons (op-name (term-head tm)) tag)
+                    (lambda (nbody)
+                      (let ((nargs (copy-list (term-args tm))))
+                        (setf (nth pos nargs) (funcall sub-b nbody))
+                        (app-op-retyped (term-head tm) nargs))))))))))
+
+(defun collect-unary-hof-basis (sub body basis-box)
+  (cond ((hof-coord-access-p sub body) (pushnew sub (car basis-box) :test #'eq))
+        ((eq :var (term-kind sub))
+         (if (scalar-reading-type-p (term-type sub))
+             (pushnew sub (car basis-box) :test #'eq)
+             (throw 'bad-hof-basis nil)))
+        ((member (term-kind sub) '(:lam :hole)) (throw 'bad-hof-basis nil))
+        ((eq :app (term-kind sub))
+         (dolist (a (term-args sub)) (collect-unary-hof-basis a body basis-box)))))
+
+(defun extract-hof-basis (bvars body)
+  "Extract 1..3 scalar coordinate arguments for (CALL F ...) inside BODY."
+  (unless (and bvars (binder-free-p body) (scalar-reading-type-p (term-type body)))
+    (return-from extract-hof-basis nil))
+  (cond ((= 2 (length bvars))
+         (let ((all (remove-duplicates (append bvars (term-variables body)) :test #'eq :from-end t)))
+           (if (and (<= (length all) 3) (not (member body bvars :test #'eq))
+                    (every (lambda (v) (scalar-reading-type-p (term-type v))) all))
+               (values all nil))))
+        ((= 1 (length bvars))
+         (let* ((box (list '()))
+                (ok (catch 'bad-hof-basis (collect-unary-hof-basis body body box) t))
+                (basis (nreverse (car box))))
+           (if (and ok (<= 1 (length basis) 3) (not (member body basis :test #'eq)))
+               (values basis t))))))
+
+(defun register-hof-candidate (row g-map seen-sexps min-tasks groups)
+  (destructuring-bind (rid body basis sortable-p tag build orig) row
+    (let* ((cbasis (if sortable-p
+                       (sort (remove-duplicates (mapcar (lambda (g) (gethash g g-map g)) basis) :test #'eq)
+                             #'string< :key (lambda (g) (prin1-to-string (term->sexp g))))
+                       basis))
+           (ftype (fn-type (mapcar #'term-type cbasis) (term-type body)))
+           (fvar (var 'f ftype))
+           (built (ignore-errors (funcall build (apply #'app 'call fvar cbasis))))
+           (dvars (if built (remove fvar (term-variables built) :test #'eq))))
+      (unless (and built (<= 1 (length dvars) 2)) (return-from register-hof-candidate nil))
+      (multiple-value-bind (anons places) (joint-anonymize-terms (list built) dvars)
+        (let* ((htm (first anons)) (sexp (and htm (term->sexp htm)))
+               (deep-c (count 2d0 cbasis :key #'term-size :test #'<)))
+          (when (or (null htm) (gethash sexp seen-sexps)
+                    (and (equal tag '(tabulate)) (<= (term-size (first (term-args htm))) 2.1d0) (< deep-c 2))
+                    (and (equal tag '(gather where)) (null (cdr places)) (zerop deep-c)))
+            (return-from register-hof-candidate nil))
+          (let ((cur (gethash sexp groups))
+                (savings (+ (max 1d0 (- (term-size orig) (term-size body)))
+                            (reduce #'+ cbasis :key (lambda (g) (max 0d0 (- (term-size g) 1d0)))))))
+            (if cur
+                (pushnew rid (getf cur :roots) :test #'eql)
+                (setf (gethash sexp groups)
+                      (list :term htm :sexp sexp :type (term-type htm)
+                            :params (cons (list 'f ftype) places)
+                            :min-sup min-tasks :roots (list rid) :savings savings)))))))))
+
+(defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps)
+  "Discover 1-hole higher-order (:FN ...) container/combinator abstractions across solved ROOT items,
+canonicalizing coordinate accesses via PROBE-CANONICALIZE and installing them as ordinary *LIBRARY*
+ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.md §4.3 Stage 2)."
+  (let ((raw '()) (coord-items '()))
+    (loop for (anon places rid) in roots do
+      (multiple-value-bind (bvars body tag build) (split-hof-spine anon)
+        (multiple-value-bind (basis sortable-p) (extract-hof-basis bvars body)
+          (when basis
+            (dolist (g (and sortable-p basis)) (push (list g places rid) coord-items))
+            (push (list rid body basis sortable-p tag build anon) raw)))))
+    (unless raw (return-from extract-hof-entries '()))
+    (let ((g-map (make-hash-table :test 'eq))
+          (groups (make-hash-table :test 'equal))
+          (ctr 0))
+      (dolist (c (probe-canonicalize coord-items ledger probe-cache :require-non-constant t))
+        (dolist (m (getf c :members)) (setf (gethash m g-map) (getf c :term))))
+      (dolist (row (nreverse raw)) (register-hof-candidate row g-map seen-sexps min-tasks groups))
+      (let ((cands (loop for info being the hash-values of groups
+                         for sup = (length (getf info :roots))
+                         when (>= sup (getf info :min-sup))
+                           collect (cons (* sup (getf info :savings)) info))))
+        (loop for (nil . info) in (subseq (sort cands #'> :key #'car) 0 (min cap (length cands)))
+              do (setf (gethash (getf info :sexp) seen-sexps) t)
+              collect (multiple-value-bind (nm next-c) (fresh-reflected-name "HOF_" ctr)
+                        (setf ctr next-c)
+                        (make-entry :name nm :params (getf info :params) :returns (getf info :type)
+                                    :program (getf info :sexp) :origin :hof :work (getf info :roots)
+                                    :evidence (float (length (getf info :roots)) 1d0) :note :reflected)))))))
+
+(defun record-subterm-pool-item (anon places rid root-p ok-path boxes)
+  (let ((sz (term-size anon)) (min-sz (+ 4d0 (length places))) (item (list anon places rid)))
+    (if (and root-p (>= sz 3d0)) (push item (third boxes)))
+    (if (and ok-path (<= min-sz sz 26d0)) (push item (second boxes)))
+    (if (and ok-path (<= min-sz sz 26d0) (compound-place-reading-p anon)
+             (or root-p (and (scalar-reading-type-p (term-type anon)) (not (top-conditional-p anon)))))
+        (push item (first boxes)))))
+
+(defun collect-subterm-pools (sub-space sub-cols paths)
   (let ((prob-col (column-named 'problem sub-cols))
         (root-col (column-named 'root sub-cols))
         (path-col (column-named 'path sub-cols))
         (fill-col (column-named 'fill sub-cols))
-        (scoped-col (column-named 'scoped sub-cols))
         (anon-col (column-named 'anon sub-cols))
-        (lms '())
-        (by-path (make-hash-table :test 'equal)))
-    (dotimes (i (space-n sub-space) (values (nreverse lms) by-path))
-      (let ((anon (svref anon-col i))
-            (sem-path (nth (svref path-col i) paths)))
-        (when (and (term-p anon)
-                   (scalar-reading-type-p (term-type anon))
-                   (compound-place-reading-p anon)
-                   (notany (lambda (seg) (member (car seg) '(scan fold))) sem-path))
-          (let ((sz (term-size anon))
-                (rid (svref root-col i))
-                (top-p (svref fill-col i))
-                (places (place-specs-of-anon anon)))
-            (when (and (<= 4d0 sz 26d0)
-                       (uses-place-sequence-p anon)
-                       (every #'place-var-p (term-variables anon))
-                       (or (not (top-conditional-p anon))
-                           (and top-p (= (svref prob-col i) rid))))
-              (push (list anon places rid) lms))
-            (when (and (<= 3d0 sz 10d0)
-                       (svref scoped-col i)
-                       (or (not (top-conditional-p anon))
-                           (and top-p (equal sem-path '((tabulate . ?n))))))
-              (push (list anon places rid) (gethash sem-path by-path)))))))))
+        (boxes (list '() '() '())))
+    (loop for i below (space-n sub-space)
+          for anon = (svref anon-col i)
+          for places = (and (term-p anon) (every #'place-var-p (term-variables anon))
+                            (place-specs-of-anon anon))
+          when (<= 1 (length places) 2) do
+            (record-subterm-pool-item
+             anon places (svref root-col i)
+             (and (svref fill-col i) (= (svref prob-col i) (svref root-col i)))
+             (notany (lambda (seg) (member (car seg) '(scan fold))) (nth (svref path-col i) paths))
+             boxes))
+    (values (nreverse (first boxes)) (nreverse (second boxes)) (nreverse (third boxes)))))
 
-(defun reflect-readings (record &key (min-tasks 2) (max-per-path 12) (max-landmarks 12)
-                                  (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
-  "Harvest canonicalized coordinate readings by PATH-CHAIN and root/sequence :LANDMARKS directly
-from RECORD's unnested (:TERM T) :SUBTERMS store space (claim_c_audit.md §§4, 6 Step 3)."
-  (multiple-value-bind (sub-space sub-cols paths op-names solved-roots)
-      (unnest-answer-subterms record :ledger ledger)
-    (declare (ignore op-names))
-    (multiple-value-bind (lm-items raw-by-path)
-        (collect-subterm-readings sub-space sub-cols paths)
-      (let ((readings-ht (make-hash-table :test 'equal))
-            (lms (rank-canonical-readings
-                  (probe-canonicalize lm-items ledger probe-cache)
-                  solved-roots min-tasks max-landmarks)))
-        (when lms (setf (gethash :landmarks readings-ht) lms))
-        (maphash (lambda (path raw)
-                   (let ((kept (rank-canonical-readings
-                                (probe-canonicalize (nreverse raw) ledger probe-cache)
-                                solved-roots min-tasks max-per-path)))
-                     (when kept (setf (gethash path readings-ht) kept))))
-                 raw-by-path)
-        (values readings-ht ledger)))))
+(defun reflect-library-entries (record &key (min-tasks 2) (au-min-tasks 3) (max-entries 16)
+                                         (max-hof 12) (replay-min-tasks 1) (max-replay 32)
+                                         (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
+  "Extract canonicalized multi-task subterms/landmarks, arity-<=2 anti-unified operators, 1-hole
+higher-order (:FN ...) abstractions, and Step-1 replay entries directly as *LIBRARY* ENTRY structs
+(docs/coarsening_physics_and_biology.md §4.2 Stage 1 & §4.3 Stage 2)."
+  (multiple-value-bind (sub-space sub-cols paths) (unnest-answer-subterms record :ledger ledger)
+    (multiple-value-bind (shared au-pool roots) (collect-subterm-pools sub-space sub-cols paths)
+      (let ((seen-sexps (make-hash-table :test 'equal)))
+        (dolist (nm *library*)
+          (let ((e (gethash nm (kernel-library-entries *kernel*))))
+            (if (and e (entry-program e)) (setf (gethash (entry-program e) seen-sexps) t)))
+          (loop for def in (gethash nm (kernel-opdefs *kernel*))
+                for ar = (length (opdef-args def))
+                when (in-scope-p def) when (<= 1 ar 2)
+                  do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
+        (let* ((all-shared (append shared (extract-au-items au-pool (max min-tasks au-min-tasks))))
+               (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
+                                              min-tasks max-entries "REF_" nil seen-sexps))
+               (hofs (if (plusp max-hof)
+                         (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps)))
+               (reps (if (and replay-min-tasks (plusp max-replay))
+                         (rank-canonical-entries
+                          (probe-canonicalize roots ledger probe-cache :require-non-constant nil)
+                          replay-min-tasks max-replay "REP_" t seen-sexps))))
+          (values (append multi hofs reps) ledger))))))
 
-;;; --- Module 3C: Two-boundary leaf-restricted TABULATE skeletons over :SUBTERMS (claim_c_audit.md §4) ---
-
-(defun atomic-coord-access-p (tm elem-tm root-vars)
-  (and (not (eq tm elem-tm)) (eq :app (term-kind tm)) (binder-free-p tm) (null (term-holes tm))
-       (let ((name (op-name (term-head tm))) (args (term-args tm)))
-         (or (and (eq name 'at) (<= (term-size tm) 9d0)
-                  (intersection (term-variables (first args)) root-vars :test #'eq))
-             (and (eq name 'try) (<= (term-size tm) 10d0)
-                  (eq :const (term-kind (second args)))
-                  (eq :app (term-kind (first args)))
-                  (eq 'at (op-name (term-head (first args))))
-                  (intersection (term-variables (first (term-args (first args))))
-                                root-vars :test #'eq))))))
-
-(defun extract-element-basis (elem-tm root-vars)
-  "Top-down coordinate access basis G(X, v0) of ELEM-TM (1..3 scalar leaves), or NIL if trivial."
-  (let ((basis '()) (bad nil))
-    (labels ((walk (tm)
-               (unless bad
-                 (cond ((atomic-coord-access-p tm elem-tm root-vars)
-                        (pushnew tm basis :test #'eq))
-                       ((and (eq :app (term-kind tm)) (eq 'length (op-name (term-head tm)))
-                             (member (first (term-args tm)) root-vars :test #'eq))
-                        (pushnew tm basis :test #'eq))
-                       ((eq :var (term-kind tm))
-                        (if (seq-type-p (term-type tm))
-                            (setf bad t)
-                            (pushnew tm basis :test #'eq)))
-                       ((member (term-kind tm) '(:lam :hole)) (setf bad t))
-                       ((eq :app (term-kind tm)) (mapc #'walk (term-args tm)))))))
-      (walk elem-tm))
-    (setf basis (nreverse basis))
-    (and (not bad) (<= 1 (length basis) 3)
-         (not (member elem-tm basis :test #'eq))
-         (every (lambda (g) (scalar-reading-type-p (term-type g))) basis)
-         basis)))
-
-(defun nontrivial-skeleton-p (len-tm basis)
-  "Audit §3.3 & §9.5 Row 4: reject bare (TABULATE (LENGTH $0) ...) wrappers without >= 2 genuine coordinate cuts."
-  (let ((savings (loop for g in basis sum (max 0d0 (- (term-size g) 1d0))))
-        (deep-g (count-if (lambda (g) (> (term-size g) 2d0)) basis)))
-    (or (and (> (term-size len-tm) 2.1d0) (>= savings 2d0))
-        (and (>= deep-g 2) (>= savings 4d0)))))
-
-(defun parse-subterm-skeleton-row (root-id fill-tm len-tm fn-tm)
-  "Extract jointly anonymized (ROOT-ID ELEM-TYPE ANON-L ANON-GS PLACES) from a root TABULATE row of :SUBTERMS."
-  (let* ((root-vars (term-variables fill-tm))
-         (bvars (and (term-p fn-tm) (eq :lam (term-kind fn-tm)) (term-head fn-tm)))
-         (elem-tm (and (= 1 (length bvars)) (eq 'v0 (term-head (first bvars))) (term-body fn-tm)))
-         (basis (and elem-tm (term-p len-tm) (binder-free-p len-tm)
-                     (extract-element-basis elem-tm root-vars))))
-    (when (and basis (nontrivial-skeleton-p len-tm basis))
-      (multiple-value-bind (anons places) (joint-anonymize-terms (cons len-tm basis) root-vars)
-        (when anons
-          (list root-id (term-type elem-tm) (first anons) (rest anons) places))))))
-
-(defun index-canonical-members (canon-items)
-  (let ((table (make-hash-table :test 'eq)))
-    (dolist (c canon-items table)
-      (dolist (m (getf c :members)) (setf (gethash m table) c)))))
-
-(defun actual-skeleton-places (lc g-sorted)
-  "Place specs ($0, $1) that actually occur free in canonical length LC or basis G-SORTED."
-  (let ((used '()))
-    (dolist (tm (cons (getf lc :term) (mapcar (lambda (c) (getf c :term)) g-sorted)))
-      (dolist (v (term-variables tm))
-        (when (and (place-var-p v) (not (assoc (term-head v) used)))
-          (push (list (term-head v) (term-type v)) used))))
-    (sort used #'string< :key (lambda (s) (symbol-name (first s))))))
-
-(defun group-canonical-skeletons (raw-skels l-map g-map)
-  (let ((groups (make-hash-table :test 'equal)))
-    (dolist (it raw-skels groups)
-      (destructuring-bind (rid elem-type ltm gs places) it
-        (declare (ignore places))
-        (let ((lc (gethash ltm l-map))
-              (gcs (loop for g in gs for gc = (gethash g g-map) unless gc return nil collect gc)))
-          (when (and lc gcs)
-            (let* ((g-sorted (sort (remove-duplicates (copy-list gcs) :test #'eq)
-                                   #'string< :key (lambda (c) (prin1-to-string (getf c :sexp)))))
-                   (key (list elem-type (getf lc :sexp) (mapcar (lambda (c) (getf c :sexp)) g-sorted)))
-                   (cur (gethash key groups)))
-              (if cur
-                  (pushnew rid (getf cur :roots))
-                  (setf (gethash key groups)
-                        (list :elem-type elem-type :len (getf lc :sexp) :len-term (getf lc :term)
-                              :leaves (mapcar (lambda (c) (getf c :sexp)) g-sorted)
-                              :leaf-types (mapcar (lambda (c) (getf c :type)) g-sorted)
-                              :places (actual-skeleton-places lc g-sorted)
-                              :roots (list rid)
-                              :savings (+ (max 0d0 (- (term-size (getf lc :term)) 2d0))
-                                          (loop for c in g-sorted
-                                                sum (max 0d0 (- (term-size (getf c :term)) 1d0))))))))))))))
-
-(defun reflect-skeletons (record &key (min-tasks 2) (max-skeletons 12)
-                                   (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
-  "Discover recurring two-boundary leaf-restricted TABULATE skeletons (L(X), G(X)) from root rows
-of RECORD's unnested (:TERM T) :SUBTERMS store space (claim_c_audit.md §4)."
-  (multiple-value-bind (sub-space sub-cols paths op-names solved-roots)
-      (unnest-answer-subterms record :roots-only t :ledger ledger)
-    (declare (ignore paths))
-    (let ((tab-code (position 'tabulate op-names :test #'eq))
-          (root-col (column-named 'root sub-cols))
-          (fill-col (column-named 'fill sub-cols))
-          (head-col (column-named 'head sub-cols))
-          (term-col (column-named 'term sub-cols))
-          (arg0-col (column-named 'arg0 sub-cols))
-          (arg1-col (column-named 'arg1 sub-cols))
-          (raw-skels '()))
-      (when tab-code
-        (dotimes (i (space-n sub-space))
-          (when (and (svref fill-col i) (= tab-code (svref head-col i)))
-            (let ((parsed (parse-subterm-skeleton-row (svref root-col i) (svref term-col i)
-                                                      (svref arg0-col i) (svref arg1-col i))))
-              (when parsed (push parsed raw-skels))))))
-      (unless raw-skels (return-from reflect-skeletons (values '() ledger)))
-      (let* ((l-map (index-canonical-members
-                     (probe-canonicalize
-                      (loop for (rid nil ltm nil pl) in raw-skels collect (list ltm pl rid))
-                      ledger probe-cache :require-non-constant nil)))
-             (g-map (index-canonical-members
-                     (probe-canonicalize
-                      (loop for (rid nil nil gs pl) in raw-skels
-                            append (loop for g in gs collect (list g pl rid)))
-                      ledger probe-cache :require-non-constant t)))
-             (groups (group-canonical-skeletons (nreverse raw-skels) l-map g-map))
-             (out '()))
-        (maphash (lambda (k v)
-                   (declare (ignore k))
-                   (let ((sup (length (getf v :roots)))
-                         (need (if (> (term-size (getf v :len-term)) 2.1d0)
-                                   min-tasks
-                                   (max 4 min-tasks))))
-                     (when (>= sup need)
-                       (push (list :len (getf v :len) :leaves (getf v :leaves)
-                                   :leaf-types (getf v :leaf-types) :elem-type (getf v :elem-type)
-                                   :places (getf v :places) :support sup
-                                   :prior (/ (float sup 1d0) (max 1 solved-roots))
-                                   :score (* sup (max 1d0 (getf v :savings))))
-                             out))))
-                 groups)
-        (setf out (sort out #'> :key (lambda (s) (getf s :score))))
-        (values (subseq out 0 (min max-skeletons (length out))) ledger)))))
-
-;;; --- Audit Step 2: Store-derived Simon-Kadane route ratios & per-path operator scope (claim_c_audit.md §6 Step 2;
-;;;     claim_c_phase3_4_second_audit.md §§8.1, 10 D4) ---
-;;;
-;;; Replaces the three-route *DEFERRED-ROUTES* list with one store table over :PROBLEMS, :STEPS, and
-;;; :SUBTERMS:
-;;;   1. Every route RKEY at semantic PATH (including per-function (:AGGREGATE F) entries read off
-;;;      :PROBLEMS CONSTRUCT so newly learned *LIBRARY* functions never inherit another aggregate's
-;;;      history) gets a Simon-Kadane efficiency score P(win | PATH, RKEY) / calibrated-cost.
-;;;      Target-less routes start from prior win weight 1/4 (reproducing D4's 4x default prior when
-;;;      empty) and move down toward 1x where they win or up to 12x/24x where other routes win.
-;;;   2. Every semantic PATH with >= 3 solved problems records (:OPS . PATH) -> #(OP1 OP2 ...) from
-;;;      TALLY over :SUBTERMS, plus :SEEN-SCOPE -> #(NAME ...), so LEAF-ROUTE tries empirically active
-;;;      and newly learned *LIBRARY* operators in pass 1 and falls back to the full grammar in pass 2.
+;;; --- Store-derived count multipliers & per-path operator scope (docs/coarsening_physics_and_biology.md §4.2) ---
 
 (defun targetless-route-key-p (rkey)
   (or (member rkey '(:fold :aggregate :select))
@@ -765,221 +799,346 @@ of RECORD's unnested (:TERM T) :SUBTERMS store space (claim_c_audit.md §4)."
 
 (defun aggregate-key-of-construct (construct)
   "When CONSTRUCT is (= ?h (F (TABULATE ...))) for a library aggregate F, return (:AGGREGATE F)."
-  (when (and (term-p construct) (eq :app (term-kind construct)))
-    (let ((inner (first (term-args construct))))
-      (when (and (term-p inner) (eq :app (term-kind inner)))
-        (let ((fname (op-name (term-head inner)))
-              (a0 (first (term-args inner))))
-          (when (and (term-p a0) (eq :app (term-kind a0))
-                     (eq 'tabulate (op-name (term-head a0))))
-            (list :aggregate fname)))))))
-
-(defun simon-kadane-efficiency (key wins rspent pred total-w prior-cells)
-  "Smoothed Simon-Kadane win-probability over calibrated cost ratio for KEY = (PATH . RKEY)
-(Simon & Kadane 1975; second audit section 8.1, section 10 D4). Exposure grows with SPENT / PRIOR-CELLS
-so routes that burn cells without winning decay smoothly while untried routes stay near their prior,
-and step calibration is floored at 1.0 so budget-truncated steps never receive a spurious discount."
-  (let* ((pw (if (targetless-route-key-p (cdr key)) 0.25d0 1.0d0))
-         (sp (float (gethash key rspent 0) 1d0))
-         (pr (float (gethash key pred 0) 1d0))
-         (p-win (/ (+ (gethash key wins 0) pw)
-                   (+ (float total-w 1d0) 4.0d0 (/ sp (float (max 1 prior-cells) 1d0)))))
-         (cal (min 8.0d0 (max 1.0d0 (/ (+ sp prior-cells) (+ (max 1.0d0 pr) prior-cells))))))
-    (/ p-win cal)))
+  (let* ((inner (if (and (term-p construct) (eq :app (term-kind construct))) (first (term-args construct))))
+         (a0 (if (and (term-p inner) (eq :app (term-kind inner))) (first (term-args inner)))))
+    (if (and (term-p a0) (eq :app (term-kind a0)) (eq 'tabulate (op-name (term-head a0))))
+        (list :aggregate (op-name (term-head inner))))))
 
 (defun reflect-scope-vectors (record policy ledger)
   "Populate (:OPS . PATH) -> #(USED-OP ...) and :SEEN-SCOPE -> #(SCOPE-OP ...) in POLICY by TALLY
 over :SUBTERMS (claim_c_audit.md section 6 Step 2)."
   (multiple-value-bind (sub-space sub-cols paths op-names)
       (unnest-answer-subterms record :dedup-per-fill t :ledger ledger)
-    (let ((known (loop for nm being the hash-keys of (kernel-opdefs *kernel*) collect nm)))
-      (setf (gethash :seen-scope policy)
-            (coerce (remove-duplicates (append *grammar* *library* known op-names) :test #'eq)
-                    'simple-vector)))
-    (let ((prob-col (column-named 'problem sub-cols))
+    (let ((known (loop for nm being the hash-keys of (kernel-opdefs *kernel*) using (hash-value defs)
+                       when (some #'in-scope-p defs) collect nm))
+          (prob-col (column-named 'problem sub-cols))
           (path-col (column-named 'path sub-cols))
           (fill-col (column-named 'fill sub-cols))
           (head-col (column-named 'head sub-cols))
           (path-probs (make-hash-table :test 'eql)))
-      (dotimes (i (space-n sub-space))
-        (when (svref fill-col i)
-          (pushnew (svref prob-col i) (gethash (svref path-col i) path-probs))))
-      (let ((apps (nth-value 1 (subspace sub-space
-                                         (map 'simple-vector (lambda (h) (>= h 0)) head-col)
+      (setf (gethash :seen-scope policy)
+            (coerce (remove-duplicates (append *grammar* *library* known op-names) :test #'eq) 'simple-vector))
+      (loop for i below (space-n sub-space) when (svref fill-col i)
+            do (pushnew (svref prob-col i) (gethash (svref path-col i) path-probs)))
+      (let ((apps (nth-value 1 (subspace sub-space (map 'simple-vector (lambda (h) (>= h 0)) head-col)
                                          :name :policy-apps))))
-        (when (plusp (length apps))
-          (multiple-value-bind (table tcols)
-              (tally (list (cons (var 'path :int) (reindex apps path-col))
-                           (cons (var 'head :int) (reindex apps head-col)))
-                     '() (length apps))
-            (declare (ignore table))
-            (let ((by-p (make-hash-table :test 'eql))
-                  (tp (column-named 'path tcols))
-                  (th (column-named 'head tcols))
-                  (tc (column-named 'count tcols)))
-              (dotimes (g (length tp))
-                (push (cons (nth (svref th g) op-names) (svref tc g))
-                      (gethash (svref tp g) by-p)))
-              (maphash (lambda (pid ops-alist)
-                         (when (>= (length (gethash pid path-probs)) 3)
-                           (let ((sorted (mapcar #'car (sort ops-alist #'> :key #'cdr))))
-                             (setf (gethash (cons :ops (nth pid paths)) policy)
-                                   (coerce sorted 'simple-vector)))))
-                       by-p))))))))
+        (when (zerop (length apps)) (return-from reflect-scope-vectors nil))
+        (multiple-value-bind (table tcols)
+            (tally (list (cons (var 'path :int) (reindex apps path-col))
+                         (cons (var 'head :int) (reindex apps head-col)))
+                   '() (length apps))
+          (declare (ignore table))
+          (let ((by-p (make-hash-table :test 'eql))
+                (tp (column-named 'path tcols)) (th (column-named 'head tcols)) (tc (column-named 'count tcols)))
+            (dotimes (g (length tp))
+              (push (cons (nth (svref th g) op-names) (svref tc g)) (gethash (svref tp g) by-p)))
+            (maphash (lambda (pid ops-alist)
+                       (if (>= (length (gethash pid path-probs)) 3)
+                           (setf (gethash (cons :ops (nth pid paths)) policy)
+                                 (coerce (mapcar #'car (sort ops-alist #'> :key #'cdr)) 'simple-vector))))
+                     by-p)))))))
 
-(defun record-aggregate-policy-stats (np parent-col construct-col path-col spent-col on-p paths-vec
-                                      seen-keys wins rspent pred)
-  "Tally per-function (:AGGREGATE F) wins and spent cells from :PROBLEMS CONSTRUCT rows."
-  (dotimes (p np)
-    (let ((par (svref parent-col p))
-          (akey (aggregate-key-of-construct (svref construct-col p))))
-      (when (and akey (not (none-p par)))
-        (let* ((path (semantic-path-chain (aref paths-vec (svref path-col par))))
-               (key (cons path akey))
-               (sp (svref spent-col p)))
-          (pushnew akey (gethash path seen-keys) :test #'equal)
-          (incf (gethash key rspent 0) sp)
-          (incf (gethash key pred 0) (max 1 sp))
-          (when (svref on-p p) (incf (gethash key wins 0))))))))
+(defun store-policy-multipliers (path-wins seen-keys wins rspent prior-cells max-mult policy)
+  (maphash (lambda (path total-w)
+             (block row
+               (when (< total-w 2) (return-from row))
+               (let ((cap-m (if (null path) (min 12 max-mult) max-mult)))
+                 (loop for rk in (remove-duplicates (append '(:fold :aggregate :select) (gethash path seen-keys))
+                                                    :test #'equal)
+                       when (targetless-route-key-p rk) do
+                         (let* ((key (cons path rk)) (w (gethash key wins 0)) (sp (gethash key rspent 0)))
+                           (setf (gethash key policy)
+                                 (if (plusp w)
+                                     (max 1 (min cap-m (round (* *targetless-route-prior* total-w) (* 4 w))))
+                                     (min cap-m (* *targetless-route-prior* (1+ (floor sp (max 1 prior-cells))))))))))))
+           path-wins))
 
 (defun reflect-policy (record &key (prior-cells 50000) (max-mult 24) (ledger (make-ledger)))
-  "Compute one store-derived table for choices inside a bank (claim_c_audit.md §6 Step 2; second
-audit §8.1, §10 D4): Simon-Kadane route multipliers across ALL routes at each semantic PATH (keying
-individual (:AGGREGATE F) library routes separately) plus (:OPS . PATH) pass-1 operator scope vectors.
-A multiplier is stored for every route seen. POLICY-ROUTE-MULTIPLIER reads it for target-less routes
-only, and every other route runs at 1."
+  "Compute empirical target-less route multipliers and (:OPS . PATH) pass-1 operator scope vectors
+from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADANE-EFFICIENCY; §4.2)."
   (multiple-value-bind (problems pcols steps scols) (derivation record)
     (let* ((np (space-n problems)) (ns (space-n steps))
-           (parent-col (column-named 'parent pcols))
-           (construct-col (column-named 'construct pcols))
-           (path-col (column-named 'path pcols))
-           (pspent-col (column-named 'spent pcols))
+           (parent-col (column-named 'parent pcols)) (construct-col (column-named 'construct pcols))
+           (path-col (column-named 'path pcols)) (pspent-col (column-named 'spent pcols))
            (win-col (column-named 'winner pcols))
-           (sprob (column-named 'problem scols))
-           (sroute (column-named 'route scols))
-           (spred (column-named 'predicted scols))
-           (sspent (column-named 'spent scols))
-           (paths-vec (record-paths record))
-           (on-p (on-answer-path problems pcols))
-           (path-wins (make-hash-table :test 'equal))
-           (seen-keys (make-hash-table :test 'equal))
-           (wins (make-hash-table :test 'equal))
-           (rspent (make-hash-table :test 'equal))
-           (pred (make-hash-table :test 'equal))
+           (sprob (column-named 'problem scols)) (sroute (column-named 'route scols)) (sspent (column-named 'spent scols))
+           (paths-vec (record-paths record)) (on-p (on-answer-path problems pcols))
+           (proj-p (map 'simple-vector (lambda (pa co) (and (none-p pa) (not (none-p co))))
+                        parent-col construct-col))
+           (p-paths (map 'simple-vector (lambda (idx) (semantic-path-chain (aref paths-vec idx))) path-col))
+           (path-wins (make-hash-table :test 'equal)) (seen-keys (make-hash-table :test 'equal))
+           (wins (make-hash-table :test 'equal)) (rspent (make-hash-table :test 'equal))
            (policy (make-hash-table :test 'equal)))
       (charge ledger :reflect (+ np ns))
-      (flet ((projected-side-p (pid)
-               (and (none-p (svref parent-col pid)) (not (none-p (svref construct-col pid))))))
-        (dotimes (p np)
-          (when (and (svref on-p p) (not (none-p (svref win-col p))) (not (projected-side-p p)))
-            (let ((path (semantic-path-chain (aref paths-vec (svref path-col p))))
-                  (rkey (nth (svref win-col p) *route-names*)))
-              (incf (gethash path path-wins 0))
-              (pushnew rkey (gethash path seen-keys) :test #'equal)
-              (incf (gethash (cons path rkey) wins 0)))))
-        (dotimes (s ns)
-          (let ((r (svref sroute s)) (pid (svref sprob s)))
-            (unless (or (none-p r) (projected-side-p pid))
-              (let* ((path (semantic-path-chain (aref paths-vec (svref path-col pid))))
-                     (rkey (nth r *route-names*))
-                     (key (cons path rkey))
-                     (pr (svref spred s)))
+      (loop for p below np unless (svref proj-p p) do
+        (when (and (svref on-p p) (not (none-p (svref win-col p))))
+          (let ((path (svref p-paths p)) (rkey (nth (svref win-col p) *route-names*)))
+            (incf (gethash path path-wins 0))
+            (pushnew rkey (gethash path seen-keys) :test #'equal)
+            (incf (gethash (cons path rkey) wins 0))))
+        (let ((par (svref parent-col p)) (akey (aggregate-key-of-construct (svref construct-col p))))
+          (when (and akey (not (none-p par)))
+            (let* ((path (svref p-paths par)) (key (cons path akey)))
+              (pushnew akey (gethash path seen-keys) :test #'equal)
+              (incf (gethash key rspent 0) (svref pspent-col p))
+              (if (svref on-p p) (incf (gethash key wins 0)))))))
+      (loop for s below ns for r = (svref sroute s) and pid = (svref sprob s)
+            unless (or (none-p r) (svref proj-p pid)) do
+              (let ((path (svref p-paths pid)) (rkey (nth r *route-names*)))
                 (pushnew rkey (gethash path seen-keys) :test #'equal)
-                (incf (gethash key rspent 0) (svref sspent s))
-                (unless (none-p pr) (incf (gethash key pred 0) (min pr 100000000)))))))
-        (record-aggregate-policy-stats np parent-col construct-col path-col pspent-col on-p
-                                       paths-vec seen-keys wins rspent pred))
-      (maphash (lambda (path total-w)
-                 (when (>= total-w 2)
-                   (let ((rkeys (remove-duplicates (append '(:fold :aggregate :select)
-                                                           (gethash path seen-keys))
-                                                   :test #'equal))
-                         (best-eff 0d0))
-                     (dolist (rk rkeys)
-                       (when (plusp (gethash (cons path rk) wins 0))
-                         (setf best-eff (max best-eff
-                                             (simon-kadane-efficiency (cons path rk) wins rspent
-                                                                      pred total-w prior-cells)))))
-                     (when (plusp best-eff)
-                       (let ((cap-m (if (null path) (min 12 max-mult) max-mult)))
-                         (dolist (rk rkeys)
-                           (let* ((key (cons path rk))
-                                  (eff (simon-kadane-efficiency key wins rspent pred total-w prior-cells))
-                                  (mult (min cap-m (max 1 (round (/ best-eff (max 1d-9 eff)))))))
-                             (when (or (> mult 1) (targetless-route-key-p rk))
-                               (setf (gethash key policy) mult)))))))))
-               path-wins)
+                (incf (gethash (cons path rkey) rspent 0) (svref sspent s))))
+      (store-policy-multipliers path-wins seen-keys wins rspent prior-cells max-mult policy)
       (reflect-scope-vectors record policy ledger)
       (setf (gethash :name-counts policy) (names-used record :ledger ledger))
       (values policy ledger))))
 
-(defun reflect-replay (record &key (min-tasks 1) (max-per-type 32)
-                                (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
-  "Harvest canonicalized past root solutions from RECORD's (:TERM T) :SUBTERMS space, grouped by
-return type for Step-1 solution replay (docs/plan_v2c.md §7.2 step 1, §7.4 #1, §11.2 X7)."
-  (multiple-value-bind (sub-space sub-cols)
-      (unnest-answer-subterms record :roots-only t :dedup-per-fill t :ledger ledger)
-    (let ((prob-col (column-named 'problem sub-cols))
-          (root-col (column-named 'root sub-cols))
-          (fill-col (column-named 'fill sub-cols))
-          (anon-col (column-named 'anon sub-cols))
-          (raw '())
-          (replay-ht (make-hash-table :test 'equal)))
-      (dotimes (i (space-n sub-space))
-        (let ((anon (svref anon-col i)))
-          (when (and (svref fill-col i)
-                     (= (svref prob-col i) (svref root-col i))
-                     (term-p anon))
-            (push (list anon (place-specs-of-anon anon) (svref root-col i)) raw))))
-      (dolist (it (probe-canonicalize (nreverse raw) ledger probe-cache :require-non-constant nil))
-        (when (>= (getf it :support) min-tasks)
-          (push (list :sexp (getf it :sexp) :type (getf it :type)
-                      :places (getf it :places) :support (getf it :support)
-                      :size (float (term-size (getf it :term)) 1d0))
-                (gethash (getf it :type) replay-ht))))
-      (maphash (lambda (tp items)
-                 (let ((sorted (sort items
-                                     (lambda (a b)
-                                       (cond ((/= (getf a :support) (getf b :support))
-                                              (> (getf a :support) (getf b :support)))
-                                             ((/= (getf a :size) (getf b :size))
-                                              (< (getf a :size) (getf b :size)))
-                                             (t (string< (prin1-to-string (getf a :sexp))
-                                                         (prin1-to-string (getf b :sexp)))))))))
-                   (setf (gethash tp replay-ht)
-                         (subseq sorted 0 (min max-per-type (length sorted))))))
-               replay-ht)
-      (values replay-ht ledger))))
-
 (defun clear-reflection (&optional (kernel *kernel*))
-  "Reset all cross-task reflection and X7 memo/utility tables on KERNEL (isolated per kernel; kernel.lisp)."
-  (clrhash (kernel-chart-readings kernel))
+  "Reset cross-task reflection tables on KERNEL and remove prior :REFLECTED entries from *LIBRARY*."
+  (maphash (lambda (nm e)
+             (when (eq :reflected (entry-note e))
+               (remhash nm (kernel-library-entries kernel))
+               (if (eq kernel *kernel*) (setf *library* (remove nm *library* :test #'eq)))))
+           (kernel-library-entries kernel))
   (clrhash (kernel-route-policy kernel))
-  (clrhash (kernel-replay-programs kernel))
   (clrhash (kernel-problem-memo kernel))
-  (clrhash (kernel-item-utility kernel))
-  (setf (kernel-learned-skeletons kernel) '())
   nil)
 
-(defun reflect-record (record &key (min-tasks 2) (max-per-path 12) (max-landmarks 12)
+;;; --- Stage 3: Self-referential scope guards on :PROBLEMS & counterfactual vetting (§4.4) ---
+
+(defparameter *guard-probe-specs*
+  '((%gp-sp0 ((x0 (:seq :int))) (:seq :int)
+     ((((0 0 3 3 0)) (0 0 3 3 0)) (((0 5 5 0 0)) (0 5 5 0 0)) (((2 2 0 0)) (2 2 0 0)) (((0 0 0 4 4)) (0 0 0 4 4))))
+    (%gp-sp1 ((x0 (:seq :int))) :int
+     ((((0 0 3 3 0)) 2) (((0 5 5 0 0)) 1) (((2 2 0 0)) 0) (((0 0 0 4 4)) 3)))
+    (%gp-sp2 ((x0 (:seq :int))) (:seq :int)
+     ((((0 1 0 4 0)) (0 1 0 4 0)) (((0 0 6 2 0)) (0 0 6 2 0)) (((7 0 1 0)) (7 0 1 0)) (((0 3 3 3 0)) (0 3 3 3 0))))
+    (%gp-sp3 ((x0 (:seq :int))) :int
+     ((((0 1 0 4 0)) 1) (((0 0 6 2 0)) 2) (((7 0 1 0)) 0) (((0 3 3 3 0)) 1)))
+    (%gp-neg0 ((x0 (:seq :int))) (:seq :int)
+     (((() ) ()) (((-3 -1)) (-2 0)) (((-5 -2 -4)) (-4 -1 -3)) (((0 -2)) (1 -1))))
+    (%gp-neg1 ((x0 (:seq :int))) :int
+     (((() ) 0) (((-3 -1)) 2) (((-5 2 -4)) 3) (((-1 -8)) 2)))
+    (%gp-pos0 ((x0 (:seq :int))) (:seq :int)
+     ((((1 2 4 3 1 2)) (2 3 5 4 2 3)) (((2 1 3 1 4)) (3 2 4 2 5)) (((1 3 2 5 1 4)) (2 4 3 6 2 5)) (((2 4 1 2 3)) (3 5 2 3 4))))
+    (%gp-pos1 ((x0 (:seq :int))) :int
+     ((((1 2 4 3 1 2)) 13) (((2 1 3 1 4)) 11) (((1 3 2 5 1 4)) 15) (((2 4 1 2 3)) 12)))
+    (%gp-bin ((x0 (:seq :int)) (k :int)) (:seq :int)
+     ((((3 -1 4 2) 1) (4 2)) (((-2 -5 0) 2) ()) (((7 1 5) 0) (7 1 5)) (((4 8 2 9) 3) (8 9))))
+    (%gp-int ((n :int)) :int
+     (((1) 2) ((3) 6) ((-2) -4) ((5) 10))))
+  "Domain-agnostic boundary probe specifications for Stage 3 scope-guard synthesis (§4.4.2).")
+
+(defun make-synthetic-guard-roots ()
+  (loop for (nm params ret rows) in *guard-probe-specs*
+        for tk = (read-task nm params ret rows)
+        collect (root-problem tk (task-rows tk))))
+
+(defun quotient-guard-observations (obs ledger)
+  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
+stochastic fiber tendencies become deterministic DEPENDENCY = 1 targets without losing sample size
+(docs/coarsening_physics_and_biology.md §3.4 Exp 3B & §4.4.2)."
+  (let ((n (length obs)))
+    (when (< n 8) (return-from quotient-guard-observations nil))
+    (let ((kcols (loop for nm in *guard-feature-names* for k from 0
+                       collect (cons (var nm :bool)
+                                     (map 'simple-vector (lambda (r) (and (nth k (car r)) t)) obs))))
+          (wcol (map 'simple-vector #'cdr obs)))
+      (multiple-value-bind (table tcols) (tally kcols (list (cons (var 'wins :int) wcol)) n)
+        (charge ledger :reflect (+ n (space-n table)))
+        (let ((ccol (column-named 'count tcols)) (wsum (column-named 'wins tcols))
+              (fcols (mapcar (lambda (nm) (column-named nm tcols)) *guard-feature-names*)))
+          (loop for g below (space-n table)
+                for cnt = (svref ccol g) and w = (svref wsum g)
+                for row = (cons (mapcar (lambda (fc) (svref fc g)) fcols)
+                                (and (plusp w) (>= (* 32 w) cnt) t))
+                append (make-list cnt :initial-element row)))))))
+
+(defun synthesize-guard-for-entry (entry obs meta-budget ledger)
+  "Call SOLVE-TASK self-referentially with meta-grammar (= BOTH EITHER NOT_B) and (:BOOL NIL T) on
+the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting guard (§4.4.1-4.4.2)."
+  (let ((mrows (quotient-guard-observations obs ledger)))
+    (unless (and (>= (length mrows) 8) (cdr (remove-duplicates (mapcar #'cdr mrows))))
+      (return-from synthesize-guard-for-entry nil))
+    (let* ((varying (loop for nm in *guard-feature-names* for k from 0
+                          when (cdr (remove-duplicates (mapcar (lambda (r) (nth k (car r))) mrows)))
+                            collect (cons k nm)))
+           (mtask (make-task :name (entry-name entry)
+                             :params (mapcar (lambda (kn) (var (cdr kn) :bool)) varying)
+                             :returns :bool
+                             :rows (loop for (ins . out) in mrows
+                                         collect (cons (loop for (k) in varying collect (nth k ins)) out))))
+           (mout (let ((*grammar* '(= both either not_b)) (*constants* '((:bool nil t)))
+                       (*library* '()) (*vocabulary* nil) (*use-problem-memo* nil)
+                       (*use-hof-routes* nil) (*use-scope-guards* nil) (*record* nil))
+                   (solve-task mtask :budget meta-budget))))
+      (charge ledger :reflect (outcome-work mout))
+      (when (outcome-program mout)
+        (let ((gsexp (term->sexp (outcome-program mout))))
+          (setf (entry-guard entry) gsexp
+                (entry-guard-fn entry) (compile-entry-guard-sexp gsexp))
+          gsexp)))))
+
+(defun guard-probe-valid-p (entry feats req-nonneg req-zero)
+  (and (nth 9 feats)
+       (or (not req-nonneg) (nth 7 feats))
+       (or (not req-zero) (nth 8 feats))
+       (or (eq :hof (entry-origin entry))
+           (and (nth 10 feats) (or (not (eq :landmark (entry-origin entry))) (nth 11 feats))))))
+
+(defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
+  (if use-tasks
+      (loop for (tk rp tag) in task-roots
+            collect (cons rp (if (eq tag :ask)
+                                 (if positive-fn (funcall positive-fn e tk) (member (task-name tk) rids))
+                                 tag)))
+      (loop for rid in (and rec-roots rids) for rp = (gethash rid rec-roots) when rp collect (cons rp t))))
+
+(defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn probes ledger)
+  (let ((obs '()) (pos-feats '())
+        (use-tasks (and task-roots (or (null rids) (symbolp (first rids))))))
+    (loop for (rp . win) in (real-guard-targets e rids rec-roots task-roots positive-fn use-tasks)
+          for feats = (problem-guard-features rp e ledger)
+          for v = (if win 1 0) do
+            (if win (push feats pos-feats))
+            (push (cons feats v) obs) (push (cons feats v) obs))
+    (let ((req-nn (and pos-feats (every (lambda (f) (nth 7 f)) pos-feats)))
+          (req-z (and pos-feats (every (lambda (f) (nth 8 f)) pos-feats))))
+      (dolist (rp probes (nreverse obs))
+        (let ((feats (problem-guard-features rp e ledger)))
+          (if (not (guard-probe-valid-p e feats req-nn req-z))
+              (push (cons feats 0) obs)
+              (unless use-tasks (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
+
+(defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
+  "Synthesize compiled Stage 3 scope guards on :PROBLEMS for non-replay *LIBRARY* ENTRIES (§4.4)."
+  (let* ((*search* (make-search-state :ledger ledger))
+         (probes (make-synthetic-guard-roots))
+         (rec-roots (and record (record-roots record)))
+         (task-roots (loop for it in tasks for tk = (if (consp it) (car it) it)
+                           collect (list tk (root-problem tk (task-rows tk)) (if (consp it) (cdr it) :ask)))))
+    (dolist (e (remove :replay entries :key #'entry-origin) entries)
+      (let ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil))))
+        (synthesize-guard-for-entry
+         e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn probes ledger)
+         meta-budget ledger)))))
+
+(defun eval-task-batch-cost (tasks lib budget ledger)
+  (let ((cells 0) (*library* lib) (*record* nil))
+    (values (count :solved (mapcar (lambda (tk)
+                                     (let ((out (solve-task tk :budget budget)))
+                                       (charge ledger :reflect (outcome-work out))
+                                       (incf cells (outcome-work out))
+                                       (outcome-status out)))
+                                   tasks))
+            cells)))
+
+(defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
+  "Leave-one-out counterfactual validation (retiring COMMIT-MINTON-UTILITY; §4.4.3): keep each
+non-replay candidate E in ENTRIES iff removing E either loses a solved validation task or increases
+total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_WITH)."
+  (let* ((cand-names (mapcar #'entry-name entries))
+         (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
+         (active (copy-list entries)))
+    (multiple-value-bind (cur-solved cur-cells)
+        (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
+      (dolist (e (remove :replay entries :key #'entry-origin) (values active ledger))
+        (let ((without (remove e active :test #'eq)))
+          (multiple-value-bind (wo-solved wo-cells)
+              (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
+            (when (and (>= wo-solved cur-solved) (<= wo-cells cur-cells))
+              (setf active without cur-solved wo-solved cur-cells wo-cells
+                    *library* (remove (entry-name e) *library* :test #'eq)))))))))
+
+(defun install-reflected-state (entries policy clear synthesize-guards guard-tasks vtasks vbudget ledger)
+  (if clear (clear-reflection))
+  (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
+  (mapc #'define-entry entries)
+  (if synthesize-guards (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks) :ledger ledger))
+  (mapc (lambda (e) (setf (entry-work e) nil)) entries)
+  (if vtasks (vet-entries-counterfactually entries vtasks :budget vbudget :ledger ledger) entries))
+
+(defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
                                 (max-skeletons 12) (replay-min-tasks 1) (max-replay 32)
-                                (prior-cells 50000) (install t))
-  "Run offline store reflection (readings, skeletons, route/scope policy, and Step-1 replay programs)
-over RECORD on one unified learning ledger, optionally installing into *KERNEL*'s reflection tables.
-Returns (VALUES READINGS SKELETONS POLICY LEARNING-CELLS REPLAY)."
+                                (prior-cells 50000) (synthesize-guards t) guard-tasks
+                                validation-tasks (validation-budget 1000000) (install t) (clear t))
+  "Run offline store reflection over RECORD on one unified learning ledger, installing all learned
+first-order and higher-order entries into *LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled
+scope guards via self-referential SOLVE-TASK, and optionally vetting counterfactually (§4.2-§4.4).
+Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
   (let* ((ledger (make-ledger))
          (probe-cache (make-hash-table :test 'equal))
-         (readings (reflect-readings record :min-tasks min-tasks :max-per-path max-per-path
-                                            :max-landmarks max-landmarks :ledger ledger :probe-cache probe-cache))
-         (skeletons (reflect-skeletons record :min-tasks min-tasks :max-skeletons max-skeletons
-                                              :ledger ledger :probe-cache probe-cache))
          (policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
-         (replay (reflect-replay record :min-tasks replay-min-tasks :max-per-type max-replay
-                                        :ledger ledger :probe-cache probe-cache)))
-    (when install
-      (clear-reflection)
-      (maphash (lambda (k v) (setf (gethash k (kernel-chart-readings *kernel*)) v)) readings)
-      (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
-      (maphash (lambda (k v) (setf (gethash k (kernel-replay-programs *kernel*)) v)) replay)
-      (setf (kernel-learned-skeletons *kernel*) skeletons))
-    (values readings skeletons policy (+ (record-work record) (ledger-total ledger)) replay)))
+         (entries (reflect-library-entries record :min-tasks min-tasks :au-min-tasks au-min-tasks
+                                                  :max-entries max-landmarks :max-hof max-skeletons
+                                                  :replay-min-tasks replay-min-tasks :max-replay max-replay
+                                                  :ledger ledger :probe-cache probe-cache)))
+    (if install
+        (setf entries (install-reflected-state entries policy clear synthesize-guards
+                                               (cons record guard-tasks) validation-tasks
+                                               validation-budget ledger)))
+    (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
+            policy (+ (record-work record) (ledger-total ledger)))))
+
+;;; --- Stage 5: Closed-Loop Active + Passive Renormalization Across X5 Passes (§4.6) ---
+
+(defun reorient-new-entries (entries ledger)
+  "Discover unary algebraic inverses on newly admitted *LIBRARY* ENTRIES via REORIENT and register
+them in *SOLVERS*, immediately empowering LAW-ROUTE and PULLBACK-AST-FIBER (§4.6 Stage 5)."
+  (let* ((state (sb-ext:seed-random-state 20261216))
+         (irange '(-12 -9 -7 -5 -4 -3 -2 -1 0 1 2 3 4 5 7 9 12))
+         (srange (list* #() #(0) #(1) #(-1) #(2 -2) (loop repeat 27 collect (probe-sequence state)))))
+    (loop for e in (remove-if (lambda (e) (member (entry-origin e) '(:replay :hof))) entries)
+          for ptypes = (mapcar #'second (entry-params e)) and ret = (entry-returns e)
+          when (equal ptypes (list ret))
+          when (member ret '(:int (:seq :int)) :test #'equal)
+          when (member (entry-name e) *library*)
+            append (let ((s (reorient (entry-name e) ptypes 0
+                                      :ranges (list (if (eq ret :int) irange srange))
+                                      :op-names (append '(+ - * / mod) *library*)
+                                      :constants '((:int 0 1)) :max-size 3
+                                      :ledger ledger :budget 250000)))
+                     (when (solver-answer s)
+                       (push s *solvers*) (push s *law-solvers*) (list s))))))
+
+(defun maybe-rebuild-curriculum-vocab ()
+  (let* ((cand (build-vocabulary *library*)) (vcells (vocabulary-cells cand))
+         (c-vb (vocabulary-vbundle cand)) (old-vb (and *vocabulary* (vocabulary-vbundle *vocabulary*)))
+         (same-ops (or (null old-vb) (subsetp (vb-library c-vb) (vb-library old-vb))))
+         (cmp-vb (if same-ops
+                     old-vb
+                     (multiple-value-bind (rvb rs)
+                         (build-vbundle (vb-words old-vb) '() (svref (vb-pools c-vb) 0)
+                                        (svref (vb-pools c-vb) 1) (vb-library c-vb))
+                       (incf vcells rs) rvb)))
+         (old-h (kw-expected-h cmp-vb)) (new-h (kw-expected-h c-vb)))
+    (cond ((or (null cmp-vb) (> new-h old-h) (and (not same-ops) (>= new-h (* 0.95d0 old-h))))
+           (setf *vocabulary* cand))
+          ((not same-ops) (setf (vocabulary-vbundle *vocabulary*) cmp-vb)))
+    vcells))
+
+(defun consolidate-curriculum-pass (record &key solved-entries (min-tasks 2) (au-min-tasks 2)
+                                             (synthesize-guards t) guard-tasks
+                                             validation-tasks (validation-budget 1000000)
+                                             (rebuild-vocab t))
+  "Autonomous X5 inter-pass consolidation cycle (docs/coarsening_physics_and_biology.md §4.6):
+admit solved & reflected Stages 1-2 entries into *LIBRARY*, synthesize Stage 3 :PROBLEMS scope
+guards (with optional counterfactual vetting), discover unary algebraic inverses via REORIENT, and
+rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance E[H] improves."
+  (let ((ledger (make-ledger)) (admitted '()))
+    (multiple-value-bind (ref-entries hofs policy rcells)
+        (reflect-record record :min-tasks min-tasks :au-min-tasks au-min-tasks
+                               :max-replay (if solved-entries 0 32)
+                               :synthesize-guards synthesize-guards :guard-tasks guard-tasks
+                               :validation-tasks validation-tasks :validation-budget validation-budget
+                               :clear nil)
+      (declare (ignore hofs policy))
+      (loop for se in solved-entries
+            unless (gethash (entry-name se) (kernel-library-entries *kernel*))
+              do (define-entry se) (push se admitted))
+      (if synthesize-guards
+          (learn-scope-guards (remove-if #'entry-guard (remove-if-not #'entry-work admitted))
+                              :record record :tasks guard-tasks :ledger ledger))
+      (setf admitted (nconc (nreverse admitted) ref-entries))
+      (let ((solvers (reorient-new-entries admitted ledger))
+            (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
+        (values admitted solvers *vocabulary* (+ rcells vcells (ledger-total ledger)))))))

@@ -6,29 +6,20 @@
 ;;; as such and not answered.
 
 (defmacro with-fresh-library (&body body)
-  (let ((cr (gensym)) (rp (gensym)) (ls (gensym)) (rep (gensym)) (pm (gensym)) (iu (gensym)))
+  (let ((le (gensym)) (rp (gensym)) (pm (gensym)))
     `(let ((*library* '())
            (*solvers* '())
-           (,cr (kernel-chart-readings *kernel*))
+           (,le (kernel-library-entries *kernel*))
            (,rp (kernel-route-policy *kernel*))
-           (,ls (kernel-learned-skeletons *kernel*))
-           (,rep (kernel-replay-programs *kernel*))
-           (,pm (kernel-problem-memo *kernel*))
-           (,iu (kernel-item-utility *kernel*)))
+           (,pm (kernel-problem-memo *kernel*)))
        (unwind-protect
-            (progn (setf (kernel-chart-readings *kernel*) (make-hash-table :test 'equal)
+            (progn (setf (kernel-library-entries *kernel*) (copy-table ,le)
                          (kernel-route-policy *kernel*) (make-hash-table :test 'equal)
-                         (kernel-learned-skeletons *kernel*) '()
-                         (kernel-replay-programs *kernel*) (make-hash-table :test 'equal)
-                         (kernel-problem-memo *kernel*) (make-hash-table :test 'eql)
-                         (kernel-item-utility *kernel*) (make-hash-table :test 'equal))
+                         (kernel-problem-memo *kernel*) (make-hash-table :test 'eql))
                    ,@body)
-         (setf (kernel-chart-readings *kernel*) ,cr
+         (setf (kernel-library-entries *kernel*) ,le
                (kernel-route-policy *kernel*) ,rp
-               (kernel-learned-skeletons *kernel*) ,ls
-               (kernel-replay-programs *kernel*) ,rep
-               (kernel-problem-memo *kernel*) ,pm
-               (kernel-item-utility *kernel*) ,iu)))))
+               (kernel-problem-memo *kernel*) ,pm)))))
 
 (defun solved-program (name params returns rows &rest keys)
   "Solve the task and return its program, having checked that the evaluator confirms it."

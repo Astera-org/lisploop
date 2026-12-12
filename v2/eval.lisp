@@ -59,47 +59,44 @@ of a sequence or a tuple, and one for anything else."
     (let ((value (run-term term env :fuel fuel)))
       (values value (car *energy*)))))
 
+(defun ev-strict-call (op args env)
+  (let ((values '()))
+    (dolist (arg args)
+      (let ((v (ev arg env)))
+        (when (status-p v) (return-from ev-strict-call v))
+        (push v values)))
+    (setf values (nreverse values))
+    (let ((result (apply (op-fn op) values)))
+      (if *energy* (incf (car *energy*) (operation-energy (op-name op) values result)))
+      result)))
+
+(defun ev-app (term env)
+  (when (> (incf *spent*) *fuel*) (return-from ev-app *fuel-out*))
+  (let ((op (term-head term)) (args (term-args term)))
+    (case (op-name op)
+      (if (let ((g (ev (first args) env)))
+            (if *energy* (incf (car *energy*)))
+            (cond ((status-p g) g)
+                  (g (ev (second args) env))
+                  (t (ev (third args) env)))))
+      (try (let ((v (ev (first args) env)))
+             (if (fault-p v) (ev (second args) env) v)))
+      (t (ev-strict-call op args env)))))
+
 (defun ev (term env)
   "The value of TERM, or a status. ENV is an alist from variable names to values."
   (ecase (term-kind term)
-    (:const (when *energy* (incf (car *energy*) (value-bits (term-head term))))
+    (:const (if *energy* (incf (car *energy*) (value-bits (term-head term))))
             (term-head term))
-    (:var (let ((bound (assoc (term-head term) env)))
-            (unless bound (error "Unbound variable ~a" (term-head term)))
-            (when *energy* (incf (car *energy*) (if (integerp (cdr bound)) (value-bits (cdr bound)) 1)))
+    (:var (let ((bound (or (assoc (term-head term) env)
+                           (error "Unbound variable ~a" (term-head term)))))
+            (if *energy* (incf (car *energy*) (if (integerp (cdr bound)) (value-bits (cdr bound)) 1)))
             (cdr bound)))
     (:lam (make-closure term env))
-    ;; A hole has the value it is given in ENV, under its own name. That is how a requirement,
-    ;; which is a term with holes, is evaluated with a candidate in a hole (section 5.6). The
-    ;; value may be given as a function of the environment at the place where the hole stands:
-    ;; a hole under a binder is read at whatever the bound variable is there.
-    (:hole (let ((bound (assoc (term-head term) env)))
-             (cond ((null bound) (error "A hole that is not filled has no value: ~a" term))
-                   ((functionp (cdr bound)) (funcall (cdr bound) env))
-                   (t (cdr bound)))))
-    (:app
-     (if (> (incf *spent*) *fuel*)
-         *fuel-out*
-         (let* ((op (term-head term)) (args (term-args term)))
-           (case (op-name op)
-             ;; the two lazy forms do not evaluate what they do not use
-             (if (let ((g (ev (first args) env)))
-                   (when *energy* (incf (car *energy*)))
-                   (cond ((status-p g) g)
-                         (g (ev (second args) env))
-                         (t (ev (third args) env)))))
-             (try (let ((v (ev (first args) env)))
-                    (if (fault-p v) (ev (second args) env) v)))
-             ;; a strict operator: the arguments in order, and the first status among them wins
-             (t (let ((values '()))
-                  (dolist (arg args (let* ((values (nreverse values))
-                                           (result (apply (op-fn op) values)))
-                                      (when *energy*
-                                        (incf (car *energy*) (operation-energy (op-name op) values result)))
-                                      result))
-                    (let ((v (ev arg env)))
-                      (when (status-p v) (return v))
-                      (push v values)))))))))))
+    (:hole (let ((bound (or (assoc (term-head term) env)
+                            (error "A hole that is not filled has no value: ~a" term))))
+             (if (functionp (cdr bound)) (funcall (cdr bound) env) (cdr bound))))
+    (:app (ev-app term env))))
 
 (defun run-term (term env &key (fuel 1000000))
   "Evaluate TERM in ENV with a fuel limit. Returns the value or status, and the work spent."
@@ -108,15 +105,73 @@ of a sequence or a tuple, and one for anything else."
       (values value *spent*))))
 
 ;;; --- library functions: operators defined by a term ---
+;;;
+;;; Futamura's first projection for DEFINE-FUNCTION and DEFINE-ENTRY
+;;; (docs/coarsening_physics_and_biology.md §3.4 Exp 1 & §4.2 Stage 1):
+;;; lowers a parsed TERM to an SBCL native closure with inline *SPENT* / *FUEL* metering,
+;;; exact STATUS-P / FAULT-P short-circuiting, FNVAL closure naming, and *ENERGY* fallback.
+
+(declaim (ftype function emit-compiled-term))
+
+(defun emit-strict-call (fn rem smap eform &optional acc)
+  (if (null rem)
+      `(funcall ,fn ,@(reverse acc))
+      (let ((v (gensym "A")))
+        `(let ((,v ,(emit-compiled-term (first rem) smap eform)))
+           (if (status-p ,v) ,v ,(emit-strict-call fn (rest rem) smap eform (cons v acc)))))))
+
+(defun emit-compiled-term (tm smap eform)
+  (ecase (term-kind tm)
+    (:const `',(term-head tm))
+    (:var (or (cdr (assoc (term-head tm) smap :test #'eq))
+              (error "Unbound variable ~a" (term-head tm))))
+    (:lam (let* ((ls (mapcar #'term-head (term-head tm)))
+                 (lg (mapcar (lambda (s) (gensym (symbol-name s))) ls))
+                 (nef `(pairlis ',ls (list ,@lg) ,eform))
+                 (body (term-body tm)))
+            `(make-fnval (list ',tm ,eform) ,(length ls)
+                         (lambda ,lg
+                           (declare (ignorable ,@lg))
+                           (if *energy* (ev ',body ,nef) ,(emit-compiled-term body (append (mapcar #'cons ls lg) smap) nef))))))
+    (:app (let ((op (term-head tm)) (args (term-args tm)))
+            `(if (> (incf *spent*) *fuel*)
+                 *fuel-out*
+                 ,(case (op-name op)
+                    (if (let ((g (gensym "G")))
+                          `(let ((,g ,(emit-compiled-term (first args) smap eform)))
+                             (cond ((status-p ,g) ,g)
+                                   (,g ,(emit-compiled-term (second args) smap eform))
+                                   (t ,(emit-compiled-term (third args) smap eform))))))
+                    (try (let ((v (gensym "V")))
+                           `(let ((,v ,(emit-compiled-term (first args) smap eform)))
+                              (if (fault-p ,v) ,(emit-compiled-term (second args) smap eform) ,v))))
+                    (t (if (op-strict op)
+                           (emit-strict-call (op-fn op) args smap eform)
+                           `(funcall ,(op-fn op)
+                                     ,@(mapcar (lambda (a) (emit-compiled-term a smap eform)) args))))))))))
+
+(defun compile-term-fn (program params)
+  "Compile parsed TERM over PARAMS into a cell-exact native closure (Stage 1, §4.2)."
+  (let* ((pgs (loop for p in params collect (gensym (symbol-name p))))
+         (smap (mapcar #'cons params pgs))
+         (e0 `(pairlis ',params (list ,@pgs))))
+    (handler-bind ((style-warning #'muffle-warning)
+                   (sb-ext:compiler-note #'muffle-warning))
+      (compile nil
+               `(lambda ,pgs
+                  (declare (ignorable ,@pgs))
+                  (if *energy*
+                      (ev ',program ,e0)
+                      ,(emit-compiled-term program smap e0)))))))
 
 (defun define-function (name params types body-sexp)
   "Define the operator NAME as the function of PARAMS, of the given TYPES, whose value is the
 term written BODY-SEXP. Applying it costs what evaluating its body costs."
   (let* ((env (mapcar #'cons params types))
-         (body (parse-term body-sexp env)))
+         (body (parse-term body-sexp env))
+         (fn (compile-term-fn body params)))
     (define-op name types (term-type body)
-      (lambda (bindings) (declare (ignore bindings))
-        (lambda (&rest values) (ev body (pairlis params values)))))
+      (lambda (bindings) (declare (ignore bindings)) fn))
     body))
 
 (defun primitive-fnval (name &rest arg-types)

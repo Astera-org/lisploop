@@ -59,9 +59,32 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 ;;; is marked, and a bank takes it only while its name is in the library. Without the mark, a
 ;;; search saw the functions that an earlier search in the same process had defined.
 (defvar *library* '() "Names of the library functions in scope, oldest first.")
+(defvar *use-replay* t
+  "When true, 1-task whole-solution (:ORIGIN :REPLAY) entries in *LIBRARY* remain in scope; binding NIL
+isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_biology.md §4.1-§4.2).")
+
+(defstruct entry
+  name
+  params      ; list of (name type)
+  returns     ; the result type
+  program     ; the defining term, as written
+  origin      ; :found for a function that a search returned (:landmark, :replay for reflected entries)
+  work        ; the cells the search spent
+  evidence    ; the bits by which the program beat the best description without it
+  note        ; anything the maker of the entry wants kept with it, such as a held-out score
+  ;; Dual-representation & Stage 3 scope-guard runtime slots (docs/coarsening_physics_and_biology.md §4.2-§4.4):
+  ast         ; (kernel . parsed-term) cache for backward AST fiber pullbacks (Stage 2)
+  (deps '())  ; library operator names called inside PROGRAM, for transitive IN-SCOPE-P safety
+  guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
+  guard-fn)   ; compiled native scope-guard closure, or nil
 
 (defun in-scope-p (def)
-  (or (not (opdef-library def)) (member (opdef-name def) *library*)))
+  (or (not (opdef-library def))
+      (and (member (opdef-name def) *library*)
+           (let ((e (gethash (opdef-name def) (kernel-library-entries *kernel*))))
+             (or (null e)
+                 (and (or *use-replay* (not (eq :replay (entry-origin e))))
+                      (every (lambda (d) (member d *library*)) (entry-deps e))))))))
 
 (defun define-op (name args res maker &key (strict t) library)
   (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
@@ -278,3 +301,14 @@ length, so a search that makes no such product costs what it did."
 ;;; (call f a ...): apply a function-valued input.
 (defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))
 (defop call ((:fn (?a ?b) ?r) ?a ?b) ?r (f a b) (apply-fn f a b))
+(defop call ((:fn (?a ?b ?c) ?r) ?a ?b ?c) ?r (f a b c) (apply-fn f a b c))
+
+;;; Row-permutation-invariant feature schema and Boolean meta-connectives for Stage 3
+;;; self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+(defparameter *guard-feature-names*
+  '(ret_int ret_bool ret_seq has_seq two_seqs has_int
+    same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds))
+
+(defop both (:bool :bool) :bool (a b) (and a b))
+(defop either (:bool :bool) :bool (a b) (or a b))
+(defop not_b (:bool) :bool (a) (not a))

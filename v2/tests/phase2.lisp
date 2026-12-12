@@ -50,15 +50,9 @@
         (check-equal 5 (run-on left-tm left-task #(0 0 0 0 0)))
         (check-equal 4 (run-on right-tm right-task #(0 0 9 0 9 0)))
         (check-equal -1 (run-on right-tm right-task #(0 0 0 0 0)))
-        ;; Harvest the synthesized landmarks (no hand-written landmark ASTs!) into *KERNEL*'s chart readings
-        (let ((left-sexp (term->sexp left-tm))
-              (right-sexp (term->sexp right-tm))
-              (readings (kernel-chart-readings *kernel*)))
-          (clrhash readings)
-          (setf (gethash :landmarks readings) (list left-tm right-tm)
-                (gethash '((tabulate . ?e)) readings)
-                (list `(< 0 (* (+ (- v0 ,left-sexp) 1) (+ (- ,right-sexp v0) 1)))
-                      `(try (at xs ,left-sexp) 0))))
+        ;; Enter the genuinely synthesized landmarks into *LIBRARY* via DEFINE-ENTRY (Stage 1, §4.2)
+        (define-entry (entry-from-task left-task left-tm :origin :landmark))
+        (define-entry (entry-from-task right-task right-tm :origin :landmark))
         (let* ((rng (sb-ext:seed-random-state 20261209))
                (fill-rows (loop for k below 8
                                 collect (let* ((xs (make-array 10 :initial-element 0))
@@ -66,7 +60,8 @@
                                                (l (+ 1 (random 3 rng)))
                                                (r (+ l 2 (random 3 rng)))
                                                (c (if (zerop k) 1 (+ 1 (random 7 rng)))))
-                                          (setf (svref xs l) c (svref xs r) c)
+                                          (setf (svref xs l) c
+                                                (svref xs r) (if (= k 1) 1 c))
                                           (loop for j from l to r do (setf (svref ys j) c))
                                           (list (list (coerce xs 'list)) (coerce ys 'list)))))
                (task (read-task 'p2-fill '((xs (:seq :int))) '(:seq :int) fill-rows))

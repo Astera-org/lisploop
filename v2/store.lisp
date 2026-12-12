@@ -141,7 +141,7 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
   ;; Separate SYMBOLP and STRINGP so mixed symbol/string columns satisfy strict weak ordering
   ;; (docs/claim_c_phase3_4_audit.md section 1.1.2, Directive D1.4).
   (cond ((status-p v) 0)
-        ((or (null v) (eq v t)) 1)
+        ((typep v 'boolean) 1)
         ((integerp v) 2)
         ((symbolp v) 3)
         ((stringp v) 4)
@@ -150,20 +150,19 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
 
 (defun canonical-cell< (a b)
   "Deterministic strict total order on non-CELL= store cells for canonical 1-WL colour ranking."
-  (unless (cell= a b)
-    (let ((ta (canonical-cell-tag a)) (tb (canonical-cell-tag b)))
-      (if (/= ta tb)
-          (< ta tb)
-          (case ta
-            (1 (and (null a) (eq b t)))
-            (2 (< a b))
-            (3 (symbol-cell< a b))
-            (4 (string< a b))
-            (5 (if (/= (length a) (length b))
-                   (< (length a) (length b))
-                   (loop for x across a for y across b
-                         unless (cell= x y) return (canonical-cell< x y))))
-            (t (string< (prin1-to-string a) (prin1-to-string b))))))))
+  (when (cell= a b) (return-from canonical-cell< nil))
+  (let ((ta (canonical-cell-tag a)) (tb (canonical-cell-tag b)))
+    (when (/= ta tb) (return-from canonical-cell< (< ta tb)))
+    (case ta
+      (1 (null a))
+      (2 (< a b))
+      (3 (symbol-cell< a b))
+      (4 (string< a b))
+      (5 (if (/= (length a) (length b))
+             (< (length a) (length b))
+             (loop for x across a for y across b
+                   unless (cell= x y) return (canonical-cell< x y))))
+      (t (string< (prin1-to-string a) (prin1-to-string b))))))
 
 (defun canonical-tuple< (t1 t2)
   (loop for a in t1 for b in t2
@@ -314,25 +313,22 @@ colour refinement + smallest-orbit individualization and backtracking, capped at
           (labels ((dfs (cg ch ncol)
                      (multiple-value-bind (ng nh k cnt r) (wl-refine-pair n cg ch ncol dom-rels cod-rels ledger)
                        (incf rounds (or r 1))
-                       (when first-pass
-                         (setf first-pass nil r0 (or r 1) k0 (or k 0) u0 (if cnt (count 1 cnt) 0)))
-                       (when ng
-                         (let ((cls (pick-ambiguous-color cnt)))
-                           (if (null cls)
-                               (let ((cand (discrete-bijection n k ng nh)))
-                                 (and (verify-space-map n cand dom-init cod-init dom-rels cod-rels ledger) cand))
-                               (let ((u (position cls ng)))
-                                 (dotimes (v n nil)
-                                   (when (= (svref nh v) cls)
-                                     (incf indiv)
-                                     (let ((cg1 (copy-seq ng)) (ch1 (copy-seq nh)))
-                                       (setf (svref cg1 u) k (svref ch1 v) k)
-                                       (let ((hit (dfs cg1 ch1 (1+ k))))
-                                         (when (or hit cutoff) (return hit)))
-                                       (incf back)
-                                       (when (> back max-backtracks)
-                                         (setf cutoff t)
-                                         (return nil))))))))))))
+                       (if first-pass (setf first-pass nil r0 (or r 1) k0 (or k 0) u0 (if cnt (count 1 cnt) 0)))
+                       (unless ng (return-from dfs nil))
+                       (let ((cls (pick-ambiguous-color cnt)))
+                         (unless cls
+                           (let ((cand (discrete-bijection n k ng nh)))
+                             (return-from dfs
+                               (and (verify-space-map n cand dom-init cod-init dom-rels cod-rels ledger) cand))))
+                         (let ((u (position cls ng)))
+                           (loop for v below n when (= (svref nh v) cls) do
+                             (incf indiv)
+                             (let ((cg1 (copy-seq ng)) (ch1 (copy-seq nh)))
+                               (setf (svref cg1 u) k (svref ch1 v) k)
+                               (let ((hit (dfs cg1 ch1 (1+ k))))
+                                 (when (or hit cutoff) (return hit)))
+                               (when (> (incf back) max-backtracks)
+                                 (setf cutoff t) (return nil)))))))))
             (let ((perm (dfs cg0 ch0 kg0)))
               (list :status (cond (perm :isomorphic) (cutoff :cutoff) (t :not-isomorphic))
                     :map perm :rounds0 r0 :classes0 k0 :unique0 u0
@@ -344,7 +340,7 @@ colour refinement + smallest-orbit individualization and backtracking, capped at
   "All the terms that denote one column on a space. It stores the column once, the smallest
 term that denotes it, and an evidence grade (plan section 5.5): :observed means the same column
 on this space, which is exact for any question about this space."
-  (id 0 :type fixnum) col type (size 1d0 :type double-float) term (grade :observed))
+  (id 0 :type fixnum) col base type (size 1d0 :type double-float) term (grade :observed))
 
 (defmethod print-object ((c cls) stream)
   (format stream "#<class ~d ~a>" (cls-id c) (cls-term c)))
@@ -391,10 +387,11 @@ column is already present at its type costs one evaluation and stores nothing."
   pass-starts                             ; (level . ids) for the last level that was enumerated
                                           ; in more than one pass: the id of the first class of
                                           ; each pass after the first, in order
-  costs)                                  ; a table from an operator to (cells . rows): what its
+  costs                                   ; a table from an operator to (cells . rows): what its
                                           ; candidates were charged, and the rows they were
                                           ; evaluated on. The banks of one search share one
                                           ; table. Nil: no such count is kept
+  base-map base-n)                        ; optional (:ROW ROOT) pullback map & root row count (§4.2)
 
 (defun make-bank (space op-names &key types)
   "A bank on SPACE over the operators named OP-NAMES, instantiated at TYPES and at the types of
@@ -440,19 +437,25 @@ A leaf whose column is already present joins that class."
 (defun add-constant (bank value type)
   "Enter the constant VALUE. One that counts for a single node is a leaf. One that counts for
 more is kept aside and entered when the enumeration reaches its size."
-  (let ((term (const value type)))
+  (let ((term (const value type))
+        (bcol (and (bank-base-n bank) (make-array (bank-base-n bank) :initial-element value))))
     (if (= 1 (term-size term))
-        (add-leaf bank term (constant-column (bank-space bank) value))
-        (push (list (term-size term) term (constant-column (bank-space bank) value))
+        (let ((c (add-leaf bank term (constant-column (bank-space bank) value))))
+          (when (and bcol (null (cls-base c))) (setf (cls-base c) bcol))
+          c)
+        (push (list (term-size term) term (constant-column (bank-space bank) value) bcol)
               (bank-late-leaves bank)))))
 
 (defun enter-late-leaves (bank size)
   "Enter the constants that count for SIZE nodes, unless a smaller term has their column already."
-  (dolist (late (reverse (bank-late-leaves bank)))
-    (destructuring-bind (at term column) late
-      (when (and (= at size) (not (lookup bank column (term-type term))))
-        (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
-          (when (bank-on-new bank) (funcall (bank-on-new bank) c)))))))
+  (dolist (late (remove size (reverse (bank-late-leaves bank)) :test-not #'= :key #'first))
+    (destructuring-bind (at term column &optional bcol) late
+      (declare (ignore at))
+      (let ((old (lookup bank column (term-type term))))
+        (cond (old (if (and bcol (null (cls-base old))) (setf (cls-base old) bcol)))
+              (t (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
+                   (setf (cls-base c) bcol)
+                   (if (bank-on-new bank) (funcall (bank-on-new bank) c)))))))))
 
 (defun fix-operators (bank)
   "The operators of BANK. They are fixed at the first enumeration, from the types of the leaves."
@@ -595,16 +598,13 @@ is none. Types are not looked at, so a level may turn out to hold nothing."
 
 (defun consumers (bank level type)
   "The operators that could take a class of LEVEL on to a term of TYPE at the level that follows
-it, each with the place of that class among its arguments: a list of (operator . position). With
-every price one these are the operators of one argument whose result is of TYPE."
+it, each with the place of that class among its arguments: a list of (operator . position)."
   (let ((levels (levels-with bank level)) (above (level-above bank level)) (found '()))
-    (when above
-      (dolist (op (fix-operators bank))
-        (when (equal type (op-res op))
-          (dolist (split (level-splits levels (- above (price (op-name op))) (op-arity op)))
-            (loop for part in split for k from 0
-                  do (when (= part level) (pushnew (cons op k) found :test #'equal)))))))
-    (nreverse found)))
+    (dolist (op (and above (fix-operators bank)) (nreverse found))
+      (when (equal type (op-res op))
+        (dolist (split (level-splits levels (- above (price (op-name op))) (op-arity op)))
+          (loop for part in split for k from 0
+                when (= part level) do (pushnew (cons op k) found :test #'equal)))))))
 
 (defun candidate-matches-p (op args target n)
   "True when OP applied to the classes ARGS gives the column TARGET. It is evaluated one row at a
@@ -680,14 +680,41 @@ candidate lies in one block, and no block holds a candidate that the window does
                    (let* ((vector (svref vectors q))
                           (from (if lo (classes-before vector lo) 0))
                           (to (if hi (classes-before vector hi) (length vector))))
-                     (cond ((< q pivot) (setf (svref limits q) from))
-                           ((= q pivot) (setf (svref starts q) from (svref limits q) to))
-                           (t (setf (svref limits q) to)))))
+                     (setf (svref limits q) (if (< q pivot) from to))
+                     (if (= q pivot) (setf (svref starts q) from))))
                  (and (every #'< starts limits) (list vectors starts limits)))))
         (cond (at (loop for pivot in at for found = (block-at pivot) when found collect found))
               (lo '())
               (t (list (list vectors (make-array k :initial-element 0)
                              (map 'simple-vector #'length vectors)))))))))
+
+(defun advance-cursor-odometer (cursor)
+  (let* ((vectors (cursor-vectors cursor)) (index (cursor-index cursor))
+         (starts (cursor-starts cursor)) (limits (cursor-limits cursor))
+         (args (loop for v across vectors for i across index collect (aref v i))))
+    (loop for p downfrom (1- (length vectors)) to 0
+          do (if (< (incf (svref index p)) (svref limits p))
+                 (return)
+                 (setf (svref index p) (svref starts p)))
+          finally (setf (cursor-vectors cursor) nil))
+    (values (cursor-op cursor) args (1- (incf (cursor-count cursor))))))
+
+(defun open-cursor-block (cursor found)
+  (destructuring-bind (vectors starts limits) found
+    (setf (cursor-vectors cursor) vectors (cursor-starts cursor) starts
+          (cursor-limits cursor) limits (cursor-index cursor) (copy-seq starts))))
+
+(defun open-cursor-split (bank cursor split)
+  (when (or (and (cursor-need cursor) (not (member (cursor-need cursor) split :test #'=)))
+            (and (cursor-without cursor) (member (cursor-without cursor) split :test #'=)))
+    (return-from open-cursor-split nil))
+  (let ((vectors (map 'simple-vector (lambda (type size) (classes bank type size))
+                      (op-args (cursor-op cursor)) split)))
+    (when (find 0 vectors :key #'length) (return-from open-cursor-split nil))
+    (if (cursor-window cursor)
+        (setf (cursor-blocks cursor) (window-blocks (cursor-window cursor) split vectors))
+        (open-cursor-block cursor (list vectors (make-array (length vectors) :initial-element 0)
+                                        (map 'simple-vector #'length vectors))))))
 
 (defun raw-next-candidate (bank cursor)
   "The next candidate of the cursor's size as an operator and a list of argument classes, or
@@ -698,45 +725,14 @@ the same candidate has the same place in every pass of its level."
                  (cursor-splits cursor)
                  (level-splits (bank-levels bank)
                                (- (cursor-size cursor) (price (op-name op)))
-                               (op-arity op))))
-         (open-block (found)
-           (destructuring-bind (vectors starts limits) found
-             (setf (cursor-vectors cursor) vectors
-                   (cursor-starts cursor) starts
-                   (cursor-limits cursor) limits
-                   (cursor-index cursor) (copy-seq starts)))))
+                               (op-arity op)))))
     (loop
-      (cond ((cursor-vectors cursor)
-             (let* ((vectors (cursor-vectors cursor)) (index (cursor-index cursor))
-                    (starts (cursor-starts cursor)) (limits (cursor-limits cursor))
-                    (k (length vectors))
-                    (args (loop for v across vectors for i across index collect (aref v i))))
-               ;; advance like an odometer, the last argument fastest
-               (loop for p downfrom (1- k) to 0
-                     do (if (< (incf (svref index p)) (svref limits p))
-                            (return)
-                            (setf (svref index p) (svref starts p)))
-                     finally (setf (cursor-vectors cursor) nil))
-               (return (values (cursor-op cursor) args (1- (incf (cursor-count cursor)))))))
-            ((cursor-blocks cursor) (open-block (pop (cursor-blocks cursor))))
-            ((cursor-splits cursor)
-             (let ((split (pop (cursor-splits cursor))))
-               (when (and (or (null (cursor-need cursor)) (member (cursor-need cursor) split :test #'=))
-                          (or (null (cursor-without cursor))
-                              (not (member (cursor-without cursor) split :test #'=))))
-                 (let ((vectors (map 'simple-vector (lambda (type size) (classes bank type size))
-                                     (op-args (cursor-op cursor)) split)))
-                   (unless (some (lambda (v) (zerop (length v))) vectors)
-                     (if (cursor-window cursor)
-                         (setf (cursor-blocks cursor) (window-blocks (cursor-window cursor) split vectors))
-                         (open-block (list vectors (make-array (length vectors) :initial-element 0)
-                                           (map 'simple-vector #'length vectors)))))))))
+      (cond ((cursor-vectors cursor) (return (advance-cursor-odometer cursor)))
+            ((cursor-blocks cursor) (open-cursor-block cursor (pop (cursor-blocks cursor))))
+            ((cursor-splits cursor) (open-cursor-split bank cursor (pop (cursor-splits cursor))))
             ((cursor-ops cursor)
              (let ((op (pop (cursor-ops cursor))))
                (cond ((cursor-rank cursor)
-                      ;; an entry of the first pass. An operator with nothing put off at this
-                      ;; rank is passed over whole; the splits and the classes below this level
-                      ;; are what they were, so the candidates come in the order of the first pass.
                       (destructuring-bind (op start put-off) op
                         (when (plusp (getf put-off (cursor-rank cursor) 0))
                           (setf (cursor-count cursor) start)
@@ -791,110 +787,103 @@ between two passes."
         0)))
 
 (defun stage-candidate (bank op args)
-  "Evaluate the candidate into the bank's buffer and stage it with its cost."
-  (let ((n (space-n (bank-space bank))))
-    (multiple-value-bind (hash any extra)
-        (apply-op-column op (mapcar #'cls-col args) (bank-buffer bank) n)
+  "Evaluate the candidate into the bank's buffer and stage it with its cost, commuting evaluation
+with BANK-BASE-MAP via REINDEX whenever every argument is base-invariant (§4.2 Stage 1)."
+  (let* ((n (space-n (bank-space bank)))
+         (bmap (bank-base-map bank))
+         (bn (and bmap (bank-base-n bank))))
+    (multiple-value-bind (hash any extra bbuf)
+        (if (and bn args (every #'cls-base args))
+            (let ((bb (make-array bn)) (buf (bank-buffer bank)) (h +hash-seed+) (a nil))
+              (multiple-value-bind (bh ba bextra)
+                  (apply-op-column op (mapcar #'cls-base args) bb bn)
+                (declare (ignore bh ba))
+                (dotimes (r n (values h a bextra bb))
+                  (let ((v (svref bb (svref bmap r))))
+                    (unless (status-p v) (setf a t))
+                    (setf (svref buf r) v h (hash-mix h (cell-hash v)))))))
+            (apply-op-column op (mapcar #'cls-col args) (bank-buffer bank) n))
       (incf (bank-candidates bank))
       (when (bank-costs bank)
         (let ((entry (or (gethash op (bank-costs bank))
                          (setf (gethash op (bank-costs bank)) (cons 0 0)))))
           (incf (car entry) (+ n extra))
           (incf (cdr entry) n)))
-      (setf (bank-staged bank) (list op args hash any)
+      (setf (bank-staged bank) (list op args hash any bbuf)
             (bank-debt bank) (+ n extra)))))
 
 (defun file-candidate (bank)
   "File the staged candidate, which is now paid for: a new class, or a collision with a class
 already present. A column with no value in it is dropped. Returns what a hook returned."
-  (destructuring-bind (op args hash any) (bank-staged bank)
+  (destructuring-bind (op args hash any &optional bbuf) (bank-staged bank)
     (setf (bank-staged bank) nil)
     (incf (bank-cells bank) (space-n (bank-space bank)))
-    (when (bank-on-evaluate bank) (funcall (bank-on-evaluate bank) op args (bank-buffer bank)))
-    (cond ((not any) (incf (bank-dropped bank)) nil)
-          (t (let ((old (lookup bank (bank-buffer bank) (op-res op) hash)))
-               (cond (old (incf (bank-collisions bank))
-                          (and (bank-on-collision bank)
-                               (funcall (bank-on-collision bank) old op args)))
-                     (t (let ((c (new-class bank (copy-seq (bank-buffer bank)) hash (op-res op)
-                                            (cursor-size (bank-cursor bank))
-                                            (app-op op (mapcar #'cls-term args)))))
-                          (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))))
+    (if (bank-on-evaluate bank) (funcall (bank-on-evaluate bank) op args (bank-buffer bank)))
+    (unless any (incf (bank-dropped bank)) (return-from file-candidate nil))
+    (let ((old (lookup bank (bank-buffer bank) (op-res op) hash)))
+      (cond (old (if (and bbuf (null (cls-base old))) (setf (cls-base old) bbuf))
+                 (incf (bank-collisions bank))
+                 (and (bank-on-collision bank) (funcall (bank-on-collision bank) old op args)))
+            (t (let ((c (new-class bank (copy-seq (bank-buffer bank)) hash (op-res op)
+                                   (cursor-size (bank-cursor bank))
+                                   (app-op op (mapcar #'cls-term args)))))
+                 (setf (cls-base c) bbuf)
+                 (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))
+
+(defun finish-bank-cursor-pass (bank cursor)
+  (let* ((rank (cursor-rank cursor))
+         (later (find-if (lambda (r) (> r (or rank 0))) (bank-ranks bank))))
+    (cond (later
+           (let ((entries (if rank (cursor-seen cursor) (reverse (cursor-seen cursor)))))
+             (setf (bank-pass-starts bank)
+                   (cons (cursor-size cursor)
+                         (append (if rank (cdr (bank-pass-starts bank))) (list (bank-size bank))))
+                   (bank-cursor bank) (make-cursor :size (cursor-size cursor) :ops entries :seen entries :rank later)))
+           :pass)
+          (t (unless rank (setf (bank-pass-starts bank) nil))
+             (setf (bank-done bank) (cursor-size cursor)
+                   (bank-cursor bank) nil (bank-marks bank) nil
+                   (bank-ranks bank) '() (bank-waiting bank) 0)
+             nil))))
+
+(defun step-bank-cursor-cand (bank cursor op args place ledger limit)
+  (cond ((null op) (if (finish-bank-cursor-pass bank cursor) :pass))
+        ((cursor-rank cursor)
+         (when (= (rank-at bank place) (cursor-rank cursor))
+           (decf (bank-waiting bank))
+           (stage-candidate bank op args))
+         nil)
+        ((and (bank-skip-candidate bank) (funcall (bank-skip-candidate bank) op args))
+         (incf (bank-pruned bank)) nil)
+        (t (let* ((ans (if (bank-defer bank) (funcall (bank-defer bank) op args)))
+                  (rank (cond ((null ans) 0) ((eq ans t) 1) (t ans))))
+             (cond ((plusp rank)
+                    (incf (getf (third (first (cursor-seen cursor))) (put-off bank place rank) 0))
+                    (if (>= (ledger-total ledger) limit) :cutoff))
+                   (t (stage-candidate bank op args) nil))))))
 
 (defun raw-enumerate (bank max-size ledger budget)
   "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
 Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budget ended first,
-or the true value that a hook returned, which stops enumeration at that candidate. In every
-case the bank can be enumerated further by another call. The budget is read off the ledger, so
-what a hook charges while a level is enumerated (a DEFER function charges for the tables it
-reads) counts against it like the evaluation of a candidate.
-
-A level may be enumerated in several passes. While the bank has a DEFER function, it gives each
-candidate a rank. A candidate of rank 0 is evaluated at once. One of a higher rank is not: its
-rank is recorded, and it waits. The level is then gone through again once for each rank that was
-given, in ascending order, and each pass evaluates the candidates of its rank in their first
-order. When a pass ends with candidates still waiting, ENUMERATE returns :PASS. The level is then
-incomplete, and the classes it holds so far can be read. The next call begins the next pass.
-The number of passes is the number of ranks given, which may be up to 256, and a function that
-gives every candidate rank 0 or 1 gives two. Nothing is lost by putting a candidate off, and every candidate of a level has the
-same cost, so the classes that result are the same; only the order of work within the level
-changes."
+or the true value that a hook returned, which stops enumeration at that candidate."
   (let ((limit (+ (ledger-total ledger) budget)) (operators (fix-operators bank)))
-    (flet ((pay ()
-             (pay-debt (bank-debt bank) (max 0 (- limit (ledger-total ledger))) ledger :enumerate)
-             (zerop (bank-debt bank))))
-      (loop
-        (when (bank-staged bank)
-          (unless (pay) (return :cutoff))
-          (let ((stop (file-candidate bank)))
-            (when stop (return stop))))
-        (unless (bank-cursor bank)
-          (let ((next (next-level bank)))
-            ;; nothing lies between the last complete level and MAX-SIZE: all of it is done
-            (when (or (null next) (> next max-size))
-              (when (< (bank-done bank) max-size) (setf (bank-done bank) (float max-size 1d0)))
-              (return :done))
-            (enter-late-leaves bank next)
-            (setf (bank-cursor bank) (make-cursor :size next :ops (copy-list operators)))))
-        (let ((cursor (bank-cursor bank)))
-          (multiple-value-bind (op args place) (next-candidate bank cursor)
-            (cond ((null op)
-                   (let* ((rank (cursor-rank cursor))
-                          (later (find-if (lambda (r) (> r (or rank 0))) (bank-ranks bank))))
-                     (cond (later
-                            ;; this pass is over, and candidates of a later rank wait
-                            (let ((entries (if rank (cursor-seen cursor) (reverse (cursor-seen cursor)))))
-                              (setf (bank-pass-starts bank)
-                                    (cons (cursor-size cursor)
-                                          (append (and rank (cdr (bank-pass-starts bank)))
-                                                  (list (bank-size bank))))
-                                    (bank-cursor bank) (make-cursor :size (cursor-size cursor)
-                                                                    :ops entries :seen entries
-                                                                    :rank later)))
-                            (return :pass))
-                           (t (unless rank (setf (bank-pass-starts bank) nil))
-                              (setf (bank-done bank) (cursor-size cursor)
-                                    (bank-cursor bank) nil
-                                    (bank-marks bank) nil
-                                    (bank-ranks bank) '()
-                                    (bank-waiting bank) 0)))))
-                  ((cursor-rank cursor)
-                   (when (= (rank-at bank place) (cursor-rank cursor))
-                     (decf (bank-waiting bank))
-                     (stage-candidate bank op args)))
-                  ((and (bank-skip-candidate bank) (funcall (bank-skip-candidate bank) op args))
-                   (incf (bank-pruned bank)))
-                  (t
-                   ;; a DEFER function may also answer as a predicate: true is rank 1
-                   (let* ((answer (and (bank-defer bank) (funcall (bank-defer bank) op args)))
-                          (rank (cond ((null answer) 0) ((eq answer t) 1) (t answer))))
-                     (cond ((plusp rank)
-                            (setf rank (put-off bank place rank))
-                            (incf (getf (third (first (cursor-seen cursor))) rank 0))
-                            ;; nothing was evaluated, so nothing is owed; but the function
-                            ;; that gave the rank may have charged for it
-                            (when (>= (ledger-total ledger) limit) (return :cutoff)))
-                           (t (stage-candidate bank op args))))))))))))
+    (loop
+      (when (bank-staged bank)
+        (pay-debt (bank-debt bank) (max 0 (- limit (ledger-total ledger))) ledger :enumerate)
+        (unless (zerop (bank-debt bank)) (return :cutoff))
+        (let ((stop (file-candidate bank)))
+          (if stop (return stop))))
+      (unless (bank-cursor bank)
+        (let ((next (next-level bank)))
+          (when (or (null next) (> next max-size))
+            (if (< (bank-done bank) max-size) (setf (bank-done bank) (float max-size 1d0)))
+            (return :done))
+          (enter-late-leaves bank next)
+          (setf (bank-cursor bank) (make-cursor :size next :ops (copy-list operators)))))
+      (let ((cursor (bank-cursor bank)))
+        (multiple-value-bind (op args place) (next-candidate bank cursor)
+          (let ((res (step-bank-cursor-cand bank cursor op args place ledger limit)))
+            (if res (return res))))))))
 
 (defun enumerate (bank max-size ledger budget)
   (if *kw-enumerate-fn*
@@ -903,13 +892,21 @@ changes."
 
 ;;; --- evaluating a given term on a space ---
 
-(defun term-column (term space leaves &optional (memo (make-hash-table :test 'eq)))
+(defun term-column (term space leaves &optional (memo (make-hash-table :test 'eq)) allow-lam)
   "The column that TERM denotes on SPACE. LEAVES is an alist from variable names to their
 columns on SPACE. MEMO, a table from term to column, shares the work across calls: with
 hash-consed terms a shared sub-term is evaluated once. Returns the column and the work spent,
-one unit per cell and what the cell functions spend inside. A term with a lambda in it has no
-column of its own; such a term is evaluated row by row with EV."
+one unit per cell and what the cell functions spend inside. When ALLOW-LAM is true and TERM
+contains a lambda, evaluates row by row via RUN-TERM."
   (let ((n (space-n space)) (work 0))
+    (when (and allow-lam (not (binder-free-p term)))
+      (let ((out (make-array n)))
+        (return-from term-column
+          (dotimes (r n (values out work))
+            (multiple-value-bind (val w)
+                (run-term term (mapcar (lambda (vc) (cons (car vc) (svref (cdr vc) r))) leaves) :fuel 20000)
+              (incf work (max 1 w))
+              (setf (svref out r) val))))))
     (labels ((walk (term)
                (or (gethash term memo)
                    (setf (gethash term memo)
