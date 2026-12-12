@@ -1,0 +1,333 @@
+--- v2/gates/x7.lisp	2026-12-11 08:39:32.000000000 -0800
++++ v2/gates/x7.lisp	2026-12-11 09:48:21.499651034 -0800
+@@ -27,6 +27,12 @@
+ (load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+ (in-package #:lisploop2)
+ 
++;; audit hook: X7A_NOPF switches the prefix-fold route off (floor ablation)
++(when (sb-ext:posix-getenv "X7A_NOPF") (setf *use-prefix-fold* nil))
++;; audit hook: X7A_MCE overrides the evidence margin of the conditional guard (sensitivity runs)
++(let ((v (sb-ext:posix-getenv "X7A_MCE")))
++  (when v (setf *min-macro-conditional-evidence* (parse-integer v))))
++
+ ;;; --- CLI options & file paths ---
+ 
+ (defun x7-opt (key &optional default)
+@@ -75,6 +81,26 @@
+                     (push idx tr)
+                     (push idx te)))
+        (list (cons (nreverse tr) (nreverse te)))))
++    ((and (string= suite "lifted") (sb-ext:posix-getenv "X7A_CLUSTERS"))
++     ;; audit control: hold out a family together with the families that share its combiners
++     (let ((clusters '(("FAM-ADJ-PAIR" "FAM-STRIDE2" "FAM-ZIP-PAIR")
++                       ("FAM-POINTWISE" "FAM-AGG-SUM" "FAM-AGG-EXTREMA" "FAM-SCAN-ACC" "FAM-PREFIX-FOLD"
++                        "FAM-SUBLIB-A" "FAM-SUBLIB-B")
++                       ("FAM-SELECT-KEEP" "FAM-WHERE-IDX"))))
++       (loop for held in clusters
++             collect (let ((tr '()) (te '()))
++                       (loop for form in forms for idx from 0
++                             for fam = (symbol-name (x7-family-of form idx))
++                             do (if (member fam held :test #'string=) (push idx te) (push idx tr)))
++                       (cons (nreverse tr) (nreverse te))))))
++    ((and (string= suite "lf250") (sb-ext:posix-getenv "X7A_LF_FAMILY"))
++     ;; audit control: LF250 by its own :family labels (1, 2, 3), one family held out in turn
++     (let ((fams (sort (remove-duplicates (mapcar (lambda (f) (getf f :family)) forms)) #'<)))
++       (loop for fam in fams
++             collect (cons (loop for form in forms for i from 0
++                                 unless (eql fam (getf form :family)) collect i)
++                           (loop for form in forms for i from 0
++                                 when (eql fam (getf form :family)) collect i)))))
+     ((string= suite "lf250")
+      (let ((k 5) (n (length forms)))
+        (loop for f below k
+@@ -287,7 +313,7 @@
+         (cache (make-hash-table :test 'equal))
+         (empty (make-hash-table :test 'equal)))
+     (ecase arm
+-      (:memo
++      ((:memo :const-8 :const-12 :const-24)
+        (values empty '() empty 0 empty))
+       ((:replay :replay+memo)
+        (let ((rep (reflect-replay rec :min-tasks 1 :ledger ledger :probe-cache cache)))
+@@ -295,7 +321,17 @@
+       ((:op-order :name-price :route-policy :counts-all)
+        (let ((pol (reflect-policy rec :ledger ledger)))
+          (values empty '() pol (+ (record-work rec) (ledger-total ledger)) empty)))
+-      (:struct-noreplay
++      ((:readings :lm-only :paths-only :placebo-len :placebo-first :lm-lib :placebo-lib :lm-both :lm-col :placebo-col :lm-col-ordered :lm-lib-vocab :lm-lib-wake :vocab-only)
++       (let ((rd (reflect-readings rec :min-tasks 2 :ledger ledger :probe-cache cache)))
++         (values rd '() empty (+ (record-work rec) (ledger-total ledger)) empty)))
++      (:skeletons
++       (let ((sk (reflect-skeletons rec :min-tasks 2 :ledger ledger :probe-cache cache)))
++         (values empty sk empty (+ (record-work rec) (ledger-total ledger)) empty)))
++      (:struct-only
++       (let ((rd (reflect-readings rec :min-tasks 2 :ledger ledger :probe-cache cache))
++             (sk (reflect-skeletons rec :min-tasks 2 :ledger ledger :probe-cache cache)))
++         (values rd sk empty (+ (record-work rec) (ledger-total ledger)) empty)))
++      ((:struct-noreplay :struct-nominton :struct-placebo :struct-placebo-first :struct-lm-lib)
+        (let ((rd (reflect-readings rec :min-tasks 2 :ledger ledger :probe-cache cache))
+              (sk (reflect-skeletons rec :min-tasks 2 :ledger ledger :probe-cache cache))
+              (pol (reflect-policy rec :ledger ledger)))
+@@ -309,7 +345,7 @@
+   "Load charts-stage1.sexp when present, else generate 20 pure I/O boundary-index tasks from a fixed
+ seed (first/last nonzero index and span width) with zero domain ASTs."
+   (let ((p3-s1 (x7-file "../../docs/claim_c_phase3/data/charts-stage1.sexp")))
+-    (if (probe-file p3-s1)
++    (if (and (probe-file p3-s1) (not (sb-ext:posix-getenv "X7A_S1_FALLBACK")))
+         (read-forms p3-s1)
+         (let ((rng (sb-ext:seed-random-state 20261214))
+               (forms '()))
+@@ -350,7 +386,7 @@
+              :lib-mode :lib51
+              :desc "Replay & Memo positive control (12 train -> 12 fresh/permuted test, 51 ops)"))
+       ((string= suite "lifted")
+-       (list :forms (sample (read-forms (x7-file "results/tasks/x7-lifted.sexp"))
++       (list :forms (sample (read-forms (or (sb-ext:posix-getenv "X7A_LIFTED") (x7-file "results/tasks/x7-lifted.sexp")))
+                             (if (and quick-p (= every 1)) 2 every))
+              :budget (if quick-p 5000000 15000000)
+              :lib-mode :lib51
+@@ -379,6 +415,62 @@
+ 
+ ;;; --- Solving a single task form & arm configuration ---
+ 
++;;; Audit arm LM-COL: each learned landmark is computed forward on the rows of a task, once for each
++;;; injective binding of its places to parameters of the same type, and the column of its values is
++;;; given to the search as one more parameter. The search is the kernel's, unchanged. The program
++;;; found is rewritten on the task's own parameters (the column's name replaced by the landmark's
++;;; term) before it is scored on the held-out rows, so the verdict is that of an ordinary program.
++(defvar *x7g-columns* nil "Landmark entries (:sexp :places :type) to compute forward, or nil.")
++
++;;; The kernel makes up rows to look for a rival of the program it found, one parameter at a time.
++;;; A computed column is not a free input: on a made-up row its value is the landmark's value on
++;;; that row's inputs. So while a widened task is being solved, its made-up rows are the made-up
++;;; rows of the task itself, each extended with the columns computed on it. (An overlay: the
++;;; kernel's function is wrapped here and task.lisp is not touched.)
++(defvar *x7g-wide* nil "While a widened task is solved: (wide-task task columns).")
++
++;; FDEFINITION and a special variable, not (let ((old #'task-probe-rows)) ...): SBCL carries a
++;; reference to a global function through a LET, and the wrapper would then call itself for ever.
++(defvar *x7g-kernel-probe-rows* (fdefinition 'task-probe-rows))
++
++(defun task-probe-rows (task count)
++  (if (and *x7g-wide* (eq task (first *x7g-wide*)))
++      (destructuring-bind (wide orig cols) *x7g-wide*
++        (declare (ignore wide))
++        (loop for env in (funcall *x7g-kernel-probe-rows* orig count)
++              for extra = (loop for c in cols
++                                collect (cons (first c) (values (run-term (fifth c) env :fuel 200000))))
++              unless (some (lambda (e) (status-p (cdr e))) extra)
++                collect (append env extra)))
++      (funcall *x7g-kernel-probe-rows* task count)))
++
++(defun x7g-tree-size (x) (if (consp x) (reduce #'+ (mapcar #'x7g-tree-size x)) 1))
++
++(defun x7g-forward-columns (task)
++  "A list of (name type sexp values) and the cells charged for computing them."
++  (let ((cols '()) (cells 0) (k 0)
++        (env (loop for p in (task-params task) collect (cons (term-head p) (term-type p)))))
++    (dolist (lm *x7g-columns*)
++      (let* ((places (loop for (nm tp) in (getf lm :places) collect (var nm tp))))
++        (dolist (binding (injective-place-bindings places (task-params task)))
++          (let* ((sexp (sublis (loop for (pl . rv) in binding collect (cons (term-head pl) (term-head rv)))
++                               (getf lm :sexp)))
++                 (term (ignore-errors (parse-term sexp env (getf lm :type)))))
++            (when term
++              (incf cells (* (x7g-tree-size sexp) (length (task-rows task))))
++              (let ((values (loop for row in (task-rows task) collect (program-value term task row))))
++                ;; A column with one value on every row is left out: the kernel calls a task
++                ;; underdetermined when a parameter never varies. So is one whose values repeat
++                ;; an earlier column's or a parameter's.
++                (when (and (notany #'status-p values)
++                           (notevery (lambda (v) (cell= v (first values))) values)
++                           (notany (lambda (c) (every #'cell= values (fourth c))) cols)
++                           (loop for p in (task-params task) for i from 0
++                                 never (every #'cell= values (mapcar (lambda (row) (nth i (car row))) (task-rows task)))))
++                  (push (list (intern (format nil "COL~d" (incf k)) '#:lisploop2) (term-type term) sexp values term)
++                        cols))))))))
++    (values (nreverse cols) cells)))
++
+ (defun x7-solve-one (idx form budget &key capture-record)
+   (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)))
+          (types (mapcar #'term-type (task-params task)))
+@@ -386,34 +478,57 @@
+                      collect (cons (mapcar #'read-value inputs types)
+                                    (read-value output (task-returns task)))))
+          (rec (and capture-record (make-record)))
+-         (*record* rec)
+-         (outcome (solve-task task :budget budget))
+-         (program (outcome-program outcome))
+-         (score (and program
+-                     (count-if (lambda (row) (cell= (cdr row) (program-value program task row))) held)))
+-         (verd (verdict outcome score (length held))))
+-    (list :idx idx
+-          :name (getf form :name)
+-          :family (x7-family-of form idx)
+-          :verdict verd
+-          :cells (outcome-work outcome)
+-          :seconds (outcome-seconds outcome)
+-          :program (and program (term->sexp program))
+-          :params (loop for p in (task-params task) collect (cons (term-head p) (term-type p)))
+-          :returns (task-returns task)
+-          :record (and rec (x7-serialize-record rec)))))
++         (*record* rec))
++    (multiple-value-bind (cols col-cells) (if *x7g-columns* (x7g-forward-columns task) (values '() 0))
++      (let* ((wide (if cols
++                       (make-task :name (task-name task)
++                                  :params (append (task-params task)
++                                                  (loop for c in cols collect (var (first c) (second c))))
++                                  :returns (task-returns task)
++                                  :rows (loop for row in (task-rows task) for r from 0
++                                              collect (cons (append (car row)
++                                                                    (loop for c in cols collect (nth r (fourth c))))
++                                                            (cdr row))))
++                       task))
++             (outcome (let ((*x7g-wide* (and cols (not (sb-ext:posix-getenv "X7A_FREE_COLUMNS"))
++                                             (list wide task cols))))
++                        (solve-task wide :budget budget)))
++             (found (outcome-program outcome))
++             (env (loop for p in (task-params task) collect (cons (term-head p) (term-type p))))
++             (sexp (and found (sublis (loop for c in cols collect (cons (first c) (third c)))
++                                      (term->sexp found))))
++             (program (and found (if cols (ignore-errors (parse-term sexp env (task-returns task))) found)))
++             (score (if program
++                        (count-if (lambda (row) (cell= (cdr row) (program-value program task row))) held)
++                        (and found 0)))
++             (verd (verdict outcome score (length held))))
++        (list :idx idx
++              :name (getf form :name)
++              :family (x7-family-of form idx)
++              :verdict verd
++              :cells (+ col-cells (outcome-work outcome))
++              :seconds (outcome-seconds outcome)
++              :program sexp
++              :columns (length cols)
++              :uses-column (and found cols (not (equal sexp (term->sexp found))))
++              :params (loop for p in (task-params task) collect (cons (term-head p) (term-type p)))
++              :returns (task-returns task)
++              :record (and rec (x7-serialize-record rec)))))))
+ 
+ (defun x7-call-with-arm (arm thunk)
+   "Bind the orthogonal X7 ablation switches for ARM and invoke THUNK."
+-  (let ((*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
++  (let ((*targetless-route-prior* (case arm (:cold-p1 1) (:const-8 8) (:const-12 12) (:const-24 24) (t 4)))
+         (*use-replay*            (and (member arm '(:replay :replay+memo :full-nominton :full)) t))
+         (*use-problem-memo*      (and (member arm '(:memo :replay+memo :full-nominton :full)) t))
+-        (*use-scope-order*       (and (member arm '(:op-order :counts-all :struct-noreplay :full-nominton :full)) t))
++        (*use-scope-order*       (and (member arm '(:lm-col-ordered :op-order :counts-all :struct-noreplay :full-nominton :full :struct-nominton :struct-placebo :struct-placebo-first :struct-lm-lib)) t))
+         (*price-by-names*        (and (eq arm :name-price) :use))
+-        (*use-route-policy*      (and (member arm '(:route-policy :counts-all :struct-noreplay :full-nominton :full)) t))
+-        (*use-chart-readings*    (and (member arm '(:struct-noreplay :full-nominton :full)) t))
+-        (*use-learned-skeletons* (and (member arm '(:struct-noreplay :full-nominton :full)) t))
+-        (*use-minton-utility*    (and (member arm '(:struct-noreplay :full)) t)))
++        (*use-route-policy*      (and (member arm '(:route-policy :counts-all :struct-noreplay :full-nominton :full :struct-nominton :struct-placebo :struct-placebo-first :struct-lm-lib)) t))
++        (*use-chart-readings*    (and (member arm '(:struct-noreplay :full-nominton :full :readings :struct-only :struct-nominton
++                                                    :lm-only :paths-only :placebo-len :placebo-first :struct-placebo :struct-placebo-first :lm-both)) t))
++        (*use-learned-skeletons* (and (member arm '(:struct-noreplay :full-nominton :full :skeletons :struct-only :struct-nominton :struct-placebo :struct-placebo-first :struct-lm-lib)) t))
++        (*use-minton-utility*    (and (member arm '(:struct-noreplay :full)) t))
++        (*defer-mode*            (and (member arm '(:lm-lib-vocab :vocab-only)) :labels))
++        (*use-wake*              (eq arm :lm-lib-wake)))
+     (funcall thunk)))
+ 
+ ;;; --- Worker entrypoints (spawned in parallel by master) ---
+@@ -446,6 +561,52 @@
+                      (terpri out)
+                      (finish-output out)))))))
+ 
++(defun x7b-placebo-entry (sexp)
++  (list :sexp sexp :type :int :places '(($0 (:seq :int))) :prior 0.05d0 :support 2))
++
++(defun x7b-transform-readings (arm)
++  "Audit controls on the loaded reading table. :LM-ONLY keeps the landmarks alone, :PATHS-ONLY the
++path readings alone. The placebo arms discard everything learned and install one landmark that no
++record produced. :LM-LIB enters each learned landmark in the ordinary library and empties the table."
++  (let ((table (kernel-chart-readings *kernel*)))
++    (case arm
++      (:lm-only (let ((lms (gethash :landmarks table)))
++                  (clrhash table)
++                  (when lms (setf (gethash :landmarks table) lms))))
++      (:paths-only (remhash :landmarks table))
++      ((:placebo-len :struct-placebo)
++       (clrhash table)
++       (setf (gethash :landmarks table) (list (x7b-placebo-entry '(length $0)))))
++      ((:placebo-first :struct-placebo-first)
++       (clrhash table)
++       (setf (gethash :landmarks table) (list (x7b-placebo-entry '(at $0 0)))))
++      ((:lm-col :lm-col-ordered)
++       (setf *x7g-columns* (copy-list (gethash :landmarks table)))
++       (clrhash table))
++      (:placebo-col
++       (setf *x7g-columns* (list (x7b-placebo-entry '(at $0 0))))
++       (clrhash table))
++      (:placebo-lib
++       (clrhash table)
++       (define-entry (make-entry :name (intern "LM1" '#:lisploop2) :params '(($0 (:seq :int))) :returns :int
++                                 :program '(at $0 0))))
++      (:vocab-only
++       (clrhash table)
++       (setf *vocabulary* (build-vocabulary (copy-list *library*)))
++       (format t "~&vocabulary: ~:d cells~%" (vocabulary-cells *vocabulary*)))
++      ((:lm-lib :struct-lm-lib :lm-both :lm-lib-vocab :lm-lib-wake)
++       (let ((lms (gethash :landmarks table)) (k 0))
++         (unless (eq arm :lm-both) (clrhash table))
++         (dolist (lm lms)
++           (let ((name (intern (format nil "LM~d" (incf k)) '#:lisploop2)))
++             (define-entry (make-entry :name name :params (getf lm :places) :returns (getf lm :type)
++                                       :program (getf lm :sexp)))))
++         ;; The vocabulary arms: words and verb tables over everything in scope, the new entries
++         ;; included, built as gates/x4.lisp builds them.
++         (when (member arm '(:lm-lib-vocab :lm-lib-wake))
++           (setf *vocabulary* (build-vocabulary (copy-list *library*)))
++           (format t "~&vocabulary: ~:d cells~%" (vocabulary-cells *vocabulary*))))))))
++
+ (defun x7-worker-fold ()
+   (let* ((suite (x7-opt "suite"))
+          (quick-p (x7-flag-p "quick"))
+@@ -463,6 +624,7 @@
+     (let ((*library* (copy-list lib-names)))
+       (multiple-value-bind (lcells train-memo) (x7-load-snapshot snap-path)
+         (declare (ignore lcells))
++        (x7b-transform-readings arm)
+         (x7-call-with-arm
+          arm
+          (lambda ()
+@@ -703,6 +865,21 @@
+               (setf (gethash arm rows-by-arm)
+                     (append (gethash arm rows-by-arm) (getf payload :rows)))
+               (incf (gethash arm evicted-by-arm 0) (or (getf (getf payload :minton) :evicted) 0)))))
++        (let ((dir (sb-ext:posix-getenv "X7A_ROWS")))
++          (when dir
++            (flet ((dump (arm rows)
++                     (with-open-file (out (format nil "~a/~a-~(~a~).rows.sexp" dir suite arm)
++                                          :direction :output :if-exists :supersede)
++                       (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
++                         (dolist (r rows)
++                           (prin1 (list (getf r :idx) (getf r :name) (getf r :family) (getf r :verdict)
++                                        (getf r :cells) (getf r :program))
++                                  out)
++                           (terpri out))))))
++              (dump :cold-p4 p4-test)
++              (when p1-test (dump :cold-p1 p1-test))
++              (when s1-rows (dump :stage1 s1-rows))
++              (maphash (lambda (arm rows) (dump arm rows)) rows-by-arm))))
+         (when (member :cold-p1 arms)
+           (push (x7-summarize-arm :cold-p1 p1-test 0 p4-by-idx :family-forms all-1darc-forms) summaries))
+         (let ((p4-sum (x7-summarize-arm :cold-p4 p4-test 0 p4-by-idx :family-forms all-1darc-forms)))
+@@ -757,7 +934,7 @@
+                       (if quick-p
+                           '("replay" "lifted" "eclist")
+                           '("replay" "lifted" "eclist" "lf250" "1darc-xfer"))))
+-          (workdir (namestring (x7-file "results/x7-work-~d" (sb-unix:unix-getpid))))
++          (workdir (or (sb-ext:posix-getenv "X7A_WORK") (namestring (x7-file "results/x7-work-~d" (sb-unix:unix-getpid)))))
+           (results '()))
+      (ensure-directories-exist (concatenate 'string workdir "/"))
+      (format t "Experiment / Gate X7 (plan_v2c.md §7.4, §11.2): Reflection under Ablation.~%")
+@@ -766,7 +943,8 @@
+      (unwind-protect
+           (dolist (suite suites)
+             (push (x7-run-suite suite arms jobs quick-p every workdir) results))
+-       (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
++       (unless (sb-ext:posix-getenv "X7A_KEEP")
++         (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t))))
+      (setf results (nreverse results))
+      ;; Compute Gate X7 checks
+      (let ((zero-defects t)

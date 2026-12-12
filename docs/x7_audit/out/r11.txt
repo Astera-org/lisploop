@@ -1,0 +1,11 @@
+SUITE LF250: List Function 250 (250 distinct functions, 5-fold holdout)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             126     6      4    114  6,397,844,870           0  6,397,844,870     0.0%    1.00x
+route-policy        128     7      4    111  6,402,645,090     147,836  6,402,792,926     0.1%    1.01x
+readings            127     6      4    113  6,337,763,427      83,892  6,337,847,319    -0.9%    1.02x
+lm-only             127     6      4    113  6,330,552,074      83,892  6,330,635,966    -1.1%    1.03x
+placebo-first       126     6      4    114  6,407,723,518      83,892  6,407,807,410     0.2%    0.99x
+struct-nominton     128     7      4    111  6,341,590,548     238,941  6,341,829,489    -0.9%    1.03x
+full-nominton       128     7      4    111  6,330,626,915     347,751  6,330,974,666    -1.0%    1.05x
+full                128     7      4    111  6,329,616,679     347,751  6,329,964,430    -1.1%    1.05x [ev:4]
+Elapsed: 385.8 s

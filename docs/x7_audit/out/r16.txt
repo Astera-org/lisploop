@@ -1,0 +1,22 @@
+SUITE 1DARC-XFER: Unseeded Stage-1 boundary synthesis -> 1D-ARC transfer + sibling-family check
+Stage-1 unseeded boundary synthesis: 37/40 sound (19,738,930 search cells)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd  fam>=90
+cold-p4             178    28     28    666 13,973,054,447           0 13,973,054,447     0.0%    1.00x     156
+lm-col              283    26     14    577 12,504,254,209       2,986 12,504,257,195   -10.5%    2.72x     249
+placebo-col         173    26     22    679 14,130,215,884       2,986 14,130,218,870     1.1%    0.67x     155
+lm-lib-vocab        280    24      4    592 14,374,868,303       2,986 14,374,871,289     2.9%    0.26x     147
+Elapsed: 256.2 s
+SUITE LF250: List Function 250 (250 distinct functions, 5-fold holdout)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             126     6      4    114  6,397,844,870           0  6,397,844,870     0.0%    1.00x
+lm-col               99     1      7    143  7,595,511,287     164,520  7,595,675,807    18.7%    0.46x
+placebo-col         106     7      8    129  7,070,573,245     164,520  7,070,737,765    10.5%    0.45x
+lm-lib-vocab        114     7      5    124  7,169,146,101     164,520  7,169,310,621    12.1%    0.43x
+Elapsed: 152.8 s
+SUITE LIFTED: Multi-route 51-operator lifted library battery (12 families, 6-fold LFO)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             101     2      5     12    327,597,696           0    327,597,696     0.0%    1.00x
+lm-col              100     2      5     13    338,562,195     345,782    338,907,977     3.5%    0.92x
+placebo-col         103     1      5     11    302,451,030     345,782    302,796,812    -7.6%    1.07x
+lm-lib-vocab        100     2      6     12    333,719,773     345,782    334,065,555     2.0%    1.00x
+Elapsed: 11.7 s

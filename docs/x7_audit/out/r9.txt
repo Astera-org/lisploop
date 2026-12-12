@@ -1,0 +1,10 @@
+SUITE 1DARC-XFER: Unseeded Stage-1 boundary synthesis -> 1D-ARC transfer + sibling-family check
+Stage-1 unseeded boundary synthesis: 37/40 sound (19,738,930 search cells)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd  fam>=90
+cold-p4             178    28     28    666 13,973,054,447           0 13,973,054,447     0.0%    1.00x     156
+lm-only             195    20     56    629 13,380,128,684       2,986 13,380,131,670    -4.2%    0.83x     177
+paths-only          178    28     28    666 13,973,248,895       2,986 13,973,251,881     0.0%    1.00x     156
+placebo-first       178    28     28    666 14,026,750,457       2,986 14,026,753,443     0.4%    0.89x     156
+lm-lib              280    24      4    592 14,374,867,208       2,986 14,374,870,194     2.9%    0.26x     147
+const-12            178    28     28    666 13,960,413,813           0 13,960,413,813    -0.1%    1.03x     156
+Elapsed: 329.5 s

@@ -1,0 +1,41 @@
+Experiment X4. 679 tasks of the battery have every operator in scope; 679 are run, 339 of them held out.
+In scope: the 51 functions the kernel found. Budget 50,000,000 cells for each task.
+
+The vocabulary, built once: 0.6 s, 8,178,819 cells
+   34,560 probe observations; 8,599 sequence values and 168 integers; 43 candidate words on sequences and 72 on integers
+   integer words: scored by bits, at most 8 labels, single terms
+   word (/ (length w) 2), share told 0.83; with it on integers (/ w (- 2 w)), bits told 0.58, 6 labels
+   word (/ 2 (length w)), share told 0.82; with it on integers (/ (+ 2 2) w), bits told 0.82, 8 labels
+   word (mod (at w 0) 2), share told 0.72; with it on integers (/ (mod w 2) w), bits told 0.63, 4 labels
+   word (= 0 (at w 0)), share told 0.70; with it on integers (/ (+ 2 2) w), bits told 0.62, 8 labels
+   word (< (at w 0) 0), share told 0.69; with it on integers (/ (+ 2 2) w), bits told 0.75, 8 labels
+   word (= 1 (at w 0)), share told 0.69; with it on integers (/ (+ 2 2) w), bits told 0.62, 8 labels
+
+arm early: 80.0 s in all
+work on the held-out tasks, by kind: decode 11,124,191; inverse 16,702,237; dependency 39,091,898; compare 465,089,650; check 7,895,282; enumerate 913,634,257; split 9,576,865; verify 385,316; chart 3,501
+candidates put off to a later pass 0; answers found between two passes of the level below 0, and before that level was enumerated 91
+tasks                        count  sound  impostors  underdet. unsolved  cells            seconds   median s
+held out                        339    300          3        25        11    1,463,503,197      72.2    0.052
+  made with 2 operators         130    127          0         3         0      101,786,266       5.1    0.020
+  made with 3 operators         122    109          1        12         0      249,207,075      13.6    0.056
+  made with 4 operators          87     64          2        10        11    1,112,509,856      53.5    0.184
+for counts                        0      0          0         0         0                0       0.0    0.000
+
+arm tentative: 91.0 s in all
+work on the held-out tasks, by kind: decode 6,699,271; inverse 13,580,249; dependency 37,091,676; compare 417,163,479; check 7,695,158; enumerate 748,525,279; split 4,840,369; verify 300,460; label 124,756,756; chart 3,116
+candidates put off to a later pass 3,689,212; answers found between two passes of the level below 226, and before that level was enumerated 89
+tasks                        count  sound  impostors  underdet. unsolved  cells            seconds   median s
+held out                        339    303          2        24        10    1,360,655,813      81.1    0.056
+  made with 2 operators         130    127          0         3         0      100,084,348       6.0    0.028
+  made with 3 operators         122    109          1        12         0      214,240,210      14.6    0.060
+  made with 4 operators          87     67          1         9        10    1,046,331,255      60.5    0.204
+for counts                        0      0          0         0         0                0       0.0    0.000
+
+arm wake: 98.5 s in all
+work on the held-out tasks, by kind: decode 7,517,651; inverse 13,168,497; dependency 14,475,079; label 275,782,716; compare 167,437,241; check 7,755,663; enumerate 768,441,506; split 5,643,517; verify 386,527; chart 3,445
+tasks                        count  sound  impostors  underdet. unsolved  cells            seconds   median s
+held out                        339    306          3        24         6    1,260,611,842      88.9    0.076
+  made with 2 operators         130    127          0         3         0      104,923,004       7.9    0.040
+  made with 3 operators         122    109          1        12         0      242,119,221      17.5    0.076
+  made with 4 operators          87     70          2         9         6      913,569,617      63.6    0.176
+for counts                        0      0          0         0         0                0       0.0    0.000

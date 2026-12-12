@@ -1,0 +1,14 @@
+SUITE LIFTED: Multi-route 51-operator lifted library battery (12 families, 6-fold LFO)
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             101     2      5     12    327,597,696           0    327,597,696     0.0%    1.00x
+readings            103     2      4     11    292,588,690     345,782    292,934,472   -10.6%    1.11x
+lm-only             103     2      4     11    290,863,425     345,782    291,209,207   -11.1%    1.12x
+paths-only          101     2      5     12    329,327,546     345,782    329,673,328     0.6%    0.99x
+placebo-len         101     2      5     12    328,383,695     345,782    328,729,477     0.3%    0.99x
+placebo-first       103     2      4     11    290,531,640     345,782    290,877,422   -11.2%    1.12x
+lm-lib              101     2      5     12    334,252,346     345,782    334,598,128     2.1%    0.96x
+struct-noreplay     103     3      3     11    275,697,445     461,122    276,158,567   -15.7%    1.38x
+struct-placebo      101     3      4     12    313,671,557     461,122    314,132,679    -4.1%    1.17x
+struct-lm-lib       101     3      4     12    319,690,777     461,122    320,151,899    -2.3%    1.12x
+full                103     3      3     11    271,379,645     850,416    272,230,061   -16.9%    1.46x
+Elapsed: 49.7 s

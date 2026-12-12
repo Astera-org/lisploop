@@ -1,0 +1,7 @@
+(load (merge-pathnames "gates/common.lisp" (truename (second sb-ext:*posix-argv*))))
+(in-package #:lisploop2)
+(setf *solvers* (integer-solvers))
+(let ((*library* '()))
+  (handler-case (let ((v (build-vocabulary '())))
+                  (format t "empty library: vocabulary built, ~:d cells, ~d words~%" (vocabulary-cells v) (length (vocabulary-notes v))))
+    (error (e) (format t "empty library: ERROR ~a~%" e))))

@@ -1,0 +1,44 @@
+== lifted: 120 tasks, 103 returned a program (101 sound)
+   cells, all tasks                 327,597,696
+   cells, tasks with no program     192,196,425  (58.7% of all)
+   cells, tasks with a program      135,401,271
+     on the answer                   31,621,685  (23.35% of those; of which leaf route 31,616,669)
+     ratio total / on-answer                4.3x   (/2 for the confirmation rule: 2.1x)
+     per-task ratio: median 10.7x, quartiles 3.7x .. 23.0x
+   cells by route, all tasks:  leaf 94.7%, project 5.3%, aggregate 0.0%, where 0.0%, none 0.0%, index 0.0%, fold 0.0%, scan 0.0%
+   cells by route, with program: leaf 90.5%, project 9.4%, aggregate 0.0%, where 0.0%, none 0.0%, fold 0.0%, scan 0.0%, index 0.0%
+   route that won the root:    leaf 87, scan 6, where 5, fold 3, tabulate 1, aligned 1
+   problems posed per task: mean 17.3; on the answer: mean 1.27
+== eclist: 217 tasks, 177 returned a program (170 sound)
+   cells, all tasks               1,346,432,935
+   cells, tasks with no program   1,102,732,679  (81.9% of all)
+   cells, tasks with a program      243,700,256
+     on the answer                   47,343,312  (19.43% of those; of which leaf route 43,358,890)
+     ratio total / on-answer                5.1x   (/2 for the confirmation rule: 2.6x)
+     per-task ratio: median 6.6x, quartiles 3.6x .. 10.0x
+   cells by route, all tasks:  leaf 99.6%, tabulate 0.4%, project 0.0%, none 0.0%, index 0.0%, scan 0.0%, aligned 0.0%, where 0.0%
+   cells by route, with program: leaf 98.0%, tabulate 1.8%, project 0.2%, none 0.0%, index 0.0%, scan 0.0%, aligned 0.0%, where 0.0%
+   route that won the root:    tabulate 80, scan 36, leaf 34, aligned 15, index 9, fold 3
+   problems posed per task: mean 6.9; on the answer: mean 3.18
+== lf250: 250 tasks, 132 returned a program (126 sound)
+   cells, all tasks               6,397,844,870
+   cells, tasks with no program   5,532,816,924  (86.5% of all)
+   cells, tasks with a program      865,027,946
+     on the answer                  334,604,352  (38.68% of those; of which leaf route 329,769,827)
+     ratio total / on-answer                2.6x   (/2 for the confirmation rule: 1.3x)
+     per-task ratio: median 6.0x, quartiles 2.9x .. 13.8x
+   cells by route, all tasks:  leaf 99.8%, tabulate 0.2%, project 0.0%, index 0.0%, none 0.0%, aligned 0.0%, scan 0.0%, where 0.0%
+   cells by route, with program: leaf 99.3%, tabulate 0.7%, project 0.1%, index 0.0%, none 0.0%, aligned 0.0%, scan 0.0%, fold 0.0%
+   route that won the root:    tabulate 97, aligned 22, scan 9, leaf 3, where 1
+   problems posed per task: mean 11.0; on the answer: mean 3.86
+== 1darc: 900 tasks, 206 returned a program (178 sound)
+   cells, all tasks              13,973,054,447
+   cells, tasks with no program  13,659,436,283  (97.8% of all)
+   cells, tasks with a program      313,618,164
+     on the answer                  119,910,018  (38.23% of those; of which leaf route 119,799,050)
+     ratio total / on-answer                2.6x   (/2 for the confirmation rule: 1.3x)
+     per-task ratio: median 5.1x, quartiles 3.8x .. 6.4x
+   cells by route, all tasks:  leaf 100.0%, project 0.0%, scan 0.0%, pullback 0.0%, index 0.0%, none 0.0%, tabulate 0.0%, fold 0.0%
+   cells by route, with program: leaf 99.9%, project 0.1%, pullback 0.0%, scan 0.0%, none 0.0%, index 0.0%, tabulate 0.0%, fold 0.0%
+   route that won the root:    pullback 145, scan 51, tabulate 10
+   problems posed per task: mean 5.5; on the answer: mean 3.08
