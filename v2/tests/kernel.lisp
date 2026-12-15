@@ -132,6 +132,27 @@ the program as it is written, the cells of search, and the notes."
         (dolist (f (list (lambda (x) (1+ (* 2 x))) (lambda (x) (* 2 (1+ x)))))
           (check-equal :unsolved (outcome-status (attempt f))))))))
 
+(deftest test-no-bank-builds-on-a-replay-entry
+  ;; A replay entry is a production in no bank (weekend-second-audit.md section 9.2 on branch
+  ;; weekend-astra; DIRECT-REPLAY-P in synth.lisp). At 2e896cd the bank's filter left one out only
+  ;; when the bank's problem had a target, so a bank made for a problem without one enumerated
+  ;; terms over replay entries. In the replay arms of gate X7 on 1D-ARC that cost three tasks
+  ;; their rival: the rows did not decide between two programs, cold search said so, and with
+  ;; replay entries in scope the same program was reported as decided (v2/README.md, the
+  ;; paragraph on the repairs of 14 December).
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*use-replay* t)
+         (*search* (make-search-state)))
+    (define-entry (make-entry :name 'increment-k :params '((x :int)) :returns :int
+                              :origin :replay :program '(+ x 1)))
+    (let ((op (first (op-instances '(increment-k) '(:int)))))
+      (check op)
+      (dolist (target (list nil #(2 3 4)))
+        ;; The bare constructor, as MAKE-CLIQUE-BANK uses it: a bank for a space and its leaves.
+        (let* ((p (%make-problem :label "probe" :space (make-space 3) :type :int :target target
+                                 :leaves (list (cons (var 'x :int) #(1 2 3)))))
+               (bank (ensure-bank p)))
+          (check (funcall (bank-skip-candidate bank) op '())))))))
+
 (deftest test-transitive-library-scope
   ;; Scope follows the definitions a compiled function closes over, all the way down: TOP-K calls
   ;; MIDDLE-K, which calls BASE-K. Without BASE-K in the library, or with replay entries off,
