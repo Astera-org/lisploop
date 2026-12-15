@@ -182,11 +182,16 @@
         (multiple-value-bind (g2 s2 d2) (cycle-space '(6 6 6 6 3 3))
           (declare (ignore g2))
           (multiple-value-bind (h2 h2-rels) (perm-copy 30 s2 d2)
-            (let ((r2 (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
-                                      :max-backtracks 256 :ledger ledger)))
-              (format t "  adversarial 5xC6 vs 4xC6+2xC3 (n=30, cap=256): status=~a backtracks=~d~%"
-                      (getf r2 :status) (getf r2 :backtracks))
-              (unless (eq :cutoff (getf r2 :status)) (setf c3-ok nil))))))
+            (let ((rp (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
+                                      :max-backtracks 256 :ledger ledger))
+                  (r2 (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
+                                      :orbit-prune nil :max-backtracks 256 :ledger ledger)))
+              (format t "  adversarial 5xC6 vs 4xC6+2xC3 (n=30): orbit-pruned=~a (~d backtracks), unpruned-cap=~a (~d backtracks)~%"
+                      (getf rp :status) (getf rp :backtracks) (getf r2 :status) (getf r2 :backtracks))
+              (unless (and (eq :not-isomorphic (getf rp :status))
+                           (<= (getf rp :backtracks) 20)
+                           (eq :cutoff (getf r2 :status)))
+                (setf c3-ok nil))))))
       (setf c3-cells (ledger-total ledger))))
 
   (format t "~%GATE X9~%")

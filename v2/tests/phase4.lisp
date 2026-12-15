@@ -111,15 +111,34 @@
                                        :max-backtracks 2048 :ledger ledger)))
               (check-equal :not-isomorphic (getf res :status))
               (check (null (getf res :map)))))))
-      ;; 4. Risk 11 guardrail (plan_v2c.md §10 Risk 11; cross-space.md §M3):
-      ;;    5 x C6 vs 4 x C6 + 2 x C3 takes 257,214 uncapped backtracks; isolated cap cuts off cleanly.
+      ;; 4. Certified McKay target-orbit pruning + Risk 11 guardrail:
+      ;;    With default :ORBIT-PRUNE T, both disconnected AND apex-connected 5xC6 vs 4xC6+2xC3
+      ;;    collapse from 257,214 backtracks down to <= 20 backtracks and prove exact :NOT-ISOMORPHIC;
+      ;;    with :ORBIT-PRUNE NIL (or tight cap / WITH-WORK-LIMIT), Risk 11 cuts off cleanly.
       (multiple-value-bind (g1 s1 d1) (p4-make-cycle-union '(6 6 6 6 6))
         (multiple-value-bind (g2 s2 d2) (p4-make-cycle-union '(6 6 6 6 3 3))
           (declare (ignore g2))
           (multiple-value-bind (h2 h-init h2-rels) (p4-test-permute-graph 30 s2 d2 '() 1234)
             (declare (ignore h-init))
+            (let ((pruned-res (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
+                                              :max-backtracks 128 :ledger ledger)))
+              (check-equal :not-isomorphic (getf pruned-res :status))
+              (check (null (getf pruned-res :map)))
+              (check (<= (getf pruned-res :backtracks) 20)))
+            ;; Connected apex version (node 30 joined to all 30 cycle vertices so connected components cannot cheat)
+            (let* ((apex-s1 (concatenate 'simple-vector s1 (coerce (loop for i below 30 collect 30) 'simple-vector)))
+                   (apex-d1 (concatenate 'simple-vector d1 (coerce (loop for i below 30 collect i) 'simple-vector)))
+                   (apex-s2 (concatenate 'simple-vector s2 (coerce (loop for i below 30 collect 30) 'simple-vector)))
+                   (apex-d2 (concatenate 'simple-vector d2 (coerce (loop for i below 30 collect i) 'simple-vector))))
+              (multiple-value-bind (ah2 ah-init ah2-rels) (p4-test-permute-graph 31 apex-s2 apex-d2 '() 4321)
+                (declare (ignore ah-init))
+                (let ((ares (find-space-map (make-space 31 :name :apex1) ah2 '() '()
+                                            (list (cons apex-s1 apex-d1) (cons apex-d1 apex-s1)) ah2-rels
+                                            :max-backtracks 128 :ledger ledger)))
+                  (check-equal :not-isomorphic (getf ares :status))
+                  (check (<= (getf ares :backtracks) 20)))))
             (let ((res (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
-                                       :max-backtracks 128 :ledger ledger)))
+                                       :orbit-prune nil :max-backtracks 128 :ledger ledger)))
               (check-equal :cutoff (getf res :status))
               (check (null (getf res :map)))
               (check (= 129 (getf res :backtracks))))
@@ -127,7 +146,7 @@
               (check-equal :work-cutoff
                            (with-work-limit (lim-ledger 5000 :work-cutoff)
                              (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
-                                             :max-backtracks 100000 :ledger lim-ledger))))))))))
+                                             :orbit-prune nil :max-backtracks 100000 :ledger lim-ledger))))))))))
 
 (deftest test-phase4-operator-table-analogies
   (with-fresh-library

@@ -109,15 +109,17 @@ reorient.lisp, which a range of integers avoids by being whole."
                        (every (lambda (type) (member type '(:int (:seq :int)) :test #'equal))
                               (cons (opdef-res def) (opdef-args def))))
                append (loop for position below (length (opdef-args def))
-                            for solver = (reorient name (opdef-args def) position
-                                                   :ranges (mapcar (lambda (type)
-                                                                     (values-of type
-                                                                                (if (rest (opdef-args def)) 12 40)))
-                                                                   (opdef-args def))
-                                                   :op-names (append '(+ - * / mod) names)
-                                                   :constants '((:int 0 1)) :max-size max-size
-                                                   :ledger ledger :budget budget
-                                                   :reading-budget reading-budget)
+                            for solver = (prog1
+                                             (reorient name (opdef-args def) position
+                                                       :ranges (mapcar (lambda (type)
+                                                                         (values-of type
+                                                                                    (if (rest (opdef-args def)) 12 40)))
+                                                                       (opdef-args def))
+                                                       :op-names (append '(+ - * / mod) names)
+                                                       :constants '((:int 0 1)) :max-size max-size
+                                                       :ledger ledger :budget budget
+                                                       :reading-budget reading-budget)
+                                           (compact-terms))
                             when (solver-answer solver) collect solver))
        (ledger-total ledger)))))
 

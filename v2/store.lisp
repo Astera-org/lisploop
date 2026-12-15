@@ -289,11 +289,51 @@ or NIL immediately when canonical key palettes or class histograms diverge."
        (= (length dom-rels) (length cod-rels))
        (every (lambda (dr cr) (= (length (car dr)) (length (car cr)))) dom-rels cod-rels)))
 
+(defun aut-dfs (n ca cb ncol guard-cols rels cap-box ledger)
+  (multiple-value-bind (na nb k cnt) (wl-refine-pair n ca cb ncol rels rels ledger)
+    (when na
+      (let ((cls (pick-ambiguous-color cnt)))
+        (if (null cls)
+            (let ((cand (discrete-bijection n k na nb)))
+              (and (verify-space-map n cand guard-cols guard-cols rels rels ledger) cand))
+            (let ((u (position cls na)))
+              (loop for v below n when (= (svref nb v) cls) do
+                (let ((a1 (copy-seq na)) (b1 (copy-seq nb)))
+                  (setf (svref a1 u) k (svref b1 v) k)
+                  (let ((hit (aut-dfs n a1 b1 (1+ k) guard-cols rels cap-box ledger)))
+                    (when (or hit (< (car cap-box) 0)) (return hit)))
+                  (when (< (decf (car cap-box)) 0) (return nil))))))))))
+
+(defun mark-aut-cycles (perm nh cls pruned)
+  (dotimes (w (length nh))
+    (when (and (= (svref nh w) cls) (not (svref pruned w)))
+      (loop for z = (svref perm w) then (svref perm z)
+            until (= z w)
+            do (setf (svref pruned (max w z)) t)
+               (if (< z w) (return))))))
+
+(defun try-aut-pair (n nh guard-cols cod-rels k r v ledger)
+  (let ((ca (copy-seq nh)) (cb (copy-seq nh)) (cap (list 8)))
+    (setf (svref ca r) k (svref cb v) k)
+    (aut-dfs n ca cb (1+ k) guard-cols cod-rels cap ledger)))
+
+(defun target-orbit-reps (n nh cod-init cod-rels k cls ledger)
+  "Canonical orbit representatives of colour CLS in NH under VERIFY-SPACE-MAP-certified self-maps."
+  (let ((pruned (make-array n :initial-element nil))
+        (guard-cols (cons nh cod-init))
+        (reps '()))
+    (dotimes (v n (nreverse reps))
+      (when (and (= (svref nh v) cls) (not (svref pruned v)))
+        (let ((aut (some (lambda (r) (try-aut-pair n nh guard-cols cod-rels k r v ledger)) reps)))
+          (if aut
+              (mark-aut-cycles aut nh cls pruned)
+              (push v reps)))))))
+
 (defun find-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
-                       &key (max-backtracks 4096) (ledger (make-ledger)))
+                       &key (max-backtracks 4096) (orbit-prune t) (ledger (make-ledger)))
   "Find an attribute- and relation-preserving bijection (:row COD-SPACE) on DOM-SPACE via 1-WL
-colour refinement + smallest-orbit individualization and backtracking, capped at MAX-BACKTRACKS
-(docs/plan_v2c.md section 5.9, section 10 Risk 11; docs/research/cross-space.md section M3)."
+colour refinement, certified McKay target-orbit pruning, and smallest-orbit backtracking, capped at
+MAX-BACKTRACKS (docs/plan_v2c.md section 5.9, section 10 Risk 11; docs/research/cross-space.md section M3)."
   (let ((n (space-n dom-space)))
     (unless (same-space-shape-p dom-space cod-space dom-init cod-init dom-rels cod-rels)
       (return-from find-space-map
@@ -320,8 +360,11 @@ colour refinement + smallest-orbit individualization and backtracking, capped at
                            (let ((cand (discrete-bijection n k ng nh)))
                              (return-from dfs
                                (and (verify-space-map n cand dom-init cod-init dom-rels cod-rels ledger) cand))))
-                         (let ((u (position cls ng)))
-                           (loop for v below n when (= (svref nh v) cls) do
+                         (let ((u (position cls ng))
+                               (cands (if orbit-prune
+                                          (target-orbit-reps n nh cod-init cod-rels k cls ledger)
+                                          (loop for v below n when (= (svref nh v) cls) collect v))))
+                           (dolist (v cands)
                              (incf indiv)
                              (let ((cg1 (copy-seq ng)) (ch1 (copy-seq nh)))
                                (setf (svref cg1 u) k (svref ch1 v) k)

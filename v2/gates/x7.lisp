@@ -371,7 +371,7 @@ Learning + Search cell accounting charges each ablated mechanism its exact learn
                                :synthesize-guards nil :install t :clear t)
          (declare (ignore hofs))
          (values entries pol lcells)))
-      ((:full :full+wake)
+      ((:full :full+wake :full+laws :full+dual :full+clique :full+sym)
        (multiple-value-bind (entries hofs pol lcells)
            (reflect-record rec :min-tasks 2 :replay-min-tasks 1
                                :synthesize-guards t :install t :clear t)
@@ -486,22 +486,29 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
           :returns (task-returns task)
           :record (and rec (x7-serialize-record rec)))))
 
+(defun x7-full-like-arm-p (arm)
+  (not (null (member arm '(:full :full+wake :full+laws :full+dual :full+clique :full+sym)))))
+
 (defun x7-call-with-arm (arm thunk)
   "Bind the orthogonal ablation switches for ARM and invoke THUNK."
-  (let ((*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
-        (*use-replay*       (and (member arm '(:replay :replay+memo :full-noguard :full-nominton :full :full+wake)) t))
-        (*use-problem-memo* (and (member arm '(:memo :replay+memo :full-noguard :full-nominton :full :full+wake)) t))
-        (*use-scope-order*  (and (member arm '(:op-order :counts-all :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
-        (*price-by-names*   (and (eq arm :name-price) :use))
-        (*use-route-policy* (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
-        (*use-hof-routes*   (and (member arm '(:placebo :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
-        (*use-scope-guards* (and (member arm '(:placebo :struct-noreplay :full :full+wake)) t))
-        ;; The wake arms must run the wake store. They used to bind *DEFER-MODE* to :LABELS, the
-        ;; older level-order strategy, under which KW-ATTACH-BANK returns at once (wake.lisp):
-        ;; those arms never attached a bank (weekend-second-audit.md section 4.3, on branch
-        ;; weekend-astra).
-        (*use-wake*         (and (member arm '(:wake :full+wake)) t))
-        (*defer-mode*       (if (member arm '(:wake :full+wake)) nil *defer-mode*)))
+  (let* ((full-p (x7-full-like-arm-p arm))
+         (*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
+         (*use-replay*       (or full-p (and (member arm '(:replay :replay+memo :full-noguard :full-nominton)) t)))
+         (*use-problem-memo* (or full-p (and (member arm '(:memo :replay+memo :full-noguard :full-nominton)) t)))
+         (*use-scope-order*  (or full-p (and (member arm '(:op-order :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
+         (*price-by-names*   (and (eq arm :name-price) :use))
+         (*use-route-policy* (or full-p (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
+         (*use-hof-routes*   (or full-p (and (member arm '(:placebo :struct-noreplay :full-noguard :full-nominton)) t)))
+         (*use-scope-guards* (or full-p (and (member arm '(:placebo :struct-noreplay)) t)))
+         ;; The wake arms must run the wake store. They used to bind *DEFER-MODE* to :LABELS, the
+         ;; older level-order strategy, under which KW-ATTACH-BANK returns at once (wake.lisp):
+         ;; those arms never attached a bank (weekend-second-audit.md section 4.3, on branch
+         ;; weekend-astra).
+         (*use-wake*         (and (member arm '(:wake :full+wake)) t))
+         (*defer-mode*       (if (member arm '(:wake :full+wake)) nil *defer-mode*))
+         (*use-laws*         (and (member arm '(:full+laws :full+sym)) t))
+         (*use-dual-charts*  (and (member arm '(:full+dual :full+sym)) t))
+         (*use-clique-cuts*  (and (member arm '(:full+clique :full+sym)) t)))
     (funcall thunk)))
 
 ;;; --- Worker entrypoints (spawned in parallel by master) ---
@@ -561,6 +568,22 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
           (x7-call-with-arm
            arm
            (lambda ()
+             (let ((sym-cells 0)
+                   (new-ops (remove-if (lambda (nm) (member nm base-lib :test #'eq)) *library*)))
+               (when *use-laws*
+                 (multiple-value-bind (ls lw) (law-solvers *library* *solvers*)
+                   (setf *law-solvers* ls)
+                   (if (null base-lib)
+                       (incf sym-cells lw)
+                       (incf sym-cells (if (search "-f0." snap-path)
+                                           lw
+                                           (nth-value 1 (library-solvers new-ops)))))))
+               (when *use-dual-charts* (scope-dual-charts))
+               (when *use-clique-cuts* (scope-qsolvers))
+               (when (and (or *use-dual-charts* *use-clique-cuts*)
+                          (or (null base-lib) (search "-f0." snap-path)))
+                 (incf sym-cells (scope-reorient-work)))
+               (incf vcells sym-cells))
              (x7-seed-memo-from-train train-memo forms (make-ledger))
              (let ((rows '()))
                (dolist (idx test-indices)
@@ -590,7 +613,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
                  (let ((proc (sb-ext:run-program
                               sb-ext:*runtime-pathname*
                               (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                            "--noinform" "--dynamic-space-size" "6000"
+                                            "--noinform" "--dynamic-space-size" "13000"
                                             "--script" (sb-ext:native-namestring cl-user::*x7-script*))
                                       args)
                               :wait nil :error :output :if-output-exists :supersede
@@ -683,7 +706,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
 
 (defun x7-run-cold-pass (suite workdir jobs prior &key capture stage1 quick every)
   (let* ((tag (format nil "~a-~:[main~;s1~]-p~d" suite stage1 prior))
-         (njobs (max 1 (min jobs 16)))
+         (njobs (max 1 (min jobs 32)))
          (cmds (loop for i below njobs
                      for out = (format nil "~a/~a.part-~d.sexp" workdir tag i)
                      for log = (format nil "~a/~a.log-~d.txt" workdir tag i)
@@ -798,7 +821,8 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                          (log-file  (format nil "~a/~a-~(~a~)-f~d.log.txt" workdir suite arm f)))
                      (multiple-value-bind (entries pol lcells)
                          (x7-reflect-for-arm arm merged lib-names)
-                       (let* ((use-memo (and (member arm '(:memo :replay+memo :full-noguard :full-nominton :full :full+wake))
+                       (let* ((use-memo (and (or (x7-full-like-arm-p arm)
+                                                 (member arm '(:memo :replay+memo :full-noguard :full-nominton)))
                                              train-memo))
                               (mcells (if use-memo
                                           (let ((ml (make-ledger)))

@@ -3673,7 +3673,9 @@ exploded-table quotient solvers once P's coupled bank finishes small sizes."
 
 (defun add-root-reorient-routes (p type add-fn)
   (when (and (null (problem-parent p)) *library* (equal type (seq-of :int)))
-    (if *use-dual-charts* (funcall add-fn (dual-chart-route p)))
+    (if (and *use-dual-charts* (<= 1 (length (problem-leaves p)) 2)
+             (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
+        (funcall add-fn (dual-chart-route p)))
     (if (and *use-clique-cuts* (= 2 (length (problem-leaves p)))
              (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
         (funcall add-fn (clique-route p)))))
