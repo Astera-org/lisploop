@@ -36,7 +36,8 @@ large product, ran until the heap was exhausted.")
   res      ; type pattern
   maker    ; function of the type bindings, returning the cell function
   strict   ; true when a status argument is passed through without calling the cell function
-  library) ; true for a definition that is in scope only while its name is in *LIBRARY*
+  library  ; true for a definition that is in scope only while its name is in *LIBRARY*
+  requires) ; the definitions the compiled body closes over, transitively: fixed at definition
 
 (defstruct (op (:constructor %make-op))
   id name args res fn (arity 0 :type fixnum) strict def)
@@ -74,20 +75,70 @@ isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_b
   note        ; anything the maker of the entry wants kept with it, such as a held-out score
   ;; Dual-representation & Stage 3 scope-guard runtime slots (docs/coarsening_physics_and_biology.md §4.2-§4.4):
   ast         ; (kernel . parsed-term) cache for backward AST fiber pullbacks (Stage 2)
-  (deps '())  ; library operator names called inside PROGRAM, for transitive IN-SCOPE-P safety
+  definition  ; the overload DEFINE-ENTRY installed for this entry, itself and not its name
+  (deps '())  ; names of the library operators the compiled body closes over, transitively
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
   guard-fn)   ; compiled native scope-guard closure, or nil
 
-(defun in-scope-p (def)
-  (or (not (opdef-library def))
-      (and (member (opdef-name def) *library*)
-           (let ((e (gethash (opdef-name def) (kernel-library-entries *kernel*))))
-             (or (null e)
-                 (and (or *use-replay* (not (eq :replay (entry-origin e))))
-                      (every (lambda (d) (member d *library*)) (entry-deps e))))))))
+(defun fork-entry (entry)
+  "A copy of ENTRY that shares no mutable data with it (defect B of docs/v2_integration_audit.md
+on branch weekend-astra: a child kernel wrote annotations into its parent's entries).
+The compiled guard function is immutable and stays shared. The AST cache, the annotations and
+the support lists belong to the kernel that uses them, so the copy gets its own, and its AST is
+parsed again on first use in that kernel."
+  (let ((copy (copy-entry entry)))
+    (setf (entry-ast copy) nil
+          (entry-deps copy) (copy-list (entry-deps entry))
+          (entry-work copy) (copy-tree (entry-work entry))
+          (entry-note copy) (copy-tree (entry-note entry))
+          (entry-params copy) (copy-tree (entry-params entry))
+          (entry-returns copy) (copy-tree (entry-returns entry))
+          (entry-program copy) (copy-tree (entry-program entry))
+          (entry-guard copy) (copy-tree (entry-guard entry)))
+    copy))
 
-(defun define-op (name args res maker &key (strict t) library)
-  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
+;;; Scope is a property of a definition, not of a name. A compiled function closes over the
+;;; definitions that were current when it was compiled. When one of them is defined again the
+;;; function still computes with the old one, so its program, read now, says something else; it is
+;;; out of scope until it is defined again itself. Deciding scope by name kept such a function in
+;;; scope and offered it to banks (weekend-second-audit.md section 9.2 on branch weekend-astra).
+
+(defun current-definition-p (def)
+  "True while DEF is still a definition of its name in the kernel in force."
+  (member def (gethash (opdef-name def) (kernel-opdefs *kernel*))))
+
+(defun definition-enabled-p (def)
+  "True when DEF may be used by itself: it is current, and if it is a library definition its name
+is in *LIBRARY*, it is the definition its entry holds, the library names it closes over are in
+*LIBRARY*, and it is not a replay entry while *USE-REPLAY* is off."
+  (let ((name (opdef-name def)))
+    (and (current-definition-p def)
+         (or (not (opdef-library def))
+             (and (member name *library*)
+                  (let ((entry (gethash name (kernel-library-entries *kernel*))))
+                    (or (null entry)
+                        (and (eq def (entry-definition entry))
+                             (subsetp (entry-deps entry) *library*)
+                             (or *use-replay* (not (eq :replay (entry-origin entry))))))))))))
+
+(defun in-scope-p (def)
+  "True when DEF may be applied now: it is enabled, and so is every definition it closes over."
+  (and (definition-enabled-p def)
+       (every #'definition-enabled-p (opdef-requires def))))
+
+(defun active-library ()
+  "The names of *LIBRARY* with a definition in scope: what OP-INSTANCES will in fact offer."
+  (remove-if-not
+   (lambda (name)
+     (let ((entry (gethash name (kernel-library-entries *kernel*))))
+       (if entry
+           (and (entry-definition entry) (in-scope-p (entry-definition entry)))
+           (some #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
+   *library*))
+
+(defun define-op (name args res maker &key (strict t) library requires)
+  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library
+                         :requires requires)))
     (incf (gethash name (kernel-versions *kernel*) 0))
     ;; A redefinition replaces the overload with the same signature, and drops its instances.
     ;; The instances of the other overloads of the name stay: a new overload is tried after the

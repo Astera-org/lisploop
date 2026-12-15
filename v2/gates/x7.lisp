@@ -25,6 +25,13 @@
 ;;;     3. Unified Library: struct-noreplay (Stages 1-3 ex-replay), full-noguard (Stages 1-2 + replay/memo,
 ;;;                         guards off), full (Stages 1-3 + replay/memo + policy),
 ;;;                         wake / full+wake (Stage 4 coarse macrostate fibers)
+;;;
+;;;   Verdict, on the :FULL arm alone: no defect in any arm; on `replay`, the :REPLAY and :MEMO
+;;;   controls each spend fewer cells than cold-p4; on every other suite selected, :FULL is sound
+;;;   on no fewer tasks than cold-p4; and on at least one of them it spends fewer cells or has a
+;;;   speed-up above 1.05 on the tasks sound both ways. A run that leaves out the `replay` suite,
+;;;   either control, or the :FULL arm of a selected suite has not put the criteria to the test:
+;;;   it prints "incomplete" and exits with code 2. Exit code 0 is "passed", 1 is "FAILED".
 
 (defparameter cl-user::*x7-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
@@ -489,8 +496,12 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
         (*use-route-policy* (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
         (*use-hof-routes*   (and (member arm '(:placebo :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
         (*use-scope-guards* (and (member arm '(:placebo :struct-noreplay :full :full+wake)) t))
+        ;; The wake arms must run the wake store. They used to bind *DEFER-MODE* to :LABELS, the
+        ;; older level-order strategy, under which KW-ATTACH-BANK returns at once (wake.lisp):
+        ;; those arms never attached a bank (weekend-second-audit.md section 4.3, on branch
+        ;; weekend-astra).
         (*use-wake*         (and (member arm '(:wake :full+wake)) t))
-        (*defer-mode*       (if (member arm '(:wake :full+wake)) :labels *defer-mode*)))
+        (*defer-mode*       (if (member arm '(:wake :full+wake)) nil *defer-mode*)))
     (funcall thunk)))
 
 ;;; --- Worker entrypoints (spawned in parallel by master) ---
@@ -908,42 +919,50 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
             (push (x7-run-suite suite arms jobs quick-p every workdir) results))
        (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
      (setf results (nreverse results))
-     ;; Compute Gate X7 checks
+     ;; Compute Gate X7 checks. The verdict is about the :FULL arm and nothing else, and a
+     ;; criterion that was not put to the test is "untested", not met: the gate passes only when
+     ;; the replay suite ran with both controls and every selected held-out suite ran :FULL.
+     ;; Otherwise the run is incomplete, with exit code 2. Before, a run of one suite and any
+     ;; arms printed "positive control reduction: yes" and "passed" with the controls not run
+     ;; (weekend-second-audit.md sections 4.3 and 9.2 on branch weekend-astra).
      (let ((zero-defects t)
-           (replay-ok t)
-           (heldout-reductions 0)
+           (replay-ok t) (controls-tested nil)
+           (heldout-reductions 0) (heldout-tested 0)
            (no-sound-regression t))
        (dolist (res results)
          (let* ((suite (getf res :suite))
                 (p4 (getf res :p4))
                 (sums (getf res :summaries))
-                (full (or (find :full sums :key (lambda (s) (getf s :arm)))
-                          (find :full+wake sums :key (lambda (s) (getf s :arm)))
-                          (find :struct-noreplay sums :key (lambda (s) (getf s :arm)))
-                          (find :counts-all sums :key (lambda (s) (getf s :arm))))))
+                (full (find :full sums :key (lambda (s) (getf s :arm)))))
            (dolist (s sums)
              (when (plusp (getf s :defects)) (setf zero-defects nil)))
-           (when (and (string= suite "replay") full)
+           (when (string= suite "replay")
              (let ((rep-s (find :replay sums :key (lambda (s) (getf s :arm))))
                    (mem-s (find :memo sums :key (lambda (s) (getf s :arm)))))
+               (setf controls-tested (and rep-s mem-s t))
                (when (and rep-s (>= (getf rep-s :total-cells) (getf p4 :total-cells)))
                  (setf replay-ok nil))
                (when (and mem-s (>= (getf mem-s :total-cells) (getf p4 :total-cells)))
                  (setf replay-ok nil))))
            (when (and full (not (string= suite "replay")))
+             (incf heldout-tested)
              (when (< (getf full :sound) (getf p4 :sound))
                (setf no-sound-regression nil))
              (when (or (< (getf full :total-cells) (getf p4 :total-cells))
                        (> (getf full :mutual-ratio) 1.05d0))
                (incf heldout-reductions)))))
-       (let ((passed (and zero-defects replay-ok no-sound-regression
-                          (or (null (remove "replay" suites :test #'string=))
-                              (plusp heldout-reductions)))))
-         (format t "~%GATE X7~%")
+       (let* ((complete (and controls-tested (plusp heldout-tested)
+                             (= heldout-tested (count "replay" suites :test-not #'string=))))
+              (passed (and zero-defects complete replay-ok no-sound-regression (plusp heldout-reductions))))
+         (format t "~%GATE X7~:[~; (selected suites only, sampled)~]~%" (or quick-p (> every 1)))
          (format t "  defects across all arms and suites: ~:[NON-ZERO~;0~]~%" zero-defects)
-         (format t "  replay & problem-memo positive control reduction: ~:[no~;yes~]~%" replay-ok)
-         (format t "  held-out sound tasks preserved (full >= cold-p4): ~:[no~;yes~]~%" no-sound-regression)
+         (format t "  replay & problem-memo positive control reduction: ~a~%"
+                 (cond ((not replay-ok) "no") (controls-tested "yes") (t "untested")))
+         (format t "  held-out sound tasks preserved (full >= cold-p4): ~a~%"
+                 (cond ((zerop heldout-tested) "untested") (no-sound-regression "yes") (t "no")))
          (format t "  held-out suites with measured work reduction over cold-p4: ~d~%" heldout-reductions)
          (format t "  total elapsed: ~,1f s~%" (seconds-since t-all))
-         (format t "  ~:[FAILED~;passed~]~%" passed)
-         (sb-ext:exit :code (if passed 0 1)))))))
+         (format t "  ~a~%" (cond (passed "passed")
+                                   ((not complete) "incomplete (missing controls or held-out full arm)")
+                                   (t "FAILED")))
+         (sb-ext:exit :code (cond (passed 0) ((not complete) 2) (t 1))))))))

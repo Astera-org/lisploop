@@ -16,6 +16,13 @@
   "When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
 1-step *LABEL-MODE* or (*DEFER-MODE* :LABELS) override, use the multi-step wake-sleep store.")
 
+(defvar *wake-extensions* nil
+  "The extensions of a VBUNDLE made for the banks of the task in hand (KW-VBUNDLE-FOR-BANK), or
+nil outside a task. SOLVE-TASK binds a fresh table, so what a task is charged for an extension
+does not depend on which tasks were solved before it. At 2e896cd the table was a slot of the
+bundle: the first task to need an extension paid for it and every later task had it for nothing
+(weekend-second-audit.md section 9.2 on branch weekend-astra).")
+
 (defconstant +kw-wild+ 65535)
 (defconstant +kw-uncomputed+ 65534)
 (defconstant +kw-max-bucket+ 17)
@@ -25,7 +32,6 @@
   words         ; learned WORD list from BUILD-VOCABULARY
   library       ; library operator names VBUNDLE was built for
   pools         ; per-type sample vectors retained for dynamic bank-type extension
-  (ext-cache (make-hash-table :test 'equal))
   atoms         ; #(type0-words type1-words (:bool) ...): deduplicated WORDs per type slot
   merged-sizes  ; #(m0 m1 m2 ...)
   full-masks    ; #(2^m0-1 2^m1-1 2^m2-1 ...)
@@ -103,10 +109,17 @@
         ((null atom) (values 0 0))
         ((eq atom :bool) (values (if cell 1 0) 1))
         ((null *kw-atom-eval-cache*) (value-label atom cell type))
-        (t (let ((ht (or (gethash atom *kw-atom-eval-cache*)
-                         (setf (gethash atom *kw-atom-eval-cache*) (make-hash-table :test 'equalp)))))
-             (values-list (or (gethash cell ht)
-                              (setf (gethash cell ht) (multiple-value-list (value-label atom cell type)))))))))
+        ;; One value can inhabit two types (the empty sequence does), and a word has a program
+        ;; and a label map for each, so the cache is by type and then by value. A hit returns a
+        ;; third value, true: the label was read, not computed.
+        (t (let* ((by-type (or (gethash atom *kw-atom-eval-cache*)
+                               (setf (gethash atom *kw-atom-eval-cache*) (make-hash-table :test 'equal))))
+                  (ht (or (gethash type by-type)
+                          (setf (gethash type by-type) (make-hash-table :test 'equalp))))
+                  (hit (gethash cell ht)))
+             (if hit
+                 (values (first hit) (second hit) t)
+                 (values-list (setf (gethash cell ht) (multiple-value-list (value-label atom cell type)))))))))
 
 (defun kw-cell-label (vb kind cell)
   "Evaluate learned words of KIND on CELL; returns (VALUES MERGED-STATE-ID VM-CELLS)."
@@ -119,10 +132,15 @@
         (when (>= a +other+) (return-from kw-cell-label (values +kw-wild+ cost)))
         (setf packed (logior packed (ash a shift)) shift (+ shift 4))))))
 
-(defun kw-build-atom-col (atom col type)
+(defun kw-build-atom-col (atom col type ledger)
+  "The labels that ATOM gives the values in COL. The VM cells of each label are charged to LEDGER
+under :VOCABULARY, or one cell when the label was read from the cache."
   (let* ((n (length col))
          (v (make-array n :element-type '(unsigned-byte 16) :initial-element +other+)))
-    (dotimes (i n v) (setf (aref v i) (kw-atom-eval atom (aref col i) type)))))
+    (dotimes (i n v)
+      (multiple-value-bind (label work cached) (kw-atom-eval atom (aref col i) type)
+        (charge ledger :vocabulary (if cached 1 work))
+        (setf (aref v i) label)))))
 
 (defun kw-pack-row-atoms (acols i)
   (let ((packed 0) (shift 0))
@@ -131,9 +149,9 @@
         (when (>= a +other+) (return nil))
         (setf packed (logior packed (ash a shift)) shift (+ shift 4))))))
 
-(defun kw-build-kind-tuples (atoms col type)
+(defun kw-build-kind-tuples (atoms col type ledger)
   (let* ((n (length col))
-         (acols (mapcar (lambda (atom) (kw-build-atom-col atom col type)) atoms))
+         (acols (mapcar (lambda (atom) (kw-build-atom-col atom col type ledger)) atoms))
          (tuple->id (make-hash-table :test 'eql))
          (id->tuple (make-array 32 :adjustable t :fill-pointer 0))
          (mcol (make-array n :element-type '(unsigned-byte 16) :initial-element +kw-wild+)))
@@ -368,7 +386,11 @@
                       &optional val-alist tvec extra-types extra-ops sample-cap sizes-cap)
   "Construct a dynamically typed learned-word VBUNDLE (§4.5 Steps 4a & 4b)."
   (let* ((base-list (if tvec (coerce tvec 'list) (append (library-vocab-types library-names) (list :bool))))
-         (type-list (remove-duplicates (append (list (seq-of :int) :int :bool) base-list extra-types) :test #'equal))
+         ;; The first occurrence is kept: slots 0 to 2 are read by number, and the index of an
+         ;; observation must survive an extension by further types. Keeping the last, as before,
+         ;; moved :BOOL behind a third library type.
+         (type-list (remove-duplicates (append (list (seq-of :int) :int :bool) base-list extra-types)
+                                       :test #'equal :from-end t))
          (types (coerce type-list 'simple-vector)) (nk (length types))
          (atoms (kw-select-atoms words types))
          (ops (remove-duplicates (append (let ((*library* library-names))
@@ -382,7 +404,8 @@
           (if (or (eql sample-cap 0) (and (null words) (null extra-types)))
               (values '() 0)
               (kw-sample-grammar-obs ops types sample-pools hts vecs (or sample-cap 2000) (or sample-cap 512)))
-        (let ((atom-cols (make-array nk)) (merged-cols (make-array nk))
+        (let ((pricing (make-ledger))      ; the label work of this bundle, returned with G-SPENT
+              (atom-cols (make-array nk)) (merged-cols (make-array nk))
               (state-atoms (make-array nk)) (tuple-ids (make-array nk)) (sizes (make-array nk))
               (utab (make-array (1+ max-id) :initial-element nil))
               (ucnt (make-array (1+ max-id) :initial-element nil))
@@ -400,8 +423,9 @@
                 when (simple-vector-p sv) do (incf (svref lcnts (min 8 (length sv)))))
           (dotimes (k nk)
             (multiple-value-bind (ac mc tups tids sz)
-                (kw-build-kind-tuples (svref atoms k) (coerce (svref vecs k) 'simple-vector) (svref types k))
-              (when (and sizes-cap (> sz sizes-cap)) (return-from build-vbundle (values nil g-spent)))
+                (kw-build-kind-tuples (svref atoms k) (coerce (svref vecs k) 'simple-vector) (svref types k) pricing)
+              (when (and sizes-cap (> sz sizes-cap))
+                (return-from build-vbundle (values nil (+ g-spent (ledger-total pricing)))))
               (setf (svref atom-cols k) ac (svref merged-cols k) mc
                     (svref state-atoms k) tups (svref tuple-ids k) tids (svref sizes k) sz)))
           (loop for op in ops
@@ -439,9 +463,12 @@
                                         :unary-tab utab :unary-bvec ubvec :unary-seen useen
                                         :unary-lseen ulseen :len-counts lcnts :binary-tab btab
                                         :uby-in uin :uby-out uout :bby0 b0 :bby1 b1 :bby-out bout)
-                          g-spent all-entries
+                          (+ g-spent (ledger-total pricing)) all-entries
                           (coerce (svref vecs 0) 'simple-vector)
-                          (coerce (svref vecs 1) 'simple-vector)))))))))))
+                          (coerce (svref vecs 1) 'simple-vector)
+                          ;; every pool with its type, in slot order: what a second bundle
+                          ;; over the same observations must be built from
+                          (map 'list (lambda (tp v) (cons tp (coerce v 'simple-vector))) types vecs)))))))))))
 
 (defun kw-extend-type-words (tp state ext-words)
   (let ((vals (coerce (loop repeat 32 collect (made-up-value tp state)) 'simple-vector)))
@@ -462,8 +489,8 @@ defined *LIBRARY* operators in (FIX-OPERATORS BANK) not yet present in VB (§2.3
             do (pushnew tp extra :test #'equal)))
     (when (and (null extra) (null new-ops)) (return-from kw-vbundle-for-bank vb))
     (setf extra (nreverse extra) new-ops (nreverse new-ops))
-    (let* ((ckey (cons extra (mapcar #'op-id new-ops)))
-           (cached (gethash ckey (vb-ext-cache vb))))
+    (let* ((ckey (list* vb extra (mapcar #'op-id new-ops)))       ; VB itself: EQUAL compares it by EQ
+           (cached (and *wake-extensions* (gethash ckey *wake-extensions*))))
       (when cached (return-from kw-vbundle-for-bank cached))
       (let ((state (sb-ext:seed-random-state 20261212))
             (val-alist (map 'list #'cons known (vb-pools vb)))
@@ -476,7 +503,8 @@ defined *LIBRARY* operators in (FIX-OPERATORS BANK) not yet present in VB (§2.3
             (build-vbundle ext-words '() (svref (vb-pools vb) 0) (svref (vb-pools vb) 1)
                            (vb-library vb) val-alist known extra (fix-operators bank))
           (kw-charge (+ spent vb-spent))
-          (setf (gethash ckey (vb-ext-cache vb)) ext-vb))))))
+          (when *wake-extensions* (setf (gethash ckey *wake-extensions*) ext-vb))
+          ext-vb)))))
 
 ;;; --- 2. Per-row bitmask Knuth (1977) forward-backward hypergraph DP (§4.5 Step 4b) ---
 
@@ -664,10 +692,12 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
               (setf (sbit awake (cls-id c)) 1) (incf kept (* 48 w))))
     kept))
 
-(defun kw-judge-replay-words (wlist pbanks tbase cap-ratio obs seq-vals int-vals names)
-  "Replay WAKE's own KW-JUDGE-CLASS-ROWS across PBANKS; returns (kept+4*label_cells)/tbase if loss = 0."
+(defun kw-judge-replay-words (wlist pbanks tbase cap-ratio obs pools names)
+  "Replay WAKE's own KW-JUDGE-CLASS-ROWS across PBANKS; returns (kept+4*label_cells)/tbase if loss = 0.
+POOLS is an alist from each type slot to its values, as BUILD-VBUNDLE returns it: the indices in
+OBS are positions in these pools, so the bundle judged here is built over the same slots."
   (multiple-value-bind (vb vspent)
-      (build-vbundle wlist obs seq-vals int-vals names nil nil nil nil 0 96)
+      (build-vbundle wlist obs (cdar pools) (cdadr pools) names pools (mapcar #'car pools) nil nil 0 96)
     (unless vb (return-from kw-judge-replay-words (values nil vspent)))
     (let* ((*search* (make-search-state))
            (states (kw-verify-play-loss-zero vb pbanks)))
@@ -684,19 +714,20 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
         (values (/ (+ kept (* 4d0 (ledger-count (search-ledger *search*) :label))) tbase)
                 (+ vspent (ledger-total (search-ledger *search*))))))))
 
-(defun kw-pick-next-replay-word (pool chosen cur pbanks tbase pre-obs pre-seq pre-int names)
+(defun kw-pick-next-replay-word (pool chosen cur pbanks tbase pre-obs pools names)
   (let ((best nil) (bc cur) (spent 0))
     (loop for cand in (rest pool) unless (member cand chosen :test #'eq) do
       (multiple-value-bind (c cs)
           (kw-judge-replay-words (mapcar #'first (append (reverse chosen) (list cand)))
-                                 pbanks tbase (- bc 0.0005d0) pre-obs pre-seq pre-int names)
+                                 pbanks tbase (- bc 0.0005d0) pre-obs pools names)
         (incf spent cs)
         (if (and c (< c (- bc 0.0005d0))) (setf bc c best cand))))
     (values best bc spent)))
 
-(defun kw-choose-replay-words (seq-cands int-cands observations canon-vecs seq-values int-values names max-words seed nt)
-  "Select up to MAX-WORDS sequence/integer words via 12-bank Knuth replay (loss = 0; §4.5 Step 4c)."
-  (when (or (zerop (length seq-values)) (zerop (length int-values)))
+(defun kw-choose-replay-words (seq-cands int-cands observations canon-vecs values types names max-words seed)
+  "Select up to MAX-WORDS sequence/integer words via 12-bank Knuth replay (loss = 0; §4.5 Step 4c).
+VALUES holds the pool of each type slot and TYPES the slots, as COLLECT-VOCAB-OBSERVATIONS left them."
+  (when (or (zerop (length (svref values 0))) (zerop (length (svref values 1))))
     (return-from kw-choose-replay-words (values nil 0 nil)))
   (let* ((prim-p (lambda (c) (subsetp (term-operators (first c)) '(length at + - * / mod < = try))))
          (lib-s (remove-if prim-p seq-cands))
@@ -705,20 +736,21 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
          (top-i (mapcar #'rest (choose-words-for-tid int-cands 1 observations canon-vecs 5 0.25d0 #'told-bits))))
     (when (or (null top-s) (null top-i))
       (return-from kw-choose-replay-words (values nil 0 nil)))
-    (let ((pool (pair-seq-int-words top-s top-i observations canon-vecs #'told-bits nt))
+    (let ((pool (pair-seq-int-words top-s top-i observations canon-vecs #'told-bits (length types)))
           (*kw-atom-eval-cache* (make-hash-table :test 'eq)))
-      (multiple-value-bind (vb0 s0 pre-obs pre-seq pre-int)
-          (build-vbundle (list (first (first pool))) observations seq-values int-values names nil nil nil nil 256)
-        (declare (ignore vb0))
+      (multiple-value-bind (vb0 s0 pre-obs pre-seq pre-int pools)
+          (build-vbundle (list (first (first pool))) observations (svref values 0) (svref values 1)
+                         names (map 'list #'cons types values) types nil nil 256)
+        (declare (ignore vb0 pre-seq pre-int))
         (multiple-value-bind (pbanks spent tbase) (kw-make-play-banks names seed)
           (incf spent s0)
           (let ((chosen (list (first pool))))
             (multiple-value-bind (cur c0)
-                (kw-judge-replay-words (list (first (first chosen))) pbanks tbase nil pre-obs pre-seq pre-int names)
+                (kw-judge-replay-words (list (first (first chosen))) pbanks tbase nil pre-obs pools names)
               (incf spent c0)
               (dotimes (step (if cur (min 5 (1- max-words)) 0))
                 (multiple-value-bind (best bc cs)
-                    (kw-pick-next-replay-word pool chosen cur pbanks tbase pre-obs pre-seq pre-int names)
+                    (kw-pick-next-replay-word pool chosen cur pbanks tbase pre-obs pools names)
                   (incf spent cs)
                   (unless best (return))
                   (push best chosen) (setf cur bc)))
@@ -1242,7 +1274,8 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
     (let ((taken nil))
       (loop for aim in (kws-aims kws) for p = (kwa-problem aim)
             when (problem-target p) when (>= (kwa-seen aim) level)
-            when (equal (op-res op) (kwa-goal-type aim)) when (active-p p) do
+            when (equal (op-res op) (kwa-goal-type aim)) when (active-p p)
+            when (comparison-permitted-p p op args) do   ; a replay entry only answers a root (synth.lisp)
               (count-try p)
               (multiple-value-bind (fits rows extra)
                   (compare-problem-candidate p op args (problem-target p) (problem-n p))

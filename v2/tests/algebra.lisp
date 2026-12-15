@@ -83,6 +83,110 @@
     (certify-solver solver)
     (check (licenses-elimination-p (solver-certificate solver)))))
 
+;;; Defect C of docs/v2_integration_audit.md (branch weekend-astra): a collision seen on sampled
+;;; rows is not a rule.
+
+(deftest test-rewrite-scope-and-definedness
+  (let* ((*kernel* (fresh-kernel))
+         (bank (rows-bank '((1 1) (2 1) (3 2)) '(a b) '(+ try /) :constants '(0 1)))
+         (book (collect-laws bank :grade :certified)))
+    (enumerate bank 5 (make-ledger) 100000)
+    (check (plusp (length (law-book-laws book))))
+    ;; Closed constant expressions can be exhaustively checked even in this bank.
+    (check (every (lambda (r) (null (term-variables (rewrite-rule-from r))))
+                  (law-book-rules book))
+           "a requested grade cannot certify sampled integer variables"))
+  ;; A proof over values does not cover a fault put for a variable: (try x0 x1) = x0 holds for
+  ;; every value of x0, and must not drop the recovery of a division by zero.
+  (let* ((*kernel* (fresh-kernel))
+         (law (make-law (field-term '(try x0 x1) 3) (field-term 'x0 3)))
+         (bad (field-term '(try (/ x0 0) x1) 3)))
+    (check (null (law-rules law)))
+    (check-equal :certified (certify-law law))
+    (check (not (law-fault-closed law)))
+    (check (eq (law-rhs law) (normalize-by-rules (law-lhs law) (law-rules law))))
+    (check (eq bad (normalize-by-rules bad (law-rules law))) "keep the recovery branch"))
+  ;; A rule kept in a book lapses with its certificate when an operator it names is defined again.
+  (let ((*kernel* (fresh-kernel)))
+    (define-function 'field-id '(x0) (list (gf 3)) 'x0)
+    (let* ((law (make-law (field-term '(field-id x0) 3) (field-term 'x0 3)))
+           (rules (progn (certify-law law) (law-rules law))))
+      (check (law-fault-closed law))
+      (check (rewrite-at-root (law-lhs law) rules))
+      (define-function 'field-id '(x0) (list (gf 3)) '(* x0 x0))
+      (check (null (rewrite-at-root (law-lhs law) rules)) "lapsed rule in a retained book"))))
+
+;;; Repairs to the evidence rules (weekend-second-audit.md section 9.2 on branch weekend-astra).
+
+(deftest test-equation-context-and-recertification
+  ;; Two terms of different types, or with two variables of one name, are not an equation: no
+  ;; check decides them, and they yield no rule. A law that is changed and certified again gets
+  ;; a new certificate; the rules read before the change are rules of the old statement.
+  (let* ((*kernel* (fresh-kernel))
+         (x (var 'x (gf 3))) (y (var 'y (gf 3))) (other (var 'x (gf 5)))
+         (zero (const 0 (gf 3))) (field-zero (app '- x x))
+         (wrong (make-law field-zero (const 0 :int)))
+         (aliased (make-law (app '= x zero) (app '= other (const 0 (gf 5))))))
+    (dolist (law (list wrong aliased))
+      (check-equal :undecided (certify-law law))
+      (check (not (law-rules law)))
+      (check (not (law-certificate law)))
+      (check-equal :undecided (test-law law)))
+    (check (eq field-zero (normalize-by-rules field-zero (law-rules wrong))))
+    (check-equal :undecided (certify-equation (var 'i :int) (var 'i :int)))
+    (check-equal :undecided (certify-equation (hole 'h :bool) (hole 'h :bool)))
+    (let* ((law (make-law (app 'try x y) x))
+           (input (app 'try (app '/ x zero) y))
+           (rules (progn (certify-law law) (law-rules law))))
+      (check (not (law-fault-closed law)))
+      (check (eq x (normalize-by-rules (law-lhs law) rules)))
+      (setf (law-lhs law) (app '+ x zero))
+      (check-equal :certified (certify-law law))
+      (check (law-fault-closed law))
+      (check (eq input (normalize-by-rules input rules)))
+      (check (eq x (normalize-by-rules (law-lhs law) (law-rules law)))))))
+
+(deftest test-inverse-evidence-and-interruption
+  ;; A check that fails, or that is cut off by fuel, leaves no positive proof on the solver, and
+  ;; a certificate is about one claim: solving for another variable, or with another answer, is
+  ;; another claim. A solver without current evidence is not used (SOLVER-ENABLED-P).
+  (let* ((*kernel* (fresh-kernel)) (tp (gf 3))
+         (u (var 'u tp)) (k (var 'k tp)) (c (var 'c tp))
+         (term (app '+ u k)) (ans (app '- c k))
+         (s (make-solver :term term :unknown u :result c :answer ans :share 1
+                         :guard (true) :unique-guard (true))))
+    (check (getf (certify-solver s) :sound))
+    (check (solver-enabled-p s))
+    (setf (solver-unknown s) k)                       ; the certificate was for u
+    (check (not (solver-enabled-p s)))
+    (setf (solver-unknown s) u (solver-answer s) (const 0 tp))
+    (check (not (solver-enabled-p s)))
+    (check (not (getf (certify-solver s) :sound)))    ; a wrong answer: refuted, no certificate
+    (check (not (solver-certificate s)))
+    (check-equal :refuted (solver-grade s))
+    (check (not (solver-enabled-p s)))
+    (setf (solver-answer s) ans)
+    (certify-solver s)
+    (let ((r (certify-solver s :fuel 0)))             ; cut off: undecided, and the proof is gone
+      (check (getf r :undecided))
+      (check (not (getf r :sound)))
+      (check (not (getf r :counterexamples)))
+      (check (not (solver-certificate s))))
+    (check (getf (test-solver s :count 20 :fuel 0) :undecided))
+    (check (not (solver-enabled-p s)))
+    (test-solver s :count 20)
+    (check (current-solver-evidence-p s))
+    (check (eq :tested (solver-grade s)))
+    (setf (solver-answer s) (const 0 tp))
+    (check (getf (test-solver s :count 30) :counterexample))
+    (check (not (solver-certificate s)))
+    (setf (solver-answer s) ans (solver-guard s) (false))
+    (check-equal 0 (getf (certify-solver s) :rows-guarded))   ; a guard that never holds shows nothing
+    (check (not (solver-certificate s)))
+    (setf (solver-guard s) (true) (solver-answer s) (const 0 :int))
+    (check (getf (certify-solver s) :undecided))              ; an answer of the wrong type
+    (check (not (solver-certificate s)))))
+
 (deftest test-fuzzing
   (let ((env '((x . :int) (y . :int) (xs . (:seq :int)))))
     (flet ((term (sexp) (parse-term sexp env)))

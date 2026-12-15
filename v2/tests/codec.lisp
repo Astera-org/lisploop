@@ -58,3 +58,23 @@
     (check-equal 81 (length (remove-duplicates codes :test #'equal)))
     (check (loop for n from -40 to 40 for code in codes
                  always (eq (const n :int) (decode-term code :int nil))))))
+
+(deftest test-hygienic-substitution
+  ;; A binder is renamed away from a variable put into its body, and the decoder does the same for
+  ;; the variables in scope, so a term with a free V0 under a lambda keeps its meaning through
+  ;; substitution and through its code (weekend-second-audit.md section 9.2, branch weekend-astra).
+  (let ((*kernel* (fresh-kernel)) (*library* nil))
+    (let* ((x (var 'x :int)) (free (var 'v0 :int))
+           (original (lam (list free) (app '- x free)))
+           (tm (substitute-free original (list (cons x free))))
+           (round (decode-term (encode-term tm (list free)) (term-type tm) (list free))))
+      (check-equal (list free) (term-variables tm))
+      (check (eq tm round))
+      (check-equal 5 (run-term (app 'call round (const 4 :int)) '((v0 . 9))))
+      ;; renaming the binders of a term leaves a free variable named like a binder alone
+      (let ((captured (lam (list (var 'i :int)) (app '+ (var 'i :int) free))))
+        (check-equal (list free) (term-variables (canonical-term captured))))
+      ;; a construct binds by depth, skipping the names of the task's inputs
+      (let ((*reserved-inputs* '(v0 v2)))
+        (check-equal 'v1 (term-head (bound-var 0 :int)))
+        (check-equal 'v3 (term-head (bound-var 1 :int)))))))

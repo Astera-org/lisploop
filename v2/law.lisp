@@ -205,7 +205,7 @@ fibre DEPENDENCY to 1.0."
         (let* ((phi (dual-chart-phi chart))
                (kv (bound-var (problem-depth p) :int))
                (wrapped (mapcar (lambda (tm) (if dual-ins-p (app phi tm) tm)) in-terms))
-               (elem (substitute-term fsol (mapcar (lambda (zv w) (cons zv (app 'at w kv))) zvars wrapped)))
+               (elem (substitute-free fsol (mapcar (lambda (zv w) (cons zv (app 'at w kv))) zvars wrapped)))
                (seq-dual (app 'tabulate (app 'length (first wrapped)) (lam (list kv) elem)))
                (primal (subst-var-by-name (dual-chart-psi chart) 'c seq-dual))
                (ncharts (max 1 (length (scope-dual-charts)))))

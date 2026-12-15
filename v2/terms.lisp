@@ -112,6 +112,23 @@ binder nothing. A sub-term that occurs twice is counted twice."
 
 (defun term-body (term) (first (term-args term)))
 
+(defun term-definitions (term &key direct)
+  "The definitions of the operators that TERM applies, each once: the overloads themselves, not
+their names. Unless DIRECT, with the definitions their compiled bodies close over (OPDEF-REQUIRES)."
+  (let ((seen nil))
+    (labels ((walk (tm)
+               (when (eq :app (term-kind tm))
+                 (let ((def (op-def (term-head tm))))
+                   (pushnew def seen)
+                   (unless direct (dolist (dep (opdef-requires def)) (pushnew dep seen)))))
+               (mapc #'walk (term-args tm))))
+      (walk term))
+    seen))
+
+(defun term-in-scope-p (term)
+  "True when every operator TERM applies is in scope as the definition TERM was built on."
+  (every #'in-scope-p (term-definitions term :direct t)))
+
 ;;; Two other sizes of a term, beside the count of its nodes as a tree (TERM-SIZE). A term is
 ;;; stored once, so a sub-term that occurs twice in a term is one object, and the term is a
 ;;; graph. (if (< a b) a b) has four nodes beyond a and b as a tree counts them, and two as a

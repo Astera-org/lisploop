@@ -77,9 +77,10 @@
         (kernel-law-counts kernel) (list 0 0 0))
   kernel)
 
-(defun copy-table (table)
+(defun copy-table (table &optional (copy-value #'identity))
+  "A table with TABLE's keys, each holding COPY-VALUE of TABLE's value."
   (let ((copy (make-hash-table :test (hash-table-test table) :size (max 16 (hash-table-count table)))))
-    (maphash (lambda (key value) (setf (gethash key copy) value)) table)
+    (maphash (lambda (key value) (setf (gethash key copy) (funcall copy-value value))) table)
     copy))
 
 (defun fresh-kernel (&optional (from *kernel*))
@@ -93,4 +94,5 @@ from FROM holds."
                 :versions (copy-table (kernel-versions from))
                 :term-count (kernel-term-count from)
                 :space-count (kernel-space-count from)
-                :library-entries (copy-table (kernel-library-entries from))))
+                ;; Entries are annotated in place (guards, AST caches), so each kernel has its own.
+                :library-entries (copy-table (kernel-library-entries from) #'fork-entry)))

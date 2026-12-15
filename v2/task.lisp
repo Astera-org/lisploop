@@ -13,8 +13,11 @@
 ;;;      and the task is reported as underdetermined instead of answered.
 
 ;;; A library function that the selection row needs: the elements of S at the positions IDX.
-;;; It is TABULATE over AT (plan section 7.1), written here once.
-(define-function 'gather '(s idx) (list (seq-of :int) (seq-of :int))
+;;; It is TABULATE over AT (plan section 7.1), written here once. It only copies elements, so it
+;;; has the type of the selection fibre that proposes it: a sequence of anything, Booleans and
+;;; nested sequences included. At SEQ(INT) alone, selecting from a sequence of sequences raised an
+;;; error before the first comparison (weekend-second-audit.md section 9.2, branch weekend-astra).
+(define-function 'gather '(s idx) (list (seq-of '?item) (seq-of :int))
   '(tabulate (length idx) (lambda (i) (at s (at idx i)))))
 
 (defstruct task
@@ -269,6 +272,13 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                                       :extra-constants (extract-recurring-int-constants rows)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
+         ;; no construct of this search binds a variable named like an input (BOUND-VAR)
+         (*reserved-inputs* (mapcar #'term-head (task-params task)))
+         ;; extensions of the vocabulary's bundle are made, and paid for, by this task (wake.lisp)
+         (*wake-extensions* (and *use-wake* *vocabulary* (make-hash-table :test 'equal)))
+         ;; a solver whose evidence has lapsed, or whose operator is out of scope, is not used
+         (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
+         (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*))
          (constant (and (rest rows)
                         (loop for v in (task-params task) for k from 0
                               when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
@@ -344,6 +354,15 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
              (make-closure term nil))))
     (t datum)))
 
+(defun solver-enabled-p (solver)
+  "May SOLVER be used in the search now? It is as REORIENT-TERM left it (:OBSERVED) or holds
+current evidence for its grade (CURRENT-SOLVER-EVIDENCE-P), so a refuted solver or one with a
+lapsed certificate is not; and every term it would put in a program is in scope, so taking a
+function out of *LIBRARY* also takes out the solver that inverts it."
+  (and (or (eq (solver-grade solver) :observed) (current-solver-evidence-p solver))
+       (loop for tm in (cons (solver-reading solver) (solver-statement solver))
+             always (or (not tm) (term-in-scope-p tm)))))
+
 (defun read-task (name params returns rows)
   "A task from plain data: PARAMS is a list of (name type), ROWS a list of ((input ...) output)."
   (let* ((types (mapcar (lambda (p) (read-type (second p))) params))
@@ -363,7 +382,7 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
     (define-op name types (term-type program)
       (lambda (bindings) (declare (ignore bindings))
         (lambda (&rest values) (ev program (pairlis params values))))
-      :library t)
+      :library t :requires (term-definitions program))
     (pushnew name *library*)
     (setf *library* (append (remove name *library*) (list name)))
     name))

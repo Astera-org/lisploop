@@ -73,3 +73,89 @@ the program as it is written, the cells of search, and the notes."
     (check (some (lambda (result) (> (third result) 100000)) alone) "no search of the test is long enough to overlap")
     (loop for spec in *thread-specs* for one in alone for other in together
           do (check (equal one other) (format nil "~a differs in a thread" (first spec))))))
+
+;;; Repairs to the contracts of the kernel. Both documents cited here and in the kernel are on the
+;;; record branch weekend-astra: docs/v2_integration_audit.md, for the defects it names by letter,
+;;; and docs/v2_reflective_search/weekend-second-audit.md, whose section 9 lists the repairs.
+
+(deftest test-independent-library-state
+  ;; Defect B. A forked kernel annotates its own copy of a library entry: a guard or a support
+  ;; list edited in the child is not edited in the parent, and each has its own AST cache.
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (entry (make-entry :name 'fork-inc :params '((x :int)) :returns :int
+                            :program '(+ x 1) :work '(7 9) :guard 'true)))
+    (define-entry entry)
+    (let* ((parent-ast (library-entry-ast 'fork-inc))
+           (*kernel* (fresh-kernel))
+           (child (gethash 'fork-inc (kernel-library-entries *kernel*))))
+      (check (not (eq parent-ast (library-entry-ast 'fork-inc))))
+      (setf (first (entry-work child)) 11
+            (entry-guard child) 'false
+            (entry-guard-fn child) (compile-entry-guard-sexp 'false))
+      (check-equal '(7 9) (entry-work entry))
+      (check-equal 'true (entry-guard entry))
+      (check (eq (cdr (entry-ast entry)) parent-ast))
+      (check (apply (entry-guard-fn entry) (make-list (length *guard-feature-names*)))))))
+
+(deftest test-memo-across-search-bounds
+  ;; Defect A. A search that failed under a small size bound says nothing to one under a larger
+  ;; bound, and a solution found under a large bound, or other prices, is no answer under a small
+  ;; one. The same search asked again is answered from the memo, with nothing enumerated.
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*grammar* '(+)) (*constants* nil)
+         (*use-evidence* nil) (*use-decode* nil) (*use-projection* nil)
+         (*use-problem-memo* t)
+         (task (read-task 'double '((x :int)) :int '(((2) 4) ((3) 6) ((5) 10) ((7) 14) ((11) 22)))))
+    (flet ((at-size (cap)
+             (let ((*max-size* cap)) (outcome-status (solve-task task :budget 100000)))))
+      (check-equal :unsolved (at-size 1))
+      (check-equal :solved (at-size 5))
+      (check-equal :unsolved (at-size 1))
+      (let ((*prices* '((+ . 10)))) (check-equal :unsolved (at-size 5)))
+      (check-equal :solved (at-size 5))
+      (check (zerop (ledger-count (kernel-last-ledger *kernel*) :enumerate))))))
+
+(deftest test-replay-is-a-complete-answer
+  ;; A replay entry answers a whole task and is never an operator of the grammar. Whether
+  ;; candidates are compared early or after they are stored changes when a term is compared, and
+  ;; must not change which terms may be built (weekend-second-audit.md section 9.2).
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*grammar* '(+)) (*constants* nil)
+         (*use-evidence* nil) (*use-decode* nil) (*use-projection* nil) (*max-size* 6)
+         (*use-problem-memo* nil) (*use-replay* t))
+    (define-entry (make-entry :name 'increment-k :params '((x :int)) :returns :int
+                              :origin :replay :program '(+ x 1)))
+    (flet ((attempt (f)
+             (let ((task (read-task 'step '((x :int)) :int
+                                    (loop for x from -8 to 8 collect (list (list x) (funcall f x))))))
+               (solve-task task :budget 100000))))
+      (dolist (*use-early-comparison* '(nil t))
+        (check-equal '(increment-k x) (term->sexp (outcome-program (attempt #'1+))))
+        (dolist (f (list (lambda (x) (1+ (* 2 x))) (lambda (x) (* 2 (1+ x)))))
+          (check-equal :unsolved (outcome-status (attempt f))))))))
+
+(deftest test-transitive-library-scope
+  ;; Scope follows the definitions a compiled function closes over, all the way down: TOP-K calls
+  ;; MIDDLE-K, which calls BASE-K. Without BASE-K in the library, or with replay entries off,
+  ;; neither caller is offered. When BASE-K is defined again the callers still compute with the
+  ;; old one, so they are out of scope, they have no AST to read, and a certificate about a term
+  ;; built on them has lapsed (weekend-second-audit.md section 9.2).
+  (let ((*kernel* (fresh-kernel)) (*library* nil))
+    (flet ((install (name program &optional (origin :found))
+             (define-entry (make-entry :name name :params '((x :int)) :returns :int
+                                       :program program :origin origin))))
+      (install 'base-k '(+ x 1) :replay)
+      (install 'middle-k '(+ (base-k x) 1))
+      (install 'top-k '(middle-k (middle-k x)))
+      (let* ((old (app 'top-k (var 'x :int))) (proof (attest :certified :axiom old)))
+        (check (member 'top-k (active-library)))
+        (check (licenses-elimination-p proof))
+        (let ((*library* '(middle-k top-k)))
+          (check (null (active-library)))
+          (check (null (op-instances '(top-k) '(:int)))))
+        (let ((*use-replay* nil))
+          (check (null (active-library)))
+          (check (null (instantiate-by-leaves '(top-k %m0) (list (var 'x :int)) :int))))
+        (install 'base-k '(- x 1))
+        (check-equal '(base-k) (active-library))
+        (check (null (library-entry-ast 'top-k)))
+        (check (not (licenses-elimination-p proof)))
+        (check (not (licenses-elimination-p (attest :certified :axiom old))))))))

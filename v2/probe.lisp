@@ -72,7 +72,9 @@ them, counting two failures as agreement, and otherwise :REFUTED with the first 
 differ. A row on which either term ran out of fuel decides nothing, since a computation that was
 cut off has no result to compare: it is not counted as agreement and it is not a refutation. When
 every row was like that the answer is :UNDECIDED."
-  (let ((variables (union (term-variables a) (term-variables b))) (compared 0))
+  (let ((variables (equation-variables a b)) (compared 0))
+    ;; two terms of different types, or with two variables of one name, are not an equation
+    (unless (equation-context-p a b variables) (return-from fuzz-equal :undecided))
     (dolist (env (made-up-rows variables count :like like :seed seed)
                  (if (plusp compared) :tested :undecided))
       (let ((x (run-term a env :fuel fuel)) (y (run-term b env :fuel fuel)))
@@ -99,15 +101,17 @@ of that grade; one that does not is graded :REFUTED. Returns the verdict, and th
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict env)))
 
-(defun test-solver (solver &key (count 2000) (seed 20261126))
+(defun test-solver (solver &key (count 2000) (seed 20261126) (fuel 1000000))
   "Fuzz SOLVER on made-up values wider than its table. For each row a value of the unknown and of
 the known variables is made up and the result computed from them. Two claims are tested. Where
 the guard holds, the answer is a solution. Where the uniqueness guard holds as well, the answer
 is the very value the result was computed from. Returns a property list: :SOLUTION and :UNIQUE,
 each true when its claim held on every row, :ROWS-GUARDED and :ROWS-UNIQUE, the number of rows on
-which each claim was put to the test, and :COUNTEREXAMPLE. A solver that survives is graded
-:TESTED unless it is already certified. One whose guard held on no row has survived nothing, and
-is not graded.
+which each claim was put to the test, :UNDECIDED and :COUNTEREXAMPLE. A solver that survives is
+graded :TESTED unless it holds current evidence already. One whose guard held on no row has
+survived nothing, and is not graded. A row on which an evaluation ran out of FUEL is left out:
+it can refute nothing, and a run with such a row cannot raise the grade (:UNDECIDED is then
+true). A counterexample on a completed row grades the solver :REFUTED and drops its certificate.
 
 What this can show is limited, and the limit is in how the rows are made. The result of each row
 is computed from a value of the unknown, so every row has a solution. The first claim is then
@@ -115,27 +119,37 @@ true by the construction of the replay guard, which holds exactly where the answ
 result back; what the count of rows adds is how often the guard held where a solution exists.
 The second claim is the one that fuzzing can refute. A check against every solution in a range,
 on results that were not computed from a solution, is CHECK-SOLVER."
-  (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
+  (unless (solver-context-p solver)     ; not a well-formed claim: nothing to test (reorient.lisp)
+    (setf (solver-certificate solver) nil (solver-grade solver) nil)
+    (return-from test-solver (list :undecided t :rows-guarded 0 :rows-unique 0)))
+  (let* ((term (solver-term solver)) (unknown (term-head (solver-unknown solver)))
          (result (term-head (solver-result solver)))
-         (solution t) (unique t) (guarded 0) (uniquely 0) (counterexample nil))
-    (loop for env in (made-up-rows (term-variables term) count :seed seed)
-          for c = (run-term term env)
-          for known = (unless (status-p c) (acons result c (remove (term-head unknown) env :key #'car)))
-          when known when (eq t (run-term (solver-guard solver) known)) do
-            (let ((answer (run-term (solver-answer solver) known)))
-              (incf guarded)
-              (unless (cell= c (run-term term (acons (term-head unknown) answer known)))
-                (setf solution nil counterexample (or counterexample (list :not-a-solution env))))
-              (when (and (solver-unique-guard solver)
-                         (eq t (run-term (solver-unique-guard solver) known)))
-                (incf uniquely)
-                (unless (cell= answer (cdr (assoc (term-head unknown) env)))
-                  (setf unique nil counterexample (or counterexample (list :not-unique env)))))))
-    (when (and solution unique (plusp guarded) (not (eq :certified (solver-grade solver))))
-      (setf (solver-grade solver) :tested
-            (solver-certificate solver)
-            (apply #'attest :tested :fuzzed
-                   (remove nil (list term (solver-answer solver) (solver-guard solver)
-                                     (solver-unique-guard solver))))))
+         (solution t) (unique t) (guarded 0) (uniquely 0) (cut 0) (counterexample nil))
+    (flet ((trial (env)
+             (flet ((value (tm row)
+                      (let ((v (run-term tm row :fuel fuel)))
+                        (when (fuel-out-p v) (incf cut) (return-from trial))
+                        v)))
+               (let* ((c (value term env))
+                      (known (unless (status-p c) (acons result c (remove unknown env :key #'car)))))
+                 (when (and known (eq t (value (solver-guard solver) known)))
+                   (let* ((answer (value (solver-answer solver) known))
+                          (replay (value term (acons unknown answer known))))
+                     (incf guarded)
+                     (when (or (status-p answer) (not (cell= c replay)))
+                       (setf solution nil counterexample (or counterexample (list :not-a-solution env))))
+                     (when (and (solver-unique-guard solver)
+                                (eq t (value (solver-unique-guard solver) known)))
+                       (incf uniquely)
+                       (unless (cell= answer (cdr (assoc unknown env)))
+                         (setf unique nil counterexample (or counterexample (list :not-unique env)))))))))))
+      (dolist (env (made-up-rows (term-variables term) count :seed seed)) (trial env)))
+    (cond (counterexample (setf (solver-grade solver) :refuted (solver-certificate solver) nil))
+          ((current-solver-evidence-p solver))      ; tested or certified already, and still so
+          ((and (plusp guarded) (zerop cut))
+           (setf (solver-grade solver) :tested
+                 (solver-certificate solver) (apply #'attest :tested :fuzzed (solver-statement solver))))
+          ;; a certificate that has lapsed, or is about another claim, is not kept
+          ((solver-certificate solver) (setf (solver-grade solver) nil (solver-certificate solver) nil)))
     (list :solution solution :unique unique :rows-guarded guarded :rows-unique uniquely
-          :counterexample counterexample)))
+          :undecided (plusp cut) :counterexample counterexample)))

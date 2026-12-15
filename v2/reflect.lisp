@@ -200,7 +200,7 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
     (when (<= (length rvars) max-places)
       (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
              (subst (mapcar #'cons rvars places)))
-        (values (if subst (mapcar (lambda (tm) (substitute-term tm subst)) terms) terms)
+        (values (if subst (mapcar (lambda (tm) (substitute-free tm subst)) terms) terms)
                 (mapcar (lambda (pv) (list (term-head pv) (term-type pv))) places))))))
 
 (defun anonymize-term (term root-vars)

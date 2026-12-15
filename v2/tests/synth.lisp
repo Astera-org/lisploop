@@ -747,3 +747,26 @@
       ;; work that reaches the two arguments and not the term of five nodes
       (check-equal :solved (first (solve read 30000)))
       (check-equal :unsolved (first (solve '() 30000))))))
+
+(deftest test-the-names-of-inputs-are-free
+  ;; A task may name its inputs as the kernel names its own variables: V0 and V1 are what a
+  ;; construct binds, and WANTED is the right side of a requirement. The answer and its cost are
+  ;; those of the same task under other names (weekend-second-audit.md section 9.2).
+  (flet ((solved (params type rows)
+           (let* ((*kernel* (fresh-kernel)) (*library* nil)
+                  (out (solve-task (read-task 'names params type rows) :budget 100000)))
+             (check-equal :solved (outcome-status out))
+             (check-equal 0 (kernel-offers-refused *kernel*))
+             (list (term->sexp (outcome-program out)) (outcome-work out)))))
+    (let ((rows (loop for (xs k) in '(((1 2 3) 10) ((4 5) 1) ((7 7 7 2) 3) ((0) 5) ((9 8 7 6 5) 2)
+                                      ((3 1) 4) ((2 2 2) 7) ((5 6 7) 0))
+                      collect (list (list (coerce xs 'simple-vector) k)
+                                    (map 'simple-vector (lambda (x) (+ x k)) xs)))))
+      (destructuring-bind (program work) (solved '((v0 (:seq :int)) (v1 :int)) '(:seq :int) rows)
+        (check-equal '(tabulate (length v0) (lambda (v2) (+ (at v0 v2) v1))) program)
+        (check-equal work (second (solved '((xs (:seq :int)) (k :int)) '(:seq :int) rows)))))
+    (let ((rows (loop for x from -4 to 4
+                      append (loop for k from 0 to 2 collect (list (list x k) (+ x k))))))
+      (destructuring-bind (program work) (solved '((wanted :int) (k :int)) :int rows)
+        (check-equal '(+ wanted k) program)
+        (check-equal work (second (solved '((x :int) (k :int)) :int rows)))))))

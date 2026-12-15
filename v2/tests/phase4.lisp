@@ -543,3 +543,46 @@
           (check-equal :defer (aggregate-preimage-status 's4b-cpos :int #(3 2 4 1) #(-3 -5 -2 -4)))
           (let ((r-def (aggregate-route p1 's4b-cpos (app 'length xs) #(3 2 4 1) nil 1 t)))
             (check-equal 16 (policy-route-multiplier p1 r-def (kernel-route-policy *kernel*)))))))))
+
+;;; Repairs to the wake store and the vocabulary (weekend-second-audit.md section 9.2 on branch
+;;; weekend-astra).
+
+(deftest test-wake-store-is-typed-and-cold-per-task
+  (with-fresh-library
+    (let* ((si (seq-of :int)) (sb (seq-of :bool))
+           (task (read-task 'size '((z (:seq :bool))) :int
+                            '(((()) 0) (((nil)) 1) (((nil t)) 2) (((t nil t)) 3)))))
+      (flet ((solve-twice (vocabulary)
+               (let* ((*vocabulary* vocabulary) (*use-wake* t)
+                      (a (solve-task task :budget 2000000)) (b (solve-task task :budget 2000000)))
+                 ;; A task pays for the extensions its own banks need, so the same task costs
+                 ;; the same the second time. At 2e896cd the first paid and the second did not.
+                 (check-equal :solved (outcome-status a))
+                 (check-equal (outcome-work a) (outcome-work b))
+                 (check-equal (term->sexp (outcome-program a)) (term->sexp (outcome-program b))))))
+        ;; a vocabulary over integer sequences, and a task over a type it has no slot for
+        (define-entry (make-entry :name 'total :params (list (list 'xs si)) :returns :int
+                                  :program '(fold 0 (lambda (a b) (+ a b)) xs)))
+        (solve-twice (build-vocabulary *library* :rows 32))
+        ;; A fourth value type, and the eight functions at which words are chosen by replay.
+        ;; Slots 0 to 2 stay sequence, integer, Boolean, and each pool holds values of its
+        ;; slot's type; at 2e896cd BUILD-VOCABULARY raised a Lisp error here.
+        (define-entry (make-entry :name 'signs :params (list (list 'xs si)) :returns sb
+                                  :program '(tabulate (length xs) (lambda (i) (< 0 (at xs i))))))
+        (loop for name in '(len1 len2 len3 len4 len5 len6 len7) do
+          (define-entry (make-entry :name name :params (list (list 'ys sb)) :returns :int
+                                    :program '(length ys))))
+        (let* ((v (build-vocabulary *library* :rows 32)) (vb (vocabulary-vbundle v)))
+          (check-equal (vector si :int :bool sb) (vb-types vb))
+          (loop for tp across (vb-types vb) for col across (vb-pools vb) do
+            (check (plusp (length col)))
+            (check (every (lambda (x) (value-of-type-p x tp)) col)))
+          (solve-twice v)))
+      ;; The empty sequence is a value of both sequence types. A word has a program and a label
+      ;; map for each type, so a cached label belongs to the type it was computed for.
+      (let* ((table (make-hash-table)) (*kw-atom-eval-cache* (make-hash-table :test 'eq))
+             (atom (make-word :seq-term (app 'length (var 'w si)) :seq-cells table)))
+        (setf (gethash 0 table) 3)
+        (check-equal 3 (kw-atom-eval atom #() si))
+        (check-equal +other+ (kw-atom-eval atom #() sb))
+        (check-equal 3 (kw-atom-eval atom #() si))))))

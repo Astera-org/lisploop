@@ -40,8 +40,8 @@
   guard                         ; the replay guard: where it holds, ANSWER is a solution
   unique-guard                  ; a term for the mask of the dependency test, TRUE when it holds
                                 ; on every row, or nil when no term was found
-  grade                         ; :certified, :tested or :observed
-  certificate                   ; set by CERTIFY-SOLVER when the solver is sound on its whole domain
+  grade                         ; :certified, :tested, :observed or :refuted
+  certificate                   ; set by CERTIFY-SOLVER and TEST-SOLVER, for SOLVER-STATEMENT
   rows work candidates notes)
 
 (defun cartesian-product (lists)
@@ -190,54 +190,110 @@ each argument in order. The other keys are those of REORIENT-TERM."
          (variables (mapcar #'var names arg-types)))
     (apply #'reorient-term (apply #'app name variables) (nth position variables) keys)))
 
-(defun solver-case-failures (solver term unknown unknown-values known-env env)
-  (let* ((guard (eq t (run-term (solver-guard solver) env)))
-         (uguard (and (solver-unique-guard solver) (eq t (run-term (solver-unique-guard solver) env))))
-         (c (cdr (first env)))
-         (sols (loop for u in unknown-values
-                     when (cell= c (run-term term (acons (term-head unknown) u known-env))) collect u))
-         (ans (and guard (run-term (solver-answer solver) env))))
-    (remove nil
-            (list (and guard (not (member ans sols :test #'cell=)) :unsound)
-                  (and sols (not guard) :incomplete)
-                  (and guard uguard (/= 1 (length sols)) :not-unique)
-                  (and (not (eq (and guard uguard) (= 1 (length sols)))) :not-exact)))))
+;;; The evidence of a solver (weekend-second-audit.md section 9.2 on branch weekend-astra). A
+;;; solver makes a claim about six terms together: on the rows where GUARD holds, ANSWER is a
+;;; value of UNKNOWN with TERM = RESULT, and where UNIQUE-GUARD holds as well it is the only one.
+;;; Three rules keep a grade honest. The certificate names all six, so changing which variable
+;;; is solved for changes the claim (SOLVER-STATEMENT). A claim that is not well formed is not
+;;; checked at all (SOLVER-CONTEXT-P). And a case whose evaluation ran out of fuel is undecided:
+;;; a guard that was cut off is not a false guard, a candidate that was cut off is not a
+;;; non-solution, so such a case can neither support the claim nor refute it.
 
-(defun check-solver (solver ranges result-values)
-  "Check SOLVER on every combination of values of its known variables and of RESULT-VALUES."
+(defun solver-statement (s)
+  "The terms a certificate of the solver S is a statement about: the term, the variable solved
+for, the variable standing for the result, the answer and the guards. The reading is a search
+heuristic and no part of the claim."
+  (remove nil (list (solver-term s) (solver-unknown s) (solver-result s)
+                    (solver-answer s) (solver-guard s) (solver-unique-guard s))))
+
+(defun solver-context-p (s)
+  "True when S states a well-formed claim: the unknown is a variable of the term, the result is
+a variable of the term's type that the term does not use, the answer has the unknown's type, the
+guards are Boolean, and answer and guards are closed terms over the known variables and the result."
+  (let* ((term (solver-term s)) (u (solver-unknown s)) (c (solver-result s))
+         (answer (solver-answer s)) (guard (solver-guard s)) (unique (solver-unique-guard s))
+         (inputs (term-variables term)) (known (cons c (remove u inputs))))
+    (and (member u inputs) (eq (term-kind c) :var)
+         (not (find (term-head c) inputs :key #'term-head))
+         (equal (term-type c) (term-type term)) (equation-context-p term term inputs)
+         answer (equal (term-type answer) (term-type u))
+         guard (eq :bool (term-type guard)) (or (not unique) (eq :bool (term-type unique)))
+         (loop for body in (list answer guard unique)
+               always (or (not body) (and (not (term-holes body))
+                                          (subsetp (term-variables body) known)))))))
+
+(defun solver-case-failures (solver term unknown unknown-values known-env env fuel)
+  "The claims of SOLVER that fail on the case ENV, as a list of keywords, and whether the guard
+held there. :UNDECIDED instead of the list when an evaluation ran out of FUEL."
+  (flet ((value (expr row)
+           (let ((v (run-term expr row :fuel fuel)))
+             (when (fuel-out-p v) (return-from solver-case-failures :undecided))
+             v)))
+    (let* ((guard (eq t (value (solver-guard solver) env)))
+           (unique (and guard (solver-unique-guard solver) (eq t (value (solver-unique-guard solver) env))))
+           (c (cdr (first env)))
+           (sols (loop for u in unknown-values
+                       when (cell= c (value term (acons (term-head unknown) u known-env))) collect u))
+           (ans (and guard (value (solver-answer solver) env))))
+      (values (remove nil
+                      (list (and guard (not (member ans sols :test #'cell=)) :unsound)
+                            (and sols (not guard) :incomplete)
+                            (and unique (/= 1 (length sols)) :not-unique)
+                            (and (not (eq unique (= 1 (length sols)))) :not-exact)))
+              guard))))
+
+(defun check-solver (solver ranges result-values &key (fuel 1000000))
+  "Check SOLVER on every combination of values of its known variables and of RESULT-VALUES.
+Returns a property list: :SOUND, :COMPLETE, :UNIQUE and :EXACT, each true when no case refuted
+it and no case was cut off; :UNDECIDED, true when a case ran out of FUEL or the claim is not
+well formed; :ROWS-GUARDED, the cases on which the guard held; and :COUNTEREXAMPLES, which only
+completed cases supply."
+  (unless (solver-context-p solver)
+    (return-from check-solver (list :undecided t :rows-guarded 0)))
   (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
          (variables (term-variables term)) (knowns (remove unknown variables))
          (known-ranges (loop for v in variables for range in ranges unless (eq v unknown) collect range))
          (unknown-values (nth (position unknown variables) ranges))
          (result-name (term-head (solver-result solver)))
-         (counterexamples '()))
+         (counterexamples '()) (guarded 0) (undecided nil))
     (dolist (known-values (cartesian-product known-ranges))
       (let ((known-env (pairlis (mapcar #'term-head knowns) known-values)))
         (dolist (c result-values)
           (let ((env (acons result-name c known-env)))
-            (dolist (fail (solver-case-failures solver term unknown unknown-values known-env env))
-              (unless (assoc fail counterexamples) (push (list fail env) counterexamples)))))))
-    (list :sound (not (assoc :unsound counterexamples))
-          :complete (not (assoc :incomplete counterexamples))
-          :unique (not (assoc :not-unique counterexamples))
-          :exact (not (assoc :not-exact counterexamples))
-          :counterexamples (nreverse counterexamples))))
+            (multiple-value-bind (failures applies)
+                (solver-case-failures solver term unknown unknown-values known-env env fuel)
+              (when applies (incf guarded))
+              (if (eq failures :undecided)
+                  (setf undecided t)
+                  (dolist (fail failures)
+                    (unless (assoc fail counterexamples) (push (list fail env) counterexamples)))))))))
+    (flet ((passed (kind) (not (or undecided (assoc kind counterexamples)))))
+      (list :sound (passed :unsound) :complete (passed :incomplete)
+            :unique (passed :not-unique) :exact (passed :not-exact)
+            :undecided undecided :rows-guarded guarded :counterexamples (nreverse counterexamples)))))
 
-(defun certify-solver (solver)
+(defun certify-solver (solver &key (fuel 1000000))
   "Check SOLVER on its whole domain, which must be finite, and grade it :CERTIFIED when every
 claim it makes holds there: wherever the guard holds the answer is a solution, and, when it has
-a uniqueness guard, wherever both guards hold the answer is the only one. Returns the property
-list of CHECK-SOLVER."
-  (let* ((term (solver-term solver))
-         (report (check-solver solver
-                               (mapcar (lambda (v) (type-values (term-type v))) (term-variables term))
-                               (type-values (term-type term)))))
-    (when (and (getf report :sound) (or (null (solver-unique-guard solver)) (getf report :unique)))
+a uniqueness guard, wherever both guards hold the answer is the only one. The guard must hold on
+at least one case, or nothing was shown. The certificate S held before is dropped first, so a
+check that fails or is cut off leaves no proof behind; a counterexample grades the solver
+:REFUTED. Returns the property list of CHECK-SOLVER."
+  (let* ((term (solver-term solver)) (vars (term-variables term))
+         (finite (and (finite-domain-size (term-type term))
+                      (every (lambda (v) (finite-domain-size (term-type v))) vars)))
+         (report (if finite
+                     (check-solver solver (mapcar (lambda (v) (type-values (term-type v))) vars)
+                                   (type-values (term-type term)) :fuel fuel)
+                     (list :undecided t :rows-guarded 0))))
+    (setf (solver-certificate solver) nil
+          (solver-grade solver) (when (or (assoc :unsound (getf report :counterexamples))
+                                          (assoc :not-unique (getf report :counterexamples)))
+                                  :refuted))
+    (when (and (getf report :sound) (plusp (getf report :rows-guarded))
+               (or (null (solver-unique-guard solver)) (getf report :unique)))
       (setf (solver-grade solver) :certified
-            (solver-certificate solver)
-            (apply #'attest :certified :exhaustive
-                   (remove nil (list term (solver-answer solver) (solver-guard solver)
-                                     (solver-unique-guard solver))))))
+            (solver-certificate solver) (apply #'attest :certified :exhaustive (solver-statement solver))))
     report))
 
 ;;; --- Sequence quotient solvers & dual charts (claim_c_reflection_plan.md §5 Phase 2.3; claim_c_audit.md §3.1) ---
@@ -268,13 +324,8 @@ list of CHECK-SOLVER."
       (and hit (cls-term hit)))))
 
 (defun subst-var-by-name (tm var-name repl)
-  "Substitute REPL for free variable VAR-NAME by symbol name (robust across COMPACT-TERMS)."
-  (ecase (term-kind tm)
-    (:var (if (eq (term-head tm) var-name) repl (var (term-head tm) (term-type tm))))
-    (:const (const (term-head tm) (term-type tm)))
-    (:app (app-op (term-head tm)
-                  (mapcar (lambda (a) (subst-var-by-name a var-name repl)) (term-args tm))))
-    (:lam (lam (term-head tm) (subst-var-by-name (term-body tm) var-name repl)))))
+  "TM with REPL put for the free variable named VAR-NAME, without capture (SUBSTITUTE-FREE)."
+  (substitute-free tm (list (cons (var var-name (term-type repl)) repl))))
 
 (defun qsolver-length-spec (sub ucol kcol ccol kvar cvar ledger)
   "Determine on probe space SUB whether |u| is an exact function of (|k|, |c|) (:EXACT) or

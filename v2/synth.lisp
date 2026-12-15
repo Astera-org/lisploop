@@ -449,7 +449,15 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
 ;;; is checked whenever it is used: OFFER evaluates the term put together from the parts
 ;;; against the requirement it was split from.
 
-(defun wanted (type) "The variable that names the wanted value in a requirement." (var 'wanted type))
+(defun wanted (type &optional p)
+  "The variable that names the wanted value in a requirement. A task may name an input WANTED:
+when P has a leaf or a bound variable of that name, the requirement's variable is a symbol of its
+own, so that the two have separate places in a row (REQUIREMENT-ROWS reads the name back from
+the requirement)."
+  (flet ((clash (lf) (eq 'wanted (term-head (car lf)))))
+    (var (if (and p (or (some #'clash (problem-leaves p)) (some #'clash (problem-bound p))))
+             (make-symbol "WANTED") 'wanted)
+         type)))
 
 (defun cell-of-class (class r) "The reader for a hole on the class's own space." (svref (cls-col class) r))
 
@@ -458,7 +466,7 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
     (cond ((problem-target p)
            ;; the hole is the one the construct left open, where the caller names it
            (unless (problem-hole p) (setf (problem-hole p) (hole '?h (problem-type p))))
-           (setf (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p)))
+           (setf (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p) p))
                  (problem-baseline p) (column-bits (problem-target p) (problem-type p))))
           (t (assert (and (problem-requirement p) (problem-hole p) (problem-rows p)))
              ;; a requirement that was pulled back is itself the parent's with the construct in it
@@ -571,6 +579,35 @@ toward the targets of its present problems is not given to a new one."
   (let ((e (gethash nm (kernel-library-entries *kernel*))))
     (and e (eq :reflected (entry-note e)))))
 
+;;; The role of a replay entry (docs/coarsening_physics_and_biology.md section 4.1): it is the saved
+;;; answer of a whole task, and it may answer a whole task again. It is not an operator of the
+;;; grammar: no term is built over it or under it. At 2e896cd that held only while
+;;; *USE-EARLY-COMPARISON* was on, because the bank left replay entries out only then; with the
+;;; switch off, (+ x (increment-k x)) was found (weekend-second-audit.md section 9.2 on branch
+;;; weekend-astra). The rule is now stated here and read where a term is published (OFFER, a memo
+;;; hit) and where a candidate is compared outside the bank's own filter.
+
+(defun direct-replay-p (p arguments)
+  "True when a replay entry applied to ARGUMENTS would answer P as a whole task: P is a root
+with a target, and every argument is an input or a constant."
+  (and (null (problem-parent p)) (problem-target p)
+       (every (lambda (a) (member (term-kind a) '(:var :const))) arguments)))
+
+(declaim (inline comparison-permitted-p))
+(defun comparison-permitted-p (p op args)
+  "May OP on the classes ARGS be compared with P's target? Look-ahead, catch-up and the search
+for rivals do not pass through the bank's filter, so they ask here."
+  (or (not (opdef-library (op-def op))) (not (replay-entry-name-p (op-name op)))
+      (direct-replay-p p (mapcar #'cls-term args))))
+
+(defun replay-in-its-role-p (p term)
+  "True when TERM uses no replay entry, or is one replay entry answering the root P directly."
+  (loop for name in (term-operators term)
+        always (or (not (replay-entry-name-p name))
+                   (and (eq :app (term-kind term))
+                        (eq name (op-name (term-head term)))
+                        (direct-replay-p p (term-args term))))))
+
 (defun omit-from-bank-p (p root name)
   (let ((e (gethash name (kernel-library-entries *kernel*))))
     (and e (or (and *use-scope-guards* (not (entry-admitted-on-root-p root name)))
@@ -630,7 +667,7 @@ toward the targets of its present problems is not given to a new one."
     (let ((pre-terms (seed-shared-bank-leaves bank p root rmap)))
       (setf (bank-skip-candidate bank)
             (lambda (op args)
-              (or (and *use-early-comparison* (problem-target p) (replay-entry-name-p (op-name op)))
+              (or (replay-entry-name-p (op-name op))   ; never a production: see DIRECT-REPLAY-P
                   (and pre-terms (= 1 (op-arity op))
                        (member (app-op op (list (cls-term (first args)))) pre-terms :test #'eq))))
             (bank-on-new bank)
@@ -663,8 +700,9 @@ not being solved on its projection alone."
 and the wanted value."
   (or (problem-rows p)
       (setf (problem-rows p)
-            (loop for env in (row-environments p) for y across (problem-target p)
-                  collect (acons 'wanted y env)))))
+            (loop with rhs = (second (term-args (problem-requirement p)))
+                  for env in (row-environments p) for y across (problem-target p)
+                  collect (acons (term-head rhs) y env)))))
 
 (defun pull-back (p construct)
   "The requirement of P with CONSTRUCT in its hole. CONSTRUCT has a hole of its own, and the
@@ -991,6 +1029,11 @@ problem's baseline (docs/plan_v2c.md section 6.3 rule 4; second audit section 2.
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. Returns true when TERM is now held."
   (when (blocking-held-p (problem-held p) term strict)
+    (return-from offer nil))
+  ;; A construct may have put a replay entry inside a larger term. This is the one place every
+  ;; published term passes, so the role is checked here.
+  (unless (or (zerop (hash-table-count (kernel-library-entries *kernel*)))
+              (replay-in-its-role-p p term))
     (return-from offer nil))
   (unless (satisfies-p p term)
     (incf (kernel-offers-refused *kernel*))
@@ -1423,6 +1466,15 @@ for a conditional."
          (step-limit nil)    ; the ledger total at which the step in progress must stop
          (next-cost nil)
          (compared nil)      ; the level whose candidates have all been compared with the target
+         ;; Replay entries are never stored in BANK. Early comparison meets them before storing;
+         ;; without it they need a comparison of their own, at the root only: REPLAYED is the
+         ;; level it was last made at, TERMINAL-OPS the replay operators of the result type.
+         (replayed nil)
+         (terminal-ops
+           (when (and (not *use-early-comparison*) target (null (problem-parent p))
+                      (some #'replay-entry-name-p *library*))
+             (loop for op in (fix-operators bank)
+                   when (and (equal type (op-res op)) (replay-entry-name-p (op-name op))) collect op)))
          (cleared nil)       ; the level up to which every candidate was compared and none fitted
          (comparing nil)     ; the cursor of a comparison in progress
          (in-hand nil)       ; that comparison: (level . which part of it)
@@ -1556,6 +1608,7 @@ for a conditional."
                        (search-notes *search*)))
                (setf comparing nil pass 1 in-hand nil)
                (case part
+                 (:terminal (setf replayed level))
                  (:without (setf zeroed (cons level below)))
                  (:passes (setf tentative (cons level window-passes)))
                  (t (setf compared level)
@@ -1567,8 +1620,9 @@ for a conditional."
                             :window (and (member part '(:passes :rest))
                                          (list (car split) (car window) (cdr window)))
                             :ops (order-ops-for-problem
-                                  p (remove-if-not (lambda (op) (equal type (op-res op)))
-                                                   (fix-operators bank)))))
+                                  p (if (eq part :terminal) terminal-ops
+                                        (remove-if-not (lambda (op) (equal type (op-res op)))
+                                                       (fix-operators bank))))))
              (compare-rival-cand (op args first)
                (multiple-value-bind (fits rows extra) (candidate-matches-p op args target (problem-n p))
                  (charge ledger :compare (+ rows extra))
@@ -1591,6 +1645,7 @@ for a conditional."
                       (if (and (eq mode :order) (= pass 1))
                           (progn (setf comparing nil pass 2) first)
                           (progn (finish-compare level part below mode start first first) :done)))
+                     ((not (comparison-permitted-p p op args)) first)
                      ((and mode (not (eq (= pass 1) (and (admitted-p op args) t))))
                       (if (and (= pass 1) (null first)) (incf (first (kernel-label-counts *kernel*))))
                       first)
@@ -1740,6 +1795,9 @@ for a conditional."
                (return-from step (compare-level (first in-hand) start budget (second in-hand) (third in-hand))))
              (when (and *use-early-comparison* target (not (and compared (= compared next))))
                (return-from step (start-early-compare next start budget)))
+             (when (and terminal-ops (not (eql next replayed))
+                        (some (lambda (op) (<= next (+ (price (op-name op)) (op-arity op)))) terminal-ops))
+               (return-from step (compare-level next start budget :terminal)))
              (when (ahead-p next)
                (return-from step (compare-level (level-above bank next) start budget :without next)))
              (let ((pstep (try-between-passes-compare next start budget)))
@@ -1792,7 +1850,20 @@ SUB has spent that many cells."
           (if (or (closed-p sub) (and max-spent (>= (problem-spent sub) max-spent)))
               :exhausted :working))))))
 
-(defun bound-var (depth type) (var (bound-name depth) type))
+(defvar *reserved-inputs* nil
+  "The names of the inputs of the task being solved (SOLVE-TASK). A binder takes none of them.")
+
+(defun bound-var (depth type)
+  "The variable a construct binds at DEPTH: V0, V1, ... by depth, skipping the names of the task's
+inputs. A task may name its inputs V0 and V1, and a binder of that name captured the input
+(weekend-second-audit.md section 9.2 on branch weekend-astra). DEPTH counts binders, not the
+names skipped, so two binders at different depths still get different names after a skip."
+  (var (if *reserved-inputs*
+           (loop for i from 0 for name = (bound-name i)
+                 unless (member name *reserved-inputs*) do
+                   (when (zerop depth) (return name)) (decf depth))
+           (bound-name depth))
+       type))
 (defun values-only-p (column) (notany #'status-p column))
 
 (defun min-group-size>=2-p (groups count)
@@ -1802,10 +1873,14 @@ SUB has spent that many cells."
 
 ;;; --- Tabulate, cross-space pullbacks & (:row positions) endomaps (claim_c_reflection_plan.md §5 Phase 2.2) ---
 
-(defun solve-map-subproblem (space leaves bound type target budget)
+(defun solve-map-subproblem (parent slots space leaves bound type target budget)
+  "Solve for TARGET on SPACE, inside the frame of PARENT. SLOTS is how many variables the
+construct binds around the answer: one for an element (its index), two for a recurrence (the
+predecessor as well), three for a fold with a stride (its counter). The sub-problem binds below
+those; at a fixed depth of 1 a nested TABULATE gave a sequence and a new accumulator one name."
   (when (> budget 0)
     (let ((sub (make-problem :label "map-sub" :space space :leaves leaves :bound bound
-                             :type type :target target :depth 1)))
+                             :type type :target target :depth (+ slots (problem-depth parent)))))
       (advance sub budget)
       (when (and (null (problem-solution sub)) (problem-held sub) (not (fit-strict (problem-held sub))))
         (finalize sub))
@@ -1822,18 +1897,21 @@ SUB has spent that many cells."
                  (when (> c best-cnt) (setf best y best-cnt c))))
     (values best (= best-cnt total) (plusp total))))
 
-(defun pullback-column-for (ccol xs-pos allow-oob-p &optional target-elem)
+(defun pullback-column-for (ccol xs-pos allow-oob-p target-elem element-type)
   "Pull XS-POS along index column CCOL: returns (VALUES PULLED-COL EXACT-P OOB-FILL OOB-CONST-P),
-using exact (AT xs c) when every index is in-bounds, or (TRY (AT xs c) ?pad) when ALLOW-OOB-P holds."
+using exact (AT xs c) when every index is in-bounds, or (TRY (AT xs c) ?pad) when ALLOW-OOB-P holds.
+The padding is read off TARGET-ELEM at the out-of-bounds positions, and it must be a value of
+ELEMENT-TYPE, the type of the sequence's elements: a problem can ask for a Boolean mask over an
+integer sequence, and its answers are no padding for the integers."
   (unless (every #'integerp ccol) (return-from pullback-column-for nil))
   (let ((in-b (loop for j across ccol for s across xs-pos count (< -1 j (length s))))
         (npos (length ccol)))
     (cond ((= in-b npos) (values (map 'simple-vector #'svref xs-pos ccol) t 0 t))
-          ((and allow-oob-p (>= in-b (max 3 (floor npos 3))))
-           (multiple-value-bind (fill all-eq)
-               (if target-elem (oob-mode-value ccol xs-pos target-elem) (values 0 t))
-             (values (map 'simple-vector (lambda (s j) (if (< -1 j (length s)) (svref s j) fill)) xs-pos ccol)
-                     nil fill all-eq))))))
+          ((and allow-oob-p target-elem (>= in-b (max 3 (floor npos 3))))
+           (multiple-value-bind (fill all-eq observed) (oob-mode-value ccol xs-pos target-elem)
+             (when (and observed (value-of-type-p fill element-type))
+               (values (map 'simple-vector (lambda (s j) (if (< -1 j (length s)) (svref s j) fill)) xs-pos ccol)
+                       nil fill all-eq)))))))
 
 (defun solve-oob-pad-hole (p positions idx idx-col ccol xs-pos target-elem pulled-leaves pulled-bound budget)
   "Solve the fallback hole ?PAD of (TRY (AT xs c) ?PAD) on the subspace of out-of-bounds positions
@@ -1844,7 +1922,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
   (let ((oob-mask (map 'simple-vector (lambda (s j) (not (< -1 j (length s)))) xs-pos ccol)))
     (when (position t oob-mask)
       (multiple-value-bind (oob-sp oob-back) (subspace positions oob-mask :name :oob-pad)
-        (solve-map-subproblem oob-sp
+        (solve-map-subproblem p 1 oob-sp
                               (cons (cons idx (reindex oob-back idx-col))
                                     (pulled-leaves oob-back pulled-leaves))
                               (pulled-leaves oob-back pulled-bound)
@@ -1858,7 +1936,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
          (elem-type (second (problem-type p)))
          (allow-oob (and (member 'try *grammar*) (eq :int elem-type) (>= npos 24))))
     (multiple-value-bind (pulled-x exact-p fill-c oob-const-p)
-        (pullback-column-for ccol xs-pos allow-oob target-elem)
+        (pullback-column-for ccol xs-pos allow-oob target-elem elem-type)
       (unless (and pulled-x (or exact-p (non-constant-col-p pulled-x)))
         (return-from try-one-pullback nil))
       (unless (or exact-p oob-const-p)
@@ -1880,7 +1958,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
                            (app 'at xs-term (cls-term cls))
                            (app 'try (app 'at xs-term (cls-term cls)) (const fill-c elem-type)))))
           (multiple-value-bind (msol mev)
-              (solve-map-subproblem positions (list (cons pull-tm pulled-x))
+              (solve-map-subproblem p 1 positions (list (cons pull-tm pulled-x))
                                     (cons (cons idx idx-col) pulled-bound)
                                     elem-type target-elem (min (funcall left-fn) 250000))
             (when msol
@@ -1895,14 +1973,24 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
             do (try-one-pullback p len-prob positions idx idx-col target-elem pulled-leaves pulled-bound
                                  xs-term xs-pos cls left-fn)))))
 
-(defun find-endomap-stride (coord-bank idx m-back idx-col ccol)
-  (let ((deltas (map 'simple-vector #'- (reindex m-back idx-col) (reindex m-back ccol))))
-    (loop for cand across (bank-all coord-bank)
-          when (eq :int (cls-type cand)) when (binder-free-p (cls-term cand))
-          unless (member idx (term-variables (cls-term cand)))
-          when (every (lambda (x) (and (integerp x) (plusp x))) (cls-col cand))
-          when (every #'eql deltas (reindex m-back (cls-col cand)))
-            return (cls-term cand))))
+(defun stride-realizes-map-p (stride indices predecessors)
+  "True when a fold of stride STRIDE visits, at each position, the predecessor the map names.
+A fold of stride s that ends at position i starts at i mod s and steps floor(i/s) times, so its
+roots are exactly the first s positions of a row. Where the map has a predecessor in range it must
+be i - s; where it has none, i must be one of those roots. Comparing distances only where a
+predecessor exists accepted a stride whose fold started somewhere else (found when an X6 transfer
+task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra)."
+  (every (lambda (s i c)
+           (and (integerp s) (plusp s)
+                (if (< -1 c i) (= c (- i s)) (< i s))))
+         stride indices predecessors))
+
+(defun find-endomap-stride (coord-bank idx idx-col ccol)
+  (loop for cand across (bank-all coord-bank)
+        when (eq :int (cls-type cand)) when (binder-free-p (cls-term cand))
+        unless (member idx (term-variables (cls-term cand)))
+        when (stride-realizes-map-p (cls-col cand) idx-col ccol)
+          return (cls-term cand)))
 
 (defun build-endomap-elem (p idx cterm ccol one-step-p stride-term prev-var base-sol step-sol)
   (if one-step-p
@@ -1934,20 +2022,20 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
                  (scalars (loop for lf in pulled-leaves when (eq :int (term-type (car lf)))
                                 collect (cons (car lf) (reindex m-back (cdr lf)))))
                  (one-step-p (every (lambda (k) (null (svref m-mask (svref phi k)))) m-back))
-                 (stride (or one-step-p (find-endomap-stride coord-bank idx m-back idx-col ccol))))
+                 (stride (or one-step-p (find-endomap-stride coord-bank idx idx-col ccol))))
             (unless stride (return-from try-one-endomap nil))
             (charge (search-ledger *search*) :dependency (space-n m-space))
             (unless (= 1 (nth-value 1 (dependency targ-m (cons prev-m (mapcar #'cdr scalars)) (space-n m-space))))
               (return-from try-one-endomap nil))
             (multiple-value-bind (b-space b-back) (subspace positions (map 'simple-vector #'not m-mask) :name :base-pos)
               (multiple-value-bind (bsol bev)
-                  (solve-map-subproblem b-space (cons (cons idx (reindex b-back idx-col)) (pulled-leaves b-back pulled-leaves))
+                  (solve-map-subproblem p 1 b-space (cons (cons idx (reindex b-back idx-col)) (pulled-leaves b-back pulled-leaves))
                                         (pulled-leaves b-back pulled-bound) elem-type (reindex b-back target-elem)
                                         (min (floor (funcall left-fn) 2) 300000))
                 (when bsol
                   (let ((pvar (bound-var (1+ (problem-depth p)) elem-type)))
                     (multiple-value-bind (ssol sev)
-                        (solve-map-subproblem m-space (cons (cons pvar prev-m) scalars)
+                        (solve-map-subproblem p (if one-step-p 2 3) m-space (cons (cons pvar prev-m) scalars)
                                               (pulled-leaves m-back pulled-bound) elem-type targ-m
                                               (min (funcall left-fn) 300000))
                       (when ssol
@@ -2941,8 +3029,8 @@ problem P, offered as pair/triple partners in CHART-ROUTE without requiring any 
                         for (pcol exact-p fill all-eq) =
                           (multiple-value-list
                            (pullback-column-for (cdr ilf) xs-pos
-                                                (and allow-oob (not (eq ilf idx-lf)))
-                                                (problem-target p)))
+                                                (and allow-oob (eq :int (problem-type p)) (not (eq ilf idx-lf)))
+                                                (problem-target p) :int))
                         when pcol when (or exact-p all-eq)
                         do (charge ledger :chart (problem-n p))
                         when (non-constant-col-p pcol)
@@ -3136,7 +3224,7 @@ binders via CANONICAL-TERM so nested lambdas never collide (§4.3 Stage 2)."
           (if sub-e
               (let* ((sub-ast (canonical-term (library-entry-ast nm) (* 10 (1+ depth))))
                      (pvars (loop for (ps pt) in (entry-params sub-e) collect (var ps pt))))
-                (unfold-hof-spine (substitute-term sub-ast (mapcar #'cons pvars args))
+                (unfold-hof-spine (substitute-free sub-ast (mapcar #'cons pvars args))
                                   f-var (1+ depth)))
               (simplify-spine-term rebuilt))))))
 
@@ -3157,7 +3245,9 @@ return (VALUES F-SYM F-TYPE DATA-SPECS F-POS)."
          (f-specs (remove-if-not (lambda (s) (eq :fn (type-kind (second s)))) params))
          (d-specs (remove-if (lambda (s) (eq :fn (type-kind (second s)))) params)))
     (when (and (= 1 (length f-specs)) (<= 1 (length d-specs) 2)
-               (some #'in-scope-p (gethash (entry-name entry) (kernel-opdefs *kernel*))))
+               ;; this entry's own definition, not another overload of its name: its AST is
+               ;; read next, and a stale entry has none (LIBRARY-ENTRY-AST)
+               (entry-definition entry) (in-scope-p (entry-definition entry)))
       (values (caar f-specs) (cadar f-specs) d-specs (position (car f-specs) params :test #'eq)))))
 
 (declaim (ftype function pull-hof-node))
@@ -3352,7 +3442,7 @@ host spy closures (docs/coarsening_physics_and_biology.md §4.3 Stage 2)."
            (root-rmap (iota-vector (problem-n p)))
            (hits '()))
       (dolist (subst (injective-place-bindings d-vars (mapcar #'car p-cvars)) (nreverse hits))
-        (let* ((inst-ast (unfold-hof-spine (if subst (substitute-term base-ast subst) base-ast) f-var))
+        (let* ((inst-ast (unfold-hof-spine (substitute-free base-ast subst) f-var))
                (bare-map-p (and (eq :app (term-kind inst-ast))
                                 (eq 'tabulate (op-name (term-head inst-ast)))
                                 (<= (term-size (first (term-args inst-ast))) 2.1d0)))
@@ -3864,7 +3954,12 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
 ;;; --- The Problem Memo across branches, HOLD-BACK checks, and tasks (docs/plan_v2c.md §7.4 #1, §11.2 X7) ---
 
 (defstruct memo-key hash sig cols)
-(defstruct memo-entry key status sexp evidence rivals)
+;;; An entry is a solution and nothing else (defect A of docs/v2_integration_audit.md on branch
+;;; weekend-astra: a verdict of one search was served to a search under other bounds). "Exhausted"
+;;; and "undetermined" describe one search under its bounds, its policy and its pass; they are not
+;;; refutations that hold for a later search, so they are not kept. A solution can be kept because
+;;; a hit is checked again against the rows of the problem that asks (TRY-PROBLEM-MEMO).
+(defstruct memo-entry key sexp evidence rivals)
 
 (defun active-problem-memo-table ()
   (cond ((null *use-problem-memo*) nil)
@@ -3890,7 +3985,10 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
 (defun templatize-by-leaves (term leaf-terms)
   "Replace exact occurrences of P's LEAF-TERMS in TERM with positional (%M0, %M1, ...) placeholders.
 Returns an s-expression template when no non-leaf free variables remain, or NIL."
-  (let ((anon (templatize-term-ast term leaf-terms)))
+  ;; The binders are renamed away from the names of the leaves first, so that a leaf named like a
+  ;; binder is not mistaken for it.
+  (let* ((vars (mapcan #'term-variables (copy-list leaf-terms)))
+         (anon (templatize-term-ast (canonical-term term 0 (mapcar #'term-head vars)) leaf-terms)))
     (when (and (null (term-holes anon)) (every #'memo-var-p (term-variables anon)))
       (term->sexp anon))))
 
@@ -3900,12 +3998,13 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                     collect (cons (memo-var-name k) (term-type lf))))
          (base (ignore-errors (parse-term sexp env expected-type))))
     (when (and base (equal (term-type base) expected-type)
+               (term-in-scope-p base)
                (every (lambda (nm) (or (member nm *grammar*) (member nm *library*)
                                        (member nm '(if gather tuple))))
                       (term-operators base)))
       (let ((subst (loop for lf in leaf-terms for k from 0
                          collect (cons (memo-var k (term-type lf)) lf))))
-        (if subst (substitute-term base subst) base)))))
+        (substitute-free base subst)))))
 
 (defun memoizable-problem-p (p)
   (and (problem-target p)
@@ -3929,8 +4028,11 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
          (order (canonical-problem-row-order all-cols n))
          (s-cols (mapcar (lambda (c) (reindex order c)) all-cols))
          (lspecs (mapcar (lambda (lf) (cons (term-type (car lf)) (round (* 100 (term-size (car lf)))))) leaves))
+         ;; The size bound and what it is measured in are part of the question: an answer found
+         ;; under a larger bound, or other prices or constants, is not an answer under these.
          (sig (list n (problem-type p) lspecs *grammar* *library* *use-evidence* *price-by-names*
                     (and (eq *price-by-names* :use) *name-counts*) *strict-conditionals-only* *use-size-order*
+                    *max-size* *size-measure* *prices* *constants*
                     (and *search* (search-extra-constants *search*))))
          (h (reduce #'sb-int:mix (mapcar #'col-hash s-cols)
                     :initial-value (sxhash (list n (problem-type p) lspecs)))))
@@ -3950,43 +4052,34 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                          (gethash (memo-key-hash key) table))))
       (setf (problem-memo-probe p) key)
       (unless hit (return-from try-problem-memo nil))
-      (ecase (memo-entry-status hit)
-        (:solved
-         (let* ((leaf-terms (mapcar #'car (problem-leaves p)))
-                (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
-           (when (and inst (satisfies-p p inst))
-             (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
-                   for rinst = (instantiate-by-leaves rsexp leaf-terms (problem-type p))
-                   when rinst unless (eq rinst inst)
-                     do (pushnew rinst (gethash inst (search-alternates *search*)) :test #'eq))
-             (setf (problem-solution p) inst
-                   (problem-evidence p) (memo-entry-evidence hit)
-                   (problem-winner p) :memo)
-             t)))
-        (:undetermined (setf (problem-undetermined p) t) t)
-        (:exhausted (setf (problem-exhausted p) t) t)))))
+      (let* ((leaf-terms (mapcar #'car (problem-leaves p)))
+             (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
+        (when (and inst (replay-in-its-role-p p inst) (satisfies-p p inst))
+          (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
+                for rinst = (instantiate-by-leaves rsexp leaf-terms (problem-type p))
+                when (and rinst (replay-in-its-role-p p rinst)) unless (eq rinst inst)
+                  do (pushnew rinst (gethash inst (search-alternates *search*)) :test #'eq))
+          (setf (problem-solution p) inst
+                (problem-evidence p) (memo-entry-evidence hit)
+                (problem-winner p) :memo)
+          t)))))
 
 (defun store-problem-memo (p)
-  "Record P's settled outcome (:SOLVED, :UNDETERMINED, or complete :EXHAUSTED) in the problem memo."
+  "Record P's solution in the problem memo, as a template over P's leaves. A problem that closed
+without one leaves nothing: see MEMO-ENTRY."
   (let ((table (active-problem-memo-table)) (key (problem-memo-probe p)))
-    (unless (and table key (< (hash-table-count table) *max-problem-memo-entries*)
+    (unless (and table key (problem-solution p) (< (hash-table-count table) *max-problem-memo-entries*)
                  (not (find-if (lambda (e) (memo-keys-equal-p key (memo-entry-key e)))
                                (gethash (memo-key-hash key) table))))
       (return-from store-problem-memo nil))
-    (let ((entry
-            (cond ((problem-solution p)
-                   (let* ((lterms (mapcar #'car (problem-leaves p)))
-                          (sol (problem-solution p))
-                          (sexp (templatize-by-leaves sol lterms))
-                          (alts (and sexp (search-alternates *search*) (gethash sol (search-alternates *search*)))))
-                     (if sexp
-                         (make-memo-entry :key key :status :solved :sexp sexp :evidence (problem-evidence p)
-                                          :rivals (remove nil (mapcar (lambda (r) (templatize-by-leaves r lterms)) alts))))))
-                  ((problem-undetermined p) (make-memo-entry :key key :status :undetermined))
-                  ((and (problem-exhausted p) (null (problem-held p)) (problem-routes p)
-                        (<= (search-classes *search*) *max-classes*) (null (open-routes p)))
-                   (make-memo-entry :key key :status :exhausted)))))
-      (if entry (push entry (gethash (memo-key-hash key) table))))))
+    (let* ((lterms (mapcar #'car (problem-leaves p)))
+           (sol (problem-solution p))
+           (sexp (templatize-by-leaves sol lterms))
+           (alts (and sexp (search-alternates *search*) (gethash sol (search-alternates *search*)))))
+      (when sexp
+        (push (make-memo-entry :key key :sexp sexp :evidence (problem-evidence p)
+                               :rivals (remove nil (mapcar (lambda (r) (templatize-by-leaves r lterms)) alts)))
+              (gethash (memo-key-hash key) table))))))
 
 (defun execute-route-step (p route budget before classes held sol)
   (let* ((step-budget

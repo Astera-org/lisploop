@@ -97,6 +97,64 @@
       (check-equal :solved (outcome-status out))
       (check-equal #(8 -3 5 -5 3 -8) (run-on (outcome-program out) task #(8 -3 5))))))
 
+(deftest test-pullback-keeps-the-source-element-type
+  ;; The padding of an out-of-bounds read is a value of the sequence's element type: the answers
+  ;; of a Boolean problem, or a cut-off cell, do not pad integers (weekend-second-audit.md 9.2).
+  (let ((positions #(#(1) #(2) #(3) #(4))) (indices #(0 1 0 0)))
+    (check (null (pullback-column-for indices positions t #(t nil t t) :int)))
+    (check (null (pullback-column-for indices positions t (vector 9 *fuel-out* 0 1) :int)))
+    (check-equal #(1 0 3 4) (pullback-column-for indices positions t #(3 0 5 6) :int))
+    (check-equal #(1 2 3 4) (pullback-column-for #(0 0 0 0) positions t #(t nil t t) :int))
+    (check-equal #(t nil nil t)
+                 (pullback-column-for indices #(#(t) #() #(nil) #(t)) t #(t nil nil t) :bool))))
+
+(deftest test-parametric-selection
+  ;; GATHER copies elements of any type, as the selection fibre that proposes it compares cells of
+  ;; any type. Both the function and a search that needs it at SEQ(SEQ(INT)) are exercised.
+  (with-fresh-library
+    (dolist (example '((:bool #(nil t) #(t nil t))
+                       ((:seq :int) #(#(5 6) #(1)) #(#(1) #(5 6) #(1)))
+                       ((:seq :bool) #(#() #(t)) #(#(t) #() #(t)))))
+      (destructuring-bind (ty xs wanted) example
+        (let* ((type (seq-of ty))
+               (env (list (cons 'x type) (cons 'idx (seq-of :int))))
+               (g (parse-term '(gather x idx) env))
+               (body (parse-term '(tabulate (length idx) (lambda (i) (at x (at idx i)))) env)))
+          (check-equal type (term-type g))
+          (check-equal wanted (run-term g (list (cons 'x xs) (cons 'idx #(1 0 1)))))
+          (dolist (idx '(#(0) #(1 0) #() #(-1) #(0 2)))
+            (let ((values (list (cons 'x xs) (cons 'idx idx))))
+              (check (cell= (run-term g values) (run-term body values))))))))
+    (let* ((tk (read-task 'select '((x (:seq (:seq :int)))) '(:seq (:seq :int))
+                          '(((((2) (3) (4))) ((3) (4)))
+                            ((((0 7) (2 1))) ((2 1)))
+                            ((((1))) ())
+                            ((((8) (9) (4) (6))) ((9) (4) (6))))))
+           (out (solve-task tk :budget 1000000)))
+      (check (fits-rows-p (outcome-program out) tk (task-rows tk)))
+      (check-equal #(#(12 0) #(7)) (run-on (outcome-program out) tk #(#(4) #(12 0) #(7)))))))
+
+(deftest test-phase2-endomap-roots
+  ;; A fold proposed for a recurrence starts once in each residue class of its stride, whatever
+  ;; other roots the coordinate that proposed it has (weekend-second-audit.md section 9.2).
+  (check (stride-realizes-map-p #(1 1 1 2 2 2 2 2) #(0 1 2 0 1 2 3 4) #(-1 0 1 1 1 0 1 2)))
+  (check (not (stride-realizes-map-p #(1 1 1 1 1) #(0 1 2 3 4) #(-1 1 1 2 3))))
+  (check (not (stride-realizes-map-p #(2 2 2) #(0 1 2) #(-1 0 0))))
+  (check (not (stride-realizes-map-p #(1 1 1) #(0 1 2) #(-1 0 0))))
+  (check (not (stride-realizes-map-p #(0) #(0) #(-1))))
+  (with-fresh-library
+    ;; Copy a sequence and then pad with one fewer zero than its length.
+    ;; A unit stride with a zero step does fit on the padded suffix.
+    ;; Folding all the way from position zero corrupts the copied prefix.
+    (let* ((*library* nil) (*use-problem-memo* :task) (*use-early-comparison* t)
+           (rows (loop for i below 6 for n = (mod (+ (* i 5) 3) 9)
+                       for xs = (loop for j below n collect (- (mod (+ (* 3 i) (* 7 j) (* i j)) 19) 9))
+                       collect (list (list xs) (append xs (make-list (max 0 (1- n)) :initial-element 0)))))
+           (task (read-task 'prefix-and-pad '((xs (:seq :int))) '(:seq :int) rows))
+           (out (solve-task task :budget 5000000)))
+      (check-equal :solved (outcome-status out))
+      (check-equal 0 (kernel-offers-refused *kernel*)))))
+
 (deftest test-phase2-quotient-cliques-and-dual-charts
   (with-fresh-library
     ;; Define library operators: pointwise (inc), permutation (rev), truncating binary (zadd/zsub),

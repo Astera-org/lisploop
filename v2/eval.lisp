@@ -171,7 +171,8 @@ term written BODY-SEXP. Applying it costs what evaluating its body costs."
          (body (parse-term body-sexp env))
          (fn (compile-term-fn body params)))
     (define-op name types (term-type body)
-      (lambda (bindings) (declare (ignore bindings)) fn))
+      (lambda (bindings) (declare (ignore bindings)) fn)
+      :requires (term-definitions body))   ; what FN closes over: see IN-SCOPE-P
     body))
 
 (defun primitive-fnval (name &rest arg-types)

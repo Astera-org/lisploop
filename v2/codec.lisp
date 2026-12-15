@@ -139,8 +139,21 @@ rows; the type of a row has no code, since a code does not name a space."
 
 (defun bound-name (depth) (intern (format nil "V~d" depth) '#:lisploop2))
 
-(defun canonical-term (term &optional (depth 0))
-  "TERM with the parameters of its lambdas renamed V0, V1, ... by depth of binding."
+;;; Binder names are V0, V1, ... by depth, and a task may name an input V0. A binder that took the
+;;; name of a free variable of its body would capture it: (lambda (i) (+ (at xs i) v0)) became
+;;; (lambda (v0) (+ (at xs v0) v0)), a different function. So a binder skips every name in use
+;;; (weekend-second-audit.md section 9.2 on branch weekend-astra).
+
+(defun fresh-binders (types depth reserved)
+  "A variable for each of TYPES, named from BOUND-NAME of DEPTH on, skipping the names in RESERVED."
+  (loop for tp in types collect
+    (loop for nm = (bound-name depth) do (incf depth)
+          unless (member nm reserved) return (var nm tp))))
+
+(defun rename-variables (term depth reserved bindings)
+  "TERM with the parameters of its lambdas renamed, and with BINDINGS, an alist from variable to
+variable of the same type, applied to its free variables. RESERVED holds the name of every free
+variable after renaming; no parameter is given one of those. An inner binder shadows a binding."
   (labels ((walk (term depth renaming)
              (ecase (term-kind term)
                (:var (let ((hit (assoc term renaming))) (if hit (cdr hit) term)))
@@ -148,11 +161,28 @@ rows; the type of a row has no code, since a code does not name a space."
                (:app (app-op (term-head term)
                              (mapcar (lambda (a) (walk a depth renaming)) (term-args term))))
                (:lam (let* ((params (term-head term))
-                            (fresh (loop for p in params for k from depth
-                                         collect (var (bound-name k) (term-type p)))))
+                            (fresh (fresh-binders (mapcar #'term-type params) depth
+                                                  (append reserved (mapcar (lambda (a) (term-head (cdr a)))
+                                                                           renaming)))))
                        (lam fresh (walk (term-body term) (+ depth (length params))
                                         (append (mapcar #'cons params fresh) renaming))))))))
-    (walk term depth nil)))
+    (walk term depth bindings)))
+
+(defun canonical-term (term &optional (depth 0) avoid)
+  "TERM with the parameters of its lambdas renamed V0, V1, ... by depth of binding, skipping the
+names of TERM's free variables and the names in AVOID. Free variables are left as they are."
+  (rename-variables term depth (append avoid (mapcar #'term-head (term-variables term))) nil))
+
+(defun substitute-free (term bindings)
+  "TERM with the terms of BINDINGS, an alist from variable to term, put for its free variables,
+all at once and without capture: the parameters of TERM's lambdas are first renamed away from
+every variable of the terms put in. Filling a hole that is meant to sit under a binder is the
+other operation, SUBSTITUTE-TERM."
+  (if (or (null bindings) (binder-free-p term))
+      (substitute-term term bindings)
+      (let ((avoid (loop for (key . value) in bindings
+                         append (cons (term-head key) (mapcar #'term-head (term-variables value))))))
+        (substitute-term (canonical-term term 0 avoid) bindings))))
 
 (defun decode-term (bits type scope)
   "The term of TYPE that BITS encodes, given SCOPE. Rejects a truncated code, trailing bits, an
@@ -216,12 +246,13 @@ unused code, and any code that is not the one the encoder writes for the decoded
                               (setf bindings (match-type v (read-type) bindings))
                               (assert (not (eq bindings :fail)) () "Type outside the operator's domain")))
                           (let ((arg-types (substitute-type (opdef-args def) bindings)))
-                            (app-op (find-op (opdef-name def) arg-types)
-                                    (mapcar (lambda (arg-type) (read-term arg-type scope depth))
-                                            arg-types)))))))
+                            (let ((op (find-op (opdef-name def) arg-types)))
+                              ;; the code named DEF; another overload must not answer for it
+                              (assert (eq def (op-def op)) () "Shadowed overload")
+                              (app-op op (mapcar (lambda (arg-type) (read-term arg-type scope depth))
+                                                 arg-types))))))))
                  (3 (assert (fn-type-p type) () "A lambda where no function is expected")
-                    (let ((params (loop for p in (second type) for k from depth
-                                        collect (var (bound-name k) p))))
+                    (let ((params (fresh-binders (second type) depth (mapcar #'term-head scope))))
                       (lam params (read-term (third type) (append (reverse params) scope)
                                              (+ depth (length params)))))))))
       (let ((term (read-term type scope 0)))
