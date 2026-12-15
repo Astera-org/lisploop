@@ -77,9 +77,10 @@ reaches this multiple of the work spent to find it.")
   "The most classes that the banks of one task may store. Memory, not time, is what a deep search
 runs out of first (plan section 8.4), so a task's banks are bounded like its work.")
 (defvar *use-inverses* t)
-(defvar *use-laws* nil
-  "When true, a problem with a target has the law route (law.lisp).")
-(declaim (ftype function law-route))
+(defvar *use-laws* :auto
+  "Conservation route control: T runs LAW-ROUTE across subproblems; :AUTO runs invariant-gated root
+conservation while *USE-SYMMETRY* is true; NIL disables LAW-ROUTE.")
+(declaim (ftype function law-route effective-law-solvers))
 (defvar *use-decode* t)
 (defvar *use-index* t)
 (defvar *use-scan* t)
@@ -153,10 +154,10 @@ under the strict size-order rule while confirming non-conditional ahead-of-size 
   "Largest single-column scalar bottleneck size tested passively by CHART-ROUTE (2 when nil).")
 (defvar *use-endomaps* t
   "When true, TABULATE-ROUTE tests cross-space AT pullbacks and well-founded (:row positions) endomaps.")
-(defvar *use-clique-cuts* nil
-  "When true, 2-parameter sequence problems join isolated 1-parameter clique banks across quotient solvers.")
-(defvar *use-dual-charts* nil
-  "When true, root matching-length sequence problems test invertible non-local dual charts (Phi, Psi).")
+(defvar *use-clique-cuts* :auto
+  "Quotient clique-cut route control: T or :AUTO (under *USE-SYMMETRY*) joins 1-parameter clique banks.")
+(defvar *use-dual-charts* :auto
+  "Invertible dual-chart route control: T or :AUTO (under *USE-SYMMETRY*) tests non-local (Phi, Psi) charts.")
 (defvar *targetless-route-prior* 4
   "Unreflected prior cost multiplier for target-less routes (:FOLD without prefix rows, :AGGREGATE,
 :SELECT), dividing by their 1/4 prior win probability (Simon & Kadane 1975; second audit §8.1, §10 D4).")
@@ -593,12 +594,44 @@ with a target, and every argument is an input or a constant."
   (and (null (problem-parent p)) (problem-target p)
        (every (lambda (a) (member (term-kind a) '(:var :const))) arguments)))
 
+(defun laws-active-p ()
+  (or (eq *use-laws* t) (and (eq *use-laws* :auto) *use-symmetry*)))
+
+(defun dual-charts-active-p ()
+  (or (eq *use-dual-charts* t) (and (eq *use-dual-charts* :auto) *use-symmetry*)))
+
+(defun clique-cuts-active-p ()
+  (or (eq *use-clique-cuts* t) (and (eq *use-clique-cuts* :auto) *use-symmetry*)))
+
+(defun bank-has-const-col-p (bank res-type val)
+  (let ((n (and bank (space-n (bank-space bank)))))
+    (and n (plusp n)
+         (lookup bank (make-array n :initial-element val) res-type))))
+
+(defun symmetric-redundant-candidate-p (bank cat op args alts)
+  "Pre-evaluation algebraic orbit pruning from CAT: canonicalize commutative binary argument pairs by
+CLS-ID, prune idempotent (op c c) -> c, and prune constant-diagonal (op c c) -> k once k is in BANK."
+  (when (and cat (= 2 (op-arity op)))
+    (let ((c1 (first args)) (c2 (second args)))
+      (cond ((not (eq c1 c2))
+             (and (> (cls-id c1) (cls-id c2))
+                  (gethash op (sym-catalog-comm-ops cat))))
+            ((gethash op (sym-catalog-idem-ops cat)) t)
+            (t (let ((diag (gethash op (sym-catalog-diag-ops cat))))
+                 (and diag
+                      (null (and alts (gethash (cls-term c1) alts)))
+                      (values-only-p (cls-col c1))
+                      (bank-has-const-col-p bank (car diag) (cdr diag)))))))))
+
 (declaim (inline comparison-permitted-p))
 (defun comparison-permitted-p (p op args)
   "May OP on the classes ARGS be compared with P's target? Look-ahead, catch-up and the search
 for rivals do not pass through the bank's filter, so they ask here."
-  (or (not (opdef-library (op-def op))) (not (replay-entry-name-p (op-name op)))
-      (direct-replay-p p (mapcar #'cls-term args))))
+  (and (or (not (opdef-library (op-def op))) (not (replay-entry-name-p (op-name op)))
+           (direct-replay-p p (mapcar #'cls-term args)))
+       (not (symmetric-redundant-candidate-p
+             (problem-bank p) (and *use-symmetry* (scope-sym-catalog))
+             op args (search-alternates *search*)))))
 
 (defun replay-in-its-role-p (p term)
   "True when TERM uses no replay entry, or is one replay entry answering the root P directly."
@@ -664,12 +697,14 @@ for rivals do not pass through the bank's filter, so they ask here."
               (and (replay-entry-name-p (op-name op))
                    (or (> size (+ (price (op-name op)) (op-arity op)))
                        (not (equal (op-res op) (problem-type p))))))))
-    (let ((pre-terms (seed-shared-bank-leaves bank p root rmap)))
+    (let ((pre-terms (seed-shared-bank-leaves bank p root rmap))
+          (cat (and *use-symmetry* (scope-sym-catalog))))
       (setf (bank-skip-candidate bank)
             (lambda (op args)
               (or (replay-entry-name-p (op-name op))   ; never a production: see DIRECT-REPLAY-P
                   (and pre-terms (= 1 (op-arity op))
-                       (member (app-op op (list (cls-term (first args)))) pre-terms :test #'eq))))
+                       (member (app-op op (list (cls-term (first args)))) pre-terms :test #'eq))
+                  (symmetric-redundant-candidate-p bank cat op args alts)))
             (bank-on-new bank)
             (lambda (class)
               (incf (search-classes *search*))
@@ -997,21 +1032,22 @@ so P's rows are correlated intra-sequence positions rather than independent task
 examples: either via P's local search-order evidence when P is not under an exploded position space,
 or via TERM's full expanded codec.lisp AST code plus P's enclosing construct spine against the root
 problem's baseline (docs/plan_v2c.md section 6.3 rule 4; second audit section 2.2 S5)."
-  (or (and local-evidence
-           (or (problem-projected p) (not (has-exploded-ancestor-p p)))
-           (>= (- local-evidence 1) *min-macro-conditional-evidence*))
-      (let* ((root (problem-root p))
-             (base (problem-baseline root))
-             (depth (length (semantic-path-chain (problem-path-chain p))))
-             (*names-in-scope*
-               (or *names-in-scope*
-                   (if (some #'reflected-name-p (term-operators term))
-                       (scope-names)
-                       (remove-if #'reflected-name-p (scope-names))))))
-        (and base
-             (>= (- base (+ 1 (name-bits p term)
-                            (if (zerop depth) 0 (least-bits (* 4 depth)))))
-                 *min-macro-conditional-evidence*)))))
+  (and (or (null local-evidence) (>= local-evidence 4))
+       (or (and local-evidence
+                (or (problem-projected p) (not (has-exploded-ancestor-p p)))
+                (>= (- local-evidence 1) *min-macro-conditional-evidence*))
+           (let* ((root (problem-root p))
+                  (base (problem-baseline root))
+                  (depth (length (semantic-path-chain (problem-path-chain p))))
+                  (*names-in-scope*
+                    (or *names-in-scope*
+                        (if (some #'reflected-name-p (term-operators term))
+                            (scope-names)
+                            (remove-if #'reflected-name-p (scope-names))))))
+             (and base
+                  (>= (- base (+ 1 (name-bits p term)
+                                 (if (zerop depth) 0 (least-bits (* 4 depth)))))
+                      *min-macro-conditional-evidence*))))))
 
 (defun needs-strict-conditional-p (p term evidence)
   (and *strict-conditionals-only* (top-conditional-p term)
@@ -1690,7 +1726,9 @@ for a conditional."
                ;; otherwise the candidates that take nothing from the level below. Nothing is
                ;; enumerated for them.
                (let ((held (problem-held p)))
-                 (and (if (eq *compare-own-level* :with-laws) *use-laws* *compare-own-level*)
+                 (and (if (eq *compare-own-level* :with-laws)
+                          (find :law (problem-routes p) :key #'route-name)
+                          *compare-own-level*)
                       held (fit-strict held) (plusp (fit-own held))
                       (search-alternates *search*)
                       (= (rule-size held) (comparison-level next)))))
@@ -3197,9 +3235,9 @@ up to *MAX-CHART-SIZE* (docs/coarsening_physics_and_biology.md §4.2 Stage 1)."
 (defvar *law-solvers*)
 
 (defun find-spine-solver (tm f-var)
-  "Return (VALUES SOLVER INNER KNOWN-BINDINGS) when an algebraic solver in *SOLVERS* or *LAW-SOLVERS*
-inverts TM along its unique F-VAR-bearing argument."
-  (dolist (solver (append *solvers* *law-solvers*))
+  "Return (VALUES SOLVER INNER KNOWN-BINDINGS) when an algebraic solver in *SOLVERS* or active
+conservation solvers inverts TM along its unique F-VAR-bearing argument."
+  (dolist (solver (append *solvers* (effective-law-solvers)))
     (let* ((bindings (match-pattern (solver-term solver) tm nil))
            (uk (solver-unknown solver))
            (inner (unless (eq bindings :fail) (cdr (assoc uk bindings)))))
@@ -3628,8 +3666,9 @@ exploded-table quotient solvers once P's coupled bank finishes small sizes."
        (lambda (budget)
          (block step
            (let* ((ledger (search-ledger *search*)) (stop-at (+ (ledger-total ledger) budget))
-                  (qsolvers (remove-if-not (lambda (qs) (equal (qsolver-res-type qs) (seq-of :int)))
-                                           (scope-qsolvers))))
+                  (qsolvers (order-qsolvers-by-analogies
+                             (remove-if-not (lambda (qs) (equal (qsolver-res-type qs) (seq-of :int)))
+                                            (scope-qsolvers)))))
              (when (or (null qsolvers) (<= budget 0) (> sz max-sz) (not (active-p p)) (not (ready-p)))
                (return-from step :exhausted))
              (unless b0
@@ -3671,12 +3710,35 @@ exploded-table quotient solvers once P's coupled bank finishes small sizes."
                           (values-only-p (cdr leaf)))))
                  (problem-leaves p)))
 
+(defun order-qsolvers-by-analogies (qsolvers)
+  (if (not *use-symmetry*)
+      qsolvers
+      (let ((analogies (sym-catalog-analogies (scope-sym-catalog))))
+        (if (null analogies)
+            qsolvers
+            (stable-sort (copy-list qsolvers) #'>
+                         :key (lambda (qs) (count (qsolver-op qs) analogies :key (lambda (a) (getf a :op1)))))))))
+
+(defun root-conservation-eligible-p (p)
+  (and (null (problem-parent p))
+       (let ((ltypes (mapcar (lambda (l) (term-type (car l))) (problem-leaves p))))
+         (or (>= (count :int ltypes) 2)
+             (some (lambda (s)
+                     (and (>= (solver-share s) 9/10)
+                          (equal (term-type (solver-unknown s)) (problem-type p))
+                          (or *law-solvers* (opdef-library (op-def (term-head (solver-term s)))))
+                          (every (lambda (v)
+                                   (or (eq v (solver-unknown s))
+                                       (member (term-type v) ltypes :test #'equal)))
+                                 (term-args (solver-term s)))))
+                   (effective-law-solvers))))))
+
 (defun add-root-reorient-routes (p type add-fn)
   (when (and (null (problem-parent p)) *library* (equal type (seq-of :int)))
-    (if (and *use-dual-charts* (<= 1 (length (problem-leaves p)) 2)
+    (if (and (dual-charts-active-p) (<= 1 (length (problem-leaves p)) 2)
              (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
         (funcall add-fn (dual-chart-route p)))
-    (if (and *use-clique-cuts* (= 2 (length (problem-leaves p)))
+    (if (and (clique-cuts-active-p) (= 2 (length (problem-leaves p)))
              (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
         (funcall add-fn (clique-route p)))))
 
@@ -3838,7 +3900,9 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
     (unless (and target (values-only-p target)) (return-from make-routes routes))
     (flet ((add (route) (push route routes)))
       (if (and *use-projection* (not (problem-projected p)) (< tdepth 5)) (add (chart-route p)))
-      (if (and *use-laws* (< tdepth 5)) (add (law-route p)))
+      (cond ((and (eq *use-laws* t) (< tdepth 5)) (add (law-route p)))
+            ((and (eq *use-laws* :auto) *use-symmetry* (root-conservation-eligible-p p))
+             (add (law-route p :gated t))))
       (add-root-reorient-routes p type #'add)
       (dolist (leaf (and *use-index* (< tdepth 4) (sequence-leaves p type)))
         (multiple-value-bind (nonempty wanted) (index-fiber (problem-space p) target (cdr leaf))
@@ -3955,7 +4019,7 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
 
 ;;; --- The Problem Memo across branches, HOLD-BACK checks, and tasks (docs/plan_v2c.md §7.4 #1, §11.2 X7) ---
 
-(defstruct memo-key hash sig cols)
+(defstruct memo-key hash sig cols lterms)
 ;;; An entry is a solution and nothing else (defect A of docs/v2_integration_audit.md on branch
 ;;; weekend-astra: a verdict of one search was served to a search under other bounds). "Exhausted"
 ;;; and "undetermined" describe one search under its bounds, its policy and its pass; they are not
@@ -4024,8 +4088,42 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                  (loop for c in all-cols for ca = (svref c a) and cb = (svref c b)
                        unless (cell= ca cb) return (canonical-cell< ca cb)))))
 
+(defun leaf-target-profile (col target n)
+  (let ((ord (canonical-problem-row-order (list col target) n)))
+    (cons (reindex ord col) (reindex ord target))))
+
+(defun profile-pair< (pa pb)
+  (loop for i below (length (car pa))
+        for ca = (svref (car pa) i) and cb = (svref (car pb) i)
+        unless (cell= ca cb) return (canonical-cell< ca cb)
+        finally (return (loop for i below (length (cdr pa))
+                              for ta = (svref (cdr pa) i) and tb = (svref (cdr pb) i)
+                              unless (cell= ta tb) return (canonical-cell< ta tb)))))
+
+(defun canonical-memo-leaves (leaves target n)
+  "Canonicalize order within equal-(type, size) leaf blocks by row-permutation-invariant (leaf, target)
+profiles so symmetric subproblems (f a b) and (f b a) hit one memo entry."
+  (let ((specs (mapcar (lambda (lf) (cons (term-type (car lf)) (round (* 100 (term-size (car lf)))))) leaves)))
+    (if (or (not *use-symmetry*) (null (cdr leaves))
+            (= (length specs) (length (remove-duplicates specs :test #'equal))))
+        leaves
+        (let ((profs (coerce (mapcar (lambda (lf) (leaf-target-profile (cdr lf) target n)) leaves) 'simple-vector))
+              (svec (coerce specs 'simple-vector))
+              (lvec (coerce leaves 'simple-vector))
+              (idxs (loop for i below (length leaves) collect i)))
+          (loop for pos below (length lvec)
+                with out = (copy-seq lvec)
+                initially (dolist (g (remove-duplicates specs :test #'equal))
+                            (let* ((positions (remove-if-not (lambda (i) (equal g (svref svec i))) idxs))
+                                   (sorted (stable-sort (copy-list positions)
+                                                        (lambda (a b)
+                                                          (profile-pair< (svref profs a) (svref profs b))))))
+                              (mapc (lambda (dst src) (setf (svref out dst) (svref lvec src))) positions sorted)))
+                collect (svref out pos))))))
+
 (defun build-problem-memo-key (p ledger)
-  (let* ((n (problem-n p)) (leaves (problem-leaves p))
+  (let* ((n (problem-n p))
+         (leaves (canonical-memo-leaves (problem-leaves p) (problem-target p) n))
          (all-cols (cons (problem-target p) (mapcar #'cdr leaves)))
          (order (canonical-problem-row-order all-cols n))
          (s-cols (mapcar (lambda (c) (reindex order c)) all-cols))
@@ -4039,7 +4137,7 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
          (h (reduce #'sb-int:mix (mapcar #'col-hash s-cols)
                     :initial-value (sxhash (list n (problem-type p) lspecs)))))
     (charge ledger :memo (* n (length all-cols)))
-    (make-memo-key :hash h :sig sig :cols s-cols)))
+    (make-memo-key :hash h :sig sig :cols s-cols :lterms (mapcar #'car leaves))))
 
 (defun memo-keys-equal-p (a b)
   (and (equal (memo-key-sig a) (memo-key-sig b))
@@ -4054,7 +4152,7 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                          (gethash (memo-key-hash key) table))))
       (setf (problem-memo-probe p) key)
       (unless hit (return-from try-problem-memo nil))
-      (let* ((leaf-terms (mapcar #'car (problem-leaves p)))
+      (let* ((leaf-terms (or (memo-key-lterms key) (mapcar #'car (problem-leaves p))))
              (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
         (when (and inst (replay-in-its-role-p p inst) (satisfies-p p inst))
           (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
@@ -4074,7 +4172,7 @@ without one leaves nothing: see MEMO-ENTRY."
                  (not (find-if (lambda (e) (memo-keys-equal-p key (memo-entry-key e)))
                                (gethash (memo-key-hash key) table))))
       (return-from store-problem-memo nil))
-    (let* ((lterms (mapcar #'car (problem-leaves p)))
+    (let* ((lterms (or (memo-key-lterms key) (mapcar #'car (problem-leaves p))))
            (sol (problem-solution p))
            (sexp (templatize-by-leaves sol lterms))
            (alts (and sexp (search-alternates *search*) (gethash sol (search-alternates *search*)))))

@@ -371,7 +371,7 @@ Learning + Search cell accounting charges each ablated mechanism its exact learn
                                :synthesize-guards nil :install t :clear t)
          (declare (ignore hofs))
          (values entries pol lcells)))
-      ((:full :full+wake :full+laws :full+dual :full+clique :full+sym)
+      ((:full :full-nosym :full+wake :full+laws :full+dual :full+clique :full+sym)
        (multiple-value-bind (entries hofs pol lcells)
            (reflect-record rec :min-tasks 2 :replay-min-tasks 1
                                :synthesize-guards t :install t :clear t)
@@ -487,7 +487,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
           :record (and rec (x7-serialize-record rec)))))
 
 (defun x7-full-like-arm-p (arm)
-  (not (null (member arm '(:full :full+wake :full+laws :full+dual :full+clique :full+sym)))))
+  (not (null (member arm '(:full :full-nosym :full+wake :full+laws :full+dual :full+clique :full+sym)))))
 
 (defun x7-call-with-arm (arm thunk)
   "Bind the orthogonal ablation switches for ARM and invoke THUNK."
@@ -506,9 +506,16 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
          ;; weekend-astra).
          (*use-wake*         (and (member arm '(:wake :full+wake)) t))
          (*defer-mode*       (if (member arm '(:wake :full+wake)) nil *defer-mode*))
-         (*use-laws*         (and (member arm '(:full+laws :full+sym)) t))
-         (*use-dual-charts*  (and (member arm '(:full+dual :full+sym)) t))
-         (*use-clique-cuts*  (and (member arm '(:full+clique :full+sym)) t)))
+         (*use-symmetry*     (not (eq arm :full-nosym)))
+         (*use-laws*         (cond ((member arm '(:full+laws :full+sym)) t)
+                                   ((eq arm :full-nosym) nil)
+                                   (t *use-laws*)))
+         (*use-dual-charts*  (cond ((member arm '(:full+dual :full+sym)) t)
+                                   ((eq arm :full-nosym) nil)
+                                   (t *use-dual-charts*)))
+         (*use-clique-cuts*  (cond ((member arm '(:full+clique :full+sym)) t)
+                                   ((eq arm :full-nosym) nil)
+                                   (t *use-clique-cuts*))))
     (funcall thunk)))
 
 ;;; --- Worker entrypoints (spawned in parallel by master) ---
@@ -570,17 +577,22 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
            (lambda ()
              (let ((sym-cells 0)
                    (new-ops (remove-if (lambda (nm) (member nm base-lib :test #'eq)) *library*)))
-               (when *use-laws*
-                 (multiple-value-bind (ls lw) (law-solvers *library* *solvers*)
-                   (setf *law-solvers* ls)
-                   (if (null base-lib)
-                       (incf sym-cells lw)
-                       (incf sym-cells (if (search "-f0." snap-path)
-                                           lw
-                                           (nth-value 1 (library-solvers new-ops)))))))
-               (when *use-dual-charts* (scope-dual-charts))
-               (when *use-clique-cuts* (scope-qsolvers))
-               (when (and (or *use-dual-charts* *use-clique-cuts*)
+               (cond ((eq *use-laws* t)
+                      (multiple-value-bind (ls lw) (law-solvers *library* *solvers*)
+                        (setf *law-solvers* ls)
+                        (if (null base-lib)
+                            (incf sym-cells lw)
+                            (incf sym-cells (if (search "-f0." snap-path)
+                                                lw
+                                                (nth-value 1 (library-solvers new-ops)))))))
+                     ((and *use-symmetry* has-new-ops (not (member arm '(:cold-p4 :placebo))))
+                      (let ((*library* (copy-list base-lib))) (scope-sym-catalog))
+                      (let ((base-work (scope-reorient-work)))
+                        (scope-sym-catalog)
+                        (incf sym-cells (- (scope-reorient-work) base-work)))))
+               (when (eq *use-dual-charts* t) (scope-dual-charts))
+               (when (eq *use-clique-cuts* t) (scope-qsolvers))
+               (when (and (or (eq *use-dual-charts* t) (eq *use-clique-cuts* t))
                           (or (null base-lib) (search "-f0." snap-path)))
                  (incf sym-cells (scope-reorient-work)))
                (incf vcells sym-cells))

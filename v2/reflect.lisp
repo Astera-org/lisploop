@@ -1140,5 +1140,8 @@ rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance 
                               :record record :tasks guard-tasks :ledger ledger))
       (setf admitted (nconc (nreverse admitted) ref-entries))
       (let ((solvers (reorient-new-entries admitted ledger))
+            (before-reorient (scope-reorient-work))
             (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
-        (values admitted solvers *vocabulary* (+ rcells vcells (ledger-total ledger)))))))
+        (when (and *use-symmetry* *library*) (scope-sym-catalog))
+        (values admitted solvers *vocabulary*
+                (+ rcells vcells (- (scope-reorient-work) before-reorient) (ledger-total ledger)))))))

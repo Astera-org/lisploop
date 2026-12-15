@@ -265,4 +265,16 @@
              (perm-rows '((((2 0 3 1)) (1)) (((3 2 0 1)) (1)) (((1 3 2 0)) (0)) (((0 1 2 3)) (3))))
              (ptask (read-task 'p2-narrow-perm '((x0 (:seq :int))) '(:seq :int) perm-rows))
              (pout (solve-task ptask :budget 150000)))
-        (check (member (outcome-status pout) '(:solved :unsolved :underdetermined)))))))
+        (check (member (outcome-status pout) '(:solved :unsolved :underdetermined))))
+      ;;    (c) EC155 regression: :int -> (:seq :int) task with no sequence leaves and dual charts
+      ;;        active never spins when :leaf closes below level 3 (both via SOLVE-TASK and direct route).
+      (let* ((ec-rows '(((0) ()) ((1) (0)) ((3) (0 1 2)) ((4) (0 1 2 3))))
+             (ec-task (read-task 'p2-ec155-range '((n :int)) '(:seq :int) ec-rows))
+             (ec-out (solve-task ec-task :budget 80000)))
+        (check-equal :solved (outcome-status ec-out))
+        (check-equal #(0 1 2 3 4) (run-on (outcome-program ec-out) ec-task 5))
+        (let* ((*search* (make-search-state))
+               (eroot (root-problem ec-task (task-rows ec-task)))
+               (dcr (dual-chart-route eroot)))
+          (check-equal most-positive-fixnum (funcall (route-cost dcr)))
+          (check-equal :exhausted (funcall (route-step dcr) 10000)))))))

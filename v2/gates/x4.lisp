@@ -152,7 +152,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
 
 (defun library-order (arm names)
   (ecase arm
-    ((:plain :early :bylevel :ordered :labels :types :tentative :wake :names :use :laws :own :laws-no-own)
+    ((:plain :early :early-nosym :bylevel :ordered :labels :types :tentative :wake :names :use :laws :own :laws-no-own)
      names)
     (:shuffled1 (shuffled names 20261201))
     (:shuffled2 (shuffled names 20261202))
@@ -162,11 +162,14 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
   "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
   (let ((*library* (copy-list names))
         (*use-early-comparison* (cond ((eq arm :bylevel) :level)
-                                      ((member arm '(:early :ordered :labels :types :tentative :wake :names :use
+                                      ((member arm '(:early :early-nosym :ordered :labels :types :tentative :wake :names :use
                                                      :laws :own :laws-no-own))
                                        t)))
         (*use-wake* (eq arm :wake))
-        (*use-laws* (and (member arm '(:laws :laws-no-own)) t))
+        (*use-symmetry* (not (eq arm :early-nosym)))
+        (*use-laws* (cond ((member arm '(:laws :laws-no-own)) t)
+                          ((eq arm :early-nosym) nil)
+                          (t *use-laws*)))
         (*compare-own-level* (case arm (:own t) (:laws-no-own nil) (t *compare-own-level*)))
         (*price-by-names* (case arm (:names t) (:use :use)))
         (*label-mode* (case arm (:ordered :order) (:labels :filter)))
@@ -179,7 +182,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
     (dolist (argument (rest sb-ext:*posix-argv*))
       (let ((n (ignore-errors (parse-integer argument))))
         (cond (n (push n numbers))
-              ((member argument '("plain" "early" "bylevel" "ordered" "labels" "types" "tentative" "wake"
+              ((member argument '("plain" "early" "early-nosym" "bylevel" "ordered" "labels" "types" "tentative" "wake"
                                   "shuffled1" "shuffled2" "counts" "names" "use" "laws" "own"
                                   "laws-no-own")
                        :test #'string=)

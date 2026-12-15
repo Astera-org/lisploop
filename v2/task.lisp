@@ -68,11 +68,14 @@
   (every (lambda (row) (cell= (cdr row) (program-value program task row))) rows))
 
 (defun confirmed-enough-at-cutoff-p (root held)
-  "True when non-strict fit HELD completed at least 1/10 of its confirmation window before budget
-exhaustion, preventing last-moment unconfirmed fits from bypassing rival checks (Defect M1)."
+  "True when non-strict fit HELD completed at least 1/10 of its confirmation window (or 1/5 when
+HELD exceeds *MAX-SIZE* on a <=4-row few-shot task) before budget exhaustion (Defect M1)."
   (and (not (fit-strict held))
-       (let ((done (- (fit-own held) (- (problem-confirm-limit root) (problem-spent root)))))
-         (>= (* 10 done) (fit-own held)))))
+       (let ((done (- (fit-own held) (- (problem-confirm-limit root) (problem-spent root))))
+             (denom (if (and (problem-space root) (<= (problem-n root) 4)
+                             (fit-term held) (> (term-size (fit-term held)) *max-size*))
+                        5 10)))
+         (>= (* denom done) (fit-own held)))))
 
 (defun run-guard-reserve-pass (task rows root start budget)
   (when (and *use-scope-guards* (null (problem-held root)) (problem-exhausted root)
@@ -276,6 +279,7 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
          (*reserved-inputs* (mapcar #'term-head (task-params task)))
          ;; extensions of the vocabulary's bundle are made, and paid for, by this task (wake.lisp)
          (*wake-extensions* (and *use-wake* *vocabulary* (make-hash-table :test 'equal)))
+         (*active-sym-catalog* (maybe-active-sym-catalog))
          ;; a solver whose evidence has lapsed, or whose operator is out of scope, is not used
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
          (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*))

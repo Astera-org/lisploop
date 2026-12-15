@@ -59,7 +59,7 @@
               ((string= argument "all") (setf all t))
               ((string= argument "own") (setf own t))
               ((string= argument "no-own") (setf own nil))
-              ((member argument '("off" "law" "term") :test #'string=)
+              ((member argument '("off" "auto" "law" "term") :test #'string=)
                (setf arm (intern (string-upcase argument) :keyword))))))
     (values arm all budget own)))
 
@@ -80,12 +80,21 @@
             (length panel) (length tasks) all)
     (format t "Budget ~:d cells for each task. Arm ~(~a~), ~:[without~;with~] a held term's own level compared.~%"
             budget arm comparing)
-    (unless (eq arm :off)
+    (when (member arm '(:law :term))
       (multiple-value-bind (solvers work) (law-solvers names integer)
         (setf with-library solvers
               plain (subseq solvers 0 (1+ (length integer))))
         (format t "The solvers for the law route, found once: ~d for a task with no library, and ~d more of library functions (~:d cells)~%"
                 (length plain) (- (length solvers) (length plain)) work)))
+    (when (eq arm :auto)
+      (let ((*library* (copy-list names)))
+        (let ((cat (scope-sym-catalog)))
+          (format t "Unified sym-catalog built automatically: ~d conservation solvers, ~d dual charts, ~d qsolvers, ~d homomorphisms (~:d cells)~%"
+                  (length (sym-catalog-law-solvers cat))
+                  (length (sym-catalog-dual-charts cat))
+                  (length (sym-catalog-qsolvers cat))
+                  (length (sym-catalog-analogies cat))
+                  (scope-reorient-work)))))
     (reset-tallies)
     (with-open-file (out (results-path (format nil "symmetry-~(~a~)~a.txt" arm word))
                          :direction :output :if-exists :supersede)
@@ -93,9 +102,12 @@
         (compact-terms)
         (let* ((before (copy-list (kernel-law-counts *kernel*)))
                (*library* (if (ptask-library p) (copy-list names) '()))
-               (*use-laws* (not (eq arm :off)))
+               (*use-symmetry* (not (eq arm :off)))
+               (*use-laws* (case arm (:off nil) (:auto :auto) (t t)))
                (*law-size* (if (eq arm :term) :term :law))
-               (*law-solvers* (if (ptask-library p) with-library plain))
+               (*law-solvers* (if (member arm '(:law :term))
+                                  (if (ptask-library p) with-library plain)
+                                  '()))
                (outcome (solve-task (ptask-task p) :budget budget))
                (program (outcome-program outcome))
                (score (and program

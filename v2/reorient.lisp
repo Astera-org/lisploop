@@ -304,6 +304,23 @@ check that fails or is cut off leaves no proof behind; a counterexample grades t
 (defvar *dual-charts* :auto
   "When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.")
 (defvar *kernel-reorient-cache* (make-hash-table :test 'eq :weakness :key))
+(defvar *grammar*)
+(defvar *use-symmetry* t
+  "Master switch for the unified store-native symmetry, Krohn-Rhodes & conservation catalog.")
+(defvar *active-sym-catalog* nil
+  "Per-search cached SYM-CATALOG bound once by SOLVE-TASK / NEW-SHARED-BANK to avoid inner-loop lookups.")
+
+(defstruct sym-catalog
+  comm-ops       ; hash-table of concrete strict binary OP -> T where op(a, b) = op(b, a)
+  idem-ops       ; hash-table of concrete strict binary OP -> T where op(a, a) = a
+  diag-ops       ; hash-table of concrete strict binary OP -> (res-type . const-val) where op(a, a) = const-val
+  kr-classes     ; hash-table of operator symbol -> :group | :prefix-quotient | :reset
+  law-solvers    ; list of SOLVER (share >= 9/10): base integer + Krohn-Rhodes :group library solvers
+  qsolvers       ; list of QSOLVER (:exact and :prefix sequence quotient solvers)
+  dual-charts    ; list of DUAL-CHART (non-local bijective sequence transforms Phi, Psi)
+  analogies)     ; list of verified unary sequence->scalar operator homomorphisms
+(defun maybe-active-sym-catalog ()
+  (if *use-symmetry* (scope-sym-catalog)))
 
 (defun random-int-vec (len span state)
   (coerce (loop repeat len collect (- (random (1+ (* 2 span)) state) span)) 'simple-vector))
@@ -582,20 +599,6 @@ f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early
 
 ;;; --- Unified Store-Native Symmetry, Krohn-Rhodes & Conservation Catalog ---
 
-(defvar *grammar*)
-(defvar *use-symmetry* t
-  "Master switch for the unified store-native symmetry, Krohn-Rhodes & conservation catalog.")
-
-(defstruct sym-catalog
-  comm-ops       ; hash-table of concrete strict binary OP -> T where op(a, b) = op(b, a)
-  idem-ops       ; hash-table of concrete strict binary OP -> T where op(a, a) = a
-  diag-ops       ; hash-table of concrete strict binary OP -> (res-type . const-val) where op(a, a) = const-val
-  kr-classes     ; hash-table of operator symbol -> :group | :prefix-quotient | :reset
-  law-solvers    ; list of SOLVER (share >= 9/10): base integer + Krohn-Rhodes :group library solvers
-  qsolvers       ; list of QSOLVER (:exact and :prefix sequence quotient solvers)
-  dual-charts    ; list of DUAL-CHART (non-local bijective sequence transforms Phi, Psi)
-  analogies)     ; list of verified unary sequence->scalar operator homomorphisms
-
 (defun non-replay-library-names ()
   (remove-if (lambda (nm)
                (let ((e (gethash nm (kernel-library-entries *kernel*))))
@@ -744,10 +747,11 @@ f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early
                         :qsolvers qsolvers :dual-charts dcharts :analogies analogies))))
 
 (defun scope-sym-catalog ()
-  (let* ((ktable (kernel-cache-table))
-         (lib-names (non-replay-library-names))
-         (key (list :sym-catalog (version-alist *grammar*) (version-alist lib-names))))
-    (car (or (gethash key ktable)
-             (let* ((probe-ledger (make-ledger))
-                    (cat (build-sym-catalog probe-ledger)))
-               (setf (gethash key ktable) (cons cat (ledger-total probe-ledger))))))))
+  (or *active-sym-catalog*
+      (let* ((ktable (kernel-cache-table))
+             (lib-names (non-replay-library-names))
+             (key (list :sym-catalog (version-alist *grammar*) (version-alist lib-names))))
+        (car (or (gethash key ktable)
+                 (let* ((probe-ledger (make-ledger))
+                        (cat (build-sym-catalog probe-ledger)))
+                   (setf (gethash key ktable) (cons cat (ledger-total probe-ledger)))))))))
