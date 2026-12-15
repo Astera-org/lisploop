@@ -152,7 +152,7 @@ none was found within MAX-SIZE and BUDGET."
                                (push "no term found for the unknown" notes))))))
               ;; the uniqueness guard: a Boolean term for the mask, on the whole table
               (cond ((= share 1) (setf (solver-unique-guard solver) (true)))
-                    ((and (plusp share) (>= share min-share))
+                    ((and (solver-answer solver) (plusp share) (>= share min-share))
                      (let ((bank (fresh-bank table #'identity '(:bool))))
                        (add-constant bank t :bool) (add-constant bank nil :bool)
                        (let ((class (find-column bank mask :bool max-size ledger (left))))
@@ -385,7 +385,8 @@ determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md sec
                                             (gethash nm (kernel-opdefs *kernel*))))))
                              *library*))
                    (etm (synth-one-col pos-sp (append '(+ - / mod length at) lib-ops)
-                                       (list (cons k kp) (cons c cp) (cons iv idx)) ue :int 7 ledger 800000)))
+                                       (list (cons k kp) (cons c cp) (cons iv idx)) ue :int 7 ledger
+                                       (if (op-reflected-p name) 60000 800000))))
               (and etm (make-qsolver :kind kind :op name :arg-types arg-types :res-type res-type :pos pos
                                      :answer (app 'tabulate len-tm (lam (list iv) etm)))))))))))
 
@@ -405,7 +406,8 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
               (or (exploded-pos-qsolver name arg-types res-type pos sub us ks cs k c iv ledger)
                   (progn (charge ledger :dependency (space-n sub))
                          (when (= 1 (nth-value 1 (dependency us (list ks cs) (space-n sub))))
-                           (let ((ans (synth-one-col sub ops (list (cons k ks) (cons c cs)) us (seq-of :int) 3 ledger)))
+                           (let ((ans (synth-one-col sub ops (list (cons k ks) (cons c cs))
+                                                     us (seq-of :int) 3 ledger 80000)))
                              (and ans (make-qsolver :kind :exact :op name :arg-types arg-types
                                                     :res-type res-type :pos pos :answer ans)))))))))))))
 
@@ -442,21 +444,46 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
           (let ((psi (synth-one-col sp uops (list (cons cvar (copy-seq out))) ucol (seq-of :int) 3 ledger)))
             (and psi (make-dual-chart :phi name :psi psi))))))))
 
+(defun op-reflected-p (name)
+  (let ((e (gethash name (kernel-library-entries *kernel*))))
+    (and e (eq :reflected (entry-note e)))))
+
+(defun op-audit-scope (name names)
+  (if (op-reflected-p name) names (remove-if #'op-reflected-p names)))
+
+(defun cached-op-memo (tag name scope thunk)
+  (let* ((ktable (kernel-cache-table))
+         (key (list tag name (gethash name (kernel-versions *kernel*) 0)
+                    (mapcar (lambda (n) (cons n (gethash n (kernel-versions *kernel*) 0))) scope)))
+         (hit (gethash key ktable)))
+    (if hit
+        (car hit)
+        (let ((val (funcall thunk)))
+          (setf (gethash key ktable) (cons val 0))
+          val))))
+
 (defun audit-dual-charts (names ledger)
   (let* ((ucol (coerce (probe-seq-pool 20 20261208 4) 'simple-vector))
-         (uops (unary-seq-ops names))
          (n (length ucol)) (sp (make-space n :name :chart-audit)) (cvar (var 'c (seq-of :int))))
-    (loop for name in uops
-          for dc = (audit-one-dual-chart name sp ucol n cvar uops ledger)
+    (loop for name in (unary-seq-ops names)
+          for scope = (op-audit-scope name names)
+          for dc = (cached-op-memo :op-dc name scope
+                                   (lambda ()
+                                     (let ((*library* scope))
+                                       (audit-one-dual-chart name sp ucol n cvar (unary-seq-ops scope) ledger))))
           when dc collect dc)))
 
 (defun audit-qsolvers (ledger)
   (let ((seqs (probe-seq-pool 8 20261208))
-        (ops (append '(+ - * / mod) *library*)))
-    (loop for name in *library*
+        (names (copy-list *library*)))
+    (loop for name in names
           for def = (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
           when def when (= 2 (length (opdef-args def)))
-            append (audit-binary-op name def seqs ops ledger))))
+            append (let ((scope (op-audit-scope name names)))
+                     (cached-op-memo :op-qs name scope
+                                     (lambda ()
+                                       (let ((*library* scope))
+                                         (audit-binary-op name def seqs (append '(+ - * / mod) scope) ledger))))))))
 
 (defun ensure-scope-kind (kind)
   (unless *library* (return-from ensure-scope-kind '(nil . 0)))
@@ -687,45 +714,59 @@ f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early
                   (if unary
                       (loop for v from -12 to 12 collect v)
                       '(0 1 -1 2 -2 3 -3 5 -5 7))
-                  (probe-seq-pool (if unary 28 10) 20261203)))
+                  (probe-seq-pool (if unary 40 10) 20261203)))
             arg-types)))
 
+(defun audit-one-lib-law-op (name scope ledger)
+  (let ((*library* scope)
+        (def (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
+    (when (and def (<= 1 (length (opdef-args def)) 2)
+               (every (lambda (tp) (member tp '(:int (:seq :int)) :test #'equal))
+                      (cons (opdef-res def) (opdef-args def))))
+      (let* ((unary-base-p (and (null (cdr (opdef-args def))) (not (op-reflected-p name))))
+             (ranges (sym-reorient-ranges (opdef-args def)))
+             (op-names (append '(+ - * / mod) scope))
+             (msz (if unary-base-p 4 3))
+             (bud (cond ((op-reflected-p name) 60000) (unary-base-p 5000000) (t 600000)))
+             (sols '()) (group-p nil))
+        (dotimes (pos (length (opdef-args def)))
+          (let ((s (reorient name (opdef-args def) pos :ranges ranges :op-names op-names
+                             :constants '((:int 0 1)) :max-size msz :min-share 9/10
+                             :ledger ledger :budget bud)))
+            (when (solver-answer s) (setf group-p t) (push s sols))))
+        (cons (if group-p :group :reset) (nreverse sols))))))
+
 (defun audit-library-law-solvers (lib-names kr-classes ledger)
-  (let ((op-names (append '(+ - * / mod) lib-names)) (solvers '()))
-    (dolist (name lib-names (nreverse solvers))
-      (let ((def (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
-        (when (and def (<= 1 (length (opdef-args def)) 2)
-                   (every (lambda (tp) (member tp '(:int (:seq :int)) :test #'equal))
-                          (cons (opdef-res def) (opdef-args def))))
-          (let ((ranges (sym-reorient-ranges (opdef-args def))) (group-p nil))
-            (dotimes (pos (length (opdef-args def)))
-              (let ((s (reorient name (opdef-args def) pos :ranges ranges :op-names op-names
-                                 :constants '((:int 0 1)) :max-size 3 :min-share 9/10
-                                 :ledger ledger :budget 300000)))
-                (when (solver-answer s) (setf group-p t) (push s solvers))))
-            (setf (gethash name kr-classes) (if group-p :group :reset))))))))
+  (let ((solvers '()))
+    (dolist (name lib-names solvers)
+      (let* ((scope (op-audit-scope name lib-names))
+             (entry (cached-op-memo :op-law name scope
+                                    (lambda () (audit-one-lib-law-op name scope ledger)))))
+        (when entry
+          (setf (gethash name kr-classes) (car entry)
+                solvers (nconc solvers (copy-list (cdr entry)))))))))
 
 (defun audit-seq-homomorphisms (lib-names ledger)
-  (let ((u-ops (loop for nm in lib-names
-                     for op = (find-op nm (list (seq-of :int)) nil)
-                     when (and op (eq :int (op-res op))) collect nm))
-        (b-seq (loop for nm in lib-names
+  (let ((b-seq (loop for nm in lib-names
                      for op = (find-op nm (list (seq-of :int) (seq-of :int)) nil)
-                     when (and op (equal (seq-of :int) (op-res op))) collect nm))
-        (b-int (loop for nm in lib-names
-                     for op = (find-op nm '(:int :int) nil)
-                     when (and op (eq :int (op-res op))) collect nm)))
-    (when (and b-seq (or u-ops (member 'length *grammar*)))
+                     when (and op (equal (seq-of :int) (op-res op))) collect nm)))
+    (when b-seq
       (let* ((p0 (coerce (probe-seq-pool 18 20261211) 'simple-vector))
              (p1 (coerce (probe-seq-pool 18 20261212) 'simple-vector))
              (f0 (coerce (probe-seq-pool 12 20261213) 'simple-vector))
-             (f1 (coerce (probe-seq-pool 12 20261214) 'simple-vector))
-             (ops2 (remove-duplicates (append '(+ - *) b-int))))
+             (f1 (coerce (probe-seq-pool 12 20261214) 'simple-vector)))
         (loop for op1 in b-seq
-              append (let ((*library* lib-names))
-                       (discover-operator-analogies op1 ops2 (seq-of :int) :int (cons p0 p1)
-                                                    :grammar '(length) :constants '() :max-size 2
-                                                    :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))))))
+              for scope = (op-audit-scope op1 lib-names)
+              append (cached-op-memo
+                      :op-hom op1 scope
+                      (lambda ()
+                        (let* ((*library* scope)
+                               (b-int (loop for nm in scope for op = (find-op nm '(:int :int) nil)
+                                            when (and op (eq :int (op-res op))) collect nm)))
+                          (discover-operator-analogies op1 (remove-duplicates (append '(+ - *) b-int))
+                                                       (seq-of :int) :int (cons p0 p1)
+                                                       :grammar '(length) :constants '() :max-size 2
+                                                       :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))))))))
 
 (defun build-sym-catalog (ledger)
   (let* ((lib-names (non-replay-library-names))

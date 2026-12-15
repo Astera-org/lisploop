@@ -647,7 +647,8 @@ for rivals do not pass through the bank's filter, so they ask here."
                (and (problem-parent p)
                     (or (eq :replay (entry-origin e))
                         (and (has-exploded-ancestor-p p) (not (seq-type-p (problem-type p)))
-                             (eq :reflected (entry-note e)) (seq-type-p (entry-returns e)))))))))
+                             (eq :reflected (entry-note e))
+                             (or (seq-type-p (entry-returns e)) (eq :found (entry-origin e))))))))))
 
 (defun problem-root-map (p)
   "Composed space map (:ROW ROOT-SPACE) from P's space back to (PROBLEM-ROOT P), or NIL."
@@ -1032,7 +1033,7 @@ so P's rows are correlated intra-sequence positions rather than independent task
 examples: either via P's local search-order evidence when P is not under an exploded position space,
 or via TERM's full expanded codec.lisp AST code plus P's enclosing construct spine against the root
 problem's baseline (docs/plan_v2c.md section 6.3 rule 4; second audit section 2.2 S5)."
-  (and (or (null local-evidence) (>= local-evidence 4))
+  (and (or (null local-evidence) (> (problem-n (problem-root p)) 4) (>= local-evidence 2))
        (or (and local-evidence
                 (or (problem-projected p) (not (has-exploded-ancestor-p p)))
                 (>= (- local-evidence 1) *min-macro-conditional-evidence*))
@@ -1307,7 +1308,7 @@ reading only narrows the search: the forward check decides."
                        (column (solver-term solver) (acons (term-head unknown) (cls-col c) leaves))))
                (reverse (gethash (col-hash wanted) (cddr entry)))))))
 
-(defun try-one-inverse (p class solver bank target space ledger)
+(defun try-one-inverse (p class solver bank target space ledger &optional (nsolvers (length *solvers*)))
   (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
          (knowns (remove unknown (term-variables term))))
     (unless (and (= 1 (length knowns))
@@ -1329,14 +1330,24 @@ reading only narrows the search: the forward check decides."
           (when other
             (cons (substitute-term term (list (cons unknown (cls-term other))
                                               (cons (first knowns) (cls-term class))))
-                  (* (1+ (cls-id other)) (1+ (cls-id class)) (length *solvers*)))))))))
+                  (* (1+ (cls-id other)) (1+ (cls-id class)) (max 1 nsolvers)))))))))
+
+(defun active-inverse-solvers ()
+  (if (and *use-symmetry* *library*)
+      (append *solvers*
+              (remove-if-not (lambda (s)
+                               (let ((def (op-def (term-head (solver-term s)))))
+                                 (and (opdef-library def) (in-scope-p def))))
+                             (sym-catalog-law-solvers (scope-sym-catalog))))
+      *solvers*))
 
 (defun try-inverses (p class ledger)
   "For the new CLASS k of P's bank and each solver of an operator f: probe the inverse column and
 verify the replay guard."
-  (let ((bank (problem-bank p)) (target (problem-target p)) (space (problem-space p)))
-    (loop for solver in *solvers*
-          thereis (try-one-inverse p class solver bank target space ledger))))
+  (let ((bank (problem-bank p)) (target (problem-target p)) (space (problem-space p))
+        (solvers (active-inverse-solvers)))
+    (loop for solver in solvers
+          thereis (try-one-inverse p class solver bank target space ledger (length solvers)))))
 
 ;;; --- the decode row: a near miss m, and the residual r that corrects it ---
 
@@ -1911,13 +1922,14 @@ names skipped, so two binders at different depths still get different names afte
 
 ;;; --- Tabulate, cross-space pullbacks & (:row positions) endomaps (claim_c_reflection_plan.md §5 Phase 2.2) ---
 
-(defun solve-map-subproblem (parent slots space leaves bound type target budget)
+(defun solve-map-subproblem (parent slots space leaves bound type target budget &optional home)
   "Solve for TARGET on SPACE, inside the frame of PARENT. SLOTS is how many variables the
 construct binds around the answer: one for an element (its index), two for a recurrence (the
 predecessor as well), three for a fold with a stride (its counter). The sub-problem binds below
 those; at a fixed depth of 1 a nested TABULATE gave a sequence and a new accumulator one name."
   (when (> budget 0)
-    (let ((sub (make-problem :label "map-sub" :space space :leaves leaves :bound bound
+    (let ((sub (make-problem :label "map-sub" :parent parent :home home
+                             :space space :leaves leaves :bound bound
                              :type type :target target :depth (+ slots (problem-depth parent)))))
       (advance sub budget)
       (when (and (null (problem-solution sub)) (problem-held sub) (not (fit-strict (problem-held sub))))
@@ -1951,7 +1963,7 @@ integer sequence, and its answers are no padding for the integers."
                (values (map 'simple-vector (lambda (s j) (if (< -1 j (length s)) (svref s j) fill)) xs-pos ccol)
                        nil fill all-eq)))))))
 
-(defun solve-oob-pad-hole (p positions idx idx-col ccol xs-pos target-elem pulled-leaves pulled-bound budget)
+(defun solve-oob-pad-hole (p positions home idx idx-col ccol xs-pos target-elem pulled-leaves pulled-bound budget)
   "Solve the fallback hole ?PAD of (TRY (AT xs c) ?PAD) on the subspace of out-of-bounds positions
 when every in-bounds position matches TARGET-ELEM directly (second audit section 10 D7)."
   (unless (every (lambda (s j y) (or (not (< -1 j (length s))) (cell= (svref s j) y)))
@@ -1965,9 +1977,10 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
                                     (pulled-leaves oob-back pulled-leaves))
                               (pulled-leaves oob-back pulled-bound)
                               (second (problem-type p)) (reindex oob-back target-elem)
-                              (min budget 150000))))))
+                              (min budget 150000)
+                              (and home (reindex oob-back home)))))))
 
-(defun try-one-pullback (p len-prob positions idx idx-col target-elem pulled-leaves pulled-bound xs-term xs-pos cls left-fn)
+(defun try-one-pullback (p len-prob positions home idx idx-col target-elem pulled-leaves pulled-bound xs-term xs-pos cls left-fn)
   (unless (and (eq :int (cls-type cls)) (> (cls-size cls) 1))
     (return-from try-one-pullback nil))
   (let* ((npos (space-n positions)) (ccol (cls-col cls)) (ledger (search-ledger *search*))
@@ -1979,7 +1992,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
         (return-from try-one-pullback nil))
       (unless (or exact-p oob-const-p)
         (multiple-value-bind (psol pev)
-            (solve-oob-pad-hole p positions idx idx-col ccol xs-pos target-elem
+            (solve-oob-pad-hole p positions home idx idx-col ccol xs-pos target-elem
                                 pulled-leaves pulled-bound (funcall left-fn))
           (when psol
             (offer p (app 'tabulate (problem-solution len-prob)
@@ -1998,7 +2011,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
           (multiple-value-bind (msol mev)
               (solve-map-subproblem p 1 positions (list (cons pull-tm pulled-x))
                                     (cons (cons idx idx-col) pulled-bound)
-                                    elem-type target-elem (min (funcall left-fn) 250000))
+                                    elem-type target-elem (min (funcall left-fn) 250000) home)
             (when msol
               (offer p (app 'tabulate (problem-solution len-prob) (lam (list idx) msol))
                      :evidence (+ (or (problem-evidence len-prob) 0) mev)))))))))
@@ -2008,7 +2021,7 @@ when every in-bounds position matches TARGET-ELEM directly (second audit section
     (let ((xs-term (car slf)) (xs-pos (reindex home (cdr slf))))
       (loop for cls across (bank-all coord-bank)
             while (and (active-p p) (> (funcall left-fn) 1000))
-            do (try-one-pullback p len-prob positions idx idx-col target-elem pulled-leaves pulled-bound
+            do (try-one-pullback p len-prob positions home idx idx-col target-elem pulled-leaves pulled-bound
                                  xs-term xs-pos cls left-fn)))))
 
 (defun stride-realizes-map-p (stride indices predecessors)
@@ -2069,13 +2082,15 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
               (multiple-value-bind (bsol bev)
                   (solve-map-subproblem p 1 b-space (cons (cons idx (reindex b-back idx-col)) (pulled-leaves b-back pulled-leaves))
                                         (pulled-leaves b-back pulled-bound) elem-type (reindex b-back target-elem)
-                                        (min (floor (funcall left-fn) 2) 300000))
+                                        (min (floor (funcall left-fn) 2) 300000)
+                                        (and home (reindex b-back home)))
                 (when bsol
                   (let ((pvar (bound-var (1+ (problem-depth p)) elem-type)))
                     (multiple-value-bind (ssol sev)
                         (solve-map-subproblem p (if one-step-p 2 3) m-space (cons (cons pvar prev-m) scalars)
                                               (pulled-leaves m-back pulled-bound) elem-type targ-m
-                                              (min (funcall left-fn) 300000))
+                                              (min (funcall left-fn) 300000)
+                                              (and home (reindex m-back home)))
                       (when ssol
                         (let* ((elem (build-endomap-elem p idx (cls-term cls) ccol one-step-p stride pvar bsol ssol))
                                (lterm (problem-solution len-prob)))
@@ -2098,7 +2113,11 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
          (cap (min (floor budget 3) 1000000))
          (pulled-p (pulled-leaves home (problem-leaves p)))
          (pulled-b (pulled-leaves home (context-variables p)))
-         (cbank (make-bank positions '(+ - * / mod) :types '(:int))))
+         (cbank (make-bank positions '(+ - * / mod) :types '(:int)))
+         (cat (and *use-symmetry* (scope-sym-catalog))))
+    (when cat
+      (setf (bank-skip-candidate cbank)
+            (lambda (op args) (symmetric-redundant-candidate-p cbank cat op args nil))))
     (flet ((left () (max 0 (- cap (- (ledger-total ledger) start)))))
       (add-leaf cbank idx idx-col)
       (add-leaf cbank (problem-solution len-prob) (reindex home lengths))
@@ -3735,10 +3754,10 @@ exploded-table quotient solvers once P's coupled bank finishes small sizes."
 
 (defun add-root-reorient-routes (p type add-fn)
   (when (and (null (problem-parent p)) *library* (equal type (seq-of :int)))
-    (if (and (dual-charts-active-p) (<= 1 (length (problem-leaves p)) 2)
+    (if (and (dual-charts-active-p) (scope-dual-charts) (<= 1 (length (problem-leaves p)) 2)
              (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
         (funcall add-fn (dual-chart-route p)))
-    (if (and (clique-cuts-active-p) (= 2 (length (problem-leaves p)))
+    (if (and (clique-cuts-active-p) (scope-qsolvers) (= 2 (length (problem-leaves p)))
              (every (lambda (l) (equal (term-type (car l)) (seq-of :int))) (problem-leaves p)))
         (funcall add-fn (clique-route p)))))
 

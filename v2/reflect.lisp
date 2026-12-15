@@ -576,8 +576,9 @@ constant, and caps free arity at <= 2."
                       ((= nvars 3) (curry-ternary-au raw (car pairs-box))))))
     (loop for cand in cands
           for pat = (anonymize-term cand (term-variables cand))
-          when pat when (>= (term-size pat) 5d0) when (compound-place-reading-p pat)
-            collect (cons pat (place-specs-of-anon pat)))))
+          for specs = (and pat (place-specs-of-anon pat))
+          when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
+            collect (cons pat specs))))
 
 (defun pattern-matches-term-p (pat tm &optional bound (sbox (list '())))
   "True when PAT (over $0, $1) matches TM consistently with zero inner binder capture."
