@@ -1,0 +1,76 @@
+name	method	cap	mode	status	search	rounds	extra	work	questions	hits	held	held-ok	pool	pool-ok	new	new-ok	signed	signed-ok	judge	program
+ec111	guarded	3000000	normal	solved	solved	1	0	2395798	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	guarded	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	source	3000000	normal	solved	solved	1	0	163807	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source	3000000	counterexample	consistent	solved	1	0	170575	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source	20000000	counterexample	consistent	solved	1	0	170575	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-control	3000000	normal	solved	solved	1	0	2396045	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-control	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	source-control	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	source-full	3000000	normal	solved	solved	1	0	579768	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-full	3000000	counterexample	consistent	solved	1	0	586536	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-full	20000000	counterexample	consistent	solved	1	0	586536	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-ambient	3000000	normal	solved	solved	1	0	2476624	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	source-ambient	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	source-ambient	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec123	guarded	3000000	normal	solved	solved	1	0	1287954	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	guarded	20000000	counterexample	unsolved	unsolved	2	1	9766806	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	source	3000000	normal	solved	solved	1	0	95170	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source	3000000	counterexample	consistent	solved	1	0	101914	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source	20000000	counterexample	consistent	solved	1	0	101914	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-control	3000000	normal	solved	solved	1	0	1919196	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-control	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	source-control	20000000	counterexample	unsolved	unsolved	2	1	10421796	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	source-full	3000000	normal	solved	solved	1	0	467673	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-full	3000000	counterexample	consistent	solved	1	0	474417	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-full	20000000	counterexample	consistent	solved	1	0	474417	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-ambient	3000000	normal	solved	solved	1	0	1940309	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	source-ambient	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	source-ambient	20000000	counterexample	unsolved	unsolved	2	1	10820244	10	1	5	0	581	0	2400	0	1776	0	0	nil
+x7-sum_abs	guarded	3000000	normal	solved	solved	1	0	1237760	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	3000000	counterexample	consistent	solved	1	0	1247139	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	20000000	counterexample	consistent	solved	1	0	1247139	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source	3000000	normal	solved	solved	1	0	1237761	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source	3000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source	20000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-control	3000000	normal	solved	solved	1	0	1237761	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-control	3000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-control	20000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-full	3000000	normal	solved	solved	1	0	1237761	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-full	3000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-full	20000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-ambient	3000000	normal	solved	solved	1	0	1237761	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-ambient	3000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	source-ambient	20000000	counterexample	consistent	solved	1	0	1247140	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-min_dec	guarded	3000000	normal	solved	solved	1	0	1234255	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	guarded	20000000	counterexample	unsolved	unsolved	3	2	9785178	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source	3000000	normal	solved	solved	1	0	1234258	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	source	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source	20000000	counterexample	unsolved	unsolved	3	2	9785187	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-control	3000000	normal	solved	solved	1	0	1234258	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	source-control	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-control	20000000	counterexample	unsolved	unsolved	3	2	9785187	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-full	3000000	normal	solved	solved	1	0	1234258	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	source-full	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-full	20000000	counterexample	unsolved	unsolved	3	2	9785187	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-ambient	3000000	normal	solved	solved	1	0	1234258	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	source-ambient	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	source-ambient	20000000	counterexample	unsolved	unsolved	3	2	9785187	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-sb_inc_sum_fpos	guarded	3000000	normal	solved	solved	1	0	1954408	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	3000000	counterexample	consistent	solved	1	0	1962138	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	20000000	counterexample	consistent	solved	1	0	1962138	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source	3000000	normal	solved	solved	1	0	1954411	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source	3000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source	20000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-control	3000000	normal	solved	solved	1	0	1954411	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-control	3000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-control	20000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-full	3000000	normal	solved	solved	1	0	1954411	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-full	3000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-full	20000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-ambient	3000000	normal	solved	solved	1	0	1954411	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-ambient	3000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	source-ambient	20000000	counterexample	consistent	solved	1	0	1962141	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)

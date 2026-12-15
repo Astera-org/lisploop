@@ -1,0 +1,31 @@
+(load "load.lisp")
+(in-package #:lisploop2)
+;;; Can a function literal preserve a revoked implementation?
+(let* ((*kernel* (fresh-kernel)) (*library* nil)
+       (*grammar* '(call)) (*constants* nil) (*max-size* 4)
+       (*use-problem-memo* nil) (*use-evidence* nil) (*use-decode* nil)
+       (*use-projection* nil) (*names-in-scope* nil)
+       (key (define-entry (make-entry :name 'hidden-f :params '((x :int)) :returns :int
+                                      :program '(+ x 1))))
+       (tp '(:fn (:int) :int))
+       (f (primitive-fnval key :int))
+       (tm (const f tp))
+       (bits (encode-term tm nil))
+       (*constants* (list (list tp f)))
+       (tk (read-task 'probe '((x :int)) :int
+                      (loop for x from -7 to 7 collect (list (list x) (1+ x))))))
+  (flet ((observe (name)
+           (let* ((out (solve-task tk :budget 30000))
+                  (enc (ignore-errors (encode-term tm nil)))
+                  (dec (ignore-errors (decode-term bits tp nil))))
+             (format t "~A defs=~S enc=~A dec=~A old=~A status=~A answer=~S~%"
+                     name (mapcar #'opdef-name (term-definitions tm)) (not (null enc))
+                     (when dec (funcall (fnval-fn (term-head dec)) 7))
+                     (funcall (fnval-fn f) 7)
+                     (outcome-status out)
+                     (when (outcome-program out) (term->sexp (outcome-program out)))))))
+    (observe :present)
+    (let ((*library* nil)) (observe :absent))
+    (define-entry (make-entry :name key :params '((x :int)) :returns :int :program '(- x 1)))
+    (observe :replaced)))
+

@@ -1,0 +1,81 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+public/lf250	cold	1	c001	sound	11783	13040	247	4	4	30	6	6	149	5	10	68	off	tabulate	8347	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	1	c001	sound	11823	13080	233	4	4	30	6	6	149	4	8	48	feedback	tabulate	8180	0	1	227	1	0	0	0	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	2	c002	impostor	10729	12580	212	0	0	0	0	0	0	9	18	212	off	tabulate	5731	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	2	c002	sound	24765	51155	351	0	0	0	6	6	119	9	18	212	feedback	aligned	15742	0	2	480	3	0	0	0	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+public/lf250	cold	3	c003	sound	1846	4130	0	0	0	0	0	0	0	0	0	0	off	tabulate	154	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	3	c003	sound	1846	4130	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	154	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	4	c004	sound	1004861	1017957	9969	599	599	1274	60	60	1031	270	540	7664	off	tabulate	853842	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	4	c004	sound	1112713	1125809	12248	599	599	1274	60	60	1031	214	428	6186	feedback	tabulate	846795	0	2	79253	237	0	0	8	0	2	0	0	0	0	(tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	5	c005	sound	3286	3646	88	0	0	0	0	0	0	4	8	88	off	tabulate	884	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	5	c005	sound	3270	3630	88	0	0	0	0	0	0	4	8	88	feedback	tabulate	863	0	1	5	0	0	0	0	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	6	c006	sound	1045	2711	0	0	0	0	0	0	0	0	0	0	off	tabulate	143	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	6	c006	sound	1045	2711	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	143	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	7	c007	sound	17820	43653	829	126	126	704	8	8	125	0	0	0	off	aligned	10246	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+public/lf250	cold	7	c007	sound	17820	43653	829	126	126	704	8	8	125	0	0	0	feedback	aligned	10246	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+public/lf250	cold	8	c008	sound	2829	9273	0	0	0	0	0	0	0	0	0	0	off	tabulate	677	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 6) (lambda (v0) (at x0 v0)))
+public/lf250	cold	8	c008	sound	2829	9273	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	677	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 6) (lambda (v0) (at x0 v0)))
+public/lf250	cold	9	c009	impostor	3000000	3000553	20741	1	1	60	720	720	8983	509	1018	11698	off	tabulate	2501873	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (- (length x0) (try (mod (at x0 0) (at x0 1)) 0)) (lambda (v0) (at x0 v0)))
+public/lf250	cold	9	c009	impostor	3000000	3000553	30534	1	1	60	556	556	7194	509	1018	11698	feedback	tabulate	2189066	0	1	314596	537	0	0	7	0	1	0	0	0	0	(tabulate (- (length x0) (try (mod (at x0 0) (at x0 1)) 0)) (lambda (v0) (at x0 v0)))
+public/lf250	cold	10	c010	sound	5508	11475	0	0	0	0	0	0	0	0	0	0	off	tabulate	2845	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	10	c010	sound	5508	11475	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	2845	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	11	c011	sound	5069	12985	0	0	0	0	0	0	0	0	0	0	off	tabulate	2630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	11	c011	sound	5069	12985	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	2630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	12	c012	sound	2215186	2265984	4571	0	0	0	271	271	3241	61	122	1330	off	aligned	1694541	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (< v0 1) (< 0 v0)))))
+public/lf250	cold	12	c012	sound	2345554	2396352	22462	0	0	0	271	271	3241	61	122	1330	feedback	aligned	1472203	0	1	392378	1040	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (< v0 1) (< 0 v0)))))
+public/lf250	cold	13	c013	sound	6920	14650	0	0	0	0	0	0	0	0	0	0	off	tabulate	3591	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	13	c013	sound	6920	14650	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	3591	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	14	c014	unsolved	3000000	3000000	115842	14915	14915	111813	359	359	4029	0	0	0	off	nil	2100364	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	14	c014	unsolved	3000000	3000000	115842	14915	14915	111813	359	359	4029	0	0	0	feedback	nil	2100364	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	15	c015	sound	1666597	1674243	6653	0	0	0	49	49	845	113	312	5808	off	tabulate	1398439	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	15	c015	sound	1918645	1926291	13132	0	0	0	49	49	845	134	371	6682	feedback	tabulate	1455827	0	7	92620	310	0	0	15	0	5	0	0	0	0	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	16	c016	unsolved	3000000	3000000	144	0	0	0	0	0	0	6	18	144	off	nil	1749510	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	16	c016	unsolved	3000000	3000000	16508	0	0	0	0	0	0	5	15	114	feedback	nil	1747623	0	1	329548	980	0	0	6	0	0	0	0	0	0	none
+public/lf250	cold	17	c017	unsolved	3000000	3000000	2802	0	0	0	0	0	0	95	285	2802	off	nil	1975078	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	17	c017	unsolved	3000000	3000000	15739	0	0	0	0	0	0	95	285	2802	feedback	nil	1795439	0	1	243709	846	0	0	5	0	1	0	0	0	0	none
+public/lf250	cold	18	c018	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	2343927	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	18	c018	unsolved	3000000	3000000	13576	0	0	0	0	0	0	5	15	120	feedback	nil	2135313	0	1	253272	649	0	0	5	0	0	0	0	0	0	none
+public/lf250	cold	19	c019	unsolved	3000000	3000000	201	0	0	0	0	0	0	6	18	201	off	nil	1830724	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	19	c019	unsolved	3000000	3000000	26112	0	0	0	0	0	0	6	18	201	feedback	nil	1672130	0	1	433780	936	0	0	6	0	1	0	0	0	0	none
+public/lf250	cold	20	c020	sound	425190	432628	28786	5294	5294	28528	0	0	0	12	36	258	off	tabulate	360284	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (< 0 v0) v0 (- (length x0) 1)))))
+public/lf250	cold	20	c020	sound	457552	464990	30418	5319	5319	28614	0	0	0	11	33	228	feedback	tabulate	370294	0	2	23460	145	0	0	6	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (< 0 v0) v0 (- (length x0) 1)))))
+public/lf250	cold	21	c021	unsolved	3000000	3000000	144	0	0	0	0	0	0	6	18	144	off	nil	1892948	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	21	c021	unsolved	3000000	3000000	26957	0	0	0	0	0	0	6	18	144	feedback	nil	1867685	0	1	497060	1484	0	0	5	0	1	0	0	0	0	none
+public/lf250	cold	22	c022	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	1872021	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	22	c022	unsolved	3000000	3000000	17206	0	0	0	0	0	0	5	15	90	feedback	nil	1870209	0	1	343280	1053	0	0	6	0	0	0	0	0	0	none
+public/lf250	cold	23	c023	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	2045523	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	23	c023	unsolved	3000000	3000000	24601	0	0	0	0	0	0	6	18	120	feedback	nil	1781428	0	1	543086	1400	0	0	6	0	1	0	0	0	0	none
+public/lf250	cold	24	c024	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	1871271	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	24	c024	unsolved	3000000	3000000	20679	0	0	0	0	0	0	5	15	90	feedback	nil	1869136	0	1	394926	1278	0	0	6	0	0	0	0	0	0	none
+public/lf250	cold	25	c025	sound	68736	137694	368	0	0	0	6	6	104	12	36	264	off	aligned	52589	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/lf250	cold	25	c025	sound	68252	137210	434	0	0	0	6	6	104	10	30	204	feedback	aligned	50080	0	2	2085	18	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/lf250	cold	26	c026	sound	608663	623275	1081	0	0	0	58	58	763	12	36	318	off	tabulate	540717	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/lf250	cold	26	c026	sound	626719	641331	1975	0	0	0	58	58	763	11	33	258	feedback	tabulate	545953	0	2	13556	88	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/lf250	cold	27	c027	unsolved	3000000	3000000	1061	0	0	0	55	55	755	12	36	306	off	nil	2007084	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	27	c027	unsolved	3000000	3000000	22824	0	0	0	55	55	755	10	30	246	feedback	nil	1730419	0	2	320446	1230	0	0	11	0	0	0	0	0	0	none
+public/lf250	cold	28	c028	unsolved	3000000	3000000	4004	0	0	0	350	350	3668	12	36	336	off	nil	2125237	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	28	c028	unsolved	3000000	3000000	27463	0	0	0	67	67	950	10	30	276	feedback	nil	1813114	0	2	444246	1694	0	0	10	0	0	0	0	0	0	none
+public/lf250	cold	29	c029	sound	3311	11150	0	0	0	0	0	0	0	0	0	0	off	aligned	650	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/lf250	cold	29	c029	sound	3311	11150	0	0	0	0	0	0	0	0	0	0	feedback	aligned	650	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/lf250	cold	30	c030	sound	4198	7464	0	0	0	0	0	0	0	0	0	0	off	tabulate	2721	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0)))
+public/lf250	cold	30	c030	sound	4198	7464	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	2721	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0)))
+public/lf250	cold	31	c031	sound	3000000	3031966	1034	0	0	0	59	59	794	12	36	240	off	tabulate	2274493	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (if (= (at x0 0) (at x0 1)) (+ v0 (+ 1 1)) v0))))
+public/lf250	cold	31	c031	unsolved	3000000	3000000	20196	0	0	0	59	59	794	11	33	210	feedback	tabulate	1961713	0	2	350641	1270	0	0	10	0	1	0	0	0	0	none
+public/lf250	cold	32	c032	unsolved	3000000	3000000	12444	3999	3999	8540	290	290	3508	12	36	396	off	nil	2132608	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	32	c032	unsolved	3000000	3000000	30218	3739	3739	7982	290	290	3508	12	36	396	feedback	nil	1949793	0	2	338235	904	0	0	8	0	2	0	0	0	0	none
+public/lf250	cold	33	c033	unsolved	3000000	3000000	393	0	0	0	0	0	0	12	36	393	off	nil	1819840	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	33	c033	unsolved	3000000	3000000	19570	0	0	0	0	0	0	11	33	363	feedback	nil	1776628	0	2	328119	1176	0	0	9	0	0	1	0	0	0	none
+public/lf250	cold	34	c034	unsolved	3000000	3000000	312	0	0	0	0	0	0	12	36	312	off	nil	2075449	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	34	c034	unsolved	3000000	3000000	31492	0	0	0	0	0	0	10	30	252	feedback	nil	1629025	0	2	512841	2006	0	0	10	0	0	0	0	0	0	none
+public/lf250	cold	35	c035	unsolved	3000000	3000000	12046	4165	4165	11818	0	0	0	6	18	228	off	nil	1699656	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	35	c035	unsolved	3000000	3000000	25709	4165	4165	11818	0	0	0	5	15	198	feedback	nil	1665479	0	1	192494	710	0	0	5	0	0	0	0	0	0	none
+public/lf250	cold	36	c036	unsolved	3000000	3000000	258	0	0	0	0	0	0	12	36	258	off	nil	1926402	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	36	c036	unsolved	3000000	3000000	16227	0	0	0	0	0	0	10	30	198	feedback	nil	1840321	0	2	279891	1029	0	0	10	0	0	0	0	0	0	none
+public/lf250	cold	37	c037	sound	312470	329931	120	0	0	0	0	0	0	6	18	120	off	tabulate	212055	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/lf250	cold	37	c037	sound	280696	298157	1993	0	0	0	0	0	0	6	18	120	feedback	tabulate	190697	0	1	29769	145	0	0	4	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/lf250	cold	38	c038	sound	286427	301318	330	0	0	0	0	0	0	12	36	330	off	tabulate	210755	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 9)))
+public/lf250	cold	38	c038	sound	286220	301111	2374	0	0	0	0	0	0	11	33	270	feedback	tabulate	189913	0	2	27391	169	0	0	4	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 9)))
+public/lf250	cold	39	c039	unsolved	2027262	2027262	1137	0	0	0	0	0	0	59	118	1137	off	nil	1399944	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	39	c039	unsolved	2700011	2700011	28507	0	0	0	0	0	0	59	118	1137	feedback	nil	1399944	0	1	672749	1818	0	0	6	0	1	0	0	0	0	none
+public/lf250	cold	40	c040	unsolved	3000000	3000000	808	0	0	0	0	0	0	32	86	808	off	nil	1667682	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	40	c040	unsolved	3000000	3000000	34065	0	0	0	0	0	0	39	98	898	feedback	nil	1579425	0	5	539441	2143	0	0	19	0	1	0	0	0	0	none

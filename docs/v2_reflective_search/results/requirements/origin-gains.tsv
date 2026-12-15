@@ -1,0 +1,17 @@
+name	method	original	domain	unseen	correct	judge	witness
+ec116	root	15	small	1363	1363	21839	nil
+ec116	root	15	signed	1302	1302	20946	nil
+ec124	root	15	small	1360	1360	21809	nil
+ec124	root	15	signed	1302	1302	20946	nil
+ec067	root	15	small	1361	360	69053	(((0)) 0 1)
+ec067	root	15	signed	1302	0	75462	(((-2)) 0 1)
+c031	root	11	small	1360	1360	27792	nil
+c031	root	11	signed	1300	1300	26660	nil
+c054	root	11	small	1344	1344	67328	nil
+c054	root	11	signed	1288	1288	64736	nil
+c078	root	11	small	1360	1360	24514	nil
+c078	root	11	signed	1302	1302	23550	nil
+c104	root	11	small	1364	1364	24572	nil
+c104	root	11	signed	1302	1302	23550	nil
+c111	root	11	small	1364	1364	30240	nil
+c111	root	11	large	1364	1364	285528	nil

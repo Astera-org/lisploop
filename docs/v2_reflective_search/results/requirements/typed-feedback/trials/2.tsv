@@ -1,0 +1,235 @@
+block	id	method	mode	status	final	extra	rounds	violations	possible	cost	queries	selected	hit	pool	near	far	judge	program
+first	3	guarded	single	refuted	solved	0	1	0	0	140048	1014	0	0	61	87	96	6193	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+first	3	guarded	sequential	refuted	solved	7	8	0	0	1143188	8112	0	0	61	87	96	6193	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+first	3	guarded	counterexample	consistent	solved	1	2	0	0	3307574	2447	0	1	64	96	96	5425	(fold 0 (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+first	3	joint	single	refuted	solved	0	1	0	0	147091	1014	0	0	61	87	96	6193	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+first	3	joint	sequential	refuted	solved	7	8	0	0	1450036	8112	0	6	61	87	96	6193	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+first	3	joint	counterexample	consistent	solved	1	2	0	0	3553143	2447	0	1	64	96	96	5425	(fold 0 (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+first	3	select	single	consistent	solved	0	1	0	0	230953	1497	1	1	64	96	96	5681	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+first	3	select	sequential	consistent	solved	0	1	0	0	230953	1497	1	1	64	96	96	5681	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+first	3	select	counterexample	consistent	solved	0	1	0	0	230953	1497	1	1	64	96	96	5681	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+first	8	guarded	single	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	guarded	sequential	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	guarded	counterexample	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	joint	single	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	joint	sequential	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	joint	counterexample	budget	nil	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	8	select	single	budget	nil	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+first	8	select	sequential	budget	nil	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+first	8	select	counterexample	budget	nil	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+first	13	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	13	select	single	consistent	solved	0	1	0	0	1950986	2008	1	1	64	96	96	7480	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+first	13	select	sequential	consistent	solved	0	1	0	0	1950986	2008	1	1	64	96	96	7480	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+first	13	select	counterexample	consistent	solved	0	1	0	0	1950986	2008	1	1	64	96	96	7480	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+first	18	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	18	select	single	refuted	underdetermined	0	1	0	0	1993222	3530	1	1	64	96	96	7432	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v0 v1)) xs)
+first	18	select	sequential	refuted	underdetermined	7	8	0	0	2103875	28240	1	1	64	96	96	7432	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v0 v1)) xs)
+first	18	select	counterexample	consistent	solved	1	2	0	0	2003949	5490	1	1	64	96	96	7432	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v0 v1)) xs)
+first	23	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	23	select	single	refuted	underdetermined	0	1	0	0	2001282	3490	1	1	64	96	96	7456	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+first	23	select	sequential	refuted	underdetermined	7	8	0	0	2116892	27920	1	1	64	96	96	7456	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+first	23	select	counterexample	consistent	solved	1	2	0	0	2012033	5474	1	1	64	96	96	7456	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+first	28	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+first	28	select	single	consistent	solved	0	1	0	0	4848073	1956	1	1	64	96	96	7428	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v1 v0)) xs)
+first	28	select	sequential	consistent	solved	0	1	0	0	4848073	1956	1	1	64	96	96	7428	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v1 v0)) xs)
+first	28	select	counterexample	consistent	solved	0	1	0	0	4848073	1956	1	1	64	96	96	7428	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v1 v0)) xs)
+second	33	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	33	select	single	unsolved	unsolved	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+second	33	select	sequential	unsolved	unsolved	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+second	33	select	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	1	0	0	0	0	0	nil
+second	38	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	38	select	single	consistent	solved	0	1	0	0	5545255	1948	1	1	64	96	96	7420	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+second	38	select	sequential	consistent	solved	0	1	0	0	5545255	1948	1	1	64	96	96	7420	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+second	38	select	counterexample	consistent	solved	0	1	0	0	5545255	1948	1	1	64	96	96	7420	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+second	43	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	43	select	single	consistent	solved	0	1	0	0	2982121	1860	1	1	64	96	96	7332	(fold (at xs 1) (lambda (v0 v1) (if (< 1 (+ v0 v1)) v0 v1)) xs)
+second	43	select	sequential	consistent	solved	0	1	0	0	2982121	1860	1	1	64	96	96	7332	(fold (at xs 1) (lambda (v0 v1) (if (< 1 (+ v0 v1)) v0 v1)) xs)
+second	43	select	counterexample	consistent	solved	0	1	0	0	2982121	1860	1	1	64	96	96	7332	(fold (at xs 1) (lambda (v0 v1) (if (< 1 (+ v0 v1)) v0 v1)) xs)
+second	48	guarded	single	refuted	solved	0	1	0	0	2943380	940	0	1	62	88	96	5470	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+second	48	guarded	sequential	unsolved	unsolved	3	4	0	0	10000000	2820	0	3	0	0	0	0	nil
+second	48	guarded	counterexample	unsolved	unsolved	1	2	0	0	10000000	940	0	1	0	0	0	0	nil
+second	48	joint	single	refuted	solved	0	1	0	0	4212662	940	0	1	62	88	96	5470	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+second	48	joint	sequential	budget	nil	2	3	0	0	10000000	1880	0	3	0	0	0	0	nil
+second	48	joint	counterexample	unsolved	unsolved	1	2	0	0	10000000	940	0	1	0	0	0	0	nil
+second	48	select	single	refuted	underdetermined	0	1	0	0	141691	2482	1	1	64	96	96	5726	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+second	48	select	sequential	refuted	underdetermined	7	8	0	0	222039	19856	1	1	64	96	96	5726	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+second	48	select	counterexample	consistent	solved	1	2	0	0	150287	4024	1	1	64	96	96	5726	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+second	53	guarded	single	consistent	solved	0	1	0	0	420465	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	guarded	sequential	consistent	solved	0	1	0	0	420465	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	guarded	counterexample	consistent	solved	0	1	0	0	420465	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	joint	single	consistent	solved	0	1	0	0	540798	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	joint	sequential	consistent	solved	0	1	0	0	540798	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	joint	counterexample	consistent	solved	0	1	0	0	540798	2863	0	0	64	96	96	11031	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+second	53	select	single	consistent	solved	0	1	0	0	412156	1503	1	1	64	96	96	5687	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+second	53	select	sequential	consistent	solved	0	1	0	0	412156	1503	1	1	64	96	96	5687	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+second	53	select	counterexample	consistent	solved	0	1	0	0	412156	1503	1	1	64	96	96	5687	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+second	58	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	58	select	single	consistent	solved	0	1	0	0	5334230	1932	1	1	64	96	96	7404	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v0)) v0 v1)) xs)
+second	58	select	sequential	consistent	solved	0	1	0	0	5334230	1932	1	1	64	96	96	7404	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v0)) v0 v1)) xs)
+second	58	select	counterexample	consistent	solved	0	1	0	0	5334230	1932	1	1	64	96	96	7404	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v0)) v0 v1)) xs)
+second	63	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+second	63	select	single	underdetermined	underdetermined	0	1	0	0	2212700	3984	1	1	64	96	96	7496	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 1)) v0 v1)) xs)
+second	63	select	sequential	underdetermined	underdetermined	0	1	0	0	2212700	3984	1	1	64	96	96	7496	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 1)) v0 v1)) xs)
+second	63	select	counterexample	underdetermined	underdetermined	0	1	0	0	2212700	3984	1	1	64	96	96	7496	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 1)) v0 v1)) xs)
+ambient	68	guarded	single	refuted	solved	0	1	0	0	474051	9	0	0	37	72	58	2048	(if (= 0 (/ (at xs 1) (length xs))) (at xs (+ 1 (at xs 1))) (at xs (- (length xs) 1)))
+ambient	68	guarded	sequential	unsolved	unsolved	2	3	0	0	10000000	27	0	0	0	0	0	0	nil
+ambient	68	guarded	counterexample	unsolved	unsolved	2	3	0	0	10000000	27	0	0	0	0	0	0	nil
+ambient	68	joint	single	refuted	solved	0	1	0	0	512093	9	0	0	37	72	58	2048	(if (= 0 (/ (at xs 1) (length xs))) (at xs (+ 1 (at xs 1))) (at xs (- (length xs) 1)))
+ambient	68	joint	sequential	unsolved	unsolved	2	3	0	0	10000000	27	0	0	0	0	0	0	nil
+ambient	68	joint	counterexample	unsolved	unsolved	2	3	0	0	10000000	27	0	0	0	0	0	0	nil
+ambient	68	select	single	refuted	solved	0	1	0	0	508184	9	1	0	37	72	58	2048	(if (= 0 (/ (at xs 1) (length xs))) (at xs (+ 1 (at xs 1))) (at xs (- (length xs) 1)))
+ambient	68	select	sequential	budget	nil	2	3	0	0	10000000	27	3	1	0	0	0	0	nil
+ambient	68	select	counterexample	budget	nil	2	3	0	0	10000000	27	3	1	0	0	0	0	nil
+ambient	73	guarded	single	refuted	solved	0	1	0	0	3839115	10	0	0	36	61	50	1992	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+ambient	73	guarded	sequential	unsolved	unsolved	1	2	0	0	10000000	10	0	0	0	0	0	0	nil
+ambient	73	guarded	counterexample	unsolved	unsolved	1	2	0	0	10000000	10	0	0	0	0	0	0	nil
+ambient	73	joint	single	refuted	solved	0	1	0	0	4003434	10	0	0	36	61	50	1992	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+ambient	73	joint	sequential	unsolved	unsolved	1	2	0	0	10000000	10	0	0	0	0	0	0	nil
+ambient	73	joint	counterexample	unsolved	unsolved	1	2	0	0	10000000	10	0	0	0	0	0	0	nil
+ambient	73	select	single	refuted	solved	0	1	0	0	3071478	27	1	1	42	73	57	7376	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+ambient	73	select	sequential	budget	nil	1	2	0	0	10000000	27	2	2	0	0	0	0	nil
+ambient	73	select	counterexample	budget	nil	1	2	0	0	10000000	27	2	2	0	0	0	0	nil
+ambient	78	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	78	select	single	consistent	solved	0	1	0	0	9422837	2397	1	1	64	96	96	9157	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- (length xs) v1)) v1 v0)) xs)
+ambient	78	select	sequential	consistent	solved	0	1	0	0	9422837	2397	1	1	64	96	96	9157	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- (length xs) v1)) v1 v0)) xs)
+ambient	78	select	counterexample	consistent	solved	0	1	0	0	9422837	2397	1	1	64	96	96	9157	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- (length xs) v1)) v1 v0)) xs)
+ambient	83	guarded	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	guarded	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	guarded	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	joint	single	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	joint	sequential	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	joint	counterexample	unsolved	unsolved	0	1	0	0	10000000	0	0	0	0	0	0	0	nil
+ambient	83	select	single	consistent	solved	0	1	0	0	7533842	2287	1	1	64	96	96	9047	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ (length xs) v1)) v0 v1)) xs)
+ambient	83	select	sequential	consistent	solved	0	1	0	0	7533842	2287	1	1	64	96	96	9047	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ (length xs) v1)) v0 v1)) xs)
+ambient	83	select	counterexample	consistent	solved	0	1	0	0	7533842	2287	1	1	64	96	96	9047	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ (length xs) v1)) v0 v1)) xs)
+ambient	88	guarded	single	refuted	solved	0	1	0	0	2992802	40	0	1	45	79	59	5416	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+ambient	88	guarded	sequential	unsolved	unsolved	2	3	0	0	10000000	80	0	2	0	0	0	0	nil
+ambient	88	guarded	counterexample	unsolved	unsolved	1	2	0	0	10000000	40	0	1	0	0	0	0	nil
+ambient	88	joint	single	refuted	solved	0	1	0	0	4295426	40	0	1	45	79	59	5416	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+ambient	88	joint	sequential	unsolved	unsolved	2	3	0	0	10000000	80	0	2	0	0	0	0	nil
+ambient	88	joint	counterexample	unsolved	unsolved	1	2	0	0	10000000	40	0	1	0	0	0	0	nil
+ambient	88	select	single	refuted	underdetermined	0	1	0	0	258126	42	1	1	45	80	59	5672	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+ambient	88	select	sequential	unsolved	unsolved	2	3	0	0	10000000	84	3	2	0	0	0	0	nil
+ambient	88	select	counterexample	unsolved	unsolved	1	2	0	0	10000000	42	2	1	0	0	0	0	nil
+ambient	93	guarded	single	refuted	solved	0	1	0	0	4292810	21	0	0	56	85	83	1524	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+ambient	93	guarded	sequential	budget	nil	2	3	0	0	10000000	42	0	0	0	0	0	0	nil
+ambient	93	guarded	counterexample	unsolved	unsolved	1	2	0	0	10000000	21	0	0	0	0	0	0	nil
+ambient	93	joint	single	refuted	solved	0	1	0	0	3145702	21	0	0	56	85	83	1524	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+ambient	93	joint	sequential	unsolved	unsolved	3	4	0	0	10000000	63	0	0	0	0	0	0	nil
+ambient	93	joint	counterexample	unsolved	unsolved	1	2	0	0	10000000	21	0	0	0	0	0	0	nil
+ambient	93	select	single	refuted	solved	0	1	0	0	4401900	21	1	0	56	85	83	1524	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+ambient	93	select	sequential	budget	nil	2	3	0	0	10000000	42	3	0	0	0	0	0	nil
+ambient	93	select	counterexample	unsolved	unsolved	1	2	0	0	10000000	21	2	0	0	0	0	0	nil
+shifted	98	guarded	single	refuted	solved	0	1	0	5	470805	27	0	0	46	65	59	8870	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	98	guarded	sequential	unsolved	unsolved	4	5	0	5	10000000	125	0	0	0	0	0	0	nil
+shifted	98	guarded	counterexample	unsolved	unsolved	3	4	0	5	10000000	86	0	0	0	0	0	0	nil
+shifted	98	joint	single	refuted	solved	0	1	0	5	896110	27	0	0	46	65	59	8870	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	98	joint	sequential	unsolved	unsolved	4	5	0	5	10000000	125	0	0	0	0	0	0	nil
+shifted	98	joint	counterexample	unsolved	unsolved	3	4	0	5	10000000	86	0	0	0	0	0	0	nil
+shifted	98	select	single	refuted	underdetermined	0	1	0	5	446152	18	1	1	46	65	59	5723	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	98	select	sequential	unsolved	unsolved	4	5	0	5	10000000	116	5	1	0	0	0	0	nil
+shifted	98	select	counterexample	unsolved	unsolved	3	4	0	5	10000000	77	4	1	0	0	0	0	nil
+shifted	103	guarded	single	consistent	solved	0	1	0	2	3471607	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	guarded	sequential	consistent	solved	0	1	0	2	3471607	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	guarded	counterexample	consistent	solved	0	1	0	2	3471607	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	joint	single	consistent	solved	0	1	0	2	3734836	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	joint	sequential	consistent	solved	0	1	0	2	3734836	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	joint	counterexample	consistent	solved	0	1	0	2	3734836	1463	0	1	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	select	single	refuted	underdetermined	0	1	0	2	176475	699	1	1	62	91	96	5711	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	select	sequential	refuted	underdetermined	7	8	0	2	1362310	5592	8	8	62	91	96	5711	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	103	select	counterexample	consistent	solved	1	2	1	2	1267261	2162	1	2	64	96	96	5455	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+shifted	108	guarded	single	refuted	solved	0	1	0	1	472702	1924	0	0	63	88	96	8763	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	108	guarded	sequential	refuted	solved	7	8	0	1	4363632	15392	0	0	63	88	96	8763	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	108	guarded	counterexample	consistent	solved	2	3	1	1	2780073	3366	0	1	64	96	96	5401	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	108	joint	single	refuted	solved	0	1	0	1	898007	1924	0	0	63	88	96	8763	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	108	joint	sequential	refuted	solved	7	8	0	1	6701691	15392	0	0	63	88	96	8763	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	108	joint	counterexample	consistent	solved	2	3	1	1	4167244	3366	0	1	64	96	96	5401	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	108	select	single	refuted	underdetermined	0	1	0	1	447394	1260	1	1	63	88	96	5657	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	108	select	sequential	refuted	solved	7	8	0	1	4340112	14728	1	1	63	88	96	8763	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	108	select	counterexample	consistent	solved	2	3	1	1	2755166	2702	1	2	64	96	96	5401	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	113	guarded	single	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	guarded	sequential	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	guarded	counterexample	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	joint	single	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	joint	sequential	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	joint	counterexample	unsolved	unsolved	0	1	0	3	10000000	0	0	0	0	0	0	0	nil
+shifted	113	select	single	refuted	underdetermined	0	1	0	3	1388925	256	1	1	52	78	66	7420	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (+ v0 v0)) v0 v1)) xs)
+shifted	113	select	sequential	unsolved	unsolved	5	6	0	3	10000000	1280	5	5	0	0	0	0	nil
+shifted	113	select	counterexample	unsolved	unsolved	1	2	0	3	10000000	256	2	1	0	0	0	0	nil
+shifted	118	guarded	single	refuted	solved	0	1	0	0	470848	70	0	0	41	58	57	8891	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	118	guarded	sequential	unsolved	unsolved	3	4	0	0	10000000	167	0	0	0	0	0	0	nil
+shifted	118	guarded	counterexample	unsolved	unsolved	2	3	0	0	10000000	97	0	0	0	0	0	0	nil
+shifted	118	joint	single	refuted	solved	0	1	0	0	896153	70	0	0	41	58	57	8891	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+shifted	118	joint	sequential	unsolved	unsolved	3	4	0	0	10000000	167	0	0	0	0	0	0	nil
+shifted	118	joint	counterexample	unsolved	unsolved	2	3	0	0	10000000	97	0	0	0	0	0	0	nil
+shifted	118	select	single	refuted	underdetermined	0	1	0	0	446182	48	1	1	41	58	57	5741	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+shifted	118	select	sequential	unsolved	unsolved	3	4	0	0	10000000	123	4	2	0	0	0	0	nil
+shifted	118	select	counterexample	unsolved	unsolved	2	3	0	0	10000000	75	3	1	0	0	0	0	nil
+shifted	123	guarded	single	refuted	solved	0	1	0	2	22018	18	0	0	49	79	65	7070	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 1)))))
+shifted	123	guarded	sequential	unsolved	unsolved	3	4	0	2	10000000	90	0	0	0	0	0	0	nil
+shifted	123	guarded	counterexample	unsolved	unsolved	2	3	0	2	10000000	54	0	0	0	0	0	0	nil
+shifted	123	joint	single	refuted	solved	0	1	0	2	21629	18	0	0	49	79	65	7070	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 1)))))
+shifted	123	joint	sequential	unsolved	unsolved	3	4	0	2	10000000	90	0	0	0	0	0	0	nil
+shifted	123	joint	counterexample	unsolved	unsolved	2	3	0	2	10000000	54	0	0	0	0	0	0	nil
+shifted	123	select	single	refuted	solved	0	1	0	2	22168	18	1	0	49	79	65	7070	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 1)))))
+shifted	123	select	sequential	budget	nil	3	4	0	2	10000000	180	4	3	0	0	0	0	nil
+shifted	123	select	counterexample	budget	nil	2	3	0	2	10000000	99	3	2	0	0	0	0	nil
+shifted	128	guarded	single	refuted	solved	0	1	0	2	3522262	849	0	1	62	87	77	5461	(fold 0 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)
+shifted	128	guarded	sequential	unsolved	unsolved	3	4	1	2	10000000	2547	0	3	0	0	0	0	nil
+shifted	128	guarded	counterexample	unsolved	unsolved	1	2	0	2	10000000	849	0	1	0	0	0	0	nil
+shifted	128	joint	single	refuted	solved	0	1	0	2	3814705	849	0	1	62	87	77	5461	(fold 0 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)
+shifted	128	joint	sequential	unsolved	unsolved	2	3	0	2	10000000	1698	0	2	0	0	0	0	nil
+shifted	128	joint	counterexample	unsolved	unsolved	1	2	0	2	10000000	849	0	1	0	0	0	0	nil
+shifted	128	select	single	refuted	underdetermined	0	1	0	2	2848902	81	1	1	62	88	96	7452	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v0 v1)) xs)
+shifted	128	select	sequential	unsolved	unsolved	5	6	1	2	10000000	1941	3	5	0	0	0	0	nil
+shifted	128	select	counterexample	unsolved	unsolved	2	3	1	2	10000000	930	1	2	0	0	0	0	nil

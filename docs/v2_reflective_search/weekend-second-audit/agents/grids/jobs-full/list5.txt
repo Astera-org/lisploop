@@ -1,0 +1,12 @@
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-nocuts.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-sep0.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-head.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s0-depth3.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/catalog-3-direct.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/catalog-3-single.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/catalog-3-counterexample.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/catalog-3-batch.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/stream-3-direct.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/stream-3-single.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/stream-3-counterexample.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/cegis/stream-3-batch.sh

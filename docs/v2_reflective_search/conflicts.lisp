@@ -1,0 +1,37 @@
+;;; Test whether terminal calls can help repair a proposed dictionary.
+(defvar cl-user::*load-panel-only* t)
+(load (merge-pathnames "panels.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun read-offer (case index cap names ledger)
+  (let* ((task (sample-task case)) (*library* names)
+         (*scope-policy* (make-scope-policy :witnesses names))
+         (bill (make-ledger)) (out (solve-task task :budget cap :account bill))
+         (tm (and (eq (outcome-status out) :solved) (outcome-program out)))
+         (status (cond ((not tm) :miss)
+                       ((check-sample tm task (validation-checks case) bill) :wrong)
+                       (t :checked)))
+         (ops (and tm (term-operators tm)))
+         (calls (remove-if-not (lambda (nm) (member nm ops)) names)))
+    (assert (and (not (eq :unverified (outcome-status out))) (<= (outcome-work out) cap)))
+    (charge ledger :learn (+ (length ops) (length names)))
+    (charge ledger :trial (ledger-total bill))
+    (list :id index :verdict status :calls calls :search (outcome-work out) :paid (ledger-total bill)
+          :winner (outcome-winner out) :status (outcome-status out) :program (and tm (term->sexp tm)))))
+
+(defun trace-offers (shop unused method)
+  (declare (ignore unused))
+  (let* ((a (workshop-state shop)) (panel (replace-panel shop :both)) (ledger (make-ledger))
+         (names (ecase method
+                  (:plain nil)
+                  (:roots (credit-bank a ledger))
+                  (:wide (view-candidates :witness (reverse (agenda-pending a)))))))
+    (setf names (dictionary-scope a names))
+    (format t "~s~%" (list :seed (agenda-seed a) :method method :bank names :initial (ledger-total (agenda-ledger a))))
+    (loop for case in panel for i from 0
+          do (format t "~s~%" (read-offer case i 1000000 names ledger))
+             (when (zerop (mod i 8)) (compact-terms) (finish-output)))
+    (format t "~s~%" (list :total (ledger-total ledger) :items (ledger-counts ledger)))))
+
+(defvar cl-user::*load-conflict-only* nil)
+(unless cl-user::*load-conflict-only* (credit-main #'trace-offers))

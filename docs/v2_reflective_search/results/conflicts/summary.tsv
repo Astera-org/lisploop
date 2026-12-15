@@ -1,0 +1,17 @@
+seed	panel	view	names	checked	errors	gains	worse	wrong_loss	lost_to_miss	terminal_use	add_tests	add_kept	add_wrong	add_lost	add_no_price	add_saw_gain	review_tests	review_kept	review_wrong	review_lost	review_no_price	review_saw_gain
+4195	64	wide	65	24	0	19	0	0	0	0	17	16	0	0	1	0	69	68	0	0	1	0
+4195	64	roots	57	23	0	18	0	0	0	0												
+4195	256	wide	65	65	2	44	2	1	1	1	63	3	0	56	4	0	16	14	0	0	2	0
+4195	256	roots	57	60	2	39	2	1	1	1												
+6329	64	wide	65	22	1	18	1	1	0	1	17	11	1	5	0	0	45	41	0	0	4	0
+6329	64	roots	57	20	1	16	1	1	0	1												
+6329	256	wide	65	64	3	44	3	2	1	2	59	3	2	51	3	2	13	12	0	0	1	0
+6329	256	roots	57	58	3	38	3	2	1	2												
+1877	64	wide	65	27	0	24	0	0	0	0	21	17	0	4	0	0	32	32	0	0	0	0
+1877	64	roots	57	21	0	18	0	0	0	0												
+1877	256	wide	65	102	2	88	1	1	0	1	79	13	1	65	0	1	60	41	1	11	7	12
+1877	256	roots	57	84	2	70	1	1	0	1												
+6217	64	wide	65	20	1	15	1	1	0	1	18	10	0	8	0	0	23	23	0	0	0	0
+6217	64	roots	57	18	1	13	1	1	0	1												
+6217	256	wide	65	94	3	78	2	2	0	2	87	10	1	76	0	1	31	28	0	2	1	2
+6217	256	roots	57	81	3	65	2	2	0	2												

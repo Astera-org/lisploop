@@ -1,0 +1,3 @@
+332 problems Counter({'other': 32, 'reverse': 26, 'tail': 26, 'init': 26, 'stride': 26, 'second': 26, 'left': 26, 'right': 26, 'mirror': 26, 'twice': 26, 'interior': 26, 'same': 20, 'firsttwo': 20})
+fae96f788a9e3af66b60a5e1d91d4b414258d07756c42ebe3b85936422f05e22 .json
+f9d559a8212265b9e8f1fd8a38610bcc24802855bfb228c361b6c62c45fe282a .sexp

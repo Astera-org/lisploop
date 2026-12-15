@@ -1,0 +1,18 @@
+
+MEMO-BOUND
+warm cap=1 status=:UNSOLVED program=NIL cells=10 memo-buckets=0
+warm cap=5 status=:SOLVED program=(+ X X) cells=25 memo-buckets=1
+repeat cap=1 status=:UNSOLVED cells=10 memo-buckets=1
+repeat cap=1 status=:UNSOLVED cells=10 memo-buckets=1
+cold cap=5 status=:SOLVED program=(+ X X) cells=25
+
+KERNEL-ENTRY-ISOLATION
+same-entry=NIL
+parent-guard-after-child-edit=TRUE
+same-guard-fn=NIL same-program-list=NIL
+opdef-list-eq=T first-opdef-eq=T
+parent audit-inc(1) after child redefinition = 2
+child  audit-inc(1) after child redefinition = 3
+
+FRESH-KERNEL-COST
+200 entries: fresh-kernel 16.0 microseconds, 66,527 bytes each

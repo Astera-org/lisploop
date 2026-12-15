@@ -1,0 +1,4 @@
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-nocuts.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-sep0.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-head.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s0-depth3.sh

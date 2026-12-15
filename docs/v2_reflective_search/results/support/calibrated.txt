@@ -1,0 +1,50 @@
+1367 pairs. 40.656 seconds, 16 workers.
+(:fold 0 :tune 1 :n 894 :m 236 :gate (:features (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 0 (:seq :int)) (at w 2) :same)) :program (if v1 false v0)) :learning 13266066 :trials 7675487363 :features 48 :effects 238 :score 52431934 :constant 0 :selected (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 0 (:seq :int)) (at w 2) :same)) :accept t :never (126 17 479113992) :proposed (136 10 473147274) :always (143 5 463252973))
+(:fold 1 :tune 2 :n 895 :m 236 :gate (:features (((0 (:seq :int) 0 (:seq :int)) (at w 0) :defined) ((0 (:seq :int) 1 :int) (= w 2) :same)) :program (if v0 false v1)) :learning 13860236 :trials 7972506024 :features 49 :effects 274 :score 4384362 :constant 0 :selected (((0 (:seq :int) 0 (:seq :int)) (at w 0) :defined) ((0 (:seq :int) 1 :int) (= w 2) :same)) :accept nil :never (42 6 957896787) :proposed (42 7 958238069) :always (59 12 870508123))
+(:fold 2 :tune 3 :n 895 :m 236 :gate (:features (((0 (:seq :int) 1 :int) (mod w 2) :same) ((0 (:seq :int) 1 :int) (< w 2) :vary)) :program (if v0 false v1)) :learning 14629609 :trials 7124370538 :features 50 :effects 333 :score 137041849 :constant 97823144 :selected (((0 (:seq :int) 1 :int) (mod w 2) :same) ((0 (:seq :int) 1 :int) (< w 2) :vary)) :accept nil :never (90 11 697933482) :proposed (89 11 701153195) :always (83 13 704934303))
+(:fold 3 :tune 4 :n 895 :m 236 :gate (:features (((0 (:seq :int) 1 :int) (mod w 2) :same) ((0 (:seq :int) 1 :int) (< w 2) :vary)) :program (if v0 false v1)) :learning 12170978 :trials 7638606153 :features 43 :effects 353 :score 207281476 :constant 152384750 :selected (((0 (:seq :int) 1 :int) (mod w 2) :same) ((0 (:seq :int) 1 :int) (< w 2) :vary)) :accept nil :never (44 6 933537903) :proposed (44 7 929957289) :always (44 7 930383008))
+(:fold 4 :tune 5 :n 945 :m 186 :gate (:features (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 1 :int) (mod w 2) :same)) :program (if v1 false v0)) :learning 11567713 :trials 7176840569 :features 40 :effects 403 :score 218591136 :constant 118935853 :selected (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 1 :int) (mod w 2) :same)) :accept nil :never (40 12 691473045) :proposed (39 13 697768058) :always (39 13 702377403))
+(:fold 5 :tune 0 :n 944 :m 237 :gate (:features (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 1 :int) (/ w 2) :vary)) :program (both v0 v1)) :learning 13583133 :trials 7646929178 :features 47 :effects 347 :score 214930273 :constant 133035934 :selected (((0 (:seq :int) 0 (:seq :int)) (length w) :same) ((0 (:seq :int) 1 :int) (/ w 2) :vary)) :accept nil :never (101 2 679584233) :proposed (101 2 681953971) :always (99 3 687258320))
+proposed 1darc-xfer 597/900 screen on. Sound, wrong, search, charged
+  >=90% coverage on 8/18 families. Full coverage on 3.
+never (176, 27, 13931347229, 13941008902) always (282, 17, 12198099431, 12697097769) screen (252, 29, 12414811533, 12718393439) losses []
+  sound placebo mean 246.284 range95 [237, 255] fraction at least as good 0.13219
+  wrong placebo mean 20.349 range95 [16, 25] fraction at least as good 1.00000
+  search placebo mean 12782499512.200 range95 [12627243201, 12940750886] fraction at least as good 0.00010
+  charged placebo mean 13116665025.246 range95 [12989232348, 13247432964] fraction at least as good 0.00010
+admit 1darc-xfer 136/900 screen on. Sound, wrong, search, charged
+  >=90% coverage on 2/18 families. Full coverage on 0.
+never (176, 27, 13931347229, 13941008902) always (282, 17, 12198099431, 12697097769) screen (176, 27, 13932724221, 13942385894) losses []
+  sound placebo mean 192.055 range95 [186, 199] fraction at least as good 1.00000
+  wrong placebo mean 25.463 range95 [22, 28] fraction at least as good 0.89361
+  search placebo mean 13669106820.219 range95 [13539077109, 13787278180] fraction at least as good 1.00000
+  charged placebo mean 13752686994.090 range95 [13646582663, 13848993968] fraction at least as good 1.00000
+proposed eclist 1/217 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/56 families. Full coverage on 0.
+never (169, 7, 1334052426, 1338325154) always (165, 8, 1392475866, 1397330973) screen (169, 7, 1334065641, 1338338369) losses []
+  sound placebo mean 168.982 range95 [169, 169] fraction at least as good 0.98190
+  wrong placebo mean 7.004 range95 [7, 7] fraction at least as good 0.99140
+  search placebo mean 1334390572.151 range95 [1330502027, 1344448696] fraction at least as good 0.61734
+  charged placebo mean 1338666174.533 range95 [1334815979, 1348721424] fraction at least as good 0.60994
+admit eclist 0/217 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/56 families. Full coverage on 0.
+never (169, 7, 1334052426, 1338325154) always (165, 8, 1392475866, 1397330973) screen (169, 7, 1334052426, 1338325154) losses []
+  sound placebo mean 169.000 range95 [169, 169] fraction at least as good 1.00000
+  wrong placebo mean 7.000 range95 [7, 7] fraction at least as good 1.00000
+  search placebo mean 1334052426.000 range95 [1334052426, 1334052426] fraction at least as good 1.00000
+  charged placebo mean 1338325154.000 range95 [1338325154, 1338325154] fraction at least as good 1.00000
+proposed lf250 6/250 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/3 families. Full coverage on 0.
+never (127, 6, 6345741341, 6351848358) always (112, 11, 6538769821, 6549091755) screen (127, 6, 6348190802, 6354297819) losses []
+  sound placebo mean 126.653 range95 [125, 128] fraction at least as good 0.67033
+  wrong placebo mean 6.113 range95 [6, 7] fraction at least as good 0.87121
+  search placebo mean 6350436623.016 range95 [6323657160, 6367631018] fraction at least as good 0.46555
+  charged placebo mean 6356643058.473 range95 [6329903220, 6373876618] fraction at least as good 0.46685
+admit lf250 0/250 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/3 families. Full coverage on 0.
+never (127, 6, 6345741341, 6351848358) always (112, 11, 6538769821, 6549091755) screen (127, 6, 6345741341, 6351848358) losses []
+  sound placebo mean 127.000 range95 [127, 127] fraction at least as good 1.00000
+  wrong placebo mean 6.000 range95 [6, 6] fraction at least as good 1.00000
+  search placebo mean 6345741341.000 range95 [6345741341, 6345741341] fraction at least as good 1.00000
+  charged placebo mean 6351848358.000 range95 [6351848358, 6351848358] fraction at least as good 1.00000
+all elapsed 194.414s

@@ -1,0 +1,34 @@
+sygus dr-name unsolved 20000000 20000000 |  | 
+sygus phone-1-long-repeat sound 8740 8740 | (tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4)))) | 
+sygus phone-7 sound 92149 92149 | (tabulate (+ 0 3) (lambda (v0) (at x0 (+ (+ v0 (length x0)) -7)))) | 
+sygus univ-4-long-repeat unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-1c-7 unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-1c-37 unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-mc-17 underdetermined-with-a-fit 145170 145170 | (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0) | 
+1darc 1d-denoising-mc-47 sound 2486865 2486865 | (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0) | 
+1darc 1d-fill-27 unsolved 20000000 20000000 |  | 
+1darc 1d-flip-7 unsolved 20000000 20000000 |  | 
+1darc 1d-flip-37 unsolved 20000000 20000000 |  | 
+1darc 1d-hollow-17 unsolved 20000000 20000000 |  | 
+1darc 1d-hollow-47 unsolved 20000000 20000000 |  | 
+1darc 1d-mirror-27 unsolved 20000000 20000000 |  | 
+1darc 1d-move-1p-7 sound 2294 2294 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0))) | 
+1darc 1d-move-1p-37 sound 2998 2998 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0))) | 
+1darc 1d-move-2p-17 sound 5889 5889 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0))) | 
+1darc 1d-move-2p-47 sound 8221 8221 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0))) | 
+1darc 1d-move-2p-dp-27 unsolved 20000000 20000000 |  | 
+1darc 1d-move-3p-7 sound 2420 2420 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0))) | 
+1darc 1d-move-3p-37 sound 3688 3688 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0))) | 
+1darc 1d-move-dp-17 unsolved 20000000 20000000 |  | 
+1darc 1d-move-dp-47 unsolved 20000000 20000000 |  | 
+1darc 1d-padded-fill-27 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-1c-7 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-1c-37 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-mc-17 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-mc-47 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cmp-27 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cnt-7 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cnt-37 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-oe-17 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-oe-47 unsolved 20000000 20000000 |  | 
+1darc 1d-scale-dp-27 impostor 1159105 1159105 | (scan 1 (lambda (v0 v1) (if (< (at x0 v1) v0) v1 (at x0 v1))) x0) | 

@@ -80,7 +80,13 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
            (as-cost (max 1 (/ (integer-code-bits value) (integer-code-bits 1)))))
           (t 1d0))))
 
-(defun const (value type) (intern-term (list :const value type) :const value nil type))
+(defun const (value type)
+  (unless (value-of-type-p value type)
+    (error "Invalid literal ~s for ~s" value type))
+  ;; Re-reading a named function may allocate a fresh strictness
+  ;; wrapper around the same operator. The wrapper is immaterial.
+  (let ((key (or (and (fn-type-p type) (fnval-operator value)) value)))
+    (intern-term (list :const key type) :const value nil type)))
 (defun hole (name type) (intern-term (list :hole name type) :hole name nil type))
 
 (defun app-op (op args)
@@ -95,6 +101,10 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
   "The function of the variables PARAMS whose value is BODY. The binder adds no size of its own."
   (intern-term (list* :lam (term-id body) (mapcar #'term-id params)) :lam params (list body)
                (fn-type (mapcar #'term-type params) (term-type body))))
+
+(defun tree-size-of-code (x)
+  "Number of atoms in an external program, including the list terminators."
+  (if (consp x) (+ (tree-size-of-code (car x)) (tree-size-of-code (cdr x))) 1))
 
 (defun term-size (term)
   "The cost of TERM under the prices in force: the sum of the prices of its nodes. An operator
@@ -111,6 +121,41 @@ binder nothing. A sub-term that occurs twice is counted twice."
 (defun false () (const nil :bool))
 
 (defun term-body (term) (first (term-args term)))
+
+;;; In addition to direct calls a program may carry a named operator as
+;;; a value, including inside a tuple or sequence. A function supplied
+;;; as input need not be a literal. See "When a constant can call code"
+;;; in docs/v2_reflective_search.md.
+(defun literal-operator (value type)
+  (let ((op (fnval-operator value)))
+    (unless (and op (eq (op-name op) (fnval-name value)) (value-of-type-p value type))
+      (error "Expected a named operator of type ~s" type))
+    op))
+
+(defun term-definitions (term &key direct)
+  "Precise overloads in TERM. By default include compiled dependencies."
+  (let ((seen nil))
+    (labels ((note (op)
+               (let ((def (op-def op)))
+                 (pushnew def seen)
+                 (unless direct (dolist (dep (opdef-requires def)) (pushnew dep seen)))))
+             (literal (value type)
+               (case (type-kind type)
+                 (:fn (note (literal-operator value type)))
+                 (:tuple (mapc #'literal value (rest type)))
+                 (:seq (map nil (lambda (v) (literal v (second type))) value))
+                 (:term (walk value))))
+             (walk (tm)
+               (case (term-kind tm)
+                 (:app (note (term-head tm)))
+                 (:const (literal (term-head tm) (term-type tm))))
+               (mapc #'walk (term-args tm))))
+      (walk term))
+    seen))
+
+(defun term-in-scope-p (term)
+  ;; IN-SCOPE-P validates each head and its complete implementation.
+  (every #'in-scope-p (term-definitions term :direct t)))
 
 ;;; Two other sizes of a term, beside the count of its nodes as a tree (TERM-SIZE). A term is
 ;;; stored once, so a sub-term that occurs twice in a term is one object, and the term is a
@@ -191,19 +236,22 @@ substitution, so the operator is looked up again."
 ;;; Written form: an integer for a numeric constant, TRUE and FALSE, (seq v1 v2 ...) for a
 ;;; constant sequence, a symbol for a variable, ?name for a hole, (lambda (p1 p2) body),
 ;;; (operator arg ...), and (quote term) for a term that is a constant.
+;;; An input sharing a Boolean literal's name is written (:var true) or
+;;; (:var false). The unescaped literals keep their usual meaning.
 
 (defun value->sexp (value type)
   (case (type-kind type)
     (:bool (if value 'true 'false))
     (:seq (cons 'seq (map 'list (lambda (v) (value->sexp v (second type))) value)))
     (:tuple (cons 'tuple (mapcar #'value->sexp value (rest type))))
-    (:fn (fnval-name value))
+    (:fn (list :fn (op-name (literal-operator value type)) type))
     (:term (list 'quote (term->sexp value)))
     (t value)))
 
+(declaim (ftype function primitive-fnval))
+
 (defun sexp->value (sexp type)
-  "The value of TYPE that is written SEXP: what VALUE->SEXP writes, read back. A function has no
-written form that can be read."
+  "The value of TYPE that VALUE->SEXP writes. Only named functions can be read."
   (flet ((bad () (error "~s is not written as a value of type ~s" sexp type)))
     (case (type-kind type)
       (:bool (cond ((eq sexp 'true) t) ((eq sexp 'false) nil) (t (bad))))
@@ -213,12 +261,18 @@ written form that can be read."
                            (= (length (rest sexp)) (length (rest type))))
                 (bad))
               (mapcar #'sexp->value (rest sexp) (rest type)))
+      (:fn (unless (and (consp sexp) (eq (car sexp) :fn) (= 3 (length sexp))
+                        (equal type (third sexp))) (bad))
+           (let ((value (apply #'primitive-fnval (second sexp) (second type))))
+             (literal-operator value type)
+             value))
       ((:int :gf) (if (integerp sexp) sexp (bad)))
       (t (bad)))))
 
 (defun term->sexp (term)
   (ecase (term-kind term)
-    (:var (term-head term))
+    (:var (if (member (term-head term) '(true false))
+              (list :var (term-head term)) (term-head term)))
     (:hole (term-head term))
     (:const (value->sexp (term-head term) (term-type term)))
     (:lam `(lambda ,(mapcar #'term-head (term-head term)) ,(term->sexp (term-body term))))
@@ -246,6 +300,15 @@ a constant sequence, whose elements may be of any type."
         ((atom pattern) pattern)
         (t (mapcar (lambda (p) (partial-substitute p bindings)) pattern))))
 
+(defun parse-identifier (name env &optional expected allow-hole)
+  (let ((bound (assoc name env)))
+    (cond (bound (var name (cdr bound)))
+          ((and allow-hole (type-variable-p name))
+           (unless (and expected (ground-type-p expected))
+             (error "A hole needs a known type: ~a" name))
+           (hole name expected))
+          (t (error "Unbound variable ~a" name)))))
+
 (defun parse-term (sexp env &optional expected)
   "The term written as SEXP. ENV is an alist from variable names to types. EXPECTED, when given,
 is the type the term should have, possibly with type variables left in it; it decides the type
@@ -255,13 +318,15 @@ of a numeric literal and the parameter types of a lambda."
                          expected :int)))
         ((eq sexp 'true) (true))
         ((eq sexp 'false) (false))
-        ((symbolp sexp)
-         (let ((bound (assoc sexp env)))
-           (cond (bound (var sexp (cdr bound)))
-                 ((type-variable-p sexp)
-                  (hole sexp (if (and expected (ground-type-p expected)) expected
-                                 (error "A hole needs a known type: ~a" sexp))))
-                 (t (error "Unbound variable ~a" sexp)))))
+        ((symbolp sexp) (parse-identifier sexp env expected t))
+        ((eq :fn (first sexp))
+         (let ((type (third sexp)))
+           (unless (and (fn-type-p type) (= 3 (length type)) (ground-type-p type))
+             (error "Expected a concrete function type"))
+           (const (sexp->value sexp type) type)))
+        ((eq :var (first sexp))
+         (destructuring-bind (name) (rest sexp)
+           (parse-identifier name env)))
         ((eq 'seq (first sexp))
          ;; a constant sequence, at the type its context expects, or of integers when none is known
          (let ((type (if (and expected (seq-type-p expected) (ground-type-p expected))

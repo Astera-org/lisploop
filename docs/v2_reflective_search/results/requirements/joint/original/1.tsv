@@ -1,0 +1,289 @@
+id	kind	size	method	status	level	price	work	tests	starts	read	closed	links	splits	calls	near	wide	judge	first	second
+2	call	9	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	call	9	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	call	9	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	call	9	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	fold	9	joint	fit	7	7.0d0	324881	801	0	5994	800	48771	3990	34238	96	96	3364	(- (length xs) 1)	(- x s)
+2	fold	9	reset	fit	7	7.0d0	396697	1413	0	10502	1412	49819	3990	34251	96	96	3364	(- (length xs) 1)	(- x s)
+2	fold	9	serial	fit	3	7	354008	1216	235	7618	1215	55211	6057	36700	96	96	3364	(- (length xs) 1)	(- x s)
+2	fold	9	distinct	fit	3	7	297306	799	34	5071	798	48500	3988	33940	96	96	3364	(- (length xs) 1)	(- x s)
+2	each	9	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	each	9	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	each	9	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+2	each	9	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	fold	8	joint	fit	6	6.0d0	96164	310	0	2246	309	12928	1134	8954	96	96	3156	(at xs 1)	(- s x)
+6	fold	8	reset	fit	6	6.0d0	108270	417	0	2988	416	13176	1134	8955	96	96	3156	(at xs 1)	(- s x)
+6	fold	8	serial	fit	3	6	148006	607	114	3639	606	21428	2314	14200	96	96	3156	(at xs 1)	(- s x)
+6	fold	8	distinct	fit	3	6	126547	452	23	2742	451	18717	1711	12820	96	96	3156	(at xs 1)	(- s x)
+6	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+6	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	call	7	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	call	7	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	call	7	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	call	7	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	fold	7	joint	fit	6	6.0d0	111894	355	0	2577	354	15189	1289	10530	96	96	4318	1	(+ s (+ x 1))
+10	fold	7	reset	fit	6	6.0d0	125207	471	0	3385	470	15485	1289	10531	96	96	4318	1	(+ s (+ x 1))
+10	fold	7	serial	fit	5	6	104087	395	114	2436	394	15434	1508	10442	96	96	4318	1	(+ s (+ x 1))
+10	fold	7	distinct	fit	5	6	103115	360	23	2232	359	15132	1316	10442	96	96	4318	1	(+ s (+ x 1))
+10	each	7	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	each	7	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	each	7	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+10	each	7	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	call	10	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	call	10	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	call	10	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	call	10	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	fold	10	joint	fit	8	8.0d0	635054	1466	0	10465	1465	97495	5135	72949	96	96	3364	(- 1 (at xs 0))	(+ s x)
+14	fold	10	reset	fit	8	8.0d0	726546	2188	0	15536	2187	100931	5135	74268	96	96	3364	(- 1 (at xs 0))	(+ s x)
+14	fold	10	serial	memory	3	0	2446423	6618	1299	39723	6618	400001	21587	299005	0	0	0	nil	nil
+14	fold	10	distinct	fit	3	8	2098225	4862	57	29404	4861	342849	14074	262472	96	96	3364	(- 1 (at xs 0))	(+ s x)
+14	each	10	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	each	10	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	each	10	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+14	each	10	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	call	10	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	call	10	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	call	10	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	call	10	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	fold	10	joint	fit	8	8.0d0	978094	2127	0	15066	2126	152897	6654	115951	96	96	3364	(- 1 (at xs 0))	(- s x)
+18	fold	10	reset	fit	8	8.0d0	1086952	2923	0	20632	2922	158517	6654	118455	96	96	3364	(- 1 (at xs 0))	(- s x)
+18	fold	10	serial	memory	5	0	2446789	6615	1299	39488	6615	400001	20855	299993	0	0	0	nil	nil
+18	fold	10	distinct	fit	3	8	2124228	4906	57	29492	4905	347786	14225	266240	96	96	3364	(- 1 (at xs 0))	(- s x)
+18	each	10	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	each	10	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	each	10	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+18	each	10	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	call	9	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	call	9	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	call	9	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	call	9	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	fold	9	joint	memory	9	0	2496479	4873	0	35035	4873	400001	14783	309029	0	0	0	nil	nil
+22	fold	9	reset	memory	9	0	2703658	6874	0	49223	6874	400001	14392	305026	0	0	0	nil	nil
+22	fold	9	serial	memory	3	0	2455130	6677	1299	40460	6677	400001	21881	299050	0	0	0	nil	nil
+22	fold	9	distinct	memory	8	0	2547995	5419	86	33040	5419	400001	16477	307090	0	0	0	nil	nil
+22	each	9	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	each	9	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	each	9	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+22	each	9	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	fold	8	joint	fit	7	7.0d0	262540	633	0	4457	632	40741	2992	29005	96	96	4526	(length xs)	(+ s (+ x 1))
+26	fold	8	reset	fit	7	7.0d0	322546	1166	0	8114	1165	41689	2992	29018	96	96	4526	(length xs)	(+ s (+ x 1))
+26	fold	8	serial	fit	5	7	297419	1104	235	6567	1103	45317	4806	30359	96	96	4526	(length xs)	(+ s (+ x 1))
+26	fold	8	distinct	fit	5	7	252043	687	34	4122	686	41044	3181	28982	96	96	4526	(length xs)	(+ s (+ x 1))
+26	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+26	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	call	10	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	call	10	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	call	10	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	call	10	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	fold	10	joint	memory	9	0	2500028	4822	0	35288	4822	400001	15028	307957	0	0	0	nil	nil
+30	fold	10	reset	memory	9	0	2711044	6847	0	49889	6847	400001	14618	303599	0	0	0	nil	nil
+30	fold	10	serial	memory	3	0	2473508	6846	1299	42051	6846	400001	22679	297389	0	0	0	nil	nil
+30	fold	10	distinct	memory	8	0	2549831	5385	86	33323	5385	400001	16620	306413	0	0	0	nil	nil
+30	each	10	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	each	10	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	each	10	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+30	each	10	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	call	10	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	call	10	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	call	10	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	call	10	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	fold	10	joint	memory	9	0	2475318	4850	0	33522	4850	400001	14053	309897	0	0	0	nil	nil
+34	fold	10	reset	memory	9	0	2683285	6925	0	47781	6925	400001	13643	305448	0	0	0	nil	nil
+34	fold	10	serial	memory	3	0	2468311	6969	1299	40981	6969	400001	22434	298049	0	0	0	nil	nil
+34	fold	10	distinct	memory	8	0	2540574	5424	86	31988	5424	400001	16012	307973	0	0	0	nil	nil
+34	each	10	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	each	10	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	each	10	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+34	each	10	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	call	7	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	call	7	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	call	7	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	call	7	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	fold	7	joint	fit	3	3.0d0	2020	7	0	134	6	103	46	1	96	96	1786	(length xs)	s
+38	fold	7	reset	fit	3	3.0d0	2647	13	0	176	12	103	46	1	96	96	1786	(length xs)	s
+38	fold	7	serial	fit	1	3	1577	7	3	112	6	90	44	0	96	96	1786	(length xs)	s
+38	fold	7	distinct	fit	1	3	1625	7	3	112	6	90	44	0	96	96	1786	(length xs)	s
+38	each	7	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	each	7	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	each	7	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+38	each	7	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	fold	8	joint	fit	8	8.0d0	1607569	3443	0	24683	3442	252416	9212	195290	96	96	4526	(at xs 1)	(+ s (+ x 1))
+42	fold	8	reset	fit	8	8.0d0	1751170	4424	0	31585	4423	262070	9212	199911	96	96	4526	(at xs 1)	(+ s (+ x 1))
+42	fold	8	serial	fit	5	8	2371915	6384	1299	38591	6383	387885	20307	290793	96	96	4526	(at xs 1)	(+ s (+ x 1))
+42	fold	8	distinct	fit	5	8	2025708	4600	57	27959	4599	332047	13028	255013	96	96	4526	(at xs 1)	(+ s (+ x 1))
+42	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+42	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	fold	8	joint	fit	8	8.0d0	1030743	2254	0	15992	2253	161306	6821	123718	96	96	4526	(at xs 0)	(+ 1 (- x s))
+46	fold	8	reset	fit	8	8.0d0	1144468	3083	0	21872	3082	167447	6821	126542	96	96	4526	(at xs 0)	(+ 1 (- x s))
+46	fold	8	serial	fit	5	8	2381014	6427	1299	38718	6426	388298	20340	291491	96	96	4526	(at xs 0)	(+ 1 (- x s))
+46	fold	8	distinct	fit	5	8	2033351	4646	57	28065	4645	332241	13016	255583	96	96	4526	(at xs 0)	(+ 1 (- x s))
+46	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+46	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	call	7	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	call	7	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	call	7	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	call	7	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	fold	7	joint	fit	7	7.0d0	228399	542	0	3795	541	35835	2703	25401	96	96	4526	(length xs)	(+ s (- 1 x))
+50	fold	7	reset	fit	7	7.0d0	286136	1060	0	7331	1059	36678	2703	25414	96	96	4526	(length xs)	(+ s (- 1 x))
+50	fold	7	serial	fit	5	7	266523	1013	235	6002	1012	40423	4527	26757	96	96	4526	(length xs)	(+ s (- 1 x))
+50	fold	7	distinct	fit	5	7	221147	596	34	3557	595	36150	2902	25380	96	96	4526	(length xs)	(+ s (- 1 x))
+50	each	7	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	each	7	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	each	7	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+50	each	7	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	fold	8	joint	fit	8	8.0d0	1049355	2343	0	16270	2342	163981	6676	125840	96	96	4526	(at xs 1)	(+ s (- s x))
+54	fold	8	reset	fit	8	8.0d0	1160961	3175	0	21971	3174	170177	6676	128689	96	96	4526	(at xs 1)	(+ s (- s x))
+54	fold	8	serial	fit	5	8	2288032	6252	1299	36869	6251	372980	19448	280160	96	96	4526	(at xs 1)	(+ s (- s x))
+54	fold	8	distinct	fit	5	8	1947125	4468	57	26411	4467	317991	12232	244996	96	96	4526	(at xs 1)	(+ s (- s x))
+54	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+54	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	call	7	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	call	7	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	call	7	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	call	7	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	fold	7	joint	fit	7	7.0d0	320670	700	0	5506	699	49150	3802	34503	96	96	4526	(length xs)	(- x (+ s 1))
+58	fold	7	reset	fit	7	7.0d0	394414	1267	0	9833	1266	50346	3802	34518	96	96	4526	(length xs)	(- x (+ s 1))
+58	fold	7	serial	fit	5	7	345188	1153	235	7925	1152	52960	5453	35506	96	96	4526	(length xs)	(- x (+ s 1))
+58	fold	7	distinct	fit	5	7	293643	736	34	4919	735	48446	3686	34033	96	96	4526	(length xs)	(- x (+ s 1))
+58	each	7	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	each	7	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	each	7	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+58	each	7	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	call	10	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	call	10	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	call	10	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	call	10	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	fold	10	joint	memory	9	0	2473969	4848	0	33449	4848	400001	14007	309992	0	0	0	nil	nil
+62	fold	10	reset	memory	9	0	2682481	6932	0	47729	6932	400001	13614	305401	0	0	0	nil	nil
+62	fold	10	serial	memory	3	0	2469605	6994	1299	41052	6994	400001	22480	297974	0	0	0	nil	nil
+62	fold	10	distinct	memory	8	0	2540489	5428	86	31968	5428	400001	15995	307939	0	0	0	nil	nil
+62	each	10	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	each	10	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	each	10	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+62	each	10	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	call	9	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	call	9	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	call	9	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	call	9	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	fold	9	joint	memory	9	0	2514693	4965	0	37043	4965	400001	16075	306785	0	0	0	nil	nil
+66	fold	9	reset	memory	8	0	2661115	6283	0	47311	6283	400001	15080	302196	0	0	0	nil	nil
+66	fold	9	serial	memory	5	0	2404421	5861	1299	38071	5861	400001	20578	300363	0	0	0	nil	nil
+66	fold	9	distinct	memory	8	0	2518527	5227	86	33085	5227	400001	17067	305245	0	0	0	nil	nil
+66	each	9	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	each	9	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	each	9	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+66	each	9	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	fold	8	joint	fit	8	8.0d0	2139669	4190	0	30954	4189	343207	12248	264934	96	96	4526	(length xs)	(if (= x 1) x s)
+70	fold	8	reset	fit	8	8.0d0	2329958	5369	0	39802	5368	356256	12248	271146	96	96	4526	(length xs)	(if (= x 1) x s)
+70	fold	8	serial	fit	6	8	2098078	5073	1299	32706	5072	348668	17373	263416	96	96	4526	(length xs)	(if (= x 1) x s)
+70	fold	8	distinct	fit	6	8	2006493	4155	57	26153	4154	335245	11997	258920	96	96	4526	(length xs)	(if (= x 1) x s)
+70	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+70	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	fold	8	joint	fit	7	7.0d0	176214	497	0	4678	496	23252	2162	15985	96	96	4318	0	(if (= s x) 1 x)
+74	fold	8	reset	fit	7	7.0d0	207066	717	0	7066	716	23735	2162	15998	96	96	4318	0	(if (= s x) 1 x)
+74	fold	8	serial	fit	6	7	235354	970	235	9462	969	28055	4037	17504	96	96	4318	0	(if (= s x) 1 x)
+74	fold	8	distinct	fit	6	7	170625	553	34	4280	552	23645	2318	16055	96	96	4318	0	(if (= s x) 1 x)
+74	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+74	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	fold	8	joint	fit	8	8.0d0	1872879	3972	0	28194	3971	294746	10570	228710	96	96	4526	(length xs)	(if (< s x) 1 s)
+78	fold	8	reset	fit	8	8.0d0	2032630	5024	0	36097	5023	305641	10570	234009	96	96	4526	(length xs)	(if (< s x) 1 s)
+78	fold	8	serial	fit	6	8	1905623	4980	1299	31422	4979	308330	15975	233150	96	96	4526	(length xs)	(if (< s x) 1 s)
+78	fold	8	distinct	fit	6	8	1816791	4069	57	24582	4068	295446	10979	228697	96	96	4526	(length xs)	(if (< s x) 1 s)
+78	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+78	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	fold	8	joint	fit	7	7.0d0	157090	475	0	3434	474	21768	1881	15159	86	96	4318	0	(if (< x 0) s x)
+82	fold	8	reset	fit	7	7.0d0	180702	687	0	4890	686	22221	1881	15172	86	96	4318	0	(if (< x 0) s x)
+82	fold	8	serial	fit	6	7	205081	973	235	5870	972	26896	3797	16833	86	96	4318	0	(if (< x 0) s x)
+82	fold	8	distinct	fit	6	7	159495	556	34	3407	555	22614	2169	15453	86	96	4318	0	(if (< x 0) s x)
+82	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+82	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	call	9	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	call	9	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	call	9	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	call	9	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	fold	9	joint	memory	9	0	2569515	4851	0	42690	4851	400001	16345	308883	0	0	0	nil	nil
+86	fold	9	reset	memory	8	0	2743521	6172	0	57331	6172	400001	15621	304034	0	0	0	nil	nil
+86	fold	9	serial	memory	5	0	2517848	5718	1299	52542	5718	400001	20466	303130	0	0	0	nil	nil
+86	fold	9	distinct	memory	8	0	2573068	5132	86	38737	5132	400001	17349	306836	0	0	0	nil	nil
+86	each	9	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	each	9	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	each	9	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+86	each	9	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	fold	8	joint	fit	8	8.0d0	1871630	3970	0	28096	3969	294675	10564	228669	96	96	4526	(length xs)	(if (< s x) 0 s)
+90	fold	8	reset	fit	8	8.0d0	2031375	5022	0	35999	5021	305570	10564	233968	96	96	4526	(length xs)	(if (< s x) 0 s)
+90	fold	8	serial	fit	6	8	1904544	4978	1299	31340	4977	308261	15970	233110	96	96	4526	(length xs)	(if (< s x) 0 s)
+90	fold	8	distinct	fit	6	8	1815712	4067	57	24500	4066	295377	10974	228657	96	96	4526	(length xs)	(if (< s x) 0 s)
+90	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+90	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	call	8	joint	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	call	8	reset	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	call	8	serial	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	call	8	distinct	unsupported	0	0	2	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	fold	8	joint	fit	7	7.0d0	169966	480	0	4032	479	23139	2117	16018	96	96	4318	0	(if (< s 0) 0 x)
+94	fold	8	reset	fit	7	7.0d0	197815	691	0	6023	690	23618	2117	16031	96	96	4318	0	(if (< s 0) 0 x)
+94	fold	8	serial	fit	6	7	228870	964	235	8219	963	28280	4167	17646	96	96	4318	0	(if (< s 0) 0 x)
+94	fold	8	distinct	fit	6	7	167919	547	34	3907	546	23665	2330	16140	96	96	4318	0	(if (< s 0) 0 x)
+94	each	8	joint	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	each	8	reset	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	each	8	serial	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil
+94	each	8	distinct	unsupported	0	0	6	0	0	0	0	0	0	0	0	0	0	nil	nil

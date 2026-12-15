@@ -1,0 +1,481 @@
+suite	dictionary	i	name	verdict	work	paid	checks	size	near	far	judge	length	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+call	cold	3	example	sound	9767	11906	342	7	96	96	576	6	guarded	leaf	2256	0	1	3438	18	0	0	2	0	1	0	0	0	0	(* (+ y (length xs)) -1)
+call	cold	3	example	sound	9777	11916	342	7	96	96	576	6	source	leaf	2256	0	1	3448	18	0	0	2	0	1	0	0	0	0	(* (+ y (length xs)) -1)
+call	cold	3	example	sound	9777	11916	342	7	96	96	576	6	source-control	leaf	2256	0	1	3448	18	0	0	2	0	1	0	0	0	0	(* (+ y (length xs)) -1)
+call	cold	3	example	sound	9777	11916	342	7	96	96	576	6	source-full	leaf	2256	0	1	3448	18	0	0	2	0	1	0	0	0	0	(* (+ y (length xs)) -1)
+call	cold	3	example	sound	9777	11916	342	7	96	96	576	6	source-ambient	leaf	2256	0	1	3448	18	0	0	2	0	1	0	0	0	0	(* (+ y (length xs)) -1)
+fold	cold	3	example	sound	164696	169046	4328	7	96	96	4074	8	guarded	fold	42400	144	1	62686	217	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	3	example	sound	164703	169053	4328	7	96	96	4074	8	source	fold	42400	144	1	62693	217	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	3	example	sound	164703	169053	4328	7	96	96	4074	8	source-control	fold	42400	144	1	62693	217	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	3	example	sound	164703	169053	4328	7	96	96	4074	8	source-full	fold	42400	144	1	62693	217	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	3	example	sound	164703	169053	4328	7	96	96	4074	8	source-ambient	fold	42400	144	1	62693	217	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+each	cold	3	example	sound	115580	126635	1874	7	96	96	5368	9	guarded	scan	52602	0	1	22451	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+each	cold	3	example	sound	115592	126647	1874	7	96	96	5368	9	source	scan	52605	0	1	22460	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+each	cold	3	example	sound	115592	126647	1874	7	96	96	5368	9	source-control	scan	52605	0	1	22460	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+each	cold	3	example	sound	115592	126647	1874	7	96	96	5368	9	source-full	scan	52605	0	1	22460	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+each	cold	3	example	sound	115592	126647	1874	7	96	96	5368	9	source-ambient	scan	52605	0	1	22460	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+call	cold	6	example	sound	5933	6788	216	8	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	(- (at xs 1) y)
+call	cold	6	example	sound	5941	6796	216	8	96	96	384	5	source	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(- (at xs 1) y)
+call	cold	6	example	sound	5941	6796	216	8	96	96	384	5	source-control	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(- (at xs 1) y)
+call	cold	6	example	sound	5941	6796	216	8	96	96	384	5	source-full	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(- (at xs 1) y)
+call	cold	6	example	sound	5941	6796	216	8	96	96	384	5	source-ambient	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(- (at xs 1) y)
+fold	cold	6	example	unsolved	5000000	5000000	76540	8	0	0	0	0	guarded	nil	2454828	0	1	1284651	3014	0	0	6	0	1	0	0	0	0	none
+fold	cold	6	example	unsolved	5000000	5000000	76540	8	0	0	0	0	source	nil	2454818	0	1	1284661	3014	0	0	6	0	1	0	0	0	0	none
+fold	cold	6	example	unsolved	5000000	5000000	76540	8	0	0	0	0	source-control	nil	2454818	0	1	1284661	3014	0	0	6	0	1	0	0	0	0	none
+fold	cold	6	example	unsolved	5000000	5000000	76540	8	0	0	0	0	source-full	nil	2454818	0	1	1284661	3014	0	0	6	0	1	0	0	0	0	none
+fold	cold	6	example	unsolved	5000000	5000000	76540	8	0	0	0	0	source-ambient	nil	2454818	0	1	1284661	3014	0	0	6	0	1	0	0	0	0	none
+each	cold	6	example	sound	50467	54795	636	8	96	96	4074	8	guarded	scan	20524	0	1	2210	11	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+each	cold	6	example	sound	50476	54804	636	8	96	96	4074	8	source	scan	20524	0	1	2219	11	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+each	cold	6	example	sound	50476	54804	636	8	96	96	4074	8	source-control	scan	20524	0	1	2219	11	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+each	cold	6	example	sound	50476	54804	636	8	96	96	4074	8	source-full	scan	20524	0	1	2219	11	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+each	cold	6	example	sound	50476	54804	636	8	96	96	4074	8	source-ambient	scan	20524	0	1	2219	11	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+call	cold	9	example	sound	10141	12279	402	9	96	96	576	6	guarded	leaf	2257	0	1	3770	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	9	example	sound	10151	12289	402	9	96	96	576	6	source	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	9	example	sound	10151	12289	402	9	96	96	576	6	source-control	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	9	example	sound	10151	12289	402	9	96	96	576	6	source-full	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	9	example	sound	10151	12289	402	9	96	96	576	6	source-ambient	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+fold	cold	9	example	unsolved	5000000	5000000	57778	9	0	0	0	0	guarded	nil	2703790	0	1	959382	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	9	example	unsolved	5000000	5000000	57778	9	0	0	0	0	source	nil	2703784	0	1	959388	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	9	example	unsolved	5000000	5000000	57778	9	0	0	0	0	source-control	nil	2703784	0	1	959388	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	9	example	unsolved	5000000	5000000	57778	9	0	0	0	0	source-full	nil	2703784	0	1	959388	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	9	example	unsolved	5000000	5000000	57778	9	0	0	0	0	source-ambient	nil	2703784	0	1	959388	2207	0	0	6	0	1	0	0	0	0	none
+each	cold	9	example	sound	124920	135975	2124	9	96	96	5368	9	guarded	scan	54322	0	1	23714	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	9	example	sound	124932	135987	2124	9	96	96	5368	9	source	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	9	example	sound	124932	135987	2124	9	96	96	5368	9	source-control	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	9	example	sound	124932	135987	2124	9	96	96	5368	9	source-full	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	9	example	sound	124932	135987	2124	9	96	96	5368	9	source-ambient	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	cold	12	example	sound	102316	104884	3740	8	96	96	768	7	guarded	leaf	46837	0	1	36871	160	0	0	3	0	1	0	0	0	0	(- y (+ (length xs) (length xs)))
+call	cold	12	example	sound	102332	104900	3740	8	96	96	768	7	source	leaf	46843	0	1	36881	160	0	0	3	0	1	0	0	0	0	(- y (+ (length xs) (length xs)))
+call	cold	12	example	sound	102332	104900	3740	8	96	96	768	7	source-control	leaf	46843	0	1	36881	160	0	0	3	0	1	0	0	0	0	(- y (+ (length xs) (length xs)))
+call	cold	12	example	sound	102332	104900	3740	8	96	96	768	7	source-full	leaf	46843	0	1	36881	160	0	0	3	0	1	0	0	0	0	(- y (+ (length xs) (length xs)))
+call	cold	12	example	sound	102332	104900	3740	8	96	96	768	7	source-ambient	leaf	46843	0	1	36881	160	0	0	3	0	1	0	0	0	0	(- y (+ (length xs) (length xs)))
+fold	cold	12	example	unsolved	5000000	5000000	74968	8	0	0	0	0	guarded	nil	2470690	0	1	1290637	2935	0	0	6	0	1	0	0	0	0	none
+fold	cold	12	example	unsolved	5000000	5000000	74968	8	0	0	0	0	source	nil	2470688	0	1	1290643	2935	0	0	6	0	1	0	0	0	0	none
+fold	cold	12	example	unsolved	5000000	5000000	74968	8	0	0	0	0	source-control	nil	2470688	0	1	1290643	2935	0	0	6	0	1	0	0	0	0	none
+fold	cold	12	example	unsolved	5000000	5000000	74968	8	0	0	0	0	source-full	nil	2470688	0	1	1290643	2935	0	0	6	0	1	0	0	0	0	none
+fold	cold	12	example	unsolved	5000000	5000000	74968	8	0	0	0	0	source-ambient	nil	2470688	0	1	1290643	2935	0	0	6	0	1	0	0	0	0	none
+each	cold	12	example	sound	1744114	1757583	11613	8	96	96	6662	10	guarded	scan	1079052	0	1	180715	599	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+each	cold	12	example	sound	1744130	1757599	11613	8	96	96	6662	10	source	scan	1079052	0	1	180723	599	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+each	cold	12	example	sound	1744130	1757599	11613	8	96	96	6662	10	source-control	scan	1079052	0	1	180723	599	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+each	cold	12	example	sound	1744130	1757599	11613	8	96	96	6662	10	source-full	scan	1079052	0	1	180723	599	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+each	cold	12	example	sound	1744130	1757599	11613	8	96	96	6662	10	source-ambient	scan	1079052	0	1	180723	599	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+call	cold	15	example	sound	834	2533	0	7	96	96	384	4	guarded	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+call	cold	15	example	sound	834	2533	0	7	96	96	384	4	source	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+call	cold	15	example	sound	834	2533	0	7	96	96	384	4	source-control	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+call	cold	15	example	sound	834	2533	0	7	96	96	384	4	source-full	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+call	cold	15	example	sound	834	2533	0	7	96	96	384	4	source-ambient	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+fold	cold	15	example	unsolved	5000000	5000000	75889	7	0	0	0	0	guarded	nil	2476544	0	1	1285952	3019	0	0	6	0	1	0	0	0	0	none
+fold	cold	15	example	unsolved	5000000	5000000	75889	7	0	0	0	0	source	nil	2476544	0	1	1285957	3019	0	0	6	0	1	0	0	0	0	none
+fold	cold	15	example	unsolved	5000000	5000000	75889	7	0	0	0	0	source-control	nil	2476544	0	1	1285957	3019	0	0	6	0	1	0	0	0	0	none
+fold	cold	15	example	unsolved	5000000	5000000	75889	7	0	0	0	0	source-full	nil	2476544	0	1	1285957	3019	0	0	6	0	1	0	0	0	0	none
+fold	cold	15	example	unsolved	5000000	5000000	75889	7	0	0	0	0	source-ambient	nil	2476544	0	1	1285957	3019	0	0	6	0	1	0	0	0	0	none
+each	cold	15	example	sound	6489	15066	260	7	96	96	4074	7	guarded	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+each	cold	15	example	sound	6489	15066	260	7	96	96	4074	7	source	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+each	cold	15	example	sound	6489	15066	260	7	96	96	4074	7	source-control	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+each	cold	15	example	sound	6489	15066	260	7	96	96	4074	7	source-full	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+each	cold	15	example	sound	6489	15066	260	7	96	96	4074	7	source-ambient	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+call	cold	18	example	sound	108436	112705	4100	10	96	96	576	7	guarded	leaf	48957	0	1	37964	162	0	0	3	0	1	0	0	0	0	(- 1 (+ y (at xs 0)))
+call	cold	18	example	sound	108464	112733	4100	10	96	96	576	7	source	leaf	48968	0	1	37981	162	0	0	3	0	1	0	0	0	0	(- 1 (+ y (at xs 0)))
+call	cold	18	example	sound	108464	112733	4100	10	96	96	576	7	source-control	leaf	48968	0	1	37981	162	0	0	3	0	1	0	0	0	0	(- 1 (+ y (at xs 0)))
+call	cold	18	example	sound	108464	112733	4100	10	96	96	576	7	source-full	leaf	48968	0	1	37981	162	0	0	3	0	1	0	0	0	0	(- 1 (+ y (at xs 0)))
+call	cold	18	example	sound	108464	112733	4100	10	96	96	576	7	source-ambient	leaf	48968	0	1	37981	162	0	0	3	0	1	0	0	0	0	(- 1 (+ y (at xs 0)))
+fold	cold	18	example	unsolved	5000000	5000000	74334	10	0	0	0	0	guarded	nil	2469669	0	1	1290961	2925	0	0	6	0	1	0	0	0	0	none
+fold	cold	18	example	unsolved	5000000	5000000	74334	10	0	0	0	0	source	nil	2469664	0	1	1290966	2925	0	0	6	0	1	0	0	0	0	none
+fold	cold	18	example	unsolved	5000000	5000000	74334	10	0	0	0	0	source-control	nil	2469664	0	1	1290966	2925	0	0	6	0	1	0	0	0	0	none
+fold	cold	18	example	unsolved	5000000	5000000	74334	10	0	0	0	0	source-full	nil	2469664	0	1	1290966	2925	0	0	6	0	1	0	0	0	0	none
+fold	cold	18	example	unsolved	5000000	5000000	74334	10	0	0	0	0	source-ambient	nil	2469664	0	1	1290966	2925	0	0	6	0	1	0	0	0	0	none
+each	cold	18	example	sound	2206602	2228661	16807	10	96	96	5368	10	guarded	scan	1098552	0	1	226632	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+each	cold	18	example	sound	2206618	2228677	16807	10	96	96	5368	10	source	scan	1098552	0	1	226640	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+each	cold	18	example	sound	2206618	2228677	16807	10	96	96	5368	10	source-control	scan	1098552	0	1	226640	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+each	cold	18	example	sound	2206618	2228677	16807	10	96	96	5368	10	source-full	scan	1098552	0	1	226640	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+each	cold	18	example	sound	2206618	2228677	16807	10	96	96	5368	10	source-ambient	scan	1098552	0	1	226640	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+call	cold	21	example	sound	9771	10845	342	7	96	96	576	6	guarded	leaf	2258	0	1	3528	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -1)
+call	cold	21	example	sound	9781	10855	342	7	96	96	576	6	source	leaf	2258	0	1	3538	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -1)
+call	cold	21	example	sound	9781	10855	342	7	96	96	576	6	source-control	leaf	2258	0	1	3538	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -1)
+call	cold	21	example	sound	9781	10855	342	7	96	96	576	6	source-full	leaf	2258	0	1	3538	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -1)
+call	cold	21	example	sound	9781	10855	342	7	96	96	576	6	source-ambient	leaf	2258	0	1	3538	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -1)
+fold	cold	21	example	unsolved	5000000	5000000	75698	7	0	0	0	0	guarded	nil	2460492	0	1	1285343	2991	0	0	6	0	1	0	0	0	0	none
+fold	cold	21	example	unsolved	5000000	5000000	75698	7	0	0	0	0	source	nil	2460486	0	1	1285349	2991	0	0	6	0	1	0	0	0	0	none
+fold	cold	21	example	unsolved	5000000	5000000	75698	7	0	0	0	0	source-control	nil	2460486	0	1	1285349	2991	0	0	6	0	1	0	0	0	0	none
+fold	cold	21	example	unsolved	5000000	5000000	75698	7	0	0	0	0	source-full	nil	2460486	0	1	1285349	2991	0	0	6	0	1	0	0	0	0	none
+fold	cold	21	example	unsolved	5000000	5000000	75698	7	0	0	0	0	source-ambient	nil	2460486	0	1	1285349	2991	0	0	6	0	1	0	0	0	0	none
+each	cold	21	example	sound	128714	134277	2096	7	96	96	5368	9	guarded	scan	55080	0	1	24731	102	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+each	cold	21	example	sound	128725	134288	2096	7	96	96	5368	9	source	scan	55082	0	1	24740	102	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+each	cold	21	example	sound	128725	134288	2096	7	96	96	5368	9	source-control	scan	55082	0	1	24740	102	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+each	cold	21	example	sound	128725	134288	2096	7	96	96	5368	9	source-full	scan	55082	0	1	24740	102	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+each	cold	21	example	sound	128725	134288	2096	7	96	96	5368	9	source-ambient	scan	55082	0	1	24740	102	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+call	cold	24	example	sound	9533	10607	342	7	96	96	576	6	guarded	leaf	2268	0	1	3496	18	0	0	2	0	1	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	24	example	sound	9543	10617	342	7	96	96	576	6	source	leaf	2268	0	1	3506	18	0	0	2	0	1	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	24	example	sound	9543	10617	342	7	96	96	576	6	source-control	leaf	2268	0	1	3506	18	0	0	2	0	1	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	24	example	sound	9543	10617	342	7	96	96	576	6	source-full	leaf	2268	0	1	3506	18	0	0	2	0	1	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	24	example	sound	9543	10617	342	7	96	96	576	6	source-ambient	leaf	2268	0	1	3506	18	0	0	2	0	1	0	0	0	0	(+ (- y (length xs)) -1)
+fold	cold	24	example	unsolved	5000000	5000000	57704	7	0	0	0	0	guarded	nil	2697712	0	1	957356	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	24	example	unsolved	5000000	5000000	57704	7	0	0	0	0	source	nil	2697706	0	1	957362	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	24	example	unsolved	5000000	5000000	57704	7	0	0	0	0	source-control	nil	2697706	0	1	957362	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	24	example	unsolved	5000000	5000000	57704	7	0	0	0	0	source-full	nil	2697706	0	1	957362	2207	0	0	6	0	1	0	0	0	0	none
+fold	cold	24	example	unsolved	5000000	5000000	57704	7	0	0	0	0	source-ambient	nil	2697706	0	1	957362	2207	0	0	6	0	1	0	0	0	0	none
+each	cold	24	example	sound	114954	120517	2082	7	96	96	5368	9	guarded	scan	52535	0	1	23837	95	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	24	example	sound	114966	120529	2082	7	96	96	5368	9	source	scan	52538	0	1	23846	95	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	24	example	sound	114966	120529	2082	7	96	96	5368	9	source-control	scan	52538	0	1	23846	95	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	24	example	sound	114966	120529	2082	7	96	96	5368	9	source-full	scan	52538	0	1	23846	95	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	24	example	sound	114966	120529	2082	7	96	96	5368	9	source-ambient	scan	52538	0	1	23846	95	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+call	cold	27	example	sound	70106	71183	2850	10	96	96	576	7	guarded	leaf	26820	0	1	30959	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 0)) -1)
+call	cold	27	example	sound	70122	71199	2850	10	96	96	576	7	source	leaf	26826	0	1	30969	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 0)) -1)
+call	cold	27	example	sound	70122	71199	2850	10	96	96	576	7	source-control	leaf	26826	0	1	30969	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 0)) -1)
+call	cold	27	example	sound	70122	71199	2850	10	96	96	576	7	source-full	leaf	26826	0	1	30969	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 0)) -1)
+call	cold	27	example	sound	70122	71199	2850	10	96	96	576	7	source-ambient	leaf	26826	0	1	30969	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 0)) -1)
+fold	cold	27	example	unsolved	5000000	5000000	75636	10	0	0	0	0	guarded	nil	2434621	0	1	1275865	2942	0	0	6	0	1	0	0	0	0	none
+fold	cold	27	example	unsolved	5000000	5000000	75634	10	0	0	0	0	source	nil	2434616	0	1	1275870	2942	0	0	6	0	1	0	0	0	0	none
+fold	cold	27	example	unsolved	5000000	5000000	75634	10	0	0	0	0	source-control	nil	2434616	0	1	1275870	2942	0	0	6	0	1	0	0	0	0	none
+fold	cold	27	example	unsolved	5000000	5000000	75634	10	0	0	0	0	source-full	nil	2434616	0	1	1275870	2942	0	0	6	0	1	0	0	0	0	none
+fold	cold	27	example	unsolved	5000000	5000000	75634	10	0	0	0	0	source-ambient	nil	2434616	0	1	1275870	2942	0	0	6	0	1	0	0	0	0	none
+each	cold	27	example	sound	1913802	1919385	16567	10	96	96	5368	10	guarded	scan	913640	0	1	225944	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)
+each	cold	27	example	sound	1913810	1919393	16567	10	96	96	5368	10	source	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)
+each	cold	27	example	sound	1913810	1919393	16567	10	96	96	5368	10	source-control	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)
+each	cold	27	example	sound	1913810	1919393	16567	10	96	96	5368	10	source-full	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)
+each	cold	27	example	sound	1913810	1919393	16567	10	96	96	5368	10	source-ambient	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)
+call	cold	30	example	sound	1604748	1613731	67669	10	96	96	768	9	guarded	leaf	674905	0	1	693054	2041	0	0	5	0	1	0	0	0	0	(+ y (+ (at xs 0) (at xs 1)))
+call	cold	30	example	sound	1604790	1613773	67669	10	96	96	768	9	source	leaf	674920	0	1	693081	2041	0	0	5	0	1	0	0	0	0	(+ y (+ (at xs 0) (at xs 1)))
+call	cold	30	example	sound	1604790	1613773	67669	10	96	96	768	9	source-control	leaf	674920	0	1	693081	2041	0	0	5	0	1	0	0	0	0	(+ y (+ (at xs 0) (at xs 1)))
+call	cold	30	example	sound	1604790	1613773	67669	10	96	96	768	9	source-full	leaf	674920	0	1	693081	2041	0	0	5	0	1	0	0	0	0	(+ y (+ (at xs 0) (at xs 1)))
+call	cold	30	example	sound	1604790	1613773	67669	10	96	96	768	9	source-ambient	leaf	674920	0	1	693081	2041	0	0	5	0	1	0	0	0	0	(+ y (+ (at xs 0) (at xs 1)))
+fold	cold	30	example	unsolved	5000000	5000000	78612	10	0	0	0	0	guarded	nil	2478011	0	1	1284383	2982	0	0	6	0	1	0	0	0	0	none
+fold	cold	30	example	unsolved	5000000	5000000	78612	10	0	0	0	0	source	nil	2478006	0	1	1284388	2982	0	0	6	0	1	0	0	0	0	none
+fold	cold	30	example	unsolved	5000000	5000000	78612	10	0	0	0	0	source-control	nil	2478006	0	1	1284388	2982	0	0	6	0	1	0	0	0	0	none
+fold	cold	30	example	unsolved	5000000	5000000	78612	10	0	0	0	0	source-full	nil	2478006	0	1	1284388	2982	0	0	6	0	1	0	0	0	0	none
+fold	cold	30	example	unsolved	5000000	5000000	78612	10	0	0	0	0	source-ambient	nil	2478006	0	1	1284388	2982	0	0	6	0	1	0	0	0	0	none
+each	cold	30	example	unsolved	5000000	5000000	37777	10	0	0	0	0	guarded	nil	2341720	0	1	627700	1535	0	0	6	0	0	0	0	0	0	none
+each	cold	30	example	unsolved	5000000	5000000	37777	10	0	0	0	0	source	nil	2341720	0	1	627708	1535	0	0	6	0	0	0	0	0	0	none
+each	cold	30	example	unsolved	5000000	5000000	37777	10	0	0	0	0	source-control	nil	2341720	0	1	627708	1535	0	0	6	0	0	0	0	0	0	none
+each	cold	30	example	unsolved	5000000	5000000	37777	10	0	0	0	0	source-full	nil	2341720	0	1	627708	1535	0	0	6	0	0	0	0	0	0	none
+each	cold	30	example	unsolved	5000000	5000000	37777	10	0	0	0	0	source-ambient	nil	2341720	0	1	627708	1535	0	0	6	0	0	0	0	0	0	none
+call	cold	33	example	sound	11767	13903	384	7	96	96	576	6	guarded	leaf	2450	0	1	4323	21	0	0	2	0	1	0	0	0	0	(- (length xs) (+ y y))
+call	cold	33	example	sound	11777	13913	384	7	96	96	576	6	source	leaf	2450	0	1	4333	21	0	0	2	0	1	0	0	0	0	(- (length xs) (+ y y))
+call	cold	33	example	sound	11777	13913	384	7	96	96	576	6	source-control	leaf	2450	0	1	4333	21	0	0	2	0	1	0	0	0	0	(- (length xs) (+ y y))
+call	cold	33	example	sound	11777	13913	384	7	96	96	576	6	source-full	leaf	2450	0	1	4333	21	0	0	2	0	1	0	0	0	0	(- (length xs) (+ y y))
+call	cold	33	example	sound	11777	13913	384	7	96	96	576	6	source-ambient	leaf	2450	0	1	4333	21	0	0	2	0	1	0	0	0	0	(- (length xs) (+ y y))
+fold	cold	33	example	sound	1830987	1836570	53454	7	96	96	5368	10	guarded	fold	389680	351	1	901980	2214	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (- 1 v1) v1))) xs)
+fold	cold	33	example	sound	1830994	1836577	53454	7	96	96	5368	10	source	fold	389680	351	1	901987	2214	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (- 1 v1) v1))) xs)
+fold	cold	33	example	sound	1830994	1836577	53454	7	96	96	5368	10	source-control	fold	389680	351	1	901987	2214	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (- 1 v1) v1))) xs)
+fold	cold	33	example	sound	1830994	1836577	53454	7	96	96	5368	10	source-full	fold	389680	351	1	901987	2214	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (- 1 v1) v1))) xs)
+fold	cold	33	example	sound	1830994	1836577	53454	7	96	96	5368	10	source-ambient	fold	389680	351	1	901987	2214	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (- 1 v1) v1))) xs)
+each	cold	33	example	sound	130213	141254	2136	7	96	96	5368	9	guarded	scan	56542	0	1	25165	105	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+each	cold	33	example	sound	130225	141266	2136	7	96	96	5368	9	source	scan	56545	0	1	25174	105	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+each	cold	33	example	sound	130225	141266	2136	7	96	96	5368	9	source-control	scan	56545	0	1	25174	105	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+each	cold	33	example	sound	130225	141266	2136	7	96	96	5368	9	source-full	scan	56545	0	1	25174	105	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+each	cold	33	example	sound	130225	141266	2136	7	96	96	5368	9	source-ambient	scan	56545	0	1	25174	105	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+call	cold	36	example	sound	747	1598	0	9	96	96	384	4	guarded	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	36	example	sound	747	1598	0	9	96	96	384	4	source	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	36	example	sound	747	1598	0	9	96	96	384	4	source-control	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	36	example	sound	747	1598	0	9	96	96	384	4	source-full	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	36	example	sound	747	1598	0	9	96	96	384	4	source-ambient	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+fold	cold	36	example	unsolved	5000000	5000000	79047	9	0	0	0	0	guarded	nil	2467443	0	1	1285614	2929	0	0	6	0	1	0	0	0	0	none
+fold	cold	36	example	unsolved	5000000	5000000	79047	9	0	0	0	0	source	nil	2467440	0	1	1285619	2929	0	0	6	0	1	0	0	0	0	none
+fold	cold	36	example	unsolved	5000000	5000000	79047	9	0	0	0	0	source-control	nil	2467440	0	1	1285619	2929	0	0	6	0	1	0	0	0	0	none
+fold	cold	36	example	unsolved	5000000	5000000	79047	9	0	0	0	0	source-full	nil	2467440	0	1	1285619	2929	0	0	6	0	1	0	0	0	0	none
+fold	cold	36	example	unsolved	5000000	5000000	79047	9	0	0	0	0	source-ambient	nil	2467440	0	1	1285619	2929	0	0	6	0	1	0	0	0	0	none
+each	cold	36	example	sound	6275	10575	260	9	96	96	4074	7	guarded	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	36	example	sound	6275	10575	260	9	96	96	4074	7	source	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	36	example	sound	6275	10575	260	9	96	96	4074	7	source-control	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	36	example	sound	6275	10575	260	9	96	96	4074	7	source-full	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	36	example	sound	6275	10575	260	9	96	96	4074	7	source-ambient	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+call	cold	39	example	sound	1603368	1608502	65492	8	96	96	768	9	guarded	leaf	686803	0	1	668359	2032	0	0	5	0	1	0	0	0	0	(- y (+ (at xs 1) (at xs 1)))
+call	cold	39	example	sound	1603384	1608518	65492	8	96	96	768	9	source	leaf	686809	0	1	668369	2032	0	0	5	0	1	0	0	0	0	(- y (+ (at xs 1) (at xs 1)))
+call	cold	39	example	sound	1603384	1608518	65492	8	96	96	768	9	source-control	leaf	686809	0	1	668369	2032	0	0	5	0	1	0	0	0	0	(- y (+ (at xs 1) (at xs 1)))
+call	cold	39	example	sound	1603384	1608518	65492	8	96	96	768	9	source-full	leaf	686809	0	1	668369	2032	0	0	5	0	1	0	0	0	0	(- y (+ (at xs 1) (at xs 1)))
+call	cold	39	example	sound	1603384	1608518	65492	8	96	96	768	9	source-ambient	leaf	686809	0	1	668369	2032	0	0	5	0	1	0	0	0	0	(- y (+ (at xs 1) (at xs 1)))
+fold	cold	39	example	unsolved	5000000	5000000	76421	8	0	0	0	0	guarded	nil	2487221	0	1	1286838	3052	0	0	6	0	1	0	0	0	0	none
+fold	cold	39	example	unsolved	5000000	5000000	76419	8	0	0	0	0	source	nil	2487216	0	1	1286843	3052	0	0	6	0	1	0	0	0	0	none
+fold	cold	39	example	unsolved	5000000	5000000	76419	8	0	0	0	0	source-control	nil	2487216	0	1	1286843	3052	0	0	6	0	1	0	0	0	0	none
+fold	cold	39	example	unsolved	5000000	5000000	76419	8	0	0	0	0	source-full	nil	2487216	0	1	1286843	3052	0	0	6	0	1	0	0	0	0	none
+fold	cold	39	example	unsolved	5000000	5000000	76419	8	0	0	0	0	source-ambient	nil	2487216	0	1	1286843	3052	0	0	6	0	1	0	0	0	0	none
+each	cold	39	example	unsolved	5000000	5000000	40037	8	0	0	0	0	guarded	nil	2341720	0	1	629586	1511	0	0	6	0	0	0	0	0	0	none
+each	cold	39	example	unsolved	5000000	5000000	40037	8	0	0	0	0	source	nil	2341720	0	1	629594	1511	0	0	6	0	0	0	0	0	0	none
+each	cold	39	example	unsolved	5000000	5000000	40037	8	0	0	0	0	source-control	nil	2341720	0	1	629594	1511	0	0	6	0	0	0	0	0	0	none
+each	cold	39	example	unsolved	5000000	5000000	40037	8	0	0	0	0	source-full	nil	2341720	0	1	629594	1511	0	0	6	0	0	0	0	0	0	none
+each	cold	39	example	unsolved	5000000	5000000	40037	8	0	0	0	0	source-ambient	nil	2341720	0	1	629594	1511	0	0	6	0	0	0	0	0	0	none
+call	cold	42	example	sound	71214	73358	2942	8	96	96	576	7	guarded	leaf	25768	0	1	32584	149	0	0	3	0	1	0	0	0	0	(+ (+ y (at xs 1)) 1)
+call	cold	42	example	sound	71230	73374	2942	8	96	96	576	7	source	leaf	25768	0	1	32600	149	0	0	3	0	1	0	0	0	0	(+ (+ y (at xs 1)) 1)
+call	cold	42	example	sound	71230	73374	2942	8	96	96	576	7	source-control	leaf	25768	0	1	32600	149	0	0	3	0	1	0	0	0	0	(+ (+ y (at xs 1)) 1)
+call	cold	42	example	sound	71230	73374	2942	8	96	96	576	7	source-full	leaf	25768	0	1	32600	149	0	0	3	0	1	0	0	0	0	(+ (+ y (at xs 1)) 1)
+call	cold	42	example	sound	71230	73374	2942	8	96	96	576	7	source-ambient	leaf	25768	0	1	32600	149	0	0	3	0	1	0	0	0	0	(+ (+ y (at xs 1)) 1)
+fold	cold	42	example	unsolved	5000000	5000000	76386	8	0	0	0	0	guarded	nil	2466185	0	1	1290840	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	42	example	unsolved	5000000	5000000	76386	8	0	0	0	0	source	nil	2466180	0	1	1290845	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	42	example	unsolved	5000000	5000000	76386	8	0	0	0	0	source-control	nil	2466180	0	1	1290845	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	42	example	unsolved	5000000	5000000	76386	8	0	0	0	0	source-full	nil	2466180	0	1	1290845	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	42	example	unsolved	5000000	5000000	76386	8	0	0	0	0	source-ambient	nil	2466180	0	1	1290845	2958	0	0	6	0	1	0	0	0	0	none
+each	cold	42	example	sound	1936423	1947518	14043	8	96	96	5368	10	guarded	scan	913640	0	1	215666	672	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+each	cold	42	example	sound	1936431	1947526	14043	8	96	96	5368	10	source	scan	913640	0	1	215674	672	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+each	cold	42	example	sound	1936431	1947526	14043	8	96	96	5368	10	source-control	scan	913640	0	1	215674	672	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+each	cold	42	example	sound	1936431	1947526	14043	8	96	96	5368	10	source-full	scan	913640	0	1	215674	672	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+each	cold	42	example	sound	1936431	1947526	14043	8	96	96	5368	10	source-ambient	scan	913640	0	1	215674	672	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+call	cold	45	example	sound	10141	12279	402	7	96	96	576	6	guarded	leaf	2257	0	1	3770	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	45	example	sound	10151	12289	402	7	96	96	576	6	source	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	45	example	sound	10151	12289	402	7	96	96	576	6	source-control	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	45	example	sound	10151	12289	402	7	96	96	576	6	source-full	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	45	example	sound	10151	12289	402	7	96	96	576	6	source-ambient	leaf	2257	0	1	3780	18	0	0	2	0	1	0	0	0	0	(+ (+ y (length xs)) -1)
+fold	cold	45	example	sound	18816	21895	416	7	96	96	2780	6	guarded	fold	6496	49	1	3937	15	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+fold	cold	45	example	sound	18823	21902	416	7	96	96	2780	6	source	fold	6496	49	1	3944	15	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+fold	cold	45	example	sound	18823	21902	416	7	96	96	2780	6	source-control	fold	6496	49	1	3944	15	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+fold	cold	45	example	sound	18823	21902	416	7	96	96	2780	6	source-full	fold	6496	49	1	3944	15	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+fold	cold	45	example	sound	18823	21902	416	7	96	96	2780	6	source-ambient	fold	6496	49	1	3944	15	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+each	cold	45	example	sound	124920	135975	2124	7	96	96	5368	9	guarded	scan	54322	0	1	23714	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	45	example	sound	124932	135987	2124	7	96	96	5368	9	source	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	45	example	sound	124932	135987	2124	7	96	96	5368	9	source-control	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	45	example	sound	124932	135987	2124	7	96	96	5368	9	source-full	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	45	example	sound	124932	135987	2124	7	96	96	5368	9	source-ambient	scan	54325	0	1	23723	96	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	cold	48	example	sound	1135228	1139734	35453	9	96	96	960	9	guarded	leaf	362594	0	1	504485	1736	0	0	5	0	1	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 2)
+call	cold	48	example	sound	1135244	1139750	35453	9	96	96	960	9	source	leaf	362600	0	1	504495	1736	0	0	5	0	1	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 2)
+call	cold	48	example	sound	1135244	1139750	35453	9	96	96	960	9	source-control	leaf	362600	0	1	504495	1736	0	0	5	0	1	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 2)
+call	cold	48	example	sound	1135244	1139750	35453	9	96	96	960	9	source-full	leaf	362600	0	1	504495	1736	0	0	5	0	1	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 2)
+call	cold	48	example	sound	1135244	1139750	35453	9	96	96	960	9	source-ambient	leaf	362600	0	1	504495	1736	0	0	5	0	1	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 2)
+fold	cold	48	example	unsolved	5000000	5000000	76661	9	0	0	0	0	guarded	nil	2488490	0	1	1286541	3065	0	0	6	0	1	0	0	0	0	none
+fold	cold	48	example	unsolved	5000000	5000000	76659	9	0	0	0	0	source	nil	2488485	0	1	1286546	3065	0	0	6	0	1	0	0	0	0	none
+fold	cold	48	example	unsolved	5000000	5000000	76659	9	0	0	0	0	source-control	nil	2488485	0	1	1286546	3065	0	0	6	0	1	0	0	0	0	none
+fold	cold	48	example	unsolved	5000000	5000000	76659	9	0	0	0	0	source-full	nil	2488485	0	1	1286546	3065	0	0	6	0	1	0	0	0	0	none
+fold	cold	48	example	unsolved	5000000	5000000	76659	9	0	0	0	0	source-ambient	nil	2488485	0	1	1286546	3065	0	0	6	0	1	0	0	0	0	none
+each	cold	48	example	unsolved	5000000	5000000	31663	9	0	0	0	0	guarded	nil	3083880	0	1	534261	1409	0	0	6	0	0	0	0	0	0	none
+each	cold	48	example	unsolved	5000000	5000000	31663	9	0	0	0	0	source	nil	3083872	0	1	534269	1409	0	0	6	0	0	0	0	0	0	none
+each	cold	48	example	unsolved	5000000	5000000	31663	9	0	0	0	0	source-control	nil	3083872	0	1	534269	1409	0	0	6	0	0	0	0	0	0	none
+each	cold	48	example	unsolved	5000000	5000000	31663	9	0	0	0	0	source-full	nil	3083872	0	1	534269	1409	0	0	6	0	0	0	0	0	0	none
+each	cold	48	example	unsolved	5000000	5000000	31663	9	0	0	0	0	source-ambient	nil	3083872	0	1	534269	1409	0	0	6	0	0	0	0	0	0	none
+call	cold	51	example	sound	2160	4297	128	9	96	96	576	6	guarded	project	763	0	1	270	1	0	0	0	0	1	0	0	0	0	(* (+ (length xs) 1) -1)
+call	cold	51	example	sound	2160	4297	128	9	96	96	576	6	source	project	763	0	1	270	1	0	0	0	0	1	0	0	0	0	(* (+ (length xs) 1) -1)
+call	cold	51	example	sound	2160	4297	128	9	96	96	576	6	source-control	project	763	0	1	270	1	0	0	0	0	1	0	0	0	0	(* (+ (length xs) 1) -1)
+call	cold	51	example	sound	2160	4297	128	9	96	96	576	6	source-full	project	763	0	1	270	1	0	0	0	0	1	0	0	0	0	(* (+ (length xs) 1) -1)
+call	cold	51	example	sound	2160	4297	128	9	96	96	576	6	source-ambient	project	763	0	1	270	1	0	0	0	0	1	0	0	0	0	(* (+ (length xs) 1) -1)
+fold	cold	51	example	sound	234080	246557	2041	9	96	96	1440	19	guarded	leaf	99913	0	1	28738	108	0	0	4	0	1	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))
+fold	cold	51	example	sound	234094	246571	2041	9	96	96	1440	19	source	leaf	99918	0	1	28747	109	0	0	4	0	1	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))
+fold	cold	51	example	sound	234094	246571	2041	9	96	96	1440	19	source-control	leaf	99918	0	1	28747	109	0	0	4	0	1	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))
+fold	cold	51	example	sound	234094	246571	2041	9	96	96	1440	19	source-full	leaf	99918	0	1	28747	109	0	0	4	0	1	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))
+fold	cold	51	example	sound	234094	246571	2041	9	96	96	1440	19	source-ambient	leaf	99918	0	1	28747	109	0	0	4	0	1	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))
+each	cold	51	example	sound	14554	26037	548	9	96	96	5560	9	guarded	project	7514	0	1	672	4	0	0	0	0	1	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))
+each	cold	51	example	sound	14554	26037	548	9	96	96	5560	9	source	project	7514	0	1	672	4	0	0	0	0	1	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))
+each	cold	51	example	sound	14554	26037	548	9	96	96	5560	9	source-control	project	7514	0	1	672	4	0	0	0	0	1	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))
+each	cold	51	example	sound	14554	26037	548	9	96	96	5560	9	source-full	project	7514	0	1	672	4	0	0	0	0	1	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))
+each	cold	51	example	sound	14554	26037	548	9	96	96	5560	9	source-ambient	project	7514	0	1	672	4	0	0	0	0	1	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))
+call	cold	54	example	sound	1580968	1586107	65274	8	96	96	768	9	guarded	leaf	672522	0	1	665455	2023	0	0	5	0	1	0	0	0	0	(+ (at xs 1) (- (at xs 1) y))
+call	cold	54	example	sound	1580984	1586123	65274	8	96	96	768	9	source	leaf	672528	0	1	665465	2023	0	0	5	0	1	0	0	0	0	(+ (at xs 1) (- (at xs 1) y))
+call	cold	54	example	sound	1580984	1586123	65274	8	96	96	768	9	source-control	leaf	672528	0	1	665465	2023	0	0	5	0	1	0	0	0	0	(+ (at xs 1) (- (at xs 1) y))
+call	cold	54	example	sound	1580984	1586123	65274	8	96	96	768	9	source-full	leaf	672528	0	1	665465	2023	0	0	5	0	1	0	0	0	0	(+ (at xs 1) (- (at xs 1) y))
+call	cold	54	example	sound	1580984	1586123	65274	8	96	96	768	9	source-ambient	leaf	672528	0	1	665465	2023	0	0	5	0	1	0	0	0	0	(+ (at xs 1) (- (at xs 1) y))
+fold	cold	54	example	unsolved	5000000	5000000	76016	8	0	0	0	0	guarded	nil	2486438	0	1	1286679	3039	0	0	6	0	1	0	0	0	0	none
+fold	cold	54	example	unsolved	5000000	5000000	76016	8	0	0	0	0	source	nil	2486432	0	1	1286685	3039	0	0	6	0	1	0	0	0	0	none
+fold	cold	54	example	unsolved	5000000	5000000	76016	8	0	0	0	0	source-control	nil	2486432	0	1	1286685	3039	0	0	6	0	1	0	0	0	0	none
+fold	cold	54	example	unsolved	5000000	5000000	76016	8	0	0	0	0	source-full	nil	2486432	0	1	1286685	3039	0	0	6	0	1	0	0	0	0	none
+fold	cold	54	example	unsolved	5000000	5000000	76016	8	0	0	0	0	source-ambient	nil	2486432	0	1	1286685	3039	0	0	6	0	1	0	0	0	0	none
+each	cold	54	example	unsolved	5000000	5000000	21142	8	0	0	0	0	guarded	nil	2341720	0	1	309994	888	0	0	5	0	0	0	0	0	0	none
+each	cold	54	example	unsolved	5000000	5000000	21142	8	0	0	0	0	source	nil	2341720	0	1	310006	888	0	0	5	0	0	0	0	0	0	none
+each	cold	54	example	unsolved	5000000	5000000	21142	8	0	0	0	0	source-control	nil	2341720	0	1	310006	888	0	0	5	0	0	0	0	0	0	none
+each	cold	54	example	unsolved	5000000	5000000	21142	8	0	0	0	0	source-full	nil	2341720	0	1	310006	888	0	0	5	0	0	0	0	0	0	none
+each	cold	54	example	unsolved	5000000	5000000	21142	8	0	0	0	0	source-ambient	nil	2341720	0	1	310006	888	0	0	5	0	0	0	0	0	0	none
+call	cold	57	example	sound	12565	13639	356	9	96	96	576	6	guarded	leaf	4136	0	1	3572	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -2)
+call	cold	57	example	sound	12575	13649	356	9	96	96	576	6	source	leaf	4136	0	1	3582	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -2)
+call	cold	57	example	sound	12575	13649	356	9	96	96	576	6	source-control	leaf	4136	0	1	3582	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -2)
+call	cold	57	example	sound	12575	13649	356	9	96	96	576	6	source-full	leaf	4136	0	1	3582	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -2)
+call	cold	57	example	sound	12575	13649	356	9	96	96	576	6	source-ambient	leaf	4136	0	1	3582	19	0	0	2	0	1	0	0	0	0	(+ (- (length xs) y) -2)
+fold	cold	57	example	unsolved	5000000	5000000	76386	9	0	0	0	0	guarded	nil	2457015	0	1	1289306	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	57	example	unsolved	5000000	5000000	76386	9	0	0	0	0	source	nil	2457010	0	1	1289311	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	57	example	unsolved	5000000	5000000	76386	9	0	0	0	0	source-control	nil	2457010	0	1	1289311	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	57	example	unsolved	5000000	5000000	76386	9	0	0	0	0	source-full	nil	2457010	0	1	1289311	2958	0	0	6	0	1	0	0	0	0	none
+fold	cold	57	example	unsolved	5000000	5000000	76386	9	0	0	0	0	source-ambient	nil	2457010	0	1	1289311	2958	0	0	6	0	1	0	0	0	0	none
+each	cold	57	example	sound	186460	192023	2424	9	96	96	5368	9	guarded	scan	95922	0	1	27563	109	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -2)) xs)
+each	cold	57	example	sound	186476	192039	2424	9	96	96	5368	9	source	scan	95928	0	1	27573	109	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -2)) xs)
+each	cold	57	example	sound	186476	192039	2424	9	96	96	5368	9	source-control	scan	95928	0	1	27573	109	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -2)) xs)
+each	cold	57	example	sound	186476	192039	2424	9	96	96	5368	9	source-full	scan	95928	0	1	27573	109	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -2)) xs)
+each	cold	57	example	sound	186476	192039	2424	9	96	96	5368	9	source-ambient	scan	95928	0	1	27573	109	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -2)) xs)
+call	cold	60	example	sound	72006	73086	2892	8	96	96	576	7	guarded	leaf	26905	0	1	31002	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 1)) -1)
+call	cold	60	example	sound	72022	73102	2892	8	96	96	576	7	source	leaf	26911	0	1	31012	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 1)) -1)
+call	cold	60	example	sound	72022	73102	2892	8	96	96	576	7	source-control	leaf	26911	0	1	31012	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 1)) -1)
+call	cold	60	example	sound	72022	73102	2892	8	96	96	576	7	source-full	leaf	26911	0	1	31012	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 1)) -1)
+call	cold	60	example	sound	72022	73102	2892	8	96	96	576	7	source-ambient	leaf	26911	0	1	31012	147	0	0	3	0	1	0	0	0	0	(+ (- y (at xs 1)) -1)
+fold	cold	60	example	unsolved	5000000	5000000	76550	8	0	0	0	0	guarded	nil	2460878	0	1	1287532	2998	0	0	6	0	1	0	0	0	0	none
+fold	cold	60	example	unsolved	5000000	5000000	76550	8	0	0	0	0	source	nil	2460870	0	1	1287540	2998	0	0	6	0	1	0	0	0	0	none
+fold	cold	60	example	unsolved	5000000	5000000	76550	8	0	0	0	0	source-control	nil	2460870	0	1	1287540	2998	0	0	6	0	1	0	0	0	0	none
+fold	cold	60	example	unsolved	5000000	5000000	76550	8	0	0	0	0	source-full	nil	2460870	0	1	1287540	2998	0	0	6	0	1	0	0	0	0	none
+fold	cold	60	example	unsolved	5000000	5000000	76550	8	0	0	0	0	source-ambient	nil	2460870	0	1	1287540	2998	0	0	6	0	1	0	0	0	0	none
+each	cold	60	example	sound	1885742	1891345	16567	8	96	96	5368	10	guarded	scan	913640	0	1	225944	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) -1)) xs)
+each	cold	60	example	sound	1885750	1891353	16567	8	96	96	5368	10	source	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) -1)) xs)
+each	cold	60	example	sound	1885750	1891353	16567	8	96	96	5368	10	source-control	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) -1)) xs)
+each	cold	60	example	sound	1885750	1891353	16567	8	96	96	5368	10	source-full	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) -1)) xs)
+each	cold	60	example	sound	1885750	1891353	16567	8	96	96	5368	10	source-ambient	scan	913640	0	1	225952	656	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) -1)) xs)
+call	cold	63	example	sound	5074	5930	216	10	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	(* (at xs 1) -1)
+call	cold	63	example	sound	5082	5938	216	10	96	96	384	5	source	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(* (at xs 1) -1)
+call	cold	63	example	sound	5082	5938	216	10	96	96	384	5	source-control	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(* (at xs 1) -1)
+call	cold	63	example	sound	5082	5938	216	10	96	96	384	5	source-full	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(* (at xs 1) -1)
+call	cold	63	example	sound	5082	5938	216	10	96	96	384	5	source-ambient	leaf	1248	0	1	1761	12	0	0	1	0	0	0	0	0	0	(* (at xs 1) -1)
+fold	cold	63	example	sound	1739	2595	65	10	96	96	384	5	guarded	leaf	592	0	1	203	1	0	0	0	0	1	0	0	0	0	(* (at xs 1) -1)
+fold	cold	63	example	sound	1739	2595	64	10	96	96	384	5	source	leaf	592	0	1	203	1	0	0	0	0	1	0	0	0	0	(* (at xs 1) -1)
+fold	cold	63	example	sound	1739	2595	64	10	96	96	384	5	source-control	leaf	592	0	1	203	1	0	0	0	0	1	0	0	0	0	(* (at xs 1) -1)
+fold	cold	63	example	sound	1739	2595	64	10	96	96	384	5	source-full	leaf	592	0	1	203	1	0	0	0	0	1	0	0	0	0	(* (at xs 1) -1)
+fold	cold	63	example	sound	1739	2595	64	10	96	96	384	5	source-ambient	leaf	592	0	1	203	1	0	0	0	0	1	0	0	0	0	(* (at xs 1) -1)
+each	cold	63	example	sound	38476	43033	1842	10	96	96	4266	8	guarded	tabulate	12424	0	1	16132	75	0	0	3	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+each	cold	63	example	sound	38484	43041	1842	10	96	96	4266	8	source	tabulate	12424	0	1	16140	75	0	0	3	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+each	cold	63	example	sound	38484	43041	1842	10	96	96	4266	8	source-control	tabulate	12424	0	1	16140	75	0	0	3	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+each	cold	63	example	sound	38484	43041	1842	10	96	96	4266	8	source-full	tabulate	12424	0	1	16140	75	0	0	3	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+each	cold	63	example	sound	38484	43041	1842	10	96	96	4266	8	source-ambient	tabulate	12424	0	1	16140	75	0	0	3	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+call	cold	66	example	impostor	274	907	0	9	91	94	192	3	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	66	example	impostor	274	907	0	9	91	94	192	3	source	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	66	example	impostor	274	907	0	9	91	94	192	3	source-control	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	66	example	impostor	274	907	0	9	91	94	192	3	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	66	example	impostor	274	907	0	9	91	94	192	3	source-ambient	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	66	example	impostor	102486	105092	2026	9	81	79	768	10	guarded	index	37993	0	2	23668	114	0	0	6	0	0	0	0	0	0	(at xs (if (= 1 (at xs 1)) 1 0))
+fold	cold	66	example	impostor	84803	87409	1230	9	81	79	768	10	source	index	25900	0	2	21474	72	0	0	10	0	1	0	0	0	0	(at xs (if (= 1 (at xs 1)) 1 0))
+fold	cold	66	example	impostor	81133	83739	1729	9	81	79	768	10	source-control	index	22683	0	2	23922	109	0	0	5	0	1	0	0	0	0	(at xs (if (= 1 (at xs 1)) 1 0))
+fold	cold	66	example	impostor	81785	84391	1796	9	81	79	768	10	source-full	index	22683	0	2	27539	92	0	0	9	0	1	0	0	0	0	(at xs (if (= 1 (at xs 1)) 1 0))
+fold	cold	66	example	impostor	81269	83875	1875	9	81	79	768	10	source-ambient	index	22683	0	2	24343	102	0	0	5	0	1	0	0	0	0	(at xs (if (= 1 (at xs 1)) 1 0))
+each	cold	66	example	unsolved	5000000	5000000	771548	9	0	0	0	0	guarded	nil	1956044	0	12	978702	2761	0	0	37	0	4	0	0	0	0	none
+each	cold	66	example	underdetermined-with-a-fit	1205311	1230060	101748	9	88	92	11788	22	source	tabulate	492400	0	12	229234	699	0	0	52	0	4	0	0	0	0	(tabulate (length xs) (lambda (v0) (try (at xs (mod v0 (- 1 (length xs)))) (at xs (if (= 1 (at xs v0)) v0 0)))))
+each	cold	66	example	unsolved	5000000	5000000	756340	9	0	0	0	0	source-control	nil	1959414	0	12	903403	2590	0	0	36	0	5	0	0	0	0	none
+each	cold	66	example	underdetermined-with-a-fit	1216662	1241411	103754	9	88	92	11788	22	source-full	tabulate	508319	0	12	202986	652	0	0	37	0	4	0	0	0	0	(tabulate (length xs) (lambda (v0) (try (at xs (mod v0 (- 1 (length xs)))) (at xs (if (= 1 (at xs v0)) v0 0)))))
+each	cold	66	example	unsolved	5000000	5000000	782638	9	0	0	0	0	source-ambient	nil	1955220	0	12	1103546	2858	0	0	36	0	5	0	0	0	0	none
+call	cold	69	example	sound	720	1571	0	10	96	96	384	4	guarded	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	69	example	sound	720	1571	0	10	96	96	384	4	source	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	69	example	sound	720	1571	0	10	96	96	384	4	source-control	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	69	example	sound	720	1571	0	10	96	96	384	4	source-full	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	69	example	sound	720	1571	0	10	96	96	384	4	source-ambient	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	69	example	sound	471	1322	0	10	96	96	384	4	guarded	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	69	example	sound	471	1322	0	10	96	96	384	4	source	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	69	example	sound	471	1322	0	10	96	96	384	4	source-control	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	69	example	sound	471	1322	0	10	96	96	384	4	source-full	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	69	example	sound	471	1322	0	10	96	96	384	4	source-ambient	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+each	cold	69	example	sound	5263	9781	180	10	96	96	4266	7	guarded	tabulate	910	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (- 1 (length xs))))
+each	cold	69	example	sound	5263	9781	180	10	96	96	4266	7	source	tabulate	910	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (- 1 (length xs))))
+each	cold	69	example	sound	5263	9781	180	10	96	96	4266	7	source-control	tabulate	910	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (- 1 (length xs))))
+each	cold	69	example	sound	5263	9781	180	10	96	96	4266	7	source-full	tabulate	910	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (- 1 (length xs))))
+each	cold	69	example	sound	5263	9781	180	10	96	96	4266	7	source-ambient	tabulate	910	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (- 1 (length xs))))
+call	cold	72	example	sound	10913	13006	272	9	96	96	564	8	guarded	leaf	2327	0	1	2105	12	0	0	1	0	1	0	0	0	0	(if (= y 0) y (at xs 1))
+call	cold	72	example	sound	8585	10678	168	9	96	96	564	8	source	leaf	2032	0	1	842	2	0	0	1	0	0	0	0	0	0	(if (= y 0) y (at xs 1))
+call	cold	72	example	sound	11215	13308	298	9	96	96	564	8	source-control	leaf	2415	0	1	2277	10	0	0	1	0	1	0	0	0	0	(if (= y 0) y (at xs 1))
+call	cold	72	example	sound	8692	10785	168	9	96	96	564	8	source-full	leaf	2032	0	1	896	2	0	0	1	0	0	0	0	0	0	(if (= y 0) y (at xs 1))
+call	cold	72	example	sound	12399	14492	314	9	96	96	564	8	source-ambient	leaf	2655	0	1	3029	12	0	0	1	0	1	0	0	0	0	(if (= y 0) y (at xs 1))
+fold	cold	72	example	unsolved	5000000	5000000	70554	9	0	0	0	0	guarded	leaf	2294315	0	2	1205955	3143	0	0	12	0	1	0	0	0	0	none
+fold	cold	72	example	sound	489346	493960	4862	9	96	96	4266	11	source	fold	190347	778	2	84370	282	1	1	11	0	1	0	0	0	0	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+fold	cold	72	example	unsolved	5000000	5000000	82243	9	0	0	0	0	source-control	leaf	2122745	0	2	1499621	3655	0	0	12	0	2	0	0	0	0	none
+fold	cold	72	example	sound	1168016	1172630	11046	9	96	96	4266	11	source-full	fold	519145	1048	2	174365	589	1	1	12	0	1	0	0	0	0	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+fold	cold	72	example	unsolved	5000000	5000000	80051	9	0	0	0	0	source-ambient	leaf	2217425	0	2	1403671	3653	0	0	12	0	1	0	0	0	0	none
+each	cold	72	example	sound	207652	218495	3674	9	96	96	5300	11	guarded	scan	105085	0	2	22496	105	0	0	4	0	2	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)
+each	cold	72	example	sound	211150	221993	3696	9	96	96	5300	11	source	scan	106477	0	2	24602	106	0	0	6	0	2	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)
+each	cold	72	example	sound	207130	217973	3373	9	96	96	5300	11	source-control	scan	104562	0	2	22497	108	0	0	4	0	2	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)
+each	cold	72	example	sound	220527	231370	3981	9	96	96	5300	11	source-full	scan	108544	0	2	25406	108	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)
+each	cold	72	example	sound	207686	218529	3487	9	96	96	5300	11	source-ambient	scan	104304	0	2	23311	104	0	0	4	0	2	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)
+call	cold	75	example	sound	15301	16258	384	8	96	96	481	7	guarded	leaf	4166	0	1	2693	15	0	0	1	0	1	0	0	0	0	(if (< y 0) (length xs) 1)
+call	cold	75	example	sound	15331	16288	384	8	96	96	481	7	source	leaf	4170	0	1	2703	15	0	0	1	0	1	0	0	0	0	(if (< y 0) (length xs) 1)
+call	cold	75	example	sound	15331	16288	384	8	96	96	481	7	source-control	leaf	4170	0	1	2703	15	0	0	1	0	1	0	0	0	0	(if (< y 0) (length xs) 1)
+call	cold	75	example	sound	15331	16288	384	8	96	96	481	7	source-full	leaf	4170	0	1	2703	15	0	0	1	0	1	0	0	0	0	(if (< y 0) (length xs) 1)
+call	cold	75	example	sound	15331	16288	384	8	96	96	481	7	source-ambient	leaf	4170	0	1	2703	15	0	0	1	0	1	0	0	0	0	(if (< y 0) (length xs) 1)
+fold	cold	75	example	impostor	128	544	0	8	86	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1
+fold	cold	75	example	impostor	128	544	0	8	86	96	192	1	source	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1
+fold	cold	75	example	impostor	128	544	0	8	86	96	192	1	source-control	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1
+fold	cold	75	example	impostor	128	544	0	8	86	96	192	1	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1
+fold	cold	75	example	impostor	128	544	0	8	86	96	192	1	source-ambient	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1
+each	cold	75	example	sound	109747	114611	1447	8	96	96	4722	10	guarded	scan	54325	0	1	13490	60	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) 1)) xs)
+each	cold	75	example	sound	109771	114635	1447	8	96	96	4722	10	source	scan	54334	0	1	13505	60	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) 1)) xs)
+each	cold	75	example	sound	109771	114635	1447	8	96	96	4722	10	source-control	scan	54334	0	1	13505	60	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) 1)) xs)
+each	cold	75	example	sound	109771	114635	1447	8	96	96	4722	10	source-full	scan	54334	0	1	13505	60	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) 1)) xs)
+each	cold	75	example	sound	109771	114635	1447	8	96	96	4722	10	source-ambient	scan	54334	0	1	13505	60	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) 1)) xs)
+call	cold	78	example	sound	27816	29103	864	8	96	96	739	8	guarded	leaf	8495	0	1	6112	24	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 1 (length xs))
+call	cold	78	example	sound	27829	29116	864	8	96	96	739	8	source	leaf	8498	0	1	6122	24	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 1 (length xs))
+call	cold	78	example	sound	27829	29116	864	8	96	96	739	8	source-control	leaf	8498	0	1	6122	24	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 1 (length xs))
+call	cold	78	example	sound	27829	29116	864	8	96	96	739	8	source-full	leaf	8498	0	1	6122	24	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 1 (length xs))
+call	cold	78	example	sound	27829	29116	864	8	96	96	739	8	source-ambient	leaf	8498	0	1	6122	24	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 1 (length xs))
+fold	cold	78	example	unsolved	5000000	5000000	23585	8	0	0	0	0	guarded	nil	2700178	0	1	366888	973	0	0	6	0	0	0	0	0	0	none
+fold	cold	78	example	unsolved	5000000	5000000	23585	8	0	0	0	0	source	nil	2700171	0	1	366895	973	0	0	6	0	0	0	0	0	0	none
+fold	cold	78	example	unsolved	5000000	5000000	23585	8	0	0	0	0	source-control	nil	2700171	0	1	366895	973	0	0	6	0	0	0	0	0	0	none
+fold	cold	78	example	unsolved	5000000	5000000	23585	8	0	0	0	0	source-full	nil	2700171	0	1	366895	973	0	0	6	0	0	0	0	0	0	none
+fold	cold	78	example	unsolved	5000000	5000000	23585	8	0	0	0	0	source-ambient	nil	2700171	0	1	366895	973	0	0	6	0	0	0	0	0	0	none
+each	cold	78	example	sound	273678	280507	7247	8	96	96	6552	11	guarded	scan	170272	0	1	40436	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+each	cold	78	example	sound	273694	280523	7247	8	96	96	6552	11	source	scan	170278	0	1	40446	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+each	cold	78	example	sound	273694	280523	7247	8	96	96	6552	11	source-control	scan	170278	0	1	40446	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+each	cold	78	example	sound	273694	280523	7247	8	96	96	6552	11	source-full	scan	170278	0	1	40446	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+each	cold	78	example	sound	273694	280523	7247	8	96	96	6552	11	source-ambient	scan	170278	0	1	40446	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+call	cold	81	example	sound	17153	19241	468	8	96	96	564	7	guarded	leaf	4675	0	1	2944	15	0	0	1	0	1	0	0	0	0	(if (= y 0) 1 (length xs))
+call	cold	81	example	sound	17169	19257	468	8	96	96	564	7	source	leaf	4681	0	1	2954	15	0	0	1	0	1	0	0	0	0	(if (= y 0) 1 (length xs))
+call	cold	81	example	sound	17169	19257	468	8	96	96	564	7	source-control	leaf	4681	0	1	2954	15	0	0	1	0	1	0	0	0	0	(if (= y 0) 1 (length xs))
+call	cold	81	example	sound	17169	19257	468	8	96	96	564	7	source-full	leaf	4681	0	1	2954	15	0	0	1	0	1	0	0	0	0	(if (= y 0) 1 (length xs))
+call	cold	81	example	sound	17169	19257	468	8	96	96	564	7	source-ambient	leaf	4681	0	1	2954	15	0	0	1	0	1	0	0	0	0	(if (= y 0) 1 (length xs))
+fold	cold	81	example	underdetermined-with-a-fit	2349136	2364501	23018	8	67	70	1842	26	guarded	leaf	1164224	0	1	357343	940	0	0	5	0	1	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (try (mod 1 (at xs 1)) 1) (try (+ (length xs) (/ 0 (at xs 0))) 1))
+fold	cold	81	example	underdetermined-with-a-fit	2349145	2364510	23018	8	67	70	1842	26	source	leaf	1164224	0	1	357352	940	0	0	5	0	1	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (try (mod 1 (at xs 1)) 1) (try (+ (length xs) (/ 0 (at xs 0))) 1))
+fold	cold	81	example	underdetermined-with-a-fit	2349145	2364510	23018	8	67	70	1842	26	source-control	leaf	1164224	0	1	357352	940	0	0	5	0	1	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (try (mod 1 (at xs 1)) 1) (try (+ (length xs) (/ 0 (at xs 0))) 1))
+fold	cold	81	example	underdetermined-with-a-fit	2349145	2364510	23018	8	67	70	1842	26	source-full	leaf	1164224	0	1	357352	940	0	0	5	0	1	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (try (mod 1 (at xs 1)) 1) (try (+ (length xs) (/ 0 (at xs 0))) 1))
+fold	cold	81	example	underdetermined-with-a-fit	2349145	2364510	23018	8	67	70	1842	26	source-ambient	leaf	1164224	0	1	357352	940	0	0	5	0	1	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (try (mod 1 (at xs 1)) 1) (try (+ (length xs) (/ 0 (at xs 0))) 1))
+each	cold	81	example	sound	113807	124582	1944	8	96	96	5300	10	guarded	scan	55681	0	1	14585	69	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)
+each	cold	81	example	sound	113823	124598	1946	8	96	96	5300	10	source	scan	55687	0	1	14595	69	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)
+each	cold	81	example	sound	113823	124598	1946	8	96	96	5300	10	source-control	scan	55687	0	1	14595	69	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)
+each	cold	81	example	sound	113823	124598	1946	8	96	96	5300	10	source-full	scan	55687	0	1	14595	69	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)
+each	cold	81	example	sound	113823	124598	1946	8	96	96	5300	10	source-ambient	scan	55687	0	1	14595	69	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)
+call	cold	84	example	impostor	720	1571	0	10	90	94	384	4	guarded	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	84	example	impostor	720	1571	0	10	90	94	384	4	source	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	84	example	impostor	720	1571	0	10	90	94	384	4	source-control	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	84	example	impostor	720	1571	0	10	90	94	384	4	source-full	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+call	cold	84	example	impostor	720	1571	0	10	90	94	384	4	source-ambient	project	24	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (length xs))
+fold	cold	84	example	impostor	1791577	1796235	19367	10	66	72	1573	25	guarded	leaf	803904	0	1	306894	787	0	0	5	0	1	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) (length xs))) (- 1 (length xs)) (- 1 (try (/ 0 (at xs 1)) (length xs))))
+fold	cold	84	example	impostor	1791595	1796253	19367	10	66	72	1573	25	source	leaf	803910	0	1	306906	787	0	0	5	0	1	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) (length xs))) (- 1 (length xs)) (- 1 (try (/ 0 (at xs 1)) (length xs))))
+fold	cold	84	example	impostor	1791595	1796253	19367	10	66	72	1573	25	source-control	leaf	803910	0	1	306906	787	0	0	5	0	1	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) (length xs))) (- 1 (length xs)) (- 1 (try (/ 0 (at xs 1)) (length xs))))
+fold	cold	84	example	impostor	1791595	1796253	19367	10	66	72	1573	25	source-full	leaf	803910	0	1	306906	787	0	0	5	0	1	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) (length xs))) (- 1 (length xs)) (- 1 (try (/ 0 (at xs 1)) (length xs))))
+fold	cold	84	example	impostor	1791595	1796253	19367	10	66	72	1573	25	source-ambient	leaf	803910	0	1	306906	787	0	0	5	0	1	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) (length xs))) (- 1 (length xs)) (- 1 (try (/ 0 (at xs 1)) (length xs))))
+each	cold	84	example	sound	252098	265145	2100	10	96	96	6540	12	guarded	scan	177626	0	1	20520	92	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (- 1 (length xs)))) xs)
+each	cold	84	example	sound	252162	265209	2100	10	96	96	6540	12	source	scan	177658	0	1	20552	92	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (- 1 (length xs)))) xs)
+each	cold	84	example	sound	252162	265209	2100	10	96	96	6540	12	source-control	scan	177658	0	1	20552	92	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (- 1 (length xs)))) xs)
+each	cold	84	example	sound	252162	265209	2100	10	96	96	6540	12	source-full	scan	177658	0	1	20552	92	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (- 1 (length xs)))) xs)
+each	cold	84	example	sound	252162	265209	2100	10	96	96	6540	12	source-ambient	scan	177658	0	1	20552	92	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (- 1 (length xs)))) xs)
+call	cold	87	example	sound	9857	10798	328	10	96	96	467	7	guarded	leaf	2397	0	1	2186	13	0	0	1	0	1	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	87	example	sound	9896	10837	328	10	96	96	467	7	source	leaf	2405	0	1	2201	13	0	0	1	0	1	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	87	example	sound	9896	10837	328	10	96	96	467	7	source-control	leaf	2405	0	1	2201	13	0	0	1	0	1	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	87	example	sound	9896	10837	328	10	96	96	467	7	source-full	leaf	2405	0	1	2201	13	0	0	1	0	1	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	87	example	sound	9896	10837	328	10	96	96	467	7	source-ambient	leaf	2405	0	1	2201	13	0	0	1	0	1	0	0	0	0	(if (< y 1) y (length xs))
+fold	cold	87	example	unsolved	5000000	5000000	60624	10	0	0	0	0	guarded	nil	2668268	0	1	939333	2041	0	0	6	0	1	0	0	0	0	none
+fold	cold	87	example	unsolved	5000000	5000000	60624	10	0	0	0	0	source	nil	2668210	0	1	939391	2041	0	0	6	0	1	0	0	0	0	none
+fold	cold	87	example	unsolved	5000000	5000000	60624	10	0	0	0	0	source-control	nil	2668210	0	1	939391	2041	0	0	6	0	1	0	0	0	0	none
+fold	cold	87	example	unsolved	5000000	5000000	60624	10	0	0	0	0	source-full	nil	2668210	0	1	939391	2041	0	0	6	0	1	0	0	0	0	none
+fold	cold	87	example	unsolved	5000000	5000000	60624	10	0	0	0	0	source-ambient	nil	2668210	0	1	939391	2041	0	0	6	0	1	0	0	0	0	none
+each	cold	87	example	sound	138257	143089	2021	10	96	96	4652	10	guarded	scan	71773	0	1	22667	93	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)
+each	cold	87	example	sound	138273	143105	2021	10	96	96	4652	10	source	scan	71780	0	1	22676	93	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)
+each	cold	87	example	sound	138273	143105	2021	10	96	96	4652	10	source-control	scan	71780	0	1	22676	93	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)
+each	cold	87	example	sound	138273	143105	2021	10	96	96	4652	10	source-full	scan	71780	0	1	22676	93	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)
+each	cold	87	example	sound	138273	143105	2021	10	96	96	4652	10	source-ambient	scan	71780	0	1	22676	93	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)
+call	cold	90	example	sound	21158	22445	845	8	96	96	739	8	guarded	leaf	6389	0	1	5280	23	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 0 (length xs))
+call	cold	90	example	sound	21174	22461	847	8	96	96	739	8	source	leaf	6395	0	1	5290	23	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 0 (length xs))
+call	cold	90	example	sound	21174	22461	847	8	96	96	739	8	source-control	leaf	6395	0	1	5290	23	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 0 (length xs))
+call	cold	90	example	sound	21174	22461	847	8	96	96	739	8	source-full	leaf	6395	0	1	5290	23	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 0 (length xs))
+call	cold	90	example	sound	21174	22461	847	8	96	96	739	8	source-ambient	leaf	6395	0	1	5290	23	0	0	2	0	1	0	0	0	0	(if (< (length xs) y) 0 (length xs))
+fold	cold	90	example	impostor	4068107	4073561	26864	8	86	57	5114	10	guarded	fold	2006960	351	1	431258	1074	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (length xs))) xs)
+fold	cold	90	example	impostor	4068114	4073568	26864	8	86	57	5114	10	source	fold	2006960	351	1	431265	1074	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (length xs))) xs)
+fold	cold	90	example	impostor	4068114	4073568	26864	8	86	57	5114	10	source-control	fold	2006960	351	1	431265	1074	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (length xs))) xs)
+fold	cold	90	example	impostor	4068114	4073568	26864	8	86	57	5114	10	source-full	fold	2006960	351	1	431265	1074	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (length xs))) xs)
+fold	cold	90	example	impostor	4068114	4073568	26864	8	86	57	5114	10	source-ambient	fold	2006960	351	1	431265	1074	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (length xs))) xs)
+each	cold	90	example	sound	272856	279685	7247	8	96	96	6552	11	guarded	scan	170386	0	1	40458	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+each	cold	90	example	sound	272872	279701	7247	8	96	96	6552	11	source	scan	170393	0	1	40467	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+each	cold	90	example	sound	272872	279701	7247	8	96	96	6552	11	source-control	scan	170393	0	1	40467	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+each	cold	90	example	sound	272872	279701	7247	8	96	96	6552	11	source-full	scan	170393	0	1	40467	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+each	cold	90	example	sound	272872	279701	7247	8	96	96	6552	11	source-ambient	scan	170393	0	1	40467	117	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+call	cold	93	example	sound	274	908	0	9	96	96	192	3	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+call	cold	93	example	sound	274	908	0	9	96	96	192	3	source	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+call	cold	93	example	sound	274	908	0	9	96	96	192	3	source-control	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+call	cold	93	example	sound	274	908	0	9	96	96	192	3	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+call	cold	93	example	sound	274	908	0	9	96	96	192	3	source-ambient	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+fold	cold	93	example	sound	226	860	0	9	96	96	192	3	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+fold	cold	93	example	sound	226	860	0	9	96	96	192	3	source	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+fold	cold	93	example	sound	226	860	0	9	96	96	192	3	source-control	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+fold	cold	93	example	sound	226	860	0	9	96	96	192	3	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+fold	cold	93	example	sound	226	860	0	9	96	96	192	3	source-ambient	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 1)
+each	cold	93	example	sound	3541	6838	180	9	96	96	2972	6	guarded	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))
+each	cold	93	example	sound	3541	6838	180	9	96	96	2972	6	source	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))
+each	cold	93	example	sound	3541	6838	180	9	96	96	2972	6	source-control	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))
+each	cold	93	example	sound	3541	6838	180	9	96	96	2972	6	source-full	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))
+each	cold	93	example	sound	3541	6838	180	9	96	96	2972	6	source-ambient	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))
+call	cold	96	example	sound	203127	204204	5120	9	96	96	576	8	guarded	leaf	95871	0	1	42239	161	0	0	3	0	1	0	0	0	0	(if (< 1 (at xs 0)) 1 y)
+call	cold	96	example	sound	203167	204244	5120	9	96	96	576	8	source	leaf	95886	0	1	42264	161	0	0	3	0	1	0	0	0	0	(if (< 1 (at xs 0)) 1 y)
+call	cold	96	example	sound	203167	204244	5120	9	96	96	576	8	source-control	leaf	95886	0	1	42264	161	0	0	3	0	1	0	0	0	0	(if (< 1 (at xs 0)) 1 y)
+call	cold	96	example	sound	203167	204244	5120	9	96	96	576	8	source-full	leaf	95886	0	1	42264	161	0	0	3	0	1	0	0	0	0	(if (< 1 (at xs 0)) 1 y)
+call	cold	96	example	sound	203167	204244	5120	9	96	96	576	8	source-ambient	leaf	95886	0	1	42264	161	0	0	3	0	1	0	0	0	0	(if (< 1 (at xs 0)) 1 y)
+fold	cold	96	example	impostor	1179686	1183996	10266	9	84	95	4074	9	guarded	fold	389680	231	1	167839	499	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 1 v0) 1 v1)) xs)
+fold	cold	96	example	impostor	1179702	1184012	10266	9	84	95	4074	9	source	fold	389680	231	1	167855	499	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 1 v0) 1 v1)) xs)
+fold	cold	96	example	impostor	1179702	1184012	10266	9	84	95	4074	9	source-control	fold	389680	231	1	167855	499	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 1 v0) 1 v1)) xs)
+fold	cold	96	example	impostor	1179702	1184012	10266	9	84	95	4074	9	source-full	fold	389680	231	1	167855	499	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 1 v0) 1 v1)) xs)
+fold	cold	96	example	impostor	1179702	1184012	10266	9	84	95	4074	9	source-ambient	fold	389680	231	1	167855	499	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 1 v0) 1 v1)) xs)
+each	cold	96	example	unsolved	5000000	5000000	21580	9	0	0	0	0	guarded	nil	2341720	0	1	312621	889	0	0	5	0	0	0	0	0	0	none
+each	cold	96	example	unsolved	5000000	5000000	21580	9	0	0	0	0	source	nil	2341720	0	1	312680	889	0	0	5	0	0	0	0	0	0	none
+each	cold	96	example	unsolved	5000000	5000000	21580	9	0	0	0	0	source-control	nil	2341720	0	1	312680	889	0	0	5	0	0	0	0	0	0	none
+each	cold	96	example	unsolved	5000000	5000000	21580	9	0	0	0	0	source-full	nil	2341720	0	1	312680	889	0	0	5	0	0	0	0	0	0	none
+each	cold	96	example	unsolved	5000000	5000000	21580	9	0	0	0	0	source-ambient	nil	2341720	0	1	312680	889	0	0	5	0	0	0	0	0	0	none

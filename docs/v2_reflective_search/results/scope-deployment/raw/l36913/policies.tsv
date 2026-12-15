@@ -1,0 +1,134 @@
+arm	name	source	test	word
+clear	disc00009	nil	nil	0
+clear	disc00019	nil	nil	0
+clear	disc00024	nil	nil	0
+clear	disc00034	nil	nil	0
+clear	disc00043	nil	nil	0
+clear	disc00053	nil	nil	0
+clear	disc00054	nil	nil	0
+clear	disc00084	nil	nil	0
+clear	disc00128	nil	nil	0
+clear	disc00158	nil	nil	0
+clear	disc00159	nil	nil	0
+clear	disc00160	nil	nil	0
+clear	disc00161	nil	nil	0
+clear	disc00262	nil	nil	0
+clear	disc00396	nil	nil	0
+clear	disc00502	nil	nil	0
+clear	disc00586	nil	nil	0
+clear	disc00590	nil	nil	0
+clear	disc00619	nil	nil	0
+old	disc00009	nil	nil	0
+old	disc00019	savings	(not_b same_len)	0
+old	disc00024	savings	(= ret_int same_len)	0
+old	disc00034	savings	ret_int	0
+old	disc00043	savings	(if m_in_bounds false ret_int)	0
+old	disc00053	savings	same_len	0
+old	disc00054	savings	same_len	0
+old	disc00084	savings	ret_int	0
+old	disc00128	savings	ret_int	0
+old	disc00158	nil	nil	0
+old	disc00159	nil	nil	0
+old	disc00160	nil	nil	0
+old	disc00161	savings	ret_int	0
+old	disc00262	savings	(= ret_int same_len)	0
+old	disc00396	nil	nil	0
+old	disc00502	nil	nil	0
+old	disc00586	savings	ret_int	0
+old	disc00590	nil	nil	0
+old	disc00619	nil	nil	0
+solver	disc00009	nil	nil	0
+solver	disc00019	savings	(not_b same_len)	0
+solver	disc00024	savings	(= ret_int same_len)	0
+solver	disc00034	savings	ret_int	0
+solver	disc00043	savings	(if m_in_bounds false ret_int)	0
+solver	disc00053	savings	same_len	0
+solver	disc00054	savings	same_len	0
+solver	disc00084	savings	ret_int	0
+solver	disc00128	savings	ret_int	0
+solver	disc00158	nil	nil	0
+solver	disc00159	nil	nil	0
+solver	disc00160	nil	nil	0
+solver	disc00161	savings	ret_int	0
+solver	disc00262	savings	(= ret_int same_len)	0
+solver	disc00396	nil	nil	0
+solver	disc00502	nil	nil	0
+solver	disc00586	savings	ret_int	0
+solver	disc00590	nil	nil	0
+solver	disc00619	nil	nil	0
+separate	disc00009	nil	nil	0
+separate	disc00019	nil	nil	0
+separate	disc00024	boundary	(both ret_seq (not_b same_len))	0
+separate	disc00034	boundary	ret_int	0
+separate	disc00043	boundary	ret_int	0
+separate	disc00053	boundary	same_len	0
+separate	disc00054	nil	nil	0
+separate	disc00084	nil	nil	0
+separate	disc00128	boundary	ret_int	0
+separate	disc00158	nil	nil	0
+separate	disc00159	nil	nil	0
+separate	disc00160	nil	nil	0
+separate	disc00161	boundary	ret_int	0
+separate	disc00262	boundary	(both ret_seq (not_b same_len))	0
+separate	disc00396	nil	nil	0
+separate	disc00502	nil	nil	0
+separate	disc00586	boundary	ret_int	0
+separate	disc00590	nil	nil	0
+separate	disc00619	nil	nil	0
+balance	disc00009	nil	nil	0
+balance	disc00019	boundary	(not_b same_len)	0
+balance	disc00024	boundary	(both ret_seq (not_b same_len))	0
+balance	disc00034	boundary	ret_int	0
+balance	disc00043	boundary	ret_int	0
+balance	disc00053	boundary	same_len	0
+balance	disc00054	boundary	same_len	0
+balance	disc00084	boundary	ret_int	0
+balance	disc00128	boundary	ret_int	0
+balance	disc00158	nil	nil	0
+balance	disc00159	nil	nil	0
+balance	disc00160	nil	nil	0
+balance	disc00161	boundary	ret_int	0
+balance	disc00262	boundary	(both ret_seq (not_b same_len))	0
+balance	disc00396	nil	nil	0
+balance	disc00502	nil	nil	0
+balance	disc00586	boundary	ret_int	0
+balance	disc00590	nil	nil	0
+balance	disc00619	nil	nil	0
+separate-words	disc00009	nil	nil	0
+separate-words	disc00019	nil	nil	0
+separate-words	disc00024	boundary	(both ret_seq (not_b same_len))	0
+separate-words	disc00034	boundary	ret_int	0
+separate-words	disc00043	boundary	ret_int	0
+separate-words	disc00053	boundary	same_len	0
+separate-words	disc00054	boundary	w0-conserved	1
+separate-words	disc00084	nil	nil	0
+separate-words	disc00128	boundary	ret_int	0
+separate-words	disc00158	nil	nil	0
+separate-words	disc00159	nil	nil	0
+separate-words	disc00160	nil	nil	0
+separate-words	disc00161	boundary	ret_int	0
+separate-words	disc00262	boundary	(both ret_seq (not_b same_len))	0
+separate-words	disc00396	nil	nil	0
+separate-words	disc00502	nil	nil	0
+separate-words	disc00586	boundary	ret_int	0
+separate-words	disc00590	nil	nil	0
+separate-words	disc00619	nil	nil	0
+balance-words	disc00009	nil	nil	0
+balance-words	disc00019	boundary	(both (not_b same_len) (not_b w1-same))	1
+balance-words	disc00024	boundary	(both ret_seq (not_b same_len))	0
+balance-words	disc00034	boundary	ret_int	0
+balance-words	disc00043	boundary	ret_int	0
+balance-words	disc00053	boundary	same_len	0
+balance-words	disc00054	boundary	w0-conserved	1
+balance-words	disc00084	nil	nil	0
+balance-words	disc00128	boundary	ret_int	0
+balance-words	disc00158	nil	nil	0
+balance-words	disc00159	nil	nil	0
+balance-words	disc00160	nil	nil	0
+balance-words	disc00161	boundary	ret_int	0
+balance-words	disc00262	boundary	(both ret_seq (not_b same_len))	0
+balance-words	disc00396	nil	nil	0
+balance-words	disc00502	nil	nil	0
+balance-words	disc00586	boundary	ret_int	0
+balance-words	disc00590	nil	nil	0
+balance-words	disc00619	nil	nil	0

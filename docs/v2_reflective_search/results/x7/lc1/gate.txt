@@ -1,0 +1,83 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: replay, lifted, eclist, lf250, 1darc-xfer | Arms: cold-p4, memo, replay, replay+memo, full, full+context | Workers: 10
+
+====================================================================================================
+SUITE REPLAY: Replay & Memo positive control (12 train -> 12 fresh/permuted test, 51 ops)
+Tasks: 24 total (12 scored across 1 non-circular fold) | Library: 51 ops | Budget: 10,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4              10     0      0      2     22,040,153           0     22,040,153     0.0%    1.00x
+memo                 10     0      0      2     21,846,630         184     21,846,814    -0.9%    1.10x
+replay               10     0      0      2     20,393,714       6,215     20,399,929    -7.4%    5.18x
+replay+memo          10     0      0      2     20,388,044       6,399     20,394,443    -7.5%    5.26x
+full                 10     0      0      2     20,332,240       7,981     20,340,221    -7.7%    6.14x
+full+context         10     0      0      2     20,332,240       7,981     20,340,221    -7.7%    6.14x
+Elapsed: 9.8 s
+
+====================================================================================================
+SUITE LIFTED: Multi-route 51-operator lifted library battery (12 families, 6-fold LFO)
+Tasks: 120 total (120 scored across 6 non-circular folds) | Library: 51 ops | Budget: 15,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             106     2      4      8    196,315,551           0    196,315,551     0.0%    1.00x
+memo                106     2      4      8    196,359,782      11,360    196,371,142     0.0%    1.00x
+replay              108     2      2      8    201,935,340     912,617    202,847,957     3.3%    0.93x
+replay+memo         107     2      3      8    201,993,353     923,977    202,917,330     3.4%    0.93x
+full                106     2      3      9    197,703,599  22,118,652    219,822,251    12.0%    0.99x
+full+context        106     2      3      9    195,083,830  23,595,478    218,679,308    11.4%    1.05x
+Elapsed: 29.6 s
+
+====================================================================================================
+SUITE ECLIST: DreamCoder list tasks (217 tasks, 56 families, 6-fold LFO)
+Tasks: 217 total (217 scored across 6 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             169     7     15     26  1,333,802,186           0  1,333,802,186     0.0%    1.00x
+memo                169     7     15     26  1,333,719,596      17,600  1,333,737,196    -0.0%    1.00x
+replay              169     7     15     26  1,337,741,304   1,009,564  1,338,750,868     0.4%    0.98x
+replay+memo         169     7     15     26  1,337,617,831   1,027,164  1,338,644,995     0.4%    0.98x
+full                178     6     11     22  1,236,411,713   8,207,728  1,244,619,441    -6.7%    0.86x
+full+context        173     6     15     23  1,247,219,167  11,634,613  1,258,853,780    -5.6%    0.95x
+Elapsed: 110.7 s
+
+====================================================================================================
+SUITE LF250: List Function 250 (250 distinct functions, 5-fold holdout)
+Tasks: 250 total (250 scored across 5 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             126     7      4    113  6,345,784,919           0  6,345,784,919     0.0%    1.00x
+memo                127     6      4    113  6,345,701,285       8,512  6,345,709,797    -0.0%    1.00x
+replay              127     6      4    113  6,345,901,288     626,129  6,346,527,417     0.0%    1.00x
+replay+memo         127     6      4    113  6,345,811,055     634,641  6,346,445,696     0.0%    1.00x
+full                127     5      6    112  6,280,143,713   3,293,196  6,283,436,909    -1.0%    0.91x
+full+context        127     5      6    112  6,283,974,688   6,035,531  6,290,010,219    -0.9%    0.94x
+Elapsed: 327.0 s
+
+====================================================================================================
+SUITE 1DARC-XFER: Unseeded Stage-1 boundary synthesis -> 1D-ARC transfer + sibling-family check
+Tasks: 900 total (900 scored across 6 non-circular folds) | Library: 0 ops | Budget: 20,000,000 cells
+====================================================================================================
+Stage-1 unseeded boundary synthesis: 37/40 sound (18,937,750 search cells)
+Stage-3 :PROBLEMS scope guards (5 Stage-1 landmarks): 1D-ARC admit 100.0% (reject 0.0%); DreamCoder admit 93.1% (reject 6.9%); LF250 admit 86.0% (reject 14.0%);
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd  fam>=90
+cold-p4             176    27     33    664 13,931,116,530           0 13,931,116,530     0.0%    1.00x     155
+memo                176    27     33    664 13,931,286,353           0 13,931,286,353     0.0%    1.00x     155
+replay              178    28     30    664 13,930,977,380       3,768 13,930,981,148    -0.0%    1.00x     155
+replay+memo         178    28     30    664 13,931,091,476       3,768 13,931,095,244    -0.0%    1.00x     155
+full                282    17     15    586 12,197,649,364     251,895 12,197,901,259   -12.4%    1.04x     271
+full+context        279    19     17    585 12,202,736,799   1,204,649 12,203,941,448   -12.4%    1.01x     268
+Elapsed: 486.2 s
+Retained per-task results and training snapshots in /tmp/l2-lc1/v2/gates/results/x7-work-4006106006-5
+
+GATE X7 (selected suites)
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: yes
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 3
+  total elapsed: 963.3 s
+  passed

@@ -1,0 +1,7 @@
+before	after	gains	losses	new_wrong	removed_wrong	common	old_common	new_common	saved	changed
+wider-direct-1901	wider-live-1901	0	0	0	0	102	21998058	18539328	3610458	
+wider-columns-1901	wider-live-1901	0	0	0	0	102	18539328	18539328	0	
+wider-defer-1901	wider-live-1901	0	0	0	0	102	16205468	18539328	-2693650	
+wider-direct-2919	wider-live-2919	0	0	0	0	102	22156626	18721120	3590324	
+wider-columns-2919	wider-live-2919	0	0	0	0	102	18721120	18721120	0	
+wider-defer-2919	wider-live-2919	0	0	0	0	102	16280573	18721120	-2802015	

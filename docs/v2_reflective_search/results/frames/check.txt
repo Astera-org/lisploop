@@ -1,0 +1,2 @@
+722086 candidate occurrences, 1188 original queries and 1188 repeats.
+Aligned hits 199, permuted 162, empty 490. All orders and prices agree.

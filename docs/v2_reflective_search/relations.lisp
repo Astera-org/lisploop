@@ -1,0 +1,13 @@
+(load (merge-pathnames "relation-trials.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(destructuring-bind (key file sample limit &rest modes) (rest sb-ext:*posix-argv*)
+  (let ((*read-eval* nil) (*print-level* nil) (*print-length* nil)
+        (a (first (read-forms file))) (panel (orders-panel sample)))
+    (setf *child-counters* (some (lambda (mode) (member mode '("native" "augment") :test #'equal)) modes))
+    (setf *group-counters* (some (lambda (mode) (member mode '("frame" "both" "quick" "native" "augment") :test #'equal)) modes))
+    (apply #'x5-row t (append '(state mode id winner review truth cells verify judge us setup names route sites checks)
+                              (and *group-counters* '(reuse permuted empty))
+                              (and *child-counters* '(calls bodies replayed)) '(program)))
+    (dolist (mode modes)
+      (relation-study key a panel (parse-integer limit) (intern (string-upcase mode) :keyword)))))

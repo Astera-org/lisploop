@@ -1,0 +1,615 @@
+arm	task	before	after	before_cost	after_cost	before_program	after_program
+dense	shift-00017	miss	checked	5000000	3124813	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+dense	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+dense	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+dense	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+dense	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+dense	shift-00053	miss	checked	5000000	3606347	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+dense	shift-00067	miss	checked	5000000	2122331	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+dense	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+dense	shift-00090	miss	checked	5000000	3387628	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+dense	shift-00099	miss	checked	5000000	2282718	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+dense	shift-00102	miss	checked	5000000	2707622	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+dense	shift-00118	miss	checked	5000000	3835953	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+dense	shift-00123	checked	wrong	165383	43306	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+dense	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+dense	transfer-00001	miss	checked	5000000	1186122	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+dense	transfer-00017	miss	checked	1139647	995571	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+dense	transfer-00019	miss	checked	5000000	4129244	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+dense	transfer-00047	miss	checked	5000000	4249638	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+dense	transfer-00067	miss	checked	5000000	1986414	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+dense	transfer-00072	wrong	checked	1536459	3270093	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+dense	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+dense	transfer-00099	miss	checked	5000000	888714	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+dense	transfer-00118	miss	checked	5000000	1691094	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+dense	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+flat	shift-00003	checked	miss	3620407	5000000	(where (length xs) (lambda (v0) (< (at xs v0) (+ v0 v0))))	nil
+flat	shift-00014	checked	miss	5024407	5000000	(tabulate (length xs) (lambda (v0) (* (* v0 (at xs v0)) 2)))	nil
+flat	shift-00015	miss	checked	2890764	3795241	(where (length xs) (lambda (v0) (< 0 (* v0 (at xs v0)))))	(where (length xs) (lambda (v0) (< 0 (at (disc00177 xs) v0))))
+flat	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+flat	shift-00035	checked	miss	3706966	5000000	(where (length xs) (lambda (v0) (< (length xs) (* v0 (at xs v0)))))	nil
+flat	shift-00040	wrong	miss	1680810	5000000	(if (< (at xs (- (length xs) 1)) (length xs)) (at xs (- (length xs) 1)) 0)	nil
+flat	shift-00049	wrong	miss	1600798	5000000	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 0 (if (< v0 (mod (at xs v0) (length xs))) v0 (length xs)))))	nil
+flat	shift-00067	miss	checked	5000000	1675425	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+flat	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+flat	shift-00070	checked	miss	1813687	5000000	(tabulate (length xs) (lambda (v0) (* (+ v0 (at xs v0)) -1)))	nil
+flat	shift-00072	miss	wrong	5000000	837534	nil	(if (< 0 (disc00132 (disc00810 xs))) 0 (disc00047 xs))
+flat	shift-00075	checked	miss	2769917	5000000	(where (length xs) (lambda (v0) (< (at xs v0) (* v0 v0))))	nil
+flat	shift-00076	miss	checked	5000000	2908321	nil	(fold 0 (lambda (v0 v1) (- v0 (disc00004 (disc00004 v1)))) xs)
+flat	shift-00078	checked	miss	4245978	5000000	(tabulate (length xs) (lambda (v0) (+ (* v0 (at xs v0)) 1)))	nil
+flat	shift-00082	checked	miss	3284981	5000000	(tabulate (length xs) (lambda (v0) (* (+ v0 1) (at xs v0))))	nil
+flat	shift-00099	miss	checked	5000000	2202726	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+flat	shift-00107	miss	wrong	5000000	5048652	nil	(tabulate (if (< 1 (disc00004 (disc00047 xs))) 0 (/ (length xs) (disc00047 (disc00095 xs)))) (lambda (v0) (disc00004 (disc00047 xs))))
+flat	shift-00113	checked	wrong	1136096	973615	(tabulate (length xs) (lambda (v0) (fold (if (< (at xs 0) 1) 0 1) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	(tabulate (length xs) (lambda (v0) (/ (disc00047 xs) (disc00004 (disc00047 xs)))))
+flat	shift-00123	checked	wrong	165383	33958	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+flat	transfer-00000	checked	miss	5016870	5000000	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)	nil
+flat	transfer-00001	miss	checked	5000000	3007018	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00047 xs) 0) v0 v1)) xs)
+flat	transfer-00017	miss	checked	1139647	780513	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00047 xs) 0) 0 (at xs v0))))
+flat	transfer-00030	checked	miss	1621142	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+flat	transfer-00032	checked	miss	3581220	5002010	(if (< (length xs) (at xs (- (length xs) 1))) (at xs (- (length xs) 1)) (at xs 0))	(disc00047 xs)
+flat	transfer-00035	checked	miss	3021603	5000000	(where (length xs) (lambda (v0) (< (length xs) (* v0 (at xs v0)))))	nil
+flat	transfer-00040	checked	miss	1021644	5000000	(fold 0 (lambda (v0 v1) (if (< (length xs) v1) 0 v1)) xs)	nil
+flat	transfer-00042	miss	checked	5000000	4368237	nil	(disc00076 (lambda (v0 v1) (- (disc00047 v0) (at (disc00095 v0) v1))) xs)
+flat	transfer-00049	checked	miss	1437379	5000000	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 0 (if (= v0 (+ (length xs) (at xs v0))) (length xs) v0))))	nil
+flat	transfer-00056	checked	miss	3661776	5000000	(if (= 0 (at xs (- (length xs) 1))) 0 (- (at xs 0) (at xs (- (length xs) 1))))	nil
+flat	transfer-00064	wrong	miss	523235	5058724	(if (< 1 (/ (at xs 1) (length xs))) (at xs 1) (at xs 0))	(at xs (/ (length (disc00344 (disc00177 xs))) (disc00004 (length xs))))
+flat	transfer-00067	miss	checked	5000000	1868197	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+flat	transfer-00071	miss	checked	5000000	5036382	nil	(where (length xs) (lambda (v0) (< (at xs v0) (disc00047 (disc00095 xs)))))
+flat	transfer-00072	wrong	checked	1536459	2092520	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(if (< 0 (disc00132 (disc00810 (disc00177 xs)))) 0 (disc00047 xs))
+flat	transfer-00076	miss	checked	5000000	726922	nil	(fold 0 (lambda (v0 v1) (- v0 (disc00004 (disc00004 v1)))) xs)
+flat	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+flat	transfer-00099	miss	checked	5000000	1785522	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+flat	transfer-00118	miss	checked	5000000	3575625	nil	(disc00076 (lambda (v0 v1) (if (< (disc00047 v0) v1) v1 (at v0 v1))) xs)
+flat	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+full	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+full	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+full	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+full	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+full	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+full	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+full	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+full	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+full	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+full	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+full	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+full	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+full	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+full	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+full	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+full	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+full	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+full	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+full	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+full	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+full	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+full	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+full	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+full	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+general	shift-00017	miss	checked	5000000	1876276	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+general	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+general	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+general	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+general	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+general	shift-00053	miss	checked	5000000	2356379	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+general	shift-00067	miss	checked	5000000	924534	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+general	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+general	shift-00090	miss	checked	5000000	2137510	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+general	shift-00099	miss	checked	5000000	1034352	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+general	shift-00102	miss	checked	5000000	1457492	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+general	shift-00118	miss	checked	5000000	2588881	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+general	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+general	transfer-00001	miss	checked	5000000	638032	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+general	transfer-00017	miss	checked	1139647	434356	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+general	transfer-00019	miss	checked	5000000	3925157	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+general	transfer-00047	miss	checked	5000000	3875300	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+general	transfer-00067	miss	checked	5000000	1583144	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+general	transfer-00072	wrong	checked	1536459	2719032	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+general	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+general	transfer-00099	miss	checked	5000000	322818	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+general	transfer-00118	miss	checked	5000000	1111135	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+general	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+guarded-requirements	shift-00017	miss	checked	5000000	2077832	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+guarded-requirements	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+guarded-requirements	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+guarded-requirements	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+guarded-requirements	shift-00053	miss	checked	5000000	2363816	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+guarded-requirements	shift-00067	miss	checked	5000000	1286621	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+guarded-requirements	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+guarded-requirements	shift-00090	miss	checked	5000000	2142737	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+guarded-requirements	shift-00099	miss	checked	5000000	1037416	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+guarded-requirements	shift-00102	miss	checked	5000000	1464729	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+guarded-requirements	shift-00118	miss	checked	5000000	2595566	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+guarded-requirements	shift-00123	checked	wrong	165383	33650	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+guarded-requirements	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+guarded-requirements	transfer-00000	checked	miss	5016870	5000000	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)	nil
+guarded-requirements	transfer-00001	miss	checked	5000000	640512	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+guarded-requirements	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+guarded-requirements	transfer-00017	miss	checked	1139647	547876	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+guarded-requirements	transfer-00019	miss	checked	5000000	3701796	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+guarded-requirements	transfer-00032	checked	miss	3581220	5000890	(if (< (length xs) (at xs (- (length xs) 1))) (at xs (- (length xs) 1)) (at xs 0))	(disc00122 xs)
+guarded-requirements	transfer-00047	miss	checked	5000000	3895639	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+guarded-requirements	transfer-00067	miss	checked	5000000	1594448	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+guarded-requirements	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+guarded-requirements	transfer-00072	wrong	checked	1536459	2753053	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+guarded-requirements	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+guarded-requirements	transfer-00099	miss	checked	5000000	310452	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+guarded-requirements	transfer-00118	miss	checked	5000000	1112141	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+guarded-requirements	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+library	shift-00017	miss	checked	5000000	1883563	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+library	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+library	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+library	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+library	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+library	shift-00053	miss	checked	5000000	2363899	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+library	shift-00067	miss	checked	5000000	1339035	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+library	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+library	shift-00090	miss	checked	5000000	2142650	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+library	shift-00099	miss	checked	5000000	1039450	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+library	shift-00102	miss	checked	5000000	1464675	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+library	shift-00118	miss	checked	5000000	2598535	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+library	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+library	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+library	transfer-00001	miss	checked	5000000	640497	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+library	transfer-00017	miss	checked	1139647	438110	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+library	transfer-00019	miss	checked	5000000	3938794	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+library	transfer-00047	miss	checked	5000000	3894193	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+library	transfer-00067	miss	checked	5000000	1601708	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+library	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+library	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+library	transfer-00099	miss	checked	5000000	324114	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+library	transfer-00118	miss	checked	5000000	1114948	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+library	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-conflicts	shift-00017	miss	checked	5000000	2038762	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-conflicts	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-conflicts	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-conflicts	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-conflicts	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-conflicts	shift-00053	miss	checked	5000000	2547699	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-conflicts	shift-00067	miss	checked	5000000	1369958	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-conflicts	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-conflicts	shift-00090	miss	checked	5000000	2262458	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-conflicts	shift-00099	miss	checked	5000000	2363431	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-conflicts	shift-00102	miss	checked	5000000	1617433	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-conflicts	shift-00118	miss	checked	5000000	2703055	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-conflicts	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-conflicts	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-conflicts	transfer-00001	miss	checked	5000000	688061	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-conflicts	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-conflicts	transfer-00017	miss	checked	1139647	482512	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-conflicts	transfer-00019	miss	checked	5000000	3733252	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-conflicts	transfer-00047	miss	checked	5000000	3940506	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-conflicts	transfer-00067	miss	checked	5000000	1655870	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-conflicts	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-conflicts	transfer-00072	wrong	checked	1536459	2753219	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-conflicts	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-conflicts	transfer-00099	miss	checked	5000000	1619499	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-conflicts	transfer-00118	miss	checked	5000000	1215731	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-conflicts	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-degree	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-degree	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-degree	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-degree	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-degree	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-degree	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-degree	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-degree	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-degree	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-degree	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-degree	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-degree	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-degree	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-degree	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-degree	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-degree	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-degree	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-degree	transfer-00019	miss	checked	5000000	2480635	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-degree	transfer-00047	miss	checked	5000000	2677840	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-degree	transfer-00067	miss	checked	5000000	383037	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-degree	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-degree	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-degree	transfer-00083	miss	checked	5000000	5037226	nil	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))
+no-degree	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-degree	transfer-00099	miss	checked	5000000	310248	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-degree	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-degree	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-guards	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-guards	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-guards	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-guards	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-guards	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-guards	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-guards	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-guards	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-guards	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-guards	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-guards	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-guards	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-guards	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-guards	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-guards	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-guards	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-guards	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-guards	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-guards	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-guards	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-guards	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-guards	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-guards	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-guards	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-guards	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-guards	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-order	shift-00017	miss	checked	5000000	1880740	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-order	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-order	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-order	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-order	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-order	shift-00053	miss	checked	5000000	2361211	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-order	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-order	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-order	shift-00090	miss	checked	5000000	2140192	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-order	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-order	shift-00102	miss	checked	5000000	1463413	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-order	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-order	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-order	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-order	transfer-00001	miss	checked	5000000	639979	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-order	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-order	transfer-00017	miss	checked	1139647	436986	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-order	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-order	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-order	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-order	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-order	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-order	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-order	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-order	transfer-00118	miss	checked	5000000	1111270	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-order	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-policy	shift-00017	miss	checked	5000000	1883563	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-policy	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-policy	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-policy	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-policy	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-policy	shift-00053	miss	checked	5000000	2363899	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-policy	shift-00067	miss	checked	5000000	1339035	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-policy	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-policy	shift-00090	miss	checked	5000000	2142650	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-policy	shift-00099	miss	checked	5000000	1039450	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-policy	shift-00102	miss	checked	5000000	1464675	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-policy	shift-00118	miss	checked	5000000	2598535	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-policy	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-policy	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-policy	transfer-00001	miss	checked	5000000	640497	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-policy	transfer-00017	miss	checked	1139647	438110	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-policy	transfer-00019	miss	checked	5000000	3938794	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-policy	transfer-00047	miss	checked	5000000	3894193	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-policy	transfer-00067	miss	checked	5000000	1601708	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-policy	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-policy	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-policy	transfer-00099	miss	checked	5000000	324114	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-policy	transfer-00118	miss	checked	5000000	1114948	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-policy	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-requirements	shift-00017	miss	checked	5000000	2064834	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-requirements	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-requirements	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-requirements	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-requirements	shift-00053	miss	checked	5000000	2135384	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-requirements	shift-00067	miss	checked	5000000	1278789	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-requirements	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-requirements	shift-00090	miss	checked	5000000	1989069	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-requirements	shift-00099	miss	checked	5000000	993787	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-requirements	shift-00102	miss	checked	5000000	1556669	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-requirements	shift-00118	miss	checked	5000000	2522864	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-requirements	shift-00123	checked	wrong	165383	33650	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-requirements	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-requirements	transfer-00000	checked	miss	5016870	5000000	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)	nil
+no-requirements	transfer-00001	miss	checked	5000000	623179	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-requirements	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-requirements	transfer-00017	miss	checked	1139647	426345	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-requirements	transfer-00019	miss	checked	5000000	3652008	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-requirements	transfer-00032	checked	miss	3581220	5000890	(if (< (length xs) (at xs (- (length xs) 1))) (at xs (- (length xs) 1)) (at xs 0))	(disc00122 xs)
+no-requirements	transfer-00047	miss	checked	5000000	3721365	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-requirements	transfer-00067	miss	checked	5000000	1594413	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-requirements	transfer-00068	checked	miss	337454	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-requirements	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-requirements	transfer-00083	miss	checked	5000000	5037226	nil	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))
+no-requirements	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-requirements	transfer-00099	miss	checked	5000000	310052	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-requirements	transfer-00118	miss	checked	5000000	1059849	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-requirements	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-requirements	transfer-00124	checked	miss	2072178	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-theory	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-theory	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-theory	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-theory	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-theory	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-theory	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-theory	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-theory	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-theory	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-theory	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-theory	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-theory	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-theory	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-theory	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-theory	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-theory	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-theory	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-theory	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-theory	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-theory	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-theory	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-theory	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-theory	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-theory	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-theory	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-theory	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+no-words	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+no-words	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-words	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+no-words	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-words	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-words	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+no-words	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-words	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+no-words	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+no-words	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-words	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+no-words	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-words	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+no-words	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+no-words	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+no-words	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-words	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+no-words	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+no-words	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+no-words	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-words	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-words	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-words	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+no-words	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+no-words	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+no-words	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+open-calls	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+open-calls	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+open-calls	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+open-calls	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+open-calls	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+open-calls	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+open-calls	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+open-calls	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+open-calls	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+open-calls	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+open-calls	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+open-calls	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+open-calls	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+open-calls	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+open-calls	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+open-calls	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+open-calls	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+open-calls	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+open-calls	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+open-calls	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+open-calls	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+open-calls	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+open-calls	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+open-calls	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+open-calls	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+open-calls	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+policy	transfer-00011	miss	checked	5000000	5059527	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+policy	transfer-00019	miss	checked	5000000	5022404	nil	(where (length xs) (lambda (v0) (< v0 (- (at xs 0) (at xs v0)))))
+policy	transfer-00047	miss	checked	5000000	5015096	nil	(where (length xs) (lambda (v0) (< (* (at xs v0) (at xs 0)) 0)))
+policy	transfer-00083	miss	checked	5000000	5029623	nil	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))
+rebuild	shift-00017	miss	checked	5000000	1896400	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+rebuild	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+rebuild	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+rebuild	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+rebuild	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+rebuild	shift-00053	miss	checked	5000000	2363440	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+rebuild	shift-00067	miss	checked	5000000	1018246	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+rebuild	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+rebuild	shift-00090	miss	checked	5000000	2142419	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+rebuild	shift-00099	miss	checked	5000000	1037507	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+rebuild	shift-00102	miss	checked	5000000	1464400	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+rebuild	shift-00118	miss	checked	5000000	2595165	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+rebuild	shift-00123	checked	wrong	165383	33643	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+rebuild	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+rebuild	transfer-00001	miss	checked	5000000	640353	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+rebuild	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+rebuild	transfer-00017	miss	checked	1139647	442881	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+rebuild	transfer-00019	miss	checked	5000000	3696602	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+rebuild	transfer-00047	miss	checked	5000000	3881909	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+rebuild	transfer-00067	miss	checked	5000000	1584873	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+rebuild	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+rebuild	transfer-00072	wrong	checked	1536459	2747498	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+rebuild	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+rebuild	transfer-00099	miss	checked	5000000	310453	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+rebuild	transfer-00118	miss	checked	5000000	1116612	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+rebuild	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+replay	shift-00123	checked	wrong	165383	33958	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+same-trace	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+same-trace	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+same-trace	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+same-trace	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+same-trace	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+same-trace	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+same-trace	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+same-trace	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+same-trace	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+same-trace	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+same-trace	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+same-trace	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+same-trace	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+same-trace	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+same-trace	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+same-trace	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+same-trace	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+same-trace	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+same-trace	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+same-trace	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+same-trace	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+same-trace	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+same-trace	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+same-trace	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+same-trace	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+same-trace	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+witness	shift-00123	checked	wrong	165383	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+omit-disc00004	shift-00123	wrong	checked	33651	191170	(disc00810 xs)	(where (length xs) (lambda (v0) (= (at xs v0) 0)))
+omit-disc00030	shift-00067	checked	miss	1286832	5000000	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))	nil
+omit-disc00030	shift-00099	checked	miss	1037816	5000000	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))	nil
+omit-disc00030	transfer-00067	checked	miss	1594652	5000000	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))	nil
+omit-disc00030	transfer-00099	checked	miss	310570	5000000	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))	nil
+omit-disc00047	shift-00123	wrong	checked	33651	191170	(disc00810 xs)	(where (length xs) (lambda (v0) (= (at xs v0) 0)))
+omit-disc00122	shift-00017	checked	miss	1882100	5000000	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)	nil
+omit-disc00122	shift-00019	checked	miss	5071313	5000000	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))	nil
+omit-disc00122	shift-00030	miss	checked	5000000	4649529	nil	(tabulate (length xs) (lambda (v0) (+ v0 (+ (disc00030 xs) (at xs v0)))))
+omit-disc00122	shift-00032	checked	miss	5038577	5000661	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)	(at xs 0)
+omit-disc00122	shift-00047	checked	miss	5053879	5000000	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))	nil
+omit-disc00122	shift-00053	checked	miss	2363867	5000000	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)	nil
+omit-disc00122	shift-00068	miss	checked	5000000	2445127	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)
+omit-disc00122	shift-00090	checked	miss	2142768	5000000	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)	nil
+omit-disc00122	shift-00102	checked	miss	1464805	5000000	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)	nil
+omit-disc00122	shift-00118	checked	miss	2595607	5000000	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))	nil
+omit-disc00122	shift-00124	miss	checked	5000000	2378766	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)
+omit-disc00122	transfer-00001	checked	miss	640543	5000000	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)	nil
+omit-disc00122	transfer-00017	checked	miss	438122	1148398	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))
+omit-disc00122	transfer-00047	checked	miss	3895727	5000000	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))	nil
+omit-disc00122	transfer-00071	checked	miss	5055595	5000000	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))	nil
+omit-disc00122	transfer-00072	checked	wrong	2753063	1608566	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))
+omit-disc00122	transfer-00083	miss	checked	5000000	5037226	nil	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))
+omit-disc00122	transfer-00085	miss	checked	5000000	5063708	nil	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)
+omit-disc00122	transfer-00102	checked	miss	652896	5000000	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)	nil
+omit-disc00122	transfer-00118	checked	miss	1112316	5000000	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))	nil
+omit-disc00122	transfer-00122	miss	checked	5000000	1187547	nil	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))
+omit-disc00810	shift-00123	wrong	checked	33651	191404	(disc00810 xs)	(where (length xs) (lambda (v0) (= (at xs v0) 0)))
+replay-to-full	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+replay-to-full	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+replay-to-full	shift-00030	checked	miss	4563457	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+replay-to-full	shift-00032	miss	checked	5002010	5038577	(disc00047 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+replay-to-full	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+replay-to-full	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+replay-to-full	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+replay-to-full	shift-00068	checked	miss	2351117	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+replay-to-full	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+replay-to-full	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+replay-to-full	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+replay-to-full	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+replay-to-full	shift-00124	checked	miss	2289887	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+replay-to-full	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+replay-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+replay-to-full	transfer-00017	miss	checked	1132503	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+replay-to-full	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+replay-to-full	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+replay-to-full	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+replay-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+replay-to-full	transfer-00072	wrong	checked	1536617	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+replay-to-full	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+replay-to-full	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+replay-to-full	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+replay-to-full	transfer-00122	checked	miss	1112325	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+policy-to-full	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+policy-to-full	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+policy-to-full	shift-00030	checked	miss	4562723	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+policy-to-full	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+policy-to-full	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+policy-to-full	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+policy-to-full	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+policy-to-full	shift-00068	checked	miss	2351010	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+policy-to-full	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+policy-to-full	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+policy-to-full	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+policy-to-full	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+policy-to-full	shift-00123	checked	wrong	129256	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+policy-to-full	shift-00124	checked	miss	2289782	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+policy-to-full	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+policy-to-full	transfer-00017	miss	checked	1139647	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+policy-to-full	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+policy-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+policy-to-full	transfer-00072	wrong	checked	1536459	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+policy-to-full	transfer-00083	checked	miss	5029623	5000000	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))	nil
+policy-to-full	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+policy-to-full	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+policy-to-full	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+policy-to-full	transfer-00122	checked	miss	1173415	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+general-to-full	shift-00123	checked	wrong	191724	33651	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(disc00810 xs)
+general-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+general-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+witness-to-full	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+witness-to-full	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+witness-to-full	shift-00030	checked	miss	4568910	5000000	(tabulate (length xs) (lambda (v0) (+ v0 (+ (length xs) (at xs v0)))))	nil
+witness-to-full	shift-00032	miss	checked	5000661	5038577	(at xs 0)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+witness-to-full	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+witness-to-full	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+witness-to-full	shift-00067	miss	checked	5000000	1286832	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+witness-to-full	shift-00068	checked	miss	2357544	5000000	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+witness-to-full	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+witness-to-full	shift-00099	miss	checked	5000000	1037816	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+witness-to-full	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+witness-to-full	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+witness-to-full	shift-00124	checked	miss	2297018	5000000	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+witness-to-full	transfer-00001	miss	checked	5000000	640543	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v0 v1)) xs)
+witness-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+witness-to-full	transfer-00017	miss	checked	1143401	438122	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))	(tabulate (length xs) (lambda (v0) (if (= (disc00122 xs) 0) 0 (at xs v0))))
+witness-to-full	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+witness-to-full	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+witness-to-full	transfer-00067	miss	checked	5000000	1594652	nil	(where (length xs) (lambda (v0) (= (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+witness-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+witness-to-full	transfer-00072	wrong	checked	1570490	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+witness-to-full	transfer-00085	checked	miss	5050478	5000000	(scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (length xs))) (mod v0 (+ v1 (length xs))) 1)) xs)	nil
+witness-to-full	transfer-00099	miss	checked	5000000	310570	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (+ (at xs v0) (at xs v0)))))
+witness-to-full	transfer-00118	miss	checked	5000000	1112316	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+witness-to-full	transfer-00122	checked	miss	1174520	5000000	(tabulate (length xs) (lambda (v0) (try (at xs (/ (- v0 1) (length xs))) (if (= 1 (at xs v0)) (+ 1 (+ 1 1)) (at xs v0)))))	nil
+library-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+library-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+flat-to-full	shift-00003	miss	checked	5000000	3318304	nil	(where (length xs) (lambda (v0) (< (at xs v0) (+ v0 v0))))
+flat-to-full	shift-00014	miss	checked	5000000	2893922	nil	(tabulate (length xs) (lambda (v0) (* (* v0 (at xs v0)) 2)))
+flat-to-full	shift-00015	checked	miss	3795241	2187965	(where (length xs) (lambda (v0) (< 0 (at (disc00177 xs) v0))))	(where (length xs) (lambda (v0) (< 0 (* v0 (at xs v0)))))
+flat-to-full	shift-00017	miss	checked	5000000	1882100	nil	(scan 0 (lambda (v0 v1) (if (= 0 (disc00122 xs)) v0 v1)) xs)
+flat-to-full	shift-00019	miss	checked	5000000	5071313	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+flat-to-full	shift-00032	miss	checked	5002010	5038577	(disc00047 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+flat-to-full	shift-00035	miss	checked	5000000	5068937	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (* v0 (at xs v0)))))
+flat-to-full	shift-00040	miss	wrong	5000000	2929946	nil	(if (< (at xs (- (length xs) 1)) (length xs)) (at xs (- (length xs) 1)) 0)
+flat-to-full	shift-00047	miss	checked	5000000	5053879	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+flat-to-full	shift-00049	miss	wrong	5000000	2075529	nil	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 0 (if (< v0 (mod (disc00122 xs) (length xs))) v0 (length xs)))))
+flat-to-full	shift-00053	miss	checked	5000000	2363867	nil	(scan 0 (lambda (v0 v1) (if (< (disc00122 xs) v1) (- v0 1) v1)) xs)
+flat-to-full	shift-00070	miss	checked	5000000	1934185	nil	(tabulate (length xs) (lambda (v0) (* (+ v0 (at xs v0)) -1)))
+flat-to-full	shift-00072	wrong	miss	837534	5000000	(if (< 0 (disc00132 (disc00810 xs))) 0 (disc00047 xs))	nil
+flat-to-full	shift-00075	miss	checked	5000000	1962174	nil	(where (length xs) (lambda (v0) (< (at xs v0) (* v0 v0))))
+flat-to-full	shift-00076	checked	miss	2908321	5000000	(fold 0 (lambda (v0 v1) (- v0 (disc00004 (disc00004 v1)))) xs)	nil
+flat-to-full	shift-00078	miss	checked	5000000	2662485	nil	(tabulate (length xs) (lambda (v0) (+ (* v0 (at xs v0)) 1)))
+flat-to-full	shift-00082	miss	checked	5000000	2428757	nil	(tabulate (length xs) (lambda (v0) (* (+ v0 1) (at xs v0))))
+flat-to-full	shift-00090	miss	checked	5000000	2142768	nil	(scan 0 (lambda (v0 v1) (if (= v1 (disc00122 xs)) 0 (length xs))) xs)
+flat-to-full	shift-00102	miss	checked	5000000	1464805	nil	(scan (length xs) (lambda (v0 v1) (if (< (disc00122 xs) 0) v1 v0)) xs)
+flat-to-full	shift-00107	wrong	miss	5048652	3474024	(tabulate (if (< 1 (disc00004 (disc00047 xs))) 0 (/ (length xs) (disc00047 (disc00095 xs)))) (lambda (v0) (disc00004 (disc00047 xs))))	(tabulate (try (/ 0 (mod 1 (- 1 (disc00122 xs)))) 1) (lambda (v0) (- (disc00122 xs) 1)))
+flat-to-full	shift-00113	wrong	checked	973615	146371	(tabulate (length xs) (lambda (v0) (/ (disc00047 xs) (disc00004 (disc00047 xs)))))	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 1) 0 1)))
+flat-to-full	shift-00118	miss	checked	5000000	2595607	nil	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) v0) v0 (at xs v0))))
+flat-to-full	shift-00124	checked	miss	4894637	5000000	(- (* (length xs) (length xs)) (disc00004 (disc00132 xs)))	nil
+flat-to-full	transfer-00000	miss	checked	5000000	5026784	nil	(fold (disc00122 xs) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)
+flat-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+flat-to-full	transfer-00019	miss	checked	5000000	3701836	nil	(where (length xs) (lambda (v0) (< v0 (- (disc00122 xs) (at xs v0)))))
+flat-to-full	transfer-00030	miss	checked	5000000	2612532	nil	(tabulate (length xs) (lambda (v0) (+ v0 (+ (disc00030 xs) (at xs v0)))))
+flat-to-full	transfer-00032	miss	checked	5002010	5019473	(disc00047 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+flat-to-full	transfer-00035	miss	checked	5000000	3698549	nil	(where (length xs) (lambda (v0) (< (disc00030 xs) (* v0 (at xs v0)))))
+flat-to-full	transfer-00040	miss	checked	5000000	2148438	nil	(fold 0 (lambda (v0 v1) (if (< (length xs) v1) 0 v1)) xs)
+flat-to-full	transfer-00042	checked	miss	4368237	5000000	(disc00076 (lambda (v0 v1) (- (disc00047 v0) (at (disc00095 v0) v1))) xs)	nil
+flat-to-full	transfer-00047	miss	checked	5000000	3895727	nil	(where (length xs) (lambda (v0) (< (* (disc00122 xs) (at xs v0)) 0)))
+flat-to-full	transfer-00049	miss	checked	5000000	2146566	nil	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 0 (if (= v0 (+ (length xs) (disc00122 xs))) (length xs) v0))))
+flat-to-full	transfer-00056	miss	checked	5000000	3092117	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- (disc00122 xs) (at xs (- (length xs) 1))))
+flat-to-full	transfer-00064	miss	wrong	5058724	1437775	(at xs (/ (length (disc00344 (disc00177 xs))) (disc00004 (length xs))))	(if (< 1 (/ (at xs 1) (length xs))) (at xs 1) (disc00122 xs))
+flat-to-full	transfer-00076	checked	miss	726922	5000000	(fold 0 (lambda (v0 v1) (- v0 (disc00004 (disc00004 v1)))) xs)	nil
+no-policy-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+no-policy-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+dense-to-full	transfer-00011	miss	checked	5000000	5067180	nil	(where (length xs) (lambda (v0) (< v0 (+ 1 (- 1 (at xs v0))))))
+dense-to-full	transfer-00071	miss	checked	5000000	5055595	nil	(where (length xs) (lambda (v0) (< (disc00122 xs) (- (disc00030 xs) (at xs v0)))))
+no-degree-to-full	transfer-00083	checked	miss	5037226	5000000	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))	nil
+no-requirements-to-full	shift-00032	miss	checked	5000890	5038577	(disc00122 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-requirements-to-full	transfer-00000	miss	checked	5000000	5026784	nil	(fold (disc00122 xs) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)
+no-requirements-to-full	transfer-00032	miss	checked	5000890	5019473	(disc00122 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+no-requirements-to-full	transfer-00068	miss	checked	5000000	682066	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)
+no-requirements-to-full	transfer-00072	wrong	checked	3399291	2753063	(if (= 0 (try (at xs (+ 1 1)) 1)) (disc00122 xs) (try (/ 0 (at xs 1)) (disc00122 xs)))	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)
+no-requirements-to-full	transfer-00083	checked	miss	5037226	5000000	(where (length xs) (lambda (v0) (< 0 (* (- v0 1) (at xs v0)))))	nil
+no-requirements-to-full	transfer-00124	miss	checked	5000000	1887231	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)
+guarded-requirements-to-full	shift-00032	miss	checked	5000890	5038577	(disc00122 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)
+guarded-requirements-to-full	transfer-00000	miss	checked	5000000	5026784	nil	(fold (disc00122 xs) (lambda (v0 v1) (if (< (* v0 (length xs)) v1) v0 v1)) xs)
+guarded-requirements-to-full	transfer-00032	miss	checked	5000890	5019473	(disc00122 xs)	(fold (disc00122 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 (disc00122 xs))) xs)

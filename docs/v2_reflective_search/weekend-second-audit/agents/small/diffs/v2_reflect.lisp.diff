@@ -1,0 +1,703 @@
+diff --git a/v2/reflect.lisp b/v2/reflect.lisp
+index d114fd7..fb31fdd 100644
+--- a/v2/reflect.lisp
++++ b/v2/reflect.lisp
+@@ -157,7 +157,7 @@ move that succeeded (plan section 7.4)."
+     (dolist (a (term-args term)) (when (term-p a) (collect-subterms a seen))))
+   seen)
+ 
+-(defun on-answer-path (problems problem-columns)
++(defun on-answer-path (problems problem-columns &optional accepted)
+   "Boolean vector over :PROBLEMS marking the problems whose accepted answer is a subterm of their
+ root's accepted program (claim_c_audit.md section 2, section 6 Step 0)."
+   (let* ((np (space-n problems))
+@@ -169,14 +169,16 @@ root's accepted program (claim_c_audit.md section 2, section 6 Step 0)."
+          (on (make-array np :initial-element nil)))
+     (dotimes (p np on)
+       (let* ((par (svref parent p))
+-             (fill (and (= 1 (svref outcome p)) (not (none-p (svref ans p)))
+-                        (hole-fill-term (svref req p) (svref ans p)))))
++             (fill (if (and accepted (none-p par))
++                       (gethash p accepted)
++                       (and (= 1 (svref outcome p)) (not (none-p (svref ans p)))
++                            (hole-fill-term (svref req p) (svref ans p))))))
+         (cond ((and fill (none-p par))
+                (setf (svref on p) t (svref root-subs p) (collect-subterms fill)))
+               ((and fill (svref on par) (gethash fill (svref root-subs par)))
+                (setf (svref on p) t (svref root-subs p) (svref root-subs par))))))))
+ 
+-(defun problem-roots-and-vars (np parent req ans on-p)
++(defun problem-roots-and-vars (np parent req ans on-p &optional accepted)
+   "Compute (VALUES ROOT-OF ROOT-VARS TOTAL-SOLVED-ROOTS) across settled :PROBLEMS rows."
+   (let ((root-of (make-array np :initial-element 0))
+         (root-vars (make-array np :initial-element '()))
+@@ -185,7 +187,9 @@ root's accepted program (claim_c_audit.md section 2, section 6 Step 0)."
+       (let ((par (svref parent p)))
+         (if (not (none-p par))
+             (setf (svref root-of p) (svref root-of par) (svref root-vars p) (svref root-vars par))
+-            (let ((fill (and (svref on-p p) (hole-fill-term (svref req p) (svref ans p)))))
++            (let ((fill (and (svref on-p p)
++                             (if accepted (gethash p accepted)
++                                 (hole-fill-term (svref req p) (svref ans p))))))
+               (setf (svref root-of p) p)
+               (when fill (incf solved-roots) (setf (svref root-vars p) (term-variables fill)))))))))
+ 
+@@ -200,7 +204,7 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
+     (when (<= (length rvars) max-places)
+       (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
+              (subst (mapcar #'cons rvars places)))
+-        (values (if subst (mapcar (lambda (tm) (substitute-term tm subst)) terms) terms)
++        (values (if subst (mapcar (lambda (tm) (substitute-free tm subst)) terms) terms)
+                 (mapcar (lambda (pv) (list (term-head pv) (term-type pv))) places))))))
+ 
+ (defun anonymize-term (term root-vars)
+@@ -261,13 +265,15 @@ Returns (VALUES SPACE COLUMNS PATHS OP-NAMES SOLVED-ROOTS)."
+            (ans (column-named 'answer pcols))
+            (path-col (column-named 'path pcols))
+            (paths-vec (record-paths record))
+-           (on-p (on-answer-path problems pcols))
++           (accepted (record-accepted record))
++           (on-p (on-answer-path problems pcols accepted))
+            (rows-box (list '())))
+       (multiple-value-bind (root-of root-vars solved-roots)
+-          (problem-roots-and-vars np parent req ans on-p)
++          (problem-roots-and-vars np parent req ans on-p accepted)
+         (loop for p below np
+               when (svref on-p p) when (or (not roots-only) (none-p (svref parent p))) do
+-                (unnest-one-problem-fill p (hole-fill-term (svref req p) (svref ans p))
++                (unnest-one-problem-fill p (or (gethash p accepted)
++                                               (hole-fill-term (svref req p) (svref ans p)))
+                                          (semantic-path-chain (aref paths-vec (svref path-col p)))
+                                          (svref root-of p) (svref root-vars p)
+                                          roots-only dedup-per-fill rows-box))
+@@ -477,8 +483,7 @@ a bare free integer parameter as an outer TABULATE/WHERE count, and contracts >=
+              (term-args anon-tm))))
+ 
+ (defun positional-landmark-term-p (tm places)
+-  "True when unary sequence->scalar TERM computes a positional index/count coordinate via WHERE
+-without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 Stage 1, Exp 3B)."
++  "Report unary sequence-to-scalar coordinates separately in the inventory."
+   (and (= 1 (length places))
+        (seq-type-p (second (first places)))
+        (scalar-reading-type-p (term-type tm))
+@@ -496,18 +501,27 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
+ (docs/coarsening_physics_and_biology.md §3.1 & §4.2-4.3)."
+   (- (* support (- size (+ 1d0 arity))) (+ size 4d0)))
+ 
++(defun ranked-proposals (items cap &optional (better #'>))
++  ;; STABLE-SORT relinks cons cells. The original head may now point to
++  ;; a one-element tail, so take the prefix from the returned list only.
++  (loop for item in (stable-sort items better :key #'car) repeat cap collect item))
++
++(defun preferable-score-p (a b)
++  (or (> (car a) (car b)) (and (= (car a) (car b)) (< (cdr a) (cdr b)))))
++
+ (defun rank-canonical-entries (canon-items min-tasks cap prefix replay-p seen-sexps)
+-  "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs."
++  "Rank modules by two-part gain and replay by support. Use shorter
++programs to break ties in either ordering."
+   (let ((scored (loop for it in canon-items
+                       for sup = (getf it :support) and pl = (getf it :places) and sexp = (getf it :sexp)
+-                      for sz = (float (term-size (getf it :term)) 1d0)
+-                      for gain = (if replay-p (+ (* 1000d0 sup) (- 100d0 sz)) (entry-mdl-gain sup sz (length pl)))
++                      for sz = (term-size (getf it :term))
++                      for gain = (if replay-p sup (entry-mdl-gain sup sz (length pl)))
+                       for req-sup = (if replay-p min-tasks (max min-tasks (1+ (length pl))))
+                       when (>= sup req-sup) when (<= 1 (length pl) 2) when (> gain 0d0)
+                       unless (gethash sexp seen-sexps)
+-                        collect (cons (- gain (* 1d-4 sz)) it)))
++                        collect (cons (cons gain sz) it)))
+         (ctr 0))
+-    (loop for (nil . it) in (subseq (sort scored #'> :key #'car) 0 (min cap (length scored)))
++    (loop for (nil . it) in (ranked-proposals scored cap #'preferable-score-p)
+           for tm = (getf it :term) and places = (getf it :places) and sexp = (getf it :sexp)
+           do (setf (gethash sexp seen-sexps) t)
+           collect (multiple-value-bind (nm next-c) (fresh-reflected-name prefix ctr)
+@@ -594,12 +608,14 @@ constant, and caps free arity at <= 2."
+               (pattern-matches-term-p (term-body pat) (term-body tm) (append (term-head pat) bound) sbox)))
+         (t (eq pat tm))))
+ 
+-(defun extract-au-items (pool min-au-tasks)
++(declaim (ftype function augment-au-support accepted-instances))
++(defun extract-au-items (pool min-au-tasks &optional instances ledger)
+   "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
+ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS tasks (§4.3 Stage 2)."
+   (let ((buckets (make-hash-table :test 'equal))
+         (pats (make-hash-table :test 'eq))
+-        (out '()))
++        (out '()) (probes (make-hash-table :test 'eq))
++        (start (if ledger (ledger-total ledger) 0)))
+     (loop for it in pool for tm = (first it)
+           when (eq :app (term-kind tm))
+             do (push it (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))
+@@ -618,124 +634,132 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
+                                   when (equal (term-type pat) (term-type tm))
+                                   when (pattern-matches-term-p pat tm)
+                                     collect rid))))
++                 ;; Near threshold, try filling missing sites with actual
++                 ;; arguments on the instance space. The structural result
++                 ;; survives exhaustion of this separate evidence account.
++                 (when (and instances (<= 2 (length rids)) (< (length rids) min-au-tasks))
++                   (with-work-limit (ledger (- 100000 (- (ledger-total ledger) start)) nil)
++                     (setf rids (augment-au-support pat rids instances probes ledger min-au-tasks))))
+                  (when (>= (length rids) min-au-tasks)
+                    (dolist (rid rids) (push (list pat places rid) out)))))
+              pats)
+     out))
+ 
+-(defun hof-coord-access-p (tm body)
+-  (and (not (eq tm body)) (eq :app (term-kind tm))
+-       (scalar-reading-type-p (term-type tm)) (<= (term-size tm) 10d0)
+-       (some #'place-var-p (term-variables tm))
+-       (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+-         (or (member nm '(at length) :test #'eq)
+-             (and (eq nm 'try) (eq :const (term-kind (second args)))
+-                  (eq :app (term-kind (first args))) (eq 'at (op-name (term-head (first args)))))
+-             (and (= 1 (length args)) (gethash nm (kernel-library-entries *kernel*)))))))
+-
+-(defun split-hof-spine (tm)
+-  "Locate a unique inner (:LAM BVARS BODY) along TM's outer container/combinator spine
+-(TABULATE, WHERE, GATHER+WHERE, SCAN, or composed *LIBRARY* calls; §4.3 Stage 2)."
+-  (unless (and (eq :app (term-kind tm))
+-               (not (member (op-name (term-head tm)) '(if try fold) :test #'eq)))
+-    (return-from split-hof-spine nil))
+-  (let ((largs (remove-if-not #'contains-lam-p (term-args tm))))
+-    (when (= 1 (length largs))
+-      (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
+-        (multiple-value-bind (bvars body tag sub-b)
+-            (if (eq :lam (term-kind larg))
+-                (values (term-head larg) (term-body larg) '() (lambda (nb) (lam (term-head larg) nb)))
+-                (split-hof-spine larg))
+-          (when bvars
+-            (values bvars body (cons (op-name (term-head tm)) tag)
+-                    (lambda (nbody)
+-                      (let ((nargs (copy-list (term-args tm))))
+-                        (setf (nth pos nargs) (funcall sub-b nbody))
+-                        (app-op-retyped (term-head tm) nargs))))))))))
+-
+-(defun collect-unary-hof-basis (sub body basis-box)
+-  (cond ((hof-coord-access-p sub body) (pushnew sub (car basis-box) :test #'eq))
+-        ((eq :var (term-kind sub))
+-         (if (scalar-reading-type-p (term-type sub))
+-             (pushnew sub (car basis-box) :test #'eq)
+-             (throw 'bad-hof-basis nil)))
+-        ((member (term-kind sub) '(:lam :hole)) (throw 'bad-hof-basis nil))
+-        ((eq :app (term-kind sub))
+-         (dolist (a (term-args sub)) (collect-unary-hof-basis a body basis-box)))))
+-
+-(defun extract-hof-basis (bvars body)
+-  "Extract 1..3 scalar coordinate arguments for (CALL F ...) inside BODY."
+-  (unless (and bvars (binder-free-p body) (scalar-reading-type-p (term-type body)))
+-    (return-from extract-hof-basis nil))
+-  (cond ((= 2 (length bvars))
+-         (let ((all (remove-duplicates (append bvars (term-variables body)) :test #'eq :from-end t)))
+-           (if (and (<= (length all) 3) (not (member body bvars :test #'eq))
+-                    (every (lambda (v) (scalar-reading-type-p (term-type v))) all))
+-               (values all nil))))
+-        ((= 1 (length bvars))
+-         (let* ((box (list '()))
+-                (ok (catch 'bad-hof-basis (collect-unary-hof-basis body body box) t))
+-                (basis (nreverse (car box))))
+-           (if (and ok (<= 1 (length basis) 3) (not (member body basis :test #'eq)))
+-               (values basis t))))))
++(defun typed-frontiers (body ledger &optional (limit 24))
++  "Cuts whose values determine BODY by substitution. Each crosses all
++paths to free variables. A closed argument needs no crossing. The CALL
++overloads support one to three arguments. Limit the number of proposals,
++never infer the absence of a decomposition from exhausting this search."
++  (let ((cache (make-hash-table :test 'eq)))
++    (labels ((combine (left right)
++               (let ((out nil))
++                 (dolist (a left (nreverse out))
++                   (dolist (b right)
++                     (charge ledger :instance)
++                     (let ((cut (remove-duplicates (append a b) :from-end t)))
++                       (when (<= (length cut) 3)
++                         (pushnew cut out :test #'equal)
++                         (when (>= (length out) limit) (return-from combine (nreverse out)))))))))
++             (cuts (tm)
++               (or (gethash tm cache)
++                   (setf (gethash tm cache)
++                         (cond ((null (term-variables tm)) (list nil))
++                               ((eq (term-kind tm) :app)
++                                (let ((lower (reduce #'combine (mapcar #'cuts (term-args tm))
++                                                     :initial-value (list nil))))
++                                  (if (eq tm body) lower (cons (list tm) lower))))
++                               ((eq (term-kind tm) :var) (list (list tm))))))))
++      (when (and (eq (term-kind body) :app) (binder-free-p body)
++                 (probeable-vocab-type-p (term-type body))
++                 (every (lambda (v) (probeable-vocab-type-p (term-type v))) (term-variables body)))
++        (loop for cut in (cuts body)
++              when (and cut (every (lambda (v) (probeable-vocab-type-p (term-type v))) cut))
++                collect cut)))))
++
++(defun abstract-lambda-sites (root id ledger)
++  "Visit every distinct binder, including sites with sibling lambdas.
++Leave the surrounding context intact. Identical nodes of the term DAG
++supply one shared hole. A call must reconstruct the whole instance."
++  (let ((seen nil) (out nil))
++    (labels ((walk (tm)
++               (unless (member tm seen)
++                 (push tm seen)
++                 (when (eq :lam (term-kind tm))
++                   (let* ((body (term-body tm))
++                          (build (lambda (new)
++                                   (substitute-term root (list (cons tm (lam (term-head tm) new)))))))
++                     (dolist (basis (typed-frontiers body ledger))
++                       (push (list id body basis build root) out))))
++                 (mapc #'walk (term-args tm)))))
++      (walk root))
++    (nreverse out)))
+ 
+ (defun register-hof-candidate (row g-map seen-sexps min-tasks groups)
+-  (destructuring-bind (rid body basis sortable-p tag build orig) row
+-    (let* ((cbasis (if sortable-p
+-                       (sort (remove-duplicates (mapcar (lambda (g) (gethash g g-map g)) basis) :test #'eq)
+-                             #'string< :key (lambda (g) (prin1-to-string (term->sexp g))))
+-                       basis))
++  (destructuring-bind (rid body basis build orig) row
++    (let* ((cbasis (sort (remove-duplicates (mapcar (lambda (g) (gethash g g-map g)) basis))
++                         #'string< :key (lambda (g) (prin1-to-string (term->sexp g)))))
+            (ftype (fn-type (mapcar #'term-type cbasis) (term-type body)))
+            (fvar (var 'f ftype))
+            (built (ignore-errors (funcall build (apply #'app 'call fvar cbasis))))
+            (dvars (if built (remove fvar (term-variables built) :test #'eq))))
+-      (unless (and built (<= 1 (length dvars) 2)) (return-from register-hof-candidate nil))
+-      (multiple-value-bind (anons places) (joint-anonymize-terms (list built) dvars)
+-        (let* ((htm (first anons)) (sexp (and htm (term->sexp htm)))
+-               (deep-c (count 2d0 cbasis :key #'term-size :test #'<)))
+-          (when (or (null htm) (gethash sexp seen-sexps)
+-                    (and (equal tag '(tabulate)) (<= (term-size (first (term-args htm))) 2.1d0) (< deep-c 2))
+-                    (and (equal tag '(gather where)) (null (cdr places)) (zerop deep-c)))
++      (unless (and built dvars) (return-from register-hof-candidate nil))
++      (multiple-value-bind (anons places) (joint-anonymize-terms (list built) dvars :max-places (length dvars))
++        (let* ((htm (first anons)) (sexp (and htm (term->sexp htm))))
++          (when (or (null htm) (gethash sexp seen-sexps))
+             (return-from register-hof-candidate nil))
+-          (let ((cur (gethash sexp groups))
++          (let ((cur (gethash (list sexp ftype places) groups))
+                 (savings (+ (max 1d0 (- (term-size orig) (term-size body)))
+                             (reduce #'+ cbasis :key (lambda (g) (max 0d0 (- (term-size g) 1d0)))))))
+-            (if cur
+-                (pushnew rid (getf cur :roots) :test #'eql)
+-                (setf (gethash sexp groups)
+-                      (list :term htm :sexp sexp :type (term-type htm)
+-                            :params (cons (list 'f ftype) places)
+-                            :min-sup min-tasks :roots (list rid) :savings savings)))))))))
+-
+-(defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps)
++            (unless cur
++              (setf cur (list :term htm :sexp sexp :type (term-type htm)
++                              :params (cons (list 'f ftype) places)
++                              :min-sup min-tasks :roots nil :savings savings :sites nil)
++                    (gethash (list sexp ftype places) groups) cur))
++            (pushnew rid (getf cur :roots) :test #'eql)
++            ;; Reconstitute each original function argument. Canonical
++            ;; coordinates are a proposal only. A site that fails to close
++            ;; cannot earn description credit.
++            (let* ((params (fresh-binders (mapcar #'term-type cbasis) 0
++                                          (mapcar #'term-head (term-variables body))))
++                   (subst (loop for g in basis for cg = (gethash g g-map g)
++                                collect (cons g (nth (position cg cbasis) params))))
++                   (arg (canonical-term (lam params (substitute-term body subst)))))
++              (unless (term-variables arg)
++                (push (list rid orig arg dvars) (getf cur :sites))))))))))
++
++(defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps &key (canonicalize t))
+   "Discover 1-hole higher-order (:FN ...) container/combinator abstractions across solved ROOT items,
+ canonicalizing coordinate accesses via PROBE-CANONICALIZE and installing them as ordinary *LIBRARY*
+ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.md §4.3 Stage 2)."
+   (let ((raw '()) (coord-items '()))
+     (loop for (anon places rid) in roots do
+-      (multiple-value-bind (bvars body tag build) (split-hof-spine anon)
+-        (multiple-value-bind (basis sortable-p) (extract-hof-basis bvars body)
+-          (when basis
+-            (dolist (g (and sortable-p basis)) (push (list g places rid) coord-items))
+-            (push (list rid body basis sortable-p tag build anon) raw)))))
++      (dolist (site (abstract-lambda-sites anon rid ledger))
++        (dolist (g (third site)) (push (list g places rid) coord-items))
++        (push site raw)))
+     (unless raw (return-from extract-hof-entries '()))
+     (let ((g-map (make-hash-table :test 'eq))
+           (groups (make-hash-table :test 'equal))
+           (ctr 0))
+-      (dolist (c (probe-canonicalize coord-items ledger probe-cache :require-non-constant t))
++      (dolist (c (when canonicalize
++                   (probe-canonicalize coord-items ledger probe-cache :require-non-constant t)))
+         (dolist (m (getf c :members)) (setf (gethash m g-map) (getf c :term))))
+       (dolist (row (nreverse raw)) (register-hof-candidate row g-map seen-sexps min-tasks groups))
+       (let ((cands (loop for info being the hash-values of groups
+                          for sup = (length (getf info :roots))
+                          when (>= sup (getf info :min-sup))
+                            collect (cons (* sup (getf info :savings)) info))))
+-        (loop for (nil . info) in (subseq (sort cands #'> :key #'car) 0 (min cap (length cands)))
++        (let ((selected (ranked-proposals cands cap)))
++          (values
++           (loop for (nil . info) in selected
+               do (setf (gethash (getf info :sexp) seen-sexps) t)
+               collect (multiple-value-bind (nm next-c) (fresh-reflected-name "HOF_" ctr)
+                         (setf ctr next-c)
+                         (make-entry :name nm :params (getf info :params) :returns (getf info :type)
+                                     :program (getf info :sexp) :origin :hof :work (getf info :roots)
+-                                    :evidence (float (length (getf info :roots)) 1d0) :note :reflected)))))))
++                                    :probe (when (getf info :sites)
++                                             (term->sexp (third (first (getf info :sites)))))
++                                    :evidence (float (length (getf info :roots)) 1d0) :note :reflected)))
++           (mapcar #'cdr selected)))))))
+ 
+ (defun record-subterm-pool-item (anon places rid root-p ok-path boxes)
+   (let ((sz (term-size anon)) (min-sz (+ 4d0 (length places))) (item (list anon places rid)))
+@@ -764,6 +788,8 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
+              boxes))
+     (values (nreverse (first boxes)) (nreverse (second boxes)) (nreverse (third boxes)))))
+ 
++(declaim (ftype function record-abstractions))
++
+ (defun reflect-library-entries (record &key (min-tasks 2) (au-min-tasks 3) (max-entries 16)
+                                          (max-hof 12) (replay-min-tasks 1) (max-replay 32)
+                                          (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
+@@ -780,11 +806,12 @@ higher-order (:FN ...) abstractions, and Step-1 replay entries directly as *LIBR
+                 for ar = (length (opdef-args def))
+                 when (in-scope-p def) when (<= 1 ar 2)
+                   do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
+-        (let* ((all-shared (append shared (extract-au-items au-pool (max min-tasks au-min-tasks))))
++        (let* ((all-shared (append shared (extract-au-items au-pool (max min-tasks au-min-tasks)
++                                                         (accepted-instances record) ledger)))
+                (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
+                                               min-tasks max-entries "REF_" nil seen-sexps))
+-               (hofs (if (plusp max-hof)
+-                         (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps)))
++               (hofs (when (plusp max-hof)
++                       (record-abstractions record min-tasks max-hof ledger seen-sexps)))
+                (reps (if (and replay-min-tasks (plusp max-replay))
+                          (rank-canonical-entries
+                           (probe-canonicalize roots ledger probe-cache :require-non-constant nil)
+@@ -862,7 +889,7 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
+            (path-col (column-named 'path pcols)) (pspent-col (column-named 'spent pcols))
+            (win-col (column-named 'winner pcols))
+            (sprob (column-named 'problem scols)) (sroute (column-named 'route scols)) (sspent (column-named 'spent scols))
+-           (paths-vec (record-paths record)) (on-p (on-answer-path problems pcols))
++           (paths-vec (record-paths record)) (on-p (on-answer-path problems pcols (record-accepted record)))
+            (proj-p (map 'simple-vector (lambda (pa co) (and (none-p pa) (not (none-p co))))
+                         parent-col construct-col))
+            (p-paths (map 'simple-vector (lambda (idx) (semantic-path-chain (aref paths-vec idx))) path-col))
+@@ -905,40 +932,22 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
+ 
+ ;;; --- Stage 3: Self-referential scope guards on :PROBLEMS & counterfactual vetting (§4.4) ---
+ 
+-(defparameter *guard-probe-specs*
+-  '((%gp-sp0 ((x0 (:seq :int))) (:seq :int)
+-     ((((0 0 3 3 0)) (0 0 3 3 0)) (((0 5 5 0 0)) (0 5 5 0 0)) (((2 2 0 0)) (2 2 0 0)) (((0 0 0 4 4)) (0 0 0 4 4))))
+-    (%gp-sp1 ((x0 (:seq :int))) :int
+-     ((((0 0 3 3 0)) 2) (((0 5 5 0 0)) 1) (((2 2 0 0)) 0) (((0 0 0 4 4)) 3)))
+-    (%gp-sp2 ((x0 (:seq :int))) (:seq :int)
+-     ((((0 1 0 4 0)) (0 1 0 4 0)) (((0 0 6 2 0)) (0 0 6 2 0)) (((7 0 1 0)) (7 0 1 0)) (((0 3 3 3 0)) (0 3 3 3 0))))
+-    (%gp-sp3 ((x0 (:seq :int))) :int
+-     ((((0 1 0 4 0)) 1) (((0 0 6 2 0)) 2) (((7 0 1 0)) 0) (((0 3 3 3 0)) 1)))
+-    (%gp-neg0 ((x0 (:seq :int))) (:seq :int)
+-     (((() ) ()) (((-3 -1)) (-2 0)) (((-5 -2 -4)) (-4 -1 -3)) (((0 -2)) (1 -1))))
+-    (%gp-neg1 ((x0 (:seq :int))) :int
+-     (((() ) 0) (((-3 -1)) 2) (((-5 2 -4)) 3) (((-1 -8)) 2)))
+-    (%gp-pos0 ((x0 (:seq :int))) (:seq :int)
+-     ((((1 2 4 3 1 2)) (2 3 5 4 2 3)) (((2 1 3 1 4)) (3 2 4 2 5)) (((1 3 2 5 1 4)) (2 4 3 6 2 5)) (((2 4 1 2 3)) (3 5 2 3 4))))
+-    (%gp-pos1 ((x0 (:seq :int))) :int
+-     ((((1 2 4 3 1 2)) 13) (((2 1 3 1 4)) 11) (((1 3 2 5 1 4)) 15) (((2 4 1 2 3)) 12)))
+-    (%gp-bin ((x0 (:seq :int)) (k :int)) (:seq :int)
+-     ((((3 -1 4 2) 1) (4 2)) (((-2 -5 0) 2) ()) (((7 1 5) 0) (7 1 5)) (((4 8 2 9) 3) (8 9))))
+-    (%gp-int ((n :int)) :int
+-     (((1) 2) ((3) 6) ((-2) -4) ((5) 10))))
+-  "Domain-agnostic boundary probe specifications for Stage 3 scope-guard synthesis (§4.4.2).")
+-
+-(defun make-synthetic-guard-roots ()
+-  (loop for (nm params ret rows) in *guard-probe-specs*
+-        for tk = (read-task nm params ret rows)
+-        collect (root-problem tk (task-rows tk))))
+-
+-(defun quotient-guard-observations (obs ledger)
+-  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
+-stochastic fiber tendencies become deterministic DEPENDENCY = 1 targets without losing sample size
+-(docs/coarsening_physics_and_biology.md §3.4 Exp 3B & §4.4.2)."
++(defun flatten-guard (expr)
++  (if (atom expr) (list expr) (mapcan #'flatten-guard expr)))
++
++(defun install-guard (entry sexp source)
++  (setf (entry-guard entry) sexp
++        (entry-guard-source entry) source
++        (entry-guard-words entry)
++        (when (intersection *guard-word-names* (flatten-guard sexp)) (word-dictionary *vocabulary*))
++        (entry-guard-fn entry) (compile-entry-guard-sexp sexp))
++  sexp)
++
++(defun quotient-guard-observations (obs ledger &key signed)
++  "Group comparable tasks and use the sign of total benefit. An unsigned
++observation is one vote. A signed observation is measured marginal utility."
+   (let ((n (length obs)))
+-    (when (< n 8) (return-from quotient-guard-observations nil))
++    (when (zerop n) (return-from quotient-guard-observations nil))
+     (let ((kcols (loop for nm in *guard-feature-names* for k from 0
+                        collect (cons (var nm :bool)
+                                      (map 'simple-vector (lambda (r) (and (nth k (car r)) t)) obs))))
+@@ -950,14 +959,14 @@ stochastic fiber tendencies become deterministic DEPENDENCY = 1 targets without
+           (loop for g below (space-n table)
+                 for cnt = (svref ccol g) and w = (svref wsum g)
+                 for row = (cons (mapcar (lambda (fc) (svref fc g)) fcols)
+-                                (and (plusp w) (>= (* 32 w) cnt) t))
++                                (if signed (plusp w) (> (* 2 w) cnt)))
+                 append (make-list cnt :initial-element row)))))))
+ 
+-(defun synthesize-guard-for-entry (entry obs meta-budget ledger)
++(defun synthesize-guard-for-entry (entry obs meta-budget ledger &key signed)
+   "Call SOLVE-TASK self-referentially with meta-grammar (= BOTH EITHER NOT_B) and (:BOOL NIL T) on
+ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting guard (§4.4.1-4.4.2)."
+-  (let ((mrows (quotient-guard-observations obs ledger)))
+-    (unless (and (>= (length mrows) 8) (cdr (remove-duplicates (mapcar #'cdr mrows))))
++  (let ((mrows (quotient-guard-observations obs ledger :signed signed)))
++    (unless (cdr (remove-duplicates (mapcar #'cdr mrows)))
+       (return-from synthesize-guard-for-entry nil))
+     (let* ((varying (loop for nm in *guard-feature-names* for k from 0
+                           when (cdr (remove-duplicates (mapcar (lambda (r) (nth k (car r))) mrows)))
+@@ -970,101 +979,116 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
+            (mout (let ((*grammar* '(= both either not_b)) (*constants* '((:bool nil t)))
+                        (*library* '()) (*vocabulary* nil) (*use-problem-memo* nil)
+                        (*use-hof-routes* nil) (*use-scope-guards* nil) (*record* nil))
+-                   (solve-task mtask :budget meta-budget))))
+-      (charge ledger :reflect (outcome-work mout))
+-      (when (outcome-program mout)
+-        (let ((gsexp (term->sexp (outcome-program mout))))
+-          (setf (entry-guard entry) gsexp
+-                (entry-guard-fn entry) (compile-entry-guard-sexp gsexp))
+-          gsexp)))))
+-
+-(defun guard-probe-valid-p (entry feats req-nonneg req-zero)
+-  (and (nth 9 feats)
+-       (or (not req-nonneg) (nth 7 feats))
+-       (or (not req-zero) (nth 8 feats))
+-       (or (eq :hof (entry-origin entry))
+-           (and (nth 10 feats) (or (not (eq :landmark (entry-origin entry))) (nth 11 feats))))))
+-
+-(defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
+-  (if use-tasks
+-      (loop for (tk rp tag) in task-roots
+-            collect (cons rp (if (eq tag :ask)
+-                                 (if positive-fn (funcall positive-fn e tk) (member (task-name tk) rids))
+-                                 tag)))
+-      (loop for rid in (and rec-roots rids) for rp = (gethash rid rec-roots) when rp collect (cons rp t))))
+-
+-(defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn probes ledger)
+-  (let ((obs '()) (pos-feats '())
+-        (use-tasks (and task-roots (or (null rids) (symbolp (first rids))))))
+-    (loop for (rp . win) in (real-guard-targets e rids rec-roots task-roots positive-fn use-tasks)
+-          for feats = (problem-guard-features rp e ledger)
+-          for v = (if win 1 0) do
+-            (if win (push feats pos-feats))
+-            (push (cons feats v) obs) (push (cons feats v) obs))
+-    (let ((req-nn (and pos-feats (every (lambda (f) (nth 7 f)) pos-feats)))
+-          (req-z (and pos-feats (every (lambda (f) (nth 8 f)) pos-feats))))
+-      (dolist (rp probes (nreverse obs))
+-        (let ((feats (problem-guard-features rp e ledger)))
+-          (if (not (guard-probe-valid-p e feats req-nn req-z))
+-              (push (cons feats 0) obs)
+-              (unless use-tasks (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
+-
+-(defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
+-  "Synthesize compiled Stage 3 scope guards on :PROBLEMS for non-replay *LIBRARY* ENTRIES (§4.4)."
+-  (let* ((*search* (make-search-state :ledger ledger))
+-         (probes (make-synthetic-guard-roots))
+-         (rec-roots (and record (record-roots record)))
+-         (task-roots (loop for it in tasks for tk = (if (consp it) (car it) it)
+-                           collect (list tk (root-problem tk (task-rows tk)) (if (consp it) (cdr it) :ask)))))
+-    (dolist (e (remove :replay entries :key #'entry-origin) entries)
+-      (let ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil))))
+-        (synthesize-guard-for-entry
+-         e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn probes ledger)
+-         meta-budget ledger)))))
+-
+-(defun eval-task-batch-cost (tasks lib budget ledger)
+-  (let ((cells 0) (*library* lib) (*record* nil))
+-    (values (count :solved (mapcar (lambda (tk)
+-                                     (let ((out (solve-task tk :budget budget)))
+-                                       (charge ledger :reflect (outcome-work out))
+-                                       (incf cells (outcome-work out))
+-                                       (outcome-status out)))
+-                                   tasks))
+-            cells)))
+-
+-(defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
+-  "Leave-one-out counterfactual validation (retiring COMMIT-MINTON-UTILITY; §4.4.3): keep each
+-non-replay candidate E in ENTRIES iff removing E either loses a solved validation task or increases
+-total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_WITH)."
+-  (let* ((cand-names (mapcar #'entry-name entries))
+-         (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
+-         (active (copy-list entries)))
+-    (multiple-value-bind (cur-solved cur-cells)
+-        (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
+-      (dolist (e (remove :replay entries :key #'entry-origin) (values active ledger))
+-        (let ((without (remove e active :test #'eq)))
+-          (multiple-value-bind (wo-solved wo-cells)
+-              (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
+-            (when (and (>= wo-solved cur-solved) (<= wo-cells cur-cells))
+-              (setf active without cur-solved wo-solved cur-cells wo-cells
+-                    *library* (remove (entry-name e) *library* :test #'eq)))))))))
++                   (solve-task mtask :budget (remaining-work ledger meta-budget) :account ledger))))
++      (when (eq :solved (outcome-status mout))
++        (install-guard entry (term->sexp (outcome-program mout)) (if signed :savings :fit))))))
++
++(defun supported-input-guard (entry observations)
++  "With positives alone, retain only positive input invariants common to
++observed uses. This is a one-class support estimate, explicitly distinct
++from a prediction of utility. No invented tasks or duplicated labels."
++  (let* ((rows (remove-if-not (lambda (r) (plusp (cdr r))) observations))
++         (features (loop for name in *guard-feature-names* for k from 0
++                         when (member name '(has_seq two_seqs has_int nonneg_seq has_zero m_defined m_nonconst))
++                         when (every (lambda (row) (nth k (car row))) rows) collect name)))
++    (when (and rows features)
++      (install-guard entry (reduce (lambda (a b) (list 'both a b)) features) :support))))
++
++(defun use-observations (entry record tasks positive-fn ledger)
++  (let ((ids (or (and (listp (entry-work entry)) (entry-work entry))
++                 (list (entry-name entry)))))
++    (flet ((row (p win) (cons (problem-guard-features p entry ledger) (if win 1 0))))
++      (cond ((and tasks (or positive-fn (symbolp (car ids))))
++             (loop for item in tasks for tk = (if (consp item) (car item) item)
++                   collect (row (root-problem tk (task-rows tk))
++                                (cond ((consp item) (cdr item))
++                                      (positive-fn (funcall positive-fn entry tk))
++                                      (t (member (task-name tk) ids))))))
++            (record (loop for id in (remove-duplicates ids)
++                          for p = (gethash id (record-roots record)) when p collect (row p t)))))))
++
++(defun passive-trials (cases names budget ledger &optional incumbent)
++  (let ((*use-scope-guards* nil) (*use-wake* nil) (*use-laws* nil)
++        (*use-clique-cuts* nil) (*use-dual-charts* nil)
++        (*solvers* nil) (*law-solvers* nil) (*function-laws* nil))
++    (validation-trials cases names budget ledger incumbent)))
++
++(defun marginal-utilities (entries cases budget ledger)
++  "Price a fixed scope and each reverse dependency cone. Save only
++verdicts and costs. Features can change independently of these labels."
++  (cons (passive-trials cases *library* budget ledger)
++        (loop for e in entries for nm = (entry-name e)
++              collect (cons nm (passive-trials cases (remove nm *library*) budget ledger)))))
++
++(defun learn-scope-guards (entries &key record tasks positive-fn validation-tasks trials (budget 1000000)
++                                    (meta-budget 150000) (ledger (make-ledger)))
++  "Prefer paired with/without measurements on separate cases. Otherwise
++predict observed uses. Support-only and measured guards remain tentative."
++  (let* ((*search* (make-search-state :ledger ledger)) (*record* nil)
++         (*use-scope-guards* nil)
++         (eligible (remove :replay entries :key #'entry-origin))
++         (comparisons (or trials (and validation-tasks
++                                      (marginal-utilities eligible validation-tasks budget ledger))))
++         (with (car comparisons))
++         (stake (1+ (* budget (length with)))))
++    (assert (= (length with) (length validation-tasks)))
++    (dolist (e eligible entries)
++      (let ((obs
++              (if with
++                  (loop with without = (cdr (assoc (entry-name e) (cdr comparisons)))
++                        for c in validation-tasks for tk = (sample-task c)
++                        for a in with for b in without
++                        initially (assert (= (length without) (length with)))
++                        collect (cons (problem-guard-features (root-problem tk (task-rows tk)) e ledger)
++                                      (trial-gain a b stake)))
++                  (use-observations e record tasks positive-fn ledger))))
++        (or (synthesize-guard-for-entry e obs meta-budget ledger :signed with)
++            ;; Observing a module in a solution is evidence of where to
++            ;; try it. Its absence is not a measurement of wasted work.
++            (and (not with) (not positive-fn) (supported-input-guard e obs)))))))
+ 
+ (defun install-reflected-state (entries policy clear synthesize-guards guard-tasks vtasks vbudget ledger)
+   (if clear (clear-reflection))
+   (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
+   (mapc #'define-entry entries)
+-  (if synthesize-guards (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks) :ledger ledger))
+-  (mapc (lambda (e) (setf (entry-work e) nil)) entries)
++  (when synthesize-guards
++    (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks)
++                        :validation-tasks vtasks :budget vbudget :ledger ledger))
+   (if vtasks (vet-entries-counterfactually entries vtasks :budget vbudget :ledger ledger) entries))
+ 
++(defun provisional-scope (record entries ledger &optional learn-language)
++  "Bound the interference from a new cohort without an independent
++validation panel. Estimate exposure by the fraction of total training
++work on roots supporting a structural proposal. Overlap counts once.
++Pure root replay has no new productions available to child problems."
++  (let ((roots (make-hash-table :test 'eql)) (reuse 0) (total 0))
++    (dolist (e entries)
++      (when (and (not (eq :replay (entry-origin e))) (listp (entry-work e)))
++        (dolist (id (entry-work e))
++          (charge ledger :reflect)
++          (setf (gethash id roots) t))))
++    (when (plusp (hash-table-count roots))
++      (maphash (lambda (id work)
++                 (charge ledger :reflect)
++                 (incf total work)
++                 (when (and (gethash id roots) (gethash id (record-accepted record)))
++                   (incf reuse work)))
++               (record-root-work record))
++      (when (plusp total)
++        (make-scope-policy :general (copy-list *library*) :provisional (mapcar #'entry-name entries)
++                           :language (when learn-language (provisional-language record roots ledger))
++                           :share (/ reuse total))))))
++
+ (defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
+                                 (max-skeletons 12) (replay-min-tasks 1) (max-replay 32)
+-                                (prior-cells 50000) (synthesize-guards t) guard-tasks
++                                (prior-cells 50000) (synthesize-guards t) guard-tasks learn-language
+                                 validation-tasks (validation-budget 1000000) (install t) (clear t))
+   "Run offline store reflection over RECORD on one unified learning ledger, installing all learned
+ first-order and higher-order entries into *LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled
+ scope guards via self-referential SOLVE-TASK, and optionally vetting counterfactually (§4.2-§4.4).
+-Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
++Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS SCOPE-POLICY).
++Bind *SCOPE-POLICY* to the fifth value to bound unvalidated proposals.
++LEARN-LANGUAGE additionally fits a switch from supporting sequence inputs."
+   (let* ((ledger (make-ledger))
+          (probe-cache (make-hash-table :test 'equal))
+          (policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
+@@ -1076,8 +1100,9 @@ Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
+         (setf entries (install-reflected-state entries policy clear synthesize-guards
+                                                (cons record guard-tasks) validation-tasks
+                                                validation-budget ledger)))
+-    (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
+-            policy (+ (record-work record) (ledger-total ledger)))))
++    (let ((scope (and install (not validation-tasks) (provisional-scope record entries ledger learn-language))))
++      (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
++              policy (+ (record-work record) (ledger-total ledger)) scope))))
+ 
+ ;;; --- Stage 5: Closed-Loop Active + Passive Renormalization Across X5 Passes (§4.6) ---
+ 
+@@ -1087,7 +1112,7 @@ them in *SOLVERS*, immediately empowering LAW-ROUTE and PULLBACK-AST-FIBER (§4.
+   (let* ((state (sb-ext:seed-random-state 20261216))
+          (irange '(-12 -9 -7 -5 -4 -3 -2 -1 0 1 2 3 4 5 7 9 12))
+          (srange (list* #() #(0) #(1) #(-1) #(2 -2) (loop repeat 27 collect (probe-sequence state)))))
+-    (loop for e in (remove-if (lambda (e) (member (entry-origin e) '(:replay :hof))) entries)
++    (loop for e in (remove-if-not #'ground-entry-p entries)
+           for ptypes = (mapcar #'second (entry-params e)) and ret = (entry-returns e)
+           when (equal ptypes (list ret))
+           when (member ret '(:int (:seq :int)) :test #'equal)
+@@ -1129,16 +1154,20 @@ rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance
+         (reflect-record record :min-tasks min-tasks :au-min-tasks au-min-tasks
+                                :max-replay (if solved-entries 0 32)
+                                :synthesize-guards synthesize-guards :guard-tasks guard-tasks
+-                               :validation-tasks validation-tasks :validation-budget validation-budget
++                               :validation-tasks nil
+                                :clear nil)
+       (declare (ignore hofs policy))
+       (loop for se in solved-entries
+             unless (gethash (entry-name se) (kernel-library-entries *kernel*))
+               do (define-entry se) (push se admitted))
+-      (if synthesize-guards
+-          (learn-scope-guards (remove-if #'entry-guard (remove-if-not #'entry-work admitted))
+-                              :record record :tasks guard-tasks :ledger ledger))
+       (setf admitted (nconc (nreverse admitted) ref-entries))
++      (when synthesize-guards
++        (learn-scope-guards (if validation-tasks admitted (remove-if #'entry-guard admitted))
++                            :record record :tasks guard-tasks :validation-tasks validation-tasks
++                            :budget validation-budget :ledger ledger))
++      (when validation-tasks
++        (setf admitted (vet-entries-counterfactually admitted validation-tasks
++                                                    :budget validation-budget :ledger ledger)))
+       (let ((solvers (reorient-new-entries admitted ledger))
+             (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
+         (values admitted solvers *vocabulary* (+ rcells vcells (ledger-total ledger)))))))

@@ -1,0 +1,318 @@
+diff --git a/v2/gates/x7.lisp b/v2/gates/x7.lisp
+index f80329f..63fc0cb 100644
+--- a/v2/gates/x7.lisp
++++ b/v2/gates/x7.lisp
+@@ -25,6 +25,7 @@
+ ;;;     3. Unified Library: struct-noreplay (Stages 1-3 ex-replay), full-noguard (Stages 1-2 + replay/memo,
+ ;;;                         guards off), full (Stages 1-3 + replay/memo + policy),
+ ;;;                         wake / full+wake (Stage 4 coarse macrostate fibers)
++;;;                         full+context (fit an input model for provisional trials)
+ 
+ (defparameter cl-user::*x7-script* *load-truename*)
+ (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
+@@ -159,6 +160,9 @@ WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJECTED construct tags, and :STEP
+            (scls (column-named 'classes scols))
+            (send (column-named 'ended scols)))
+       (list :record-work (record-work rec)
++            :accepted (loop for p being the hash-keys in (record-accepted rec) using (hash-value solution)
++                            collect (list p (and solution (term->sexp solution))
++                                          (gethash p (record-root-work rec))))
+             :problems
+             (loop for p below np
+                   for par = (svref parent p)
+@@ -213,11 +217,7 @@ WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJECTED construct tags, and :STEP
+   (let* ((tk (read-task (getf form :name) (getf form :params)
+                         (getf form :returns) (getf form :rows)))
+          (rows (task-rows tk)))
+-    (%make-problem :space (make-space (length rows) :name (task-name tk))
+-                   :leaves (loop for v in (task-params tk) for k from 0
+-                                 collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rows)))
+-                   :type (task-returns tk)
+-                   :target (map 'simple-vector #'cdr rows))))
++    (root-problem tk rows #'%make-problem)))
+ 
+ (defun x7-merge-records (summaries &optional train-forms)
+   "Reconstruct one RECORD strictly from the training task record SUMMARIES of a fold, populating
+@@ -229,7 +229,14 @@ RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3 scope-guard synthesis."
+             (incf (record-work rec) (or (getf sum :record-work) 0))
+             (let ((p-off (length (record-problems rec))))
+               (when form
+-                (setf (gethash p-off (record-roots rec)) (x7-form-root-problem form)))
++                (let* ((root (x7-form-root-problem form))
++                       (env (loop for (v) in (problem-leaves root) collect (cons (term-head v) (term-type v)))))
++                  (dolist (item (getf sum :accepted))
++                    (let ((id (+ p-off (first item))))
++                      (setf (gethash id (record-roots rec)) root
++                            (gethash id (record-root-work rec)) (third item)
++                            (gethash id (record-accepted rec))
++                            (and (second item) (parse-term (second item) env (problem-type root))))))))
+               (dolist (prow (getf sum :problems))
+                 (destructuring-bind (par ctag chain pspent sig rsn on win fspec) prow
+                   (let ((pid (x7-intern-chain chain rec))
+@@ -261,10 +268,7 @@ RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3 scope-guard synthesis."
+     (when ht (maphash (lambda (k v) (push (cons k v) acc)) ht))
+     (nreverse acc)))
+ 
+-(defun x7-serialize-entry (e)
+-  (list :name (entry-name e) :params (entry-params e) :returns (entry-returns e)
+-        :program (entry-program e) :origin (entry-origin e)
+-        :evidence (entry-evidence e) :note (entry-note e) :guard (entry-guard e)))
++(defun x7-serialize-entry (e) (entry-form e))
+ 
+ (defun x7-placebo-entry-specs ()
+   "Unlearned domain-agnostic placeholder *LIBRARY* entries (§4.1 & §4.4 placebo control;
+@@ -275,12 +279,13 @@ docs/x7_audit.md §§2.2, 9.3)."
+               :program '(tabulate (length $0) (lambda (v0) (+ (at $0 v0) (+ $1 97))))
+               :origin :found :note :reflected)))
+ 
+-(defun x7-write-snapshot (path entries policy learn-cells &optional train-memo)
++(defun x7-write-snapshot (path entries policy learn-cells &optional train-memo scope)
+   (with-open-file (out path :direction :output :if-exists :supersede)
+     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+       (prin1 (list :learn-cells learn-cells
+                    :entries (mapcar (lambda (e) (if (entry-p e) (x7-serialize-entry e) e)) entries)
+                    :policy (x7-ht->alist policy)
++                   :scope scope
+                    :train-memo train-memo)
+              out)
+       (terpri out))))
+@@ -295,15 +300,12 @@ docs/x7_audit.md §§2.2, 9.3)."
+       (dolist (kv (getf snap :policy))
+         (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
+       (dolist (spec (getf snap :entries))
+-        (let ((e (make-entry :name (getf spec :name) :params (getf spec :params)
+-                             :returns (getf spec :returns) :program (getf spec :program)
+-                             :origin (getf spec :origin) :evidence (getf spec :evidence)
+-                             :note (or (getf spec :note) :reflected) :guard (getf spec :guard))))
++        (let ((e (form-entry spec)))
+           (define-entry e)
+           (push e loaded)))
+       (values (or (getf snap :learn-cells) 0)
+               (getf snap :train-memo)
+-              (nreverse loaded)))))
++              (nreverse loaded) (getf snap :scope)))))
+ 
+ (defun x7-seed-memo-from-train (train-memo forms ledger)
+   "Populate (KERNEL-PROBLEM-MEMO *KERNEL*) from training tasks (IDX . PROGRAM-SEXP) solved on
+@@ -352,24 +354,14 @@ Learning + Search cell accounting charges each ablated mechanism its exact learn
+       ((:op-order :name-price :route-policy :counts-all)
+        (let ((pol (reflect-policy rec :ledger ledger)))
+          (values '() pol (+ (record-work rec) (ledger-total ledger)))))
+-      (:struct-noreplay
+-       (multiple-value-bind (entries hofs pol lcells)
+-           (reflect-record rec :min-tasks 2 :replay-min-tasks nil :max-replay 0
+-                               :synthesize-guards t :install t :clear t)
++      ((:struct-noreplay :full-noguard :full-nominton :full :full+wake :unrestricted :full+context)
++       (multiple-value-bind (entries hofs pol lcells scope)
++           (reflect-record rec :min-tasks 2 :replay-min-tasks (unless (eq arm :struct-noreplay) 1)
++                               :learn-language (eq arm :full+context)
++                               :max-replay (if (eq arm :struct-noreplay) 0 32)
++                               :synthesize-guards (not (member arm '(:full-noguard :full-nominton))))
+          (declare (ignore hofs))
+-         (values entries pol lcells)))
+-      ((:full-noguard :full-nominton)
+-       (multiple-value-bind (entries hofs pol lcells)
+-           (reflect-record rec :min-tasks 2 :replay-min-tasks 1
+-                               :synthesize-guards nil :install t :clear t)
+-         (declare (ignore hofs))
+-         (values entries pol lcells)))
+-      ((:full :full+wake)
+-       (multiple-value-bind (entries hofs pol lcells)
+-           (reflect-record rec :min-tasks 2 :replay-min-tasks 1
+-                               :synthesize-guards t :install t :clear t)
+-         (declare (ignore hofs))
+-         (values entries pol lcells))))))
++         (values entries pol lcells (unless (eq arm :unrestricted) scope)))))))
+ 
+ ;;; --- Suite definitions & unseeded Stage-1 boundary task generator (zero domain ASTs) ---
+ 
+@@ -463,7 +455,8 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
+                                    (read-value output (task-returns task)))))
+          (rec (and capture-record (make-record)))
+          (*record* rec)
+-         (outcome (solve-task task :budget budget))
++         (account (make-ledger))
++         (outcome (solve-task task :budget budget :account account))
+          (program (outcome-program outcome))
+          (score (and program
+                      (count-if (lambda (row) (cell= (cdr row) (program-value program task row))) held)))
+@@ -472,7 +465,14 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
+           :name (getf form :name)
+           :family (x7-family-of form idx)
+           :verdict verd
++          :accepted (eq (outcome-status outcome) :solved)
+           :cells (outcome-work outcome)
++          :checked-work (ledger-total account)
++          :fallback (some (lambda (s) (and (search "plain reserve" s) t)) (outcome-notes outcome))
++          :wake-banks (outcome-wake-banks outcome)
++          :context (outcome-context outcome) :screen-cost (outcome-screen-cost outcome)
++          :winner (outcome-winner outcome)
++          :correct-rows score :test-rows (length held)
+           :seconds (outcome-seconds outcome)
+           :program (and program (term->sexp program))
+           :params (loop for p in (task-params task) collect (cons (term-head p) (term-type p)))
+@@ -481,6 +481,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
+ 
+ (defun x7-call-with-arm (arm thunk)
+   "Bind the orthogonal ablation switches for ARM and invoke THUNK."
++  (when (member arm '(:unrestricted :full+context)) (setf arm :full))
+   (let ((*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
+         (*use-replay*       (and (member arm '(:replay :replay+memo :full-noguard :full-nominton :full :full+wake)) t))
+         (*use-problem-memo* (and (member arm '(:memo :replay+memo :full-noguard :full-nominton :full :full+wake)) t))
+@@ -489,8 +490,10 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
+         (*use-route-policy* (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
+         (*use-hof-routes*   (and (member arm '(:placebo :struct-noreplay :full-noguard :full-nominton :full :full+wake)) t))
+         (*use-scope-guards* (and (member arm '(:placebo :struct-noreplay :full :full+wake)) t))
++        ;; :LABELS is the older level-order strategy. It disables
++        ;; KW-ATTACH-BANK. The wake arms must actually run Stage 4.
+         (*use-wake*         (and (member arm '(:wake :full+wake)) t))
+-        (*defer-mode*       (if (member arm '(:wake :full+wake)) :labels *defer-mode*)))
++        (*defer-mode*       nil))
+     (funcall thunk)))
+ 
+ ;;; --- Worker entrypoints (spawned in parallel by master) ---
+@@ -541,9 +544,10 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
+          (test-indices (first (read-forms indices-path))))
+     (setf *solvers* (integer-solvers))
+     (let ((*library* (copy-list lib-names)))
+-      (multiple-value-bind (lcells train-memo loaded-entries) (x7-load-snapshot snap-path)
++      (multiple-value-bind (lcells train-memo loaded-entries scope) (x7-load-snapshot snap-path)
+         (declare (ignore lcells))
+-        (let* ((*vocabulary* (when (and (member arm '(:wake :full+wake)) *library*)
++        (let* ((*scope-policy* scope)
++               (*vocabulary* (when (and (member arm '(:wake :full+wake)) *library*)
+                                (build-vocabulary *library*)))
+                (vcells (if *vocabulary* (vocabulary-cells *vocabulary*) 0))
+                (has-new-ops (some (lambda (e) (not (eq :replay (entry-origin e)))) loaded-entries)))
+@@ -693,7 +697,17 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+                       append (prog1 (read-forms out) (ignore-errors (delete-file out))))))
+       (dotimes (i njobs)
+         (ignore-errors (delete-file (format nil "~a/~a.log-~d.txt" workdir tag i))))
+-      (sort rows #'< :key (lambda (r) (getf r :idx))))))
++      (setf rows (sort rows #'< :key (lambda (r) (getf r :idx))))
++      (when (x7-flag-p "keep")
++        ;; Keep the same per-task fields as the fold workers. The
++        ;; derivation spaces live only through consolidation.
++        (with-open-file (out (format nil "~a/~a.out.sexp" workdir tag)
++                             :direction :output :if-exists :supersede)
++          (prin1 (list :arm (if (= prior 4) :cold-p4 :cold-p1)
++                       :rows (loop for row in rows for copy = (copy-list row)
++                                   do (setf (getf copy :record) nil) collect copy)) out)
++          (terpri out)))
++      rows)))
+ 
+ (defun x7-summarize-arm (arm rows learn-cells base-map &key family-forms snap-file)
+   (let ((sound 0) (imp 0) (undet 0) (unsolved 0) (defect 0)
+@@ -776,7 +790,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+               for train-memo = (and (null s1-rows)
+                                     (loop for i in train-idxs
+                                           for r = (gethash i p4-by-idx)
+-                                          when (and r (getf r :program))
++                                          when (and r (getf r :accepted) (getf r :program))
+                                             collect (cons i (getf r :program))))
+               for merged = (x7-merge-records train-recs train-forms)
+               do (with-open-file (out idx-file :direction :output :if-exists :supersede)
+@@ -785,9 +799,9 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+                    (let ((snap-file (format nil "~a/~a-~(~a~)-f~d.snap.sexp" workdir suite arm f))
+                          (out-file  (format nil "~a/~a-~(~a~)-f~d.out.sexp" workdir suite arm f))
+                          (log-file  (format nil "~a/~a-~(~a~)-f~d.log.txt" workdir suite arm f)))
+-                     (multiple-value-bind (entries pol lcells)
++                     (multiple-value-bind (entries pol lcells scope)
+                          (x7-reflect-for-arm arm merged lib-names)
+-                       (let* ((use-memo (and (member arm '(:memo :replay+memo :full-noguard :full-nominton :full :full+wake))
++                       (let* ((use-memo (and (member arm '(:memo :replay+memo :full-noguard :full-nominton :full :full+wake :unrestricted :full+context))
+                                              train-memo))
+                               (mcells (if use-memo
+                                           (let ((ml (make-ledger)))
+@@ -801,7 +815,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+                          ;; On 1darc-xfer, Stage-1 reflection is done ONCE across all folds, not K times!
+                          (when (or (null s1-rows) (zerop f))
+                            (incf (gethash arm learn-by-arm 0) tot-lcells))
+-                         (x7-write-snapshot snap-file entries pol tot-lcells use-memo)
++                         (x7-write-snapshot snap-file entries pol tot-lcells use-memo scope)
+                          (when (and s1-rows (zerop f) (null s1-guard-snap)
+                                     (member arm '(:struct-noreplay :full :full+wake)))
+                            (setf s1-guard-snap snap-file))))
+@@ -875,6 +889,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+ ;;; --- Main driver & Gate X7 verdict ---
+ 
+ (cond
++  ((x7-flag-p "load-only") nil)
+   ((string= (x7-opt "worker") "cold") (x7-worker-cold))
+   ((string= (x7-opt "worker") "fold") (x7-worker-fold))
+   (t
+@@ -897,7 +912,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+                       (if quick-p
+                           '("replay" "lifted" "eclist")
+                           '("replay" "lifted" "eclist" "lf250" "1darc-xfer"))))
+-          (workdir (namestring (x7-file "results/x7-work-~d" (sb-unix:unix-getpid))))
++          (workdir (namestring (x7-file "results/x7-work-~d-~d" (get-universal-time) (sb-unix:unix-getpid))))
+           (results '()))
+      (ensure-directories-exist (concatenate 'string workdir "/"))
+      (format t "Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.~%")
+@@ -906,44 +921,49 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4
+      (unwind-protect
+           (dolist (suite suites)
+             (push (x7-run-suite suite arms jobs quick-p every workdir) results))
+-       (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
++       (if (x7-flag-p "keep")
++           (format t "Retained per-task results and training snapshots in ~a~%" workdir)
++           (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t))))
+      (setf results (nreverse results))
+      ;; Compute Gate X7 checks
+      (let ((zero-defects t)
+-           (replay-ok t)
+-           (heldout-reductions 0)
++           (replay-ok t) (controls-tested nil)
++           (heldout-reductions 0) (heldout-tested 0)
+            (no-sound-regression t))
+        (dolist (res results)
+          (let* ((suite (getf res :suite))
+                 (p4 (getf res :p4))
+                 (sums (getf res :summaries))
+-                (full (or (find :full sums :key (lambda (s) (getf s :arm)))
+-                          (find :full+wake sums :key (lambda (s) (getf s :arm)))
+-                          (find :struct-noreplay sums :key (lambda (s) (getf s :arm)))
+-                          (find :counts-all sums :key (lambda (s) (getf s :arm))))))
++                (full (find :full sums :key (lambda (s) (getf s :arm)))))
+            (dolist (s sums)
+              (when (plusp (getf s :defects)) (setf zero-defects nil)))
+-           (when (and (string= suite "replay") full)
++           (when (string= suite "replay")
+              (let ((rep-s (find :replay sums :key (lambda (s) (getf s :arm))))
+                    (mem-s (find :memo sums :key (lambda (s) (getf s :arm)))))
++               (setf controls-tested (and rep-s mem-s t))
+                (when (and rep-s (>= (getf rep-s :total-cells) (getf p4 :total-cells)))
+                  (setf replay-ok nil))
+                (when (and mem-s (>= (getf mem-s :total-cells) (getf p4 :total-cells)))
+                  (setf replay-ok nil))))
+            (when (and full (not (string= suite "replay")))
++             (incf heldout-tested)
+              (when (< (getf full :sound) (getf p4 :sound))
+                (setf no-sound-regression nil))
+              (when (or (< (getf full :total-cells) (getf p4 :total-cells))
+                        (> (getf full :mutual-ratio) 1.05d0))
+                (incf heldout-reductions)))))
+-       (let ((passed (and zero-defects replay-ok no-sound-regression
+-                          (or (null (remove "replay" suites :test #'string=))
+-                              (plusp heldout-reductions)))))
+-         (format t "~%GATE X7~%")
++       (let* ((complete (and controls-tested (plusp heldout-tested)
++                             (= heldout-tested (count "replay" suites :test-not #'string=))))
++              (passed (and zero-defects complete replay-ok no-sound-regression (plusp heldout-reductions))))
++         (format t "~%GATE X7 (selected suites~:[~; only, sampled~])~%" (or quick-p (> every 1)))
+          (format t "  defects across all arms and suites: ~:[NON-ZERO~;0~]~%" zero-defects)
+-         (format t "  replay & problem-memo positive control reduction: ~:[no~;yes~]~%" replay-ok)
+-         (format t "  held-out sound tasks preserved (full >= cold-p4): ~:[no~;yes~]~%" no-sound-regression)
++         (format t "  replay & problem-memo positive control reduction: ~a~%"
++                 (cond ((not replay-ok) "no") (controls-tested "yes") (t "untested")))
++         (format t "  held-out sound tasks preserved (full >= cold-p4): ~a~%"
++                 (cond ((zerop heldout-tested) "untested") (no-sound-regression "yes") (t "no")))
+          (format t "  held-out suites with measured work reduction over cold-p4: ~d~%" heldout-reductions)
+          (format t "  total elapsed: ~,1f s~%" (seconds-since t-all))
+-         (format t "  ~:[FAILED~;passed~]~%" passed)
+-         (sb-ext:exit :code (if passed 0 1)))))))
++         (format t "  ~a~%" (cond (passed "passed")
++                                   ((not complete) "incomplete (missing controls or held-out full arm)")
++                                   (t "FAILED")))
++         (sb-ext:exit :code (cond (passed 0) ((not complete) 2) (t 1))))))))

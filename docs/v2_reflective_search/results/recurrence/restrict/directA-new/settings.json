@@ -1,0 +1,15 @@
+{
+  "group": "new",
+  "identity": "887ec4630eb9bc89a6df0acfed0b9b0d1d2a0c189248638c70a3a2f8b6459577",
+  "names": [
+    "disc00112",
+    "disc00121",
+    "disc00135",
+    "disc00160",
+    "disc00161"
+  ],
+  "original": "90a075f710980c61c56736ea9cbbfd76a7215a2d0b8820032008278aef434a8a",
+  "scope": "disc00001,disc00003,disc00005,disc00006,disc00012,disc00014,disc00015,disc00016,disc00017,disc00019,disc00020,disc00022,disc00028,disc00029,disc00030,disc00031,disc00036,disc00040,disc00041,disc00043,disc00047,disc00048,disc00050,disc00060,disc00083,disc00086",
+  "seed": 4567,
+  "world": "directA"
+}

@@ -1,0 +1,6 @@
+law book to size 5: done, 1701 classes, 2832 collisions, 2832 laws kept, 0 rules, 299,520 cells, 0.0 s
+lf250: 116 sound programs read; 0 changed by the rules, of which 0 no longer give their task's rows; nodes 1585 -> 1585; distinct programs 98 -> 98
+eclist: 168 sound programs read; 0 changed by the rules, of which 0 no longer give their task's rows; nodes 1694 -> 1694; distinct programs 132 -> 132
+sygus: 34 sound programs read; 0 changed by the rules, of which 0 no longer give their task's rows; nodes 392 -> 392; distinct programs 9 -> 9
+1darc: 118 sound programs read; 0 changed by the rules, of which 0 no longer give their task's rows; nodes 1464 -> 1464; distinct programs 20 -> 20
+all four: distinct programs 238 -> 238; 436 programs normalized in 0.04 s

@@ -1,0 +1,3 @@
+Different result types :UNDECIDED rules 0, normalized type (:GF 3)
+Different input types, one symbol :UNDECIDED, rules 0
+Old rule, new statement (TRY (/ X 0) Y) -> (TRY (/ X 0) Y), old value 1, new faults NIL

@@ -1,0 +1,4 @@
+activations 738 738
+changed scopes 0
+2466 runs, differences by field Counter({'program': 1043, 'setup': 738, 'total': 738})
+Additional work {'charged': 0, 'judge': 0, 'setup': 3618}

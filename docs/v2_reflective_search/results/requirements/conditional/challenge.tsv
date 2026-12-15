@@ -1,0 +1,181 @@
+name	method	cap	mode	status	search	rounds	extra	work	questions	hits	held	held-ok	pool	pool-ok	new	new-ok	signed	signed-ok	judge	program
+ec066	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec066	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec066	off	20000000	counterexample	consistent	solved	3	2	15073222	7998	0	5	5	583	583	2401	2401	1776	1776	78353	(fold 0 (lambda (v0 v1) (+ v0 (try (/ 0 v1) 1))) x0)
+ec066	feedback	3000000	normal	solved	solved	1	0	992970	0	1	5	5	583	257	2401	2401	1776	0	70109	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+ec066	feedback	3000000	counterexample	unsolved	unsolved	2	1	3000000	18	1	5	0	583	0	2401	0	1776	0	0	nil
+ec066	feedback	20000000	counterexample	consistent	solved	2	1	6660597	9529	2	5	5	583	583	2401	2401	1776	1776	96750	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ 1 (* v1 v1))))) x0)
+ec066	strict	3000000	normal	solved	solved	1	0	992425	0	1	5	5	583	257	2401	2401	1776	0	70109	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+ec066	strict	3000000	counterexample	unsolved	unsolved	2	1	3000000	18	1	5	0	583	0	2401	0	1776	0	0	nil
+ec066	strict	20000000	counterexample	consistent	solved	2	1	6649182	9529	2	5	5	583	583	2401	2401	1776	1776	96750	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ 1 (* v1 v1))))) x0)
+ec066	eager	3000000	normal	solved	solved	1	0	1018634	0	1	5	5	583	257	2401	2401	1776	0	70109	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+ec066	eager	3000000	counterexample	unsolved	unsolved	2	1	3000000	18	1	5	0	583	0	2401	0	1776	0	0	nil
+ec066	eager	20000000	counterexample	consistent	solved	3	2	12018373	7998	3	5	5	583	583	2401	2401	1776	1776	78353	(fold 0 (lambda (v0 v1) (+ v0 (try (/ 0 v1) 1))) x0)
+ec066	guarded	3000000	normal	solved	solved	1	0	1004856	0	1	5	5	583	257	2401	2401	1776	0	70109	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+ec066	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	18	1	5	0	583	0	2401	0	1776	0	0	nil
+ec066	guarded	20000000	counterexample	consistent	solved	3	2	11977067	7998	3	5	5	583	583	2401	2401	1776	1776	78353	(fold 0 (lambda (v0 v1) (+ v0 (try (/ 0 v1) 1))) x0)
+ec067	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2400	0	1776	0	0	nil
+ec067	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2400	0	1776	0	0	nil
+ec067	off	20000000	counterexample	unsolved	unsolved	2	1	20000000	5	0	5	0	582	0	2400	0	1776	0	0	nil
+ec067	feedback	3000000	normal	solved	solved	1	0	243048	0	1	5	5	582	153	2400	1295	1776	0	50087	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+ec067	feedback	3000000	counterexample	unsolved	unsolved	2	1	3000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	feedback	20000000	counterexample	unsolved	unsolved	2	1	20000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	strict	3000000	normal	solved	solved	1	0	243015	0	1	5	5	582	153	2400	1295	1776	0	50087	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+ec067	strict	3000000	counterexample	unsolved	unsolved	2	1	3000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	strict	20000000	counterexample	unsolved	unsolved	2	1	20000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	eager	3000000	normal	solved	solved	1	0	249337	0	1	5	5	582	153	2400	1295	1776	0	50087	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+ec067	eager	3000000	counterexample	unsolved	unsolved	2	1	3000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	eager	20000000	counterexample	unsolved	unsolved	2	1	20000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	guarded	3000000	normal	solved	solved	1	0	245082	0	1	5	5	582	153	2400	1295	1776	0	50087	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+ec067	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec067	guarded	20000000	counterexample	unsolved	unsolved	2	1	20000000	5	1	5	0	582	0	2400	0	1776	0	0	nil
+ec068	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	off	20000000	counterexample	unsolved	unsolved	1	0	19118617	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	feedback	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	feedback	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	feedback	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	eager	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	eager	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	eager	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	guarded	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	guarded	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec068	guarded	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	581	0	2401	0	1776	0	0	nil
+ec069	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	feedback	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	feedback	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	feedback	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	eager	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	eager	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	eager	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	guarded	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	guarded	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec069	guarded	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2400	0	1776	0	0	nil
+ec070	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	feedback	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	feedback	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	feedback	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	eager	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	eager	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	eager	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	guarded	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	guarded	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec070	guarded	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	583	0	2401	0	1776	0	0	nil
+ec071	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	feedback	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	feedback	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	feedback	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	eager	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	eager	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	eager	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	guarded	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	guarded	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+ec071	guarded	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	582	0	2401	0	1776	0	0	nil
+c109	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	3	0	258	0	2400	0	0	0	0	nil
+c109	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	3	0	258	0	2400	0	0	0	0	nil
+c109	off	20000000	counterexample	consistent	solved	1	0	15680783	2484	0	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	feedback	3000000	normal	solved	solved	1	0	369408	0	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	feedback	3000000	counterexample	consistent	solved	1	0	371892	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	feedback	20000000	counterexample	consistent	solved	1	0	371892	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	strict	3000000	normal	solved	solved	1	0	369408	0	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	strict	3000000	counterexample	consistent	solved	1	0	371892	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	strict	20000000	counterexample	consistent	solved	1	0	371892	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	eager	3000000	normal	solved	solved	1	0	571157	0	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	eager	3000000	counterexample	consistent	solved	1	0	573641	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	eager	20000000	counterexample	consistent	solved	1	0	573641	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	guarded	3000000	normal	solved	solved	1	0	370037	0	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	guarded	3000000	counterexample	consistent	solved	1	0	372521	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c109	guarded	20000000	counterexample	consistent	solved	1	0	372521	2484	1	3	3	258	258	2400	2400	0	0	28685	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+x7-sum_quad	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	570	0	2401	0	1775	0	0	nil
+x7-sum_quad	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	570	0	2401	0	1775	0	0	nil
+x7-sum_quad	off	20000000	counterexample	consistent	solved	1	0	5366886	7696	0	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	feedback	3000000	normal	solved	solved	1	0	48360	0	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	feedback	3000000	counterexample	consistent	solved	1	0	56056	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	feedback	20000000	counterexample	consistent	solved	1	0	56056	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	strict	3000000	normal	solved	solved	1	0	48100	0	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	strict	3000000	counterexample	consistent	solved	1	0	55796	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	strict	20000000	counterexample	consistent	solved	1	0	55796	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	eager	3000000	normal	solved	solved	1	0	51628	0	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	eager	3000000	counterexample	consistent	solved	1	0	59324	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	eager	20000000	counterexample	consistent	solved	1	0	59324	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	guarded	3000000	normal	solved	solved	1	0	49590	0	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	guarded	3000000	counterexample	consistent	solved	1	0	57286	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_quad	guarded	20000000	counterexample	consistent	solved	1	0	57286	7696	1	100	100	570	570	2401	2401	1775	1775	79686	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-sum_sq_p1	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	570	0	2401	0	1774	0	0	nil
+x7-sum_sq_p1	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	570	0	2401	0	1774	0	0	nil
+x7-sum_sq_p1	off	20000000	counterexample	consistent	solved	1	0	5173623	7704	0	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	feedback	3000000	normal	solved	solved	1	0	165137	0	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	feedback	3000000	counterexample	consistent	solved	1	0	172841	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	feedback	20000000	counterexample	consistent	solved	1	0	172841	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	strict	3000000	normal	solved	solved	1	0	165003	0	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	strict	3000000	counterexample	consistent	solved	1	0	172707	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	strict	20000000	counterexample	consistent	solved	1	0	172707	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	eager	3000000	normal	solved	solved	1	0	189121	0	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	eager	3000000	counterexample	consistent	solved	1	0	196825	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	eager	20000000	counterexample	consistent	solved	1	0	196825	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	guarded	3000000	normal	solved	solved	1	0	176068	0	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	guarded	3000000	counterexample	consistent	solved	1	0	183772	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sum_sq_p1	guarded	20000000	counterexample	consistent	solved	1	0	183772	7704	1	100	100	570	570	2401	2401	1774	1774	79885	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-sa_inc_sum_sq	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	575	0	2398	0	1772	0	0	nil
+x7-sa_inc_sum_sq	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	575	0	2398	0	1772	0	0	nil
+x7-sa_inc_sum_sq	off	20000000	counterexample	consistent	solved	1	0	3153662	6109	0	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	feedback	3000000	normal	solved	solved	1	0	142340	0	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	feedback	3000000	counterexample	consistent	solved	1	0	148449	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	feedback	20000000	counterexample	consistent	solved	1	0	148449	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	strict	3000000	normal	solved	solved	1	0	142276	0	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	strict	3000000	counterexample	consistent	solved	1	0	148385	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	strict	20000000	counterexample	consistent	solved	1	0	148385	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	eager	3000000	normal	solved	solved	1	0	155802	0	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	eager	3000000	counterexample	consistent	solved	1	0	161911	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	eager	20000000	counterexample	consistent	solved	1	0	161911	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	guarded	3000000	normal	solved	solved	1	0	146956	0	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	guarded	3000000	counterexample	consistent	solved	1	0	153065	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_inc_sum_sq	guarded	20000000	counterexample	consistent	solved	1	0	153065	6109	1	100	100	575	575	2398	2398	1772	1772	61044	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-sa_neg_sum_dbl	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	569	0	2401	0	1775	0	0	nil
+x7-sa_neg_sum_dbl	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	569	0	2401	0	1775	0	0	nil
+x7-sa_neg_sum_dbl	off	20000000	counterexample	consistent	solved	1	0	3497484	6049	0	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	feedback	3000000	normal	solved	solved	1	0	113977	0	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	feedback	3000000	counterexample	consistent	solved	1	0	120026	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	feedback	20000000	counterexample	consistent	solved	1	0	120026	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	strict	3000000	normal	solved	solved	1	0	113951	0	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	strict	3000000	counterexample	consistent	solved	1	0	120000	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	strict	20000000	counterexample	consistent	solved	1	0	120000	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	eager	3000000	normal	solved	solved	1	0	122165	0	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	eager	3000000	counterexample	consistent	solved	1	0	128214	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	eager	20000000	counterexample	consistent	solved	1	0	128214	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	guarded	3000000	normal	solved	solved	1	0	116801	0	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	guarded	3000000	counterexample	consistent	solved	1	0	122850	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sa_neg_sum_dbl	guarded	20000000	counterexample	consistent	solved	1	0	122850	6049	1	100	100	569	569	2401	2401	1775	1775	61095	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-sb_dbl_sum_sq	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	576	0	2401	0	1775	0	0	nil
+x7-sb_dbl_sum_sq	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	576	0	2401	0	1775	0	0	nil
+x7-sb_dbl_sum_sq	off	20000000	counterexample	consistent	solved	1	0	4259595	7760	0	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	feedback	3000000	normal	solved	solved	1	0	968515	0	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	feedback	3000000	counterexample	consistent	solved	1	0	976275	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	feedback	20000000	counterexample	consistent	solved	1	0	976275	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	strict	3000000	normal	solved	solved	1	0	967946	0	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	strict	3000000	counterexample	consistent	solved	1	0	975706	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	strict	20000000	counterexample	consistent	solved	1	0	975706	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	eager	3000000	normal	solved	solved	1	0	1109168	0	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	eager	3000000	counterexample	consistent	solved	1	0	1116928	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	eager	20000000	counterexample	consistent	solved	1	0	1116928	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	guarded	3000000	normal	solved	solved	1	0	1018446	0	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	guarded	3000000	counterexample	consistent	solved	1	0	1026206	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-sb_dbl_sum_sq	guarded	20000000	counterexample	consistent	solved	1	0	1026206	7760	1	100	100	576	576	2401	2401	1775	1775	79892	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)

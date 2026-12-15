@@ -1,0 +1,18 @@
+panel	model	problem	mode	before	after	status	winner	saved	first	program
+challenge	b1901	orders-00026	trace	wrong	wrong	solved	callback	10799	(fold 0 (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 1))))	(specialized_0 (lambda (v0 v1) 1) x0)
+challenge	b1901	orders-00372	trace	miss	checked	solved	callback	-10007	nil	(specialized_0 (lambda (v0 v1) (+ v0 (mod (length v1) (+ 1 1)))) x0)
+challenge	b2919	orders-00026	trace	wrong	wrong	solved	callback	9377	(specialized_0 (lambda (v0) 1) x0)	(specialized_0 (lambda (v0) 1) x0)
+challenge	t1901	orders-00372	trace	miss	checked	solved	callback	413958	nil	(specialized_0 (lambda (v0) (< 0 (mod (length v0) (+ 1 1)))) x0)
+challenge	t2919	orders-00372	trace	miss	checked	solved	callback	993239	nil	(specialized_0 (lambda (v0) (< 0 (mod (length v0) (+ 1 1)))) x0)
+challenge	b1901	orders-00026	both	wrong	wrong	solved	callback	10749	(fold 0 (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 1))))	(specialized_0 (lambda (v0 v1) 1) x0)
+challenge	b1901	orders-00203	both	wrong	wrong	solved	callback	-136423	(specialized_2 (lambda (v0) (try (mod 1 (- (length v0) 1)) 1)) (element_31 x0))	(specialized_0 (lambda (v0 v1) (if (= v1 (at x0 0)) 0 1)) x0)
+challenge	b1901	orders-00372	both	miss	miss	unsolved	callback	0	nil	nil
+challenge	b2919	orders-00026	both	wrong	wrong	solved	callback	9335	(specialized_0 (lambda (v0) 1) x0)	(specialized_0 (lambda (v0) 1) x0)
+challenge	t1901	orders-00015	both	wrong	miss	unsolved	tabulate	6707	(tabulate (if (< (length x1) (length x0)) (try (mod (length x0) (length x1)) 0) (mod 1 (length x0))) (lambda (v0) (* (at x0 v0) (- 1 (at x0 v0)))))	nil
+challenge	t1901	orders-00372	both	checked	checked	solved	callback	236498	(fold 0 (lambda (v0 v1) (+ v0 (mod (length v1) (+ 1 1)))) x0)	(specialized_0 (lambda (v0) (< 0 (mod (length v0) (+ 1 1)))) x0)
+challenge	t2919	orders-00015	both	wrong	miss	unsolved	tabulate	6707	(tabulate (if (< (length x1) (length x0)) (try (mod (length x0) (length x1)) 0) (mod 1 (length x0))) (lambda (v0) (* (at x0 v0) (- 1 (at x0 v0)))))	nil
+challenge	t2919	orders-00372	both	checked	checked	solved	callback	593743	(fold 0 (lambda (v0 v1) (+ v0 (mod (length v1) (+ 1 1)))) x0)	(specialized_0 (lambda (v0) (< 0 (mod (length v0) (+ 1 1)))) x0)
+nested	b1901	orders-00072	trace	checked	miss	unsolved	nil	-719372	(specialized_3 (lambda (v0) (fold 0 (lambda (v1 v2) (+ v1 (length v2))) v0)) (element_19 x0))	nil
+nested	b2919	orders-00089	both	checked	miss	unsolved	nil	24708	(specialized_3 (lambda (v0) (fold 0 (lambda (v1 v2) (if (< (length v2) v1) v1 (length v2))) v0)) (element_49 x0))	nil
+nested	t1901	orders-00089	both	checked	miss	unsolved	nil	24708	(specialized_3 (lambda (v0) (fold 0 (lambda (v1 v2) (if (< (length v2) v1) v1 (length v2))) v0)) (element_22 x0))	nil
+nested	t2919	orders-00089	both	checked	miss	unsolved	nil	24708	(specialized_3 (lambda (v0) (fold 0 (lambda (v1 v2) (if (< (length v2) v1) v1 (length v2))) v0)) (element_55 x0))	nil

@@ -1,0 +1,14 @@
+suite	arm	task	before	now	original_work	work
+x4-early	nested	task-0097	underdetermined-with-a-fit	sound	357787	625893
+x4-early	nested	task-1117	impostor	sound	303710	316636
+public-lf250	nested	c002	impostor	sound	12307	62202
+public-lf250	nested	c047	unsolved	sound	50000000	771313
+public-lf250	nested	c224	sound	unsolved	1060907	50000000
+public-eclist	nested	ec044	sound	underdetermined-with-a-fit	642299	269724
+x4-early	wide	task-1117	impostor	sound	303710	365817
+x4-early	deep	task-0097	underdetermined-with-a-fit	sound	357787	655844
+x4-early	deep	task-1117	impostor	sound	303710	330795
+public-lf250	deep	c002	impostor	sound	12307	62202
+public-lf250	deep	c047	unsolved	sound	50000000	771313
+public-lf250	deep	c224	sound	unsolved	1060907	50000000
+public-eclist	deep	ec044	sound	underdetermined-with-a-fit	642299	269724

@@ -1,0 +1,81 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+public/eclist	lib	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	2	ec001	sound	515	8560	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	lib	2	ec001	sound	515	8560	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	lib	3	ec002	sound	526	8547	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	lib	3	ec002	sound	526	8547	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	lib	4	ec003	sound	601	20688	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	lib	4	ec003	sound	601	20688	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	lib	5	ec004	sound	529	8562	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	lib	5	ec004	sound	529	8562	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	lib	6	ec005	sound	421	7914	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	lib	6	ec005	sound	421	7914	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	lib	7	ec006	sound	1936484	1950399	17576	0	0	0	528	528	12957	62	186	4619	off	leaf	1588476	0	0	0	0	0	0	0	0	0	0	0	0	0	(cons (head x0) (shift1 x0))
+public/eclist	lib	7	ec006	sound	883132	897047	20230	0	0	0	528	528	12957	10	30	270	feedback	leaf	438981	0	2	100492	322	0	0	4	0	1	0	0	0	0	(cons (head x0) (shift1 x0))
+public/eclist	lib	8	ec007	unsolved	3000000	3000000	18349	0	0	0	528	528	12909	62	186	5440	off	nil	2592042	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	8	ec007	unsolved	3000000	3000000	47731	0	0	0	528	528	12909	10	30	270	feedback	nil	1752554	0	2	744046	781	0	0	6	0	2	0	0	0	0	none
+public/eclist	lib	9	ec008	unsolved	3000000	3000000	23158	0	0	0	528	528	16087	62	186	7071	off	nil	2861429	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	9	ec008	unsolved	3000000	3000000	65157	0	0	0	528	528	16087	10	30	492	feedback	nil	1686536	0	2	910209	969	0	0	6	0	2	0	0	0	0	none
+public/eclist	lib	10	ec009	unsolved	3000000	3000000	27883	0	0	0	528	528	27034	6	18	849	off	nil	2928182	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	10	ec009	unsolved	3000000	3000000	139112	0	0	0	528	528	27034	10	30	954	feedback	nil	1586810	0	2	708571	536	0	0	5	0	0	1	0	0	0	none
+public/eclist	lib	11	ec010	unsolved	3000000	3000000	27579	0	0	0	528	528	26861	6	18	718	off	nil	2894464	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	11	ec010	unsolved	3000000	3000000	173339	0	0	0	528	528	26861	10	30	832	feedback	nil	1416191	0	2	821143	504	0	0	4	0	2	0	0	0	0	none
+public/eclist	lib	12	ec011	sound	360679	373607	7621	0	0	0	336	336	6207	31	93	1414	off	leaf	207400	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 (cons 0 x0))
+public/eclist	lib	12	ec011	sound	337840	350768	9299	0	0	0	336	336	6207	5	15	92	feedback	leaf	140500	0	1	45383	232	0	0	3	0	0	0	0	0	0	(shift1 (cons 0 x0))
+public/eclist	lib	13	ec012	sound	473537	486564	9051	20	20	316	192	192	8735	0	0	0	off	leaf	157957	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 (cons 1 x0))
+public/eclist	lib	13	ec012	sound	473537	486564	9051	20	20	316	192	192	8735	0	0	0	feedback	leaf	157957	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 (cons 1 x0))
+public/eclist	lib	14	ec013	sound	2242977	2264788	2832	0	0	0	336	336	2646	31	93	186	off	leaf	1505847	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 (cons (inc 1) x0))
+public/eclist	lib	14	ec013	sound	2243517	2265328	2838	0	0	0	336	336	2646	31	93	186	feedback	leaf	1505847	0	1	540	3	0	0	11	1	0	0	0	0	0	(shift1 (cons (inc 1) x0))
+public/eclist	lib	15	ec014	unsolved	3000000	3000000	8254	0	0	0	320	320	6505	30	90	1749	off	nil	1828307	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	15	ec014	unsolved	3000000	3000000	40109	0	0	0	320	320	6505	30	90	1749	feedback	nil	1828307	0	1	653722	812	0	0	3	0	1	0	0	0	0	none
+public/eclist	lib	16	ec015	unsolved	3000000	3000000	5876	189	189	1603	336	336	4273	0	0	0	off	nil	2054992	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	16	ec015	unsolved	3000000	3000000	5876	189	189	1603	336	336	4273	0	0	0	feedback	nil	2054992	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	17	ec016	unsolved	3000000	3000000	4894	191	191	1954	192	192	2940	0	0	0	off	nil	1648619	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	17	ec016	unsolved	3000000	3000000	4894	191	191	1954	192	192	2940	0	0	0	feedback	nil	1648619	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	18	ec017	impostor	26965	44575	0	0	0	0	0	0	0	0	0	0	off	tabulate	9890	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	lib	18	ec017	impostor	26965	44575	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	9890	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	lib	19	ec018	sound	82273	84855	78	1	1	78	0	0	0	0	0	0	off	scan	55598	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	lib	19	ec018	sound	82273	84855	78	1	1	78	0	0	0	0	0	0	feedback	scan	55598	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	lib	20	ec019	sound	44018	52045	0	0	0	0	0	0	0	0	0	0	off	tabulate	16225	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (at x0 v0))))
+public/eclist	lib	20	ec019	sound	44018	52045	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	16225	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (at x0 v0))))
+public/eclist	lib	21	ec020	sound	100602	120462	0	0	0	0	0	0	0	0	0	0	off	tabulate	58035	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (at x0 v0)))))
+public/eclist	lib	21	ec020	sound	100602	120462	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	58035	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (at x0 v0)))))
+public/eclist	lib	22	ec021	underdetermined-with-a-fit	206938	231350	1264	143	143	1264	0	0	0	0	0	0	off	tabulate	168348	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (dec (at x0 v0))))))
+public/eclist	lib	22	ec021	underdetermined-with-a-fit	206938	231350	1264	143	143	1264	0	0	0	0	0	0	feedback	tabulate	168348	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (dec (at x0 v0))))))
+public/eclist	lib	23	ec022	underdetermined-with-a-fit	151257	175669	0	0	0	0	0	0	0	0	0	0	off	tabulate	129567	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (dec (at x0 v0))))))
+public/eclist	lib	23	ec022	underdetermined-with-a-fit	151257	175669	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	129567	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (dec (dec (at x0 v0))))))
+public/eclist	lib	24	ec023	sound	23364	40962	0	0	0	0	0	0	0	0	0	0	off	tabulate	7423	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	lib	24	ec023	sound	23364	40962	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	7423	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	lib	25	ec024	sound	532398	555824	188	7	7	188	0	0	0	0	0	0	off	tabulate	489929	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) 2) 1)))
+public/eclist	lib	25	ec024	sound	532398	555824	188	7	7	188	0	0	0	0	0	0	feedback	tabulate	489929	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) 2) 1)))
+public/eclist	lib	26	ec025	sound	1060801	1101720	78	1	1	78	0	0	0	0	0	0	off	tabulate	983484	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) (inc (inc 1))) 1)))
+public/eclist	lib	26	ec025	sound	1060801	1101720	78	1	1	78	0	0	0	0	0	0	feedback	tabulate	983484	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) (inc (inc 1))) 1)))
+public/eclist	lib	27	ec026	sound	1102223	1156241	82	1	1	82	0	0	0	0	0	0	off	tabulate	1048473	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) (dbl (inc 1))) 1)))
+public/eclist	lib	27	ec026	sound	1102223	1156241	82	1	1	82	0	0	0	0	0	0	feedback	tabulate	1048473	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< (mod (at x0 v0) (dbl (inc 1))) 1)))
+public/eclist	lib	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	off	nil	2786336	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	feedback	nil	2786336	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	29	ec028	unsolved	3000000	3000000	346	40	40	346	0	0	0	0	0	0	off	nil	2840099	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	29	ec028	unsolved	3000000	3000000	346	40	40	346	0	0	0	0	0	0	feedback	nil	2840099	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	30	ec029	sound	77155	83179	58	1	1	58	0	0	0	0	0	0	off	scan	51143	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	lib	30	ec029	sound	77155	83179	58	1	1	58	0	0	0	0	0	0	feedback	scan	51143	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	lib	31	ec030	sound	36795	57682	0	0	0	0	0	0	0	0	0	0	off	tabulate	14307	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 1)))
+public/eclist	lib	31	ec030	sound	36795	57682	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	14307	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 1)))
+public/eclist	lib	32	ec031	sound	116468	129330	0	0	0	0	0	0	0	0	0	0	off	tabulate	59928	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 2)))
+public/eclist	lib	32	ec031	sound	116468	129330	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	59928	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 2)))
+public/eclist	lib	33	ec032	unsolved	3000000	3000000	912	19	19	912	0	0	0	0	0	0	off	nil	2938958	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	33	ec032	unsolved	3000000	3000000	912	19	19	912	0	0	0	0	0	0	feedback	nil	2938958	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	lib	34	ec033	sound	106176	118105	0	0	0	0	0	0	0	0	0	0	off	tabulate	63707	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 4)))
+public/eclist	lib	34	ec033	sound	106176	118105	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	63707	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) 4)))
+public/eclist	lib	35	ec034	sound	310298	380115	78	1	1	78	0	0	0	0	0	0	off	tabulate	286168	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) (inc (dbl (inc 1))))))
+public/eclist	lib	35	ec034	sound	310298	380115	78	1	1	78	0	0	0	0	0	0	feedback	tabulate	286168	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (= (at x0 v0) (inc (dbl (inc 1))))))
+public/eclist	lib	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	lib	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0

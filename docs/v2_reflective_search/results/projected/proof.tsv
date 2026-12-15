@@ -1,0 +1,14 @@
+context	values	faults	targets	rejected	probe
+scan-states	375	25	605	296	19982
+positions	375	25	415	227	15229
+per-input	361	39	633	296	19067
+prefix	283	117	399	0	12383
+nested	361	39	660	296	28406
+conditional	360	40	400	200	20426
+recover	400	0	475	0	16643
+trace-length	375	25	320	280	11219
+reduction	375	25	342	7	10993
+free-length	361	39	320	0	12819
+test-value	387	13	320	7	13113
+choice	400	0	320	0	9291
+parts	361	39	314	163	12936

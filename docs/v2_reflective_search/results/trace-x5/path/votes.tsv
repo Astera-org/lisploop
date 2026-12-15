@@ -1,0 +1,9 @@
+run	period	jobs	cells	votes	includes_offer	old_only	incumbent_only	includes_dependency	isolated	victories	for_offer	probes	probe_wins	used_probes	probe_cells	closed	added	retired
+i23873	early	307	6679772367	90	10	80	65	19	2	12	5	0	0	0	0	26	25	0
+i23873	late	27	1170512147	21	0	21	21	0	0	0	0	0	0	0	0	3	0	0
+i29641	early	330	6816592155	117	9	108	106	4	5	11	7	0	0	0	0	25	23	0
+i29641	late	44	400135159	15	1	14	14	0	1	1	1	0	0	0	0	2	1	0
+t23873	early	420	8863839699	209	9	200	182	18	4	14	3	0	0	0	0	26	25	3
+t23873	late	39	1453913000	33	0	33	33	0	0	0	0	0	0	0	0	3	0	0
+t29641	early	246	5717620764	136	6	130	115	16	3	8	4	0	0	0	0	25	15	0
+t29641	late	26	282035053	7	2	5	5	0	2	1	1	0	0	0	0	1	1	0

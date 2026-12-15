@@ -1,0 +1,121 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	d-selected	program
+x7-lifted	cold	1	x7-sq_plus1	sound	13994	17116	245	1	1	113	0	0	0	5	15	45	select	scan	6762	0	1	1297	24	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18799	22229	276	1	1	119	0	0	0	5	15	109	select	scan	10072	0	1	1044	8	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14088	17498	245	1	1	113	0	0	0	5	15	45	select	scan	6762	0	1	1297	24	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	22887	26108	529	1	1	122	0	0	0	5	15	45	select	scan	10252	0	1	5771	33	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17956	21264	233	1	1	125	0	0	0	5	15	45	select	scan	9789	0	1	1081	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	48253	56960	443	1	1	140	0	0	0	5	15	45	select	scan	30150	0	1	3515	24	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445351	454877	2478	1	1	137	0	0	0	6	18	57	select	scan	249722	0	1	36712	123	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317611	325466	1186	1	1	132	0	0	0	6	18	91	select	scan	169528	0	1	17782	132	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293549	302142	612	1	1	120	0	0	0	6	18	57	select	scan	167301	0	1	9051	96	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28013	41708	326	1	1	146	0	0	0	5	15	45	select	scan	12781	0	1	1675	36	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	30305	0	0	0	0	0	0	32	74	452	select	nil	1524827	0	3	535447	1578	0	0	17	0	1	0	0	0	0	0	0	0	0	1	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	32847	0	0	0	0	0	0	102	302	2090	select	nil	1564265	105	3	523628	1408	1	1	17	0	1	0	0	0	0	1	543	0	0	1	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	29673	0	0	0	0	0	0	116	325	3156	select	nil	1974579	0	2	485525	1361	0	0	9	0	2	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31121	0	0	0	0	0	0	289	844	11837	select	tabulate	2403135	0	2	365428	960	0	0	8	0	2	0	0	0	0	0	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22796	0	0	0	0	0	0	38	94	686	select	nil	1798047	0	4	447296	1254	0	0	16	0	4	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	36371	0	0	0	0	0	0	121	359	3772	select	nil	1712778	105	6	555859	1941	1	1	23	0	5	0	0	0	0	1	630	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	34113	0	0	0	0	0	0	128	361	3985	select	nil	1810005	0	4	548573	1678	0	0	16	0	4	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23351	0	0	0	0	0	0	115	323	3982	select	nil	2100541	0	2	343682	947	0	0	8	0	2	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23358	0	0	0	0	0	0	111	313	4064	select	nil	2029345	0	2	364398	926	0	0	8	0	2	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	26887	0	0	0	0	0	0	97	287	1754	select	nil	1951822	105	2	489702	1841	1	1	10	0	1	0	0	0	0	1	717	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	select	nil	1889007	0	2	358764	1158	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	36510	0	0	0	0	0	0	199	582	7285	select	nil	1824991	0	7	508899	1422	0	0	16	0	6	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1032094	1033933	562	0	0	0	0	0	0	20	45	355	select	tabulate	716843	0	3	4414	26	0	0	5	0	2	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	39096	0	0	0	0	0	0	192	571	6979	select	nil	1788932	0	12	580929	1688	0	0	24	0	10	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	17258	0	0	0	62	62	1185	24	58	320	select	nil	1705220	0	6	316989	927	0	0	26	0	2	0	0	1	0	0	0	0	0	2	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	31729	0	0	0	63	63	1222	171	508	6412	select	nil	1498631	0	12	438650	1336	0	0	38	0	8	0	0	1	0	0	0	0	0	6	none
+x7-lifted	cold	27	x7-odd_inc	sound	2521791	2535210	16207	0	0	0	0	0	0	281	834	7492	select	tabulate	1771426	0	3	127275	732	0	0	7	0	3	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	28	x7-odd_dbl	sound	495316	506576	2439	0	0	0	0	0	0	20	55	586	select	tabulate	412341	0	2	31433	143	0	0	6	0	2	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	40389	0	0	0	0	0	0	153	454	4449	select	nil	1730549	0	12	617813	2274	0	0	26	0	10	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	30	x7-odd_neg	sound	1032732	1046192	5152	0	0	0	0	0	0	86	249	2331	select	tabulate	485759	0	5	51626	248	0	0	10	0	4	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	38190	0	0	0	0	0	0	258	774	4871	select	nil	1515116	0	2	812489	1383	0	0	16	0	2	0	0	0	0	0	0	0	0	2	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	30685	0	0	0	0	0	0	258	774	5318	select	tabulate	1501995	0	2	847359	739	0	0	21	0	2	0	0	0	0	0	0	0	0	2	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	51842	0	0	0	0	0	0	310	930	3930	select	nil	1456156	0	10	891051	2642	0	0	64	0	9	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	select	nil	1716271	0	2	723485	1723	0	0	18	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	44477	0	0	0	0	0	0	196	588	2076	select	nil	1302257	0	20	969708	3261	0	0	88	0	13	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	57431	0	0	0	0	0	0	49	147	498	select	nil	1135702	0	6	1193907	3186	0	0	42	0	6	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	54999	0	0	0	0	0	0	108	324	2174	select	nil	1358919	0	8	817410	3195	0	0	35	0	6	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	select	tabulate	2056011	2848	2	481272	889	2	2	16	0	0	0	0	0	0	2	64393	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	19840	0	0	0	0	0	0	24	72	228	select	tabulate	2133871	3247	4	446090	1135	2	2	30	0	2	0	0	0	0	2	28542	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	50737	0	0	0	0	0	0	148	444	2034	select	nil	1470019	0	4	843123	1888	0	0	26	0	3	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	41	x7-sum_sq	sound	14505	17959	244	0	0	0	0	0	0	4	8	28	select	fold	4330	182	1	5886	12	1	1	4	0	0	0	0	0	0	1	2662	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1230088	1235420	13444	0	0	0	0	0	0	4	8	33	select	fold	380620	849	1	395392	590	1	1	8	0	0	0	0	0	0	1	3007	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	17160	20381	257	0	0	0	0	0	0	4	8	28	select	fold	4330	355	1	8008	17	1	1	4	0	0	0	0	0	0	1	4004	0	1	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	18375	21813	358	0	0	0	0	0	0	4	8	28	select	fold	4330	334	1	9272	16	1	1	4	0	0	0	0	0	0	1	4636	0	1	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	19071	22526	322	0	0	0	0	0	0	4	8	28	select	fold	5050	273	1	7008	11	1	1	4	0	0	0	0	0	0	1	3504	0	1	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	64794	69182	457	0	0	0	0	0	0	4	8	28	select	fold	23464	947	1	20830	21	1	1	6	0	0	0	0	0	0	1	10307	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	183062	187447	4360	0	0	0	0	0	0	4	8	28	select	fold	40590	918	1	92352	139	1	1	6	0	0	0	0	0	0	1	8510	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	select	nil	1978357	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	42188	0	0	0	0	0	0	1144	2288	13352	select	nil	1604645	0	1	662394	1709	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	37660	0	0	0	0	0	0	1115	2230	12134	select	nil	1746835	0	1	500199	821	0	0	7	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34443	0	0	0	0	0	0	59	118	1216	select	nil	1650450	0	1	647966	2009	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	select	nil	1804743	0	1	590445	1403	0	0	8	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32719	0	0	0	0	0	0	59	118	1376	select	leaf	1662380	0	1	622039	1804	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	84646	0	0	0	0	0	0	1158	2316	44634	select	nil	1573175	0	1	782213	1664	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	select	nil	1791732	0	1	640256	1740	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	20284	0	0	0	0	0	0	59	118	750	select	nil	1685113	0	1	660037	1862	0	0	7	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	select	leaf	1815246	0	1	499255	2306	0	0	7	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36311	0	0	0	0	0	0	57	114	1226	select	leaf	1725020	0	1	652560	1906	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38411	0	0	0	0	0	0	59	118	1688	select	nil	1551452	0	1	731736	1601	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	60	x7-min_dec	impostor	1220171	1224495	14185	0	0	0	0	0	0	4	8	32	select	fold	583340	566	1	270719	961	1	1	7	0	0	0	0	0	0	1	58	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	61	x7-keep_gt1	sound	51529	57650	557	0	0	0	6	6	91	4	8	58	select	aligned	23582	0	4	6730	52	0	0	3	0	0	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	521325	530234	3727	0	0	0	53	53	686	4	8	44	select	aligned	320349	0	4	44340	337	0	0	5	0	0	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	541284	602837	7318	0	0	0	65	65	1028	59	118	1704	select	aligned	292541	0	3	92788	268	0	0	4	0	1	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	464361	471800	5735	0	0	0	33	33	513	59	118	1415	select	aligned	228167	0	4	77414	261	0	0	4	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	560480	567605	6285	128	128	1052	64	64	1016	4	8	50	select	aligned	303785	0	2	58134	288	0	0	5	0	0	0	0	1	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	65955	72163	655	0	0	0	6	6	113	4	8	48	select	aligned	32277	0	4	7960	53	0	0	3	0	0	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2457049	2466838	27406	0	0	0	331	331	4504	59	118	1513	select	aligned	1342764	0	3	449949	1096	0	0	6	0	1	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2159	7878	0	0	0	0	0	0	0	0	0	0	select	aligned	251	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	54647	60340	636	0	0	0	6	6	108	5	10	80	select	aligned	25347	0	4	8400	40	0	0	2	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	50095	57421	583	0	0	0	6	6	95	4	8	68	select	aligned	22675	0	4	5563	55	0	0	3	0	0	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	59061	63500	592	0	0	0	0	0	0	4	8	90	select	where	26780	0	4	8723	52	0	0	3	0	0	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	72	x7-idx_neg	sound	34859	39071	496	0	0	0	0	0	0	5	10	92	select	where	13493	0	4	8891	31	0	0	2	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	73	x7-idx_zero	sound	64545	72987	761	0	0	0	0	0	0	4	8	131	select	where	26449	0	4	7882	51	0	0	3	0	0	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33935	38300	533	0	0	0	0	0	0	5	10	101	select	where	13487	0	4	8532	35	0	0	2	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	24273	0	0	0	0	0	0	59	118	862	select	where	1698814	0	4	524973	1603	0	0	7	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1836487	1855828	38971	0	0	0	0	0	0	730	1460	23730	select	where	1068087	0	4	285892	783	0	0	5	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	500311	511018	5709	0	0	0	0	0	0	59	118	1398	select	where	251380	0	4	81688	293	0	0	4	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	523861	529182	4338	0	0	0	0	0	0	4	8	47	select	where	293373	0	4	57363	425	0	0	5	0	0	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	45742	49922	348	0	0	0	0	0	0	5	10	56	select	where	20668	0	4	4943	48	0	0	3	0	1	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	71716	80122	441	0	0	0	6	6	84	4	8	47	select	where	38157	0	5	4480	48	0	0	3	0	0	0	0	4	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	81	x7-scan_sq	sound	25692	33727	422	1	1	152	0	0	0	5	15	156	select	scan	12082	0	1	1723	10	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	24137	32617	317	1	1	167	0	0	0	5	15	90	select	scan	11860	0	1	1105	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18603	25967	290	1	1	122	0	0	0	5	15	105	select	scan	9160	0	1	1476	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22917	38894	281	1	1	137	0	0	0	5	15	90	select	scan	11017	0	1	1267	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2112	4985	94	1	1	94	0	0	0	0	0	0	select	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	71708	82141	674	1	1	216	0	0	0	6	18	162	select	scan	39494	0	1	7004	25	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27674	47709	341	1	1	149	0	0	0	5	15	120	select	scan	11869	0	1	1948	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1960	4821	84	1	1	84	0	0	0	0	0	0	select	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53720	62723	704	1	1	137	0	0	0	6	18	119	select	scan	26175	0	1	6157	49	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	72108	81671	979	1	1	182	0	0	0	6	18	225	select	scan	33782	0	1	9869	35	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15095	29484	102	1	1	102	0	0	0	0	0	0	select	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16024	27544	102	1	1	102	0	0	0	0	0	0	select	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15355	21127	102	1	1	102	0	0	0	0	0	0	select	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571207	2579444	169	1	1	169	0	0	0	0	0	0	select	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1751	3817	76	1	1	76	0	0	0	0	0	0	select	fold	466	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10795	16362	102	1	1	102	0	0	0	0	0	0	select	fold	5063	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15354	26436	102	1	1	102	0	0	0	0	0	0	select	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19293	22082	111	1	1	111	0	0	0	0	0	0	select	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20956	23854	102	1	1	102	0	0	0	0	0	0	select	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305888	315676	125	1	1	125	0	0	0	0	0	0	select	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158478	184930	1769	0	0	0	0	0	0	6	18	90	select	tabulate	100666	0	1	26755	193	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237900	244565	820	0	0	0	0	0	0	5	15	90	select	tabulate	161800	0	1	10803	75	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	30206	0	0	0	0	0	0	59	118	1179	select	nil	1681135	0	3	537701	1856	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21694	29681	293	1	1	125	0	0	0	5	15	105	select	scan	10165	0	1	1701	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	19065	23028	272	1	1	128	0	0	0	5	15	90	select	scan	9520	0	1	1243	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33452	0	0	0	0	0	0	59	118	1216	select	nil	1655678	0	1	662894	1921	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	38403	0	0	0	0	0	0	59	118	1455	select	nil	1699318	0	1	781309	1861	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	select	nil	1668154	0	1	641820	2768	0	0	7	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	149764	153792	5116	0	0	0	0	0	0	4	8	48	select	fold	27000	236	1	92168	378	1	1	4	0	0	0	0	0	0	1	2800	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	118810	122541	3087	0	0	0	0	0	0	4	8	48	select	fold	27490	301	1	57692	229	1	1	4	0	0	0	0	0	0	1	2886	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	187000	240254	810	0	0	0	0	0	0	5	15	90	select	tabulate	126408	0	1	11388	79	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38142	0	0	0	0	0	0	59	118	1284	select	nil	1545094	0	3	731950	1913	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162715	186742	855	0	0	0	0	0	0	5	15	139	select	tabulate	110673	0	1	11346	86	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	26391	0	0	0	0	0	0	93	279	2194	select	nil	2011640	0	1	466881	1796	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70106	0	0	0	0	0	0	1154	2308	36983	select	nil	1666672	0	3	665531	1609	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	37827	0	0	0	0	0	0	59	118	1688	select	nil	1517638	0	1	791767	1571	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	select	nil	1695581	0	1	719505	2099	0	0	7	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1948400	1953529	24614	0	0	0	0	0	0	4	8	32	select	fold	770790	942	1	679599	1912	1	1	7	0	0	0	0	0	0	1	9031	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1016231	1021391	20130	0	0	0	0	0	0	4	8	40	select	fold	244030	427	1	490789	1529	1	1	6	0	0	0	0	0	0	1	3464	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	42036	0	0	0	0	0	0	59	118	1157	select	nil	1558321	0	1	757002	2453	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none

@@ -1,0 +1,7 @@
+seed	policy	prior	common	gains	losses
+1877	standard	63	63	0	0
+1877	roots	63	47	133	16
+1877	adaptive	63	45	104	18
+6217	standard	37	37	0	0
+6217	roots	37	36	147	1
+6217	adaptive	37	29	112	8

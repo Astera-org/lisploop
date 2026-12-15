@@ -1,0 +1,7 @@
+check	limit	changed	verdict	saved
+learned	1000000	4	0	1062
+learned	5000000	3	0	464
+switch	1000000	0	0	0
+switch	5000000	0	0	0
+fit	1000000	0	0	0
+fit	5000000	0	0	0

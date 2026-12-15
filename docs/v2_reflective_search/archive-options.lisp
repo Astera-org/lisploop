@@ -1,0 +1,67 @@
+;;; Interrogate the actual checkpoint, including costly failed proposals.
+;;; Only X5 training cases enter this computation.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+
+(defun readable-type (tp)
+  (let ((bound nil))
+    (labels ((walk (x)
+               (cond ((type-variable-p x)
+                      (or (cdr (assoc x bound))
+                          (cdar (push (cons x (intern (format nil "?~d" (length bound)))) bound))))
+                     ((consp x) (mapcar #'walk x))
+                     (t x))))
+      (walk tp))))
+
+(defun inspect-options (key category instances agenda)
+  (let* ((ledger (make-ledger)) (*library* (dictionary-scope agenda
+            (loop for i in instances append (intersection (archive-names agenda)
+                                                           (term-operators (instance-program i))))))
+         (proposals (abstract-instances instances ledger))
+         (options (scheme-options proposals ledger)))
+    (x5-row t key category (length instances) (length *library*) (length proposals)
+            (length options) (ledger-total ledger))
+    (loop for o in options for s = (spelling-scheme o) do
+      (x5-row t key 'option category (spelling-source o) (spelling-bits o) (spelling-gain o)
+              (sort (copy-list (spelling-support o)) #'<) (readable-type (scheme-signature s))
+              (scheme-program s)))))
+
+(defun inspect-dictionary (key kind names)
+  (let ((ledger (make-ledger)) (ground 0) (moves 0) (higher 0))
+    (loop for n in names for e = (archive-entry n) unless (entry-deps e) do
+      (cond ((ground-entry-p e)
+             (incf ground)
+             (when (eq :move (nth-value 1 (uniform-proof n ledger))) (incf moves)))
+            ((hof-entry-spec e)
+             (when (infer-scheme e ledger)
+               (incf higher)
+               (x5-row t key 'typed kind n (entry-program e))))))
+    (x5-row t key kind (length names) ground moves higher (ledger-total ledger))))
+
+(defun inspect-history (key file)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*solvers* nil) (*record* nil)
+         ;; Task variables have to be interned beside the restored programs.
+         (initial (x5-cases "x5/catalog.sexp" 0))
+         (cases (coerce (append initial (x5-cases "x5/stream.sexp" (length initial))) 'vector))
+         (a (first (read-forms file))) (shop (make-workshop :state a :cases cases))
+         (ledger (make-ledger)))
+    (dolist (form (agenda-entries a)) (define-entry (form-entry form)))
+    (assert (= (length (agenda-coverage a)) (length cases)))
+    (let* ((all (archive-instances shop (loop for i below (length cases) collect i)))
+           (checked (remove-if-not (lambda (i) (matches-instance-p (instance-program i) i ledger)) all))
+           (catalog (remove-if-not (lambda (i) (< (task-name (instance-task i)) (agenda-catalog-size a))) checked)))
+      (x5-row t key 'checks (length all) (length checked) (length catalog)
+              (length (agenda-factors a)) (ledger-total ledger))
+      (assert (= (length all) (length checked)))
+      (inspect-dictionary key 'active (deployed-names a))
+      (inspect-dictionary key 'found (archive-names a))
+      (inspect-options key 'catalog catalog a)
+      (inspect-options key 'prefix (subseq checked 0 (min 80 (length checked))) a)
+      (finish-output))))
+
+(loop for (id file) on (rest sb-ext:*posix-argv*) by #'cddr do
+  (inspect-history id file)
+  (sb-ext:gc :full t))

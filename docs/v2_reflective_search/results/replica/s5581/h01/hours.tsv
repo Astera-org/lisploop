@@ -1,0 +1,2 @@
+hour	end_step	wall	cpu	jobs	cells	cumulative	allocated	peak_dynamic	new_roots	cumulative_roots	active	definitions	cumulative_definitions	new_found	new_hof
+1	5801	3601.691051999981	3539.227294	5801	80131889513	80131889513	2241843348320	899557920	556	556	44	612	612	564	48

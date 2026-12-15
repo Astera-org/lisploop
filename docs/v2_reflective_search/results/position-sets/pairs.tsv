@@ -1,0 +1,14 @@
+count	6
+extrema	3
+joint	8
+limits	6
+neighbours	3
+pos	1
+rank	6
+two-arms	38
+partition/count,extrema,joint,limits	1
+partition/count,extrema,joint,limits,neighbours,pos,rank	1
+partition/count,extrema,joint,limits,rank	1
+partition/count,joint,limits	1
+partition/count,joint,limits,rank	2
+partition/joint,neighbours,rank	2

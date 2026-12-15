@@ -1,0 +1,73 @@
+lf250 c006 sound 1986 1986 | (tabulate (+ 1 1) (lambda (v0) (at x0 v0))) | 
+lf250 c018 unsolved 50000000 50000000 |  | 
+lf250 c030 sound 7817 7817 | (tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0))) | 
+lf250 c042 sound 1066793 1066793 | (tabulate (+ 1 1) (lambda (v0) (if (< 0 v0) (+ 1 1) (+ v0 5)))) | 
+lf250 c054 sound 4524248 4524248 | (tabulate (length x0) (lambda (v0) (if (< 1 v0) (+ (/ 1 v0) (at x0 v0)) (at x0 (+ 1 1))))) | 
+lf250 c066 sound 56951 56951 | (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0))))) | 
+lf250 c078 impostor 28231030 28231030 | (tabulate 1 (lambda (v0) (+ (mod (length x0) (+ 1 (/ (at x0 1) (+ 1 1)))) (try (at x0 (mod 1 (- (at x0 1) 1))) (length x0))))) | 
+lf250 c090 unsolved 50000000 50000000 |  | 
+lf250 c102 sound 8 8 | x0 | 
+lf250 c114 sound 1078667 1078667 | (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ (length x0) -1))))) | 
+lf250 c126 sound 5941 5941 | (gather x0 (where (length x0) (lambda (v0) (< 0 v0)))) | 
+lf250 c138 sound 5559531 5559531 | (gather x0 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< v0 v0) (< 0 v0))))) | 
+lf250 c150 unsolved 50000000 50000000 |  | 
+lf250 c162 sound 439095 439095 | (tabulate (length x0) (lambda (v0) (+ (+ (at x0 v0) (+ (at x0 v0) (at x0 v0))) 7))) | 
+lf250 c174 unsolved 50000000 50000000 |  | 
+lf250 c186 sound 808071 808071 | (gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))) | 
+lf250 c198 unsolved 50000000 50000000 |  | 
+lf250 c210 unsolved 50000000 50000000 |  | 
+lf250 c222 sound 2222 2222 | (scan (length x0) (lambda (v0 v1) v0) x0) | 
+lf250 c234 unsolved 50000000 50000000 |  | 
+lf250 c246 unsolved 15311444 15311444 |  | 
+eclist ec005 sound 482 482 | (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5))) | 
+eclist ec017 impostor 1118 1118 | (tabulate (length x0) (lambda (v0) (< 0 1))) | 
+eclist ec029 sound 2413 2413 | (scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0) | 
+eclist ec041 sound 6220 6220 | (scan 0 (lambda (v0 v1) (- 1 v1)) x0) | 
+eclist ec053 sound 315991 315991 | (scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0) | 
+eclist ec065 impostor 808604 808604 | (+ (try (at x0 (at x0 (+ 1 1))) 1) -1) | 
+eclist ec077 sound 14891 14891 | (tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5)))) | 
+eclist ec089 sound 331 331 | (at x0 0) | 
+eclist ec101 underdetermined 6800 6800 |  | 
+eclist ec113 unsolved 50000000 50000000 |  | 
+eclist ec125 sound 1351 1351 | (tabulate (length x0) (lambda (v0) 0)) | 
+eclist ec137 sound 3305 3305 | (tabulate (- (length x0) 1) (lambda (v0) (at x0 v0))) | 
+eclist ec149 sound 203905 203905 | (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1))) | 
+eclist ec161 sound 5101973 5101973 | (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0)))))) | 
+eclist ec173 sound 5528 5528 | (tabulate (length x0) (lambda (v0) (at x0 0))) | 
+eclist ec185 sound 4664 4664 | (tabulate (+ 1 1) (lambda (v0) (at x0 v0))) | 
+eclist ec197 sound 15388 15388 | (tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2)))) | 
+eclist ec209 unsolved 50000000 50000000 |  | 
+sygus dr-name unsolved 20000000 20000000 |  | 
+sygus phone-1-long-repeat sound 8740 8740 | (tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4)))) | 
+sygus phone-7 sound 92947 92947 | (tabulate (+ 0 3) (lambda (v0) (at x0 (+ (+ v0 (length x0)) -7)))) | 
+sygus univ-4-long-repeat unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-1c-7 unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-1c-37 unsolved 20000000 20000000 |  | 
+1darc 1d-denoising-mc-17 underdetermined-with-a-fit 147906 147906 | (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0) | 
+1darc 1d-denoising-mc-47 sound 2491381 2491381 | (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0) | 
+1darc 1d-fill-27 unsolved 20000000 20000000 |  | 
+1darc 1d-flip-7 unsolved 20000000 20000000 |  | 
+1darc 1d-flip-37 unsolved 20000000 20000000 |  | 
+1darc 1d-hollow-17 unsolved 20000000 20000000 |  | 
+1darc 1d-hollow-47 unsolved 20000000 20000000 |  | 
+1darc 1d-mirror-27 unsolved 20000000 20000000 |  | 
+1darc 1d-move-1p-7 sound 2294 2294 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0))) | 
+1darc 1d-move-1p-37 sound 2996 2996 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0))) | 
+1darc 1d-move-2p-17 sound 5889 5889 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0))) | 
+1darc 1d-move-2p-47 sound 8221 8221 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0))) | 
+1darc 1d-move-2p-dp-27 unsolved 20000000 20000000 |  | 
+1darc 1d-move-3p-7 sound 2420 2420 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0))) | 
+1darc 1d-move-3p-37 sound 3688 3688 | (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0))) | 
+1darc 1d-move-dp-17 unsolved 20000000 20000000 |  | 
+1darc 1d-move-dp-47 unsolved 20000000 20000000 |  | 
+1darc 1d-padded-fill-27 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-1c-7 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-1c-37 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-mc-17 unsolved 20000000 20000000 |  | 
+1darc 1d-pcopy-mc-47 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cmp-27 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cnt-7 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-cnt-37 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-oe-17 unsolved 20000000 20000000 |  | 
+1darc 1d-recolor-oe-47 unsolved 20000000 20000000 |  | 
+1darc 1d-scale-dp-27 impostor 1160415 1160415 | (scan 1 (lambda (v0 v1) (if (< (at x0 v1) v0) v1 (at x0 v1))) x0) | 

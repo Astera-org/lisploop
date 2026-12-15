@@ -1,0 +1,91 @@
+diff --git a/v2/store.lisp b/v2/store.lisp
+index b58214b..b1c5c32 100644
+--- a/v2/store.lisp
++++ b/v2/store.lisp
+@@ -97,6 +97,16 @@ of a column, and the tables of section 6 are all computed with."
+                    (setf (svref groups r) count)
+                    (incf count)))))))
+ 
++(defun conflicting-rows (target groups count)
++  "Given GROUP-ROWS' result, return one pair witnessing that the target
++does not factor through this quotient, or NIL. No rehash of the keys."
++  (let ((first (make-array count :initial-element nil)))
++    (dotimes (r (length groups))
++      (let* ((g (svref groups r)) (i (svref first g)))
++        (cond ((null i) (setf (svref first g) r))
++              ((not (cell= (svref target i) (svref target r)))
++               (return (cons i r))))))))
++
+ (defun dependency (target keys n)
+   "Is the column TARGET a function of the columns KEYS on these N rows? Returns the mask of the
+ rows that lie in a group where TARGET takes one value only, and the share of rows for which
+@@ -351,6 +361,7 @@ is content-addressed by type and column, so it is also the memo of evaluation: a
+ column is already present at its type costs one evaluation and stores nothing."
+   space
+   op-names types                          ; what the bank was asked to enumerate over
++  unary-reader                            ; optional execution of strict unary cells on this bank
+   (operators :unset)                      ; the operators themselves, fixed at the first enumeration
+   (leaves '())                            ; variable name -> its column on this space
+   (late-leaves '())                       ; (size term column): constants that count for more
+@@ -434,11 +445,24 @@ A leaf whose column is already present joins that class."
+   (or (lookup bank column (term-type term))
+       (new-class bank column (col-hash column) (term-type term) 1 term)))
+ 
++(defun bank-literal-p (bank term)
++  ;; An operation passed by value obeys the local grammar too.
++  ;; Replay can supply a whole answer only, never a function leaf.
++  ;; See "When a constant can call code" in docs/v2_reflective_search.md.
++  (or (atom (term-type term))
++      (let ((*use-replay* nil))
++        (every (lambda (def)
++                 (and (in-scope-p def)
++                      (or (not (opdef-library def))
++                          (and bank (member (opdef-name def) (bank-op-names bank))))))
++               (term-definitions term :direct t)))))
++
+ (defun add-constant (bank value type)
+   "Enter the constant VALUE. One that counts for a single node is a leaf. One that counts for
+ more is kept aside and entered when the enumeration reaches its size."
+   (let ((term (const value type))
+         (bcol (and (bank-base-n bank) (make-array (bank-base-n bank) :initial-element value))))
++    (unless (bank-literal-p bank term) (return-from add-constant nil))
+     (if (= 1 (term-size term))
+         (let ((c (add-leaf bank term (constant-column (bank-space bank) value))))
+           (when (and bcol (null (cls-base c))) (setf (cls-base c) bcol))
+@@ -469,7 +493,7 @@ more is kept aside and entered when the enumeration reaches its size."
+ 
+ ;;; --- evaluation by column ---
+ 
+-(defun apply-op-column (op columns buffer n)
++(defun apply-op-column (op columns buffer n &optional reader)
+   "Apply OP down the argument COLUMNS into BUFFER. Returns the hash of the result, whether any
+ cell is a value, and the work spent beyond one unit per row."
+   (declare (type simple-vector buffer) (type fixnum n))
+@@ -487,7 +511,10 @@ cell is a value, and the work spent beyond one unit per row."
+           (case (op-arity op)
+             (1 (let ((a (first columns)))
+                  (declare (type simple-vector a))
+-                 (cell-loop (let ((x (svref a r))) (if (status-p x) x (funcall fn x))))))
++                 (cell-loop (let ((x (svref a r)))
++                              (cond ((status-p x) x)
++                                    (reader (funcall reader op x))
++                                    (t (funcall fn x)))))))
+             (2 (let ((a (first columns)) (b (second columns)))
+                  (declare (type simple-vector a b))
+                  (cell-loop (let ((x (svref a r)) (y (svref b r)))
+@@ -796,13 +823,13 @@ with BANK-BASE-MAP via REINDEX whenever every argument is base-invariant (§4.2
+         (if (and bn args (every #'cls-base args))
+             (let ((bb (make-array bn)) (buf (bank-buffer bank)) (h +hash-seed+) (a nil))
+               (multiple-value-bind (bh ba bextra)
+-                  (apply-op-column op (mapcar #'cls-base args) bb bn)
++                  (apply-op-column op (mapcar #'cls-base args) bb bn (bank-unary-reader bank))
+                 (declare (ignore bh ba))
+                 (dotimes (r n (values h a bextra bb))
+                   (let ((v (svref bb (svref bmap r))))
+                     (unless (status-p v) (setf a t))
+                     (setf (svref buf r) v h (hash-mix h (cell-hash v)))))))
+-            (apply-op-column op (mapcar #'cls-col args) (bank-buffer bank) n))
++            (apply-op-column op (mapcar #'cls-col args) (bank-buffer bank) n (bank-unary-reader bank)))
+       (incf (bank-candidates bank))
+       (when (bank-costs bank)
+         (let ((entry (or (gethash op (bank-costs bank))

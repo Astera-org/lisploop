@@ -1,0 +1,4 @@
+Checked program and price parity across three versions on all five common arms.
+Admitted ['eqn2', 'eqn3', 'eqn4', 'eqn9', 'eqn10']
+Selection (eqn2 eqn3 eqn4 eqn9 eqn10) cases 208 #S(ledger :total 2019515513 :counts ((:validation . 45327200) (:verify . 65493958) (:solve . 1908694355))) CPU ticks 61263894 per 1000000
+Entire law matches 8 0

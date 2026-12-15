@@ -1,0 +1,321 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+x7-lifted	cold	1	x7-sq_plus1	sound	13317	16439	170	1	1	113	0	0	0	6	18	57	off	scan	7377	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	feedback	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	t	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	shadow	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	shadow-all	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	priority	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14079	17201	245	1	1	113	0	0	0	5	15	45	only	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	12645	15767	113	1	1	113	0	0	0	0	0	0	skip	scan	6762	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18448	21878	240	1	1	119	0	0	0	6	18	121	off	scan	10760	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	feedback	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	t	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	shadow	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	shadow-all	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	priority	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18571	22001	276	1	1	119	0	0	0	5	15	109	only	scan	10072	0	1	823	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	17639	21069	119	1	1	119	0	0	0	0	0	0	skip	scan	10072	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	13473	16883	170	1	1	113	0	0	0	6	18	57	off	scan	7439	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	feedback	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	t	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	shadow	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	shadow-all	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	priority	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14173	17583	245	1	1	113	0	0	0	5	15	45	only	scan	6762	0	1	1389	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	12739	16149	113	1	1	113	0	0	0	0	0	0	skip	scan	6762	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	17887	21108	179	1	1	122	0	0	0	6	18	57	off	scan	11018	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	feedback	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	t	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	shadow	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	shadow-all	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	priority	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18333	21554	230	1	1	122	0	0	0	5	15	45	only	scan	10252	0	1	1224	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	17064	20285	122	1	1	122	0	0	0	0	0	0	skip	scan	10252	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17977	21285	182	1	1	125	0	0	0	6	18	57	off	scan	10852	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	feedback	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	t	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	shadow	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	shadow-all	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	priority	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	only	scan	9827	0	1	1040	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17944	21252	125	1	1	125	0	0	0	0	0	0	skip	scan	10876	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	41350	50057	197	1	1	140	0	0	0	6	18	57	off	scan	29282	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	feedback	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	t	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	shadow	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	shadow-all	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	priority	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47835	56542	443	1	1	140	0	0	0	5	15	45	only	scan	30150	0	1	3104	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	40036	48743	140	1	1	140	0	0	0	0	0	0	skip	scan	28600	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	441509	451035	194	1	1	137	0	0	0	6	18	57	off	scan	282599	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2220	1	1	137	0	0	0	6	18	57	feedback	scan	248555	0	1	37614	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2220	1	1	137	0	0	0	6	18	57	t	scan	248555	0	1	37614	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2220	1	1	137	0	0	0	6	18	57	shadow	scan	248555	0	1	37614	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2220	1	1	137	0	0	0	6	18	57	shadow-all	scan	248555	0	1	37614	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2226	1	1	137	0	0	0	6	18	57	priority	scan	248414	0	1	37755	114	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445079	454605	2214	1	1	137	0	0	0	5	15	45	only	scan	248426	0	1	37755	114	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	440288	449814	137	1	1	137	0	0	0	0	0	0	skip	scan	281435	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317379	325234	223	1	1	132	0	0	0	6	18	91	off	scan	183333	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	323324	331179	1186	1	1	132	0	0	0	6	18	91	feedback	scan	169948	0	1	22662	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	323324	331179	1186	1	1	132	0	0	0	6	18	91	t	scan	169948	0	1	22662	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	323324	331179	1186	1	1	132	0	0	0	6	18	91	shadow	scan	169948	0	1	22662	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	323324	331179	1186	1	1	132	0	0	0	6	18	91	shadow-all	scan	169948	0	1	22662	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	322238	330093	1186	1	1	132	0	0	0	6	18	91	priority	scan	169472	0	1	22528	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	253609	261464	1156	1	1	132	0	0	0	5	15	61	only	scan	143232	0	1	20865	132	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	232683	240538	132	1	1	132	0	0	0	0	0	0	skip	scan	143232	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	291075	299668	177	1	1	120	0	0	0	6	18	57	off	scan	172311	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	294585	303178	612	1	1	120	0	0	0	6	18	57	feedback	scan	167356	0	1	10115	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	294585	303178	612	1	1	120	0	0	0	6	18	57	t	scan	167356	0	1	10115	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	294585	303178	612	1	1	120	0	0	0	6	18	57	shadow	scan	167356	0	1	10115	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	294585	303178	612	1	1	120	0	0	0	6	18	57	shadow-all	scan	167356	0	1	10115	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293716	302309	612	1	1	120	0	0	0	6	18	57	priority	scan	166861	0	1	10041	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	236001	244594	600	1	1	120	0	0	0	5	15	45	only	scan	144303	0	1	9117	96	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	226239	234832	120	1	1	120	0	0	0	0	0	0	skip	scan	143703	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	27449	41144	203	1	1	146	0	0	0	6	18	57	off	scan	13887	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	feedback	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	t	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	shadow	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	shadow-all	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	priority	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28086	41781	326	1	1	146	0	0	0	5	15	45	only	scan	12781	0	1	1755	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	26286	39981	146	1	1	146	0	0	0	0	0	0	skip	scan	12781	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	2420	0	0	0	0	0	0	91	250	2420	off	nil	1716431	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29337	0	0	0	0	0	0	34	80	512	feedback	nil	1639833	0	3	415346	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29337	0	0	0	0	0	0	34	80	512	t	nil	1639833	0	3	415346	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29337	0	0	0	0	0	0	34	80	512	shadow	nil	1639833	0	3	415346	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29337	0	0	0	0	0	0	34	80	512	shadow-all	nil	1639833	0	3	415346	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29277	0	0	0	0	0	0	32	74	452	priority	nil	1639383	0	3	415301	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	29093	0	0	0	0	0	0	14	38	268	only	nil	1635785	0	3	415301	1780	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	1718851	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	4941	0	0	0	0	0	0	213	612	4941	off	nil	2060599	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	29365	0	0	0	0	0	0	191	568	4723	feedback	nil	1581658	64	3	503608	1592	1	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	29365	0	0	0	0	0	0	191	568	4723	t	nil	1581658	64	3	503608	1592	1	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	29583	0	0	0	0	0	0	213	612	4941	shadow	nil	1583230	64	3	501916	1592	0	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	29583	0	0	0	0	0	0	213	612	4941	shadow-all	nil	1583230	64	3	501916	1592	0	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	26842	0	0	0	0	0	0	102	302	2090	priority	nil	1567755	64	3	520144	1597	1	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	24972	0	0	0	0	0	0	14	38	220	only	nil	1569625	64	3	520144	1597	1	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2035994	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	3156	0	0	0	0	0	0	116	325	3156	off	nil	2356625	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	24311	0	0	0	0	0	0	116	325	3156	feedback	nil	1998923	0	2	461187	1094	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	24311	0	0	0	0	0	0	116	325	3156	t	nil	1998923	0	2	461187	1094	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	24311	0	0	0	0	0	0	116	325	3156	shadow	nil	1998923	0	2	461187	1094	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	24311	0	0	0	0	0	0	116	325	3156	shadow-all	nil	1998923	0	2	461187	1094	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	24896	0	0	0	0	0	0	116	325	3156	priority	nil	1964514	0	2	495596	1117	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	21997	0	0	0	0	0	0	9	23	147	only	nil	1958704	0	2	497243	1120	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2331222	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	14	x7-adj_diff_prev	sound	2400713	2411357	10133	0	0	0	0	0	0	253	736	10133	off	tabulate	2170989	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	28552	0	0	0	0	0	0	289	844	11837	feedback	tabulate	2440022	0	2	328550	846	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	28552	0	0	0	0	0	0	289	844	11837	t	tabulate	2440022	0	2	328550	846	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	28552	0	0	0	0	0	0	289	844	11837	shadow	tabulate	2440022	0	2	328550	846	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	28552	0	0	0	0	0	0	289	844	11837	shadow-all	tabulate	2440022	0	2	328550	846	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	30476	0	0	0	0	0	0	289	844	11837	priority	tabulate	2393148	0	2	375424	921	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	1727186	1737830	13127	0	0	0	0	0	0	9	23	164	only	tabulate	1271951	0	2	235511	707	0	0	8	0	1	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	1255837	1266481	0	0	0	0	0	0	0	0	0	0	skip	tabulate	1036277	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	730	0	0	0	0	0	0	40	98	730	off	nil	2144447	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21324	0	0	0	0	0	0	38	94	686	feedback	nil	1793033	0	4	452320	1182	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21324	0	0	0	0	0	0	38	94	686	t	nil	1793033	0	4	452320	1182	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21324	0	0	0	0	0	0	38	94	686	shadow	nil	1793033	0	4	452320	1182	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21324	0	0	0	0	0	0	38	94	686	shadow-all	nil	1793033	0	4	452320	1182	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21342	0	0	0	0	0	0	37	92	678	priority	nil	1792434	0	4	452927	1183	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	21094	0	0	0	0	0	0	19	53	404	only	nil	1791090	0	4	454545	1184	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2143703	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	4000	0	0	0	0	0	0	142	401	4000	off	nil	2187018	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	29135	0	0	0	0	0	0	122	361	3780	feedback	nil	1764835	64	6	503606	1564	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	29135	0	0	0	0	0	0	122	361	3780	t	nil	1764835	64	6	503606	1564	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	29288	0	0	0	0	0	0	140	397	3972	shadow	nil	1766835	64	6	501896	1564	0	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	29288	0	0	0	0	0	0	140	397	3972	shadow-all	nil	1766835	64	6	501896	1564	0	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30734	0	0	0	0	0	0	121	359	3772	priority	nil	1731192	64	6	537295	1636	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	27529	0	0	0	0	0	0	29	83	567	only	nil	1734333	64	6	537295	1636	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2145785	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	3985	0	0	0	0	0	0	128	361	3985	off	nil	2195675	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	30451	0	0	0	0	0	0	128	361	3985	feedback	nil	1850301	0	4	507981	1518	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	30451	0	0	0	0	0	0	128	361	3985	t	nil	1850301	0	4	507981	1518	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	30451	0	0	0	0	0	0	128	361	3985	shadow	nil	1850301	0	4	507981	1518	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	30451	0	0	0	0	0	0	128	361	3985	shadow-all	nil	1850301	0	4	507981	1518	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	32689	0	0	0	0	0	0	128	361	3985	priority	nil	1804669	0	4	553667	1619	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	29127	0	0	0	0	0	0	19	53	357	only	nil	1806377	0	4	555335	1620	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2198433	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	3990	0	0	0	0	0	0	116	325	3990	off	nil	2444221	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	19870	0	0	0	0	0	0	115	323	3982	feedback	nil	2150499	0	2	293730	803	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	19870	0	0	0	0	0	0	115	323	3982	t	nil	2150499	0	2	293730	803	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	19870	0	0	0	0	0	0	115	323	3982	shadow	nil	2150499	0	2	293730	803	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	19870	0	0	0	0	0	0	115	323	3982	shadow-all	nil	2150499	0	2	293730	803	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23004	0	0	0	0	0	0	115	323	3982	priority	nil	2095649	0	2	348580	924	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	19342	0	0	0	0	0	0	9	23	164	only	nil	2097805	0	2	350242	929	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2448211	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	4108	0	0	0	0	0	0	113	317	4108	off	nil	2393705	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	19666	0	0	0	0	0	0	112	315	4086	feedback	nil	2090110	0	2	303617	786	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	19666	0	0	0	0	0	0	112	315	4086	t	nil	2090110	0	2	303617	786	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	19666	0	0	0	0	0	0	112	315	4086	shadow	nil	2090110	0	2	303617	786	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	19666	0	0	0	0	0	0	112	315	4086	shadow-all	nil	2090110	0	2	303617	786	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	22549	0	0	0	0	0	0	111	313	4064	priority	nil	2026505	0	2	367244	885	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	18753	0	0	0	0	0	0	9	23	164	only	nil	2028783	0	2	368866	888	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2397813	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	1930	0	0	0	0	0	0	116	325	1930	off	nil	2441476	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	23538	0	0	0	0	0	0	98	289	1762	feedback	nil	1936498	64	2	505024	1714	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	23538	0	0	0	0	0	0	98	289	1762	t	nil	1936498	64	2	505024	1714	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	23706	0	0	0	0	0	0	116	325	1930	shadow	nil	1938236	64	2	503240	1714	0	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	23706	0	0	0	0	0	0	116	325	1930	shadow-all	nil	1938236	64	2	503240	1714	0	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	24524	0	0	0	0	0	0	97	287	1754	priority	nil	1893565	64	2	547965	1750	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	22866	0	0	0	0	0	0	9	23	96	only	nil	1895223	64	2	547965	1750	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2443406	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	2033	0	0	0	0	0	0	92	271	2033	off	nil	2195399	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	24002	0	0	0	0	0	0	92	271	2033	feedback	nil	1837749	0	2	408381	1020	0	0	9	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	24002	0	0	0	0	0	0	92	271	2033	t	nil	1837749	0	2	408381	1020	0	0	9	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	24002	0	0	0	0	0	0	92	271	2033	shadow	nil	1837749	0	2	408381	1020	0	0	9	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	24002	0	0	0	0	0	0	92	271	2033	shadow-all	nil	1837749	0	2	408381	1020	0	0	9	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	22083	0	0	0	0	0	0	10	25	114	priority	nil	1839306	0	2	408743	1020	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	22075	0	0	0	0	0	0	9	23	106	only	nil	1839676	0	2	408381	1020	0	0	9	0	0	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2178946	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	8738	0	0	0	0	0	0	226	662	8738	off	nil	2253089	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	31564	0	0	0	0	0	0	195	570	6967	feedback	nil	1842119	0	7	495407	1243	0	0	19	0	6	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	31564	0	0	0	0	0	0	195	570	6967	t	nil	1842119	0	7	495407	1243	0	0	19	0	6	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	31564	0	0	0	0	0	0	195	570	6967	shadow	nil	1842119	0	7	495407	1243	0	0	19	0	6	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	31564	0	0	0	0	0	0	195	570	6967	shadow-all	nil	1842119	0	7	495407	1243	0	0	19	0	6	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	32461	0	0	0	0	0	0	193	564	6847	priority	nil	1819115	0	7	518491	1285	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	26589	0	0	0	0	0	0	33	91	708	only	nil	1794117	0	7	522997	1305	0	0	20	0	5	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2231741	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1030797	1032636	439	0	0	0	0	0	0	23	52	439	off	tabulate	717553	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031773	1033612	622	0	0	0	0	0	0	22	50	415	feedback	tabulate	717169	0	3	3382	26	0	0	5	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031773	1033612	622	0	0	0	0	0	0	22	50	415	t	tabulate	717169	0	3	3382	26	0	0	5	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031773	1033612	622	0	0	0	0	0	0	22	50	415	shadow	tabulate	717169	0	3	3382	26	0	0	5	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031773	1033612	622	0	0	0	0	0	0	22	50	415	shadow-all	tabulate	717169	0	3	3382	26	0	0	5	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031847	1033686	568	0	0	0	0	0	0	20	45	355	priority	tabulate	716715	0	3	3689	27	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031533	1033372	410	0	0	0	0	0	0	13	31	203	only	tabulate	714477	0	3	3342	26	0	0	5	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1030459	1032298	0	0	0	0	0	0	0	0	0	0	skip	tabulate	714477	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	10311	0	0	0	0	0	0	285	850	10311	off	nil	2288760	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	38147	0	0	0	0	0	0	164	487	5789	feedback	nil	1788802	0	12	611509	1755	0	0	27	0	9	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	38147	0	0	0	0	0	0	164	487	5789	t	nil	1788802	0	12	611509	1755	0	0	27	0	9	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	38147	0	0	0	0	0	0	164	487	5789	shadow	nil	1788802	0	12	611509	1755	0	0	27	0	9	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	38147	0	0	0	0	0	0	164	487	5789	shadow-all	nil	1788802	0	12	611509	1755	0	0	27	0	9	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	39053	0	0	0	0	0	0	161	478	5681	priority	nil	1761928	0	12	638576	1796	0	0	27	0	10	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	35130	0	0	0	0	0	0	59	173	1758	only	nil	1763541	0	12	638335	1796	0	0	27	0	9	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2260252	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	8424	0	0	0	62	62	1185	382	938	7239	off	nil	1906951	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	20740	0	0	0	62	62	1185	189	552	4300	feedback	nil	1683820	0	5	341369	1366	0	0	19	0	1	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	20589	0	0	0	62	62	1185	189	552	4300	t	nil	1562566	0	6	493459	1275	0	0	28	0	2	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	20740	0	0	0	62	62	1185	189	552	4300	shadow	nil	1683820	0	5	341369	1366	0	0	19	0	1	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	20589	0	0	0	62	62	1185	189	552	4300	shadow-all	nil	1562566	0	6	493459	1275	0	0	28	0	2	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	19302	0	0	0	62	62	1185	105	302	1940	priority	nil	1661280	0	5	365768	1419	0	0	19	0	2	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	17662	0	0	0	62	62	1185	22	54	300	only	nil	1656393	0	5	365471	1419	0	0	19	0	1	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	1185	0	0	0	62	62	1185	0	0	0	skip	nil	1790081	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	16301	1508	1508	3920	63	63	1222	349	1042	11159	off	nil	1903939	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	50261	1465	1465	3908	63	63	1222	301	898	11662	feedback	nil	1444267	0	14	548346	2321	0	0	36	0	11	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	50948	1193	1193	3176	63	63	1222	301	898	11662	t	nil	1368435	0	20	672386	2449	0	0	61	0	16	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	50261	1465	1465	3908	63	63	1222	301	898	11662	shadow	nil	1444267	0	14	548346	2321	0	0	36	0	11	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	50948	1193	1193	3176	63	63	1222	301	898	11662	shadow-all	nil	1368435	0	20	672386	2449	0	0	61	0	16	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	45158	1464	1464	3906	63	63	1222	171	508	6136	priority	nil	1419156	0	14	557037	2343	0	0	36	0	12	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	41822	1862	1862	4898	63	63	1222	69	203	1270	only	nil	1410400	0	14	565096	2371	0	0	36	0	11	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	5036	1469	1469	3814	63	63	1222	0	0	0	skip	nil	1852551	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	27	x7-odd_inc	sound	2366531	2379950	6425	0	0	0	0	0	0	247	731	6425	off	tabulate	1744190	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2540448	2553867	15086	0	0	0	0	0	0	281	834	7492	feedback	tabulate	1796002	0	3	121315	654	0	0	7	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2540448	2553867	15086	0	0	0	0	0	0	281	834	7492	t	tabulate	1796002	0	3	121315	654	0	0	7	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2540448	2553867	15086	0	0	0	0	0	0	281	834	7492	shadow	tabulate	1796002	0	3	121315	654	0	0	7	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2540448	2553867	15086	0	0	0	0	0	0	281	834	7492	shadow-all	tabulate	1796002	0	3	121315	654	0	0	7	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2540184	2553603	15916	0	0	0	0	0	0	281	834	7492	priority	tabulate	1778386	0	3	138790	707	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2335835	2349254	6260	0	0	0	0	0	0	13	31	153	only	tabulate	1632579	0	3	87418	552	0	0	7	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2248849	2262268	0	0	0	0	0	0	0	0	0	0	skip	tabulate	1632579	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	28	x7-odd_dbl	sound	435546	446806	696	0	0	0	0	0	0	23	64	696	off	tabulate	384172	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	514343	525603	2976	0	0	0	0	0	0	11	28	216	feedback	tabulate	419202	0	2	44247	191	0	0	6	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	514343	525603	2976	0	0	0	0	0	0	11	28	216	t	tabulate	419202	0	2	44247	191	0	0	6	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	514343	525603	2976	0	0	0	0	0	0	11	28	216	shadow	tabulate	419202	0	2	44247	191	0	0	6	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	514343	525603	2976	0	0	0	0	0	0	11	28	216	shadow-all	tabulate	419202	0	2	44247	191	0	0	6	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	487519	498779	2962	0	0	0	0	0	0	11	28	216	priority	tabulate	405596	0	2	44562	191	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	486579	497839	2924	0	0	0	0	0	0	9	23	178	only	tabulate	404976	0	2	44200	191	0	0	6	0	1	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	424907	436167	0	0	0	0	0	0	0	0	0	0	skip	tabulate	374229	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	7813	0	0	0	0	0	0	259	772	7813	off	nil	2251066	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	38235	0	0	0	0	0	0	155	460	4509	feedback	nil	1738483	0	12	612137	2215	0	0	28	0	11	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	38235	0	0	0	0	0	0	155	460	4509	t	nil	1738483	0	12	612137	2215	0	0	28	0	11	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	38235	0	0	0	0	0	0	155	460	4509	shadow	nil	1738483	0	12	612137	2215	0	0	28	0	11	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	38235	0	0	0	0	0	0	155	460	4509	shadow-all	nil	1738483	0	12	612137	2215	0	0	28	0	11	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39266	0	0	0	0	0	0	155	460	4509	priority	nil	1713890	0	12	636876	2262	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	36140	0	0	0	0	0	0	59	173	1374	only	nil	1716610	0	12	636632	2262	0	0	28	0	11	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2219208	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	30	x7-odd_neg	sound	1031133	1044593	3189	0	0	0	0	0	0	109	317	3189	off	tabulate	502561	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032007	1045467	5049	0	0	0	0	0	0	86	249	2331	feedback	tabulate	485558	0	5	50939	244	0	0	10	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032007	1045467	5049	0	0	0	0	0	0	86	249	2331	t	tabulate	485558	0	5	50939	244	0	0	10	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032007	1045467	5049	0	0	0	0	0	0	86	249	2331	shadow	tabulate	485558	0	5	50939	244	0	0	10	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032007	1045467	5049	0	0	0	0	0	0	86	249	2331	shadow-all	tabulate	485558	0	5	50939	244	0	0	10	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032264	1045724	5063	0	0	0	0	0	0	86	249	2331	priority	tabulate	485240	0	5	51363	244	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1031910	1045370	3183	0	0	0	0	0	0	23	61	437	only	tabulate	451452	0	5	51569	245	0	0	10	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1030718	1044178	0	0	0	0	0	0	0	0	0	0	skip	tabulate	494101	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	31	x7-z_max	sound	3000000	3018100	4871	0	0	0	0	0	0	258	774	4871	off	tabulate	2297976	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	44065	0	0	0	0	0	0	258	774	4871	feedback	tabulate	1591743	0	2	708613	1377	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	44065	0	0	0	0	0	0	258	774	4871	t	tabulate	1591743	0	2	708613	1377	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	44065	0	0	0	0	0	0	258	774	4871	shadow	tabulate	1591743	0	2	708613	1377	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	44065	0	0	0	0	0	0	258	774	4871	shadow-all	tabulate	1591743	0	2	708613	1377	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	48498	0	0	0	0	0	0	258	774	4871	priority	tabulate	1539631	0	2	792589	1518	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	43762	0	0	0	0	0	0	10	30	135	only	tabulate	1427482	0	2	792882	1518	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	sound	3000000	3018100	0	0	0	0	0	0	0	0	0	0	skip	tabulate	2200955	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x1 v0) (at x0 v0))))
+x7-lifted	cold	32	x7-z_min	sound	3000000	3017908	5318	0	0	0	0	0	0	258	774	5318	off	tabulate	2363662	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x0 v0) (at x1 v0))))
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	39603	0	0	0	0	0	0	258	774	5318	feedback	nil	1592857	0	2	715450	1978	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	39603	0	0	0	0	0	0	258	774	5318	t	nil	1592857	0	2	715450	1978	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	39603	0	0	0	0	0	0	258	774	5318	shadow	nil	1592857	0	2	715450	1978	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	39603	0	0	0	0	0	0	258	774	5318	shadow-all	nil	1592857	0	2	715450	1978	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	41206	0	0	0	0	0	0	134	402	2878	priority	nil	1483039	0	2	801608	2121	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	38470	0	0	0	0	0	0	10	30	142	only	nil	1446150	0	2	801608	2121	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	sound	3000000	3017908	0	0	0	0	0	0	0	0	0	0	skip	tabulate	2285739	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x0 v0) (at x1 v0))))
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	3954	0	0	0	0	0	0	312	936	3954	off	nil	2177302	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44055	0	0	0	0	0	0	312	936	3954	feedback	nil	1496529	0	10	848974	2361	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44055	0	0	0	0	0	0	312	936	3954	t	nil	1496529	0	10	848974	2361	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44055	0	0	0	0	0	0	312	936	3954	shadow	nil	1496529	0	10	848974	2361	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44055	0	0	0	0	0	0	312	936	3954	shadow-all	nil	1496529	0	10	848974	2361	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	45470	0	0	0	0	0	0	308	924	3906	priority	nil	1447435	0	10	910911	2406	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	43429	0	0	0	0	0	0	50	150	450	only	nil	1339752	0	10	954509	2465	0	0	63	0	8	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2152884	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	3402	0	0	0	0	0	0	258	774	3402	off	nil	2436482	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40588	0	0	0	0	0	0	258	774	3402	feedback	nil	1593980	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40588	0	0	0	0	0	0	258	774	3402	t	nil	1593980	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40588	0	0	0	0	0	0	258	774	3402	shadow	nil	1593980	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40588	0	0	0	0	0	0	258	774	3402	shadow-all	nil	1593980	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	37276	0	0	0	0	0	0	10	30	90	priority	nil	1597292	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	37276	0	0	0	0	0	0	10	30	90	only	nil	1597292	0	2	842502	1622	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2318561	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	4620	0	0	0	0	0	0	382	1146	4620	off	nil	2084644	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	38313	0	0	0	0	0	0	184	552	1908	feedback	nil	1289755	0	20	982779	2955	0	0	87	0	16	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	38313	0	0	0	0	0	0	184	552	1908	t	nil	1289755	0	20	982779	2955	0	0	87	0	16	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	38313	0	0	0	0	0	0	184	552	1908	shadow	nil	1289755	0	20	982779	2955	0	0	87	0	16	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	38313	0	0	0	0	0	0	184	552	1908	shadow-all	nil	1289755	0	20	982779	2955	0	0	87	0	16	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	38531	0	0	0	0	0	0	184	552	1908	priority	nil	1263105	0	20	1009936	2974	0	0	87	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37537	0	0	0	0	0	0	100	300	900	only	nil	1236001	0	20	1011197	2975	0	0	87	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	1992109	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	3678	0	0	0	0	0	0	286	858	3678	off	nil	2270979	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44773	0	0	0	0	0	0	73	219	786	feedback	nil	1159141	0	6	1171131	2652	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44773	0	0	0	0	0	0	73	219	786	t	nil	1159141	0	6	1171131	2652	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44773	0	0	0	0	0	0	73	219	786	shadow	nil	1159141	0	6	1171131	2652	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44773	0	0	0	0	0	0	73	219	786	shadow-all	nil	1159141	0	6	1171131	2652	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44773	0	0	0	0	0	0	73	219	786	priority	nil	1157578	0	6	1172820	2652	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	44287	0	0	0	0	0	0	30	90	270	only	nil	1157100	0	6	1173508	2654	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2268566	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	7542	0	0	0	0	0	0	300	900	7542	off	nil	2100957	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	51028	0	0	0	0	0	0	85	255	1638	feedback	nil	1305153	0	8	871782	2995	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	51028	0	0	0	0	0	0	85	255	1638	t	nil	1305153	0	8	871782	2995	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	51028	0	0	0	0	0	0	85	255	1638	shadow	nil	1305153	0	8	871782	2995	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	51028	0	0	0	0	0	0	85	255	1638	shadow-all	nil	1305153	0	8	871782	2995	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	50921	0	0	0	0	0	0	73	219	1456	priority	nil	1303394	0	8	873883	3005	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	50291	0	0	0	0	0	0	40	120	808	only	nil	1295416	0	8	881929	3007	0	0	34	0	7	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2106406	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	38	x7-z_sum_inc	sound	2808266	2833027	138	0	0	0	0	0	0	14	42	138	off	tabulate	2346252	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	16837	0	0	0	0	0	0	14	42	138	feedback	tabulate	2093855	770	2	443412	817	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	16837	0	0	0	0	0	0	14	42	138	t	tabulate	2093855	770	2	443412	817	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	17749	0	0	0	0	0	0	88	264	1050	shadow	tabulate	2093662	770	2	443412	817	0	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	17749	0	0	0	0	0	0	88	264	1050	shadow-all	tabulate	2093662	770	2	443412	817	0	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	16789	0	0	0	0	0	0	10	30	90	priority	tabulate	2093903	770	2	443412	817	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	14201	0	0	0	0	0	0	10	30	90	only	tabulate	2185361	385	2	351954	754	1	1	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	2802616	2827377	0	0	0	0	0	0	0	0	0	0	skip	tabulate	2340740	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	384	0	0	0	0	0	0	37	111	384	off	tabulate	2406793	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18165	0	0	0	0	0	0	28	84	276	feedback	tabulate	2132308	770	4	449575	1074	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18165	0	0	0	0	0	0	28	84	276	t	tabulate	2132308	770	4	449575	1074	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	20709	0	0	0	0	0	0	224	672	2820	shadow	tabulate	2130438	770	4	449575	1074	0	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	20709	0	0	0	0	0	0	224	672	2820	shadow-all	tabulate	2130438	770	4	449575	1074	0	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18117	0	0	0	0	0	0	24	72	228	priority	tabulate	2132095	770	4	450034	1074	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	16352	0	0	0	0	0	0	20	60	180	only	tabulate	2203484	385	4	378099	1025	1	1	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	0	0	0	0	0	0	0	0	0	0	skip	tabulate	2407159	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	3690	0	0	0	0	0	0	272	816	3690	off	nil	2162518	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	43192	0	0	0	0	0	0	272	816	3690	feedback	nil	1557990	0	4	781891	1583	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	43192	0	0	0	0	0	0	272	816	3690	t	nil	1557990	0	4	781891	1583	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	43192	0	0	0	0	0	0	272	816	3690	shadow	nil	1557990	0	4	781891	1583	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	43192	0	0	0	0	0	0	272	816	3690	shadow-all	nil	1557990	0	4	781891	1583	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	46413	0	0	0	0	0	0	148	444	2034	priority	nil	1443951	0	4	884373	1727	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	44559	0	0	0	0	0	0	20	60	180	only	nil	1386174	0	4	884552	1727	0	0	26	0	3	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2145925	0	0	0	0	0	0	0	0	0	0	0	0	0	none

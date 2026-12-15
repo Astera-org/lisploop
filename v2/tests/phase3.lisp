@@ -284,7 +284,15 @@
           (reflect-record *record* :min-tasks 3 :au-min-tasks 3)
         (declare (ignore hofs policy))
         (check (plusp learn-cells))
-        (check (some (lambda (e) (= 2 (length (entry-params e)))) entries))
+        (check (some (lambda (e)
+                       (and (equal '((:seq :int) :int) (mapcar #'second (entry-params e)))
+                            (equal '(:seq :int) (entry-returns e))
+                            (loop for k from 0 to 4 always
+                              (loop for s in seqs always
+                                (cell= (coerce (remove-if-not (lambda (n) (> n k)) s) 'simple-vector)
+                                       (funcall (op-fn (find-op (entry-name e) '((:seq :int) :int)))
+                                                (coerce s 'simple-vector) k))))))
+                     entries))
         (let* ((frows '((((4 -1 2 0 5) 2) (4 5))
                         (((3 -2 8 1) 1) (3 8))
                         (((-5 6 0 4 2 3) 3) (6 4))

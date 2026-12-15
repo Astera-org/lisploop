@@ -1,0 +1,11 @@
+(require :sb-sprof)
+(load (merge-pathnames "archive-model.lisp" *load-truename*))
+(load (merge-pathnames "archive-panels.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(destructuring-bind (key file mode start count) (rest sb-ext:*posix-argv*)
+  (let* ((*read-eval* nil) (*print-level* nil) (*print-length* nil)
+         (a (first (read-forms file))) (lo (parse-integer start))
+         (cases (subseq (return-sample '("validation")) lo (+ lo (parse-integer count)))))
+    (sb-sprof:with-profiling (:max-samples 50000 :mode :cpu :sample-interval 0.003 :loop nil :report :flat)
+      (score-container key a (intern (string-upcase mode) :keyword) cases 5000000))))

@@ -1,0 +1,23 @@
+map names (hof_19); function operators (call fold hof_10 hof_13 hof_19 hof_3 hof_9 scan tabulate where)
+grammar (+ - * / mod < = try at length tabulate fold scan where call left right)
+library (hof_9 hof_3 hof_10 hof_13 hof_19)
+
+gate grammar (function consumers only): names 10, budget 12000000: observed 2, tested 1, classes 127, cutoff nil, work 633052, 0.0 s; two-function map law t
+    (hof_19 (lambda (v0) (call p (call q v0))) xs) = (hof_19 p (hof_19 q xs))
+
+gate grammar, no all-variables filter: names 10, budget 12000000: observed 16, tested 7, classes 127, cutoff nil, work 1216910, 0.0 s; two-function map law t
+    (hof_19 (lambda (v0) (call p (+ v0 v0))) xs) = (hof_19 p (hof_19 (lambda (v0) (+ v0 v0)) xs))
+    (hof_19 (lambda (v0) (call p (- v0 v0))) xs) = (hof_19 p (hof_19 (lambda (v0) (- v0 v0)) xs))
+    (hof_19 (lambda (v0) (call p (* v0 v0))) xs) = (hof_19 p (hof_19 (lambda (v0) (* v0 v0)) xs))
+    (hof_19 (lambda (v0) (call p (/ v0 v0))) xs) = (hof_19 p (hof_19 (lambda (v0) (/ v0 v0)) xs))
+    (hof_19 (lambda (v0) (call p (mod v0 v0))) xs) = (hof_19 p (hof_19 (lambda (v0) (mod v0 v0)) xs))
+    (hof_19 (lambda (v0) (call p (call p v0))) xs) = (hof_19 p (hof_19 p xs))
+    (hof_19 (lambda (v0) (call p (call q v0))) xs) = (hof_19 p (hof_19 q xs))
+
+full grammar + library: names 22, budget 12000000: observed 7, tested 2, classes 205, cutoff nil, work 1020642, 0.0 s; two-function map law t
+    (= (hof_19 p (hof_19 q xs)) xs) = (= xs (hof_19 p (hof_19 q xs)))
+    (hof_19 (lambda (v0) (call p (call q v0))) xs) = (hof_19 p (hof_19 q xs))
+
+full grammar + library, 100M: names 22, budget 100000000: observed 7, tested 2, classes 205, cutoff nil, work 1020642, 0.0 s; two-function map law t
+    (= (hof_19 p (hof_19 q xs)) xs) = (= xs (hof_19 p (hof_19 q xs)))
+    (hof_19 (lambda (v0) (call p (call q v0))) xs) = (hof_19 p (hof_19 q xs))

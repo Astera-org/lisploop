@@ -93,15 +93,21 @@ of a sequence or a tuple, and one for anything else."
             (if *energy* (incf (car *energy*) (if (integerp (cdr bound)) (value-bits (cdr bound)) 1)))
             (cdr bound)))
     (:lam (make-closure term env))
-    (:hole (let ((bound (or (assoc (term-head term) env)
+    ;; A synthesis requirement binds the typed hole itself. Direct VM
+    ;; callers can still supply a named answer to an explicit hole.
+    (:hole (let ((bound (or (assoc term env) (assoc (term-head term) env)
                             (error "A hole that is not filled has no value: ~a" term))))
              (if (functionp (cdr bound)) (funcall (cdr bound) env) (cdr bound))))
     (:app (ev-app term env))))
+
+(defvar *verification-ledger* nil
+  "Optional enclosing experiment account, active during the post-search checks.")
 
 (defun run-term (term env &key (fuel 1000000))
   "Evaluate TERM in ENV with a fuel limit. Returns the value or status, and the work spent."
   (let ((*spent* 0) (*fuel* fuel))
     (let ((value (ev term env)))
+      (when *verification-ledger* (charge *verification-ledger* :verify (1+ *spent*)))
       (values value *spent*))))
 
 ;;; --- library functions: operators defined by a term ---
@@ -171,7 +177,8 @@ term written BODY-SEXP. Applying it costs what evaluating its body costs."
          (body (parse-term body-sexp env))
          (fn (compile-term-fn body params)))
     (define-op name types (term-type body)
-      (lambda (bindings) (declare (ignore bindings)) fn))
+      (lambda (bindings) (declare (ignore bindings)) fn)
+      :requires (term-definitions body))
     body))
 
 (defun primitive-fnval (name &rest arg-types)
@@ -184,4 +191,5 @@ are not strict, see every argument as they do in a term."
                     (lambda (&rest values)
                       (let ((bad (find-if #'status-p values)))
                         (or bad (apply (op-fn op) values))))
-                    (op-fn op)))))
+                    (op-fn op))
+                op)))

@@ -1,0 +1,17 @@
+57d6a86f833b073bf93eb832bb157eec6a9bb7c6b18c59bd0b49af178c83a5a9  ./comparison.tsv
+3efcb30c1b0e3983bebe248c4e1eee59b6c1e7de410c15f3ba96453408912b51  ./raw/f31981/full/setup.tsv
+603bd60eb1b58c818856e87426e361cb8c0651341a4da22152c60906bc1052f5  ./raw/f31981/full/tasks.tsv
+0116952f824ab97d8002bcdca7bdd5f608c9477976cd11eda8a1b7f1e0de970c  ./raw/f31981/no-requirements/setup.tsv
+dda599f1a0996612f0d413e6d4053bf915254979341b29cbb42b80b3ed923fd9  ./raw/f31981/no-requirements/tasks.tsv
+9696c378366305ead10619a85a3acf1db903e05efc3d93eb3947c6fdd7b4dda4  ./raw/f36913/full/setup.tsv
+3d5726d03a6aa79087853b8e145000021b1c1ac9e54033655460dcc39e3bee41  ./raw/f36913/full/tasks.tsv
+a18c2ac6e2b5b5c9655532262d1159c6e3efd5545cf1ff07e38234ecde3ea275  ./raw/f36913/no-requirements/setup.tsv
+c48f312bb96d67b0260b1fa471ac83dacd2cd41af31af36dfa0ad6cc77869172  ./raw/f36913/no-requirements/tasks.tsv
+cc1827263cf77f295bfb460114ebeb49afcc62d83b396f8252b2f865c04a085d  ./raw/o31981/full/setup.tsv
+da1882f17eb586a74ac46f25ba3ca988426eea793f1588e1a5944188eccf3817  ./raw/o31981/full/tasks.tsv
+550c1ede8aeb8c34b9484b9b1e9726011630862f73b5fe6f0cb5c78e582d0c05  ./raw/o31981/no-requirements/setup.tsv
+b902317cbfdc237c2a485380388ba55d8589ffa67de4da41ccd0c143f77f2352  ./raw/o31981/no-requirements/tasks.tsv
+51d2399ba6654cbc6a1f302fbf8607da6e60feb8d180628ce281d84e37ed2cf1  ./raw/o36913/full/setup.tsv
+ebe12cc61cbaa4c1ae44d07e8fef7f2afeb6e42f3f20b5e5e8838a50af99c1d1  ./raw/o36913/full/tasks.tsv
+ccf7ac51cb888040ca065eca97f318eb926d61b84d0a0f49aaf8faf3e3a5b67e  ./raw/o36913/no-requirements/setup.tsv
+0d71d53e30662ae0dc507575b6513f642294da090b820eee3c4e1d1f191f3627  ./raw/o36913/no-requirements/tasks.tsv

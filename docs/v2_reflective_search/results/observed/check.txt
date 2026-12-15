@@ -1,0 +1,3 @@
+71380 image and constraint comparisons.
+1176 full-rank integer systems plus singular and incompatible cases.
+Control, faults, redefinition and scope checks passed.

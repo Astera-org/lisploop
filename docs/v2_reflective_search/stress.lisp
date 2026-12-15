@@ -1,0 +1,28 @@
+;;; Check high-budget restarts and growth on unresolved training cases.
+;;; No results here enter model selection or the scored X5 run.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(in-package #:lisploop2)
+
+(destructuring-bind (state regime count &optional transport) (rest sb-ext:*posix-argv*)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (*use-order-transport* (and (member transport '("order" "both") :test #'equal) t))
+         (*use-degree-transport* (equal transport "both"))
+         (a (first (read-forms state))) (mode (intern (string-upcase regime) :keyword))
+         (shop (x5-workshop (agenda-seed a) (agenda-identity a) 24 24 5000000 1000000 a))
+         (n (length (workshop-cases shop)))
+         (ids (append (loop for i below (agenda-catalog-size a) collect i)
+                      (agenda-permutation (- n (agenda-catalog-size a))
+                                          (agenda-prng a 98765) (agenda-catalog-size a)))))
+    (loop with done = 0 for id in ids until (= done (parse-integer count))
+          unless (assoc id (agenda-solutions a)) do
+            (format *error-output* "trying ~d ~a (~d)~%" id mode done)
+            (let* ((ledger (make-ledger)) (t0 (get-internal-real-time))
+                   (ev (with-workshop-model (shop) (learn-case shop id 10 mode ledger))))
+              (format t "~s~%" (list :case id :seconds (seconds-since t0) :work (ledger-total ledger)
+                                      :counts (ledger-counts ledger) :details ev))
+              (finish-output)
+              (assert (<= (ledger-count ledger :solve) 250000000))
+              (compact-terms)
+              (incf done)))))

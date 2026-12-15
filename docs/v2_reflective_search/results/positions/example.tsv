@@ -1,0 +1,4 @@
+n31981	1000000	189	miss	1000000	nil	nil	nil	nil
+n31981	5000000	189	miss	5000000	nil	nil	nil	nil
+n31981	1000000	189	wrong	798609	tabulate	1157.5447	1	(tabulate (length xs) (lambda (v0) (fold (if (< (disc00122 xs) 1) 0 (+ (disc00122 xs) (disc00122 xs))) (lambda (v1 v2) (* v1 2)) (tabulate v0 (lambda (v2) v2)))))
+n31981	5000000	189	wrong	872158	tabulate	1157.5447	1	(tabulate (length xs) (lambda (v0) (fold (if (< (disc00122 xs) 1) 0 (+ (disc00122 xs) (disc00122 xs))) (lambda (v1 v2) (* v1 2)) (tabulate v0 (lambda (v2) v2)))))

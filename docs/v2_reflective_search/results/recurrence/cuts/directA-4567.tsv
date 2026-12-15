@@ -1,0 +1,12 @@
+phase	support	definition	width	gross	net	estimate	paid	saved	roots	program
+pass1	3	43	0	54	11	0.0d0	1	1	7,8,9	(mod (- 0 1) $0)
+pass1	3	31	0	9	-22	-4.0d0	0	1	33,39,32	(at $0 0)
+state	2	40	0	18	-22	-5.0d0	0	1	123,82	(disc00017 (disc00012 $0))
+state	2	40	0	18	-22	-5.0d0	0	1	147,96	(disc00041 (disc00018 $0))
+state	3	40	0	27	-13	-4.0d0	0	1	107,140,149	(disc00020 (disc00035 $0))
+state	2	40	0	18	-22	-5.0d0	0	1	100,77	(disc00006 (disc00036 $0))
+state	2	40	0	18	-22	-5.0d0	0	1	100,77	(disc00036 (disc00043 $0))
+state	2	40	0	18	-22	-5.0d0	0	1	64,76	(disc00022 (disc00020 $0))
+state	2	40	0	18	-22	-5.0d0	0	1	96,104	(disc00036 (disc00041 $0))
+state	2	40	0	18	-22	-5.0d0	0	0	93,111	(disc00015 (disc00036 $0))
+state	2	43	0	36	-7	-3.0d0	0	1	7,8	(mod (- 0 1) $0)

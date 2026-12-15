@@ -1,0 +1,1 @@
+Reparsed 286 unique (table, program) pairs covering 535 accepted results.

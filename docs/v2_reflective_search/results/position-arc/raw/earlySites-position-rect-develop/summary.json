@@ -1,0 +1,20 @@
+{
+  "charged": 3297400285,
+  "counts": {
+    "ambiguous": 1,
+    "ambiguous-fit": 8,
+    "impostor": 5,
+    "sound": 18,
+    "unsolved": 168
+  },
+  "cpu": 266.851382,
+  "judge": 78110,
+  "n": 200,
+  "search": 3294043590,
+  "sha256": "80854a1907c51a8e0e5bf1aa17c47d279ca2670ba883ac29382e5abffc3f7d0e",
+  "wall": 416.5837196310167,
+  "winners": {
+    "coordinate": 14,
+    "tabulate": 4
+  }
+}

@@ -1,0 +1,137 @@
+panel	suite	i	method	base	before	after	route	winner	extra	interrupted	first	program
+pairs	fold	65	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+pairs	fold	87	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+recurrences	last	125	branch-full	full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)
+selectors	last	32	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)
+selectors	last	38	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	47	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	52	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	69	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	90	branch-full	full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	110	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)
+selectors	last	119	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	trace	99	branch-full	full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	111	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	115	branch-full	full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	120	branch-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+pairs	fold	57	complete-full	full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)	none
+pairs	fold	61	complete-full	full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	none
+pairs	fold	65	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+pairs	fold	87	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+recurrences	last	102	complete-full	full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (+ (mod (* v0 v1) (length xs)) (length xs))) xs)	none
+recurrences	last	113	complete-full	full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (mod (* v0 v1) (+ (length xs) (length xs)))) xs)	none
+recurrences	last	116	complete-full	full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (- v1 (* (mod v0 (length xs)) (length xs)))) xs)	none
+recurrences	last	125	complete-full	full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)
+recurrences	trace	88	complete-full	full	sound	unsolved	callback	nil	1	1	(lift_3 (lambda (v0 v1) (/ v0 (length xs))) (lambda (v0 v1) (- v1 (length xs))) xs)	none
+selectors	last	32	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)
+selectors	last	38	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	47	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	52	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	69	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	90	complete-full	full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	110	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)
+selectors	last	119	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	trace	99	complete-full	full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	102	complete-full	full	sound	unsolved	callback	nil	1	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	110	complete-full	full	sound	unsolved	callback	scan	0	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	none
+selectors	trace	111	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	112	complete-full	full	sound	unsolved	callback	nil	1	1	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	115	complete-full	full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	120	complete-full	full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+extra	last	2	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	1	(lift_8 (lambda (v0 v1) (+ (if (< 0 v1) 0 v0) v1)) xs)	(lift_8 (lambda (v0 v1) (+ (if (< 0 v1) 0 v0) v1)) xs)
+extra	last	28	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	1	(lift_5 (lambda (v0 v1) (if (< 1 v1) (+ 1 v1) v0)) xs)	(lift_5 (lambda (v0 v1) (if (< 1 v1) (+ 1 v1) v0)) xs)
+extra	last	36	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)	(lift_5 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)
+extra	last	47	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 0)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 0)) xs)
+extra	last	50	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< 1 v1) 0 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< 1 v1) 0 v1)) xs)
+extra	last	55	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	1	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 (+ v0 v1))) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 (+ v0 v1))) xs)
+extra	last	60	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)
+extra	last	82	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 0 v0) v1)) xs)	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 0 v0) v1)) xs)
+extra	last	86	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 v1)) xs)
+extra	last	92	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_8 (lambda (v0 v1) (if (< v1 v0) v1 0)) xs)	(lift_8 (lambda (v0 v1) (if (< v1 v0) v1 0)) xs)
+extra	last	100	branch-select-full	select-full	sound	unsolved	callback	callback	0	1	(lift_8 (lambda (v0 v1) (if (< v1 v0) 0 (+ v0 1))) xs)	none
+extra	last	130	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (at xs v1))) xs)	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (at xs v1))) xs)
+extra	last	147	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_5 (lambda (v0 v1) (try (mod v1 (- 0 v0)) v1)) xs)	(lift_5 (lambda (v0 v1) (try (mod v1 (- 0 v0)) v1)) xs)
+extra	last	173	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (try (mod v0 (mod v0 v1)) v0)) xs)	(lift_5 (lambda (v0 v1) (try (mod v0 (mod v0 v1)) v0)) xs)
+pairs	fold	65	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+pairs	fold	69	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+pairs	fold	79	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+pairs	fold	87	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+recurrences	last	125	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)
+selectors	last	7	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v0 (try (mod v0 v1) v1))) xs)	(lift_293 (lambda (v0 v1) (= v0 (try (mod v0 v1) v1))) xs)
+selectors	last	32	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)
+selectors	last	38	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	47	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	52	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	69	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	90	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	110	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)
+selectors	last	119	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	trace	99	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	111	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	115	branch-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	120	branch-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+extra	last	2	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_8 (lambda (v0 v1) (+ (if (< 0 v1) 0 v0) v1)) xs)	none
+extra	last	3	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (- v0 (if (< 0 v1) v1 0))) xs)	none
+extra	last	4	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ (if (= 0 v1) v1 v0) v1)) xs)	none
+extra	last	7	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ (if (= v1 1) 0 v0) v1)) xs)	none
+extra	last	18	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (+ 1 (if (< v1 0) 0 v0))) xs)	none
+extra	last	19	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< v1 0) 1 (- v0 v1))) xs)	none
+extra	last	28	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_5 (lambda (v0 v1) (if (< 1 v1) (+ 1 v1) v0)) xs)	none
+extra	last	29	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v0 (if (= v1 1) 0 v1))) xs)	none
+extra	last	31	complete-select-full	select-full	underdetermined-with-a-fit	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< 1 v1) (* v0 v1) 1)) xs)	none
+extra	last	36	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)	(lift_5 (lambda (v0 v1) (if (< 1 v1) v1 v0)) xs)
+extra	last	40	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< 0 v1) (- 1 v0) v1)) xs)	none
+extra	last	41	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (- v0 (if (< v1 1) 1 v0))) xs)	none
+extra	last	44	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (= v1 1) 0 (+ v0 v1))) xs)	none
+extra	last	46	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< 0 v1) v0 (* v1 v1))) xs)	none
+extra	last	47	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 0)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 0)) xs)
+extra	last	49	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (< 0 v1) (+ v0 1) v1)) xs)	none
+extra	last	50	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< 1 v1) 0 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< 1 v1) 0 v1)) xs)
+extra	last	55	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 (+ v0 v1))) xs)	none
+extra	last	57	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< 0 v1) v0 (- 0 v1))) xs)	none
+extra	last	60	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)
+extra	last	63	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v0 (if (< 0 v1) 0 v1))) xs)	none
+extra	last	65	complete-select-full	select-full	sound	impostor	callback	leaf	0	1	(lift_5 (lambda (v0 v1) (if (= v0 v1) v0 (- 0 v1))) xs)	(if (< (length xs) (try (at xs 0) 0)) (+ (length xs) (mod (+ 1 1) (at xs 1))) (try (- 0 (at xs (- (length xs) 1))) 1))
+extra	last	73	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (< v0 0) v0 (- v1 v0))) xs)	none
+extra	last	79	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (if (< v0 v1) (+ v0 v0) v1)) xs)	none
+extra	last	82	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 0 v0) v1)) xs)	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 0 v0) v1)) xs)
+extra	last	83	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (< 1 v0) 1 (- v1 v0))) xs)	none
+extra	last	85	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (= v0 1) v0 (- v1 v0))) xs)	none
+extra	last	86	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) 1 v1)) xs)
+extra	last	92	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_8 (lambda (v0 v1) (if (< v1 v0) v1 0)) xs)	(lift_8 (lambda (v0 v1) (if (< v1 v0) v1 0)) xs)
+extra	last	93	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v1 (if (= v0 1) 0 1))) xs)	none
+extra	last	100	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (if (< v1 v0) 0 (+ v0 1))) xs)	none
+extra	last	101	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (- (if (< v0 v1) 1 v1) v1)) xs)	none
+extra	last	108	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (- v1 (if (< 0 v0) 1 0))) xs)	none
+extra	last	112	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v1 (if (< 0 v0) v1 1))) xs)	none
+extra	last	116	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_8 (lambda (v0 v1) (+ v0 (if (= v0 v1) 0 v1))) xs)	none
+extra	last	125	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (+ v1 (if (= v0 1) 0 1))) xs)	none
+extra	last	173	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (try (mod v0 (mod v0 v1)) v0)) xs)	(lift_5 (lambda (v0 v1) (try (mod v0 (mod v0 v1)) v0)) xs)
+extra	last	188	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (try (+ 1 (/ v0 v1)) v1)) xs)	none
+pairs	fold	65	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+pairs	fold	69	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+pairs	fold	79	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+pairs	fold	87	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+recurrences	last	89	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (mod v1 (+ v0 (+ (length xs) (length xs))))) xs)	none
+recurrences	last	102	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (+ (mod (* v0 v1) (length xs)) (length xs))) xs)	none
+recurrences	last	106	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (+ v0 (- (mod v1 (length xs)) (length xs)))) xs)	none
+recurrences	last	113	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_5 (lambda (v0 v1) (mod (* v0 v1) (+ (length xs) (length xs)))) xs)	none
+recurrences	last	125	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(lift_5 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)
+recurrences	trace	81	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_3 (lambda (v0 v1) (mod v0 (length xs))) (lambda (v0 v1) (- (length xs) v1)) xs)	none
+recurrences	trace	88	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_3 (lambda (v0 v1) (/ v0 (length xs))) (lambda (v0 v1) (- v1 (length xs))) xs)	none
+selectors	last	7	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v0 (try (mod v0 v1) v1))) xs)	(lift_293 (lambda (v0 v1) (= v0 (try (mod v0 v1) v1))) xs)
+selectors	last	32	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)
+selectors	last	38	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	47	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (- v0 1))) xs)
+selectors	last	52	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)	(lift_293 (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	69	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	90	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (* (length xs) v1))) xs)
+selectors	last	110	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (at xs 0) v1)) xs)
+selectors	last	119	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	1	0	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	trace	99	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	102	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	110	complete-select-full	select-full	sound	unsolved	callback	nil	0	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	none
+selectors	trace	111	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	112	complete-select-full	select-full	sound	unsolved	callback	nil	1	1	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	115	complete-select-full	select-full	sound	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	120	complete-select-full	select-full	impostor	underdetermined-with-a-fit	callback	callback	2	0	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)

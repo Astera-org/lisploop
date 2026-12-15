@@ -1,0 +1,83 @@
+panel	suite	id	method	before	after	given	now	saved	matches	skipped	old	new
+extra	last	17	cold-traces	unsolved	budget	3	2	0	2	0	none	none
+extra	last	72	cold-traces	unsolved	budget	3	2	0	2	0	none	none
+extra	last	80	cold-traces	unsolved	budget	2	1	0	1	0	none	none
+selectors	last	17	cold-traces	budget	sound	2	2	172145	2	0	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- 0 1)) v0 v1)) xs)
+selectors	last	24	cold-traces	budget	sound	1	1	1573618	2	0	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v0 v1)) xs)
+selectors	last	50	cold-traces	budget	underdetermined	2	2	105235	2	0	none	none
+selectors	last	68	cold-traces	unsolved	budget	4	4	0	4	0	none	none
+extra	last	2	cold-levels	unsolved	sound	1	1	662401	1	7	none	(fold 0 (lambda (v0 v1) (if (< v1 1) (+ v1 1) v0)) xs)
+extra	last	17	cold-levels	unsolved	budget	3	2	0	2	11	none	none
+extra	last	23	cold-levels	unsolved	sound	1	1	496074	1	7	none	(fold 1 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	cold-levels	unsolved	budget	3	2	0	2	11	none	none
+extra	last	80	cold-levels	unsolved	budget	2	1	0	1	5	none	none
+extra	last	84	cold-levels	unsolved	unsolved	2	3	0	3	18	none	none
+pairs	each	83	cold-levels	sound	budget	1	1	-205692	1	5	(scan 0 (lambda (v0 v1) (if (< (at xs 1) 1) 0 v1)) xs)	none
+pairs	fold	67	cold-levels	impostor	impostor	3	2	1337026	2	9	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	86	cold-levels	unsolved	budget	3	2	0	2	7	none	none
+selectors	last	17	cold-levels	budget	sound	2	2	3073271	2	13	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- 0 1)) v0 v1)) xs)
+selectors	last	24	cold-levels	budget	sound	1	1	3263204	2	13	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v0 v1)) xs)
+selectors	last	50	cold-levels	budget	underdetermined	2	2	2998677	2	13	none	none
+selectors	last	64	cold-levels	unsolved	sound	1	1	236001	2	8	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+selectors	last	68	cold-levels	unsolved	sound	4	3	1250132	3	20	none	(fold (at xs 0) (lambda (v0 v1) (if (= (length xs) (* v0 v1)) v0 v1)) xs)
+selectors	last	112	cold-levels	budget	sound	1	1	9766	2	9	none	(fold (at xs 0) (lambda (v0 v1) (if (= (- 0 1) v1) v0 v1)) xs)
+extra	last	2	cold-graph	unsolved	sound	1	1	804440	1	7	none	(fold 0 (lambda (v0 v1) (if (< v1 1) (+ v1 1) v0)) xs)
+extra	last	14	cold-graph	unsolved	sound	1	1	630564	1	7	none	(fold 0 (lambda (v0 v1) (if (< v1 1) (- v1 1) v0)) xs)
+extra	last	17	cold-graph	unsolved	budget	3	2	0	2	11	none	none
+extra	last	23	cold-graph	unsolved	sound	1	1	875930	1	7	none	(fold 1 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	cold-graph	unsolved	budget	3	2	0	2	11	none	none
+extra	last	80	cold-graph	unsolved	budget	2	1	0	1	5	none	none
+extra	last	84	cold-graph	unsolved	sound	2	3	1058413	3	18	none	(fold 0 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+extra	last	97	cold-graph	budget	sound	1	1	1786235	1	6	none	(fold 1 (lambda (v0 v1) (- (try (/ 0 v0) v1) v1)) xs)
+pairs	each	83	cold-graph	sound	budget	1	1	-205692	1	5	(scan 0 (lambda (v0 v1) (if (< (at xs 1) 1) 0 v1)) xs)	none
+pairs	fold	67	cold-graph	impostor	impostor	3	2	1350584	2	9	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	86	cold-graph	unsolved	budget	3	2	0	2	7	none	none
+selectors	last	17	cold-graph	budget	sound	2	2	1987935	2	13	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- 0 1)) v0 v1)) xs)
+selectors	last	24	cold-graph	budget	sound	1	1	2219104	2	13	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- 0 v1)) v0 v1)) xs)
+selectors	last	50	cold-graph	budget	underdetermined	2	2	1954392	2	13	none	none
+selectors	last	55	cold-graph	budget	sound	1	1	2392521	2	9	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- 0 1)) v1 v0)) xs)
+selectors	last	64	cold-graph	unsolved	sound	1	1	155942	2	13	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+selectors	last	68	cold-graph	unsolved	sound	4	3	2621798	3	21	none	(fold (at xs 0) (lambda (v0 v1) (if (= (length xs) (* v0 v1)) v0 v1)) xs)
+selectors	last	112	cold-graph	budget	sound	1	1	28580	2	9	none	(fold (at xs 0) (lambda (v0 v1) (if (= (- 0 1) v1) v0 v1)) xs)
+pairs	fold	73	full-traces	sound	sound	1	1	185062	6	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+extra	last	14	full-levels	unsolved	sound	1	1	949649	5	33	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (- v1 1) v0)) xs)
+extra	last	17	full-levels	budget	unsolved	1	2	0	6	27	none	none
+extra	last	23	full-levels	unsolved	sound	1	1	437649	5	31	none	(lift_5 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	full-levels	unsolved	sound	2	2	698996	10	57	none	(lift_5 (lambda (v0 v1) (+ v1 (if (= v0 v1) v0 0))) xs)
+extra	last	80	full-levels	unsolved	sound	1	1	1076727	5	31	none	(lift_5 (lambda (v0 v1) (* v0 (if (< v0 1) 0 v1))) xs)
+extra	last	84	full-levels	unsolved	unsolved	2	3	0	15	91	none	none
+pairs	fold	67	full-levels	sound	sound	2	1	560242	5	19	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	73	full-levels	sound	sound	1	1	519472	6	13	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+extra	last	14	full-graph	unsolved	sound	1	1	1339885	5	33	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (- v1 1) v0)) xs)
+extra	last	17	full-graph	budget	unsolved	1	2	0	10	57	none	none
+extra	last	23	full-graph	unsolved	sound	1	1	552852	5	31	none	(lift_5 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	full-graph	unsolved	sound	2	2	1304623	10	57	none	(lift_5 (lambda (v0 v1) (+ v1 (if (= v0 v1) v0 0))) xs)
+extra	last	80	full-graph	unsolved	sound	1	1	1366871	5	31	none	(lift_5 (lambda (v0 v1) (* v0 (if (< v0 1) 0 v1))) xs)
+extra	last	84	full-graph	unsolved	sound	2	3	1036021	15	88	none	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+extra	last	87	full-graph	unsolved	budget	1	1	0	5	27	none	none
+pairs	fold	67	full-graph	sound	sound	2	1	577342	5	19	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	73	full-graph	sound	sound	1	1	544625	6	13	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+pairs	fold	73	branch-traces	sound	sound	1	1	193037	6	0	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	85	branch-traces	budget	sound	2	2	19777	12	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	120	branch-traces	budget	impostor	1	1	305681	6	0	none	(lift_293 (lambda (v0 v1) (< 1 (- v1 (* v0 v0)))) xs)
+extra	last	14	branch-levels	unsolved	sound	1	1	768048	5	33	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (- v1 1) v0)) xs)
+extra	last	17	branch-levels	budget	unsolved	1	2	0	6	27	none	none
+extra	last	23	branch-levels	unsolved	sound	1	1	275284	5	31	none	(lift_5 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	branch-levels	unsolved	underdetermined	2	2	666858	10	57	none	none
+extra	last	80	branch-levels	unsolved	sound	1	1	995379	5	31	none	(lift_5 (lambda (v0 v1) (* v0 (if (< v0 1) 0 v1))) xs)
+extra	last	84	branch-levels	unsolved	unsolved	2	3	0	15	91	none	none
+pairs	fold	67	branch-levels	sound	sound	2	1	603364	5	19	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	73	branch-levels	sound	sound	1	1	527447	6	13	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	85	branch-levels	budget	sound	2	2	72861	12	40	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	120	branch-levels	budget	impostor	1	1	1450268	6	33	none	(lift_293 (lambda (v0 v1) (< 1 (- v1 (* v0 v0)))) xs)
+extra	last	14	branch-graph	unsolved	sound	1	1	994251	5	33	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (- v1 1) v0)) xs)
+extra	last	17	branch-graph	budget	unsolved	1	2	0	10	57	none	none
+extra	last	23	branch-graph	unsolved	sound	1	1	365223	5	31	none	(lift_5 (lambda (v0 v1) (if (< 1 v1) v0 (* v1 v1))) xs)
+extra	last	72	branch-graph	unsolved	underdetermined	2	2	1036820	10	57	none	none
+extra	last	80	branch-graph	unsolved	sound	1	1	1160905	5	31	none	(lift_5 (lambda (v0 v1) (* v0 (if (< v0 1) 0 v1))) xs)
+extra	last	84	branch-graph	unsolved	sound	2	3	713082	15	88	none	(lift_8 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+extra	last	87	branch-graph	unsolved	budget	1	1	0	5	27	none	none
+pairs	fold	67	branch-graph	sound	sound	2	1	625698	5	19	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+pairs	fold	73	branch-graph	sound	sound	1	1	552600	6	13	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (+ 1 1))) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	85	branch-graph	budget	sound	2	2	1339046	12	40	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	120	branch-graph	budget	impostor	1	1	1840582	6	33	none	(lift_293 (lambda (v0 v1) (< 1 (- v1 (* v0 v0)))) xs)

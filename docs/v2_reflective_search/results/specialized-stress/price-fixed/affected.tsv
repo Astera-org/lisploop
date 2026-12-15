@@ -1,0 +1,4 @@
+contrast	hour	arm	recipe	tests	checked_before	checked	wrong_before	wrong	lost_before	lost_after	gains	losses	new_wrong	fixed	mutual	prior_common	saved	cheaper	dearer	prior_shared	shared
+frozen	h01	full	00068	16	15	15	1	1	1	1	0	0	0	0	15	16	-613	0	11	-613	-568
+frozen	h01	full	00077	16	15	15	1	1	1	1	0	0	0	0	15	16	-795	0	13	-795	-754
+frozen	h01	full	00124	16	0	0	16	16	8	8	0	0	0	0	0	8	19997680	16	0	9998840	0

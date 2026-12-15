@@ -1,0 +1,537 @@
+setting	id	original	paired	box	cells
+joint-base	transfer-00001	nil	nil	nil	44100
+joint-base	transfer-00002	nil	nil	nil	57490
+joint-base	transfer-00003	nil	nil	nil	30646
+joint-base	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+joint-base	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+joint-base	transfer-00007	nil	nil	nil	188268
+joint-base	transfer-00008	nil	nil	nil	15960
+joint-base	transfer-00010	nil	nil	nil	52168
+joint-base	transfer-00012	nil	nil	nil	15996
+joint-base	transfer-00014	nil	nil	nil	58712
+joint-base	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+joint-base	transfer-00017	nil	nil	nil	81408
+joint-base	transfer-00019	nil	nil	nil	129016
+joint-base	transfer-00022	nil	nil	nil	52301
+joint-base	transfer-00023	nil	nil	nil	92592
+joint-base	transfer-00027	nil	nil	nil	23826
+joint-base	transfer-00029	nil	nil	nil	83872
+joint-base	transfer-00030	nil	nil	nil	58880
+joint-base	transfer-00031	nil	nil	nil	37027
+joint-base	transfer-00032	nil	nil	nil	31336
+joint-base	transfer-00034	nil	nil	nil	100257
+joint-base	transfer-00035	nil	nil	nil	37067
+joint-base	transfer-00037	nil	nil	nil	26307
+joint-base	transfer-00039	nil	nil	nil	30074
+joint-base	transfer-00040	nil	nil	nil	51390
+joint-base	transfer-00043	nil	nil	nil	37262
+joint-base	transfer-00048	nil	nil	nil	5016
+joint-base	transfer-00050	nil	nil	nil	22464
+joint-base	transfer-00051	nil	nil	nil	23994
+joint-base	transfer-00052	nil	nil	nil	18642
+joint-base	transfer-00053	nil	nil	nil	44999
+joint-base	transfer-00055	nil	nil	nil	101199
+joint-base	transfer-00056	nil	nil	nil	50254
+joint-base	transfer-00057	nil	nil	nil	15842
+joint-base	transfer-00059	nil	nil	nil	23928
+joint-base	transfer-00062	nil	nil	nil	59072
+joint-base	transfer-00063	nil	nil	nil	197096
+joint-base	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+joint-base	transfer-00067	nil	nil	nil	203293
+joint-base	transfer-00068	nil	nil	nil	29276
+joint-base	transfer-00069	nil	nil	nil	161465
+joint-base	transfer-00070	nil	nil	nil	58464
+joint-base	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+joint-base	transfer-00074	nil	nil	nil	37961
+joint-base	transfer-00075	nil	nil	nil	30430
+joint-base	transfer-00078	nil	nil	nil	58536
+joint-base	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+joint-base	transfer-00081	nil	nil	nil	32586
+joint-base	transfer-00082	nil	nil	nil	58224
+joint-base	transfer-00084	nil	nil	nil	26493
+joint-base	transfer-00086	nil	nil	nil	303140
+joint-base	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+joint-base	transfer-00090	nil	nil	nil	47285
+joint-base	transfer-00097	nil	nil	nil	22593
+joint-base	transfer-00098	nil	nil	nil	52084
+joint-base	transfer-00099	nil	nil	nil	201286
+joint-base	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+joint-base	transfer-00101	nil	nil	nil	83132
+joint-base	transfer-00102	nil	nil	nil	43638
+joint-base	transfer-00103	nil	nil	nil	23817
+joint-base	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+joint-base	transfer-00105	nil	nil	nil	17090
+joint-base	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+joint-base	transfer-00115	nil	nil	nil	173071
+joint-base	transfer-00117	nil	nil	nil	45828
+joint-base	transfer-00118	nil	nil	nil	46285
+joint-base	transfer-00119	nil	nil	nil	30574
+joint-base	transfer-00121	nil	nil	nil	22515
+joint-base	transfer-00123	nil	nil	nil	23799
+joint-base	transfer-00124	nil	nil	nil	29400
+joint-base	shift-00002	nil	nil	nil	57490
+joint-base	shift-00003	nil	nil	nil	30646
+joint-base	shift-00005	nil	nil	nil	94530
+joint-base	shift-00007	nil	nil	nil	188268
+joint-base	shift-00008	nil	nil	nil	15960
+joint-base	shift-00010	nil	nil	nil	52168
+joint-base	shift-00012	nil	nil	nil	15996
+joint-base	shift-00014	nil	nil	nil	58712
+joint-base	shift-00015	nil	nil	nil	169400
+joint-base	shift-00017	nil	nil	nil	9378
+joint-base	shift-00019	nil	nil	nil	129016
+joint-base	shift-00022	nil	nil	nil	52301
+joint-base	shift-00023	nil	nil	nil	92592
+joint-base	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+joint-base	shift-00027	nil	nil	nil	23826
+joint-base	shift-00029	nil	nil	nil	83872
+joint-base	shift-00030	nil	nil	nil	58880
+joint-base	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+joint-base	shift-00032	nil	nil	nil	31336
+joint-base	shift-00034	nil	nil	nil	100257
+joint-base	shift-00037	nil	nil	nil	26307
+joint-base	shift-00039	nil	nil	nil	30074
+joint-base	shift-00043	nil	nil	nil	37262
+joint-base	shift-00048	nil	nil	nil	5016
+joint-base	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+joint-base	shift-00050	nil	nil	nil	51580
+joint-base	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+joint-base	shift-00053	nil	nil	nil	44999
+joint-base	shift-00055	nil	nil	nil	101199
+joint-base	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+joint-base	shift-00057	nil	nil	nil	15842
+joint-base	shift-00059	nil	nil	nil	23928
+joint-base	shift-00062	nil	nil	nil	165987
+joint-base	shift-00063	nil	nil	nil	197096
+joint-base	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+joint-base	shift-00067	nil	nil	nil	203293
+joint-base	shift-00069	nil	nil	nil	165395
+joint-base	shift-00070	nil	nil	nil	58464
+joint-base	shift-00074	nil	nil	nil	58504
+joint-base	shift-00075	nil	nil	nil	30430
+joint-base	shift-00078	nil	nil	nil	58536
+joint-base	shift-00081	nil	nil	nil	32586
+joint-base	shift-00082	nil	nil	nil	58224
+joint-base	shift-00084	nil	nil	nil	26493
+joint-base	shift-00086	nil	nil	nil	303140
+joint-base	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+joint-base	shift-00090	nil	nil	nil	47285
+joint-base	shift-00097	nil	nil	nil	22593
+joint-base	shift-00098	nil	nil	nil	52084
+joint-base	shift-00099	nil	nil	nil	201286
+joint-base	shift-00101	nil	nil	nil	83132
+joint-base	shift-00103	nil	nil	nil	23817
+joint-base	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+joint-base	shift-00105	nil	nil	nil	17090
+joint-base	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+joint-base	shift-00113	nil	nil	nil	87230
+joint-base	shift-00115	nil	nil	nil	173071
+joint-base	shift-00117	nil	nil	nil	45828
+joint-base	shift-00118	nil	nil	nil	46285
+joint-base	shift-00119	nil	nil	nil	30574
+joint-base	shift-00121	nil	nil	nil	22515
+joint-base	shift-00123	nil	nil	nil	23799
+joint-reject	transfer-00001	nil	nil	nil	44100
+joint-reject	transfer-00002	nil	nil	nil	57490
+joint-reject	transfer-00003	nil	nil	nil	30646
+joint-reject	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+joint-reject	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+joint-reject	transfer-00007	nil	nil	nil	188268
+joint-reject	transfer-00008	nil	nil	nil	15960
+joint-reject	transfer-00010	nil	nil	nil	52168
+joint-reject	transfer-00012	nil	nil	nil	15996
+joint-reject	transfer-00014	nil	nil	nil	58712
+joint-reject	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+joint-reject	transfer-00017	nil	nil	nil	81408
+joint-reject	transfer-00019	nil	nil	nil	129016
+joint-reject	transfer-00022	nil	nil	nil	52301
+joint-reject	transfer-00023	nil	nil	nil	92592
+joint-reject	transfer-00027	nil	nil	nil	23826
+joint-reject	transfer-00029	nil	nil	nil	83872
+joint-reject	transfer-00030	nil	nil	nil	58880
+joint-reject	transfer-00031	nil	nil	nil	37027
+joint-reject	transfer-00032	nil	nil	nil	31336
+joint-reject	transfer-00034	nil	nil	nil	100257
+joint-reject	transfer-00035	nil	nil	nil	37067
+joint-reject	transfer-00037	nil	nil	nil	26307
+joint-reject	transfer-00039	nil	nil	nil	30074
+joint-reject	transfer-00040	nil	nil	nil	51390
+joint-reject	transfer-00043	nil	nil	nil	37262
+joint-reject	transfer-00048	nil	nil	nil	5016
+joint-reject	transfer-00050	nil	nil	nil	51580
+joint-reject	transfer-00051	nil	nil	nil	23994
+joint-reject	transfer-00052	nil	nil	nil	18642
+joint-reject	transfer-00053	nil	nil	nil	44999
+joint-reject	transfer-00055	nil	nil	nil	101199
+joint-reject	transfer-00056	nil	nil	nil	50254
+joint-reject	transfer-00057	nil	nil	nil	15842
+joint-reject	transfer-00059	nil	nil	nil	23928
+joint-reject	transfer-00062	nil	nil	nil	59072
+joint-reject	transfer-00063	nil	nil	nil	197096
+joint-reject	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+joint-reject	transfer-00067	nil	nil	nil	203293
+joint-reject	transfer-00068	nil	nil	nil	29276
+joint-reject	transfer-00069	nil	nil	nil	161465
+joint-reject	transfer-00070	nil	nil	nil	58464
+joint-reject	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+joint-reject	transfer-00074	nil	nil	nil	37961
+joint-reject	transfer-00075	nil	nil	nil	30430
+joint-reject	transfer-00078	nil	nil	nil	58536
+joint-reject	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+joint-reject	transfer-00081	nil	nil	nil	32586
+joint-reject	transfer-00082	nil	nil	nil	58224
+joint-reject	transfer-00084	nil	nil	nil	26493
+joint-reject	transfer-00086	nil	nil	nil	303140
+joint-reject	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+joint-reject	transfer-00090	nil	nil	nil	47285
+joint-reject	transfer-00097	nil	nil	nil	22593
+joint-reject	transfer-00098	nil	nil	nil	52084
+joint-reject	transfer-00099	nil	nil	nil	201286
+joint-reject	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+joint-reject	transfer-00101	nil	nil	nil	83132
+joint-reject	transfer-00102	nil	nil	nil	43638
+joint-reject	transfer-00103	nil	nil	nil	23817
+joint-reject	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+joint-reject	transfer-00105	nil	nil	nil	17090
+joint-reject	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+joint-reject	transfer-00115	nil	nil	nil	173071
+joint-reject	transfer-00117	nil	nil	nil	45828
+joint-reject	transfer-00118	nil	nil	nil	46285
+joint-reject	transfer-00119	nil	nil	nil	30574
+joint-reject	transfer-00121	nil	nil	nil	22515
+joint-reject	transfer-00123	nil	nil	nil	23799
+joint-reject	transfer-00124	nil	nil	nil	29400
+joint-reject	shift-00002	nil	nil	nil	57490
+joint-reject	shift-00003	nil	nil	nil	30646
+joint-reject	shift-00005	nil	nil	nil	94530
+joint-reject	shift-00007	nil	nil	nil	188268
+joint-reject	shift-00008	nil	nil	nil	15960
+joint-reject	shift-00010	nil	nil	nil	52168
+joint-reject	shift-00012	nil	nil	nil	15996
+joint-reject	shift-00014	nil	nil	nil	58712
+joint-reject	shift-00015	nil	nil	nil	169400
+joint-reject	shift-00017	nil	nil	nil	9378
+joint-reject	shift-00019	nil	nil	nil	129016
+joint-reject	shift-00022	nil	nil	nil	52301
+joint-reject	shift-00023	nil	nil	nil	92592
+joint-reject	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+joint-reject	shift-00027	nil	nil	nil	23826
+joint-reject	shift-00029	nil	nil	nil	83872
+joint-reject	shift-00030	nil	nil	nil	58880
+joint-reject	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+joint-reject	shift-00032	nil	nil	nil	31336
+joint-reject	shift-00034	nil	nil	nil	100257
+joint-reject	shift-00037	nil	nil	nil	26307
+joint-reject	shift-00039	nil	nil	nil	30074
+joint-reject	shift-00043	nil	nil	nil	37262
+joint-reject	shift-00048	nil	nil	nil	5016
+joint-reject	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+joint-reject	shift-00050	nil	nil	nil	51580
+joint-reject	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+joint-reject	shift-00053	nil	nil	nil	44999
+joint-reject	shift-00055	nil	nil	nil	101199
+joint-reject	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+joint-reject	shift-00057	nil	nil	nil	15842
+joint-reject	shift-00059	nil	nil	nil	23928
+joint-reject	shift-00062	nil	nil	nil	165987
+joint-reject	shift-00063	nil	nil	nil	197096
+joint-reject	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+joint-reject	shift-00067	nil	nil	nil	203293
+joint-reject	shift-00069	nil	nil	nil	165395
+joint-reject	shift-00070	nil	nil	nil	58464
+joint-reject	shift-00074	nil	nil	nil	58504
+joint-reject	shift-00075	nil	nil	nil	30430
+joint-reject	shift-00078	nil	nil	nil	58536
+joint-reject	shift-00081	nil	nil	nil	32586
+joint-reject	shift-00082	nil	nil	nil	58224
+joint-reject	shift-00084	nil	nil	nil	26493
+joint-reject	shift-00086	nil	nil	nil	303140
+joint-reject	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+joint-reject	shift-00090	nil	nil	nil	47285
+joint-reject	shift-00097	nil	nil	nil	22593
+joint-reject	shift-00098	nil	nil	nil	52084
+joint-reject	shift-00099	nil	nil	nil	201286
+joint-reject	shift-00101	nil	nil	nil	83132
+joint-reject	shift-00103	nil	nil	nil	23817
+joint-reject	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+joint-reject	shift-00105	nil	nil	nil	17090
+joint-reject	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+joint-reject	shift-00113	nil	nil	nil	87230
+joint-reject	shift-00115	nil	nil	nil	173071
+joint-reject	shift-00117	nil	nil	nil	45828
+joint-reject	shift-00118	nil	nil	nil	46285
+joint-reject	shift-00119	nil	nil	nil	30574
+joint-reject	shift-00121	nil	nil	nil	22515
+joint-reject	shift-00123	nil	nil	nil	23799
+joint-first	transfer-00001	nil	nil	nil	78969
+joint-first	transfer-00002	nil	nil	nil	78892
+joint-first	transfer-00003	nil	nil	nil	30646
+joint-first	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+joint-first	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+joint-first	transfer-00007	nil	nil	nil	188268
+joint-first	transfer-00008	nil	nil	nil	15960
+joint-first	transfer-00010	nil	nil	nil	52168
+joint-first	transfer-00012	nil	nil	nil	15996
+joint-first	transfer-00014	nil	nil	nil	58712
+joint-first	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+joint-first	transfer-00017	nil	nil	nil	81408
+joint-first	transfer-00019	nil	nil	nil	129016
+joint-first	transfer-00022	nil	nil	nil	52301
+joint-first	transfer-00023	nil	nil	nil	92592
+joint-first	transfer-00027	nil	nil	nil	23826
+joint-first	transfer-00029	nil	nil	nil	83872
+joint-first	transfer-00030	nil	nil	nil	58880
+joint-first	transfer-00031	nil	nil	nil	37027
+joint-first	transfer-00032	nil	nil	nil	31336
+joint-first	transfer-00034	nil	nil	nil	100257
+joint-first	transfer-00035	nil	nil	nil	37067
+joint-first	transfer-00037	nil	nil	nil	26307
+joint-first	transfer-00039	nil	nil	nil	30074
+joint-first	transfer-00040	nil	nil	nil	51390
+joint-first	transfer-00042	nil	nil	nil	84888
+joint-first	transfer-00043	nil	nil	nil	37262
+joint-first	transfer-00048	nil	nil	nil	5016
+joint-first	transfer-00050	nil	nil	nil	51580
+joint-first	transfer-00051	nil	nil	nil	23994
+joint-first	transfer-00052	nil	nil	nil	18642
+joint-first	transfer-00053	nil	nil	nil	44999
+joint-first	transfer-00054	nil	nil	nil	72276
+joint-first	transfer-00055	nil	nil	nil	101199
+joint-first	transfer-00056	nil	nil	nil	50254
+joint-first	transfer-00057	nil	nil	nil	15842
+joint-first	transfer-00059	nil	nil	nil	23928
+joint-first	transfer-00062	nil	nil	nil	59072
+joint-first	transfer-00063	nil	nil	nil	197096
+joint-first	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+joint-first	transfer-00067	nil	nil	nil	203293
+joint-first	transfer-00068	nil	nil	nil	29276
+joint-first	transfer-00069	nil	nil	nil	58736
+joint-first	transfer-00070	nil	nil	nil	58464
+joint-first	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+joint-first	transfer-00074	nil	nil	nil	58504
+joint-first	transfer-00075	nil	nil	nil	30430
+joint-first	transfer-00078	nil	nil	nil	58536
+joint-first	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+joint-first	transfer-00081	nil	nil	nil	32586
+joint-first	transfer-00082	nil	nil	nil	58224
+joint-first	transfer-00084	nil	nil	nil	26493
+joint-first	transfer-00086	nil	nil	nil	303140
+joint-first	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+joint-first	transfer-00090	nil	nil	nil	78430
+joint-first	transfer-00097	nil	nil	nil	22593
+joint-first	transfer-00098	nil	nil	nil	52084
+joint-first	transfer-00099	nil	nil	nil	201286
+joint-first	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+joint-first	transfer-00101	nil	nil	nil	83132
+joint-first	transfer-00102	nil	nil	nil	78122
+joint-first	transfer-00103	nil	nil	nil	23817
+joint-first	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+joint-first	transfer-00105	nil	nil	nil	17090
+joint-first	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+joint-first	transfer-00115	nil	nil	nil	173071
+joint-first	transfer-00117	nil	nil	nil	45828
+joint-first	transfer-00118	nil	nil	nil	79123
+joint-first	transfer-00119	nil	nil	nil	30574
+joint-first	transfer-00121	nil	nil	nil	22515
+joint-first	transfer-00123	nil	nil	nil	23799
+joint-first	transfer-00124	nil	nil	nil	29400
+joint-first	shift-00002	nil	nil	nil	78892
+joint-first	shift-00003	nil	nil	nil	30646
+joint-first	shift-00005	nil	nil	nil	94530
+joint-first	shift-00007	nil	nil	nil	188268
+joint-first	shift-00008	nil	nil	nil	15960
+joint-first	shift-00010	nil	nil	nil	52168
+joint-first	shift-00012	nil	nil	nil	15996
+joint-first	shift-00014	nil	nil	nil	58712
+joint-first	shift-00015	nil	nil	nil	169400
+joint-first	shift-00017	nil	nil	nil	9378
+joint-first	shift-00018	nil	nil	nil	85152
+joint-first	shift-00019	nil	nil	nil	129016
+joint-first	shift-00022	nil	nil	nil	52301
+joint-first	shift-00023	nil	nil	nil	92592
+joint-first	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+joint-first	shift-00027	nil	nil	nil	23826
+joint-first	shift-00029	nil	nil	nil	83872
+joint-first	shift-00030	nil	nil	nil	58880
+joint-first	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+joint-first	shift-00032	nil	nil	nil	31336
+joint-first	shift-00034	nil	nil	nil	100257
+joint-first	shift-00037	nil	nil	nil	26307
+joint-first	shift-00039	nil	nil	nil	30074
+joint-first	shift-00043	nil	nil	nil	37262
+joint-first	shift-00048	nil	nil	nil	5016
+joint-first	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+joint-first	shift-00050	nil	nil	nil	51580
+joint-first	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+joint-first	shift-00053	nil	nil	nil	44999
+joint-first	shift-00055	nil	nil	nil	101199
+joint-first	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+joint-first	shift-00057	nil	nil	nil	15842
+joint-first	shift-00059	nil	nil	nil	23928
+joint-first	shift-00062	nil	nil	nil	165987
+joint-first	shift-00063	nil	nil	nil	197096
+joint-first	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+joint-first	shift-00067	nil	nil	nil	203293
+joint-first	shift-00069	nil	nil	nil	58736
+joint-first	shift-00070	nil	nil	nil	58464
+joint-first	shift-00074	nil	nil	nil	58504
+joint-first	shift-00075	nil	nil	nil	30430
+joint-first	shift-00078	nil	nil	nil	58536
+joint-first	shift-00081	nil	nil	nil	32586
+joint-first	shift-00082	nil	nil	nil	58224
+joint-first	shift-00084	nil	nil	nil	26493
+joint-first	shift-00086	nil	nil	nil	303140
+joint-first	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+joint-first	shift-00090	nil	nil	nil	47285
+joint-first	shift-00097	nil	nil	nil	22593
+joint-first	shift-00098	nil	nil	nil	52084
+joint-first	shift-00099	nil	nil	nil	201286
+joint-first	shift-00101	nil	nil	nil	83132
+joint-first	shift-00103	nil	nil	nil	23817
+joint-first	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+joint-first	shift-00105	nil	nil	nil	17090
+joint-first	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+joint-first	shift-00113	nil	nil	nil	87230
+joint-first	shift-00115	nil	nil	nil	173071
+joint-first	shift-00117	nil	nil	nil	45828
+joint-first	shift-00118	nil	nil	nil	46285
+joint-first	shift-00119	nil	nil	nil	30574
+joint-first	shift-00121	nil	nil	nil	22515
+joint-first	shift-00123	nil	nil	nil	23799
+joint-all	transfer-00001	nil	nil	nil	78969
+joint-all	transfer-00002	nil	nil	nil	78892
+joint-all	transfer-00003	nil	nil	nil	30646
+joint-all	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+joint-all	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+joint-all	transfer-00007	nil	nil	nil	188268
+joint-all	transfer-00008	nil	nil	nil	15960
+joint-all	transfer-00010	nil	nil	nil	52168
+joint-all	transfer-00012	nil	nil	nil	15996
+joint-all	transfer-00014	nil	nil	nil	58712
+joint-all	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+joint-all	transfer-00017	nil	nil	nil	81408
+joint-all	transfer-00018	nil	nil	nil	85152
+joint-all	transfer-00019	nil	nil	nil	129016
+joint-all	transfer-00022	nil	nil	nil	52301
+joint-all	transfer-00023	nil	nil	nil	92592
+joint-all	transfer-00027	nil	nil	nil	23826
+joint-all	transfer-00029	nil	nil	nil	83872
+joint-all	transfer-00030	nil	nil	nil	58880
+joint-all	transfer-00031	nil	nil	nil	37027
+joint-all	transfer-00032	nil	nil	nil	31336
+joint-all	transfer-00034	nil	nil	nil	100257
+joint-all	transfer-00035	nil	nil	nil	37067
+joint-all	transfer-00037	nil	nil	nil	26307
+joint-all	transfer-00039	nil	nil	nil	30074
+joint-all	transfer-00040	nil	nil	nil	51390
+joint-all	transfer-00042	nil	nil	nil	84888
+joint-all	transfer-00043	nil	nil	nil	37262
+joint-all	transfer-00048	nil	nil	nil	5016
+joint-all	transfer-00050	nil	nil	nil	51580
+joint-all	transfer-00051	nil	nil	nil	23994
+joint-all	transfer-00052	nil	nil	nil	18642
+joint-all	transfer-00053	nil	nil	nil	44999
+joint-all	transfer-00054	nil	nil	nil	72276
+joint-all	transfer-00055	nil	nil	nil	101199
+joint-all	transfer-00056	nil	nil	nil	50254
+joint-all	transfer-00057	nil	nil	nil	15842
+joint-all	transfer-00059	nil	nil	nil	23928
+joint-all	transfer-00062	nil	nil	nil	59072
+joint-all	transfer-00063	nil	nil	nil	197096
+joint-all	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+joint-all	transfer-00067	nil	nil	nil	203293
+joint-all	transfer-00068	nil	nil	nil	29276
+joint-all	transfer-00069	nil	nil	nil	58736
+joint-all	transfer-00070	nil	nil	nil	58464
+joint-all	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+joint-all	transfer-00074	nil	nil	nil	58504
+joint-all	transfer-00075	nil	nil	nil	30430
+joint-all	transfer-00078	nil	nil	nil	58536
+joint-all	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+joint-all	transfer-00081	nil	nil	nil	32586
+joint-all	transfer-00082	nil	nil	nil	58224
+joint-all	transfer-00084	nil	nil	nil	26493
+joint-all	transfer-00086	nil	nil	nil	303140
+joint-all	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+joint-all	transfer-00090	nil	nil	nil	78430
+joint-all	transfer-00097	nil	nil	nil	22593
+joint-all	transfer-00098	nil	nil	nil	52084
+joint-all	transfer-00099	nil	nil	nil	201286
+joint-all	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+joint-all	transfer-00101	nil	nil	nil	83132
+joint-all	transfer-00102	nil	nil	nil	78122
+joint-all	transfer-00103	nil	nil	nil	23817
+joint-all	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+joint-all	transfer-00105	nil	nil	nil	17090
+joint-all	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+joint-all	transfer-00115	nil	nil	nil	173071
+joint-all	transfer-00117	nil	nil	nil	45828
+joint-all	transfer-00118	nil	nil	nil	79123
+joint-all	transfer-00119	nil	nil	nil	30574
+joint-all	transfer-00121	nil	nil	nil	22515
+joint-all	transfer-00123	nil	nil	nil	23799
+joint-all	transfer-00124	nil	nil	nil	29400
+joint-all	transfer-00126	nil	nil	nil	65532
+joint-all	shift-00002	nil	nil	nil	78892
+joint-all	shift-00003	nil	nil	nil	30646
+joint-all	shift-00005	nil	nil	nil	94530
+joint-all	shift-00007	nil	nil	nil	188268
+joint-all	shift-00008	nil	nil	nil	15960
+joint-all	shift-00010	nil	nil	nil	52168
+joint-all	shift-00012	nil	nil	nil	15996
+joint-all	shift-00014	nil	nil	nil	58712
+joint-all	shift-00015	nil	nil	nil	169400
+joint-all	shift-00017	nil	nil	nil	9378
+joint-all	shift-00018	nil	nil	nil	85152
+joint-all	shift-00019	nil	nil	nil	129016
+joint-all	shift-00022	nil	nil	nil	52301
+joint-all	shift-00023	nil	nil	nil	92592
+joint-all	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+joint-all	shift-00027	nil	nil	nil	23826
+joint-all	shift-00029	nil	nil	nil	83872
+joint-all	shift-00030	nil	nil	nil	58880
+joint-all	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+joint-all	shift-00032	nil	nil	nil	31336
+joint-all	shift-00034	nil	nil	nil	100257
+joint-all	shift-00037	nil	nil	nil	26307
+joint-all	shift-00039	nil	nil	nil	30074
+joint-all	shift-00043	nil	nil	nil	37262
+joint-all	shift-00048	nil	nil	nil	5016
+joint-all	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+joint-all	shift-00050	nil	nil	nil	51580
+joint-all	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+joint-all	shift-00053	nil	nil	nil	44999
+joint-all	shift-00055	nil	nil	nil	101199
+joint-all	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+joint-all	shift-00057	nil	nil	nil	15842
+joint-all	shift-00059	nil	nil	nil	23928
+joint-all	shift-00062	nil	nil	nil	165987
+joint-all	shift-00063	nil	nil	nil	197096
+joint-all	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+joint-all	shift-00067	nil	nil	nil	203293
+joint-all	shift-00069	nil	nil	nil	58736
+joint-all	shift-00070	nil	nil	nil	58464
+joint-all	shift-00074	nil	nil	nil	58504
+joint-all	shift-00075	nil	nil	nil	30430
+joint-all	shift-00078	nil	nil	nil	58536
+joint-all	shift-00081	nil	nil	nil	32586
+joint-all	shift-00082	nil	nil	nil	58224
+joint-all	shift-00084	nil	nil	nil	26493
+joint-all	shift-00086	nil	nil	nil	303140
+joint-all	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+joint-all	shift-00090	nil	nil	nil	78430
+joint-all	shift-00097	nil	nil	nil	22593
+joint-all	shift-00098	nil	nil	nil	52084
+joint-all	shift-00099	nil	nil	nil	201286
+joint-all	shift-00101	nil	nil	nil	83132
+joint-all	shift-00103	nil	nil	nil	23817
+joint-all	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+joint-all	shift-00105	nil	nil	nil	17090
+joint-all	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+joint-all	shift-00113	nil	nil	nil	87230
+joint-all	shift-00115	nil	nil	nil	173071
+joint-all	shift-00117	nil	nil	nil	45828
+joint-all	shift-00118	nil	nil	nil	79123
+joint-all	shift-00119	nil	nil	nil	30574
+joint-all	shift-00121	nil	nil	nil	22515
+joint-all	shift-00123	nil	nil	nil	23799

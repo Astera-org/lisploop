@@ -1,0 +1,12 @@
+Experiment X4. 679 tasks of the battery have every operator in scope; 679 are run, 339 of them held out.
+In scope: the 51 functions the kernel found. Budget 50,000,000 cells for each task.
+
+arm early: 47.2 s in all
+work on the held-out tasks, by kind: decode 16,216,964; inverse 22,600,097; dependency 12,563,142; compare 475,848,419; check 17,105,982; enumerate 705,560,561; split 12,988,667; chart 10,346; verify 423,448
+candidates put off to a later pass 0; answers found between two passes of the level below 0, and before that level was enumerated 101
+tasks                        count  sound  impostors  underdet. unsolved  cells            seconds   median s
+held out                        339    299          6        24        10    1,263,317,626      40.2    0.012
+  made with 2 operators         130    127          0         3         0       22,528,041       1.2    0.008
+  made with 3 operators         122    106          4        12         0      208,552,637       6.7    0.020
+  made with 4 operators          87     66          2         9        10    1,032,236,948      32.3    0.092
+for counts                        0      0          0         0         0                0       0.0    0.000

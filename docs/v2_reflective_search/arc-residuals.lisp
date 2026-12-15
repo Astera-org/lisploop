@@ -1,0 +1,38 @@
+;;; Explain changed decisions on a second, read-only run. Indices
+;;; select which searches to replay. The solver sees only given rows.
+(load "gates/common.lisp")
+(in-package #:lisploop2)
+(setf *read-eval* nil *print-pretty* nil *print-case* :downcase)
+
+(defun trace-position (rows mode)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*record* nil)
+         (*use-problem-memo* :task) (*vocabulary* nil) (*solvers* nil)
+         (task (read-task 'anonymous '((x (:seq (:seq :int)))) '(:seq (:seq :int))
+                          rows :rectangles '(x)))
+         (ledger (make-ledger)) (*coordinate-mode* mode)
+         (*index-counts* (make-index-counts))
+         (out (solve-task task :budget 20000000 :account ledger))
+         (tm (outcome-program out)))
+    (values (list :status (outcome-status out) :winner (outcome-winner out)
+                  :search (outcome-work out) :charged (ledger-total ledger)
+                  :coordinate (index-counts-work *index-counts*)
+                  :program (and tm (term->sexp tm)))
+            (kernel-last-ledger *kernel*))))
+
+(destructuring-bind (given split raw &rest tasks) (rest sb-ext:*posix-argv*)
+  (let ((problems (read-forms given)))
+    (loop for mode in '(:position-single :position-direct :position)
+          for path = (format nil "~a/wholeDomain-~a-rect-~a/worker-0.answers" raw mode split)
+          for answers = (read-forms path) do
+      (loop for ix in tasks for id = (parse-integer ix)
+            for rows = (second (assoc id problems)) for before = (cdr (assoc id answers))
+            do (assert (and rows before))
+               (multiple-value-bind (now ledger) (trace-position rows mode)
+                 (loop for (k v) on now by #'cddr do (assert (equalp v (getf before k))))
+                 (format t "~a~c~d~c~a~c~a" split #\Tab id #\Tab mode #\Tab (getf now :status))
+                 (dolist (k '(:search :charged :coordinate)) (format t "~c~d" #\Tab (getf now k)))
+                 (dolist (k '(:arms :sites :order :gate :residue :cover))
+                   (format t "~c~d" #\Tab (ledger-count ledger k)))
+                 (terpri)
+                 (finish-output))))))
+

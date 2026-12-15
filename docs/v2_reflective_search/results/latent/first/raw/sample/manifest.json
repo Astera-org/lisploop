@@ -1,0 +1,20 @@
+{
+  "settings": {
+    "arm": "sample",
+    "budget": 10000000,
+    "draw": 1847,
+    "pin": "98abfbeca947cbfa1cf82001c330ae6fbbb94b004ea3ee2a30e30975ef67e595",
+    "data": {
+      "given.sexp": "72e1e032c9ad8a015c9693f4127c7e53ddd41c3141d1c0c8c4bcfbc9d6ec9f4a",
+      "judge.sexp": "13dda20edfc9899c1f1fe5dd2072e60a06752d0f5cedf177bbe2795c35315e28",
+      "recipes.json": "296225fe68860258a61a0121fe3643426b21b5248e8ba868d467084376a810df"
+    },
+    "client": "a330b37d76e5b78f64e1d3ddaa1e6441c0cafceb4f35555b620d609bcb61da25"
+  },
+  "results": {
+    "answers.sexp": "70e8d10dfc3042f6b4dc7e623f240725228f6a47c2533ed3560c79c868982ad1",
+    "entries.sexp": "d86fc4505ad05d55ada155e4d939fa3ee62c8990c63f87493ae0dac441b15561",
+    "contexts.sexp": "020455ddfcfd7006c6437dae0267829e910f374c8f21fa78eb68767d5544255a",
+    "table.tsv": "cd075efb774248d1380a0f8a0af5b0dbf27ed4502d90da7f78c13bf914a18a06"
+  }
+}

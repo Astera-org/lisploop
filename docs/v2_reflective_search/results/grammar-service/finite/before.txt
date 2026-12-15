@@ -1,0 +1,1 @@
+Expected 24 ways at 4, received fit 32, program (scan v0 (lambda (v2 v3) (+ v0 v3)) xs)

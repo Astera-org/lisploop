@@ -1,0 +1,218 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	d-selected	program
+public/eclist	cold	1	ec000	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	2	ec001	sound	421	4360	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	3	ec002	sound	412	4336	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	4	ec003	sound	392	4431	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	5	ec004	sound	412	4348	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	6	ec005	sound	374	4031	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	7	ec006	sound	17392	24013	170	0	0	0	0	0	0	5	15	115	select	tabulate	8877	0	1	2588	6	0	0	4	0	1	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	8	ec007	sound	402559	412356	1920	0	0	0	0	0	0	12	36	330	select	tabulate	287712	0	2	25544	71	0	0	8	0	2	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	9	ec008	sound	908191	919368	2767	0	0	0	0	0	0	16	48	639	select	tabulate	772513	0	3	33575	100	0	0	9	0	3	0	0	0	0	0	0	0	0	2	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	10	ec009	sound	479950	515248	8512	0	0	0	0	0	0	16	48	1179	select	tabulate	283091	0	3	109886	220	0	0	9	0	2	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	11	ec010	sound	658072	683516	10338	0	0	0	0	0	0	16	48	1108	select	tabulate	393615	0	3	130684	211	0	0	9	0	2	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	12	ec011	sound	149337	154098	331	0	0	0	0	0	0	10	30	191	select	tabulate	128841	0	2	2095	22	0	0	2	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	13	ec012	sound	180416	185240	386	19	19	143	0	0	0	5	15	135	select	tabulate	156559	0	1	2745	12	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	14	ec013	sound	333645	345364	84	0	0	0	0	0	0	12	36	72	select	tabulate	308801	0	2	454	6	0	0	22	2	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	15	ec014	sound	307567	322256	1947	0	0	0	0	0	0	11	33	189	select	tabulate	208398	0	2	29448	210	0	0	6	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	16	ec015	sound	327713	342216	2476	34	34	228	0	0	0	6	18	57	select	tabulate	212624	0	1	39536	144	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	17	ec016	sound	295711	310181	1855	19	19	145	0	0	0	6	18	69	select	tabulate	199213	0	1	33167	190	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	18	ec017	impostor	1323	15823	0	0	0	0	0	0	0	0	0	0	select	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	19	ec018	sound	3317	5899	78	1	1	78	0	0	0	0	0	0	select	scan	1877	0	1	32	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	20	ec019	sound	3675	6553	102	1	1	102	0	0	0	0	0	0	select	scan	2066	0	1	34	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	21	ec020	sound	11489	20024	134	1	1	134	0	0	0	0	0	0	select	scan	6953	0	1	32	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	22	ec021	sound	629352	659109	3739	128	128	3739	0	0	0	0	0	0	select	tabulate	546630	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	23	ec022	impostor	58406	82890	140	1	1	140	0	0	0	0	0	0	select	scan	43700	0	1	31	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	24	ec023	sound	1001	15491	0	0	0	0	0	0	0	0	0	0	select	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	25	ec024	sound	37409	51080	268	10	10	268	0	0	0	0	0	0	select	scan	15722	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	26	ec025	sound	773487	795097	165	1	1	165	0	0	0	0	0	0	select	scan	584523	0	1	35	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	select	nil	2539401	0	1	31	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	select	nil	2478650	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	select	nil	2607373	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	30	ec029	sound	2369	8393	58	1	1	58	0	0	0	0	0	0	select	scan	1393	0	1	32	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3369	8557	90	1	1	90	0	0	0	0	0	0	select	scan	1908	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	32	ec031	sound	5670	11834	106	1	1	106	0	0	0	0	0	0	select	scan	3105	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	33	ec032	sound	80989	115778	160	1	1	160	0	0	0	0	0	0	select	scan	58384	0	1	31	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	34	ec033	sound	4987	10743	102	1	1	102	0	0	0	0	0	0	select	scan	2754	0	1	34	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	select	nil	2766617	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	36	ec035	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	42	ec041	sound	5530	8239	98	1	1	98	0	0	0	0	0	0	select	scan	833	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	43	ec042	sound	15943	24534	274	17	17	274	0	0	0	0	0	0	select	scan	9785	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200936	217542	1279	1	1	161	0	0	0	6	18	125	select	scan	139160	0	1	15058	72	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	528021	550309	1726	1	1	194	0	0	0	7	21	250	select	scan	365242	0	1	19450	72	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	46	ec045	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	48	ec047	sound	32616	45552	283	20	20	283	0	0	0	0	0	0	select	scan	21045	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	49	ec048	sound	57834	67402	263	1	1	136	0	0	0	5	15	45	select	scan	42502	0	1	1431	14	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	50	ec049	sound	1107868	1158079	4250	1	1	248	0	0	0	6	18	218	select	scan	757831	0	1	68605	186	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	51	ec050	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	52	ec051	sound	3248	5957	106	6	6	106	0	0	0	0	0	0	select	scan	92	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	53	ec052	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	54	ec053	sound	83795	93875	300	1	1	176	0	0	0	5	15	76	select	scan	55783	0	1	865	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	55	ec054	sound	481308	509312	1866	1	1	156	0	0	0	5	15	152	select	scan	204631	0	1	24348	96	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	56	ec055	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	58	ec057	sound	15943	24534	274	17	17	274	0	0	0	0	0	0	select	scan	9785	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	59	ec058	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	60	ec059	sound	1104787	1125580	3308	1	1	176	0	0	0	6	18	162	select	scan	762038	0	1	54784	160	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	61	ec060	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	62	ec061	sound	2457	5158	139	5	5	139	0	0	0	0	0	0	select	scan	55	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	63	ec062	sound	30038	44707	422	1	1	162	0	0	0	5	15	198	select	scan	20009	0	1	989	5	0	0	0	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	64	ec063	sound	83200	99928	802	1	1	197	0	0	0	6	18	197	select	scan	41884	0	1	6191	26	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	65	ec064	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	66	ec065	impostor	607524	609017	18961	0	0	0	0	0	0	492	984	10956	select	leaf	374911	0	3	120701	475	0	0	5	0	1	0	0	2	0	0	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	67	ec066	underdetermined-with-a-fit	1007050	1011934	4522	0	0	0	0	0	0	4	8	56	select	fold	553011	909	3	130072	328	1	1	6	0	0	0	0	2	0	1	3256	2	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	68	ec067	sound	246583	249892	1780	0	0	0	0	0	0	4	8	69	select	fold	120556	262	3	36809	121	1	1	4	0	0	0	0	2	0	1	2725	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13261	0	0	0	0	0	0	87	174	2093	select	leaf	1757429	0	3	234765	671	0	0	5	0	1	0	0	2	0	0	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	24863	0	0	0	0	0	0	61	122	1208	select	nil	1793244	0	3	421326	1577	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	select	nil	1677318	0	3	321974	839	0	0	6	0	0	0	0	2	0	0	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	13626	0	0	0	0	0	0	61	122	786	select	nil	1870508	0	3	347764	907	0	0	7	0	1	0	0	2	0	0	0	0	0	0	none
+public/eclist	cold	73	ec072	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	74	ec073	sound	3402	11204	0	0	0	0	0	0	0	0	0	0	select	aligned	272	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	75	ec074	sound	3806	11636	0	0	0	0	0	0	0	0	0	0	select	aligned	302	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	76	ec075	sound	25690	48827	411	0	0	0	6	6	183	5	15	228	select	aligned	17677	0	2	827	0	0	0	0	0	1	0	0	1	0	0	0	0	0	1	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	77	ec076	sound	3960	7709	0	0	0	0	0	0	0	0	0	0	select	tabulate	1259	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	78	ec077	sound	5497	10004	0	0	0	0	0	0	0	0	0	0	select	tabulate	1711	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	79	ec078	sound	49220	57567	501	0	0	0	0	0	0	11	33	278	select	tabulate	23463	0	2	4743	21	0	0	6	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	80	ec079	sound	193	2683	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	81	ec080	sound	2918313	2944325	37195	0	0	0	297	297	3250	604	1208	11368	select	aligned	1682911	0	4	539432	1265	0	0	6	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	82	ec081	unsolved	742411	742411	0	0	0	0	0	0	0	0	0	0	select	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16441	16441	0	0	0	0	0	0	0	0	0	0	select	nil	10800	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6555	6555	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	31	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7162	7162	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	31	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7236	7236	0	0	0	0	0	0	0	0	0	0	select	nil	5050	0	1	32	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7390	7390	456	20	20	456	0	0	0	0	0	0	select	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7213	7213	0	0	0	0	0	0	0	0	0	0	select	nil	5050	0	1	32	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7154	7154	0	0	0	0	0	0	0	0	0	0	select	nil	5050	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	90	ec089	sound	151	772	0	0	0	0	0	0	0	0	0	0	select	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	91	ec090	sound	879	917	0	0	0	0	0	0	0	0	0	0	select	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	92	ec091	sound	151	772	0	0	0	0	0	0	0	0	0	0	select	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	93	ec092	sound	159	780	0	0	0	0	0	0	0	0	0	0	select	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	94	ec093	sound	836	1670	0	0	0	0	0	0	0	0	0	0	select	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	95	ec094	sound	382	1836	0	0	0	0	0	0	0	0	0	0	select	index	25	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	96	ec095	sound	931	1767	0	0	0	0	0	0	0	0	0	0	select	index	306	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	97	ec096	underdetermined	6316	6316	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	98	ec097	sound	106	2586	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	99	ec098	underdetermined	6892	6892	0	0	0	0	0	0	0	0	0	0	select	nil	5050	0	1	27	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6403	6403	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6334	6334	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	28	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6851	6851	0	0	0	0	0	0	0	0	0	0	select	nil	4720	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	103	ec102	impostor	1240	2289	0	0	0	0	0	0	0	0	0	0	select	leaf	700	0	1	30	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	104	ec103	underdetermined	6258	6258	38	11	11	38	0	0	0	0	0	0	select	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7125	7125	0	0	0	0	0	0	0	0	0	0	select	nil	5054	0	1	28	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15362	0	0	0	60	60	1182	59	118	2274	select	nil	1859315	0	4	279170	480	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	107	ec106	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	108	ec107	sound	2700200	2725024	22971	0	0	0	360	360	3744	59	118	1309	select	aligned	1639648	0	4	401267	901	0	0	6	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	34974	0	0	0	511	511	5414	620	1240	13520	select	nil	1965152	0	4	347508	1102	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105281	17025	17025	98538	478	478	6743	0	0	0	select	nil	2026577	0	3	99	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32647	0	0	0	600	600	5767	61	122	995	select	nil	1724754	0	4	542320	1869	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	112	ec111	sound	943153	952983	9557	0	0	0	0	0	0	63	126	2267	select	fold	369810	1195	4	182704	344	1	1	11	0	1	0	0	2	0	1	4025	0	0	1	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	25826	0	0	0	0	0	0	63	126	1117	select	leaf	1641312	0	4	639802	1364	0	0	16	0	1	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	26017	0	0	0	0	0	0	63	126	1573	select	nil	1679905	0	4	617077	1101	0	0	15	0	1	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	33549	0	0	0	0	0	0	82	164	2259	select	nil	1515907	0	4	761407	1236	0	0	15	0	2	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	41376	9631	9631	23582	0	0	0	17	34	464	select	nil	1955133	0	4	337322	447	0	0	11	0	1	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	117	ec116	sound	325812	330053	1477	0	0	0	0	0	0	8	16	190	select	fold	149384	1202	4	35312	92	1	1	10	0	0	0	0	2	0	1	2450	0	0	1	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	23315	0	0	0	0	0	0	118	236	2423	select	leaf	1463419	0	4	810172	1171	0	0	16	0	2	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	29855	0	0	0	0	0	0	116	232	3394	select	nil	1674708	0	4	569090	1200	0	0	15	0	2	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	40380	0	0	0	0	0	0	118	236	4132	select	nil	1126102	0	4	952872	1328	0	0	15	0	2	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	26456	0	0	0	0	0	0	39	78	1302	select	nil	1653563	0	4	543232	847	0	0	14	0	1	0	0	2	0	0	0	0	0	1	none
+public/eclist	cold	122	ec121	sound	1560	2608	0	0	0	0	0	0	0	0	0	0	select	index	445	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	123	ec122	sound	91	711	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	124	ec123	sound	559905	568106	5358	0	0	0	0	0	0	65	130	1192	select	fold	278027	1228	4	76142	343	1	1	12	0	1	0	0	2	0	1	3377	0	0	1	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	125	ec124	sound	668777	672992	5087	0	0	0	0	0	0	8	16	116	select	fold	352837	1237	4	93166	424	1	1	12	0	0	0	0	2	0	1	3070	0	0	1	(fold (at x0 0) (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+public/eclist	cold	126	ec125	sound	728	2589	0	0	0	0	0	0	0	0	0	0	select	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	127	ec126	sound	22474	26204	336	1	1	119	0	0	0	5	15	133	select	scan	10399	0	1	1816	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	343025	374753	1412	0	0	0	0	0	0	5	15	138	select	tabulate	210847	0	1	19196	104	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	752294	808821	910	0	0	0	0	0	0	5	15	124	select	tabulate	474390	0	1	11702	94	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	select	nil	1510040	0	1	195594	689	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	131	ec130	sound	600	2549	0	0	0	0	0	0	0	0	0	0	select	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	132	ec131	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	133	ec132	sound	460	5473	0	0	0	0	0	0	0	0	0	0	select	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	134	ec133	sound	3181	6076	116	1	1	116	0	0	0	0	0	0	select	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	135	ec134	sound	2200	4701	84	1	1	84	0	0	0	0	0	0	select	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	136	ec135	sound	3104	5787	104	1	1	104	0	0	0	0	0	0	select	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	137	ec136	sound	2150296	2178361	35434	0	0	0	702	702	8428	4	8	60	select	aligned	1210942	421	4	477652	1155	1	1	6	0	0	0	0	3	0	1	2677	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	138	ec137	sound	2400	5098	0	0	0	0	0	0	0	0	0	0	select	tabulate	737	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	139	ec138	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	140	ec139	sound	1695	4375	70	1	1	70	0	0	0	0	0	0	select	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	141	ec140	sound	24343	31132	332	1	1	140	0	0	0	5	15	120	select	scan	12160	0	1	1958	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	142	ec141	sound	237093	254090	1665	1	1	116	0	0	0	5	15	182	select	scan	141870	0	1	19550	81	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	18014	0	0	0	0	0	0	5	15	90	select	nil	1882770	0	1	328844	1167	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	144	ec143	sound	392070	400032	2235	0	0	0	0	0	0	24	72	496	select	tabulate	286299	54	4	38837	125	0	0	16	0	4	0	0	0	0	0	0	0	0	2	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	145	ec144	sound	407803	416191	2495	0	0	0	0	0	0	27	81	938	select	tabulate	295848	0	5	41982	84	0	0	14	0	3	0	0	0	0	0	0	0	0	3	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	146	ec145	sound	113527	123720	472	0	0	0	0	0	0	10	30	296	select	tabulate	76604	0	2	5107	15	0	0	4	0	0	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	147	ec146	sound	553674	575318	3744	0	0	0	0	0	0	23	69	905	select	tabulate	343710	0	4	70194	136	0	0	18	0	3	0	0	0	0	0	0	0	0	2	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	148	ec147	sound	578089	589339	3570	0	0	0	0	0	0	20	60	540	select	tabulate	369116	0	4	75542	210	0	0	20	0	0	0	0	0	0	0	0	0	0	2	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	149	ec148	sound	317274	323369	2600	0	0	0	0	0	0	20	60	809	select	tabulate	225352	0	1	34507	124	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	150	ec149	sound	370984	377123	2618	0	0	0	0	0	0	18	54	697	select	tabulate	273002	0	1	37328	128	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	151	ec150	sound	217216	222511	864	0	0	0	0	0	0	5	15	105	select	tabulate	149783	0	1	14685	68	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	152	ec151	sound	320894	326582	996	0	0	0	0	0	0	5	15	120	select	tabulate	216679	0	1	19241	71	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	153	ec152	sound	299774	306027	2088	0	0	0	0	0	0	11	33	174	select	tabulate	206750	0	2	39724	195	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	154	ec153	sound	318483	324567	782	391	391	782	0	0	0	0	0	0	select	tabulate	231113	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	155	ec154	sound	15534	18397	338	0	0	0	0	0	0	4	8	40	select	fold	4720	67	1	5459	26	1	1	2	0	0	0	0	0	0	1	1592	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	156	ec155	sound	45046	46361	0	0	0	0	0	0	0	0	0	0	select	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	157	ec156	sound	4167	11098	0	0	0	0	0	0	0	0	0	0	select	aligned	790	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	158	ec157	sound	49909	110933	520	0	0	0	6	6	80	10	30	280	select	aligned	36711	0	3	3534	10	0	0	2	0	0	0	0	1	0	0	0	0	0	1	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	159	ec158	sound	714287	730526	2417	0	0	0	54	54	698	12	36	370	select	tabulate	630056	0	3	32306	86	0	0	8	0	2	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	21166	0	0	0	308	308	3322	12	36	432	select	tabulate	2210047	0	3	362329	648	0	0	12	0	2	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	52183	0	0	0	52	52	905	12	36	402	select	nil	1541591	0	3	950560	1750	0	0	12	0	2	0	0	1	0	0	0	0	0	1	none
+public/eclist	cold	162	ec161	sound	3000000	3004915	28144	0	0	0	314	314	4942	59	118	2282	select	aligned	1846405	0	4	492299	754	0	0	5	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	163	ec162	sound	2990502	3016637	28944	0	0	0	621	621	7958	4	8	83	select	aligned	1803185	558	4	473820	971	1	1	6	0	0	0	0	3	0	1	3800	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	select	nil	2114057	0	3	90	0	0	0	0	0	0	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	select	nil	1943484	0	4	325132	893	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24460	0	0	0	506	506	5854	61	122	1476	select	nil	1851993	0	4	438349	986	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/eclist	cold	167	ec166	sound	1721	5336	0	0	0	0	0	0	0	0	0	0	select	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	168	ec167	sound	31	441	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	169	ec168	sound	18146	25909	608	20	20	608	0	0	0	0	0	0	select	tabulate	11556	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	17905	30132	144	0	0	0	0	0	0	6	18	78	select	tabulate	9103	0	1	2559	9	0	0	4	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	34035	52198	257	0	0	0	0	0	0	5	15	108	select	tabulate	19383	0	1	4073	9	0	0	4	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	41715	64272	362	0	0	0	0	0	0	5	15	105	select	tabulate	21335	0	1	5451	12	0	0	4	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	173	ec172	sound	742579	1718604	7215	0	0	0	0	0	0	40	110	816	select	tabulate	378526	0	7	101983	465	0	0	32	0	1	0	0	0	0	0	0	0	0	3	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	174	ec173	sound	2296	5470	76	6	6	76	0	0	0	0	0	0	select	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	175	ec174	sound	2676	6309	128	7	7	128	0	0	0	0	0	0	select	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	176	ec175	sound	11961	18025	448	26	26	313	0	0	0	5	15	135	select	tabulate	5882	0	1	811	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	177	ec176	sound	23847	34768	1907	137	137	1712	0	0	0	5	15	195	select	tabulate	14777	0	1	1057	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	178	ec177	sound	23106	30474	1112	136	136	965	0	0	0	5	15	120	select	tabulate	13669	0	1	1952	3	0	0	2	0	1	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	179	ec178	sound	629205	654676	990	0	0	0	0	0	0	12	36	213	select	tabulate	290760	0	2	17471	71	0	0	8	0	2	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	180	ec179	sound	356937	368965	2663	0	0	0	0	0	0	12	36	660	select	tabulate	227427	0	2	56680	71	0	0	8	0	2	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	181	ec180	sound	713912	758541	6591	0	0	0	0	0	0	22	66	1028	select	tabulate	365646	0	4	131762	216	0	0	18	0	2	0	0	0	0	0	0	0	0	2	(tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) (at x0 (+ (+ v0 (length x0)) -2)))))
+public/eclist	cold	182	ec181	unsolved	3000000	3000000	22006	0	0	0	0	0	0	11	33	246	select	nil	1713707	0	2	568716	1050	0	0	15	0	1	0	0	0	0	0	0	0	0	1	none
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	45859	0	0	0	0	0	0	12	36	702	select	nil	1495194	0	2	1025156	1091	0	0	12	0	2	0	0	0	0	0	0	0	0	1	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	44845	0	0	0	0	0	0	10	30	363	select	nil	1512915	0	2	802558	1287	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/eclist	cold	185	ec184	sound	1174	2218	0	0	0	0	0	0	0	0	0	0	select	tabulate	84	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	2207	3887	0	0	0	0	0	0	0	0	0	0	select	tabulate	250	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	3042	7021	0	0	0	0	0	0	0	0	0	0	select	tabulate	865	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	3490	6020	0	0	0	0	0	0	0	0	0	0	select	tabulate	903	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	3745	9406	0	0	0	0	0	0	0	0	0	0	select	tabulate	883	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	190	ec189	sound	1074	2118	0	0	0	0	0	0	0	0	0	0	select	tabulate	92	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	191	ec190	sound	3588	5710	0	0	0	0	0	0	0	0	0	0	select	tabulate	960	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	4814	12800	0	0	0	0	0	0	0	0	0	0	select	tabulate	1314	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	5780	12537	0	0	0	0	0	0	0	0	0	0	select	tabulate	1559	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	6636	14436	0	0	0	0	0	0	0	0	0	0	select	tabulate	1897	0	1	32	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	195	ec194	sound	3282	4541	0	0	0	0	0	0	0	0	0	0	select	tabulate	1124	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	196	ec195	sound	3771	5893	0	0	0	0	0	0	0	0	0	0	select	tabulate	939	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	4836	10102	0	0	0	0	0	0	0	0	0	0	select	tabulate	1326	0	1	36	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	6477	9884	0	0	0	0	0	0	0	0	0	0	select	tabulate	1846	0	1	44	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	6925	14725	0	0	0	0	0	0	0	0	0	0	select	tabulate	2041	0	1	39	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	200	ec199	sound	2378	4680	0	0	0	0	0	0	0	0	0	0	select	tabulate	233	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	4225	6347	0	0	0	0	0	0	0	0	0	0	select	tabulate	1133	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	5207	10473	0	0	0	0	0	0	0	0	0	0	select	tabulate	1491	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	5836	9243	0	0	0	0	0	0	0	0	0	0	select	tabulate	1741	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	6887	14687	0	0	0	0	0	0	0	0	0	0	select	tabulate	2035	0	1	43	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	205	ec204	sound	3788	5051	0	0	0	0	0	0	0	0	0	0	select	tabulate	1203	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	206	ec205	sound	4183	6305	0	0	0	0	0	0	0	0	0	0	select	tabulate	902	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	4896	10162	0	0	0	0	0	0	0	0	0	0	select	tabulate	1166	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	6162	9569	0	0	0	0	0	0	0	0	0	0	select	tabulate	1661	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	6981	14781	0	0	0	0	0	0	0	0	0	0	select	tabulate	1934	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	17329	0	0	0	0	0	0	101	303	2626	select	nil	1528193	0	2	306661	956	0	0	14	0	2	0	0	0	0	0	0	0	0	1	none
+public/eclist	cold	211	ec210	sound	13585	16228	192	0	0	0	0	0	0	4	8	40	select	fold	4720	67	1	3520	13	1	1	2	0	0	0	0	0	0	1	1341	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	212	ec211	sound	2898	9310	0	0	0	0	0	0	0	0	0	0	select	aligned	260	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	213	ec212	sound	847	1891	0	0	0	0	0	0	0	0	0	0	select	tabulate	59	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	2629	4309	0	0	0	0	0	0	0	0	0	0	select	tabulate	808	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	2806	6785	0	0	0	0	0	0	0	0	0	0	select	tabulate	810	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3203	5733	0	0	0	0	0	0	0	0	0	0	select	tabulate	823	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	3787	9448	0	0	0	0	0	0	0	0	0	0	select	tabulate	885	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))

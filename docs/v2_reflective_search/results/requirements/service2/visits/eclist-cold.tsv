@@ -1,0 +1,321 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	off	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	feedback	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	t	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	shadow	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	priority	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	only	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	skip	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	off	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	feedback	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	t	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	shadow	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	priority	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	only	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	skip	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	off	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	feedback	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	t	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	shadow	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	priority	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	only	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	skip	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	off	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	feedback	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	t	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	shadow	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	priority	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	only	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	skip	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	off	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	feedback	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	t	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	shadow	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	priority	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	only	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	skip	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	7	ec006	sound	17368	23989	139	0	0	0	0	0	0	6	18	139	off	tabulate	11327	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	feedback	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	t	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	shadow	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	shadow-all	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	priority	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	only	tabulate	10199	0	1	1101	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	18910	25531	0	0	0	0	0	0	0	0	0	0	skip	tabulate	10254	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	8	ec007	sound	377990	387787	330	0	0	0	0	0	0	12	36	330	off	tabulate	292700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	390015	399812	3110	0	0	0	0	0	0	12	36	330	feedback	tabulate	284119	0	2	49137	205	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	390015	399812	3110	0	0	0	0	0	0	12	36	330	t	tabulate	284119	0	2	49137	205	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	390015	399812	3110	0	0	0	0	0	0	12	36	330	shadow	tabulate	284119	0	2	49137	205	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	390015	399812	3110	0	0	0	0	0	0	12	36	330	shadow-all	tabulate	284119	0	2	49137	205	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	385071	394868	3034	0	0	0	0	0	0	12	36	330	priority	tabulate	279477	0	2	48835	202	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	385071	394868	2974	0	0	0	0	0	0	10	30	270	only	tabulate	279451	0	2	48835	202	0	0	6	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	372559	382356	0	0	0	0	0	0	0	0	0	0	skip	tabulate	287857	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	9	ec008	sound	841223	852400	669	0	0	0	0	0	0	17	51	669	off	tabulate	745952	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	879525	890702	4514	0	0	0	0	0	0	17	51	669	feedback	tabulate	757431	0	3	57712	249	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	879525	890702	4514	0	0	0	0	0	0	17	51	669	t	tabulate	757431	0	3	57712	249	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	879525	890702	4514	0	0	0	0	0	0	17	51	669	shadow	tabulate	757431	0	3	57712	249	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	879525	890702	4514	0	0	0	0	0	0	17	51	669	shadow-all	tabulate	757431	0	3	57712	249	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	867269	878446	4478	0	0	0	0	0	0	17	51	669	priority	tabulate	745968	0	3	57377	246	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	867369	878546	4418	0	0	0	0	0	0	15	45	609	only	tabulate	745572	0	3	57383	246	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	826655	837832	0	0	0	0	0	0	0	0	0	0	skip	tabulate	732343	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	10	ec009	sound	497008	545994	1239	0	0	0	0	0	0	17	51	1239	off	tabulate	365594	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	473961	509259	6502	0	0	0	0	0	0	17	51	1239	feedback	tabulate	313508	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	473961	509259	6502	0	0	0	0	0	0	17	51	1239	t	tabulate	313508	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	473961	509259	6502	0	0	0	0	0	0	17	51	1239	shadow	tabulate	313508	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	473961	509259	6502	0	0	0	0	0	0	17	51	1239	shadow-all	tabulate	313508	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	474013	522999	6382	0	0	0	0	0	0	15	45	1119	priority	tabulate	312640	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	474013	522999	6382	0	0	0	0	0	0	15	45	1119	only	tabulate	312640	0	3	72705	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	455381	504367	0	0	0	0	0	0	0	0	0	0	skip	tabulate	358387	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	11	ec010	sound	664980	706446	1174	0	0	0	0	0	0	17	51	1174	off	tabulate	469330	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	650513	675957	7762	0	0	0	0	0	0	17	51	1174	feedback	tabulate	424996	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	650513	675957	7762	0	0	0	0	0	0	17	51	1174	t	tabulate	424996	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	650513	675957	7762	0	0	0	0	0	0	17	51	1174	shadow	tabulate	424996	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	650513	675957	7762	0	0	0	0	0	0	17	51	1174	shadow-all	tabulate	424996	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	661168	686612	7630	0	0	0	0	0	0	15	45	1042	priority	tabulate	421465	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	661168	686612	7630	0	0	0	0	0	0	15	45	1042	only	tabulate	421465	0	3	88840	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	656633	698099	0	0	0	0	0	0	0	0	0	0	skip	tabulate	462127	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	12	ec011	sound	148601	153362	227	0	0	0	0	0	0	12	36	227	off	tabulate	130172	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	feedback	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	t	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	shadow	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	shadow-all	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	priority	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	148904	153665	331	0	0	0	0	0	0	10	30	191	only	tabulate	128839	0	2	1672	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	147041	151802	0	0	0	0	0	0	0	0	0	0	skip	tabulate	128839	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	13	ec012	sound	178689	183513	326	19	19	143	0	0	0	6	18	183	off	tabulate	157541	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179664	184488	386	19	19	143	0	0	0	5	15	135	feedback	tabulate	156557	0	1	2007	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	186706	191530	877	19	19	143	0	0	0	5	15	135	t	tabulate	156557	0	2	9049	55	0	0	8	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179664	184488	386	19	19	143	0	0	0	5	15	135	shadow	tabulate	156557	0	1	2007	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	186706	191530	877	19	19	143	0	0	0	5	15	135	shadow-all	tabulate	156557	0	2	9049	55	0	0	8	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179664	184488	386	19	19	143	0	0	0	5	15	135	priority	tabulate	156557	0	1	2007	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179664	184488	386	19	19	143	0	0	0	5	15	135	only	tabulate	156557	0	1	2007	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	177522	182346	143	19	19	143	0	0	0	0	0	0	skip	tabulate	156557	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	14	ec013	sound	331801	343520	72	0	0	0	0	0	0	12	36	72	off	tabulate	307453	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333265	344984	84	0	0	0	0	0	0	12	36	72	feedback	tabulate	308517	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333265	344984	84	0	0	0	0	0	0	12	36	72	t	tabulate	308517	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333265	344984	84	0	0	0	0	0	0	12	36	72	shadow	tabulate	308517	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333265	344984	84	0	0	0	0	0	0	12	36	72	shadow-all	tabulate	308517	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333265	344984	84	0	0	0	0	0	0	12	36	72	priority	tabulate	308517	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	329377	341096	72	0	0	0	0	0	0	10	30	60	only	tabulate	304743	0	2	366	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	327678	339397	0	0	0	0	0	0	0	0	0	0	skip	tabulate	303470	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	15	ec014	sound	307664	322353	213	0	0	0	0	0	0	12	36	213	off	tabulate	228375	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2125	0	0	0	0	0	0	12	36	213	feedback	tabulate	222514	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2125	0	0	0	0	0	0	12	36	213	t	tabulate	222514	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2125	0	0	0	0	0	0	12	36	213	shadow	tabulate	222514	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2125	0	0	0	0	0	0	12	36	213	shadow-all	tabulate	222514	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2077	0	0	0	0	0	0	10	30	165	priority	tabulate	223338	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	321909	336598	2077	0	0	0	0	0	0	10	30	165	only	tabulate	223338	0	2	29492	224	0	0	7	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	305310	319999	0	0	0	0	0	0	0	0	0	0	skip	tabulate	226544	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	16	ec015	sound	327697	342200	285	34	34	228	0	0	0	6	18	57	off	tabulate	244204	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327697	342200	2553	34	34	228	0	0	0	6	18	57	feedback	tabulate	213358	0	1	36670	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	341507	356010	2938	56	56	346	0	0	0	6	18	57	t	tabulate	215994	0	2	45916	181	0	0	12	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327697	342200	2553	34	34	228	0	0	0	6	18	57	shadow	tabulate	213358	0	1	36670	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	341507	356010	2938	56	56	346	0	0	0	6	18	57	shadow-all	tabulate	215994	0	2	45916	181	0	0	12	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327697	342200	2553	34	34	228	0	0	0	6	18	57	priority	tabulate	213250	0	1	36906	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327697	342200	2541	34	34	228	0	0	0	5	15	45	only	tabulate	212910	0	1	36906	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327697	342200	228	34	34	228	0	0	0	0	0	0	skip	tabulate	244261	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	17	ec016	sound	295714	310184	214	19	19	145	0	0	0	6	18	69	off	tabulate	223707	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295714	310184	1816	19	19	145	0	0	0	6	18	69	feedback	tabulate	200307	0	1	31776	187	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	305788	320258	2122	19	19	145	0	0	0	6	18	69	t	tabulate	200307	0	2	41850	215	0	0	12	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295714	310184	1816	19	19	145	0	0	0	6	18	69	shadow	tabulate	200307	0	1	31776	187	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	305788	320258	2122	19	19	145	0	0	0	6	18	69	shadow-all	tabulate	200307	0	2	41850	215	0	0	12	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295699	310169	1816	19	19	145	0	0	0	6	18	69	priority	tabulate	200177	0	1	31939	187	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295702	310172	1804	19	19	145	0	0	0	5	15	57	only	tabulate	199904	0	1	31939	187	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295699	310169	145	19	19	145	0	0	0	0	0	0	skip	tabulate	223521	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	off	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1697	9157	87	0	0	0	0	0	0	0	0	0	t	scan	10	26	1	433	2	1	1	2	0	0	0	0	0	0	(scan (< 0 1) (lambda (v0 v1) v0) x0)
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	shadow	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1749	16249	87	0	0	0	0	0	0	0	0	0	shadow-all	tabulate	10	26	1	433	2	0	1	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	priority	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	only	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	skip	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	off	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	feedback	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3479	6061	88	0	0	0	0	0	0	0	0	0	t	scan	1780	26	1	376	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	shadow	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	4055	6637	166	1	1	78	0	0	0	0	0	0	shadow-all	scan	2278	26	1	376	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	priority	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	only	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	skip	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	off	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	feedback	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3885	6763	112	0	0	0	0	0	0	0	0	0	t	scan	1995	26	1	424	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	shadow	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	4509	7387	214	1	1	102	0	0	0	0	0	0	shadow-all	scan	2517	26	1	424	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	priority	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	only	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	skip	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	off	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	feedback	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11767	20302	144	0	0	0	0	0	0	0	0	0	t	scan	6914	26	1	490	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	shadow	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	13561	22096	278	1	1	134	0	0	0	0	0	0	shadow-all	scan	7286	26	1	490	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	priority	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	only	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	skip	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	off	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	feedback	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	704613	734370	4105	123	123	3729	0	0	0	0	0	0	t	tabulate	546550	0	1	75391	5	0	0	11	1	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	shadow	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	704613	734370	4105	123	123	3729	0	0	0	0	0	0	shadow-all	tabulate	546550	0	1	75391	5	0	0	11	1	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	priority	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	only	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	skip	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	off	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	feedback	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58640	83124	150	0	0	0	0	0	0	0	0	0	t	scan	43490	26	1	504	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	shadow	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	59343	83827	290	1	1	140	0	0	0	0	0	0	shadow-all	scan	43700	26	1	504	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	priority	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	only	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	skip	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	off	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	1371	8827	79	0	0	0	0	0	0	0	0	0	t	scan	10	26	1	413	2	1	1	2	0	0	0	0	0	0	(scan (< 0 1) (lambda (v0 v1) v0) x0)
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	shadow	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	1407	15897	79	0	0	0	0	0	0	0	0	0	shadow-all	tabulate	10	26	1	413	2	0	1	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	priority	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	only	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	skip	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	off	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	feedback	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	62127	75798	575	9	9	128	0	0	0	0	0	0	t	scan	24422	26	2	16169	11	1	1	9	0	1	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	shadow	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	62827	76498	715	10	10	268	0	0	0	0	0	0	shadow-all	scan	24894	26	2	16257	11	0	1	9	0	1	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	priority	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	only	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	skip	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	off	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	feedback	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773767	795377	175	0	0	0	0	0	0	0	0	0	t	scan	584454	26	1	556	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	shadow	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	774517	796127	340	1	1	165	0	0	0	0	0	0	shadow-all	scan	585039	26	1	556	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	priority	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	only	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	skip	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	off	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	feedback	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	t	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	shadow	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	shadow-all	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	priority	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	only	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	off	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	feedback	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	t	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	shadow	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	shadow-all	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	priority	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	only	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	skip	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	off	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	feedback	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	3715	597	597	2631	0	0	0	0	0	0	t	nil	1717585	0	1	889799	21	0	0	11	1	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	shadow	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	3715	597	597	2631	0	0	0	0	0	0	shadow-all	nil	1717585	0	1	889799	21	0	0	11	1	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	priority	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	only	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	skip	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	off	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	feedback	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2491	8515	68	0	0	0	0	0	0	0	0	0	t	scan	1276	26	1	336	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	shadow	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	3467	9491	126	1	1	58	0	0	0	0	0	0	shadow-all	scan	1702	26	1	336	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	priority	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	only	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	skip	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	off	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	feedback	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3555	8743	100	0	0	0	0	0	0	0	0	0	t	scan	1824	26	1	400	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	shadow	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	4155	9343	190	1	1	90	0	0	0	0	0	0	shadow-all	scan	2334	26	1	400	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	priority	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	only	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	skip	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	off	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	feedback	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5888	12052	116	0	0	0	0	0	0	0	0	0	t	scan	3037	26	1	432	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	shadow	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	6520	12684	222	1	1	106	0	0	0	0	0	0	shadow-all	scan	3563	26	1	432	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	priority	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	only	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	skip	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	off	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	feedback	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	81263	116052	170	0	0	0	0	0	0	0	0	0	t	scan	58312	26	1	544	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	shadow	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	82003	116792	330	1	1	160	0	0	0	0	0	0	shadow-all	scan	58892	26	1	544	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	priority	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	only	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	skip	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	off	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	feedback	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	5197	10953	112	0	0	0	0	0	0	0	0	0	t	scan	2683	26	1	424	1	1	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	shadow	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	5821	11577	214	1	1	102	0	0	0	0	0	0	shadow-all	scan	3205	26	1	424	1	0	1	2	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	priority	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	only	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	skip	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	off	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	feedback	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1274	253	253	1254	0	0	0	0	0	0	t	nil	2756170	0	1	10505	3	0	0	11	1	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	shadow	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1274	253	253	1254	0	0	0	0	0	0	shadow-all	nil	2756170	0	1	10505	3	0	0	11	1	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	priority	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	only	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	skip	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	t	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	shadow-all	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	priority	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	only	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	skip	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0

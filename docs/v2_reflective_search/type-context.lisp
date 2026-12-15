@@ -1,0 +1,117 @@
+;;; Directly price the availability of a context in packed composition.
+;;; See "Which productions can still contribute to the requested output?"
+;;; This file is an observer. No proposal gets different search or credit.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+
+(setf *read-eval* nil *print-case* :downcase *print-pretty* nil
+      *print-length* nil *print-level* nil)
+
+(defun type-distances (leaves ops result ledger)
+  ;; All prices are positive integers in the packed grammar. Work on
+  ;; the finite set of instantiated type signatures. Missing is infinity.
+  (let ((inside (make-hash-table :test 'equal))
+        (outside (make-hash-table :test 'equal))
+        (cost (make-hash-table)) changed)
+    (flet ((lower (table tp size)
+             (when (or (null (gethash tp table)) (< size (gethash tp table)))
+               (setf (gethash tp table) size changed t))))
+      (dolist (tp leaves) (charge ledger :leaf) (lower inside tp 1))
+      (loop while changed do
+        (setf changed nil)
+        (dolist (op ops)
+          (charge ledger :inside (1+ (op-arity op)))
+          (let ((args (mapcar (lambda (tp) (gethash tp inside)) (op-args op))))
+            (when (every #'identity args)
+              (let ((minimum (+ (round (price (op-name op))) (reduce #'+ args))))
+                (setf (gethash op cost) minimum)
+                (lower inside (op-res op) minimum))))))
+      (lower outside result 0)
+      (loop while changed do
+        (setf changed nil)
+        (dolist (op ops)
+          (charge ledger :outside)
+          (let ((root (gethash (op-res op) outside)) (size (gethash op cost)))
+            (when (and root size)
+              (charge ledger :siblings (op-arity op))
+              (dolist (tp (op-args op))
+                (lower outside tp (- (+ root size) (gethash tp inside)))))))))
+    (values inside outside cost)))
+
+(defstruct tally
+  (seen 0) (work 0) (reject 0) (cost 0) (edges 0) (no-path 0) (fuel 0) (max 0))
+
+(defun note-types (bank outside counts limit)
+  ;; The bank has charged for this candidate and is about to either
+  ;; drop it or file one edge. BANK-COSTS includes the cost of the
+  ;; operator body on this row. No later row is charged to this edge.
+  (let ((previous (make-hash-table)) (old (bank-on-evaluate bank)))
+    (setf (bank-costs bank) (make-hash-table)
+          (bank-on-evaluate bank)
+          (lambda (op inputs col)
+            (let* ((total (car (gethash op (bank-costs bank))))
+                   (work (- total (gethash op previous 0)))
+                   (size (round (cursor-size (bank-cursor bank))))
+                   (distance (gethash (op-res op) outside))
+                   (v (svref col 0)))
+              (setf (gethash op previous) total
+                    (tally-max counts) (max size (tally-max counts)))
+              (incf (tally-seen counts))
+              (incf (tally-work counts) work)
+              (when (fuel-out-p v) (incf (tally-fuel counts)))
+              (when (or (null distance) (> (+ size distance) limit))
+                (incf (tally-reject counts))
+                (incf (tally-cost counts) work)
+                (when (null distance) (incf (tally-no-path counts) work))
+                (unless (status-p v) (incf (tally-edges counts)))))
+            (funcall old op inputs col)))))
+
+(defun profile-types (run case id cap size)
+  (let* ((task (validation-task case)) (bill (make-ledger)) (extra (make-ledger))
+         (*search* (make-search-state :ledger bill)) (q (root-problem task (task-rows task)))
+         (names (witness-operators q)) (state (make-packing (make-forest :ledger bill)))
+         (result (packing-result state)) (counts (make-tally))
+         (types (loop for (v . nil) in (problem-leaves q) collect (term-type v))))
+    (start-packing state q names nil)
+    (setf (witness-result-status result) :paused)
+    (let* ((bank (packing-bank state)) (ops (fix-operators bank))
+           (want (problem-type q)))
+      (assert (forest-supported-p bank))
+      (multiple-value-bind (inside outside cost) (type-distances types ops want extra)
+        (note-types bank outside counts size)
+        (advance-packing state q names (- cap (ledger-total bill)) size t nil)
+        (let* ((answer (witness-result-program result)) (judge (make-ledger))
+               (verdict (x5-assess answer task (validation-checks case) judge)))
+          (assert (<= (tally-work counts) (ledger-total bill) cap))
+          (assert (<= (tally-seen counts) (bank-candidates bank) (1+ (tally-seen counts))))
+          (when answer
+            (assert (and (fits-rows-p answer task (task-rows task))
+                         (<= (gethash want inside) (term-size answer) size))))
+          (x5-row t run id (length names) (length ops) (hash-table-count cost)
+                  (count-if (lambda (op) (and (gethash op cost)
+                                              (gethash (op-res op) outside))) ops)
+                  (or (gethash want inside) -1)
+                  (witness-result-status result) verdict (ledger-total bill) (ledger-total judge)
+                  (tally-seen counts) (tally-max counts) (tally-work counts) (tally-reject counts)
+                  (tally-cost counts) (tally-edges counts) (tally-no-path counts) (tally-fuel counts)
+                  (ledger-total extra)))))))
+
+(destructuring-bind (root run &optional (n "192") (depth "12") (cap "1250000"))
+    (rest sb-ext:*posix-argv*)
+  (let* ((cl-user::*gates-directory* (merge-pathnames "v2/gates/" root))
+         (*kernel* (fresh-kernel)) (*library* nil) (*use-scope-guards* nil)
+         (a (first (read-forms (supply-path (concatenate 'string "../" run "/h01.sexp")))))
+         (questions (x5-validation)))
+    (assert (= 192 (length questions)))
+    (dolist (e (agenda-entries a)) (define-entry (form-entry e)))
+    (setf *library* (agenda-composed a))
+    (assert (equal (active-library) *library*))
+    (x5-row t 'run 'id 'names 'ops 'buildable 'connected 'minimum 'status 'verdict 'search 'judge
+            'seen 'depth 'work 'rejected 'cost 'edges 'disconnected 'fuel 'analysis)
+    (dotimes (i (parse-integer n))
+      (profile-types run (svref questions i) i (parse-integer cap) (parse-integer depth))
+      (finish-output))))
+

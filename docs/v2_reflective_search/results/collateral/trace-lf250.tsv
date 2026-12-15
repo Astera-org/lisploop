@@ -1,0 +1,16 @@
+task	arm	cells	status	winner	problems	steps	partitions	own	won	cuts	bank	answer
+c002	flat	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	one	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	nested	62202	solved	aligned	12	181	4	15754	0	1202	1867	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+c002	wide	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	deep	62202	solved	aligned	12	181	4	15754	0	1202	1867	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+c047	flat	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	one	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	nested	771313	solved	tabulate	17	239	41	14887	2	977	1893	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (if (< 1 v0) (* (+ v0 1) (+ 1 (mod v0 (+ 1 1)))) (* (+ 1 (+ 1 (- 1 v0))) 3)))))
+c047	wide	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	deep	771313	solved	tabulate	17	239	41	14887	2	977	1893	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (if (< 1 v0) (* (+ v0 1) (+ 1 (mod v0 (+ 1 1)))) (* (+ 1 (+ 1 (- 1 v0))) 3)))))
+c224	flat	1060907	solved	tabulate	34	585	0	0	0	1248	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	one	1063939	solved	tabulate	34	596	7	31079	0	13000	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	nested	50000000	unsolved	nil	34	711	22	645723	0	44628	30851	nil
+c224	wide	1063939	solved	tabulate	34	596	7	31079	0	13000	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	deep	50000000	unsolved	nil	34	693	22	684409	0	48254	30851	nil

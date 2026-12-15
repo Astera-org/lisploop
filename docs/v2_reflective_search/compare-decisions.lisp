@@ -1,0 +1,76 @@
+;;; Cross-check both levels against explicit Boolean tables on small instances.
+(load "gates/common.lisp")
+(in-package #:lisploop2)
+(defparameter *seed-orders* 715917)
+
+(defun next-order (bound)
+  (mod (setf *seed-orders* (mod (* 48271 *seed-orders*) 2147483647)) bound))
+
+(defun predicate-tables (pool n)
+  (let ((all (1- (ash 1 n))) (answers nil))
+    (loop for (x . rest) on pool for a = (car x) do
+      (loop for y in rest for b = (car y)
+            unless (and (eq (term-kind a) :const) (eq (term-kind b) :const)) do
+        (loop for term in (list (app '= a b) (app '< a b) (app '< b a))
+              for check in (list #'= #'< #'>)
+              for bits = (loop for u across (cdr x) for v across (cdr y)
+                               for j from 0 when (funcall check u v) sum (ash 1 j))
+              for simple = (or (not (eq (term-kind a) :app)) (not (eq (term-kind b) :app)))
+              do (push (list term bits t simple) answers)
+                 (push (list term (logxor bits all) nil simple) answers))))
+    (nreverse answers)))
+
+(defun raw-predictions (pool pos neg n)
+  (let ((options (predicate-tables pool n)) (left (const 1 :int)) (right (const 0 :int)))
+    (labels ((holds (bits x y) (and (= (logand bits x) x) (zerop (logand bits y))))
+             (one (term flag a b) (if flag (app 'if term a b) (app 'if term b a)))
+             (two (x y a b)
+               (let ((test (one (first x) (third x) (first y) (if (third y) (false) (true)))))
+                 (one test (third y) a b)))
+             (least (ts)
+               (let ((best (loop for tm in ts minimize (term-size tm))))
+                 (loop for tm in ts when (= best (term-size tm)) collect tm)))
+             (cover (p q a b)
+               (let ((admitted (loop for entry in options when
+                                 (and (fourth entry) (= p (logand p (second entry)))) collect entry)))
+                 (loop for (x . rest) on admitted append
+                   (loop for y in rest for bits = (logand (second x) (second y))
+                         when (holds bits p q) collect (two x y a b))))))
+      (let ((one (loop for (term bits flag) in options
+                       when (holds bits pos neg) collect (one term flag left right))))
+        (values (least one) (if one (least one)
+                                (least (append (cover pos neg left right) (cover neg pos right left)))))))))
+
+(defun explicit-observations (n width)
+  (let ((xs (loop for j below width collect
+              (let* ((v (bound-var j :int))
+                     (term (if (evenp j) v (app '+ v (const (1+ j) :int)))))
+                (cons term (coerce (loop repeat n collect (- (next-order 5) 2)) 'simple-vector))))))
+    (dolist (k '(-1 1 10))
+      (push (cons (const k :int) (make-array n :initial-element k)) xs))
+    (stable-sort xs #'< :key (lambda (row) (term-size (car row))))))
+
+(defun check-comparison (n k)
+  (let* ((pool (explicit-observations n k))
+         (yes (make-array n :element-type 'bit :initial-element 0))
+         (no (copy-seq yes)) (bp 0) (bn 0)
+         (request (list (make-decision :left (const 1 :int) :right (const 0 :int)
+                                       :positive yes :negative no))))
+    (dotimes (i n)
+      (case (if (< i 2) i (next-order 3))
+        (0 (setf (sbit yes i) 1 bp (logior bp (ash 1 i))))
+        (1 (setf (sbit no i) 1 bn (logior bn (ash 1 i))))))
+    (multiple-value-bind (single both) (raw-predictions pool bp bn n)
+      (dolist (mode '(:position-single :position-direct :position))
+        (let ((expected (if (eq mode :position-single) single both))
+              (got (decision-bodies pool request mode (make-ledger))))
+          (assert (and (= (length expected) (length got))
+                       (null (set-exclusive-or expected got))))))
+      (cond (single :single) (both :double) (t :neither)))))
+
+(let ((*kernel* (fresh-kernel)) (totals (list :single 0 :double 0 :neither 0)))
+  (loop repeat 20 do
+    (dolist (n '(2 3 4 5 6 7 8 9 10 12 16 31 65))
+      (dolist (k '(3 5 8))
+        (incf (getf totals (check-comparison n k))))))
+  (format t "Exact matches on singles, direct pairs and shared pairs, including ties ~s~%" totals))

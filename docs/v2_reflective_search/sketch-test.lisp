@@ -1,0 +1,83 @@
+;;; Compare applications of learned part programs in the full solver.
+(load "gates/common.lisp")
+(in-package #:lisploop2)
+(defvar *only-sketch-tools* t)
+(load (merge-pathnames "sketch-census.lisp" *load-truename*))
+
+(defparameter *sketch-fields*
+  '(:applied :paid :opened :tested :observed :held :declined :rivals :miss :unsupported
+    :cutoff :fuel :disabled :unverified :classes :reused :jumps :bypassed))
+
+(when (fboundp 'learn-closed-programs)
+  (setf *sketch-fields* (append *sketch-fields* '(:reviewing :reviewed))))
+
+(defun sketch-control (method)
+  (let ((tag (symbol-name method)))
+    (cond ((eq method :grid) :off)
+          ((eql 0 (search "GRID-" tag)) (intern (subseq tag 5) :keyword))
+          (t method))))
+
+(defvar *closed-programs* nil)
+(defun sketch-run-one (f intervention book budget)
+  (let* ((method (sketch-control intervention))
+         (*use-prefix-fold* (and (eq method intervention) *use-prefix-fold*))
+         (*library* nil) (*use-problem-memo* :task)
+         (*work-by-reader* (make-array 9 :initial-element 0)) (*refine-requirements* (case method ((:joint :guarded) method) (t :select)))
+         (*sketch-select* (case method ((:support :many :one :wide :closed :wide-root) (if (eq method :wide-root) :wide method)) (:single :one) (t :score)))
+         (*sketch-count* (case method ((:first :single :root :first-jump :wide :wide-root) 1) (:two 2) (:eight 8) (otherwise 4)))
+         (*sketch-sharing* (when (member method '(:shared :both :root :wide-root)) :root))
+         (*sketch-jumping* (member method '(:jump :both :first-jump)))
+         (*sketch-book* (case method ((:off :joint :guarded) nil) (:closed *closed-programs*) (t book)))
+         (*demand-meter* (make-ledger)) (*sketch-meter* (make-ledger)) (*sketch-offers* nil)
+         (account (make-ledger)) (task (rec-task f :rows))
+         (refusals (kernel-offers-refused *kernel*))
+         (out (solve-task task :budget budget :account account))
+         (p (outcome-program out)) (review (make-ledger))
+         (prop (assoc p *sketch-offers*)) (item (second prop)))
+    (assert (and (= refusals (kernel-offers-refused *kernel*))
+                 (zerop (ledger-count *sketch-meter* :unverified))
+                 (<= (+ (ledger-count *sketch-meter* :paid) (ledger-count *demand-meter* :paid))
+                     (ledger-total account))))
+    (flet ((check (frame)
+             (if p
+                 (loop for r in (task-rows (rec-task f frame))
+                       count (multiple-value-bind (y work) (run-term p (row-environment task r))
+                               (charge review :judge (max 1 work)) (cell= (cdr r) y)))
+                 0)))
+      (let ((near (check :test)) (far (check :wide)))
+        (apply #'put-row (or (getf f :case) (getf f :kind)) (getf f :id) intervention
+               (verdict out (+ near far) 192) (outcome-work out) (ledger-total account)
+               near far (ledger-total review) (outcome-winner out)
+               (ledger-count *demand-meter* :paid)
+               (or p :none) (if prop (term->sexp (sketch-body item)) :none)
+               (if prop (length (sketch-slots item)) 0)
+               (if prop (sketch-support item) 0)
+               (or (fifth prop) 0) (or (sixth prop) 0)
+               (if prop (loop for (nil . tm) in (third prop) collect (term->sexp tm)) :none)
+               (mapcar (lambda (name) (ledger-count *sketch-meter* name)) *sketch-fields*))))))
+
+(defun compare-sketches (file k n cells arms &rest teachers)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*print-pretty* nil)
+         (part (parse-integer k)) (num (parse-integer n)) (budget (parse-integer cells))
+         (methods (mapcar (lambda (x) (intern (string-upcase x) :keyword))
+                          (loop for start = 0 then (1+ i)
+                                for i = (position #\, arms :start start)
+                                collect (subseq arms start i) while i)))
+         (instances (mapcan #'read-sketch-instances teachers))
+         (closed (make-ledger))
+         (*closed-programs* (and (member :closed methods :key #'sketch-control)
+                                 (funcall 'learn-closed-programs instances closed)))
+         (ledger (make-ledger)) (book (learn-sketches instances ledger)))
+    (format *error-output* "Training cost ~d~%" (ledger-total ledger))
+    (when *closed-programs* (format *error-output* "Closed cost ~d~%" (ledger-total closed)))
+    (apply #'put-row 'suite 'id 'method 'verdict 'work 'paid 'near 'far 'judge 'winner 'demands
+           'program 'context 'slots 'support 'level 'choices 'fillings
+           (mapcar (lambda (name) (format nil "s-~(~a~)" name)) *sketch-fields*))
+    (loop for f in (read-forms file)
+          when (= (mod (1- (getf f :id)) num) part) do
+            (dolist (m methods) (sketch-run-one f m book budget))
+            (finish-output))))
+
+(defvar *only-sketch-runs* nil)
+(unless *only-sketch-runs*
+  (apply #'compare-sketches (cdr sb-ext:*posix-argv*)))

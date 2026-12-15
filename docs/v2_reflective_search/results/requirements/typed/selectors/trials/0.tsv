@@ -1,0 +1,321 @@
+suite	dictionary	i	name	verdict	work	paid	checks	size	near	far	judge	length	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	d-selected	program
+last	cold	1	example	unsolved	5000000	5000000	3877	10	0	0	0	0	off	nil	2777427	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	1	example	unsolved	5000000	5000000	65770	10	0	0	0	0	strict	nil	1997369	0	2	1312371	3183	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	1	example	unsolved	5000000	5000000	70974	10	0	0	0	0	guarded	nil	1951259	0	2	1368817	3317	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	1	example	unsolved	5000000	5000000	50825	10	0	0	0	0	joint	nil	2249312	0	4	1000423	2706	0	0	22	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	1	example	unsolved	5000000	5000000	50054	10	0	0	0	0	select	nil	2178908	0	4	1091850	1714	0	0	16	0	1	0	0	2	0	0	0	0	0	1	none
+trace	cold	1	example	unsolved	5000000	5000000	702	10	0	0	0	0	off	nil	2686939	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	1	example	unsolved	5000000	5000000	63059	10	0	0	0	0	strict	nil	2100622	0	2	878188	2450	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	1	example	unsolved	5000000	5000000	69512	10	0	0	0	0	guarded	nil	2100622	0	2	952305	2572	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	1	example	unsolved	5000000	5000000	66885	10	0	0	0	0	joint	nil	2101627	0	2	973270	2411	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	1	example	unsolved	5000000	5000000	94321	10	0	0	0	0	select	nil	2100010	0	2	1169492	2173	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	5	example	sound	368025	394710	136	10	96	96	6580	15	off	index	228356	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+last	cold	5	example	sound	419345	446030	4074	10	96	96	6580	15	strict	index	211938	0	2	68250	303	0	0	8	0	2	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+last	cold	5	example	sound	420655	447340	3937	10	96	96	6580	15	guarded	index	212427	0	2	69071	293	0	0	8	0	2	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+last	cold	5	example	sound	658240	684925	7972	10	96	96	6580	15	joint	index	246081	0	4	146971	571	0	0	17	0	2	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+last	cold	5	example	underdetermined-with-a-fit	165708	170646	1167	10	96	96	4248	11	select	fold	78999	1074	4	17609	71	1	1	10	0	0	0	0	2	0	1	26	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+trace	cold	5	example	sound	193729	198193	949	10	96	96	4248	11	off	scan	108290	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+trace	cold	5	example	sound	214939	219403	2837	10	96	96	4248	11	strict	scan	101642	0	2	27948	176	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+trace	cold	5	example	sound	215479	219943	2817	10	96	96	4248	11	guarded	scan	101858	0	2	28272	174	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+trace	cold	5	example	sound	198964	203428	2421	10	96	96	4248	11	joint	scan	92047	0	2	28091	139	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+trace	cold	5	example	sound	201477	205941	2499	10	96	96	4248	11	select	scan	91089	0	2	31454	129	0	0	8	0	2	0	0	0	0	0	0	0	0	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+last	cold	9	example	unsolved	5000000	5000000	2650	10	0	0	0	0	off	nil	3014594	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	9	example	unsolved	5000000	5000000	79696	10	0	0	0	0	strict	nil	1967355	0	2	1537993	4030	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	9	example	unsolved	5000000	5000000	86633	10	0	0	0	0	guarded	nil	1967355	0	2	1567335	4097	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	9	example	unsolved	5000000	5000000	56507	10	0	0	0	0	joint	nil	2344692	0	4	1054374	3125	0	0	24	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	9	example	underdetermined-with-a-fit	3154156	3165648	31678	10	95	94	5536	13	select	fold	1441491	2215	4	558340	1418	1	1	15	0	1	0	0	2	0	1	6057	1	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	9	example	underdetermined-with-a-fit	3355593	3367085	974	10	95	94	5536	13	off	scan	1800470	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	9	example	underdetermined-with-a-fit	4248664	4260156	42443	10	95	94	5536	13	strict	scan	1889704	0	2	691812	2623	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	9	example	underdetermined-with-a-fit	4298484	4309976	44885	10	95	94	5536	13	guarded	scan	1889562	0	2	741915	2721	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	9	example	underdetermined-with-a-fit	3440675	3452167	36269	10	95	94	5536	13	joint	scan	1534007	0	2	650168	2458	0	0	9	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	9	example	underdetermined-with-a-fit	4122921	4134413	32870	10	95	94	5536	13	select	scan	1851310	0	2	617652	1856	0	0	14	0	0	0	0	0	0	0	0	0	0	1	(scan (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+last	cold	13	example	unsolved	5000000	5000000	2514	10	0	0	0	0	off	nil	2960645	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	78936	10	0	0	0	0	strict	nil	1933688	0	2	1536919	4006	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	80110	10	0	0	0	0	guarded	nil	1922818	0	2	1556013	4082	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	60827	10	0	0	0	0	joint	nil	2229173	0	4	1181952	3372	0	0	23	0	4	0	0	0	0	0	0	0	0	0	none
+last	cold	13	example	sound	1943370	1948978	8730	10	96	96	5536	13	select	fold	820944	2192	4	166476	468	1	1	14	0	0	0	0	2	0	1	4998	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+trace	cold	13	example	sound	3460281	3471432	878	10	96	96	5536	13	off	scan	1865360	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+trace	cold	13	example	sound	4353068	4364219	40702	10	96	96	5536	13	strict	scan	1966373	0	2	676974	2457	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+trace	cold	13	example	sound	4398879	4410030	42683	10	96	96	5536	13	guarded	scan	1964391	0	2	724871	2550	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+trace	cold	13	example	sound	3864915	3876066	38983	10	96	96	5536	13	joint	scan	1816925	0	2	719055	2711	0	0	10	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+trace	cold	13	example	sound	4223585	4234736	30786	10	96	96	5536	13	select	scan	1920984	0	2	607786	1676	0	0	14	0	0	0	0	0	0	0	0	0	0	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+last	cold	17	example	impostor	81565	81913	152	10	91	96	4632	12	off	index	41523	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))
+last	cold	17	example	impostor	71312	71660	904	10	91	96	4632	12	strict	index	31579	0	2	11571	80	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))
+last	cold	17	example	impostor	71591	71939	904	10	91	96	4632	12	guarded	index	31605	0	2	11824	80	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))
+last	cold	17	example	impostor	90667	91015	1013	10	91	96	4632	12	joint	index	35155	0	3	17220	91	0	0	8	0	1	0	0	0	0	0	0	0	0	0	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))
+last	cold	17	example	impostor	90169	90517	725	10	91	96	4632	12	select	index	37486	0	3	13655	42	0	0	9	0	2	0	0	1	0	0	0	0	0	1	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))
+trace	cold	17	example	sound	152947	157191	696	10	96	96	4056	9	off	scan	77605	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+trace	cold	17	example	sound	236667	240911	3118	10	96	96	4056	9	strict	scan	114333	0	2	31970	192	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+trace	cold	17	example	sound	237207	241451	3098	10	96	96	4056	9	guarded	scan	114549	0	2	32294	189	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+trace	cold	17	example	sound	219285	223529	2706	10	96	96	4056	9	joint	scan	96508	0	2	32413	145	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+trace	cold	17	example	sound	213611	217855	2456	10	96	96	4056	9	select	scan	97487	0	2	25652	124	0	0	7	0	2	0	0	0	0	0	0	0	0	1	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+last	cold	21	example	impostor	3550438	3557719	2794	10	89	87	1704	19	off	leaf	2070271	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= (length xs) (try (at xs (+ 1 1)) 0)) (length xs) (at xs (- (length xs) 1)))
+last	cold	21	example	impostor	3673785	3681066	54260	10	89	87	1704	19	strict	leaf	1539981	0	2	1009942	2759	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (= (length xs) (try (at xs (+ 1 1)) 0)) (length xs) (at xs (- (length xs) 1)))
+last	cold	21	example	impostor	3697457	3704738	61583	10	89	87	1704	19	guarded	leaf	1523982	0	2	1049613	2886	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (= (length xs) (try (at xs (+ 1 1)) 0)) (length xs) (at xs (- (length xs) 1)))
+last	cold	21	example	impostor	3890786	3898067	48443	10	89	87	1704	19	joint	leaf	1659436	0	4	829385	2666	0	0	23	0	1	0	0	0	0	0	0	0	0	0	(if (= (length xs) (try (at xs (+ 1 1)) 0)) (length xs) (at xs (- (length xs) 1)))
+last	cold	21	example	sound	2042201	2053299	15963	10	96	96	5536	13	select	fold	806765	2410	4	256579	552	1	1	14	0	0	0	0	2	0	1	9178	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- v0 v1)) v0 v1)) xs)
+trace	cold	21	example	unsolved	5000000	5000000	652	10	0	0	0	0	off	nil	2665333	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	21	example	unsolved	5000000	5000000	45146	10	0	0	0	0	strict	nil	2377324	0	2	689828	2487	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	21	example	unsolved	5000000	5000000	48219	10	0	0	0	0	guarded	nil	2336790	0	2	741658	2583	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	21	example	unsolved	5000000	5000000	58086	10	0	0	0	0	joint	nil	2240226	0	2	864030	3140	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	21	example	unsolved	5000000	5000000	51220	10	0	0	0	0	select	nil	2346528	0	2	726770	1922	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	25	example	impostor	3684092	3690652	2650	8	48	32	1482	24	off	leaf	2191421	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	25	example	impostor	3809533	3816093	55810	8	48	32	1482	24	strict	leaf	1639237	0	2	1041016	2844	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	25	example	impostor	3832545	3839105	63363	8	48	32	1482	24	guarded	leaf	1622839	0	2	1080426	2972	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	25	example	impostor	3996864	4003424	47140	8	48	32	1482	24	joint	leaf	1745204	0	4	849373	2679	0	0	23	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	25	example	impostor	3054922	3071451	31151	8	88	89	5536	13	select	fold	1383006	2289	4	548929	1390	1	1	15	0	1	0	0	2	0	1	8472	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+trace	cold	25	example	sound	5000000	5048058	732	8	96	96	6410	15	off	scan	2897807	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (* v0 v1)) (+ v0 (/ 0 v0)) v1)) xs)
+trace	cold	25	example	sound	5000000	5048058	42201	8	96	96	6410	15	strict	scan	2347232	0	2	691812	2623	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (* v0 v1)) (+ v0 (/ 0 v0)) v1)) xs)
+trace	cold	25	example	sound	5000000	5048058	44643	8	96	96	6410	15	guarded	scan	2347232	0	2	741915	2721	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (* v0 v1)) (+ v0 (/ 0 v0)) v1)) xs)
+trace	cold	25	example	sound	5000000	5048058	45700	8	96	96	6410	15	joint	scan	2347232	0	2	810075	3272	0	0	10	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (* v0 v1)) (+ v0 (/ 0 v0)) v1)) xs)
+trace	cold	25	example	sound	5000000	5048058	32628	8	96	96	6410	15	select	scan	2381576	0	2	617662	1856	0	0	14	0	0	0	0	0	0	0	0	0	0	1	(scan 0 (lambda (v0 v1) (if (< v0 (* v0 v1)) (+ v0 (/ 0 v0)) v1)) xs)
+last	cold	29	example	unsolved	5000000	5000000	2608	10	0	0	0	0	off	nil	3049401	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	29	example	unsolved	5000000	5000000	81285	10	0	0	0	0	strict	nil	1996544	0	2	1594556	4142	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	29	example	unsolved	5000000	5000000	86643	10	0	0	0	0	guarded	nil	1968069	0	2	1623031	4213	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	29	example	unsolved	5000000	5000000	59862	10	0	0	0	0	joint	nil	2388103	0	4	1153553	3353	0	0	23	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	29	example	underdetermined-with-a-fit	2869449	2881365	28796	10	87	89	5536	13	select	fold	1274996	2192	4	514608	1312	1	1	15	0	1	0	0	2	0	1	5148	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	29	example	unsolved	5000000	5000000	394	10	0	0	0	0	off	nil	2564482	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	29	example	unsolved	5000000	5000000	41863	10	0	0	0	0	strict	nil	2340649	0	2	691812	2623	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	29	example	unsolved	5000000	5000000	44305	10	0	0	0	0	guarded	nil	2307270	0	2	741915	2721	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	29	example	unsolved	5000000	5000000	45362	10	0	0	0	0	joint	nil	2255157	0	2	810075	3272	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	29	example	unsolved	5000000	5000000	32290	10	0	0	0	0	select	nil	2412196	0	2	617655	1856	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	33	example	unsolved	5000000	5000000	5468	10	0	0	0	0	off	leaf	2895199	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	33	example	unsolved	5000000	5000000	68400	10	0	0	0	0	strict	nil	2006412	0	2	1344904	3264	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	33	example	unsolved	5000000	5000000	74494	10	0	0	0	0	guarded	nil	1966413	0	2	1406135	3414	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	33	example	unsolved	5000000	5000000	50594	10	0	0	0	0	joint	nil	2306038	0	4	975102	2648	0	0	22	0	3	0	0	0	0	0	0	0	0	0	none
+last	cold	33	example	unsolved	5000000	5000000	45103	10	0	0	0	0	select	nil	2323679	0	4	944889	1710	0	0	16	0	0	0	0	2	0	0	0	0	0	1	none
+trace	cold	33	example	unsolved	5000000	5000000	694	10	0	0	0	0	off	nil	2850039	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	33	example	unsolved	5000000	5000000	54169	10	0	0	0	0	strict	nil	2364544	0	2	755174	2183	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	33	example	unsolved	5000000	5000000	53067	10	0	0	0	0	guarded	nil	2407880	0	2	702940	1981	0	0	10	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	33	example	unsolved	5000000	5000000	62704	10	0	0	0	0	joint	nil	2316889	0	2	820525	2148	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	33	example	unsolved	5000000	5000000	78996	10	0	0	0	0	select	nil	2209435	0	2	955849	1768	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	37	example	impostor	1357410	1363917	2650	8	82	89	1516	18	off	leaf	728249	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (- (at xs 1) (at xs 0))) (length xs) (at xs (- (length xs) 1)))
+last	cold	37	example	impostor	1709456	1715963	10699	8	82	89	1516	18	strict	leaf	859743	0	2	176620	739	0	0	10	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (- (at xs 1) (at xs 0))) (length xs) (at xs (- (length xs) 1)))
+last	cold	37	example	impostor	1732468	1738975	11191	8	82	89	1516	18	guarded	leaf	867649	0	2	188126	761	0	0	10	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (- (at xs 1) (at xs 0))) (length xs) (at xs (- (length xs) 1)))
+last	cold	37	example	impostor	1939769	1946276	16473	8	82	89	1516	18	joint	leaf	858947	0	4	294748	1106	0	0	20	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (- (at xs 1) (at xs 0))) (length xs) (at xs (- (length xs) 1)))
+last	cold	37	example	impostor	1702303	1708810	18193	8	82	89	1516	18	select	leaf	795978	0	4	245092	588	0	0	14	0	1	0	0	2	0	0	0	0	0	1	(if (= 1 (- (at xs 1) (at xs 0))) (length xs) (at xs (- (length xs) 1)))
+trace	cold	37	example	sound	3312451	3334947	1568	8	96	96	5536	13	off	scan	1800116	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 1)) v0 v1)) xs)
+trace	cold	37	example	sound	4074796	4097292	41747	8	96	96	5536	13	strict	scan	1818486	0	2	648468	2320	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 1)) v0 v1)) xs)
+trace	cold	37	example	sound	4129886	4152382	44974	8	96	96	5536	13	guarded	scan	1819969	0	2	701088	2426	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 1)) v0 v1)) xs)
+trace	cold	37	example	sound	3362061	3384557	41628	8	96	96	5536	13	joint	scan	1516547	0	2	650201	2284	0	0	9	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 1)) v0 v1)) xs)
+trace	cold	37	example	sound	3938431	3960927	38005	8	96	96	5536	13	select	scan	1797659	0	2	560685	1613	0	0	14	0	0	0	0	0	0	0	0	0	0	1	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 1)) v0 v1)) xs)
+last	cold	41	example	unsolved	5000000	5000000	19686	10	0	0	0	0	off	nil	3117730	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	41	example	unsolved	5000000	5000000	65884	10	0	0	0	0	strict	nil	2183089	0	2	1326041	3266	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	41	example	unsolved	5000000	5000000	69705	10	0	0	0	0	guarded	nil	2147718	0	2	1376676	3397	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	41	example	unsolved	5000000	5000000	53412	10	0	0	0	0	joint	nil	2435252	0	4	1067018	2831	0	0	22	0	3	0	0	0	0	0	0	0	0	0	none
+last	cold	41	example	sound	4917917	4923557	34325	10	96	96	5536	13	select	fold	2314082	2413	4	765811	1456	1	1	15	0	0	0	0	2	0	1	12145	0	0	1	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+trace	cold	41	example	unsolved	5000000	5000000	478	10	0	0	0	0	off	nil	2684771	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	41	example	unsolved	5000000	5000000	43690	10	0	0	0	0	strict	nil	2375329	0	2	725819	2146	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	41	example	unsolved	5000000	5000000	41775	10	0	0	0	0	guarded	nil	2403185	0	2	692264	1995	0	0	10	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	41	example	unsolved	5000000	5000000	42951	10	0	0	0	0	joint	nil	2368279	0	2	733702	2067	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	41	example	unsolved	5000000	5000000	52146	10	0	0	0	0	select	nil	2266297	0	2	868436	1698	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	45	example	solved-with-residual	5000000	5004560	6314	10	74	64	960	11	off	leaf	2930212	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (- 1 (try (/ 0 (at xs 1)) 1)))
+last	cold	45	example	solved-with-residual	5000000	5004560	67904	10	74	64	960	11	strict	leaf	2049790	0	2	1334504	3229	0	0	12	0	1	0	0	0	0	0	0	0	0	0	(at xs (- 1 (try (/ 0 (at xs 1)) 1)))
+last	cold	45	example	solved-with-residual	5000000	5004560	73713	10	74	64	960	11	guarded	leaf	2003717	0	2	1395905	3376	0	0	12	0	1	0	0	0	0	0	0	0	0	0	(at xs (- 1 (try (/ 0 (at xs 1)) 1)))
+last	cold	45	example	solved-with-residual	5000000	5004560	51707	10	74	64	960	11	joint	leaf	2336018	0	4	991768	2676	0	0	21	0	2	0	0	0	0	0	0	0	0	0	(at xs (- 1 (try (/ 0 (at xs 1)) 1)))
+last	cold	45	example	solved-with-residual	5000000	5004560	45669	10	74	64	960	11	select	leaf	2361152	0	4	947822	1711	0	0	16	0	0	0	0	2	0	0	0	0	0	1	(at xs (- 1 (try (/ 0 (at xs 1)) 1)))
+trace	cold	45	example	unsolved	5000000	5000000	35988	10	0	0	0	0	off	nil	3089095	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	45	example	unsolved	5000000	5000000	98270	10	0	0	0	0	strict	nil	2501690	0	21	939536	3087	0	0	55	0	3	0	0	0	0	0	0	0	0	0	none
+trace	cold	45	example	unsolved	5000000	5000000	100949	10	0	0	0	0	guarded	nil	2470310	0	21	970934	3099	0	0	54	0	4	0	0	0	0	0	0	0	0	0	none
+trace	cold	45	example	unsolved	5000000	5000000	91140	10	0	0	0	0	joint	nil	2682705	0	21	824935	2557	0	0	51	0	2	0	0	0	0	0	0	0	0	0	none
+trace	cold	45	example	unsolved	5000000	5000000	113298	10	0	0	0	0	select	nil	2363636	0	21	1087182	2483	0	0	81	0	2	0	0	0	0	0	0	0	0	9	none
+last	cold	49	example	unsolved	5000000	5000000	19165	8	0	0	0	0	off	nil	3006267	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	69147	8	0	0	0	0	strict	nil	2092239	0	2	1361509	3326	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	74535	8	0	0	0	0	guarded	nil	2047772	0	2	1418152	3475	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	55250	8	0	0	0	0	joint	nil	2353573	0	4	1086223	2862	0	0	22	0	3	0	0	0	0	0	0	0	0	0	none
+last	cold	49	example	sound	1166819	1171239	12506	8	96	96	4248	11	select	fold	514660	1170	4	222938	634	1	1	12	0	0	0	0	2	0	1	4091	0	0	1	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+trace	cold	49	example	sound	198965	207750	1000	8	96	96	4248	11	off	scan	112588	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+trace	cold	49	example	sound	203424	212209	3860	8	96	96	4248	11	strict	scan	94540	0	2	28811	125	0	0	4	0	2	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+trace	cold	49	example	sound	203628	212413	3814	8	96	96	4248	11	guarded	scan	94603	0	2	28952	124	0	0	4	0	2	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+trace	cold	49	example	sound	205704	214489	3670	8	96	96	4248	11	joint	scan	94445	0	2	31186	102	0	0	4	0	2	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+trace	cold	49	example	sound	206675	215460	2794	8	96	96	4248	11	select	scan	96773	0	2	24331	83	0	0	7	0	1	0	0	0	0	0	0	0	0	1	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+last	cold	53	example	sound	339358	388219	204	8	96	96	8232	20	off	index	209477	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+last	cold	53	example	sound	367729	416590	3115	8	96	96	8232	20	strict	index	187150	0	2	50113	224	0	0	7	0	1	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+last	cold	53	example	sound	368741	417602	3192	8	96	96	8232	20	guarded	index	187367	0	2	50748	220	0	0	7	0	1	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+last	cold	53	example	sound	489074	537935	6017	8	96	96	8232	20	joint	index	233428	0	4	106997	372	0	0	17	0	4	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 v0))))))
+last	cold	53	example	sound	402074	410653	2099	8	96	96	4248	11	select	fold	199831	1209	4	31894	86	1	1	10	0	0	0	0	2	0	1	4511	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	53	example	sound	205113	214001	1444	8	96	96	4248	11	off	scan	111601	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	53	example	sound	233061	241949	4064	8	96	96	4248	11	strict	scan	108810	0	2	31743	181	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	53	example	sound	233475	242363	4044	8	96	96	4248	11	guarded	scan	108900	0	2	32067	179	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	53	example	sound	212182	221070	3715	8	96	96	4248	11	joint	scan	96632	0	2	32117	132	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	53	example	sound	209703	218591	3270	8	96	96	4248	11	select	scan	100893	0	2	23746	108	0	0	7	0	1	0	0	0	0	0	0	0	0	1	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+last	cold	57	example	unsolved	5000000	5000000	2650	10	0	0	0	0	off	nil	3031099	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	57	example	unsolved	5000000	5000000	80048	10	0	0	0	0	strict	nil	1981640	0	2	1541433	4049	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	57	example	unsolved	5000000	5000000	86687	10	0	0	0	0	guarded	nil	1971125	0	2	1570776	4100	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	57	example	unsolved	5000000	5000000	56687	10	0	0	0	0	joint	nil	2357115	0	4	1059916	3135	0	0	24	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	57	example	impostor	3209648	3220831	35560	10	91	96	5536	13	select	fold	1461325	2265	4	598259	1485	1	1	15	0	1	0	0	2	0	1	5376	0	0	1	(fold (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	57	example	impostor	3327191	3338498	870	10	90	95	5536	13	off	scan	1797755	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	57	example	impostor	3990991	4002298	39441	10	90	95	5536	13	strict	scan	1795087	0	2	648751	2431	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	57	example	impostor	4039409	4050716	41719	10	90	95	5536	13	guarded	scan	1795087	0	2	698140	2535	0	0	11	0	0	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	57	example	impostor	3262370	3273677	34215	10	90	95	5536	13	joint	scan	1399784	0	2	614562	2368	0	0	9	0	1	0	0	0	0	0	0	0	0	0	(scan (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+trace	cold	57	example	impostor	3892880	3904187	28796	10	90	95	5536	13	select	scan	1795081	0	2	568495	1658	0	0	14	0	0	0	0	0	0	0	0	0	0	1	(scan (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) v1) v1 v0)) xs)
+last	cold	61	example	unsolved	5000000	5000000	3496	8	0	0	0	0	off	leaf	2962558	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	68841	8	0	0	0	0	strict	leaf	2079481	0	2	1362088	3268	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	75900	8	0	0	0	0	guarded	leaf	2033564	0	2	1424413	3395	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	55648	8	0	0	0	0	joint	leaf	2325211	0	4	1079911	2776	0	0	22	0	3	0	0	0	0	0	0	0	0	0	none
+last	cold	61	example	sound	5000000	5005795	44376	8	96	96	5536	13	select	fold	2346097	2667	4	890590	1605	1	1	15	0	0	0	0	2	0	1	10984	0	0	1	(fold (at xs 1) (lambda (v0 v1) (if (= v0 (- 0 v1)) v1 v0)) xs)
+trace	cold	61	example	unsolved	5000000	5000000	598	8	0	0	0	0	off	nil	2817330	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	61	example	unsolved	5000000	5000000	43498	8	0	0	0	0	strict	nil	2454035	0	2	625258	1884	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	61	example	unsolved	5000000	5000000	47249	8	0	0	0	0	guarded	nil	2419440	0	2	678636	1979	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	61	example	unsolved	5000000	5000000	37890	8	0	0	0	0	joint	nil	2522900	0	2	534703	1541	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	61	example	unsolved	5000000	5000000	55081	8	0	0	0	0	select	nil	2385706	0	2	720774	1312	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	65	example	unsolved	5000000	5000000	2514	11	0	0	0	0	off	nil	2967375	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	65	example	unsolved	5000000	5000000	77344	11	0	0	0	0	strict	nil	1991071	0	2	1514637	3951	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	65	example	impostor	2925199	2929366	46201	11	88	94	4056	9	guarded	fold	995136	301	2	855745	2393	1	1	11	0	1	0	0	0	0	1	5178	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+last	cold	65	example	impostor	4135153	4139320	36991	11	88	94	4056	9	joint	fold	1886637	646	4	710225	2145	1	1	22	0	2	0	0	0	0	1	5180	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+last	cold	65	example	underdetermined-with-a-fit	135423	140310	1101	11	94	94	4248	11	select	fold	60112	1124	4	22196	70	1	1	10	0	0	0	0	2	0	1	5032	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+trace	cold	65	example	unsolved	5000000	5000000	324	11	0	0	0	0	off	nil	2714278	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	65	example	unsolved	5000000	5000000	40148	11	0	0	0	0	strict	nil	2367911	0	2	676974	2457	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	65	example	unsolved	5000000	5000000	42129	11	0	0	0	0	guarded	nil	2337664	0	2	724871	2550	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	65	example	unsolved	5000000	5000000	42277	11	0	0	0	0	joint	nil	2279180	0	2	791615	2858	0	0	10	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	65	example	unsolved	5000000	5000000	30232	11	0	0	0	0	select	nil	2422122	0	2	607795	1676	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	69	example	unsolved	5000000	5000000	24553	9	0	0	0	0	off	leaf	2818285	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	69	example	unsolved	5000000	5000000	69172	9	0	0	0	0	strict	leaf	1987235	0	2	1330368	3217	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	69	example	unsolved	5000000	5000000	70435	9	0	0	0	0	guarded	leaf	2056983	0	2	1255247	3095	0	0	11	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	69	example	unsolved	5000000	5000000	43159	9	0	0	0	0	joint	leaf	2436489	0	4	787458	2371	0	0	22	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	69	example	unsolved	5000000	5000000	52615	9	0	0	0	0	select	leaf	2313594	0	4	974348	1699	0	0	15	0	1	0	0	2	0	0	0	0	0	1	none
+trace	cold	69	example	unsolved	5000000	5000000	2730	9	0	0	0	0	off	nil	2135016	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	69	example	unsolved	5000000	5000000	75919	9	0	0	0	0	strict	nil	2122875	0	6	952800	2785	0	0	19	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	69	example	unsolved	5000000	5000000	82080	9	0	0	0	0	guarded	nil	2124412	0	6	1021682	2881	0	0	18	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	69	example	unsolved	5000000	5000000	76478	9	0	0	0	0	joint	nil	2125105	0	6	967881	2493	0	0	15	0	3	0	0	0	0	0	0	0	0	0	none
+trace	cold	69	example	unsolved	5000000	5000000	109845	9	0	0	0	0	select	nil	1988334	0	6	1177846	2277	0	0	25	0	1	0	0	0	0	0	0	0	0	3	none
+last	cold	73	example	impostor	3684092	3690652	2650	9	61	50	1482	24	off	leaf	2191421	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	73	example	impostor	3809533	3816093	55810	9	61	50	1482	24	strict	leaf	1639237	0	2	1041016	2844	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	73	example	impostor	3832545	3839105	63363	9	61	50	1482	24	guarded	leaf	1622839	0	2	1080426	2972	0	0	12	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	73	example	impostor	3996864	4003424	47140	9	61	50	1482	24	joint	leaf	1745204	0	4	849373	2679	0	0	23	0	2	0	0	0	0	0	0	0	0	0	(if (< 1 (- 0 (at xs 0))) (at xs (- 0 (/ (length xs) (at xs 0)))) (at xs (- (length xs) 1)))
+last	cold	73	example	impostor	3054922	3071451	31151	9	73	57	5536	13	select	fold	1383006	2289	4	548929	1390	1	1	15	0	1	0	0	2	0	1	8472	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+trace	cold	73	example	unsolved	5000000	5000000	602	9	0	0	0	0	off	nil	2614301	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	73	example	unsolved	5000000	5000000	44589	9	0	0	0	0	strict	nil	2419150	0	2	698944	2635	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	73	example	unsolved	5000000	5000000	47593	9	0	0	0	0	guarded	nil	2374100	0	2	750618	2740	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	73	example	unsolved	5000000	5000000	53345	9	0	0	0	0	joint	nil	2298264	0	2	853272	3322	0	0	10	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	73	example	unsolved	5000000	5000000	35136	9	0	0	0	0	select	nil	2494592	0	2	623484	1868	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	77	example	impostor	2613	3685	0	9	90	95	576	6	off	index	706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+last	cold	77	example	impostor	2613	3685	0	9	90	95	576	6	strict	index	706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+last	cold	77	example	impostor	2613	3685	0	9	90	95	576	6	guarded	index	706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+last	cold	77	example	impostor	2613	3685	0	9	90	95	576	6	joint	index	706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+last	cold	77	example	impostor	2623	3695	0	9	90	95	576	6	select	index	711	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+trace	cold	77	example	solved-with-residual	5000000	5000415	876	9	81	81	192	1	off	leaf	2473252	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+trace	cold	77	example	solved-with-residual	5000000	5000415	25423	9	81	81	192	1	strict	leaf	2424484	0	4	407491	1489	0	0	15	0	0	0	0	0	0	0	0	0	0	0	xs
+trace	cold	77	example	solved-with-residual	5000000	5000415	26962	9	81	81	192	1	guarded	leaf	2424484	0	4	442056	1552	0	0	15	0	0	0	0	0	0	0	0	0	0	0	xs
+trace	cold	77	example	solved-with-residual	5000000	5000415	41313	9	81	81	192	1	joint	leaf	2419509	0	4	704306	2261	0	0	13	0	2	0	0	0	0	0	0	0	0	0	xs
+trace	cold	77	example	solved-with-residual	5000000	5000415	26432	9	81	81	192	1	select	leaf	2424484	0	4	462158	844	0	0	22	0	0	0	0	0	0	0	0	0	0	2	xs
+last	cold	81	example	solved-with-residual	5000000	5001459	11950	11	89	76	929	11	off	leaf	2801880	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(try (at xs (at xs (at xs 0))) (at xs 0))
+last	cold	81	example	solved-with-residual	5000000	5001459	66270	11	89	76	929	11	strict	leaf	1990182	0	2	1318177	3204	0	0	12	0	1	0	0	0	0	0	0	0	0	0	(try (at xs (at xs (at xs 0))) (at xs 0))
+last	cold	81	example	solved-with-residual	5000000	5001459	71489	11	89	76	929	11	guarded	leaf	1944152	0	2	1374623	3345	0	0	12	0	1	0	0	0	0	0	0	0	0	0	(try (at xs (at xs (at xs 0))) (at xs 0))
+last	cold	81	example	solved-with-residual	5000000	5001459	52032	11	89	76	929	11	joint	leaf	2231789	0	4	1023999	2747	0	0	22	0	2	0	0	0	0	0	0	0	0	0	(try (at xs (at xs (at xs 0))) (at xs 0))
+last	cold	81	example	solved-with-residual	5000000	5001459	50420	11	89	76	929	11	select	leaf	2169291	0	4	1106038	1724	0	0	16	0	1	0	0	2	0	0	0	0	0	1	(try (at xs (at xs (at xs 0))) (at xs 0))
+trace	cold	81	example	unsolved	5000000	5000000	678	11	0	0	0	0	off	nil	2563025	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	81	example	unsolved	5000000	5000000	62539	11	0	0	0	0	strict	nil	2126641	0	2	871454	2436	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	81	example	unsolved	5000000	5000000	68994	11	0	0	0	0	guarded	nil	2066861	0	2	946759	2563	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	81	example	unsolved	5000000	5000000	68957	11	0	0	0	0	joint	nil	2037259	0	2	1002988	2519	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	81	example	unsolved	5000000	5000000	87310	11	0	0	0	0	select	nil	2036391	0	2	1109605	2117	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	85	example	unsolved	5000000	5000000	12087	9	0	0	0	0	off	nil	2898873	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	68286	9	0	0	0	0	strict	nil	2028994	0	2	1339343	3278	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	73656	9	0	0	0	0	guarded	nil	1981200	0	2	1395986	3427	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	52172	9	0	0	0	0	joint	nil	2299342	0	4	1011086	2746	0	0	22	0	3	0	0	0	0	0	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	49257	9	0	0	0	0	select	nil	2208926	0	4	1127598	1762	0	0	16	0	1	0	0	2	0	0	0	0	0	1	none
+trace	cold	85	example	unsolved	5000000	5000000	510	9	0	0	0	0	off	nil	2590997	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	85	example	unsolved	5000000	5000000	54884	9	0	0	0	0	strict	nil	2285149	0	2	862997	2479	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	85	example	unsolved	5000000	5000000	59395	9	0	0	0	0	guarded	nil	2234540	0	2	932461	2600	0	0	11	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	85	example	unsolved	5000000	5000000	60179	9	0	0	0	0	joint	nil	2157822	0	2	1032421	2755	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+trace	cold	85	example	unsolved	5000000	5000000	67240	9	0	0	0	0	select	nil	2132696	0	2	1066147	2131	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+last	cold	89	example	unsolved	5000000	5000000	119108	9	0	0	0	0	off	leaf	3161836	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	89	example	unsolved	5000000	5000000	137580	9	0	0	0	0	strict	leaf	2185048	0	2	1230222	3209	0	0	11	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	89	example	unsolved	5000000	5000000	139346	9	0	0	0	0	guarded	leaf	2169876	0	2	1253454	3219	0	0	11	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	89	example	unsolved	5000000	5000000	127045	9	0	0	0	0	joint	leaf	2454811	0	4	916455	2490	0	0	18	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	89	example	impostor	3751722	3758241	81770	9	75	61	6562	14	select	fold	1675761	3091	4	639780	1034	1	1	15	0	0	0	0	2	0	1	271	0	0	1	(fold (at xs 0) (lambda (v0 v1) (try (at xs (+ v1 v1)) (at xs 0))) xs)
+trace	cold	89	example	unsolved	5000000	5000000	1626	9	0	0	0	0	off	nil	2434200	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	89	example	unsolved	5000000	5000000	71175	9	0	0	0	0	strict	nil	2032670	0	6	971168	2952	0	0	21	0	2	0	0	0	0	0	0	0	0	0	none
+trace	cold	89	example	unsolved	5000000	5000000	64359	9	0	0	0	0	guarded	nil	2032670	0	6	825620	2479	0	0	20	0	2	0	0	0	0	0	0	0	0	0	none
+trace	cold	89	example	unsolved	5000000	5000000	74710	9	0	0	0	0	joint	nil	2033502	0	6	1087811	2939	0	0	19	0	3	0	0	0	0	0	0	0	0	0	none
+trace	cold	89	example	unsolved	5000000	5000000	93302	9	0	0	0	0	select	nil	2033401	0	6	1182215	2417	0	0	30	0	2	0	0	0	0	0	0	0	0	3	none
+last	cold	93	example	impostor	2706112	2709547	46376	11	85	83	1141	13	off	leaf	1535940	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+last	cold	93	example	impostor	3947600	3951035	107489	11	85	83	1141	13	strict	leaf	1535768	0	2	1241688	3239	0	0	11	0	1	0	0	0	0	0	0	0	0	0	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+last	cold	93	example	impostor	3970832	3974267	110378	11	85	83	1141	13	guarded	leaf	1535768	0	2	1264920	3249	0	0	11	0	1	0	0	0	0	0	0	0	0	0	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+last	cold	93	example	impostor	3142246	3145681	70532	11	85	83	1141	13	joint	leaf	1473368	0	4	500048	1637	0	0	18	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+last	cold	93	example	impostor	4077135	4080570	101902	11	85	83	1141	13	select	leaf	1535768	0	4	1371217	1621	0	0	15	0	1	0	0	2	0	0	0	0	0	1	(if (= 1 (at xs (- (length xs) 1))) 0 (at xs 0))
+trace	cold	93	example	unsolved	5000000	5000000	2676	11	0	0	0	0	off	nil	2303606	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	93	example	unsolved	5000000	5000000	78445	11	0	0	0	0	strict	nil	2155698	0	10	1044379	3309	0	0	31	0	4	0	0	0	0	0	0	0	0	0	none
+trace	cold	93	example	unsolved	5000000	5000000	72459	11	0	0	0	0	guarded	nil	2223399	0	10	914904	2886	0	0	31	0	3	0	0	0	0	0	0	0	0	0	none
+trace	cold	93	example	unsolved	5000000	5000000	74586	11	0	0	0	0	joint	nil	2146883	0	10	1071432	3079	0	0	30	0	4	0	0	0	0	0	0	0	0	0	none
+trace	cold	93	example	unsolved	5000000	5000000	101956	11	0	0	0	0	select	nil	1930798	0	10	1289227	2775	0	0	47	0	3	0	0	0	0	0	0	0	0	5	none
+last	cold	97	example	unsolved	5000000	5000000	3113	8	0	0	0	0	off	nil	3159821	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	97	example	unsolved	5000000	5000000	66813	8	0	0	0	0	strict	nil	2350806	0	2	1277611	2908	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	97	example	sound	3523342	3527530	37641	8	96	96	4056	9	guarded	fold	1576591	342	2	693114	1783	1	1	11	0	1	0	0	0	0	1	6135	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+last	cold	97	example	sound	3815418	3819606	51098	8	96	96	4056	9	joint	fold	1537715	752	4	1034196	2684	1	1	22	0	3	0	0	0	0	1	6202	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+last	cold	97	example	underdetermined-with-a-fit	574626	579595	5341	8	88	96	4248	11	select	fold	259660	1235	4	93982	313	1	1	11	0	1	0	0	2	0	1	5901	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+trace	cold	97	example	sound	145766	149946	757	8	96	96	4056	9	off	scan	74620	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) xs)
+trace	cold	97	example	sound	146440	150620	833	8	96	96	4056	9	strict	scan	73616	0	1	1720	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) xs)
+trace	cold	97	example	sound	146500	150680	833	8	96	96	4056	9	guarded	scan	73631	0	1	1765	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) xs)
+trace	cold	97	example	sound	146958	151138	807	8	96	96	4056	9	joint	scan	73746	0	1	2108	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) xs)
+trace	cold	97	example	sound	146544	150724	833	8	96	96	4056	9	select	scan	73642	0	1	1776	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) xs)
+last	cold	101	example	unsolved	5000000	5000000	3162	10	0	0	0	0	off	nil	3214632	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	101	example	unsolved	5000000	5000000	87269	10	0	0	0	0	strict	nil	2007384	0	2	1701515	3361	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	101	example	unsolved	5000000	5000000	80300	10	0	0	0	0	guarded	nil	2363657	0	2	1302586	3083	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	101	example	unsolved	5000000	5000000	50895	10	0	0	0	0	joint	nil	2436257	0	4	958421	2371	0	0	22	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	101	example	underdetermined-with-a-fit	1310546	1316574	8554	10	91	96	5536	13	select	fold	574115	2212	4	161906	391	1	1	14	0	0	0	0	2	0	1	5965	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v0 v1)) xs)
+trace	cold	101	example	unsolved	5000000	5000000	15708	10	0	0	0	0	off	nil	2670035	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	101	example	unsolved	5000000	5000000	41022	10	0	0	0	0	strict	nil	2668925	0	1	419898	1286	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	101	example	unsolved	5000000	5000000	43102	10	0	0	0	0	guarded	nil	2663115	0	1	449382	1377	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	101	example	unsolved	5000000	5000000	52867	10	0	0	0	0	joint	nil	2431199	0	1	694089	2076	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	101	example	unsolved	5000000	5000000	43102	10	0	0	0	0	select	nil	2663091	0	1	449405	1377	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	105	example	unsolved	5000000	5000000	10054	8	0	0	0	0	off	leaf	3255632	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	105	example	unsolved	5000000	5000000	47450	8	0	0	0	0	strict	leaf	2668136	0	2	855737	2103	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	105	example	unsolved	5000000	5000000	48767	8	0	0	0	0	guarded	leaf	2770338	0	2	753265	1886	0	0	12	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	105	example	unsolved	5000000	5000000	56597	8	0	0	0	0	joint	leaf	2603353	0	5	927161	2365	0	0	29	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	105	example	underdetermined-with-a-fit	3263966	3275977	27931	8	88	96	5536	13	select	fold	1528415	2204	5	554147	1279	1	1	15	0	1	0	0	3	0	1	5179	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	105	example	sound	1736076	1746813	3192	8	96	96	5344	11	off	scan	877595	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	105	example	sound	4225755	4236492	36234	8	96	96	5344	11	strict	scan	2069415	0	1	378091	1087	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	105	example	sound	4280657	4291394	38094	8	96	96	5344	11	guarded	scan	2089899	0	1	405524	1166	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	105	example	sound	2258167	2268904	30188	8	96	96	5344	11	joint	scan	877595	0	1	522091	1383	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+trace	cold	105	example	sound	4280687	4291424	38094	8	96	96	5344	11	select	scan	2089896	0	1	405535	1166	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) v0 v1)) xs)
+last	cold	109	example	unsolved	5000000	5000000	72600	10	0	0	0	0	off	nil	3625259	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	109	example	unsolved	5000000	5000000	120568	10	0	0	0	0	strict	nil	2472353	0	2	1231142	2248	0	0	7	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	109	example	unsolved	5000000	5000000	136328	10	0	0	0	0	guarded	nil	2445960	0	2	1265639	2673	0	0	7	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	109	example	unsolved	5000000	5000000	122862	10	0	0	0	0	joint	nil	2625906	0	3	1072098	2310	0	0	8	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	109	example	impostor	919381	925088	14511	10	76	86	5536	13	select	fold	399570	2450	3	102364	136	1	1	10	0	0	0	0	1	0	1	13609	0	0	1	(fold (at xs 1) (lambda (v0 v1) (if (< 0 (+ v0 v1)) v0 v1)) xs)
+trace	cold	109	example	sound	1552055	1568132	3580	10	96	96	5344	11	off	scan	786082	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+trace	cold	109	example	sound	3866800	3882877	29187	10	96	96	5344	11	strict	scan	1740987	0	1	382265	1197	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+trace	cold	109	example	sound	3922126	3938203	31454	10	96	96	5344	11	guarded	scan	1767334	0	1	409928	1281	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+trace	cold	109	example	sound	2027736	2043813	30283	10	96	96	5344	11	joint	scan	786082	0	1	475681	1413	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+trace	cold	109	example	sound	3922204	3938281	31454	10	96	96	5344	11	select	scan	1767373	0	1	409945	1281	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- 1 v1)) v1 v0)) xs)
+last	cold	113	example	unsolved	5000000	5000000	3096	8	0	0	0	0	off	nil	3174227	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	113	example	unsolved	5000000	5000000	86901	8	0	0	0	0	strict	nil	2001174	0	2	1675539	3351	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	113	example	unsolved	5000000	5000000	77754	8	0	0	0	0	guarded	nil	2381271	0	2	1242658	2995	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	113	example	unsolved	5000000	5000000	49483	8	0	0	0	0	joint	nil	2517794	0	4	941839	2360	0	0	23	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	113	example	underdetermined-with-a-fit	1382352	1388669	8805	8	78	66	5536	13	select	fold	606089	2331	4	175186	415	1	1	14	0	0	0	0	2	0	1	8153	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (+ v0 v0)) v0 v1)) xs)
+trace	cold	113	example	sound	1667595	1683734	3192	8	96	96	5344	11	off	scan	855193	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	113	example	sound	4089885	4106024	36555	8	96	96	5344	11	strict	scan	1999998	0	1	378625	1089	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	113	example	sound	4144615	4160754	38415	8	96	96	5344	11	guarded	scan	2017211	0	1	405990	1168	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	113	example	sound	2172803	2188942	29798	8	96	96	5344	11	joint	scan	855193	0	1	505208	1329	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	113	example	sound	4144733	4160872	38415	8	96	96	5344	11	select	scan	2017242	0	1	406001	1168	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+last	cold	117	example	unsolved	5000000	5000000	3162	10	0	0	0	0	off	nil	3189866	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	117	example	unsolved	5000000	5000000	86457	10	0	0	0	0	strict	nil	1992172	0	2	1685084	3327	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	117	example	unsolved	5000000	5000000	77662	10	0	0	0	0	guarded	nil	2375692	0	2	1247196	2984	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	117	example	unsolved	5000000	5000000	50895	10	0	0	0	0	joint	nil	2519735	0	4	955910	2371	0	0	22	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	117	example	underdetermined-with-a-fit	1016119	1022168	8356	10	79	95	5536	13	select	fold	471212	2341	4	164537	390	1	1	14	0	0	0	0	2	0	1	9532	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+trace	cold	117	example	sound	1653692	1669851	3528	10	96	96	5344	11	off	scan	847248	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+trace	cold	117	example	sound	4144848	4161007	41330	10	96	96	5344	11	strict	scan	2024679	0	1	419898	1286	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+trace	cold	117	example	sound	4203767	4219926	43410	10	96	96	5344	11	guarded	scan	2048214	0	1	449382	1377	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+trace	cold	117	example	sound	2156563	2172722	30319	10	96	96	5344	11	joint	scan	847248	0	1	502871	1417	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+trace	cold	117	example	sound	4203871	4220030	43410	10	96	96	5344	11	select	scan	2048223	0	1	449405	1377	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)
+last	cold	121	example	unsolved	5000000	5000000	3162	10	0	0	0	0	off	nil	3167889	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	121	example	unsolved	5000000	5000000	85119	10	0	0	0	0	strict	nil	2005074	0	2	1662448	3287	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	121	example	unsolved	5000000	5000000	98374	10	0	0	0	0	guarded	nil	1977911	0	2	1701635	3756	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	121	example	unsolved	5000000	5000000	50752	10	0	0	0	0	joint	nil	2606840	0	4	965861	2371	0	0	23	0	1	0	0	0	0	0	0	0	0	0	none
+last	cold	121	example	unsolved	5000000	5000000	68005	10	0	0	0	0	select	nil	2209867	0	4	1421521	2356	0	0	17	0	2	0	0	2	0	0	0	0	0	1	none
+trace	cold	121	example	unsolved	5000000	5000000	14016	10	0	0	0	0	off	nil	2863494	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	121	example	unsolved	5000000	5000000	36862	10	0	0	0	0	strict	nil	2521761	0	1	383157	1102	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	121	example	unsolved	5000000	5000000	39102	10	0	0	0	0	guarded	nil	2503191	0	1	412814	1185	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	121	example	unsolved	5000000	5000000	48808	10	0	0	0	0	joint	nil	2322046	0	1	651101	1846	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	121	example	unsolved	5000000	5000000	39102	10	0	0	0	0	select	nil	2503185	0	1	412825	1185	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	125	example	unsolved	5000000	5000000	3096	8	0	0	0	0	off	nil	3174227	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	125	example	unsolved	5000000	5000000	86901	8	0	0	0	0	strict	nil	2001174	0	2	1675539	3351	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	125	example	unsolved	5000000	5000000	77754	8	0	0	0	0	guarded	nil	2381271	0	2	1242658	2995	0	0	12	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	125	example	unsolved	5000000	5000000	49483	8	0	0	0	0	joint	nil	2517794	0	4	941839	2360	0	0	23	0	2	0	0	0	0	0	0	0	0	0	none
+last	cold	125	example	underdetermined-with-a-fit	1382352	1388669	8805	8	88	76	5536	13	select	fold	606089	2331	4	175186	415	1	1	14	0	0	0	0	2	0	1	8153	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (+ v0 v0)) v0 v1)) xs)
+trace	cold	125	example	impostor	1667595	1683734	3192	8	80	44	5344	11	off	scan	855193	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	125	example	impostor	4089885	4106024	36555	8	80	44	5344	11	strict	scan	1999998	0	1	378625	1089	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	125	example	impostor	4144615	4160754	38415	8	80	44	5344	11	guarded	scan	2017211	0	1	405990	1168	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	125	example	impostor	2172803	2188942	29798	8	80	44	5344	11	joint	scan	855193	0	1	505208	1329	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)
+trace	cold	125	example	impostor	4144733	4160872	38415	8	80	44	5344	11	select	scan	2017242	0	1	406001	1168	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)

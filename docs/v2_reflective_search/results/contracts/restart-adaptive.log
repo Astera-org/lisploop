@@ -1,0 +1,16 @@
+Ran interrupted to job 897
+Rejected already present
+Rejected training parameters
+Rejected training parameters
+Rejected State checksum
+Rejected Journal checksum
+Rejected Short journal
+Ran continuous to job 1114
+Ran interrupted to job 1114
+manifest.json agrees (58 lines)
+events.sexp agrees (1114 lines)
+state.sexp agrees (1 lines)
+pass1.sexp agrees (1 lines)
+Scorer resume preserved the completed tasks.
+Rejected configuration differs
+Rejected Changed results

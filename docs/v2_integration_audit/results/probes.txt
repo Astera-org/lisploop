@@ -1,0 +1,16 @@
+
+MEMO-BOUND
+warm cap=1 status=:UNSOLVED program=NIL cells=10 memo-buckets=1
+warm cap=5 status=:UNSOLVED program=NIL cells=10 memo-buckets=1
+cold cap=5 status=:SOLVED program=(+ X X) cells=25
+
+KERNEL-ENTRY-ISOLATION
+same-entry=T
+parent-guard-after-child-edit=FALSE
+
+GUARD-QUOTIENT
+observed-wins=1/32 synthesized-target-true=32/32
+
+HOF-SPINE-BOUNDARY
+term=(TABULATE (LENGTH XS) (LAMBDA (I) (+ (AT XS I) 1))) extracted=T tag=(TABULATE)
+term=(FOLD 0 (LAMBDA (A X) (+ A X)) XS) extracted=NIL tag=NIL

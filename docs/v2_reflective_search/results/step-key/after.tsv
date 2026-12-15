@@ -1,0 +1,7 @@
+test	mode	status	winner	cells	program	rival
+initial	ordinary	solved	hof	1733527	(disc00160 (lambda (v0 v1 v2) (if (= v2 1) (< v1 v2) (< 0 v2))) xs)	nil
+same	ordinary	solved	memo	13446	(disc00160 (lambda (v0 v1 v2) (if (= v2 1) (< v1 v2) (< 0 v2))) xs)	nil
+switched	predicate	underdetermined	callback	1227064	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+fresh	predicate	underdetermined	callback	1227064	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+same	predicate	underdetermined	memo	13446	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+back	ordinary	solved	hof	1733527	(disc00160 (lambda (v0 v1 v2) (if (= v2 1) (< v1 v2) (< 0 v2))) xs)	nil

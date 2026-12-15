@@ -1,0 +1,206 @@
+(in-package #:lisploop2)
+
+;;; Anti-unification with first-order functional parameters. The
+;;; disagreement at a binder becomes a call on that binder's locals.
+;;; This keeps the program in the caller's lexical scope while
+;;; delaying every evaluation until the original demand point.
+(defstruct lifted-family body functions inputs (sites (make-hash-table :test 'eq)) order)
+
+(defun canonical-instance (instance ledger)
+  (let* ((tm (instance-program instance)) (task (instance-task instance))
+         (params (task-params task))
+         (inputs (fresh-binders (mapcar #'term-type params) 0 nil)))
+    (charge ledger :normalize (+ (length params) (ceiling (term-size tm))))
+    (when (and (eq :app (term-kind tm)) (forest-data-p (term-type tm))
+               (every (lambda (v) (forest-data-p (term-type v))) inputs))
+      (values (canonical-term (substitute-free tm (mapcar #'cons params inputs))
+                              (length inputs) (mapcar #'term-head inputs))
+              inputs))))
+
+(defun callable-filling-p (x ledger)
+  (charge ledger :grammar)
+  (case (term-kind x)
+    ((:const :var) (and (forest-data-p (term-type x)) (= (term-size x) 1)))
+    (:app (and (ground-production-p (term-head x))
+               (every (lambda (c) (callable-filling-p c ledger)) (term-args x))))))
+
+(defun lift-pair (a b inputs ledger)
+  "Canonical typed anti-unifier and the two sequences of arguments.
+All enclosing locals are explicit. Root inputs may also be captured.
+A root disagreement with no locals is suspended on the first input."
+  (let (slots formals left right)
+    (labels ((differ (x y bound)
+               (let* ((args (or bound (and inputs (list (first inputs)))))
+                      (key (list x y args)) (hit (assoc key slots :test #'equal)))
+                 (when hit (return-from differ (cdr hit)))
+                 (unless (and (equal (term-type x) (term-type y))
+                              (<= 1 (length args) 3)
+                              (callable-filling-p x ledger) (callable-filling-p y ledger))
+                   (throw 'no-lift nil))
+                 (let* ((tp (fn-type (mapcar #'term-type args) (term-type x)))
+                        (sym (intern (format nil "ARG~d" (length slots)) '#:lisploop2))
+                        (f (var sym tp)) (use (apply #'app 'call f args)))
+                   (push (cons key use) slots)
+                   (push f formals)
+                   (push (lam args x) left)
+                   (push (lam args y) right)
+                   use)))
+             (align (x y bound)
+               (charge ledger :align)
+               (cond ((eq x y) x)
+                     ((and (eq (term-kind x) :app) (eq (term-kind y) :app)
+                           (eq (term-head x) (term-head y)))
+                      (app-op (term-head x)
+                              (mapcar (lambda (v w) (align v w bound)) (term-args x) (term-args y))))
+                     ((and (eq (term-kind x) :lam) (eq (term-kind y) :lam)
+                           (equal (term-head x) (term-head y)))
+                      (lam (term-head x)
+                           (align (term-body x) (term-body y) (append bound (term-head x)))))
+                     (t (differ x y bound)))))
+      (let ((body (align a b nil)))
+        (when formals
+          (values body (nreverse formals) (nreverse left) (nreverse right)))))))
+
+(defun add-lifted-site (family root instance args ledger)
+  (let ((table (lifted-family-sites family)))
+    (charge ledger :support (1+ (length args)))
+    (unless (gethash root table)
+      (push root (lifted-family-order family))
+      (setf (gethash root table) (cons instance args)))))
+
+(defun collect-lifts (instances ledger)
+  ;; Each canonical program within a given input signature can vote
+  ;; at most once. Counts do not depend on iteration over a hash table.
+  (let ((seen (make-hash-table :test 'equal)) (groups (make-hash-table :test 'equal))
+        (families (make-hash-table :test 'equal)) (order nil))
+    (dolist (instance instances (nreverse order))
+      (unless (matches-instance-p (instance-program instance) instance ledger)
+        (error "Failed source program check"))
+      (multiple-value-bind (tm inputs) (canonical-instance instance ledger)
+        (when (and tm (not (gethash (cons tm inputs) seen)))
+          (setf (gethash (cons tm inputs) seen) t)
+          (let ((key (cons (term-head tm) inputs)))
+            (dolist (other (gethash key groups))
+              (multiple-value-bind (body functions a b)
+                  (catch 'no-lift (lift-pair (car other) tm inputs ledger))
+                (when body
+                  (let* ((id (cons body inputs))
+                         (family (or (gethash id families)
+                                     (let ((new (make-lifted-family :body body :functions functions :inputs inputs)))
+                                       (push new order)
+                                       (setf (gethash id families) new)))))
+                    (add-lifted-site family (car other) (cdr other) a ledger)
+                    (add-lifted-site family tm instance b ledger)))))
+            (push (cons tm instance) (gethash key groups))))))))
+
+(defun lifted-signature (family)
+  (let ((free (term-variables (lifted-family-body family))))
+    (append (lifted-family-functions family)
+            (remove-if-not (lambda (var) (member var free)) (lifted-family-inputs family)))))
+
+(defun lifted-entry (family name)
+  (let* ((body (lifted-family-body family))
+         (specs (loop for v in (lifted-signature family)
+                      collect (list (term-head v) (term-type v)))))
+    (make-entry :name name :params specs :returns (term-type body)
+                :program (term->sexp body) :origin :hof :note :lifted)))
+
+(defun lifted-arguments (family site ledger)
+  (let* ((instance (car site)) (inputs (lifted-family-inputs family))
+         (params (task-params (instance-task instance)))
+         (mapping (mapcar #'cons inputs params))
+         (data (nthcdr (length (lifted-family-functions family)) (lifted-signature family))))
+    (charge ledger :restore (+ (length params) (ceiling (term-size (instance-program instance)))))
+    (append (loop for tm in (cdr site) collect (substitute-free tm mapping))
+            (loop for v in data collect (cdr (assoc v mapping))))))
+
+(defun lift-savings (family e ledger)
+  ;; The name and signature of the operator are fixed here. Price calls
+  ;; before compiling. The original site can always keep its old program.
+  (let ((*names-in-scope* (cons (entry-name e) (scope-names))) (gross 0) profitable)
+    (dolist (root (reverse (lifted-family-order family)) (values gross (nreverse profitable)))
+      (let* ((site (gethash root (lifted-family-sites family))) (inst (car site))
+             (params (task-params (instance-task inst)))
+             (before (term-bits (instance-program inst) params))
+             (args (lifted-arguments family site ledger))
+             (after (+ 2 (index-width (length *names-in-scope*))
+                       (loop for x in args sum (term-bits x params)))))
+        (charge ledger :code (+ before after))
+        (when (> before after)
+          (incf gross (- before after))
+          (push (list inst args (- before after) after) profitable))))))
+
+(defun verified-lifted-sites (e candidates ledger)
+  ;; The new callback closure may appear in several branches. Verify
+  ;; the actual application on every credited source and its checks.
+  (let* ((*kernel* (fresh-kernel)) (*library* (copy-list *library*))
+         (name (define-entry (copy-entry e))) (*names-in-scope* (scope-names))
+         (def (entry-definition (archive-entry name))))
+    (unless (callback-proof-p def ledger) (return-from verified-lifted-sites nil))
+    (loop for (inst args gain price) in candidates
+          for task = (instance-task inst) for tm = (apply #'app name args)
+          do (charge ledger :code price)
+             (assert (= price (term-bits tm (task-params task))))
+          when (matches-instance-p tm inst ledger)
+            collect (list (task-name task) gain (term->sexp tm) price))))
+
+(defun lifted-offer (family name before wider scope ledger)
+  (let* ((e (lifted-entry family name)) (*names-in-scope* scope)
+         (cost (definition-bits e (lifted-family-body family))))
+    (charge ledger :code cost)
+    (multiple-value-bind (gross sites) (lift-savings family e ledger)
+      ;; A wider dictionary can change the tax but can only make
+      ;; a reference to an operator more expensive.
+      (when (and (cdr sites) (> gross cost))
+        (let* ((uses (verified-lifted-sites e sites ledger))
+               (gain (reduce #'+ uses :key #'second)))
+          (when (and (cdr uses) (> gain cost))
+            (setf (entry-work e) (mapcar #'first uses)
+                  (entry-evidence e) (float (length uses) 1d0))
+            (make-abstraction :entry e :definition cost :before before
+                              :after (- (+ wider cost) gain) :sites uses)))))))
+
+(defun abstract-callbacks (instances ledger &key (minimum 2) (budget 50000000))
+  "Return constructor-neutral offers in the same currency as X6.
+Stop before selection if learning runs out of its own allowance."
+  (with-work-limit (ledger budget (values nil :cutoff))
+    (let* ((scope (scope-names))
+           (before (corpus-bits instances scope))
+           (wider (corpus-bits instances (cons :candidate scope)))
+           (groups (collect-lifts instances ledger))
+           (offers nil) (next 0))
+      (charge ledger :code (+ before wider))
+      (dolist (family groups)
+        (when (>= (length (lifted-family-order family)) minimum)
+          (multiple-value-bind (name counter) (fresh-reflected-name "LIFT_" next)
+            (let ((offer (lifted-offer family name before wider scope ledger)))
+              (when offer (push offer offers) (setf next counter))))))
+      (values (stable-sort (nreverse offers) #'> :key #'abstraction-gain) (length groups)))))
+
+(defun learn-callbacks (source ledger &key (minimum 2) (budget 100000000))
+  "Propose a dictionary from accepted instances or a solver record.
+The second value reports one joint saving and the whole learning cost.
+Registration, deployment and service are separate decisions."
+  (check-type minimum (integer 2 *))
+  (let ((before (ledger-total ledger)))
+    (flet ((finish (chosen status &optional (saved 0) (count 0))
+             (values chosen (list :status status :candidates count :bits saved
+                                  :work (- (ledger-total ledger) before)))))
+      (with-work-limit (ledger budget (finish nil :cutoff))
+        (let* ((instances (etypecase source (record (accepted-instances source)) (list source)))
+               (ids (make-hash-table)))
+          ;; The dictionary reserves disjoint groups of sites by ID.
+          (dolist (i instances)
+            (charge ledger :support)
+            (let ((id (task-name (instance-task i))))
+              (when (gethash id ids) (error "Duplicate instance ID ~s." id))
+              (setf (gethash id ids) t)))
+          (multiple-value-bind (pool groups)
+              (abstract-callbacks instances ledger :minimum minimum :budget budget)
+            (when (eq groups :cutoff) (return-from learn-callbacks (finish nil :cutoff)))
+            (multiple-value-bind (chosen saved) (select-dictionary pool instances ledger)
+              (dolist (a chosen)
+                (let ((e (abstraction-entry a)) (sites (abstraction-sites a)))
+                  (setf (entry-work e) (mapcar #'first sites)
+                        (entry-evidence e) (float (length sites) 1d0))))
+              (finish chosen :complete saved (length pool)))))))))

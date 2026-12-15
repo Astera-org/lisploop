@@ -1,0 +1,11 @@
+lf250   tasks  250  identical   78  verdict moved  1  same verdict other program  7  cells only  164  cells 6,392,095,693 -> 6,344,411,300 (-0.75%)
+          unsolved -> sound: 1
+eclist  tasks  217  identical   46  verdict moved  0  same verdict other program 13  cells only  158  cells 1,344,374,141 -> 1,316,862,320 (-2.05%)
+sygus   tasks  109  identical   34  verdict moved  2  same verdict other program  2  cells only   71  cells 1,408,427,546 -> 1,403,729,654 (-0.33%)
+          unsolved -> sound: 2
+1darc   tasks  900  identical  353  verdict moved  6  same verdict other program  1  cells only  540  cells 13,972,996,396 -> 13,931,245,417 (-0.30%)
+          impostor -> underdetermined-with-a-fit: 2
+          sound -> underdetermined-with-a-fit: 2
+          unsolved -> impostor: 1
+          unsolved -> underdetermined-with-a-fit: 1
+all     tasks 1476  identical  511  verdict moved  9  same verdict other program 23  cells only  933  cells 23,117,893,776 -> 22,996,248,691 (-0.53%)

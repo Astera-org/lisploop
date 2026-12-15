@@ -1,0 +1,3 @@
+prefix 1204 9384292184
+original refused (disc00156 (lambda (v0 v1) (= v1 (disc00243 v0))) xs) was offered and does not meet the requirement (= ?h wanted)
+repaired unsolved 1205 9389292434 5000250

@@ -1,0 +1,1 @@
+(:basis (call fold scan tabulate where) :entries 16 :closures (67 33) :cost #S(ledger :total 86468 :counts ((:pool . 196) (:enumerate . 86272))))

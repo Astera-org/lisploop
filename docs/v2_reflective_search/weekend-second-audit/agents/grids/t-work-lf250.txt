@@ -1,0 +1,5 @@
+(:place 0 :name c001 :verdict :sound :cells 12199 :search 12199 :winner :tabulate :seconds 0.0 :program "(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))")
+(:place 50 :name c051 :verdict :sound :cells 679785 :search 679785 :winner :tabulate :seconds 0.028 :program "(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (at x0 0))))")
+(:place 100 :name c101 :verdict :unsolved :cells 50000000 :search 50000000 :winner nil :seconds 1.311985 :program nil)
+(:place 150 :name c151 :verdict :unsolved :cells 50000000 :search 50000000 :winner nil :seconds 1.615982 :program nil)
+(:place 200 :name c201 :verdict :unsolved :cells 50000000 :search 50000000 :winner nil :seconds 1.359985 :program nil)

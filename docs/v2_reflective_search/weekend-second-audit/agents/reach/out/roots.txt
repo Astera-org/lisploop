@@ -1,0 +1,284 @@
+R0 roots: solve-task, and the kernel names gates/public.lisp refers to on load:
+  *solvers*
+  *stop-on-search-defect*
+  cell=
+  compact-terms
+  outcome
+  program-value
+  read-task
+  read-value
+  reorient
+  solve-task
+  solver
+  task
+  term
+X4 plain arm, by hand:
+  load-library
+  read-task
+  read-value
+  compact-terms
+  solve-task
+  reset-tallies
+  program-value
+  cell=
+  ledger
+  reorient
+  scope-names
+Specials left free in R0 (set by the gates): *library* *solvers* *stop-on-search-defect*
+Slot names that no live code in R0 writes, with the default they keep:
+  active nil
+  after nil
+  aims nil
+  alignment nil
+  allowance nil
+  arg-types nil
+  arguments nil
+  atoms nil
+  back nil
+  base-leaves :unset
+  basis nil
+  batch-size 24
+  bby-out nil
+  bby0 nil
+  bby1 nil
+  before nil
+  best nil
+  binary-tab nil
+  binders nil
+  bindings nil
+  bins nil
+  blocked 0
+  body nil
+  by-type nil
+  campaign nil
+  case-budget 5000000
+  cases nil
+  catalog-complete nil
+  catalog-size 0
+  catch nil
+  changed nil
+  channel nil
+  check-rows nil
+  claim nil
+  cohort nil
+  cols nil
+  compose-inputs nil
+  composed nil
+  continuation nil
+  counterexamples nil
+  cpu 0.0d0
+  created nil
+  cuts 0
+  data nil
+  default nil
+  definitions nil
+  dense nil
+  dependencies nil
+  domains nil
+  edges nil
+  eliminated 0
+  entries nil
+  entry nil
+  enum-limit nil
+  epoch 0
+  eval-level nil
+  examples nil
+  expansion 0
+  exposures nil
+  factored nil
+  factors nil
+  facts nil
+  fixed nil
+  formal nil
+  frame nil
+  free nil
+  fresh nil
+  full-masks nil
+  function nil
+  functions nil
+  gain nil
+  general nil
+  goal-kind nil
+  goal-type nil
+  grammar nil
+  grammar-through nil
+  ground nil
+  group nil
+  guaranteed nil
+  guard-bits nil
+  guard-prices nil
+  guard-trials nil
+  hash nil
+  history nil
+  identity nil
+  inner nil
+  inputs nil
+  inquiry nil
+  instance nil
+  instances 0
+  int-cells nil
+  int-term nil
+  inverses nil
+  jobs nil
+  joint-rivals nil
+  kernel nil
+  known nil
+  language nil
+  last-cohort 0
+  last-cursor nil
+  late-cols :unset
+  len-counts nil
+  length nil
+  lifted nil
+  live nil
+  loose nil
+  marker nil
+  mask nil
+  max-op-id nil
+  memo-choices 1
+  memo-probe nil
+  merged-sizes nil
+  merges 0
+  method nil
+  mode nil
+  model-prefix nil
+  model-price nil
+  models nil
+  module-price nil
+  names nil
+  negative nil
+  new 0
+  observations nil
+  off nil
+  offer nil
+  offsets nil
+  on-evaluate nil
+  op-present nil
+  options nil
+  oracle nil
+  orientations nil
+  original nil
+  outcome nil
+  output nil
+  panel-size 24
+  partitions nil
+  path nil
+  pattern nil
+  payload nil
+  pending nil
+  phi nil
+  policy nil
+  pools nil
+  pos nil
+  positive nil
+  posts nil
+  prices nil
+  problem nil
+  productions nil
+  products nil
+  profit nil
+  provisional nil
+  psi nil
+  query nil
+  queue nil
+  rejected nil
+  relations nil
+  request nil
+  required nil
+  res-type nil
+  retain nil
+  retain-faults nil
+  retries nil
+  review nil
+  revision 0
+  revisit nil
+  revisits 0
+  root nil
+  round 0
+  rounds 0
+  row nil
+  row-op-cache nil
+  row-step-d nil
+  rules nil
+  scheme nil
+  scope nil
+  seed nil
+  seq-cells nil
+  seq-term nil
+  serial 0
+  sexp nil
+  sides nil
+  sig nil
+  sleep-cnt 0
+  slope nil
+  slots nil
+  solutions nil
+  source nil
+  stage nil
+  stages nil
+  started nil
+  state nil
+  statement nil
+  statistics nil
+  step-end nil
+  step-test nil
+  survivors nil
+  tables nil
+  target-labs nil
+  target-mask nil
+  target-masks nil
+  template nil
+  terminals nil
+  tests nil
+  through 0
+  todo nil
+  token nil
+  top nil
+  trial nil
+  trial-budget 1000000
+  trials 0
+  tuple-ids nil
+  uby-in nil
+  uby-out nil
+  unary-bvec nil
+  unary-lseen nil
+  unary-reader nil
+  unary-seen nil
+  unary-tab nil
+  unseen nil
+  utility nil
+  validation nil
+  vb nil
+  vbundle nil
+  version 1
+  visit nil
+  visits 0
+  vocab nil
+  vocabulary nil
+  wake-dp nil
+  wakes nil
+  wall 0.0d0
+  weight 0.0d0
+  wild-bounds nil
+  witness-only nil
+  witnesses nil
+  woken-cmps nil
+  words nil
+Specials that reached code rebinds or assigns to another value, so unknown in R0:
+  *fuel* load-time 4611686018427387903 now UNKNOWN
+  *names-in-scope* load-time nil now UNKNOWN
+  *require-defined* load-time nil now UNKNOWN
+  *reserved-inputs* load-time nil now UNKNOWN
+  *search* load-time nil now UNKNOWN
+  *spent* load-time 0 now UNKNOWN
+  *step-start* load-time 0 now UNKNOWN
+  *stepping* load-time nil now UNKNOWN
+  *use-replay* load-time t now UNKNOWN
+  *use-route-policy* load-time t now UNKNOWN
+  *use-scope-guards* load-time t now UNKNOWN
+  *use-scope-order* load-time t now UNKNOWN
+  *verification-ledger* load-time nil now UNKNOWN
+  *wake-banks* load-time nil now UNKNOWN
+  *work-limit* load-time nil now UNKNOWN
+  *work-limit-ledger* load-time nil now UNKNOWN
+  *work-limit-tag* load-time nil now UNKNOWN

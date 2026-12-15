@@ -1,0 +1,1 @@
+1000 grammars. 18559 of 78069 operator uses reachable. 48664 operator and size combinations. All covered.

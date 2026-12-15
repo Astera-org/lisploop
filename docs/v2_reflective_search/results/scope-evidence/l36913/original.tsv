@@ -1,0 +1,1217 @@
+name	kind	entry-guard	general	witness	case	on	off	a	b	gain	profile	words	observed
+disc00009	found	nil	0	1	0	checked	checked	266675	266675	0	2892	131	1
+disc00009	found	nil	0	1	1	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	2	checked	checked	89689	88713	-976	2825	0	1
+disc00009	found	nil	0	1	3	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	4	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	5	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	6	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	7	miss	miss	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	8	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	9	miss	miss	1000000	1000000	0	2892	211	1
+disc00009	found	nil	0	1	10	miss	miss	1000000	1000000	0	2892	211	1
+disc00009	found	nil	0	1	11	miss	miss	1000000	1000000	0	2892	211	1
+disc00009	found	nil	0	1	12	checked	checked	817828	817828	0	2825	0	1
+disc00009	found	nil	0	1	13	checked	checked	37466	37413	-53	2828	0	1
+disc00009	found	nil	0	1	14	miss	miss	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	15	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	16	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	17	miss	miss	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	18	checked	checked	824803	824803	0	2892	130	1
+disc00009	found	nil	0	1	19	checked	checked	372592	372592	0	2828	0	1
+disc00009	found	nil	0	1	20	miss	miss	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	21	miss	miss	1000000	1000000	0	2828	8	1
+disc00009	found	nil	0	1	22	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	23	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	24	checked	checked	632062	632062	0	2892	134	1
+disc00009	found	nil	0	1	25	miss	miss	1000000	1000000	0	2892	387	1
+disc00009	found	nil	0	1	26	miss	miss	1000000	1000000	0	2892	194	1
+disc00009	found	nil	0	1	27	checked	checked	2124	2118	-6	2892	134	1
+disc00009	found	nil	0	1	28	miss	miss	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	29	checked	checked	308152	308152	0	2892	130	1
+disc00009	found	nil	0	1	30	checked	checked	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	31	miss	miss	1000000	1000000	0	2892	210	1
+disc00009	found	nil	0	1	32	checked	checked	276414	276414	0	2892	130	1
+disc00009	found	nil	0	1	33	miss	miss	1000000	1000000	0	2892	391	1
+disc00009	found	nil	0	1	34	miss	miss	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	35	miss	miss	1000000	1000000	0	2892	406	1
+disc00009	found	nil	0	1	36	miss	miss	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	37	checked	checked	573503	573503	0	2892	390	1
+disc00009	found	nil	0	1	38	miss	miss	1000000	1000000	0	2892	223	1
+disc00009	found	nil	0	1	39	miss	miss	1000000	1000000	0	2892	138	1
+disc00009	found	nil	0	1	40	checked	checked	1000000	1000000	0	2892	194	1
+disc00009	found	nil	0	1	41	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	42	miss	miss	1000000	1000000	0	2892	195	1
+disc00009	found	nil	0	1	43	miss	miss	1000000	1000000	0	2892	130	1
+disc00009	found	nil	0	1	44	checked	checked	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	45	miss	miss	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	46	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	47	checked	checked	773772	773772	0	2828	194	1
+disc00009	found	nil	0	1	48	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	49	miss	miss	1000000	1000000	0	2892	390	1
+disc00009	found	nil	0	1	50	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	51	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	52	checked	checked	478277	478277	0	2828	8	1
+disc00009	found	nil	0	1	53	miss	miss	1000000	1000000	0	2892	215	1
+disc00009	found	nil	0	1	54	checked	checked	559626	559626	0	2892	386	1
+disc00009	found	nil	0	1	55	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	56	miss	miss	1000000	1000000	0	2825	146	1
+disc00009	found	nil	0	1	57	checked	checked	289774	289774	0	2892	211	1
+disc00009	found	nil	0	1	58	miss	miss	1000000	1000000	0	2892	195	1
+disc00009	found	nil	0	1	59	miss	miss	1000000	1000000	0	2892	134	1
+disc00009	found	nil	0	1	60	checked	checked	646536	646536	0	2892	203	1
+disc00009	found	nil	0	1	61	miss	miss	1000000	1000000	0	2825	0	1
+disc00009	found	nil	0	1	62	miss	miss	1000000	1000000	0	2828	0	1
+disc00009	found	nil	0	1	63	miss	miss	1000000	1000000	0	2892	130	1
+disc00019	found	(not_b same_len)	1	1	0	checked	checked	266675	265810	-865	1868	131	1
+disc00019	found	(not_b same_len)	1	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	2	checked	checked	89689	246065	156376	1801	0	1
+disc00019	found	(not_b same_len)	1	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00019	found	(not_b same_len)	1	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00019	found	(not_b same_len)	1	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00019	found	(not_b same_len)	1	1	12	checked	checked	817828	814871	-2957	1801	0	1
+disc00019	found	(not_b same_len)	1	1	13	checked	checked	37466	348136	310670	1804	0	1
+disc00019	found	(not_b same_len)	1	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	18	checked	checked	824803	823583	-1220	1868	130	1
+disc00019	found	(not_b same_len)	1	1	19	checked	checked	372592	370281	-2311	1804	0	1
+disc00019	found	(not_b same_len)	1	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00019	found	(not_b same_len)	1	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	24	checked	checked	632062	630926	-1136	1868	134	1
+disc00019	found	(not_b same_len)	1	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00019	found	(not_b same_len)	1	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00019	found	(not_b same_len)	1	1	27	checked	checked	2124	2042	-82	1868	134	1
+disc00019	found	(not_b same_len)	1	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	29	checked	checked	308152	305792	-2360	1868	130	1
+disc00019	found	(not_b same_len)	1	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00019	found	(not_b same_len)	1	1	32	checked	checked	276414	273120	-3294	1868	130	1
+disc00019	found	(not_b same_len)	1	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00019	found	(not_b same_len)	1	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00019	found	(not_b same_len)	1	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	37	checked	checked	573503	572474	-1029	1868	390	1
+disc00019	found	(not_b same_len)	1	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00019	found	(not_b same_len)	1	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00019	found	(not_b same_len)	1	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00019	found	(not_b same_len)	1	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00019	found	(not_b same_len)	1	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00019	found	(not_b same_len)	1	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	47	checked	checked	773772	848976	75204	1804	194	1
+disc00019	found	(not_b same_len)	1	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00019	found	(not_b same_len)	1	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	52	checked	checked	478277	471677	-6600	1804	8	1
+disc00019	found	(not_b same_len)	1	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00019	found	(not_b same_len)	1	1	54	checked	checked	559626	556868	-2758	1868	386	1
+disc00019	found	(not_b same_len)	1	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00019	found	(not_b same_len)	1	1	57	checked	checked	289774	289284	-490	1868	211	1
+disc00019	found	(not_b same_len)	1	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00019	found	(not_b same_len)	1	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00019	found	(not_b same_len)	1	1	60	checked	checked	646536	643329	-3207	1868	203	1
+disc00019	found	(not_b same_len)	1	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00019	found	(not_b same_len)	1	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00019	found	(not_b same_len)	1	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00024	found	(= ret_int same_len)	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00024	found	(= ret_int same_len)	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	2	checked	checked	89689	48751	-40938	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00024	found	(= ret_int same_len)	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00024	found	(= ret_int same_len)	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00024	found	(= ret_int same_len)	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	13	checked	checked	37466	61506	24040	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00024	found	(= ret_int same_len)	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00024	found	(= ret_int same_len)	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00024	found	(= ret_int same_len)	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00024	found	(= ret_int same_len)	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00024	found	(= ret_int same_len)	0	1	27	checked	checked	2124	1942	-182	1868	134	1
+disc00024	found	(= ret_int same_len)	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00024	found	(= ret_int same_len)	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00024	found	(= ret_int same_len)	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00024	found	(= ret_int same_len)	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00024	found	(= ret_int same_len)	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00024	found	(= ret_int same_len)	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00024	found	(= ret_int same_len)	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00024	found	(= ret_int same_len)	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00024	found	(= ret_int same_len)	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00024	found	(= ret_int same_len)	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00024	found	(= ret_int same_len)	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00024	found	(= ret_int same_len)	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00024	found	(= ret_int same_len)	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00024	found	(= ret_int same_len)	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00024	found	(= ret_int same_len)	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00024	found	(= ret_int same_len)	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00024	found	(= ret_int same_len)	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00024	found	(= ret_int same_len)	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00024	found	(= ret_int same_len)	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00024	found	(= ret_int same_len)	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00024	found	(= ret_int same_len)	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00024	found	(= ret_int same_len)	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00024	found	(= ret_int same_len)	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00034	found	ret_int	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00034	found	ret_int	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	2	checked	checked	89689	296721	207032	1801	0	1
+disc00034	found	ret_int	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00034	found	ret_int	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00034	found	ret_int	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00034	found	ret_int	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00034	found	ret_int	0	1	13	checked	checked	37466	36853	-613	1804	0	1
+disc00034	found	ret_int	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00034	found	ret_int	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00034	found	ret_int	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00034	found	ret_int	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00034	found	ret_int	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00034	found	ret_int	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00034	found	ret_int	0	1	27	checked	checked	2124	2124	0	1868	134	1
+disc00034	found	ret_int	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00034	found	ret_int	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00034	found	ret_int	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00034	found	ret_int	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00034	found	ret_int	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00034	found	ret_int	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00034	found	ret_int	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00034	found	ret_int	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00034	found	ret_int	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00034	found	ret_int	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00034	found	ret_int	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00034	found	ret_int	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00034	found	ret_int	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00034	found	ret_int	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00034	found	ret_int	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00034	found	ret_int	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00034	found	ret_int	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00034	found	ret_int	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00034	found	ret_int	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00034	found	ret_int	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00034	found	ret_int	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00034	found	ret_int	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00034	found	ret_int	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00034	found	ret_int	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	2	checked	checked	89689	296721	207032	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	13	checked	checked	37466	36468	-998	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	27	checked	checked	2124	2085	-39	1868	134	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	34	miss	miss	1000000	1000000	0	3916	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	36	miss	miss	1000000	1000000	0	3849	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	41	miss	miss	1000000	1000000	0	3852	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00043	found	(if m_in_bounds false ret_int)	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00053	found	same_len	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00053	found	same_len	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	2	checked	checked	89689	57454	-32235	1801	0	1
+disc00053	found	same_len	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00053	found	same_len	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00053	found	same_len	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00053	found	same_len	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00053	found	same_len	0	1	13	checked	checked	37466	27882	-9584	1804	0	1
+disc00053	found	same_len	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00053	found	same_len	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00053	found	same_len	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00053	found	same_len	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00053	found	same_len	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00053	found	same_len	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00053	found	same_len	0	1	27	checked	checked	2124	305841	303717	1868	134	1
+disc00053	found	same_len	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00053	found	same_len	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00053	found	same_len	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00053	found	same_len	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00053	found	same_len	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00053	found	same_len	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00053	found	same_len	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00053	found	same_len	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00053	found	same_len	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00053	found	same_len	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00053	found	same_len	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00053	found	same_len	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00053	found	same_len	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00053	found	same_len	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00053	found	same_len	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00053	found	same_len	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00053	found	same_len	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00053	found	same_len	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00053	found	same_len	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00053	found	same_len	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00053	found	same_len	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00053	found	same_len	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00053	found	same_len	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00053	found	same_len	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00054	found	same_len	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00054	found	same_len	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	2	checked	checked	89689	46269	-43420	1801	0	1
+disc00054	found	same_len	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00054	found	same_len	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00054	found	same_len	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00054	found	same_len	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00054	found	same_len	0	1	13	checked	checked	37466	26410	-11056	1804	0	1
+disc00054	found	same_len	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00054	found	same_len	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00054	found	same_len	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00054	found	same_len	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00054	found	same_len	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00054	found	same_len	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00054	found	same_len	0	1	27	checked	checked	2124	305841	303717	1868	134	1
+disc00054	found	same_len	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00054	found	same_len	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00054	found	same_len	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00054	found	same_len	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00054	found	same_len	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00054	found	same_len	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00054	found	same_len	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00054	found	same_len	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00054	found	same_len	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00054	found	same_len	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00054	found	same_len	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00054	found	same_len	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00054	found	same_len	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00054	found	same_len	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00054	found	same_len	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00054	found	same_len	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00054	found	same_len	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00054	found	same_len	0	1	57	checked	checked	289774	231676	-58098	1868	211	1
+disc00054	found	same_len	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00054	found	same_len	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00054	found	same_len	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00054	found	same_len	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00054	found	same_len	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00054	found	same_len	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00084	found	ret_int	1	0	0	checked	checked	266675	263669	-3006	3916	131	1
+disc00084	found	ret_int	1	0	1	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	2	checked	checked	89689	89689	0	3849	0	1
+disc00084	found	ret_int	1	0	3	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	4	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	5	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	6	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	7	miss	miss	1000000	1000000	0	3849	0	1
+disc00084	found	ret_int	1	0	8	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	9	miss	miss	1000000	1000000	0	3916	211	1
+disc00084	found	ret_int	1	0	10	miss	miss	1000000	1000000	0	3916	211	1
+disc00084	found	ret_int	1	0	11	miss	miss	1000000	1000000	0	3916	211	1
+disc00084	found	ret_int	1	0	12	checked	checked	817828	858138	40310	3849	0	1
+disc00084	found	ret_int	1	0	13	checked	checked	37466	37466	0	3852	0	1
+disc00084	found	ret_int	1	0	14	miss	miss	1000000	1000000	0	3849	0	1
+disc00084	found	ret_int	1	0	15	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	16	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	17	miss	miss	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	18	checked	checked	824803	792283	-32520	3916	130	1
+disc00084	found	ret_int	1	0	19	checked	checked	372592	342720	-29872	3852	0	1
+disc00084	found	ret_int	1	0	20	miss	miss	1000000	1000000	0	3849	0	1
+disc00084	found	ret_int	1	0	21	miss	miss	1000000	1000000	0	3852	8	1
+disc00084	found	ret_int	1	0	22	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	23	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	24	checked	checked	632062	593999	-38063	3916	134	1
+disc00084	found	ret_int	1	0	25	miss	miss	1000000	1000000	0	3916	387	1
+disc00084	found	ret_int	1	0	26	miss	miss	1000000	1000000	0	3916	194	1
+disc00084	found	ret_int	1	0	27	checked	checked	2124	2124	0	3916	134	1
+disc00084	found	ret_int	1	0	28	miss	miss	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	29	checked	checked	308152	309033	881	3916	130	1
+disc00084	found	ret_int	1	0	30	checked	checked	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	31	miss	miss	1000000	1000000	0	3916	210	1
+disc00084	found	ret_int	1	0	32	checked	checked	276414	265028	-11386	3916	130	1
+disc00084	found	ret_int	1	0	33	miss	miss	1000000	1000000	0	3916	391	1
+disc00084	found	ret_int	1	0	34	miss	miss	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	35	miss	miss	1000000	1000000	0	3916	406	1
+disc00084	found	ret_int	1	0	36	miss	miss	1000000	1000000	0	3849	0	1
+disc00084	found	ret_int	1	0	37	checked	checked	573503	555243	-18260	3916	390	1
+disc00084	found	ret_int	1	0	38	miss	miss	1000000	1000000	0	3916	223	1
+disc00084	found	ret_int	1	0	39	miss	miss	1000000	1000000	0	3916	138	1
+disc00084	found	ret_int	1	0	40	checked	checked	1000000	1000000	0	3916	194	1
+disc00084	found	ret_int	1	0	41	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	42	miss	miss	1000000	1000000	0	3916	195	1
+disc00084	found	ret_int	1	0	43	miss	miss	1000000	1000000	0	3916	130	1
+disc00084	found	ret_int	1	0	44	checked	miss	1000000	1000000	64000001	3849	0	1
+disc00084	found	ret_int	1	0	45	miss	miss	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	46	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	47	checked	checked	773772	523930	-249842	3852	194	1
+disc00084	found	ret_int	1	0	48	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	49	miss	miss	1000000	1000000	0	3916	390	1
+disc00084	found	ret_int	1	0	50	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	51	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	52	checked	checked	478277	501883	23606	3852	8	1
+disc00084	found	ret_int	1	0	53	miss	miss	1000000	1000000	0	3916	215	1
+disc00084	found	ret_int	1	0	54	checked	checked	559626	460551	-99075	3916	386	1
+disc00084	found	ret_int	1	0	55	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	56	miss	miss	1000000	1000000	0	3849	146	1
+disc00084	found	ret_int	1	0	57	checked	checked	289774	288339	-1435	3916	211	1
+disc00084	found	ret_int	1	0	58	miss	miss	1000000	1000000	0	3916	195	1
+disc00084	found	ret_int	1	0	59	miss	miss	1000000	1000000	0	3916	134	1
+disc00084	found	ret_int	1	0	60	checked	checked	646536	580187	-66349	3916	203	1
+disc00084	found	ret_int	1	0	61	miss	miss	1000000	1000000	0	3849	0	1
+disc00084	found	ret_int	1	0	62	miss	miss	1000000	1000000	0	3852	0	1
+disc00084	found	ret_int	1	0	63	miss	miss	1000000	1000000	0	3916	130	1
+disc00128	found	ret_int	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00128	found	ret_int	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	2	checked	checked	89689	296721	207032	1801	0	1
+disc00128	found	ret_int	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00128	found	ret_int	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00128	found	ret_int	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00128	found	ret_int	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00128	found	ret_int	0	1	13	checked	checked	37466	28131	-9335	1804	0	1
+disc00128	found	ret_int	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00128	found	ret_int	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00128	found	ret_int	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00128	found	ret_int	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00128	found	ret_int	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00128	found	ret_int	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00128	found	ret_int	0	1	27	checked	checked	2124	2108	-16	1868	134	1
+disc00128	found	ret_int	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00128	found	ret_int	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00128	found	ret_int	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00128	found	ret_int	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00128	found	ret_int	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00128	found	ret_int	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00128	found	ret_int	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00128	found	ret_int	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00128	found	ret_int	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00128	found	ret_int	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00128	found	ret_int	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00128	found	ret_int	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00128	found	ret_int	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00128	found	ret_int	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00128	found	ret_int	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00128	found	ret_int	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00128	found	ret_int	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00128	found	ret_int	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00128	found	ret_int	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00128	found	ret_int	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00128	found	ret_int	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00128	found	ret_int	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00128	found	ret_int	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00128	found	ret_int	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00158	hof	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00158	hof	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	2	checked	checked	89689	43480	-46209	1801	0	1
+disc00158	hof	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00158	hof	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00158	hof	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00158	hof	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00158	hof	nil	0	1	13	checked	checked	37466	27323	-10143	1804	0	1
+disc00158	hof	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00158	hof	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00158	hof	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00158	hof	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00158	hof	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00158	hof	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00158	hof	nil	0	1	27	checked	checked	2124	2064	-60	1868	134	1
+disc00158	hof	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00158	hof	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00158	hof	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00158	hof	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00158	hof	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00158	hof	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00158	hof	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00158	hof	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00158	hof	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00158	hof	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00158	hof	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00158	hof	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00158	hof	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00158	hof	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00158	hof	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00158	hof	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00158	hof	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00158	hof	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00158	hof	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00158	hof	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00158	hof	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00158	hof	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00158	hof	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00158	hof	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00159	hof	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00159	hof	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	2	checked	checked	89689	41118	-48571	1801	0	1
+disc00159	hof	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00159	hof	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00159	hof	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00159	hof	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00159	hof	nil	0	1	13	checked	checked	37466	26520	-10946	1804	0	1
+disc00159	hof	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00159	hof	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00159	hof	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00159	hof	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00159	hof	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00159	hof	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00159	hof	nil	0	1	27	checked	checked	2124	2064	-60	1868	134	1
+disc00159	hof	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00159	hof	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00159	hof	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00159	hof	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00159	hof	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00159	hof	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00159	hof	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00159	hof	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00159	hof	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00159	hof	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00159	hof	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00159	hof	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00159	hof	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00159	hof	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00159	hof	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00159	hof	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00159	hof	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00159	hof	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00159	hof	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00159	hof	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00159	hof	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00159	hof	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00159	hof	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00159	hof	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00160	hof	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00160	hof	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	2	checked	checked	89689	79694	-9995	1801	0	1
+disc00160	hof	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00160	hof	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00160	hof	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00160	hof	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00160	hof	nil	0	1	13	checked	checked	37466	35465	-2001	1804	0	1
+disc00160	hof	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00160	hof	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00160	hof	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00160	hof	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00160	hof	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00160	hof	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00160	hof	nil	0	1	27	checked	checked	2124	2095	-29	1868	134	1
+disc00160	hof	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00160	hof	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00160	hof	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00160	hof	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00160	hof	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00160	hof	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00160	hof	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00160	hof	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00160	hof	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00160	hof	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00160	hof	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00160	hof	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00160	hof	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00160	hof	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00160	hof	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00160	hof	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00160	hof	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00160	hof	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00160	hof	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00160	hof	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00160	hof	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00160	hof	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00160	hof	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00160	hof	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00161	hof	ret_int	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00161	hof	ret_int	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	2	checked	checked	89689	296721	207032	1801	0	1
+disc00161	hof	ret_int	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00161	hof	ret_int	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00161	hof	ret_int	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00161	hof	ret_int	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00161	hof	ret_int	0	1	13	checked	checked	37466	35590	-1876	1804	0	1
+disc00161	hof	ret_int	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00161	hof	ret_int	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00161	hof	ret_int	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00161	hof	ret_int	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00161	hof	ret_int	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00161	hof	ret_int	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00161	hof	ret_int	0	1	27	checked	checked	2124	2091	-33	1868	134	1
+disc00161	hof	ret_int	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00161	hof	ret_int	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00161	hof	ret_int	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00161	hof	ret_int	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00161	hof	ret_int	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00161	hof	ret_int	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00161	hof	ret_int	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00161	hof	ret_int	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00161	hof	ret_int	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00161	hof	ret_int	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00161	hof	ret_int	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00161	hof	ret_int	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00161	hof	ret_int	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00161	hof	ret_int	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00161	hof	ret_int	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00161	hof	ret_int	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00161	hof	ret_int	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00161	hof	ret_int	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00161	hof	ret_int	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00161	hof	ret_int	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00161	hof	ret_int	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00161	hof	ret_int	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00161	hof	ret_int	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00161	hof	ret_int	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00262	found	(= ret_int same_len)	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00262	found	(= ret_int same_len)	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	2	checked	checked	89689	81472	-8217	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00262	found	(= ret_int same_len)	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00262	found	(= ret_int same_len)	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00262	found	(= ret_int same_len)	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	13	checked	checked	37466	372052	334586	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00262	found	(= ret_int same_len)	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00262	found	(= ret_int same_len)	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00262	found	(= ret_int same_len)	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00262	found	(= ret_int same_len)	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00262	found	(= ret_int same_len)	0	1	27	checked	checked	2124	2069	-55	1868	134	1
+disc00262	found	(= ret_int same_len)	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00262	found	(= ret_int same_len)	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00262	found	(= ret_int same_len)	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00262	found	(= ret_int same_len)	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00262	found	(= ret_int same_len)	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00262	found	(= ret_int same_len)	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00262	found	(= ret_int same_len)	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00262	found	(= ret_int same_len)	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00262	found	(= ret_int same_len)	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00262	found	(= ret_int same_len)	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00262	found	(= ret_int same_len)	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00262	found	(= ret_int same_len)	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00262	found	(= ret_int same_len)	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00262	found	(= ret_int same_len)	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00262	found	(= ret_int same_len)	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00262	found	(= ret_int same_len)	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00262	found	(= ret_int same_len)	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00262	found	(= ret_int same_len)	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00262	found	(= ret_int same_len)	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00262	found	(= ret_int same_len)	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00262	found	(= ret_int same_len)	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00262	found	(= ret_int same_len)	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00262	found	(= ret_int same_len)	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00396	found	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00396	found	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	2	checked	checked	89689	71574	-18115	1801	0	1
+disc00396	found	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00396	found	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00396	found	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00396	found	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00396	found	nil	0	1	13	checked	checked	37466	30444	-7022	1804	0	1
+disc00396	found	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00396	found	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00396	found	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00396	found	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00396	found	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00396	found	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00396	found	nil	0	1	27	checked	checked	2124	2040	-84	1868	134	1
+disc00396	found	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00396	found	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00396	found	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00396	found	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00396	found	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00396	found	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00396	found	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00396	found	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00396	found	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00396	found	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00396	found	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00396	found	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00396	found	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00396	found	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00396	found	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00396	found	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00396	found	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00396	found	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00396	found	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00396	found	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00396	found	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00396	found	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00396	found	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00396	found	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00502	found	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00502	found	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	2	checked	checked	89689	79694	-9995	1801	0	1
+disc00502	found	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00502	found	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00502	found	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00502	found	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00502	found	nil	0	1	13	checked	checked	37466	35465	-2001	1804	0	1
+disc00502	found	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00502	found	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00502	found	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00502	found	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00502	found	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00502	found	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00502	found	nil	0	1	27	checked	checked	2124	2095	-29	1868	134	1
+disc00502	found	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00502	found	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00502	found	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00502	found	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00502	found	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00502	found	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00502	found	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00502	found	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00502	found	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00502	found	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00502	found	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00502	found	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00502	found	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00502	found	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00502	found	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00502	found	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00502	found	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00502	found	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00502	found	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00502	found	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00502	found	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00502	found	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00502	found	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00502	found	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00586	found	ret_int	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00586	found	ret_int	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	2	checked	checked	89689	296721	207032	1801	0	1
+disc00586	found	ret_int	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00586	found	ret_int	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00586	found	ret_int	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00586	found	ret_int	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00586	found	ret_int	0	1	13	checked	checked	37466	35590	-1876	1804	0	1
+disc00586	found	ret_int	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00586	found	ret_int	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00586	found	ret_int	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00586	found	ret_int	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00586	found	ret_int	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00586	found	ret_int	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00586	found	ret_int	0	1	27	checked	checked	2124	2091	-33	1868	134	1
+disc00586	found	ret_int	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00586	found	ret_int	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00586	found	ret_int	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00586	found	ret_int	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00586	found	ret_int	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00586	found	ret_int	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00586	found	ret_int	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00586	found	ret_int	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00586	found	ret_int	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00586	found	ret_int	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00586	found	ret_int	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00586	found	ret_int	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00586	found	ret_int	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00586	found	ret_int	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00586	found	ret_int	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00586	found	ret_int	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00586	found	ret_int	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00586	found	ret_int	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00586	found	ret_int	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00586	found	ret_int	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00586	found	ret_int	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00586	found	ret_int	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00586	found	ret_int	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00586	found	ret_int	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00590	found	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00590	found	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	2	checked	checked	89689	41118	-48571	1801	0	1
+disc00590	found	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00590	found	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00590	found	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00590	found	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00590	found	nil	0	1	13	checked	checked	37466	26520	-10946	1804	0	1
+disc00590	found	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00590	found	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00590	found	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00590	found	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00590	found	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00590	found	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00590	found	nil	0	1	27	checked	checked	2124	2064	-60	1868	134	1
+disc00590	found	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00590	found	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00590	found	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00590	found	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00590	found	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00590	found	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00590	found	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00590	found	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00590	found	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00590	found	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00590	found	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00590	found	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00590	found	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00590	found	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00590	found	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00590	found	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00590	found	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00590	found	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00590	found	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00590	found	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00590	found	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00590	found	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00590	found	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00590	found	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1
+disc00619	found	nil	0	1	0	checked	checked	266675	266675	0	1868	131	1
+disc00619	found	nil	0	1	1	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	2	checked	checked	89689	43480	-46209	1801	0	1
+disc00619	found	nil	0	1	3	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	4	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	5	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	6	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	7	miss	miss	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	8	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	9	miss	miss	1000000	1000000	0	1868	211	1
+disc00619	found	nil	0	1	10	miss	miss	1000000	1000000	0	1868	211	1
+disc00619	found	nil	0	1	11	miss	miss	1000000	1000000	0	1868	211	1
+disc00619	found	nil	0	1	12	checked	checked	817828	817828	0	1801	0	1
+disc00619	found	nil	0	1	13	checked	checked	37466	27323	-10143	1804	0	1
+disc00619	found	nil	0	1	14	miss	miss	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	15	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	16	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	17	miss	miss	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	18	checked	checked	824803	824803	0	1868	130	1
+disc00619	found	nil	0	1	19	checked	checked	372592	372592	0	1804	0	1
+disc00619	found	nil	0	1	20	miss	miss	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	21	miss	miss	1000000	1000000	0	1804	8	1
+disc00619	found	nil	0	1	22	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	23	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	24	checked	checked	632062	632062	0	1868	134	1
+disc00619	found	nil	0	1	25	miss	miss	1000000	1000000	0	1868	387	1
+disc00619	found	nil	0	1	26	miss	miss	1000000	1000000	0	1868	194	1
+disc00619	found	nil	0	1	27	checked	checked	2124	2064	-60	1868	134	1
+disc00619	found	nil	0	1	28	miss	miss	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	29	checked	checked	308152	308152	0	1868	130	1
+disc00619	found	nil	0	1	30	checked	checked	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	31	miss	miss	1000000	1000000	0	1868	210	1
+disc00619	found	nil	0	1	32	checked	checked	276414	276414	0	1868	130	1
+disc00619	found	nil	0	1	33	miss	miss	1000000	1000000	0	1868	391	1
+disc00619	found	nil	0	1	34	miss	miss	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	35	miss	miss	1000000	1000000	0	1868	406	1
+disc00619	found	nil	0	1	36	miss	miss	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	37	checked	checked	573503	573503	0	1868	390	1
+disc00619	found	nil	0	1	38	miss	miss	1000000	1000000	0	1868	223	1
+disc00619	found	nil	0	1	39	miss	miss	1000000	1000000	0	1868	138	1
+disc00619	found	nil	0	1	40	checked	checked	1000000	1000000	0	1868	194	1
+disc00619	found	nil	0	1	41	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	42	miss	miss	1000000	1000000	0	1868	195	1
+disc00619	found	nil	0	1	43	miss	miss	1000000	1000000	0	1868	130	1
+disc00619	found	nil	0	1	44	checked	checked	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	45	miss	miss	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	46	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	47	checked	checked	773772	773772	0	1804	194	1
+disc00619	found	nil	0	1	48	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	49	miss	miss	1000000	1000000	0	1868	390	1
+disc00619	found	nil	0	1	50	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	51	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	52	checked	checked	478277	478277	0	1804	8	1
+disc00619	found	nil	0	1	53	miss	miss	1000000	1000000	0	1868	215	1
+disc00619	found	nil	0	1	54	checked	checked	559626	559626	0	1868	386	1
+disc00619	found	nil	0	1	55	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	56	miss	miss	1000000	1000000	0	1801	146	1
+disc00619	found	nil	0	1	57	checked	checked	289774	289774	0	1868	211	1
+disc00619	found	nil	0	1	58	miss	miss	1000000	1000000	0	1868	195	1
+disc00619	found	nil	0	1	59	miss	miss	1000000	1000000	0	1868	134	1
+disc00619	found	nil	0	1	60	checked	checked	646536	646536	0	1868	203	1
+disc00619	found	nil	0	1	61	miss	miss	1000000	1000000	0	1801	0	1
+disc00619	found	nil	0	1	62	miss	miss	1000000	1000000	0	1804	0	1
+disc00619	found	nil	0	1	63	miss	miss	1000000	1000000	0	1868	130	1

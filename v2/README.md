@@ -1,28 +1,229 @@
 # The topology-geometry kernel (`v2/`)
 
-This directory holds the kernel written from `../docs/plan_v2c.md`. It is about 6,000 lines of Common Lisp, where the original kernel in `../v1/` is about 17,800. Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
+This directory holds the kernel written from `../docs/plan_v2c.md`. The Common Lisp sources are listed [below](#what-is-here). Nothing here loads code from `v1/`, and what was carried over is named in the file that carries it. (The copy of v1 that used to be in this directory, with the changes of the earlier v2 plans, is in git history: `git show a4e19fa:v2/...`.)
 
-This file says what is true now: what is built, what each experiment gives today, what is open, and what is not built. How each thing was reached (your rulings in your words, figures before and after, what was tried and dropped) is in the dated notes under `notes/`, which are listed at the end. When a result changes, the figure here is changed in place and the story goes into a note.
+The [integration audit](../docs/v2_integration_audit.md) describes the revision at `2e896cd`. The [follow-up](../docs/v2_reflective_search.md) tracks the changes since then, including the cost of learning and losses on harder tasks. See the [reproduction guide](../docs/v2_reflective_search/README.md) for pinned revisions, command lines and per-task results. Older measurements and rulings are retained below for context.
 
-## Where things stand (12 December 2026)
+## Where things stand (14 December 2026)
 
-The plan has nine experiments (§11.2) in four stages (§11.3). X1, X2, X3, X7 and X9 pass their gates (`make gates`, `make x7`, `make x9`), and X4's gate was relaxed on 3 December. Under the five-stage coarsening and self-referential hypergraph architecture (`../docs/coarsening_physics_and_biology.md`, §4), all learned abstractions now compile directly into `*library*` (retiring X7's disjoint side tables while shrinking total kernel `cccc` complexity from `4,382` [`max = 55`] to `4,363` [`max = 25`]). The next work in this file's terms is X5's open-ended multi-hour question agenda (§7.5), whose inter-pass consolidation loop (`consolidate-curriculum-pass`) is now built.
+A solve checks the observations available to search. The gates also score the result on independent rows. Distinguish entries in a solution archive from the smaller dictionary admitted for future search. Names and the policy for using them can move transfer in opposite directions.
 
-| | What it asks | Stage | State |
-|:----|:------------------------------------|:-------|:-------------------------------------------------|
-| X1 | Do classes of terms by behaviour find the laws, with far less work than keeping trees? | A | Passed (`make x1`). |
-| X2 | Can the arithmetic solvers and their guards be found from operator tables alone? | A | Passed (`make x2`). |
-| X3 | Are the 16 specs of the ladder solved from ordinary rows, with no schemas? | B | Passed (`make x3`): 11 sound, 5 reported as not determined, 0 impostors (`*strict-conditionals-only*` on, 44 million cells). |
-| X4 | Does a vocabulary (words and verb tables) pay inside the kernel? | C | Measured in ten arms on 3 December; gate relaxed (`notes/x4-gate-relaxed-2026-12-03.md`). In-tree `wake.lisp` (`*use-wake*`, off by default for ablations) holds the pre-evaluation verb-table sleeping, per-row bitmask Knuth (1977) hypergraph DP, and lazy row-0 labelling engine (`wake_plus`), extended in Stage 4 (`../docs/coarsening_physics_and_biology.md` §4.5) with dynamic bank types, cross-signature word scoring, set-valued `target-mask` coarse preimage pullbacks across `:target nil` routes (`aggregate`, `select`, `fold`), and 12-bank Knuth replay selection of VM-metered 1-pass `*library*` words (`1.67 s` build time): on all-routes X4 (`339` tasks) `wake` reaches **`308` sound, `2` impostors, `2` unsolved in `903.3M` cells** (`-28.3%` vs prior `wake`, `-38.3%` vs default), and **`205` sound in `4,180.8M` cells** on `Deep` (`300` tasks, depths 2–6). |
-| X5 | Does the library compound over hours, with the kernel choosing its own questions? | C | Inter-pass consolidation cycle built (`consolidate-curriculum-pass` in `reflect.lisp`, Stage 5 §4.6: compiled `*library*` + HOF AST-fiber routes + Stage 3 `:problems` scope guards + `reorient-new-entries` unary inverses + conditional Stage 4 `*vocabulary*` rebuild; verified across a 3-pass curriculum in `make test`). Needs the open-ended question-selection agenda of §7.5. |
-| X6 | Laws and abstraction over spaces of functions. | D | Not started. |
-| X7 | Reflection: does reading the record of past searches reduce work on new problems? | D | **Passed** (`make x7`, `../docs/coarsening_physics_and_biology.md` §4.2–§4.4). Dual-representation `define-entry` (native `(compile nil ...)` forward closures with exact `*spent*`/`*fuel*` metering + cached ASTs backward), root-once coordinate evaluation moved via `reindex`, arity-$\le 2$ store-native Plotkin anti-unification + 1-hole higher-order `(:fn ...)` entries automatically turned into top-down search strategies via compositional AST fiber pullbacks (`pullback-ast-fiber` / `hof-library-route`, zero host spy closures), self-referential `solve-task` scope guards on multiplicity-quotiented `:problems` rows with Pass-1 reserve fallback and counterfactual validation (`vet-entries-counterfactually`), canonical `:memo`, and `reflect-policy` evaluated under 13-arm / 4-column ablation (`Total Cells = Learn + Search`). |
-| X8 | Self-description (exploratory, no gate). | | Not started. |
-| X9 | Search across spaces: a hole that has the type of a map. | C | **Passed** (`make x9`). `wl-refine`, verified `find-space-map` isomorphism/orbit search, `order-fiber` selection propagation, and `discover-operator-analogies` are built and kept in-tree for ablations. |
+| Plan | Question | Stage | State |
+|---|---|---|---|
+| X1 | Classes and laws | A | Passes `make x1`. |
+| X2 | Solvers from tables | A | Passes `make x2`. |
+| X3 | Ladder from rows | B | Passes `make x3`. Of the 16 ladder questions, 11 have sound answers and five are underdetermined. |
+| X4 | Vocabulary and verb tables | C | Gate relaxed by the [3 December ruling](notes/x4-gate-relaxed-2026-12-03.md). Measured separately on a supplied library and on learned ones. |
+| X5 | Compounding over hours | C | Runnable from primitives. Recovery, active coverage, time trend and return on learning are separate measurements. See the [results](../docs/v2_reflective_search.md). |
+| X6 | Abstraction over spaces of functions | D | Passes `make x6`. A learned map saves 30 bits, and map fusion survives fresh rows. |
+| X7 | Reflection | D | Passes the work criterion on part of the suite. Replay, caching and transfer across families give different answers. |
+| X8 | Self-description | D | `make x8` compares five operations on store data. Exploratory. |
+| X9 | Maps between spaces | C | Passes `make x9`. |
+
+### What runs in a solve
+
+| Use | Interface | Meaning |
+|---|---|---|
+| Ordinary task | `solve-task` | A checked fit of the given rows. Rival sampling can make the solver abstain. No training or private test examples. |
+| Local conflict | `*separator-budget*`, `*guarded-projections*` | Retain conflicts that rule out a family of projections. One guarded split by default. A positive integer above one allows deeper paths. |
+| Counterexamples | `solve-with-counterexamples` | An explicit caller-supplied oracle, with solving and checking paid from a common cap. The default solver has no oracle. |
+| Open requirement | `demand-search`, `*refine-requirements*` | A failed execution refutes completions reproducing the same calls under that requirement. Success can expose rivals. Use `t` for strict operations, `:guarded` to add `if` and an in-scope `try`, `:joint` to try a fold's start and update together. Off by default. |
+| Input origin | `*refine-requirements*` set to `:select`, `--select-inputs` | If the observed results occur among the original inputs, try a joint grammar restricting where the answer can come from. Positions and tests can still compute. Otherwise use guarded search. The ordinary search remains available. |
+| Composition | `*scope-policy*`, `*use-packed-witnesses*`, `*stage-witnesses*` | License names in separate grammars. A packed search can split the class of the target on the next counterexample. A staged prefix gets up to one quarter of the budget. |
+| Unknown function | `*use-linear-pullbacks*` | Ask which observations of calls suffice for the target. Try candidates under the resulting constraints and replay in the VM. Off by default. |
+| Array coordinates | `*coordinate-mode*` | Try index maps or factor a value through one or more readings. The optional `:factor-coupled` uses proposed dimensions to suggest additional addresses. |
+| Sets of positions | `*coordinate-mode*` | `:position` adds decisions on statistics along an axis to `:factor-coupled`. `:position-single` uses one test. `:position-direct` includes pairs but omits sharing between equivalent tests. See the [comparison](../docs/v2_reflective_search/position-results.md). |
+| Selection by position | `*position-table*` | An optional cache shared across service requests. Work on validation panels and in a workshop is independent of its warm state. |
+| Discovery | `discovery-step`, `gates/x5.py` | Charge for one task or one question about the library. Only a separate admission decision can make a proposal eligible for deployment. |
+| History of programs | `--learn-productions` | Learn a grammar from checked solutions. Admission, service and withdrawal are all paid. Off by default. |
+| Visibility | `call-with-private-definitions` | Retain a compiled dependency and withhold it as a separate search choice. |
+| Retry order | `*rank-retries*`, `--rank-retries` | Optionally learn from failures. Reorder only stream questions at equal visit count. Search limits, eligibility and checking are unchanged. |
+| Rectangular grids | `gates/arc1.py` | Exploratory [ARC-AGI-1 study](../docs/v2_reflective_search/grids.md#arc-agi-1-on-the-reserved-half) on public training tasks, with separate development and reserved halves. |
+
+**A short run.** From `v2/` the following exercises a learner and then a separate scorer. Use `state` for a job limit and `h01` for the first completed hour. This example selects experimental features explicitly. Its 260 jobs exercise the interface and can stop partway through admission. The [full protocol](../docs/v2_reflective_search/protocol.md) uses independent expression sets, matched orders and controls.
+
+```bash
+make x5-tasks
+run=$(mktemp -d)
+python3 -I gates/x5.py --out "$run" --steps 260 --seed 1901 \
+  --packed --split --admission witness-first --acquisition roots --relations
+python3 -I gates/x5-score.py "$run" --checkpoint state --jobs 2 \
+  --skip-ablations --arms cold library full no-relations
+```
+
+Use `--resume` with the original training options and a higher cumulative limit to extend a run. The runner checks the source, settings, data, checkpoint and committed journal. Scoring under the same destination has a separate resume check. Omit `--skip-ablations` for every deployed name and its transitive callers. The complete archives and commands are in the [reproduction guide](../docs/v2_reflective_search/README.md).
+
+For a fixed amount of work, use `--cells N` instead of `--steps` or `--seconds`. If you supply several limits, the first one reached ends the run. One complete job may overshoot. To publish additional releases without stopping, add e.g. `--at-cells 30000000000 240000000000`. Score the first with `--checkpoint c30000000000`. Repeat the desired future thresholds when resuming. The runner cannot publish a past crossing retroactively.
+
+To price the same model under different local searches, add `--arms cold full no-requirements guarded-requirements select-inputs` to the scorer in place of the arm list above. `full` and `cold` both inherit the training setting. The other three hold the full library and guidance fixed. The `d-` columns in `info/jobs.tsv` and `tasks.tsv` describe work inside the reported totals. `d-hit` counts returned candidates in subproblems. See the [trace experiments](../docs/v2_reflective_search/requirements.md#the-value-can-move-even-if-the-rule-examines-it) for gains, mistakes and limits.
+
+### What a learned name permits
+
+A name has an implementation and a scope. Removing an active
+definition also makes programs that rely on it unavailable. To
+keep the implementation for existing callers, use
+`(call-with-private-definitions names ledger thunk)` after any
+omissions, with the owning kernel and library bound. Each name
+must still be active at entry. Within the thunk public callers
+may execute their private helpers. Search cannot choose those
+helpers directly. The scope affects the solver's memo and policy
+inputs. See [the omission tests](../docs/v2_reflective_search/x5-releases.md#is-a-good-dependency-a-good-search-choice).
+
+A function value written as `(:fn name type)` refers to a particular
+operator overload. This form can also occur in a sequence or tuple.
+Read it against the dictionary that wrote it. A name alone cannot
+identify a changed implementation. A stored term retains its
+dependencies and the kernel checks their identities when using
+the term. [The literal tests](../docs/v2_reflective_search/contracts.md#when-a-constant-can-call-code)
+cover changed definitions and the limits of exchanging binary codes.
+
+### Learning how programs are constructed
+
+X5's `--learn-productions` enables `*learn-productions*` and
+selects `--packed --split`. The agenda can propose, retain,
+replace or withdraw a grammar built from checked solutions.
+A release records the history prefix that earned the decision.
+An archived expression can supply a way of building a program
+even if that expression never became a library entry. Individual
+operations still need permission to run.
+
+After a packed composition search completes with no fit, an
+installed grammar can use part of the remaining allowance to
+propose other spellings. An interrupted search does not license
+this attempt. The VM and the usual evidence test check proposals.
+Compare `full` with `no-productions` at one checkpoint for the
+direct effect. Compare independent learners with the option
+enabled and disabled for its effect on discovery. See [the
+grammar study](../docs/v2_reflective_search/learned-grammars.md)
+and [the training design](../docs/v2_reflective_search/protocol.md#learning-the-grammar-inside-x5-on-higher-order-compositions).
+
+### Learning and calling operations with unknown functions
+
+The agenda can independently learn higher-order definitions and try
+to infer their arguments. Both options default to off. For an X5 run
+add `--infer-callbacks` to nominate definitions from accepted programs
+and `--open-calls` to try the new search. The latter also works with
+existing library entries. On the same checkpoint use the scoring
+arms `full no-calls same-trace open-calls` to compare turning this
+search off, reviewing within an observed trace, and looking for
+competitors with other traces. The [paired experiments](../docs/v2_reflective_search/open-programs.md#does-the-learned-dictionary-pay-for-itself)
+show how to separate increased coverage, errors and common costs.
+
+In Lisp, `learn-callbacks` takes a solver record or a list of
+accepted instances with distinct task IDs, plus a ledger. Use the
+same kernel and scope that own the source terms. Its first value is
+a list of proposed abstractions. The second describes the joint
+description saving and learning work. A cutoff returns no definitions.
+Binding `*infer-callbacks*` to true adds this step to a discovery
+cohort. Definitions must still earn admission by measured utility.
+Binding `*open-calls*` to `t` tries all missing function arguments
+together. Use `:branch` to review other successful traces at the
+winning price. Both reviews are bounded. A missed rival can still
+mean a wrong prediction. `solve-with-counterexamples` treats every
+row as a constraint, even if ordinary solving allows exceptions.
+
+There are three further independent options, all initially `nil`.
+
+* Under `:branch` set `*call-contexts*` to `:short`, `:long` or
+  `:both` to try general expressions from the tested function
+  equations in scope. A list of typed terms supplies explicit
+  expressions. Occurrences of the same function variable share
+  one body. Terms propose programs, with no rewriting rights.
+  [Opening a learned equation](../docs/v2_reflective_search/open-contexts.md)
+  describes the checks and fallback.
+* With joint calls, `*required-answers*` can be `:reject`, `:first`,
+  `:all` or `:dependent`. Interpret the context on unknown replies.
+  Reject a placement only on contradiction. The middle two settings
+  split the body grammar on one or all necessary replies when available.
+  With [dependent questions](../docs/v2_reflective_search/open-contexts.md#when-a-reply-determines-the-next-question)
+  the first reply can determine what to ask next. For example,
+  `g(f(x)) = y` constrains `g(v)` only in the branch where `f(x) = v`.
+  A fault or interrupted proof leaves the question open. X5's
+  `--required-answers dependent` implies `--open-calls`. Compare
+  `required-off`, `required-reject`, `required-first`, `required-all`
+  and `required-dependent` on one release.
+* `*nominate-contexts*` (`--nominate-contexts`) can offer one
+  expression from a higher-order equation experiment as an
+  ordinary proposed definition. The agenda can reject it.
+  The `no-contexts` score removes deployed definitions of
+  this origin and their callers. It cannot undo the effects
+  of having learned with them.
+
+[The paired tests](../docs/v2_reflective_search/open-contexts.md#what-must-an-unknown-body-return)
+show why these decisions are separate. An answer required by one
+task can be useful even when learning another definition is costly.
+
+Within joint search, `*observe-steps*` selects how to interpret
+a counterexample. The default `:predicate` stops at a necessary
+mismatch and tests different replies against that same step. A
+partial evaluation that asks for an unknown reply leaves the
+branch open. `:prefix` only stops early. `:slice` also drops earlier
+replies. `nil` runs the whole row. These modes share the same VM
+check on every proposed solution. See [step constraints](../docs/v2_reflective_search/open-programs.md#which-part-of-a-failed-call-must-persist)
+for the conditions on the constructor and the cost of rival review.
+
+Any ordinary demand search can now test another reply against the
+same [failed requirement](../docs/v2_reflective_search/open-programs.md#reusing-one-row-when-an-answer-changes).
+This also covers joint searches without a more specific step test.
+A class refuted at the root remains available as an argument. At
+the winning price, review may continue through other successful
+histories. For a joint step and initial value it keeps the two
+substitutions together. The same work cap and `*alternates-kept*`
+bound this comparison. No exhaustive uniqueness claim follows.
+
+For a comparison of library placement, use `--admission general-first`
+to evaluate the general and composition grammars in that order.
+`--admission probe-unseen` adds an individual trial for each
+otherwise uncalled proposal eligible for exactly one grammar. A
+trial still needs both a checked use and a measured benefit. On
+a staged passive panel the learner can reuse the names observed in
+a checked trial at an identical allowance. It repeats any such
+measurement for which only the price was recorded. This optimization
+also requires the same eligible grammar and immutable panel. See
+[the placement comparison](../docs/v2_reflective_search/learning-arguments.md#does-the-extra-vote-help-a-deployed-model)
+and [price reuse](../docs/v2_reflective_search/learning-arguments.md#what-can-be-reused-from-a-price).
+
+The finite teacher is a separate, opt-in experiment. Pass
+`:reuse t` to reconsider a candidate after the oracle refutes a
+rival. Independently, `:retain :traces` lets the next refinement
+use failed executions of a matching requirement on a prefix of
+its rows. `:retain :levels` also skips fully exhausted prices of
+an unchanged grammar. `:retain :graph` also keeps the associated
+partitions within the graph's link limit. These options affect
+demand search, including open calls. No positive verdict transfers.
+Each teacher session starts empty. Indexing and checking retained
+evidence spend the same cap as solving and oracle queries.
+Success means agreement with this finite teacher. See the
+[checks and measurements](../docs/v2_reflective_search/counterexamples.md#can-a-counterexample-preserve-the-work-of-a-search).
+
+If you have an independent evaluator for new inputs, pass
+`:membership function` in counterexample mode. When a concrete
+rival survives the finite oracle, the solver can ask about the
+input on which they differ. The function receives a read-only
+list of typed input values and the remaining cell allowance.
+Return `(values label cells-used answered-p)`. A decline also
+costs the reported work. A Boolean false label needs a true
+third value. A new observation spends one of the remaining
+rounds, even when it refutes both programs. The [measured
+effect](../docs/v2_reflective_search/counterexamples.md#which-question-should-the-solver-ask)
+depends on whether there is an explicit rival. The solver
+cannot obtain labels from a task with demonstrations alone.
+
+The keyword `:require-defined` controls review on generated inputs
+in both `solve-task` and `solve-with-counterexamples`. By default
+(`nil`) a fault is recorded and can distinguish a rival. Use `t` to
+require a value from the candidate on every probe. Use `:total`
+only when the input contract guarantees an answer on every such
+input. This additionally requires a rival to exhibit a different
+value. Both settings withhold on an interrupted definedness check.
+Passing sampled checks does not establish totality.
+
+<details>
+<summary>Historical measurements through 12 December, including the original 13-arm X7 study</summary>
 
 The figures in this file are of the kernel with the scheduler's predictions of cost corrected, at your ruling of 3 December. That correction changes the order in which every search works, and what the figures were before it is in `notes/scheduler-predictions-2026-12-03.md`. Three changes made after it move none of the figures of X1 to X4: the law route, which is off by default; a mend to the problems that are posed under a projection; and the comparison of a held term's own level for rivals, which is made only while the law route is on. With all three in the kernel, the default search of X4 does the same 1,814,944,227 cells as before, and each spec of the ladder does the same cells as before (measured on 4 December, `notes/laws-and-symmetry-2026-12-03.md`).
 
-| Measure | Today |
+| Measure | At that revision |
 |:-------------------------------|:-------------------------------------------------------------------|
 | Tests | 123, all passing (`make test`: 42,478 checks, 0 failures) |
 | Kernel | 22 `.lisp` files; `4,363` points (`max = 25`) on `../measure_complexity.sh v2/` (down from `4,382`, `max = 55`; `3,783` excluding `wake.lisp` at `581`, non-Stage-4 kernel `-101.0` pts), of which `synth.lisp` is `1,689` (`-140.5`), `reflect.lisp` is `411`, `store.lisp` is `357`, and `vocab.lisp` is `227` |
@@ -39,9 +240,11 @@ Work is counted in *cells*: one cell is one operator applied on one row. Four wo
 
 The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`. The two rows of the panel were measured on 4 December (`notes/laws-and-symmetry-2026-12-03.md`). The row of the four sets from outside is the record of 8 December 2026, made at commit `8518320`; `make public` compares the kernel with it.
 
-## Asked of you now
+</details>
 
-Everything open is sorted under "Open questions, sorted" below. Five things wait for a word from you. The fourth is about the law route: a reading of mine of your ruling of 3 December. It blocks nothing, because the route is off by default. The fifth is a change to the evaluator that I made on 7 December without a ruling.
+## Previous design questions
+
+The questions below record decisions pending on 12 December. The lifted set, public splits, disjoint compositions and function-space experiments now test the first one. The remaining options are independent of running the gates.
 
 1. **Whether to build a new task set for reflection, and of what kind.** It is item 1 of "To decide before reflection is built further". The battery and the ladder cannot test what reflection is for, and most of the parked questions wait on the same set.
 2. **Whether I read "grouping readers of record" as you meant it.** Your ruling of 2 December said "If this means grouping readers of record, then do that." That phrase is not in the record of my session. I took it for the audit's group-by readers of the record, and built those (`reflect.lisp`).
@@ -59,12 +262,19 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 123 tests (42,478 checks), about fifteen seconds (including the 3-pass Stage 5 closed-loop curriculum contract). |
+| `make test` | Kernel contracts including isolation, accounting, learning and multi-pass consolidation. |
 | `make gates` | X1, X2, X3 and the four task sets from outside. Each exits with a code other than 0 when it does not pass. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
 | `make x3` | Gate X3: the 16-spec ladder, with its ablations. Several minutes. |
 | `make x3-quick` | The gate's own run of the ladder only. Under a minute. |
+| `make x5-quick` | Finite smoke test of paid agenda jobs. |
+| `make x5` | Train for an hour. Set `X5_OUT` to a fresh path, `X5_SEED` to the task order and `X5_SECONDS` to a cumulative limit. Resume with the same settings and `X5_EXTRA=--resume`. |
+| `make x5-score X5_RUN=path X5_CHECKPOINT=h01` | Evaluate a saved learner in new processes including controls and ablations. Use `make x5-report` with the same arguments to summarize. |
+| `make x6` | Abstraction, its code price and a two-function law with new checks. |
+| `make x6-transfer` | Transfer on new function spaces. Add `X6_EXTRA="--three --controls"` for three functions and controls. |
+| `make x8` | Compare VM programs and written store operations on finite data. |
+| `make cegis` | Compare four treatments of a finite oracle at three initial sample sizes. |
 | `make x7` | Gate X7: reflection under 13-arm / 4-column orthogonal ablation (`cold-p4`, `placebo`, `struct-noreplay`, `full`, plus `memo`, `replay`, counts, and `full-noguard`) across `replay`, `lifted`, `eclist`, `lf250`, and `1darc-xfer` (`Total Cells = Learn + Search`). |
 | `make x7-quick` | Quick sampled smoke test of Gate X7 across `replay`, `lifted`, and `eclist`. Half a minute on 16 cores. |
 | `make x7-tasks` | Generates `x7-lifted.sexp` (120 tasks, 12 families) and `x7-replay.sexp` (24 tasks) via `gates/make-x7-tasks.py`. |
@@ -129,27 +339,49 @@ The whole structure is the four nouns of the plan's §5.2. A **space** is a fini
 | File | Lines | What it holds | Plan |
 |:---------------------|-------:|:-------------------------------------------------------|:-------------|
 | `ledger.lisp` | 61 | Exact accounting of work, carried over from `v1/vm.lisp`. | §9 |
-| `values.lisp` | 201 | Cells and types. A cell is a value, which may be a term; a reference to a row of a space; or a status. The statuses are `none` (nothing to hold, and nothing went wrong), a fault, out of fuel, and pending. | §5.2, §7.1 |
-| `kernel.lisp` | 88 | The tables that outlive a search, as one struct: the definitions of the operators, the table that stores each term once, the numbering of spaces, and the tallies that the gates read. `*kernel*` is the kernel in force, and `fresh-kernel` gives one with the same operators and no terms. The table of terms holds its terms weakly, so a long process does not keep every term it ever built. | §5.2 |
-| `ops.lisp` | 280 | The operators: `+ - * / mod < =`; `if` and `try`, which do not evaluate every argument; the six on sequences (`length`, `at`, `tabulate`, `fold`, `scan`, `where`); pairs and `call`. Arithmetic works on the integers and on prime fields. `/` rounds down, as Python's does. Also which library definitions are in scope. | §7.1 |
-| `terms.lisp` | 315 | Terms stored once, with variables, constants, applications, lambdas and holes. A term has no cost of its own: `term-size` reads its size under the prices in force. | §5.2 |
-| `eval.lisp` | 132 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: requirements are checked with it and every finished program is verified with it. | §7.1 |
-| `store.lisp` | 690 | Spaces, and maps between them as ordinary columns; re-index and collect along a map; the group-by and the dependency test; banks of classes; evaluation by column; enumeration in order of cost, which can be stopped and resumed with the same result; and a count of what each operator has cost in the search in hand, from which a step is predicted. | §5, §7.2 |
-| `codec.lisp` | 230 | A prefix code for terms, directed by types. It gives a term its length in bits. The design is v1's; the prices are not. | §9 |
-| `laws.lisp` | 252 | Laws from collisions, certification on finite domains, and rewriting by kept laws. | §5.3, §8.3 |
-| `reorient.lisp` | 230 | Table-based operator/term inversion (one-step ends-means reorientation): inverses and their guards from an operator's table. | §5.3, §7.2 |
-| `evidence.lisp` | 63 | The three grades of a claim, and certificates that lapse when a definition they depend on changes. The rule is v1's. | §5.5 |
-| `vocab.lisp` | `227` pts | Words and verb tables: probe rows across dynamic types, VM-metered 1-pass `*library*` candidate words, cross-signature word scoring, 12-bank Knuth replay word selection, verb tables, and pre-evaluation label tests. | §6.4, §6.5 |
-| `probe.lisp` | `48` pts | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
-| `synth.lisp` | `1,689` pts | The synthesizer: problems and requirements, root-once coordinate evaluation moved via `reindex`, compositional AST fiber pullbacks for higher-order `*library*` entries (`pullback-ast-fiber` / `:hof`), Stage 3 `:problems` scope-guard evaluation, coarse `target-mask` pullbacks, canonical problem memo (`:memo`), two-mode Kraft conditional evidence guard, and scheduler. | §5.6, §7.2, §7.4 |
-| `wake.lisp` | `581` pts | Multi-step wake-sleep coarse-fiber store (`*use-wake*`, off by default for ablations): dynamic-type `vbundle`s, set-valued `target-mask` bitmask Knuth (1977) forward-backward hyperpath DP across exact and `:target nil` sub-problems, pre-evaluation candidate sleeping, and lazy row-0 labelling. | §6.5, §7.2 |
-| `law.lisp` | `106` pts | The law route, which is off by default. A relation that holds on every row of a problem and has the wanted value inside it is found as two classes with one column (reusing compiled scalar arity-$\le 2$ `*library*` entries), and is solved for the wanted value by composing the solvers of `reorient.lisp` through a term. | §5.3; §10, risk 2 |
-| `record.lisp` | `63` pts | The record of a search as two spaces of the store: the problems posed (with interned semantic paths, invariant signatures, reason codes, winners, and root problem handles) and the steps taken. | §7.4 |
-| `reflect.lisp` | `411` pts | Readers and self-referential learners over the record: `route-calibration`, `construct-table`, `names-used`, `unnest-answer-subterms`, `anti-unify-terms`, `extract-hof-entries`, `reflect-library-entries`, `reflect-policy`, self-referential `learn-scope-guards` + `vet-entries-counterfactually`, `reflect-record`, and Stage 5 `consolidate-curriculum-pass`. | §7.4, §7.5, §11.2 X7 |
-| `task.lisp` | `123` pts | Tasks from rows, bounded-residual Kraft MDL, per-task problem memo, Pass-1 reserve fallback when Stage 3 scope guards defer entries, verification at the root, and checks made with fuzzed rows. | §5.5, §7.2, §7.4 |
-| `library.lisp` | `17` pts | Dual-representation `*library*` persistence and runtime compilation: `define-entry` compiles forward native closures via `compile-term-fn` (`(compile nil ...)`, exact `*spent*`/`*fuel*` metering) while retaining `entry-program` ASTs for backward fiber pullbacks and compiled Stage 3 scope guards. | §7.5 |
+| `values.lisp` | 202 | Cells and types. A cell is a value, which may be a term; a reference to a row of a space; or a status. The statuses are `none` (nothing to hold, and nothing went wrong), a fault, out of fuel, and pending. | §5.2, §7.1 |
+| `kernel.lisp` | 99 | The tables that outlive a search, as one struct: the definitions of the operators, the table that stores each term once, the numbering of spaces, and the tallies that the gates read. `*kernel*` is the kernel in force, and `fresh-kernel` gives one with the same operators and no terms. The table of terms holds its terms weakly, so a long process does not keep every term it ever built. | §5.2 |
+| `ops.lisp` | 447 | The operators: `+ - * / mod < =`; `if` and `try`, which do not evaluate every argument; the six on sequences (`length`, `at`, `tabulate`, `fold`, `scan`, `where`); pairs and `call`. Arithmetic works on the integers and on prime fields. `/` rounds down, as Python's does. Also which library definitions are in scope. | §7.1 |
+| `terms.lisp` | 376 | Terms stored once, with variables, constants, applications, lambdas and holes. A term has no cost of its own: `term-size` reads its size under the prices in force. | §5.2 |
+| `eval.lisp` | 195 | The evaluator: one term in one environment, metered, with a fuel limit. It is the reference semantics: requirements are checked with it and every finished program is verified with it. | §7.1 |
+| `store.lisp` | 951 | Spaces, and maps between them as ordinary columns; re-index and collect along a map; the group-by and the dependency test; banks of classes; evaluation by column; enumeration in order of cost, which can be stopped and resumed with the same result; and a count of what each operator has cost in the search in hand, from which a step is predicted. | §5, §7.2 |
+| `codec.lisp` | 259 | A prefix code for terms, directed by types. It gives a term its length in bits. The design is v1's; the prices are not. | §9 |
+| `laws.lisp` | 303 | Laws from collisions, certification on finite domains, and rewriting by kept laws. | §5.3, §8.3 |
+| `reorient.lisp` | 569 | Table-based operator/term inversion (one-step ends-means reorientation): inverses and their guards from an operator's table. | §5.3, §7.2 |
+| `evidence.lisp` | 85 | The three grades of a claim, and certificates that lapse when a definition they depend on changes. The rule is v1's. | §5.5 |
+| `vocab.lisp` | 615 | Words and verb tables: probe rows across dynamic types, VM-metered 1-pass `*library*` candidate words, cross-signature word scoring, 12-bank Knuth replay word selection, verb tables, and pre-evaluation label tests. | §6.4, §6.5 |
+| `probe.lisp` | 181 | Fuzzing: rows that the kernel makes up, and the checks that use them. | §5.5, §7.5 |
+| `synth.lisp` | 4625 | The synthesizer: problems and requirements, root-once coordinate evaluation moved via `reindex`, compositional AST fiber pullbacks for higher-order `*library*` entries (`pullback-ast-fiber` / `:hof`), Stage 3 `:problems` scope-guard evaluation, coarse `target-mask` pullbacks, canonical problem memo (`:memo`), two-mode Kraft conditional evidence guard, and scheduler. | §5.6, §7.2, §7.4 |
+| `wake.lisp` | 1422 | Multi-step wake-sleep coarse-fiber store (`*use-wake*`, off by default for ablations): dynamic-type `vbundle`s, set-valued `target-mask` bitmask Knuth (1977) forward-backward hyperpath DP across exact and `:target nil` sub-problems, pre-evaluation candidate sleeping, and lazy row-0 labelling. | §6.5, §7.2 |
+| `law.lisp` | 261 | The law route, which is off by default. A relation that holds on every row of a problem and has the wanted value inside it is found as two classes with one column (reusing compiled scalar arity-$\le 2$ `*library*` entries), and is solved for the wanted value by composing the solvers of `reorient.lisp` through a term. | §5.3; §10, risk 2 |
+| `record.lisp` | 264 | The record of a search as two spaces of the store: the problems posed (with interned semantic paths, invariant signatures, reason codes, winners, and root problem handles) and the steps taken. | §7.4 |
+| `reflect.lisp` | 1173 | Readers and self-referential learners over the record: `route-calibration`, `construct-table`, `names-used`, `unnest-answer-subterms`, `anti-unify-terms`, `extract-hof-entries`, `reflect-library-entries`, `reflect-policy`, self-referential `learn-scope-guards` + `vet-entries-counterfactually`, `reflect-record`, and Stage 5 `consolidate-curriculum-pass`. | §7.4, §7.5, §11.2 X7 |
+| `task.lisp` | 676 | Tasks from rows, bounded-residual Kraft MDL, per-task problem memo, Pass-1 reserve fallback when Stage 3 scope guards defer entries, verification at the root, and checks made with fuzzed rows. | §5.5, §7.2, §7.4 |
+| `library.lisp` | 110 | Dual-representation `*library*` persistence and runtime compilation: `define-entry` compiles forward native closures via `compile-term-fn` (`(compile nil ...)`, exact `*spent*`/`*fuel*` metering) while retaining `entry-program` ASTs for backward fiber pullbacks and compiled Stage 3 scope guards. | §7.5 |
+| `separators.lisp` | 635 | Row contradictions, guard partitions, and bounded charts of nested tests. | §5.6 |
+| `witness.lisp` | 131 | Rebuilds classes on distinguishing rows selected from the observations. | §5.2 |
+| `forest.lisp` | 349 | Retains multiple ways to derive an observed value and refines the relevant classes on more rows. | §5.2 |
+| `productions.lisp` | 359 | Learns, prices and interprets a grammar of earlier solutions. | §7.5 |
+| `demand.lisp` | 1210 | Splits products of typed grammars on observed calls. Fits all function arguments of a call together and reviews alternative traces. | §5.2 |
+| `obligations.lisp` | 146 | Derives required step results from constructor outputs and checks new branches using partially known functions. | §5.6 |
+| `required.lisp` | 398 | Deduces necessary replies under partial assignments to unknown functions. | §5.6 |
+| `bindings.lisp` | 206 | Aligns checked programs under binders, verifies the resulting calls and selects compatible definitions. | §7.5 |
+| `coordinates.lisp` | 606 | Optional factorization of rectangular arrays through synthesized index maps. | §5.9 |
+| `positions.lisp` | 306 | Identifies sets of positions from observations within a row or column. | §5.9 |
+| `transport.lisp` | 248 | Optional search over ordering relations for permutations. | §5.9 |
+| `context.lisp` | 131 | Learns a tentative policy for using names from input sequences. | §7.4 |
+| `validation.lisp` | 403 | Paired utility trials, checks against reserved observations and accounting. | §7.5 |
+| `agenda.lisp` | 1663 | Schedules acquisition, repair, compression, admission, policy trials and reuse. Saves resumable state. | §7.5 |
+| `retries.lisp` | 95 | Predicts the return of revisits from partitions of previous search records. | §7.5 |
+| `abstraction.lisp` | 411 | Fits reusable higher-order definitions across accepted programs and measures net code savings. | X6 |
+| `function-space.lisp` | 199 | Searches for identities over functions and their compositions. | X6 |
+| `sections.lisp` | 139 | Proposes common computations above a cut in several derivations. | §7.4 |
+| `uniform.lisp` | 119 | Checks independence of element type and specializes selections on positions. | §5.9 |
+| `schemes.lisp` | 290 | Infers type schemes for proposals and recompiles the definition at each instance. | X6 |
+| `transfer.lisp` | 110 | Builds and assesses candidate scopes for a new problem from an earlier model. | X6 |
+| `observations.lisp` | 677 | Pulls constraints back to distinct calls of an unknown function and shares residual questions. | X6 |
 
-Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order. `wc -l *.lisp` gives 6,098 lines in all.
+Two more files, `package.lisp` and `load.lisp` (18 lines together), name the package and load the files in order. `wc -l *.lisp` gives 21,723 lines in all.
 
 `tests/` holds the contracts. `gates/` holds the scripts behind the make targets. `gates/ladder.lisp` reads the 16 specs and scores them on held-out rows, `gates/make-tasks.py` writes the task files for the library and the battery, and `gates/make-symmetry-tasks.py` writes the panel for symmetry and reorientation. The baselines of X1 to X3 were recorded from `v1/` before this kernel was written, and are in `../baselines/`.
 
@@ -157,7 +389,7 @@ Two more files, `package.lisp` and `load.lisp` (18 lines together), name the pac
 
 **A problem and its requirement.** Every problem has a requirement, which is a Boolean term with a hole (§5.6). It must come out true on every row once the hole is filled. The root problem's requirement is `(= ?h wanted)`: the hole is to equal the column of outputs. A sub-problem's requirement is its parent's with a construct put in the hole, such as `(= (fold ?init (lambda (v0 v1) ?step) x0) wanted)`. The root's form is checked by comparing columns. Every other requirement is checked by one function, which runs the evaluator with a candidate in the hole.
 
-**Routes.** A problem is worked on by several routes at once (§7.2). Each is one way to fill the hole. There are eleven in the default search, and a twelfth, the law route, that is off by default. The plan lists them as the rows of its "refinement table", so both words are in use: the scan row is the scan route.
+**Routes.** Several cursors can work on one requirement (§7.2). Eligibility depends on the grammar, problem, settings and learned scope. The following describes the original routes. A record also distinguishes the newer moves listed in `*route-names*`. See [what runs in a solve](#what-runs-in-a-solve) for the switches.
 
 - The *leaf route* enumerates terms over the problem's inputs in order of cost, in a bank that keeps one term for each class. The terms of one cost are a *level*. Before a level is evaluated in full and stored, each of its candidates of the wanted type is compared with the target, one row at a time, stopping at the first row that differs. A candidate can be compared as soon as the classes it takes as arguments are stored. This is the *early comparison*.
 - Nine *construct routes* put a construct in the hole and pose sub-problems for its parts: `tabulate` (a length and an element), `fold` (a start and a step, coupled), `scan` (a step, for which the output so far is known), an aggregate (a library function applied to a tabulated sequence, of which the element is to be found), selection in two forms (a predicate, with a wanted column from aligning the output to the input, or checked forward), `where` (the positions at which a predicate holds), a tuple (its slots), and the index row (`(at xs ?j)`). Where the construct allows it (a tabulate, a tuple, a scan), the requirement is split, so that each part has a wanted column of its own. Elsewhere the candidates for a part are checked forward through the construct. The index row and the aligned selection stand between the two. Each gives its hole a wanted column on the rows where the requirement determines the hole, and on those rows alone (`determined-problem`; the switch is `*use-determined*`, on since 7 December 2026). For the index that is a row on which one position alone of `xs` holds the wanted value. For the selection it is a position of `xs` that every way of taking the output from `xs` keeps, or that none keeps. A term found on those rows is checked on every row before it is offered. If it fails there, the route goes on with the problem it asked before that date: the index checked forward with no wanted column, and the selection with the leftmost alignment taken for the only one.
@@ -168,13 +400,13 @@ Three more rows of the plan's table are not routes. They are tried inside the le
 
 **Passes.** A level can be gone through in several *passes*. Each candidate is given a rank before it is evaluated, the candidates of the best rank are evaluated first, and the level above is compared on what is there before the next pass is made. A candidate that waits is *put off*, not dropped. The default search makes one pass. X4 measures two ways of ranking: by type alone, and by type and verb tables.
 
-**The scheduler** gives the next step to the route that predicts the cheapest one. No share is set by hand. A route predicts its next step in cells. A search counts what each operator has cost for each row so far: one cell for an operator such as `+`, and the cells of its body for a library function. The enumeration of a level is predicted from its candidates at those costs, on every row. A comparison of a level is predicted as one row of each candidate of the wanted type. Nothing is carried from one search to the next.
+**Scheduling.** Each route predicts the cost of its next step in cells. The scheduler uses local costs, eligibility, and any enabled route priorities. The local estimates start fresh on a new solve. A learned table can change the order in later solves. Advice yields at a step boundary in the last quarter of the allowance. An individual step can still spend the whole remainder. A tentative filter instead reserves work for a plain retry after a miss. The [budget comparison](../docs/v2_reflective_search/contracts.md#when-a-policy-has-nothing-to-say) explains why the distinction matters.
 
 **When a fit is accepted.** A term that fits every row is not yet an answer. Four rules stand between the two.
 
 1. *Evidence.* A fit is described by its place in the order of search, which costs about the logarithm of the number of candidates compared so far. It is accepted only if that is fewer bits than the best description of the target without it. Otherwise a fit would be expected by chance, and the problem is closed as not determined.
-2. *Smallest first (the size-order rule).* The first fit is held while routes that could still find a smaller term go on, until confirming has cost as much as finding. By default this holds for every fit, a term found ahead of its size included (a conditional, or a term from the decode, inverse or index row, or from a law). With `*use-size-order*` true the rule is strict for such a term: it is accepted only when the enumeration has covered every smaller size. The strict form was the default until 7 December 2026 (see "What has been learned"). A term from a law is sized for this by the law and not by its own nodes: the nodes of both sides of the law, less one for the wanted value, so that the law `wanted = T` has the size of `T` (`*law-size*`, which is `:law`; `:term` sizes it by its own nodes). When the budget ends, a held term is returned as the answer unless it is strict.
-3. *Rivals.* After a fit, the rest of its level is compared too. Every other term of the same size that fits is tried against the answer on rows that the kernel makes up. If two differ, the task is reported as not determined. A term found ahead of its size was not found by comparing its level, so a rival of its own size is met only if that level is compared as well. The setting `*compare-own-level*` says when it is. Its default is `:with-laws`: the level is compared while the law route is on, and not in the default search, where the route is off. It can also be set to always (`t`) or never (`nil`). Under every setting the comparison is made only for a term held under the strict size-order rule, so with `*use-size-order*` off, the default, it is not made. The comparison is made before the term is accepted, for as much work as the term took to find, and from the classes already stored: the whole level when the level below it is stored in full, and otherwise the candidates that take nothing from the level below.
+2. *Confirmation.* The default `*use-size-order*` is off under the 7 December decision. Finding a fit early can leave only a bounded confirmation period. A non-strict fit can survive a cutoff even when a smaller term remains possible. With `*strict-conditionals-only*` the rule stays strict for selected conditionals, including those on small unprojected supports. See `needs-strict-conditional-p` in `synth.lisp`. Setting `*use-size-order*` extends strict ordering to fits found ahead of their size. `*law-size*` defaults to `:law`, counting both sides less one occurrence of the wanted value. Use `:term` to size just the proposed term.
+3. *Rivals.* A competing fit that disagrees on a generated admissible input can make the problem underdetermined. Review is bounded. It cannot prove that all programs agree. `*compare-own-level*` defaults to `:with-laws` for a fit held under strict ordering. An optional input contract constrains generated examples.
 4. *Verification.* The finished program is run by the evaluator on the given rows.
 
 ## The record of a search, and its readers
@@ -230,7 +462,7 @@ So on every line of the table but one, a step costs between 0.6 and 1.1 times wh
 
 The second reader shows where problems are posed in vain. A fold posed 601 problems of which 83 were solved, with 450 million cells spent under them. An aggregate posed 4,012 of which 76 were solved, with 414 million cells. The element of a tabulate was posed 172 times and solved 18 times, with 736 million cells. (The work under a problem includes the work under its sub-problems, so these overlap.)
 
-No search reads these two readers. Since X7 and the five-stage unification (`../docs/coarsening_physics_and_biology.md` §4), offline reflection compiles learned subterms, arity-$\le 2$ anti-unified operators, 1-hole higher-order `(:fn ...)` search strategies (`:hof`), and Step-1 replay wrappers directly into `*library*` via `define-entry`, synthesizes compiled Boolean scope guards on `:problems` via self-referential `solve-task` (`learn-scope-guards`), and writes empirical target-less route multipliers and operator scope vectors (`reflect-policy`). What else reflection lacks is under "Open questions, sorted". How the record was built and checked is in `notes/record-of-a-search.md`.
+These two reports are diagnostics. Other readers of the same record propose typed entries, guard observations, route priorities and a scope order. `learn-scope-guards` invokes `solve-task` on a derived Boolean problem. `reflect-policy` estimates route and operator preferences. The agenda prices the proposals separately. See [the policy intervention](../docs/v2_reflective_search/joint-learning.md#what-did-the-route-policy-actually-buy) and [the record tests](notes/record-of-a-search.md).
 
 ## Decisions beyond the plan
 
@@ -261,6 +493,8 @@ Twenty-one choices were made that the plan does not make, and you have ruled on 
 | 21 | The index row and the aligned selection ask for their hole on the rows where the requirement determines it, and fall back to what they asked before when the answer fails on another row. You asked for it on 7 December 2026. Switch: `*use-determined*`, on. |
 
 ## The experiments
+
+The tables below record earlier experiments on the stated dates. For the current measurements, controls and cost of discovery see [Reflective search](../docs/v2_reflective_search.md).
 
 **X1, classes: passed.** All 187 baseline equations have both sides in one class of the store, and all follow from the store's own collision equations. Distributivity is found and certified. The store keeps 274 classes where the v1 kernel keeps 3,477 trees. The gate asks for ten times less work. Counted like for like, in operator applications on rows, the store does 9.9 times less at four leaves and 38.9 times less at five; you ruled that this accounting is tangential and not to be made more exact. Pruning by laws already found reaches the same classes with 3.2 to 4.6 times fewer cells, and takes far longer than classes alone (0.52 s against 0.016 s at six leaves), because on 27 rows matching a candidate against the laws costs more than evaluating it. Nothing but this gate collects laws.
 
@@ -408,7 +642,7 @@ What the gate does not do:
 - *It has no limit on time.* A search that does not end stops the run. At commit `d924c21`, before a product was bounded by the fuel that is left ("Asked of you now", item 5), one process of sixteen on 1D-ARC had not ended after seven minutes.
 - *It runs one arm.* The List Function 250 in the paper's form of trials, the arms with the library in scope, and the ladder of functions accepted are still run from `../docs/datasets/`.
 - *The held-out rows are few:* 3, 5 and 1 on three of the sets. An impostor can pass as sound there, as `../docs/datasets/README.md` says.
-- *ARC-AGI-1 is not among the sets.* No run of this kernel on its grids of two dimensions exists. `../docs/datasets.md`, section 6.3, gives the reasons it was not run, and 1D-ARC is the set that stands for it here.
+- The four suites here use 1D-ARC. The later [ARC-AGI-1 experiment](../docs/v2_reflective_search/grids.md#arc-agi-1-on-the-reserved-half) uses two-dimensional grids from the public training split.
 
 ## What has been learned
 
@@ -431,6 +665,8 @@ Each of these is a measurement with its script. The note named has the figures a
 - **Seconds are compared only between runs that took turns,** each in a process of its own. The place of a run in a process, and the hour, each moved the seconds by 12 to 16% with every cell the same. (`notes/x4.md`)
 
 ## Open questions, sorted
+
+This section preserves the earlier design discussion and the evidence available at the time. For what is implemented today, see the [status table](#where-things-stand-13-december-2026) and [current experiments](../docs/v2_reflective_search.md).
 
 The rule of sorting is yours, of 3 December: a decision that costs neither complexity nor time need not be made; one that does cost needs evidence, and a comparison of the arms with what the kernel is for; and some evidence will come only from larger problems.
 
@@ -455,7 +691,7 @@ Each of these is a choice of mine that I had flagged for you. None adds complexi
 - The tallies that gates read are kept in the kernel struct and not in the search. A kernel keeps the ledger of its last search and not that search's whole state.
 - The count of what each operator costs, from which a step is predicted, belongs to one search and starts empty. Carrying it from task to task would be a first thing read from past searches, and the predictions are even without it.
 - The projection route still predicts the step that makes its test at one cell for each row, and a route that works through one sub-problem predicts the same for the step that makes that sub-problem. Both are a hundred times or more too low. Together those steps are under 0.6% of the cells of the default search.
-- For an experiment, a gate script runs the readers of the record between two halves of a task set. The agenda of §7.5, in which the kernel runs them itself, belongs to X5. (The plan's working rule, "the kernel does the next experiment", says where this should end up.)
+- X7 runs the record readers on a training partition. X5 schedules its own lessons and comparisons between checkpoints (`agenda.lisp`).
 
 ### Parked until larger problems give the evidence
 
@@ -481,6 +717,8 @@ Each of these has a default that works today. None blocks reflection. Each item 
 
 ### To decide before reflection is built further
 
+This list records the earlier debate. X7 now has a lifted set and family splits. X5 reuses records, costs and counterexamples across questions, with control arms in the scorer.
+
 These cost complexity or time, so by your rule each needs evidence and a comparison with what the kernel is for.
 
 1. **The task set.** The gate of X7 is "a measured reduction in work on problems not used to collect the counts". The battery shows it only in a trivial form. Counts taken on one half did cut the work on the other half, from 1,771 to 1,327 million cells, with ten more tasks solved. But the leaf route gave 273 of the 283 answers on the counting half (counted on 1 December, and not again since), so what was learned is "nearly always the leaf route", and that would hold the right route back on the ladder, where most answers need `tabulate`, `fold` or a selection. The ladder has 16 specs, too few to learn from and test on. Reflection needs a set in which the right route differs from task to task and can be told from the task. Three candidates, none of them built:
@@ -502,24 +740,26 @@ These cost complexity or time, so by your rule each needs evidence and a compari
 
 ## What is not built
 
-- **A search that reads the record.** See items 1 and 2 above.
+- **Reliable cross-family transfer from the record.** The kernel can read earlier solutions and scheduler steps. Benefits vary with the population and must be measured against the cost of learning.
 - **Labels and seconds in the record.** The steps have cells predicted and spent, and no time.
-- **Operators on terms and on maps.** A cell can hold a term or a row, and nothing in the grammar reads one: no operator takes a term apart, runs it, or follows a map, and none asks whether a cell is `none`. So a requirement whose hole has the type of a map or of code (§5.9) can be stated, and a search for it would find only a leaf.
-- **The open-ended question agenda** of §7.5 (Stages C and D): `consolidate-curriculum-pass` automates inter-pass consolidation across a given task sequence, while autonomous task/question generation over multi-hour runs remains to be built.
-- **Search across spaces** (X9): a map as the thing sought, colour refinement, and selection over every alignment. The aligned route asks where every alignment agrees, and after that takes the leftmost.
-- **The self-call row** of the refinement table, so nothing recursive is found. Sorting is out of reach without it.
-- **The discovery of symmetries.** Conservation is built, as the law route: a relation that holds on a task's rows with the output inside it is found and is solved for the output, through several operators or library functions. It is off by default. What is not built is the rest of what the prompts ask under this head. Nothing finds a symmetry $(\sigma, \tau)$ of a task, such as a function unchanged when two inputs are exchanged, or an output that repeats along its positions. Nothing uses one to write a conditional in a shorter form, or to make rows. A law is found only between a term around the output and a term of the problem's own bank, so a law that needs a constant other than 0 or 1 on the side of the output is not found. And the solvers of a library function are found by a gate script at the start of a run, not by the kernel when the function is defined, which is where the plan puts them. The panel for symmetry and reorientation has nine families of tasks with a symmetry, on which this can be measured when it is built.
-- **Nested conditionals,** and conditionals inside a requirement that has no exact target.
+- **A general interpreter for the store inside the VM.** X8 synthesizes operations on explicit data encodings. General decomposition of stored program terms and arbitrary evaluation of quoted syntax are still outside that experiment.
+- **A source of genuinely new problems beyond a fixed environment.** X5 chooses its questions, including which failed tasks and decompositions merit more work. The supplied data and finite oracles still delimit the domain.
+- **General use of maps in synthesis.** X9 searches maps between finite spaces. The optional coordinate and transport routes cover some factorizations. General map-valued holes and arbitrary alignments remain open.
+- **An unrestricted self-call.** The grammar includes folds and scans. The experimental transport search can also express a sort by synthesizing a rank relation, with no recursive call.
+- **General discovery of symmetries.** The optional law, transport and coordinate searches cover some cases. X5 can now propose and test solvers for learned definitions. Inferring a group action on a new problem and systematically using it for augmentation or compression remain open.
+- **General guard search.** Bounded nested charts are optional. Unbounded nesting and general conditional search under arbitrary requirements remain open.
 - **The splitting laws as terms.** Requirements are terms. The laws by which a construct splits one are Lisp code of the kernel (with higher-order `*library*` functions split compositionally by `pullback-ast-fiber` over their ASTs), checked each time by the evaluator.
 - **The general residual of the decode row.** A residual is recognised when it is constant or the column of a class of up to three nodes. For a sequence, neither the near miss nor the residual may bind a variable.
-- **Made-up rows that keep the relations of the given rows.** The rows of the rival check are drawn one parameter at a time, so they break relations such as two sequences having one length. A program with no value on such a row is not rejected, unless `*require-defined*` is set. The plan's rule 4 of §7.5 is the remedy.
-- **DAG homomorphism anti-unification beyond aligned AST trees.** First-order Plotkin tree anti-unification (`anti-unify-terms`, arity $\le 2$) and 1-hole higher-order `(:fn ...)` abstraction (`extract-hof-entries`) over the unnested `:subterms` space are built in `reflect.lisp`; aligning reordered variable-context execution DAGs via `wl-refine` / `find-space-map` belongs to X6.
+- **Discovery of the input domain.** A caller may supply an admissibility predicate or declare rectangular inputs. The default draws can still violate implicit relations between arguments. Inferring and checking such relations from examples remains open.
+- **Anti-unification of arbitrary execution graphs.** There are typed tree abstractions, common sections across cuts, and X6 tests on spaces of functions. Aligning reordered graphs with shared variable contexts is harder.
 - **A simplifier of requirements.** There is none, so the contract on it has nothing to test.
 - **For the vocabulary:** probes spread evenly over the pairs of labels, a judgement with more than two grades, a look-ahead on labels from a held answer, and tables for the kernel's own operators of two arguments.
-- **A priority among routes.** It was measured in a script and is not in the kernel (`notes/scheduler-predictions-2026-12-03.md`).
+- **Reliable returns from guidance.** A measured local reduction can be tiny compared with the cost of learning it. See [the hourly comparisons](../docs/v2_reflective_search/compounding.md#x5-recovers-the-reference-set-in-the-first-hour) for the cost test.
 - **Two written forms.** The type of a row has no code, and a quoted term is printed and not read back.
 
 ## Notes
+
+- [Reflective search and its tests](../docs/v2_reflective_search.md) covers the changes after the [12 December audit](../docs/v2_integration_audit.md).
 
 The notes are a record. They are the whole text of this file as it stood at commit `01e2eb3`, moved on 3 December 2026 with no line changed and none left out, and they keep the figures of their dates. Each is listed with the titles of the sections that went to it.
 

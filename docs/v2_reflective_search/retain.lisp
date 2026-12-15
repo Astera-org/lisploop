@@ -1,0 +1,43 @@
+;;; Repeated applications, complete child partitions and incompatible
+;;; root values. No search or acceptance policy sees the scoring data.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+
+(defun retained-trial (id case names ledger cap)
+  (let* ((start (get-internal-run-time)) (*search* (make-search-state :ledger ledger))
+         (tk (validation-task case)) (p (root-problem tk (task-rows tk))))
+    (multiple-value-bind (res graph) (forest-search p names ledger cap)
+      (let* ((elapsed (round (* 1000000 (- (get-internal-run-time) start)) internal-time-units-per-second))
+             (tm (witness-result-program res)) (judge (make-ledger))
+             (ok (and tm (not (check-sample tm tk (validation-checks case) judge)))))
+        (when tm (assert (fits-rows-p tm tk (task-rows tk))))
+        (x5-row t id (length names) cap (witness-result-status res) (ledger-total ledger)
+                (ledger-total judge) elapsed (forest-links graph) (forest-visits graph)
+                (forest-calls graph) (ledger-count ledger :split) (ledger-count ledger :apply-hit)
+                (ledger-count ledger :apply-miss) (witness-result-candidates res)
+                (witness-result-classes res) (witness-result-rows res)
+                (if tm (if ok 1 -1) 0) (and tm (term->sexp tm)))))))
+
+(defun retained-cases (corpus)
+  (if (equal corpus "-") (x5-validation)
+      (map 'vector (lambda (row) (make-validation :task (examples-from row)
+                     :checks (task-rows (examples-from row :judging)))) (read-forms corpus))))
+
+(destructuring-bind (state scope corpus &rest changes) (rest sb-ext:*posix-argv*)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*vocabulary* nil) (*record* nil)
+         (*split-changes* (mapcar (lambda (word) (intern (string-upcase word) :keyword)) changes))
+         (a (first (read-forms state))))
+    (assert (subsetp *split-changes* '(:root :keep :apply)))
+    (dolist (e (agenda-entries a)) (define-entry (form-entry e)))
+    (setf *library* (ecase (intern (string-upcase scope) :keyword)
+                      (:active (deployed-names a))
+                      (:roots (remove-if (lambda (n) (entry-deps (archive-entry n))) (archive-names a)))))
+    (let ((names (remove-if-not (lambda (n) (ground-entry-p (archive-entry n))) *library*)))
+      (x5-row t 'id 'grammar 'cap 'status 'work 'judge 'cpu-us 'links 'visits 'calls 'split
+              'hits 'misses 'candidates 'classes 'rows 'checked 'program)
+      (loop for c across (retained-cases corpus) for i from 0 do
+        (retained-trial i c names (make-ledger) 1250000)
+        (when (zerop (mod i 16)) (compact-terms) (finish-output))))))

@@ -1,0 +1,43 @@
+;;; Read receipts AFTER the timed trials. There is no search in this
+;;; process. Reconstruct the operator definitions from the original state.
+(load (merge-pathnames "archive-model.lisp" *load-truename*))
+(load (merge-pathnames "orders-panel.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun recheck-expression (form role record)
+  (destructuring-bind (k mode tag cells code) record
+    (let* ((task (examples-from form)) (rows (task-rows (examples-from form role)))
+           (scope (loop for v in (task-params task) collect (cons (term-head v) (term-type v))))
+           (term (parse-term code scope (task-returns task))) (ledger (make-ledger))
+           (bad (check-sample term task rows ledger :judge))
+           (definitions (loop for d in (term-definitions term) when (opdef-library d)
+                              collect (entry-form (archive-entry (opdef-name d))))))
+      (assert (and (equal (term-type term) (task-returns task))
+                   (every #'in-scope-p (term-definitions term))
+                   (fits-rows-p term task (task-rows task))
+                   (eq tag (if bad :wrong :checked))
+                   (= cells (ledger-total ledger))))
+      (x5-row t k mode tag cells (and bad (position bad rows)) (and bad (car bad))
+              (and bad (cdr bad)) (and bad (program-value term task bad))
+              (loop for d in definitions collect
+                (list (getf d :name) (getf d :params) (getf d :program)))))))
+
+(destructuring-bind (file sample records) (rest sb-ext:*posix-argv*)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*read-eval* nil)
+         (*print-pretty* nil) (*print-length* nil) (*print-level* nil)
+         (a (first (read-forms file))) (panel (coerce (orders-panel sample) 'vector))
+         (ledger (make-ledger)) (views (make-hash-table :test 'equal)))
+    (dolist (item (agenda-entries a)) (define-entry (form-entry item)))
+    (let* ((*library* (archive-names a)) (source (prepare-transfer *library* ledger)))
+      (apply #'x5-row t '(index mode truth judge failed input target actual definitions))
+      (dolist (record (read-forms records))
+        (destructuring-bind (sig id form role) (svref panel (first record))
+          (declare (ignore id))
+          (let* ((extend (not (member (second record) '(:direct :existing))))
+                 (key (cons extend sig))
+                 (view (or (gethash key views)
+                           (setf (gethash key views)
+                                 (specialize-transfer source (second sig) (third sig) ledger
+                                                      :retain t :relations extend)))))
+            (with-transfer-view (view)
+              (recheck-expression form role record))))))))

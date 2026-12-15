@@ -1,0 +1,15 @@
+case	partition	bound	programs	faults	images	mass	rows	work	cutoffs
+products	types	7	100	0	22	548/729	62	9925	23
+prices	types	9	100	0	22	548/729	62	11753	23
+faults	types	7	468	36	58	3573/4096	178	37873	59
+guard	types	8	1053	522	35	567/1024	96	16183	36
+cycle	types	5	117	0	18	333/625	37	4751	19
+renaming	types	4	2	0	2	1	3	309	3
+captures	types	4	12	0	8	1	12	3685	9
+products	slots	7	16	0	6	1	12	1410	7
+prices	slots	9	16	0	6	1	12	1454	7
+faults	slots	7	18	0	12	1	21	2517	13
+guard	slots	8	16	8	7	1	17	2002	8
+cycle	slots	5	36	0	12	7/8	28	2973	13
+renaming	slots	4	2	0	2	1	3	309	3
+captures	slots	4	12	0	8	1	12	3685	9

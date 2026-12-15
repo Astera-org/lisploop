@@ -1,0 +1,52 @@
+{
+  "ablations": false,
+  "arms": [
+    "omit-disc01146"
+  ],
+  "budget": 5000000,
+  "checkpoint": "h02",
+  "diagnostic": false,
+  "expressions": 128,
+  "inputs": {
+    "catalog.sexp": "b2614626f2413a05cfb78724f6145fb0adadb72606bc7ed734f7e67b15c4ec56",
+    "index.json": "7ef13a98c59f770154b6376b88ec7fc9d27eeb8d78e479737a34b5476fb99147",
+    "retention.sexp": "a8d6d1607499e1e20c459e33bc6824a3b87ff45784a95483e65858cd6884a0ce",
+    "shift.sexp": "6b347cc7253f899ca13c4fbe167e2a9f8ea96c4862a36a4ebd8bb94a0206d99f",
+    "stream.sexp": "c4ce2a2b41d6612e278b9a320276bf6c29d918a032892d6ccb17422a34f06f26",
+    "transfer.sexp": "238ba956a6ef5d252f98e6be104f27157efec99cd36f512a267867edef315449",
+    "validation.sexp": "af75c53e08b7d6bbb67cf4051da0a42fa041d43c3232b8630c1a77e05528fa7c"
+  },
+  "journal_bytes": 8415826,
+  "limit": 0,
+  "scorer": {
+    "library.sexp": "1d6b502ecd6c06fd27ff952a4f9476ea0a59e82e53579c344df03c6152b28d03",
+    "results/tasks/library-supply.sexp": "bf8e0edd2317b04509ad9ef2f0004e62ecd34a2e3f57a22eb94d48e92195523b",
+    "x5-account.lisp": "0f6475856fb0435aa82475f5e160761c3f193d4a353db183663391c7e00c80c1",
+    "x5-score.lisp": "1cb6a41ec870416257dbdf99cce752d6af61a73b9ba24f41f6b7d5462aec88df",
+    "x5-score.py": "aa5bba428c7d41499c61273c4f57df793f5cd5fc360563acd853b1a847ea1e70"
+  },
+  "settings": {
+    "acquisition": "roots",
+    "admission": "general-first",
+    "batch": 24,
+    "budget": 5000000,
+    "confirm_model": false,
+    "infer_callbacks": true,
+    "joint": false,
+    "nominate_uses": false,
+    "open_calls": false,
+    "packed": true,
+    "panel": 24,
+    "rank_retries": false,
+    "relations": false,
+    "sections": "off",
+    "seed": 31981,
+    "select_inputs": true,
+    "split": true,
+    "staged": false,
+    "transport": true,
+    "trial": 1000000
+  },
+  "state": "16664239000f30d2a164cdf6ecdab92287d05126a6bf151a66afe1630847965d",
+  "training": "34676fe568cb4039a903cec46750ceb686762173ccb005b442133c7b345dc0a7"
+}

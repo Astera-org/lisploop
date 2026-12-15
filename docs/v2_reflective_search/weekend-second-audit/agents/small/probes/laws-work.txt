@@ -1,0 +1,6 @@
+integers 48 rows (+ - * try /) grade=:observed: classes=288 collisions=798 laws-kept=798 instances-dropped=0 rules=0 with-variables=0 loose=0 cells=53760
+integers 48 rows (+ - * try /) grade=:certified: classes=288 collisions=798 laws-kept=798 instances-dropped=0 rules=73 with-variables=0 loose=0 cells=53760
+   a rule that drops TRY: (try 0 0) -> 0
+integers 48 rows (+ *)         grade=:certified: classes=41 collisions=139 laws-kept=139 instances-dropped=0 rules=19 with-variables=0 loose=0 cells=8448
+GF(3) exhaustive (+ *)         grade=:certified: classes=83 collisions=292 laws-kept=24 instances-dropped=268 rules=41 with-variables=38 loose=0 cells=9990
+GF(3) exhaustive (+ *)         grade=:observed: classes=83 collisions=292 laws-kept=24 instances-dropped=268 rules=41 with-variables=38 loose=0 cells=9990

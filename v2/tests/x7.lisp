@@ -433,3 +433,28 @@
                         when (and (second a) (second c))
                           do (incf m-act-w (third a)) (incf m-cls-w (third c)))
                   (check (>= (* 2 m-act-w) (* 3 m-cls-w))))))))))))
+
+(deftest test-signed-utility-and-guard-scope
+  (let* ((v (make-list (length *guard-feature-names*))) (ledger (make-ledger))
+         (mixed (cons (cons v 1) (make-list 31 :initial-element (cons v 0))))
+         (profitable (list (cons v 42) (cons v -10) (cons v -6))))
+    (check (notany #'cdr (quotient-guard-observations mixed ledger)))
+    (check (every #'cdr (quotient-guard-observations profitable ledger :signed t)))
+    (check (notany #'cdr (quotient-guard-observations (cons (cons v -100) profitable) ledger :signed t))))
+  (with-fresh-library
+    (let* ((*search* (make-search-state)) (*vocabulary* (make-vocabulary :words (list (make-word))))
+           (entry (make-entry :name 'vig :params '((x :int)) :returns :int :program '(* x x)))
+           (task (read-task 'shift '((x :int)) :int '(((1) 2) ((3) 4))))
+           (root (root-problem task (task-rows task))))
+      (define-entry entry)
+      (install-guard entry (first *guard-word-names*) :savings)
+      (check (not (entry-admitted-on-root-p root 'vig)))
+      (let ((*vocabulary* nil))
+        (check (entry-admitted-on-root-p (root-problem task (task-rows task)) 'vig)))
+      (let ((sample (make-validation :task task :checks '(((5) . 11)))))
+        (check-equal :wrong (car (validation-trial sample 10000 (make-ledger)))))
+      ;; Same solve count, incompatible solved sets. Do not trade answers.
+      (check (not (utility-improves-p '((:checked . 10) (:miss . 100))
+                                      '((:miss . 100) (:checked . 50)))))
+      (check (utility-improves-p '((:checked . 5)) '((:checked . 100))))
+      (check (not (utility-improves-p '((:miss . 5)) '((:miss . 100))))))))

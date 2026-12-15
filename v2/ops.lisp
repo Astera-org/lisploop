@@ -36,7 +36,9 @@ large product, ran until the heap was exhausted.")
   res      ; type pattern
   maker    ; function of the type bindings, returning the cell function
   strict   ; true when a status argument is passed through without calling the cell function
-  library) ; true for a definition that is in scope only while its name is in *LIBRARY*
+  library  ; true for a definition that is in scope only while its name is in *LIBRARY*
+  requires  ; immutable transitive set of overloads closed over by compiled bodies
+  instance-p) ; can check a typing derivation against exactly the body compiled here
 
 (defstruct (op (:constructor %make-op))
   id name args res fn (arity 0 :type fixnum) strict def)
@@ -74,20 +76,111 @@ isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_b
   note        ; anything the maker of the entry wants kept with it, such as a held-out score
   ;; Dual-representation & Stage 3 scope-guard runtime slots (docs/coarsening_physics_and_biology.md §4.2-§4.4):
   ast         ; (kernel . parsed-term) cache for backward AST fiber pullbacks (Stage 2)
-  (deps '())  ; library operator names called inside PROGRAM, for transitive IN-SCOPE-P safety
+  definition  ; exact overload installed by DEFINE-ENTRY
+  (deps '())  ; transitive library operator names, for ablation of a whole dependency cone
+  probe       ; closed function argument observed at one supporting application (optional)
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
+  guard-source ; :support (observational), :fit (predicted use), :savings (paired measurements)
+  guard-words  ; exact vocabulary of a guard that reads word bits, or NIL
   guard-fn)   ; compiled native scope-guard closure, or nil
 
-(defun in-scope-p (def)
-  (or (not (opdef-library def))
-      (and (member (opdef-name def) *library*)
-           (let ((e (gethash (opdef-name def) (kernel-library-entries *kernel*))))
-             (or (null e)
-                 (and (or *use-replay* (not (eq :replay (entry-origin e))))
-                      (every (lambda (d) (member d *library*)) (entry-deps e))))))))
+(defun fork-entry (entry)
+  "Copy the mutable data of a library definition. Compiled functions are immutable,
+but ASTs, guard annotations and support lists belong to the kernel that uses them."
+  (let ((copy (copy-entry entry)))
+    (setf (entry-ast copy) nil
+          (entry-deps copy) (copy-list (entry-deps entry))
+          (entry-work copy) (copy-tree (entry-work entry))
+          (entry-note copy) (copy-tree (entry-note entry))
+          (entry-params copy) (copy-tree (entry-params entry))
+          (entry-returns copy) (copy-tree (entry-returns entry))
+          (entry-program copy) (copy-tree (entry-program entry))
+          (entry-probe copy) (copy-tree (entry-probe entry))
+          (entry-guard-words copy) (copy-tree (entry-guard-words entry))
+          (entry-guard copy) (copy-tree (entry-guard entry)))
+    copy))
 
-(defun define-op (name args res maker &key (strict t) library)
-  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library)))
+(defun ground-entry-p (entry)
+  "The ground probe and inverse spaces have no function-valued inputs."
+  (or (null entry)
+      (and (not (eq (entry-origin entry) :replay))
+           (not (fn-type-p (entry-returns entry)))
+           (notany (lambda (spec) (fn-type-p (second spec))) (entry-params entry)))))
+
+(defun current-definition-p (def)
+  (member def (gethash (opdef-name def) (kernel-opdefs *kernel*))))
+
+;;; A caller may use a helper internally without offering the helper
+;;; as a search operator. Keep its exact definition private. A private
+;;; name never re-enters *LIBRARY* or passes a direct occurrence test.
+;;; See "Which definitions should the solver be allowed to call directly?"
+;;; in docs/v2_reflective_search/protocol.md.
+(defstruct library-interface owner generation definitions)
+(defvar *library-interface* nil)
+
+(defun compiled-imports ()
+  (when (and *library-interface*
+             (eq *kernel* (library-interface-owner *library-interface*))
+             (= (kernel-generation *kernel*) (library-interface-generation *library-interface*)))
+    (library-interface-definitions *library-interface*)))
+
+(defun accessible-dependencies-p (names)
+  (or (subsetp names *library*)
+      (let ((imports (compiled-imports)))
+        (and imports
+             (every (lambda (name) (or (member name *library*) (assoc name imports))) names)))))
+
+(defun definition-enabled-p (def &optional imported)
+  (let ((name (opdef-name def)))
+    (and (current-definition-p def)
+         (or (not (opdef-library def))
+             (and (let ((item (assoc name (compiled-imports))))
+                    (if item (and imported (eq def (cdr item))) (member name *library*)))
+                  (let ((entry (gethash name (kernel-library-entries *kernel*))))
+                    (or (null entry)
+                        (and (eq def (entry-definition entry))
+                             (accessible-dependencies-p (entry-deps entry))
+                             (or *use-replay* (not (eq :replay (entry-origin entry))))))))))))
+
+(defun in-scope-p (def)
+  ;; The owner must be independently visible. OPDEF-REQUIRES is
+  ;; transitive, with overload identity preserved at compilation.
+  (and (definition-enabled-p def)
+       (every (lambda (dep) (definition-enabled-p dep (opdef-library def)))
+              (opdef-requires def))))
+
+(defun active-library ()
+  "Give special routes, prices and memoization the same scope as OP-INSTANCES."
+  (remove-if-not
+   (lambda (name)
+     (let ((entry (gethash name (kernel-library-entries *kernel*))))
+       (if entry (in-scope-p (entry-definition entry))
+           (some #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
+   *library*))
+
+(defun call-with-private-definitions (names ledger fn)
+  "Run FN in the current library with NAMES private to compiled bodies.
+Call after any omissions. Never grant a missing or disabled definition."
+  (when (null names) (return-from call-with-private-definitions (funcall fn)))
+  (let ((imports (compiled-imports)) (active (active-library)))
+    (charge ledger :interface (+ (length *library*) (length names)))
+    (dolist (name names)
+      (let* ((entry (gethash name (kernel-library-entries *kernel*)))
+             (def (and entry (entry-definition entry))))
+        (unless (and def (opdef-library def) (member name active))
+          (error "Cannot make unavailable entry ~S private." name))
+        (charge ledger :interface (1+ (length (opdef-requires def))))
+        (pushnew (cons name def) imports :key #'car)))
+    (let ((*library* (remove-if (lambda (n) (assoc n imports)) active))
+          (*library-interface* (make-library-interface
+                             :owner *kernel* :generation (kernel-generation *kernel*) :definitions imports)))
+      (funcall fn))))
+
+(defun define-op (name args res maker &key (strict t) library requires instance-p)
+  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict
+                         :library library :requires requires :instance-p instance-p)))
+    (incf (kernel-generation *kernel*))
+    (clrhash (kernel-problem-memo *kernel*))
     (incf (gethash name (kernel-versions *kernel*) 0))
     ;; A redefinition replaces the overload with the same signature, and drops its instances.
     ;; The instances of the other overloads of the name stay: a new overload is tried after the
@@ -135,27 +228,61 @@ isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_b
                                       :strict (opdef-strict def) :def def)))))))
       (and errorp (error "No operator ~a at argument types ~s" name arg-types))))
 
-(defun op-instances (names types)
-  "Every operator named in NAMES whose argument types can all be drawn from TYPES, closed under
-the result types that appear. This is how a bank turns a list of names into operators."
-  (let ((types (copy-list types)) (found '()) (changed t))
+(defun bounded-result-depth-p (def)
+  ;; The bare fixed point is finite if a return type can never nest a
+  ;; type variable more deeply than it already occurs in an argument.
+  ;; Fixed parts of the signature contribute only a constant depth.
+  (labels ((present (v tp n)
+             (if (consp tp)
+                 (some (lambda (part) (present v part (1- n))) tp)
+                 (and (eq tp v) (<= n 0))))
+           (safe (tp n)
+             (cond ((consp tp) (every (lambda (part) (safe part (1+ n))) tp))
+                   ((type-variable-p tp) (present tp (opdef-args def) (1+ n)))
+                   (t t))))
+    (safe (opdef-res def) 0)))
+
+(defun map-op-inputs (def types visit bound sizes ledger)
+  ;; Each argument needs at least one node. SIZES can improve while
+  ;; closing the type graph, so a cheaper derivation requests a new pass.
+  (labels ((extend (patterns bindings chosen cost)
+             (if (null patterns)
+                 (funcall visit (reverse chosen) cost)
+                 (dolist (type types)
+                   (when ledger (charge ledger :signature))
+                   (let ((b (match-type (first patterns) type bindings))
+                         (next (if bound (+ cost (gethash type sizes)) 0)))
+                     (unless (or (eq b :fail) (and bound (> (+ next (length (rest patterns))) bound)))
+                       (extend (rest patterns) b (cons type chosen) next)))))))
+    (when (or (null bound) (plusp bound))
+      (extend (opdef-args def) nil nil 1))))
+
+(defun op-instances (names types &key bound ledger)
+  "Close the operator signatures over TYPES. BOUND limits the number of
+nodes, treating each initial type as a leaf. Use it for type constructors
+such as TUPLE which could otherwise generate infinitely many types."
+  (let ((types (copy-list types)) (found nil) (changed t)
+        (sizes (when bound (make-hash-table :test 'equal))))
+    (when sizes (dolist (tp types) (setf (gethash tp sizes) 1)))
     (loop while changed do
       (setf changed nil)
       (dolist (name names)
-        (dolist (def (remove-if-not #'in-scope-p
-                                    (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a" name))))
-          (labels ((fill-args (patterns bindings chosen)
-                     (if (null patterns)
-                         (let ((op (find-op name (reverse chosen))))
-                           (unless (member op found) (push op found) (setf changed t))
-                           (unless (member (op-res op) types :test #'equal)
-                             (setf types (append types (list (op-res op))) changed t)))
-                         (dolist (type types)
-                           (let ((b (match-type (first patterns) type bindings)))
-                             (unless (eq b :fail)
-                               (fill-args (rest patterns) b (cons type chosen))))))))
-            (fill-args (opdef-args def) nil nil)))))
-    ;; keep the order of NAMES, then of first appearance, so that enumeration order is stable
+        (dolist (def (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a" name)))
+          (when (in-scope-p def)
+            (unless (or bound (bounded-result-depth-p def))
+              (error "Supply a node bound when closing types under ~a" name))
+            (flet ((add (inputs cost)
+                     (let* ((op (find-op name inputs)) (tp (op-res op)))
+                       ;; An earlier polymorphic overload can shadow DEF.
+                       (when (eq def (op-def op))
+                         (pushnew op found)
+                         (cond ((not (member tp types :test #'equal))
+                                (setf types (append types (list tp)) changed t)
+                                (when sizes (setf (gethash tp sizes) cost)))
+                               ((and sizes (< cost (gethash tp sizes)))
+                                (setf (gethash tp sizes) cost changed t)))))))
+              (map-op-inputs def types #'add bound sizes ledger))))))
+    ;; Preserve name order, then order of first discovery.
     (stable-sort (reverse found) #'< :key (lambda (op) (position (op-name op) names)))))
 
 (defmacro defop (name (&rest args) res (&rest lambda-list) &body body)
@@ -305,9 +432,15 @@ length, so a search that makes no such product costs what it did."
 
 ;;; Row-permutation-invariant feature schema and Boolean meta-connectives for Stage 3
 ;;; self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+(defparameter *guard-word-names*
+  (loop for j below 6 append
+    (loop for prop in '(same nonzero conserved)
+          collect (intern (format nil "W~D-~A" j prop) '#:lisploop2))))
+
 (defparameter *guard-feature-names*
-  '(ret_int ret_bool ret_seq has_seq two_seqs has_int
-    same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds))
+  (append '(ret_int ret_bool ret_seq has_seq two_seqs has_int
+            same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds)
+          *guard-word-names*))
 
 (defop both (:bool :bool) :bool (a b) (and a b))
 (defop either (:bool :bool) :bool (a b) (or a b))

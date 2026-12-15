@@ -1,0 +1,138 @@
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN LOAD-KERNEL-NODES
+;     (REACH::BINDING-TABLES (REACH::NODE-FORM REACH::N))
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::BINDING-TABLES
+
+;     (REACH::INDEX-STRUCT-SLOTS (REACH::NODE-FORM REACH::N))
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::INDEX-STRUCT-SLOTS
+; 
+; compilation unit finished
+;   Undefined functions:
+;     BINDING-TABLES INDEX-STRUCT-SLOTS
+;   caught 2 STYLE-WARNING conditions
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN AEVAL
+;     (REACH::AEVAL-LET REACH::FORM)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::AEVAL-LET
+
+;     (REACH::CLAUSE-MATCHES-P (CAR REACH::C) (CDR REACH::K))
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::CLAUSE-MATCHES-P
+
+;     (REACH::SUMMARY-CALL (CAR REACH::FORM) (CDR REACH::FORM))
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::SUMMARY-CALL
+; 
+; compilation unit finished
+;   Undefined functions:
+;     AEVAL-LET CLAUSE-MATCHES-P SUMMARY-CALL
+;   caught 3 STYLE-WARNING conditions
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-DATA
+;     (REACH::WALK (SB-INT:COMMA-EXPR REACH::X) REACH::LIVE)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-BODY
+;     (REACH::WALK (CAR REACH::TAIL) (AND REACH::LIVE (NOT REACH::EXIT)))
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-EACH
+;     (REACH::WALK REACH::F REACH::LIVE)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-LAMBDA-LIST
+;     (REACH::WALK (SECOND REACH::P) REACH::LIVE)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-LET
+;     (REACH::WALK REACH::INIT REACH::LIVE)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN WALK-LOOP
+;     (REACH::WALK REACH::X REACH::LIVE)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WALK
+; 
+; compilation unit finished
+;   Undefined function:
+;     WALK
+;   caught 1 STYLE-WARNING condition
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/graph.lisp
+; in: DEFUN MAIN
+;     (REACH::WRITE-OUTPUTS REACH::ROOTS0 REACH::PUBLIC-ROOTS REACH::X4-ROOTS
+;      REACH::G0 REACH::R0 REACH::RESULTS0 REACH::R1 REACH::R2A REACH::G2A
+;      REACH::R2B REACH::R2C ...)
+; 
+; caught STYLE-WARNING:
+;   undefined function: REACH::WRITE-OUTPUTS
+; 
+; compilation unit finished
+;   Undefined function:
+;     WRITE-OUTPUTS
+;   caught 1 STYLE-WARNING condition
+kernel nodes 1834 (defun 1444, defmacro 6, defmethod 8, defstruct 100, defvar 164, toplevel 26)
+shadowed (redefined later): NIL
+R0: 690 nodes, 511 defuns
+R0+R1 (no pruning): 1256 nodes, 996 defuns
+x5.lisp at x5.py defaults sets: *stop-on-search-defect*=t :type=UNKNOWN :name=UNKNOWN :checks=UNKNOWN :oracle=UNKNOWN :task=UNKNOWN :returns=UNKNOWN :params=UNKNOWN :trial-budget=UNKNOWN :case-budget=UNKNOWN :batch-size=UNKNOWN :panel-size=UNKNOWN :validation=UNKNOWN :cases=UNKNOWN :state=UNKNOWN :step=UNKNOWN :output=:stream :productions=UNKNOWN :proofs=UNKNOWN :calls=UNKNOWN *production-meter*=UNKNOWN *answer-meter*=UNKNOWN *callback-meter*=UNKNOWN *demand-meter*=UNKNOWN *use-nomination-support*=nil *nominate-solutions*=nil *composition-only*=nil *probe-unseen-placements*=nil *placement-order*=nil :witness=UNKNOWN :general=UNKNOWN *acquisition-policy*=:standard :roots=UNKNOWN *joint-dictionary*=nil *use-linear-pullbacks*=nil *section-pricing*=nil *confirm-model*=nil *refine-requirements*=nil *rank-retries*=nil *learn-productions*=nil *nominate-contexts*=nil *required-answers*=nil :all=UNKNOWN *infer-callbacks*=nil *open-calls*=nil *fixed-module-panel*=t *stage-witnesses*=nil *use-packed-witnesses*=nil *use-degree-transport*=nil *use-order-transport*=nil *record*=nil *vocabulary*=nil *library*=nil *kernel*=UNKNOWN
+specials bound in x5, x5-score, x5-account scripts (free in R2b): :shared :scope :fuel :depth :definition :complete :held :closed :observed *stop-on-search-defect* :generation :through :choices :index :new :bits :candidates :options :estimate :links :conflicts :size :guards :tested :skipped :admitted :mode :channel :winner :rounds :status :epoch :without :after :before :payload :total :counts :key :work :factors :equations :inverses :vocabulary :grammar-through :revision :trials :exposures :active :jobs :ledger :cpu :wall :steps :origin :witnesses :context :policy :relations :full :orientations *function-laws* *use-laws* *law-solvers* *solvers* *use-wake* :seed *use-early-comparison* *use-scope-guards* *use-replay* *use-hof-routes* *use-scope-order* *use-route-policy* *use-problem-memo* *use-conflict-cuts* *refine-witnesses* :dense *scope-policy* :rows :cells *linear-meter* :oracle :returns :params :name :checks :task :trial-budget :case-budget :batch-size :panel-size :validation :cases :step :output :type :productions :proofs :calls *production-meter* *answer-meter* *callback-meter* *demand-meter* :stage :state *use-nomination-support* *nominate-solutions* *composition-only* *probe-unseen-placements* *placement-order* :general :witness *acquisition-policy* :roots *joint-dictionary* *use-linear-pullbacks* *section-pricing* *confirm-model* *refine-requirements* *rank-retries* *learn-productions* *nominate-contexts* *required-answers* :all *infer-callbacks* *open-calls* *fixed-module-panel* *stage-witnesses* *use-packed-witnesses* *use-degree-transport* *use-order-transport* *record* *vocabulary* *library* *kernel*
+R2a (x5.lisp, defaults): 1248 nodes, 994 defuns
+R2b (x5 scripts, options free): 1529 nodes, 1239 defuns
+R2c (x5 scripts, all free): 1616 nodes, 1319 defuns
+gates (all free): 1673 nodes, 1398 defuns; tests: 1713 nodes, 1435 defuns
+specials with a known load-time value that decide a test somewhere: 109
+edge filter: 5 compiled callees unexplained by source or macros; 369 symbol-level references dropped as not calls
+switches deciding tests: *acquisition-policy* *alternates-kept* *answer-meter* *call-contexts* *callback-meter* *cell-fuel* *choose-witness-row* *compare-own-level* *composition-only* *confirm-model* *constants* *coordinate-mode* *defer-mode* *demand-meter* *dependent-meter* *dual-charts* *energy* *fixed-module-panel* *forest-limit* *fuel-out* *function-laws* *grammar* *guarded-projections* *index-counts* *infer-callbacks* *joint-dictionary* *kernel* *kw-atom-eval-cache* *kw-enumerate-fn* *label-mode* *law-solvers* *learn-productions* *library-interface* *linear-meter* *max-chart-size* *max-problem-memo-entries* *max-size* *name-counts* *name-prices* *nominate-contexts* *nominate-solutions* *none* *observe-call-offer* *observe-steps* *observe-variants* *open-calls* *pace-witnesses* *partition-meter* *placement-order* *position-table* *price-by-names* *prices* *probe-unseen-placements* *production-meter* *production-reserve* *quotient-solvers* *rank-retries* *record* *refine-requirements* *refine-witnesses* *refinement-fits* *refutation-book* *refutation-meter* *required-answers* *residual-mdl* *route-names* *scope-policy* *section-pricing* *share-validation-prices* *size-measure* *stage-witnesses* *step-meter* *task-problem-memo* *trace-steps* *use-clique-cuts* *use-conflict-cuts* *use-decode* *use-degree-transport* *use-dual-charts* *use-early-comparison* *use-evidence* *use-hof-routes* *use-inverses* *use-laws* *use-linear-pullbacks* *use-nomination-support* *use-order-transport* *use-packed-witnesses* *use-problem-memo* *use-projection* *use-replay-words* *use-size-order* *use-validation-witnesses* *use-wake* *validation-prices* *validation-uses* *vocabulary* *wake-extensions* *witness-basis* *witness-events* *witness-ops* *witness-sites* *word-constants* +hash-mask+ +hash-seed+ +kw-max-bucket+ +kw-uncomputed+ +kw-wild+ +other+

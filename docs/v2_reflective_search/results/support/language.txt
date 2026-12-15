@@ -1,0 +1,48 @@
+Model over training supports (((:int 4313.535161360022d0 (/ w w) :no-value #(2.8790689990852223d0 -2.3021213437994428d0 0.7982354772289699d0 -1.185205604158087d0 1.8446288611373556d0 -0.31938148417038786d0 2.3110333470115774d0 -0.9871399431787955d0) :int)) ((:int 7206.882680879079d0 (/ w w) :no-value #(2.8790689990852223d0 -2.3021213437994428d0 0.7982354772289699d0 -1.185205604158087d0 1.8446288611373556d0 -0.31938148417038786d0 2.3110333470115774d0 -0.9871399431787955d0) :int))), 952754 cells.
+ eclist primary 15 weak 17 combined 15 charged 138068
+lf250 primary 0 weak 0 combined 0 charged 164012
+1darc-xfer primary 890 weak 852 combined 890 charged 849528
+
+342.79 elapsed seconds
+proposed 1darc-xfer 852/900 screen on. Sound, wrong, search, charged
+  >=90% coverage on 17/18 families. Full coverage on 10.
+never (176, 27, 13931462495, 13941124168) always (282, 17, 12198239292, 12697237630) screen (266, 25, 12270011494, 12685550055) losses []
+  sound placebo mean 276.351 range95 [272, 280] fraction at least as good 1.00000
+  wrong placebo mean 17.544 range95 [16, 20] fraction at least as good 1.00000
+  search placebo mean 12290446032.571 range95 [12220231462, 12371572050] fraction at least as good 0.30757
+  charged placebo mean 12763290238.233 range95 [12706597222, 12828886909] fraction at least as good 0.00120
+admit 1darc-xfer 890/900 screen on. Sound, wrong, search, charged
+  >=90% coverage on 18/18 families. Full coverage on 14.
+never (176, 27, 13931462495, 13941124168) always (282, 17, 12198239292, 12697237630) screen (279, 19, 12203211062, 12689078586) losses ['1d-denoising-mc-33']
+  sound placebo mean 280.822 range95 [279, 282] fraction at least as good 0.97850
+  wrong placebo mean 17.109 range95 [16, 18] fraction at least as good 0.99960
+  search placebo mean 12217531303.850 range95 [12194081173, 12257382328] fraction at least as good 0.33097
+  charged placebo mean 12711079207.949 range95 [12692546288, 12745556096] fraction at least as good 0.00620
+proposed eclist 17/217 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/56 families. Full coverage on 0.
+never (169, 7, 1334122090, 1338394818) always (165, 8, 1392544584, 1397399691) screen (169, 7, 1334510192, 1338782920) losses []
+  sound placebo mean 168.688 range95 [167, 169] fraction at least as good 0.72003
+  wrong placebo mean 7.083 range95 [6, 8] fraction at least as good 0.85781
+  search placebo mean 1338801669.734 range95 [1304196820, 1365884087] fraction at least as good 0.30297
+  charged placebo mean 1343120249.810 range95 [1308495796, 1370203357] fraction at least as good 0.30107
+admit eclist 15/217 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/56 families. Full coverage on 0.
+never (169, 7, 1334122090, 1338394818) always (165, 8, 1392544584, 1397399691) screen (169, 7, 1334499033, 1338771761) losses []
+  sound placebo mean 168.725 range95 [167, 169] fraction at least as good 0.75142
+  wrong placebo mean 7.072 range95 [6, 8] fraction at least as good 0.87281
+  search placebo mean 1338350763.270 range95 [1304507023, 1364203193] fraction at least as good 0.30677
+  charged placebo mean 1342663676.787 range95 [1308889136, 1368563790] fraction at least as good 0.30507
+proposed lf250 0/250 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/3 families. Full coverage on 0.
+never (127, 6, 6345789497, 6351896514) always (112, 11, 6538814172, 6549136106) screen (127, 6, 6345789497, 6351896514) losses []
+  sound placebo mean 127.000 range95 [127, 127] fraction at least as good 1.00000
+  wrong placebo mean 6.000 range95 [6, 6] fraction at least as good 1.00000
+  search placebo mean 6345789497.000 range95 [6345789497, 6345789497] fraction at least as good 1.00000
+  charged placebo mean 6351896514.000 range95 [6351896514, 6351896514] fraction at least as good 1.00000
+admit lf250 0/250 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/3 families. Full coverage on 0.
+never (127, 6, 6345789497, 6351896514) always (112, 11, 6538814172, 6549136106) screen (127, 6, 6345789497, 6351896514) losses []
+  sound placebo mean 127.000 range95 [127, 127] fraction at least as good 1.00000
+  wrong placebo mean 6.000 range95 [6, 6] fraction at least as good 1.00000
+  search placebo mean 6345789497.000 range95 [6345789497, 6345789497] fraction at least as good 1.00000
+  charged placebo mean 6351896514.000 range95 [6351896514, 6351896514] fraction at least as good 1.00000

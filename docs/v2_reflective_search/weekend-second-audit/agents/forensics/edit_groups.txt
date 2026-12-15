@@ -1,0 +1,382 @@
+#9 [12-12T18:02] calls=1 files=synth:1,kernel:1,ops:1
+   I found the local `cccc` executable outside the shell’s search path, so I can measure complexity against the audited revision. For the memo fix, I’ll separate reusable answers and checkable contradictions from searches that simply ran out of options under one set of limits. That also covers changes in grammar, prices, and policy
+#10 [12-12T18:04] calls=1 files=laws:1,evidence:1
+   Both original bug probes now give the expected results. Raising the search limit finds `(+ x x)` in 25 cells with either a warm or cold memo, and editing a guard in a child kernel leaves the parent guard intact. I’m adding regression coverage and checking a subtler law issue involving substitutions that can fail.
+#11 [12-12T18:05] calls=2 files=laws:1,evidence:1
+   The state fixes pass all 125 tests. I also found that an equation proved over ordinary field values can fail when a variable is replaced by a faulting expression. I’ve added a separate check for that case and will verify that field laws still prune work while sampled integer coincidences can’t rewrite unrelated programs.
+#12 [12-12T18:07] calls=1 files=task:1
+   X1 still passes, including the check that pruning preserves the same classes. The sampled-law instrument went from 113 broken programs to zero. The integer sample now yields observations for further testing and no global rewrite rules. I’ll next give guided search a protected fallback budget so an incorrect prediction can’t sile
+#13 [12-12T18:11] calls=1 files=synth:1
+   The first fallback change exposed a regression in a higher-order search test. I’ll trace how the budget is spent there and keep the existing success criterion. That’s also a useful check on whether the new policy pays for itself.
+#14 [12-12T18:13] calls=2 files=library:2,ops:2,task:1,evidence:1,eval:1,synth:1,terms:1
+   The trace showed the old test used 834,144 cells against an 800,000-cell budget. The fit was already available at 599,887 cells. I fixed the accounting for an interrupted confirmation step, and all 126 tests now pass within the enforced limit. I’ll next check whether a disabled or redefined helper can still be called through ano
+#15 [12-12T18:15] calls=2 files=load:1,synth:1,store:1,separators:1,record:1
+   The new scope tests pass. Removing a replayed helper now disables callers several levels up, and redefining it invalidates certificates tied to the old compiled code. I’m moving on to reusable search evidence. The first case is a pair of rows with different required outputs, which can rule out every proposed set of coordinates t
+#16 [12-12T18:16] calls=1 files=separators:1,synth:1,record:1
+   The chart search now records which rows contradicted a proposed projection. Later candidates can fail on that pair before building another grouping, and the search can use the same evidence to choose a missing coordinate. I’ll test both effects independently, including cases where the useful coordinates change across branches.
+#18 [12-12T18:19] calls=1 files=separators:1,synth:1
+   Across six input orders per family, the new partition route solved all 12 guarded tasks, including six where it had to find the comparison itself. Each program passed 127 fresh rows. It also added work on the simpler two-coordinate tasks. I’ll use that result to decide when to try a split and retain the less favorable cases in t
+#19 [12-12T18:20] calls=1 files=task:1,synth:1
+   Skipping the partition search when a whole-task solution already has a sufficient one- or two-coordinate description removed the measured overhead on the two-coordinate family. The guarded results held. I also checked every Boolean target on three bits against every subset of the inputs. The shortcut agreed with full dependency 
+#20 [12-12T18:21] calls=1 files=synth:1,vocab:1,ops:1
+   I found several places where a `:reflected` annotation changed the search itself, including which near misses counted against a fit. I’ve removed those distinctions for reusable definitions and kept whole-answer replay as a separate control. Next I’ll replace the hand-written guard examples with observations from actual tasks an
+#21 [12-12T18:22] calls=3 files=task:1,library:1,load:1,validation:1,reflect:1
+   All 130 tests still pass with uniform treatment of reusable definitions. I’ve also connected the vocabulary’s measured features to guard learning. A guard that relies on those features will stop filtering if its word definitions or label assignments change.
+#22 [12-12T18:23] calls=1 files=reflect:1
+   The new validation path separates the rows used for synthesis from those used to check a candidate. It also tracks wrong answers separately from misses and tests the whole admitted set against the starting library. That catches interactions a single leave-one-out comparison can miss.
+#23 [12-12T18:24] calls=1 files=reflect:1
+   Removing the synthetic guard examples exposed a real dependency in the three-pass curriculum. It fell from six checked solutions to two. Six entries each had one observed use and no measured cost comparison, so the new learner left them active everywhere. I’ll distinguish that sparse evidence from verified savings and rerun the 
+#24 [12-12T18:25] calls=2 files=validation:2,task:1,eval:1
+   The unchanged three-pass test is back to six checked solutions. Sparse cases now use a provisional description of where the entry has been seen. The kernel records that separately from guards learned from measured savings. The audit’s one-win-in-32 probe now labels zero of 32 rows positive, and all 131 tests pass.
+#26 [12-12T18:28] calls=1 files=codec:1,reflect:1,synth:1
+   With ten starting rows, counterexample selection tied sequential refinement at 50 of 61 tasks. With three rows it reached 44, compared with 42 for sequential refinement and 31 for one attempt. I’ll keep all three starting sizes in the results and use the accepted programs to test whether the kernel can recover a higher-order abs
+#28 [12-12T18:30] calls=3 files=reflect:2,abstraction:2,load:1
+   I’ll measure X6 against the programs the kernel actually found. The accounting will include the new operator’s type and body, the cost of each call site, and any increase in the price of naming other operators. That will show whether an abstraction compresses the accepted programs after paying for itself.
+#29 [12-12T18:32] calls=1 files=abstraction:1
+   The first X6 measurement recovered two ways to apply a function element by element. Neither paid for its own definition when scored separately. I’ll test whether a common abstraction can serve both sets of applications, with each proposed use rechecked on the task’s rows and an independent sample.
+#30 [12-12T18:33] calls=1 files=task:1,reflect:1,abstraction:1,record:1
+   Cross-checking compatible applications brought the elementwise abstraction to a net saving of 30 bits across seven accepted programs. The alternative tabulation form saved 18 bits on the same programs, so I’ll count only one. Opening up higher-order discovery also slowed one curriculum comparison. I’ll investigate that cost befo
+#31 [12-12T18:35] calls=1 files=abstraction:1,reflect:1
+   I found a case where the old test could pass for the wrong reason. It asks for a learned threshold filter but accepts any two-argument entry. The third training program wrote the threshold as `1 < x − 1`, so structural matching missed the common parameter. I’ll fix the abstraction search and check that the resulting entry actual
+#32 [12-12T18:36] calls=2 files=abstraction:1,reflect:1
+   The kernel now recovers the actual threshold filter. It generated the missing argument from closed terms in the grammar and checked the specialization against the third task and fresh probes. That evidence supports this use of the abstraction. It doesn’t authorize a global rewrite.
+#33 [12-12T18:37] calls=1 files=reflect:1
+   The strengthened threshold test and the three-pass curriculum both pass. I also found that X7 could report a successful replay and memo control when those arms hadn’t run. I’ll make missing controls explicit and retain the per-task results so the aggregate scores can be checked.
+#34 [12-12T18:38] calls=1 files=load:1,function-space:1,synth:1,record:1
+   X7’s replay smoke run passed with both controls present. I’ve also made the training snapshots carry the final accepted program, so a fit later rejected for ambiguity won’t seed replay. I’m now building the X6 law search over rows containing functions and data.
+#36 [12-12T18:41] calls=1 files=function-space:1
+   The first X6 run discovered map fusion and checked it on 968 rows with 11 new functions, including partial functions. It also found two trivial wrapper identities and the same fusion with renamed variables. I’ll exclude those duplicates from the gate and measure whether the surviving law changes search cost.
+#37 [12-12T18:42] calls=2 files=synth:2
+   One nontrivial fusion law remains after removing wrappers and renamings. On two new composition tasks, the library alone took about 12,000 search cells each. With the law available, the kernel used 5,261 and 6,437. It also spent 294 extra cells on an unrelated sum task. These are local savings, and I’ll report the cost of discov
+#38 [12-12T18:46] calls=1 files=task:1,reflect:1,validation:1,synth:1
+   I’ve extended the higher-order search to use observed fold prefixes and the rows that determine an `if` or `try` choice. Missing intermediate values stay unknown. I’ll check that the new routes handle ambiguous branches and reject conflicting examples before allocating a search bank.
+#39 [12-12T18:47] calls=2 files=function-space:1,library:1,vocab:1,ops:1,reorient:1,reflect:1,law:1,synth:1
+   A record-reader test exposed a mismatch. It counted every fitting program as a success, including answers the kernel later marked underdetermined. I’ve made the readers use the final accepted program for pricing, abstraction, and route wins. The raw derivation still records the failed work.
+#42 [12-12T18:53] calls=2 files=task:2
+   Element projection narrowed 191,302 X4 positions but increased work by 1.6%. On lifted tasks it cost 2.3% more. I’ll keep it as a reproducible experiment. I also found that ranking rivals by fully expanded code raised X4 wake impostors from 2 to 12. I’m correcting the ambiguity check and rerunning both comparisons.
+#43 [12-12T18:55] calls=1 files=synth:1
+   Using each call’s search price for rival checks brought wake impostors down from 12 to 3. The full run still trails the audit by four sound answers, so I’ll trace those transitions. X6 also found fold-over-map and scan-over-map laws in a separate mixed-arity search. Both survived 810 fresh function/input rows.
+#44 [12-12T18:58] calls=1 files=separators:1
+   The cutoff trace showed that a long enumeration step reset the confirmation clock when it ended. On one task the solver found the answer at 35.6 million cells, then treated it as newly found at 50 million. Starting the clock at the actual offer recovered both lost early-comparison answers in targeted tests. The public suites and
+#45 [12-12T19:01] calls=1 files=task:1
+   X3 and three public suites passed. The 1D-ARC gate failed with 32 impostors against a ceiling of 28. In three new failures, the partition search treated repeated positions within one example as independent support. I’ve changed that check to require recurrence across distinct inputs and started another full 1D-ARC run.
+#47 [12-12T19:04] calls=2 files=agenda:2
+   All four public gates now pass. The broader ambiguity check moved two 1D-ARC impostors and two previously correct one-test answers to underdetermined. I’ll keep those transitions visible in the report. For X5, I’m separating the archive of checked solutions from the smaller set of operators that earn a place in search.
+#48 [12-12T19:07] calls=1 files=agenda:1
+   The X5 admission queue now compares candidate groups on a fixed validation panel, removes each operator with its dependent callers, and retests the survivors after a removal. If a group loses tasks, the queue also tries its members individually. Each comparison is a separate checkpointable job.
+#49 [12-12T19:11] calls=2 files=agenda:2,reorient:1,synth:1
+   I’m wiring the agenda to ask the same questions of primitives and learned operators. It will test equations and inverses on fresh rows, then measure whether using them helps on separate tasks. That gives us a way to tell useful discoveries from ones that only hold on the probe table.
+#50 [12-12T19:13] calls=2 files=load:1,agenda:1
+   I’ve separated the validation cases used for library admission, guard fitting, and deciding whether to deploy a policy. The policy also pays for failed searches, and a task’s own archived solution is removed when replaying that task for training.
+#52 [12-12T19:15] calls=1 files=synth:1
+   The smoke run recovered 50 of 61 functions on the first pass and six more using provisional definitions. It also exposed a scheduler bug. One higher-order route waited for a leaf search that could no longer run, producing about 508,000 steps without doing useful work. I’ve reproduced the stall and am fixing the wait condition.
+#56 [12-12T19:20] calls=1 files=load:1,record:1,synth:1,transport:1
+   The larger validation panel admitted five definitions from 68 proposals. Those five raised checked solves on that panel from two to five out of 24. I’ll keep that selection result separate from transfer performance, which gets measured on unseen compositions and a shifted input distribution.
+#59 [12-12T19:24] calls=2 files=reflect:2,synth:2
+   The next restriction I’m addressing is in abstraction. The extractor currently expects one path through a program to a lambda body. I’m extending it to consider alternative cuts through the expression, including programs with several lambdas, and to charge for each proposed definition and its calls.
+#62 [12-12T19:27] calls=1 files=transport:1
+   I’ve started a wider X7 regression run and a 1,200-job X5 pilot on frozen copies of the code and data. This lets me check for failures that only appear after several rounds of learning while keeping later edits out of those measurements.
+#64 [12-12T19:29] calls=1 files=function-space:1
+   The counterexample resolved the ordering ambiguity in two rounds. The sampled X7 run also found a regression worth keeping visible. Reflection gained one checked task on the lifted suite and lost one on DreamCoder. The lost task needed the entire 16-million-cell budget even in cold search. I’ll retain the individual task transit
+#65 [12-12T19:31] calls=1 files=agenda:1
+   The joint X6 accounting now checks the encoded size of the whole corpus and decodes every selected program. The five learned definitions together reduce it from 2,612 to 2,270 bits. Removing each definition in turn increases the cost, including the 30-bit contribution from map.
+#66 [12-12T19:32] calls=2 files=function-space:1,agenda:1
+   The pilot has reached its second admission round. I’m also giving useful abstractions a role between rounds. If a definition compresses earlier solutions, the agenda can reuse it to look for alternative decompositions. It still has to show a benefit on independent tasks before it enters the deployed library.
+#68 [12-12T19:36] calls=1 files=agenda:1
+   The first admission round made 372 decisions on 86 candidates. Each removal restarted the list from the top. I’ll switch to complete sweeps, then require a final sweep with no removals so every survivor still earns its place in the final group. I’ll compare both procedures on the same candidates and tasks.
+#69 [12-12T19:37] calls=2 files=task:1,synth:1,reflect:1
+   I checked the event types more closely. The first round spanned 372 jobs, with 341 actual ablations and 31 other jobs. The paired comparison is running now. It also retests each survivor independently against the final set.
+#70 [12-12T19:39] calls=1 files=task:1
+   The sweep needed 110 ablations. It kept 11 definitions, and each one passed the independent removal check. I’ve also started paired pilots with and without the experimental ordering route, which learns how positions move when the output preserves the input’s elements.
+#72 [12-12T19:41] calls=2 files=agenda:2,reflect:1
+   The pilot exposed another repeated cost. Guard fitting spent the same 298 million cells twice on an unchanged library and task panel. I’ll reuse those measured outcomes, keep the validation roles separate across epochs, and add retirement checks for definitions that stop helping.
+#73 [12-12T19:43] calls=1 files=terms:1,synth:1
+   A longer run found a type error that the gates missed. A Boolean selection target supplied `nil` as padding for an integer lookup. That reached `<` and crashed the search. I’ll fix the padding inference, enforce types when constants are constructed, and replay the failing job.
+#74 [12-12T19:45] calls=1 files=agenda:1
+   Both pilots hit the same padding error on different tasks. I isolated the first failure with its original learned definitions. The old kernel crashes on replay, and the corrected kernel finishes within 20 million cells and reports the task unsolved. The new regression tests cover mixed types, missing evidence, and valid Boolean 
+#76 [12-12T19:47] calls=2 files=reorient:1,kernel:1,law:1,record:1
+   I found two existing search methods that the agenda never tries. One solves independent subexpressions and joins them through a learned inverse. The other changes coordinates, such as turning cumulative values into differences. I’ll let the agenda test both on fresh inputs and measure whether they help before enabling them.
+#77 [12-12T19:49] calls=1 files=synth:1
+   A continuous 870-job run matched a run interrupted at job 327 and resumed. Every decision, cell count, and saved state agreed after excluding timing and memory readings. That pilot admitted no definitions on its small validation panel, so I’ll also test restart with an active library and vocabulary.
+#78 [12-12T19:50] calls=1 files=task:1,reflect:1,agenda:1
+   The first retirement check removed three older definitions after removal helped on both samples. It admitted two others, and the panel went from three checked solves to four. I also replaced fixed multi-million-cell triggers for the independent subexpression search with a cost estimate from the current candidate banks. The exist
+#81 [12-12T19:54] calls=1 files=agenda:1,witness:1,load:1
+   I’m testing a second form of CEGIS that needs no external oracle. It groups candidate programs on a small subset of the given examples. When a representative fails on another given row, that row splits the group and the search reopens it. This could make larger libraries usable even where no extra examples exist.
+#82 [12-12T19:55] calls=1 files=task:1,witness:1,synth:1,record:1
+   The first example-refinement comparison is promising. With the same 59 learned catalog functions and one million cells per task, dense evaluation found 12 checked fits on 192 validation tasks. Refinement found 49 and one false fit, while spending fewer total cells. These are candidate fits. I’ll put them through the kernel’s nor
+#83 [12-12T19:57] calls=2 files=agenda:2
+   At five million cells per task, refinement found 71 checked fits against 45 for dense evaluation. Each produced one false fit. I’m keeping one definition store and letting the agenda measure separately whether an entry helps ordinary search, the smaller example-based search, or both.
+#86 [12-12T20:01] calls=1 files=agenda:1,validation:1
+   The first 24 admission tasks had exactly the same six checked solves with and without refinement. On the other 40 tasks assigned to module validation, catalog refinement went from four to 11. I’ll use the full module block for admission and keep guard fitting, model selection, and final scoring separate.
+#88 [12-12T20:05] calls=2 files=task:2,agenda:1,witness:1,synth:1
+   I found a gap in the fallback. A guard could hide an operator used only for row refinement, and the plain pass would skip that route too. I’ll fix it and add a test where recovery depends on reopening that operator.
+#91 [12-12T20:09] calls=1 files=agenda:1,reflect:1
+   On the 64-task admission block, the first general-library sweep raised checked solves from 6 to 17 and cut search from 59.5 million to 50.1 million cells. The sweep itself cost 6.5 billion cells. I’ll keep those acquisition costs in the payback calculation.
+#93 [12-12T20:12] calls=3 files=transport:2,synth:1,record:1
+   The split guard fit matched the direct calculation, and all 147 tests passed. I’m now testing whether the same relation on pairs of positions can support selection and counting as well as ordering. I’ll keep that experiment switchable for comparison.
+#94 [12-12T20:14] calls=1 files=agenda:1
+   The pair experiment found programs for adjacent deduplication and distinct counting, both of which had resisted 250-million-cell retries. The first used one counterexample. I’m checking simpler explanations first because the same route also found an unnecessarily expensive way to count positive values.
+#95 [12-12T20:16] calls=1 files=transport:1
+   The simpler search now finds direct predicates for positive and even counts. A new test with a separate key sequence still fails on strict running minima. I’ll trace that case to check whether the relation language or the search budget is limiting it.
+#96 [12-12T20:17] calls=2 files=task:1,synth:1,transport:1
+   The strict-minimum failure came from treating the two sides of a Boolean partition as interchangeable. They group the same pairs, but counting neighbors on each side gives different answers. The new test now passes on 26 fresh rows, and the full suite passes 149 tests.
+#98 [12-12T20:20] calls=1 files=agenda:1,reflect:1,validation:1
+   The long-run pilots spend most of their work on admission tests. I’m adding an early stop for a narrow case. If one observed loss already rules out a proposed change under the existing rule, the agenda can reject it immediately. Accepted changes and final ablations will still require the full panel.
+#100 [12-12T20:25] calls=1 files=task:1,function-space:1
+   The 800-job comparison made identical decisions and produced the same 75 checked solutions. Reusing exact comparisons and stopping at decisive counterexamples cut work by 11.4%. A separate 1,180-job run also matched after restarting with 23 deployed definitions.
+#104 [12-12T20:34] calls=1 files=synth:1
+   The restart checks passed. A run resumed after learning a vocabulary reproduced all 1,150 decisions and the same search charges. The loader also rejected altered state, altered journal data and changed settings. I’ll keep the vocabulary rebuild cost separate in the accounting.
+#105 [12-12T20:35] calls=1 files=wake:1,task:1
+   I’ve started four runs on the same LF250 folds. They vary where a learned definition can participate, including a separate search that refines itself when a candidate fails on a given row. That should show whether the loss comes from the definitions themselves or from adding them to every search.
+#107 [12-12T20:38] calls=2 files=task:2,synth:1,record:1,reflect:1
+   Keeping new ground definitions out of the main enumeration recovered 12 of the 21 lost solves on balance. Eleven cold successes still disappeared even with higher-order definitions alone. I’ll test a second change that limits spending on unvalidated learned structure and preserves time for the original search.
+#108 [12-12T20:41] calls=2 files=wake:2,vocab:1
+   The corrected wake run exposed a type error in vocabulary replay. A sequence of Booleans and a single Boolean could share the wrong table slot, which crashed a DreamCoder fold. I’ll fix the type and value indexing, then rerun that fold and add a regression test. The earlier 1D-ARC run finished at 325 sound versus 176 cold.
+#109 [12-12T20:43] calls=2 files=vocab:1,wake:1,task:1
+   All six DreamCoder folds now finish with wake enabled, including the one that crashed. I’m checking one more source of measurement bias before the long runs. A vocabulary extension can currently be paid for by the first task and reused by later tasks, which can change the result after a restart.
+#110 [12-12T20:45] calls=2 files=witness:2,synth:1
+   The spending limit brought LF250 to 127 sound and 5 impostors, compared with 126 and 7 cold. Total work fell about 1%. The paired results still show six lost solves and seven gains, and common successes took more work. I’ll keep those distinctions in the report.
+#113 [12-12T20:50] calls=2 files=task:2,wake:1,ops:1
+   The scorer finished all 36 preflight arms. Cold and the disabled archive agreed on every program, verdict and charge. On these 64 validation tasks, the separate witness search solved nine with no wrong answers, while full solved eight with one wrong answer. That’s a reason to keep the individual controls in the long experiment.
+#116 [12-12T20:57] calls=1 files=task:1
+   The first ARC-AGI-1 pilot exposed a type error. A search route tried to apply `gather` to a sequence of rows, but the kernel had no matching operator. I’ll check the route’s type assumptions and add a regression before running the larger comparison.
+#118 [12-12T21:00] calls=4 files=load:2,synth:2,record:2,coordinates:2
+   I’ve started the full 16-arm X7 comparison, including separate replay, memo, policy, guard and wake controls. The X4 check also ruled out one proposed change. Passing extra masks down to element positions increased work on both suites, so I’m keeping it as a recorded negative result.
+#119 [12-12T21:03] calls=1 files=coordinates:1
+   The new coordinate search can reject a whole family of index expressions when one requested value is unreachable from a proposed source row. I’m comparing it with an exhaustive search over the same expressions, so we can separate the benefit of the representation from the benefit of reusing conflicts.
+#120 [12-12T21:05] calls=1 files=coordinates:1
+   Both coordinate arms solved 14 of 200 development tasks and accepted 5 wrong programs. A separate non-grid test found a reason to be cautious. Two expressions agreed on every example, and the kernel kept a longer one that failed when the dimensions changed. I’ll test whether pricing the expanded expression fixes that failure.
+#124 [12-12T21:12] calls=1 files=synth:1
+   X7 has finished DreamCoder and LF250. The full model gained 9 checked solves on DreamCoder and 1 on LF250, with fewer wrong answers on both. It still spent more work on tasks both arms solved. I’ll report those paired costs alongside the totals, since they answer different questions about amortization.
+#125 [12-12T21:14] calls=1 files=eval:1,synth:1
+   The non-grid suite exposed a second bug in the existing kernel. A nested map reused a variable name for both a sequence and an integer accumulator. I’ve changed it to track the surrounding bindings and am rerunning all three arms. The ten-hour X5 runs remain on their original, checksummed code.
+#129 [12-12T21:27] calls=3 files=coordinates:3
+   I found a genuine ambiguity in the synthetic tasks. Every training array had at least two equal-width rows, so reading the first row’s width and reading the second row’s width both fit. They disagree on other valid nested sequences. I’ll keep those cases marked ambiguous and test whether a bounded example oracle can distinguish 
+#137 [12-12T21:44] calls=1 files=function-space:1,synth:1
+   All 256 Boolean array pairs returned the same first index tuple with and without pruning. The new tests also passed for disjoint positions beyond bit 64. I’ve added a separate check that prices and decodes each learned definition using only names available when it was introduced.
+#138 [12-12T21:47] calls=1 files=terms:1
+   I found two more implementation issues. The higher-order matcher generated every permutation before keeping four, and the law search could report completion after an inner search hit its cap. Both are fixed. The regression suite passes, and X6 still finds fusion without hitting either limit.
+#144 [12-12T21:58] calls=1 files=agenda:1,validation:1
+   Exact repeats account for only 1.5–4.3% of the validation search I reconstructed. Most of the cost comes from trying new combinations that miss. I’ll test a cheaper rule that uses checked programs to nominate definitions for ablation. Deferred definitions will remain available for later exploration.
+#145 [12-12T22:00] calls=1 files=validation:1
+   The nomination experiment now tracks which definitions appear in independently checked answers. Each search view gets the full candidate list, so a definition the first view overlooks can still earn a place in the second. I’ll compare the resulting libraries on unseen training tasks and recheck every admission.
+#151 [12-12T22:11] calls=2 files=forest:2,witness:2,synth:2,load:2
+   Checking alternatives immediately recovered the archive loss. It now gets 51 and 54 checked fits, compared with 50 and 53 for rebuilding. On the deployed libraries it used 32–55% fewer search cells. The catalog also produced two extra wrong fits per order, so I’ll test the method inside the solver’s normal acceptance and ambigui
+#153 [12-12T22:16] calls=1 files=agenda:1
+   Inside the full solver, giving the graph search access to every deployed definition added four checked solves in one order and two in the other, with no losses or added wrong answers. The benefit was smaller when it could use only the narrower set the agenda had selected. I’ll test whether the agenda can learn when to share name
+#157 [12-12T22:24] calls=3 files=forest:3,witness:1,synth:1
+   The cheapest example alone was a poor first choice. Favoring a cheap example that rules out copying any input cut graph work by 21% and 26% on the deployed dictionaries. It lost two fits in one order. Learned word tables cost more and didn’t beat that simple criterion. I’ll check the tradeoff under the full solver budget and on 
+#160 [12-12T22:31] calls=2 files=witness:1,synth:1,forest:1
+   I traced the lifted-task slowdown to the cases where another route wins. On those 46 problems, the extra search spent 101 million cells and delayed cheaper answers. I’ll test letting it yield after each expression size so the existing scheduler can compare the next step with other options.
+#165 [12-12T22:39] calls=1 files=forest:1,synth:1,store:1
+   The largest X5 training cost is still checking individual library entries. I’ll test whether those comparisons can reuse exact calls to unchanged functions across different dictionaries. I’ll keep the search charges identical in both arms so a timing gain can’t come from giving the cached solver more search.
+#167 [12-12T22:44] calls=2 files=store:1,forest:1,synth:1
+   I found a weakness in the first X5 split. Sixteen of 240 transfer expressions match training or validation behavior when the two input names are exchanged. Removing them cuts the first base run’s savings from 107 million to 55 million cells. I’ll report both results and use a fresh split that excludes these matches, including ag
+#172 [12-12T22:52] calls=1 files=store:1
+   All four X5 runs resumed from verified checkpoints. Each lost some work since its last save. I’ll account for that interruption in the report and rerun the shorter cache experiment from scratch.
+#174 [12-12T22:57] calls=1 files=agenda:1
+   I verified that all 142 complete jobs in the one recoverable journal tail replayed identically, including their decisions and charges. For the other three runs the last buffered work can’t be measured exactly. I’ll keep that gap explicit and move on to the three-pass curriculum test from the coarsening document.
+#177 [12-12T23:08] calls=5 files=reflect:2,synth:2,task:2,context:1,load:1
+   The vocabulary search found a useful signal on its own. It chose whether `(/ w w)` faults, which separates zero from other integers, then learned how that distinction tends to repeat along a sequence. The resulting screen admitted 890 of 900 1D-ARC tasks, 15 of 217 DreamCoder tasks and none of the 250 List Functions. I’m checkin
+#178 [12-12T23:12] calls=1 files=task:1
+   The screen preserved all checked successes on DreamCoder and List Functions, with less than 0.1% extra search work. On 1D-ARC it reached 279 checked answers versus 176 without the library and 282 with it always enabled. A shuffle within 1D-ARC usually did better, so the screen is useful for distinguishing these domains and still
+#179 [12-12T23:14] calls=1 files=agenda:1,validation:1
+   I found a concrete failure in library admission. In one run a group solved 19 validation problems versus five for the incumbent, yet lost a previously solved problem. The existing fallback tried names individually and ended with just one. I’ll test whether the lost problem can guide a search for a useful subset while keeping the
+#181 [12-12T23:20] calls=2 files=task:2,terms:1
+   The learned input guard helped on the mixed workload. It gave 575 checked solves and 32 wrong answers, compared with 559 and 36 when always trying the new library. Shuffling across all tasks lost most of that advantage. Shuffling within 1D-ARC did just as well, so the evidence supports recognizing a domain more strongly than sel
+#192 [12-12T23:39] calls=1 files=agenda:1
+   The dependency signal helped on the validation panel. Giving the composition search operations called by earlier solutions raised checked solves from 60 to 78 in one order and 63 to 76 in the other. Each gained one wrong answer. I’ll test it on unresolved training problems, where the oracle and a second check can reject bad prop
+#198 [12-12T23:49] calls=1 files=agenda:1
+   Across 256 simulated task orders, a policy learning from its own successes and costs beat uniform scheduling in all four models. It still trailed the best fixed grammar by 12–16 solves. I’ll compare them in live training, where each choice changes the library available to the next task. I’m also moving the unsuccessful group-rep
+#199 [12-12T23:53] calls=1 files=agenda:1
+   The live agenda now has two optional acquisition policies. One starts with definitions that have no library dependencies. The other learns which grammar to try from checked successes and work spent. I’m testing that failed checks earn no credit, restarts preserve the choices, and neither policy can grant deployment access.
+#202 [12-12T23:59] calls=2 files=synth:2
+   The first paired controls show that both layers matter. In one run the dictionary alone solved 90 tasks at hours two and three, while the full deployment solved 87. I’m testing whether keeping new definitions in a separate, bounded search can preserve useful compositions without making every ordinary search more expensive.
+#204 [12-13T00:04] calls=2 files=agenda:2,validation:1
+   The five vetoes came from two validation problems. Both accepted a shorter program that omitted adjacent deduplication, and the given rows couldn’t expose that omission. I’ll keep the veto and test a change to admission. Definitions used together in a checked solution can enter consideration together, then each still has to just
+#207 [12-13T00:12] calls=2 files=agenda:2
+   On the first two curriculum orders, grouped admission into the packed search recovered 57 and 36 of 192 problems. Offering the same calls singly recovered 25 and 18. Grouping performed poorly when it also widened general search. Six further orders are running to check how much that result depends on order.
+#217 [12-13T00:30] calls=1 files=function-space:1
+   The first X6 run includes 20 checked programs that call a newly named expression below the root. I’ve archived their source and scores. The next controls keep the number, types and argument order of the new names fixed while drawing their bodies from other expressions the kernel enumerated.
+#218 [12-13T00:32] calls=2 files=forest:2,witness:2,task:1,synth:1
+   I found a concrete gap between X5 and X6. The packed search for alternative derivations rejected tasks with function-valued inputs, even when those functions were supplied in every example. I’m extending it to carry those inputs and keeping closure identity distinct from agreement on sampled outputs.
+#219 [12-13T00:34] calls=1 files=task:1
+   On the 200 larger-context tasks, names selected from equations solved 49. The 32 random dictionaries averaged 40.4, and 32 dictionaries matched by expression size averaged 42.6 with a best of 48. That supports using repeated structure to nominate names in this grammar. The six losses still need an explanation.
+#226 [12-13T00:43] calls=1 files=forest:1
+   The existing probe generator resamples functions from the examples. That preserves the accidental identities behind these errors. I’m comparing it with fresh functions synthesized by the kernel, using the same ordinary inputs and requiring both competing programs to pass every given row.
+#239 [12-13T00:59] calls=1 files=synth:1
+   The hour-four ablations are complete. The dictionary alone solved more cases than full guidance in all four runs. Removing vocabulary recovered eight solves in one run with no extra errors. I’ll keep the control arms in the independent replica so a useful dictionary can’t mask a harmful policy.
+#241 [12-13T01:01] calls=1 files=forest:1,witness:1
+   The first budget check caught 96 cells of setup outside the intended quarter-share cap. I’ll put the limit around the entire isolated attempt and rerun the comparison. I’m discarding the partial measurements from that attempt.
+#242 [12-13T01:02] calls=1 files=synth:1
+   The corrected runs are under way across all eight development orders. For every cached result, the experiment also runs the ordinary solver again and checks the verdict and exact cell count. That independent check has its own ledger.
+#245 [12-13T01:07] calls=4 files=synth:1,task:1,validation:1,agenda:1
+   I’m keeping the two search stages independent. A failed composition search leaves an exact allowance for ordinary search. A successful one still goes through the usual evidence and rival checks, and a wrong answer on the judging rows ends the trial. Those rows can’t trigger a retry.
+#246 [12-13T01:08] calls=1 files=task:1,agenda:1
+   The live agenda can now reuse either stage across changes to the other one. It keys each price by the ordered definitions, panel position, and exact allowance. I also found that a previous whole-panel result could skip collecting which calls a solution used. I’ve made those nominations run in full.
+#255 [12-13T01:20] calls=1 files=forest:1
+   The live rechecks are complete. All 1,235 admission decisions matched with price sharing on and off. Vetting fell from 21.14 to 7.23 billion units for the packed-only placement, and from 25.92 to 10.60 billion for both views. The schedule itself had mixed effects on later answers, so I’m keeping it optional.
+#262 [12-13T01:28] calls=1 files=forest:1
+   On the 384 separate problems across two archives, the input/output comparison found 148 correct answers in a quarter-sized grammar. Popularity found 109 and random selection found 35. Restarting after misses erased the benefit. I’ll test whether changing the order of one continuous search can use that signal while retaining the 
+#266 [12-13T01:36] calls=1 files=forest:1
+   The separate curriculum exposed a reversal. Weighting improved the deployed dictionaries from 157 to 179 correct proposals, but hurt the wider dictionaries, which fell from 324 to 311. I’ll keep the default unchanged and investigate how much repeated work the graph can avoid without changing which programs it considers.
+#268 [12-13T01:39] calls=1 files=forest:1
+   Keeping completed child partitions cut graph visits from 19.61 million to 11.91 million. It earned one more correct answer with no losses or extra errors, but total search cost fell only 0.1%. The larger bottleneck appears to be which operations get admitted and when the solver tries them.
+#275 [12-13T01:49] calls=3 files=synth:2,record:1,wake:1,vocab:1
+   I found a gap between vocabulary learning and reflection. The vocabulary can describe Boolean sequences, but the guard learner ignored those words and omitted them from its saved dictionary. I also reproduced a case where an explicit feature-accounting ledger was bypassed. The main training path already used a shared ledger, so 
+#276 [12-13T01:51] calls=1 files=task:1,synth:1
+   The focused probe now reads the same length property on integer and Boolean sequences and charges exactly eight cells to the requested ledger in each case. I’m adding regression tests for reused problem records, changed labels and learned words whose definitions have been replaced.
+#277 [12-13T01:52] calls=1 files=synth:1
+   A regression test caught a mistake in my first cache change. It remembered the guard function but lost the operation name, so the fallback couldn’t reopen that operation. The cache now records both. I’m rerunning the fallback test and the full suite.
+#297 [12-13T02:21] calls=2 files=synth:2,separators:1
+   The current guarded route can solve two branches when each has one sufficient coordinate. I’m extending that test to nested guards. A failure can rule out a coordinate only on branches that still contain both conflicting examples. That condition matters when neighboring branches obey different rules.
+#299 [12-13T02:26] calls=1 files=separators:1
+   The first nested search found some three-level programs, but it also missed 11 of 16 tasks that the one-split route solved. It spent the search allowance under early, unhelpful guards. I’ll preserve the shallow search and test whether the observed rows can guide which branch to explore next.
+#300 [12-13T02:28] calls=2 files=separators:2
+   Trying shallow partitions first recovered all 16 one-level cases. At two levels, ranking guards by how well the target values cluster on each side solved all 16 with no wrong answers. At three levels, balance helped when the switches were supplied, but no method yet recovered the switches expressed as comparisons.
+#302 [12-13T02:32] calls=2 files=separators:2
+   A more useful signal emerged in the failed cases. For each side of a proposed split, I measured how well rows with the same coordinate predict one another’s target. That ranked a true comparison first in all eight three-level problems and all 48 child supports I checked. I’ll put the scoring cost inside the solver’s budget now.
+#303 [12-13T02:34] calls=2 files=separators:2
+   Scoring every guard against every coordinate used most of the 5M allowance before the solver reached a leaf. I’ll test a cheaper ordering and an exact rejection rule. If a row has no independent example with the same coordinate and target, narrowing the branch can’t create one.
+#304 [12-13T02:36] calls=1 files=separators:1
+   The cheaper ordering plus the independent-example check solved all eight three-level problems with supplied switches and three of eight with comparisons. Removing either the example index or reuse of previously examined branches lost those three comparison solves. I’ll test whether the remaining failures come from the work limit
+#305 [12-13T02:38] calls=2 files=separators:2
+   Giving search four times the cells alone still solved three of eight comparison cases. Letting it examine more cuts alone solved none. Caching each guard’s truth set and then allowing more cuts got seven of eight at the original 5M cap. I’m testing a way to check many possible splits together.
+#307 [12-13T02:41] calls=1 files=separators:1
+   On these development tables the counting bound rules out every one-split solution for the deeper tasks. Reweighting the rows can prove a stronger bound while keeping the proof checkable with integer sums. I’ll measure whether that extra work pays for the search it avoids.
+#313 [12-13T02:52] calls=2 files=synth:2
+   The full rerun now matches every originally recorded decision and cost apart from CPU time. All 1,996 accepted results also passed independent replay. The hardest remaining cases spend most of their budget ranking guards, so I’m testing a cheaper estimate of which inputs help predict the output.
+#318 [12-13T03:00] calls=1 files=synth:1
+   At six hours, all four X5 checkpoints have the same solve and error counts as at five hours. The passive library still solves three to nine more cases per run than the full system. I’ll trace which new discoveries reached deployment and which guidance decisions cost solves.
+#319 [12-13T03:01] calls=1 files=synth:1
+   No deployed name changed between hours three and six in any run, even as the archive grew. In one run, removing word guidance alone restored eight correct answers without adding errors. The other three runs show smaller or mixed effects. I’ll use those differences to test the admission and guidance rules on training data.
+#348 [12-13T03:48] calls=1 files=agenda:1
+   I found another gap in X5. Guidance can earn its place on 24 rotating tasks at 1M cells, then stay active when the panel changes and serving gets 5M. I’m adding a second check against the incumbent at the serving budget, with a fixed set of tasks. I’ll measure the extra training cost as well as the decisions it changes.
+#375 [12-13T04:53] calls=1 files=probe:1
+   The old and new generators produced byte-identical probe streams across 32 seeds, including nested sequences, tuples, large integers, and function choices. The 200 ARC development runs also kept the same verdicts and total charges. I’ll apply the generator change and rerun the kernel tests.
+#384 [12-13T05:03] calls=1 files=task:1,validation:1
+   Batching rivals helped on a second benchmark. The position-only tasks improved from 187 to 198 checked solves out of 228, with zero errors and less work overall. It changed no verdicts in the catalog or stream tests. I’ll keep it available as an explicit CEGIS mode.
+#404 [12-13T05:33] calls=1 files=task:1
+   With equal input lengths declared, all ten collection runs produced accepted programs and passed the independent checks. The controls withheld all ten. Search cost was identical, and review added 728,851 cells in total. Dependency detection still failed on every seed, so the contract helped resolve ambiguity without expanding wh
+#426 [12-13T06:38] calls=3 files=store:1,library:1,ops:1,load:1,forest:1,uniform:1
+   On both learned dictionaries, tracking which input positions could still supply the requested outputs cut total proposal work from about 74 million cells to 8 million. It also exposed more wrong fits. I’ll integrate the part that preserves program behavior and keep the more aggressive search experimental while I test it on fresh
+#440 [12-13T07:20] calls=1 files=synth:1
+   I found a bookkeeping gap in the higher-order route. It counts eligible operators when scoring evidence, but one operator can be tried with several assignments of the task inputs. The parent can also lose the child search’s candidate count. I’ll test and correct both before extending that route to use more learned modules.
+#442 [12-13T07:25] calls=2 files=schemes:2,uniform:1,terms:1,load:1
+   The stricter evidence checks passed all 191 tests. I’ve also rescored the primary X5 results after removing 16 expressions that matched training or validation when the inputs were swapped. The learned models still beat cold search on coverage, but part of the original gain came from that overlap. The independent workload screens
+#443 [12-13T07:29] calls=2 files=schemes:2
+   A fresh restore reproduced the earlier transfer studies across all 118 runs, including the recorded programs and work counts. I’m moving the broader-type selection into the kernel as a proposal mechanism. Each proposed specialization must still compile with the same overloads and earn acceptance on its own task.
+#445 [12-13T07:35] calls=2 files=synth:2,task:1,forest:1,witness:1
+   The corrected replay finished. Across 3,288 searches it changed the bill by 18,987 cells and left every program and verdict intact. I also found that memo replay can drop the same candidate count. I’ll fix that path and check that a cached answer carries the same evidence cost as the original.
+#446 [12-13T07:37] calls=1 files=task:1
+   Restricting ground modules to small searches on the derived function arguments helped both X5 libraries. They now reach 79 checked tasks with one wrong answer, compared with 73 and 62 when every module enters the main grammar. I’ll keep this as an explicit policy and test it on a fresh distribution.
+#452 [12-13T07:53] calls=1 files=task:1,synth:1
+   The fresh panel exposed a flaw in the shortcut. Suppressing alternatives whenever a direct assignment looked consistent lost 12 checked answers. Sharing the calculation while keeping all alternatives preserved all 195. The 103 gains used seven different ground operations, including transformations of either side of a two-input c
+#453 [12-13T07:55] calls=1 files=schemes:1
+   Reopening the delayed arguments after the direct queue emptied still missed those 12 answers under the fixed budget. I’ve integrated the version that shares input evaluations and keeps the alternatives in competition. It’s an explicit scope policy, and I’m checking guards, memoization, replay exclusions, and staged retries.
+#455 [12-13T08:01] calls=2 files=synth:1,agenda:1,schemes:1
+   I checked the actual X5 histories. All stored solutions at hours one and ten passed their original training, question, and admission rows again. The archives contain 28–35 higher-order definitions that can be typed independently, while each deployed dictionary contains just zero or one. I’ll measure what that selection leaves un
+#465 [12-13T08:26] calls=1 files=abstraction:1
+   The first transfer results show the cost of optimizing for compression alone. On one checkpoint, the smallest dictionary solved 135 of 332 tasks, while retyping the full archive solved 204. I’ll keep the pricing fix separate from the policy that decides which definitions a new problem gets to try.
+#466 [12-13T08:30] calls=1 files=codec:1
+   The kernel now prices the dictionary as a whole. I also changed X6 to check what removing each recovered map actually costs under the final dictionary. The regression run is checking that the familiar X6 result survives that stricter test.
+#474 [12-13T08:56] calls=2 files=schemes:2
+   A useful distinction is emerging. In one first-hour model, keeping original ground operations available raised X5 from 67 to 88 checked solves. On the 332 typed tasks, the same change dropped it from 204 to 121. I’ll test whether the kernel can decide which operations to keep from their types and measured usefulness.
+#477 [12-13T09:07] calls=2 files=transfer:2,load:1,record:1
+   All four learners independently synthesized the same rule from 24 examples, choosing the generalized library for sequence outputs. That could be a shortcut because every task in the earlier composition panel asks for a sequence. The new 384-task test has exactly 144 sequence and 48 scalar outputs in each half, so the rule can’t 
+#479 [12-13T09:15] calls=2 files=synth:2
+   After excluding overlapping recipes, the combined library still solved 62–81 of 448 X5 cases, against 37 cold. It also kept 205 of 332 typed solves in each run. On the typed panel it cost more than using generalized definitions alone, so I’m testing whether the kernel can safely skip operations that cannot fit within the remaini
+#482 [12-13T09:30] calls=4 files=synth:3,separators:1,coordinates:1,task:1,probe:1
+   The scheduler change preserved all 11,312 trial results and charges. Measured solver CPU fell from 3,426 to 2,443 seconds across those runs, with some variation by workload. I also tested a broader use of conserved structure on 200 ARC training grids. A single row conflict can now reject groups of candidate pairs together. It pr
+#488 [12-13T09:52] calls=2 files=sections:1,agenda:1,load:1
+   The matched curricula now show a case of genuine reuse. When a recurring computation appeared only inside larger solutions, pricing it at its call sites put four such operations into use. Removing three of them cost seven checked answers in total. I’m testing that result on fresh curricula with different pairings, and adding a c
+#506 [12-13T10:33] calls=1 files=observations:1
+   I’m keeping the new search optional. The full-solver comparison will separate the effect of making more learned operations available from the effect of using equations to search them. I’ll also charge for the extra definitions and check whether the original search loses answers when the new route takes time.
+#527 [12-13T11:02] calls=1 files=task:1
+   On 192 fresh tasks with singleton axes in the initial examples, the corrected route raised checked solves from 26 to 101 under ordinary review and to 125 with an explicit rectangular contract. It requested no extra examples in either run. I’m checking how much of that gain survives without any oracle.
+#533 [12-13T11:09] calls=1 files=observations:1
+   The implementation now binds distinct input slots by type, including when the function parameter sits between two data parameters. I’m using the existing placement logic so the new route and the older higher-order search agree about which arguments are legal.
+#572 [12-13T12:08] calls=1 files=observations:1
+   The focused tests pass for reordered calls, interrupted searches, conditional pricing and nested binders. The first-hour X5 comparison also shows why access matters. Turning on the new route in deployed models moved the total from 316 to 322 checked solves. Letting it use eligible archived definitions reached 424, with more wron
+#574 [12-13T12:12] calls=1 files=agenda:1
+   I’m checking a possible admission bug before turning the route on during X5 training. The current cache assumes the two search stages can be priced independently. When an ordinary search can call an operation from the other stage, that assumption needs testing against a fresh run.
+#575 [12-13T12:13] calls=1 files=agenda:1
+   I reproduced the admission bug in both directions. Swapping one operation changed a checked answer costing 555,655 cells into a 3M-cell miss, but the cache returned the earlier result. The fix keeps the independent first-stage price and requires the full pair of dictionaries for the dependent stage. The same example now agrees w
+#580 [12-13T12:21] calls=3 files=schemes:2,validation:1,synth:1
+   All 9,120 guard checks agreed between the original and rebuilt kernels on the X5 panel. Twelve of the 19 annotations matched their original vocabulary. Seven were already stale and stay disabled. I’m scoring separate copies with those 12 restored, leaving the training checkpoints and earlier comparisons unchanged.
+#649 [12-13T14:15] calls=1 files=agenda:1,validation:1
+   I found another way validation costs can depend on run order. With the optional sequence-position cache enabled, a saved comparison said 2,625 cells and a fresh trial on the warmed solver took 2,503. I’ll isolate that cache during comparisons and check that ordinary solves still benefit from it.
+#652 [12-13T14:20] calls=1 files=agenda:1
+   All twelve eight-hour checkpoints are scored. Several learners have now gone six hours with unchanged checked counts, even as they keep acquiring definitions. I’m comparing the full decisions and costs across hours, since equal totals can hide one solved task replacing another.
+#656 [12-13T14:27] calls=1 files=agenda:1
+   The first two completed comparisons saved 74.2M and 150.9M cells overall. They also exposed a cost I’d missed. Carrying only the final answer to each validation task meant later removal trials had to redo 63.0M and 19.5M cells of work. I’ll test carrying the two search stages separately.
+#672 [12-13T14:53] calls=2 files=synth:2,wake:1,validation:1
+   I found two more ways a replay-only operation could slip into a new composition. A warm memo retained permission after the operation’s role changed, and disabling early comparison let the ordinary search bank reuse a replay result as an argument. I reproduced both with a successor function. The X5 controls use fresh processes an
+#680 [12-13T15:20] calls=3 files=function-space:2,laws:1,probe:1,evidence:1
+   I reproduced two more defects in the equation checker. It certified an equality that changed a finite-field result into an integer. It also let an old rewrite borrow a new proof and remove fault recovery. I’ll repair both and add regression tests. Separately, the X6 equation that missed the stronger check agreed on every row. Th
+#681 [12-13T15:23] calls=1 files=reorient:1
+   Both equation probes now pass. The checker declines the mismatched types, and the old rule leaves the recovery branch intact after recertification. X6’s results are unchanged. I also finished verifying all 24 shorter training runs against their journals, so I can separate the effect of using a new search method from the effect o
+#682 [12-13T15:27] calls=3 files=agenda:2,task:1,evidence:1,probe:1,validation:1
+   I found a related issue in inverse checking. After I changed a correct inverse to a wrong one, the checker reported it unsound but kept its old certificate. A guard that ran out of fuel could also make the same wrong inverse appear sound. I’m adding separate checks for proof identity, interrupted evaluation and whether the guard
+#685 [12-13T15:39] calls=1 files=synth:1
+   Two scoring workers stopped on the same task in the primitive-only control. The learners are still running. I’ll reproduce the failure in isolation and check which accounting or verification condition failed before resuming those scores.
+#693 [12-13T15:56] calls=2 files=retries:1,agenda:1,load:1
+   I generated a new 2,000-problem stream for the live test. A second overlap check flagged one evaluation expression that behaves like an earlier one on that sample. I’ll keep it in the main comparison and check whether excluding it and its shifted counterpart changes the result.
+#697 [12-13T16:12] calls=1 files=task:1,synth:1
+   All eight restarted learners have crossed 30B cells. I also found a gap in the checks. The X5 scorer stops on an invalid intermediate offer, but training and some other experiments can continue after one. I’ll make that failure visible at the experiment boundary and rerun the affected checks.
+#786 [12-13T18:45] calls=1 files=demand:1,ops:1
+   Across 2,974 public task and library combinations, the input-selection policy gained seven checked answers and lost none. It fixed one wrong answer and introduced another. A few gains still use an index as a starting value, so I’ll check whether they survive a wider range of inputs.
+#793 [12-13T19:05] calls=1 files=demand:1,synth:1
+   The original-input restriction fixed the all-negative maximum cases. One apparent public gain still failed the wider check. A program for counting ones also counts zeros and negative numbers. I’ll flag it separately in the report. The three-hour X5 checkpoints are scored too, and the extra training has produced little improvemen
+#794 [12-13T19:10] calls=1 files=synth:1
+   With a separate oracle, the direct search with rivals reached 118 checked answers and 14 wrong, compared with 89 and 14 for the guarded solver under the same budget. Without an oracle it still regressed on public tasks. I’m keeping that direct route in the experiments and integrating the narrower fold policy as an opt-in.
+#795 [12-13T19:13] calls=1 files=demand:1,synth:1
+   A new test caught an unfilled start value when every simple start had been ruled out. The ordinary search was trying step expressions too early. I moved that check ahead of ordinary search setup, and the regression case now finds a computed start when joint search is enabled.
+#837 [12-13T20:36] calls=1 files=synth:1,record:1
+   The search record also used the same label for a fold inferred from prefixes and a fold whose missing step had to be discovered. That could teach the route policy to credit one search for the other’s wins. I’ve separated the labels in a test build and am checking that the change preserves answers and charges.
+#852 [12-13T21:08] calls=1 files=abstraction:1
+   The new selector chose 12 definitions and reproduced the 5,266-bit saving in under a million cells. It matched exhaustive enumeration and the old selector on 40,824 small cases and 17,990 larger pricing cases, including ties. I’ll move that change into the kernel and test the selected definitions separately on new tasks.
+#876 [12-13T21:46] calls=1 files=validation:1
+   The reduced regression uses 16 examples of the identity function and one new answer, `21 → 0`. With a size limit of two, the old kernel reported inconsistent data. The fix reports no exact solution. Ordinary noisy fitting still returns the identity with one exception. I’m rerunning all 17,760 oracle decisions.
+#885 [12-13T21:56] calls=1 files=record:1,abstraction:1,bindings:1,load:1,demand:1,synth:1,agenda:1
+   The first 400 discovery jobs on the harder population found 79 checked solutions. Two abstraction jobs proposed dictionaries saving 181 and 347 bits, but no definition had earned deployment yet. I’ll track where candidates drop out of the process, including whether the new solver ever calls them in an admission trial.
+#895 [12-13T22:10] calls=1 files=synth:1
+   The failing call came through the older higher-order route. It could use a raw input after a chart had grouped rows by a smaller set of features. That can produce a fit on the representatives that fails on other rows in the same group. I’m checking the recorded run and a smaller example to isolate the issue.
+#922 [12-13T22:59] calls=1 files=demand:1,validation:1
+   The new draw contains 181 teacher expressions that also appeared in acquisition or development. I’ll report the remaining 1,003 separately. The invalidation tests also passed, including all 330 interruption points in a small search where a cheap solution must remain reachable.
+#929 [12-13T23:11] calls=1 files=validation:1
+   I’m testing a way to reject whole families of function calls before searching their bodies. For example, changing a scan’s update cannot change how many states it emits. The test will check that the solver uses this only when it can verify the operation and its inputs, and falls back to ordinary search otherwise.
+#939 [12-13T23:31] calls=1 files=demand:1,synth:1
+   The original learner replayed 1,466 jobs across both orders with matching decisions and work counters. I saved the seven states where inferred arguments first came up for admission. The comparison now checks each candidate on the library it actually faced, before any vote changed that library.
+#943 [12-13T23:46] calls=1 files=separators:1,synth:1
+   The mirror case exposed a second kind of reusable structure. Different position formulas can leave exactly the same rows for a fallback program to explain. I’m testing a single paid search for those rows, scoped to one map attempt so a failed search can’t block a later solve with more budget.
+#957 [12-14T00:35] calls=1 files=agenda:1
+   The finite check covered 21,392 program and target pairs. Shortening a conflict identified 14,639 additional pairs of programs that shared the same decisive mistake. None of those exclusions removed a working completion. The next test measures whether that pays for the extra checks during ordinary search.
+#970 [12-14T00:53] calls=1 files=obligations:1,demand:1,load:1
+   On the fresh draw, early stopping gained 72 checked decisions on 38 questions at 5M. It lost none, added three wrong answers and saved 279 million search cells. Keeping the prefix performed slightly better here than discarding it. I’ll use another draw to test the integrated branch check.
+#1003 [12-14T02:20] calls=1 files=forest:1,obligations:1,demand:1,synth:1
+   I’m merging the two ways of reusing a failed check. Both will stop at an unknown reply, respect handled faults, and leave a branch open if evaluation runs out of fuel. I’ll also test that pruning an answer at the root preserves its use inside a larger expression.
+#1005 [12-14T02:25] calls=1 files=task:1,validation:1
+   All 282 tests now pass, including the new edge cases. I also found a separate issue while tracing CEGIS. A program that runs out of VM fuel can currently look like it disagrees with a rival or a teacher. I’ll fix that before using those disagreements to request labels.
+#1012 [12-14T02:56] calls=1 files=task:1,validation:1
+   The sparse CEGIS test finished. On 1,088 problems, asking for a label where two programs disagreed added nine checked solves and one wrong answer. Blind questions added two checked solves and the same error. Seven more finite examples up front did better overall, especially at catching wrong answers. I’ll keep directed questions
+#1039 [12-14T03:32] calls=1 files=task:1
+   The reproduction confirmed the missed timeout. Both review paths now record an inconclusive comparison and keep looking. In the test, a large even input runs out of fuel and a later input of 11 exposes a real disagreement. I’m rerunning the membership sessions to check whether the fix changes any earlier results.
+#1046 [12-14T03:43] calls=2 files=positions:2,task:1,separators:1,validation:1,load:1,coordinates:1,synth:1
+   Both new array draws show gains from searching over positions. With ordinary review, checked answers rose from 20 to 36 across 192 tasks, with one extra wrong answer. Declaring that every legal input has an answer changes the result substantially. I’ll keep that assumption explicit and test it separately.
+#1054 [12-14T04:10] calls=1 files=function-space:1,synth:1
+   I found another permission bug. A tested equation could reintroduce a nested library call after the definition became replay-only, or after a learned guard excluded it. I reproduced both cases with a small integer task. I’m adding a check after substitution, where the solver can see exactly how the name would be used.
+#1072 [12-14T05:03] calls=1 files=task:1,obligations:1,function-space:1,required:1,load:1,demand:1,agenda:1
+   One learned fold pattern supplied four new checked answers on the second 96-task draw. Across both draws, opening the shorter equation sides gained four answers and lost four against ordinary library use, while spending more. I’ve kept that comparison in the report and left the feature opt-in.
+#1073 [12-14T05:08] calls=1 files=demand:1
+   The ordinary X5 scorer reproduced all 2,048 baseline decisions for the corrected experiment, including program and cost. The earlier solver differed on cost for 84 tasks in one release. I’m checking that release with its own scorer so the comparison isolates the effect of opening learned expressions.
+#1074 [12-14T05:10] calls=1 files=function-space:1,demand:1
+   A new counterexample test caught a reuse gap. When inferred answers eliminated every candidate, the solver had no failed execution to record and forgot the rejection on the next round. I fixed that path and verified that an expanded grammar can still introduce a valid solution.
+#1078 [12-14T05:27] calls=1 files=required:1
+   The new agenda can now nominate a general equation side as an ordinary library definition. It goes through the same admission process as other proposals. In a 710-job pilot, a restart after job 260 reproduced every decision and cell charge from the uninterrupted run.
+#1162 [12-14T08:26] calls=1 files=task:1,codec:1,validation:1,load:1,forest:1,witness:1,productions:1,synth:1,agenda:1
+   I’m integrating the tested grammar path behind `--learn-productions` and leaving the default search unchanged. I’ll also simplify the code that carries a refutation across examples, then compare behavior against the frozen version to catch changes in acceptance or accounting.
+#1163 [12-14T08:30] calls=1 files=task:1
+   The pre- and post-refactor runs passed the same 308 tests and 139,983 checks, and the X6 output matched byte for byte. I’ve added a regression for a malformed edge in a cyclic grammar. Next I’ll compare paid search histories across a restart, which can expose state differences that a pass count misses.
+#1179 [12-14T09:28] calls=1 files=task:1,evidence:1,ops:1,schemes:1,codec:1,function-space:1,validation:1,store:1,reorient:1,eval:1,demand:1,synth:1,values:1,agenda:1,terms:1
+   I checked all 729 assignments of public, private and absent roles on a six-function dependency graph. The kernel admitted 360 valid assignments, rejected the other 369 and matched an independent calculation on 2,160 revocations. I’ll bring the changes into the working tree with private visibility still opt-in.

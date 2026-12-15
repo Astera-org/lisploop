@@ -1,0 +1,769 @@
+suite	id	method	verdict	status	winner	work	paid	judge	errors	rival_errors	opened	tested	hit	reviewed	cost	different	stopped	program	rival
+last	1	base	checked	solved	fold	110509	113914	4092	0	0	1	143	1	1	8583	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+last	1	spent	checked	solved	fold	132817	136222	4092	0	0	1	143	1	1	30891	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+last	1	review	checked	solved	fold	132817	136222	4092	0	0	1	143	1	1	30891	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+trace	1	base	checked	solved	scan	23933	30683	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+trace	1	spent	checked	solved	scan	23933	30683	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+trace	1	review	checked	solved	scan	23933	30683	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+last	2	base	checked	solved	fold	6491	8947	2856	0	0	1	8	1	1	789	0	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	2	spent	checked	solved	fold	7709	10165	2856	0	0	1	8	1	1	2007	0	1	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	2	review	checked	solved	fold	7709	10165	2856	0	0	1	8	1	1	2007	0	1	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	2	base	checked	solved	scan	3181	5637	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	2	spent	checked	solved	scan	3181	5637	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	2	review	checked	solved	scan	3181	5637	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	3	base	checked	solved	fold	9971	12427	2856	0	0	1	18	1	1	2380	0	0	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	3	spent	checked	solved	fold	11442	13898	2856	0	0	1	18	1	1	3851	0	1	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	3	review	checked	solved	fold	11442	13898	2856	0	0	1	18	1	1	3851	0	1	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	3	base	checked	solved	scan	3199	8089	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	3	spent	checked	solved	scan	3199	8089	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	3	review	checked	solved	scan	3199	8089	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	4	base	checked	solved	prefix-fold	1899	4355	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	4	spent	checked	solved	prefix-fold	1899	4355	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	4	review	checked	solved	prefix-fold	1899	4355	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	4	base	checked	solved	scan	3169	5625	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	4	spent	checked	solved	scan	3169	5625	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	4	review	checked	solved	scan	3169	5625	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	5	base	checked	solved	fold	94342	97747	4092	0	0	1	95	1	1	9046	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+last	5	spent	checked	solved	fold	111900	115305	4092	0	0	1	95	1	1	26604	0	1	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+last	5	review	checked	solved	fold	111900	115305	4092	0	0	1	95	1	1	26604	0	1	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+trace	5	base	checked	solved	scan	24232	30982	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+trace	5	spent	checked	solved	scan	24232	30982	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+trace	5	review	checked	solved	scan	24232	30982	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+last	6	base	checked	solved	fold	8237	10693	2856	0	0	1	7	1	1	2232	0	1	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	6	spent	checked	solved	fold	8237	10693	2856	0	0	1	7	1	1	2232	0	1	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	6	review	checked	solved	fold	8237	10693	2856	0	0	1	7	1	1	2232	0	1	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	6	base	checked	solved	scan	3188	8078	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	6	spent	checked	solved	scan	3188	8078	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+trace	6	review	checked	solved	scan	3188	8078	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+last	7	base	checked	solved	fold	100937	104342	4092	0	0	1	129	1	1	5678	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	7	spent	checked	solved	fold	133787	137192	4092	0	0	1	129	1	1	38528	0	1	(fold 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	7	review	checked	solved	fold	133787	137192	4092	0	0	1	129	1	1	38528	0	1	(fold 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	7	base	checked	solved	scan	28018	41428	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	7	spent	checked	solved	scan	28018	41428	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	7	review	checked	solved	scan	28018	41428	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	8	base	checked	solved	fold	8503	10959	2856	0	0	1	18	1	1	788	0	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	8	spent	checked	solved	fold	9570	12026	2856	0	0	1	18	1	1	1855	0	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	8	review	checked	solved	fold	9570	12026	2856	0	0	1	18	1	1	1855	0	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	8	base	checked	solved	scan	3151	5607	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	8	spent	checked	solved	scan	3151	5607	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+trace	8	review	checked	solved	scan	3151	5607	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	nil
+last	9	base	checked	solved	fold	118787	122192	4092	0	0	1	181	1	1	8341	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+last	9	spent	checked	solved	fold	145901	149306	4092	0	0	1	181	1	1	35455	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+last	9	review	checked	solved	fold	145901	149306	4092	0	0	1	181	1	1	35455	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+trace	9	base	checked	solved	scan	23770	30520	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+trace	9	spent	checked	solved	scan	23770	30520	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+trace	9	review	checked	solved	scan	23770	30520	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	nil
+last	10	base	checked	solved	fold	109887	113302	4092	0	0	1	150	1	1	5605	0	0	(fold 0 (lambda (v0 v1) (- 0 (+ v0 v1))) xs)	nil
+last	10	spent	checked	solved	fold	126118	129533	4092	0	0	1	150	1	1	21836	0	0	(fold 0 (lambda (v0 v1) (- 0 (+ v0 v1))) xs)	nil
+last	10	review	checked	solved	fold	126118	129533	4092	0	0	1	150	1	1	21836	0	0	(fold 0 (lambda (v0 v1) (- 0 (+ v0 v1))) xs)	nil
+trace	10	base	checked	solved	scan	24802	31552	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v0 v1) -1)) xs)	nil
+trace	10	spent	checked	solved	scan	24802	31552	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v0 v1) -1)) xs)	nil
+trace	10	review	checked	solved	scan	24802	31552	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v0 v1) -1)) xs)	nil
+last	11	base	checked	solved	fold	70277	73696	4092	0	0	1	143	1	1	9269	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 v0))) xs)	nil
+last	11	spent	checked	solved	fold	93183	96602	4092	0	0	1	143	1	1	32175	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 v0))) xs)	nil
+last	11	review	checked	solved	fold	93183	96602	4092	0	0	1	143	1	1	32175	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 v0))) xs)	nil
+trace	11	base	checked	solved	scan	24663	28078	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+trace	11	spent	checked	solved	scan	24663	28078	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+trace	11	review	checked	solved	scan	24663	28078	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+last	12	base	checked	solved	fold	124336	131076	4092	0	0	1	204	1	1	5585	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+last	12	spent	checked	solved	fold	128754	135494	4092	0	0	1	204	1	1	10003	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+last	12	review	checked	solved	fold	128754	135494	4092	0	0	1	204	1	1	10003	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+trace	12	base	checked	solved	scan	23438	26853	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+trace	12	spent	checked	solved	scan	23438	26853	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+trace	12	review	checked	solved	scan	23438	26853	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+last	13	base	checked	solved	fold	6341	8797	2856	0	0	1	9	1	1	6	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	13	spent	checked	solved	fold	8499	10955	2856	0	0	1	9	1	1	2164	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	13	review	checked	solved	fold	8499	10955	2856	0	0	1	9	1	1	2164	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	13	base	checked	solved	scan	3171	5627	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	13	spent	checked	solved	scan	3171	5627	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+trace	13	review	checked	solved	scan	3171	5627	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) xs)	nil
+last	14	base	checked	solved	prefix-fold	1024	3480	2856	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+last	14	spent	checked	solved	prefix-fold	1024	3480	2856	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+last	14	review	checked	solved	prefix-fold	1024	3480	2856	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+trace	14	base	checked	solved	scan	3281	5737	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+trace	14	spent	checked	solved	scan	3281	5737	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+trace	14	review	checked	solved	scan	3281	5737	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+last	15	base	checked	solved	fold	84568	87957	4092	0	0	1	69	1	1	5777	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	15	spent	checked	solved	fold	100334	103723	4092	0	0	1	69	1	1	21543	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	15	review	checked	solved	fold	100334	103723	4092	0	0	1	69	1	1	21543	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	15	base	checked	solved	scan	27360	44089	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	15	spent	checked	solved	scan	27360	44089	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	15	review	checked	solved	scan	27360	44089	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	16	base	checked	solved	prefix-fold	688	2223	1620	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)	nil
+last	16	spent	checked	solved	prefix-fold	688	2223	1620	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)	nil
+last	16	review	checked	solved	prefix-fold	688	2223	1620	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)	nil
+trace	16	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+trace	16	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+trace	16	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+last	17	base	checked	solved	fold	116678	120067	4092	0	0	1	204	1	1	3110	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+last	17	spent	checked	solved	fold	137802	141191	4092	0	0	1	204	1	1	24234	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+last	17	review	checked	solved	fold	137802	141191	4092	0	0	1	204	1	1	24234	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+trace	17	base	checked	solved	scan	25051	31775	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+trace	17	spent	checked	solved	scan	25051	31775	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+trace	17	review	checked	solved	scan	25051	31775	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 v1))) xs)	nil
+last	18	base	checked	solved	fold	106915	110334	4092	0	0	1	134	1	1	5516	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) 1)) xs)	nil
+last	18	spent	checked	solved	fold	136491	139910	4092	0	0	1	134	1	1	35092	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) 1)) xs)	nil
+last	18	review	checked	solved	fold	136491	139910	4092	0	0	1	134	1	1	35092	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) 1)) xs)	nil
+trace	18	base	checked	solved	scan	25067	28482	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	nil
+trace	18	spent	checked	solved	scan	25067	28482	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	nil
+trace	18	review	checked	solved	scan	25067	28482	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	nil
+last	19	base	checked	solved	fold	106287	109679	4092	0	0	1	152	1	1	5260	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	19	spent	checked	solved	fold	128379	131771	4092	0	0	1	152	1	1	27352	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	19	review	checked	solved	fold	128379	131771	4092	0	0	1	152	1	1	27352	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	19	base	checked	solved	scan	27347	40741	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	19	spent	checked	solved	scan	27347	40741	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	19	review	checked	solved	scan	27347	40741	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	20	base	checked	solved	fold	113319	116734	4092	0	0	1	158	1	1	5442	0	0	(fold 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+last	20	spent	checked	solved	fold	124777	128192	4092	0	0	1	158	1	1	16900	0	0	(fold 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+last	20	review	checked	solved	fold	124777	128192	4092	0	0	1	158	1	1	16900	0	0	(fold 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+trace	20	base	checked	solved	scan	30402	43822	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+trace	20	spent	checked	solved	scan	30402	43822	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+trace	20	review	checked	solved	scan	30402	43822	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	nil
+last	21	base	checked	solved	fold	97416	100824	4092	0	0	1	113	1	1	5512	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) v1)) xs)	nil
+last	21	spent	checked	solved	fold	126219	129627	4092	0	0	1	113	1	1	34315	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) v1)) xs)	nil
+last	21	review	checked	solved	fold	126219	129627	4092	0	0	1	113	1	1	34315	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) v1)) xs)	nil
+trace	21	base	checked	solved	scan	26955	40365	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+trace	21	spent	checked	solved	scan	26955	40365	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+trace	21	review	checked	solved	scan	26955	40365	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+last	22	base	checked	solved	fold	103611	107016	4092	0	0	1	121	1	1	9133	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+last	22	spent	checked	solved	fold	129475	132880	4092	0	0	1	121	1	1	34997	0	1	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+last	22	review	checked	solved	fold	129475	132880	4092	0	0	1	121	1	1	34997	0	1	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+trace	22	base	checked	solved	scan	24296	31046	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+trace	22	spent	checked	solved	scan	24296	31046	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+trace	22	review	checked	solved	scan	24296	31046	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	nil
+last	23	base	checked	solved	fold	91510	94929	4092	0	0	1	75	1	1	9035	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+last	23	spent	checked	solved	fold	104437	107856	4092	0	0	1	75	1	1	21962	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+last	23	review	checked	solved	fold	104437	107856	4092	0	0	1	75	1	1	21962	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+trace	23	base	checked	solved	scan	24905	28320	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+trace	23	spent	checked	solved	scan	24905	28320	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+trace	23	review	checked	solved	scan	24905	28320	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 v0) 1)) xs)	nil
+last	24	base	checked	solved	fold	121672	125077	4092	0	0	1	182	1	1	9114	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+last	24	spent	checked	solved	fold	135041	138446	4092	0	0	1	182	1	1	22483	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+last	24	review	checked	solved	fold	135041	138446	4092	0	0	1	182	1	1	22483	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+trace	24	base	checked	solved	scan	24541	27956	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+trace	24	spent	checked	solved	scan	24541	27956	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+trace	24	review	checked	solved	scan	24541	27956	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+last	25	base	checked	solved	fold	100741	104130	4092	0	0	1	128	1	1	5548	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	25	spent	checked	solved	fold	125499	128888	4092	0	0	1	128	1	1	30306	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	25	review	checked	solved	fold	125499	128888	4092	0	0	1	128	1	1	30306	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	25	base	checked	solved	scan	28279	41673	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	25	spent	checked	solved	scan	28279	41673	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+trace	25	review	checked	solved	scan	28279	41673	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	nil
+last	26	base	checked	solved	fold	102165	105570	4092	0	0	1	132	1	1	5260	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+last	26	spent	checked	solved	fold	124918	128323	4092	0	0	1	132	1	1	28013	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+last	26	review	checked	solved	fold	124918	128323	4092	0	0	1	132	1	1	28013	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+trace	26	base	checked	solved	scan	28639	42049	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+trace	26	spent	checked	solved	scan	28639	42049	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+trace	26	review	checked	solved	scan	28639	42049	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	nil
+last	27	base	checked	solved	fold	118764	122153	4092	0	0	1	194	1	1	3596	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+last	27	spent	checked	solved	fold	123315	126704	4092	0	0	1	194	1	1	8147	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+last	27	review	checked	solved	fold	123315	126704	4092	0	0	1	194	1	1	8147	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+trace	27	base	checked	solved	scan	27687	34411	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+trace	27	spent	checked	solved	scan	27687	34411	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+trace	27	review	checked	solved	scan	27687	34411	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	nil
+last	28	base	checked	solved	fold	113701	117090	4092	0	0	1	181	1	1	5512	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	28	spent	checked	solved	fold	141794	145183	4092	0	0	1	181	1	1	33605	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	28	review	checked	solved	fold	141794	145183	4092	0	0	1	181	1	1	33605	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	28	base	checked	solved	scan	27241	43970	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	28	spent	checked	solved	scan	27241	43970	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+trace	28	review	checked	solved	scan	27241	43970	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+last	29	base	checked	solved	fold	107766	111171	4092	0	0	1	157	1	1	5512	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	29	spent	checked	solved	fold	126921	130326	4092	0	0	1	157	1	1	24667	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	29	review	checked	solved	fold	126921	130326	4092	0	0	1	157	1	1	24667	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	29	base	checked	solved	scan	26706	40116	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	29	spent	checked	solved	scan	26706	40116	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+trace	29	review	checked	solved	scan	26706	40116	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	nil
+last	30	base	checked	solved	prefix-fold	3131	6520	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+last	30	spent	checked	solved	prefix-fold	3131	6520	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+last	30	review	checked	solved	prefix-fold	3131	6520	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+trace	30	base	checked	solved	scan	26017	29406	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+trace	30	spent	checked	solved	scan	26017	29406	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+trace	30	review	checked	solved	scan	26017	29406	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* v1 v1))) xs)	nil
+last	31	base	checked	solved	fold	88360	91749	4092	0	0	1	90	1	1	3991	0	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+last	31	spent	checked	solved	fold	111029	114418	4092	0	0	1	90	1	1	26660	0	1	(fold 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+last	31	review	checked	solved	fold	111029	114418	4092	0	0	1	90	1	1	26660	0	1	(fold 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+trace	31	base	checked	solved	scan	29313	36037	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+trace	31	spent	checked	solved	scan	29313	36037	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+trace	31	review	checked	solved	scan	29313	36037	4092	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	nil
+last	32	base	checked	solved	prefix-fold	1022	3482	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+last	32	spent	checked	solved	prefix-fold	1022	3482	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+last	32	review	checked	solved	prefix-fold	1022	3482	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+trace	32	base	checked	solved	scan	3129	5585	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+trace	32	spent	checked	solved	scan	3129	5585	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+trace	32	review	checked	solved	scan	3129	5585	2856	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 -1)) xs)	nil
+last	33	base	checked	solved	fold	650784	655102	5328	0	0	1	501	1	1	4597	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	33	spent	checked	solved	fold	673199	677517	5328	0	0	1	501	1	1	27012	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	33	review	checked	solved	fold	673199	677517	5328	0	0	1	501	1	1	27012	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	33	base	checked	solved	scan	49758	62548	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	33	spent	checked	solved	scan	49758	62548	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	33	review	checked	solved	scan	49758	62548	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	34	base	checked	solved	fold	625434	629752	5328	0	0	1	396	1	1	4432	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	34	spent	checked	solved	fold	640030	644348	5328	0	0	1	396	1	1	19028	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	34	review	checked	solved	fold	640030	644348	5328	0	0	1	396	1	1	19028	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	34	base	checked	solved	scan	52390	65180	5328	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	34	spent	checked	solved	scan	52390	65180	5328	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+trace	34	review	checked	solved	scan	52390	65180	5328	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	nil
+last	35	base	checked	solved	fold	621000	625318	5328	0	0	1	379	1	1	10384	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	35	spent	checked	solved	fold	646655	650973	5328	0	0	1	379	1	1	36039	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	35	review	checked	solved	fold	646655	650973	5328	0	0	1	379	1	1	36039	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	35	base	checked	solved	scan	51731	81465	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	35	spent	checked	solved	scan	51731	81465	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	35	review	checked	solved	scan	51731	81465	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	36	base	checked	solved	fold	599753	604075	5328	0	0	1	312	1	1	3895	0	0	(fold 1 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+last	36	spent	checked	solved	fold	673923	678245	5328	0	0	1	312	1	1	78065	0	0	(fold 1 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+last	36	review	checked	solved	fold	673923	678245	5328	0	0	1	312	1	1	78065	0	0	(fold 1 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+trace	36	base	checked	solved	scan	61207	69761	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+trace	36	spent	checked	solved	scan	61207	69761	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+trace	36	review	checked	solved	scan	61207	69761	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+last	37	base	checked	solved	fold	614837	619175	5328	0	0	1	361	1	1	10801	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (length xs))) xs)	nil
+last	37	spent	checked	solved	fold	669576	673914	5328	0	0	1	361	1	1	65540	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (length xs))) xs)	nil
+last	37	review	checked	solved	fold	669576	673914	5328	0	0	1	361	1	1	65540	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (length xs))) xs)	nil
+trace	37	base	checked	solved	scan	59631	89365	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+trace	37	spent	checked	solved	scan	59631	89365	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+trace	37	review	checked	solved	scan	59631	89365	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+last	38	base	checked	solved	fold	599971	604305	5328	0	0	1	297	1	1	6547	0	0	(fold 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+last	38	spent	checked	solved	fold	647402	651736	5328	0	0	1	297	1	1	53978	0	0	(fold 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+last	38	review	checked	solved	fold	647402	651736	5328	0	0	1	297	1	1	53978	0	0	(fold 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+trace	38	base	checked	solved	scan	62681	79723	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+trace	38	spent	checked	solved	scan	62681	79723	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+trace	38	review	checked	solved	scan	62681	79723	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+last	39	base	checked	solved	fold	596915	601233	5328	0	0	1	335	1	1	6028	0	0	(fold 1 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	nil
+last	39	spent	checked	solved	fold	659008	663326	5328	0	0	1	335	1	1	68121	0	0	(fold 1 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	nil
+last	39	review	checked	solved	fold	659008	663326	5328	0	0	1	335	1	1	68121	0	0	(fold 1 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	nil
+trace	39	base	checked	solved	scan	63485	80527	5328	0	0	1	54	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+trace	39	spent	checked	solved	scan	63485	80527	5328	0	0	1	54	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+trace	39	review	checked	solved	scan	63485	80527	5328	0	0	1	54	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	nil
+last	40	base	checked	solved	fold	2041036	2045398	5328	0	0	1	1393	1	1	29871	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 1)))) xs)	nil
+last	40	spent	checked	solved	fold	2445722	2450084	5328	0	0	1	1393	1	1	434557	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 1)))) xs)	nil
+last	40	review	checked	solved	fold	2445722	2450084	5328	0	0	1	1393	1	1	434557	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 1)))) xs)	nil
+trace	40	base	checked	solved	scan	1314829	1327667	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	nil
+trace	40	spent	checked	solved	scan	1314829	1327667	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	nil
+trace	40	review	checked	solved	scan	1314829	1327667	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	nil
+last	41	base	checked	solved	fold	601643	605961	5328	0	0	1	337	1	1	11276	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	41	spent	checked	solved	fold	650368	654686	5328	0	0	1	337	1	1	60001	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	41	review	checked	solved	fold	650368	654686	5328	0	0	1	337	1	1	60001	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	41	base	checked	solved	scan	50991	80725	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	41	spent	checked	solved	scan	50991	80725	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	41	review	checked	solved	scan	50991	80725	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	42	base	checked	solved	fold	620123	624441	5328	0	0	1	425	1	1	10696	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	42	spent	checked	solved	fold	680820	685138	5328	0	0	1	425	1	1	71393	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	42	review	checked	solved	fold	680820	685138	5328	0	0	1	425	1	1	71393	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	42	base	checked	solved	scan	48959	78693	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	42	spent	checked	solved	scan	48959	78693	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+trace	42	review	checked	solved	scan	48959	78693	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	nil
+last	43	base	checked	solved	fold	603487	607809	5328	0	0	1	317	1	1	11286	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+last	43	spent	checked	solved	fold	650530	654852	5328	0	0	1	317	1	1	58329	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+last	43	review	checked	solved	fold	650530	654852	5328	0	0	1	317	1	1	58329	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+trace	43	base	checked	solved	scan	58258	87992	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+trace	43	spent	checked	solved	scan	58258	87992	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+trace	43	review	checked	solved	scan	58258	87992	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	nil
+last	44	base	checked	solved	leaf	527	1379	576	0	0	0	0	0	0	0	0	0	(- 1 (length xs))	nil
+last	44	spent	checked	solved	leaf	527	1379	576	0	0	0	0	0	0	0	0	0	(- 1 (length xs))	nil
+last	44	review	checked	solved	leaf	527	1379	576	0	0	0	0	0	0	0	0	0	(- 1 (length xs))	nil
+trace	44	base	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* v0 -1)))	nil
+trace	44	spent	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* v0 -1)))	nil
+trace	44	review	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* v0 -1)))	nil
+last	45	base	checked	solved	fold	629184	633506	5328	0	0	1	350	1	1	6604	0	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+last	45	spent	checked	solved	fold	650813	655135	5328	0	0	1	350	1	1	28233	0	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+last	45	review	checked	solved	fold	650813	655135	5328	0	0	1	350	1	1	28233	0	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+trace	45	base	checked	solved	scan	61715	78741	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+trace	45	spent	checked	solved	scan	61715	78741	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+trace	45	review	checked	solved	scan	61715	78741	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+last	46	base	checked	solved	fold	658181	662507	5328	0	0	1	489	1	1	5110	0	0	(fold 1 (lambda (v0 v1) (+ (mod v1 v0) (length xs))) xs)	nil
+last	46	spent	checked	solved	fold	683846	688172	5328	0	0	1	489	1	1	30775	0	0	(fold 1 (lambda (v0 v1) (+ (mod v1 v0) (length xs))) xs)	nil
+last	46	review	checked	solved	fold	683846	688172	5328	0	0	1	489	1	1	30775	0	0	(fold 1 (lambda (v0 v1) (+ (mod v1 v0) (length xs))) xs)	nil
+trace	46	base	checked	solved	scan	48678	57240	5328	0	0	1	41	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (length xs) (mod v1 v0))) xs)	nil
+trace	46	spent	checked	solved	scan	48678	57240	5328	0	0	1	41	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (length xs) (mod v1 v0))) xs)	nil
+trace	46	review	checked	solved	scan	48678	57240	5328	0	0	1	41	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (length xs) (mod v1 v0))) xs)	nil
+last	47	base	checked	solved	fold	984522	988856	5328	0	0	3	297	1	1	3495	0	0	(fold 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+last	47	spent	checked	solved	fold	1076068	1080402	5328	0	0	3	297	1	1	95041	0	1	(fold 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+last	47	review	checked	solved	fold	1076068	1080402	5328	0	0	3	297	1	1	95041	0	1	(fold 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+trace	47	base	checked	solved	scan	58533	67103	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+trace	47	spent	checked	solved	scan	58533	67103	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+trace	47	review	checked	solved	scan	58533	67103	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (* v0 v1) (length xs))) xs)	nil
+last	48	base	checked	solved	fold	666759	671077	5328	0	0	1	538	1	1	6513	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	48	spent	checked	solved	fold	675865	680183	5328	0	0	1	538	1	1	15619	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	48	review	checked	solved	fold	675865	680183	5328	0	0	1	538	1	1	15619	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	48	base	checked	solved	scan	50423	67449	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	48	spent	checked	solved	scan	50423	67449	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	48	review	checked	solved	scan	50423	67449	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	49	base	checked	solved	fold	82595	86938	5328	0	0	1	32	1	1	21	0	0	(fold 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+last	49	spent	checked	solved	fold	82616	86959	5328	0	0	1	32	1	1	42	0	0	(fold 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+last	49	review	checked	solved	fold	82616	86959	5328	0	0	1	32	1	1	42	0	0	(fold 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+trace	49	base	checked	solved	scan	60485	64819	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+trace	49	spent	checked	solved	scan	60485	64819	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+trace	49	review	checked	solved	scan	60485	64819	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v0 v1) (length xs))) xs)	nil
+last	50	base	checked	solved	fold	770400	774734	5328	0	0	3	262	1	1	3562	0	0	(fold 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	50	spent	checked	solved	fold	849412	853746	5328	0	0	3	262	1	1	82574	0	0	(fold 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	50	review	checked	solved	fold	849412	853746	5328	0	0	3	262	1	1	82574	0	0	(fold 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	50	base	checked	solved	scan	61103	69673	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	50	spent	checked	solved	scan	61103	69673	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	50	review	checked	solved	scan	61103	69673	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	51	base	checked	solved	fold	762666	767000	5328	0	0	3	255	1	1	21	0	0	(fold 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	51	spent	checked	solved	fold	843183	847517	5328	0	0	3	255	1	1	80538	0	0	(fold 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	51	review	checked	solved	fold	843183	847517	5328	0	0	3	255	1	1	80538	0	0	(fold 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	51	base	checked	solved	scan	61491	65825	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	51	spent	checked	solved	scan	61491	65825	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	51	review	checked	solved	scan	61491	65825	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	52	base	checked	solved	fold	604824	609163	5328	0	0	1	291	1	1	3361	0	0	(fold 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+last	52	spent	checked	solved	fold	686168	690507	5328	0	0	1	291	1	1	84705	0	0	(fold 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+last	52	review	checked	solved	fold	686168	690507	5328	0	0	1	291	1	1	84705	0	0	(fold 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+trace	52	base	checked	solved	scan	66223	74798	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+trace	52	spent	checked	solved	scan	66223	74798	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+trace	52	review	checked	solved	scan	66223	74798	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (* v0 v1) (length xs))) xs)	nil
+last	53	base	checked	solved	fold	627809	632127	5328	0	0	1	447	1	1	9466	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	53	spent	checked	solved	fold	677245	681563	5328	0	0	1	447	1	1	58902	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	53	review	checked	solved	fold	677245	681563	5328	0	0	1	447	1	1	58902	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	53	base	checked	solved	scan	52233	81967	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	53	spent	checked	solved	scan	52233	81967	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+trace	53	review	checked	solved	scan	52233	81967	5328	0	0	1	43	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	nil
+last	54	base	checked	solved	fold	560852	565170	5328	0	0	1	256	1	1	131	0	0	(fold 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+last	54	spent	checked	solved	fold	642431	646749	5328	0	0	1	256	1	1	81710	0	0	(fold 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+last	54	review	checked	solved	fold	642431	646749	5328	0	0	1	256	1	1	81710	0	0	(fold 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+trace	54	base	checked	solved	scan	63258	67576	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+trace	54	spent	checked	solved	scan	63258	67576	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+trace	54	review	checked	solved	scan	63258	67576	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (mod v0 (length xs)))) xs)	nil
+last	55	base	checked	solved	fold	1047099	1051433	5328	0	0	3	286	1	1	21	0	0	(fold 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	55	spent	checked	solved	fold	1133013	1137347	5328	0	0	3	286	1	1	85935	0	1	(fold 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	55	review	checked	solved	fold	1133013	1137347	5328	0	0	3	286	1	1	85935	0	1	(fold 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	55	base	checked	solved	scan	60884	65218	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	55	spent	checked	solved	scan	60884	65218	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+trace	55	review	checked	solved	scan	60884	65218	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (- v1 v0) (length xs))) xs)	nil
+last	56	base	checked	solved	fold	588904	593214	5328	0	0	1	318	1	1	3752	0	0	(fold 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+last	56	spent	checked	solved	fold	683943	688253	5328	0	0	1	318	1	1	98791	0	1	(fold 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+last	56	review	checked	solved	fold	683943	688253	5328	0	0	1	318	1	1	98791	0	1	(fold 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+trace	56	base	checked	solved	scan	60270	68816	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+trace	56	spent	checked	solved	scan	60270	68816	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+trace	56	review	checked	solved	scan	60270	68816	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	nil
+last	57	base	checked	solved	fold	554241	558559	5328	0	0	1	207	1	1	3610	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+last	57	spent	checked	solved	fold	618155	622473	5328	0	0	1	207	1	1	67524	0	1	(fold 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+last	57	review	checked	solved	fold	618155	622473	5328	0	0	1	207	1	1	67524	0	1	(fold 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+trace	57	base	checked	solved	scan	64814	73368	5328	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+trace	57	spent	checked	solved	scan	64814	73368	5328	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+trace	57	review	checked	solved	scan	64814	73368	5328	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (/ v1 (length xs)))) xs)	nil
+last	58	base	checked	solved	fold	568407	572784	5328	0	0	1	210	1	1	3361	0	0	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+last	58	spent	checked	solved	fold	633535	637912	5328	0	0	1	210	1	1	68489	0	1	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+last	58	review	checked	solved	fold	633535	637912	5328	0	0	1	210	1	1	68489	0	1	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+trace	58	base	checked	solved	scan	61186	69791	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+trace	58	spent	checked	solved	scan	61186	69791	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+trace	58	review	checked	solved	scan	61186	69791	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+last	59	base	checked	solved	fold	666687	671023	5328	0	0	1	478	1	1	22	0	0	(fold 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+last	59	spent	checked	solved	fold	690681	695017	5328	0	0	1	478	1	1	24016	0	0	(fold 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+last	59	review	checked	solved	fold	690681	695017	5328	0	0	1	478	1	1	24016	0	0	(fold 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+trace	59	base	checked	solved	scan	56513	60839	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+trace	59	spent	checked	solved	scan	56513	60839	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+trace	59	review	checked	solved	scan	56513	60839	5328	0	0	1	48	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (length xs) (mod v1 v0))) xs)	nil
+last	60	base	checked	solved	fold	8953	11409	2856	0	0	1	26	1	1	6	0	0	(fold 1 (lambda (v0 v1) (- 1 v1)) xs)	nil
+last	60	spent	checked	solved	fold	9460	11916	2856	0	0	1	26	1	1	513	0	0	(fold 1 (lambda (v0 v1) (- 1 v1)) xs)	nil
+last	60	review	checked	solved	fold	9460	11916	2856	0	0	1	26	1	1	513	0	0	(fold 1 (lambda (v0 v1) (- 1 v1)) xs)	nil
+trace	60	base	checked	solved	scan	3512	5968	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) xs)	nil
+trace	60	spent	checked	solved	scan	3512	5968	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) xs)	nil
+trace	60	review	checked	solved	scan	3512	5968	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) xs)	nil
+last	61	base	checked	solved	fold	1978882	1983222	5328	0	0	1	1259	1	1	25379	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)	nil
+last	61	spent	checked	solved	fold	2435206	2439546	5328	0	0	1	1259	1	1	481703	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)	nil
+last	61	review	checked	solved	fold	2435206	2439546	5328	0	0	1	1259	1	1	481703	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)	nil
+trace	61	base	checked	solved	scan	37461	44211	4092	0	0	1	29	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 2)) xs)	nil
+trace	61	spent	checked	solved	scan	37461	44211	4092	0	0	1	29	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 2)) xs)	nil
+trace	61	review	checked	solved	scan	37461	44211	4092	0	0	1	29	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 2)) xs)	nil
+last	62	base	checked	solved	fold	644253	648591	5328	0	0	1	399	1	1	6492	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) (length xs))) xs)	nil
+last	62	spent	checked	solved	fold	677905	682243	5328	0	0	1	399	1	1	40144	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) (length xs))) xs)	nil
+last	62	review	checked	solved	fold	677905	682243	5328	0	0	1	399	1	1	40144	0	0	(fold 1 (lambda (v0 v1) (- (- v1 v0) (length xs))) xs)	nil
+trace	62	base	checked	solved	scan	61277	78303	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+trace	62	spent	checked	solved	scan	61277	78303	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+trace	62	review	checked	solved	scan	61277	78303	5328	0	0	1	52	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	nil
+last	63	base	checked	solved	fold	1080327	1084654	5328	0	0	3	242	1	1	1536	0	0	(fold 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+last	63	spent	checked	solved	fold	1156783	1161110	5328	0	0	3	242	1	1	77992	0	1	(fold 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+last	63	review	checked	solved	fold	1156783	1161110	5328	0	0	3	242	1	1	77992	0	1	(fold 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+trace	63	base	checked	solved	scan	60868	65176	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+trace	63	spent	checked	solved	scan	60868	65176	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+trace	63	review	checked	solved	scan	60868	65176	5328	0	0	1	51	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (- (length xs) v0))) xs)	nil
+last	64	base	checked	solved	fold	1978714	1983070	5328	0	0	1	1296	1	1	17735	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 v0)))) xs)	nil
+last	64	spent	checked	solved	fold	2414889	2419245	5328	0	0	1	1296	1	1	453910	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 v0)))) xs)	nil
+last	64	review	checked	solved	fold	2414889	2419245	5328	0	0	1	1296	1	1	453910	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 v0)))) xs)	nil
+trace	64	base	checked	solved	scan	34991	38406	4092	0	0	1	28	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v0 v1) -2)) xs)	nil
+trace	64	spent	checked	solved	scan	34991	38406	4092	0	0	1	28	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v0 v1) -2)) xs)	nil
+trace	64	review	checked	solved	scan	34991	38406	4092	0	0	1	28	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v0 v1) -2)) xs)	nil
+last	65	base	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 1)) xs)	nil
+last	65	spent	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 1)) xs)	nil
+last	65	review	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 1)) xs)	nil
+trace	65	base	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) 1)))	nil
+trace	65	spent	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) 1)))	nil
+trace	65	review	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) 1)))	nil
+last	66	base	checked	solved	fold	589065	593383	5328	0	0	1	317	1	1	11116	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	66	spent	checked	solved	fold	647856	652174	5328	0	0	1	317	1	1	69907	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	66	review	checked	solved	fold	647856	652174	5328	0	0	1	317	1	1	69907	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	66	base	checked	solved	scan	51857	81591	5328	0	0	1	44	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	66	spent	checked	solved	scan	51857	81591	5328	0	0	1	44	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	66	review	checked	solved	scan	51857	81591	5328	0	0	1	44	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	67	base	checked	solved	prefix-fold	2553	5968	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+last	67	spent	checked	solved	prefix-fold	2553	5968	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+last	67	review	checked	solved	prefix-fold	2553	5968	4092	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+trace	67	base	checked	solved	scan	24159	27574	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+trace	67	spent	checked	solved	scan	24159	27574	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+trace	67	review	checked	solved	scan	24159	27574	4092	0	0	1	10	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) 1)) xs)	nil
+last	68	base	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+last	68	spent	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+last	68	review	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+trace	68	base	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	nil
+trace	68	spent	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	nil
+trace	68	review	checked	solved	tabulate	1576	4252	3048	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	nil
+last	69	base	checked	solved	fold	2251823	2256179	5328	0	0	1	1860	1	1	25523	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 (+ 1 v1)))) xs)	nil
+last	69	spent	checked	solved	fold	2723732	2728088	5328	0	0	1	1860	1	1	497432	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 (+ 1 v1)))) xs)	nil
+last	69	review	checked	solved	fold	2723732	2728088	5328	0	0	1	1860	1	1	497432	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v0 (+ 1 v1)))) xs)	nil
+trace	69	base	checked	solved	scan	1231627	1248701	5328	0	0	1	723	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (+ v0 v1)) 1)) xs)	nil
+trace	69	spent	checked	solved	scan	1231627	1248701	5328	0	0	1	723	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (+ v0 v1)) 1)) xs)	nil
+trace	69	review	checked	solved	scan	1231627	1248701	5328	0	0	1	723	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (+ v0 v1)) 1)) xs)	nil
+last	70	base	checked	solved	fold	568600	572934	5328	0	0	1	237	1	1	3752	0	0	(fold 0 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+last	70	spent	checked	solved	fold	644438	648772	5328	0	0	1	237	1	1	79590	0	1	(fold 0 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+last	70	review	checked	solved	fold	644438	648772	5328	0	0	1	237	1	1	79590	0	1	(fold 0 (lambda (v0 v1) (+ (mod v0 (length xs)) v1)) xs)	nil
+trace	70	base	checked	solved	scan	61274	69828	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+trace	70	spent	checked	solved	scan	61274	69828	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+trace	70	review	checked	solved	scan	61274	69828	5328	0	0	1	50	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (mod v0 (length xs)))) xs)	nil
+last	71	base	checked	solved	fold	2196293	2200649	5328	0	0	1	1737	1	1	29643	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 (- 1 v1)))) xs)	nil
+last	71	spent	checked	solved	fold	2437794	2442150	5328	0	0	1	1737	1	1	271144	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 (- 1 v1)))) xs)	nil
+last	71	review	checked	solved	fold	2437794	2442150	5328	0	0	1	1737	1	1	271144	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 (- 1 v1)))) xs)	nil
+trace	71	base	checked	solved	scan	1314486	1327346	5328	0	0	1	814	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v0 v1)) 1)) xs)	nil
+trace	71	spent	checked	solved	scan	1314486	1327346	5328	0	0	1	814	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v0 v1)) 1)) xs)	nil
+trace	71	review	checked	solved	scan	1314486	1327346	5328	0	0	1	814	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v0 v1)) 1)) xs)	nil
+last	72	base	checked	solved	fold	1654927	1659313	5328	0	0	1	695	1	1	23994	0	0	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (- v1 1))) xs)	nil
+last	72	spent	checked	solved	fold	1926484	1930870	5328	0	0	1	695	1	1	295551	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (- v1 1))) xs)	nil
+last	72	review	checked	solved	fold	1926484	1930870	5328	0	0	1	695	1	1	295551	0	1	(fold 1 (lambda (v0 v1) (+ (- v1 v0) (- v1 1))) xs)	nil
+trace	72	base	checked	solved	scan	1332779	1345639	5328	0	0	1	793	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) -1)) xs)	nil
+trace	72	spent	checked	solved	scan	1332779	1345639	5328	0	0	1	793	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) -1)) xs)	nil
+trace	72	review	checked	solved	scan	1332779	1345639	5328	0	0	1	793	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) -1)) xs)	nil
+last	73	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+last	73	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+last	73	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+trace	73	base	checked	solved	scan	1306181	1314783	5328	0	0	1	766	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 (+ v1 v1)) 1)) xs)	nil
+trace	73	spent	checked	solved	scan	1306181	1314783	5328	0	0	1	766	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 (+ v1 v1)) 1)) xs)	nil
+trace	73	review	checked	solved	scan	1306181	1314783	5328	0	0	1	766	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 (+ v1 v1)) 1)) xs)	nil
+last	74	base	checked	solved	prefix-fold	1821	4267	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v1 v1)) xs)	nil
+last	74	spent	checked	solved	prefix-fold	1821	4267	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v1 v1)) xs)	nil
+last	74	review	checked	solved	prefix-fold	1821	4267	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v1 v1)) xs)	nil
+trace	74	base	checked	solved	scan	3494	5940	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	nil
+trace	74	spent	checked	solved	scan	3494	5940	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	nil
+trace	74	review	checked	solved	scan	3494	5940	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	nil
+last	75	base	checked	solved	fold	634861	639179	5328	0	0	1	419	1	1	6416	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	75	spent	checked	solved	fold	643511	647829	5328	0	0	1	419	1	1	15066	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	75	review	checked	solved	fold	643511	647829	5328	0	0	1	419	1	1	15066	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	75	base	checked	solved	scan	49926	66952	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	75	spent	checked	solved	scan	49926	66952	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+trace	75	review	checked	solved	scan	49926	66952	5328	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 (length xs)))) xs)	nil
+last	76	base	checked	solved	prefix-fold	10981	23819	5328	0	0	1	9	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+last	76	spent	checked	solved	prefix-fold	10981	23819	5328	0	0	1	9	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+last	76	review	checked	solved	prefix-fold	10981	23819	5328	0	0	1	9	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+trace	76	base	checked	solved	scan	1249807	1262645	5328	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+trace	76	spent	checked	solved	scan	1249807	1262645	5328	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+trace	76	review	checked	solved	scan	1249807	1262645	5328	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* (+ v0 (+ v1 v1)) -1)) xs)	nil
+last	77	base	checked	solved	fold	550760	555078	5328	0	0	1	274	1	1	24	0	0	(fold 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+last	77	spent	checked	solved	fold	632445	636763	5328	0	0	1	274	1	1	81709	0	1	(fold 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+last	77	review	checked	solved	fold	632445	636763	5328	0	0	1	274	1	1	81709	0	1	(fold 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+trace	77	base	checked	solved	scan	61022	65340	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+trace	77	spent	checked	solved	scan	61022	65340	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+trace	77	review	checked	solved	scan	61022	65340	5328	0	0	1	50	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ v1 (length xs)))) xs)	nil
+last	78	base	checked	solved	fold	562202	566557	5328	0	0	1	210	1	1	21	0	0	(fold 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+last	78	spent	checked	solved	fold	630563	634918	5328	0	0	1	210	1	1	68382	0	1	(fold 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+last	78	review	checked	solved	fold	630563	634918	5328	0	0	1	210	1	1	68382	0	1	(fold 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+trace	78	base	checked	solved	scan	61574	65908	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+trace	78	spent	checked	solved	scan	61574	65908	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+trace	78	review	checked	solved	scan	61574	65908	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (- v1 v0) (length xs))) xs)	nil
+last	79	base	checked	solved	fold	1829055	1833395	5328	0	0	1	986	1	1	15036	0	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (+ v0 1)))) xs)	nil
+last	79	spent	checked	solved	fold	2279257	2283597	5328	0	0	1	986	1	1	465238	0	1	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (+ v0 1)))) xs)	nil
+last	79	review	checked	solved	fold	2279257	2283597	5328	0	0	1	986	1	1	465238	0	1	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (+ v0 1)))) xs)	nil
+trace	79	base	checked	solved	scan	918208	926810	5328	0	0	1	476	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) -1)) xs)	nil
+trace	79	spent	checked	solved	scan	918208	926810	5328	0	0	1	476	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) -1)) xs)	nil
+trace	79	review	checked	solved	scan	918208	926810	5328	0	0	1	476	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) -1)) xs)	nil
+last	80	base	checked	solved	fold	610213	614531	5328	0	0	1	411	1	1	11001	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	80	spent	checked	solved	fold	675271	679589	5328	0	0	1	411	1	1	76059	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	80	review	checked	solved	fold	675271	679589	5328	0	0	1	411	1	1	76059	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	80	base	checked	solved	scan	52199	81933	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	80	spent	checked	solved	scan	52199	81933	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+trace	80	review	checked	solved	scan	52199	81933	5328	0	0	1	45	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+last	81	base	checked	solved	leaf	17078	18373	960	0	0	1	27	0	0	0	0	0	(* (* (length xs) (length xs)) -1)	nil
+last	81	spent	checked	solved	leaf	17078	18373	960	0	0	1	27	0	0	0	0	0	(* (* (length xs) (length xs)) -1)	nil
+last	81	review	checked	solved	leaf	17078	18373	960	0	0	1	27	0	0	0	0	0	(* (* (length xs) (length xs)) -1)	nil
+trace	81	base	checked	solved	scan	4087	7450	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (length xs))) xs)	nil
+trace	81	spent	checked	solved	scan	4087	7450	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (length xs))) xs)	nil
+trace	81	review	checked	solved	scan	4087	7450	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 (length xs))) xs)	nil
+last	82	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	82	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	82	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+trace	82	base	checked	solved	scan	1516278	1536964	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ (length xs) (* v1 v1)))) xs)	nil
+trace	82	spent	checked	solved	scan	1516278	1536964	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ (length xs) (* v1 v1)))) xs)	nil
+trace	82	review	checked	solved	scan	1516278	1536964	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (+ (length xs) (* v1 v1)))) xs)	nil
+last	83	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2086	0	0	0	0	0	nil	nil
+last	83	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2086	0	0	0	0	0	nil	nil
+last	83	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2086	0	0	0	0	0	nil	nil
+trace	83	base	checked	solved	scan	1674160	1689737	6564	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (+ v1 1) (length xs)))) xs)	nil
+trace	83	spent	checked	solved	scan	1674160	1689737	6564	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (+ v1 1) (length xs)))) xs)	nil
+trace	83	review	checked	solved	scan	1674160	1689737	6564	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (+ v1 1) (length xs)))) xs)	nil
+last	84	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2111	0	0	0	0	0	nil	nil
+last	84	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2111	0	0	0	0	0	nil	nil
+last	84	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2111	0	0	0	0	0	nil	nil
+trace	84	base	checked	solved	scan	1760785	1781503	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 (+ v0 (length xs))) 1)) xs)	nil
+trace	84	spent	checked	solved	scan	1760785	1781503	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 (+ v0 (length xs))) 1)) xs)	nil
+trace	84	review	checked	solved	scan	1760785	1781503	6564	0	0	1	731	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v1 (+ v0 (length xs))) 1)) xs)	nil
+last	85	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+last	85	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+last	85	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+trace	85	base	checked	solved	scan	1541272	1556849	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* (length xs) (+ v1 1)))) xs)	nil
+trace	85	spent	checked	solved	scan	1541272	1556849	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* (length xs) (+ v1 1)))) xs)	nil
+trace	85	review	checked	solved	scan	1541272	1556849	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (* (length xs) (+ v1 1)))) xs)	nil
+last	86	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2096	0	0	0	0	0	nil	nil
+last	86	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2096	0	0	0	0	0	nil	nil
+last	86	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2096	0	0	0	0	0	nil	nil
+trace	86	base	checked	solved	scan	1714807	1730406	6564	0	0	1	706	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (+ v0 (- 1 v1)) (length xs))) xs)	nil
+trace	86	spent	checked	solved	scan	1714807	1730406	6564	0	0	1	706	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (+ v0 (- 1 v1)) (length xs))) xs)	nil
+trace	86	review	checked	solved	scan	1714807	1730406	6564	0	0	1	706	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (+ v0 (- 1 v1)) (length xs))) xs)	nil
+last	87	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2271	0	0	0	0	0	nil	nil
+last	87	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2271	0	0	0	0	0	nil	nil
+last	87	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2271	0	0	0	0	0	nil	nil
+trace	87	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1487	0	0	0	0	0	nil	nil
+trace	87	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1487	0	0	0	0	0	nil	nil
+trace	87	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1487	0	0	0	0	0	nil	nil
+last	88	base	checked	solved	fold	1115829	1120163	5328	0	0	3	369	1	1	3562	0	0	(fold 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	88	spent	checked	solved	fold	1189368	1193702	5328	0	0	3	369	1	1	77101	0	0	(fold 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	88	review	checked	solved	fold	1189368	1193702	5328	0	0	3	369	1	1	77101	0	0	(fold 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	88	base	checked	solved	scan	60995	69565	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	88	spent	checked	solved	scan	60995	69565	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+trace	88	review	checked	solved	scan	60995	69565	5328	0	0	1	53	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	nil
+last	89	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2166	0	0	0	0	0	nil	nil
+last	89	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2166	0	0	0	0	0	nil	nil
+last	89	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2166	0	0	0	0	0	nil	nil
+trace	89	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	89	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	89	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+last	90	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+last	90	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+last	90	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2158	0	0	0	0	0	nil	nil
+trace	90	base	checked	solved	scan	1438142	1443471	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- (mod v1 v0) (length xs)) -1)) xs)	nil
+trace	90	spent	checked	solved	scan	1438142	1443471	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- (mod v1 v0) (length xs)) -1)) xs)	nil
+trace	90	review	checked	solved	scan	1438142	1443471	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- (mod v1 v0) (length xs)) -1)) xs)	nil
+last	91	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+last	91	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+last	91	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+trace	91	base	checked	solved	scan	1807440	1828126	6564	0	0	1	826	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (* v1 v1) (+ v0 (length xs)))) xs)	nil
+trace	91	spent	checked	solved	scan	1807440	1828126	6564	0	0	1	826	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (* v1 v1) (+ v0 (length xs)))) xs)	nil
+trace	91	review	checked	solved	scan	1807440	1828126	6564	0	0	1	826	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- (* v1 v1) (+ v0 (length xs)))) xs)	nil
+last	92	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2150	0	0	0	0	0	nil	nil
+last	92	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2150	0	0	0	0	0	nil	nil
+last	92	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2150	0	0	0	0	0	nil	nil
+trace	92	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1440	0	0	0	0	0	nil	nil
+trace	92	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1440	0	0	0	0	0	nil	nil
+trace	92	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1440	0	0	0	0	0	nil	nil
+last	93	base	checked	solved	fold	4492913	4498257	6564	0	0	1	2026	1	1	6512	0	0	(fold 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+last	93	spent	checked	solved	fold	4707694	4713038	6564	0	0	1	2026	1	1	221293	0	1	(fold 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+last	93	review	checked	solved	fold	4707694	4713038	6564	0	0	1	2026	1	1	221293	0	1	(fold 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+trace	93	base	checked	solved	scan	1647324	1668079	6564	0	0	1	672	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+trace	93	spent	checked	solved	scan	1647324	1668079	6564	0	0	1	672	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+trace	93	review	checked	solved	scan	1647324	1668079	6564	0	0	1	672	0	0	0	0	0	(scan 0 (lambda (v0 v1) (/ (+ v0 (+ v0 v1)) (length xs))) xs)	nil
+last	94	base	checked	solved	fold	120311	123719	4092	0	0	1	197	1	1	5442	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+last	94	spent	checked	solved	fold	129317	132725	4092	0	0	1	197	1	1	14448	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+last	94	review	checked	solved	fold	129317	132725	4092	0	0	1	197	1	1	14448	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+trace	94	base	checked	solved	scan	23693	27108	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+trace	94	spent	checked	solved	scan	23693	27108	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+trace	94	review	checked	solved	scan	23693	27108	4092	0	0	1	9	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	nil
+last	95	base	checked	solved	fold	553502	557823	5328	0	0	1	249	1	1	1518	0	0	(fold 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+last	95	spent	checked	solved	fold	628101	632422	5328	0	0	1	249	1	1	76117	0	1	(fold 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+last	95	review	checked	solved	fold	628101	632422	5328	0	0	1	249	1	1	76117	0	1	(fold 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+trace	95	base	checked	solved	scan	60697	65015	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+trace	95	spent	checked	solved	scan	60697	65015	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+trace	95	review	checked	solved	scan	60697	65015	5328	0	0	1	49	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v1 (/ v0 (length xs)))) xs)	nil
+last	96	base	checked	solved	fold	1186365	1190725	5328	0	0	1	1471	1	1	13246	0	0	(fold 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+last	96	spent	checked	solved	fold	1333963	1338323	5328	0	0	1	1471	1	1	160844	0	0	(fold 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+last	96	review	checked	solved	fold	1333963	1338323	5328	0	0	1	1471	1	1	160844	0	0	(fold 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+trace	96	base	checked	solved	scan	1366257	1404501	5328	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+trace	96	spent	checked	solved	scan	1366257	1404501	5328	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+trace	96	review	checked	solved	scan	1366257	1404501	5328	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (- v1 v0)))) xs)	nil
+last	97	base	checked	solved	fold	32104	35467	4092	0	0	1	34	1	1	2950	0	0	(fold 1 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+last	97	spent	checked	solved	fold	35151	38514	4092	0	0	1	34	1	1	5997	0	0	(fold 1 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+last	97	review	checked	solved	fold	35151	38514	4092	0	0	1	34	1	1	5997	0	0	(fold 1 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+trace	97	base	checked	solved	scan	4835	11533	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+trace	97	spent	checked	solved	scan	4835	11533	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+trace	97	review	checked	solved	scan	4835	11533	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+last	98	base	miss	unsolved	leaf	5000000	5000000	0	0	0	1	2095	0	0	0	0	0	nil	nil
+last	98	spent	miss	unsolved	leaf	5000000	5000000	0	0	0	1	2095	0	0	0	0	0	nil	nil
+last	98	review	miss	unsolved	leaf	5000000	5000000	0	0	0	1	2095	0	0	0	0	0	nil	nil
+trace	98	base	miss	unsolved	nil	5000000	5000000	0	0	0	9	1591	0	0	0	0	0	nil	nil
+trace	98	spent	miss	unsolved	nil	5000000	5000000	0	0	0	9	1591	0	0	0	0	0	nil	nil
+trace	98	review	miss	unsolved	nil	5000000	5000000	0	0	0	9	1591	0	0	0	0	0	nil	nil
+last	99	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2167	0	0	0	0	0	nil	nil
+last	99	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2167	0	0	0	0	0	nil	nil
+last	99	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2167	0	0	0	0	0	nil	nil
+trace	99	base	checked	solved	scan	1631584	1652298	6564	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (- v1 1)))) xs)	nil
+trace	99	spent	checked	solved	scan	1631584	1652298	6564	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (- v1 1)))) xs)	nil
+trace	99	review	checked	solved	scan	1631584	1652298	6564	0	0	1	733	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (- v1 1)))) xs)	nil
+last	100	base	checked	solved	fold	2327663	2336267	5328	0	0	1	2013	1	1	12937	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+last	100	spent	checked	solved	fold	2709246	2717850	5328	0	0	1	2013	1	1	394520	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+last	100	review	checked	solved	fold	2709246	2717850	5328	0	0	1	2013	1	1	394520	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+trace	100	base	checked	solved	scan	1262386	1296378	5328	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+trace	100	spent	checked	solved	scan	1262386	1296378	5328	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+trace	100	review	checked	solved	scan	1262386	1296378	5328	0	0	1	720	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	nil
+last	101	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2138	0	0	0	0	0	nil	nil
+last	101	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2138	0	0	0	0	0	nil	nil
+last	101	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2138	0	0	0	0	0	nil	nil
+trace	101	base	checked	solved	scan	1655598	1666054	6564	0	0	1	717	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ (+ v0 v1) (length xs)))) xs)	nil
+trace	101	spent	checked	solved	scan	1655598	1666054	6564	0	0	1	717	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ (+ v0 v1) (length xs)))) xs)	nil
+trace	101	review	checked	solved	scan	1655598	1666054	6564	0	0	1	717	0	0	0	0	0	(scan 1 (lambda (v0 v1) (- v0 (/ (+ v0 v1) (length xs)))) xs)	nil
+last	102	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+last	102	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+last	102	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2156	0	0	0	0	0	nil	nil
+trace	102	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1674	0	0	0	0	0	nil	nil
+trace	102	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1674	0	0	0	0	0	nil	nil
+trace	102	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1674	0	0	0	0	0	nil	nil
+last	103	base	checked	solved	fold	32154	35517	4092	0	0	1	39	1	1	2950	0	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+last	103	spent	checked	solved	fold	33444	36807	4092	0	0	1	39	1	1	4240	0	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+last	103	review	checked	solved	fold	33444	36807	4092	0	0	1	39	1	1	4240	0	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+trace	103	base	checked	solved	scan	4627	11325	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+trace	103	spent	checked	solved	scan	4627	11325	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+trace	103	review	checked	solved	scan	4627	11325	4092	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	nil
+last	104	base	checked	solved	fold	785856	790194	5328	0	0	3	302	1	1	21	0	0	(fold 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+last	104	spent	checked	solved	fold	830209	834547	5328	0	0	3	302	1	1	44374	0	0	(fold 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+last	104	review	checked	solved	fold	830209	834547	5328	0	0	3	302	1	1	44374	0	0	(fold 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+trace	104	base	checked	solved	scan	61370	65704	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+trace	104	spent	checked	solved	scan	61370	65704	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+trace	104	review	checked	solved	scan	61370	65704	5328	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	nil
+last	105	base	miss	unsolved	nil	5000000	5000000	0	0	0	3	1354	0	0	0	0	0	nil	nil
+last	105	spent	miss	unsolved	nil	5000000	5000000	0	0	0	3	1354	0	0	0	0	0	nil	nil
+last	105	review	miss	unsolved	nil	5000000	5000000	0	0	0	3	1354	0	0	0	0	0	nil	nil
+trace	105	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1386	0	0	0	0	0	nil	nil
+trace	105	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1386	0	0	0	0	0	nil	nil
+trace	105	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1386	0	0	0	0	0	nil	nil
+last	106	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2107	0	0	0	0	0	nil	nil
+last	106	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2107	0	0	0	0	0	nil	nil
+last	106	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2107	0	0	0	0	0	nil	nil
+trace	106	base	checked	solved	scan	1989639	2025742	6564	0	0	1	814	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (/ v1 (length xs)) v1))) xs)	nil
+trace	106	spent	checked	solved	scan	1989639	2025742	6564	0	0	1	814	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (/ v1 (length xs)) v1))) xs)	nil
+trace	106	review	checked	solved	scan	1989639	2025742	6564	0	0	1	814	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (/ v1 (length xs)) v1))) xs)	nil
+last	107	base	checked	solved	leaf	6857	7936	768	0	0	1	7	0	0	0	0	0	(mod (length xs) (+ 1 1))	nil
+last	107	spent	checked	solved	leaf	6857	7936	768	0	0	1	7	0	0	0	0	0	(mod (length xs) (+ 1 1))	nil
+last	107	review	checked	solved	leaf	6857	7936	768	0	0	1	7	0	0	0	0	0	(mod (length xs) (+ 1 1))	nil
+trace	107	base	checked	solved	scan	3073	5529	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v0)) xs)	nil
+trace	107	spent	checked	solved	scan	3073	5529	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v0)) xs)	nil
+trace	107	review	checked	solved	scan	3073	5529	2856	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v0)) xs)	nil
+last	108	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2169	0	0	0	0	0	nil	nil
+last	108	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2169	0	0	0	0	0	nil	nil
+last	108	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2169	0	0	0	0	0	nil	nil
+trace	108	base	checked	solved	scan	1676474	1692055	6564	0	0	1	834	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v1 (length xs))) 1)) xs)	nil
+trace	108	spent	checked	solved	scan	1676474	1692055	6564	0	0	1	834	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v1 (length xs))) 1)) xs)	nil
+trace	108	review	checked	solved	scan	1676474	1692055	6564	0	0	1	834	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (- v1 (length xs))) 1)) xs)	nil
+last	109	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	109	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	109	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+trace	109	base	checked	solved	scan	1743396	1810315	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 v1)))) xs)	nil
+trace	109	spent	checked	solved	scan	1743396	1810315	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 v1)))) xs)	nil
+trace	109	review	checked	solved	scan	1743396	1810315	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 v1)))) xs)	nil
+last	110	base	checked	solved	fold	741039	746381	6564	0	0	1	317	1	1	4616	0	0	(fold 1 (lambda (v0 v1) (+ 1 (/ (* v0 v1) (length xs)))) xs)	nil
+last	110	spent	checked	solved	fold	780331	785673	6564	0	0	1	317	1	1	43908	0	0	(fold 1 (lambda (v0 v1) (+ 1 (/ (* v0 v1) (length xs)))) xs)	nil
+last	110	review	checked	solved	fold	780331	785673	6564	0	0	1	317	1	1	43908	0	0	(fold 1 (lambda (v0 v1) (+ 1 (/ (* v0 v1) (length xs)))) xs)	nil
+trace	110	base	checked	solved	scan	1570394	1580860	6564	0	0	1	665	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (/ (* v0 v1) (length xs)) 1)) xs)	nil
+trace	110	spent	checked	solved	scan	1570394	1580860	6564	0	0	1	665	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (/ (* v0 v1) (length xs)) 1)) xs)	nil
+trace	110	review	checked	solved	scan	1570394	1580860	6564	0	0	1	665	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ (/ (* v0 v1) (length xs)) 1)) xs)	nil
+last	111	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2159	0	0	0	0	0	nil	nil
+last	111	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2159	0	0	0	0	0	nil	nil
+last	111	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2159	0	0	0	0	0	nil	nil
+trace	111	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	111	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	111	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+last	112	base	checked	solved	leaf	18538	19830	960	0	0	1	32	0	0	0	0	0	(+ (* (length xs) (length xs)) 1)	nil
+last	112	spent	checked	solved	leaf	18538	19830	960	0	0	1	32	0	0	0	0	0	(+ (* (length xs) (length xs)) 1)	nil
+last	112	review	checked	solved	leaf	18538	19830	960	0	0	1	32	0	0	0	0	0	(+ (* (length xs) (length xs)) 1)	nil
+trace	112	base	checked	solved	scan	4074	10772	4092	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (length xs))) xs)	nil
+trace	112	spent	checked	solved	scan	4074	10772	4092	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (length xs))) xs)	nil
+trace	112	review	checked	solved	scan	4074	10772	4092	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (length xs))) xs)	nil
+last	113	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2153	0	0	0	0	0	nil	nil
+last	113	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2153	0	0	0	0	0	nil	nil
+last	113	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2153	0	0	0	0	0	nil	nil
+trace	113	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1432	0	0	0	0	0	nil	nil
+trace	113	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1432	0	0	0	0	0	nil	nil
+trace	113	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1432	0	0	0	0	0	nil	nil
+last	114	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2162	0	0	0	0	0	nil	nil
+last	114	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2162	0	0	0	0	0	nil	nil
+last	114	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2162	0	0	0	0	0	nil	nil
+trace	114	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	114	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+trace	114	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1429	0	0	0	0	0	nil	nil
+last	115	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2157	0	0	0	0	0	nil	nil
+last	115	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2157	0	0	0	0	0	nil	nil
+last	115	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2157	0	0	0	0	0	nil	nil
+trace	115	base	checked	solved	scan	1587010	1607724	6564	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* (length xs) (- 1 v1)))) xs)	nil
+trace	115	spent	checked	solved	scan	1587010	1607724	6564	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* (length xs) (- 1 v1)))) xs)	nil
+trace	115	review	checked	solved	scan	1587010	1607724	6564	0	0	1	728	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (* (length xs) (- 1 v1)))) xs)	nil
+last	116	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2103	0	0	0	0	0	nil	nil
+last	116	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2103	0	0	0	0	0	nil	nil
+last	116	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2103	0	0	0	0	0	nil	nil
+trace	116	base	checked	solved	scan	1919364	1934945	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v1 1) (+ v0 (length xs)))) xs)	nil
+trace	116	spent	checked	solved	scan	1919364	1934945	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v1 1) (+ v0 (length xs)))) xs)	nil
+trace	116	review	checked	solved	scan	1919364	1934945	6564	0	0	1	790	0	0	0	0	0	(scan 1 (lambda (v0 v1) (mod (+ v1 1) (+ v0 (length xs)))) xs)	nil
+last	117	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1996	0	0	0	0	0	nil	nil
+last	117	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1996	0	0	0	0	0	nil	nil
+last	117	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1996	0	0	0	0	0	nil	nil
+trace	117	base	checked	solved	scan	1836582	1841889	6564	0	0	1	833	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (mod v0 (length xs)) v1) -1)) xs)	nil
+trace	117	spent	checked	solved	scan	1836582	1841889	6564	0	0	1	833	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (mod v0 (length xs)) v1) -1)) xs)	nil
+trace	117	review	checked	solved	scan	1836582	1841889	6564	0	0	1	833	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (mod v0 (length xs)) v1) -1)) xs)	nil
+last	118	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+last	118	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+last	118	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2160	0	0	0	0	0	nil	nil
+trace	118	base	checked	solved	scan	1588601	1655498	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 (length xs))))) xs)	nil
+trace	118	spent	checked	solved	scan	1588601	1655498	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 (length xs))))) xs)	nil
+trace	118	review	checked	solved	scan	1588601	1655498	6564	0	0	1	718	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 (length xs))))) xs)	nil
+last	119	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2170	0	0	0	0	0	nil	nil
+last	119	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2170	0	0	0	0	0	nil	nil
+last	119	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2170	0	0	0	0	0	nil	nil
+trace	119	base	checked	solved	scan	1535026	1560827	6564	0	0	1	718	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (* v1 (length xs))))) xs)	nil
+trace	119	spent	checked	solved	scan	1535026	1560827	6564	0	0	1	718	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (* v1 (length xs))))) xs)	nil
+trace	119	review	checked	solved	scan	1535026	1560827	6564	0	0	1	718	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 (* v1 (length xs))))) xs)	nil
+last	120	base	checked	solved	fold	2071816	2076172	5328	0	0	1	1487	1	1	28680	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 (+ v0 v0)))) xs)	nil
+last	120	spent	checked	solved	fold	2437522	2441878	5328	0	0	1	1487	1	1	394386	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 (+ v0 v0)))) xs)	nil
+last	120	review	checked	solved	fold	2437522	2441878	5328	0	0	1	1487	1	1	394386	0	0	(fold 0 (lambda (v0 v1) (+ v1 (- 1 (+ v0 v0)))) xs)	nil
+trace	120	base	checked	solved	scan	1300964	1309566	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) 1)) xs)	nil
+trace	120	spent	checked	solved	scan	1300964	1309566	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) 1)) xs)	nil
+trace	120	review	checked	solved	scan	1300964	1309566	5328	0	0	1	790	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (+ v0 v0)) 1)) xs)	nil
+last	121	base	miss	unsolved	nil	5000000	5000000	0	0	0	3	1638	0	0	0	0	0	nil	nil
+last	121	spent	miss	unsolved	nil	5000000	5000000	0	0	0	3	1638	0	0	0	0	0	nil	nil
+last	121	review	miss	unsolved	nil	5000000	5000000	0	0	0	3	1638	0	0	0	0	0	nil	nil
+trace	121	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1279	0	0	0	0	0	nil	nil
+trace	121	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1279	0	0	0	0	0	nil	nil
+trace	121	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1279	0	0	0	0	0	nil	nil
+last	122	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2119	0	0	0	0	0	nil	nil
+last	122	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2119	0	0	0	0	0	nil	nil
+last	122	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2119	0	0	0	0	0	nil	nil
+trace	122	base	checked	solved	scan	1989972	2010708	6564	0	0	1	821	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (- v0 (+ v1 1)) (length xs))) xs)	nil
+trace	122	spent	checked	solved	scan	1989972	2010708	6564	0	0	1	821	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (- v0 (+ v1 1)) (length xs))) xs)	nil
+trace	122	review	checked	solved	scan	1989972	2010708	6564	0	0	1	821	0	0	0	0	0	(scan 1 (lambda (v0 v1) (/ (- v0 (+ v1 1)) (length xs))) xs)	nil
+last	123	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	123	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+last	123	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2163	0	0	0	0	0	nil	nil
+trace	123	base	checked	solved	scan	1492945	1529048	6564	0	0	1	634	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (mod v1 (length xs)) v1))) xs)	nil
+trace	123	spent	checked	solved	scan	1492945	1529048	6564	0	0	1	634	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (mod v1 (length xs)) v1))) xs)	nil
+trace	123	review	checked	solved	scan	1492945	1529048	6564	0	0	1	634	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (- (mod v1 (length xs)) v1))) xs)	nil
+last	124	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	948	0	0	0	0	0	nil	nil
+last	124	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	948	0	0	0	0	0	nil	nil
+last	124	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	948	0	0	0	0	0	nil	nil
+trace	124	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1305	0	0	0	0	0	nil	nil
+trace	124	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1305	0	0	0	0	0	nil	nil
+trace	124	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1305	0	0	0	0	0	nil	nil
+last	125	base	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 -1)) xs)	nil
+last	125	spent	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 -1)) xs)	nil
+last	125	review	checked	solved	prefix-fold	1022	3478	2856	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v1 -1)) xs)	nil
+trace	125	base	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) -1)))	nil
+trace	125	spent	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) -1)))	nil
+trace	125	review	checked	solved	leaf	630	4243	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs v0) -1)))	nil
+last	126	base	checked	solved	leaf	823	1676	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+last	126	spent	checked	solved	leaf	823	1676	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+last	126	review	checked	solved	leaf	823	1676	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+trace	126	base	checked	solved	tabulate	3464	7047	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+trace	126	spent	checked	solved	tabulate	3464	7047	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+trace	126	review	checked	solved	tabulate	3464	7047	4284	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+last	127	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2131	0	0	0	0	0	nil	nil
+last	127	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2131	0	0	0	0	0	nil	nil
+last	127	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2131	0	0	0	0	0	nil	nil
+trace	127	base	checked	solved	scan	1421660	1432072	6564	0	0	1	648	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v1 v1) (length xs)))) xs)	nil
+trace	127	spent	checked	solved	scan	1421660	1432072	6564	0	0	1	648	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v1 v1) (length xs)))) xs)	nil
+trace	127	review	checked	solved	scan	1421660	1432072	6564	0	0	1	648	0	0	0	0	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v1 v1) (length xs)))) xs)	nil
+last	128	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2135	0	0	0	0	0	nil	nil
+last	128	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2135	0	0	0	0	0	nil	nil
+last	128	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2135	0	0	0	0	0	nil	nil
+trace	128	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1321	0	0	0	0	0	nil	nil
+trace	128	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1321	0	0	0	0	0	nil	nil
+trace	128	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1321	0	0	0	0	0	nil	nil

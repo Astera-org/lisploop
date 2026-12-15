@@ -311,7 +311,12 @@ record, the outcomes, and the outcomes of the same searches made without a recor
                          (when (eq :app (term-kind term))
                            (incf (gethash (op-name (term-head term)) from-outcomes 0)))
                          (mapc #'walk (term-args term)))))
-              (dolist (outcome outcomes) (when (outcome-program outcome) (walk (outcome-program outcome)))))
+              ;; An underdetermined fit is visible in the derivation but
+              ;; contributes no uses to a learned price.
+              (dolist (outcome outcomes)
+                (when (eq :solved (outcome-status outcome)) (walk (outcome-program outcome)))))
+            (check-equal (count :solved outcomes :key #'outcome-status)
+                         (length (accepted-instances record)))
             (check (plusp (length used)))
             (check-equal (hash-table-count from-outcomes) (length used))
             (check (every (lambda (entry) (eql (cdr entry) (gethash (car entry) from-outcomes))) used))

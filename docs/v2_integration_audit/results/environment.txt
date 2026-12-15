@@ -1,0 +1,8 @@
+2e896cdcfb2ad718bc82706ee92599b8cdb196c4
+?? docs/claim_c_phase3_4_second_audit/
+?? docs/v2_integration_audit.md
+?? docs/v2_integration_audit/
+?? v2/gates/__pycache__/
+SBCL 2.6.4.debian
+Linux ashtray 6.12.107+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29) x86_64 GNU/Linux
+Sat Dec 12 17:08:53 UTC 2026

@@ -1,0 +1,42 @@
+;;; Compare two elimination orders on exactly the same first cohort and panel.
+;;; sbcl --dynamic-space-size 12000 --script ../docs/v2_reflective_search/campaign.lisp sweep
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(in-package #:lisploop2)
+
+(defun campaign-experiment (restart)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*vocabulary* nil) (*use-problem-memo* :task)
+         (*use-validation-witnesses* nil)
+         (shop (x5-workshop 9921 "paired" 24 24 5000000 1000000 nil))
+         (state (workshop-state shop))
+         (ledger (make-ledger)) (verify (make-ledger)))
+    (loop until (agenda-campaign state) do (assert (discovery-step shop)))
+    (let* ((batch (agenda-campaign state))
+           (candidates (campaign-candidates batch))
+           (trials (agenda-trials state))
+           (panel (workshop-panel shop))
+           (initial (campaign-full batch)))
+      (format t "~s~%" (list :candidates (agenda-entries state) :initial initial))
+      (loop while (agenda-campaign state) do
+        (let ((event (with-workshop-model (shop) (campaign-next shop ledger))))
+          (format t "~s~%" event)
+          (when (and restart (member (getf event :mode) '(:joint :final)) (not (getf event :keep)))
+            (setf (campaign-changed batch) nil
+                  (campaign-todo batch)
+                  (reverse (remove-if-not (lambda (x) (member x (campaign-scope batch))) candidates))))))
+      (let* ((scope (agenda-active state))
+             (review (validation-trials panel scope 1000000 verify)))
+        (assert (equal review (campaign-full batch)))
+        (dolist (nm scope)
+          (assert (acceptable-trials-p review
+                    (validation-trials panel (dictionary-minus scope nm) 1000000 verify))))
+        (format t "~s~%" (list :restart restart :proposed (length candidates)
+                               :ablations (- (agenda-trials state) trials)
+                               :work (ledger-total ledger) :withheld-recheck (ledger-total verify)
+                               :active scope :before (trial-summary (campaign-baseline batch))
+                               :after (trial-summary review)))))))
+
+(let ((arg (second sb-ext:*posix-argv*)))
+  (assert (member arg '("restart" "sweep") :test #'equal))
+  (campaign-experiment (equal arg "restart")))

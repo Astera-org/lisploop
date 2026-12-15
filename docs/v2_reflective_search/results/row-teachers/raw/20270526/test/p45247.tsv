@@ -1,0 +1,193 @@
+name	id	method	verdict	paid	status	rounds	labels	oracle	reconsider	published	matched	skipped	graphs	overhead	excluded	judge	winner	added	program	rival
+p45247	0	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	1	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	309	0	nil	nil	nil	nil
+p45247	2	agreed	checked	214536	consistent	1	0	2335	0	0	0	0	0	3	122	10783	callback	nil	(disc00156 (lambda (v0 v1) (if (= v0 0) v1 (length xs))) xs)	nil
+p45247	3	agreed	checked	3357781	consistent	1	0	3116	0	0	0	0	0	2	8	14484	callback	nil	(disc00155 (lambda (v0 v1) (< v1 (* (disc00001 v0) (- 1 (at v0 v1))))) xs)	nil
+p45247	4	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	5	agreed	checked	419970	consistent	1	0	1101	0	0	0	0	0	3	165	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+p45247	6	agreed	checked	161699	consistent	1	0	2447	0	0	0	0	0	3	72	10515	callback	nil	(disc00156 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil
+p45247	7	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	11	0	nil	nil	nil	nil
+p45247	8	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	9	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1284	0	nil	nil	nil	nil
+p45247	10	agreed	checked	198986	consistent	1	0	2482	0	0	0	0	0	3	56	11402	callback	nil	(disc00156 (lambda (v0 v1) (if (< v0 1) 1 (disc00001 xs))) xs)	nil
+p45247	11	agreed	checked	2072749	consistent	1	0	2712	0	0	0	0	0	2	5	12678	where	nil	(where (length xs) (lambda (v0) (< (* (at xs v0) (at xs v0)) (+ (at xs v0) (+ (at xs v0) 1)))))	nil
+p45247	12	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	13	agreed	miss	5000000	budget	3	2	332	0	9	5	23	5	2665	484	0	nil	(4 6)	nil	nil
+p45247	14	agreed	checked	2234024	consistent	1	0	2132	0	0	0	0	0	3	280	9864	callback	nil	(disc00156 (lambda (v0 v1) (if (= v0 1) (- 0 (disc00001 xs)) v1)) xs)	nil
+p45247	15	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	12	0	nil	nil	nil	nil
+p45247	16	agreed	miss	5000000	unsolved	2	1	1108	0	1	1	6	1	273	0	0	nil	(37)	nil	nil
+p45247	17	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	170	0	nil	nil	nil	nil
+p45247	18	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1079	0	nil	nil	nil	nil
+p45247	19	agreed	checked	3436736	consistent	1	0	2973	0	0	0	0	0	2	4	13038	where	nil	(where (length xs) (lambda (v0) (= (+ (disc00001 xs) (at xs v0)) (- 0 (at xs v0)))))	nil
+p45247	20	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	21	agreed	checked	378093	consistent	1	0	1083	0	0	0	0	0	3	119	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+p45247	22	agreed	checked	204204	consistent	1	0	2220	0	0	0	0	0	3	164	9944	hof	nil	(disc00156 (lambda (v0 v1) (if (< v0 v1) v1 (+ v0 v0))) xs)	nil
+p45247	23	agreed	checked	3390267	consistent	1	0	2488	0	0	0	0	0	2	12	11648	callback	nil	(disc00155 (lambda (v0 v1) (< (/ (+ 1 (at v0 v1)) (length v0)) v1)) xs)	nil
+p45247	24	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	25	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	230	0	nil	nil	nil	nil
+p45247	26	agreed	checked	708818	consistent	1	0	2223	0	0	0	0	0	3	185	10847	callback	nil	(disc00156 (lambda (v0 v1) (if (< v0 (length xs)) 1 (length xs))) xs)	nil
+p45247	27	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	16	0	nil	nil	nil	nil
+p45247	28	agreed	checked	2837568	consistent	1	0	1890	0	0	0	0	0	2	0	8754	fold	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (disc00001 xs)) v0 v1)) xs)	nil
+p45247	29	agreed	checked	979850	consistent	1	0	3454	0	0	0	0	0	4	237	15947	callback	nil	(disc00156 (lambda (v0 v1) (if (< 1 (disc00001 xs)) v0 (disc00001 xs))) xs)	nil
+p45247	30	agreed	checked	146894	consistent	1	0	2758	0	0	0	0	0	3	68	13127	callback	nil	(disc00156 (lambda (v0 v1) (+ (disc00001 xs) (* v0 v0))) xs)	nil
+p45247	31	agreed	checked	198285	consistent	1	0	2512	0	0	0	0	0	2	0	11960	callback	nil	(disc00155 (lambda (v0 v1) (< 1 (- v1 (disc00001 v0)))) xs)	nil
+p45247	32	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	33	agreed	checked	337132	consistent	1	0	1065	0	0	0	0	0	3	310	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+p45247	34	agreed	checked	122385	consistent	1	0	2983	0	0	0	0	0	3	64	13460	callback	nil	(disc00156 (lambda (v0 v1) (* v1 (- v0 (disc00001 xs)))) xs)	nil
+p45247	35	agreed	checked	2538838	consistent	1	0	3166	0	0	0	0	0	2	5	14494	callback	nil	(disc00155 (lambda (v0 v1) (< 1 (- (* v1 (at v0 v1)) (disc00001 v0)))) xs)	nil
+p45247	36	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	37	agreed	wrong	2363122	consistent	1	0	2057	0	0	0	0	0	4	154	3294	scan	nil	(scan (disc00001 xs) (lambda (v0 v1) (if (= v1 (disc00001 xs)) (- v1 v0) 0)) xs)	nil
+p45247	38	agreed	checked	162284	consistent	1	0	3190	0	0	0	0	0	3	43	14126	callback	nil	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (- v0 1))) xs)	nil
+p45247	39	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	5	0	nil	nil	nil	nil
+p45247	40	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	41	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	617	0	nil	nil	nil	nil
+p45247	42	agreed	checked	677663	consistent	1	0	4273	0	0	0	0	0	3	366	18604	callback	nil	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (* (disc00001 xs) (- v0 1)))) xs)	nil
+p45247	43	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	44	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	45	agreed	checked	329141	consistent	1	0	1211	0	0	0	0	0	3	94	5392	scan	nil	(scan (disc00001 xs) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+p45247	46	agreed	checked	1446594	consistent	1	0	2246	0	0	0	0	0	3	198	10464	callback	nil	(disc00156 (lambda (v0 v1) (if (< 1 v0) (- 1 (length xs)) v1)) xs)	nil
+p45247	47	agreed	checked	2506639	consistent	1	0	2286	0	0	0	0	0	2	5	10438	callback	nil	(disc00155 (lambda (v0 v1) (< v1 (- 0 (* v1 (at v0 v1))))) xs)	nil
+p45247	48	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	49	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	694	0	nil	nil	nil	nil
+p45247	50	agreed	checked	4125317	consistent	1	0	1655	0	0	0	0	0	3	976	7657	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) (* v0 (length xs)) (at xs v0))))	nil
+p45247	51	agreed	checked	169164	consistent	1	0	2616	0	0	0	0	0	2	1	12208	callback	nil	(disc00155 (lambda (v0 v1) (< (* v1 (disc00001 v0)) 0)) xs)	nil
+p45247	52	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	53	agreed	checked	2059292	consistent	1	0	1098	0	0	0	0	0	6	120	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+p45247	54	agreed	checked	2539077	consistent	1	0	2804	0	0	0	0	0	3	746	13973	callback	nil	(disc00156 (lambda (v0 v1) (if (< 0 v0) (length xs) (- (disc00001 xs) (length xs)))) xs)	nil
+p45247	55	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	56	agreed	checked	73116	consistent	2	1	543	0	0	0	0	0	1	0	2354	leaf	(15)	(if (= (length xs) (disc00001 xs)) 0 (length xs))	nil
+p45247	57	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1199	0	nil	nil	nil	nil
+p45247	58	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	528	0	nil	nil	nil	nil
+p45247	59	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	60	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	61	agreed	checked	436758	consistent	1	0	1211	0	0	0	0	0	3	342	5485	scan	nil	(scan (disc00001 xs) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+p45247	62	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	461	0	nil	nil	nil	nil
+p45247	63	agreed	checked	21689	consistent	1	0	320	0	0	0	0	0	1	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+p45247	64	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+p45247	65	agreed	checked	462377	consistent	1	0	1376	0	0	0	0	0	3	257	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+p45247	66	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	736	0	nil	nil	nil	nil
+p45247	67	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	12	0	nil	nil	nil	nil
+p45247	68	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	69	agreed	checked	1597782	consistent	2	1	2218	0	10	3	21	3	1492	332	4929	scan	(47)	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) v1 1)) xs)	nil
+p45247	70	agreed	checked	2088751	consistent	1	0	2409	0	0	0	0	0	3	426	10706	callback	nil	(disc00156 (lambda (v0 v1) (+ v0 (if (= v0 0) (length xs) v1))) xs)	nil
+p45247	71	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	2	8	0	nil	nil	nil	nil
+p45247	72	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	73	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	683	0	nil	nil	nil	nil
+p45247	74	agreed	checked	191261	consistent	1	0	2600	0	0	0	0	0	3	155	12224	callback	nil	(disc00156 (lambda (v0 v1) (- (* (length xs) (length xs)) v0)) xs)	nil
+p45247	75	agreed	checked	3258826	consistent	1	0	2552	0	0	0	0	0	2	4	11704	callback	nil	(disc00155 (lambda (v0 v1) (< (/ (- 1 v1) (length v0)) (at v0 v1))) xs)	nil
+p45247	76	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	77	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1200	0	nil	nil	nil	nil
+p45247	78	agreed	checked	341526	consistent	1	0	1592	0	0	0	0	0	4	114	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+p45247	79	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	2	6	0	nil	nil	nil	nil
+p45247	80	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	81	agreed	checked	420467	consistent	1	0	1046	0	0	0	0	0	3	129	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+p45247	82	agreed	checked	289376	consistent	1	0	2616	0	0	0	0	0	3	159	11840	callback	nil	(disc00156 (lambda (v0 v1) (+ v1 (* (- v0 v1) (length xs)))) xs)	nil
+p45247	83	agreed	miss	5000000	unsolved	3	2	3522	0	4	4	20	4	1058	10	0	nil	(3 63)	nil	nil
+p45247	84	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	85	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	7	1064	0	nil	nil	nil	nil
+p45247	86	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	464	0	nil	nil	nil	nil
+p45247	87	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	2	0	nil	nil	nil	nil
+p45247	88	agreed	miss	5000000	unsolved	3	2	796	0	2	2	10	2	546	0	0	nil	(30 39)	nil	nil
+p45247	89	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	390	0	scan	nil	nil	nil
+p45247	90	agreed	checked	230144	consistent	1	0	3046	0	0	0	0	0	3	61	14704	callback	nil	(disc00156 (lambda (v0 v1) (+ (* v1 (- (disc00001 xs) v0)) 1)) xs)	nil
+p45247	91	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	13	0	nil	nil	nil	nil
+p45247	92	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	93	agreed	checked	205083	consistent	1	0	3266	0	0	0	0	0	3	119	14794	callback	nil	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (- (length xs) v0))) xs)	nil
+p45247	94	agreed	checked	370201	consistent	1	0	2881	0	0	0	0	0	3	253	13908	callback	nil	(disc00156 (lambda (v0 v1) (if (< (disc00001 xs) v0) 1 (length xs))) xs)	nil
+p45247	95	agreed	miss	5000000	unsolved	2	1	395	0	2	2	9	2	526	9	0	nil	(8)	nil	nil
+p45247	96	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	97	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1342	0	nil	nil	nil	nil
+p45247	98	agreed	checked	1809028	consistent	1	0	3369	0	0	0	0	0	3	433	15660	callback	nil	(disc00156 (lambda (v0 v1) (+ (* v1 (disc00001 xs)) (+ (* v0 v0) 1))) xs)	nil
+p45247	99	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	4	0	nil	nil	nil	nil
+p45247	100	agreed	checked	1351227	consistent	1	0	663	0	0	0	0	0	1	0	3120	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (disc00001 xs) (- 0 (+ (length xs) (disc00001 xs))))	nil
+p45247	101	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	360	0	nil	nil	nil	nil
+p45247	102	agreed	checked	552191	consistent	1	0	2377	0	0	0	0	0	3	287	10410	callback	nil	(disc00156 (lambda (v0 v1) (if (< (length xs) v0) 0 v1)) xs)	nil
+p45247	103	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	8	0	nil	nil	nil	nil
+p45247	104	agreed	checked	892114	consistent	1	0	9756	0	0	0	0	0	1	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+p45247	105	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	927	0	nil	nil	nil	nil
+p45247	106	agreed	checked	4652747	consistent	1	0	2335	0	0	0	0	0	3	1098	11087	callback	nil	(disc00156 (lambda (v0 v1) (if (= v0 (length xs)) (disc00001 xs) v1)) xs)	nil
+p45247	107	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	8	0	nil	nil	nil	nil
+p45247	108	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	109	agreed	checked	3409805	consistent	2	1	1291	0	3	3	18	3	1471	509	5266	scan	(4)	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (length xs)) 1)) xs)	nil
+p45247	110	agreed	checked	137823	consistent	1	0	1726	0	0	0	0	0	2	18	7814	hof	nil	(disc00124 (lambda (v0) (mod 1 (+ v0 1))) xs)	nil
+p45247	111	agreed	checked	2068060	consistent	2	1	6135	5	2	1	1	1	273	4	10361	reconsider	(38)	(disc00155 (lambda (v0 v1) (< (* v1 v1) (* v1 (at v0 v1)))) xs)	nil
+p45247	112	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	113	agreed	checked	41716	consistent	1	0	1473	0	0	0	0	0	2	17	7072	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (disc00001 xs))) xs)	nil
+p45247	114	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	996	0	nil	nil	nil	nil
+p45247	115	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	9	0	nil	nil	nil	nil
+p45247	116	agreed	checked	185845	consistent	1	0	384	0	0	0	0	0	1	0	1776	leaf	nil	(+ (* (length xs) (+ 1 (length xs))) 1)	nil
+p45247	117	agreed	checked	4150708	consistent	1	0	1320	0	0	0	0	0	3	670	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+p45247	118	agreed	checked	4695483	consistent	1	0	3307	0	0	0	0	0	3	291	14892	callback	nil	(disc00156 (lambda (v0 v1) (+ v1 (if (< (disc00001 xs) v0) (length xs) 0))) xs)	nil
+p45247	119	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	4	0	nil	nil	nil	nil
+p45247	120	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	121	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1170	0	nil	nil	nil	nil
+p45247	122	agreed	checked	141249	consistent	1	0	2170	0	0	0	0	0	3	66	9482	callback	nil	(disc00156 (lambda (v0 v1) (if (< v1 v0) v1 0)) xs)	nil
+p45247	123	agreed	checked	4764374	consistent	2	1	2675	0	6	2	10	2	640	7	10802	callback	(7)	(disc00155 (lambda (v0 v1) (< (if (< 0 (at v0 v1)) 1 0) v1)) xs)	nil
+p45247	124	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	125	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	9	465	0	nil	nil	nil	nil
+p45247	126	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	322	0	nil	nil	nil	nil
+p45247	127	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	128	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	129	agreed	miss	5000000	unsolved	2	1	1559	0	4	4	21	4	2008	1207	0	nil	(46)	nil	nil
+p45247	130	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	733	0	nil	nil	nil	nil
+p45247	131	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	8	0	nil	nil	nil	nil
+p45247	132	agreed	checked	102312	consistent	1	0	512	0	0	0	0	0	1	0	2368	leaf	nil	(* (length xs) (- (length xs) (disc00001 xs)))	nil
+p45247	133	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	950	0	nil	nil	nil	nil
+p45247	134	agreed	checked	273840	consistent	1	0	3523	0	0	0	0	0	3	93	16320	callback	nil	(disc00124 (lambda (v0) (* (* v0 (disc00001 xs)) (disc00001 xs))) xs)	nil
+p45247	135	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	2	0	nil	nil	nil	nil
+p45247	136	agreed	checked	1594075	consistent	1	0	956	0	0	0	0	0	1	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+p45247	137	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	1133	0	nil	nil	nil	nil
+p45247	138	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	9	385	0	nil	nil	nil	nil
+p45247	139	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	140	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	141	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1008	0	nil	nil	nil	nil
+p45247	142	agreed	checked	176188	consistent	1	0	2740	0	0	0	0	0	3	48	12893	callback	nil	(disc00156 (lambda (v0 v1) (if (= v0 (disc00001 xs)) v0 v1)) xs)	nil
+p45247	143	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	4	0	nil	nil	nil	nil
+p45247	144	agreed	miss	5000000	unsolved	2	1	16	0	1	1	5	1	272	0	0	nil	(1)	nil	nil
+p45247	145	agreed	checked	211130	consistent	1	0	2552	0	0	0	0	0	3	118	12040	callback	nil	(disc00156 (lambda (v0 v1) (* (length xs) (+ v0 (length xs)))) xs)	nil
+p45247	146	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	417	0	nil	nil	nil	nil
+p45247	147	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	12	0	nil	nil	nil	nil
+p45247	148	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	149	agreed	checked	1510049	consistent	1	0	2013	0	0	0	0	0	3	440	9674	scan	nil	(scan 0 (lambda (v0 v1) (if (= v1 1) 0 (+ v0 (disc00001 xs)))) xs)	nil
+p45247	150	agreed	checked	330497	consistent	1	0	2632	0	0	0	0	0	3	199	12016	callback	nil	(disc00156 (lambda (v0 v1) (* v0 (+ v0 (+ v1 (length xs))))) xs)	nil
+p45247	151	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	152	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	153	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	943	0	nil	nil	nil	nil
+p45247	154	agreed	checked	4676475	consistent	1	0	3296	0	0	0	0	0	3	1134	14794	callback	nil	(disc00156 (lambda (v0 v1) (+ (* v0 v1) (- 1 (+ (length xs) (length xs))))) xs)	nil
+p45247	155	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	156	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	157	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	565	0	nil	nil	nil	nil
+p45247	158	agreed	checked	4336028	consistent	1	0	2929	0	0	0	0	0	3	779	13622	callback	nil	(disc00156 (lambda (v0 v1) (- v1 (* v0 (* v0 (* v1 (length xs)))))) xs)	nil
+p45247	159	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	10	0	nil	nil	nil	nil
+p45247	160	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	161	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	607	0	nil	nil	nil	nil
+p45247	162	agreed	checked	4503121	consistent	1	0	4009	0	0	0	0	0	4	457	18450	callback	nil	(disc00156 (lambda (v0 v1) (if (= v0 (- v1 (disc00001 xs))) v0 (disc00001 xs))) xs)	nil
+p45247	163	agreed	checked	2835560	consistent	1	0	2544	0	0	0	0	0	2	5	12112	callback	nil	(disc00155 (lambda (v0 v1) (< (/ (at v0 v1) (+ 1 (length v0))) v1)) xs)	nil
+p45247	164	agreed	miss	5000000	unsolved	2	1	22	0	1	1	7	1	274	0	0	nil	(1)	nil	nil
+p45247	165	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	871	0	nil	nil	nil	nil
+p45247	166	agreed	checked	135452	consistent	1	0	2314	0	0	0	0	0	3	74	10571	callback	nil	(disc00156 (lambda (v0 v1) (- 0 (+ 1 (* v0 v0)))) xs)	nil
+p45247	167	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	8	0	nil	nil	nil	nil
+p45247	168	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	169	agreed	wrong	275061	consistent	1	0	2922	0	0	0	0	0	3	105	4376	callback	nil	(disc00124 (lambda (v0) (try (at xs (/ 0 (disc00001 xs))) (length xs))) xs)	nil
+p45247	170	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	785	0	nil	nil	nil	nil
+p45247	171	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	6	0	nil	nil	nil	nil
+p45247	172	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	173	agreed	checked	465732	consistent	1	0	2072	0	0	0	0	0	3	225	9400	scan	nil	(scan (disc00001 xs) (lambda (v0 v1) (- (* v1 (disc00001 xs)) v0)) xs)	nil
+p45247	174	agreed	checked	1746057	consistent	1	0	3145	0	0	0	0	0	3	623	13730	callback	nil	(disc00156 (lambda (v0 v1) (+ v1 (* v0 (* (+ v1 1) (length xs))))) xs)	nil
+p45247	175	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	9	0	nil	nil	nil	nil
+p45247	176	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	177	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	493	0	nil	nil	nil	nil
+p45247	178	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	1048	0	nil	nil	nil	nil
+p45247	179	agreed	checked	2483389	consistent	1	0	2342	0	0	0	0	0	2	9	10802	callback	nil	(disc00155 (lambda (v0 v1) (< 1 (- (at v0 v1) (length v0)))) xs)	nil
+p45247	180	agreed	checked	935383	consistent	1	0	502	0	0	0	0	0	1	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+p45247	181	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	252	0	nil	nil	nil	nil
+p45247	182	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	488	0	nil	nil	nil	nil
+p45247	183	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	7	0	nil	nil	nil	nil
+p45247	184	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	185	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	772	0	nil	nil	nil	nil
+p45247	186	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	6	1086	0	nil	nil	nil	nil
+p45247	187	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	2	5	0	nil	nil	nil	nil
+p45247	188	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+p45247	189	agreed	checked	461671	consistent	1	0	1336	0	0	0	0	0	3	280	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+p45247	190	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	754	0	nil	nil	nil	nil
+p45247	191	agreed	checked	3006794	consistent	1	0	3186	0	0	0	0	0	2	7	15134	callback	nil	(disc00155 (lambda (v0 v1) (< 0 (try (/ (disc00001 v0) (at v0 v1)) 1))) xs)	nil

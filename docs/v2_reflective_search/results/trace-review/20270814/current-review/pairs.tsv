@@ -1,0 +1,865 @@
+suite	id	method	verdict	status	winner	work	paid	judge	errors	rival_errors	opened	tested	hit	reviewed	cost	different	stopped	program	rival
+call	1	base	checked	solved	leaf	5708	7409	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 0))	nil
+call	1	spent	checked	solved	leaf	5708	7409	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 0))	nil
+call	1	review	checked	solved	leaf	5708	7409	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 0))	nil
+fold	1	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1950	0	0	0	0	0	nil	nil
+fold	1	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1950	0	0	0	0	0	nil	nil
+fold	1	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1950	0	0	0	0	0	nil	nil
+each	1	base	checked	solved	scan	48469	56856	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+each	1	spent	checked	solved	scan	48469	56856	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+each	1	review	checked	solved	scan	48469	56856	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+call	2	base	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+call	2	spent	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+call	2	review	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+fold	2	base	checked	solved	fold	215401	219635	4266	0	0	1	250	1	1	12686	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	2	spent	checked	solved	fold	232002	236236	4266	0	0	1	250	1	1	29287	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	2	review	checked	solved	fold	232002	236236	4266	0	0	1	250	1	1	29287	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	2	base	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	2	spent	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	2	review	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	3	base	checked	solved	leaf	5845	7547	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 1))	nil
+call	3	spent	checked	solved	leaf	5845	7547	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 1))	nil
+call	3	review	checked	solved	leaf	5845	7547	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 1))	nil
+fold	3	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+fold	3	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+fold	3	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+each	3	base	checked	solved	scan	48629	57023	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+each	3	spent	checked	solved	scan	48629	57023	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+each	3	review	checked	solved	scan	48629	57023	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+call	4	base	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	4	spent	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	4	review	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+fold	4	base	checked	solved	fold	140917	145151	4266	0	0	1	82	1	1	13215	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+fold	4	spent	checked	solved	fold	152471	156705	4266	0	0	1	82	1	1	24769	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+fold	4	review	checked	solved	fold	152471	156705	4266	0	0	1	82	1	1	24769	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+each	4	base	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	4	spent	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	4	review	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	5	base	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+call	5	spent	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+call	5	review	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+fold	5	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2056	0	0	0	0	0	nil	nil
+fold	5	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2056	0	0	0	0	0	nil	nil
+fold	5	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2056	0	0	0	0	0	nil	nil
+each	5	base	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	5	spent	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	5	review	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	6	base	checked	solved	leaf	5696	6549	576	0	0	1	12	0	0	0	0	0	(- (at xs 1) y)	nil
+call	6	spent	checked	solved	leaf	5696	6549	576	0	0	1	12	0	0	0	0	0	(- (at xs 1) y)	nil
+call	6	review	checked	solved	leaf	5696	6549	576	0	0	1	12	0	0	0	0	0	(- (at xs 1) y)	nil
+fold	6	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1941	0	0	0	0	0	nil	nil
+fold	6	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1941	0	0	0	0	0	nil	nil
+fold	6	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1941	0	0	0	0	0	nil	nil
+each	6	base	checked	solved	scan	49468	53680	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+each	6	spent	checked	solved	scan	49468	53680	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+each	6	review	checked	solved	scan	49468	53680	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+call	7	base	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	7	spent	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	7	review	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+fold	7	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1984	0	0	0	0	0	nil	nil
+fold	7	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1984	0	0	0	0	0	nil	nil
+fold	7	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1984	0	0	0	0	0	nil	nil
+each	7	base	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	7	spent	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	7	review	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	8	base	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+call	8	spent	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+call	8	review	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+fold	8	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	8	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	8	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	8	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	8	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	8	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+call	9	base	checked	solved	leaf	1044038	1048551	1152	0	0	1	1295	0	0	0	0	0	(+ (+ (length xs) (- (length xs) y)) 1)	nil
+call	9	spent	checked	solved	leaf	1044038	1048551	1152	0	0	1	1295	0	0	0	0	0	(+ (+ (length xs) (- (length xs) y)) 1)	nil
+call	9	review	checked	solved	leaf	1044038	1048551	1152	0	0	1	1295	0	0	0	0	0	(+ (+ (length xs) (- (length xs) y)) 1)	nil
+fold	9	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	9	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	9	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	9	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	9	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	9	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+call	10	base	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+call	10	spent	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+call	10	review	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+fold	10	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1968	0	0	0	0	0	nil	nil
+fold	10	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1968	0	0	0	0	0	nil	nil
+fold	10	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1968	0	0	0	0	0	nil	nil
+each	10	base	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	10	spent	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	10	review	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+call	11	base	checked	solved	leaf	5910	6764	576	0	0	1	12	0	0	0	0	0	(- y (at xs 1))	nil
+call	11	spent	checked	solved	leaf	5910	6764	576	0	0	1	12	0	0	0	0	0	(- y (at xs 1))	nil
+call	11	review	checked	solved	leaf	5910	6764	576	0	0	1	12	0	0	0	0	0	(- y (at xs 1))	nil
+fold	11	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2084	0	0	0	0	0	nil	nil
+fold	11	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2084	0	0	0	0	0	nil	nil
+fold	11	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2084	0	0	0	0	0	nil	nil
+each	11	base	checked	solved	scan	49273	53492	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	11	spent	checked	solved	scan	49273	53492	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	11	review	checked	solved	scan	49273	53492	4266	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+call	12	base	checked	solved	leaf	102832	107965	960	0	0	1	151	0	0	0	0	0	(+ (length xs) (- (length xs) y))	nil
+call	12	spent	checked	solved	leaf	102832	107965	960	0	0	1	151	0	0	0	0	0	(+ (length xs) (- (length xs) y))	nil
+call	12	review	checked	solved	leaf	102832	107965	960	0	0	1	151	0	0	0	0	0	(+ (length xs) (- (length xs) y))	nil
+fold	12	base	checked	solved	fold	1858953	1864434	5560	0	0	1	1420	1	1	40316	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	12	spent	checked	solved	fold	1937028	1942509	5560	0	0	1	1420	1	1	118391	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	12	review	checked	solved	fold	1937028	1942509	5560	0	0	1	1420	1	1	118391	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+each	12	base	checked	solved	scan	1788565	1814802	6854	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	12	spent	checked	solved	scan	1788565	1814802	6854	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	12	review	checked	solved	scan	1788565	1814802	6854	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+call	13	base	checked	solved	leaf	5624	6477	576	0	0	1	12	0	0	0	0	0	(- (at xs 0) y)	nil
+call	13	spent	checked	solved	leaf	5624	6477	576	0	0	1	12	0	0	0	0	0	(- (at xs 0) y)	nil
+call	13	review	checked	solved	leaf	5624	6477	576	0	0	1	12	0	0	0	0	0	(- (at xs 0) y)	nil
+fold	13	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1962	0	0	0	0	0	nil	nil
+fold	13	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1962	0	0	0	0	0	nil	nil
+fold	13	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1962	0	0	0	0	0	nil	nil
+each	13	base	checked	solved	scan	47791	52003	4266	0	0	1	10	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+each	13	spent	checked	solved	scan	47791	52003	4266	0	0	1	10	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+each	13	review	checked	solved	scan	47791	52003	4266	0	0	1	10	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+call	14	base	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	14	spent	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	14	review	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+fold	14	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+fold	14	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+fold	14	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+each	14	base	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	14	spent	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	14	review	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	15	base	checked	solved	leaf	851	1702	576	0	0	0	0	0	0	0	0	0	(- (length xs) y)	nil
+call	15	spent	checked	solved	leaf	851	1702	576	0	0	0	0	0	0	0	0	0	(- (length xs) y)	nil
+call	15	review	checked	solved	leaf	851	1702	576	0	0	0	0	0	0	0	0	0	(- (length xs) y)	nil
+fold	15	base	checked	solved	fold	174214	178448	4266	0	0	1	153	1	1	13325	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	15	spent	checked	solved	fold	187027	191261	4266	0	0	1	153	1	1	26138	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	15	review	checked	solved	fold	187027	191261	4266	0	0	1	153	1	1	26138	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	15	base	checked	solved	scan	6681	10879	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+each	15	spent	checked	solved	scan	6681	10879	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+each	15	review	checked	solved	scan	6681	10879	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+call	16	base	checked	solved	leaf	9873	12011	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+call	16	spent	checked	solved	leaf	9873	12011	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+call	16	review	checked	solved	leaf	9873	12011	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+fold	16	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+fold	16	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+fold	16	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+each	16	base	checked	solved	scan	95394	106177	5560	0	0	1	91	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	16	spent	checked	solved	scan	95394	106177	5560	0	0	1	91	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	16	review	checked	solved	scan	95394	106177	5560	0	0	1	91	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	17	base	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+call	17	spent	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+call	17	review	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+fold	17	base	checked	solved	fold	179174	183408	4266	0	0	1	179	1	1	12828	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+fold	17	spent	checked	solved	fold	230513	234747	4266	0	0	1	179	1	1	64167	0	1	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+fold	17	review	checked	solved	fold	230513	234747	4266	0	0	1	179	1	1	64167	0	1	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+each	17	base	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	17	spent	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	17	review	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+call	18	base	checked	solved	leaf	11744	13882	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 2)	nil
+call	18	spent	checked	solved	leaf	11744	13882	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 2)	nil
+call	18	review	checked	solved	leaf	11744	13882	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 2)	nil
+fold	18	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+fold	18	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+fold	18	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1967	0	0	0	0	0	nil	nil
+each	18	base	checked	solved	scan	126710	137493	5560	0	0	1	49	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+each	18	spent	checked	solved	scan	126710	137493	5560	0	0	1	49	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+each	18	review	checked	solved	scan	126710	137493	5560	0	0	1	49	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+call	19	base	checked	solved	leaf	185243	190381	960	0	0	1	172	0	0	0	0	0	(- y (+ (length xs) (at xs 1)))	nil
+call	19	spent	checked	solved	leaf	185243	190381	960	0	0	1	172	0	0	0	0	0	(- y (+ (length xs) (at xs 1)))	nil
+call	19	review	checked	solved	leaf	185243	190381	960	0	0	1	172	0	0	0	0	0	(- y (+ (length xs) (at xs 1)))	nil
+fold	19	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2058	0	0	0	0	0	nil	nil
+fold	19	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2058	0	0	0	0	0	nil	nil
+fold	19	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2058	0	0	0	0	0	nil	nil
+each	19	base	checked	solved	scan	2516691	2542954	6854	0	0	1	910	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	19	spent	checked	solved	scan	2516691	2542954	6854	0	0	1	910	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	19	review	checked	solved	scan	2516691	2542954	6854	0	0	1	910	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (at xs 1)))) xs)	nil
+call	20	base	checked	solved	leaf	183881	189018	960	0	0	1	173	0	0	0	0	0	(- (at xs 0) (+ y (length xs)))	nil
+call	20	spent	checked	solved	leaf	183881	189018	960	0	0	1	173	0	0	0	0	0	(- (at xs 0) (+ y (length xs)))	nil
+call	20	review	checked	solved	leaf	183881	189018	960	0	0	1	173	0	0	0	0	0	(- (at xs 0) (+ y (length xs)))	nil
+fold	20	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	20	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	20	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+each	20	base	checked	solved	scan	2349267	2375530	6854	0	0	1	855	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) (+ v1 (length xs)))) xs)	nil
+each	20	spent	checked	solved	scan	2349267	2375530	6854	0	0	1	855	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) (+ v1 (length xs)))) xs)	nil
+each	20	review	checked	solved	scan	2349267	2375530	6854	0	0	1	855	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) (+ v1 (length xs)))) xs)	nil
+call	21	base	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	21	spent	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	21	review	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+fold	21	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+fold	21	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+fold	21	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1963	0	0	0	0	0	nil	nil
+each	21	base	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	21	spent	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	21	review	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	22	base	checked	solved	leaf	179561	188536	960	0	0	1	169	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))	nil
+call	22	spent	checked	solved	leaf	179561	188536	960	0	0	1	169	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))	nil
+call	22	review	checked	solved	leaf	179561	188536	960	0	0	1	169	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))	nil
+fold	22	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	22	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	22	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+each	22	base	checked	solved	scan	2502023	2547883	6854	0	0	1	915	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)	nil
+each	22	spent	checked	solved	scan	2502023	2547883	6854	0	0	1	915	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)	nil
+each	22	review	checked	solved	scan	2502023	2547883	6854	0	0	1	915	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)	nil
+call	23	base	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	23	spent	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	23	review	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+fold	23	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1938	0	0	0	0	0	nil	nil
+fold	23	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1938	0	0	0	0	0	nil	nil
+fold	23	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1938	0	0	0	0	0	nil	nil
+each	23	base	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	23	spent	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	23	review	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+call	24	base	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	24	spent	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	24	review	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+fold	24	base	checked	solved	fold	196965	201199	4266	0	0	1	195	1	1	13349	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	24	spent	checked	solved	fold	237333	241567	4266	0	0	1	195	1	1	53717	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	24	review	checked	solved	fold	237333	241567	4266	0	0	1	195	1	1	53717	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	24	base	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	24	spent	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	24	review	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	25	base	checked	solved	leaf	103776	106344	960	0	0	1	152	0	0	0	0	0	(- y (+ (length xs) (length xs)))	nil
+call	25	spent	checked	solved	leaf	103776	106344	960	0	0	1	152	0	0	0	0	0	(- y (+ (length xs) (length xs)))	nil
+call	25	review	checked	solved	leaf	103776	106344	960	0	0	1	152	0	0	0	0	0	(- y (+ (length xs) (length xs)))	nil
+fold	25	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	25	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	25	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+each	25	base	checked	solved	scan	1741709	1754838	6854	0	0	1	734	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+each	25	spent	checked	solved	scan	1741709	1754838	6854	0	0	1	734	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+each	25	review	checked	solved	scan	1741709	1754838	6854	0	0	1	734	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+call	26	base	checked	solved	leaf	175833	184811	960	0	0	1	172	0	0	0	0	0	(+ y (+ (length xs) (at xs 1)))	nil
+call	26	spent	checked	solved	leaf	175833	184811	960	0	0	1	172	0	0	0	0	0	(+ y (+ (length xs) (at xs 1)))	nil
+call	26	review	checked	solved	leaf	175833	184811	960	0	0	1	172	0	0	0	0	0	(+ y (+ (length xs) (at xs 1)))	nil
+fold	26	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1969	0	0	0	0	0	nil	nil
+fold	26	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1969	0	0	0	0	0	nil	nil
+fold	26	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1969	0	0	0	0	0	nil	nil
+each	26	base	checked	solved	scan	2610961	2656835	6854	0	0	1	567	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	26	spent	checked	solved	scan	2610961	2656835	6854	0	0	1	567	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	26	review	checked	solved	scan	2610961	2656835	6854	0	0	1	567	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+call	27	base	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+call	27	spent	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+call	27	review	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+fold	27	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	27	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	27	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+each	27	base	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	27	spent	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	27	review	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+call	28	base	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+call	28	spent	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+call	28	review	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+fold	28	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	28	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	28	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+each	28	base	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+each	28	spent	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+each	28	review	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+call	29	base	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	29	spent	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	29	review	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+fold	29	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1698	0	0	0	0	0	nil	nil
+fold	29	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1698	0	0	0	0	0	nil	nil
+fold	29	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1698	0	0	0	0	0	nil	nil
+each	29	base	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	29	spent	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	29	review	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+call	30	base	checked	solved	leaf	190305	195443	960	0	0	1	178	0	0	0	0	0	(- (at xs 1) (+ y (length xs)))	nil
+call	30	spent	checked	solved	leaf	190305	195443	960	0	0	1	178	0	0	0	0	0	(- (at xs 1) (+ y (length xs)))	nil
+call	30	review	checked	solved	leaf	190305	195443	960	0	0	1	178	0	0	0	0	0	(- (at xs 1) (+ y (length xs)))	nil
+fold	30	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+fold	30	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+fold	30	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1961	0	0	0	0	0	nil	nil
+each	30	base	checked	solved	scan	2663353	2689616	6854	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) (+ v1 (length xs)))) xs)	nil
+each	30	spent	checked	solved	scan	2663353	2689616	6854	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) (+ v1 (length xs)))) xs)	nil
+each	30	review	checked	solved	scan	2663353	2689616	6854	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) (+ v1 (length xs)))) xs)	nil
+call	31	base	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+call	31	spent	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+call	31	review	checked	solved	leaf	792	1643	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+fold	31	base	checked	solved	fold	170500	174734	4266	0	0	1	146	1	1	13331	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	31	spent	checked	solved	fold	186720	190954	4266	0	0	1	146	1	1	29551	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	31	review	checked	solved	fold	186720	190954	4266	0	0	1	146	1	1	29551	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	31	base	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	31	spent	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	31	review	checked	solved	scan	6488	10686	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	32	base	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+call	32	spent	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+call	32	review	checked	solved	leaf	5769	6622	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+fold	32	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1960	0	0	0	0	0	nil	nil
+fold	32	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1960	0	0	0	0	0	nil	nil
+fold	32	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1960	0	0	0	0	0	nil	nil
+each	32	base	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	32	spent	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	32	review	checked	solved	scan	49835	54047	4266	0	0	1	12	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+call	33	base	checked	solved	leaf	105336	109604	768	0	0	1	161	0	0	0	0	0	(+ y (- y (at xs 0)))	nil
+call	33	spent	checked	solved	leaf	105336	109604	768	0	0	1	161	0	0	0	0	0	(+ y (- y (at xs 0)))	nil
+call	33	review	checked	solved	leaf	105336	109604	768	0	0	1	161	0	0	0	0	0	(+ y (- y (at xs 0)))	nil
+fold	33	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1944	0	0	0	0	0	nil	nil
+fold	33	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1944	0	0	0	0	0	nil	nil
+fold	33	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1944	0	0	0	0	0	nil	nil
+each	33	base	checked	solved	scan	1993486	2014993	5560	0	0	1	456	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (at xs 0)))) xs)	nil
+each	33	spent	checked	solved	scan	1993486	2014993	5560	0	0	1	456	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (at xs 0)))) xs)	nil
+each	33	review	checked	solved	scan	1993486	2014993	5560	0	0	1	456	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (at xs 0)))) xs)	nil
+call	34	base	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	34	spent	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+call	34	review	checked	solved	leaf	793	2492	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+fold	34	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1991	0	0	0	0	0	nil	nil
+fold	34	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1991	0	0	0	0	0	nil	nil
+fold	34	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1991	0	0	0	0	0	nil	nil
+each	34	base	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	34	spent	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	34	review	checked	solved	scan	6669	15042	4266	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	35	base	checked	solved	leaf	11905	17231	768	0	0	1	19	0	0	0	0	0	(+ y (+ y (length xs)))	nil
+call	35	spent	checked	solved	leaf	11905	17231	768	0	0	1	19	0	0	0	0	0	(+ y (+ y (length xs)))	nil
+call	35	review	checked	solved	leaf	11905	17231	768	0	0	1	19	0	0	0	0	0	(+ y (+ y (length xs)))	nil
+fold	35	base	checked	solved	fold	1440698	1446165	5560	0	0	1	819	1	1	39248	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+fold	35	spent	checked	solved	fold	1860806	1866273	5560	0	0	1	819	1	1	459356	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+fold	35	review	checked	solved	fold	1860806	1866273	5560	0	0	1	819	1	1	459356	0	1	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+each	35	base	checked	solved	scan	104297	131120	5560	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+each	35	spent	checked	solved	scan	104297	131120	5560	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+each	35	review	checked	solved	scan	104297	131120	5560	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+call	36	base	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+call	36	spent	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+call	36	review	checked	solved	leaf	10502	11576	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+fold	36	base	checked	solved	fold	1858953	1864434	5560	0	0	1	1420	1	1	40316	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	36	spent	checked	solved	fold	1937028	1942509	5560	0	0	1	1420	1	1	118391	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	36	review	checked	solved	fold	1937028	1942509	5560	0	0	1	1420	1	1	118391	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+each	36	base	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	36	spent	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	36	review	checked	solved	scan	103258	108685	5560	0	0	1	46	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	37	base	checked	solved	leaf	180	812	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+call	37	spent	checked	solved	leaf	180	812	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+call	37	review	checked	solved	leaf	180	812	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	37	base	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	37	spent	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	37	review	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+each	37	base	checked	solved	scan	2056	4086	1870	0	0	0	0	0	0	0	0	0	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+each	37	spent	checked	solved	scan	2056	4086	1870	0	0	0	0	0	0	0	0	0	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+each	37	review	checked	solved	scan	2056	4086	1870	0	0	0	0	0	0	0	0	0	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+call	38	base	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+call	38	spent	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+call	38	review	checked	solved	leaf	9852	11990	768	0	0	1	16	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+fold	38	base	checked	solved	fold	1769523	1774990	5560	0	0	1	1389	1	1	38359	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+fold	38	spent	checked	solved	fold	2082482	2087949	5560	0	0	1	1389	1	1	351318	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+fold	38	review	checked	solved	fold	2082482	2087949	5560	0	0	1	1389	1	1	351318	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+each	38	base	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	38	spent	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	38	review	checked	solved	scan	81631	92414	5560	0	0	1	63	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+call	39	base	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+call	39	spent	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+call	39	review	checked	solved	leaf	77088	78165	768	0	0	1	148	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+fold	39	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	39	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	39	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+each	39	base	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+each	39	spent	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+each	39	review	checked	solved	scan	1761314	1766761	5560	0	0	1	452	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+call	40	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	40	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	40	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	40	base	checked	solved	index	2198	3270	768	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	40	spent	checked	solved	index	2198	3270	768	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	40	review	checked	solved	index	2198	3270	768	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	40	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	40	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	40	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	41	base	checked	solved	leaf	132125	134703	960	0	0	1	153	0	0	0	0	0	(+ (- (length xs) (+ y y)) -1)	nil
+call	41	spent	checked	solved	leaf	132125	134703	960	0	0	1	153	0	0	0	0	0	(+ (- (length xs) (+ y y)) -1)	nil
+call	41	review	checked	solved	leaf	132125	134703	960	0	0	1	153	0	0	0	0	0	(+ (- (length xs) (+ y y)) -1)	nil
+fold	41	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	41	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	41	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+each	41	base	checked	solved	scan	2374354	2387551	6854	0	0	1	854	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) (+ v1 v1)) -1)) xs)	nil
+each	41	spent	checked	solved	scan	2374354	2387551	6854	0	0	1	854	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) (+ v1 v1)) -1)) xs)	nil
+each	41	review	checked	solved	scan	2374354	2387551	6854	0	0	1	854	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) (+ v1 v1)) -1)) xs)	nil
+call	42	base	checked	solved	leaf	5324	6179	576	0	0	1	12	0	0	0	0	0	(* (at xs 1) -1)	nil
+call	42	spent	checked	solved	leaf	5324	6179	576	0	0	1	12	0	0	0	0	0	(* (at xs 1) -1)	nil
+call	42	review	checked	solved	leaf	5324	6179	576	0	0	1	12	0	0	0	0	0	(* (at xs 1) -1)	nil
+fold	42	base	checked	solved	leaf	199779	205337	1432	0	0	1	127	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+fold	42	spent	checked	solved	leaf	199779	205337	1432	0	0	1	127	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+fold	42	review	checked	solved	leaf	199779	205337	1432	0	0	1	127	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+each	42	base	checked	solved	tabulate	25248	29690	4458	0	0	1	10	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+each	42	spent	checked	solved	tabulate	25248	29690	4458	0	0	1	10	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+each	42	review	checked	solved	tabulate	25248	29690	4458	0	0	1	10	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+call	43	base	checked	solved	leaf	653	1504	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+call	43	spent	checked	solved	leaf	653	1504	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+call	43	review	checked	solved	leaf	653	1504	576	0	0	0	0	0	0	0	0	0	(* (length xs) -1)	nil
+fold	43	base	checked	solved	leaf	188753	194290	1432	0	0	1	114	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+fold	43	spent	checked	solved	leaf	188753	194290	1432	0	0	1	114	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+fold	43	review	checked	solved	leaf	188753	194290	1432	0	0	1	114	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+each	43	base	checked	solved	tabulate	4372	8788	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	43	spent	checked	solved	tabulate	4372	8788	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	43	review	checked	solved	tabulate	4372	8788	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+call	44	base	checked	solved	leaf	166	800	384	0	0	0	0	0	0	0	0	0	(* y -1)	nil
+call	44	spent	checked	solved	leaf	166	800	384	0	0	0	0	0	0	0	0	0	(* y -1)	nil
+call	44	review	checked	solved	leaf	166	800	384	0	0	0	0	0	0	0	0	0	(* y -1)	nil
+fold	44	base	checked	solved	leaf	25125	26421	960	0	0	1	18	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)	nil
+fold	44	spent	checked	solved	leaf	25125	26421	960	0	0	1	18	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)	nil
+fold	44	review	checked	solved	leaf	25125	26421	960	0	0	1	18	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)	nil
+each	44	base	checked	solved	scan	4538	7549	2972	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+each	44	spent	checked	solved	scan	4538	7549	2972	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+each	44	review	checked	solved	scan	4538	7549	2972	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+call	45	base	checked	solved	leaf	72908	73987	768	0	0	1	145	0	0	0	0	0	(+ (- y (at xs 1)) 1)	nil
+call	45	spent	checked	solved	leaf	72908	73987	768	0	0	1	145	0	0	0	0	0	(+ (- y (at xs 1)) 1)	nil
+call	45	review	checked	solved	leaf	72908	73987	768	0	0	1	145	0	0	0	0	0	(+ (- y (at xs 1)) 1)	nil
+fold	45	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2082	0	0	0	0	0	nil	nil
+fold	45	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2082	0	0	0	0	0	nil	nil
+fold	45	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2082	0	0	0	0	0	nil	nil
+each	45	base	checked	solved	scan	2157346	2162803	5560	0	0	1	930	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)	nil
+each	45	spent	checked	solved	scan	2157346	2162803	5560	0	0	1	930	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)	nil
+each	45	review	checked	solved	scan	2157346	2162803	5560	0	0	1	930	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)	nil
+call	46	base	checked	solved	leaf	68352	70495	768	0	0	1	138	0	0	0	0	0	(+ (+ y (at xs 1)) -1)	nil
+call	46	spent	checked	solved	leaf	68352	70495	768	0	0	1	138	0	0	0	0	0	(+ (+ y (at xs 1)) -1)	nil
+call	46	review	checked	solved	leaf	68352	70495	768	0	0	1	138	0	0	0	0	0	(+ (+ y (at xs 1)) -1)	nil
+fold	46	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	46	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	46	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	46	base	checked	solved	scan	2024475	2035288	5560	0	0	1	756	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+each	46	spent	checked	solved	scan	2024475	2035288	5560	0	0	1	756	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+each	46	review	checked	solved	scan	2024475	2035288	5560	0	0	1	756	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+call	47	base	checked	solved	leaf	74822	75900	768	0	0	1	150	0	0	0	0	0	(+ (- y (at xs 0)) -1)	nil
+call	47	spent	checked	solved	leaf	74822	75900	768	0	0	1	150	0	0	0	0	0	(+ (- y (at xs 0)) -1)	nil
+call	47	review	checked	solved	leaf	74822	75900	768	0	0	1	150	0	0	0	0	0	(+ (- y (at xs 0)) -1)	nil
+fold	47	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1971	0	0	0	0	0	nil	nil
+fold	47	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1971	0	0	0	0	0	nil	nil
+fold	47	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1971	0	0	0	0	0	nil	nil
+each	47	base	checked	solved	scan	1807066	1812520	5560	0	0	1	468	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+each	47	spent	checked	solved	scan	1807066	1812520	5560	0	0	1	468	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+each	47	review	checked	solved	scan	1807066	1812520	5560	0	0	1	468	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+call	48	base	checked	solved	leaf	101880	107209	768	0	0	1	151	0	0	0	0	0	(+ y (+ y (at xs 0)))	nil
+call	48	spent	checked	solved	leaf	101880	107209	768	0	0	1	151	0	0	0	0	0	(+ y (+ y (at xs 0)))	nil
+call	48	review	checked	solved	leaf	101880	107209	768	0	0	1	151	0	0	0	0	0	(+ y (+ y (at xs 0)))	nil
+fold	48	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	48	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	48	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	48	base	checked	solved	scan	2148040	2174883	5560	0	0	1	760	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)	nil
+each	48	spent	checked	solved	scan	2148040	2174883	5560	0	0	1	760	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)	nil
+each	48	review	checked	solved	scan	2148040	2174883	5560	0	0	1	760	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)	nil
+call	49	base	checked	solved	leaf	100074	105202	960	0	0	1	152	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+call	49	spent	checked	solved	leaf	100074	105202	960	0	0	1	152	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+call	49	review	checked	solved	leaf	100074	105202	960	0	0	1	152	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+fold	49	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	49	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	49	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	49	base	checked	solved	scan	1723898	1750101	6854	0	0	1	739	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+each	49	spent	checked	solved	scan	1723898	1750101	6854	0	0	1	739	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+each	49	review	checked	solved	scan	1723898	1750101	6854	0	0	1	739	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+call	50	base	checked	solved	leaf	1605432	1613127	960	0	0	1	1780	0	0	0	0	0	(+ y (+ (at xs 1) (at xs 1)))	nil
+call	50	spent	checked	solved	leaf	1605432	1613127	960	0	0	1	1780	0	0	0	0	0	(+ y (+ (at xs 1) (at xs 1)))	nil
+call	50	review	checked	solved	leaf	1605432	1613127	960	0	0	1	1780	0	0	0	0	0	(+ y (+ (at xs 1) (at xs 1)))	nil
+fold	50	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	50	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	50	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	50	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1016	0	0	0	0	0	nil	nil
+each	50	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1016	0	0	0	0	0	nil	nil
+each	50	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1016	0	0	0	0	0	nil	nil
+call	51	base	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+call	51	spent	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+call	51	review	checked	solved	leaf	1069032	1072042	1152	0	0	1	1309	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) 1)	nil
+fold	51	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	51	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+fold	51	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1965	0	0	0	0	0	nil	nil
+each	51	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	51	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+each	51	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	922	0	0	0	0	0	nil	nil
+call	52	base	checked	solved	leaf	9614	11751	768	0	0	1	17	0	0	0	0	0	(* (+ 1 (length xs)) -1)	nil
+call	52	spent	checked	solved	leaf	9614	11751	768	0	0	1	17	0	0	0	0	0	(* (+ 1 (length xs)) -1)	nil
+call	52	review	checked	solved	leaf	9614	11751	768	0	0	1	17	0	0	0	0	0	(* (+ 1 (length xs)) -1)	nil
+fold	52	base	checked	solved	leaf	181783	194100	1624	0	0	1	111	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))	nil
+fold	52	spent	checked	solved	leaf	181783	194100	1624	0	0	1	111	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))	nil
+fold	52	review	checked	solved	leaf	181783	194100	1624	0	0	1	111	0	0	0	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (+ 1 (length xs)) (- 0 (+ 1 (length xs))))	nil
+each	52	base	checked	solved	tabulate	11412	22623	5752	0	0	1	4	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))	nil
+each	52	spent	checked	solved	tabulate	11412	22623	5752	0	0	1	4	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))	nil
+each	52	review	checked	solved	tabulate	11412	22623	5752	0	0	1	4	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (+ (length xs) 1) -1)))	nil
+call	53	base	checked	solved	index	298	931	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+call	53	spent	checked	solved	index	298	931	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+call	53	review	checked	solved	index	298	931	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	53	base	checked	solved	index	236	869	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	53	spent	checked	solved	index	236	869	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	53	review	checked	solved	index	236	869	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+each	53	base	checked	solved	tabulate	3393	6613	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+each	53	spent	checked	solved	tabulate	3393	6613	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+each	53	review	checked	solved	tabulate	3393	6613	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+call	54	base	checked	solved	leaf	10979	13115	768	0	0	1	19	0	0	0	0	0	(+ (length xs) (* y y))	nil
+call	54	spent	checked	solved	leaf	10979	13115	768	0	0	1	19	0	0	0	0	0	(+ (length xs) (* y y))	nil
+call	54	review	checked	solved	leaf	10979	13115	768	0	0	1	19	0	0	0	0	0	(+ (length xs) (* y y))	nil
+fold	54	base	checked	solved	fold	1745157	1750618	5560	0	0	1	1319	1	1	17803	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+fold	54	spent	checked	solved	fold	1892070	1897531	5560	0	0	1	1319	1	1	164716	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+fold	54	review	checked	solved	fold	1892070	1897531	5560	0	0	1	1319	1	1	164716	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+each	54	base	checked	solved	scan	72516	83285	5560	0	0	1	62	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+each	54	spent	checked	solved	scan	72516	83285	5560	0	0	1	62	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+each	54	review	checked	solved	scan	72516	83285	5560	0	0	1	62	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+call	55	base	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+call	55	spent	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+call	55	review	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+fold	55	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1958	0	0	0	0	0	nil	nil
+fold	55	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1958	0	0	0	0	0	nil	nil
+fold	55	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1958	0	0	0	0	0	nil	nil
+each	55	base	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	55	spent	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	55	review	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+call	56	base	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	56	spent	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	56	review	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+fold	56	base	checked	solved	fold	1836429	1841876	5560	0	0	1	1405	1	1	37927	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (+ 1 1)))) xs)	nil
+fold	56	spent	checked	solved	fold	1931180	1936627	5560	0	0	1	1405	1	1	132678	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (+ 1 1)))) xs)	nil
+fold	56	review	checked	solved	fold	1931180	1936627	5560	0	0	1	1405	1	1	132678	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 (+ 1 1)))) xs)	nil
+each	56	base	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	56	spent	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	56	review	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	57	base	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	57	spent	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+call	57	review	checked	solved	leaf	69840	71981	768	0	0	1	147	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+fold	57	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	57	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+fold	57	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1964	0	0	0	0	0	nil	nil
+each	57	base	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	57	spent	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	57	review	checked	solved	scan	1953888	1964691	5560	0	0	1	742	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+call	58	base	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+call	58	spent	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+call	58	review	checked	solved	leaf	73236	74313	768	0	0	1	149	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+fold	58	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	58	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+fold	58	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1966	0	0	0	0	0	nil	nil
+each	58	base	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	58	spent	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	58	review	checked	solved	scan	1849298	1854745	5560	0	0	1	582	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+call	59	base	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+call	59	spent	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+call	59	review	checked	solved	leaf	9973	12112	768	0	0	1	16	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+fold	59	base	checked	solved	fold	137639	141873	4266	0	0	1	89	1	1	8814	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+fold	59	spent	checked	solved	fold	155646	159880	4266	0	0	1	89	1	1	26821	0	1	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+fold	59	review	checked	solved	fold	155646	159880	4266	0	0	1	89	1	1	26821	0	1	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+each	59	base	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	59	spent	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	59	review	checked	solved	scan	82032	92815	5560	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+call	60	base	checked	solved	leaf	692	1543	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+call	60	spent	checked	solved	leaf	692	1543	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+call	60	review	checked	solved	leaf	692	1543	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+fold	60	base	checked	solved	leaf	371	1222	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+fold	60	spent	checked	solved	leaf	371	1222	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+fold	60	review	checked	solved	leaf	371	1222	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+each	60	base	checked	solved	tabulate	4300	8716	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (length xs) 1)))	nil
+each	60	spent	checked	solved	tabulate	4300	8716	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (length xs) 1)))	nil
+each	60	review	checked	solved	tabulate	4300	8716	4458	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (length xs) 1)))	nil
+call	61	base	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	61	spent	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+call	61	review	checked	solved	leaf	9928	11002	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+fold	61	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+fold	61	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+fold	61	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+each	61	base	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	61	spent	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	61	review	checked	solved	scan	79645	85072	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	62	base	checked	solved	leaf	68506	70649	768	0	0	1	140	0	0	0	0	0	(* (+ y (at xs 1)) -1)	nil
+call	62	spent	checked	solved	leaf	68506	70649	768	0	0	1	140	0	0	0	0	0	(* (+ y (at xs 1)) -1)	nil
+call	62	review	checked	solved	leaf	68506	70649	768	0	0	1	140	0	0	0	0	0	(* (+ y (at xs 1)) -1)	nil
+fold	62	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1687	0	0	0	0	0	nil	nil
+fold	62	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1687	0	0	0	0	0	nil	nil
+fold	62	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1687	0	0	0	0	0	nil	nil
+each	62	base	checked	solved	scan	1847427	1858240	5560	0	0	1	603	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 1)) -1)) xs)	nil
+each	62	spent	checked	solved	scan	1847427	1858240	5560	0	0	1	603	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 1)) -1)) xs)	nil
+each	62	review	checked	solved	scan	1847427	1858240	5560	0	0	1	603	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 1)) -1)) xs)	nil
+call	63	base	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	63	spent	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+call	63	review	checked	solved	leaf	10152	11226	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+fold	63	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+fold	63	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+fold	63	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	2057	0	0	0	0	0	nil	nil
+each	63	base	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	63	spent	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	63	review	checked	solved	scan	86291	91718	5560	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	64	base	checked	solved	leaf	12906	13980	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 2)	nil
+call	64	spent	checked	solved	leaf	12906	13980	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 2)	nil
+call	64	review	checked	solved	leaf	12906	13980	768	0	0	1	17	0	0	0	0	0	(+ (- y (length xs)) 2)	nil
+fold	64	base	checked	solved	fold	26780	29791	2972	0	0	1	35	1	1	3552	0	0	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	64	spent	checked	solved	fold	30208	33219	2972	0	0	1	35	1	1	6980	0	0	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	64	review	checked	solved	fold	30208	33219	2972	0	0	1	35	1	1	6980	0	0	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+each	64	base	checked	solved	scan	147372	152799	5560	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+each	64	spent	checked	solved	scan	147372	152799	5560	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+each	64	review	checked	solved	scan	147372	152799	5560	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+call	65	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	65	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	65	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	65	base	checked	solved	fold	1154196	1158443	4266	0	0	1	361	1	1	4814	0	0	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)	nil
+fold	65	spent	checked	solved	fold	1251728	1255975	4266	0	0	1	361	1	1	102346	0	0	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)	nil
+fold	65	review	checked	solved	fold	1251728	1255975	4266	0	0	1	361	1	1	102346	0	0	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)	nil
+each	65	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	65	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	65	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	66	base	miss	underdetermined	leaf	9463	10540	1342	0	12	1	13	0	0	0	0	0	(if (< 0 y) y (length xs))	(if (< 1 y) y (length xs))
+call	66	spent	miss	underdetermined	leaf	9463	10540	1342	0	12	1	13	0	0	0	0	0	(if (< 0 y) y (length xs))	(if (< 1 y) y (length xs))
+call	66	review	miss	underdetermined	leaf	9463	10540	1342	0	12	1	13	0	0	0	0	0	(if (< 0 y) y (length xs))	(if (< 1 y) y (length xs))
+fold	66	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1943	0	0	0	0	0	nil	nil
+fold	66	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1943	0	0	0	0	0	nil	nil
+fold	66	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1943	0	0	0	0	0	nil	nil
+each	66	base	checked	solved	scan	115419	120270	4942	0	0	1	60	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+each	66	spent	checked	solved	scan	115419	120270	4942	0	0	1	60	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+each	66	review	checked	solved	scan	115419	120270	4942	0	0	1	60	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+call	67	base	checked	solved	leaf	14995	16076	790	0	0	1	10	0	0	0	0	0	(if (< (length xs) y) (length xs) y)	nil
+call	67	spent	checked	solved	leaf	14995	16076	790	0	0	1	10	0	0	0	0	0	(if (< (length xs) y) (length xs) y)	nil
+call	67	review	checked	solved	leaf	14995	16076	790	0	0	1	10	0	0	0	0	0	(if (< (length xs) y) (length xs) y)	nil
+fold	67	base	wrong	solved	fold	985467	990096	4458	2	0	4	352	1	1	5682	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+fold	67	spent	wrong	solved	fold	1020197	1024826	4458	2	0	4	352	1	1	23046	1	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+fold	67	review	wrong	solved	fold	1020197	1029217	4458	2	0	4	352	1	1	23046	1	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+each	67	base	checked	solved	scan	268670	274138	5675	0	0	1	77	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) (length xs) v1)) xs)	nil
+each	67	spent	checked	solved	scan	268670	274138	5675	0	0	1	77	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) (length xs) v1)) xs)	nil
+each	67	review	checked	solved	scan	268670	274138	5675	0	0	1	77	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) (length xs) v1)) xs)	nil
+call	68	base	checked	solved	leaf	10855	11827	665	0	0	1	12	0	0	0	0	0	(if (< y 1) (at xs 1) 0)	nil
+call	68	spent	checked	solved	leaf	10855	11827	665	0	0	1	12	0	0	0	0	0	(if (< y 1) (at xs 1) 0)	nil
+call	68	review	checked	solved	leaf	10855	11827	665	0	0	1	12	0	0	0	0	0	(if (< y 1) (at xs 1) 0)	nil
+fold	68	base	wrong	solved	leaf	97	513	192	6	0	0	0	0	0	0	0	0	0	nil
+fold	68	spent	wrong	solved	leaf	97	513	192	6	0	0	0	0	0	0	0	0	0	nil
+fold	68	review	wrong	solved	leaf	97	513	192	6	0	0	0	0	0	0	0	0	0	nil
+each	68	base	checked	solved	scan	131713	136598	4942	0	0	1	42	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 1) 0)) xs)	nil
+each	68	spent	checked	solved	scan	131713	136598	4942	0	0	1	42	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 1) 0)) xs)	nil
+each	68	review	checked	solved	scan	131713	136598	4942	0	0	1	42	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 1) 0)) xs)	nil
+call	69	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	69	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	69	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	69	base	checked	solved	fold	1191287	1195493	4266	0	0	1	405	1	1	1887	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	69	spent	checked	solved	fold	1267449	1271655	4266	0	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	69	review	checked	solved	fold	1267449	1271655	4266	0	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+each	69	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	69	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	69	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	70	base	checked	solved	leaf	9833	10812	689	0	0	1	13	0	0	0	0	0	(if (< y 0) y (length xs))	nil
+call	70	spent	checked	solved	leaf	9833	10812	689	0	0	1	13	0	0	0	0	0	(if (< y 0) y (length xs))	nil
+call	70	review	checked	solved	leaf	9833	10812	689	0	0	1	13	0	0	0	0	0	(if (< y 0) y (length xs))	nil
+fold	70	base	wrong	solved	fold	1018386	1023015	4458	31	0	4	373	1	1	5955	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	nil
+fold	70	spent	wrong	solved	fold	1038074	1042703	4458	31	0	4	373	1	1	15794	1	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	nil
+fold	70	review	miss	underdetermined	fold	1038074	1042754	8916	31	11	4	373	1	1	15794	1	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+each	70	base	checked	solved	scan	103797	108648	4957	0	0	1	58	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) v1 (length xs))) xs)	nil
+each	70	spent	checked	solved	scan	103797	108648	4957	0	0	1	58	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) v1 (length xs))) xs)	nil
+each	70	review	checked	solved	scan	103797	108648	4957	0	0	1	58	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) v1 (length xs))) xs)	nil
+call	71	base	checked	solved	leaf	22053	23120	768	0	0	1	21	0	0	0	0	0	(if (< (length xs) y) y 1)	nil
+call	71	spent	checked	solved	leaf	22053	23120	768	0	0	1	21	0	0	0	0	0	(if (< (length xs) y) y 1)	nil
+call	71	review	checked	solved	leaf	22053	23120	768	0	0	1	21	0	0	0	0	0	(if (< (length xs) y) y 1)	nil
+fold	71	base	wrong	solved	leaf	2332107	2335965	1548	16	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+fold	71	spent	wrong	solved	leaf	2332107	2335965	1548	16	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+fold	71	review	wrong	solved	leaf	2332107	2335965	1548	16	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+each	71	base	checked	solved	scan	261626	267038	5560	0	0	1	94	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+each	71	spent	checked	solved	scan	261626	267038	5560	0	0	1	94	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+each	71	review	checked	solved	scan	261626	267038	5560	0	0	1	94	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+call	72	base	miss	underdetermined	leaf	177075	178322	1536	0	19	3	103	0	0	0	0	0	(if (= y (at xs 0)) 0 y)	(if (= 1 (at xs 1)) 0 y)
+call	72	spent	miss	underdetermined	leaf	177075	178322	1536	0	19	3	103	0	0	0	0	0	(if (= y (at xs 0)) 0 y)	(if (= 1 (at xs 1)) 0 y)
+call	72	review	miss	underdetermined	leaf	177075	178322	1536	0	19	3	103	0	0	0	0	0	(if (= y (at xs 0)) 0 y)	(if (= 1 (at xs 1)) 0 y)
+fold	72	base	wrong	solved	index	2198	3270	768	5	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	72	spent	wrong	solved	index	2198	3270	768	5	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	72	review	wrong	solved	index	2198	3270	768	5	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	72	base	miss	unsolved	tabulate	5000000	5000000	0	0	0	1	881	0	0	0	0	0	nil	nil
+each	72	spent	miss	unsolved	tabulate	5000000	5000000	0	0	0	1	881	0	0	0	0	0	nil	nil
+each	72	review	miss	unsolved	tabulate	5000000	5000000	0	0	0	1	881	0	0	0	0	0	nil	nil
+call	73	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	73	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	73	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	73	base	wrong	solved	index	2198	3270	768	11	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	73	spent	wrong	solved	index	2198	3270	768	11	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	73	review	wrong	solved	index	2198	3270	768	11	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	73	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	73	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	73	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	74	base	checked	solved	index	323	956	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+call	74	spent	checked	solved	index	323	956	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+call	74	review	checked	solved	index	323	956	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	74	base	checked	solved	index	261	894	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	74	spent	checked	solved	index	261	894	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	74	review	checked	solved	index	261	894	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+each	74	base	checked	solved	tabulate	3501	6721	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))	nil
+each	74	spent	checked	solved	tabulate	3501	6721	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))	nil
+each	74	review	checked	solved	tabulate	3501	6721	3164	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))	nil
+call	75	base	wrong	solved	leaf	10007	10962	679	12	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+call	75	spent	wrong	solved	leaf	10007	10962	679	12	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+call	75	review	wrong	solved	leaf	10007	10962	679	12	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+fold	75	base	wrong	solved	fold	1000798	1005427	4458	3	0	4	370	1	1	47	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)	nil
+fold	75	spent	wrong	solved	fold	1016120	1020749	4458	3	0	4	370	1	1	7712	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)	nil
+fold	75	review	wrong	solved	fold	1016120	1020749	4458	3	0	4	370	1	1	7712	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)	nil
+each	75	base	checked	solved	scan	112173	116817	4818	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)	nil
+each	75	spent	checked	solved	scan	112173	116817	4818	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)	nil
+each	75	review	checked	solved	scan	112173	116817	4818	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)	nil
+call	76	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	76	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	76	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	76	base	checked	solved	fold	729500	738336	4458	0	0	4	355	1	1	4732	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	76	spent	checked	solved	fold	764490	773326	4458	0	0	4	365	1	1	22226	1	1	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	76	review	checked	solved	fold	764490	777717	4458	0	0	4	365	1	1	22226	1	1	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+each	76	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	76	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	76	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	77	base	wrong	solved	leaf	132	548	192	8	0	0	0	0	0	0	0	0	y	nil
+call	77	spent	wrong	solved	leaf	132	548	192	8	0	0	0	0	0	0	0	0	y	nil
+call	77	review	wrong	solved	leaf	132	548	192	8	0	0	0	0	0	0	0	0	y	nil
+fold	77	base	wrong	solved	index	2198	3270	768	6	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	77	spent	wrong	solved	index	2198	3270	768	6	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	77	review	wrong	solved	index	2198	3270	768	6	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	77	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	997	0	0	0	0	0	nil	nil
+each	77	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	997	0	0	0	0	0	nil	nil
+each	77	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	997	0	0	0	0	0	nil	nil
+call	78	base	checked	solved	leaf	188365	189437	768	0	0	3	169	0	0	0	0	0	(if (< (at xs 0) 0) 1 y)	nil
+call	78	spent	checked	solved	leaf	188365	189437	768	0	0	3	169	0	0	0	0	0	(if (< (at xs 0) 0) 1 y)	nil
+call	78	review	checked	solved	leaf	188365	189437	768	0	0	3	169	0	0	0	0	0	(if (< (at xs 0) 0) 1 y)	nil
+fold	78	base	wrong	solved	fold	1191287	1195493	4266	11	0	1	405	1	1	1887	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	78	spent	wrong	solved	fold	1267449	1271655	4266	11	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	78	review	wrong	solved	fold	1267449	1271655	4266	11	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+each	78	base	checked	solved	scan	2611657	2628410	6196	0	0	1	618	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 0) (/ 1 v0) v1)) xs)	nil
+each	78	spent	checked	solved	scan	2611657	2628410	6196	0	0	1	618	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 0) (/ 1 v0) v1)) xs)	nil
+each	78	review	checked	solved	scan	2611657	2628410	6196	0	0	1	618	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 0) (/ 1 v0) v1)) xs)	nil
+call	79	base	wrong	solved	leaf	180	812	384	12	0	0	0	0	0	0	0	0	(length xs)	nil
+call	79	spent	wrong	solved	leaf	180	812	384	12	0	0	0	0	0	0	0	0	(length xs)	nil
+call	79	review	wrong	solved	leaf	180	812	384	12	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	79	base	miss	solved-with-residual	leaf	5000000	5001770	1276	85	0	3	659	0	0	0	0	0	(try (at xs (- (length xs) (at xs 0))) (length xs))	nil
+fold	79	spent	miss	solved-with-residual	leaf	5000000	5001770	1276	85	0	3	659	0	0	0	0	0	(try (at xs (- (length xs) (at xs 0))) (length xs))	nil
+fold	79	review	miss	solved-with-residual	leaf	5000000	5001770	1276	85	0	3	659	0	0	0	0	0	(try (at xs (- (length xs) (at xs 0))) (length xs))	nil
+each	79	base	checked	solved	scan	106927	117486	5494	0	0	1	54	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)	nil
+each	79	spent	checked	solved	scan	106927	117486	5494	0	0	1	54	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)	nil
+each	79	review	checked	solved	scan	106927	117486	5494	0	0	1	54	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)	nil
+call	80	base	wrong	solved	index	298	931	384	12	0	0	0	0	0	0	0	0	(at xs 0)	nil
+call	80	spent	wrong	solved	index	298	931	384	12	0	0	0	0	0	0	0	0	(at xs 0)	nil
+call	80	review	wrong	solved	index	298	931	384	12	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	80	base	checked	solved	fold	712957	717407	4458	0	0	4	276	1	1	4340	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+fold	80	spent	checked	solved	fold	734536	738986	4458	0	0	4	276	1	1	25919	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+fold	80	review	checked	solved	fold	734536	738986	4458	0	0	4	276	1	1	25919	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+each	80	base	checked	solved	scan	376957	387536	5494	0	0	2	194	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+each	80	spent	checked	solved	scan	376957	387536	5494	0	0	2	194	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+each	80	review	checked	solved	scan	376957	387536	5494	0	0	2	194	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+call	81	base	checked	solved	leaf	201891	202967	768	0	0	3	170	0	0	0	0	0	(if (< (at xs 0) y) 0 y)	nil
+call	81	spent	checked	solved	leaf	201891	202967	768	0	0	3	170	0	0	0	0	0	(if (< (at xs 0) y) 0 y)	nil
+call	81	review	checked	solved	leaf	201891	202967	768	0	0	3	170	0	0	0	0	0	(if (< (at xs 0) y) 0 y)	nil
+fold	81	base	miss	underdetermined	leaf	1835941	1836766	3660	62	58	1	587	0	0	0	0	0	(if (< (length xs) (at xs 0)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))	(if (= 1 (- (length xs) 1)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))
+fold	81	spent	miss	underdetermined	leaf	1835941	1836766	3660	62	58	1	587	0	0	0	0	0	(if (< (length xs) (at xs 0)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))	(if (= 1 (- (length xs) 1)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))
+fold	81	review	miss	underdetermined	leaf	1835941	1836766	3660	62	58	1	587	0	0	0	0	0	(if (< (length xs) (at xs 0)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))	(if (= 1 (- (length xs) 1)) (length xs) (- (mod 1 (at xs (- (length xs) 1))) 1))
+each	81	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1018	0	0	0	0	0	nil	nil
+each	81	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1018	0	0	0	0	0	nil	nil
+each	81	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1018	0	0	0	0	0	nil	nil
+call	82	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	82	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	82	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	82	base	wrong	solved	leaf	19613	21828	794	26	0	1	6	0	0	0	0	0	(if (= 0 (at xs 1)) (- 1 (length xs)) 1)	nil
+fold	82	spent	wrong	solved	leaf	19613	21828	794	26	0	1	6	0	0	0	0	0	(if (= 0 (at xs 1)) (- 1 (length xs)) 1)	nil
+fold	82	review	wrong	solved	leaf	19613	21828	794	26	0	1	6	0	0	0	0	0	(if (= 0 (at xs 1)) (- 1 (length xs)) 1)	nil
+each	82	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	82	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	82	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	83	base	checked	solved	leaf	10943	12695	586	0	0	1	12	0	0	0	0	0	(if (= y 0) (length xs) y)	nil
+call	83	spent	checked	solved	leaf	10943	12695	586	0	0	1	12	0	0	0	0	0	(if (= y 0) (length xs) y)	nil
+call	83	review	checked	solved	leaf	10943	12695	586	0	0	1	12	0	0	0	0	0	(if (= y 0) (length xs) y)	nil
+fold	83	base	wrong	solved	index	2198	3270	768	15	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	83	spent	wrong	solved	index	2198	3270	768	15	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+fold	83	review	wrong	solved	index	2198	3270	768	15	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	83	base	checked	solved	scan	191905	200508	4339	0	0	1	72	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (length xs) v1)) xs)	nil
+each	83	spent	checked	solved	scan	191905	200508	4339	0	0	1	72	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (length xs) v1)) xs)	nil
+each	83	review	checked	solved	scan	191905	200508	4339	0	0	1	72	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (length xs) v1)) xs)	nil
+call	84	base	miss	underdetermined	leaf	186595	187953	1536	0	9	3	168	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)	(if (< 1 (at xs 0)) y 1)
+call	84	spent	miss	underdetermined	leaf	186595	187953	1536	0	9	3	168	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)	(if (< 1 (at xs 0)) y 1)
+call	84	review	miss	underdetermined	leaf	186595	187953	1536	0	9	3	168	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)	(if (< 1 (at xs 0)) y 1)
+fold	84	base	checked	solved	fold	1180584	1184797	4266	0	0	1	392	1	1	6016	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)	nil
+fold	84	spent	checked	solved	fold	1240957	1245170	4266	0	0	1	392	1	1	66389	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)	nil
+fold	84	review	checked	solved	fold	1240957	1245170	4266	0	0	1	392	1	1	66389	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)	nil
+each	84	base	checked	solved	scan	2481494	2498483	6243	0	0	1	611	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 1) (/ 1 v0) v1)) xs)	nil
+each	84	spent	checked	solved	scan	2481494	2498483	6243	0	0	1	611	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 1) (/ 1 v0) v1)) xs)	nil
+each	84	review	checked	solved	scan	2481494	2498483	6243	0	0	1	611	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< (at xs 0) 1) (/ 1 v0) v1)) xs)	nil
+call	85	base	checked	solved	leaf	191277	192353	768	0	0	3	168	0	0	0	0	0	(if (< y (at xs 0)) 1 y)	nil
+call	85	spent	checked	solved	leaf	191277	192353	768	0	0	3	168	0	0	0	0	0	(if (< y (at xs 0)) 1 y)	nil
+call	85	review	checked	solved	leaf	191277	192353	768	0	0	3	168	0	0	0	0	0	(if (< y (at xs 0)) 1 y)	nil
+fold	85	base	wrong	solved	leaf	2332107	2335965	1548	13	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+fold	85	spent	wrong	solved	leaf	2332107	2335965	1548	13	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+fold	85	review	wrong	solved	leaf	2332107	2335965	1548	13	0	3	380	0	0	0	0	0	(if (< 1 (- (at xs (- (length xs) 1)) 1)) (at xs (- (length xs) 1)) 1)	nil
+each	85	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1024	0	0	0	0	0	nil	nil
+each	85	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1024	0	0	0	0	0	nil	nil
+each	85	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1024	0	0	0	0	0	nil	nil
+call	86	base	miss	underdetermined	leaf	181471	186525	2550	0	49	1	175	0	0	0	0	0	(if (< 1 (+ y (length xs))) (- 1 (length xs)) 1)	(if (< (at xs 0) (length xs)) (- 1 (length xs)) 1)
+call	86	spent	miss	underdetermined	leaf	181471	186525	2550	0	49	1	175	0	0	0	0	0	(if (< 1 (+ y (length xs))) (- 1 (length xs)) 1)	(if (< (at xs 0) (length xs)) (- 1 (length xs)) 1)
+call	86	review	miss	underdetermined	leaf	181471	186525	2550	0	49	1	175	0	0	0	0	0	(if (< 1 (+ y (length xs))) (- 1 (length xs)) 1)	(if (< (at xs 0) (length xs)) (- 1 (length xs)) 1)
+fold	86	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1633	0	0	0	0	0	nil	nil
+fold	86	spent	miss	unsolved	nil	5000000	5000000	0	0	0	1	1633	0	0	0	0	0	nil	nil
+fold	86	review	miss	unsolved	nil	5000000	5000000	0	0	0	1	1633	0	0	0	0	0	nil	nil
+each	86	base	checked	solved	scan	3916921	3951657	8980	0	0	1	891	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (+ v1 (length xs))) (- 1 (length xs)) 1)) xs)	nil
+each	86	spent	checked	solved	scan	3916921	3951657	8980	0	0	1	891	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (+ v1 (length xs))) (- 1 (length xs)) 1)) xs)	nil
+each	86	review	checked	solved	scan	3916921	3951657	8980	0	0	1	891	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (+ v1 (length xs))) (- 1 (length xs)) 1)) xs)	nil
+call	87	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	87	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	87	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	87	base	wrong	solved	fold	1191287	1195493	4266	13	0	1	405	1	1	1887	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	87	spent	wrong	solved	fold	1267449	1271655	4266	13	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+fold	87	review	wrong	solved	fold	1267449	1271655	4266	13	0	1	405	1	1	78049	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+each	87	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	87	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	87	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	88	base	checked	solved	leaf	9805	11902	758	0	0	1	13	0	0	0	0	0	(if (= y 0) 1 (at xs 0))	nil
+call	88	spent	checked	solved	leaf	9805	11902	758	0	0	1	13	0	0	0	0	0	(if (= y 0) 1 (at xs 0))	nil
+call	88	review	checked	solved	leaf	9805	11902	758	0	0	1	13	0	0	0	0	0	(if (= y 0) 1 (at xs 0))	nil
+fold	88	base	wrong	solved	leaf	989662	992698	1152	60	0	1	585	0	0	0	0	0	(try (at xs (/ 0 (mod 1 (at xs 0)))) 1)	nil
+fold	88	spent	wrong	solved	leaf	989662	992698	1152	60	0	1	585	0	0	0	0	0	(try (at xs (/ 0 (mod 1 (at xs 0)))) 1)	nil
+fold	88	review	wrong	solved	leaf	989662	992698	1152	60	0	1	585	0	0	0	0	0	(try (at xs (/ 0 (mod 1 (at xs 0)))) 1)	nil
+each	88	base	checked	solved	scan	111025	121558	5487	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (at xs 0))) xs)	nil
+each	88	spent	checked	solved	scan	111025	121558	5487	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (at xs 0))) xs)	nil
+each	88	review	checked	solved	scan	111025	121558	5487	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (at xs 0))) xs)	nil
+call	89	base	checked	solved	leaf	7879	8824	655	0	0	1	2	0	0	0	0	0	(if (< y 0) (at xs 0) y)	nil
+call	89	spent	checked	solved	leaf	7879	8824	655	0	0	1	2	0	0	0	0	0	(if (< y 0) (at xs 0) y)	nil
+call	89	review	checked	solved	leaf	7879	8824	655	0	0	1	2	0	0	0	0	0	(if (< y 0) (at xs 0) y)	nil
+fold	89	base	miss	underdetermined	fold	442617	447601	8724	0	3	4	103	1	1	26	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	89	spent	miss	underdetermined	fold	452610	457594	8724	0	3	4	103	1	1	10017	2	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	89	review	miss	underdetermined	fold	452610	457877	8916	0	3	4	103	1	1	10017	2	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	89	base	checked	solved	scan	396287	401033	4869	0	0	2	181	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (at xs 0) v1)) xs)	nil
+each	89	spent	checked	solved	scan	396287	401033	4869	0	0	2	181	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (at xs 0) v1)) xs)	nil
+each	89	review	checked	solved	scan	396287	401033	4869	0	0	2	181	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (at xs 0) v1)) xs)	nil
+call	90	base	wrong	solved	leaf	9773	10735	679	12	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+call	90	spent	wrong	solved	leaf	9773	10735	679	12	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+call	90	review	wrong	solved	leaf	9773	10735	679	12	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+fold	90	base	wrong	solved	leaf	23262	24602	960	21	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+fold	90	spent	wrong	solved	leaf	23262	24602	960	21	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+fold	90	review	wrong	solved	leaf	23262	24602	960	21	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+each	90	base	checked	solved	scan	111039	115724	4818	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (at xs 1) 1)) xs)	nil
+each	90	spent	checked	solved	scan	111039	115724	4818	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (at xs 1) 1)) xs)	nil
+each	90	review	checked	solved	scan	111039	115724	4818	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (at xs 1) 1)) xs)	nil
+call	91	base	checked	solved	leaf	78683	79886	882	0	0	1	40	0	0	0	0	0	(if (< 1 (at xs 1)) y (at xs 1))	nil
+call	91	spent	checked	solved	leaf	78683	79886	882	0	0	1	40	0	0	0	0	0	(if (< 1 (at xs 1)) y (at xs 1))	nil
+call	91	review	checked	solved	leaf	78683	79886	882	0	0	1	40	0	0	0	0	0	(if (< 1 (at xs 1)) y (at xs 1))	nil
+fold	91	base	checked	solved	fold	867309	871749	4458	0	0	4	410	1	1	26	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)	nil
+fold	91	spent	checked	solved	fold	871202	875642	4458	0	0	4	413	1	1	3140	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)	nil
+fold	91	review	checked	solved	fold	871202	875642	4458	0	0	4	413	1	1	3140	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)	nil
+each	91	base	miss	unsolved	nil	5000000	5000000	0	0	0	2	1178	1	1	52	0	0	nil	nil
+each	91	spent	miss	unsolved	nil	5000000	5000000	0	0	0	2	1178	1	1	80348	1	0	nil	nil
+each	91	review	miss	unsolved	nil	5000000	5000000	0	0	0	2	1178	1	1	80348	1	0	nil	nil
+call	92	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	92	spent	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+call	92	review	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	92	base	checked	solved	fold	935350	948342	4458	0	0	4	355	1	1	4760	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+fold	92	spent	checked	solved	fold	975094	988086	4458	0	0	4	355	1	1	24635	1	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+fold	92	review	checked	solved	fold	975094	992477	4458	0	0	4	355	1	1	24635	1	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+each	92	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	92	spent	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+each	92	review	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	93	base	miss	solved-with-residual	leaf	13423	13838	192	13	0	1	2	0	0	0	0	0	y	nil
+call	93	spent	miss	solved-with-residual	leaf	13423	13838	192	13	0	1	2	0	0	0	0	0	y	nil
+call	93	review	miss	solved-with-residual	leaf	13423	13838	192	13	0	1	2	0	0	0	0	0	y	nil
+fold	93	base	checked	solved	fold	935350	948342	4458	0	0	4	355	1	1	4760	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+fold	93	spent	checked	solved	fold	975094	988086	4458	0	0	4	355	1	1	24635	1	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+fold	93	review	checked	solved	fold	975094	992477	4458	0	0	4	355	1	1	24635	1	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	nil
+each	93	base	checked	solved	tabulate	5000000	5020801	7228	0	0	2	628	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs (if (= 1 (at xs 1)) (at xs (at xs 1)) v0))))	nil
+each	93	spent	checked	solved	tabulate	5000000	5020801	7228	0	0	2	628	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs (if (= 1 (at xs 1)) (at xs (at xs 1)) v0))))	nil
+each	93	review	checked	solved	tabulate	5000000	5020801	7228	0	0	2	628	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs (if (= 1 (at xs 1)) (at xs (at xs 1)) v0))))	nil
+call	94	base	checked	solved	leaf	9604	10546	655	0	0	1	13	0	0	0	0	0	(if (< y 0) (length xs) y)	nil
+call	94	spent	checked	solved	leaf	9604	10546	655	0	0	1	13	0	0	0	0	0	(if (< y 0) (length xs) y)	nil
+call	94	review	checked	solved	leaf	9604	10546	655	0	0	1	13	0	0	0	0	0	(if (< y 0) (length xs) y)	nil
+fold	94	base	miss	underdetermined	fold	442617	447601	8724	3	3	4	103	1	1	26	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	94	spent	miss	underdetermined	fold	452610	457594	8724	3	3	4	103	1	1	10017	2	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	94	review	miss	underdetermined	fold	452610	457877	8916	3	3	4	103	1	1	10017	2	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	94	base	checked	solved	scan	110617	115343	4869	0	0	1	61	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)	nil
+each	94	spent	checked	solved	scan	110617	115343	4869	0	0	1	61	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)	nil
+each	94	review	checked	solved	scan	110617	115343	4869	0	0	1	61	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)	nil
+call	95	base	checked	solved	leaf	9773	10735	679	0	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+call	95	spent	checked	solved	leaf	9773	10735	679	0	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+call	95	review	checked	solved	leaf	9773	10735	679	0	0	1	13	0	0	0	0	0	(if (< y 1) 1 (at xs 1))	nil
+fold	95	base	wrong	solved	leaf	23262	24602	960	23	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+fold	95	spent	wrong	solved	leaf	23262	24602	960	23	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+fold	95	review	wrong	solved	leaf	23262	24602	960	23	0	2	19	0	0	0	0	0	(/ (length xs) (- (length xs) 1))	nil
+each	95	base	checked	solved	scan	111097	115881	4884	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 1))) xs)	nil
+each	95	spent	checked	solved	scan	111097	115881	4884	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 1))) xs)	nil
+each	95	review	checked	solved	scan	111097	115881	4884	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 1))) xs)	nil
+call	96	base	checked	solved	leaf	10007	10962	679	0	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+call	96	spent	checked	solved	leaf	10007	10962	679	0	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+call	96	review	checked	solved	leaf	10007	10962	679	0	0	1	13	0	0	0	0	0	(if (< y 1) y (length xs))	nil
+fold	96	base	wrong	solved	fold	1018386	1023015	4458	6	0	4	373	1	1	5955	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	nil
+fold	96	spent	wrong	solved	fold	1038074	1042703	4458	6	0	4	373	1	1	15794	1	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	nil
+fold	96	review	miss	underdetermined	fold	1038074	1042754	8916	6	29	4	373	1	1	15794	1	0	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+each	96	base	checked	solved	scan	110001	114744	4884	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)	nil
+each	96	spent	checked	solved	scan	110001	114744	4884	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)	nil
+each	96	review	checked	solved	scan	110001	114744	4884	0	0	1	55	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (length xs))) xs)	nil

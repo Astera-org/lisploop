@@ -1,0 +1,19 @@
+
+CAPTURE
+term: (tabulate (length xs) (lambda (i) (+ (at xs i) v0)))
+canonical: (tabulate (length xs) (lambda (v1) (+ (at xs v1) v0)))
+value before: #(11 12 13)
+value after : #(11 12 13)
+
+STALE DEPENDENCY
+f1(0) before: 2
+g1(0) after redefinition: -1
+f1 in scope after g1 redefined: nil
+f1 offered to a bank: (g1)
+f1(0) after: 2
+
+NAMED FUNCTION CONSTANT
+written: (call (:fn inc1 (:fn (:int) :int)) x)
+read back: (call (:fn inc1 (:fn (:int) :int)) x)
+bits with inc1 out of scope: nil
+function constant enters a bank with inc1 out of scope: nil

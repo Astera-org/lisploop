@@ -1,0 +1,191 @@
+codec        TEST-VARIABLE-AND-LITERAL-ROUND-TRIP                       chk=0     fail=1   undef=0   fail  | error: Cannot type (IF (AT TRUE 0)                        FALSE       
+codec        TEST-CODE-LENGTH-NEEDS-AVAILABLE-NAME                      chk=3     fail=2   undef=0   fail  | 
+algebra      TEST-REWRITE-SCOPE-AND-DEFINEDNESS                         chk=10    fail=6   undef=3   fail  | lapsed rule in a retained book
+algebra      TEST-EQUATION-CONTEXT-AND-RECERTIFICATION                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FUNCTION-ROWS is undefined.
+algebra      TEST-INVERSE-EVIDENCE-AND-INTERRUPTION                     chk=7     fail=6   undef=5   fail  | error: invalid number of arguments: 3
+kernel       TEST-TRANSITIVE-LIBRARY-SCOPE                              chk=9     fail=9   undef=4   fail  | expected (BASE-K), got (:ERROR                         "The function L
+kernel       TEST-REPLAY-IS-A-COMPLETE-ANSWER                           chk=6     fail=2   undef=0   fail  | expected :UNSOLVED, got :SOLVED
+kernel       TEST-PERMISSIONS-ON-WARM-MEMO                              chk=7     fail=6   undef=3   fail  | expected 103, got 34
+kernel       TEST-TENTATIVE-RESERVE-AND-WORK-ACCOUNTING                 chk=5     fail=4   undef=1   fail  | expected 2, got 1
+kernel       TEST-INDEPENDENT-LIBRARY-STATE                             chk=5     fail=4   undef=0   fail  | expected TRUE, got FALSE
+kernel       TEST-EFFECTIVE-PRICES-IN-MEMO                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+kernel       TEST-MEMO-LEAF-CODES                                       chk=4     fail=1   undef=0   fail  | expected (1 1.0d0 6 4 T 2 NIL), got (1 1.0d0 6 4 NIL NIL T)
+kernel       TEST-MEMO-CONDITIONAL-SUPPORT                              chk=10    fail=2   undef=0   fail  | 
+kernel       TEST-MEMO-ACROSS-SEARCH-BOUNDS                             chk=6     fail=2   undef=0   fail  | expected :SOLVED, got :UNSOLVED
+kernel       TEST-GENERATOR-REUSE-PRESERVES-DRAWS                       chk=1604  fail=0   undef=0   PASS  | 
+phase2       TEST-PHASE2-ENDOMAP-ROOTS                                  chk=7     fail=6   undef=5   fail  | expected 0, got 1
+phase2       TEST-PERSISTENT-CONFLICT-CUTS                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::CHECK-COORDINATES is undefined.
+phase2       TEST-GUARDED-PROJECTION                                    chk=1     fail=2   undef=0   fail  | error: The route :PARTITION has no number in *ROUTE-NAMES*
+phase2       TEST-EXHAUSTIVE-SUPPORT-PRUNING                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ORIENT-TESTS is undefined.
+phase2       TEST-SUPPORT-DOMAIN                                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INDEX-COORDINATE is undefined.
+phase2       TEST-NESTED-CHART-ROUTE                                    chk=12    fail=10  undef=5   fail  | expected 19, got (:ERROR "The value   NIL is not of type   LISPLOOP2::
+phase2       TEST-CHART-EXTENSION                                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::GUARDED-CHART-ROUTE is undefined.
+phase2       TEST-POSITION-MAP-DOMAIN                                   chk=13    fail=13  undef=10  fail  | expected 1, got (:ERROR                  "The function LISPLOOP2::PROB
+phase2       TEST-POSITION-MAP-ALLOWANCE                                chk=6     fail=1   undef=1   fail  | error: The value          #S(PROBLEM             :LABEL NIL           
+x7           TEST-SIGNED-UTILITY-AND-GUARD-SCOPE                        chk=3     fail=4   undef=3   fail  | error: The variable *GUARD-WORD-NAMES* is unbound.
+discovery    TEST-SEARCH-CONTRACT-BOUNDARIES                            chk=7     fail=2   undef=0   fail  | 
+discovery    TEST-BOUNDED-COUNTEREXAMPLES                               chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+discovery    TEST-REFINEMENT-CANNOT-EXCEPT-A-COUNTEREXAMPLE             chk=1     fail=1   undef=1   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+discovery    TEST-HYGIENIC-ABSTRACTION                                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SUBSTITUTE-FREE is undefined.
+discovery    TEST-MEASURED-FOLD-AND-CHOICE-FIBERS                       chk=12    fail=8   undef=8   fail  | expected 8, got (:ERROR "The function LISPLOOP2::CHOICE-DEMAND is unde
+discovery    TEST-EQUATION-PLACEMENT-PERMISSIONS                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FUNCTION-ROWS is undefined.
+discovery    TEST-TESTED-FUNCTION-SCOPE                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FUNCTION-ROWS is undefined.
+discovery    TEST-PRICE-TIES-AND-REAL-PROBES                            chk=0     fail=1   undef=1   fail  | error: Unknown &KEY argument: :PROBE
+discovery    TEST-WAIT-FOR-A-RUNNABLE-LEAF-ONLY                         chk=4     fail=2   undef=0   fail  | expected :EXHAUSTED, got :WORKING
+discovery    TEST-CONFIRMATION-STARTS-AT-OFFER                          chk=2     fail=2   undef=0   fail  | expected 100, got 40
+discovery    TEST-INDEPENDENT-SUPPORT-AND-CONTRACTIONS                  chk=5     fail=3   undef=2   fail  | error: The function LISPLOOP2::INDEPENDENT-SUPPORT-P is undefined.
+discovery    TEST-DISCOVERY-AGENDA                                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-RANK-ALL-ELIGIBLE-PROPOSALS                           chk=3     fail=3   undef=3   fail  | error: The function LISPLOOP2::RANKED-PROPOSALS is undefined.
+discovery    TEST-CUTS-ACROSS-MULTIPLE-BINDERS                          chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ABSTRACT-LAMBDA-SITES is undefined.
+discovery    TEST-ORDER-CONSERVATION                                    chk=7     fail=8   undef=7   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+discovery    TEST-PULLBACK-KEEPS-THE-SOURCE-ELEMENT-TYPE                chk=8     fail=7   undef=5   fail  | expected #(T NIL NIL T), got (:ERROR "invalid number of arguments: 5")
+discovery    TEST-EXAMPLE-REFINEMENT-REOPENS-COLLISIONS                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::WITNESS-SEARCH is undefined.
+discovery    TEST-INDEPENDENT-PANEL-ROLES-AND-COVERAGE                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-VALIDATE-ORIENTATIONS                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::RESTORE-ORIENTATION is undefined.
+discovery    TEST-PERSISTENT-COUNTEREXAMPLES                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-TRANSPORT-THROUGH-DEGREES                             chk=0     fail=1   undef=1   fail  | error: The value          0        is not of type          SEQUENCE
+discovery    TEST-MODEL-CONFIRMATION                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-COUNTEREXAMPLE-TO-DOMINANCE                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-VALIDATION is undefined.
+discovery    TEST-PROVISIONAL-SCOPE-ACCOUNTS-FOR-INTERRUPTED-SEARCH     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::OUTCOME-ROW is undefined.
+discovery    TEST-TYPED-WAKE-REPLAY                                     chk=0     fail=1   undef=1   fail  | error: The value          T        is not of type          SEQUENCE
+discovery    TEST-PARAMETRIC-SELECTION                                  chk=0     fail=1   undef=0   fail  | error: Cannot type (GATHER X IDX): argument type mismatch
+discovery    TEST-ALL-TWO-AXIS-BOOLEAN-FIBRES                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-INDEX-COUNTS is undefined.
+discovery    TEST-COORDINATE-SEARCH                                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-INDEX-COUNTS is undefined.
+discovery    TEST-PRIVATE-REQUIREMENT-BINDINGS                          chk=16    fail=7   undef=0   fail  | expected 17, got 20
+discovery    TEST-MAP-INSIDE-A-RECURRENCE                               chk=0     fail=1   undef=1   fail  | error: The value          0        is not of type          SEQUENCE
+discovery    TEST-PROJECTED-AXIS-CONSTRAINTS                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-INDEX-COUNTS is undefined.
+discovery    TEST-ACTUAL-ENUMERATION-LIMITS                             chk=0     fail=0   undef=0   PASS TIMEOUT | 
+discovery    TEST-CHECKED-CALL-NOMINATIONS                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-PACKED-REFINEMENT                                     chk=1     fail=2   undef=2   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-SPLITTING-ALIASED-LEAVES                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-SELECT-WITNESS-ROW                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-PAUSED-REFINEMENT                                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-STAGED-DISCOVERY                                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-CONTRASTIVE-WORD-COUNTS                               chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 3
+discovery    TEST-CONTEXTUAL-SCOPE                                      chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 3
+discovery    TEST-RETAINED-CAMPAIGN-PRICES                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-REUSE-AFTER-VOTING-ON-A-DIFFERENT-HALF                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-ACQUISITION-GRAMMAR                                   chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-BILLED-ACQUISITION                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-RETRY-EVIDENCE                                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-RETRY-HISTORY is undefined.
+discovery    TEST-RETRY-METER                                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-VALIDATION-CALL-GROUPS                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-PLACEMENT-CLOSURE-AND-REPRICING                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-FUNCTIONAL-INPUT-WITNESSES                            chk=3     fail=4   undef=4   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-INDEPENDENT-WITNESS-ALLOWANCE                         chk=1     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+discovery    TEST-PRIORITY-WITHOUT-ADVICE                               chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+discovery    TEST-PLAIN-TAIL-SWITCHES-BETWEEN-STEPS                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::BOUNDED-ROOT-PASS is undefined.
+discovery    TEST-SPLIT-ROOT-ACCOUNTING                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+discovery    TEST-INDEPENDENT-PRICE-COLUMNS                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-REPLAY-OF-AN-EMPTY-CALL-SET                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-VALIDATION is undefined.
+discovery    TEST-ROTATED-VIEW-COLUMNS                                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-CAMPAIGN is undefined.
+discovery    TEST-INDEPENDENT-GUARD-PRICE-COLUMNS                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-PRICE-OF-UNCHANGED-MODEL-PREFIX                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-TYPED-REFLECTION-FEATURES                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::WORD-DICTIONARY is undefined.
+discovery    TEST-BATCHED-RIVAL-REFUTATIONS                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+discovery    TEST-EXPLICIT-DOMAIN-DURING-REVIEW                         chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+discovery    TEST-INPUT-CONTRACT-IN-ABSTRACTION                         chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+discovery    TEST-INVALID-DOMAIN-IN-VALIDATION                          chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+discovery    TEST-REVIEW-REUSES-ONLY-ONE-CANDIDATES-VALUES              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::REVIEW-READER is undefined.
+discovery    TEST-UNIFORM-LIBRARY-TYPES                                 chk=11    fail=12  undef=12  fail  | error: The function LISPLOOP2::RETYPE-ENTRY is undefined.
+discovery    TEST-POSITION-TABLE                                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::RETYPE-ENTRY is undefined.
+discovery    TEST-POSITION-TABLE-IN-FOREST                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FOREST-SEARCH is undefined.
+discovery    TEST-EVIDENCE-CROSSES-A-FUNCTION-BOUNDARY                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::PLAN-HOF-ENTRIES is undefined.
+discovery    TEST-ABSTRACTION-TYPE-OPTIONS                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INFER-SCHEME is undefined.
+discovery    TEST-SCHEME-CONSTRAINTS                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INFER-SCHEME is undefined.
+discovery    TEST-MEMO-KEEPS-COUNT-WITHOUT-REBILLING                    chk=7     fail=1   undef=0   fail  | expected 99, got 1
+discovery    TEST-WITNESS-AT-THE-QUOTIENT                               chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+discovery    TEST-SUPPLIED-ARGUMENTS                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+discovery    TEST-INSTALL-TRANSFER-SCOPE                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ARCHIVE-ENTRY is undefined.
+discovery    TEST-JOINT-DEFINITION-COST                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ACCEPTED-INSTANCE is undefined.
+discovery    TEST-TRANSPORT-RETAINS-THE-DIRECT-SCOPE                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INSTALL-TRANSFER-SCOPE is undefined.
+discovery    TEST-TRANSFER-VIEWS                                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::PREPARE-TRANSFER is undefined.
+discovery    TEST-POLICY-ON-CLASSES                                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SCOPE-KEY is undefined.
+discovery    TEST-STEP-CHOICE                                           chk=7     fail=6   undef=5   fail  | error: The function LISPLOOP2::CHEAPEST-STEP is undefined.
+discovery    TEST-INTERSECTING-CONFLICTS                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAP-CHART-KEYS is undefined.
+discovery    TEST-MASK-AND-CONDITIONAL-READINGS                         chk=0     fail=1   undef=1   fail  | error: Unknown &KEY argument: :ACCOUNT
+discovery    TEST-POSITIVE-PRODUCT-DOMAIN                               chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+discovery    TEST-REPEATED-SECTIONS                                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SECTION-PATTERN is undefined.
+discovery    TEST-PROPOSAL-IN-INHERITED-STORE                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+discovery    TEST-CONFLICT-PACKING                                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-LOT is undefined.
+observations TEST-CUTOFF-CANNOT-SUPPLY-A-COUNTEREXAMPLE                 chk=9     fail=6   undef=3   fail  | expected (((1) . 1)), got (:ERROR                            "The func
+observations TEST-REPLAY-AFTER-RIVAL                                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+observations TEST-RECONSIDER-RESPECTS-DEFINITION-AND-ROOT               chk=5     fail=6   undef=5   fail  | error: The function LISPLOOP2::RECONSIDER-ROUTE is undefined.
+observations TEST-COUPLED-COORDINATES                                   chk=9     fail=10  undef=10  fail  | error: The function LISPLOOP2::AXIS-SPACE-FOR is undefined.
+observations TEST-HIDDEN-OUTPUT-EXTENTS                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::RECTANGULAR-AXES is undefined.
+observations TEST-DOMAIN-SPEND-PRECEDES-SEARCH                          chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+observations TEST-INTEGER-OBSERVATIONS                                  chk=5     fail=6   undef=6   fail  | error: The function LISPLOOP2::MAKE-CALL-FRAME is undefined.
+observations TEST-AFFINE-JOINS                                          chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SEPARATED-PAIRS is undefined.
+observations TEST-LEARNED-OBSERVATION-ROUTE                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::PREPARE-TRANSFER is undefined.
+observations TEST-RESTRICTED-OBSERVATION-SEMANTICS                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::AFFINE-SITE-FOR is undefined.
+observations TEST-SHARED-CALL-COORDINATES                               chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-AFFINE-CONTEXT is undefined.
+observations TEST-ORDINARY-CALL-PRICING                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-AFFINE-CONTEXT is undefined.
+observations TEST-PROJECTED-PRICE-COLUMNS                               chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+observations TEST-STAGED-INDIRECT-CONSUMERS                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+observations TEST-MEMO-EVIDENCE-ALLOWANCE                               chk=11    fail=3   undef=0   fail  | 
+observations TEST-FOLD-PREFIX-SCOPE                                     chk=2     fail=1   undef=1   fail  | error: The function LISPLOOP2::ADD-FOLD-ROUTES is undefined.
+observations TEST-PROBE-AS-A-QUESTION                                   chk=3     fail=3   undef=3   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+observations TEST-CHECKED-QUESTION                                      chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+observations TEST-CONTRACTION-REVIEW-INTERRUPTION                       chk=4     fail=3   undef=0   fail  | error: Unbound variable X
+observations TEST-GATE-COVERS                                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INDEX-GATES is undefined.
+observations TEST-SECTION-DECISIONS                                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::DISJOINT-ARMS is undefined.
+observations TEST-DEFINED-RIVAL-REVIEW                                  chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 6
+demand       TEST-CLOSED-WITHOUT-A-READ                                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::DEMAND-SEARCH is undefined.
+demand       TEST-FAILURE-AS-AN-OBSERVATION                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-FOREST is undefined.
+demand       TEST-INTERRUPTED-DEMAND-IS-NOT-A-PROOF                     chk=9     fail=9   undef=7   fail  | expected :FUEL, got (:ERROR                      "The function LISPLOO
+demand       TEST-FOLD-BEYOND-PROBE-GRID                                chk=10    fail=10  undef=7   fail  | expected 3, got (:ERROR "The value   NIL is not of type   LISPLOOP2::T
+demand       TEST-INTERRUPTED-DEMAND-KEEPS-THE-BANK                     chk=18    fail=6   undef=0   fail  | expected 1, got 0
+demand       TEST-BRANCHES-IN-A-REQUIREMENT                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::DEMAND-SEARCH is undefined.
+demand       TEST-SKIPPING-DOES-NOT-ERASE-A-BRANCH                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-FOREST is undefined.
+demand       TEST-GUARDED-REQUIREMENT-PRICE                             chk=3     fail=3   undef=2   fail  | error: The value          NIL        is not of type          LISPLOOP2
+demand       TEST-BOUNDED-TYPE-CONSTRUCTION                             chk=2     fail=1   undef=1   fail TIMEOUT | error: The function LISPLOOP2::BOUNDED-RESULT-DEPTH-P is undefined.
+demand       TEST-NEW-CHEAPER-TYPE-DERIVATION                           chk=0     fail=1   undef=1   fail  | error: invalid number of arguments: 4
+demand       TEST-JOINT-DEMAND-MINIMUM-AND-SLOT-IDENTITY                chk=3     fail=4   undef=4   fail  | error: The function LISPLOOP2::DEMAND-SEARCH is undefined.
+demand       TEST-INPUT-ORIGIN-IS-A-GRAMMAR                             chk=5     fail=5   undef=5   fail  | expected :FIT, got (:ERROR                     "The function LISPLOOP2
+demand       TEST-SUCCESSFUL-TRACE-RETAINS-RIVALS                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+demand       TEST-ANSWERS-REJECTED-ONLY-AT-THE-ROOT                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DERIVATIONS is undefined.
+demand       TEST-REPLAY-AT-A-CHANGED-REPLY                             chk=10    fail=10  undef=9   fail  | error: The function LISPLOOP2::FAILED-ROW is undefined.
+demand       TEST-ALTERNATIVES-ON-OTHER-TRACES                          chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+demand       TEST-JOINT-START-WITH-NO-UNIT-ALTERNATIVE                  chk=3     fail=3   undef=2   fail  | error: The value          NIL        is not of type          LISPLOOP2
+demand       TEST-ORIGIN-THROUGH-A-FOLD                                 chk=5     fail=6   undef=2   fail  | error: The value          NIL        is not of type          LISPLOOP2
+demand       TEST-MEMO-DISTINGUISHES-INPUT-FROM-POSITION                chk=3     fail=3   undef=3   fail  | error: The function LISPLOOP2::MEMO-INPUT-ROLES is undefined.
+demand       TEST-COUNTEREXAMPLE-REOPENS-PRIOR-FAILURES                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::SOLVE-WITH-COUNTEREXAMPLES is undefined
+demand       TEST-REOPEN-ONLY-THE-MATCHING-LANGUAGE                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-REFUTATION-BOOK is undefined.
+demand       TEST-REFUTATION-NEEDS-THE-WHOLE-GRAMMAR                    chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DERIVATIONS is undefined.
+bindings     TEST-QUOTIENT-IS-THE-CALL-INTERFACE                        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ARCHIVE-ENTRY is undefined.
+bindings     TEST-LEARNING-AND-CALLING-AN-OPEN-OPERATION                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ACCEPTED-INSTANCE is undefined.
+bindings     TEST-OPEN-OPERATION-SUPPORT                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ACCEPTED-INSTANCE is undefined.
+bindings     TEST-NEW-CALLBACK-IS-A-PROPOSAL                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ACCEPTED-INSTANCE is undefined.
+bindings     TEST-CALLBACK-ATOMICITY-AND-REFINEMENT                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::CALLBACK-ROUTE is undefined.
+bindings     TEST-JOINT-POLICY-AND-MEMO                                 chk=0     fail=1   undef=1   fail  | error: The value          0        is not of type          SEQUENCE
+bindings     TEST-CALLBACK-DEPENDENCY-CLOSURE                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::ENTRY-DEFINITION is undefined.
+bindings     TEST-MIXED-FUNCTION-COLUMNS                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::QUESTION-VARIABLES is undefined.
+bindings     TEST-DISAGREEMENT-HIDDEN-BY-A-CALL                         chk=4     fail=4   undef=2   fail  | error: The value          NIL        is not of type          LISPLOOP2
+bindings     TEST-PLACEABILITY-PRECEDES-HIGHER-ORDER-SEARCH             chk=9     fail=8   undef=6   fail  | expected 2, got (:ERROR                  "The function LISPLOOP2::PLAN
+bindings     TEST-INVARIANTS-OF-A-MISSING-FUNCTION                      chk=8     fail=8   undef=8   fail  | error: The function LISPLOOP2::CALL-PLACEMENTS is undefined.
+bindings     TEST-REPLIES-ON-A-CHANGED-BRANCH                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::CALL-PLACEMENTS is undefined.
+bindings     TEST-REQUIRED-OUTPUT-WITH-RECOVERY                         chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::CALL-PLACEMENTS is undefined.
+bindings     TEST-UNSEEN-PLACEMENTS-NEED-REAL-USES                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::INITIAL-AGENDA is undefined.
+required     TEST-REQUIRED-CALL-VALUES                                  chk=6     fail=6   undef=6   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-REQUIRED-MEMBERSHIP                                   chk=6     fail=6   undef=6   fail  | expected (((0 . #(1 #(3 5 3))))), got (:ERROR                         
+required     TEST-NO-FREE-REJECTION-ON-AN-IMPOSSIBLE-SUBSEQUENCE        chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-ANSWER-WORLD is undefined.
+required     TEST-REQUIRED-OBSERVATIONS-INCLUDE-CAPTURES                chk=3     fail=4   undef=4   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-INTERRUPTING-REQUIRED-ANSWERS                         chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-REQUIRED-ANSWER-PREFIX-AND-REOPENED-GRAMMAR           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-REFUTATION-BOOK is undefined.
+required     TEST-CALLING-A-REPEATED-FREE-FUNCTION                      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::OPEN-SIDE-PLANS is undefined.
+required     TEST-PREPARING-AN-OPEN-EQUATION                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::FUNCTION-ROWS is undefined.
+required     TEST-NECESSARY-ANSWER-NEEDS-THE-ACTUAL-IMPLEMENTATION      chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-NOMINATING-A-LEARNED-CALL-CONTEXT                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-AGENDA is undefined.
+required     TEST-FUEL-REPORTS-NO-NECESSARY-OBSERVATION                 chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-ANSWER-WORLD is undefined.
+required     TEST-FOLLOWING-A-REQUIRED-ANSWER                           chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-A-CONDITIONAL-QUESTION-MAY-REPEAT                     chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-DEMAND-TRIAL is undefined.
+required     TEST-CONDITIONAL-ANSWERS-ACROSS-A-NEW-ROW                  chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-REFUTATION-BOOK is undefined.
+productions  TEST-PRODUCTION-CHOICES-RESPECT-LEXICAL-BINDING            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::PROGRAM-GRAMMAR is undefined.
+productions  TEST-PRODUCTION-PERMISSION-INSIDE-LAMBDA                   chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+productions  TEST-PRODUCTION-GUARD-RESERVE                              chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+productions  TEST-PRICING-AND-RESTORING-A-GRAMMAR                       chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-AGENDA is undefined.
+interface    TEST-PRIVATE-IMPLEMENTATION                                chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::TERM-DEFINITIONS is undefined.
+interface    TEST-SYNTHESIS-WITH-PRIVATE-DEFINITIONS                    chk=2     fail=3   undef=2   fail  | error: The function LISPLOOP2::CALL-WITH-PRIVATE-DEFINITIONS is undefi
+interface    TEST-PRIVATE-CACHED-PRODUCTIONS                            chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-SCOPE-POLICY is undefined.
+interface    TEST-PRIVATE-PRICING-AND-BANKS                             chk=0     fail=1   undef=1   fail  | error: The function LISPLOOP2::MAKE-VALIDATION is undefined.
+interface    TEST-NAMED-FUNCTION-SCOPE                                  chk=0     fail=1   undef=0   fail  | error: Cannot type (CALL FN-Q X): Unbound variable FN-Q

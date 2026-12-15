@@ -2,12 +2,13 @@ SBCL ?= sbcl
 SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
+TASKS_DIR := $(RESULTS_DIR)/tasks
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x7 x7-quick x7-tasks x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
+.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x5 x5-quick x5-tasks x6 cegis x7 x7-quick x7-tasks x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
-# The contracts of the store core and of the synthesizer. Under a second.
+# The contracts of the store core and of the synthesizer.
 test:
 	$(SBCL) --noinform --script tests/run.lisp
 
@@ -52,10 +53,10 @@ x9: | $(RESULTS_DIR)
 
 # Gate X7 (plan_v2c.md section 7.4, section 11.2): reflection under orthogonal 4-stage ablation
 # across both the multi-route 51-operator lifted battery and whole-family-holdout public suites.
-$(TASKS_DIR)/x7-lifted.sexp $(TASKS_DIR)/x7-replay.sexp: gates/make-x7-tasks.py | $(RESULTS_DIR)
+$(TASKS_DIR)/x7-lifted.sexp $(TASKS_DIR)/x7-replay.sexp &: gates/make-x7-tasks.py gates/seqlib.py gates/library.sexp | $(RESULTS_DIR)
 	python3 -I gates/make-x7-tasks.py $(TASKS_DIR)
 
-x7-tasks: $(TASKS_DIR)/x7-lifted.sexp
+x7-tasks: $(TASKS_DIR)/x7-lifted.sexp $(TASKS_DIR)/x7-replay.sexp
 
 x7: x7-tasks public-tasks | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/x7.lisp jobs=$(JOBS) | tee $(RESULTS_DIR)/x7.txt
@@ -111,16 +112,69 @@ distractors: baseline-x3 | $(RESULTS_DIR)
 
 # The task files made from the 61 operators of the Python library of plan section 8.7: one task
 # for each operator, and 1,200 composition tasks. Written to gates/results/tasks/, from fixed seeds.
-TASKS_DIR := $(RESULTS_DIR)/tasks
 # The rows of each library task are set by a rule (gates/sufficiency.lisp): its first ten, and
 # further rows until the truth of gates/references.sexp beats the best description without it
 # by MARGIN bits.
 MARGIN ?= 12
-$(TASKS_DIR)/library-tasks.sexp: gates/make-tasks.py gates/seqlib.py gates/sufficiency.lisp gates/references.sexp | $(RESULTS_DIR)
-	python3 gates/make-tasks.py $(TASKS_DIR) 1200
+$(TASKS_DIR)/library-supply.sexp $(TASKS_DIR)/battery.sexp &: gates/make-tasks.py gates/seqlib.py | $(RESULTS_DIR)
+	python3 -I gates/make-tasks.py $(TASKS_DIR) 1200
+
+$(TASKS_DIR)/library-tasks.sexp: $(TASKS_DIR)/library-supply.sexp gates/sufficiency.lisp gates/references.sexp | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 8000 --script gates/sufficiency.lisp $(MARGIN) | tee $(RESULTS_DIR)/sufficiency.txt
 
-tasks: $(TASKS_DIR)/library-tasks.sexp
+tasks: $(TASKS_DIR)/library-tasks.sexp $(TASKS_DIR)/battery.sexp
+
+# X5 and X6 do not run sufficiency.lisp or read the reference programs.
+X5_FILES := $(addprefix $(TASKS_DIR)/x5/,catalog.sexp stream.sexp validation.sexp transfer.sexp shift.sexp retention.sexp index.json SHA256SUMS)
+$(X5_FILES) &: gates/make-x5-tasks.py gates/make-tasks.py gates/seqlib.py | $(RESULTS_DIR)
+	python3 -I gates/make-x5-tasks.py $(TASKS_DIR)/x5
+
+x5-tasks: $(X5_FILES) $(TASKS_DIR)/library-supply.sexp
+	cd $(TASKS_DIR)/x5 && sha256sum -c --quiet SHA256SUMS
+
+# The time limit is cumulative. Set X5_OUT to the original run directory
+# and X5_EXTRA=--resume to continue an interrupted run or extend its limit.
+X5_OUT ?= $(RESULTS_DIR)/x5/$(shell date -u +%Y%m%dT%H%M%S%NZ)
+X5_SEED ?= 1901
+X5_SECONDS ?= 3600
+X5_EXTRA ?=
+x5: x5-tasks
+	python3 -I gates/x5.py --sbcl $(SBCL) --out "$(X5_OUT)" --seed $(X5_SEED) --seconds $(X5_SECONDS) $(X5_EXTRA)
+
+x5-quick: x5-tasks
+	python3 -I gates/x5.py --sbcl $(SBCL) --out "$(X5_OUT)" --seed $(X5_SEED) --steps 260 --trial 150000 --panel 6 $(X5_EXTRA)
+
+.PHONY: x5-score x5-report
+X5_CHECKPOINT ?= h01
+X5_JOBS ?= 8
+X5_REPORT ?= $(X5_RUN)/score/$(X5_CHECKPOINT)
+x5-score: x5-tasks
+	@test -n "$(X5_RUN)" || { echo 'Supply the training folder in X5_RUN'; exit 2; }
+	python3 -I gates/x5-score.py "$(X5_RUN)" --sbcl $(SBCL) --checkpoint $(X5_CHECKPOINT) --jobs $(X5_JOBS) $(X5_EXTRA)
+
+x5-report:
+	python3 -I gates/x5-summary.py "$(X5_REPORT)" $(X5_EXTRA)
+
+x6: $(TASKS_DIR)/library-supply.sexp
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/x6.lisp | tee $(RESULTS_DIR)/x6.txt
+
+.PHONY: x6-transfer
+X6_OUT ?= $(RESULTS_DIR)/x6-transfer/$(shell date -u +%Y%m%dT%H%M%S%NZ)
+X6_EXTRA ?=
+x6-transfer: $(TASKS_DIR)/library-supply.sexp
+	python3 -I gates/x6-transfer.py "$(X6_OUT)" --sbcl $(SBCL) --jobs $(JOBS) $(X6_EXTRA)
+
+# Exploratory self-description. Only executable contracts have assertions.
+.PHONY: x8
+x8: | $(RESULTS_DIR)
+	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/x8.lisp | tee $(RESULTS_DIR)/x8.txt
+
+CEGIS_PANEL ?= catalog
+cegis: x5-tasks
+	set -e -o pipefail; for n in 3 5 10; do for mode in direct single sequential counterexample; do \
+	  $(SBCL) --noinform --dynamic-space-size 6000 --script gates/cegis.lisp $$mode 5000000 $$n $(CEGIS_PANEL) \
+	    | tee $(RESULTS_DIR)/cegis-$(CEGIS_PANEL)-$$n-$$mode.sexp; \
+	done; done
 
 # Not a gate: the 61 operators posed to the kernel as tasks, alone and as a ladder, with the
 # functions it solves saved to gates/results/library.sexp (tracked copy is gates/library.sexp).

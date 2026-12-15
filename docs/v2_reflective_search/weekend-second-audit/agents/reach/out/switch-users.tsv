@@ -1,0 +1,42 @@
+name	default	cat	kernel_binds	gates	tests	docs	read_in
+*quotient-solvers*	:auto	data	agenda.lisp			0	3
+*function-laws*	nil	data	agenda.lisp observations.lisp reflect.lisp task.lisp transfer.lisp	x5-score.lisp x6-depth.lisp x6.lisp	discovery.lisp required.lisp	12	8
+*use-order-transport*	nil	switch		x5-score.lisp x5.lisp	discovery.lisp	35	1
+*use-degree-transport*	nil	switch		x5-score.lisp x5.lisp	discovery.lisp	34	1
+*coordinate-mode*	nil	switch	coordinates.lisp	arc1.lisp	discovery.lisp observations.lisp	5	2
+*use-linear-pullbacks*	nil	switch	observations.lisp transfer.lisp	x5-score.lisp x5.lisp	discovery.lisp observations.lisp	13	4
+*scope-policy*	nil	data	agenda.lisp observations.lisp productions.lisp task.lisp transfer.lisp	x5-score.lisp x6-depth.lisp x7.lisp	discovery.lisp interface.lisp kernel.lisp observations.lisp productions.lisp	36	9
+*stage-witnesses*	nil	switch	task.lisp	x5-score.lisp x5.lisp	discovery.lisp interface.lisp observations.lisp productions.lisp	33	2
+*witness-sites*	:root	switch	task.lisp transfer.lisp		discovery.lisp observations.lisp productions.lisp	3	3
+*local-witness-size*	nil	cap	transfer.lisp		discovery.lisp	3	3
+*witness-basis*	nil	data	observations.lisp productions.lisp task.lisp			3	5
+*use-packed-witnesses*	nil	switch	transfer.lisp	x5-score.lisp x5.lisp x6-depth.lisp	discovery.lisp observations.lisp productions.lisp	55	4
+*pace-witnesses*	nil	switch			discovery.lisp productions.lisp	2	2
+*choose-witness-row*	nil	switch			discovery.lisp	3	2
+*forest-limit*	400000	cap			demand.lisp discovery.lisp	2	4
+*refine-witnesses*	t	switch		x5-score.lisp x6-depth.lisp	productions.lisp	6	3
+*refine-requirements*	nil	switch		x5-score.lisp x5.lisp	bindings.lisp demand.lisp observations.lisp	39	2
+*open-calls*	nil	switch		x5-score.lisp x5.lisp	bindings.lisp required.lisp	30	2
+*required-answers*	nil	switch		x5-score.lisp x5.lisp	required.lisp	5	3
+*call-contexts*	nil	switch	agenda.lisp task.lisp		required.lisp	3	4
+*observe-steps*	:predicate	switch			bindings.lisp	4	3
+*use-conflict-cuts*	t	switch	coordinates.lisp	x5-score.lisp	discovery.lisp phase2.lisp	6	3
+*separator-budget*	64	cap			phase2.lisp	2	2
+*guarded-projections*	t	switch			phase2.lisp	3	1
+*stop-on-search-defect*	nil	switch		common.lisp	demand.lisp discovery.lisp	0	1
+*use-validation-witnesses*	t	switch			discovery.lisp observations.lisp	4	2
+*rank-retries*	nil	switch		x5.lisp	discovery.lisp	1	2
+*learn-productions*	nil	switch		x5.lisp	productions.lisp	0	2
+*acquisition-policy*	:standard	switch		x5.lisp	discovery.lisp	7	1
+*use-nomination-support*	nil	switch		x5.lisp	discovery.lisp	2	1
+*joint-dictionary*	nil	switch	agenda.lisp	x5.lisp		9	1
+*nominate-solutions*	nil	switch		x5.lisp	discovery.lisp	6	1
+*composition-only*	nil	switch		x5.lisp	discovery.lisp	5	1
+*placement-order*	nil	switch		x5.lisp	bindings.lisp	10	1
+*share-validation-prices*	t	switch			discovery.lisp observations.lisp	4	1
+*fixed-module-panel*	nil	switch		x5.lisp	discovery.lisp productions.lisp	5	1
+*probe-unseen-placements*	nil	switch		x5.lisp	bindings.lisp	0	1
+*section-pricing*	nil	switch		x5.lisp		1	1
+*infer-callbacks*	nil	switch		x5.lisp	bindings.lisp	4	1
+*confirm-model*	nil	switch		x5.lisp	discovery.lisp productions.lisp	3	1
+*nominate-contexts*	nil	switch		x5.lisp		0	1

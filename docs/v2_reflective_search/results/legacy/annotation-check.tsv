@@ -1,0 +1,5 @@
+state	kernel	entries	rows	eligible	rejections	restore_and_check
+b2919	old	8	3840	8	3232	14878109
+b2919	new	8	3840	8	3232	14854429
+t2919	old	11	5280	4	1781	15860224
+t2919	new	11	5280	4	1781	15773774

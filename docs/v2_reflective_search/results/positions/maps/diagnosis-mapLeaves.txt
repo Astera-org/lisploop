@@ -1,0 +1,5 @@
+mirror	24	v0	108	392982	69002	69002	interrupted
+mirror	24	1000000	0	miss	1000000	nil	1	192976	269008	0	nil
+negative	6	v0	27	177657	150000	150000	nil
+negative	6	(+ v0 (/ v0 (length xs)))	27	328317	48751	48751	nil
+negative	6	1000000	0	miss	1000000	nil	1	65603	311465	0	nil

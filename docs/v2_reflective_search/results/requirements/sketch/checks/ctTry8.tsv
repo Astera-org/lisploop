@@ -1,0 +1,109 @@
+suite	id	method	verdict	work	paid	near	far	judge	winner	demands	program	context	slots	support	level	choices	fillings	s-applied	s-paid	s-opened	s-tested	s-observed	s-held	s-declined	s-rivals	s-miss	s-unsupported	s-cutoff	s-fuel	s-disabled	s-unverified	s-classes	s-reused	s-jumps	s-bypassed
+call	1	off	sound	15991	18908	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	1	first	sound	28166	31083	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	1	12227	1	131	378	0	0	0	0	0	0	0	0	0	608	0	0	0
+call	1	root	sound	26351	29268	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	1	10412	1	131	378	0	0	0	0	0	0	0	0	0	220	49	0	0
+call	1	wide	sound	27967	30884	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	1	12028	1	119	352	0	0	0	0	0	0	0	0	0	482	0	0	0
+call	1	closed	sound	17980	20897	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	1	2041	0	65	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+call	1	wide-root	sound	25898	28815	96	96	2810	fold	7982	(fold y (lambda (v0 v1) (+ y v1)) xs)	none	0	0	0	0	none	1	9959	1	119	352	0	0	0	0	0	0	0	0	0	201	39	0	0
+fold	1	off	unsolved	5000000	5000000	0	0	0	nil	1175487	none	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	1	first	unsolved	5000000	5000000	0	0	0	nil	881927	none	none	0	0	0	0	none	1	1249983	1	3170	16522	0	0	0	0	0	1	0	0	0	82423	0	0	0
+fold	1	root	unsolved	5000000	5000000	0	0	0	nil	890937	none	none	0	0	0	0	none	1	1249983	1	3224	16874	0	0	0	0	0	1	0	0	0	78312	3334	0	0
+fold	1	wide	unsolved	5000000	5000000	0	0	0	nil	862999	none	none	0	0	0	0	none	1	1249983	1	3384	18254	0	0	0	0	0	1	0	0	0	82651	0	0	0
+fold	1	closed	unsolved	5000000	5000000	0	0	0	nil	1172328	none	none	0	0	0	0	none	1	12668	0	223	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+fold	1	wide-root	unsolved	5000000	5000000	0	0	0	nil	862999	none	none	0	0	0	0	none	1	1249983	1	3553	19076	0	0	0	0	0	1	0	0	0	75763	4141	0	0
+each	1	off	sound	644674	670475	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	1	first	sound	839488	865289	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	1	283280	1	1060	4239	0	0	0	0	0	0	0	0	0	16276	0	0	0
+each	1	root	sound	839231	865032	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	1	280704	1	1060	4239	0	0	0	0	0	0	0	0	0	15724	503	0	0
+each	1	wide	sound	803518	829319	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	1	233928	1	1063	4238	0	0	0	0	0	0	0	0	0	14362	0	0	0
+each	1	closed	sound	792441	818242	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	1	23140	0	412	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+each	1	wide-root	sound	804948	830749	96	96	34787	tabulate	60403	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	none	0	0	0	0	none	1	233657	1	1063	4238	0	0	0	0	0	0	0	0	0	13831	654	0	0
+call	17	off	sound	10183	11258	96	96	576	leaf	3396	(+ (- (length xs) y) -1)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	17	first	sound	14656	15731	96	96	576	leaf	4290	(+ (- (length xs) y) -1)	none	0	0	0	0	none	1	3631	1	46	126	0	0	0	0	0	0	0	0	0	182	0	0	0
+call	17	root	sound	14699	15774	96	96	576	leaf	4299	(+ (- (length xs) y) -1)	none	0	0	0	0	none	1	3665	1	46	126	0	0	0	0	0	0	0	0	0	109	27	0	0
+call	17	wide	sound	14823	15898	96	96	576	leaf	4324	(+ (- (length xs) y) -1)	none	0	0	0	0	none	1	3764	1	41	115	0	0	0	0	0	0	0	0	0	151	0	0	0
+call	17	closed	sound	12709	13784	96	96	576	leaf	3901	(+ (- (length xs) y) -1)	none	0	0	0	0	none	1	2073	0	65	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+call	17	wide-root	sound	14760	15835	96	96	576	leaf	4311	(+ (- (length xs) y) -1)	none	0	0	0	0	none	1	3714	1	41	115	0	0	0	0	0	0	0	0	0	97	22	0	0
+fold	17	off	unsolved	5000000	5000000	0	0	0	nil	1000058	none	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	17	first	unsolved	5000000	5000000	0	0	0	nil	897648	none	none	0	0	0	0	none	1	1249983	1	2987	15679	0	0	0	0	0	1	0	0	0	80681	0	0	0
+fold	17	root	unsolved	5000000	5000000	0	0	0	nil	901348	none	none	0	0	0	0	none	1	1249983	1	3006	15838	0	0	0	0	0	1	0	0	0	76706	3095	0	0
+fold	17	wide	sound	926457	929912	96	96	3194	sketch	184213	(fold (- (length xs) 1) (lambda (v1 v2) (- v1 v2)) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	7	37611	((- (length v0) 1) (- v1 v2))	1	293952	1	1059	5122	1	0	0	0	0	0	0	0	0	20399	0	0	0
+fold	17	closed	unsolved	5000000	5000000	0	0	0	nil	1000058	none	none	0	0	0	0	none	1	11920	0	223	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+fold	17	wide-root	sound	928047	931502	96	96	3194	sketch	184411	(fold (- (length xs) 1) (lambda (v1 v2) (- v1 v2)) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	7	37611	((- (length v0) 1) (- v1 v2))	1	294747	1	1059	5122	1	0	0	0	0	0	0	0	0	19146	1209	0	0
+each	17	off	sound	100890	106251	96	96	5428	scan	15294	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	17	first	sound	127493	132854	96	96	5428	scan	12380	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	1	49714	1	246	975	0	0	0	0	0	1	0	0	0	2531	0	0	0
+each	17	root	sound	128510	133871	96	96	5428	scan	12402	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	1	50709	1	253	1003	0	0	0	0	0	1	0	0	0	2445	150	0	0
+each	17	wide	sound	139253	144614	96	96	5428	scan	15135	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	1	58719	1	317	1256	0	0	0	0	0	1	0	0	0	3143	0	0	0
+each	17	closed	sound	142864	148225	96	96	5428	scan	26454	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	1	23144	0	412	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+each	17	wide-root	sound	140903	146264	96	96	5428	scan	15262	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	none	0	0	0	0	none	1	60242	1	326	1292	0	0	0	0	0	1	0	0	0	3066	201	0	0
+call	33	off	sound	180	812	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	33	first	sound	160	792	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	32	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+call	33	root	sound	160	792	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	32	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+call	33	wide	sound	160	792	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	32	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+call	33	closed	sound	160	792	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	32	0	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+call	33	wide-root	sound	160	792	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	32	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+fold	33	off	sound	145	777	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	33	first	sound	140	772	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	28	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+fold	33	root	sound	140	772	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	28	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+fold	33	wide	sound	140	772	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	28	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+fold	33	closed	sound	140	772	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	28	0	1	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+fold	33	wide-root	sound	140	772	96	96	192	leaf	0	(length xs)	none	0	0	0	0	none	1	28	1	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0
+each	33	off	sound	1843	3864	96	96	1693	scan	0	(scan (length xs) (lambda (v0 v1) v0) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	33	first	sound	2918	4939	96	96	1693	scan	0	(scan (length xs) (lambda (v0 v1) v0) xs)	none	0	0	0	0	none	1	1108	1	8	32	0	0	0	0	0	0	0	0	0	24	0	0	0
+each	33	root	sound	3070	5091	96	96	1693	scan	0	(scan (length xs) (lambda (v0 v1) v0) xs)	none	0	0	0	0	none	1	1260	1	8	32	0	0	0	0	0	0	0	0	0	24	7	0	0
+each	33	wide	sound	2724	4745	96	96	1693	scan	0	(scan (length xs) (lambda (v0 v1) v0) xs)	none	0	0	0	0	none	1	914	1	6	24	0	0	0	0	0	0	0	0	0	20	0	0	0
+each	33	closed	sound	26016	29209	96	96	3002	sketch	0	(tabulate (length xs) (lambda (v1) (length xs)))	(tabulate (length v0) (lambda (v1) (length v0)))	0	1	0	412	nil	1	24318	0	412	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+each	33	wide-root	sound	2851	4872	96	96	1693	scan	0	(scan (length xs) (lambda (v0 v1) v0) xs)	none	0	0	0	0	none	1	1041	1	6	24	0	0	0	0	0	0	0	0	0	20	6	0	0
+call	49	off	sound	9476	11615	96	96	576	leaf	2725	(+ (length xs) (* y y))	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	49	first	sound	12642	14781	96	96	576	leaf	3358	(+ (length xs) (* y y))	none	0	0	0	0	none	1	2585	1	38	100	0	0	0	0	0	0	0	0	0	114	0	0	0
+call	49	root	sound	12567	14706	96	96	576	leaf	3343	(+ (length xs) (* y y))	none	0	0	0	0	none	1	2525	1	38	100	0	0	0	0	0	0	0	0	0	64	15	0	0
+call	49	wide	sound	12585	14724	96	96	576	leaf	3347	(+ (length xs) (* y y))	none	0	0	0	0	none	1	2539	1	32	87	0	0	0	0	0	0	0	0	0	97	0	0	0
+call	49	closed	sound	11952	14091	96	96	576	leaf	3220	(+ (length xs) (* y y))	none	0	0	0	0	none	1	2033	0	65	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+call	49	wide-root	sound	12427	14566	96	96	576	leaf	3315	(+ (length xs) (* y y))	none	0	0	0	0	none	1	2413	1	32	87	0	0	0	0	0	0	0	0	0	58	12	0	0
+fold	49	off	sound	1243536	1248916	96	96	5428	fold	341294	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	49	first	sound	1048325	1053705	96	96	5428	sketch	251162	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (* v2 v2)))) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	8	583152	(0 (+ v1 (+ 1 (* v2 v2))))	1	372664	1	1134	4602	1	0	0	0	0	0	0	0	0	21459	0	0	0
+fold	49	root	sound	1038213	1043593	96	96	5428	sketch	249898	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (* v2 v2)))) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	8	583152	(0 (+ v1 (+ 1 (* v2 v2))))	1	367608	1	1134	4602	1	0	0	0	0	0	0	0	0	20858	420	0	0
+fold	49	wide	sound	713529	717925	96	96	4311	sketch	209312	(fold (length xs) (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	7	37611	((length v0) (+ v1 (* v2 v2)))	1	205266	1	865	3498	1	0	0	0	0	0	0	0	0	12682	0	0	0
+fold	49	closed	sound	1255262	1260642	96	96	5428	fold	341294	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	none	0	0	0	0	none	1	11759	0	223	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+fold	49	wide-root	sound	710035	714431	96	96	4311	sketch	208875	(fold (length xs) (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(fold ?s1 (lambda (v1 v2) ?s2) v0)	2	213	7	37611	((length v0) (+ v1 (* v2 v2)))	1	203519	1	865	3498	1	0	0	0	0	0	0	0	0	12232	457	0	0
+each	49	off	sound	76014	86687	96	96	5428	scan	24598	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	49	first	sound	107028	117701	96	96	5428	scan	11491	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	1	44154	1	225	885	0	0	0	0	0	1	0	0	0	2200	0	0	0
+each	49	root	sound	108045	118718	96	96	5428	scan	11513	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	1	45149	1	229	901	0	0	0	0	0	1	0	0	0	2130	139	0	0
+each	49	wide	sound	118789	129462	96	96	5428	scan	14247	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	1	53159	1	294	1157	0	0	0	0	0	1	0	0	0	2849	0	0	0
+each	49	closed	sound	122891	133564	96	96	5428	scan	24321	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	1	23056	0	412	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+each	49	wide-root	sound	120438	131111	96	96	5428	scan	14373	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	none	0	0	0	0	none	1	54682	1	299	1177	0	0	0	0	0	1	0	0	0	2758	192	0	0
+call	65	off	sound	9647	10571	96	96	458	leaf	1842	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	65	first	sound	16601	17525	96	96	458	leaf	2206	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	1	5556	1	57	144	0	0	0	0	0	1	0	0	0	333	0	0	0
+call	65	root	sound	16551	17475	96	96	458	leaf	2203	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	1	5518	1	59	148	0	0	0	0	0	1	0	0	0	172	33	0	0
+call	65	wide	sound	16941	17865	96	96	458	leaf	2227	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	1	5811	1	47	125	0	0	0	0	0	1	0	0	0	265	0	0	0
+call	65	closed	sound	13659	14583	96	96	458	leaf	2344	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	1	2061	0	65	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+call	65	wide-root	sound	16739	17663	96	96	458	leaf	2214	(if (< 1 y) (length xs) y)	none	0	0	0	0	none	1	5659	1	49	129	0	0	0	0	0	1	0	0	0	167	23	0	0
+fold	65	off	underdetermined-with-a-fit	33025	38964	79	65	5547	index	3058	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) v0)))))	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	65	first	underdetermined-with-a-fit	50579	56518	79	65	5547	index	6700	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) v0)))))	none	0	0	0	0	none	1	12767	1	70	416	0	0	0	0	0	1	0	0	0	723	0	0	0
+fold	65	root	underdetermined-with-a-fit	52095	58034	79	65	5547	index	7879	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) v0)))))	none	0	0	0	0	none	1	12665	1	66	393	0	0	0	0	0	1	0	0	0	602	79	0	0
+fold	65	wide	underdetermined-with-a-fit	55145	61084	79	65	5547	index	8260	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) v0)))))	none	0	0	0	0	none	1	14762	1	80	536	0	0	0	0	0	1	0	0	0	781	0	0	0
+fold	65	closed	impostor	30811	35005	81	92	4119	sketch	1154	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) v0)	0	1	0	223	nil	1	14652	0	223	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+fold	65	wide-root	underdetermined-with-a-fit	57022	62961	79	65	5547	index	8493	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) v0)))))	none	0	0	0	0	none	1	16043	1	80	541	0	0	0	0	0	1	0	0	0	716	107	0	0
+each	65	off	sound	1722441	1729203	96	96	6929	tabulate	153601	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (length xs) (at xs v0))))	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	65	first	sound	1236161	1240759	96	96	4658	sketch	153601	(scan 1 (lambda (v1 v2) (if (< 1 v2) (length xs) v2)) xs)	(scan ?s1 (lambda (v1 v2) ?s2) v0)	2	391	8	1516858	(1 (if (< 1 v2) (length v0) v2))	1	375037	1	1137	4963	1	0	0	0	0	0	0	0	0	19629	0	0	0
+each	65	root	sound	1230910	1235508	96	96	4658	sketch	153601	(scan 1 (lambda (v1 v2) (if (< 1 v2) (length xs) v2)) xs)	(scan ?s1 (lambda (v1 v2) ?s2) v0)	2	391	8	1516858	(1 (if (< 1 v2) (length v0) v2))	1	369786	1	1137	4963	1	0	0	0	0	0	0	0	0	18758	597	0	0
+each	65	wide	sound	1239555	1244153	96	96	4658	sketch	153601	(scan 0 (lambda (v1 v2) (if (< 1 v2) (length xs) v2)) xs)	(scan ?s1 (lambda (v1 v2) ?s2) v0)	2	391	8	924955	(0 (if (< 1 v2) (length v0) v2))	1	378431	1	1337	5858	1	0	0	0	0	0	0	0	0	22311	0	0	0
+each	65	closed	sound	48719	53317	96	96	4658	sketch	5228	(scan 0 (lambda (v1 v2) (if (< 1 v2) (length xs) v2)) xs)	(scan 0 (lambda (v1 v2) (if (< 1 v2) (length v0) v2)) v0)	0	1	0	412	nil	1	24185	0	412	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+each	65	wide-root	sound	1229985	1234583	96	96	4658	sketch	153601	(scan 0 (lambda (v1 v2) (if (< 1 v2) (length xs) v2)) xs)	(scan ?s1 (lambda (v1 v2) ?s2) v0)	2	391	8	924955	(0 (if (< 1 v2) (length v0) v2))	1	368861	1	1337	5858	1	0	0	0	0	0	0	0	0	19930	1125	0	0
+call	81	off	sound	10811	11788	96	96	490	leaf	2514	(if (< 0 y) y (length xs))	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+call	81	first	sound	19279	20256	96	96	490	leaf	2916	(if (< 0 y) y (length xs))	none	0	0	0	0	none	1	6914	1	61	192	0	0	0	0	0	1	0	0	0	434	0	0	0
+call	81	root	sound	19537	20514	96	96	490	leaf	3431	(if (< 0 y) y (length xs))	none	0	0	0	0	none	1	7108	1	66	206	0	0	0	0	0	1	0	0	0	271	44	0	0
+call	81	wide	sound	21059	22036	96	96	490	leaf	3527	(if (< 0 y) y (length xs))	none	0	0	0	0	none	1	8249	1	58	223	0	0	0	0	0	1	0	0	0	415	0	0	0
+call	81	closed	sound	14981	15958	96	96	490	leaf	3535	(if (< 0 y) y (length xs))	none	0	0	0	0	none	1	2137	0	65	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+call	81	wide-root	sound	21269	22246	96	96	490	leaf	3540	(if (< 0 y) y (length xs))	none	0	0	0	0	none	1	8407	1	59	225	0	0	0	0	0	1	0	0	0	290	48	0	0
+fold	81	off	unsolved	5000000	5000000	0	0	0	nil	930551	none	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+fold	81	first	unsolved	5000000	5000000	0	0	0	nil	903519	none	none	0	0	0	0	none	1	1249983	1	2749	13911	0	0	0	0	0	1	0	0	0	77709	0	0	0
+fold	81	root	unsolved	5000000	5000000	0	0	0	nil	905386	none	none	0	0	0	0	none	1	1249983	1	2765	13996	0	0	0	0	0	1	0	0	0	74709	2565	0	0
+fold	81	wide	unsolved	5000000	5000000	0	0	0	nil	831550	none	none	0	0	0	0	none	1	1249983	1	3483	17489	0	0	0	0	0	1	0	0	0	79736	0	0	0
+fold	81	closed	unsolved	5000000	5000000	0	0	0	nil	930551	none	none	0	0	0	0	none	1	12598	0	223	0	0	0	0	1	0	0	0	0	0	0	0	0	0
+fold	81	wide-root	unsolved	5000000	5000000	0	0	0	nil	831550	none	none	0	0	0	0	none	1	1249983	1	3594	17955	0	0	0	0	0	1	0	0	0	74428	3982	0	0
+each	81	off	sound	93881	98849	96	96	4817	scan	18150	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	none	0	0	0	0	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+each	81	first	sound	114509	119477	96	96	4817	scan	5607	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	none	0	0	0	0	none	1	45810	1	219	925	0	0	0	0	0	1	0	0	0	2334	0	0	0
+each	81	root	sound	116239	121207	96	96	4817	scan	5662	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	none	0	0	0	0	none	1	47318	1	228	961	0	0	0	0	0	1	0	0	0	2253	165	0	0
+each	81	wide	sound	112429	117397	96	96	4817	scan	5307	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	none	0	0	0	0	none	1	44928	1	244	1037	0	0	0	0	0	1	0	0	0	2554	0	0	0
+each	81	closed	sound	48387	53211	96	96	4817	sketch	2606	(scan 0 (lambda (v1 v2) (if (< 0 v2) v2 (length xs))) xs)	(scan 0 (lambda (v1 v2) (if (< 0 v2) v2 (length v0))) v0)	0	1	0	412	nil	1	24052	0	412	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+each	81	wide-root	sound	114195	119163	96	96	4817	scan	5331	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	none	0	0	0	0	none	1	46601	1	245	1041	0	0	0	0	0	1	0	0	0	2382	251	0	0

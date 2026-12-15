@@ -1,0 +1,3 @@
+Cached and independent responses, both orders
+(((:checked . 555655) (:checked . 555655)) ((:miss . 3000000) (:miss . 3000000)))
+(((:miss . 3000000) (:miss . 3000000)) ((:checked . 555655) (:checked . 555655)))

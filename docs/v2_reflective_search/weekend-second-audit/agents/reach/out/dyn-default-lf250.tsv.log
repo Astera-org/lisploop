@@ -1,0 +1,250 @@
+c001 solved 12199 0.00 (tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+c002 solved 12307 0.00 (tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c003 solved 2307 0.00 (tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+c004 solved 1347468 0.13 (tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+c005 solved 3993 0.00 (tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+c006 solved 1986 0.00 (tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+c007 solved 23294 0.01 (gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+c008 solved 6706 0.00 (tabulate (+ 0 6) (lambda (v0) (at x0 v0)))
+c009 solved 1399826 0.14 (tabulate (- (length x0) (try (mod (at x0 0) (at x0 1)) 0)) (lambda (v0) (at x0 v0)))
+c010 solved 8031 0.00 (tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+c011 solved 7368 0.00 (tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+c012 solved 2726592 0.35 (gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (< v0 1) (< 0 v0)))))
+c013 solved 12504 0.00 (tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+c014 solved 2647015 0.26 (tabulate (- (- (length x0) (try (mod 1 (at x0 0)) 0)) (/ (+ 1 (length x0)) (+ 1 (+ 1 1)))) (lambda (v0) (at x0 (+ v0 2))))
+c015 solved 1259260 0.13 (tabulate (- (+ 1 (at x0 1)) (at x0 0)) (lambda (v0) (at x0 (+ (+ v0 1) (at x0 0)))))
+c016 unsolved 50000000 3.78 
+c017 unsolved 50000000 3.40 
+c018 unsolved 50000000 1.73 
+c019 unsolved 50000000 2.28 
+c020 solved 502096 0.04 (tabulate (length x0) (lambda (v0) (at x0 (if (< 0 v0) v0 (- (length x0) 1)))))
+c021 unsolved 50000000 1.95 
+c022 solved 44243384 1.76 (tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 1) (+ v0 (+ v0 (+ v0 (+ 1 1)))) (try (at x0 (- v0 1)) (at x0 v0)))))
+c023 unsolved 50000000 1.94 
+c024 unsolved 50000000 2.06 
+c025 solved 89366 0.02 (gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+c026 solved 638271 0.06 (tabulate (- (length x0) 1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+c027 unsolved 50000000 3.66 
+c028 unsolved 50000000 3.91 
+c029 solved 3996 0.00 (gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+c030 solved 7817 0.00 (tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0)))
+c031 solved 5778808 0.51 (tabulate (+ (length x0) -2) (lambda (v0) (at x0 (if (= (at x0 0) (at x0 1)) (+ v0 (+ 1 1)) v0))))
+c032 unsolved 50000000 3.43 
+c033 solved 47457659 3.58 (tabulate (length x0) (lambda (v0) (at x0 (if (= v0 (- (* v0 v0) (+ v0 v0))) (+ 1 (+ 1 (- 1 v0))) v0))))
+c034 solved 6399161 0.50 (tabulate (length x0) (lambda (v0) (at x0 (if (= v0 (+ 1 1)) 1 (+ v0 (try (/ 1 v0) v0))))))
+c035 solved 41306032 2.63 (tabulate (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (at x0 v0) (at x0 (+ 1 (+ 1 (- 1 v0)))))))
+c036 unsolved 50000000 3.64 
+c037 solved 154525 0.02 (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 3)))
+c038 solved 291005 0.03 (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 9)))
+c039 solved 2529225 0.34 (tabulate (- (+ 1 (length x0)) (mod (* (length x0) (length x0)) (+ 1 (+ 1 1)))) (lambda (v0) (try (at x0 v0) v0)))
+c040 unsolved 50000000 4.30 
+c041 solved 490 0.00 (tabulate 1 (lambda (v0) (+ v0 9)))
+c042 solved 1066793 0.16 (tabulate (+ 1 1) (lambda (v0) (if (< 0 v0) (+ 1 1) (+ v0 5))))
+c043 unsolved 50000000 3.49 
+c044 unsolved 50000000 2.05 
+c045 solved 8 0.00 x0
+c046 solved 170125 0.01 (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 7)))
+c047 unsolved 50000000 1.90 
+c048 solved 1020 0.00 (tabulate 1 (lambda (v0) (at x0 v0)))
+c049 solved 4282 0.00 (gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+c050 solved 211323 0.02 (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+c051 solved 679785 0.04 (tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (at x0 0))))
+c052 solved 6956 0.00 (tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+c053 solved 120590 0.01 (tabulate (+ (length x0) (/ 1 (length x0))) (lambda (v0) (at x0 (if (= v0 1) 0 v0))))
+c054 solved 4524248 0.20 (tabulate (length x0) (lambda (v0) (if (< 1 v0) (+ (/ 1 v0) (at x0 v0)) (at x0 (+ 1 1)))))
+c055 solved 45559507 2.19 (tabulate (length x0) (lambda (v0) (at x0 (if (< 1 v0) (/ v0 (/ (+ v0 1) (- v0 1))) (+ v0 (+ 1 1))))))
+c056 solved 50000000 1.99 (tabulate (- (length x0) 1) (lambda (v0) (at x0 (+ v0 (try (mod 1 (/ v0 (+ 1 1))) 0)))))
+c057 unsolved 50000000 1.69 
+c058 solved 4100 0.00 (tabulate (+ (length x0) -7) (lambda (v0) (at x0 (+ v0 7))))
+c059 unsolved 50000000 2.32 
+c060 unsolved 50000000 2.46 
+c061 solved 3988 0.00 (tabulate 1 (lambda (v0) (at x0 (+ (length x0) -1))))
+c062 solved 4482 0.00 (tabulate (- (length x0) 1) (lambda (v0) (at x0 v0)))
+c063 solved 39971 0.00 (gather x0 (where (length x0) (lambda (v0) (< (at x0 0) v0))))
+c064 solved 10968 0.00 (tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+c065 unsolved 50000000 2.12 
+c066 solved 56951 0.01 (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+c067 solved 3358503 0.21 (tabulate (length x0) (lambda (v0) (at x0 (if (< v0 1) (- (length x0) 1) (mod v0 (- (length x0) 1))))))
+c068 unsolved 50000000 3.13 
+c069 unsolved 50000000 2.20 
+c070 solved 20608 0.00 (tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+c071 solved 449 0.00 (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+c072 solved 58175 0.01 (tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+c073 solved 26882 0.00 (tabulate (length x0) (lambda (v0) (+ (+ v0 1) (at x0 v0))))
+c074 unsolved 50000000 3.10 
+c075 solved 143717 0.01 (gather x0 (where (length x0) (lambda (v0) (< (mod v0 (+ 1 1)) 1))))
+c076 unsolved 50000000 2.19 
+c077 solved 465 0.00 (tabulate 1 (lambda (v0) (length x0)))
+c078 solved 28231030 1.58 (tabulate 1 (lambda (v0) (+ (mod (length x0) (+ 1 (/ (at x0 1) (+ 1 1)))) (try (at x0 (mod 1 (- (at x0 1) 1))) (length x0)))))
+c079 solved 130005 0.02 (tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+c080 solved 42359 0.00 (tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+c081 solved 2706 0.00 (tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+c082 solved 46731 0.01 (gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+c083 solved 2387 0.00 (tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+c084 underdetermined 2277986 0.14 (tabulate (/ (length x0) (* (+ 1 1) (+ 1 (+ 1 1)))) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+c085 solved 3050 0.00 (tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+c086 unsolved 50000000 2.73 
+c087 solved 4096490 0.21 (tabulate (length x0) (lambda (v0) (at x0 (if (= v0 (+ 1 1)) 1 (+ v0 (try (/ 1 v0) v0))))))
+c088 solved 3693868 0.20 (tabulate (length x0) (lambda (v0) (at x0 (if (< 1 (- v0 (+ 1 1))) v0 (+ 1 (+ 1 (- 1 v0)))))))
+c089 unsolved 50000000 2.20 
+c090 unsolved 50000000 2.82 
+c091 unsolved 50000000 1.99 
+c092 unsolved 50000000 1.84 
+c093 solved 6972 0.00 (tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+c094 solved 40757528 1.95 (tabulate (length x0) (lambda (v0) (at x0 (if (< 1 v0) (/ v0 (/ (+ v0 1) (- v0 1))) (+ v0 (+ 1 1))))))
+c095 solved 10241 0.00 (tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+c096 unsolved 50000000 2.00 
+c097 unsolved 50000000 2.70 
+c098 solved 74498 0.00 (tabulate (length x0) (lambda (v0) (+ (+ v0 1) (at x0 v0))))
+c099 unsolved 50000000 2.60 
+c100 solved 139451 0.01 (tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+c101 unsolved 50000000 1.85 
+c102 solved 8 0.00 x0
+c103 solved 465 0.00 (tabulate 1 (lambda (v0) (length x0)))
+c104 unsolved 50000000 2.46 
+c105 solved 3709737 0.20 (tabulate (* (- 1 (length x0)) -2) (lambda (v0) (at x0 (+ (/ v0 (- (length x0) 1)) (mod v0 (- (length x0) 1))))))
+c106 unsolved 50000000 2.48 
+c107 unsolved 50000000 2.74 
+c108 solved 245886 0.02 (tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+c109 solved 383033 0.04 (tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+c110 unsolved 50000000 2.70 
+c111 unsolved 5001020 0.39 
+c112 solved 3705 0.00 (tabulate (fold 0 (lambda (v0 v1) v1) x0) (lambda (v0) (+ v0 1)))
+c113 unsolved 50000000 2.35 
+c114 solved 1078667 0.06 (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ (length x0) -1)))))
+c115 unsolved 50000000 1.63 
+c116 underdetermined 1111378 0.06 (tabulate (- (+ (length x0) (length x0)) (mod 1 (+ 1 (length x0)))) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (- (+ (length x0) (length x0)) (mod 1 (+ 1 (length x0))))))) (at x0 (- (length x0) (+ v0 1))))))
+c117 unsolved 50000000 2.49 
+c118 unsolved 50000000 2.46 
+c119 underdetermined 41918403 1.66 (tabulate (+ (+ 1 (- (length x0) (/ 8 (at x0 0)))) (- 1 (/ 8 (at x0 (- (length x0) 1))))) (lambda (v0) (if (= 8 (at x0 0)) (try (at x0 v0) (at x0 (/ 1 v0))) (try (at x0 (- v0 1)) 8))))
+c120 solved 1905 0.00 (tabulate 1 (lambda (v0) (at x0 v0)))
+c121 solved 3698 0.00 (tabulate 1 (lambda (v0) (at x0 (+ (length x0) -1))))
+c122 solved 155422 0.01 (tabulate 1 (lambda (v0) (at x0 (+ (length x0) -2))))
+c123 solved 198687 0.02 (tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (length x0) 1)) -1))))
+c124 solved 844746 0.04 (tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (at x0 v0) 1)) -1))))
+c125 unsolved 50000000 2.96 
+c126 solved 5941 0.00 (gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+c127 solved 7573 0.00 (tabulate (- (length x0) 1) (lambda (v0) (at x0 v0)))
+c128 unsolved 50000000 2.02 
+c129 solved 2521946 0.18 (tabulate (- (+ 1 (at x0 1)) (at x0 0)) (lambda (v0) (at x0 (+ (+ v0 1) (at x0 0)))))
+c130 solved 11746 0.00 (tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+c131 unsolved 50000000 2.17 
+c132 solved 303032 0.02 (gather x0 (where (length x0) (lambda (v0) (if (= v0 (+ 1 1)) (< v0 v0) (< 0 1)))))
+c133 solved 50000000 2.21 (gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 (+ 1 1)))) (< 0 v0) (< v0 1)))))
+c134 solved 9487155 0.48 (gather x0 (where (length x0) (lambda (v0) (if (< v0 (at x0 1)) (< v0 (- (at x0 0) 1)) (< 0 v0)))))
+c135 unsolved 50000000 2.88 
+c136 unsolved 50000000 2.19 
+c137 solved 50000000 2.20 (gather x0 (where (length x0) (lambda (v0) (if (= 1 (- (at x0 v0) (+ 1 1))) (< v0 v0) (< 0 1)))))
+c138 solved 5559531 0.25 (gather x0 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< v0 v0) (< 0 v0)))))
+c139 unsolved 50000000 1.94 
+c140 unsolved 50000000 1.92 
+c141 solved 9920544 0.37 (tabulate (+ (length x0) -2) (lambda (v0) (at x0 (if (= v0 (- (at x0 0) 1)) 1 (+ v0 (+ 1 1))))))
+c142 unsolved 50000000 1.53 
+c143 unsolved 50000000 1.93 
+c144 unsolved 50000000 2.58 
+c145 solved 7948 0.00 (tabulate (length x0) (lambda (v0) (at x0 0)))
+c146 solved 27412504 1.10 (tabulate (- (length x0) 1) (lambda (v0) (if (< (at x0 (+ v0 1)) (at x0 v0)) (- (at x0 v0) (at x0 (+ v0 1))) (- (at x0 (+ v0 1)) (at x0 v0)))))
+c147 solved 4827304 0.18 (tabulate (* (length x0) 2) (lambda (v0) (if (< 0 (mod v0 (+ 1 1))) (- v0 (/ v0 (+ 1 1))) (at x0 (/ v0 (+ 1 1))))))
+c148 unsolved 50000000 1.64 
+c149 solved 2728994 0.16 (tabulate (- (length x0) 1) (lambda (v0) (* (at x0 0) (at x0 (+ v0 1)))))
+c150 unsolved 50000000 1.42 
+c151 unsolved 50000000 2.24 
+c152 unsolved 50000000 2.75 
+c153 unsolved 50000000 1.58 
+c154 solved 43006129 1.55 (scan 0 (lambda (v0 v1) (if (< (mod v1 (+ 1 1)) 1) (+ v1 (+ v1 v1)) v1)) x0)
+c155 solved 280566 0.02 (tabulate (length x0) (lambda (v0) (+ (at x0 v0) (* v0 (at x0 v0)))))
+c156 solved 31257562 1.38 (tabulate (length x0) (lambda (v0) (+ (+ v0 1) (at x0 (- (length x0) (+ v0 1))))))
+c157 unsolved 50000000 1.48 
+c158 solved 5040557 0.20 (tabulate (length x0) (lambda (v0) (if (= v0 (- (at x0 v0) 1)) 1 0)))
+c159 unsolved 3264237 0.24 
+c160 solved 115673 0.00 (scan 0 (lambda (v0 v1) (+ (- 0 v1) 99)) x0)
+c161 solved 615404 0.02 (tabulate (length x0) (lambda (v0) (- (- (length x0) 1) (- v0 (at x0 v0)))))
+c162 solved 439095 0.02 (tabulate (length x0) (lambda (v0) (+ (+ (at x0 v0) (+ (at x0 v0) (at x0 v0))) 7)))
+c163 solved 53107 0.00 (scan 0 (lambda (v0 v1) (+ (+ v1 v1) -10)) x0)
+c164 unsolved 50000000 2.04 
+c165 unsolved 50000000 1.36 
+c166 unsolved 50000000 1.32 
+c167 solved 25428449 0.90 (gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 (+ 1 1))) 1))))
+c168 solved 2442225 0.14 (tabulate (+ 0 9) (lambda (v0) (if (< v0 (- (length x0) 1)) (+ v0 1) (+ v0 (+ 1 1)))))
+c169 unsolved 50000000 1.78 
+c170 solved 269867 0.02 (tabulate (+ 1 1) (lambda (v0) (at x0 (* v0 (- (length x0) v0)))))
+c171 solved 5921 0.00 (scan 0 (lambda (v0 v1) (+ v1 v0)) x0)
+c172 solved 3594 0.00 (scan 1 (lambda (v0 v1) (* v1 v0)) x0)
+c173 solved 194208 0.01 (scan 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+c174 unsolved 50000000 1.89 
+c175 unsolved 50000000 1.83 
+c176 solved 814013 0.04 (tabulate (- (length x0) 1) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1)))))
+c177 unsolved 50000000 1.54 
+c178 unsolved 50000000 1.68 
+c179 unsolved 50000000 1.61 
+c180 unsolved 50000000 1.60 
+c181 unsolved 50000000 1.58 
+c182 solved 2291337 0.12 (tabulate (+ 0 3) (lambda (v0) (at x0 (+ (+ v0 (+ v0 v0)) 2))))
+c183 solved 6683234 0.33 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< 0 v0) (< v0 1))))
+c184 solved 14689663 0.56 (gather x0 (where (length x0) (lambda (v0) (if (= v0 (+ 1 (at x0 v0))) (< v0 v0) (< 0 (mod v0 (+ 1 1)))))))
+c185 unsolved 50000000 2.19 
+c186 solved 808071 0.06 (gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+c187 solved 776741 0.04 (tabulate (+ (length x0) (+ 1 (length x0))) (lambda (v0) (try (at x0 (mod v0 (+ (length x0) 1))) 0)))
+c188 solved 50000000 1.52 (scan 0 (lambda (v0 v1) (- 1 (mod (* v1 v1) (+ 1 (+ 1 1))))) x0)
+c189 unsolved 3820257 0.24 
+c190 solved 963388 0.07 (tabulate (+ (- 1 (/ (at x0 0) (+ 1 1))) (/ (at x0 (- (length x0) 1)) (+ 1 1))) (lambda (v0) (+ (+ v0 v0) (at x0 0))))
+c191 unsolved 50000000 1.42 
+c192 unsolved 50000000 1.72 
+c193 unsolved 50000000 1.44 
+c194 solved 963908 0.06 (tabulate (+ (length x0) 2) (lambda (v0) (try (at x0 (- (length x0) v0)) (length x0))))
+c195 unsolved 50000000 1.46 
+c196 unsolved 50000000 1.44 
+c197 unsolved 50000000 1.40 
+c198 unsolved 50000000 1.20 
+c199 unsolved 50000000 1.35 
+c200 unsolved 50000000 1.74 
+c201 unsolved 50000000 1.50 
+c202 unsolved 3242508 0.17 
+c203 unsolved 50000000 1.69 
+c204 solved 2620486 0.10 (gather x0 (where (length x0) (lambda (v0) (< (try (at x0 (+ v0 1)) v0) 1))))
+c205 unsolved 50000000 1.29 
+c206 unsolved 50000000 1.65 
+c207 solved 27981248 1.20 (tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 (- (length x0) (+ v0 1))))))
+c208 solved 2512068 0.11 (tabulate (fold 0 (lambda (v0 v1) v1) x0) (lambda (v0) (at x0 (- (+ v0 (length x0)) (at x0 (- (length x0) 1))))))
+c209 unsolved 50000000 1.90 
+c210 unsolved 50000000 1.77 
+c211 unsolved 50000000 1.62 
+c212 unsolved 50000000 1.33 
+c213 unsolved 50000000 1.91 
+c214 solved 445734 0.02 (gather x0 (where (length x0) (lambda (v0) (if (= v0 (at x0 0)) (< v0 1) (< 0 v0)))))
+c215 solved 3759199 0.13 (tabulate (- (length x0) 1) (lambda (v0) (if (= v0 (- (at x0 0) 1)) (length x0) (at x0 (+ v0 1)))))
+c216 unsolved 50000000 1.75 
+c217 unsolved 50000000 1.78 
+c218 unsolved 50000000 1.56 
+c219 solved 10024658 0.34 (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (+ v0 (length x0)) (+ 1 1))))))
+c220 solved 37109035 1.37 (scan 0 (lambda (v0 v1) (+ (+ v1 v1) (* v1 (mod (length x0) (+ 1 1))))) x0)
+c221 unsolved 50000000 1.20 
+c222 solved 2222 0.00 (scan (length x0) (lambda (v0 v1) v0) x0)
+c223 unsolved 50000000 1.53 
+c224 solved 1063020 0.04 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c225 solved 11340 0.00 (tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 2))))
+c226 solved 69576 0.01 (tabulate (- (- (length x0) (at x0 0)) (at x0 (- (length x0) 1))) (lambda (v0) (at x0 (+ v0 (at x0 0)))))
+c227 unsolved 50000000 1.16 
+c228 unsolved 50000000 1.56 
+c229 solved 48501 0.00 (tabulate (at x0 0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+c230 unsolved 50000000 1.45 
+c231 unsolved 50000000 1.18 
+c232 unsolved 50000000 1.43 
+c233 unsolved 50000000 1.20 
+c234 unsolved 50000000 1.59 
+c235 unsolved 50000000 1.44 
+c236 unsolved 50000000 1.31 
+c237 unsolved 50000000 2.09 
+c238 unsolved 50000000 1.62 
+c239 solved 4636146 0.20 (tabulate 1 (lambda (v0) (+ (/ (- (at x0 (+ 1 1)) 1) (at x0 v0)) (try (mod (length x0) (/ (at x0 1) (length x0))) 1))))
+c240 unsolved 50000000 1.58 
+c241 solved 38889300 1.09 (tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- 1 (mod v2 (+ 1 1))))) x0)))
+c242 unsolved 50000000 1.17 
+c243 solved 31008451 1.30 (tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (mod v2 (+ 1 1)))) x0)))
+c244 unsolved 50000000 1.62 
+c245 unsolved 50000000 1.60 
+c246 unsolved 15311444 0.46 
+c247 underdetermined 110803 0.01 (tabulate (at (where (length x0) (lambda (v0) (< (at x0 v0) v0))) 0) (lambda (v0) (at x0 v0)))
+c248 unsolved 50000000 1.66 
+c249 solved 9425488 0.54 (gather x0 (where (length x0) (lambda (v0) (< (try (at x0 (- v0 1)) v0) 1))))
+c250 unsolved 50000000 1.59 

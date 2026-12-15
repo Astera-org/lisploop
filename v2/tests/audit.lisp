@@ -272,7 +272,9 @@
 (defvar *audit-flag* nil "Set only if the reader evaluates a form of a library file.")
 
 (deftest test-a-library-file-is-data-and-reads-back
-  (let ((path (format nil "~a/lisploop2-audit-~d-~d.sexp"
+  ;; Loading installs definitions in the kernel as well as in *library*.
+  (let ((*kernel* (fresh-kernel))
+        (path (format nil "~a/lisploop2-audit-~d-~d.sexp"
                       (or (sb-ext:posix-getenv "TMPDIR") "/tmp") (get-universal-time) (random 1000000)))
         (*library* '()))
     (unwind-protect

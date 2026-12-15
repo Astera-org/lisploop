@@ -1,0 +1,21 @@
+Number of distinct outcomes in the fixed frame, and after allowing either input order
+single 94 94
+stream 2000 3879
+transfer 240 474
+validation 192 375
+x4 1142 2155
+Original test recipes matching at least one problem in each partition up to exchange
+validation 3
+stream 13
+single 0
+x4 20
+Disjoint from training, validation and one-step recipes 224 out of 240
+Disjoint also from the earlier X4 battery 212
+Excluded from the first sensitivity analysis transfer-00016 transfer-00024 transfer-00032 transfer-00052 transfer-00053 transfer-00080 transfer-00096 transfer-00122 transfer-00136 transfer-00144 transfer-00152 transfer-00156 transfer-00184 transfer-00228 transfer-00229 transfer-00232
+Independent expressions with no exact or exchanged overlap 2432
+Replica checksum list a98ba537fc6dd3c808acbba917954282d82082320c964ef8a8478228506b570a
+Curriculum stream [(2, 192), (3, 192)]
+Curriculum transfer [(5, 120), (6, 120)]
+Curriculum validation [(2, 96), (3, 96)]
+Independent expressions with no exact or exchanged overlap 816
+Curriculum checksum list 3ab5bd0cf76af568850a1f234669582c606b34c29b8aaee16c40a6ccf6495f4a

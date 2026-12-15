@@ -1,0 +1,2 @@
+prefix 12 local 2 name 3 credit 9 independent NONE reused v1
+mode aliases T

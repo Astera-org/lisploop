@@ -1,0 +1,41 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: lifted, eclist, lf250 | Arms: cold-p4, full | Workers: 3
+
+====================================================================================================
+SUITE LIFTED: Multi-route 51-operator lifted library battery (12 families, 6-fold LFO)
+Tasks: 120 total (120 scored across 6 non-circular folds) | Library: 51 ops | Budget: 15,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             102     2      5     11    258,583,963           0    258,583,963     0.0%    1.00x
+full                103     3      4     10    259,971,318   1,007,094    260,978,412     0.9%    1.06x
+Elapsed: 67.2 s
+
+====================================================================================================
+SUITE ECLIST: DreamCoder list tasks (217 tasks, 56 families, 6-fold LFO)
+Tasks: 217 total (217 scored across 6 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             170     7     14     26  1,344,374,141           0  1,344,374,141     0.0%    1.00x
+full                174     6     10     27  1,498,690,473     965,153  1,499,655,626    11.6%    0.77x
+Elapsed: 62.7 s
+
+====================================================================================================
+SUITE LF250: List Function 250 (250 distinct functions, 5-fold holdout)
+Tasks: 250 total (250 scored across 5 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             125     7      4    114  6,392,095,693           0  6,392,095,693     0.0%    1.00x
+full                126     3      2    119  6,689,630,699     840,207  6,690,470,906     4.7%    1.27x
+Elapsed: 218.0 s
+
+GATE X7
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: yes
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 2
+  total elapsed: 347.9 s
+  passed
+exit 0 seconds 350

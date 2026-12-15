@@ -1,0 +1,167 @@
+Makefile: 1 hunks +1 -1
+   h1 @7 +1 -1  
+v2_Makefile: 3 hunks +62 -8
+   h1 @2 +3 -2  SBCL ?= sbcl
+   h2 @53 +2 -2  x9: | $(RESULTS_DIR)
+   h3 @112 +57 -4  distractors: baseline-x3 | $(RESULTS_DIR)
+v2_codec.lisp: 5 hunks +52 -23
+   h1 @80 +6 -3  rows; the type of a row has no code, since a code 
+   h2 @115 +5 -1  rows; the type of a row has no code, since a code 
+   h3 @146 +35 -13  rows; the type of a row has no code, since a code 
+   h4 @222 +1 -1  unused code, and any code that is not the one the 
+   h5 @245 +5 -5  unused code, and any code that is not the one the 
+v2_eval.lisp: 3 hunks +11 -3
+   h1 @93 +7 -1  of a sequence or a tuple, and one for anything els
+   h2 @177 +2 -1  term written BODY-SEXP. Applying it costs what eva
+   h3 @191 +2 -1  are not strict, see every argument as they do in a
+v2_evidence.lisp: 2 hunks +33 -11
+   h1 @19 +6 -9  
+   h2 @47 +27 -2  certified, and it has not lapsed. A tested or obse
+v2_gates_common.lisp: 1 hunks +3 -0
+   h1 @5 +3 -0  
+v2_gates_make-tasks.py: 2 hunks +6 -4
+   h1 @56 +2 -2  def write_rows(out, key, rows):
+   h2 @82 +4 -2  def library_tasks(path):
+v2_gates_x4.lisp: 1 hunks +3 -0
+   h1 @161 +3 -0  programs the plain arm returned on the tasks kept 
+v2_gates_x7.lisp: 20 hunks +79 -59
+   h1 @25 +1 -0  
+   h2 @160 +3 -0  WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJE
+   h3 @217 +1 -5  WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJE
+   h4 @229 +8 -1  RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3
+   h5 @268 +1 -4  RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3
+   h6 @279 +2 -1  docs/x7_audit.md §§2.2, 9.3)."
+   h7 @300 +2 -5  docs/x7_audit.md §§2.2, 9.3)."
+   h8 @354 +7 -17  Learning + Search cell accounting charges each abl
+   h9 @455 +2 -1  entries on even hashes and defers them to Pass-1 r
+   h10 @465 +7 -0  entries on even hashes and defers them to Pass-1 r
+   h11 @481 +1 -0  entries on even hashes and defers them to Pass-1 r
+   h12 @490 +3 -1  entries on even hashes and defers them to Pass-1 r
+   h13 @544 +3 -2  entries on even hashes and defers them to Pass-1 r
+   h14 @697 +11 -1  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h15 @790 +1 -1  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h16 @799 +2 -2  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h17 @815 +1 -1  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h18 @889 +1 -0  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h19 @912 +1 -1  landmarks across 1D-ARC (matching) vs DreamCoder a
+   h20 @921 +21 -16  landmarks across 1D-ARC (matching) vs DreamCoder a
+v2_kernel.lisp: 4 hunks +6 -3
+   h1 @41 +1 -0  
+   h2 @66 +1 -0  
+   h3 @79 +2 -2  
+   h4 @93 +2 -1  from FROM holds."
+v2_law.lisp: 4 hunks +11 -22
+   h1 @166 +2 -1  own bank, and offers P the term that the law gives
+   h2 @189 +1 -4  fibre DEPENDENCY to 1.0."
+   h3 @203 +1 -1  fibre DEPENDENCY to 1.0."
+   h4 @252 +7 -16  fibre DEPENDENCY to 1.0."
+v2_laws.lisp: 6 hunks +81 -23
+   h1 @24 +3 -2  
+   h2 @38 +27 -4  Returns the space and an alist from variable name 
+   h3 @144 +26 -9  from variable to term, or :FAIL."
+   h4 @214 +22 -0  did not follow from the laws kept.)"
+   h5 @257 +1 -6  collision is also kept in a table from the collidi
+   h6 @265 +2 -2  collision is also kept in a table from the collidi
+v2_library.lisp: 4 hunks +42 -23
+   h1 @21 +2 -1  
+   h2 @39 +11 -0  
+   h3 @57 +28 -17  retained AST execution graph in KERNEL-LIBRARY-ENT
+   h4 @105 +1 -5  retained AST execution graph in KERNEL-LIBRARY-ENT
+v2_ops.lisp: 4 hunks +164 -31
+   h1 @36 +3 -1  large product, ran until the heap was exhausted.")
+   h2 @76 +101 -10  isolates structural reflection from Step-1 replay 
+   h3 @228 +52 -18  isolates structural reflection from Step-1 replay 
+   h4 @432 +8 -2  length, so a search that makes no such product cos
+v2_probe.lisp: 6 hunks +101 -61
+   h1 @29 +61 -33  character. A finite table creates false laws at it
+   h2 @100 +2 -1  them, counting two failures as agreement, and othe
+   h3 @109 +6 -3  every row was like that the answer is :UNDECIDED."
+   h4 @131 +1 -1  of that grade; one that does not is graded :REFUTE
+   h5 @139 +1 -1  is the very value the result was computed from. Re
+   h6 @147 +30 -22  true by the construction of the replay guard, whic
+v2_record.lisp: 5 hunks +38 -13
+   h1 @47 +1 -1  
+   h2 @62 +13 -0  and STEPS, after which the record no longer holds 
+   h3 @129 +17 -9  and STEPS, after which the record no longer holds 
+   h4 @164 +2 -3  structural IO relation flags are omitted (claim_c_
+   h5 @223 +5 -0  earlier search wrote and this one stepped again ha
+v2_reflect.lisp: 18 hunks +261 -232
+   h1 @157 +1 -1  move that succeeded (plan section 7.4)."
+   h2 @169 +5 -3  root's accepted program (claim_c_audit.md section 
+   h3 @187 +3 -1  root's accepted program (claim_c_audit.md section 
+   h4 @204 +1 -1  order of first appearance (docs/claim_c_phase3/REA
+   h5 @265 +5 -3  Returns (VALUES SPACE COLUMNS PATHS OP-NAMES SOLVE
+   h6 @483 +1 -2  a bare free integer parameter as an outer TABULATE
+   h7 @501 +14 -5  without GATHER, so it should not spawn unobserved 
+   h8 @608 +4 -2  constant, and caps free arity at <= 2."
+   h9 @634 +92 -84  returning ((PAT PLACES RID) ...) for patterns supp
+   h10 @788 +2 -0  ENTRY structs (retiring REFLECT-SKELETONS; docs/co
+   h11 @806 +4 -3  higher-order (:FN ...) abstractions, and Step-1 re
+   h12 @889 +1 -1  from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS sto
+   h13 @932 +15 -33  from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS sto
+   h14 @959 +4 -4  stochastic fiber tendencies become deterministic D
+   h15 @979 +97 -82  the multiplicity-quotiented :PROBLEMS rows for ENT
+   h16 @1100 +3 -2  Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNIN
+   h17 @1112 +1 -1  them in *SOLVERS*, immediately empowering LAW-ROUT
+   h18 @1154 +8 -4  rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever ne
+v2_reorient.lisp: 11 hunks +103 -61
+   h1 @50 +1 -1  
+   h2 @59 +3 -1  column of the result."
+   h3 @106 +1 -1  none was found within MAX-SIZE and BUDGET."
+   h4 @192 +74 -38  each argument in order. The other keys are those o
+   h5 @285 +2 -1  list of CHECK-SOLVER."
+   h6 @307 +1 -7  list of CHECK-SOLVER."
+   h7 @343 +1 -1  determined on prefixes 0..|c|-1 where |u| >= |c| (
+   h8 @359 +1 -2  determined on prefixes 0..|c|-1 where |u| >= |c| (
+   h9 @394 +1 -1  checking DEPENDENCY of u[i] on (k, c, i), and synt
+   h10 @424 +2 -3  checking DEPENDENCY of u[i] on (k, c, i), and synt
+   h11 @433 +16 -5  checking DEPENDENCY of u[i] on (k, c, i), and synt
+v2_store.lisp: 6 hunks +31 -4
+   h1 @97 +10 -0  of a column, and the tables of section 6 are all c
+   h2 @361 +1 -0  is content-addressed by type and column, so it is 
+   h3 @445 +13 -0  A leaf whose column is already present joins that 
+   h4 @493 +1 -1  more is kept aside and entered when the enumeratio
+   h5 @511 +4 -1  cell is a value, and the work spent beyond one uni
+   h6 @823 +2 -2  with BANK-BASE-MAP via REINDEX whenever every argu
+v2_terms.lisp: 7 hunks +77 -12
+   h1 @80 +7 -1  counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2,
+   h2 @102 +4 -0  counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2,
+   h3 @122 +35 -0  binder nothing. A sub-term that occurs twice is co
+   h4 @236 +6 -3  substitution, so the operator is looked up again."
+   h5 @261 +7 -1  written form that can be read."
+   h6 @300 +9 -0  a constant sequence, whose elements may be of any 
+   h7 @318 +9 -7  of a numeric literal and the parameter types of a 
+v2_values.lisp: 4 hunks +14 -8
+   h1 @36 +5 -5  
+   h2 @72 +2 -1  or a status."
+   h3 @182 +1 -1  TYPE. Returns the extended bindings, or :FAIL. The
+   h4 @191 +6 -1  TYPE. Returns the extended bindings, or :FAIL. The
+v2_vocab.lisp: 9 hunks +67 -23
+   h1 @14 +41 -5  
+   h2 @143 +1 -1  on >=8-op libraries via the 12-bank Knuth replay j
+   h3 @151 +9 -7  within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM
+   h4 @184 +0 -1  within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM
+   h5 @370 +4 -0  all TID-touching operators (§4.5 Step 4a)."
+   h6 @395 +7 -3  all TID-touching operators (§4.5 Step 4a)."
+   h7 @423 +2 -4  all TID-touching operators (§4.5 Step 4a)."
+   h8 @433 +2 -1  all TID-touching operators (§4.5 Step 4a)."
+   h9 @448 +1 -1  all TID-touching operators (§4.5 Step 4a)."
+v2_wake.lisp: 17 hunks +71 -36
+   h1 @15 +2 -0  
+   h2 @27 +1 -1  
+   h3 @92 +12 -0  
+   h4 @117 +12 -4  
+   h5 @141 +5 -2  
+   h6 @156 +2 -2  
+   h7 @393 +4 -1  
+   h8 @410 +1 -1  
+   h9 @428 +3 -2  
+   h10 @461 +4 -3  
+   h11 @484 +6 -5  
+   h12 @505 +3 -2  defined *LIBRARY* operators in (FIX-OPERATORS BANK
+   h13 @696 +2 -2  TARGET-MASK (docs/coarsening_physics_and_biology.m
+   h14 @716 +4 -4  TARGET-MASK (docs/coarsening_physics_and_biology.m
+   h15 @737 +7 -6  TARGET-MASK (docs/coarsening_physics_and_biology.m
+   h16 @1275 +2 -1  permanently setting KWS-OFF = T on :TARGET NIL pro
+   h17 @1340 +1 -0  permanently setting KWS-OFF = T on :TARGET NIL pro
+TOTAL +1317 -661

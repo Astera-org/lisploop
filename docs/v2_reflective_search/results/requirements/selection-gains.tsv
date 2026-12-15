@@ -1,0 +1,29 @@
+name	method	original	domain	unseen	correct	judge	witness
+ec116	source	15	small	1363	1363	21839	nil
+ec116	source	15	signed	1302	1302	20946	nil
+ec116	source-full	15	small	1363	1363	21839	nil
+ec116	source-full	15	signed	1302	1302	20946	nil
+ec124	source	15	small	1360	1360	21809	nil
+ec124	source	15	signed	1302	1302	20946	nil
+ec124	source-full	15	small	1360	1360	21809	nil
+ec124	source-full	15	signed	1302	1302	20946	nil
+c031	source-full	11	small	1360	1360	27792	nil
+c031	source-full	11	signed	1300	1300	26660	nil
+c054	source	11	small	1344	1344	67328	nil
+c054	source	11	signed	1288	1288	64736	nil
+c078	source	11	small	1360	1360	23154	nil
+c078	source	11	signed	1302	1240	22248	(((-2)) #(-2) #(0))
+c078	source-full	11	small	1360	1360	23154	nil
+c078	source-full	11	signed	1302	1240	22248	(((-2)) #(-2) #(0))
+c104	source	11	small	1364	1364	23208	nil
+c104	source	11	signed	1302	1240	22248	(((-2)) #(-2) #(0))
+c104	source-full	11	small	1364	1364	23208	nil
+c104	source-full	11	signed	1302	1240	22248	(((-2)) #(-2) #(0))
+c111	source	11	small	1364	1364	29810	nil
+c111	source	11	large	1364	1364	270094	nil
+c111	source-full	11	small	1364	1364	29810	nil
+c111	source-full	11	large	1364	1364	270094	nil
+x7-z_min	source	110	small	7224	7224	267901	nil
+x7-z_min	source	110	signed	6999	6999	261296	nil
+x7-z_min	source-full	110	small	7224	7224	200991	nil
+x7-z_min	source-full	110	signed	6999	6999	195842	nil

@@ -1,0 +1,577 @@
+suite	dictionary	i	name	verdict	work	paid	checks	size	near	far	judge	length	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	program
+call	cold	1	example	sound	5672	6525	216	6	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5687	6540	216	6	96	96	384	5	root	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5702	6555	216	6	96	96	384	5	direct	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5687	6540	216	6	96	96	384	5	review	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5702	6555	216	6	96	96	384	5	rivals	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5702	6555	216	6	96	96	384	5	extended	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+fold	cold	1	example	unsolved	5000000	5000000	76602	6	0	0	0	0	guarded	nil	2462438	0	1	1287821	3001	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76602	6	0	0	0	0	root	nil	2462427	0	1	1287832	3001	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76602	6	0	0	0	0	direct	nil	2462416	0	1	1287828	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76576	6	0	0	0	0	review	nil	2462402	0	1	1287857	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76576	6	0	0	0	0	rivals	nil	2462390	0	1	1287854	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76576	6	0	0	0	0	extended	nil	2462390	0	1	1287854	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	1	example	sound	51263	55577	636	6	96	96	4074	8	guarded	scan	20524	0	1	2210	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51274	55588	636	6	96	96	4074	8	root	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51311	55625	636	6	96	96	4074	8	direct	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51283	55597	636	6	96	96	4074	8	review	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51320	55634	636	6	96	96	4074	8	rivals	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51320	55634	636	6	96	96	4074	8	extended	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+call	cold	4	example	sound	747	1598	0	5	96	96	384	4	guarded	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	747	1598	0	5	96	96	384	4	root	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	762	1613	0	5	96	96	384	4	direct	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	747	1598	0	5	96	96	384	4	review	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	762	1613	0	5	96	96	384	4	rivals	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	762	1613	0	5	96	96	384	4	extended	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+fold	cold	4	example	unsolved	5000000	5000000	50684	5	0	0	0	0	guarded	nil	2707592	0	1	943435	1892	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50684	5	0	0	0	0	root	nil	2707585	0	1	943442	1892	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50684	5	0	0	0	0	direct	nil	2707577	0	1	943440	1892	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50670	5	0	0	0	0	review	nil	2707503	0	1	943524	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50670	5	0	0	0	0	rivals	nil	2707495	0	1	943522	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50670	5	0	0	0	0	extended	nil	2707495	0	1	943522	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	4	example	sound	6275	10575	260	5	96	96	4074	7	guarded	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6275	10575	260	5	96	96	4074	7	root	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6331	10631	260	5	96	96	4074	7	direct	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6275	10575	260	5	96	96	4074	7	review	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6331	10631	260	5	96	96	4074	7	rivals	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6331	10631	260	5	96	96	4074	7	extended	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+call	cold	7	example	sound	5870	6725	216	6	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5885	6740	216	6	96	96	384	5	root	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5900	6755	216	6	96	96	384	5	direct	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5885	6740	216	6	96	96	384	5	review	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5900	6755	216	6	96	96	384	5	rivals	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5900	6755	216	6	96	96	384	5	extended	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	guarded	nil	2462843	0	1	1287751	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	root	nil	2462832	0	1	1287762	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	direct	nil	2462821	0	1	1287758	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	review	nil	2462807	0	1	1287787	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	rivals	nil	2462795	0	1	1287784	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	extended	nil	2462795	0	1	1287784	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	7	example	sound	50889	55217	636	6	96	96	4074	8	guarded	scan	20524	0	1	2210	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50900	55228	636	6	96	96	4074	8	root	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50937	55265	636	6	96	96	4074	8	direct	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50909	55237	636	6	96	96	4074	8	review	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50946	55274	636	6	96	96	4074	8	rivals	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50946	55274	636	6	96	96	4074	8	extended	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+call	cold	10	example	sound	9694	11832	342	7	96	96	576	6	guarded	leaf	2256	0	1	3443	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9712	11850	342	7	96	96	576	6	root	leaf	2256	0	1	3461	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9731	11869	342	7	96	96	576	6	direct	leaf	2256	0	1	3465	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9712	11850	342	7	96	96	576	6	review	leaf	2256	0	1	3461	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9731	11869	342	7	96	96	576	6	rivals	leaf	2256	0	1	3465	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9731	11869	342	7	96	96	576	6	extended	leaf	2256	0	1	3465	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+fold	cold	10	example	sound	215050	219386	7359	7	96	96	4074	8	guarded	fold	42400	144	1	109685	374	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+fold	cold	10	example	sound	215060	219396	7359	7	96	96	4074	8	root	fold	42400	144	1	109695	374	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+fold	cold	10	example	sound	215070	219406	7359	7	96	96	4074	8	direct	fold	42400	144	1	109695	374	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+fold	cold	10	example	sound	227508	231844	7359	7	96	96	4074	8	review	fold	42400	266	1	122143	374	1	1	4	0	0	0	0	0	0	1	12418	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+fold	cold	10	example	sound	227518	231854	7359	7	96	96	4074	8	rivals	fold	42400	266	1	122143	374	1	1	4	0	0	0	0	0	0	1	12418	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+fold	cold	10	example	sound	227518	231854	7359	7	96	96	4074	8	extended	fold	42400	266	1	122143	374	1	1	4	0	0	0	0	0	0	1	12418	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+each	cold	10	example	sound	117503	128558	1874	7	96	96	5368	9	guarded	scan	52822	0	1	22287	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117519	128574	1874	7	96	96	5368	9	root	scan	52825	0	1	22300	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117575	128630	1874	7	96	96	5368	9	direct	scan	52838	0	1	22306	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117519	128574	1874	7	96	96	5368	9	review	scan	52825	0	1	22300	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117575	128630	1874	7	96	96	5368	9	rivals	scan	52838	0	1	22306	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117575	128630	1874	7	96	96	5368	9	extended	scan	52838	0	1	22306	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+call	cold	13	example	sound	176539	185514	5042	9	96	96	768	8	guarded	leaf	82444	0	1	44827	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176569	185544	5042	9	96	96	768	8	root	leaf	82456	0	1	44845	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176599	185574	5042	9	96	96	768	8	direct	leaf	82467	0	1	44849	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176575	185550	5042	9	96	96	768	8	review	leaf	82458	0	1	44849	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176605	185580	5042	9	96	96	768	8	rivals	leaf	82469	0	1	44853	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176605	185580	5042	9	96	96	768	8	extended	leaf	82469	0	1	44853	177	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	guarded	nil	2472965	0	1	1289402	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	root	nil	2472960	0	1	1289409	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	direct	nil	2472960	0	1	1289407	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	review	nil	2472960	0	1	1289419	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	rivals	nil	2472957	0	1	1289416	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	extended	nil	2472957	0	1	1289416	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	13	example	sound	2807557	2854607	16819	9	96	96	6662	11	guarded	scan	1401432	0	1	280758	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807579	2854629	16819	9	96	96	6662	11	root	scan	1401441	0	1	280771	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807653	2854703	16819	9	96	96	6662	11	direct	scan	1401468	0	1	280781	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807649	2854699	16819	9	96	96	6662	11	review	scan	1401467	0	1	280815	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807723	2854773	16819	9	96	96	6662	11	rivals	scan	1401495	0	1	280824	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807723	2854773	16819	9	96	96	6662	11	extended	scan	1401495	0	1	280824	785	0	0	5	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+call	cold	16	example	sound	5592	7293	216	8	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5607	7308	216	8	96	96	384	5	root	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5622	7323	216	8	96	96	384	5	direct	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5607	7308	216	8	96	96	384	5	review	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5622	7323	216	8	96	96	384	5	rivals	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5622	7323	216	8	96	96	384	5	extended	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	guarded	nil	2747828	0	1	939205	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	root	nil	2747816	0	1	939217	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	direct	nil	2747804	0	1	939213	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	review	nil	2747758	0	1	939275	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	rivals	nil	2747746	0	1	939271	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	extended	nil	2747746	0	1	939271	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	16	example	sound	84348	92939	1360	8	96	96	4074	8	guarded	scan	41614	0	1	14012	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84363	92954	1360	8	96	96	4074	8	root	scan	41618	0	1	14023	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84412	93003	1360	8	96	96	4074	8	direct	scan	41630	0	1	14023	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84371	92962	1360	8	96	96	4074	8	review	scan	41620	0	1	14029	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84420	93011	1360	8	96	96	4074	8	rivals	scan	41632	0	1	14029	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84420	93011	1360	8	96	96	4074	8	extended	scan	41632	0	1	14029	72	0	0	3	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+call	cold	19	example	sound	5682	6535	216	6	96	96	384	5	guarded	leaf	1248	0	1	1753	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5697	6550	216	6	96	96	384	5	root	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5712	6565	216	6	96	96	384	5	direct	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5697	6550	216	6	96	96	384	5	review	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5712	6565	216	6	96	96	384	5	rivals	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5712	6565	216	6	96	96	384	5	extended	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	guarded	nil	2461093	0	1	1285069	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	root	nil	2461088	0	1	1285082	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	direct	nil	2461083	0	1	1285078	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	review	nil	2461079	0	1	1285099	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	rivals	nil	2461072	0	1	1285095	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	extended	nil	2461072	0	1	1285095	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	19	example	sound	50394	54708	636	6	96	96	4074	8	guarded	scan	20524	0	1	2210	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50405	54719	636	6	96	96	4074	8	root	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50442	54756	636	6	96	96	4074	8	direct	scan	20524	0	1	2221	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50414	54728	636	6	96	96	4074	8	review	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50451	54765	636	6	96	96	4074	8	rivals	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50451	54765	636	6	96	96	4074	8	extended	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+call	cold	22	example	sound	11620	12694	342	9	96	96	576	6	guarded	leaf	3980	0	1	3489	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11640	12714	342	9	96	96	576	6	root	leaf	3981	0	1	3508	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11670	12744	342	9	96	96	576	6	direct	leaf	3993	0	1	3511	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11640	12714	342	9	96	96	576	6	review	leaf	3981	0	1	3508	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11670	12744	342	9	96	96	576	6	rivals	leaf	3993	0	1	3511	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11670	12744	342	9	96	96	576	6	extended	leaf	3993	0	1	3511	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	guarded	nil	2470979	0	1	1284598	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	root	nil	2470971	0	1	1284606	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	direct	nil	2470964	0	1	1284603	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	review	nil	2470939	0	1	1284638	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	rivals	nil	2470931	0	1	1284636	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	extended	nil	2470931	0	1	1284636	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	22	example	sound	151901	157464	1994	9	96	96	5368	9	guarded	scan	84338	0	1	23669	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151917	157480	1994	9	96	96	5368	9	root	scan	84341	0	1	23682	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151991	157554	1994	9	96	96	5368	9	direct	scan	84370	0	1	23690	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151917	157480	1994	9	96	96	5368	9	review	scan	84341	0	1	23682	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151991	157554	1994	9	96	96	5368	9	rivals	scan	84370	0	1	23690	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151991	157554	1994	9	96	96	5368	9	extended	scan	84370	0	1	23690	102	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+call	cold	25	example	sound	10141	12279	402	7	96	96	576	6	guarded	leaf	2257	0	1	3770	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10159	12297	402	7	96	96	576	6	root	leaf	2257	0	1	3788	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10178	12316	402	7	96	96	576	6	direct	leaf	2257	0	1	3792	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10163	12301	402	7	96	96	576	6	review	leaf	2257	0	1	3792	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10182	12320	402	7	96	96	576	6	rivals	leaf	2257	0	1	3796	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10182	12320	402	7	96	96	576	6	extended	leaf	2257	0	1	3796	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	guarded	nil	2475572	0	1	1284110	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	root	nil	2475568	0	1	1284117	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	direct	nil	2475568	0	1	1284115	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	review	nil	2475568	0	1	1284119	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	rivals	nil	2475568	0	1	1284116	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	extended	nil	2475568	0	1	1284116	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	25	example	sound	124920	135975	2124	7	96	96	5368	9	guarded	scan	54322	0	1	23714	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	124937	135992	2124	7	96	96	5368	9	root	scan	54326	0	1	23727	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	124992	136047	2124	7	96	96	5368	9	direct	scan	54338	0	1	23733	97	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	124950	136005	2124	7	96	96	5368	9	review	scan	54329	0	1	23737	96	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	125005	136060	2124	7	96	96	5368	9	rivals	scan	54341	0	1	23743	97	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	125005	136060	2124	7	96	96	5368	9	extended	scan	54341	0	1	23743	97	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	cold	28	example	sound	12124	16390	452	7	96	96	576	6	guarded	leaf	2442	0	1	4576	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12143	16409	452	7	96	96	576	6	root	leaf	2442	0	1	4595	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12162	16428	452	7	96	96	576	6	direct	leaf	2442	0	1	4599	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12147	16413	452	7	96	96	576	6	review	leaf	2442	0	1	4599	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12165	16431	452	7	96	96	576	6	rivals	leaf	2442	0	1	4602	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12165	16431	452	7	96	96	576	6	extended	leaf	2442	0	1	4602	22	0	0	2	0	1	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+fold	cold	28	example	sound	221043	225379	8342	7	96	96	4074	8	guarded	fold	42400	144	1	119809	400	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	28	example	sound	221053	225389	8342	7	96	96	4074	8	root	fold	42400	144	1	119819	400	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	28	example	sound	221063	225399	8342	7	96	96	4074	8	direct	fold	42400	144	1	119819	400	1	1	4	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	28	example	sound	229789	234125	8342	7	96	96	4074	8	review	fold	42400	212	1	128555	400	1	1	4	0	0	0	0	0	0	1	8664	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	28	example	sound	229799	234135	8342	7	96	96	4074	8	rivals	fold	42400	212	1	128555	400	1	1	4	0	0	0	0	0	0	1	8664	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+fold	cold	28	example	sound	229799	234135	8342	7	96	96	4074	8	extended	fold	42400	212	1	128555	400	1	1	4	0	0	0	0	0	0	1	8664	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+each	cold	28	example	sound	128385	150424	2182	7	96	96	5368	9	guarded	scan	56273	0	1	25028	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128402	150441	2182	7	96	96	5368	9	root	scan	56277	0	1	25041	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128457	150496	2182	7	96	96	5368	9	direct	scan	56289	0	1	25047	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128420	150459	2182	7	96	96	5368	9	review	scan	56281	0	1	25055	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128475	150514	2182	7	96	96	5368	9	rivals	scan	56293	0	1	25061	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128475	150514	2182	7	96	96	5368	9	extended	scan	56293	0	1	25061	99	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+call	cold	31	example	sound	77984	79065	3338	10	96	96	576	7	guarded	leaf	28806	0	1	35117	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	78056	79137	3380	10	96	96	576	7	root	leaf	28810	0	1	35143	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	78082	79163	3380	10	96	96	576	7	direct	leaf	28810	0	1	35148	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	78067	79148	3380	10	96	96	576	7	review	leaf	28810	0	1	35154	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	78094	79175	3380	10	96	96	576	7	rivals	leaf	28810	0	1	35160	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	78094	79175	3380	10	96	96	576	7	extended	leaf	28810	0	1	35160	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	guarded	nil	2453508	0	1	1285249	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	root	nil	2453500	0	1	1285257	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	direct	nil	2453493	0	1	1285254	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	review	nil	2453485	0	1	1285272	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	rivals	nil	2453478	0	1	1285269	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	extended	nil	2453478	0	1	1285269	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	31	example	sound	2016513	2022125	21583	10	96	96	5368	10	guarded	scan	913640	0	1	310222	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016560	2022172	21583	10	96	96	5368	10	root	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016672	2022284	21583	10	96	96	5368	10	direct	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016833	2022445	21583	10	96	96	5368	10	review	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016945	2022557	21583	10	96	96	5368	10	rivals	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016945	2022557	21583	10	96	96	5368	10	extended	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+call	cold	34	example	sound	1134944	1139450	51288	10	96	96	960	9	guarded	leaf	419856	0	1	587637	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1134974	1139480	51288	10	96	96	960	9	root	leaf	419867	0	1	587656	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1135004	1139510	51288	10	96	96	960	9	direct	leaf	419878	0	1	587660	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1135028	1139534	51288	10	96	96	960	9	review	leaf	419887	0	1	587690	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1135058	1139564	51288	10	96	96	960	9	rivals	leaf	419898	0	1	587694	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1135058	1139564	51288	10	96	96	960	9	extended	leaf	419898	0	1	587694	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+fold	cold	34	example	unsolved	5000000	5000000	76470	10	0	0	0	0	guarded	nil	2482536	0	1	1285942	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76467	10	0	0	0	0	root	nil	2482534	0	1	1285949	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76465	10	0	0	0	0	direct	nil	2482526	0	1	1285947	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76462	10	0	0	0	0	review	nil	2482531	0	1	1285952	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76460	10	0	0	0	0	rivals	nil	2482523	0	1	1285950	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76460	10	0	0	0	0	extended	nil	2482523	0	1	1285950	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	guarded	nil	3065433	0	1	532409	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	root	nil	3065422	0	1	532420	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	direct	nil	3065385	0	1	532420	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	review	nil	3065420	0	1	532422	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	rivals	nil	3065383	0	1	532422	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	extended	nil	3065383	0	1	532422	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+call	cold	37	example	sound	99794	104922	3768	7	96	96	768	7	guarded	leaf	45029	0	1	36416	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99824	104952	3768	7	96	96	768	7	root	leaf	45040	0	1	36435	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99854	104982	3768	7	96	96	768	7	direct	leaf	45052	0	1	36438	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99826	104954	3768	7	96	96	768	7	review	leaf	45041	0	1	36436	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99856	104984	3768	7	96	96	768	7	rivals	leaf	45052	0	1	36440	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99856	104984	3768	7	96	96	768	7	extended	leaf	45052	0	1	36440	159	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	guarded	nil	2488286	0	1	1286479	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	root	nil	2488278	0	1	1286487	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	direct	nil	2488272	0	1	1286484	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	review	nil	2488278	0	1	1286487	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	rivals	nil	2488272	0	1	1286484	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	extended	nil	2488272	0	1	1286484	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	37	example	sound	1777968	1804851	11573	7	96	96	6662	10	guarded	scan	1082952	0	1	180448	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1777990	1804873	11573	7	96	96	6662	10	root	scan	1082952	0	1	180459	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1778064	1804947	11573	7	96	96	6662	10	direct	scan	1082952	0	1	180459	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1777994	1804877	11573	7	96	96	6662	10	review	scan	1082952	0	1	180461	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1778068	1804951	11573	7	96	96	6662	10	rivals	scan	1082952	0	1	180461	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1778068	1804951	11573	7	96	96	6662	10	extended	scan	1082952	0	1	180461	599	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+call	cold	40	example	sound	9518	10592	342	7	96	96	576	6	guarded	leaf	2257	0	1	3495	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9537	10611	342	7	96	96	576	6	root	leaf	2257	0	1	3514	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9556	10630	342	7	96	96	576	6	direct	leaf	2257	0	1	3518	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9537	10611	342	7	96	96	576	6	review	leaf	2257	0	1	3514	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9556	10630	342	7	96	96	576	6	rivals	leaf	2257	0	1	3518	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9556	10630	342	7	96	96	576	6	extended	leaf	2257	0	1	3518	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	guarded	nil	2705329	0	1	942680	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	root	nil	2705321	0	1	942688	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	direct	nil	2705314	0	1	942685	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	review	nil	2705239	0	1	942770	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	rivals	nil	2705232	0	1	942767	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	extended	nil	2705232	0	1	942767	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	40	example	sound	123103	128666	2040	7	96	96	5368	9	guarded	scan	54053	0	1	23813	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	123120	128683	2040	7	96	96	5368	9	root	scan	54057	0	1	23826	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	123175	128738	2040	7	96	96	5368	9	direct	scan	54069	0	1	23832	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	123133	128696	2040	7	96	96	5368	9	review	scan	54060	0	1	23836	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	123188	128751	2040	7	96	96	5368	9	rivals	scan	54072	0	1	23842	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	123188	128751	2040	7	96	96	5368	9	extended	scan	54072	0	1	23842	98	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+call	cold	43	example	sound	162	796	0	7	96	96	192	3	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	162	796	0	7	96	96	192	3	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	201	835	0	7	96	96	192	3	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	162	796	0	7	96	96	192	3	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	201	835	0	7	96	96	192	3	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	201	835	0	7	96	96	192	3	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+fold	cold	43	example	sound	24735	26031	526	7	96	96	768	8	guarded	leaf	13848	0	1	3897	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+fold	cold	43	example	sound	24755	26051	526	7	96	96	768	8	root	leaf	13856	0	1	3909	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+fold	cold	43	example	sound	24775	26071	526	7	96	96	768	8	direct	leaf	13863	0	1	3912	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+fold	cold	43	example	sound	24755	26051	526	7	96	96	768	8	review	leaf	13856	0	1	3909	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+fold	cold	43	example	sound	24775	26071	526	7	96	96	768	8	rivals	leaf	13863	0	1	3912	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+fold	cold	43	example	sound	24775	26071	526	7	96	96	768	8	extended	leaf	13863	0	1	3912	20	0	0	2	0	1	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+each	cold	43	example	sound	4366	7445	184	7	96	96	2780	6	guarded	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4366	7445	184	7	96	96	2780	6	root	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4405	7484	184	7	96	96	2780	6	direct	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4366	7445	184	7	96	96	2780	6	review	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4405	7484	184	7	96	96	2780	6	rivals	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4405	7484	184	7	96	96	2780	6	extended	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+call	cold	46	example	sound	77606	78684	3338	8	96	96	576	7	guarded	leaf	29094	0	1	35213	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77648	78726	3338	8	96	96	576	7	root	leaf	29110	0	1	35239	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77690	78768	3338	8	96	96	576	7	direct	leaf	29126	0	1	35244	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77666	78744	3338	8	96	96	576	7	review	leaf	29117	0	1	35250	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77708	78786	3338	8	96	96	576	7	rivals	leaf	29132	0	1	35256	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77708	78786	3338	8	96	96	576	7	extended	leaf	29132	0	1	35256	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	guarded	nil	2464824	0	1	1288397	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	root	nil	2464822	0	1	1288409	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	direct	nil	2464811	0	1	1288405	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	review	nil	2464808	0	1	1288434	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	rivals	nil	2464802	0	1	1288430	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	extended	nil	2464802	0	1	1288430	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	46	example	sound	1998975	2004567	21583	8	96	96	5368	10	guarded	scan	913640	0	1	310222	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999022	2004614	21583	8	96	96	5368	10	root	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999134	2004726	21583	8	96	96	5368	10	direct	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999295	2004887	21583	8	96	96	5368	10	review	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999407	2004999	21583	8	96	96	5368	10	rivals	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999407	2004999	21583	8	96	96	5368	10	extended	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	cold	49	example	sound	102778	108107	3816	8	96	96	576	7	guarded	leaf	46124	0	1	37193	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102808	108137	3816	8	96	96	576	7	root	leaf	46135	0	1	37212	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102838	108167	3816	8	96	96	576	7	direct	leaf	46147	0	1	37215	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102810	108139	3816	8	96	96	576	7	review	leaf	46136	0	1	37213	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102840	108169	3816	8	96	96	576	7	rivals	leaf	46147	0	1	37217	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102840	108169	3816	8	96	96	576	7	extended	leaf	46147	0	1	37217	162	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	guarded	nil	2480484	0	1	1285574	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	root	nil	2480480	0	1	1285582	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	direct	nil	2480480	0	1	1285579	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	review	nil	2480480	0	1	1285589	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	rivals	nil	2480477	0	1	1285587	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	extended	nil	2480477	0	1	1285587	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	49	example	sound	2125324	2152847	14043	8	96	96	5368	10	guarded	scan	1098552	0	1	215666	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125346	2152869	14043	8	96	96	5368	10	root	scan	1098552	0	1	215677	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125420	2152943	14043	8	96	96	5368	10	direct	scan	1098552	0	1	215677	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125476	2152999	14043	8	96	96	5368	10	review	scan	1098552	0	1	215742	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125550	2153073	14043	8	96	96	5368	10	rivals	scan	1098552	0	1	215742	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125550	2153073	14043	8	96	96	5368	10	extended	scan	1098552	0	1	215742	672	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+call	cold	52	example	sound	73810	75955	3116	10	96	96	576	7	guarded	leaf	26719	0	1	34361	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73852	75997	3116	10	96	96	576	7	root	leaf	26735	0	1	34387	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73894	76039	3116	10	96	96	576	7	direct	leaf	26751	0	1	34392	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73870	76015	3116	10	96	96	576	7	review	leaf	26742	0	1	34398	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73912	76057	3116	10	96	96	576	7	rivals	leaf	26758	0	1	34403	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73912	76057	3116	10	96	96	576	7	extended	leaf	26758	0	1	34403	152	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	guarded	nil	2473302	0	1	1288661	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	root	nil	2473295	0	1	1288668	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	direct	nil	2473288	0	1	1288666	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	review	nil	2473288	0	1	1288683	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	rivals	nil	2473288	0	1	1288681	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	extended	nil	2473288	0	1	1288681	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	52	example	sound	2023146	2034250	21583	10	96	96	5368	10	guarded	scan	913640	0	1	310222	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023193	2034297	21583	10	96	96	5368	10	root	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023305	2034409	21583	10	96	96	5368	10	direct	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023466	2034570	21583	10	96	96	5368	10	review	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023578	2034682	21583	10	96	96	5368	10	rivals	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023578	2034682	21583	10	96	96	5368	10	extended	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+call	cold	55	example	sound	274	907	0	8	96	96	192	3	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	274	907	0	8	96	96	192	3	root	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	722	1355	1	8	96	96	192	3	direct	index	0	0	1	340	1	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	274	907	0	8	96	96	192	3	review	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	722	1355	1	8	96	96	192	3	rivals	index	0	0	1	340	1	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	722	1355	1	8	96	96	192	3	extended	index	0	0	1	340	1	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	222	855	0	8	96	96	192	3	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	222	855	0	8	96	96	192	3	root	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	562	1195	0	8	96	96	192	3	direct	index	0	0	1	280	0	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	222	855	0	8	96	96	192	3	review	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	562	1195	0	8	96	96	192	3	rivals	index	0	0	1	280	0	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	562	1195	0	8	96	96	192	3	extended	index	0	0	1	280	0	0	0	2	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+each	cold	55	example	sound	3517	6805	156	8	96	96	2972	6	guarded	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	3517	6805	156	8	96	96	2972	6	root	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	4448	7736	156	8	96	96	2972	6	direct	tabulate	1120	0	1	309	0	0	0	0	0	1	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	3517	6805	156	8	96	96	2972	6	review	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	4448	7736	156	8	96	96	2972	6	rivals	tabulate	1120	0	1	309	0	0	0	0	0	1	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	4448	7736	156	8	96	96	2972	6	extended	tabulate	1120	0	1	309	0	0	0	0	0	1	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+call	cold	58	example	sound	9533	10607	342	7	96	96	576	6	guarded	leaf	2268	0	1	3496	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9552	10626	342	7	96	96	576	6	root	leaf	2268	0	1	3515	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9571	10645	342	7	96	96	576	6	direct	leaf	2268	0	1	3519	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9552	10626	342	7	96	96	576	6	review	leaf	2268	0	1	3515	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9571	10645	342	7	96	96	576	6	rivals	leaf	2268	0	1	3519	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9571	10645	342	7	96	96	576	6	extended	leaf	2268	0	1	3519	18	0	0	2	0	1	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	guarded	nil	2706187	0	1	942967	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	root	nil	2706180	0	1	942974	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	direct	nil	2706172	0	1	942972	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	review	nil	2706098	0	1	943056	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	rivals	nil	2706091	0	1	943053	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	extended	nil	2706091	0	1	943053	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	58	example	sound	114954	120517	2082	7	96	96	5368	9	guarded	scan	52535	0	1	23837	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	114970	120533	2082	7	96	96	5368	9	root	scan	52539	0	1	23849	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	115026	120589	2082	7	96	96	5368	9	direct	scan	52551	0	1	23856	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	114988	120551	2082	7	96	96	5368	9	review	scan	52543	0	1	23863	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	115044	120607	2082	7	96	96	5368	9	rivals	scan	52555	0	1	23870	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	115044	120607	2082	7	96	96	5368	9	extended	scan	52555	0	1	23870	95	0	0	3	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+call	cold	61	example	sound	1597872	1603003	65466	10	96	96	768	9	guarded	leaf	684738	0	1	667670	2031	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597902	1603033	65466	10	96	96	768	9	root	leaf	684749	0	1	667689	2031	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597932	1603063	65466	10	96	96	768	9	direct	leaf	684760	0	1	667693	2032	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597956	1603087	65466	10	96	96	768	9	review	leaf	684769	0	1	667723	2031	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597986	1603117	65466	10	96	96	768	9	rivals	leaf	684781	0	1	667726	2032	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597986	1603117	65466	10	96	96	768	9	extended	leaf	684781	0	1	667726	2032	0	0	5	0	1	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	guarded	nil	2487080	0	1	1286805	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	root	nil	2487073	0	1	1286812	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	direct	nil	2487065	0	1	1286810	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	review	nil	2487071	0	1	1286814	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	rivals	nil	2487064	0	1	1286811	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	extended	nil	2487064	0	1	1286811	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	guarded	nil	2341720	0	1	629586	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	root	nil	2341720	0	1	629597	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	direct	nil	2341720	0	1	629597	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	review	nil	2341720	0	1	629906	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	rivals	nil	2341720	0	1	629906	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	extended	nil	2341720	0	1	629906	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	none
+call	cold	64	example	sound	77606	78684	3338	10	96	96	576	7	guarded	leaf	29094	0	1	35213	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77648	78726	3338	10	96	96	576	7	root	leaf	29110	0	1	35239	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77690	78768	3338	10	96	96	576	7	direct	leaf	29126	0	1	35244	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77666	78744	3338	10	96	96	576	7	review	leaf	29117	0	1	35250	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77708	78786	3338	10	96	96	576	7	rivals	leaf	29132	0	1	35256	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77708	78786	3338	10	96	96	576	7	extended	leaf	29132	0	1	35256	154	0	0	3	0	1	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	guarded	nil	2466284	0	1	1294601	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	root	nil	2466280	0	1	1294609	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	direct	nil	2466280	0	1	1294606	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	review	nil	2466273	0	1	1294628	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	rivals	nil	2466265	0	1	1294626	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	extended	nil	2466265	0	1	1294626	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	64	example	sound	1998975	2004567	21583	10	96	96	5368	10	guarded	scan	913640	0	1	310222	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999022	2004614	21583	10	96	96	5368	10	root	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999134	2004726	21583	10	96	96	5368	10	direct	scan	913640	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999295	2004887	21583	10	96	96	5368	10	review	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999407	2004999	21583	10	96	96	5368	10	rivals	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999407	2004999	21583	10	96	96	5368	10	extended	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	cold	67	example	impostor	9857	10798	328	8	90	94	467	7	guarded	leaf	2397	0	1	2186	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9908	10849	328	8	90	94	467	7	root	leaf	2405	0	1	2213	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9941	10882	328	8	90	94	467	7	direct	leaf	2412	0	1	2218	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9911	10852	328	8	90	94	467	7	review	leaf	2405	0	1	2216	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9947	10888	328	8	90	94	467	7	rivals	leaf	2414	0	1	2222	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9947	10888	328	8	90	94	467	7	extended	leaf	2414	0	1	2222	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+fold	cold	67	example	impostor	570909	585176	7420	8	93	95	6721	15	guarded	index	240146	0	2	112274	372	0	0	8	0	2	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) (+ 1 1))))))
+fold	cold	67	example	underdetermined-with-a-fit	431420	438603	2887	8	93	95	4266	11	root	fold	211957	1048	2	40138	112	1	1	11	0	1	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+fold	cold	67	example	underdetermined-with-a-fit	472861	480044	3077	8	93	95	4266	11	direct	fold	211981	1048	3	81425	129	1	1	22	1	1	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+fold	cold	67	example	underdetermined-with-a-fit	434582	441765	2887	8	93	95	4266	11	review	fold	211954	1228	2	43303	112	1	1	11	0	1	0	0	0	0	1	3090	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+fold	cold	67	example	underdetermined-with-a-fit	476041	483224	3077	8	93	95	4266	11	rivals	fold	211978	1228	3	84608	129	1	1	22	1	1	0	0	0	0	1	3090	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+fold	cold	67	example	underdetermined-with-a-fit	476041	483224	3077	8	93	95	4266	11	extended	fold	211978	1228	3	84608	129	1	1	22	1	1	0	0	0	0	1	3090	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+each	cold	67	example	sound	116709	121431	1510	8	96	96	4591	10	guarded	scan	54406	0	1	13950	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116773	121495	1510	8	96	96	4591	10	root	scan	54430	0	1	13990	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116949	121671	1510	8	96	96	4591	10	direct	scan	54501	0	1	14012	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116785	121507	1510	8	96	96	4591	10	review	scan	54435	0	1	13997	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116961	121683	1510	8	96	96	4591	10	rivals	scan	54506	0	1	14019	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116961	121683	1510	8	96	96	4591	10	extended	scan	54506	0	1	14019	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+call	cold	70	example	impostor	176	808	0	8	90	94	192	2	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	176	808	0	8	90	94	192	2	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	191	823	0	8	90	94	192	2	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	176	808	0	8	90	94	192	2	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	191	823	0	8	90	94	192	2	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	191	823	0	8	90	94	192	2	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+fold	cold	70	example	underdetermined-with-a-fit	2383752	2388717	23181	8	54	60	1764	22	guarded	leaf	1189379	0	1	378128	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383778	2388743	23181	8	54	60	1764	22	root	leaf	1189388	0	1	378145	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383848	2388813	23181	8	54	60	1764	22	direct	leaf	1189415	0	1	378153	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383850	2388815	23181	8	54	60	1764	22	review	leaf	1189415	0	1	378190	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383920	2388885	23181	8	54	60	1764	22	rivals	leaf	1189442	0	1	378198	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383920	2388885	23181	8	54	60	1764	22	extended	leaf	1189442	0	1	378198	934	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+each	cold	70	example	sound	110551	121338	1511	8	96	96	5307	10	guarded	scan	54375	0	1	13816	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110589	121376	1511	8	96	96	5307	10	root	scan	54390	0	1	13839	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110723	121510	1511	8	96	96	5307	10	direct	scan	54457	0	1	13856	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110601	121388	1511	8	96	96	5307	10	review	scan	54394	0	1	13847	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110735	121522	1511	8	96	96	5307	10	rivals	scan	54461	0	1	13864	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110735	121522	1511	8	96	96	5307	10	extended	scan	54461	0	1	13864	62	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+call	cold	73	example	sound	15587	18069	356	10	96	96	744	9	guarded	leaf	5313	0	1	4021	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15613	18095	356	10	96	96	744	9	root	leaf	5321	0	1	4039	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15656	18138	356	10	96	96	744	9	direct	leaf	5329	0	1	4043	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15613	18095	356	10	96	96	744	9	review	leaf	5321	0	1	4039	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15656	18138	356	10	96	96	744	9	rivals	leaf	5329	0	1	4043	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15656	18138	356	10	96	96	744	9	extended	leaf	5329	0	1	4043	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+fold	cold	73	example	impostor	1742937	1758189	18880	10	69	70	1874	27	guarded	leaf	787115	0	1	288343	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742957	1758209	18880	10	69	70	1874	27	root	leaf	787122	0	1	288356	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742977	1758229	18880	10	69	70	1874	27	direct	leaf	787130	0	1	288358	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742979	1758231	18880	10	69	70	1874	27	review	leaf	787131	0	1	288369	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742999	1758251	18880	10	69	70	1874	27	rivals	leaf	787138	0	1	288372	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742999	1758251	18880	10	69	70	1874	27	extended	leaf	787138	0	1	288372	787	0	0	5	0	1	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+each	cold	73	example	sound	275560	288569	3280	10	96	96	6526	12	guarded	scan	188043	0	1	33922	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275582	288591	3280	10	96	96	6526	12	root	scan	188054	0	1	33933	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275656	288665	3280	10	96	96	6526	12	direct	scan	188091	0	1	33933	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275646	288655	3280	10	96	96	6526	12	review	scan	188065	0	1	33986	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275720	288729	3280	10	96	96	6526	12	rivals	scan	188102	0	1	33986	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275720	288729	3280	10	96	96	6526	12	extended	scan	188102	0	1	33986	122	0	0	4	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+call	cold	76	example	sound	128	544	0	10	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	128	544	0	10	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	278	694	0	10	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	128	544	0	10	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	278	694	0	10	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	278	694	0	10	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	76	example	impostor	30437	32521	748	10	80	83	1281	14	guarded	leaf	14303	0	1	5488	23	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30645	32729	748	10	80	83	1281	14	root	leaf	14369	0	1	5614	23	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30841	32925	748	10	80	83	1281	14	direct	leaf	14407	0	1	5639	24	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30695	32779	748	10	80	83	1281	14	review	leaf	14384	0	1	5649	23	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30902	32986	748	10	80	83	1281	14	rivals	leaf	14417	0	1	5674	24	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30902	32986	748	10	80	83	1281	14	extended	leaf	14417	0	1	5674	24	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+each	cold	76	example	sound	48	464	0	10	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	48	464	0	10	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	82	498	0	10	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	48	464	0	10	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	82	498	0	10	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	82	498	0	10	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	cold	79	example	sound	206431	207501	5293	9	96	96	576	8	guarded	leaf	95657	0	1	46411	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206473	207543	5298	9	96	96	576	8	root	leaf	95673	0	1	46437	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206583	207653	5304	9	96	96	576	8	direct	leaf	95714	0	1	46451	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206491	207561	5298	9	96	96	576	8	review	leaf	95680	0	1	46448	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206601	207671	5304	9	96	96	576	8	rivals	leaf	95721	0	1	46462	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206601	207671	5304	9	96	96	576	8	extended	leaf	95721	0	1	46462	184	0	0	3	0	1	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+fold	cold	79	example	sound	1154145	1158503	12178	9	96	96	4074	9	guarded	fold	389680	231	1	180814	523	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+fold	cold	79	example	sound	1154208	1158566	12178	9	96	96	4074	9	root	fold	389680	231	1	180877	523	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+fold	cold	79	example	sound	1154271	1158629	12178	9	96	96	4074	9	direct	fold	389680	231	1	180877	523	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+fold	cold	79	example	sound	1160422	1164780	12178	9	96	96	4074	9	review	fold	389680	317	1	187091	523	1	1	5	0	0	0	0	0	0	1	6080	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+fold	cold	79	example	sound	1160485	1164843	12178	9	96	96	4074	9	rivals	fold	389680	317	1	187091	523	1	1	5	0	0	0	0	0	0	1	6080	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+fold	cold	79	example	sound	1160485	1164843	12178	9	96	96	4074	9	extended	fold	389680	317	1	187091	523	1	1	5	0	0	0	0	0	0	1	6080	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	guarded	nil	2399892	0	1	310222	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	root	nil	2399845	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	direct	nil	2399722	0	1	310269	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	review	nil	2399572	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	rivals	nil	2399449	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	extended	nil	2399449	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	none
+call	cold	82	example	sound	9365	10321	313	8	96	96	481	7	guarded	leaf	2286	0	1	1945	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9408	10364	314	8	96	96	481	7	root	leaf	2294	0	1	1964	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9427	10383	314	8	96	96	481	7	direct	leaf	2294	0	1	1968	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9408	10364	314	8	96	96	481	7	review	leaf	2294	0	1	1964	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9427	10383	314	8	96	96	481	7	rivals	leaf	2294	0	1	1968	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9427	10383	314	8	96	96	481	7	extended	leaf	2294	0	1	1968	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+fold	cold	82	example	impostor	568528	595956	7062	8	86	96	6590	15	guarded	index	235469	0	2	108361	386	0	0	7	0	2	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+fold	cold	82	example	underdetermined-with-a-fit	125707	130640	1359	8	86	96	4266	11	root	fold	60741	1048	2	19549	69	1	1	10	0	0	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	cold	82	example	underdetermined-with-a-fit	172961	177894	1657	8	86	96	4266	11	direct	fold	70881	1048	3	43046	88	1	1	21	1	0	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	cold	82	example	underdetermined-with-a-fit	126314	131247	1359	8	86	96	4266	11	review	fold	60741	1084	2	19853	69	1	1	10	0	0	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	cold	82	example	underdetermined-with-a-fit	173619	178552	1657	8	86	96	4266	11	rivals	fold	71153	1084	3	43380	88	1	1	21	1	0	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+fold	cold	82	example	underdetermined-with-a-fit	173619	178552	1657	8	86	96	4266	11	extended	fold	71153	1084	3	43380	88	1	1	21	1	0	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	cold	82	example	sound	115993	120849	1475	8	96	96	4722	10	guarded	scan	55309	0	1	13865	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	116031	120887	1475	8	96	96	4722	10	root	scan	55323	0	1	13889	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	116141	120997	1481	8	96	96	4722	10	direct	scan	55364	0	1	13903	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	116043	120899	1475	8	96	96	4722	10	review	scan	55328	0	1	13896	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	116153	121009	1475	8	96	96	4722	10	rivals	scan	55369	0	1	13910	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	116153	121009	1475	8	96	96	4722	10	extended	scan	55369	0	1	13910	63	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+call	cold	85	example	underdetermined-with-a-fit	15933	18231	356	10	96	96	602	9	guarded	leaf	5317	0	1	4024	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15952	18250	356	10	96	96	602	9	root	leaf	5317	0	1	4043	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15979	18277	356	10	96	96	602	9	direct	leaf	5326	0	1	4046	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15952	18250	356	10	96	96	602	9	review	leaf	5317	0	1	4043	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15979	18277	356	10	96	96	602	9	rivals	leaf	5326	0	1	4046	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15979	18277	356	10	96	96	602	9	extended	leaf	5326	0	1	4046	19	0	0	2	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	guarded	leaf	2361808	0	1	800181	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	root	leaf	2361800	0	1	800189	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	direct	leaf	2361793	0	1	800186	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	review	leaf	2361719	0	1	800270	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	rivals	leaf	2361712	0	1	800267	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	extended	leaf	2361712	0	1	800267	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	85	example	sound	252236	263602	2222	10	96	96	5506	12	guarded	scan	176289	0	1	21227	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	252258	263624	2224	10	96	96	5506	12	root	scan	176298	0	1	21240	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	252356	263722	2232	10	96	96	5506	12	direct	scan	176351	0	1	21248	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	252276	263642	2220	10	96	96	5506	12	review	scan	176306	0	1	21250	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	252374	263740	2220	10	96	96	5506	12	rivals	scan	176359	0	1	21258	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	252374	263740	2220	10	96	96	5506	12	extended	scan	176359	0	1	21258	94	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+call	cold	88	example	sound	128	544	0	10	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	128	544	0	10	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	278	694	0	10	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	128	544	0	10	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	278	694	0	10	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	278	694	0	10	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	88	example	sound	3911887	3916181	51237	10	96	96	4074	9	guarded	fold	1685790	231	2	805567	2122	1	1	11	0	1	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+fold	cold	88	example	sound	323102	331892	1623	10	96	96	4266	11	root	fold	161460	1048	2	23158	78	1	1	10	0	0	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+fold	cold	88	example	sound	419396	428186	2126	10	96	96	4266	11	direct	fold	192843	1048	3	74452	110	1	1	21	1	1	0	0	0	0	0	0	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+fold	cold	88	example	sound	323724	332514	1623	10	96	96	4266	11	review	fold	161771	1084	2	23469	78	1	1	10	0	0	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+fold	cold	88	example	sound	420086	428876	2135	10	96	96	4266	11	rivals	fold	193102	1084	3	74883	110	1	1	21	1	1	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+fold	cold	88	example	sound	420086	428876	2135	10	96	96	4266	11	extended	fold	193102	1084	3	74883	110	1	1	21	1	1	0	0	0	0	1	281	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+each	cold	88	example	sound	48	464	0	10	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	48	464	0	10	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	82	498	0	10	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	48	464	0	10	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	82	498	0	10	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	82	498	0	10	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	cold	91	example	underdetermined-with-a-fit	9271	10327	304	8	96	96	493	7	guarded	leaf	2277	0	1	1936	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9297	10353	307	8	96	96	493	7	root	leaf	2285	0	1	1954	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9340	10396	311	8	96	96	493	7	direct	leaf	2293	0	1	1958	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9297	10353	307	8	96	96	493	7	review	leaf	2285	0	1	1954	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9340	10396	311	8	96	96	493	7	rivals	leaf	2293	0	1	1958	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9340	10396	311	8	96	96	493	7	extended	leaf	2293	0	1	1958	13	0	0	1	0	1	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	guarded	nil	2386225	0	1	1277941	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	root	nil	2386212	0	1	1277954	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	direct	nil	2386199	0	1	1277950	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	review	nil	2386189	0	1	1277977	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	rivals	nil	2386176	0	1	1277973	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	extended	nil	2386176	0	1	1277973	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	none
+each	cold	91	example	sound	111273	116256	1463	8	96	96	4790	10	guarded	scan	54492	0	1	13569	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111311	116294	1468	8	96	96	4790	10	root	scan	54506	0	1	13593	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111445	116428	1469	8	96	96	4790	10	direct	scan	54568	0	1	13610	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111323	116306	1459	8	96	96	4790	10	review	scan	54511	0	1	13600	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111457	116440	1469	8	96	96	4790	10	rivals	scan	54573	0	1	13617	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111457	116440	1469	8	96	96	4790	10	extended	scan	54573	0	1	13617	61	0	0	2	0	1	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+call	cold	94	example	sound	128	544	0	8	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	128	544	0	8	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	278	694	0	8	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	128	544	0	8	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	278	694	0	8	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	278	694	0	8	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	94	example	sound	1132719	1137050	10640	8	96	96	4074	9	guarded	fold	389680	231	1	164546	495	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+fold	cold	94	example	sound	1132762	1137093	10640	8	96	96	4074	9	root	fold	389680	231	1	164589	495	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+fold	cold	94	example	sound	1132805	1137136	10640	8	96	96	4074	9	direct	fold	389680	231	1	164589	495	1	1	5	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+fold	cold	94	example	sound	1132859	1137190	10640	8	96	96	4074	9	review	fold	389680	251	1	164686	495	1	1	5	0	0	0	0	0	0	1	20	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+fold	cold	94	example	sound	1132902	1137233	10640	8	96	96	4074	9	rivals	fold	389680	251	1	164686	495	1	1	5	0	0	0	0	0	0	1	20	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+fold	cold	94	example	sound	1132902	1137233	10640	8	96	96	4074	9	extended	fold	389680	251	1	164686	495	1	1	5	0	0	0	0	0	0	1	20	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+each	cold	94	example	sound	48	464	0	8	96	96	192	1	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	48	464	0	8	96	96	192	1	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	82	498	0	8	96	96	192	1	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	48	464	0	8	96	96	192	1	review	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	82	498	0	8	96	96	192	1	rivals	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	82	498	0	8	96	96	192	1	extended	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs

@@ -1,0 +1,20 @@
+
+MEMO-BOUND
+warm cap=1 status=:UNSOLVED program=NIL cells=10 memo-buckets=0
+warm cap=5 status=:SOLVED program=(+ X X) cells=25 memo-buckets=1
+cold cap=5 status=:SOLVED program=(+ X X) cells=25
+
+KERNEL-ENTRY-ISOLATION
+same-entry=NIL
+parent-guard-after-child-edit=TRUE
+
+GUARD-QUOTIENT
+observed-wins=1/32 synthesized-target-true=0/32
+
+BINDER-BOUNDARY
+term=(TABULATE (LENGTH XS) (LAMBDA (I) (+ (AT XS I) 1))) reconstructed=2 cuts 6 cells
+term=(FOLD 0 (LAMBDA (A X) (+ A X)) XS) reconstructed=1 cuts 2 cells
+
+LAW-BOUNDARY
+sample collisions=212 kept=212 rules=25 nonconstant=0 cells=792
+finite collisions=292 kept=24 rules=41 nonconstant=38 cells=9990

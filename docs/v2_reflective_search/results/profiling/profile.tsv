@@ -1,0 +1,9 @@
+trial	build	samples	cpu_us	sb-impl::stable-sort-list	cheapest-step	problem-next-cost	least-cost-above	effective-route-cost	apply-op-column	raw-enumerate
+t2919-joined	views1	4859	19535596	21.6	0	20.1	14.1	19.8	11.7	38.8
+t2919-joined	steps1	4745	19016706	0.8	7.9	7.4	5.8	7.6	12.9	44.0
+b1901-joined	views1	5820	23534444	27.9	0	25.5	17.9	25.3	8.5	31.2
+b1901-joined	steps1	3713	14676195	1.0	12.5	11.9	8.8	12.1	11.3	40.0
+t2919-archive	views1	3219	12501343	1.9	0	1.4	1.1	1.7	14.6	52.9
+t2919-archive	steps1	3964	15611397	0.1	1.3	1.0	0.7	1.3	14.3	53.8
+t2919-native	views1	2681	10706280	0.9	0	0.6	0.5	0.9	20.5	56.2
+t2919-native	steps1	2775	11156337	0.1	0.5	0.4	0.0	0.5	18.9	55.2

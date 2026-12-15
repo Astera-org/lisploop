@@ -1,0 +1,900 @@
+1d-denoising-1c-0 unsolved 20000000 0.47 
+1d-denoising-1c-1 unsolved 20000000 0.51 
+1d-denoising-1c-2 unsolved 20000000 0.51 
+1d-denoising-1c-3 unsolved 20000000 0.53 
+1d-denoising-1c-4 unsolved 20000000 0.52 
+1d-denoising-1c-5 unsolved 20000000 0.44 
+1d-denoising-1c-6 unsolved 20000000 0.46 
+1d-denoising-1c-7 unsolved 20000000 0.52 
+1d-denoising-1c-8 unsolved 20000000 0.53 
+1d-denoising-1c-9 unsolved 20000000 0.52 
+1d-denoising-1c-10 unsolved 20000000 0.46 
+1d-denoising-1c-11 unsolved 20000000 0.50 
+1d-denoising-1c-12 unsolved 20000000 0.54 
+1d-denoising-1c-13 unsolved 20000000 0.53 
+1d-denoising-1c-14 unsolved 20000000 0.52 
+1d-denoising-1c-15 unsolved 20000000 0.53 
+1d-denoising-1c-16 unsolved 20000000 0.46 
+1d-denoising-1c-17 unsolved 20000000 0.48 
+1d-denoising-1c-18 unsolved 20000000 0.53 
+1d-denoising-1c-19 unsolved 20000000 0.54 
+1d-denoising-1c-20 unsolved 20000000 0.54 
+1d-denoising-1c-21 unsolved 20000000 0.54 
+1d-denoising-1c-22 unsolved 20000000 0.54 
+1d-denoising-1c-23 unsolved 20000000 0.56 
+1d-denoising-1c-24 unsolved 20000000 0.53 
+1d-denoising-1c-25 unsolved 20000000 0.50 
+1d-denoising-1c-26 unsolved 20000000 0.55 
+1d-denoising-1c-27 unsolved 20000000 0.55 
+1d-denoising-1c-28 unsolved 20000000 0.48 
+1d-denoising-1c-29 unsolved 20000000 0.54 
+1d-denoising-1c-30 unsolved 20000000 0.57 
+1d-denoising-1c-31 unsolved 20000000 0.48 
+1d-denoising-1c-32 unsolved 20000000 0.55 
+1d-denoising-1c-33 unsolved 20000000 0.48 
+1d-denoising-1c-34 unsolved 20000000 0.58 
+1d-denoising-1c-35 unsolved 20000000 0.50 
+1d-denoising-1c-36 unsolved 20000000 0.54 
+1d-denoising-1c-37 unsolved 20000000 0.50 
+1d-denoising-1c-38 unsolved 20000000 0.61 
+1d-denoising-1c-39 unsolved 20000000 0.49 
+1d-denoising-1c-40 unsolved 20000000 0.55 
+1d-denoising-1c-41 unsolved 20000000 0.58 
+1d-denoising-1c-42 unsolved 20000000 0.48 
+1d-denoising-1c-43 unsolved 20000000 0.58 
+1d-denoising-1c-44 unsolved 20000000 0.50 
+1d-denoising-1c-45 unsolved 20000000 0.57 
+1d-denoising-1c-46 unsolved 20000000 0.58 
+1d-denoising-1c-47 unsolved 20000000 0.56 
+1d-denoising-1c-48 unsolved 20000000 0.61 
+1d-denoising-1c-49 unsolved 20000000 0.48 
+1d-denoising-mc-0 solved 2512303 0.08 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-1 solved 2300719 0.06 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-2 solved 153692 0.02 (scan 0 (lambda (v0 v1) (at x0 (+ v1 1))) x0)
+1d-denoising-mc-3 underdetermined 4346888 0.14 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-4 solved 144784 0.01 (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0)
+1d-denoising-mc-5 solved 384234 0.02 (scan 0 (lambda (v0 v1) (if (< v1 1) v1 (at x0 v1))) x0)
+1d-denoising-mc-6 solved 3731063 0.10 (scan 0 (lambda (v0 v1) (try (at x0 (/ (length x0) v1)) v1)) x0)
+1d-denoising-mc-7 solved 1452417 0.06 (tabulate (length x0) (lambda (v0) (if (< (at x0 v0) 1) 0 (at x0 (+ 1 1)))))
+1d-denoising-mc-8 solved 3572555 0.11 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 v1)) v1 v0)) x0)
+1d-denoising-mc-9 underdetermined 4315569 0.14 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-10 solved 2474557 0.07 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-11 solved 4225674 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-12 solved 2366906 0.06 (scan 0 (lambda (v0 v1) (at x0 (+ v1 (+ v1 v1)))) x0)
+1d-denoising-mc-13 solved 149432 0.02 (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0)
+1d-denoising-mc-14 underdetermined 2327200 0.06 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-15 solved 3771312 0.11 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 v1)) v1 v0)) x0)
+1d-denoising-mc-16 solved 4065855 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-17 underdetermined 147906 0.02 (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0)
+1d-denoising-mc-18 solved 3428290 0.09 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 v1)) v1 v0)) x0)
+1d-denoising-mc-19 underdetermined 3492523 0.10 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-20 solved 2329393 0.06 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-21 underdetermined 3825508 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-22 solved 3752152 0.10 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-23 underdetermined 4354893 0.14 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-24 solved 2503851 0.08 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-25 solved 3900146 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-26 solved 398552 0.02 (scan 0 (lambda (v0 v1) (if (< v1 1) v1 (at x0 v1))) x0)
+1d-denoising-mc-27 solved 2234801 0.07 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-28 solved 3863652 0.11 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-29 solved 4091375 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-30 solved 2460431 0.08 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-31 underdetermined 3819723 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-32 solved 392794 0.02 (scan 0 (lambda (v0 v1) (if (< v1 1) 0 (at x0 v1))) x0)
+1d-denoising-mc-33 solved 4054110 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-34 underdetermined 3784129 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-35 solved 3395072 0.10 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 v1)) v1 v0)) x0)
+1d-denoising-mc-36 solved 2344508 0.07 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-37 solved 4079339 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-38 solved 151384 0.02 (scan 0 (lambda (v0 v1) (at x0 (+ v1 v1))) x0)
+1d-denoising-mc-39 solved 2423138 0.07 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-40 solved 1365077 0.05 (tabulate (length x0) (lambda (v0) (if (< (at x0 v0) 1) 0 (at x0 (+ 1 1)))))
+1d-denoising-mc-41 solved 2485275 0.08 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-42 solved 3860604 0.11 (scan 0 (lambda (v0 v1) (try (at x0 (/ (length x0) v1)) v1)) x0)
+1d-denoising-mc-43 solved 2329328 0.07 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-44 underdetermined 2565851 0.07 (scan 0 (lambda (v0 v1) (at x0 (+ v1 (+ v1 v1)))) x0)
+1d-denoising-mc-45 solved 2501757 0.08 (scan 0 (lambda (v0 v1) (at x0 (+ v1 (+ v1 v1)))) x0)
+1d-denoising-mc-46 underdetermined 3906859 0.12 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-47 solved 2491381 0.08 (scan 0 (lambda (v0 v1) (try (mod v0 (* v0 v1)) v1)) x0)
+1d-denoising-mc-48 underdetermined 4032996 0.13 (scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 v1)) v1)) x0)
+1d-denoising-mc-49 solved 14963 0.00 (scan 0 (lambda (v0 v1) (at x0 v1)) x0)
+1d-fill-0 unsolved 20000000 0.66 
+1d-fill-1 unsolved 20000000 0.67 
+1d-fill-2 unsolved 20000000 0.66 
+1d-fill-3 unsolved 20000000 0.56 
+1d-fill-4 unsolved 20000000 0.64 
+1d-fill-5 unsolved 20000000 0.75 
+1d-fill-6 unsolved 20000000 0.59 
+1d-fill-7 unsolved 20000000 0.57 
+1d-fill-8 unsolved 20000000 0.60 
+1d-fill-9 unsolved 20000000 0.65 
+1d-fill-10 unsolved 20000000 0.66 
+1d-fill-11 unsolved 20000000 0.76 
+1d-fill-12 unsolved 20000000 0.58 
+1d-fill-13 unsolved 20000000 0.74 
+1d-fill-14 unsolved 20000000 0.94 
+1d-fill-15 unsolved 20000000 1.16 
+1d-fill-16 unsolved 20000000 1.08 
+1d-fill-17 unsolved 20000000 1.18 
+1d-fill-18 unsolved 20000000 1.01 
+1d-fill-19 unsolved 20000000 1.35 
+1d-fill-20 unsolved 20000000 1.18 
+1d-fill-21 unsolved 20000000 1.14 
+1d-fill-22 unsolved 20000000 0.98 
+1d-fill-23 unsolved 20000000 1.14 
+1d-fill-24 unsolved 20000000 0.68 
+1d-fill-25 unsolved 20000000 1.12 
+1d-fill-26 unsolved 20000000 0.58 
+1d-fill-27 unsolved 20000000 0.62 
+1d-fill-28 unsolved 20000000 0.90 
+1d-fill-29 unsolved 20000000 0.68 
+1d-fill-30 unsolved 20000000 0.53 
+1d-fill-31 unsolved 20000000 0.59 
+1d-fill-32 unsolved 20000000 0.72 
+1d-fill-33 unsolved 20000000 0.80 
+1d-fill-34 unsolved 20000000 0.80 
+1d-fill-35 unsolved 20000000 0.54 
+1d-fill-36 unsolved 20000000 0.75 
+1d-fill-37 unsolved 20000000 0.94 
+1d-fill-38 unsolved 20000000 0.68 
+1d-fill-39 unsolved 20000000 0.76 
+1d-fill-40 unsolved 20000000 0.61 
+1d-fill-41 unsolved 20000000 0.71 
+1d-fill-42 unsolved 20000000 0.93 
+1d-fill-43 unsolved 20000000 0.83 
+1d-fill-44 unsolved 20000000 0.96 
+1d-fill-45 unsolved 20000000 0.70 
+1d-fill-46 unsolved 20000000 0.58 
+1d-fill-47 unsolved 20000000 1.23 
+1d-fill-48 unsolved 20000000 0.69 
+1d-fill-49 unsolved 20000000 0.94 
+1d-flip-0 unsolved 20000000 0.60 
+1d-flip-1 unsolved 20000000 0.98 
+1d-flip-2 unsolved 20000000 0.55 
+1d-flip-3 unsolved 20000000 0.58 
+1d-flip-4 unsolved 20000000 1.14 
+1d-flip-5 unsolved 20000000 0.56 
+1d-flip-6 unsolved 20000000 0.60 
+1d-flip-7 unsolved 20000000 0.61 
+1d-flip-8 unsolved 20000000 0.98 
+1d-flip-9 unsolved 20000000 0.67 
+1d-flip-10 unsolved 20000000 0.89 
+1d-flip-11 unsolved 20000000 0.92 
+1d-flip-12 unsolved 20000000 0.60 
+1d-flip-13 unsolved 20000000 0.60 
+1d-flip-14 unsolved 20000000 0.54 
+1d-flip-15 unsolved 20000000 0.97 
+1d-flip-16 unsolved 20000000 0.81 
+1d-flip-17 unsolved 20000000 0.66 
+1d-flip-18 unsolved 20000000 0.69 
+1d-flip-19 unsolved 20000000 0.91 
+1d-flip-20 unsolved 20000000 0.62 
+1d-flip-21 unsolved 20000000 0.84 
+1d-flip-22 unsolved 20000000 0.83 
+1d-flip-23 unsolved 20000000 0.59 
+1d-flip-24 unsolved 20000000 0.58 
+1d-flip-25 unsolved 20000000 0.80 
+1d-flip-26 unsolved 20000000 0.59 
+1d-flip-27 unsolved 20000000 0.65 
+1d-flip-28 unsolved 20000000 0.59 
+1d-flip-29 unsolved 20000000 0.59 
+1d-flip-30 unsolved 20000000 0.58 
+1d-flip-31 unsolved 20000000 0.62 
+1d-flip-32 unsolved 20000000 0.54 
+1d-flip-33 unsolved 20000000 0.73 
+1d-flip-34 unsolved 20000000 0.72 
+1d-flip-35 unsolved 20000000 0.60 
+1d-flip-36 unsolved 20000000 0.65 
+1d-flip-37 unsolved 20000000 0.60 
+1d-flip-38 unsolved 20000000 0.63 
+1d-flip-39 unsolved 20000000 0.67 
+1d-flip-40 unsolved 20000000 0.85 
+1d-flip-41 unsolved 20000000 0.82 
+1d-flip-42 unsolved 20000000 0.62 
+1d-flip-43 unsolved 20000000 0.84 
+1d-flip-44 unsolved 20000000 0.54 
+1d-flip-45 unsolved 20000000 0.70 
+1d-flip-46 unsolved 20000000 0.81 
+1d-flip-47 unsolved 20000000 0.59 
+1d-flip-48 unsolved 20000000 0.68 
+1d-flip-49 unsolved 20000000 0.64 
+1d-hollow-0 unsolved 20000000 0.78 
+1d-hollow-1 unsolved 20000000 0.80 
+1d-hollow-2 unsolved 20000000 0.70 
+1d-hollow-3 unsolved 20000000 0.63 
+1d-hollow-4 unsolved 20000000 0.72 
+1d-hollow-5 unsolved 20000000 0.88 
+1d-hollow-6 unsolved 20000000 0.57 
+1d-hollow-7 unsolved 20000000 0.61 
+1d-hollow-8 unsolved 20000000 0.72 
+1d-hollow-9 unsolved 20000000 0.71 
+1d-hollow-10 unsolved 20000000 0.80 
+1d-hollow-11 unsolved 20000000 0.84 
+1d-hollow-12 unsolved 20000000 0.65 
+1d-hollow-13 unsolved 20000000 0.80 
+1d-hollow-14 unsolved 20000000 0.77 
+1d-hollow-15 unsolved 20000000 0.73 
+1d-hollow-16 unsolved 20000000 0.68 
+1d-hollow-17 unsolved 20000000 0.75 
+1d-hollow-18 unsolved 20000000 0.64 
+1d-hollow-19 unsolved 20000000 0.96 
+1d-hollow-20 unsolved 20000000 0.80 
+1d-hollow-21 unsolved 20000000 0.74 
+1d-hollow-22 unsolved 20000000 0.67 
+1d-hollow-23 unsolved 20000000 0.88 
+1d-hollow-24 unsolved 20000000 0.73 
+1d-hollow-25 unsolved 20000000 1.34 
+1d-hollow-26 unsolved 20000000 0.60 
+1d-hollow-27 unsolved 20000000 0.63 
+1d-hollow-28 unsolved 20000000 0.88 
+1d-hollow-29 unsolved 20000000 0.66 
+1d-hollow-30 unsolved 20000000 0.56 
+1d-hollow-31 unsolved 20000000 0.60 
+1d-hollow-32 unsolved 20000000 0.56 
+1d-hollow-33 unsolved 20000000 0.78 
+1d-hollow-34 unsolved 20000000 0.82 
+1d-hollow-35 unsolved 20000000 0.56 
+1d-hollow-36 unsolved 20000000 0.73 
+1d-hollow-37 unsolved 20000000 1.03 
+1d-hollow-38 unsolved 20000000 0.74 
+1d-hollow-39 unsolved 20000000 0.77 
+1d-hollow-40 unsolved 20000000 0.64 
+1d-hollow-41 unsolved 20000000 0.70 
+1d-hollow-42 underdetermined 18676284 0.86 (tabulate (length x0) (lambda (v0) (if (< v0 (try (at x0 (- v0 1)) v0)) 0 (at x0 v0))))
+1d-hollow-43 unsolved 20000000 0.89 
+1d-hollow-44 unsolved 20000000 1.01 
+1d-hollow-45 unsolved 20000000 0.70 
+1d-hollow-46 unsolved 20000000 0.58 
+1d-hollow-47 unsolved 20000000 1.11 
+1d-hollow-48 unsolved 20000000 0.68 
+1d-hollow-49 unsolved 20000000 1.02 
+1d-mirror-0 unsolved 20000000 0.52 
+1d-mirror-1 unsolved 20000000 0.71 
+1d-mirror-2 unsolved 20000000 0.80 
+1d-mirror-3 unsolved 20000000 0.82 
+1d-mirror-4 unsolved 20000000 0.52 
+1d-mirror-5 unsolved 20000000 0.56 
+1d-mirror-6 unsolved 20000000 0.65 
+1d-mirror-7 unsolved 20000000 0.95 
+1d-mirror-8 unsolved 20000000 0.80 
+1d-mirror-9 unsolved 20000000 0.76 
+1d-mirror-10 unsolved 20000000 0.56 
+1d-mirror-11 unsolved 20000000 0.54 
+1d-mirror-12 unsolved 20000000 0.76 
+1d-mirror-13 unsolved 20000000 0.55 
+1d-mirror-14 unsolved 20000000 0.85 
+1d-mirror-15 unsolved 20000000 0.69 
+1d-mirror-16 unsolved 20000000 0.54 
+1d-mirror-17 solved 10108481 0.24 (tabulate (length x0) (lambda (v0) (at x0 (mod (+ 1 (- 1 v0)) (length x0)))))
+1d-mirror-18 unsolved 20000000 0.70 
+1d-mirror-19 unsolved 20000000 0.67 
+1d-mirror-20 unsolved 20000000 0.91 
+1d-mirror-21 unsolved 20000000 0.85 
+1d-mirror-22 unsolved 20000000 0.88 
+1d-mirror-23 unsolved 20000000 0.85 
+1d-mirror-24 unsolved 20000000 0.56 
+1d-mirror-25 unsolved 20000000 0.54 
+1d-mirror-26 unsolved 20000000 0.75 
+1d-mirror-27 unsolved 20000000 0.79 
+1d-mirror-28 unsolved 20000000 0.66 
+1d-mirror-29 unsolved 20000000 0.77 
+1d-mirror-30 unsolved 20000000 0.56 
+1d-mirror-31 solved 496652 0.02 (tabulate (length x0) (lambda (v0) (at x0 (mod (- 1 v0) (length x0)))))
+1d-mirror-32 unsolved 20000000 0.53 
+1d-mirror-33 unsolved 20000000 0.56 
+1d-mirror-34 unsolved 20000000 0.93 
+1d-mirror-35 unsolved 20000000 0.70 
+1d-mirror-36 unsolved 20000000 0.59 
+1d-mirror-37 unsolved 20000000 0.78 
+1d-mirror-38 unsolved 20000000 0.51 
+1d-mirror-39 unsolved 20000000 0.50 
+1d-mirror-40 unsolved 20000000 0.72 
+1d-mirror-41 unsolved 20000000 0.79 
+1d-mirror-42 unsolved 20000000 0.68 
+1d-mirror-43 unsolved 20000000 0.64 
+1d-mirror-44 unsolved 20000000 0.72 
+1d-mirror-45 unsolved 20000000 0.78 
+1d-mirror-46 unsolved 20000000 0.85 
+1d-mirror-47 unsolved 20000000 0.58 
+1d-mirror-48 unsolved 20000000 0.72 
+1d-mirror-49 unsolved 20000000 0.56 
+1d-move-1p-0 solved 9044 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-1 solved 9788 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-2 solved 10028 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-3 solved 9608 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-4 solved 7958 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-5 solved 9725 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-6 solved 5861 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-7 solved 2294 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-8 solved 3294 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-9 solved 10025 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-10 solved 7938 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-11 solved 8748 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-12 solved 9422 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-13 solved 7452 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-14 solved 476607 0.02 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 1)) v0)))
+1d-move-1p-15 solved 4077 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-16 solved 9368 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-17 solved 5499 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-18 solved 6839 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-19 solved 4555 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-20 solved 406469 0.02 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 1)) v0)))
+1d-move-1p-21 solved 6363 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-22 solved 4757 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-23 solved 3984 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-24 solved 10648 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-25 solved 8248 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-26 solved 11984 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-27 solved 3261 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-28 solved 11195 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-29 solved 3729 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-30 solved 3824 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-31 solved 9464 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-32 solved 11480 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-33 solved 6729 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-34 solved 4263 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-35 solved 5721 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-36 solved 5485 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-37 solved 2996 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-38 solved 5943 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-39 solved 4299 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-40 solved 591132 0.04 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 1)) v0)))
+1d-move-1p-41 solved 4929 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-42 solved 9300 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-43 solved 5844 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-44 solved 2523 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-45 solved 6075 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-46 solved 7384 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-47 solved 7572 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-48 solved 11898 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-1p-49 solved 10438 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -1)) 0)))
+1d-move-2p-0 solved 9833 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-1 solved 10444 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-2 solved 10740 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-3 solved 10222 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-4 solved 8502 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-5 solved 10277 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-6 solved 6314 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-7 solved 2420 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-8 solved 3537 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-9 solved 10647 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-10 solved 8490 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-11 solved 9265 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-12 solved 10211 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-13 solved 8052 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-14 solved 3400664 0.09 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) 0)))
+1d-move-2p-15 solved 4299 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-16 solved 9954 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-17 solved 5889 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-18 solved 7334 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-19 solved 4889 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-20 solved 2816910 0.08 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) 0)))
+1d-move-2p-21 solved 6837 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-22 solved 5105 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-23 solved 4283 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-24 solved 11487 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-25 solved 8953 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-26 solved 12682 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-27 solved 3460 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-28 solved 11928 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-29 solved 4021 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-30 solved 4795 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-31 solved 10351 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-32 solved 12374 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-33 solved 7204 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-34 solved 5704 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-35 solved 5915 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-36 solved 5952 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-37 solved 3611 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-38 solved 6319 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-39 solved 4619 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-40 solved 4010232 0.12 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) 0)))
+1d-move-2p-41 solved 5291 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-42 solved 10047 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-43 solved 6367 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-44 solved 2710 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-45 solved 6423 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-46 solved 8040 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-47 solved 8221 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-48 solved 12350 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-49 solved 11045 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1d-move-2p-dp-0 unsolved 20000000 0.53 
+1d-move-2p-dp-1 unsolved 20000000 0.50 
+1d-move-2p-dp-2 unsolved 20000000 0.50 
+1d-move-2p-dp-3 unsolved 20000000 0.57 
+1d-move-2p-dp-4 unsolved 20000000 0.65 
+1d-move-2p-dp-5 unsolved 20000000 0.62 
+1d-move-2p-dp-6 unsolved 20000000 0.77 
+1d-move-2p-dp-7 solved 5342270 0.26 (tabulate (length x0) (lambda (v0) (try (at x0 (- (- v0 1) (mod 1 (- (length x0) (at x0 v0))))) 0)))
+1d-move-2p-dp-8 solved 6655660 0.26 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (mod (+ 1 1) (- (length x0) v0)))) 0)))
+1d-move-2p-dp-9 unsolved 20000000 0.56 
+1d-move-2p-dp-10 unsolved 20000000 0.57 
+1d-move-2p-dp-11 unsolved 20000000 0.54 
+1d-move-2p-dp-12 unsolved 20000000 0.62 
+1d-move-2p-dp-13 unsolved 20000000 0.67 
+1d-move-2p-dp-14 unsolved 20000000 0.64 
+1d-move-2p-dp-15 unsolved 20000000 0.77 
+1d-move-2p-dp-16 unsolved 20000000 0.59 
+1d-move-2p-dp-17 unsolved 20000000 0.82 
+1d-move-2p-dp-18 unsolved 20000000 0.69 
+1d-move-2p-dp-19 unsolved 20000000 0.86 
+1d-move-2p-dp-20 unsolved 20000000 0.61 
+1d-move-2p-dp-21 unsolved 20000000 0.72 
+1d-move-2p-dp-22 unsolved 20000000 0.74 
+1d-move-2p-dp-23 unsolved 20000000 0.82 
+1d-move-2p-dp-24 unsolved 20000000 0.54 
+1d-move-2p-dp-25 unsolved 20000000 0.62 
+1d-move-2p-dp-26 unsolved 20000000 0.54 
+1d-move-2p-dp-27 unsolved 20000000 1.10 
+1d-move-2p-dp-28 unsolved 20000000 0.59 
+1d-move-2p-dp-29 unsolved 20000000 1.02 
+1d-move-2p-dp-30 unsolved 20000000 1.04 
+1d-move-2p-dp-31 unsolved 20000000 0.49 
+1d-move-2p-dp-32 unsolved 20000000 0.56 
+1d-move-2p-dp-33 unsolved 20000000 0.63 
+1d-move-2p-dp-34 unsolved 20000000 0.91 
+1d-move-2p-dp-35 unsolved 20000000 0.58 
+1d-move-2p-dp-36 unsolved 20000000 0.78 
+1d-move-2p-dp-37 solved 7017935 0.27 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (mod (+ 1 1) (- (length x0) v0)))) 0)))
+1d-move-2p-dp-38 unsolved 20000000 0.69 
+1d-move-2p-dp-39 unsolved 20000000 0.79 
+1d-move-2p-dp-40 unsolved 20000000 0.54 
+1d-move-2p-dp-41 unsolved 20000000 0.69 
+1d-move-2p-dp-42 unsolved 20000000 0.56 
+1d-move-2p-dp-43 unsolved 20000000 0.76 
+1d-move-2p-dp-44 underdetermined 9293462 0.42 (tabulate (length x0) (lambda (v0) (* (/ (* v0 (- (length x0) v0)) (length x0)) (at x0 (mod v0 (+ v0 (at x0 v0)))))))
+1d-move-2p-dp-45 unsolved 20000000 0.70 
+1d-move-2p-dp-46 unsolved 20000000 0.59 
+1d-move-2p-dp-47 unsolved 20000000 0.59 
+1d-move-2p-dp-48 unsolved 20000000 0.62 
+1d-move-2p-dp-49 unsolved 20000000 0.57 
+1d-move-3p-0 solved 10022 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-1 solved 10668 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-2 solved 10964 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-3 solved 10446 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-4 solved 8684 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-5 solved 10466 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-6 solved 6447 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-7 solved 2420 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-8 solved 3614 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-9 solved 10836 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-10 solved 8665 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-11 solved 9447 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-12 solved 10400 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-13 solved 8206 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-14 unsolved 20000000 0.61 
+1d-move-3p-15 solved 4397 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-16 solved 10122 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-17 solved 6015 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-18 solved 7467 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-19 solved 4987 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-20 unsolved 20000000 0.56 
+1d-move-3p-21 solved 6963 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-22 solved 5217 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-23 solved 4374 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-24 solved 11683 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-25 solved 9128 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-26 solved 12906 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-27 solved 3537 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-28 solved 12145 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-29 solved 4105 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-30 solved 3987 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-31 solved 10540 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-32 solved 12598 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-33 solved 7344 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-34 solved 5823 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-35 solved 5915 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-36 solved 6071 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-37 solved 3688 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-38 solved 6445 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-39 solved 4717 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-40 unsolved 20000000 0.55 
+1d-move-3p-41 solved 5403 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-42 solved 10250 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-43 solved 6486 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-44 solved 2773 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-45 solved 6549 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-46 solved 8194 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-47 solved 8382 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-48 solved 12553 0.01 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-3p-49 solved 11262 0.00 (tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1d-move-dp-0 unsolved 20000000 0.62 
+1d-move-dp-1 unsolved 20000000 0.73 
+1d-move-dp-2 unsolved 20000000 0.65 
+1d-move-dp-3 unsolved 20000000 0.80 
+1d-move-dp-4 unsolved 20000000 0.86 
+1d-move-dp-5 unsolved 20000000 0.61 
+1d-move-dp-6 unsolved 20000000 0.88 
+1d-move-dp-7 unsolved 20000000 1.03 
+1d-move-dp-8 unsolved 20000000 1.02 
+1d-move-dp-9 unsolved 20000000 0.63 
+1d-move-dp-10 unsolved 20000000 0.70 
+1d-move-dp-11 unsolved 20000000 0.66 
+1d-move-dp-12 unsolved 20000000 0.55 
+1d-move-dp-13 unsolved 20000000 0.62 
+1d-move-dp-14 unsolved 20000000 0.56 
+1d-move-dp-15 unsolved 20000000 0.87 
+1d-move-dp-16 unsolved 20000000 0.73 
+1d-move-dp-17 unsolved 20000000 0.77 
+1d-move-dp-18 unsolved 20000000 0.84 
+1d-move-dp-19 unsolved 20000000 1.01 
+1d-move-dp-20 unsolved 20000000 0.56 
+1d-move-dp-21 unsolved 20000000 0.92 
+1d-move-dp-22 unsolved 20000000 0.90 
+1d-move-dp-23 unsolved 20000000 0.86 
+1d-move-dp-24 unsolved 20000000 0.54 
+1d-move-dp-25 unsolved 20000000 0.61 
+1d-move-dp-26 unsolved 20000000 0.70 
+1d-move-dp-27 unsolved 20000000 1.02 
+1d-move-dp-28 unsolved 20000000 0.58 
+1d-move-dp-29 unsolved 20000000 1.00 
+1d-move-dp-30 unsolved 20000000 1.04 
+1d-move-dp-31 unsolved 20000000 0.48 
+1d-move-dp-32 unsolved 20000000 0.55 
+1d-move-dp-33 unsolved 20000000 0.70 
+1d-move-dp-34 unsolved 20000000 0.78 
+1d-move-dp-35 unsolved 20000000 0.75 
+1d-move-dp-36 unsolved 20000000 0.69 
+1d-move-dp-37 solved 7025604 0.26 (tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (mod (+ 1 1) (- (length x0) v0)))) 0)))
+1d-move-dp-38 unsolved 20000000 0.90 
+1d-move-dp-39 unsolved 20000000 1.01 
+1d-move-dp-40 unsolved 20000000 0.50 
+1d-move-dp-41 unsolved 20000000 0.82 
+1d-move-dp-42 unsolved 20000000 0.58 
+1d-move-dp-43 unsolved 20000000 0.64 
+1d-move-dp-44 unsolved 20000000 1.08 
+1d-move-dp-45 unsolved 20000000 0.65 
+1d-move-dp-46 unsolved 20000000 0.59 
+1d-move-dp-47 unsolved 20000000 0.61 
+1d-move-dp-48 unsolved 20000000 0.83 
+1d-move-dp-49 unsolved 20000000 0.72 
+1d-padded-fill-0 unsolved 20000000 0.40 
+1d-padded-fill-1 unsolved 20000000 0.40 
+1d-padded-fill-2 unsolved 20000000 0.39 
+1d-padded-fill-3 unsolved 20000000 0.42 
+1d-padded-fill-4 unsolved 20000000 0.40 
+1d-padded-fill-5 unsolved 20000000 0.40 
+1d-padded-fill-6 unsolved 20000000 0.41 
+1d-padded-fill-7 unsolved 20000000 0.40 
+1d-padded-fill-8 unsolved 20000000 0.39 
+1d-padded-fill-9 unsolved 20000000 0.39 
+1d-padded-fill-10 unsolved 20000000 0.41 
+1d-padded-fill-11 unsolved 20000000 0.39 
+1d-padded-fill-12 unsolved 20000000 0.40 
+1d-padded-fill-13 unsolved 20000000 0.40 
+1d-padded-fill-14 unsolved 20000000 0.39 
+1d-padded-fill-15 unsolved 20000000 0.39 
+1d-padded-fill-16 unsolved 20000000 0.39 
+1d-padded-fill-17 unsolved 20000000 0.40 
+1d-padded-fill-18 unsolved 20000000 0.40 
+1d-padded-fill-19 unsolved 20000000 0.42 
+1d-padded-fill-20 unsolved 20000000 0.40 
+1d-padded-fill-21 unsolved 20000000 0.40 
+1d-padded-fill-22 unsolved 20000000 0.39 
+1d-padded-fill-23 unsolved 20000000 0.42 
+1d-padded-fill-24 unsolved 20000000 0.38 
+1d-padded-fill-25 unsolved 20000000 0.49 
+1d-padded-fill-26 unsolved 20000000 0.41 
+1d-padded-fill-27 unsolved 20000000 0.38 
+1d-padded-fill-28 unsolved 20000000 0.42 
+1d-padded-fill-29 unsolved 20000000 0.38 
+1d-padded-fill-30 unsolved 20000000 0.40 
+1d-padded-fill-31 unsolved 20000000 0.40 
+1d-padded-fill-32 unsolved 20000000 0.40 
+1d-padded-fill-33 unsolved 20000000 0.39 
+1d-padded-fill-34 unsolved 20000000 0.39 
+1d-padded-fill-35 unsolved 20000000 0.42 
+1d-padded-fill-36 unsolved 20000000 0.41 
+1d-padded-fill-37 unsolved 20000000 0.44 
+1d-padded-fill-38 unsolved 20000000 0.38 
+1d-padded-fill-39 unsolved 20000000 0.38 
+1d-padded-fill-40 unsolved 20000000 0.38 
+1d-padded-fill-41 unsolved 20000000 0.38 
+1d-padded-fill-42 unsolved 20000000 0.43 
+1d-padded-fill-43 unsolved 20000000 0.43 
+1d-padded-fill-44 unsolved 20000000 0.42 
+1d-padded-fill-45 unsolved 20000000 0.40 
+1d-padded-fill-46 unsolved 20000000 0.39 
+1d-padded-fill-47 unsolved 20000000 0.49 
+1d-padded-fill-48 unsolved 20000000 0.39 
+1d-padded-fill-49 unsolved 20000000 0.42 
+1d-pcopy-1c-0 unsolved 20000000 0.42 
+1d-pcopy-1c-1 unsolved 20000000 0.42 
+1d-pcopy-1c-2 unsolved 20000000 0.42 
+1d-pcopy-1c-3 unsolved 20000000 0.42 
+1d-pcopy-1c-4 unsolved 20000000 0.42 
+1d-pcopy-1c-5 unsolved 20000000 0.42 
+1d-pcopy-1c-6 unsolved 20000000 0.42 
+1d-pcopy-1c-7 unsolved 20000000 0.44 
+1d-pcopy-1c-8 unsolved 20000000 0.43 
+1d-pcopy-1c-9 unsolved 20000000 0.44 
+1d-pcopy-1c-10 unsolved 20000000 0.44 
+1d-pcopy-1c-11 unsolved 20000000 0.42 
+1d-pcopy-1c-12 unsolved 20000000 0.42 
+1d-pcopy-1c-13 unsolved 20000000 0.42 
+1d-pcopy-1c-14 unsolved 20000000 0.42 
+1d-pcopy-1c-15 unsolved 20000000 0.43 
+1d-pcopy-1c-16 unsolved 20000000 0.43 
+1d-pcopy-1c-17 unsolved 20000000 0.42 
+1d-pcopy-1c-18 unsolved 20000000 0.41 
+1d-pcopy-1c-19 unsolved 20000000 0.42 
+1d-pcopy-1c-20 unsolved 20000000 0.41 
+1d-pcopy-1c-21 unsolved 20000000 0.47 
+1d-pcopy-1c-22 unsolved 20000000 0.42 
+1d-pcopy-1c-23 unsolved 20000000 0.47 
+1d-pcopy-1c-24 unsolved 20000000 0.42 
+1d-pcopy-1c-25 unsolved 20000000 0.42 
+1d-pcopy-1c-26 unsolved 20000000 0.48 
+1d-pcopy-1c-27 unsolved 20000000 0.41 
+1d-pcopy-1c-28 unsolved 20000000 0.42 
+1d-pcopy-1c-29 unsolved 20000000 0.41 
+1d-pcopy-1c-30 unsolved 20000000 0.42 
+1d-pcopy-1c-31 unsolved 20000000 0.41 
+1d-pcopy-1c-32 unsolved 20000000 0.42 
+1d-pcopy-1c-33 unsolved 20000000 0.48 
+1d-pcopy-1c-34 unsolved 20000000 0.42 
+1d-pcopy-1c-35 unsolved 20000000 0.41 
+1d-pcopy-1c-36 unsolved 20000000 0.47 
+1d-pcopy-1c-37 unsolved 20000000 0.42 
+1d-pcopy-1c-38 unsolved 20000000 0.42 
+1d-pcopy-1c-39 unsolved 20000000 0.42 
+1d-pcopy-1c-40 unsolved 20000000 0.42 
+1d-pcopy-1c-41 unsolved 20000000 0.41 
+1d-pcopy-1c-42 unsolved 20000000 0.47 
+1d-pcopy-1c-43 unsolved 20000000 0.42 
+1d-pcopy-1c-44 unsolved 20000000 0.47 
+1d-pcopy-1c-45 unsolved 20000000 0.44 
+1d-pcopy-1c-46 unsolved 20000000 0.43 
+1d-pcopy-1c-47 unsolved 20000000 0.42 
+1d-pcopy-1c-48 unsolved 20000000 0.41 
+1d-pcopy-1c-49 unsolved 20000000 0.42 
+1d-pcopy-mc-0 unsolved 20000000 0.42 
+1d-pcopy-mc-1 unsolved 20000000 0.41 
+1d-pcopy-mc-2 unsolved 20000000 0.41 
+1d-pcopy-mc-3 unsolved 20000000 0.48 
+1d-pcopy-mc-4 unsolved 20000000 0.41 
+1d-pcopy-mc-5 unsolved 20000000 0.42 
+1d-pcopy-mc-6 unsolved 20000000 0.41 
+1d-pcopy-mc-7 unsolved 20000000 0.42 
+1d-pcopy-mc-8 unsolved 20000000 0.41 
+1d-pcopy-mc-9 unsolved 20000000 0.41 
+1d-pcopy-mc-10 unsolved 20000000 0.42 
+1d-pcopy-mc-11 unsolved 20000000 0.42 
+1d-pcopy-mc-12 unsolved 20000000 0.42 
+1d-pcopy-mc-13 unsolved 20000000 0.41 
+1d-pcopy-mc-14 unsolved 20000000 0.42 
+1d-pcopy-mc-15 unsolved 20000000 0.41 
+1d-pcopy-mc-16 unsolved 20000000 0.42 
+1d-pcopy-mc-17 unsolved 20000000 0.42 
+1d-pcopy-mc-18 unsolved 20000000 0.41 
+1d-pcopy-mc-19 unsolved 20000000 0.42 
+1d-pcopy-mc-20 unsolved 20000000 0.42 
+1d-pcopy-mc-21 unsolved 20000000 0.41 
+1d-pcopy-mc-22 unsolved 20000000 0.52 
+1d-pcopy-mc-23 unsolved 20000000 0.41 
+1d-pcopy-mc-24 unsolved 20000000 0.42 
+1d-pcopy-mc-25 unsolved 20000000 0.48 
+1d-pcopy-mc-26 unsolved 20000000 0.42 
+1d-pcopy-mc-27 unsolved 20000000 0.41 
+1d-pcopy-mc-28 unsolved 20000000 0.42 
+1d-pcopy-mc-29 unsolved 20000000 0.41 
+1d-pcopy-mc-30 unsolved 20000000 0.47 
+1d-pcopy-mc-31 unsolved 20000000 0.48 
+1d-pcopy-mc-32 unsolved 20000000 0.42 
+1d-pcopy-mc-33 unsolved 20000000 0.42 
+1d-pcopy-mc-34 unsolved 20000000 0.41 
+1d-pcopy-mc-35 unsolved 20000000 0.42 
+1d-pcopy-mc-36 unsolved 20000000 0.48 
+1d-pcopy-mc-37 unsolved 20000000 0.41 
+1d-pcopy-mc-38 unsolved 20000000 0.42 
+1d-pcopy-mc-39 unsolved 20000000 0.42 
+1d-pcopy-mc-40 unsolved 20000000 0.41 
+1d-pcopy-mc-41 unsolved 20000000 0.42 
+1d-pcopy-mc-42 unsolved 20000000 0.42 
+1d-pcopy-mc-43 unsolved 20000000 0.42 
+1d-pcopy-mc-44 unsolved 20000000 0.43 
+1d-pcopy-mc-45 unsolved 20000000 0.44 
+1d-pcopy-mc-46 unsolved 20000000 0.43 
+1d-pcopy-mc-47 unsolved 20000000 0.49 
+1d-pcopy-mc-48 unsolved 20000000 0.44 
+1d-pcopy-mc-49 unsolved 20000000 0.44 
+1d-recolor-cmp-0 unsolved 20000000 0.50 
+1d-recolor-cmp-1 unsolved 20000000 0.52 
+1d-recolor-cmp-2 unsolved 20000000 0.51 
+1d-recolor-cmp-3 unsolved 20000000 0.50 
+1d-recolor-cmp-4 unsolved 20000000 0.43 
+1d-recolor-cmp-5 unsolved 20000000 0.54 
+1d-recolor-cmp-6 unsolved 20000000 0.53 
+1d-recolor-cmp-7 unsolved 20000000 0.64 
+1d-recolor-cmp-8 unsolved 20000000 0.51 
+1d-recolor-cmp-9 unsolved 20000000 0.56 
+1d-recolor-cmp-10 unsolved 20000000 0.52 
+1d-recolor-cmp-11 unsolved 20000000 0.50 
+1d-recolor-cmp-12 unsolved 20000000 0.55 
+1d-recolor-cmp-13 unsolved 20000000 0.47 
+1d-recolor-cmp-14 unsolved 20000000 0.49 
+1d-recolor-cmp-15 unsolved 20000000 0.56 
+1d-recolor-cmp-16 unsolved 20000000 0.52 
+1d-recolor-cmp-17 unsolved 20000000 0.44 
+1d-recolor-cmp-18 unsolved 20000000 0.44 
+1d-recolor-cmp-19 unsolved 20000000 0.44 
+1d-recolor-cmp-20 unsolved 20000000 0.50 
+1d-recolor-cmp-21 unsolved 20000000 0.55 
+1d-recolor-cmp-22 unsolved 20000000 0.55 
+1d-recolor-cmp-23 unsolved 20000000 0.47 
+1d-recolor-cmp-24 unsolved 20000000 0.59 
+1d-recolor-cmp-25 unsolved 20000000 0.50 
+1d-recolor-cmp-26 unsolved 20000000 0.48 
+1d-recolor-cmp-27 unsolved 20000000 0.51 
+1d-recolor-cmp-28 unsolved 20000000 0.44 
+1d-recolor-cmp-29 unsolved 20000000 0.50 
+1d-recolor-cmp-30 unsolved 20000000 0.56 
+1d-recolor-cmp-31 unsolved 20000000 0.56 
+1d-recolor-cmp-32 unsolved 20000000 0.58 
+1d-recolor-cmp-33 unsolved 20000000 0.44 
+1d-recolor-cmp-34 unsolved 20000000 0.58 
+1d-recolor-cmp-35 unsolved 20000000 0.54 
+1d-recolor-cmp-36 unsolved 20000000 0.46 
+1d-recolor-cmp-37 unsolved 20000000 0.51 
+1d-recolor-cmp-38 unsolved 20000000 0.43 
+1d-recolor-cmp-39 unsolved 20000000 0.44 
+1d-recolor-cmp-40 unsolved 20000000 0.49 
+1d-recolor-cmp-41 unsolved 20000000 0.56 
+1d-recolor-cmp-42 unsolved 20000000 0.57 
+1d-recolor-cmp-43 unsolved 20000000 0.55 
+1d-recolor-cmp-44 unsolved 20000000 0.45 
+1d-recolor-cmp-45 unsolved 20000000 0.57 
+1d-recolor-cmp-46 unsolved 20000000 0.49 
+1d-recolor-cmp-47 unsolved 20000000 0.50 
+1d-recolor-cmp-48 unsolved 20000000 0.56 
+1d-recolor-cmp-49 unsolved 20000000 0.54 
+1d-recolor-cnt-0 unsolved 20000000 0.59 
+1d-recolor-cnt-1 unsolved 20000000 0.45 
+1d-recolor-cnt-2 unsolved 20000000 0.66 
+1d-recolor-cnt-3 unsolved 20000000 0.50 
+1d-recolor-cnt-4 unsolved 20000000 0.44 
+1d-recolor-cnt-5 unsolved 20000000 0.60 
+1d-recolor-cnt-6 unsolved 20000000 0.57 
+1d-recolor-cnt-7 unsolved 20000000 0.64 
+1d-recolor-cnt-8 unsolved 20000000 0.68 
+1d-recolor-cnt-9 unsolved 20000000 0.54 
+1d-recolor-cnt-10 unsolved 20000000 0.44 
+1d-recolor-cnt-11 unsolved 20000000 0.59 
+1d-recolor-cnt-12 unsolved 20000000 0.46 
+1d-recolor-cnt-13 unsolved 20000000 0.50 
+1d-recolor-cnt-14 unsolved 20000000 0.50 
+1d-recolor-cnt-15 unsolved 20000000 0.50 
+1d-recolor-cnt-16 unsolved 20000000 0.47 
+1d-recolor-cnt-17 unsolved 20000000 0.48 
+1d-recolor-cnt-18 unsolved 20000000 0.46 
+1d-recolor-cnt-19 unsolved 20000000 0.57 
+1d-recolor-cnt-20 unsolved 20000000 0.58 
+1d-recolor-cnt-21 unsolved 20000000 0.60 
+1d-recolor-cnt-22 unsolved 20000000 0.44 
+1d-recolor-cnt-23 unsolved 20000000 0.57 
+1d-recolor-cnt-24 unsolved 20000000 0.60 
+1d-recolor-cnt-25 unsolved 20000000 0.66 
+1d-recolor-cnt-26 unsolved 20000000 0.45 
+1d-recolor-cnt-27 unsolved 20000000 0.58 
+1d-recolor-cnt-28 unsolved 20000000 0.55 
+1d-recolor-cnt-29 unsolved 20000000 0.56 
+1d-recolor-cnt-30 unsolved 20000000 0.58 
+1d-recolor-cnt-31 unsolved 20000000 0.54 
+1d-recolor-cnt-32 unsolved 20000000 0.58 
+1d-recolor-cnt-33 unsolved 20000000 0.57 
+1d-recolor-cnt-34 unsolved 20000000 0.55 
+1d-recolor-cnt-35 unsolved 20000000 0.44 
+1d-recolor-cnt-36 unsolved 20000000 0.46 
+1d-recolor-cnt-37 unsolved 20000000 0.64 
+1d-recolor-cnt-38 unsolved 20000000 0.54 
+1d-recolor-cnt-39 unsolved 20000000 0.42 
+1d-recolor-cnt-40 unsolved 20000000 0.42 
+1d-recolor-cnt-41 unsolved 20000000 0.53 
+1d-recolor-cnt-42 unsolved 20000000 0.52 
+1d-recolor-cnt-43 unsolved 20000000 0.48 
+1d-recolor-cnt-44 unsolved 20000000 0.54 
+1d-recolor-cnt-45 unsolved 20000000 0.48 
+1d-recolor-cnt-46 unsolved 20000000 0.47 
+1d-recolor-cnt-47 unsolved 20000000 0.44 
+1d-recolor-cnt-48 unsolved 20000000 0.54 
+1d-recolor-cnt-49 unsolved 20000000 0.47 
+1d-recolor-oe-0 unsolved 20000000 0.53 
+1d-recolor-oe-1 unsolved 20000000 0.52 
+1d-recolor-oe-2 unsolved 20000000 0.43 
+1d-recolor-oe-3 unsolved 20000000 0.57 
+1d-recolor-oe-4 unsolved 20000000 0.48 
+1d-recolor-oe-5 unsolved 20000000 0.42 
+1d-recolor-oe-6 unsolved 20000000 0.55 
+1d-recolor-oe-7 unsolved 20000000 0.54 
+1d-recolor-oe-8 unsolved 20000000 0.56 
+1d-recolor-oe-9 unsolved 20000000 0.45 
+1d-recolor-oe-10 unsolved 20000000 0.58 
+1d-recolor-oe-11 unsolved 20000000 0.43 
+1d-recolor-oe-12 unsolved 20000000 0.53 
+1d-recolor-oe-13 unsolved 20000000 0.53 
+1d-recolor-oe-14 unsolved 20000000 0.44 
+1d-recolor-oe-15 unsolved 20000000 0.48 
+1d-recolor-oe-16 unsolved 20000000 0.46 
+1d-recolor-oe-17 unsolved 20000000 0.55 
+1d-recolor-oe-18 unsolved 20000000 0.54 
+1d-recolor-oe-19 unsolved 20000000 0.54 
+1d-recolor-oe-20 unsolved 20000000 0.49 
+1d-recolor-oe-21 unsolved 20000000 0.54 
+1d-recolor-oe-22 unsolved 20000000 0.59 
+1d-recolor-oe-23 unsolved 20000000 0.52 
+1d-recolor-oe-24 unsolved 20000000 0.59 
+1d-recolor-oe-25 unsolved 20000000 0.42 
+1d-recolor-oe-26 unsolved 20000000 0.60 
+1d-recolor-oe-27 unsolved 20000000 0.48 
+1d-recolor-oe-28 unsolved 20000000 0.62 
+1d-recolor-oe-29 unsolved 20000000 0.48 
+1d-recolor-oe-30 unsolved 20000000 0.42 
+1d-recolor-oe-31 unsolved 20000000 0.55 
+1d-recolor-oe-32 unsolved 20000000 0.48 
+1d-recolor-oe-33 unsolved 20000000 0.49 
+1d-recolor-oe-34 unsolved 20000000 0.44 
+1d-recolor-oe-35 unsolved 20000000 0.47 
+1d-recolor-oe-36 unsolved 20000000 0.54 
+1d-recolor-oe-37 unsolved 20000000 0.41 
+1d-recolor-oe-38 unsolved 20000000 0.58 
+1d-recolor-oe-39 unsolved 20000000 0.51 
+1d-recolor-oe-40 unsolved 20000000 0.55 
+1d-recolor-oe-41 unsolved 20000000 0.43 
+1d-recolor-oe-42 unsolved 20000000 0.57 
+1d-recolor-oe-43 unsolved 20000000 0.46 
+1d-recolor-oe-44 unsolved 20000000 0.58 
+1d-recolor-oe-45 unsolved 20000000 0.57 
+1d-recolor-oe-46 unsolved 20000000 0.56 
+1d-recolor-oe-47 unsolved 20000000 0.46 
+1d-recolor-oe-48 unsolved 20000000 0.54 
+1d-recolor-oe-49 unsolved 20000000 0.41 
+1d-scale-dp-0 unsolved 20000000 0.53 
+1d-scale-dp-1 unsolved 20000000 0.49 
+1d-scale-dp-2 unsolved 20000000 0.49 
+1d-scale-dp-3 solved 3648924 0.10 (scan 0 (lambda (v0 v1) (if (= v0 (* v0 v1)) v1 (- v0 (/ 1 v0)))) x0)
+1d-scale-dp-4 unsolved 20000000 0.53 
+1d-scale-dp-5 underdetermined 20000000 0.47 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 (+ v0 v0))) (- v0 v1) v1)) x0)
+1d-scale-dp-6 unsolved 20000000 0.65 
+1d-scale-dp-7 solved 33662 0.00 (scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+1d-scale-dp-8 underdetermined 9206798 0.33 (scan 0 (lambda (v0 v1) (- (+ v1 (try (/ 0 v1) v0)) (mod (length x0) (+ v0 1)))) x0)
+1d-scale-dp-9 underdetermined 20000000 0.48 (scan 0 (lambda (v0 v1) (if (< v0 (at x0 (+ v0 v0))) v1 (+ v1 (try (/ 0 v1) v0)))) x0)
+1d-scale-dp-10 underdetermined 20000000 0.49 (scan 0 (lambda (v0 v1) (if (= v1 (mod v0 (+ 1 1))) (- v0 v1) v1)) x0)
+1d-scale-dp-11 unsolved 20000000 0.57 
+1d-scale-dp-12 unsolved 20000000 0.51 
+1d-scale-dp-13 unsolved 20000000 0.59 
+1d-scale-dp-14 underdetermined 20000000 0.50 (scan 0 (lambda (v0 v1) (if (= v0 (+ v1 (at x0 v0))) (- v0 v1) v1)) x0)
+1d-scale-dp-15 underdetermined 20000000 0.73 (scan (at x0 0) (lambda (v0 v1) (if (= v0 (at x0 (at x0 v0))) (+ v1 (try (/ 0 v1) v0)) (/ 0 (at x0 v1)))) x0)
+1d-scale-dp-16 unsolved 20000000 0.58 
+1d-scale-dp-17 underdetermined 8508328 0.22 (scan 0 (lambda (v0 v1) (if (< v0 v1) v1 (mod v0 (- (length x0) v0)))) x0)
+1d-scale-dp-18 unsolved 20000000 0.61 
+1d-scale-dp-19 underdetermined 7724371 0.25 (scan 0 (lambda (v0 v1) (if (< v0 v1) v1 (mod v0 (- (length x0) v0)))) x0)
+1d-scale-dp-20 solved 95985 0.00 (scan 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+1d-scale-dp-21 underdetermined 8496670 0.24 (scan 0 (lambda (v0 v1) (if (< v0 v1) v1 (mod v0 (- (length x0) v0)))) x0)
+1d-scale-dp-22 solved 20000000 0.59 (scan 0 (lambda (v0 v1) (if (< v1 (mod v0 (+ 1 1))) v0 v1)) x0)
+1d-scale-dp-23 solved 1334624 0.05 (scan 0 (lambda (v0 v1) (if (= v0 (at x0 1)) (+ v0 (mod v1 v0)) v1)) x0)
+1d-scale-dp-24 underdetermined 20000000 0.48 (scan 0 (lambda (v0 v1) (if (< (at x0 (+ v0 v1)) v0) (* v0 (/ (+ 1 1) v0)) (+ v1 (/ v0 (+ v1 1))))) x0)
+1d-scale-dp-25 unsolved 20000000 0.54 
+1d-scale-dp-26 unsolved 20000000 0.50 
+1d-scale-dp-27 solved 1160415 0.06 (scan 1 (lambda (v0 v1) (if (< (at x0 v1) v0) v1 (at x0 v1))) x0)
+1d-scale-dp-28 solved 20000000 0.47 (scan 1 (lambda (v0 v1) (+ (try (mod v1 (- 0 v0)) v1) (try (at x0 (* v0 v0)) v0))) x0)
+1d-scale-dp-29 underdetermined 16596620 0.61 (scan 0 (lambda (v0 v1) (if (= v0 (+ v1 (at x0 1))) v0 v1)) x0)
+1d-scale-dp-30 underdetermined 20000000 0.68 (scan (at x0 0) (lambda (v0 v1) (- (+ v1 (/ v0 (+ v1 1))) (try (at x0 (* v0 v0)) v0))) x0)
+1d-scale-dp-31 unsolved 20000000 0.52 
+1d-scale-dp-32 unsolved 20000000 0.48 
+1d-scale-dp-33 underdetermined 20000000 0.58 (scan 0 (lambda (v0 v1) (if (= v1 (mod v0 (+ 1 1))) (- v0 v1) v1)) x0)
+1d-scale-dp-34 solved 2052730 0.08 (scan 0 (lambda (v0 v1) (if (= v0 (* v0 v1)) v1 (- v0 (/ 1 v0)))) x0)
+1d-scale-dp-35 underdetermined 20000000 0.54 (scan 0 (lambda (v0 v1) (if (= v1 (at x0 (+ v0 v0))) (+ v0 (+ v1 v1)) v1)) x0)
+1d-scale-dp-36 underdetermined 20000000 0.61 (scan 0 (lambda (v0 v1) (if (< 1 (- v0 (at x0 v0))) v1 (+ v1 (/ v0 (+ v1 1))))) x0)
+1d-scale-dp-37 solved 16675150 0.68 (scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (at x0 1))) v1 v0)) x0)
+1d-scale-dp-38 underdetermined 20000000 0.56 (scan 0 (lambda (v0 v1) (if (< v0 (- (length x0) v0)) (+ v1 (/ v0 (+ v1 1))) v1)) x0)
+1d-scale-dp-39 solved 18822772 0.57 (scan 0 (lambda (v0 v1) (if (= v0 (+ v1 (at x0 1))) v0 v1)) x0)
+1d-scale-dp-40 unsolved 20000000 0.56 
+1d-scale-dp-41 underdetermined 20000000 0.67 (scan 0 (lambda (v0 v1) (if (= v0 (+ v1 (at x0 v0))) (- v0 v1) v1)) x0)
+1d-scale-dp-42 unsolved 20000000 0.52 
+1d-scale-dp-43 solved 20000000 0.57 (scan 0 (lambda (v0 v1) (if (< v0 (+ v1 (at x0 1))) v1 v0)) x0)
+1d-scale-dp-44 solved 6440502 0.30 (scan 0 (lambda (v0 v1) (try (at x0 (- (at x0 v1) v0)) v1)) x0)
+1d-scale-dp-45 underdetermined 20000000 0.59 (scan 0 (lambda (v0 v1) (- (+ v1 (/ v0 (+ v1 1))) (try (at x0 (+ v0 v0)) v0))) x0)
+1d-scale-dp-46 underdetermined 20000000 0.53 (scan 0 (lambda (v0 v1) (if (= v0 (+ v1 (at x0 v0))) (- v0 v1) v1)) x0)
+1d-scale-dp-47 unsolved 20000000 0.60 
+1d-scale-dp-48 unsolved 20000000 0.52 
+1d-scale-dp-49 unsolved 20000000 0.50 

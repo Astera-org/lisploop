@@ -1,0 +1,4 @@
+branch	status	work	answer	size	errors	review	stopped	different	fits	rival
+nil	solved	2004644	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	11.0d0	0	5598	0	0	nil	nil
+t	underdetermined	2118312	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	11.0d0	0	119266	0	1	((fold 1 (lambda (v0 v1) (* v1 (mod (- 0 v0) (length xs)))) xs))	(fold 1 (lambda (v0 v1) (* v1 (mod (- 0 v0) (length xs)))) xs)
+distinct	10	of	16	(#(4 0 -1))	#(4 0 0)	#(8 0 0)

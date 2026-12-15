@@ -1,0 +1,193 @@
+task	verdict	status	winner	search	verification	judge	reserve	wake-banks	witness	witness-cells	rows	used	program
+validation-00000	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 2))		nil
+validation-00001	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0))		nil
+validation-00002	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1))		nil
+validation-00003	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 1))		nil
+validation-00004	checked	solved	witness	66532	13963	9686	0	0	1	64852	((0 1 2 6))	disc00035,disc00020	(disc00035 xs (disc00020 xs))
+validation-00005	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2))		nil
+validation-00006	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 4))		nil
+validation-00007	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1 2))		nil
+validation-00008	checked	solved	witness	3346	7472	5435	0	0	1	2470	((0 1 2))	disc00028,disc00014	(disc00014 (disc00028 xs))
+validation-00009	checked	solved	witness	33803	1634	1400	0	0	1	33515	((0))	disc00050,disc00031,disc00026	(disc00026 (disc00050 (disc00031 ys)))
+validation-00010	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00011	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00012	checked	solved	witness	113605	13216	8936	0	0	1	112006	((0 1))	disc00035,disc00028	(disc00035 xs (disc00028 xs))
+validation-00013	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 3))		nil
+validation-00014	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 3 6 8))		nil
+validation-00015	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 2))		nil
+validation-00016	checked	solved	witness	6910	12231	8710	0	0	1	5503	((0 1))	disc00020,disc00012	(disc00012 (disc00020 xs))
+validation-00017	checked	solved	witness	24631	18125	11864	0	0	1	22723	((0 1 2 13))	disc00081,disc00019,disc00014	(disc00014 (disc00081 (disc00019 xs)))
+validation-00018	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 2))		nil
+validation-00019	checked	solved	witness	25949	43423	27372	0	0	1	21203	((0 1 3 5))	disc00468,disc00014	(disc00014 (disc00468 (disc00468 xs)))
+validation-00020	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 4))		nil
+validation-00021	checked	solved	witness	22115	25995	16636	0	0	1	19529	((0 3))	disc00468,disc00004	(disc00468 (disc00004 ys))
+validation-00022	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0 1))		nil
+validation-00023	checked	solved	witness	815836	18511	14043	0	0	1	813846	((0 1 2 3 4))	disc00084,disc00031,disc00026,disc00020	(disc00026 (disc00031 (disc00020 (disc00084 xs ys))))
+validation-00024	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 2))		nil
+validation-00025	checked	solved	witness	241478	14956	11293	0	0	1	239619	((0 2 11 4 5 9))	disc00044,disc00043,disc00028,disc00013	(disc00044 (disc00043 (disc00028 (disc00013 ys))))
+validation-00026	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1 2 3))		nil
+validation-00027	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 2 3 7))		nil
+validation-00028	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0 1))		nil
+validation-00029	checked	solved	witness	54967	17493	11954	0	0	1	53074	((0 1 2))	disc00081,disc00045,disc00044	(disc00044 (disc00045 (disc00081 xs)))
+validation-00030	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 2))		nil
+validation-00031	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2))		nil
+validation-00032	checked	solved	witness	3380	11375	8499	0	0	1	1959	((0 2))	disc00013,disc00004	(disc00004 (disc00013 xs))
+validation-00033	checked	solved	witness	73053	9481	6970	0	0	1	71854	((0 2))	disc00044,disc00028,disc00008	(disc00044 (disc00008 (disc00028 xs)))
+validation-00034	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2 3))		nil
+validation-00035	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 2 3 4))		nil
+validation-00036	checked	solved	witness	10631	21651	13944	0	0	1	7943	((0 3))	disc00019,disc00011	(disc00011 (disc00019 ys) ys)
+validation-00037	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2 5 12 3 13 16))		nil
+validation-00038	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0))		nil
+validation-00039	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 3))		nil
+validation-00040	miss	unsolved	nil	5000000	0	0	1	16	1	937500	((0))		nil
+validation-00041	checked	solved	witness	19279	17938	11755	0	0	1	16932	((0 1 7 2))	disc00028,disc00024,disc00012	(disc00012 (disc00028 (disc00024 xs)))
+validation-00042	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 1 2))		nil
+validation-00043	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00044	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00045	wrong	solved	tabulate	3984391	86687	2466	0	8	1	937500	((0 1 2 4))	disc00024,disc00020	(tabulate (+ (length (disc00020 xs)) (- 0 (length (disc00020 (disc00024 xs))))) (lambda (v0) (+ (at xs 1) (- v0 (at xs v0)))))
+validation-00046	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 1))		nil
+validation-00047	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 5))		nil
+validation-00048	checked	solved	witness	25652	11927	8576	0	0	1	24335	((0 3 4 2))	disc00045,disc00044,disc00043	(disc00044 (disc00043 (disc00045 xs)))
+validation-00049	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0))		nil
+validation-00050	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1 2 3))		nil
+validation-00051	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 2))		nil
+validation-00052	checked	solved	witness	5694	11052	7925	0	0	1	4412	((0))	disc00012,disc00008	(disc00008 (disc00012 ys))
+validation-00053	checked	solved	witness	12648	17465	12575	0	0	1	11025	((0 2))	disc00019,disc00012,disc00008	(disc00008 (disc00012 (disc00019 xs)))
+validation-00054	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0 1))		nil
+validation-00055	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00056	checked	solved	witness	6256	18775	11909	0	0	1	4233	((0 1))	disc00027,disc00011	(disc00011 (disc00027 xs) xs)
+validation-00057	checked	solved	witness	373221	15883	10702	0	0	1	371415	((0 1 2 4 6))	disc00044,disc00036,disc00026,disc00016	(disc00026 (disc00044 (disc00016 (disc00044 (disc00036 xs)) xs)))
+validation-00058	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1))		nil
+validation-00059	miss	unsolved	nil	5000000	0	0	1	4	1	937500	((0))		nil
+validation-00060	checked	solved	witness	7341	16565	10327	0	0	1	5565	((0 1))	disc00081,disc00024	(disc00024 (disc00081 ys))
+validation-00061	checked	solved	witness	51432	18589	12723	0	0	1	49452	((0 4 5 6 8 7))	disc00036,disc00032,disc00005	(disc00005 (disc00036 (disc00032 xs)))
+validation-00062	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1))		nil
+validation-00063	miss	unsolved	nil	5000000	0	0	1	1	1	937500	((0))		nil
+validation-00064	checked	solved	witness	17697	19786	12758	0	0	1	15637	((0 1))	disc00045,disc00011	(disc00011 ys (disc00045 ys))
+validation-00065	miss	unsolved	nil	5000000	0	0	1	15	1	937500	((0 1 2 3))		nil
+validation-00066	checked	solved	witness	124333	27385	18992	0	0	1	121405	((0 2))	disc00084,disc00008,disc00005	(disc00005 (disc00084 xs (disc00008 xs)))
+validation-00067	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2))		nil
+validation-00068	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0 3))		nil
+validation-00069	checked	solved	witness	116864	14081	9817	0	0	1	115134	((0 2))	disc00150,disc00020	(disc00150 (disc00020 ys) ys)
+validation-00070	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0))		nil
+validation-00071	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 2 3 6))		nil
+validation-00072	checked	solved	witness	68495	12387	8863	0	0	1	67125	((0 3 7 11))	disc00044,disc00043,disc00024	(disc00044 (disc00043 (disc00024 ys)))
+validation-00073	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0))		nil
+validation-00074	checked	solved	witness	19018	11022	8056	0	0	1	17708	((0 1 2 3))	disc00043,disc00020,disc00014	(disc00014 (disc00020 (disc00043 ys)))
+validation-00075	miss	solved-with-residual	leaf	5000000	12992	0	1	6	1	937500	((0 3 4 6 1 5 25 8))	disc00031,disc00024	(disc00031 (disc00024 (disc00024 ys)))
+validation-00076	checked	solved	witness	5174	11803	8660	0	0	1	3630	((0))	disc00013,disc00007	(disc00007 (disc00013 xs))
+validation-00077	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 2))		nil
+validation-00078	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0))		nil
+validation-00079	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0 1))		nil
+validation-00080	checked	solved	witness	15864	15187	10147	0	0	1	14246	((0 1))	disc00036,disc00024	(disc00024 (disc00036 xs))
+validation-00081	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 4))		nil
+validation-00082	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0 4 7 16))		nil
+validation-00083	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 3))		nil
+validation-00084	checked	solved	witness	19140	36822	23667	0	0	1	14408	((0))	disc00081,disc00011	(disc00081 (disc00011 xs xs))
+validation-00085	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0))		nil
+validation-00086	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1))		nil
+validation-00087	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00088	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0))		nil
+validation-00089	checked	solved	witness	8099	15833	11080	0	0	1	6295	((0 1 3))	disc00032,disc00009,disc00007	(disc00009 (disc00007 (disc00032 xs)))
+validation-00090	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00091	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00092	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0))		nil
+validation-00093	checked	solved	witness	243620	21819	14814	0	0	1	241160	((0))	disc00079,disc00007,disc00002	(disc00002 (disc00079 ys) (disc00007 xs))
+validation-00094	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1 3 4))		nil
+validation-00095	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2 3 9))		nil
+validation-00096	checked	solved	witness	33375	11057	7474	0	0	1	32058	((0 1 3 2 6 7))	disc00044,disc00043,disc00020	(disc00044 (disc00043 (disc00020 ys)))
+validation-00097	miss	unsolved	nil	5000000	0	0	1	11	1	937500	((0))		nil
+validation-00098	miss	unsolved	nil	5000000	0	0	1	5	1	1224	((0))		nil
+validation-00099	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0))		nil
+validation-00100	miss	solved-with-residual	leaf	5000000	7452	0	1	3	1	937500	((0 1 2 20))	disc00031,disc00020	(disc00031 (disc00020 ys))
+validation-00101	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00102	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 1))		nil
+validation-00103	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1 7))		nil
+validation-00104	checked	solved	witness	36929	17596	12156	0	0	1	34947	((0 12 1))	disc00084,disc00020	(disc00084 xs (disc00020 xs))
+validation-00105	miss	unsolved	nil	5000000	0	0	1	1	1	937500	((0 1 2 4))		nil
+validation-00106	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 2 1 3))		nil
+validation-00107	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1))		nil
+validation-00108	checked	solved	witness	10832	11758	8053	0	0	1	9330	((0 2))	disc00043,disc00024	(disc00024 (disc00043 xs))
+validation-00109	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0 1 5))		nil
+validation-00110	wrong	solved	witness	292511	25936	346	0	0	1	289836	((0 1 2 6 17))	disc00081,disc00032,disc00013,disc00012	(disc00032 (disc00012 (disc00013 (disc00081 xs))))
+validation-00111	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0))		nil
+validation-00112	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 1 2 3))		nil
+validation-00113	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0))		nil
+validation-00114	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0))		nil
+validation-00115	checked	solved	witness	81014	15981	10982	0	0	1	79077	((0 1 2 3))	disc00153,disc00014	(disc00014 (disc00153 xs ys))
+validation-00116	checked	solved	scan	1450545	15091	3748	0	7	1	937500	((0 1))	disc00050	(scan 0 (lambda (v0 v1) (* v1 (disc00050 v1))) ys)
+validation-00117	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0 1 2))		nil
+validation-00118	miss	unsolved	nil	5000000	0	0	1	1	1	937500	((0 1 2))		nil
+validation-00119	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 1 2 3 6))		nil
+validation-00120	checked	solved	witness	8345	9949	6923	0	0	1	7154	((0))	disc00027,disc00024	(disc00024 (disc00027 xs))
+validation-00121	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 1 2 3))		nil
+validation-00122	miss	unsolved	nil	5000000	0	0	1	2	1	1537	((0))		nil
+validation-00123	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 2))		nil
+validation-00124	checked	solved	witness	4295	8027	5202	0	0	1	3361	((0 3))	disc00044,disc00004	(disc00044 (disc00004 xs))
+validation-00125	checked	solved	witness	74193	7719	5629	0	0	1	73263	((0 5 9 1))	disc00042,disc00024	(disc00024 (disc00042 (disc00042 ys)))
+validation-00126	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0 1))		nil
+validation-00127	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 3))		nil
+validation-00128	checked	solved	leaf	1066683	9168	6784	0	4	1	937500	((0 1 2))	disc00040,disc00037	(disc00037 (disc00040 ys))
+validation-00129	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 1 4 9))		nil
+validation-00130	checked	solved	witness	829981	17964	12653	0	0	1	827905	((0 1 4 2 3))	disc00035,disc00028,disc00020	(disc00028 (disc00035 xs (disc00020 xs)))
+validation-00131	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 1 4))		nil
+validation-00132	checked	solved	witness	42809	17970	13089	0	0	1	40800	((0 1))	disc00035,disc00009	(disc00035 xs (disc00009 xs))
+validation-00133	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0 1 5))		nil
+validation-00134	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 2))		nil
+validation-00135	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1))		nil
+validation-00136	checked	solved	witness	5669	16556	11384	0	0	1	3811	((0))	disc00081,disc00007	(disc00007 (disc00081 xs))
+validation-00137	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1))		nil
+validation-00138	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00139	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 1))		nil
+validation-00140	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00141	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 2 1))		nil
+validation-00142	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 1))		nil
+validation-00143	checked	solved	leaf	1486499	31385	7828	0	2	1	937500	((0 1 2))	disc00050,disc00027,disc00020	(- 1 (disc00050 (length (disc00020 (disc00027 xs)))))
+validation-00144	miss	unsolved	nil	5000000	0	0	1	12	1	937500	((0 1))		nil
+validation-00145	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1 2 3 4 5 9))		nil
+validation-00146	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0 2))		nil
+validation-00147	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1 3 7))		nil
+validation-00148	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 1))		nil
+validation-00149	checked	solved	witness	13217	11034	8084	0	0	1	11865	((0 1 2))	disc00079,disc00050	(disc00050 (disc00050 (disc00079 xs)))
+validation-00150	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 1 2))		nil
+validation-00151	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00152	miss	unsolved	nil	5000000	0	0	1	14	1	937500	((0))		nil
+validation-00153	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 2))		nil
+validation-00154	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 2))		nil
+validation-00155	wrong	solved	witness	5794	13846	138	0	0	1	4073	((0 2))	disc00009,disc00005	(disc00005 (disc00009 xs))
+validation-00156	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0 9 1))		nil
+validation-00157	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 3 6 7 2))		nil
+validation-00158	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1))		nil
+validation-00159	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0 1 2))		nil
+validation-00160	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1 2 5))		nil
+validation-00161	checked	solved	witness	91463	19851	15025	0	0	1	89142	((0 1 2))	disc00032,disc00013,disc00007	(disc00032 (disc00013 (disc00007 xs)))
+validation-00162	miss	unsolved	nil	5000000	0	0	1	2	1	1537	((0))		nil
+validation-00163	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0))		nil
+validation-00164	miss	unsolved	nil	5000000	0	0	1	1	1	937500	((0 1 2))		nil
+validation-00165	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil
+validation-00166	checked	solved	witness	49857	32545	20869	0	0	1	46290	((0 2))	disc00468,disc00045,disc00043	(disc00043 (disc00045 (disc00468 ys)))
+validation-00167	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0))		nil
+validation-00168	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0))		nil
+validation-00169	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1))		nil
+validation-00170	miss	unsolved	nil	5000000	0	0	1	5	1	937500	((0 3 10))		nil
+validation-00171	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 1))		nil
+validation-00172	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1))		nil
+validation-00173	miss	solved-with-residual	leaf	5000000	7973	0	1	5	1	937500	((0 1 2 5 23 3 6))	disc00042,disc00031,disc00020	(disc00031 (disc00020 (disc00042 xs)))
+validation-00174	checked	solved	witness	33882	19065	13480	0	0	1	31528	((0))	disc00150,disc00008,disc00004	(disc00004 (disc00008 (disc00150 xs xs)))
+validation-00175	miss	unsolved	nil	5000000	0	0	1	10	1	937500	((0 1))		nil
+validation-00176	checked	solved	witness	241129	26589	16510	0	0	1	238033	((0))	disc00045,disc00011,disc00009	(disc00011 (disc00009 xs) (disc00045 ys))
+validation-00177	checked	solved	witness	28946	11119	7994	0	0	1	27670	((0 2 3 7 4))	disc00044,disc00024,disc00008	(disc00044 (disc00008 (disc00024 xs)))
+validation-00178	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 2 3 4 5))		nil
+validation-00179	miss	unsolved	nil	5000000	0	0	1	7	1	937500	((0 2))		nil
+validation-00180	miss	unsolved	nil	5000000	0	0	1	3	1	937500	((0 2))		nil
+validation-00181	checked	solved	witness	26273	23365	14780	0	0	1	23591	((0 2 3 5 7 9 15 17))	disc00468,disc00044,disc00005	(disc00044 (disc00468 (disc00005 ys)))
+validation-00182	miss	unsolved	nil	5000000	0	0	1	4	1	937500	((0))		nil
+validation-00183	miss	unsolved	nil	5000000	0	0	1	6	1	937500	((0 1 2 3 4 6))		nil
+validation-00184	checked	solved	witness	112854	27705	19738	0	0	1	109998	((0))	disc00045,disc00011	(disc00045 (disc00011 xs ys))
+validation-00185	miss	unsolved	nil	5000000	0	0	1	4	1	937500	((0 2))		nil
+validation-00186	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 3))		nil
+validation-00187	miss	unsolved	nil	5000000	0	0	1	1	1	937500	((0 1))		nil
+validation-00188	miss	unsolved	nil	5000000	0	0	1	8	1	937500	((0))		nil
+validation-00189	checked	solved	leaf	1455303	87735	6410	0	3	1	937500	((0 1 2))	disc00050,disc00031,disc00020	(* (disc00031 xs) (disc00050 (length (disc00020 xs))))
+validation-00190	miss	unsolved	nil	5000000	0	0	1	2	1	937500	((0 1))		nil
+validation-00191	miss	unsolved	nil	5000000	0	0	1	9	1	937500	((0))		nil

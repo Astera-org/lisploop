@@ -1,0 +1,4 @@
+contraction (= (mod (length (tabulate x (lambda (i) 1))) 2) 0) on big fuel on odd nil
+contraction (= (mod x 2) 0) on big t on odd nil
+rival nil at nil stopped nil
+rival (= (mod (length (tabulate x (lambda (i) 1))) 2) 0) at 11 stopped nil

@@ -1,0 +1,464 @@
+file	line0	function	kind	text
+ledger.lisp	32	charge	parameter default	amount = 1
+values.lisp	90	name-hash	literal in code	(* h 41)
+values.lisp	90	name-hash	literal in code	(* h 41)
+values.lisp	107	cell-hash	literal in code	(+ h 536870912)
+values.lisp	107	cell-hash	literal in code	(* h 31)
+values.lisp	107	cell-hash	literal in code	(+ h 805306368)
+values.lisp	107	cell-hash	literal in code	(* h 37)
+values.lisp	130	hash-mix	literal in code	(* (logxor h cell-hash) 16777619)
+kernel.lisp	82	copy-table	literal in code	(max 16 (hash-table-count table))
+ops.lisp	206	as-cost	literal in code	(/ (fround (* (float x 1.0d0) 1048576.0d0)) 1048576.0d0)
+ops.lisp	206	as-cost	literal in code	(* (float x 1.0d0) 1048576.0d0)
+ops.lisp	322	times	literal in code	(ash (integer-length a) -6)
+ops.lisp	322	times	literal in code	(ash (integer-length b) -6)
+terms.lisp	34	nodes	literal in code	(< (abs cost) 1.0d15)
+terms.lisp	61	integer-code-bits	literal in code	(* -2 n)
+terms.lisp	253	sexp->value	literal in code	(= 3 (length sexp))
+terms.lisp	312	parse-term	literal in code	(= 3 (length type))
+eval.lisp	56	term-energy	parameter default	fuel = 1000000
+eval.lisp	106	run-term	parameter default	fuel = 1000000
+store.lisp	67	element-column	parameter default	offset = 0
+store.lisp	302	find-space-map	parameter default	max-backtracks = 4096
+store.lisp	783	put-off	literal in code	(max 1024 (* 2 (1+ place)))
+codec.lisp	34	signed-code	literal in code	(* -2 n)
+codec.lisp	173	canonical-term	parameter default	depth = 0
+laws.lisp	217	small-finite-equation-p	literal in code	(<= (setf n (* n (+ k (if faults 1 0)))) 65536)
+reorient.lisp	89	reorient-term	parameter default	max-size = 9
+reorient.lisp	89	reorient-term	parameter default	budget = 5000000
+reorient.lisp	89	reorient-term	parameter default	reading-budget = 0
+reorient.lisp	234	check-solver	parameter default	fuel = 1000000
+reorient.lisp	261	certify-solver	parameter default	fuel = 1000000
+reorient.lisp	294	probe-seq-pool	literal in code	(- count 4)
+reorient.lisp	302	synth-one-col	parameter default	budget = 400000
+reorient.lisp	312	qsolver-length-spec	literal in code	(>= (count t pmask) 12)
+reorient.lisp	334	exploded-pos-qsolver	literal in code	(>= (space-n pos-sp) 16)
+reorient.lisp	357	exploded-qsolver	literal in code	(>= (count t vmask) 16)
+reorient.lisp	466	analogy-probe-maps	literal in code	(* 3 n)
+reorient.lisp	466	analogy-probe-maps	literal in code	(* 3 n)
+reorient.lisp	466	analogy-probe-maps	literal in code	(* 3 n)
+reorient.lisp	466	analogy-probe-maps	literal in code	(* 3 n)
+reorient.lisp	538	discover-operator-analogies	parameter default	max-size = 4
+reorient.lisp	538	discover-operator-analogies	parameter default	budget = 500000
+reorient.lisp	538	discover-operator-analogies	literal in code	(* 3 n)
+probe.lisp	32	probe-generator	literal in code	(+ 3 (cdr sizes))
+probe.lisp	67	product-generator	literal in code	(+ 3 (reduce (function max) like :key (function length)))
+probe.lisp	85	made-up-rows	parameter default	seed = 20261126
+probe.lisp	85	made-up-rows	literal in code	(* 64 count)
+probe.lisp	97	fuzz-equal	parameter default	count = 300
+probe.lisp	97	fuzz-equal	parameter default	seed = 20261126
+probe.lisp	97	fuzz-equal	parameter default	fuel = 200000
+probe.lisp	117	fuzz-defined	parameter default	fuel = 200000
+probe.lisp	122	test-law	parameter default	count = 1000
+probe.lisp	122	test-law	parameter default	seed = 20261126
+probe.lisp	134	test-solver	parameter default	count = 2000
+probe.lisp	134	test-solver	parameter default	seed = 20261126
+probe.lisp	134	test-solver	parameter default	fuel = 1000000
+vocab.lisp	73	probe-sequence	literal in code	(- (random 19 state) 9)
+vocab.lisp	97	observe-library	parameter default	rows = 96
+vocab.lisp	97	observe-library	parameter default	max-cost = 3
+vocab.lisp	97	observe-library	parameter default	per-operator = 8
+vocab.lisp	97	observe-library	parameter default	seed = 20261201
+vocab.lisp	97	observe-library	literal in code	(- (random 19 state) 9)
+vocab.lisp	97	observe-library	literal in code	(- (random 19 state) 9)
+vocab.lisp	146	word-vm-cost-avg	parameter default	mult = 2
+vocab.lisp	146	word-vm-cost-avg	parameter default	base = 4
+vocab.lisp	174	candidate-words	parameter default	max-cost = 5
+vocab.lisp	174	candidate-words	parameter default	max-labels = 8
+vocab.lisp	174	candidate-words	literal in code	(min 96 (length values))
+vocab.lisp	174	candidate-words	literal in code	(min 3 (second bt))
+vocab.lisp	227	told-share	literal in code	(< h 1.0d-9)
+vocab.lisp	235	two-part-cell-table	literal in code	(* 16 ga)
+vocab.lisp	247	two-part-words	literal in code	(> (term-size (first c)) 4)
+vocab.lisp	247	two-part-words	literal in code	(* 16 ga)
+vocab.lisp	263	labels-key	literal in code	(* 16 key)
+vocab.lisp	265	canonical-type-groups	literal in code	(min 3 (integer-length (abs v)))
+vocab.lisp	265	canonical-type-groups	literal in code	(min 7 (length v))
+vocab.lisp	265	canonical-type-groups	literal in code	(mod (cell-hash v) 8)
+vocab.lisp	422	build-vocabulary	parameter default	words = 6
+vocab.lisp	422	build-vocabulary	parameter default	repeat = 0.3d0
+vocab.lisp	422	build-vocabulary	parameter default	rows = 96
+vocab.lisp	422	build-vocabulary	parameter default	seed = 20261201
+vocab.lisp	422	build-vocabulary	parameter default	int-labels = 8
+vocab.lisp	422	build-vocabulary	parameter default	int-parts = 1
+vocab.lisp	422	build-vocabulary	literal in code	(min int-labels 15)
+vocab.lisp	422	build-vocabulary	literal in code	(>= (length names) 8)
+vocab.lisp	422	build-vocabulary	literal in code	(>= (length seq-cands) 4)
+vocab.lisp	516	fast-tables	literal in code	(<= 1 arity 3)
+vocab.lisp	516	fast-tables	literal in code	(expt 16 arity)
+vocab.lisp	555	build-aim-reach	literal in code	(* places 16)
+vocab.lisp	555	build-aim-reach	literal in code	(* i 16)
+vocab.lisp	555	build-aim-reach	literal in code	(* i 16)
+vocab.lisp	598	labels-reach-p	literal in code	(* 16 key)
+vocab.lisp	598	labels-reach-p	literal in code	(* i 16)
+synth.lisp	586	chart-depth	literal in code	(floor (problem-n p) 4)
+synth.lisp	940	least-bits	literal in code	(ceiling (1- size) 3)
+synth.lisp	996	max-row-exceptions	literal in code	(floor n 16)
+synth.lisp	1010	record-residual-candidate	literal in code	(+ 4.0d0 (let ((*names-in-scope* (scope-names))) (name-bits p term)) cbits (* 0.01d0 (term...
+synth.lisp	1010	record-residual-candidate	literal in code	(* 0.01d0 (term-size term))
+synth.lisp	1010	record-residual-candidate	literal in code	(+ total 0.5d0)
+synth.lisp	1045	note-near-miss	literal in code	(<= (cls-size class) 3)
+synth.lisp	1094	macro-conditional-supported-p	literal in code	(* 4 depth)
+synth.lisp	1137	offer	parameter default	alternatives = 1
+synth.lisp	1264	small-bool-masks	literal in code	(< population 16)
+synth.lisp	1264	small-bool-masks	literal in code	(<= (cls-size c) 4)
+synth.lisp	1287	try-overlap-splits	literal in code	(<= (cls-size b) 4)
+synth.lisp	1318	step-split-mask	literal in code	(<= (cls-size a) 4)
+synth.lisp	1461	seq-residual-proposals	literal in code	(<= (cls-size c) 3)
+synth.lisp	2005	pullback-column-for	literal in code	(max 3 (floor npos 3))
+synth.lisp	2005	pullback-column-for	literal in code	(floor npos 3)
+synth.lisp	2020	solve-oob-pad-hole	literal in code	(min (remaining-work ledger budget) 150000)
+synth.lisp	2048	try-one-pullback	literal in code	(>= npos 24)
+synth.lisp	2048	try-one-pullback	literal in code	(floor (* 2 npos) 3)
+synth.lisp	2048	try-one-pullback	literal in code	(min (funcall left-fn) 250000)
+synth.lisp	2090	try-cross-space-pullbacks	literal in code	(> (funcall left-fn) 1000)
+synth.lisp	2129	try-one-endomap	literal in code	(floor npos 3)
+synth.lisp	2129	try-one-endomap	literal in code	(min (floor (funcall left-fn) 2) 300000)
+synth.lisp	2129	try-one-endomap	literal in code	(min (funcall left-fn) 300000)
+synth.lisp	2167	try-position-endomaps	literal in code	(> (funcall left-fn) 2000)
+synth.lisp	2178	try-tabulate-maps	literal in code	(min (floor budget 3) 1000000)
+synth.lisp	2178	try-tabulate-maps	literal in code	(floor budget 3)
+synth.lisp	2178	try-tabulate-maps	literal in code	(>= (problem-n p) 6)
+synth.lisp	2213	tabulate-route	literal in code	(>= (problem-n p) 6)
+synth.lisp	2213	tabulate-route	literal in code	(>= (bank-done (ensure-bank element-problem)) 3)
+synth.lisp	2213	tabulate-route	literal in code	(max 50000 (problem-next-cost element-problem))
+synth.lisp	2213	tabulate-route	literal in code	(>= budget 60000)
+synth.lisp	2526	where-index-route	parameter default	ways = 1
+synth.lisp	2702	probe-values	literal in code	(min 8 (length sorted))
+synth.lisp	2882	fold-route	literal in code	(* 16 (problem-n p))
+synth.lisp	2944	aggregate-route	parameter default	ways = 1
+synth.lisp	3046	injective-place-bindings	parameter default	cap = 4
+synth.lisp	3084	supported-chart-p	literal in code	(>= n 24)
+synth.lisp	3084	supported-chart-p	literal in code	(* 3 count)
+synth.lisp	3084	supported-chart-p	literal in code	(>= (- n count) 4)
+synth.lisp	3084	supported-chart-p	literal in code	(>= (- n count) 16)
+synth.lisp	3181	chart-triples	literal in code	(min 15 (length items))
+synth.lisp	3250	determining-coord-chart	literal in code	(>= (problem-n p) 16)
+synth.lisp	3281	determining-chart	parameter default	level = 2
+synth.lisp	3326	chart-route	literal in code	(>= (problem-n p) 6)
+synth.lisp	3400	unfold-hof-spine	parameter default	depth = 0
+synth.lisp	3400	unfold-hof-spine	literal in code	(>= depth 3)
+synth.lisp	3400	unfold-hof-spine	literal in code	(* 10 (1+ depth))
+synth.lisp	3497	valid-hof-lengths-p	literal in code	(<= 0 l 10000)
+synth.lisp	3881	make-clique-bank	literal in code	(> (1+ (reduce (function +) args :key (lambda (c) (term-app-count (cls-term c))) :initial-...
+synth.lisp	3932	clique-route	literal in code	(ceiling budget 4)
+synth.lisp	4008	dominant-pad-cell	literal in code	(* 3 best-cnt)
+synth.lisp	4131	add-scalar-routes	literal in code	(>= (problem-n p) 6)
+synth.lisp	4131	add-scalar-routes	literal in code	(<= (problem-n p) 64)
+synth.lisp	4189	add-projection-routes	literal in code	(< (problem-tree-depth p) 5)
+synth.lisp	4210	make-routes	literal in code	(< tdepth 5)
+synth.lisp	4210	make-routes	literal in code	(< tdepth 4)
+synth.lisp	4210	make-routes	literal in code	(< tdepth 5)
+synth.lisp	4241	policy-confirm-cap	literal in code	(max 400 (* 25 (problem-n p)) (ceiling (* *targetless-route-prior* (max 0 (- lim (fit-find...
+synth.lisp	4241	policy-confirm-cap	literal in code	(* 25 (problem-n p))
+synth.lisp	4303	policy-route-multiplier	literal in code	(* 4 *targetless-route-prior*)
+synth.lisp	4321	effective-route-cost	literal in code	(floor most-positive-fixnum 64)
+synth.lisp	4389	memoizable-problem-p	literal in code	(<= (problem-n p) 256)
+separators.lisp	26	separation-mask	literal in code	(ceiling n 64)
+separators.lisp	26	separation-mask	literal in code	(floor i 64)
+separators.lisp	35	narrow-choices	literal in code	(mod left 64)
+separators.lisp	35	narrow-choices	literal in code	(floor left 64)
+separators.lisp	46	visit-determinants	parameter default	old = 0
+separators.lisp	46	visit-determinants	literal in code	(* 64 index)
+separators.lisp	46	visit-determinants	literal in code	(floor from 64)
+separators.lisp	46	visit-determinants	literal in code	(ceiling to 64)
+separators.lisp	46	visit-determinants	literal in code	(* 64 word)
+separators.lisp	46	visit-determinants	literal in code	(* 64 (1+ word))
+separators.lisp	111	map-chart-keys	parameter default	old = 0
+separators.lisp	184	supported-coordinate	literal in code	(>= n 4)
+separators.lisp	221	cut-support	literal in code	(* 5 (ceiling (length mask) 64))
+separators.lisp	221	cut-support	literal in code	(ceiling (length mask) 64)
+separators.lisp	221	cut-support	literal in code	(>= a 4)
+separators.lisp	221	cut-support	literal in code	(>= b 4)
+separators.lisp	244	supported-keys	literal in code	(ceiling (length mask) 64)
+separators.lisp	263	index-coordinate	literal in code	(* 3 n)
+separators.lisp	284	orient-tests	literal in code	(ceiling width 64)
+separators.lisp	295	surviving-sides	literal in code	(ceiling width 64)
+separators.lisp	295	surviving-sides	literal in code	(* 3 words)
+separators.lisp	315	viable-tests	literal in code	(ceiling width 64)
+separators.lisp	333	predictive-rows	literal in code	(* 3 count)
+separators.lisp	348	association	literal in code	(+ 4 (* 2 (ceiling (length a) 64)))
+separators.lisp	348	association	literal in code	(ceiling (length a) 64)
+separators.lisp	357	order-guards	literal in code	(* 3 n)
+separators.lisp	371	conditional-chart	literal in code	(ceiling n 64)
+separators.lisp	371	conditional-chart	literal in code	(< size 4)
+separators.lisp	371	conditional-chart	literal in code	(ceiling n 64)
+separators.lisp	371	conditional-chart	literal in code	(< (count 1 mask) 8)
+separators.lisp	440	planning-price	literal in code	(< cost 3)
+separators.lisp	440	planning-price	literal in code	(* 7 keys)
+separators.lisp	461	partition-sources	literal in code	(* 3 n)
+separators.lisp	477	guard-bank	literal in code	(>= (bank-done bank) 3)
+separators.lisp	477	guard-bank	literal in code	(min 2.0d0 (bank-done bank))
+separators.lisp	477	guard-bank	literal in code	(min *max-size* 3)
+separators.lisp	538	guarded-chart-route	literal in code	(floor (* 3 budget) 4)
+separators.lisp	538	guarded-chart-route	literal in code	(* 3 budget)
+separators.lisp	588	map-gate-covers	literal in code	(ceiling n 64)
+transport.lisp	10	occurrence-map	literal in code	(* 4 n)
+transport.lisp	25	order-table	literal in code	(* 3 n)
+transport.lisp	62	order-route	literal in code	(+ depth 3)
+transport.lisp	62	order-route	literal in code	(+ depth 5)
+transport.lisp	86	add-order-routes	literal in code	(<= (loop for y across target sum (expt (length y) 2)) 4096)
+transport.lisp	163	selection-offer	literal in code	(* 3 2 (expt (length (sequence-leaves p)) 2))
+transport.lisp	207	degree-route	literal in code	(floor budget 8)
+transport.lisp	235	add-degree-routes	literal in code	(<= 1 n 4096)
+positions.lisp	47	section-bits	literal in code	(ceiling length 64)
+positions.lisp	67	section-measures	literal in code	(* 5 n)
+positions.lisp	67	section-measures	literal in code	(ceiling len 64)
+positions.lisp	96	section-readings	literal in code	(* 3 (length cells))
+positions.lisp	129	site-literals	literal in code	(* 3 (length cells))
+positions.lisp	203	order-support	literal in code	(= 7 mask)
+positions.lisp	211	oriented-comparisons	literal in code	(= 7 support)
+positions.lisp	211	oriented-comparisons	literal in code	(* 3 (ceiling (1+ n) 64))
+positions.lisp	211	oriented-comparisons	literal in code	(ceiling (1+ n) 64)
+positions.lisp	211	oriented-comparisons	literal in code	(ceiling (1+ n) 64)
+positions.lisp	241	decision-gates	literal in code	(ceiling (length mask) 64)
+positions.lisp	283	propose-positions	literal in code	(* 3 (length vars))
+coordinates.lisp	39	explode-axes	literal in code	(+ 3 (length coords))
+coordinates.lisp	122	inverse-images	literal in code	(floor i 64)
+coordinates.lisp	141	axis-space-for	literal in code	(ceiling n 64)
+coordinates.lisp	265	access-price	literal in code	(+ 3 (length (cdr (assoc :int *constants*))))
+coordinates.lisp	265	access-price	literal in code	(>= size 3)
+coordinates.lisp	265	access-price	literal in code	(>= size 5)
+coordinates.lisp	274	synthesize-indices	literal in code	(* 3 (length (problem-leaves p)) count (expt (access-price size (length axes)) (length inp...
+coordinates.lisp	306	axis-union	literal in code	(* 5 n d)
+coordinates.lisp	306	axis-union	literal in code	(+ 5 n)
+coordinates.lisp	348	extent-alignment	literal in code	(* 5 (length inputs) (length inputs))
+coordinates.lisp	405	joint-level	literal in code	(* remaining 5)
+coordinates.lisp	417	independent-stages	literal in code	(* count 5)
+coordinates.lisp	468	point-function	literal in code	(>= size 3)
+coordinates.lisp	587	coordinate-route	literal in code	(floor budget 4)
+wake.lisp	88	kw-nondegenerate-vbundle-p	literal in code	(> (vb-total vb) 4)
+wake.lisp	133	kw-cell-label	literal in code	(+ shift 4)
+wake.lisp	152	kw-pack-row-atoms	literal in code	(+ shift 4)
+wake.lisp	180	kw-sample-op-obs	parameter default	u-cap = 2000
+wake.lisp	180	kw-sample-op-obs	parameter default	b-cap = 512
+wake.lisp	194	kw-sample-grammar-obs	parameter default	u-cap = 2000
+wake.lisp	194	kw-sample-grammar-obs	parameter default	b-cap = 512
+wake.lisp	206	kw-record-binary-obs	literal in code	(< br 15)
+wake.lisp	206	kw-record-binary-obs	literal in code	(< a0 15)
+wake.lisp	206	kw-record-binary-obs	literal in code	(< a1 15)
+wake.lisp	217	kw-record-unary-atoms	literal in code	(< a0 15)
+wake.lisp	217	kw-record-unary-atoms	literal in code	(ash ja 4)
+wake.lisp	217	kw-record-unary-atoms	literal in code	(ash (+ (* ja nr) jr) 4)
+wake.lisp	217	kw-record-unary-atoms	literal in code	(< br 15)
+wake.lisp	225	kw-record-unary-obs	literal in code	(min 8 (length (svref seq-pool p0)))
+wake.lisp	225	kw-record-unary-obs	literal in code	(min 8 (length (svref seq-pool p0)))
+wake.lisp	247	kw-out-atom-masks	literal in code	(< b 16)
+wake.lisp	261	kw-unary-atom-mask	literal in code	(< a0 15)
+wake.lisp	261	kw-unary-atom-mask	literal in code	(ash ja 4)
+wake.lisp	261	kw-unary-atom-mask	literal in code	(ash (+ (* ja nr) jr) 4)
+wake.lisp	261	kw-unary-atom-mask	literal in code	(* 3 (logcount cell))
+wake.lisp	272	kw-compile-unary-edge	literal in code	(* 3 (logcount r0))
+wake.lisp	272	kw-compile-unary-edge	literal in code	(* 3 (logcount seen-out))
+wake.lisp	295	kw-pair-mask	literal in code	(< a0 15)
+wake.lisp	295	kw-pair-mask	literal in code	(< a1 15)
+wake.lisp	392	build-vbundle	literal in code	(min 8 (length sv))
+wake.lisp	392	build-vbundle	literal in code	(* na nr 16)
+wake.lisp	392	build-vbundle	literal in code	(* na 16)
+wake.lisp	392	build-vbundle	literal in code	(min 256 (length v))
+wake.lisp	527	kw-fw-binary	literal in code	(>= (+ c pr (aref min-k pk)) 14)
+wake.lisp	527	kw-fw-binary	literal in code	(< nc 14)
+wake.lisp	538	kw-fw-expand-node	literal in code	(< nc 14)
+wake.lisp	553	kw-forward-dp	literal in code	(< sz 14)
+wake.lisp	574	kw-bw-binary	literal in code	(>= (+ d pr (aref min-k pk)) 15)
+wake.lisp	574	kw-bw-binary	literal in code	(< nd 15)
+wake.lisp	584	kw-bw-expand-node	literal in code	(< nd 15)
+wake.lisp	598	kw-backward-dp	literal in code	(< cost 15)
+wake.lisp	598	kw-backward-dp	literal in code	(< g-goal 255)
+wake.lisp	640	kw-build-one-play-bank	literal in code	(>= bi 9)
+wake.lisp	640	kw-build-one-play-bank	literal in code	(- (random 19 state) 9)
+wake.lisp	640	kw-build-one-play-bank	literal in code	(* 49 w)
+wake.lisp	640	kw-build-one-play-bank	literal in code	(min 4 (length tv))
+wake.lisp	668	kw-make-play-banks	literal in code	(+ seed 7)
+wake.lisp	689	kw-score-one-play-aim	literal in code	(* 48 w)
+wake.lisp	699	kw-judge-replay-words	literal in code	(* 4.0d0 (ledger-count (search-ledger *search*) :label))
+wake.lisp	699	kw-judge-replay-words	literal in code	(* 4.0d0 (ledger-count (search-ledger *search*) :label))
+wake.lisp	719	kw-pick-next-replay-word	literal in code	(- bc 5.0d-4)
+wake.lisp	719	kw-pick-next-replay-word	literal in code	(- bc 5.0d-4)
+wake.lisp	729	kw-choose-replay-words	literal in code	(min 5 (1- max-words))
+wake.lisp	795	kw-row-preimage-mask	literal in code	(min 8 cnt)
+wake.lisp	795	kw-row-preimage-mask	literal in code	(>= (svref lcnts ib) 16)
+wake.lisp	821	kw-expected-h	parameter default	pairs = 64
+wake.lisp	821	kw-expected-h	parameter default	seed = 20261215
+wake.lisp	821	kw-expected-h	literal in code	(* 0.02d0 (/ sum-cost pairs))
+wake.lisp	821	kw-expected-h	literal in code	(min 14 (aref dvec (+ off0 lin)))
+wake.lisp	844	kw-init-leaf-meta	literal in code	(<= (cls-size c) 1.5d0)
+wake.lisp	909	kw-pack-bounds	literal in code	(ash hi 8)
+wake.lisp	918	kw-probe-op-bounds	literal in code	(ash packed -8)
+wake.lisp	932	kw-op-row-bounds	literal in code	(ash packed -8)
+wake.lisp	961	kw-pre-check-one	literal in code	(min 255 (+ ilev (the fixnum lo)))
+wake.lisp	1011	kw-judge-class-rows	literal in code	(mod best-h 255)
+wake.lisp	1048	kw-make-aim	literal in code	(> n 16)
+wake.lisp	1312	kw-skip-candidate-p	literal in code	(<= lev 4)
+law.lisp	63	law-route	literal in code	(>= (solver-share solver) 9/10)
+law.lisp	182	solve-dual-fiber	literal in code	(min budget 80000)
+law.lisp	223	try-one-dual-chart	literal in code	(floor (* 3 dpos) 4)
+law.lisp	223	try-one-dual-chart	literal in code	(* 3 dpos)
+law.lisp	237	step-dual-charts	literal in code	(>= npos 12)
+law.lisp	251	dual-chart-route	literal in code	(>= (bank-done main-bank) 3)
+record.lisp	114	pack-flags	parameter default	offset = 0
+record.lisp	119	word-invariant-bits	literal in code	(+ 12 (* 3 j))
+record.lisp	119	word-invariant-bits	literal in code	(* 3 j)
+record.lisp	141	vocab-signature-bits	literal in code	(min 6 (length (vocabulary-words *vocabulary*)))
+context.lisp	17	symbol-statistics	literal in code	(+ 6 label)
+context.lisp	33	recoded-statistics	literal in code	(+ 6 b)
+context.lisp	48	code-advantage	literal in code	(+ 0.5d0 (svref table i))
+context.lisp	61	best-language	literal in code	(* 20 (length roots))
+task.lisp	74	program-value	parameter default	fuel = 1000000
+task.lisp	80	confirmed-enough-at-cutoff-p	literal in code	(* 10 done)
+task.lisp	135	solve-rows	parameter default	screen-cost = 0
+task.lisp	135	solve-rows	literal in code	(min 3/4 (or trial 1))
+task.lisp	303	exact-program-residual-bits	literal in code	(+ 5.0d0 (let ((*names-in-scope* (scope-names))) (name-bits root program)) (* 0.01d0 (term...
+task.lisp	303	exact-program-residual-bits	literal in code	(* 0.01d0 (term-size program))
+task.lisp	310	prefer-residual-p	literal in code	(>= clean-count 5)
+task.lisp	310	prefer-residual-p	literal in code	(+ (res-cand-bits cand) 14.0d0)
+task.lisp	310	prefer-residual-p	literal in code	(max 7 (+ 3 (term-size (res-cand-term cand))))
+task.lisp	310	prefer-residual-p	literal in code	(+ 3 (term-size (res-cand-term cand)))
+task.lisp	310	prefer-residual-p	literal in code	(+ (res-cand-bits cand) 3.0d0)
+task.lisp	348	extract-recurring-int-constants	literal in code	(< nrows 4)
+task.lisp	348	extract-recurring-int-constants	literal in code	(* 4 rcnt)
+task.lisp	348	extract-recurring-int-constants	literal in code	(* 3 nrows)
+task.lisp	348	extract-recurring-int-constants	literal in code	(max 8 (ceiling total-cells 4))
+task.lisp	348	extract-recurring-int-constants	literal in code	(ceiling total-cells 4)
+task.lisp	348	extract-recurring-int-constants	literal in code	(<= (constant-size v :int) 4.0d0)
+task.lisp	367	check-hold-back-rows	literal in code	(max 1000000 (* 4 search-work))
+task.lisp	367	check-hold-back-rows	literal in code	(* 4 search-work)
+task.lisp	448	defer-provisional-scope	literal in code	(floor budget 4)
+task.lisp	486	solve-once	parameter default	probes = 200
+task.lisp	486	solve-once	literal in code	(>= (length rows) 3)
+task.lisp	560	search-plan	literal in code	(>= budget 4)
+task.lisp	560	search-plan	literal in code	(floor budget 4)
+task.lisp	594	solve-task	parameter default	budget = 50000000
+task.lisp	594	solve-task	parameter default	probes = 200
+witness.lisp	86	witness-limit	literal in code	(floor budget 4)
+uniform.lisp	78	make-position-table	parameter default	capacity = 257
+validation.lisp	164	vet-entries-counterfactually	parameter default	budget = 1000000
+validation.lisp	254	reconsider-route	literal in code	(floor budget 4)
+validation.lisp	352	solve-with-counterexamples	parameter default	budget = 5000000
+validation.lisp	352	solve-with-counterexamples	parameter default	rounds = 8
+reflect.lisp	79	step-readings	parameter default	cap = 100000000
+reflect.lisp	99	route-calibration	parameter default	cap = 100000000
+reflect.lisp	196	joint-anonymize-terms	parameter default	max-places = 2
+reflect.lisp	366	boundary-probe-cell	literal in code	(mod (if (eq name (quote $1)) (1+ r) r) 4)
+reflect.lisp	366	boundary-probe-cell	literal in code	(mod (if (eq name (quote v1)) (1+ r) r) 4)
+reflect.lisp	373	canonical-var-column	parameter default	nrows = 24
+reflect.lisp	373	canonical-var-column	literal in code	(+ 20261209 (* 131 (sxhash (list (symbol-name name) type))))
+reflect.lisp	373	canonical-var-column	literal in code	(* 131 (sxhash (list (symbol-name name) type)))
+reflect.lisp	373	canonical-var-column	literal in code	(< r 4)
+reflect.lisp	373	canonical-var-column	literal in code	(mod (+ (* r 5) 1) 9)
+reflect.lisp	373	canonical-var-column	literal in code	(* r 5)
+reflect.lisp	400	eval-probe-vector	parameter default	nrows = 24
+reflect.lisp	431	probe-canonicalize-same-type	parameter default	nrows = 24
+reflect.lisp	460	probe-canonicalize	parameter default	nrows = 24
+reflect.lisp	499	entry-mdl-gain	literal in code	(+ size 4.0d0)
+reflect.lisp	577	anti-unify-terms	literal in code	(= nvars 3)
+reflect.lisp	577	anti-unify-terms	literal in code	(>= (term-size pat) 5.0d0)
+reflect.lisp	612	extract-au-items	literal in code	(min 20 (length dedup))
+reflect.lisp	612	extract-au-items	literal in code	(- 100000 (- (ledger-total ledger) start))
+reflect.lisp	648	typed-frontiers	parameter default	limit = 24
+reflect.lisp	648	typed-frontiers	literal in code	(<= (length cut) 3)
+reflect.lisp	764	record-subterm-pool-item	literal in code	(+ 4.0d0 (length places))
+reflect.lisp	764	record-subterm-pool-item	literal in code	(>= sz 3.0d0)
+reflect.lisp	764	record-subterm-pool-item	literal in code	(<= min-sz sz 26.0d0)
+reflect.lisp	764	record-subterm-pool-item	literal in code	(<= min-sz sz 26.0d0)
+reflect.lisp	793	reflect-library-entries	parameter default	min-tasks = 2
+reflect.lisp	793	reflect-library-entries	parameter default	au-min-tasks = 3
+reflect.lisp	793	reflect-library-entries	parameter default	max-entries = 16
+reflect.lisp	793	reflect-library-entries	parameter default	max-hof = 12
+reflect.lisp	793	reflect-library-entries	parameter default	replay-min-tasks = 1
+reflect.lisp	793	reflect-library-entries	parameter default	max-replay = 32
+reflect.lisp	834	reflect-scope-vectors	literal in code	(>= (length (gethash pid path-probs)) 3)
+reflect.lisp	868	store-policy-multipliers	literal in code	(min 12 max-mult)
+reflect.lisp	868	store-policy-multipliers	literal in code	(* 4 w)
+reflect.lisp	883	reflect-policy	parameter default	prior-cells = 50000
+reflect.lisp	883	reflect-policy	parameter default	max-mult = 24
+reflect.lisp	1023	learn-scope-guards	parameter default	budget = 1000000
+reflect.lisp	1023	learn-scope-guards	parameter default	meta-budget = 150000
+reflect.lisp	1082	reflect-record	parameter default	min-tasks = 2
+reflect.lisp	1082	reflect-record	parameter default	au-min-tasks = 3
+reflect.lisp	1082	reflect-record	parameter default	max-landmarks = 16
+reflect.lisp	1082	reflect-record	parameter default	max-skeletons = 12
+reflect.lisp	1082	reflect-record	parameter default	replay-min-tasks = 1
+reflect.lisp	1082	reflect-record	parameter default	max-replay = 32
+reflect.lisp	1082	reflect-record	parameter default	prior-cells = 50000
+reflect.lisp	1082	reflect-record	parameter default	validation-budget = 1000000
+reflect.lisp	1128	maybe-rebuild-curriculum-vocab	literal in code	(* 0.95d0 old-h)
+reflect.lisp	1144	consolidate-curriculum-pass	parameter default	min-tasks = 2
+reflect.lisp	1144	consolidate-curriculum-pass	parameter default	au-min-tasks = 2
+reflect.lisp	1144	consolidate-curriculum-pass	parameter default	validation-budget = 1000000
+abstraction.lisp	16	alternative-representatives	parameter default	attempts = 2
+abstraction.lisp	16	alternative-representatives	parameter default	budget = 100000
+abstraction.lisp	16	alternative-representatives	literal in code	(+ 3 (price name))
+abstraction.lisp	103	abstract-instances	parameter default	min-tasks = 2
+abstraction.lisp	103	abstract-instances	parameter default	cap = 32
+abstraction.lisp	236	pack-lots	parameter default	threshold = 0
+abstraction.lisp	300	dictionary-proposals	parameter default	limit = 1000000
+abstraction.lisp	324	support-case	literal in code	(< (length envs) 16)
+abstraction.lisp	395	augment-au-support	literal in code	(= (length envs) 16)
+schemes.lisp	126	grounded-signatures	parameter default	limit = 128
+function-space.lisp	34	probe-closures	parameter default	depth = 5
+function-space.lisp	34	probe-closures	parameter default	budget = 200000
+function-space.lisp	129	discover-function-laws	parameter default	body-depth = 5
+function-space.lisp	129	discover-function-laws	parameter default	depth = 7
+function-space.lisp	129	discover-function-laws	parameter default	budget = 5000000
+function-space.lisp	129	discover-function-laws	literal in code	(floor budget 4)
+function-space.lisp	177	function-law-route	literal in code	(* 8 (length *function-laws*))
+retries.lisp	12	retry-features	literal in code	(+ 15 (* 6 (length traces)))
+retries.lisp	12	retry-features	literal in code	(* 6 (length traces))
+retries.lisp	43	retry-probability	literal in code	(+ 0.5d0 (second bin))
+retries.lisp	47	retry-update	literal in code	(* 7 (length features))
+retries.lisp	68	retry-score	literal in code	(* 9 (length parts))
+retries.lisp	84	order-retries	literal in code	(* 3 (length items))
+agenda.lisp	35	agenda-prng	parameter default	offset = 0
+agenda.lisp	35	agenda-prng	literal in code	(mod (+ (agenda-seed a) (* 104729 offset)) 4294967296)
+agenda.lisp	35	agenda-prng	literal in code	(* 104729 offset)
+agenda.lisp	40	agenda-permutation	parameter default	offset = 0
+agenda.lisp	51	choose-discovery	literal in code	(floor (- (agenda-steps a) (ticket-created job)) 4)
+agenda.lisp	78	workshop-panel	literal in code	(floor (length v) 3)
+agenda.lisp	190	agenda-stage-budget	literal in code	(min 250000000 (* (workshop-case-budget shop) (expt 4 level)))
+agenda.lisp	190	agenda-stage-budget	literal in code	(expt 4 level)
+agenda.lisp	340	sample-rate	literal in code	(+ 3 (* 3 (1+ hits)))
+agenda.lisp	340	sample-rate	literal in code	(* 3 (1+ hits))
+agenda.lisp	348	choose-acquisition	literal in code	(+ 80000 (agenda-steps a))
+agenda.lisp	487	module-baseline	literal in code	(floor (length (workshop-validation shop)) 3)
+agenda.lisp	487	module-baseline	literal in code	(+ 3 (length (first views)) (length (second views)))
+agenda.lisp	770	ground-fragments	literal in code	(>= (term-size tm) 3)
+agenda.lisp	948	probe-equations	literal in code	(< (length proposed) 16)
+agenda.lisp	990	probe-ground-operation	literal in code	(+ 10000 (agenda-steps a))
+agenda.lisp	1110	validate-orientation	literal in code	(>= (space-n sp) 16)
+agenda.lisp	1136	inspect-orientations	literal in code	(+ 80000 (agenda-steps a))
+agenda.lisp	1198	training-panel	literal in code	(+ 20000 (agenda-steps a))
+agenda.lisp	1232	propose-vocabulary	literal in code	(+ 30000 (agenda-steps a))
+agenda.lisp	1329	retry-regime	literal in code	(mod attempts 4)
+agenda.lisp	1337	rank-frontier	literal in code	(min 14 n)
+agenda.lisp	1347	prepare-frontier	literal in code	(+ 40000 (agenda-round a))
+agenda.lisp	1347	prepare-frontier	literal in code	(ceiling width 4)
+agenda.lisp	1347	prepare-frontier	literal in code	(min 14 (if catalogp (1- attempts) attempts))
+agenda.lisp	1347	prepare-frontier	literal in code	(mod (agenda-round a) 8)
+agenda.lisp	1494	discovery-step	literal in code	(mod (agenda-steps a) 64)
+agenda.lisp	1494	discovery-step	literal in code	(> (hash-table-count (kernel-terms *kernel*)) 350000)
+agenda.lisp	1542	closure-panels	literal in code	(< (length pool) 8)
+agenda.lisp	1542	closure-panels	literal in code	(min 10 (length pool))
+agenda.lisp	1613	specialize-lifted-laws	literal in code	(= (length equations) 4)
+agenda.lisp	1631	probe-lifted-operation	literal in code	(+ 60000 (agenda-steps a))
+sections.lisp	127	section-proposals	parameter default	cap = 8
+transfer.lisp	91	learn-scope-choice	parameter default	budget = 1000000
+observations.lisp	51	scale-response	literal in code	(< (integer-length factor) 64)
+observations.lisp	342	body-inquiry	literal in code	(min *max-size* 5)
+observations.lisp	660	observation-route	literal in code	(floor budget 4)
+demand.lisp	350	refutation-charge	parameter default	amount = 1
+demand.lisp	676	demand-step	literal in code	(floor budget 4)
+demand.lisp	855	call-placements	literal in code	(* 4 (length data) (length vars))
+demand.lisp	904	open-side-plans	literal in code	(* 4 (length data) (length vars))
+demand.lisp	1187	callback-route	literal in code	(floor budget 4)
+required.lisp	120	answer-eval	parameter default	depth = 0
+required.lisp	120	answer-eval	literal in code	(> depth 128)
+required.lisp	273	response-query	literal in code	(+ 3 (length terms))
+required.lisp	310	advance-request	literal in code	(floor (remaining-work ledger 800000) 8)
+required.lisp	372	check-call-observations	literal in code	(floor (remaining-work ledger 800000) 8)
+bindings.lisp	27	lift-pair	literal in code	(<= 1 (length args) 3)
+bindings.lisp	163	abstract-callbacks	parameter default	minimum = 2
+bindings.lisp	163	abstract-callbacks	parameter default	budget = 50000000
+bindings.lisp	180	learn-callbacks	parameter default	minimum = 2
+bindings.lisp	180	learn-callbacks	parameter default	budget = 100000000
+productions.lisp	13	program-grammar	parameter default	share = 1/8

@@ -1,0 +1,947 @@
+file	line0	line1	kind	name	code_hash	full_hash	doc
+package.lisp	10	13	defpackage	(defpackage #:lisploop2 (:nicknames #:ll2) (:use #:cl) (:sha...	3984226358244229747	3984226358244229747	
+ledger.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+ledger.lisp	9	9	defstruct	ledger	4545304352851480016	4545304352851480016	
+ledger.lisp	11	11	defvar	*work-limit-ledger*	496404160528682416	496404160528682416	
+ledger.lisp	12	12	defvar	*work-limit*	170443806998960238	170443806998960238	
+ledger.lisp	13	13	defvar	*work-limit-tag*	1697220062452627455	1697220062452627455	
+ledger.lisp	15	17	defun	remaining-work	4211822054734722698	4211822054734722698	
+ledger.lisp	19	30	defmacro	with-work-limit	2140673046677266766	914444377636638717	Bound synchronous orchestration, including nested preparation and checking.
+ledger.lisp	32	44	defun	charge	2325266265712272044	2325266265712272044	
+ledger.lisp	46	58	defmacro	pay-debt	2371311901070809810	1982647172584500163	Charge up to BUDGET units of the staged work held in PLACE to LEDGER under CATEGORY,
+ledger.lisp	60	61	defun	ledger-count	4320741422426175737	4320741422426175737	
+values.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+values.lisp	30	30	defstruct	status	2631096224781979046	2631096224781979046	
+values.lisp	31	31	defstruct	none	2470597839352225600	2470597839352225600	
+values.lisp	32	32	defstruct	fault	2202602701168329105	2202602701168329105	
+values.lisp	33	33	defstruct	fuel-out	2012659082561155487	2012659082561155487	
+values.lisp	34	34	defstruct	pending	1310608787770763585	1310608787770763585	
+values.lisp	36	36	defvar	*none*	3832618712298828792	3284128026174294155	The one cell that holds nothing.
+values.lisp	37	37	defvar	*fuel-out*	273806201102659344	2725904313464842236	The one out-of-fuel cell.
+values.lisp	39	43	defstruct	fnval	2379816799344668502	2379816799344668502	
+values.lisp	45	46	defmethod	print-object (none t)	1736979562027970440	1736979562027970440	
+values.lisp	47	48	defmethod	print-object (fault t)	834299905607198932	834299905607198932	
+values.lisp	49	50	defmethod	print-object (fnval t)	338064079945540734	338064079945540734	
+values.lisp	63	76	defun	cell=	2925335511530295090	2925335511530295090	
+values.lisp	78	87	defun	name=	3922395537360698431	2007793195226517412	Equality of what names a function cell or a pending call: a symbol, or a structure of conses
+values.lisp	89	102	defun	name-hash	4286520141405096559	1862424292642294997	A hash of a name that is the same for two names that are NAME=.
+values.lisp	104	104	defconstant	+hash-mask+	3291569257464623111	4091587035016020340	Hashes are kept to 36 bits, so they stay fixnums.
+values.lisp	106	126	defun	cell-hash	1856413160687803366	1856413160687803366	
+values.lisp	128	128	declaim	(declaim (inline hash-mix))	4152507376923843342	4152507376923843342	
+values.lisp	129	131	defun	hash-mix	3551125619400305934	167006566167895292	One step of an FNV-style hash over the cells of a column.
+values.lisp	133	133	defconstant	+hash-seed+	1417970307196135071	1417970307196135071	
+values.lisp	135	138	defun	col-hash	3316254064533875040	3316254064533875040	
+values.lisp	140	142	defun	col=	2095019299449924203	1399696673782469363	Exact equality of two columns. Every hash hit is confirmed with this.
+values.lisp	146	146	defun	gf	3640048746909822004	3640048746909822004	
+values.lisp	147	147	defun	seq-of	4273822557625101634	4273822557625101634	
+values.lisp	148	148	defun	fn-type	3564869754403028179	3564869754403028179	
+values.lisp	149	149	defun	term-of	3801865423964607690	3801865423964607690	
+values.lisp	150	150	defun	row-of	4556774516425191070	4556774516425191070	
+values.lisp	152	152	defun	type-kind	3323832922784649353	3323832922784649353	
+values.lisp	153	153	defun	gf-type-p	3609282694284168727	3609282694284168727	
+values.lisp	154	154	defun	seq-type-p	4416019630286765621	4416019630286765621	
+values.lisp	155	155	defun	fn-type-p	4115544835946452631	4115544835946452631	
+values.lisp	156	156	defun	numeric-type-p	3899575668298403350	3899575668298403350	
+values.lisp	158	159	defun	type-variable-p	3923743464270831849	3923743464270831849	
+values.lisp	161	173	defun	match-type	4428708754586798804	158187503577161382	Match the type PATTERN, which may contain type variables such as ?A, against the concrete
+values.lisp	175	180	defun	substitute-type	2934081098992587010	2934081098992587010	
+values.lisp	182	196	defun	value-of-type-p	221688429011608770	2605423058482249386	True when VALUE is a well-formed value of TYPE. Used at the boundary, where rows come in.
+kernel.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+kernel.lisp	30	33	defun	term-key-hash	1225926773479826531	1225926773479826531	
+kernel.lisp	35	36	defun	make-term-table	1363009733184957378	1363009733184957378	
+kernel.lisp	38	68	defstruct	kernel	2177946386294868432	2177946386294868432	
+kernel.lisp	70	70	defvar	*kernel*	1759308651566960553	1354617938921388343	The kernel in force.
+kernel.lisp	72	78	defun	reset-tallies	2590041733294731782	1611338837594293559	Set the tallies of KERNEL back to zero.
+kernel.lisp	80	83	defun	copy-table	2338424090453074945	2338424090453074945	
+kernel.lisp	85	96	defun	fresh-kernel	2020619804948408738	666117703865929028	A kernel that starts with every operator that is defined in FROM, and with no terms. What is
+ops.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+ops.lisp	18	20	defvar	*spent*	2023473110439015922	1256449845521277976	Work spent inside cell functions beyond the one unit per application that the caller charges:
+ops.lisp	21	21	declaim	(declaim (type fixnum *spent*))	2039485674306123671	2039485674306123671	
+ops.lisp	23	24	defvar	*fuel*	3301938361105145521	1683084331921101464	The value of *SPENT* past which an evaluation is cut off and yields the out-of-fuel cell.
+ops.lisp	25	25	declaim	(declaim (type fixnum *fuel*))	276529224095269121	276529224095269121	
+ops.lisp	27	30	defvar	*cell-fuel*	2262564229615225254	4235348292729475724	The fuel for one cell when a bank evaluates a candidate by column. A cell that would cost more
+ops.lisp	31	31	declaim	(declaim (type fixnum *cell-fuel*))	2275061787663450370	2275061787663450370	
+ops.lisp	33	39	defstruct	opdef	1942841510112689278	1942841510112689278	
+ops.lisp	41	42	defstruct	op	2378482468465115196	2378482468465115196	
+ops.lisp	44	45	defmethod	print-object (op t)	1920676710919235491	1920676710919235491	
+ops.lisp	51	54	defun	definition-version	28387697813813557	1878297771769547743	How many times the operator NAME has been defined. Evidence about a statement records the
+ops.lisp	61	61	defvar	*library*	3856197629600329387	1250246231482699879	Names of the library functions in scope, oldest first.
+ops.lisp	62	64	defvar	*use-replay*	587141440000336409	1280580314227890485	When true, 1-task whole-solution (:ORIGIN :REPLAY) entries in *LIBRARY* remain in scope; binding NIL
+ops.lisp	66	79	defstruct	entry	61210718732271136	61210718732271136	
+ops.lisp	81	87	defun	in-scope-p	1652716254206531408	1652716254206531408	
+ops.lisp	89	101	defun	define-op	2174944468374186146	2174944468374186146	
+ops.lisp	111	111	defvar	*prices*	2467243285133136904	1162897850924629292	The price of an operator in nodes, by name: an alist. Not listed: one.
+ops.lisp	113	115	defun	as-cost	4598112741708185553	4130647317747946536	X as a cost: the nearest double-float on the grid of 2^-20.
+ops.lisp	117	121	defun	price	4442659994590829521	4442659994590829521	
+ops.lisp	123	136	defun	find-op	1982586642416864467	4063187605066865044	The operator NAME at the concrete argument types ARG-TYPES.
+ops.lisp	138	159	defun	op-instances	747016889884400567	393261205547196946	Every operator named in NAMES whose argument types can all be drawn from TYPES, closed under
+ops.lisp	161	164	defmacro	defop	1830985699132622118	2375902137168441953	Define a strict operator whose cell function does not depend on the type bindings.
+ops.lisp	168	175	defun	modular-inverse	2848586371300970989	3825431286065404411	The inverse of A modulo the prime P, for A not divisible by P.
+ops.lisp	177	183	defun	field-modulus	3687875429928749243	844137976870926447	The p of the field type (:gf p), which must be a prime: the integers modulo anything else are
+ops.lisp	185	193	defun	numeric-maker	3731176436754946845	2670431591687781763	A maker for a two-argument arithmetic operator: INT-FN on the integers, and FIELD-FN followed
+ops.lisp	195	203	defun	times	1911258274479628172	4410654899126406973	A times B on the integers. Multiplying takes the words of A times the words of B, and a product
+ops.lisp	205	205	toplevel	(define-op (quote +) (quote (?n ?n)) (quote ?n) (numeric-mak...	3175158492573069868	3175158492573069868	
+ops.lisp	206	206	toplevel	(define-op (quote *) (quote (?n ?n)) (quote ?n) (numeric-mak...	3691971274014748563	3691971274014748563	
+ops.lisp	207	207	toplevel	(define-op (quote -) (quote (?n ?n)) (quote ?n) (numeric-mak...	4606287213294182704	4606287213294182704	
+ops.lisp	213	220	toplevel	(define-op (quote /) (quote (?n ?n)) (quote ?n) (lambda (bin...	4072617794514971091	4072617794514971091	
+ops.lisp	222	223	toplevel	(defop mod (:int :int) :int (a b) (if (zerop b) (make-fault ...	3700197950505480502	3700197950505480502	
+ops.lisp	225	225	toplevel	(defop < (:int :int) :bool (a b) (< a b))	2236372299156091997	2236372299156091997	
+ops.lisp	226	226	toplevel	(defop = (?a ?a) :bool (a b) (cell= a b))	1266803281988950813	1266803281988950813	
+ops.lisp	230	233	toplevel	(define-op (quote if) (quote (:bool ?a ?a)) (quote ?a) (lamb...	2237938140120936494	2237938140120936494	
+ops.lisp	238	241	toplevel	(define-op (quote try) (quote (?a ?a)) (quote ?a) (lambda (b...	72451710351819529	72451710351819529	
+ops.lisp	245	245	toplevel	(defop length ((:seq ?a)) :int (s) (length s))	4311856939402995886	4311856939402995886	
+ops.lisp	247	248	toplevel	(defop at ((:seq ?a) :int) ?a (s i) (if (and (<= 0 i) (< i (...	3225853898273727839	3225853898273727839	
+ops.lisp	250	252	defun	apply-fn	2017275438089928985	3754633922159922934	Apply the function value F. The call itself costs one unit; what F does inside is charged by F.
+ops.lisp	255	264	toplevel	(defop tabulate (:int (:fn (:int) ?a)) (:seq ?a) (n f) (if (...	3406546797579063229	3406546797579063229	
+ops.lisp	267	271	toplevel	(defop fold (?b (:fn (?b ?a) ?b) (:seq ?a)) ?b (init f xs) (...	1396969671833013444	1396969671833013444	
+ops.lisp	274	279	toplevel	(defop scan (?b (:fn (?b ?a) ?b) (:seq ?a)) (:seq ?b) (init ...	3296336016792645753	3296336016792645753	
+ops.lisp	282	289	toplevel	(defop where (:int (:fn (:int) :bool)) (:seq :int) (n f) (if...	4279935116498429158	4279935116498429158	
+ops.lisp	292	292	toplevel	(defop tuple (?a ?b) (:tuple ?a ?b) (a b) (list a b))	2280026973429118498	2280026973429118498	
+ops.lisp	293	293	toplevel	(defop left ((:tuple ?a ?b)) ?a (pair) (first pair))	1426370790857622778	1426370790857622778	
+ops.lisp	294	294	toplevel	(defop right ((:tuple ?a ?b)) ?b (pair) (second pair))	2700296771059962372	2700296771059962372	
+ops.lisp	302	302	toplevel	(defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))	1246513595533677532	1246513595533677532	
+ops.lisp	303	303	toplevel	(defop call ((:fn (?a ?b) ?r) ?a ?b) ?r (f a b) (apply-fn f ...	28838936247399760	28838936247399760	
+ops.lisp	304	304	toplevel	(defop call ((:fn (?a ?b ?c) ?r) ?a ?b ?c) ?r (f a b c) (app...	1437096843676228302	1437096843676228302	
+ops.lisp	308	310	defparameter	*guard-feature-names*	3943488123016219862	3943488123016219862	
+ops.lisp	312	312	toplevel	(defop both (:bool :bool) :bool (a b) (and a b))	4219861729578056281	4219861729578056281	
+ops.lisp	313	313	toplevel	(defop either (:bool :bool) :bool (a b) (or a b))	3515865532074407305	3515865532074407305	
+ops.lisp	314	314	toplevel	(defop not_b (:bool) :bool (a) (not a))	4230934555081516220	4230934555081516220	
+terms.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+terms.lisp	22	24	defstruct	term	4050258743878541376	4050258743878541376	
+terms.lisp	29	32	defun	intern-term	2166504694365454396	2166504694365454396	
+terms.lisp	34	36	defun	nodes	234901436392042613	2216047719530446853	COST for printing: a whole number of nodes as an integer, and any other cost as it is.
+terms.lisp	38	46	defun	compact-terms	1864025775734385141	3461133516655446783	Collect garbage, and rebuild the term table at the size of the terms still referred to. A
+terms.lisp	48	48	defun	var	18802755552649817	18802755552649817	
+terms.lisp	56	56	defvar	*constants*	433358024240280816	907243164516119976	The constants in scope: an alist from type to entries.
+terms.lisp	58	58	defun	constant-entry-value	2922679692383309503	2922679692383309503	
+terms.lisp	59	59	defun	constant-entry-size	4553703841485643905	4553703841485643905	
+terms.lisp	61	67	defun	integer-code-bits	575888043609664960	3177175259354753271	The bits of the integer N in the code for terms: the Elias-delta code of its place among the
+terms.lisp	69	81	defun	constant-size	1047512984235329552	4465314859392301991	The nodes that the constant VALUE counts for. A constant listed in *CONSTANTS* counts what its
+terms.lisp	83	83	defun	const	301844221059413471	301844221059413471	
+terms.lisp	84	84	defun	hole	3185300503192633436	3185300503192633436	
+terms.lisp	86	88	defun	app-op	271641746032400877	3324030209844392615	The term that applies the operator OP to the terms ARGS, whose types must be OP's.
+terms.lisp	90	92	defun	app	3580360698108777854	2416312660001502033	The term that applies the operator named NAME to ARGS, at their types.
+terms.lisp	94	97	defun	lam	76376620312316043	2559717387411180458	The function of the variables PARAMS whose value is BODY. The binder adds no size of its own.
+terms.lisp	99	108	defun	term-size	994834944458291048	1582703791165287129	The cost of TERM under the prices in force: the sum of the prices of its nodes. An operator
+terms.lisp	110	110	defun	true	123185579654820007	123185579654820007	
+terms.lisp	111	111	defun	false	1323492626444878055	1323492626444878055	
+terms.lisp	113	113	defun	term-body	4254417675057636348	4254417675057636348	
+terms.lisp	120	130	defun	term-dag-size	3756247504694043268	4029671970787397146	The number of distinct sub-terms of TERM: its size when a sub-term that occurs more than once
+terms.lisp	132	147	defun	term-path-size	807626527732185213	551669216946713740	The most distinct sub-terms that one evaluation of TERM computes. It is TERM-DAG-SIZE, except
+terms.lisp	149	159	defun	term-variables	2953550809413338540	46301638339661707	The free variables of TERM, each once, in order of first appearance.
+terms.lisp	161	168	defun	term-holes	1659737952167290960	1659737952167290960	
+terms.lisp	170	175	defun	app-op-retyped	1166006424525295425	165377224051917074	Apply the operator named as OP is to ARGS. The types of ARGS may differ from OP's after a
+terms.lisp	177	187	defun	substitute-term	3891296162408765476	1898913750824771186	TERM with each leaf that appears as a key of the alist REPLACEMENTS replaced by its value.
+terms.lisp	195	202	defun	value->sexp	240278146595147484	240278146595147484	
+terms.lisp	204	217	defun	sexp->value	2592673975309408319	183379669285988110	The value of TYPE that is written SEXP: what VALUE->SEXP writes, read back. A function has no
+terms.lisp	219	225	defun	term->sexp	3561790275459878511	3561790275459878511	
+terms.lisp	227	229	defmethod	print-object (term t)	1722887219426971502	1722887219426971502	
+terms.lisp	231	235	defun	deferred-argument-p	1968610635255276796	3419518071073816653	True for a written argument whose type cannot be read off it alone: a numeric literal, which
+terms.lisp	237	240	defun	ground-type-p	4096588331821453270	4096588331821453270	
+terms.lisp	242	247	defun	partial-substitute	2584454629863780133	2395574248317501578	PATTERN with the type variables that BINDINGS knows replaced, and the others left in place.
+terms.lisp	249	278	defun	parse-term	3961460706202975421	1357294811782182494	The term written as SEXP. ENV is an alist from variable names to types. EXPECTED, when given,
+terms.lisp	280	300	defun	parse-application	333778315798838617	333778315798838617	
+terms.lisp	302	311	defun	match-partial	3631926981325181886	3251415614026817703	Like MATCH-TYPE, but TYPE may itself contain type variables, which match anything.
+eval.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+eval.lisp	15	19	defun	make-closure	3501759492096206051	1019496282276266918	The function value of the lambda TERM in ENV.
+eval.lisp	38	38	defvar	*energy*	3342455499049899721	212260036801702453	When a cons, the energy of what is evaluated is added to its car.
+eval.lisp	40	46	defun	value-bits	35645934578804771	117389249769967819	The bits it takes to hold VALUE: an integer's length and its sign, the sum over the elements
+eval.lisp	48	54	defun	operation-energy	725888907637631759	725888907637631759	
+eval.lisp	56	60	defun	term-energy	4178902189973365115	2972806660799509188	Evaluate TERM in ENV. Returns its value and the energy of the evaluation.
+eval.lisp	62	71	defun	ev-strict-call	1847346670586433913	1847346670586433913	
+eval.lisp	73	84	defun	ev-app	3784370014454601559	3784370014454601559	
+eval.lisp	86	99	defun	ev	2507703100018766114	2967686148218280575	The value of TERM, or a status. ENV is an alist from variable names to values.
+eval.lisp	101	105	defun	run-term	875322170761214992	4335824331948963570	Evaluate TERM in ENV with a fuel limit. Returns the value or status, and the work spent.
+eval.lisp	114	114	declaim	(declaim (ftype function emit-compiled-term))	819193431133287202	819193431133287202	
+eval.lisp	116	121	defun	emit-strict-call	853718254599376621	853718254599376621	
+eval.lisp	123	151	defun	emit-compiled-term	2884464856808615084	2884464856808615084	
+eval.lisp	153	165	defun	compile-term-fn	980987134367347781	2507652828435180371	Compile parsed TERM over PARAMS into a cell-exact native closure (Stage 1, §4.2).
+eval.lisp	167	175	defun	define-function	719256961087724967	2174896185922508281	Define the operator NAME as the function of PARAMS, of the given TYPES, whose value is the
+eval.lisp	177	187	defun	primitive-fnval	1342206017050140603	789905623230776408	The function value that applies the operator NAME at ARG-TYPES: how a library function or a
+store.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+store.lisp	11	16	defstruct	space	4090243597450095306	4090243597450095306	
+store.lisp	18	19	defmethod	print-object (space t)	1115174705918479236	1115174705918479236	
+store.lisp	21	22	defun	constant-column	449559144463504834	449559144463504834	
+store.lisp	28	31	defun	reindex	2734751633574601084	458891803090735630	Move COLUMN, a column of the space that MAP leads to, along MAP: each row reads the cell of the
+store.lisp	33	46	defun	collect	4215204019251261472	1956822519010268262	Move COLUMN back along MAP, which leads to a space of N rows: each of those rows gathers the
+store.lisp	48	57	defun	explode	4468389850734553974	44410707484048579	The space with one row for each pair (row r of SPACE, index i below COUNTS[r]). Returns the
+store.lisp	59	65	defun	subspace	416036261419878311	2303779838340510826	The space of the rows of SPACE at which MASK is true. Returns the new space and its map back
+store.lisp	67	78	defun	element-column	3803258583641315354	4384445475255776576	The column whose cell is element INDEX+OFFSET of the row's sequence, and a fault where that
+store.lisp	82	98	defun	group-rows	3330981953727344332	3315964894215401581	Group the rows 0..N-1 by their cells in COLUMNS. Returns a vector that gives each row the
+store.lisp	100	116	defun	dependency	4292034003216104436	4224695452282415598	Is the column TARGET a function of the columns KEYS on these N rows? Returns the mask of the
+store.lisp	133	138	defun	symbol-cell<	2881644073924023162	4451058189208221321	Strict total order on distinct symbols across packages and uninterned symbols.
+store.lisp	140	149	defun	canonical-cell-tag	3553141700664656824	3553141700664656824	
+store.lisp	151	165	defun	canonical-cell<	1611383318929795236	3447876438291493295	Deterministic strict total order on non-CELL= store cells for canonical 1-WL colour ranking.
+store.lisp	167	169	defun	canonical-tuple<	2743781860457898544	2743781860457898544	
+store.lisp	171	198	defun	rank-canonical-groups	2886943847354256983	2558263938341259688	Partition N rows by COLUMNS via GROUP-ROWS and assign canonical lexicographic group IDs 0..K-1.
+store.lisp	200	209	defun	wl-channel-column	1006074102252669077	921387452350911343	Pull node COLORS along TO-MAP, COLLECT back along FROM-MAP onto N nodes, and sort each node's
+store.lisp	211	215	defun	wl-round	4581777673147899524	1680684493701866503	Execute one 1-WL colour refinement round over RELATIONS ((FROM-MAP . TO-MAP) ...).
+store.lisp	217	221	defun	wl-sexp	2607194610514907558	4350281491834725679	Convert any vectors in X to lists so canonical 1-WL signatures compare structurally under EQUAL.
+store.lisp	223	240	defun	wl-refine	2841914282788374879	1533414736216889801	Refine SPACE under 1-WL from INIT-COLS across RELATIONS until the partition stabilizes.
+store.lisp	242	248	defun	pick-ambiguous-color	729406611272177501	4123075999015176468	Index of the smallest colour class in COUNTS with at least 2 rows (lowest ID on ties), or NIL.
+store.lisp	250	259	defun	verify-relation-map-p	857644549322569434	1690547996761075174	Check via REINDEX that PERM : dom -> cod maps edge multiset (D-SRC, D-DST) onto (C-SRC, C-DST).
+store.lisp	261	267	defun	verify-space-map	1720723729486008357	2090230532049550726	Verify that bijection PERM : (:row cod-space) preserves all INIT-COLS and incidence RELATIONS.
+store.lisp	269	279	defun	wl-refine-pair	1832164766077860318	3958186234653114316	Synchronized 1-WL refinement on (CG, DOM-RELS) and (CH, COD-RELS); returns (VALUES CG CH K COUNTS ROUNDS)
+store.lisp	281	284	defun	discrete-bijection	3707197369919185970	3707197369919185970	
+store.lisp	286	290	defun	same-space-shape-p	4065427945112433428	4065427945112433428	
+store.lisp	292	335	defun	find-space-map	2550816290087166742	3163223895694734519	Find an attribute- and relation-preserving bijection (:row COD-SPACE) on DOM-SPACE via 1-WL
+store.lisp	339	343	defstruct	cls	727249006603061742	727249006603061742	
+store.lisp	345	346	defmethod	print-object (cls t)	935379835817816523	935379835817816523	
+store.lisp	348	394	defstruct	bank	1905360180645437033	1905360180645437033	
+store.lisp	396	400	defun	make-bank	814865860889009490	1462053549376348454	A bank on SPACE over the operators named OP-NAMES, instantiated at TYPES and at the types of
+store.lisp	402	402	defun	bank-size	283581366385787985	283581366385787985	
+store.lisp	404	405	defun	classes	1922677688039801259	1922677688039801259	
+store.lisp	407	412	defun	lookup	1558687629191891245	1857552284327587795	The class of BANK of TYPE whose column is COLUMN, or nil. One hash probe. A column is typed
+store.lisp	414	425	defun	new-class	3790130867324555282	3790130867324555282	
+store.lisp	427	435	defun	add-leaf	1485381686145312405	4303562834951661725	Enter a leaf: the class of TERM, a variable or constant whose column on this space is COLUMN.
+store.lisp	437	447	defun	add-constant	2176566859770415998	1586161669282717343	Enter the constant VALUE. One that counts for a single node is a leaf. One that counts for
+store.lisp	449	458	defun	enter-late-leaves	1171729275488525891	3560523004332101097	Enter the constants that count for SIZE nodes, unless a smaller term has their column already.
+store.lisp	460	468	defun	fix-operators	898748739122611939	3142609098418846259	The operators of BANK. They are fixed at the first enumeration, from the types of the leaves.
+store.lisp	472	504	defun	apply-op-column	467210566615694955	4279203420452441400	Apply OP down the argument COLUMNS into BUFFER. Returns the hash of the result, whether any
+store.lisp	518	534	defstruct	cursor	491693809946046664	491693809946046664	
+store.lisp	542	549	defun	level-splits	1548364893952942079	1294551056916227311	Every way to write TOTAL as an ordered sum of PARTS of the LEVELS, which are ascending.
+store.lisp	551	559	defun	least-sum-above	1344054755955197288	55507127331284211	The least sum of PARTS of the LEVELS that is greater than FLOOR, or nil.
+store.lisp	561	573	defun	least-cost-above	3369479703105688877	4442446177291342413	The least cost above DONE that a term built on classes at LEVELS can have: an operator's price
+store.lisp	575	575	defvar	*kw-next-level-fn*	1028220159186160427	1028220159186160427	
+store.lisp	576	576	defvar	*kw-next-candidate-fn*	576706986792908530	576706986792908530	
+store.lisp	577	577	defvar	*kw-enumerate-fn*	3902130786671612007	3902130786671612007	
+store.lisp	579	587	defun	next-level	1580785266581172976	282140800001394117	The least cost above the last complete one that some term of the bank can have. Nil when there
+store.lisp	589	593	defun	levels-with	2958163711966867156	864383101949202277	The levels of BANK with LEVEL among them, ascending.
+store.lisp	595	597	defun	level-above	579456586248143840	3609147817663270631	The level that follows LEVEL once LEVEL has classes: what NEXT-LEVEL gives when it is complete.
+store.lisp	599	607	defun	consumers	3299210521315078666	943238958614182652	The operators that could take a class of LEVEL on to a term of TYPE at the level that follows
+store.lisp	609	621	defun	candidate-matches-p	2615883097389821366	158366843036802250	True when OP applied to the classes ARGS gives the column TARGET. It is evaluated one row at a
+store.lisp	623	628	defun	cell-cost	984475800040362740	3428521368105444993	The mean cost, in cells, of applying OP on one row, over the candidates of OP that were
+store.lisp	630	648	defun	level-candidates	3149580946003292010	2283391124128083017	How many candidates the level at COST has: for each operator and each way to split what is
+store.lisp	650	652	defun	level-after	2069104825748349655	799921579978110638	The least level of BANK above COST, or nil.
+store.lisp	654	656	defun	level-before	816898433521734871	3073980443976599552	The greatest level of BANK below COST, or nil.
+store.lisp	658	664	defun	classes-before	4055637431450461498	57785497822059164	How many classes of VECTOR, which is in the order of their creation, have an id below ID.
+store.lisp	666	689	defun	window-blocks	1272270920473528219	4583076319126431507	The candidates over VECTORS, the classes at the levels of SPLIT, that WINDOW admits, as a list
+store.lisp	691	700	defun	advance-cursor-odometer	2322417589326183813	2322417589326183813	
+store.lisp	702	705	defun	open-cursor-block	2615867551476756666	2615867551476756666	
+store.lisp	707	717	defun	open-cursor-split	2506089065970585940	2506089065970585940	
+store.lisp	719	745	defun	raw-next-candidate	348039393107511050	4573026606085721077	The next candidate of the cursor's size as an operator and a list of argument classes, or
+store.lisp	747	750	defun	next-candidate	1689878115425703290	1689878115425703290	
+store.lisp	752	754	defconstant	+last-rank+	2040136988132586000	3052526892757021334	The highest rank a candidate can be given: a rank is kept in one byte, and a higher one counts
+store.lisp	756	769	defun	put-off	4219720856870267825	201096826332389584	Record that the candidate at PLACE in the first pass of the level in hand waits, with RANK.
+store.lisp	771	774	defun	rank-at	4563211211870766773	2235071272331420776	The rank that the candidate at PLACE in the first pass of the level in hand was given.
+store.lisp	776	779	defun	between-passes-p	1773441004525210293	3820894061222329680	True when the first pass of LEVEL is over and its last pass is not: the level is incomplete.
+store.lisp	781	787	defun	passes-over	2190995188184114026	3392386919174749476	How many passes of LEVEL are over while candidates of it still wait. 0 when the level is not
+store.lisp	789	813	defun	stage-candidate	4403489479492506550	3118538637227338099	Evaluate the candidate into the bank's buffer and stage it with its cost, commuting evaluation
+store.lisp	815	831	defun	file-candidate	3336667058387902958	3875931564409091592	File the staged candidate, which is now paid for: a new class, or a collision with a class
+store.lisp	833	847	defun	finish-bank-cursor-pass	359653128343787694	359653128343787694	
+store.lisp	849	863	defun	step-bank-cursor-cand	4011561056258893351	4011561056258893351	
+store.lisp	865	886	defun	raw-enumerate	923104532813591050	1994019534047520209	Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
+store.lisp	888	891	defun	enumerate	4226653538398035425	4226653538398035425	
+store.lisp	895	924	defun	term-column	341305828617342426	1029178802238068925	The column that TERM denotes on SPACE. LEAVES is an alist from variable names to their
+codec.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+codec.lisp	26	32	defun	emit-positive	3116054727169151467	2511322766791252759	Elias-delta code of the positive integer VALUE: about log2 + 2 log2 log2 bits.
+codec.lisp	34	34	defun	signed-code	1479514587106848286	2089711829942093106	A bijection from the integers to the positive integers.
+codec.lisp	35	35	defun	signed-decode	4500887551114916894	4500887551114916894	
+codec.lisp	37	37	defun	index-width	1955888974012565290	469001180579428805	Bits to name one of COUNT things.
+codec.lisp	39	42	defvar	*names-in-scope*	2953648781376797260	2521873378641970787	When set: the operator names that a term may use, in the order of their codes. The price of a
+codec.lisp	44	49	defun	operator-names	1524756049490851354	2631023249903843205	The names of the operators in scope, in a fixed order. An operator's code is its index here.
+codec.lisp	51	55	defun	overloads-in-scope	2652743700978541986	1735471108358252757	The definitions of NAME that a term may use now, in the order they were made. A definition
+codec.lisp	57	68	defun	emit-type	128776579455170509	128776579455170509	
+codec.lisp	70	86	defun	emit-value	615129551826028463	2000111971633918169	Write VALUE, which has TYPE. SCOPE is for a value that holds a term: the variables and holes
+codec.lisp	88	94	defun	type-variables	1761201547524873606	3831788872538990776	The type variables of PATTERNS, each once, in order of first appearance.
+codec.lisp	96	98	defun	typed-variables	460005126896773368	1417210716277992880	The leaves of SCOPE, a list of variable and hole terms, that have TYPE, in order.
+codec.lisp	100	124	defun	emit-term	553118560971256614	2900154636447686102	Write TERM, which must have TYPE, given the variables in SCOPE (innermost binding first).
+codec.lisp	126	130	defun	term-bits	1769982333809435483	287937412554145854	The description length of TERM in bits, given the variables in SCOPE.
+codec.lisp	132	138	defun	encode-term	2844794578293620489	2844794578293620489	
+codec.lisp	140	140	defun	bound-name	2392457601615530337	2392457601615530337	
+codec.lisp	142	155	defun	canonical-term	3702554361970790798	1744512907797545897	TERM with the parameters of its lambdas renamed V0, V1, ... by depth of binding.
+codec.lisp	157	230	defun	decode-term	3623768781356411174	3370200232918358299	The term of TYPE that BITS encodes, given SCOPE. Rejects a truncated code, trailing bits, an
+laws.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+laws.lisp	16	25	defun	type-values	2272248609228277075	3654027886887030462	Every value of the finite TYPE, in a fixed order.
+laws.lisp	27	38	defun	exhaustive-space	3504389130128510833	3405282095309781879	The space with one row for each assignment of the VARIABLES, which must have finite types.
+laws.lisp	40	60	defun	certify-equation	49205666110270100	2158339937123654164	Check the equation LHS = RHS on every assignment of its variables, which must have finite
+laws.lisp	64	77	defun	data-order	3429739791126730440	2992797735502293908	Negative, zero or positive as A comes before, with or after B, in an order on names, types
+laws.lisp	79	103	defun	term<	1940845362471813757	2163624498421535915	A total order on terms: fewer nodes first, then leaves before applications, then by the name
+laws.lisp	105	118	defun	match-pattern	2142535363622126879	48226177571356960	One-way matching. A variable of PATTERN matches any term of its type, the same term at each
+laws.lisp	120	123	defstruct	law	2607623716029520167	2607623716029520167	
+laws.lisp	125	126	defmethod	print-object (law t)	4526776460600754556	4526776460600754556	
+laws.lisp	128	134	defun	law-rules	4207319968868520689	1699994612668145362	The directions in which LAW may rewrite: from a side to the other when the other side has no
+laws.lisp	136	142	defun	rewrite-at-root	3308360627396385332	2437270707258757884	A term earlier than TERM that one instance of a rule gives at the root, or nil.
+laws.lisp	144	154	defun	rewrite-step	3173087580523822541	80485529858088964	A term earlier than TERM reached by one instance of a rule, at the root or inside, or nil.
+laws.lisp	156	157	defun	normalize-by-rules	979474788815809990	979474788815809990	
+laws.lisp	161	174	defstruct	law-book	319551582259019883	319551582259019883	
+laws.lisp	176	204	defun	collect-laws	1165885842154639596	727372008999260578	Record the laws that further enumeration of BANK finds. Returns the law book. With EVERY, each
+laws.lisp	206	212	defun	instance-of-law-p	4055773652658521936	2267676739713564839	True when the equation A = B is LAW with terms put for its variables, either way round.
+laws.lisp	214	221	defun	follows-p	2910990111227574007	4380779001879881869	True when the laws kept in BOOK give LHS = RHS: their rewrite rules take the two sides to one
+laws.lisp	223	233	defun	normal-form	2544070907766445683	1854614336454154657	TERM rewritten bottom-up by the collisions kept in TABLE, using nothing else. Each argument is
+laws.lisp	235	237	defun	derivable-p	2533641031001271886	3494707312930360356	True when the kept laws rewrite LHS and RHS to one term.
+laws.lisp	241	245	defun	term-class	2086207474726608790	4444155049414308020	The class of BANK that TERM falls in, found by evaluating TERM on the bank's space. Nil when
+reorient.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+reorient.lisp	33	45	defstruct	solver	130753745466131462	130753745466131462	
+reorient.lisp	47	51	defun	cartesian-product	3196798812544009000	3196798812544009000	
+reorient.lisp	53	68	defun	term-table	1333049824092773396	1418769621814546019	The table of TERM: one row for each combination of values of VARIABLES, drawn from RANGES,
+reorient.lisp	70	80	defun	find-column	3032140212041682203	860647357908693499	Enumerate BANK until a class of TYPE has the column TARGET. Returns the class or nil. The
+reorient.lisp	82	85	defun	replay-guard	17942439024428003	865957939008648825	The guard of a solver: ANSWER, put in place of UNKNOWN in TERM, gives RESULT. A replay that
+reorient.lisp	87	177	defun	reorient-term	405313615865839429	1682668096829614760	Solve c = TERM for its variable UNKNOWN.
+reorient.lisp	179	191	defun	reorient	1876682472679054483	3421618895608113607	Solve c = NAME(...) for the argument at POSITION. The unknown is called U and the known
+reorient.lisp	193	204	defun	solver-case-failures	2903165308373331137	2903165308373331137	
+reorient.lisp	206	224	defun	check-solver	1247089464393998284	2296390277037454442	Check SOLVER on every combination of values of its known variables and of RESULT-VALUES.
+reorient.lisp	226	241	defun	certify-solver	1952579185554289395	620961749503504490	Check SOLVER on its whole domain, which must be finite, and grade it :CERTIFIED when every
+reorient.lisp	245	245	defstruct	qsolver	1651865815457545568	1651865815457545568	
+reorient.lisp	246	246	defstruct	dual-chart	2342545657978565100	2342545657978565100	
+reorient.lisp	248	249	defvar	*dual-charts*	2845201251340579821	4535733760247566316	When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.
+reorient.lisp	250	250	defvar	*kernel-reorient-cache*	4502003503260588179	4502003503260588179	
+reorient.lisp	252	253	defun	random-int-vec	2036889202644367828	2036889202644367828	
+reorient.lisp	255	261	defun	probe-seq-pool	3352258602594631011	3352258602594631011	
+reorient.lisp	263	268	defun	synth-one-col	2605512304707907441	2605512304707907441	
+reorient.lisp	270	277	defun	subst-var-by-name	2307462226882216505	3349879647572765052	Substitute REPL for free variable VAR-NAME by symbol name (robust across COMPACT-TERMS).
+reorient.lisp	279	299	defun	qsolver-length-spec	68318948527716474	1121107237763929612	Determine on probe space SUB whether |u| is an exact function of (|k|, |c|) (:EXACT) or
+reorient.lisp	301	322	defun	exploded-pos-qsolver	1155157575591223879	1155157575591223879	
+reorient.lisp	324	342	defun	exploded-qsolver	488224581355652326	1298430642902452654	Audit c = NAME(u, k) (or NAME(k, u) at POS = 1) by unnesting over the determined positions of u,
+reorient.lisp	344	349	defun	audit-binary-op	3534924018949828991	3534924018949828991	
+reorient.lisp	351	360	defun	non-local-bijection-p	371598355686867226	371598355686867226	
+reorient.lisp	362	365	defun	unary-seq-ops	2189647114539834598	2189647114539834598	
+reorient.lisp	367	375	defun	audit-one-dual-chart	3653025509217290066	3653025509217290066	
+reorient.lisp	377	383	defun	audit-dual-charts	1944983776059505554	1944983776059505554	
+reorient.lisp	385	391	defun	audit-qsolvers	4048704826236726494	4048704826236726494	
+reorient.lisp	393	403	defun	ensure-scope-kind	4202551683817823142	4202551683817823142	
+reorient.lisp	405	405	defun	scope-qsolvers	4568540593363493312	4568540593363493312	
+reorient.lisp	407	408	defun	scope-dual-charts	149216172191031362	149216172191031362	
+reorient.lisp	410	414	defun	scope-reorient-work	2578522155405614587	2578522155405614587	
+reorient.lisp	424	446	defun	analogy-probe-maps	1430786147852236286	1256157856497687454	Evaluate C = OP1(A, B), keep value-only rows, and build (VALUES BASE-SPACE BASE-COL MAP-A MAP-B MAP-C N).
+reorient.lisp	448	454	defun	shuffled-row-order	2517843836221138069	2517843836221138069	
+reorient.lisp	456	466	defun	homomorphism-holds-on-order-p	1642971821369172414	3961848996596929678	Test FZ[i] = OP2(FA[i], FB[i]) along shuffled ORDER with 1-row early counterexample exit.
+reorient.lisp	468	482	defun	verify-homomorphism-fresh-p	4301511857465387995	2612751154359602481	Verify f(op1(a, b)) = op2(f(a), f(b)) on FRESH-A, FRESH-B via RUN-TERM.
+reorient.lisp	484	494	defun	check-analogy-pair	2087602253623867216	2087602253623867216	
+reorient.lisp	496	527	defun	discover-operator-analogies	2011389066836192161	4153655242135850141	Discover non-constant unary VM terms f : DOMAIN-TYPE -> CODOMAIN-TYPE satisfying
+evidence.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+evidence.lisp	18	22	defstruct	certificate	97839121459708293	97839121459708293	
+evidence.lisp	24	32	defun	term-operators	1338503440784935667	3008551756019775772	The names of the operators that TERM applies, each once.
+evidence.lisp	34	39	defun	attest	610944645370821486	1085019058584851841	A certificate of GRADE for the statement made of TERMS, under the definitions now in force.
+evidence.lisp	41	45	defun	certificate-current-p	2627394930747012445	3959573132043075410	True while every operator the statement uses still has the definition it was checked under.
+evidence.lisp	47	51	defun	licenses-elimination-p	395936665374084408	196010227401857950	True when the certificate may be used to rule an alternative out for all inputs: it is
+evidence.lisp	53	63	defun	certify-law	2265890864150350502	2755412628361908968	Check LAW on every assignment of its variables, and attach a certificate when it holds.
+probe.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+probe.lisp	23	25	defparameter	*boundary-integers*	1086194707591812505	1493971238412592035	Integers that a probe space always includes when it is free to: where arithmetic changes
+probe.lisp	27	30	defun	integer-range	760505657395843115	854004390996681863	The least and greatest of the integers in VALUES, or nil when there is none.
+probe.lisp	32	57	defun	made-up-value	1934496236884977044	2628403006515542219	A value of TYPE. LIKE, when given, is a list of values of that type seen in the rows in hand,
+probe.lisp	59	67	defun	made-up-rows	3562827244748575636	383723067992944541	COUNT environments for VARIABLES, each an alist from variable name to a made-up value. LIKE
+probe.lisp	69	81	defun	fuzz-equal	3111657846451912217	1092219645147793956	Compare the terms A and B on COUNT made-up rows. Returns :TESTED when they agree on all of
+probe.lisp	83	88	defun	fuzz-defined	1711781834262233212	2610458238587436668	The first of ENVIRONMENTS on which TERM has no value, with the status it has there, or nil
+probe.lisp	90	100	defun	test-law	1911271425089600550	526367367957655782	Fuzz LAW on COUNT made-up rows. A law that survives is graded :TESTED and given a certificate
+probe.lisp	102	141	defun	test-solver	1092179969969285421	3969865112570166861	Fuzz SOLVER on made-up values wider than its table. For each row a value of the unknown and of
+vocab.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+vocab.lisp	12	15	defstruct	word	4577918861935581097	4577918861935581097	
+vocab.lisp	17	22	defun	word-entry-for-type	2056455815647284999	2056455815647284999	
+vocab.lisp	24	27	defstruct	vocabulary	1701319685913947193	1701319685913947193	
+vocab.lisp	29	29	defconstant	+other+	4338162076877609525	1040431854472828204	The label of a value that the probes never showed.
+vocab.lisp	30	30	defvar	*use-wake*	3411626569780412287	3411626569780412287	
+vocab.lisp	31	33	defvar	*use-replay-words*	841886591980489873	4120065080718844235	When true, admit 1-pass scalar *LIBRARY* summaries into CANDIDATE-WORDS and select word tuples
+vocab.lisp	37	38	defun	probe-sequence	1344193529719030206	1344193529719030206	
+vocab.lisp	40	43	defun	default-vocab-type	622867590966035799	622867590966035799	
+vocab.lisp	45	49	defun	probeable-vocab-type-p	4398775448489500855	4398775448489500855	
+vocab.lisp	51	59	defun	library-vocab-types	2804803769347046101	2907106300253883245	Ordered concrete non-function data types active across NAMES and EXTRA-TYPES, keeping
+vocab.lisp	61	88	defun	observe-library	1408792856725428899	2785294294390683462	Run NAMES on ROWS made-up rows of two sequences, two integers, and any extra active data types.
+vocab.lisp	92	92	defun	cell-label-key	127156316569591191	127156316569591191	
+vocab.lisp	94	98	defun	grouping	1751407218172491035	1751407218172491035	
+vocab.lisp	100	100	defparameter	*word-constants*	4151069334262755385	4151069334262755385	
+vocab.lisp	102	108	defun	collect-type-parts	2526889587994271361	2526889587994271361	
+vocab.lisp	110	119	defun	word-vm-cost-avg	4046765199119073003	2220501219079908226	Meter inner-VM cells of TERM across 96 probe values P96; returns mean VM cells per value when
+vocab.lisp	121	128	defun	eval-candidate-word-col	899127628080969226	899127628080969226	
+vocab.lisp	130	135	defun	eligible-word-lib-ops	1476601726556726064	1476601726556726064	
+vocab.lisp	137	168	defun	candidate-words	2566961664800984391	2997541124990062519	Small terms over W of TYPE that give VALUES between 2 and MAX-LABELS labels (§4.5 Steps 4a, 4c).
+vocab.lisp	172	177	defun	entropy	1843893226188835908	1843893226188835908	
+vocab.lisp	179	188	defun	label-entropies	637857439947857035	637857439947857035	
+vocab.lisp	190	192	defun	told-share	3542405059020307198	3542405059020307198	
+vocab.lisp	194	196	defun	told-bits	444267363132372145	444267363132372145	
+vocab.lisp	198	208	defun	two-part-cell-table	2955021891813942890	2955021891813942890	
+vocab.lisp	210	224	defun	two-part-words	3052618309839528407	3052618309839528407	
+vocab.lisp	226	226	defun	labels-key	193641346659749246	193641346659749246	
+vocab.lisp	228	239	defun	canonical-type-groups	930409159033227480	3519373246083000447	Canonical <=8-bucket partition over VALUES of TYPE (§4.5 Step 4a).
+vocab.lisp	241	250	defun	score-word-observations	1444948315426582801	1444948315426582801	
+vocab.lisp	252	275	defun	choose-words-for-tid	3658327863628255153	176841142604032402	Score CANDIDATES for type index TID on pure TID^k -> TID ops when >= 2 exist, falling back to
+vocab.lisp	277	306	defun	pair-seq-int-words	162668972206782200	4131679043519899506	Pair each chosen sequence word (SHARE TERM GROUPS TABLE) with its best companion integer word.
+vocab.lisp	310	310	defvar	*grammar*	3557492983366121571	3557492983366121571	
+vocab.lisp	311	311	defvar	*vocabulary*	4151276161469547469	1837927485088507095	The vocabulary that a search may read, or nil.
+vocab.lisp	312	312	defvar	*label-mode*	1378488773266965583	1378488773266965583	
+vocab.lisp	314	332	defun	attach-extra-vocab-words	778380507816862536	3244099470983509533	Fallback :INT words on sequence-free libraries plus dynamic extra-type word attachment (§4.5 4a).
+vocab.lisp	334	364	defun	collect-vocab-observations	4086899147633141870	4086899147633141870	
+vocab.lisp	366	375	defun	build-verb-tables	1102666849041094450	1102666849041094450	
+vocab.lisp	377	428	defun	build-vocabulary	3422641146696321622	1088076629625714754	Choose WORDS words for RAW-NAMES and build 1-step verb tables + multi-step VBUNDLE (§4.5).
+vocab.lisp	432	449	defun	value-label	625003346159416612	1218678096981855564	The label that WORD gives VALUE (of optional concrete TYPE), or +OTHER+, and VM cells spent.
+vocab.lisp	451	454	defun	column-labels	1294353581471644774	1294353581471644774	
+vocab.lisp	456	456	defconstant	+any-label+	4404066847213375728	4404066847213375728	
+vocab.lisp	458	468	defun	labels-admit-p	3147398559313644038	3147398559313644038	
+vocab.lisp	472	482	defun	fast-tables	3356649834645194430	3356649834645194430	
+vocab.lisp	484	497	defun	fill-word-signature	1292676309869904057	1292676309869904057	
+vocab.lisp	499	507	defun	column-signature	3480090532663011915	3480090532663011915	
+vocab.lisp	509	509	defstruct	aim	417071814397930313	417071814397930313	
+vocab.lisp	511	522	defun	build-aim-reach	1439974006143998956	1439974006143998956	
+vocab.lisp	524	536	defun	aim-at	1963716723354932136	1963716723354932136	
+vocab.lisp	538	544	defun	aim-view	3894471117101289720	3894471117101289720	
+vocab.lisp	546	552	defun	expand-reach-bits	1138124438302773821	1138124438302773821	
+vocab.lisp	554	571	defun	labels-reach-p	1002903378128939532	1002903378128939532	
+synth.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+synth.lisp	69	70	defvar	*grammar*	3866906101004014739	2939945971376870170	The operators a search may use. IF is not enumerated: conditionals come from the split.
+synth.lisp	71	71	defvar	*solvers*	1445353872680648572	940391465055123456	Solvers found by reorientation, for the inverse row.
+synth.lisp	72	72	defvar	*max-size*	109992676119579807	4227237481395091638	The largest term a bank enumerates.
+synth.lisp	73	75	defvar	*confirm-ratio*	3338901579363755453	707114318778250345	A held term that is not a conditional is accepted once the work spent since it was found
+synth.lisp	76	78	defvar	*max-classes*	1967589705950734859	3915211697090396476	The most classes that the banks of one task may store. Memory, not time, is what a deep search
+synth.lisp	79	79	defvar	*use-inverses*	3468057480741622419	3468057480741622419	
+synth.lisp	80	81	defvar	*use-laws*	1194676280922820586	3631041726287789571	When true, a problem with a target has the law route (law.lisp).
+synth.lisp	82	82	declaim	(declaim (ftype function law-route))	752978453999515688	752978453999515688	
+synth.lisp	83	83	defvar	*use-decode*	2552250999412281860	2552250999412281860	
+synth.lisp	84	84	defvar	*use-index*	2726042211304941144	2726042211304941144	
+synth.lisp	85	85	defvar	*use-scan*	4101263985501333403	4101263985501333403	
+synth.lisp	86	86	defvar	*use-lookahead*	818744039427136728	818744039427136728	
+synth.lisp	87	87	defvar	*use-evidence*	884745981492614167	884745981492614167	
+synth.lisp	88	95	defvar	*size-measure*	3437635849209436430	758278358964155789	How the size-order rule sizes a conditional that was found ahead of its size, when it asks
+synth.lisp	96	98	defvar	*use-alignment*	420896471560447577	3777271149935879922	When true, the selection row first aligns the output to the input, which gives the predicate
+synth.lisp	99	103	defvar	*use-determined*	1500641613562208113	4024393053538959946	When true, the index row and the aligned selection give their hole a wanted column on the rows
+synth.lisp	104	116	defvar	*use-early-comparison*	3871749767372358377	2839403411725752942	When true, before a level of a bank is enumerated, each candidate of that level whose type is
+synth.lisp	117	129	defvar	*defer-mode*	4006276557242579605	2043098060624894148	When set, and the early comparison is on, the leaf route enumerates each level in passes, in
+synth.lisp	130	132	defvar	*trace-steps*	3071557834659029412	2841062657746803182	When true, each step of a search is printed: the problem, the route, what the route said the
+synth.lisp	133	138	defvar	*use-size-order*	902314620181896931	4248499823869997713	When nil, the default, a term that was found ahead of its size is held and accepted like any
+synth.lisp	139	141	defvar	*strict-conditionals-only*	1265127027187625750	2293342472264391564	When true and *USE-SIZE-ORDER* is nil, hold top-level (if g a b) splits on <16-row problems
+synth.lisp	142	143	defvar	*min-determined-rows*	1547162676941835799	2848310912167117862	Least determined rows required before posing a proper determined subspace.
+synth.lisp	144	145	defvar	*min-determined-share*	4213912721991596118	1339133680790988981	Least share of determined rows required before posing a proper determined subspace.
+synth.lisp	146	147	defvar	*residual-mdl*	3263266280601801185	3244655750937720180	When true, root problems with at least *MIN-RESIDUAL-ROWS* rows track bounded-exception fits by Kraft MDL.
+synth.lisp	148	149	defvar	*min-residual-rows*	2280416733633160979	2252272456003134699	Least rows required before bounded-exception noisy-channel MDL activates.
+synth.lisp	152	153	defvar	*max-chart-size*	755623133873273689	4246585137071094904	Largest single-column scalar bottleneck size tested passively by CHART-ROUTE (2 when nil).
+synth.lisp	154	155	defvar	*use-endomaps*	1430377228238189631	1011402879111687726	When true, TABULATE-ROUTE tests cross-space AT pullbacks and well-founded (:row positions) endomaps.
+synth.lisp	156	157	defvar	*use-clique-cuts*	1272869798529486990	1800466128446606969	When true, 2-parameter sequence problems join isolated 1-parameter clique banks across quotient solvers.
+synth.lisp	158	159	defvar	*use-dual-charts*	1321758325592750149	3910046517473990968	When true, root matching-length sequence problems test invertible non-local dual charts (Phi, Psi).
+synth.lisp	160	162	defvar	*targetless-route-prior*	2257459113085682021	3510788960188236647	Unreflected prior cost multiplier for target-less routes (:FOLD without prefix rows, :AGGREGATE,
+synth.lisp	163	166	defvar	*use-prefix-fold*	2756677644327283028	179056921885457996	When true, FOLD-ROUTE detects prefix-row partial endomaps (:ROW SPACE) via GROUP-ROWS so ?STEP gets
+synth.lisp	168	171	defvar	*use-problem-memo*	1561546576822100911	1205073832629712407	Controls canonical sub-problem memoization across branches and tasks (docs/plan_v2c.md §7.4 #1,
+synth.lisp	172	174	defvar	*use-scope-order*	4149998676785391993	1536509145058174792	When true, LEAF-ROUTE ranks empirically active (:OPS . PATH) operators ahead of unused training
+synth.lisp	175	177	defvar	*use-route-policy*	1727649671527384704	935867607080815786	When true, POLICY-ROUTE-MULTIPLIER applies store-derived count multipliers from
+synth.lisp	178	180	defvar	*use-hof-routes*	3813726443025727384	2019706177978553256	When true, root problems pull target fibers backward through higher-order (:FN ...) *LIBRARY*
+synth.lisp	181	183	defvar	*use-scope-guards*	120222526049503663	1572679701996020541	When true, compiled Boolean scope guards synthesized on :PROBLEMS via self-referential SOLVE-TASK
+synth.lisp	184	185	defvar	*max-problem-memo-entries*	4488005903834068116	1584628794692111047	Maximum canonical sub-problem entries retained in a problem memo table.
+synth.lisp	186	187	defvar	*task-problem-memo*	1563222054172785783	587046839125505064	Per-SOLVE-TASK canonical problem memo table when *USE-PROBLEM-MEMO* is :TASK.
+synth.lisp	188	188	declaim	(declaim (ftype function dual-chart-route record-problem rec...	1567458710863267213	1567458710863267213	
+synth.lisp	189	197	defvar	*use-projection*	1681884856284807159	548922299935609414	Whether a problem has the route that solves it on a few cheap columns which determine its
+synth.lisp	198	222	defstruct	search-state	2430112995508104367	2430112995508104367	
+synth.lisp	224	224	defvar	*search*	3006948460483177605	2785935046248260446	The state of the search in hand: a SEARCH-STATE.
+synth.lisp	226	229	defun	ledger-in-hand	4393410296028468507	1558757107791004502	The ledger of the search in hand, or nil when there is none. A term can be checked against a
+synth.lisp	230	230	defvar	*alternates-kept*	1951820654828873242	2983716628680482336	How many alternates are kept for each class.
+synth.lisp	231	237	defvar	*finish-the-level*	3892246646713843918	758742846590300825	When true, the early comparison does not stop at the first candidate of a level that fits. It
+synth.lisp	238	248	defvar	*compare-own-level*	4063532132664062995	799352341357958475	Says when a term held under the size-order rule has the level of its own size compared for
+synth.lisp	249	252	defvar	*record*	435217424440485560	831139723129822143	When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
+synth.lisp	253	253	defvar	*stepping*	2400380310374427119	2017504880077183209	The problem whose step is in progress.
+synth.lisp	255	306	defstruct	problem	4195204089777372492	4195204089777372492	
+synth.lisp	308	309	defstruct	res-cand	2926522754026267468	2926522754026267468	
+synth.lisp	311	312	defun	library-op-p	1163626388316602625	1163626388316602625	
+synth.lisp	314	322	defun	problem-step-tag	831290181576386008	1569890414779652626	One link (construct-kind . hole-name) of P's parent chain (claim_c_reflection_plan.md §5 Phase 1.1).
+synth.lisp	324	327	defun	problem-path-chain	3849783611030207016	3849783611030207016	
+synth.lisp	329	332	defun	semantic-path-chain	726850429494161727	3375715026742399108	Strip subspace/projection (:SAME-HOLE . _) wrappers so readings and route policies transfer
+synth.lisp	334	337	defun	problem-tree-depth	467793487996601596	1146984043691274216	Number of ancestor problems above P along PROBLEM-PARENT (bounds non-binding construct chains
+synth.lisp	339	343	defun	problem-root	2370588764842062024	1423499623362430997	Root ancestor problem of P.
+synth.lisp	345	352	defstruct	shared	1193427589874492860	1193427589874492860	
+synth.lisp	354	354	defun	problem-bank	4611596660089485442	4611596660089485442	
+synth.lisp	356	361	defstruct	fit	1312252660284893876	1312252660284893876	
+synth.lisp	363	370	defstruct	route	3035437859617112864	3035437859617112864	
+synth.lisp	372	372	defun	log2	3477643512554066773	3477643512554066773	
+synth.lisp	374	377	defun	raw-value-bits	644438527081059870	644438527081059870	
+synth.lisp	379	381	defun	column-bits	2190588206366540089	400797557510093004	The bits to write COLUMN out cell by cell: what an underived column costs.
+synth.lisp	383	386	defun	elias-delta-bits	1652236536010587075	1652236536010587075	
+synth.lisp	388	388	declaim	(declaim (ftype function value-delta-bits two-mode-correctio...	815724321654337767	815724321654337767	
+synth.lisp	390	393	defun	seq-two-mode-bits	1679551070588263732	1679551070588263732	
+synth.lisp	395	398	defun	tuple-slot-delta-bits	1230785947405858389	1230785947405858389	
+synth.lisp	400	413	defun	value-delta-bits	1906803143240496770	595745275782511910	Prefix-free code length for WANT of TYPE given prediction HAVE (SPARSE-P: WANT != HAVE).
+synth.lisp	415	426	defun	two-mode-correction-bits	2673503280960239324	4262205939108235174	Kraft-valid two-mode (sparse vs. dense) quasi-metric residual code ('0'=exact, '10'=sparse, '11'=dense;
+synth.lisp	428	430	defun	correction-bits	130924434076519029	3940866687794787953	The prefix-free bits to turn COLUMN into TARGET under the Kraft two-mode quasi-metric.
+synth.lisp	452	452	defun	wanted	2882744893236518104	3474075961164222800	The variable that names the wanted value in a requirement.
+synth.lisp	454	454	defun	cell-of-class	884286322374431285	2982521746620377681	The reader for a hole on the class's own space.
+synth.lisp	456	469	defun	make-problem	3974512482189229300	3974512482189229300	
+synth.lisp	471	479	defun	note-terms-still-held	3501225485724601799	642282522164659517	For each problem of the task that ends with a term held under the size-order rule, note how
+synth.lisp	481	481	defun	problem-n	3743880825294448110	3743880825294448110	
+synth.lisp	482	482	defun	evidence-owner	4094122788094287672	4094122788094287672	
+synth.lisp	483	483	defun	closed-p	1686293854353433803	1686293854353433803	
+synth.lisp	485	490	defun	context-variables	4532655334595000019	2680618462030427568	The variables in scope at P, each with its column: the leaves of P that are variables, and
+synth.lisp	492	498	defun	row-environments	676083727652027269	4253775161560518383	For each row of P's space, the alist from the name of each variable in scope to its value
+synth.lisp	500	502	defun	pulled-leaves	1514406979703985774	2244954238648868295	LEAVES, which are columns of the space that MAP leads to, moved along MAP.
+synth.lisp	504	504	declaim	(declaim (ftype function non-constant-col-p path-scope-rank ...	1089509310340896531	1089509310340896531	
+synth.lisp	506	507	defun	iota-vector	284503405184728975	284503405184728975	
+synth.lisp	509	523	defun	eval-one-root-coord	1280452849399480952	1280452849399480952	
+synth.lisp	525	534	defun	eval-root-coords	3625001658973572129	4354012045079953632	Evaluate admitted non-replay unary scalar *LIBRARY* functions once on ROOT's N rows, keeping
+synth.lisp	536	537	defun	valid-home-map-p	3142474860990735087	3142474860990735087	
+synth.lisp	539	550	defun	ensure-problem-coords	2569392887029048496	203257189492692590	Return (TERM . COLUMN) root-evaluated unary coordinates on P's space, evaluating once on ROOT and
+synth.lisp	552	564	defun	ensure-bank	4167160514947223859	2518691505535926662	The bank of P: the one bank for P's space and leaves. A bank that the look-ahead has pruned
+synth.lisp	566	568	defun	replay-entry-name-p	55261319915140128	55261319915140128	
+synth.lisp	570	572	defun	reflected-name-p	2486182209020206971	2486182209020206971	
+synth.lisp	574	580	defun	omit-from-bank-p	2028229581340358259	2028229581340358259	
+synth.lisp	582	590	defun	problem-root-map	784971698506634201	2525003869918871606	Composed space map (:ROW ROOT-SPACE) from P's space back to (PROBLEM-ROOT P), or NIL.
+synth.lisp	592	609	defun	seed-shared-bank-leaves	3010967924430766017	3010967924430766017	
+synth.lisp	611	652	defun	new-shared-bank	3205521508033631421	3205521508033631421	
+synth.lisp	654	657	defun	active-p	690392178479972452	1103368112193167760	True while P still wants classes: neither it nor the problem it serves is closed, and it is
+synth.lisp	661	667	defun	requirement-rows	2622256001653227915	3302629803166486455	The environments on which P's requirement is evaluated: for each row, the variables in scope
+synth.lisp	669	672	defun	pull-back	3503223745729944602	3968834079167463833	The requirement of P with CONSTRUCT in its hole. CONSTRUCT has a hole of its own, and the
+synth.lisp	674	681	defun	position-starts	576624321388989539	479844506209730132	For a space with COUNTS[r] rows for each row r of its parent: where the rows of r begin.
+synth.lisp	683	694	defun	reader-under	2025613422352976129	1333408340781146914	The reader for a hole that stands under the binder of the variable INDEX, filled from a class
+synth.lisp	696	701	defun	reader-by-term	3483335588721071802	725678474109399335	The reader for a hole filled by the class's term, which is evaluated where the hole stands.
+synth.lisp	703	703	declaim	(declaim (ftype function count-try closed-p evidence-owner))	1506533849243927619	1506533849243927619	
+synth.lisp	705	719	defun	meets-requirement-p	3753902934644186162	3159150532207934749	True when the requirement of P comes out true on every row with CLASS in P's hole.
+synth.lisp	721	729	defun	satisfies-p	2514035126890331655	4470703612318422743	The reference check of a term offered to P: P's requirement, with TERM in its hole, is true
+synth.lisp	731	737	defun	solved-requirement	3213708524764865369	4344512213795569544	The requirement of the solved problem P with its solution in its hole, and with the witness
+synth.lisp	741	747	defvar	*price-by-names*	4296653752767207741	3236188463538733046	How the description of a fit is measured. When nil: by its place in the order of search, one
+synth.lisp	749	753	defvar	*name-counts*	3425928593191634194	3652041369908241160	For the measure :USE: an alist from an operator's name to the number of times that accepted
+synth.lisp	755	758	defvar	*name-prices*	1213087130265376555	2895165674455246190	For the measure :USE, while a task is solved: a hash table from each name in scope to its
+synth.lisp	760	763	defun	scope-names	1450214067224226148	4407401868896271204	The operator names a search may produce, in the order of their codes.
+synth.lisp	765	779	defun	use-prices	204678783954191231	1166682733750372385	The price in bits of each name in scope under a code built from counts of use: minus the
+synth.lisp	781	787	defun	order-library-by-counts	565948310665424669	878187887452312726	Stable-sort library NAMES by descending operator counts from COUNTS (plan §11.2 X4 arm 4 / X7).
+synth.lisp	789	801	defun	use-adjustment	756434421777846657	4521955692770045325	What pricing names by use adds to the flat code of TERM: for each application in it, the
+synth.lisp	803	809	defun	name-bits	970158569636668661	2137587021985821179	The bits of TERM's code, given the variables in scope at P. Under the measure :USE each
+synth.lisp	811	816	defun	least-bits	4597680462646730780	2504270011213794604	A lower bound on the code of any term of SIZE nodes: two bits for each node, and the price of
+synth.lisp	818	824	defun	place	3127633386276493510	3059858611458258408	The place of P's latest candidate in the order of search, which is what naming a fit found
+synth.lisp	826	836	defun	check-determined	1189621355457895366	255246662205044998	Close P as not determined by its rows once naming even an exact fit would be no shorter than
+synth.lisp	838	841	defun	count-try	2493697881606153178	2057561482356420089	Record that one more candidate was compared with the requirement of P.
+synth.lisp	843	844	defun	mark-problem-reason	3193529633141814881	3193529633141814881	
+synth.lisp	846	848	defun	refute-problem-by-words	2696394137828203018	4303621670272162388	Close P as refuted by universal word invariants.
+synth.lisp	850	851	defun	top-conditional-p	1240775455148773891	1240775455148773891	
+synth.lisp	853	857	defun	conditional-term-p	4157950461562435614	4157950461562435614	
+synth.lisp	859	860	defun	effective-fit-size	1535848802067640057	1535848802067640057	
+synth.lisp	862	866	defun	max-row-exceptions	773909245079538870	773909245079538870	
+synth.lisp	868	871	defun	row-cell-diffs	3973448992601468332	3973448992601468332	
+synth.lisp	873	874	defun	clean-rows-equal-p	2701816375118756477	2701816375118756477	
+synth.lisp	876	896	defun	record-residual-candidate	1789818561624295740	1789818561624295740	
+synth.lisp	898	909	defun	compare-problem-candidate	1260683611551607760	1260683611551607760	
+synth.lisp	911	922	defun	note-near-miss	4475994725735366645	2746659897200004842	A small class that does not denote the target of P may still be the best description of it
+synth.lisp	924	924	defun	held-term	2840720344996946668	2840720344996946668	
+synth.lisp	926	934	defun	rule-size	1296842349058840363	2721246697790324432	The size of the held term FIT for the size-order rule: FIT-SIZE when supplied, by *SIZE-MEASURE*
+synth.lisp	936	943	defun	set-confirm-limit	1916063776865649904	1786911156144565284	A held term is confirmed for as long again as it took to find: until P's SPENT has grown by
+synth.lisp	945	949	defvar	*min-macro-conditional-evidence*	1863211001900193477	2992151802931950772	Minimum evidence margin in bits (Bayes factor >= 2^16 under a 1-bit 2-mode Kraft code,
+synth.lisp	951	955	defun	has-exploded-ancestor-p	2563139690481251746	3300324470796124364	True when P's space (or an ancestor of P) was produced by EXPLODE over sequence positions,
+synth.lisp	957	976	defun	macro-conditional-supported-p	2451388249331417999	2007045152629914917	True when a conditional clears *MIN-MACRO-CONDITIONAL-EVIDENCE* bits against independent task
+synth.lisp	978	984	defun	needs-strict-conditional-p	3273412301455923383	3273412301455923383	
+synth.lisp	986	988	defun	blocking-held-p	3629263340428960017	3629263340428960017	
+synth.lisp	990	1023	defun	offer	1939190269708810785	3842885516023978639	Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
+synth.lisp	1025	1032	defun	finalize	3010016765698267734	3010016765698267734	
+synth.lisp	1036	1042	defun	relax-op-type-reach	320438503730569680	320438503730569680	
+synth.lisp	1044	1066	defun	type-reach	3640908066100172044	3634274115533219503	For each type, the least further cost that turns a term of that type into a term of type
+synth.lisp	1068	1084	defun	producible-p	1220815442641581569	1477026016703819448	True when some term of BANK can have TYPE: a class of the bank has it, a constant that is
+synth.lisp	1086	1107	defun	install-lookahead	3935958999692649285	2533327922145741400	Bound the rest of the enumeration of P's bank by the sizes of the terms held.
+synth.lisp	1111	1119	defun	small-bool-masks	4440693026269935773	3578668156018498886	Bitmasks (GM . CLS) for size-<=4 Boolean classes on row-sufficient (>=16-row) problems.
+synth.lisp	1121	1131	defun	find-overlap-guard	1500497966102367706	3473548265407513411	Return (VALUES GUARD-CLS SWAP-P CHECKED) when some small Boolean guard separates NOT-B from NOT-A
+synth.lisp	1133	1148	defun	try-overlap-splits	700265419703840570	3757715752538440622	Check overlapping branch pairs (MASK, OTHER) against SMALL-BOOLS; returns work spent.
+synth.lisp	1150	1158	defun	collect-partial-fit-masks	1984049333522155895	1984049333522155895	
+synth.lisp	1160	1162	defun	lookup-mask-guard	1372059675628850805	1372059675628850805	
+synth.lisp	1164	1175	defun	step-split-mask	2842639882421541320	2842639882421541320	
+synth.lisp	1177	1200	defun	find-split	2042757916187026704	2309057836072817488	The smallest conditional (if g a b) that denotes the target of P, with g, a and b classes of
+synth.lisp	1204	1229	defun	read-class	1800154613279512137	716992847322983349	The oldest class of P's bank that SOLVER's reading, with P's target for the result, reads as
+synth.lisp	1231	1253	defun	try-one-inverse	1951499982754020605	1951499982754020605	
+synth.lisp	1255	1260	defun	try-inverses	3094013892167244989	1826108557059925326	For the new CLASS k of P's bank and each solver of an operator f: probe the inverse column and
+synth.lisp	1264	1277	defun	constant-offset	4527829365716071080	2574841253224687395	The integer d with TARGET = COLUMN + d in every cell, for columns of integers or of integer
+synth.lisp	1279	1284	defun	constant-scale	3432580299367416474	1086635012026213715	The integer k with TARGET = COLUMN * k in every cell of two columns of integers, or nil.
+synth.lisp	1286	1294	defun	elementwise-difference	598582624890577205	2761367741382290218	The column of sequences TARGET - COLUMN, element by element, or nil where lengths differ.
+synth.lisp	1296	1296	defun	literal-bits	2093057529674898182	2093057529674898182	
+synth.lisp	1298	1305	defun	corrected-residual-term	1535031712505192972	1535031712505192972	
+synth.lisp	1307	1328	defun	seq-residual-proposals	895887263845996839	895887263845996839	
+synth.lisp	1330	1353	defun	residual-proposals	2328393876316638557	2684706509870641842	The decode row for the new CLASS m, a candidate that does not denote P's target.
+synth.lisp	1355	1361	defun	binder-free-p	3588323610340602565	2875807885708928412	True when TERM holds no lambda. Bound variables are named by their depth, so only such a term
+synth.lisp	1363	1372	defun	row-offsets	813636211368670847	1676532710663444316	For a column of integer sequences each of whose rows repeats one integer: the column of those
+synth.lisp	1376	1392	defun	predicted-level-cost	4289786200713928273	1595230919720369946	What enumerating the next level of the bank will cost: its candidates, counted from the classes
+synth.lisp	1394	1394	declaim	(declaim (ftype function entry-admitted-on-root-p))	880179811330342361	880179811330342361	
+synth.lisp	1396	1405	defun	path-scope-rank	2083533505696043354	1012997408404857528	0 when OP is empirically active at P's semantic path (or in *GRAMMAR* / added after reflection), else 1.
+synth.lisp	1407	1412	defun	order-ops-for-problem	1612167884856707284	1868178634636023977	Stable-sort OPS so empirically active *LIBRARY* operators come before reserve-deferred
+synth.lisp	1414	1755	defun	leaf-route	2347811865008643701	3976231629980800607	The route that looks for P's term among the classes of P's bank. The bank may be shared: a
+synth.lisp	1757	1765	defun	problem-lower-bound	182657865974578118	3835741206145285008	A lower bound on the size of P's solution: its size when P is solved, and otherwise the least
+synth.lisp	1767	1793	defun	sub-route	3101014788431543925	2485544872658721835	A route of P that works through one sub-problem. OVERHEAD is the size of the construct around
+synth.lisp	1795	1795	defun	bound-var	3504317678963881056	3504317678963881056	
+synth.lisp	1796	1796	defun	values-only-p	1912486713871751589	1912486713871751589	
+synth.lisp	1798	1801	defun	min-group-size>=2-p	3211782923866872264	3211782923866872264	
+synth.lisp	1805	1812	defun	solve-map-subproblem	3504753173800518955	3504753173800518955	
+synth.lisp	1814	1823	defun	oob-mode-value	1353467144019967783	2922802135568140868	Return (VALUES MODE-VAL ALL-EQUAL-P ANY-OOB-P) on positions where CCOL falls outside XS-POS
+synth.lisp	1825	1836	defun	pullback-column-for	2765130326571960695	2756338627983030021	Pull XS-POS along index column CCOL: returns (VALUES PULLED-COL EXACT-P OOB-FILL OOB-CONST-P),
+synth.lisp	1838	1852	defun	solve-oob-pad-hole	4169114877834499209	3893450313100146943	Solve the fallback hole ?PAD of (TRY (AT xs c) ?PAD) on the subspace of out-of-bounds positions
+synth.lisp	1854	1888	defun	try-one-pullback	3889319968251881694	3889319968251881694	
+synth.lisp	1890	1896	defun	try-cross-space-pullbacks	1716591039376986445	1716591039376986445	
+synth.lisp	1898	1905	defun	find-endomap-stride	221459678321521996	221459678321521996	
+synth.lisp	1907	1920	defun	build-endomap-elem	1170942120424919691	1170942120424919691	
+synth.lisp	1922	1957	defun	try-one-endomap	3539464652936834215	3539464652936834215	
+synth.lisp	1959	1964	defun	try-position-endomaps	4414881925283146149	4414881925283146149	
+synth.lisp	1966	1968	defun	int-problem-coords	3073057377122024080	3073057377122024080	
+synth.lisp	1970	1989	defun	try-tabulate-maps	2689263885225448508	2689263885225448508	
+synth.lisp	1991	1995	defun	library-has-seq-ops-p	770508891691832643	770508891691832643	
+synth.lisp	1997	2065	defun	tabulate-route	2895591339999526140	135165801066997155	(tabulate ?n (lambda (i) ?e)): the length on this space, the element on the space of the
+synth.lisp	2069	2083	defun	construct-fiber	1127891459054248267	3267580201956345479	Group CANDIDATES on an exploded space (mapped back by HOME to 0..N-1) whose evaluated VALUES
+synth.lisp	2085	2093	defun	index-fiber	3562272263358892910	2290187778711585549	The fibre of (AT xs ?j) on SPACE: both the index-route guard and its determined wanted column.
+synth.lisp	2095	2099	defun	left-monotone-positions	2020531972039237972	2020531972039237972	
+synth.lisp	2101	2116	defun	order-fiber	1409559006581183563	455725349610391697	Propagate monotone order bounds [L[s], R[s]] for matching SHORT across positions 0..|LONG|-1
+synth.lisp	2118	2120	defun	kept-positions	1311794201941651215	2416660119405399704	Fibre of (GATHER long (WHERE (LENGTH long) ...)) for SHORT: NIL when empty, or T/NIL/*NONE* per position.
+synth.lisp	2122	2125	defun	active-vbundle-full-mask	877932287627069463	877932287627069463	
+synth.lisp	2127	2159	defun	select-route	1004355036150238008	2851983728293716381	(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS: ?keep on the
+synth.lisp	2161	2172	defun	determined-problem	790207135147171701	2711081791105075987	The problem for a hole that its requirement determines on some rows of SPACE. WANTED holds the
+synth.lisp	2174	2190	defun	probe-determined-alternates	1861501554864074266	2569621581774264824	When a determined fibre has >= *MIN-DETERMINED-ROWS* rows (< *MIN-DETERMINED-SHARE* of SPACE),
+synth.lisp	2192	2203	defun	supported-determined-problem	1495999084350150676	2555471031388324983	Pose DETERMINED-PROBLEM when every row is determined, or when a proper subspace has at least
+synth.lisp	2205	2213	defun	offer-determined	2386227517518727655	1593318885404861652	Offer P the TERM built on the solution of SUB, which DETERMINED-PROBLEM made for a hole on
+synth.lisp	2215	2239	defun	aligned-route	261669275513293135	2380603625418490770	(gather xs (where (length xs) (lambda (j) ?keep))) for the sequence leaf XS, using the order
+synth.lisp	2241	2270	defun	where-route	81162083966476745	2171179705959623868	(where (length xs) (lambda (j) ?keep)) for the sequence leaf XS, taking its exact boolean
+synth.lisp	2272	2287	defun	where-empty-fallback-term	120137740761456413	3428531412207123739	Synthesize the empty-match fallback term F on OOB-ROWS (rows where TARGET lies outside 0..LEN-1):
+synth.lisp	2289	2306	defun	where-boundary-fallback	3354988453033551047	396623262945774999	Validate TARGET as a non-trivial :FIRST or :LAST index of (WHERE (LENGTH xs) ...) with arbitrary
+synth.lisp	2308	2349	defun	where-index-route	2292611795859452642	2567169924907085974	Synthesize first or last matching index of (WHERE (LENGTH xs) (lambda (j) ?keep)) via its
+synth.lisp	2353	2356	defun	only-position	3581708664422435823	2665997061630435122	The position of XS that holds Y when one alone does, and NONE otherwise (via INDEX-FIBER).
+synth.lisp	2358	2386	defun	index-route	2197157241885234987	1101407562508102672	(at xs ?j) for the sequence leaf XS, taking its determined wanted column from INDEX-FIBER
+synth.lisp	2390	2479	defun	scan-route	904803609806496202	2243971005350575255	(scan ?init (lambda (acc x) ?step) xs) for the sequence leaf XS, which is as long as the output
+synth.lisp	2483	2493	defun	probe-values	3982176639465171700	1746457692426380827	Values of TYPE on which to try a step function's accumulator: a few made up, and the ones
+synth.lisp	2495	2520	defun	prefix-fold-endomap	3724316225384315097	2065284170481429584	Detect a partial prefix endomap PREV-ROW : (:ROW SPACE) via store GROUP-ROWS where XS[PREV-ROW[r]]
+synth.lisp	2522	2552	defun	make-prefix-fold-step	1660488951509570552	4259825599608368985	Pose ?STEP on the prefix-linked subspace of P with observed (ACC, X) -> TARGET[r] when
+synth.lisp	2554	2563	defun	make-prefix-fold-start	1800506099929835754	4078910961740096625	Pose ?INIT across all rows of P with P's full baseline (matching SCAN-ROUTE MAKE-START so a single
+synth.lisp	2565	2576	defun	seed-fold-singleton-mask	2561199697417220286	2561199697417220286	
+synth.lisp	2578	2617	defun	make-probe-grid-fold	2823129253358200670	963329301192478331	Target-less probe-grid FOLD subproblem (the 100% fallback when no prefix endomap solves P).
+synth.lisp	2619	2679	defun	fold-route	2145108609937770456	4181379283552939750	(fold ?init (lambda (acc x) ?step) xs) for the sequence leaf XS. When P's rows contain prefix
+synth.lisp	2683	2688	defun	unary-pullback-target-mask	2441819461875730577	4049472595765616036	Coarse VBUNDLE preimage bitmask vector for unary OP against TARGET, or NIL (§4.5 Step 4b).
+synth.lisp	2690	2700	defun	aggregate-preimage-status	2873060150570763198	3230140690264519082	Check whether (:AGGREGATE NAME) over TABULATE lengths COUNTS can reach TARGET (§4.5 Step 4b).
+synth.lisp	2702	2710	defun	aggregate-functions	3321026182380668910	3443244934634335579	The library functions in scope that take one sequence of ELEMENT-TYPE to RESULT-TYPE,
+synth.lisp	2712	2740	defun	aggregate-route	4013895699283340215	353608430231916693	(NAME (tabulate COUNT (lambda (i) ?e))): ?e is not observed, so each element class on the
+synth.lisp	2744	2777	defun	tuple-route	56443952999052186	3128004139033128289	(tuple ?s0 ?s1): one requirement for each slot.
+synth.lisp	2781	2781	defun	place-name	267761694335662368	267761694335662368	
+synth.lisp	2782	2782	defun	place-var	207219465404801434	207219465404801434	
+synth.lisp	2784	2788	defun	place-var-p	1905134124956232595	571852069142532181	True when V is a parameter-anonymized placeholder variable ($0, $1, ...).
+synth.lisp	2790	2799	defun	injective-place-bindings	3970056183683042318	880166466064449025	Injective type-compatible substitutions mapping PLACES ($0, $1, ...) into ROOT-VARS.
+synth.lisp	2801	2815	defun	dedup-chart-classes	1603227907105255519	4031727802761984166	Deduplicate chart classes by (type, col-hash, col=), keeping the smallest AST representative
+synth.lisp	2817	2818	defun	non-constant-col-p	2388955896686536064	2388955896686536064	
+synth.lisp	2820	2830	defun	valid-chart-groups-p	4451914585105120809	194630660179308524	Information-theoretic group compression and DEPENDENCY = 1 gate for CHART-ROUTE.
+synth.lisp	2834	2844	defun	match-entry-probe-cols	13451478742414893	13451478742414893	
+synth.lisp	2846	2851	defun	eval-hof-probe-on-root	235226887780269074	235226887780269074	
+synth.lisp	2853	2872	defun	eval-entry-probe-on-root	2828792536342708427	3262734916930928252	Evaluate ENTRY once on ROOT's leaves (binding any missing scalar parameter to default 1 / T) to
+synth.lisp	2874	2889	defun	problem-guard-features	3834770342398693796	2873511415836059423	12-Boolean row-permutation-invariant profile of ROOT with respect to ENTRY, matching
+synth.lisp	2891	2900	defun	entry-admitted-on-root-p	69067538215935072	1727240144999281074	Evaluate NAME's compiled Stage 3 scope guard once per ROOT problem (cached on PROBLEM-GUARDS).
+synth.lisp	2902	2907	defun	chart-triples	2250179446533135394	2250179446533135394	
+synth.lisp	2909	2912	defun	cheap-chart-classes	470292689191861968	470292689191861968	
+synth.lisp	2914	2921	defun	consider-chart-tuple	1284507346205658587	1284507346205658587	
+synth.lisp	2923	2927	defun	local-position-index-leaf	3467506003220243014	3467506003220243014	
+synth.lisp	2929	2952	defun	position-element-partners	3233160369318860707	806448247217559515	Unconditional (AT XS V0) and root-coordinate sequence accesses (AT XS (F XS)) on exploded position
+synth.lisp	2954	2963	defun	coord-order-classes	2706244467736428269	2706244467736428269	
+synth.lisp	2965	2978	defun	position-coord-classes	4159213704965483420	4153217727752963265	Root-evaluated *LIBRARY* coordinates and their local position orderings (< V0 RC), (< RC V0),
+synth.lisp	2980	2994	defun	determining-coord-chart	2668055824232088977	2668055824232088977	
+synth.lisp	2996	3008	defun	determining-chart-level2	3757464814512020719	3757464814512020719	
+synth.lisp	3010	3022	defun	determining-chart	2981629571279953637	597408926518257825	Find the coarsest supported chart (size-<=2 projection + root-evaluated *LIBRARY* coordinate
+synth.lisp	3024	3040	defun	projected-problem	3050078182484951883	2347600151324854317	P on the space of the COUNT groups of rows that agree on CLASSES, with those classes as the
+synth.lisp	3042	3042	defun	leaf-route-of	1944266588752885741	1944266588752885741	
+synth.lisp	3044	3048	defun	defer-behind-leaf-cost	334358074841654879	334358074841654879	
+synth.lisp	3050	3085	defun	chart-route	3341177667774789431	3035647913813580110	Unified coordinate-chart & sufficient-statistic bottleneck route (:PROJECT). Checks level-2 base
+synth.lisp	3089	3090	defun	term-mentions-var-p	3507757805256354006	3507757805256354006	
+synth.lisp	3092	3096	defun	eval-on-space	2052776851512145125	1516414815577890510	Evaluate TM on SPACE using VCOLS = ((SYM . COL) ...), charging LEDGER (:CHART).
+synth.lisp	3098	3107	defun	simplify-spine-term	2881535774172374803	4076014356639608713	Reduce (LENGTH (TABULATE N _)) -> N and (LENGTH (SCAN _ _ XS)) -> (LENGTH XS) after AST unfolding.
+synth.lisp	3109	3109	defvar	*law-solvers*	1553739286027356287	1553739286027356287	
+synth.lisp	3111	3121	defun	find-spine-solver	634799159503456635	2229442359136984300	Return (VALUES SOLVER INNER KNOWN-BINDINGS) when an algebraic solver in *SOLVERS* or *LAW-SOLVERS*
+synth.lisp	3123	3141	defun	unfold-hof-spine	348357204602283519	1611042187845004287	Unfold non-primitive *LIBRARY* entries along F-VAR's spine up to DEPTH 3, alpha-renaming inner
+synth.lisp	3143	3151	defun	seq-spine-lengths	2384126802306522836	356355955439813581	Infer row sequence lengths on SPACE for an F-VAR-bearing sequence spine TM.
+synth.lisp	3153	3161	defun	hof-entry-spec	2783003829196228401	2235464544745989874	When ENTRY is an in-scope 1-function-parameter, <=2-data-parameter HOF *LIBRARY* entry,
+synth.lisp	3163	3163	declaim	(declaim (ftype function pull-hof-node))	1791590741502981198	1791590741502981198	
+synth.lisp	3165	3174	defun	hof-det-subspace	4254062215494646679	4254062215494646679	
+synth.lisp	3176	3209	defun	pull-hof-call	2723787033326734727	2485907868705932322	Base case of PULLBACK-AST-FIBER at (CALL F A_1 ... A_K): quotient determined rows via GROUP-ROWS
+synth.lisp	3211	3214	defun	step-hof-exploded	845666388986936218	845666388986936218	
+synth.lisp	3216	3221	defun	valid-hof-lengths-p	1051658721029869220	1051658721029869220	
+synth.lisp	3223	3228	defun	hof-row-fiber	2451556808639297436	2451556808639297436	
+synth.lisp	3230	3253	defun	pull-hof-seq	361934233656005768	361934233656005768	
+synth.lisp	3255	3275	defun	pull-hof-at	3947988855289568433	3947988855289568433	
+synth.lisp	3277	3299	defun	pull-hof-scan	2871077755436404553	2871077755436404553	
+synth.lisp	3301	3321	defun	pull-hof-solver	2849949700585450320	2849949700585450320	
+synth.lisp	3323	3338	defun	pull-hof-node	829572767659003610	829572767659003610	
+synth.lisp	3340	3362	defun	pullback-ast-fiber	1625583900379857735	495639264868376183	Pull P's target column backward through higher-order *LIBRARY* ENTRY's execution graph without
+synth.lisp	3364	3371	defun	active-hof-entries	695067754670001963	695067754670001963	
+synth.lisp	3373	3374	defun	has-hof-entries-p	4458413081032184137	4458413081032184137	
+synth.lisp	3376	3414	defun	hof-library-route	188165667180773613	3569828356418353646	Top-down search route synthesized automatically from higher-order (:FN ...) *LIBRARY* entries via
+synth.lisp	3418	3424	defun	prefix-trunc-col	3840516713752291215	3840516713752291215	
+synth.lisp	3426	3427	defun	zero-vec-col-p	3190168060490177482	3190168060490177482	
+synth.lisp	3429	3438	defun	eval-qsolver-col	1105207186044375999	2643100409934381900	Evaluate quotient solver ANS (over K and C) row by row via EV, stopping at the first fault.
+synth.lisp	3440	3452	defun	verify-clique-pair	3356602982664813952	3356602982664813952	
+synth.lisp	3454	3457	defun	term-app-count	2510353318774853947	2510353318774853947	
+synth.lisp	3459	3474	defun	make-clique-bank	3762388186365698760	3762388186365698760	
+synth.lisp	3476	3488	defun	cached-qsolver-col	1967155511783267952	1967155511783267952	
+synth.lisp	3490	3493	defun	try-clique-entry	1024141446582426479	1024141446582426479	
+synth.lisp	3495	3505	defun	join-clique-qsolver	2694058971959683080	2694058971959683080	
+synth.lisp	3507	3572	defun	clique-route	1289812324863422178	4378878445031030321	Cut two sequence parameters into isolated 1-parameter banks B({p0}), B({p1}) and join across
+synth.lisp	3576	3582	defun	sequence-leaves	1264370660489621299	1264370660489621299	
+synth.lisp	3584	3589	defun	add-root-reorient-routes	3358645630051991720	3358645630051991720	
+synth.lisp	3591	3605	defun	dominant-pad-cell	2098254896824698255	2148276491494659450	Identify the dominant background/padding value across sequence column TARGET when one cell
+synth.lisp	3607	3621	defun	unique-monotone-witness	3043148772797370385	2171710831253678846	When every row's non-PAD output subsequence embeds into XCOL in a unique strictly increasing way
+synth.lisp	3623	3631	defun	complement-split-term	2734228288113643461	1215651560190197170	When SOL is (IF G TH EL) synthesized on determined subspace SUB, return the complementary split
+synth.lisp	3633	3673	defun	pullback-witness-route	2642942876832736953	10050290711016493	(tabulate (length xs) (lambda (i) (try (at xs ?c) pad))) when ORDER-FIBER uniquely determines
+synth.lisp	3675	3682	defun	add-witness-sequence-routes	3356691816368005033	3356691816368005033	
+synth.lisp	3684	3687	defun	make-lazy-unnest	1553833038679490463	1553833038679490463	
+synth.lisp	3689	3711	defun	add-sequence-routes	2031505172289894868	2031505172289894868	
+synth.lisp	3713	3737	defun	add-scalar-routes	3776510952342729897	3776510952342729897	
+synth.lisp	3739	3760	defun	make-routes	638328778481978740	755295038999809332	The routes for P: a short fixed list keyed on the type of the hole, using CONSTRUCT-FIBER and
+synth.lisp	3762	3762	defun	open-routes	1599816743002241883	1599816743002241883	
+synth.lisp	3764	3764	declaim	(declaim (ftype function policy-route-multiplier))	4126354175845851006	4126354175845851006	
+synth.lisp	3766	3774	defun	policy-confirm-cap	1225611406460981702	1225611406460981702	
+synth.lisp	3776	3784	defun	live-routes	4530780419496534353	4523021385860018046	The routes of P that may be stepped next.
+synth.lisp	3786	3789	defun	smaller-terms-ruled-out-p	1703906324762952407	4601571408152382125	True when P's leaf route has enumerated every size below that of the term HELD.
+synth.lisp	3791	3807	defun	settle	2873614974569162793	2460832289711673452	Close P if no route is left that could change its answer: accept the held term, or mark P exhausted.
+synth.lisp	3809	3814	defun	confirming-under-policy-p	2907088650224713481	4498645255201386732	True while P holds a non-strict fit awaiting confirmation under route deferral or target-less prior.
+synth.lisp	3816	3822	defun	lookup-route-policy	1887861863059386301	1887861863059386301	
+synth.lisp	3824	3837	defun	policy-route-multiplier	3021843173743628996	1472454229615150327	Store-derived Simon-Kadane route multiplier for R on P (claim_c_audit.md §6 Step 2; second audit
+synth.lisp	3839	3848	defun	effective-route-cost	2571523560800530404	671395676745329672	Predicted step cost of route R on P, scaled by POLICY-ROUTE-MULTIPLIER (Simon & Kadane 1975).
+synth.lisp	3850	3862	defun	problem-next-cost	2712429754693964943	1166421721782407924	The predicted cost of the cheapest next step anywhere under P.
+synth.lisp	3866	3866	defstruct	memo-key	401813793349617868	401813793349617868	
+synth.lisp	3867	3867	defstruct	memo-entry	3651294889723482740	3651294889723482740	
+synth.lisp	3869	3872	defun	active-problem-memo-table	2152365856543809472	2152365856543809472	
+synth.lisp	3874	3874	defun	memo-var-name	1320178761870546435	1320178761870546435	
+synth.lisp	3875	3875	defun	memo-var	912285578781270370	912285578781270370	
+synth.lisp	3877	3880	defun	memo-var-p	3800129309981372576	3800129309981372576	
+synth.lisp	3882	3888	defun	templatize-term-ast	3843374373357990026	3843374373357990026	
+synth.lisp	3890	3895	defun	templatize-by-leaves	4369095539946377252	2665735134505621943	Replace exact occurrences of P's LEAF-TERMS in TERM with positional (%M0, %M1, ...) placeholders.
+synth.lisp	3897	3908	defun	instantiate-by-leaves	4276095602176542198	2093178824462000507	Rehydrate a memoized leaf template SEXP against P's actual LEAF-TERMS in active scope.
+synth.lisp	3910	3917	defun	memoizable-problem-p	2056784235354005292	2056784235354005292	
+synth.lisp	3919	3924	defun	canonical-problem-row-order	356174983016628756	1497288941882094043	Permutation of 0..N-1 sorting rows lexicographically by ALL-COLS under CANONICAL-CELL<.
+synth.lisp	3926	3938	defun	build-problem-memo-key	738499587020936826	738499587020936826	
+synth.lisp	3940	3942	defun	memo-keys-equal-p	2707476124701533722	2707476124701533722	
+synth.lisp	3944	3967	defun	try-problem-memo	944004434561281449	1607917841398801451	Check the active problem memo before creating P's routes; returns T when P closed from memo.
+synth.lisp	3969	3989	defun	store-problem-memo	1785576500776508941	3519327460095459107	Record P's settled outcome (:SOLVED, :UNDETERMINED, or complete :EXHAUSTED) in the problem memo.
+synth.lisp	3991	4020	defun	execute-route-step	823047791254353175	823047791254353175	
+synth.lisp	4022	4044	defun	step-problem	482095062493792840	1290468948310200450	Take the one step under P that is predicted to be cheapest, within BUDGET. The first step
+synth.lisp	4046	4054	defun	advance	39923330723806392	1976498910285793352	Spend up to BUDGET on P, one cheapest step at a time, in the search in hand (*SEARCH*).
+wake.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+wake.lisp	15	17	defvar	*use-wake*	3411626569780412287	2767020883832345884	When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
+wake.lisp	19	19	defconstant	+kw-wild+	1486975449797324628	1486975449797324628	
+wake.lisp	20	20	defconstant	+kw-uncomputed+	3909839282789583285	3909839282789583285	
+wake.lisp	21	21	defconstant	+kw-max-bucket+	1835620162902342839	1835620162902342839	
+wake.lisp	23	42	defstruct	vbundle	4088790294869920494	4088790294869920494	
+wake.lisp	44	46	defstruct	kw-aim	4070392824154553548	4070392824154553548	
+wake.lisp	48	49	defstruct	kw-catch	900048297503292466	900048297503292466	
+wake.lisp	51	65	defstruct	kw-state	3670911436401454055	3670911436401454055	
+wake.lisp	69	70	defun	kw-charge	1956893050096897339	1956893050096897339	
+wake.lisp	72	74	defun	kw-cls-h	821576597198814166	821576597198814166	
+wake.lisp	76	77	defun	kw-grow-vec	4233555531133579882	4233555531133579882	
+wake.lisp	79	81	defun	kw-kind-idx	2878050107320220610	2463878194326339288	Dynamic slot index of concrete TYPE in VB-TYPES, or NIL (§4.5 Step 4a).
+wake.lisp	83	84	defun	kw-type-indices	3969034717594229055	3969034717594229055	
+wake.lisp	86	91	defun	kw-nondegenerate-vbundle-p	2198440705847413382	229063636951353113	True when VB has (> (VB-TOTAL VB) 4) or at least one multi-state non-:BOOL partition (§4.5 4a).
+wake.lisp	93	97	defun	kw-vbundle-type-info	626485115013413722	4323369596184132104	Return (VALUES FULL-MASK KIND MERGED-SIZE) for TYPE in nondegenerate VB, or NIL.
+wake.lisp	99	99	defvar	*kw-atom-eval-cache*	471870762018690803	471870762018690803	
+wake.lisp	101	109	defun	kw-atom-eval	3189609762178149449	3189609762178149449	
+wake.lisp	111	120	defun	kw-cell-label	3679449419625202146	1126327152585846819	Evaluate learned words of KIND on CELL; returns (VALUES MERGED-STATE-ID VM-CELLS).
+wake.lisp	122	125	defun	kw-build-atom-col	2113967010548198706	2113967010548198706	
+wake.lisp	127	132	defun	kw-pack-row-atoms	3987087755102920487	3987087755102920487	
+wake.lisp	134	147	defun	kw-build-kind-tuples	2370440229395189273	2370440229395189273	
+wake.lisp	149	153	defun	kw-place-pool-val	1285870278632269630	1285870278632269630	
+wake.lisp	155	167	defun	kw-sample-op-obs	2016418053965996669	2016418053965996669	
+wake.lisp	169	179	defun	kw-sample-grammar-obs	3433838266276663244	3433838266276663244	
+wake.lisp	181	190	defun	kw-record-binary-obs	251880164193276080	251880164193276080	
+wake.lisp	192	198	defun	kw-record-unary-atoms	3308855898641851470	3308855898641851470	
+wake.lisp	200	211	defun	kw-record-unary-obs	2856324672067330964	2856324672067330964	
+wake.lisp	213	220	defun	kw-record-obs	4299381328548113154	4299381328548113154	
+wake.lisp	222	227	defun	kw-out-atom-masks	1641865992975867867	1641865992975867867	
+wake.lisp	229	234	defun	kw-expand-atom-bits	4313679696829495126	4313679696829495126	
+wake.lisp	236	245	defun	kw-unary-atom-mask	298728497376210192	298728497376210192	
+wake.lisp	247	268	defun	kw-compile-unary-edge	1285695128140275385	1285695128140275385	
+wake.lisp	270	280	defun	kw-pair-mask	3476257563241752638	3476257563241752638	
+wake.lisp	282	305	defun	kw-compile-binary-edge	3782002694026112894	3782002694026112894	
+wake.lisp	307	317	defun	kw-select-atoms	2410748371986750336	2410748371986750336	
+wake.lisp	319	327	defun	kw-index-edges	3545801841226503317	3545801841226503317	
+wake.lisp	329	333	defun	kw-compute-offsets	4205119107251690244	4205119107251690244	
+wake.lisp	335	337	defun	kw-sym-kind	648438300001454210	648438300001454210	
+wake.lisp	339	345	defun	kw-seed-extra-pool	2633836335088306230	2633836335088306230	
+wake.lisp	347	365	defun	kw-seed-vbundle-pools	765050012142194339	765050012142194339	
+wake.lisp	367	444	defun	build-vbundle	1672539989575008426	4606214921423844242	Construct a dynamically typed learned-word VBUNDLE (§4.5 Steps 4a & 4b).
+wake.lisp	446	452	defun	kw-extend-type-words	1246019340728418089	1246019340728418089	
+wake.lisp	454	479	defun	kw-vbundle-for-bank	2126523347833245309	2600665206800617276	Lazily extend VB with type slots, words, and verb-table edges for any concrete types or newly
+wake.lisp	483	493	defun	kw-relax-mask	4201640167227592330	4201640167227592330	
+wake.lisp	495	504	defun	kw-fw-binary	4587667827968426556	4587667827968426556	
+wake.lisp	506	519	defun	kw-fw-expand-node	4274188090529949563	4274188090529949563	
+wake.lisp	521	540	defun	kw-forward-dp	2930134623523564269	2930134623523564269	
+wake.lisp	542	550	defun	kw-bw-binary	4043333845548846983	4043333845548846983	
+wake.lisp	552	564	defun	kw-bw-expand-node	4015304873640738644	4015304873640738644	
+wake.lisp	566	593	defun	kw-backward-dp	818153913325090254	979067577011767508	Bitmask-seeded backward Knuth (1977) shortest-hyperpath pass for exact or coarse set-valued
+wake.lisp	597	602	defun	kw-class-ancestors	4385263842416555348	4385263842416555348	
+wake.lisp	604	606	defun	kw-play-col	1439169054330188132	1439169054330188132	
+wake.lisp	608	634	defun	kw-build-one-play-bank	1671674739658271967	1671674739658271967	
+wake.lisp	636	641	defun	kw-make-play-banks	2674721605062125837	4557249487500726682	Build 12 synthetic play banks (9 unary, 3 multi-leaf; 4 rows) for Step 4c's replay judge.
+wake.lisp	643	655	defun	kw-verify-play-loss-zero	352731440489717437	352731440489717437	
+wake.lisp	657	665	defun	kw-score-one-play-aim	3864538654765886904	3864538654765886904	
+wake.lisp	667	685	defun	kw-judge-replay-words	4398357315157313251	982284751638492842	Replay WAKE's own KW-JUDGE-CLASS-ROWS across PBANKS; returns (kept+4*label_cells)/tbase if loss = 0.
+wake.lisp	687	695	defun	kw-pick-next-replay-word	4282926461441570089	4282926461441570089	
+wake.lisp	697	730	defun	kw-choose-replay-words	547522267571127043	1855747895088782752	Select up to MAX-WORDS sequence/integer words via 12-bank Knuth replay (loss = 0; §4.5 Step 4c).
+wake.lisp	734	740	defun	kw-eval-slot	4359305154402635349	4359305154402635349	
+wake.lisp	742	750	defun	kw-class-row-label	3464457271556836613	3464457271556836613	
+wake.lisp	752	760	defun	kw-target-row-mask	4113508300910845068	2070408023960414472	Bitmask of admissible target macrostates on row R for AIM (§4.5 Step 4b).
+wake.lisp	762	766	defun	kw-row-preimage-mask	4217424542107473789	4217424542107473789	
+wake.lisp	768	786	defun	kw-unary-preimage-masks	822860740785225829	2214769090064322487	Pull concrete TARGET backward through unary OP's preimage table (and per-length observations
+wake.lisp	788	809	defun	kw-expected-h	4100891494743732972	1276525270015653126	Estimate net expected multi-step Knuth distance E[H] across sampled probe pairs on VB, scaled by
+wake.lisp	811	827	defun	kw-init-leaf-meta	1386986751704407457	1386986751704407457	
+wake.lisp	829	849	defun	kw-wild-bounds	4484382781209730679	2434757868771510575	Exact zero-word-evaluation type-and-arity Knuth bounds per type slot RK when a row's coarse
+wake.lisp	851	874	defun	kw-row-step-d	1977070263400335690	1977070263400335690	
+wake.lisp	876	883	defun	kw-pack-bounds	1344455633501237483	1344455633501237483	
+wake.lisp	885	897	defun	kw-probe-op-bounds	2131548187339539473	2131548187339539473	
+wake.lisp	899	926	defun	kw-op-row-bounds	3740798314591376498	3740798314591376498	
+wake.lisp	928	941	defun	kw-pre-check-one	4207122101005254487	4207122101005254487	
+wake.lisp	943	952	defun	kw-pre-check	3599962770593308422	3599962770593308422	
+wake.lisp	954	962	defun	kw-aim-row-h	3533150747215493505	3533150747215493505	
+wake.lisp	964	976	defun	kw-judge-one-aim	128522384984635764	128522384984635764	
+wake.lisp	978	991	defun	kw-judge-class-rows	2742952197320325752	2742952197320325752	
+wake.lisp	995	1001	defun	kw-index-vec	3861650566424386831	3861650566424386831	
+wake.lisp	1003	1006	defun	kw-push-sleep	42163609358021446	42163609358021446	
+wake.lisp	1008	1013	defun	kw-aim-check-rows	3903969055524877663	3903969055524877663	
+wake.lisp	1015	1029	defun	kw-make-aim	756855176063731426	756855176063731426	
+wake.lisp	1031	1039	defun	kw-judge-class	406526664011493678	406526664011493678	
+wake.lisp	1041	1062	defun	kw-wake-one-entry	4580105921023256672	4580105921023256672	
+wake.lisp	1064	1076	defun	kw-wake-buckets	232165345505726250	232165345505726250	
+wake.lisp	1078	1094	defun	kw-wake-pass	1565889670044202923	1565889670044202923	
+wake.lisp	1096	1111	defun	kw-notice	2186412501382433741	2434999109491400253	Register newly attached problems on KWS's shared bank as per-aim mask targets instead of
+wake.lisp	1113	1123	defun	kw-ensure-started	369884960773595327	369884960773595327	
+wake.lisp	1125	1135	defun	kw-delta-blocks	96064750034580622	96064750034580622	
+wake.lisp	1137	1144	defun	kw-admit-compare-p	2691336609575777696	2691336609575777696	
+wake.lisp	1146	1152	defun	kw-catch-open-split	1589039691588974323	1589039691588974323	
+wake.lisp	1154	1168	defun	kw-catch-next-level	2602282337707858952	2602282337707858952	
+wake.lisp	1170	1185	defun	kw-catch-advance	1993392336171313510	1993392336171313510	
+wake.lisp	1187	1191	defun	kw-pop-woken-eval	2386712928020341058	2386712928020341058	
+wake.lisp	1193	1199	defun	kw-step-catch-cursor	3106567147839112066	3106567147839112066	
+wake.lisp	1201	1215	defun	kw-catch-next	1872193706435447288	1872193706435447288	
+wake.lisp	1217	1229	defun	kw-shrink	1769721276738165015	1769721276738165015	
+wake.lisp	1231	1238	defun	kw-file-catch-staged	2433209148775487058	2433209148775487058	
+wake.lisp	1240	1251	defun	kw-compare-catch-pending	3588935880045794218	3588935880045794218	
+wake.lisp	1253	1265	defun	kw-catch-up	1089653652989647605	1089653652989647605	
+wake.lisp	1267	1276	defun	kw-min-wake-bound	2454289747429113897	2454289747429113897	
+wake.lisp	1278	1289	defun	kw-skip-candidate-p	2476570561279970855	2476570561279970855	
+wake.lisp	1291	1320	defun	kw-attach-bank	3491083147991822866	3491083147991822866	
+wake.lisp	1322	1324	defun	kw-bank-state	1224288694756712353	1224288694756712353	
+wake.lisp	1326	1329	defun	kw-sleeping-next-level	1876452361730254106	1876452361730254106	
+wake.lisp	1331	1334	defun	kw-raise-to	3607860080416036772	3607860080416036772	
+wake.lisp	1336	1346	defun	kw-prepare-cursor	4002513255507767561	4002513255507767561	
+wake.lisp	1348	1360	defun	kw-next-candidate	4126449877682633735	4126449877682633735	
+wake.lisp	1362	1373	defun	kw-enumerate-loop	2116092104818731207	2116092104818731207	
+wake.lisp	1375	1383	defun	kw-enumerate	2107087445469913177	2107087445469913177	
+wake.lisp	1385	1387	toplevel	(setf *kw-next-level-fn* (function kw-sleeping-next-level) *...	1986755758637394804	1986755758637394804	
+law.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+law.lisp	32	35	defvar	*law-solvers*	3590752788269379009	1187503443360273452	The solvers that the law route may undo an operator with: SOLVER structures (reorient.lisp).
+law.lisp	37	42	defvar	*law-size*	3761482010293060822	367133282397370819	How the size-order rule sizes a term that the law route found, when it asks whether every
+law.lisp	44	61	defun	solve-for	714833462548504732	3654015813089384064	A term for the variable UNKNOWN that makes TERM equal to RESULT, or nil. TERM reads UNKNOWN and
+law.lisp	63	162	defun	law-route	3422370828923738340	3701441264605335585	The route that looks for a law of P between a term around the wanted value and a class of P's
+law.lisp	166	179	defun	exploded-fiber-dep	3663974158327472309	3663974158327472309	
+law.lisp	181	215	defun	solve-dual-fiber	2316834538021391899	333415868385862731	Solve the pointwise dual-space fibre problem under the active *GRAMMAR* once Phi lifts exploded
+law.lisp	217	223	defun	apply-seq-chart-col	1687213971928204476	1687213971928204476	
+law.lisp	225	237	defun	try-one-dual-chart	3096198401761755387	3096198401761755387	
+law.lisp	239	251	defun	step-dual-charts	1791477287403519415	1791477287403519415	
+law.lisp	253	272	defun	dual-chart-route	2006860383653892278	3489347399308688042	Test discovered non-local dual charts (Phi, Psi) on equal-length root sequence problems once P's
+record.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+record.lisp	49	52	defparameter	*route-names*	4247328786814569216	2110326446133642570	The names of the routes, in the order of their numbers in the record of a search. A new route
+record.lisp	54	56	defparameter	*reason-names*	3106155926445834202	3344379889795985056	Why a problem in :PROBLEMS closed or ended, in the order of its numbers in REASON.
+record.lisp	58	68	defstruct	record	3293643778760924616	3293643778760924616	
+record.lisp	70	70	defun	record-problem	4249996041551851919	4249996041551851919	
+record.lisp	72	73	defun	record-step	3401785208463784493	3401785208463784493	
+record.lisp	75	78	defun	route-number	1562184024607718162	1562184024607718162	
+record.lisp	80	86	defun	intern-problem-path	4313933796856108637	4313933796856108637	
+record.lisp	88	94	defun	problem-reason-code	3577228845239144614	3577228845239144614	
+record.lisp	96	99	defun	problem-winner-code	1125468983717184310	1125468983717184310	
+record.lisp	101	104	defun	pack-flags	1155857558175920564	1155857558175920564	
+record.lisp	106	114	defun	word-invariant-bits	4370813407257638771	1191358240871015134	Universal word-homogeneity, non-zero-bucket, and IO-conservation bits for word J across N rows.
+record.lisp	116	120	defun	primary-vocab-leaf	2975324526980688452	2975324526980688452	
+record.lisp	122	126	defun	metered-col-sig	3191974281635212016	3191974281635212016	
+record.lisp	128	136	defun	vocab-signature-bits	2868214700195504484	2868214700195504484	
+record.lisp	138	150	defun	problem-signature	2527907265433839855	2599931091996870326	Universal type/arity and *VOCABULARY* word-invariant bitmask of (leaves, target); hand-picked
+record.lisp	152	170	defun	problem-cells	1992965904787789206	1638211175356148019	The row of the problem P: its cells, in the order of the columns of the problems, without the
+record.lisp	172	187	defun	step-own-cells	4361369020196555923	85934765576613894	For each step in :STEPS, its own cells: SPENT less the SPENT of direct child-problem steps
+record.lisp	189	211	defun	settle-record	1992468936924279386	4401305015850383322	Turn the problems and the steps of the search in hand into rows of cells. A problem that an
+record.lisp	213	239	defun	derivation	4043224642442097682	1021164322699072832	The record as two spaces (see the head of this file). Returns the space of the problems, its
+task.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+task.lisp	17	18	toplevel	(define-function (quote gather) (quote (s idx)) (list (seq-o...	3658486045097091932	3658486045097091932	
+task.lisp	20	24	defstruct	task	1916427142512132040	1916427142512132040	
+task.lisp	39	48	defstruct	outcome	1233533427915480271	1233533427915480271	
+task.lisp	50	56	defun	root-problem	3496887505508631109	3496887505508631109	
+task.lisp	58	59	defun	row-environment	4034717296054216432	4034717296054216432	
+task.lisp	61	62	defun	program-value	2971568429508666915	2971568429508666915	
+task.lisp	64	65	defun	fits-rows-p	3868023669603634726	3868023669603634726	
+task.lisp	67	72	defun	confirmed-enough-at-cutoff-p	2286599599808928482	1480278876180522327	True when non-strict fit HELD completed at least 1/10 of its confirmation window before budget
+task.lisp	74	82	defun	run-guard-reserve-pass	4303189851018466615	4303189851018466615	
+task.lisp	84	102	defun	solve-rows	1046283628450920155	2774456862536478323	Search for a program that gives each row's output from its inputs. Returns the program or nil,
+task.lisp	106	111	defun	task-probe-rows	4116645689650875166	965700898028144859	COUNT made-up rows for TASK, as environments, drawn from the domain its rows show (probe.lisp).
+task.lisp	113	124	defun	single-substitutions	3735157462094869180	2122791960304750500	Every program got from PROGRAM by replacing one sub-term with one of its alternates.
+task.lisp	126	138	defun	base-term-size	1293012127922241697	3524756496608979925	Expanded base-grammar tree size of TM after unfolding :REFLECTED macro calls (§4.2).
+task.lisp	140	143	defun	fitting-program-variants	1692076454795389102	1692076454795389102	
+task.lisp	145	156	defun	find-rival	1940658159306044176	3911496248403169604	A program of at most PROGRAM's size (and expanded base-grammar size) that fits ROWS of TASK and
+task.lisp	158	163	defun	exact-program-residual-bits	3251071528955704728	1565424505500159635	Kraft two-mode description length of a 0-exception exact PROGRAM in the same currency as
+task.lisp	165	173	defun	prefer-residual-p	4049932438367769906	4049932438367769906	
+task.lisp	175	191	defun	adopt-residual-fit	2183067420088513640	2911548363617251000	Adopt a bounded-exception Kraft MDL candidate at ROOT when PROGRAM is NIL (or NOISY is true and
+task.lisp	193	198	defvar	*require-defined*	395322907122404040	1208099113360953837	When true, a program is returned as an answer only if it has a value on every made-up row.
+task.lisp	200	208	defun	collect-cell-ints	1038590218495033334	2353073273564178486	Count all integer cells in VAL (returning total integer count) and record distinct non-{0,1}
+task.lisp	210	227	defun	extract-recurring-int-constants	1799417962439537266	2934371989353744982	Select at most one dominant non-{0,1} integer recurring in >= 3/4 of ROWS and accounting for
+task.lisp	229	240	defun	check-hold-back-rows	1306401940915455433	1306401940915455433	
+task.lisp	242	251	defun	classify-task-status	1878136319850708659	1878136319850708659	
+task.lisp	253	259	defun	check-fuzz-undefined	4223873319154763902	4223873319154763902	
+task.lisp	261	320	defun	solve-task	2563226785456859831	2405857048595663312	Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
+task.lisp	327	334	defun	read-type	916352506633903902	2065708277749368575	The kernel's type for a type written in v1's notation, where a function is (:code ((0 . T0) ...) T).
+task.lisp	336	345	defun	read-value	3170847564920276067	3170847564920276067	
+task.lisp	347	356	defun	read-task	4505581159117602037	2760638041977360337	A task from plain data: PARAMS is a list of (name type), ROWS a list of ((input ...) output).
+task.lisp	358	369	defun	define-from-task	3088520680063448973	1393132613546337066	Enter PROGRAM in the library as the function named by TASK, so later tasks may call it.
+library.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+library.lisp	13	18	defun	entry-from-task	2819762263820625957	2819762263820625957	
+library.lisp	20	32	defun	library-entry-ast	485870928216323868	131597163434855794	Return the parsed TERM execution graph for library entry NAME in the current *KERNEL*
+library.lisp	34	39	defun	compile-entry-guard-sexp	794627801665963448	3970284962904492377	Parse and compile a Boolean Stage 3 scope guard S-expression over *GUARD-FEATURE-NAMES* (§4.4).
+library.lisp	41	64	defun	define-entry	4302574389281384824	741504594485578622	Enter ENTRY's function in *LIBRARY* with dual representation (docs/coarsening_physics_and_biology.md
+library.lisp	66	77	defun	save-library	3423862083846051614	4255889646942966999	Write ENTRIES to the file at PATH, replacing it.
+library.lisp	79	91	defun	load-library	1962521967286057187	1320104627152595708	Read the entries of the file at PATH, define each in order, and return them.
+reflect.lisp	1	1	in-package	(in-package #:lisploop2)	3447201572720794545	3447201572720794545	
+reflect.lisp	25	27	defun	column-named	310775187561279974	3883948375354681786	The column of the variable named NAME among COLUMNS, an alist from a variable to its column.
+reflect.lisp	29	40	defun	coded	558222276234780926	4142971464387011989	A column of whole numbers for VALUES, a sequence of anything: equal values get one number, and
+reflect.lisp	42	56	defun	tally	3899581817882300711	2480293430093499851	Group N rows by the columns KEYS and add up each of the columns SUMS within a group. KEYS and
+reflect.lisp	60	65	defun	problem-kind	340576046402604997	480679582856038280	What a problem is asked for, read off its requirement: the names of its holes, and :PULLED-BACK
+reflect.lisp	67	75	defun	construct-kind	1461249849981906283	4371211815283928270	How a problem was posed, read off the construct, which is the parent's requirement with the
+reflect.lisp	79	97	defun	step-readings	3451142170516356975	3059754943258919321	Three columns over the steps, from which the tables of steps are made. ROOT is true for a
+reflect.lisp	99	118	defun	route-calibration	4163839489752390742	3781844662048758104	What the steps of each route cost, beside what the route said they would, by what the step's
+reflect.lisp	120	144	defun	construct-table	1257767908832783263	3724311508890964914	Which constructs pose problems that get solved. Returns a table with one row for each way a
+reflect.lisp	146	152	defun	hole-fill-term	3281709409645950979	1611677196827649617	The subterm that ANSWER holds where REQUIREMENT has its hole.
+reflect.lisp	154	158	defun	collect-subterms	1111702789794621104	1111702789794621104	
+reflect.lisp	160	177	defun	on-answer-path	3815936450346697280	835149591705668971	Boolean vector over :PROBLEMS marking the problems whose accepted answer is a subterm of their
+reflect.lisp	179	190	defun	problem-roots-and-vars	3854035474109126344	3711811941066206686	Compute (VALUES ROOT-OF ROOT-VARS TOTAL-SOLVED-ROOTS) across settled :PROBLEMS rows.
+reflect.lisp	192	204	defun	joint-anonymize-terms	4090783007440930711	1127866460685546736	Replace free variables of TERMS that belong to ROOT-VARS with positional placeholders $0, $1 in
+reflect.lisp	206	209	defun	anonymize-term	1583454461480103724	580524896519715308	Anonymize a single candidate TERM against ROOT-VARS into (VALUES ANON-TERM PLACE-SPECS).
+reflect.lisp	211	217	defun	place-specs-of-anon	692263743719344255	279934921778174889	Recover sorted ($k type) place specifications directly from an anonymized (:TERM T) cell.
+reflect.lisp	227	237	defun	emit-subterm-node	59840808464032074	59840808464032074	
+reflect.lisp	239	241	defun	unnest-subterm-tree	1397983567602275991	1397983567602275991	
+reflect.lisp	243	252	defun	unnest-one-problem-fill	364883450033680023	364883450033680023	
+reflect.lisp	254	290	defun	unnest-answer-subterms	1821029931431870405	3566971196343903892	Unnest ON-ANSWER-PATH hole-fill (:TERM T) cells of RECORD into a flat :SUBTERMS store space.
+reflect.lisp	292	312	defun	names-used	373018206298696640	2452182945771826373	How often each operator is used in the answers of the root problems that were solved: a list
+reflect.lisp	314	341	defun	step-ledger	3231447352636370568	1372269244989955809	Step 0 ledger reader (claim_c_audit.md section 2, section 3.4-3.5, section 6 Step 0): tallies
+reflect.lisp	360	365	defun	boundary-probe-cell	2011523729212428138	123844934190782856	Universal boundary cell for row R in 0..3 (empty and singleton sequences, small indices).
+reflect.lisp	367	379	defun	canonical-var-column	1579719350912413705	185192415686926549	Deterministic NROWS probe column for variable VAR (4 universal boundary cells + MADE-UP-VALUE),
+reflect.lisp	381	386	defun	probe-var-columns	4008997367558795259	4008997367558795259	
+reflect.lisp	388	392	defun	informative-probe-vec-p	628776029778846708	628776029778846708	
+reflect.lisp	394	401	defun	eval-probe-vector	2869144873400710215	2115981192184533066	Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space, charging LEDGER (:REFLECT).
+reflect.lisp	403	416	defun	group-identical-term-items	4133855943235765680	2305849429934686048	Deduplicate ITEMS = ((TERM PLACES ROOT-ID) ...) in the store by GROUP-ROWS on their (:TERM T)
+reflect.lisp	418	423	defun	better-rep-term-p	912069782138211604	912069782138211604	
+reflect.lisp	425	452	defun	probe-canonicalize-same-type	3179623259557399940	3846753883886245278	Quotient (:TERM T) ITEMS of one type first by exact (:TERM T) GROUP-ROWS and then by extensional
+reflect.lisp	454	460	defun	probe-canonicalize	4580735804389079485	1840655974575619701	Partition ITEMS by TERM-TYPE and canonicalize each type bucket via store GROUP-ROWS.
+reflect.lisp	464	464	declaim	(declaim (ftype function define-entry))	897098999067264798	897098999067264798	
+reflect.lisp	466	467	defun	scalar-reading-type-p	2491726167021436233	2491726167021436233	
+reflect.lisp	469	477	defun	compound-place-reading-p	1953717874973216957	3584940545300962691	True when anonymized (:TERM T) cell ANON-TM references >= 1 place variable ($0, $1), does not use
+reflect.lisp	479	486	defun	positional-landmark-term-p	1754857850983491538	956937520723806676	True when unary sequence->scalar TERM computes a positional index/count coordinate via WHERE
+reflect.lisp	488	492	defun	fresh-reflected-name	3572315155335550549	3572315155335550549	
+reflect.lisp	494	497	defun	entry-mdl-gain	2952659310852315582	77131280365781228	Two-part MDL net node savings across SUPPORT tasks: K * (S - (1 + A)) - (S + 4)
+reflect.lisp	499	520	defun	rank-canonical-entries	2200564647996149471	985685306504673902	Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs.
+reflect.lisp	522	525	defun	contains-lam-p	3075078073006001904	3075078073006001904	
+reflect.lisp	527	536	defun	au-disagreement-var	3241660018189131002	3241660018189131002	
+reflect.lisp	538	544	defun	sentinel-only-au-p	2979835097573541187	2642815142185260420	True when OP is TRY or FOLD and (XA, YA) differ on an OOB/empty-only sentinel default (§4.3.1).
+reflect.lisp	546	556	defun	au-walk	1645971913696916564	1645971913696916564	
+reflect.lisp	558	561	defun	curry-ternary-au	1151233795926176606	1151233795926176606	
+reflect.lisp	563	580	defun	anti-unify-terms	2574719331916375236	2003128074165039679	Plotkin (1970) first-order anti-unification over hash-consed (:TERM T) cells T1 and T2
+reflect.lisp	582	595	defun	pattern-matches-term-p	347738385069078318	419961724667972942	True when PAT (over $0, $1) matches TM consistently with zero inner binder capture.
+reflect.lisp	597	624	defun	extract-au-items	3751612436878915265	1458162839994883713	Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
+reflect.lisp	626	634	defun	hof-coord-access-p	3197979368777005726	3197979368777005726	
+reflect.lisp	636	654	defun	split-hof-spine	775052991047440011	1337671958640863596	Locate a unique inner (:LAM BVARS BODY) along TM's outer container/combinator spine
+reflect.lisp	656	664	defun	collect-unary-hof-basis	4439290565950636124	4439290565950636124	
+reflect.lisp	666	680	defun	extract-hof-basis	1849738711453956417	393409524666579218	Extract 1..3 scalar coordinate arguments for (CALL F ...) inside BODY.
+reflect.lisp	682	708	defun	register-hof-candidate	3873633507664128947	3873633507664128947	
+reflect.lisp	710	738	defun	extract-hof-entries	841075646840662646	4386436544253141092	Discover 1-hole higher-order (:FN ...) container/combinator abstractions across solved ROOT items,
+reflect.lisp	740	746	defun	record-subterm-pool-item	4367135428976540280	4367135428976540280	
+reflect.lisp	748	765	defun	collect-subterm-pools	1390938731540337656	1390938731540337656	
+reflect.lisp	767	792	defun	reflect-library-entries	370708936316568231	1050827826384812319	Extract canonicalized multi-task subterms/landmarks, arity-<=2 anti-unified operators, 1-hole
+reflect.lisp	796	798	defun	targetless-route-key-p	785832544250040498	785832544250040498	
+reflect.lisp	800	805	defun	aggregate-key-of-construct	2739642286839993485	2662015743131395475	When CONSTRUCT is (= ?h (F (TABULATE ...))) for a library aggregate F, return (:AGGREGATE F).
+reflect.lisp	807	839	defun	reflect-scope-vectors	3172405224949429964	3822085901073299688	Populate (:OPS . PATH) -> #(USED-OP ...) and :SEEN-SCOPE -> #(SCOPE-OP ...) in POLICY by TALLY
+reflect.lisp	841	854	defun	store-policy-multipliers	799338577924339627	799338577924339627	
+reflect.lisp	856	893	defun	reflect-policy	430795499409485323	3522617082846066110	Compute empirical target-less route multipliers and (:OPS . PATH) pass-1 operator scope vectors
+reflect.lisp	895	904	defun	clear-reflection	2781594428550804634	373500110682444415	Reset cross-task reflection tables on KERNEL and remove prior :REFLECTED entries from *LIBRARY*.
+reflect.lisp	908	929	defparameter	*guard-probe-specs*	3475680744507181896	618498765724896465	Domain-agnostic boundary probe specifications for Stage 3 scope-guard synthesis (§4.4.2).
+reflect.lisp	931	934	defun	make-synthetic-guard-roots	2505875515871594239	2505875515871594239	
+reflect.lisp	936	954	defun	quotient-guard-observations	116928834160418033	3071398737805768375	Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
+reflect.lisp	956	979	defun	synthesize-guard-for-entry	1859204178911184723	3347080767368595684	Call SOLVE-TASK self-referentially with meta-grammar (= BOTH EITHER NOT_B) and (:BOOL NIL T) on
+reflect.lisp	981	986	defun	guard-probe-valid-p	3140080707948800852	3140080707948800852	
+reflect.lisp	988	994	defun	real-guard-targets	800734060968404724	800734060968404724	
+reflect.lisp	996	1010	defun	collect-entry-guard-obs	2789373269112674369	2789373269112674369	
+reflect.lisp	1012	1023	defun	learn-scope-guards	446484731036960687	2951704149109522397	Synthesize compiled Stage 3 scope guards on :PROBLEMS for non-replay *LIBRARY* ENTRIES (§4.4).
+reflect.lisp	1025	1033	defun	eval-task-batch-cost	2737437475254573186	2737437475254573186	
+reflect.lisp	1035	1050	defun	vet-entries-counterfactually	967846018470079153	363416323330061449	Leave-one-out counterfactual validation (retiring COMMIT-MINTON-UTILITY; §4.4.3): keep each
+reflect.lisp	1052	1058	defun	install-reflected-state	2902275326680430484	2902275326680430484	
+reflect.lisp	1060	1080	defun	reflect-record	236243184530785249	2857803281466177874	Run offline store reflection over RECORD on one unified learning ledger, installing all learned
+reflect.lisp	1084	1101	defun	reorient-new-entries	1947550728969312206	4198167364455642468	Discover unary algebraic inverses on newly admitted *LIBRARY* ENTRIES via REORIENT and register
+reflect.lisp	1103	1117	defun	maybe-rebuild-curriculum-vocab	1814200136562130814	1814200136562130814	
+reflect.lisp	1119	1144	defun	consolidate-curriculum-pass	4497757376712839630	1352449233409686765	Autonomous X5 inter-pass consolidation cycle (docs/coarsening_physics_and_biology.md §4.6):
+load.lisp	2	5	toplevel	(let ((root (make-pathname :name nil :type nil :defaults *lo...	820935064187309076	820935064187309076	

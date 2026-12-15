@@ -1,0 +1,11 @@
+(defvar cl-user::*transfer-functions-only* t)
+(load (merge-pathnames "tree-transfer.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(let* ((arm (fourth sb-ext:*posix-argv*))
+       (*tree-generator* #'unseen-tree)
+       (*tree-allowance* (cond ((search "small" arm) 64)
+                               ((search "medium" arm) 256)
+                               ((search "large" arm) 4096)
+                               (t 1024))))
+  (run-trees))

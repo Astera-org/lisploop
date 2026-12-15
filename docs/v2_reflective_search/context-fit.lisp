@@ -1,0 +1,88 @@
+(load (merge-pathnames "context-trials.lisp" *load-truename*))
+(load (merge-pathnames "context-guard.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun trial-data (forms summaries omit)
+  ;; Each summary is (source index fold ((status . search) charged) ...).
+  ;; Only task arguments and measured trial records enter the learner.
+  (loop for (suite idx f off on) in summaries
+        unless (or (member f omit) (eq off :few))
+          collect (let* ((form (aref (cdr (assoc suite forms :test #'equal)) idx))
+                         (rows (getf form :rows))
+                         (split (- (length rows) (ceiling (length rows) 4))))
+                    (list (read-task 'anonymous (getf form :params) (getf form :returns)
+                                     (subseq rows 0 split))
+                          (first on) (first off) (+ (second on) (second off))))))
+
+(defun panel-summary (trials)
+  (list (count :checked trials :key #'car) (count :wrong trials :key #'car)
+        (reduce #'+ trials :key #'cdr)))
+
+(defun assess-context (gate data ledger)
+  (let* ((predict (open-context-guard gate))
+         (trial (loop for (tk on off) in data collect
+                  (let* ((start (ledger-total ledger))
+                         (selected (if (funcall predict tk ledger) on off)))
+                    (cons (car selected) (+ (cdr selected) (- (ledger-total ledger) start))))))
+         (off (mapcar #'third data)))
+    (list :accept (and gate (utility-improves-p trial off))
+          :never (panel-summary off) :proposed (panel-summary trial)
+          :always (panel-summary (mapcar #'second data)))))
+
+(defun context-fit ()
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (f (x7-int-opt "fold" 0)) (g (mod (1+ f) 6))
+         (summaries (read-forms (x7-opt "trials-file")))
+         (forms (loop for suite in '("1darc-xfer" "eclist" "lf250")
+                      collect (cons suite (coerce (context-forms suite) 'vector))))
+         (training (trial-data forms summaries (list f g)))
+         (validation (trial-data forms summaries (remove g '(0 1 2 3 4 5))))
+         (ledger (make-ledger)))
+    (assert (= 1367 (length summaries)))
+    (multiple-value-bind (desc counts)
+        (learn-context-guard (mapcar #'first training) (mapcar #'second training)
+                             (mapcar #'third training) 5000000 ledger)
+      (let ((details (assess-context desc validation ledger)))
+        (with-open-file (s (x7-opt "out") :direction :output :if-exists :error)
+          (format s "~s~%"
+                  (list* :fold f :tune g :n (length training) :m (length validation) :gate desc
+                         :learning (ledger-total ledger)
+                         :trials (reduce #'+ (append training validation) :key #'fourth)
+                         (append counts details))))))))
+
+(defun context-evaluate ()
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*solvers* (integer-solvers))
+         (cold *kernel*) (*kernel* (fresh-kernel))
+         (dir (x7-opt "models"))
+         (shard (x7-int-opt "shard" 0)) (n (x7-int-opt "n" 1)))
+    (multiple-value-bind (cost memo entries scope) (x7-load-snapshot (x7-opt "snapshot"))
+      (declare (ignore cost memo entries))
+      (let* ((models (loop for i below 6 collect
+                       (first (read-forms (format nil "~a/~d.gate" dir i)))))
+             (gates (loop for model in models collect (open-context-guard (getf model :gate)))))
+        (with-open-file (s (x7-opt "out") :direction :output :if-exists :error)
+          (print-support-row s '(suite idx task family fold proposed admit charged action verdict
+                                  search checked fallback seconds program))
+          (dolist (suite '("eclist" "lf250" "1darc-xfer"))
+            (let ((budget (getf (x7-suite-spec suite nil 1) :budget)))
+              (multiple-value-bind (forms ids) (context-forms suite)
+                (loop for form in forms for idx from 0 for f across ids when (= shard (mod idx n)) do
+                  (assert (= (getf (nth f models) :fold) f))
+                  (let* ((tk (read-task 'anonymous (getf form :params) (getf form :returns) (getf form :rows)))
+                         (ledger (make-ledger)) (allow (funcall (nth f gates) tk ledger))
+                         (on (and (getf (nth f models) :accept) allow))
+                         (work (ledger-total ledger)) (left (- budget work)))
+                    (assert (plusp left))
+                    (dolist (with '(nil t))
+                      (let ((r (support-solve (if with *kernel* cold) scope *library* with idx form left)))
+                        (assert (<= (getf r :cells) left))
+                        (assert (not (member (getf r :verdict) '(:unverified :defect))))
+                        (print-support-row
+                         s (list suite idx (getf r :name) (getf r :family) f (if allow 1 0)
+                                 (if on 1 0) work (if with 1 0) (getf r :verdict) (getf r :cells)
+                                 (getf r :checked-work) (getf r :fallback)
+                                 (getf r :seconds) (getf r :program))))))
+                  (finish-output s))))))))))
+
+(cond ((x7-flag-p "estimate") (context-fit))
+      ((x7-flag-p "evaluate") (context-evaluate)))

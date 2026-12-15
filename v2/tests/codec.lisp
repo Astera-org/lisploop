@@ -58,3 +58,22 @@
     (check-equal 81 (length (remove-duplicates codes :test #'equal)))
     (check (loop for n from -40 to 40 for code in codes
                  always (eq (const n :int) (decode-term code :int nil))))))
+
+(deftest test-variable-and-literal-round-trip
+  (dolist (name '(true false))
+    (let* ((xs (var name (seq-of :bool)))
+           (test (app 'if (app 'at xs (const 0 :int)) (false) (true)))
+           (env (list (cons name (term-type xs))))
+           (back (parse-term (term->sexp test) env :bool)))
+      (check (eq test back))
+      (check (run-term back (list (cons name #(nil)))))
+      (check (not (run-term back (list (cons name #(t))))))
+      (check (eq (parse-term name env) (if (eq name 'true) (true) (false))))
+      (check (handler-case (progn (parse-term (term->sexp xs) nil) nil) (error () t))))))
+
+(deftest test-code-length-needs-available-name
+  (let* ((*names-in-scope* '(-)) (x (var 'x :int)) (tm (app '+ x x)))
+    (dolist (writer (list #'term-bits #'encode-term))
+      (check (handler-case (progn (funcall writer tm (list x)) nil) (error () t))))
+    (let ((*names-in-scope* '(+)))
+      (check-equal (term-bits tm (list x)) (length (encode-term tm (list x)))))))

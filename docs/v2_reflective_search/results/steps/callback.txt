@@ -1,0 +1,10 @@
+Enabled NIL  UNSOLVED NIL  search 3000000  total 3000000  NIL  NIL  NIL
+Enabled T  UNDERDETERMINED :CALLBACK  search 27245  total 41413  (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1)))  (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 1 v1)))  ((:HELD . 1) (:RETAINED . 1) (:CLOSED . 3) (:OBSERVED . 124) (:TESTED . 4) (:PAID . 8797) (:NEXT . 2) (:PROJECTION . 136) (:OPENED . 1) (:PLANS . 1))
+SINGLE REFUTED 1 41799 NIL UNDERDETERMINED CALLBACK (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1))) (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 1 v1)))
+COUNTEREXAMPLE CONSISTENT 2 62240 (((#(1)) . #(0))) SOLVED RECONSIDER (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1))) NIL
+SEQUENTIAL REFUTED 8 191522 (((#(-8)) . #(64)) ((#(-7)) . #(49)) ((#(-6)) . #(36)) ((#(-5)) . #(25)) ((#(-4)) . #(16)) ((#(-3)) . #(9)) ((#(-2)) . #(4))) UNDERDETERMINED RECONSIDER (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1))) (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 1 v1)))
+BATCH CONSISTENT 2 62254 (((#(1)) . #(0))) SOLVED RECONSIDER (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1))) NIL
+Two-slot call (unknown (lambda (v1) (* v1 v1)) v0 (lambda (v1) (< 0 v1))), 3271 alternatives and 8797 cells
+38 budgets up to and including completion
+Nested closure rejected after hiding, mutation, replay and replacement
+Function comparison rejected

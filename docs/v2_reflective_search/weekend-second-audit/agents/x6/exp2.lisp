@@ -1,0 +1,41 @@
+;;; Audit overlay 2: knapsack dictionary versus greedy disjoint selection; join versus none.
+(defvar cl-user::*x6-load-only* t)
+(load "gates/x6.lisp")
+(in-package #:lisploop2)
+
+(defun greedy-dictionary (offers)
+  (let ((claimed nil) (out nil))
+    (dolist (a offers (nreverse out))
+      (let* ((sites (remove-if (lambda (s) (member (first s) claimed)) (abstraction-sites a)))
+             (net (- (abstraction-gain a)
+                     (loop for s in (abstraction-sites a) unless (member s sites) sum (second s)))))
+        (when (and (>= (length sites) 2) (plusp net))
+          (let ((c (copy-abstraction a)))
+            (setf (abstraction-sites c) sites)
+            (push c out)
+            (setf claimed (append (mapcar #'first sites) claimed))))))))
+
+(defun run (transfer selection)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*solvers* nil)
+         (learn (make-ledger)) (instances (x6-instances learn))
+         (work (make-ledger))
+         (offers (abstract-instances instances work :transfer transfer))
+         (pricing (make-ledger))
+         (chosen (ecase selection
+                   (:knapsack (first (multiple-value-list (dictionary-proposals offers instances pricing))))
+                   (:greedy (greedy-dictionary offers))))
+         (initial (x6-joint-bits nil instances)))
+    (dolist (a chosen) (define-entry (abstraction-entry a)))
+    ;; The greedy sites were priced one definition at a time; recheck that each still parses and fits.
+    (let ((final (handler-case (x6-joint-bits chosen instances) (error (c) (format nil "ERR ~a" c)))))
+      (format t "transfer=~a selection=~a: ~d defs ~s; ~d -> ~a bits; extraction ~d cells, selection ~d cells~%"
+              transfer selection (length chosen)
+              (mapcar (lambda (a) (list (entry-name (abstraction-entry a)) (length (abstraction-sites a)))) chosen)
+              initial final (ledger-total work) (ledger-total pricing))
+      (dolist (a chosen)
+        (format t "    ~a ~s~%" (entry-name (abstraction-entry a)) (entry-program (abstraction-entry a)))))))
+
+(run nil :knapsack)
+(run nil :greedy)
+(run t :knapsack)
+(run t :greedy)

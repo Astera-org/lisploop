@@ -1,0 +1,541 @@
+setting	id	original	paired	box	cells
+x5-first	transfer-00001	nil	nil	nil	78969
+x5-first	transfer-00002	nil	nil	nil	78892
+x5-first	transfer-00003	nil	nil	nil	30646
+x5-first	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+x5-first	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+x5-first	transfer-00007	nil	nil	nil	188268
+x5-first	transfer-00008	nil	nil	nil	15960
+x5-first	transfer-00010	nil	nil	nil	52168
+x5-first	transfer-00012	nil	nil	nil	15996
+x5-first	transfer-00014	nil	nil	nil	58712
+x5-first	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+x5-first	transfer-00017	nil	nil	nil	81408
+x5-first	transfer-00019	nil	nil	nil	129016
+x5-first	transfer-00022	nil	nil	nil	52301
+x5-first	transfer-00023	nil	nil	nil	92592
+x5-first	transfer-00027	nil	nil	nil	23826
+x5-first	transfer-00029	nil	nil	nil	83872
+x5-first	transfer-00030	nil	nil	nil	58880
+x5-first	transfer-00031	nil	nil	nil	37027
+x5-first	transfer-00032	nil	nil	nil	31336
+x5-first	transfer-00034	nil	nil	nil	100257
+x5-first	transfer-00035	nil	nil	nil	37067
+x5-first	transfer-00037	nil	nil	nil	26307
+x5-first	transfer-00039	nil	nil	nil	30074
+x5-first	transfer-00040	nil	nil	nil	51390
+x5-first	transfer-00042	nil	nil	nil	84888
+x5-first	transfer-00043	nil	nil	nil	37262
+x5-first	transfer-00048	nil	nil	nil	5016
+x5-first	transfer-00050	nil	nil	nil	51580
+x5-first	transfer-00051	nil	nil	nil	23994
+x5-first	transfer-00052	nil	nil	nil	18642
+x5-first	transfer-00053	nil	nil	nil	44999
+x5-first	transfer-00054	nil	nil	nil	72276
+x5-first	transfer-00055	nil	nil	nil	101199
+x5-first	transfer-00056	nil	nil	nil	50254
+x5-first	transfer-00057	nil	nil	nil	15842
+x5-first	transfer-00059	nil	nil	nil	23928
+x5-first	transfer-00062	nil	nil	nil	59072
+x5-first	transfer-00063	nil	nil	nil	197096
+x5-first	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+x5-first	transfer-00067	nil	nil	nil	203293
+x5-first	transfer-00068	nil	nil	nil	29276
+x5-first	transfer-00069	nil	nil	nil	58736
+x5-first	transfer-00070	nil	nil	nil	58464
+x5-first	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+x5-first	transfer-00074	nil	nil	nil	58504
+x5-first	transfer-00075	nil	nil	nil	30430
+x5-first	transfer-00078	nil	nil	nil	58536
+x5-first	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+x5-first	transfer-00081	nil	nil	nil	32586
+x5-first	transfer-00082	nil	nil	nil	58224
+x5-first	transfer-00084	nil	nil	nil	26493
+x5-first	transfer-00086	nil	nil	nil	303140
+x5-first	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+x5-first	transfer-00090	nil	nil	nil	78430
+x5-first	transfer-00097	nil	nil	nil	22593
+x5-first	transfer-00098	nil	nil	nil	52084
+x5-first	transfer-00099	nil	nil	nil	201286
+x5-first	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+x5-first	transfer-00101	nil	nil	nil	83132
+x5-first	transfer-00102	nil	nil	nil	78122
+x5-first	transfer-00103	nil	nil	nil	23817
+x5-first	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+x5-first	transfer-00105	nil	nil	nil	17090
+x5-first	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+x5-first	transfer-00115	nil	nil	nil	173071
+x5-first	transfer-00117	nil	nil	nil	45828
+x5-first	transfer-00118	nil	nil	nil	79123
+x5-first	transfer-00119	nil	nil	nil	30574
+x5-first	transfer-00121	nil	nil	nil	22515
+x5-first	transfer-00123	nil	nil	nil	23799
+x5-first	transfer-00124	nil	nil	nil	29400
+x5-first	shift-00002	nil	nil	nil	78892
+x5-first	shift-00003	nil	nil	nil	30646
+x5-first	shift-00005	nil	nil	nil	94530
+x5-first	shift-00007	nil	nil	nil	188268
+x5-first	shift-00008	nil	nil	nil	15960
+x5-first	shift-00010	nil	nil	nil	52168
+x5-first	shift-00012	nil	nil	nil	15996
+x5-first	shift-00014	nil	nil	nil	58712
+x5-first	shift-00015	nil	nil	nil	169400
+x5-first	shift-00017	nil	nil	nil	9378
+x5-first	shift-00018	nil	nil	nil	85152
+x5-first	shift-00019	nil	nil	nil	129016
+x5-first	shift-00022	nil	nil	nil	52301
+x5-first	shift-00023	nil	nil	nil	92592
+x5-first	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+x5-first	shift-00027	nil	nil	nil	23826
+x5-first	shift-00029	nil	nil	nil	83872
+x5-first	shift-00030	nil	nil	nil	58880
+x5-first	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+x5-first	shift-00032	nil	nil	nil	31336
+x5-first	shift-00034	nil	nil	nil	100257
+x5-first	shift-00037	nil	nil	nil	26307
+x5-first	shift-00039	nil	nil	nil	30074
+x5-first	shift-00043	nil	nil	nil	37262
+x5-first	shift-00048	nil	nil	nil	5016
+x5-first	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+x5-first	shift-00050	nil	nil	nil	51580
+x5-first	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+x5-first	shift-00053	nil	nil	nil	44999
+x5-first	shift-00055	nil	nil	nil	101199
+x5-first	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+x5-first	shift-00057	nil	nil	nil	15842
+x5-first	shift-00059	nil	nil	nil	23928
+x5-first	shift-00062	nil	nil	nil	165987
+x5-first	shift-00063	nil	nil	nil	197096
+x5-first	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+x5-first	shift-00067	nil	nil	nil	203293
+x5-first	shift-00069	nil	nil	nil	58736
+x5-first	shift-00070	nil	nil	nil	58464
+x5-first	shift-00074	nil	nil	nil	58504
+x5-first	shift-00075	nil	nil	nil	30430
+x5-first	shift-00078	nil	nil	nil	58536
+x5-first	shift-00081	nil	nil	nil	32586
+x5-first	shift-00082	nil	nil	nil	58224
+x5-first	shift-00084	nil	nil	nil	26493
+x5-first	shift-00086	nil	nil	nil	303140
+x5-first	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+x5-first	shift-00090	nil	nil	nil	47285
+x5-first	shift-00097	nil	nil	nil	22593
+x5-first	shift-00098	nil	nil	nil	52084
+x5-first	shift-00099	nil	nil	nil	201286
+x5-first	shift-00101	nil	nil	nil	83132
+x5-first	shift-00103	nil	nil	nil	23817
+x5-first	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+x5-first	shift-00105	nil	nil	nil	17090
+x5-first	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+x5-first	shift-00113	nil	nil	nil	87230
+x5-first	shift-00115	nil	nil	nil	173071
+x5-first	shift-00117	nil	nil	nil	45828
+x5-first	shift-00118	nil	nil	nil	46285
+x5-first	shift-00119	nil	nil	nil	30574
+x5-first	shift-00121	nil	nil	nil	22515
+x5-first	shift-00123	nil	nil	nil	23799
+x5-restart	transfer-00001	nil	nil	nil	78969
+x5-restart	transfer-00002	nil	nil	nil	78892
+x5-restart	transfer-00003	nil	nil	nil	30646
+x5-restart	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+x5-restart	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+x5-restart	transfer-00007	nil	nil	nil	188268
+x5-restart	transfer-00008	nil	nil	nil	15960
+x5-restart	transfer-00010	nil	nil	nil	52168
+x5-restart	transfer-00012	nil	nil	nil	15996
+x5-restart	transfer-00014	nil	nil	nil	58712
+x5-restart	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+x5-restart	transfer-00017	nil	nil	nil	81408
+x5-restart	transfer-00019	nil	nil	nil	129016
+x5-restart	transfer-00022	nil	nil	nil	52301
+x5-restart	transfer-00023	nil	nil	nil	92592
+x5-restart	transfer-00027	nil	nil	nil	23826
+x5-restart	transfer-00029	nil	nil	nil	83872
+x5-restart	transfer-00030	nil	nil	nil	58880
+x5-restart	transfer-00031	nil	nil	nil	37027
+x5-restart	transfer-00032	nil	nil	nil	31336
+x5-restart	transfer-00034	nil	nil	nil	100257
+x5-restart	transfer-00035	nil	nil	nil	37067
+x5-restart	transfer-00037	nil	nil	nil	26307
+x5-restart	transfer-00039	nil	nil	nil	30074
+x5-restart	transfer-00040	nil	nil	nil	51390
+x5-restart	transfer-00042	nil	nil	nil	84888
+x5-restart	transfer-00043	nil	nil	nil	37262
+x5-restart	transfer-00048	nil	nil	nil	5016
+x5-restart	transfer-00050	nil	nil	nil	51580
+x5-restart	transfer-00051	nil	nil	nil	23994
+x5-restart	transfer-00052	nil	nil	nil	18642
+x5-restart	transfer-00053	nil	nil	nil	44999
+x5-restart	transfer-00054	nil	nil	nil	72276
+x5-restart	transfer-00055	nil	nil	nil	101199
+x5-restart	transfer-00056	nil	nil	nil	50254
+x5-restart	transfer-00057	nil	nil	nil	15842
+x5-restart	transfer-00059	nil	nil	nil	23928
+x5-restart	transfer-00062	nil	nil	nil	59072
+x5-restart	transfer-00063	nil	nil	nil	197096
+x5-restart	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+x5-restart	transfer-00067	nil	nil	nil	203293
+x5-restart	transfer-00068	nil	nil	nil	29276
+x5-restart	transfer-00069	nil	nil	nil	58736
+x5-restart	transfer-00070	nil	nil	nil	58464
+x5-restart	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+x5-restart	transfer-00074	nil	nil	nil	58504
+x5-restart	transfer-00075	nil	nil	nil	30430
+x5-restart	transfer-00078	nil	nil	nil	58536
+x5-restart	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+x5-restart	transfer-00081	nil	nil	nil	32586
+x5-restart	transfer-00082	nil	nil	nil	58224
+x5-restart	transfer-00084	nil	nil	nil	26493
+x5-restart	transfer-00086	nil	nil	nil	303140
+x5-restart	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+x5-restart	transfer-00090	nil	nil	nil	78430
+x5-restart	transfer-00097	nil	nil	nil	22593
+x5-restart	transfer-00098	nil	nil	nil	52084
+x5-restart	transfer-00099	nil	nil	nil	201286
+x5-restart	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+x5-restart	transfer-00101	nil	nil	nil	83132
+x5-restart	transfer-00102	nil	nil	nil	78122
+x5-restart	transfer-00103	nil	nil	nil	23817
+x5-restart	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+x5-restart	transfer-00105	nil	nil	nil	17090
+x5-restart	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+x5-restart	transfer-00115	nil	nil	nil	173071
+x5-restart	transfer-00117	nil	nil	nil	45828
+x5-restart	transfer-00118	nil	nil	nil	79123
+x5-restart	transfer-00119	nil	nil	nil	30574
+x5-restart	transfer-00121	nil	nil	nil	22515
+x5-restart	transfer-00123	nil	nil	nil	23799
+x5-restart	transfer-00124	nil	nil	nil	29400
+x5-restart	shift-00002	nil	nil	nil	78892
+x5-restart	shift-00003	nil	nil	nil	30646
+x5-restart	shift-00005	nil	nil	nil	94530
+x5-restart	shift-00007	nil	nil	nil	188268
+x5-restart	shift-00008	nil	nil	nil	15960
+x5-restart	shift-00010	nil	nil	nil	52168
+x5-restart	shift-00012	nil	nil	nil	15996
+x5-restart	shift-00014	nil	nil	nil	58712
+x5-restart	shift-00015	nil	nil	nil	169400
+x5-restart	shift-00017	nil	nil	nil	9378
+x5-restart	shift-00018	nil	nil	nil	85152
+x5-restart	shift-00019	nil	nil	nil	129016
+x5-restart	shift-00022	nil	nil	nil	52301
+x5-restart	shift-00023	nil	nil	nil	92592
+x5-restart	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+x5-restart	shift-00027	nil	nil	nil	23826
+x5-restart	shift-00029	nil	nil	nil	83872
+x5-restart	shift-00030	nil	nil	nil	58880
+x5-restart	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+x5-restart	shift-00032	nil	nil	nil	31336
+x5-restart	shift-00034	nil	nil	nil	100257
+x5-restart	shift-00037	nil	nil	nil	26307
+x5-restart	shift-00039	nil	nil	nil	30074
+x5-restart	shift-00043	nil	nil	nil	37262
+x5-restart	shift-00048	nil	nil	nil	5016
+x5-restart	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+x5-restart	shift-00050	nil	nil	nil	51580
+x5-restart	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+x5-restart	shift-00053	nil	nil	nil	44999
+x5-restart	shift-00055	nil	nil	nil	101199
+x5-restart	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+x5-restart	shift-00057	nil	nil	nil	15842
+x5-restart	shift-00059	nil	nil	nil	23928
+x5-restart	shift-00062	nil	nil	nil	165987
+x5-restart	shift-00063	nil	nil	nil	197096
+x5-restart	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+x5-restart	shift-00067	nil	nil	nil	203293
+x5-restart	shift-00069	nil	nil	nil	58736
+x5-restart	shift-00070	nil	nil	nil	58464
+x5-restart	shift-00074	nil	nil	nil	58504
+x5-restart	shift-00075	nil	nil	nil	30430
+x5-restart	shift-00078	nil	nil	nil	58536
+x5-restart	shift-00081	nil	nil	nil	32586
+x5-restart	shift-00082	nil	nil	nil	58224
+x5-restart	shift-00084	nil	nil	nil	26493
+x5-restart	shift-00086	nil	nil	nil	303140
+x5-restart	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+x5-restart	shift-00090	nil	nil	nil	47285
+x5-restart	shift-00097	nil	nil	nil	22593
+x5-restart	shift-00098	nil	nil	nil	52084
+x5-restart	shift-00099	nil	nil	nil	201286
+x5-restart	shift-00101	nil	nil	nil	83132
+x5-restart	shift-00103	nil	nil	nil	23817
+x5-restart	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+x5-restart	shift-00105	nil	nil	nil	17090
+x5-restart	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+x5-restart	shift-00113	nil	nil	nil	87230
+x5-restart	shift-00115	nil	nil	nil	173071
+x5-restart	shift-00117	nil	nil	nil	45828
+x5-restart	shift-00118	nil	nil	nil	46285
+x5-restart	shift-00119	nil	nil	nil	30574
+x5-restart	shift-00121	nil	nil	nil	22515
+x5-restart	shift-00123	nil	nil	nil	23799
+x5-continued	transfer-00001	nil	nil	nil	78969
+x5-continued	transfer-00002	nil	nil	nil	78892
+x5-continued	transfer-00003	nil	nil	nil	30646
+x5-continued	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+x5-continued	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+x5-continued	transfer-00007	nil	nil	nil	188268
+x5-continued	transfer-00008	nil	nil	nil	15960
+x5-continued	transfer-00010	nil	nil	nil	52168
+x5-continued	transfer-00012	nil	nil	nil	15996
+x5-continued	transfer-00014	nil	nil	nil	58712
+x5-continued	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+x5-continued	transfer-00017	nil	nil	nil	81408
+x5-continued	transfer-00019	nil	nil	nil	129016
+x5-continued	transfer-00022	nil	nil	nil	52301
+x5-continued	transfer-00023	nil	nil	nil	92592
+x5-continued	transfer-00027	nil	nil	nil	23826
+x5-continued	transfer-00029	nil	nil	nil	83872
+x5-continued	transfer-00030	nil	nil	nil	58880
+x5-continued	transfer-00031	nil	nil	nil	37027
+x5-continued	transfer-00032	nil	nil	nil	31336
+x5-continued	transfer-00034	nil	nil	nil	100257
+x5-continued	transfer-00035	nil	nil	nil	37067
+x5-continued	transfer-00037	nil	nil	nil	26307
+x5-continued	transfer-00039	nil	nil	nil	30074
+x5-continued	transfer-00040	nil	nil	nil	51390
+x5-continued	transfer-00042	nil	nil	nil	84888
+x5-continued	transfer-00043	nil	nil	nil	37262
+x5-continued	transfer-00048	nil	nil	nil	5016
+x5-continued	transfer-00050	nil	nil	nil	51580
+x5-continued	transfer-00051	nil	nil	nil	23994
+x5-continued	transfer-00052	nil	nil	nil	18642
+x5-continued	transfer-00053	nil	nil	nil	44999
+x5-continued	transfer-00054	nil	nil	nil	72276
+x5-continued	transfer-00055	nil	nil	nil	101199
+x5-continued	transfer-00056	nil	nil	nil	50254
+x5-continued	transfer-00057	nil	nil	nil	15842
+x5-continued	transfer-00059	nil	nil	nil	23928
+x5-continued	transfer-00062	nil	nil	nil	59072
+x5-continued	transfer-00063	nil	nil	nil	197096
+x5-continued	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+x5-continued	transfer-00067	nil	nil	nil	203293
+x5-continued	transfer-00068	nil	nil	nil	29276
+x5-continued	transfer-00069	nil	nil	nil	58736
+x5-continued	transfer-00070	nil	nil	nil	58464
+x5-continued	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+x5-continued	transfer-00074	nil	nil	nil	58504
+x5-continued	transfer-00075	nil	nil	nil	30430
+x5-continued	transfer-00078	nil	nil	nil	58536
+x5-continued	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+x5-continued	transfer-00081	nil	nil	nil	32586
+x5-continued	transfer-00082	nil	nil	nil	58224
+x5-continued	transfer-00084	nil	nil	nil	26493
+x5-continued	transfer-00086	nil	nil	nil	303140
+x5-continued	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+x5-continued	transfer-00090	nil	nil	nil	78430
+x5-continued	transfer-00097	nil	nil	nil	22593
+x5-continued	transfer-00098	nil	nil	nil	52084
+x5-continued	transfer-00099	nil	nil	nil	201286
+x5-continued	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+x5-continued	transfer-00101	nil	nil	nil	83132
+x5-continued	transfer-00102	nil	nil	nil	78122
+x5-continued	transfer-00103	nil	nil	nil	23817
+x5-continued	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+x5-continued	transfer-00105	nil	nil	nil	17090
+x5-continued	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+x5-continued	transfer-00115	nil	nil	nil	173071
+x5-continued	transfer-00117	nil	nil	nil	45828
+x5-continued	transfer-00118	nil	nil	nil	79123
+x5-continued	transfer-00119	nil	nil	nil	30574
+x5-continued	transfer-00121	nil	nil	nil	22515
+x5-continued	transfer-00123	nil	nil	nil	23799
+x5-continued	transfer-00124	nil	nil	nil	29400
+x5-continued	shift-00002	nil	nil	nil	78892
+x5-continued	shift-00003	nil	nil	nil	30646
+x5-continued	shift-00005	nil	nil	nil	94530
+x5-continued	shift-00007	nil	nil	nil	188268
+x5-continued	shift-00008	nil	nil	nil	15960
+x5-continued	shift-00010	nil	nil	nil	52168
+x5-continued	shift-00012	nil	nil	nil	15996
+x5-continued	shift-00014	nil	nil	nil	58712
+x5-continued	shift-00015	nil	nil	nil	169400
+x5-continued	shift-00017	nil	nil	nil	9378
+x5-continued	shift-00018	nil	nil	nil	85152
+x5-continued	shift-00019	nil	nil	nil	129016
+x5-continued	shift-00022	nil	nil	nil	52301
+x5-continued	shift-00023	nil	nil	nil	92592
+x5-continued	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+x5-continued	shift-00027	nil	nil	nil	23826
+x5-continued	shift-00029	nil	nil	nil	83872
+x5-continued	shift-00030	nil	nil	nil	58880
+x5-continued	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+x5-continued	shift-00032	nil	nil	nil	31336
+x5-continued	shift-00034	nil	nil	nil	100257
+x5-continued	shift-00037	nil	nil	nil	26307
+x5-continued	shift-00039	nil	nil	nil	30074
+x5-continued	shift-00043	nil	nil	nil	37262
+x5-continued	shift-00048	nil	nil	nil	5016
+x5-continued	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+x5-continued	shift-00050	nil	nil	nil	51580
+x5-continued	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+x5-continued	shift-00053	nil	nil	nil	44999
+x5-continued	shift-00055	nil	nil	nil	101199
+x5-continued	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+x5-continued	shift-00057	nil	nil	nil	15842
+x5-continued	shift-00059	nil	nil	nil	23928
+x5-continued	shift-00062	nil	nil	nil	165987
+x5-continued	shift-00063	nil	nil	nil	197096
+x5-continued	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+x5-continued	shift-00067	nil	nil	nil	203293
+x5-continued	shift-00069	nil	nil	nil	58736
+x5-continued	shift-00070	nil	nil	nil	58464
+x5-continued	shift-00074	nil	nil	nil	58504
+x5-continued	shift-00075	nil	nil	nil	30430
+x5-continued	shift-00078	nil	nil	nil	58536
+x5-continued	shift-00081	nil	nil	nil	32586
+x5-continued	shift-00082	nil	nil	nil	58224
+x5-continued	shift-00084	nil	nil	nil	26493
+x5-continued	shift-00086	nil	nil	nil	303140
+x5-continued	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+x5-continued	shift-00090	nil	nil	nil	47285
+x5-continued	shift-00097	nil	nil	nil	22593
+x5-continued	shift-00098	nil	nil	nil	52084
+x5-continued	shift-00099	nil	nil	nil	201286
+x5-continued	shift-00101	nil	nil	nil	83132
+x5-continued	shift-00103	nil	nil	nil	23817
+x5-continued	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+x5-continued	shift-00105	nil	nil	nil	17090
+x5-continued	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+x5-continued	shift-00113	nil	nil	nil	87230
+x5-continued	shift-00115	nil	nil	nil	173071
+x5-continued	shift-00117	nil	nil	nil	45828
+x5-continued	shift-00118	nil	nil	nil	46285
+x5-continued	shift-00119	nil	nil	nil	30574
+x5-continued	shift-00121	nil	nil	nil	22515
+x5-continued	shift-00123	nil	nil	nil	23799
+x5-computed	transfer-00001	nil	nil	nil	78969
+x5-computed	transfer-00002	nil	nil	nil	78892
+x5-computed	transfer-00003	nil	nil	nil	30646
+x5-computed	transfer-00005	((#(0 -6 5 -1)) #(0 0 0 0) #(1 0 0 0))	((#(0 -6 13 10 -5 11 13 -14 -13 -11 -13 -5 3 9)) #(0 0 0 0 0 0 0 0 0 0 0 0 0 0) #(1 0 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -2)) #(0 0) #(1 0))	10499
+x5-computed	transfer-00006	((#(-2 -3 -5 -4 -6 -2)) #(-2 1 -2 -2 -2 -2) #(-2 -2 -2 -2 -2 -2))	((#(-2 9 3 7 6 14 1 -11 14 -5)) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 1) #(-2 -2 -2 -2 -2 -2 -2 -2 -2 -2))	((#(-2 -1)) #(-2 1) #(-2 -2))	6043
+x5-computed	transfer-00007	nil	nil	nil	188268
+x5-computed	transfer-00008	nil	nil	nil	15960
+x5-computed	transfer-00010	nil	nil	nil	52168
+x5-computed	transfer-00012	nil	nil	nil	15996
+x5-computed	transfer-00014	nil	nil	nil	58712
+x5-computed	transfer-00015	nil	((#(-9 -2 1 13 -9 -6 -7 -11 -14 -5 2)) #(2 3 10) #(2 3 9 10))	((#(-15 -15 -15 -15 -15 -15 -15 -15 -15 -15 -15)) #() #(9 10))	87234
+x5-computed	transfer-00017	nil	nil	nil	81408
+x5-computed	transfer-00019	nil	nil	nil	129016
+x5-computed	transfer-00022	nil	nil	nil	52301
+x5-computed	transfer-00023	nil	nil	nil	92592
+x5-computed	transfer-00027	nil	nil	nil	23826
+x5-computed	transfer-00029	nil	nil	nil	83872
+x5-computed	transfer-00030	nil	nil	nil	58880
+x5-computed	transfer-00031	nil	nil	nil	37027
+x5-computed	transfer-00032	nil	nil	nil	31336
+x5-computed	transfer-00034	nil	nil	nil	100257
+x5-computed	transfer-00035	nil	nil	nil	37067
+x5-computed	transfer-00037	nil	nil	nil	26307
+x5-computed	transfer-00039	nil	nil	nil	30074
+x5-computed	transfer-00040	nil	nil	nil	51390
+x5-computed	transfer-00042	nil	nil	nil	84888
+x5-computed	transfer-00043	nil	nil	nil	37262
+x5-computed	transfer-00048	nil	nil	nil	5016
+x5-computed	transfer-00050	nil	nil	nil	51580
+x5-computed	transfer-00051	nil	nil	nil	23994
+x5-computed	transfer-00052	nil	nil	nil	18642
+x5-computed	transfer-00053	nil	nil	nil	44999
+x5-computed	transfer-00054	nil	nil	nil	72276
+x5-computed	transfer-00055	nil	nil	nil	101199
+x5-computed	transfer-00056	nil	nil	nil	50254
+x5-computed	transfer-00057	nil	nil	nil	15842
+x5-computed	transfer-00059	nil	nil	nil	23928
+x5-computed	transfer-00062	nil	nil	nil	59072
+x5-computed	transfer-00063	nil	nil	nil	197096
+x5-computed	transfer-00064	((#(3 6 1)) 3 6)	nil	nil	8337
+x5-computed	transfer-00067	nil	nil	nil	203293
+x5-computed	transfer-00068	nil	nil	nil	29276
+x5-computed	transfer-00069	nil	nil	nil	58736
+x5-computed	transfer-00070	nil	nil	nil	58464
+x5-computed	transfer-00072	((#(1 2 -5 3 0)) 1 0)	((#(-2 4 -12 0 -10 -9 11 12 11 8 -8 -6)) -2 0)	((#(-2 -2 -2 0)) -2 0)	1743
+x5-computed	transfer-00074	nil	nil	nil	58504
+x5-computed	transfer-00075	nil	nil	nil	30430
+x5-computed	transfer-00078	nil	nil	nil	58536
+x5-computed	transfer-00080	((#(-6 0)) 1 -6)	nil	((#(-2 0)) 1 -2)	10112
+x5-computed	transfer-00081	nil	nil	nil	32586
+x5-computed	transfer-00082	nil	nil	nil	58224
+x5-computed	transfer-00084	nil	nil	nil	26493
+x5-computed	transfer-00086	nil	nil	nil	303140
+x5-computed	transfer-00088	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-2 -2)) 4 -2)	2019
+x5-computed	transfer-00090	nil	nil	nil	78430
+x5-computed	transfer-00097	nil	nil	nil	22593
+x5-computed	transfer-00098	nil	nil	nil	52084
+x5-computed	transfer-00099	nil	nil	nil	201286
+x5-computed	transfer-00100	((#(-6 -6 0 0 -5 -5)) 6 -5)	((#(-6 7 6 8 -13 -7 9 -9 8 8)) 10 8)	((#(-2 -2)) 2 -2)	939
+x5-computed	transfer-00101	nil	nil	nil	83132
+x5-computed	transfer-00102	nil	nil	nil	78122
+x5-computed	transfer-00103	nil	nil	nil	23817
+x5-computed	transfer-00104	((#(2 -5 -6 5)) -2 9)	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(-2 1)) 0 3)	4251
+x5-computed	transfer-00105	nil	nil	nil	17090
+x5-computed	transfer-00113	((#(0 5 0 -1)) #(0 0 0 0) #(1 1 1 1))	((#(0 -6 6 11 4 5 -6 6 12 -8 -10 3)) #(0 0 0 0 0 0 0 0 0 0 0 0) #(1 1 1 1 1 1 1 1 1 1 1 1))	((#(0 -2)) #(0 0) #(1 1))	3921
+x5-computed	transfer-00115	nil	nil	nil	173071
+x5-computed	transfer-00117	nil	nil	nil	45828
+x5-computed	transfer-00118	nil	nil	nil	79123
+x5-computed	transfer-00119	nil	nil	nil	30574
+x5-computed	transfer-00121	nil	nil	nil	22515
+x5-computed	transfer-00123	nil	nil	nil	23799
+x5-computed	transfer-00124	nil	nil	nil	29400
+x5-computed	shift-00002	nil	nil	nil	78892
+x5-computed	shift-00003	nil	nil	nil	30646
+x5-computed	shift-00005	nil	nil	nil	94530
+x5-computed	shift-00007	nil	nil	nil	188268
+x5-computed	shift-00008	nil	nil	nil	15960
+x5-computed	shift-00010	nil	nil	nil	52168
+x5-computed	shift-00012	nil	nil	nil	15996
+x5-computed	shift-00014	nil	nil	nil	58712
+x5-computed	shift-00015	nil	nil	nil	169400
+x5-computed	shift-00017	nil	nil	nil	9378
+x5-computed	shift-00018	nil	nil	nil	85152
+x5-computed	shift-00019	nil	nil	nil	129016
+x5-computed	shift-00022	nil	nil	nil	52301
+x5-computed	shift-00023	nil	nil	nil	92592
+x5-computed	shift-00024	((#(-2 -14 2 -1 -10 -5 3 -5)) -4 -13)	((#(-3 -5)) -4 -7)	((#(0 1)) 2 -1)	3225
+x5-computed	shift-00027	nil	nil	nil	23826
+x5-computed	shift-00029	nil	nil	nil	83872
+x5-computed	shift-00030	nil	nil	nil	58880
+x5-computed	shift-00031	((#(0 10 -15 5 2 -13 -3 -13 -5)) #(1 2 3 4 5 6 7 8) #(0 1 2 3 4 5 6 7 8))	((#(0 -6 5 4 1)) #(1 2 3 4) #(0 1 2 3 4))	((#(0 -2)) #(1) #(0 1))	50675
+x5-computed	shift-00032	nil	nil	nil	31336
+x5-computed	shift-00034	nil	nil	nil	100257
+x5-computed	shift-00037	nil	nil	nil	26307
+x5-computed	shift-00039	nil	nil	nil	30074
+x5-computed	shift-00043	nil	nil	nil	37262
+x5-computed	shift-00048	nil	nil	nil	5016
+x5-computed	shift-00049	((#(0 14 -10 13 -10 2 -3 10 -11 -11 -15 -3 11)) #(0 0 0 0 0 0 0 0 0 0 0 0 0) #(13 0 0 0 0 0 0 0 0 0 0 0 0))	((#(0 -1 -5 4 -2)) #(0 0 0 0 0) #(5 0 0 0 0))	((#(-2 -2)) #(2 2) #(2 0))	1959
+x5-computed	shift-00050	nil	nil	nil	51580
+x5-computed	shift-00051	((#(0 -12 1 11 -7 1 6 6)) #(2 3 5 6 7) #(0 2 3 5 6 7))	((#(0 6 -2 0 -3 -6)) #(1) #(0 1))	((#(0 -2)) #() #(0))	14443
+x5-computed	shift-00053	nil	nil	nil	44999
+x5-computed	shift-00055	nil	nil	nil	101199
+x5-computed	shift-00056	((#(-9 11 -2 -15 14 -10 4 -12 6 0)) 0 -9)	((#(-3 2 0 0)) 0 -3)	((#(-2 0)) 0 -2)	2166
+x5-computed	shift-00057	nil	nil	nil	15842
+x5-computed	shift-00059	nil	nil	nil	23928
+x5-computed	shift-00062	nil	nil	nil	165987
+x5-computed	shift-00063	nil	nil	nil	197096
+x5-computed	shift-00064	nil	((#(-4 6)) 6 -4)	nil	4196
+x5-computed	shift-00067	nil	nil	nil	203293
+x5-computed	shift-00069	nil	nil	nil	58736
+x5-computed	shift-00070	nil	nil	nil	58464
+x5-computed	shift-00074	nil	nil	nil	58504
+x5-computed	shift-00075	nil	nil	nil	30430
+x5-computed	shift-00078	nil	nil	nil	58536
+x5-computed	shift-00081	nil	nil	nil	32586
+x5-computed	shift-00082	nil	nil	nil	58224
+x5-computed	shift-00084	nil	nil	nil	26493
+x5-computed	shift-00086	nil	nil	nil	303140
+x5-computed	shift-00088	((#(5 9 -14 -6 12 -10 -7 1 -9 -11 -13 -7 -2 -2)) 4 -2)	((#(-6 4 -2 -2 5 4 4)) 16 4)	((#(-2 -2)) 4 -2)	2019
+x5-computed	shift-00090	nil	nil	nil	47285
+x5-computed	shift-00097	nil	nil	nil	22593
+x5-computed	shift-00098	nil	nil	nil	52084
+x5-computed	shift-00099	nil	nil	nil	201286
+x5-computed	shift-00101	nil	nil	nil	83132
+x5-computed	shift-00103	nil	nil	nil	23817
+x5-computed	shift-00104	((#(-1 9 -2 7 -11 14 0 -9 1)) 0 10)	((#(2 -5 -6 5)) -2 9)	((#(-2 1)) 0 3)	4251
+x5-computed	shift-00105	nil	nil	nil	17090
+x5-computed	shift-00108	((#(-4 -5 -5 8 10 1 -7 -11 7 -9 6 -3)) -10 -6)	((#(-2 3 2 2)) 2 4)	((#(1 -2)) -3 -4)	3860
+x5-computed	shift-00113	nil	nil	nil	87230
+x5-computed	shift-00115	nil	nil	nil	173071
+x5-computed	shift-00117	nil	nil	nil	45828
+x5-computed	shift-00118	nil	nil	nil	46285
+x5-computed	shift-00119	nil	nil	nil	30574
+x5-computed	shift-00121	nil	nil	nil	22515
+x5-computed	shift-00123	nil	nil	nil	23799

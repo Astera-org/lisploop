@@ -1,0 +1,1 @@
+(:mode "witness" :jobs 800 :solved 75 :trials 462 :skipped 3337 :work 5286011175 :cpu 187.77408200000008d0 :wall 187.74286700000002d0)

@@ -1,0 +1,5 @@
+task	mode	view	cpu
+vanishing	batch	factor-coupled	15.714289
+vanishing	batch	factor-coupled-rect	15.782979
+vanishing	batch	factor-coupled-carry	15.445370
+vanishing	batch	factor-coupled-rect-carry	16.017193

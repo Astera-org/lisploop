@@ -1,0 +1,3 @@
+draw	suite	id	start	end	was	now	old	new	previous	paid
+20270703	each	85	plain	test	checked	checked	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))	(scan 1 (lambda (v0 v1) (if (= 0 (at xs 1)) v0 v1)) xs)	808686	809921
+20270703	each	85	plain	ask	checked	checked	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))	(scan 1 (lambda (v0 v1) (if (= 0 (at xs 1)) v0 v1)) xs)	808686	809921

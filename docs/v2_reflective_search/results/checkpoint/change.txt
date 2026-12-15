@@ -1,0 +1,13 @@
+Matched all 17 prices, application counts, chosen definitions and sets of type variants.
+names changed 0 / 10624
+status changed 0 / 10624
+winner changed 0 / 10624
+checked changed 0 / 10624
+wrong changed 0 / 10624
+charged changed 0 / 10624
+program changed 338 / 10624
+Programs changed after resolving source names 0
+Setup + extraction 103464486
+Search and verification 11540808916
+Setup + extraction 103471179
+Search and verification 11540808916

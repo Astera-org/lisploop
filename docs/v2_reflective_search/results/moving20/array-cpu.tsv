@@ -1,0 +1,6 @@
+task	mode	view	cpu
+moving	batch	factor	285.302588
+moving	batch	factor-wide	181.846346
+moving	batch	factor-fixed	275.953435
+moving	batch	factor-axis	165.361028
+moving	batch	factor-layered	134.833680

@@ -1,0 +1,10 @@
+;;; Run in the frozen or current v2 directory. Only the probe is shared.
+(load "load.lisp")
+(in-package #:lisploop2)
+(let ((tests (merge-pathnames "../../v2/tests/" *load-truename*)))
+  (dolist (file '("support.lisp" "kernel.lisp"))
+    (load (merge-pathnames file tests))))
+(let ((*print-pretty* nil))
+  (format t "cause | original | repeat | changed, warm | changed, fresh~%")
+  (dolist (row (memo-price-sequences))
+    (format t "~{~s~^ | ~}~%" row)))

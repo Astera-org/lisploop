@@ -1,0 +1,26 @@
+base = checked and wrong, then surviving checked and wrong after abstaining on a rival
+order acquisition sample rule checked wrong kept errors lost prevented cutoff additional_cells
+4195 off validation same 83 2 83 1 0 1 0 507029
+4195 off validation before 83 2 82 2 1 0 0 5054923
+4195 off validation after 83 2 75 1 8 1 0 3016550
+4195 off stream same 113 5 113 4 0 1 0 787353
+4195 off stream before 113 5 112 5 1 0 0 7981448
+4195 off stream after 113 5 105 4 8 1 0 3312462
+4195 both validation same 85 1 85 1 0 0 1 2518922
+4195 both validation before 85 1 80 0 5 1 17 25845404
+4195 both validation after 85 1 78 1 7 0 4 13600287
+4195 both stream same 111 7 110 5 1 2 0 3155163
+4195 both stream before 111 7 99 7 12 0 29 44273206
+4195 both stream after 111 7 103 6 8 1 5 11966025
+1877 off validation same 101 1 101 1 0 0 0 593765
+1877 off validation before 101 1 99 1 2 0 0 4639809
+1877 off validation after 101 1 97 1 4 0 0 2548555
+1877 off stream same 219 3 217 2 2 1 0 1444834
+1877 off stream before 219 3 214 3 5 0 0 10288304
+1877 off stream after 219 3 201 1 18 2 0 6072468
+1877 both validation same 89 1 89 1 0 0 1 4469071
+1877 both validation before 89 1 84 0 5 1 15 24546171
+1877 both validation after 89 1 82 1 7 0 9 19928839
+1877 both stream same 192 4 187 3 5 1 0 6056180
+1877 both stream before 192 4 175 4 17 0 25 47574732
+1877 both stream after 192 4 173 2 19 2 10 31677965

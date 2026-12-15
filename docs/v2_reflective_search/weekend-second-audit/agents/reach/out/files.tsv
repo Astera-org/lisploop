@@ -1,0 +1,45 @@
+file	lines_head	lines_now	cccc_head	cccc_now
+abstraction.lisp		411		138.0
+agenda.lisp		1663		607.0
+bindings.lisp		206		65.5
+codec.lisp	230	259	85.0	94.0
+context.lisp		131		59.5
+coordinates.lisp		606		286.0
+demand.lisp		1210		555.0
+eval.lisp	187	195	55.5	57.0
+evidence.lisp	63	85	11.5	18.0
+forest.lisp		349		135.5
+function-space.lisp		199		89.5
+kernel.lisp	96	99	5.5	5.5
+law.lisp	272	261	106.0	100.0
+laws.lisp	245	303	101.5	135.0
+ledger.lisp	61	61	14.0	14.0
+library.lisp	91	110	17.0	24.0
+load.lisp	5	5	0.0	0.0
+obligations.lisp		146		54.5
+observations.lisp		677		297.0
+ops.lisp	314	447	57.5	112.5
+package.lisp	13	13	0.0	0.0
+positions.lisp		306		136.0
+probe.lisp	141	181	48.0	80.0
+productions.lisp		359		123.0
+record.lisp	239	264	63.0	66.5
+reflect.lisp	1144	1173	411.0	420.0
+reorient.lisp	527	569	171.5	193.0
+required.lisp		398		200.0
+retries.lisp		95		27.5
+schemes.lisp		290		128.5
+sections.lisp		139		49.5
+separators.lisp		635		297.0
+store.lisp	924	951	356.5	368.0
+synth.lisp	4054	4625	1688.5	1884.0
+task.lisp	369	676	122.5	255.5
+terms.lisp	311	376	137.5	166.5
+transfer.lisp		110		24.5
+transport.lisp		248		105.0
+uniform.lisp		119		49.0
+validation.lisp		403		165.5
+values.lisp	196	202	104.0	107.0
+vocab.lisp	571	615	226.5	255.0
+wake.lisp	1387	1422	580.5	594.5
+witness.lisp		131		42.0

@@ -14,17 +14,53 @@
   int-term int-cells
   (by-type '()))
 
+(defun word-entries (word)
+  (append (word-by-type word)
+          (list (list* (seq-of :int) (word-seq-term word) (word-seq-cells word))
+                (list* :int (word-int-term word) (word-int-cells word)))))
+
 (defun word-entry-for-type (word type)
-  (let ((hit (assoc type (append (word-by-type word)
-                                 (list (list* (seq-of :int) (word-seq-term word) (word-seq-cells word))
-                                       (list* :int (word-int-term word) (word-int-cells word))))
-                    :test #'equal)))
+  (let ((hit (assoc type (word-entries word) :test #'equal)))
     (values (second hit) (cddr hit))))
 
 (defstruct vocabulary
-  words tables library
+  words tables library dictionary (reads :unset)
   (fast (make-hash-table :test 'eq))
   vbundle cells seconds notes)
+
+(defun vocabulary-definitions (voc)
+  ;; Some words call learned summaries. They need not have a verb table
+  ;; themselves. Retain the overloads, including their transitive reads.
+  (when (eq :unset (vocabulary-reads voc))
+    (setf (vocabulary-reads voc)
+          (remove-duplicates
+           (loop for w in (vocabulary-words voc) append
+             (loop for (nil term) in (word-entries w) when term append
+               (if (consp term) (loop for tm in term append (term-definitions tm)) (term-definitions term)))))))
+  (vocabulary-reads voc))
+
+(defun word-dictionary (voc)
+  "Portable identity of the word features in PROBLEM-SIGNATURE. Equal programs
+with different cell labels do not give interchangeable NONZERO bits."
+  (labels ((code (tm) (if (consp tm) (mapcar #'term->sexp tm) (and tm (term->sexp tm))))
+           (table (ht)
+             (when ht
+               (sort (loop for k being the hash-keys in ht using (hash-value v)
+                           collect (list k (if (hash-table-p v) (table v) v)))
+                     #'string< :key (lambda (pair) (prin1-to-string (first pair)))))))
+    (and voc
+         (or (vocabulary-dictionary voc)
+             (setf (vocabulary-dictionary voc)
+                   (list
+                    (loop for w in (vocabulary-words voc) repeat 6 collect
+                      (loop for (type tm . ht) in (remove-duplicates (word-entries w)
+                                                        :from-end t :key #'car :test #'equal)
+                            when tm collect (list type (code tm) (table ht))))
+                    (loop for def in (vocabulary-definitions voc)
+                          for e = (gethash (opdef-name def) (kernel-library-entries *kernel*))
+                          when (and e (eq def (entry-definition e)))
+                            collect (list (entry-name e) (entry-params e) (entry-returns e)
+                                          (entry-program e)))))))))
 
 (defconstant +other+ 15 "The label of a value that the probes never showed.")
 (defvar *use-wake* nil)
@@ -107,7 +143,7 @@ on >=8-op libraries via the 12-bank Knuth replay judge (§4.5 Step 4c).")
            (dolist (p (rest type) next) (setf next (collect-type-parts p next))))
           (t next))))
 
-(defun word-vm-cost-avg (term p96 &optional (mult 2) (base 4))
+(defun word-vm-cost-avg (term p96 &optional (mult 2) (base 4) ledger)
   "Meter inner-VM cells of TERM across 96 probe values P96; returns mean VM cells per value when
 within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.5, §4.5 Step 4c)."
   (let ((n (length p96)))
@@ -115,30 +151,32 @@ within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.
     (let ((budget (loop for v across p96 sum (max base (* mult (if (simple-vector-p v) (length v) 1)))))
           (spent 0))
       (dotimes (i n (/ (float spent 1d0) n))
-        (incf spent (nth-value 1 (run-term term (list (cons 'w (svref p96 i))) :fuel 2000)))
+        (incf spent (charge ledger :vocabulary
+                            (nth-value 1 (run-term term (list (cons 'w (svref p96 i))) :fuel 2000))))
         (when (> spent budget) (return-from word-vm-cost-avg nil))))))
 
 (defun eval-candidate-word-col (c u-lib p96 values full-sp memo ledger)
   (when (member (type-kind (cls-type c)) '(:int :bool :gf :row :term))
     (if (null u-lib)
         (cls-col c)
-        (when (word-vm-cost-avg (cls-term c) p96)
+        (when (word-vm-cost-avg (cls-term c) p96 2 4 ledger)
           (multiple-value-bind (fc fs) (term-column (cls-term c) full-sp (list (cons 'w values)) memo)
-            (incf (ledger-total ledger) fs)
+            (charge ledger :vocabulary fs)
             fc)))))
 
-(defun eligible-word-lib-ops (library type p96)
+(defun eligible-word-lib-ops (library type p96 ledger)
   (when (and *use-replay-words* library (seq-type-p type))
     (let ((*library* library) (wvar (var 'w type)))
       (loop for nm in library for op = (find-op nm (list type) nil)
-            when op when (member (op-res op) '(:int :bool))
-            when (word-vm-cost-avg (app-op op (list wvar)) p96) collect nm))))
+            when (and op (in-scope-p (op-def op))) when (member (op-res op) '(:int :bool))
+            when (word-vm-cost-avg (app-op op (list wvar)) p96 2 4 ledger) collect nm))))
 
 (defun candidate-words (values type &key (max-cost 5) (max-labels 8) library)
   "Small terms over W of TYPE that give VALUES between 2 and MAX-LABELS labels (§4.5 Steps 4a, 4c)."
   (when (zerop (length values)) (return-from candidate-words (values '() 0)))
   (let* ((p96 (subseq values 0 (min 96 (length values))))
-         (u-lib (eligible-word-lib-ops library type p96))
+         (ledger (make-ledger))
+         (u-lib (eligible-word-lib-ops library type p96 ledger))
          (btypes (remove (seq-of :int)
                          (remove-duplicates (append (nreverse (collect-type-parts type)) '(:int :bool))
                                             :test #'equal)
@@ -146,7 +184,6 @@ within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.
          (base-ops (if (eq type :int) '(+ - * / mod < =) '(length at left right + - * / mod < = try)))
          (ev (if u-lib p96 values))
          (bank (make-bank (make-space (length ev) :name :values) (append base-ops u-lib) :types btypes))
-         (ledger (make-ledger))
          (full-sp (make-space (length values) :name :full-values))
          (memo (make-hash-table :test 'eq))
          (seen (make-hash-table :test 'equalp)) (words '()))
@@ -333,12 +370,16 @@ all TID-touching operators (§4.5 Step 4a)."
 
 (defun collect-vocab-observations (samples names vtypes tvec)
   (let* ((nt (length tvec))
+         (spent 0)
          (pools (coerce (loop repeat nt collect (make-hash-table :test 'equalp)) 'simple-vector))
          (observations '()) (own '()))
     (flet ((tid (tp) (position tp tvec :test #'equal))
            (place (k val)
              (let ((ht (svref pools k)))
                (or (gethash val ht) (setf (gethash val ht) (hash-table-count ht))))))
+      ;; The two Boolean states have fixed codes in the abstract DP.
+      ;; Observation indices must agree even when T is encountered first.
+      (place (tid :bool) nil) (place (tid :bool) t)
       (maphash (lambda (op sample)
                  (let ((ks (mapcar #'tid (op-args op))) (rk (tid (op-res op))))
                    (when (and rk (notany #'null ks))
@@ -354,14 +395,18 @@ all TID-touching operators (§4.5 Step 4a)."
             when fk when tk when (/= fk 2) when (/= tk 2) unless (member (op-name op) names) do
               (let ((vals '()))
                 (maphash (lambda (v i) (declare (ignore i)) (push v vals)) (svref pools fk))
-                (loop for v in vals for out = (funcall (op-fn op) v) unless (status-p out) do
-                  (push (list op (list fk) tk (list (place fk v)) (place tk out)) own)))))
+                (loop for v in vals do
+                  (let* ((*spent* 0) (*fuel* 10000) (out (funcall (op-fn op) v)))
+                    (incf spent (1+ *spent*))
+                    (unless (status-p out)
+                      (push (list op (list fk) tk (list (place fk v)) (place tk out)) own)))))))
     (values observations own
             (coerce (loop for k below nt for ht = (svref pools k)
                           for v = (make-array (hash-table-count ht))
                           do (maphash (lambda (val idx) (setf (svref v idx) val)) ht)
                           collect v)
-                    'simple-vector))))
+                    'simple-vector)
+            spent)))
 
 (defun build-verb-tables (ext-made all-obs)
   (let ((tables (make-hash-table :test 'equal)))
@@ -378,10 +423,8 @@ all TID-touching operators (§4.5 Step 4a)."
                                          (int-score :bits) (int-labels 8) (int-parts 1)
                                          (replay *use-replay-words*) types)
   "Choose WORDS words for RAW-NAMES and build 1-step verb tables + multi-step VBUNDLE (§4.5)."
-  (let* ((names (remove-if (lambda (nm)
-                             (let ((e (gethash nm (kernel-library-entries *kernel*))))
-                               (and e (member (entry-origin e) '(:replay :hof)))))
-                           raw-names))
+  (let* ((names (remove-if-not (lambda (nm) (ground-entry-p (gethash nm (kernel-library-entries *kernel*))))
+                               raw-names))
          (t0 (get-internal-real-time)) (cells 0) (notes '())
          (vtypes (library-vocab-types names types))
          (tvec (coerce (list* (seq-of :int) :int :bool (cddr vtypes)) 'simple-vector))
@@ -390,7 +433,8 @@ all TID-touching operators (§4.5 Step 4a)."
          (*use-replay-words* replay))
     (multiple-value-bind (samples spent) (observe-library names :rows rows :seed seed :types types)
       (incf cells spent)
-      (multiple-value-bind (observations own vals-vec) (collect-vocab-observations samples names vtypes tvec)
+      (multiple-value-bind (observations own vals-vec own-work) (collect-vocab-observations samples names vtypes tvec)
+        (incf cells own-work)
         (let ((canon-vecs (map 'simple-vector #'canonical-type-groups vals-vec tvec))
               (seq-values (svref vals-vec 0)) (int-values (svref vals-vec 1)) (made nil) (vb nil))
           (multiple-value-bind (seq-cands s-spent) (candidate-words seq-values (seq-of :int) :library names)
@@ -404,7 +448,7 @@ all TID-touching operators (§4.5 Step 4a)."
               (when (and replay (>= (length names) 8) (>= (length seq-cands) 4) (fboundp 'kw-choose-replay-words))
                 (multiple-value-bind (rmade rspent rnote)
                     (funcall 'kw-choose-replay-words seq-cands int-cands observations canon-vecs
-                             seq-values int-values names words seed nt)
+                             vals-vec tvec names words seed)
                   (incf cells rspent)
                   (if rmade (setf made rmade notes (remove nil (cons rnote notes))))))
               (unless made

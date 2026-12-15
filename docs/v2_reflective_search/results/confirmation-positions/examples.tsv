@@ -1,0 +1,8 @@
+n31981	1000000	83	miss	1000000	nil	nil	nil	nil
+n31981	5000000	83	miss	5000000	nil	nil	nil	nil
+n31981	1000000	97	miss	1000000	nil	nil	nil	nil
+n31981	5000000	97	miss	5000000	nil	nil	nil	nil
+n31981	1000000	83	miss	1000000	nil	nil	nil	nil
+n31981	5000000	83	wrong	5000000	tabulate	371.9583	24	(tabulate (if (< (disc00122 xs) (/ (at xs 1) (length xs))) (/ (+ 1 1) (- 1 (disc00122 xs))) (length xs)) (lambda (v0) (fold (* (mod v0 (/ (length xs) (if (< (disc00122 xs) (/ (at xs 1) (length xs))) (/ (+ 1 1) (- 1 (disc00122 xs))) (length xs)))) 2) (lambda (v1 v2) (+ v1 1)) (tabulate (/ v0 (/ (length xs) (if (< (disc00122 xs) (/ (at xs 1) (length xs))) (/ (+ 1 1) (- 1 (disc00122 xs))) (length xs)))) (lambda (v2) v2)))))
+n31981	1000000	97	miss	1000000	nil	nil	nil	nil
+n31981	5000000	97	wrong	2222869	tabulate	260.41238	9	(tabulate (length xs) (lambda (v0) (fold (if (< (disc00122 xs) (length xs)) 1 (disc00122 xs)) (lambda (v1 v2) (/ v1 (- v1 (mod 1 v1)))) (tabulate v0 (lambda (v2) v2)))))

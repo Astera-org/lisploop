@@ -1,0 +1,19 @@
+transfer [(2, 60), (3, 60), (5, 60), (6, 60)]
+validation [(2, 48), (3, 48), (4, 48), (5, 48)]
+stream [(2, 400), (3, 400), (4, 400), (5, 400), (6, 400)]
+excluded a98ba537fc6dd3c808acbba917954282d82082320c964ef8a8478228506b570a
+excluded 3ab5bd0cf76af568850a1f234669582c606b34c29b8aaee16c40a6ccf6495f4a
+excluded 524f57d016b437f81db95b1508d179af9b896401d22bf80a9c5da6fc479651d7
+excluded 14e3bc0b0949bc2b09aa39f7b55b81ee74ba02105da7dc22f5a6c78b6c1fb8a9
+excluded 7093efff0a1511dd8ba1235446209881c588f73e7f4a46a66d10c66938f9083e
+excluded 29c713d6bede222de9f8e5847b4cd519dbda609ad53958ee7e32746c6e031109
+excluded 2c414111e8ae9738e031e3fbdc846a85b6841c4997b22e1328a4d4a5eec445c3
+excluded 9fc25bc58b8db8393ee40b0c26fa13ad88105844a28dfa74b9da67ce19d1ac73
+excluded 1a4c19fe2bf2f361706d843c33921514dcc8e89eb492e4822606a670e01214de
+excluded b0ce2a4d6fe3d99411a9507c4a892b9ebf39f71f373544626875d0b72613741c
+selected c4f9b5ae207efba4d8567d0a577baf4fbe01221f26a7cecc367bb13b33b1efea
+frame 20261212 64 earlier 15533 current 4788 collisions 0
+frame 20261216 128 earlier 15533 current 4787 collisions 1
+match stream-01025 stream-00247
+stream-01025 shift1(filter_neg(xs)) on (-1, -1) (-1, -1)
+stream-00247 shift1(zip_min(sq_all(dedup_adj(xs)), filter_neg(xs))) on (-1, -1) (-1,)

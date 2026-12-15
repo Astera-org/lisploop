@@ -1,0 +1,3 @@
+run	method	tasks	violations	highest	total_excess	highest_after	changed	checks_delta	errors_delta	savings
+o36913	early	256	114	258705	11450899	156250	1	0	0	6388231
+o36913	types	256	114	258716	11628837	156250	0	0	0	6453538

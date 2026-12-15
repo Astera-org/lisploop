@@ -1,0 +1,2 @@
+index	mode	truth	judge	failed	input	target	actual	definitions	state	recipe	group	kind	base	winner	program
+249	quick	wrong	88	9	(#())	#()	#<fault mod 1 0>	nil	t2919	dec_all(map_adj_add(tail(take3(xs))))	integer	4	checked	tabulate	(tabulate (mod 1 (length x0)) (lambda (v0) (+ (+ (at x0 1) (at x0 (+ 1 1))) -1)))

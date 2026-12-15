@@ -1,0 +1,13 @@
+{
+  "arm": "omit-disc01146",
+  "checked": 131,
+  "elapsed": 52.046294306986965,
+  "search": 645730028,
+  "sha256": {
+    "setup.tsv": "2d34111cd191364800c648c884c5e79e96cdc7dd2c7b1228c9548d09366b13b1",
+    "tasks.tsv": "c67305cdd4e536e3d1bd1944105749dd7858a8916162e98cf060679ef3df5d03"
+  },
+  "tasks": 256,
+  "verification": 4067041,
+  "wrong": 13
+}

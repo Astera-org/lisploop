@@ -1,0 +1,34 @@
+diff --git a/v2/gates/make-tasks.py b/v2/gates/make-tasks.py
+index ae99fb4..3b58fa0 100644
+--- a/v2/gates/make-tasks.py
++++ b/v2/gates/make-tasks.py
+@@ -56,11 +56,11 @@ def write_rows(out, key, rows):
+     out.write(")\n")
+ 
+ 
+-def library_tasks(path):
++def library_tasks(path, training_only=False):
+     rng = random.Random(20261130)
+     with open(path, "w") as out:
+         out.write(";;; One task for each operator of seqlib.py. Written by gates/make-tasks.py.\n")
+-        for name, argtypes, rettype, fn in OPS:
++        for ordinal, (name, argtypes, rettype, fn) in enumerate(OPS):
+             # the given rows: the empty and the one-element sequence first, then a few longer
+             given = []
+             for k in range(10):
+@@ -82,11 +82,13 @@ def library_tasks(path):
+             judge_rng = random.Random("judging rows for " + name)
+             judging = [tuple(draw(judge_rng, t, 0, 8) for t in argtypes) for _ in range(200)]
+             out.write("(:name %s\n  :params (%s)\n  :returns %s\n" % (
+-                name, " ".join("(x%d %s)" % (k, lisp_type(t)) for k, t in enumerate(argtypes)),
++                ordinal if training_only else name,
++                " ".join("(x%d %s)" % (k, lisp_type(t)) for k, t in enumerate(argtypes)),
+                 lisp_type(rettype)))
+             write_rows(out, ":rows", rows_for(fn, argtypes, given))
+             write_rows(out, ":more-rows", rows_for(fn, argtypes, more))
+-            write_rows(out, ":held-out", rows_for(fn, argtypes, held))
++            if not training_only:
++                write_rows(out, ":held-out", rows_for(fn, argtypes, held))
+             write_rows(out, ":judging", rows_for(fn, argtypes, judging))
+             out.write(")\n")
+     return len(OPS)

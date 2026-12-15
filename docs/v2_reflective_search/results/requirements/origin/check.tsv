@@ -1,0 +1,13 @@
+kind	price	bound	terms	admitted	checked	fault
+guard	unit	8	2010	254	1016	0
+bool	unit	6	708	19	76	0
+lookup	unit	6	586	81	197	127
+tuple	unit	6	180	35	140	0
+library	unit	7	754	333	715	617
+whole	unit	6	264	62	248	0
+guard	weighted	8	552	38	152	0
+bool	weighted	6	196	7	28	0
+lookup	weighted	6	102	47	110	78
+tuple	weighted	6	38	17	68	0
+library	weighted	7	149	84	129	207
+whole	weighted	6	92	10	40	0

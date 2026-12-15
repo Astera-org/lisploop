@@ -1,0 +1,25 @@
+kernel loaded with 1444 counted functions
+phase load done
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/out/../dyn.lisp
+; in: DEFUN DYN-DEFAULT
+;     (LISPLOOP2::INTEGER-SOLVERS)
+; 
+; caught STYLE-WARNING:
+;   undefined function: LISPLOOP2::INTEGER-SOLVERS
+
+;     (LISPLOOP2::LIBRARY-PATH)
+; 
+; caught STYLE-WARNING:
+;   undefined function: LISPLOOP2::LIBRARY-PATH
+; 
+; compilation unit finished
+;   Undefined functions:
+;     INTEGER-SOLVERS LIBRARY-PATH
+;   caught 2 STYLE-WARNING conditions
+phase integer-solvers done
+phase lf250 done
+
+real	4m40.218s
+user	4m10.044s
+sys	0m30.166s

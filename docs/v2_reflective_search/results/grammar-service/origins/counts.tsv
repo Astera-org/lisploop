@@ -1,0 +1,17 @@
+arm	source	selected	checked	added	robust	sound	late	late_added	late_robust	called	saved
+early	all	156	120	12	12	117	0	0	0	45	62865699
+early	multiple	116	108	12	12	107	0	0	0	38	61585406
+early	single	10	10	0	0	10	0	0	0	2	220881
+early	whole	30	2	0	0	0	0	0	0	5	1059412
+prefix	all	156	120	12	12	117	0	0	0	45	63504148
+prefix	multiple	116	108	12	12	107	0	0	0	38	62082046
+prefix	single	10	10	0	0	10	0	0	0	2	283963
+prefix	whole	30	2	0	0	0	0	0	0	5	1138139
+prepared	all	134	103	11	11	101	14	5	5	36	75678937
+prepared	multiple	92	90	11	11	89	11	5	5	27	69774776
+prepared	single	12	12	0	0	12	2	0	0	4	83748
+prepared	whole	30	1	0	0	0	1	0	0	5	5820413
+types	all	131	101	11	11	99	13	5	5	34	73186271
+types	multiple	89	88	11	11	87	10	5	5	25	67672261
+types	single	12	12	0	0	12	2	0	0	4	-110315
+types	whole	30	1	0	0	0	1	0	0	5	5624325

@@ -1,0 +1,12 @@
+label	bound	programs	faults	images
+repeat	5	1398	311	30
+separate	6	10404	2172	47
+fanout	6	10404	2004	47
+merge	6	10404	1857	116
+diamond	7	55917	10671	47
+guard	6	3660	726	12
+branch	7	120	0	12
+state	5	1398	316	75
+protected	4	279	0	13
+opaque	4	279	27	19
+captured	6	10404	2703	47

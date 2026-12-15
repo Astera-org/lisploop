@@ -1,0 +1,34 @@
+make: Entering directory '/home/tlh24/lisploop/v2'
+set -o pipefail; sbcl --noinform --dynamic-space-size 4000 --script gates/x9.lisp | tee gates/results/x9.txt
+=== Clause 1: Selective Specs Without a Hand-Written Aligner (8 specs, 200 held-out rows) ===
+  sel-positives      sound         127,628 cells  (gather xs (where (length xs) (lambda (v0) (< 0 (at xs v0)))))
+  sel-negatives      sound         125,764 cells  (gather xs (where (length xs) (lambda (v0) (< (at xs v0) 0))))
+  sel-nonzero        sound       1,197,060 cells  (gather xs (where (length xs) (lambda (v0) (if (= 0 (at xs v0)) (< v0 v0) (< 0 1)))))
+  sel-evens          sound       6,834,430 cells  (gather xs (where (length xs) (lambda (v0) (< (mod (at xs v0) (+ 1 1)) 1))))
+  sel-gt-first       sound       1,055,579 cells  (gather xs (where (length xs) (lambda (v0) (< (at xs 0) (at xs v0)))))
+  sel-gt-len         sound         148,202 cells  (gather xs (where (length xs) (lambda (v0) (< (length xs) (at xs v0)))))
+  sel-even-idx       sound         389,385 cells  (gather xs (where (length xs) (lambda (v0) (< (mod v0 (+ 1 1)) 1))))
+  sel-tail-ties      sound           5,058 cells  (gather xs (where (length xs) (lambda (v0) (< 0 v0))))
+
+=== Clause 2: Operator-Table Analogies as Synthesized VM Terms (1,000 fresh pairs) ===
+  integer analogies found: 23 (0 false on 1,000 fresh rows in -1000..1000)
+    (+ x x)                : + -> +
+    (- 0 x)                : + -> +
+    (+ x x)                : - -> -
+    (- 0 x)                : - -> -
+    (* x x)                : * -> *
+    (+ x x)                : imax -> imax
+    (+ x 1)                : imax -> imax
+    (- x 1)                : imax -> imax
+  sequence->int analogies found: 4 ((length x): cat->+, (ssum x): cat->+, (smax x): cat->imax, (smin x): cat->imin)
+
+=== Clause 3: Store-Native 1-WL & Capped Orbit Backtracking (WL-REFINE / FIND-SPACE-MAP) ===
+  isomorphic 4xC6 (n=24): status=isomorphic indiv=4 backtracks=0
+  adversarial 5xC6 vs 4xC6+2xC3 (n=30, cap=256): status=cutoff backtracks=257
+
+GATE X9
+  selective specs without hand-written aligner: 8 of 8 sound, 0 impostors (9,883,106 cells)
+  operator-table analogies as VM terms: int=yes, seq->int=yes, 0 false on fresh rows (801,748 cells)
+  store 1-WL + capped orbit map search: yes (332,652 cells); elapsed 0.54 s
+  passed
+make: Leaving directory '/home/tlh24/lisploop/v2'

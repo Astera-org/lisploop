@@ -1,0 +1,4 @@
+found solved leaf (increment (increment x)) cells 383 reserve nil
+replay unsolved nil nil cells 1565 reserve t
+guard solved leaf (increment (increment x)) cells 668 reserve t
+restore solved leaf (increment (increment x)) cells 383 reserve nil

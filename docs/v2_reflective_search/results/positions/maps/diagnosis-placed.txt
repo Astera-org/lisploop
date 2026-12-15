@@ -1,0 +1,6 @@
+mirror	24	(+ v0 (/ v0 (length xs)))	108	397296	64688	69865	(at xs (+ (- (length xs) v0) (- (length xs) 1)))
+mirror	24	1000000	0	checked	982213	tabulate	1	192976	276225	7217	(tabulate (* (length xs) 2) (lambda (v0) (try (at xs (+ v0 (/ v0 (length xs)))) (at xs (+ (- (length xs) v0) (- (length xs) 1))))))
+negative	6	(+ v0 (/ v0 (length xs)))	27	178733	150000	150000	nil
+negative	6	nil	27	338228	19420	359	(at xs v0)
+negative	6	nil	27	338587	38481	135	(* v1 -1)
+negative	6	1000000	0	checked	678637	tabulate	1	65603	274993	0	(tabulate (* (length xs) 2) (lambda (v0) (if (< (- (* (length xs) 2) (+ v0 1)) v0) (* (at xs (- (* (length xs) 2) (+ v0 1))) -1) (at xs v0))))

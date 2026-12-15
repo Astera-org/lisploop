@@ -1,0 +1,62 @@
+;;; Use the checkpoint's solutions and proposals on the original workload.
+;;; The scorer supplies the task only to solve-task. Its label and
+;;; independent check rows never enter the model.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+(load (merge-pathnames "transfer-setup.lisp" *load-truename*))
+
+(defun return-score (panel key mode ledger budget)
+  (loop for (sig index form role) in panel for i from 0 do
+    (when (zerop (mod i 32)) (compact-terms))
+    (let* ((task (examples-from form))
+           (checks (task-rows (examples-from form role)))
+           (account (make-ledger)) (judge (make-ledger)) (start (get-internal-run-time)))
+      (setf (task-name task) index)
+      (let* ((out (solve-task task :budget budget :account account))
+             (ms (round (* 1000000 (- (get-internal-run-time) start)) internal-time-units-per-second))
+             (p (outcome-program out)) (status (outcome-status out))
+             (verdict (if (eq status :solved) (x5-assess p task checks judge) :miss)))
+        (assert (and (<= (outcome-work out) budget) (<= (outcome-work out) (ledger-total account))
+                     (not (eq :unverified status)) (not (eq :missing verdict))
+                     (zerop (kernel-offers-refused *kernel*))))
+        (when p (assert (every #'definition-enabled-p (term-definitions p))))
+        (x5-row t key mode (getf form :name) sig (length *library*) verdict status (outcome-winner out)
+                (outcome-work out) (- (ledger-total account) (outcome-work out))
+                (ledger-total judge) ms (ledger-total ledger) (and p (term->sexp p)))
+        (finish-output)))))
+
+(defun score-container (key a mode panel budget)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*vocabulary* nil)
+         (*solvers* nil) (*record* nil) (*use-problem-memo* :task) (ledger (make-ledger))
+         (*use-order-transport* (and (eq mode :native) (char-equal #\t (char key 0))))
+         (*use-degree-transport* *use-order-transport*))
+    (x5-row t 'state 'view 'task 'sig 'size 'verdict 'status 'winner 'search 'verify 'judge 'cpu-us 'setup 'program)
+    (ecase mode
+      (:cold (return-score panel key mode ledger budget))
+      (:native
+       (let ((shop (make-workshop :state a)))
+         (restore-workshop shop ledger)
+         (with-workshop-model (shop) (return-score panel key mode ledger budget))))
+      ((:archive :prefix :bank :bare :joined)
+       (loop for form in (agenda-entries a) do (define-entry (form-entry form)))
+       (multiple-value-bind (options roots)
+           (history-options mode a ledger)
+         ;; BARE and BANK differ only in the availability of the higher
+         ;; order operators. Both have the complete original ground bank.
+         (let ((*use-scope-guards* nil) (*witness-sites* :both) (*local-witness-size* 2)
+               (*use-packed-witnesses* t) (bank (member mode '(:bare :bank))))
+           (dolist (sig (remove-duplicates (mapcar #'first panel) :test #'equal :from-end t))
+             (let* ((*kernel* (fresh-kernel)) (*library* (copy-list *library*))
+                    (*scope-policy* (apply #'install-transfer-scope (unless (eq mode :bare) options)
+                                           (unless bank roots) (second sig) (third sig) ledger
+                                           (when (eq mode :joined) '(:retain t)))))
+               (when bank (setf (scope-policy-witnesses *scope-policy*) roots))
+               (let ((*library* (append (scope-policy-witnesses *scope-policy*)
+                                        (scope-policy-general *scope-policy*))))
+                 (assert (equal *library* (active-library)))
+                 (x5-row *error-output* 'view sig (ledger-total ledger) (history-names))
+                 (return-score (remove-if-not (lambda (row) (equal sig (first row))) panel)
+                               key mode ledger budget))))))))))

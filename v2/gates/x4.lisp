@@ -161,6 +161,9 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
 (defun solve-with-arm (arm btask names budget)
   "The outcome of the search for BTASK under ARM, with the library NAMES in scope, in ARM's order."
   (let ((*library* (copy-list names))
+        ;; An experiment requesting both arms must agree with running
+        ;; each alone. The aggregate scheduler also reads the vocabulary.
+        (*vocabulary* (when (member arm '(:ordered :labels :tentative :wake)) *vocabulary*))
         (*use-early-comparison* (cond ((eq arm :bylevel) :level)
                                       ((member arm '(:early :ordered :labels :types :tentative :wake :names :use
                                                      :laws :own :laws-no-own))

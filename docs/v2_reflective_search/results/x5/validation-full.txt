@@ -1,0 +1,1 @@
+(:mode "full" :jobs 800 :solved 75 :trials 478 :skipped 0 :work 5967695254 :cpu 207.791908d0 :wall 207.78274699999963d0)

@@ -1,0 +1,8 @@
+manifest.json agrees (68 lines)
+events.sexp agrees (12 lines)
+state.sexp agrees (1 lines)
+threshold 1 job 1 before 0 actual 1273
+threshold 2 job 1 before 0 actual 1273
+threshold 5000001 job 2 before 1273 actual 5001273
+threshold 10000000 job 10 before 5318390 actual 10318390
+Scored the first work checkpoint after resumption.

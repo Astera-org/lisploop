@@ -1,0 +1,13 @@
+original SOLVED recovered UNDERDETERMINED support MISS
+  domain (= X Y) rectangles NIL
+  domain NIL rectangles NIL
+  domain NIL rectangles NIL
+  checks 16 verify cells incl. generation 452
+original SOLVED recovered SOLVED support CHECKED
+  domain NIL rectangles (X)
+  domain NIL rectangles NIL
+  domain NIL rectangles NIL
+  checks 16 verify cells incl. generation 426
+invalid given NIL invalid checks NIL -> CHECKED
+invalid given T invalid checks NIL -> CHECKED
+invalid given NIL invalid checks T -> CHECKED

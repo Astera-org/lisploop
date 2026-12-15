@@ -1,0 +1,1 @@
+Exact direct, indexed, emitted VM and reversed, 910 cases

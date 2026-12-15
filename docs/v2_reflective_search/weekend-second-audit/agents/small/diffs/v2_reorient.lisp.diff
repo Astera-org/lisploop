@@ -1,0 +1,259 @@
+diff --git a/v2/reorient.lisp b/v2/reorient.lisp
+index f3abffd..256269d 100644
+--- a/v2/reorient.lisp
++++ b/v2/reorient.lisp
+@@ -50,7 +50,7 @@
+       (loop for v in (first lists)
+             append (mapcar (lambda (rest) (cons v rest)) (cartesian-product (rest lists))))))
+ 
+-(defun term-table (term variables ranges)
++(defun term-table (term variables ranges &optional ledger)
+   "The table of TERM: one row for each combination of values of VARIABLES, drawn from RANGES,
+ on which TERM has a value. Returns the space, an alist from variable name to column, and the
+ column of the result."
+@@ -59,7 +59,9 @@ column of the result."
+          (leaves (loop for v in variables for k from 0
+                        collect (cons (term-head v)
+                                      (map 'simple-vector (lambda (row) (nth k row)) rows))))
+-         (value (term-column term all leaves)))
++         (value (multiple-value-bind (col work) (term-column term all leaves)
++                  (charge ledger :table work)
++                  col)))
+     (multiple-value-bind (defined back)
+         (subspace all (map 'simple-vector (lambda (c) (not (status-p c))) value)
+                   :name (list :table term))
+@@ -104,7 +106,7 @@ none was found within MAX-SIZE and BUDGET."
+          (notes '()))
+     (assert (member unknown variables))
+     (assert (not (member result variables)))
+-    (multiple-value-bind (wide leaves value) (term-table term variables ranges)
++    (multiple-value-bind (wide leaves value) (term-table term variables ranges ledger)
+       (let ((wide-mask (dependency (cdr (assoc (term-head unknown) leaves))
+                                    (append (mapcar (lambda (v) (cdr (assoc (term-head v) leaves)))
+                                                    knowns)
+@@ -190,54 +192,90 @@ each argument in order. The other keys are those of REORIENT-TERM."
+          (variables (mapcar #'var names arg-types)))
+     (apply #'reorient-term (apply #'app name variables) (nth position variables) keys)))
+ 
+-(defun solver-case-failures (solver term unknown unknown-values known-env env)
+-  (let* ((guard (eq t (run-term (solver-guard solver) env)))
+-         (uguard (and (solver-unique-guard solver) (eq t (run-term (solver-unique-guard solver) env))))
+-         (c (cdr (first env)))
+-         (sols (loop for u in unknown-values
+-                     when (cell= c (run-term term (acons (term-head unknown) u known-env))) collect u))
+-         (ans (and guard (run-term (solver-answer solver) env))))
+-    (remove nil
+-            (list (and guard (not (member ans sols :test #'cell=)) :unsound)
+-                  (and sols (not guard) :incomplete)
+-                  (and guard uguard (/= 1 (length sols)) :not-unique)
+-                  (and (not (eq (and guard uguard) (= 1 (length sols)))) :not-exact)))))
+-
+-(defun check-solver (solver ranges result-values)
+-  "Check SOLVER on every combination of values of its known variables and of RESULT-VALUES."
++(defun solver-statement (s)
++  ;; Include which variable is recovered and which one supplies the result.
++  ;; The separate search heuristic READING is not a uniqueness claim.
++  (remove nil (list (solver-term s) (solver-unknown s) (solver-result s)
++                    (solver-answer s) (solver-guard s) (solver-unique-guard s))))
++
++(defun solver-context-p (s)
++  (let* ((term (solver-term s)) (u (solver-unknown s)) (c (solver-result s))
++         (answer (solver-answer s)) (guard (solver-guard s)) (unique (solver-unique-guard s))
++         (inputs (term-variables term)) (known (cons c (remove u inputs))))
++    (and (member u inputs) (eq (term-kind c) :var)
++         (not (find (term-head c) inputs :key #'term-head))
++         (equal (term-type c) (term-type term)) (equation-context-p term term inputs)
++         answer (equal (term-type answer) (term-type u))
++         guard (eq :bool (term-type guard)) (or (not unique) (eq :bool (term-type unique)))
++         (loop for body in (list answer guard unique)
++               always (or (not body) (and (not (term-holes body))
++                                          (subsetp (term-variables body) known)))))))
++
++(defun solver-case-failures (solver term unknown unknown-values known-env env fuel)
++  ;; A timed-out guard is not a false guard. Neither may an interrupted
++  ;; evaluation remove a possible solution from the uniqueness check.
++  (flet ((value (expr row)
++           (let ((v (run-term expr row :fuel fuel)))
++             (when (fuel-out-p v) (return-from solver-case-failures :undecided))
++             v)))
++    (let* ((guard (eq t (value (solver-guard solver) env)))
++           (unique (and guard (solver-unique-guard solver) (eq t (value (solver-unique-guard solver) env))))
++           (c (cdr (first env)))
++           (sols (loop for u in unknown-values
++                       when (cell= c (value term (acons (term-head unknown) u known-env))) collect u))
++           (ans (and guard (value (solver-answer solver) env))))
++      (values (remove nil
++                      (list (and guard (not (member ans sols :test #'cell=)) :unsound)
++                            (and sols (not guard) :incomplete)
++                            (and unique (/= 1 (length sols)) :not-unique)
++                            (and (not (eq unique (= 1 (length sols)))) :not-exact)))
++              guard))))
++
++(defun check-solver (solver ranges result-values &key (fuel 1000000))
++  "Check every combination of known arguments and RESULT-VALUES.
++An interrupted case prevents a positive claim. Only completed cases
++can contribute a counterexample or support for a guard."
++  (unless (solver-context-p solver)
++    (return-from check-solver (list :undecided t :rows-guarded 0)))
+   (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
+          (variables (term-variables term)) (knowns (remove unknown variables))
+          (known-ranges (loop for v in variables for range in ranges unless (eq v unknown) collect range))
+          (unknown-values (nth (position unknown variables) ranges))
+          (result-name (term-head (solver-result solver)))
+-         (counterexamples '()))
++         (counterexamples nil) (guarded 0) (undecided nil))
+     (dolist (known-values (cartesian-product known-ranges))
+       (let ((known-env (pairlis (mapcar #'term-head knowns) known-values)))
+         (dolist (c result-values)
+           (let ((env (acons result-name c known-env)))
+-            (dolist (fail (solver-case-failures solver term unknown unknown-values known-env env))
+-              (unless (assoc fail counterexamples) (push (list fail env) counterexamples)))))))
+-    (list :sound (not (assoc :unsound counterexamples))
+-          :complete (not (assoc :incomplete counterexamples))
+-          :unique (not (assoc :not-unique counterexamples))
+-          :exact (not (assoc :not-exact counterexamples))
+-          :counterexamples (nreverse counterexamples))))
+-
+-(defun certify-solver (solver)
+-  "Check SOLVER on its whole domain, which must be finite, and grade it :CERTIFIED when every
+-claim it makes holds there: wherever the guard holds the answer is a solution, and, when it has
+-a uniqueness guard, wherever both guards hold the answer is the only one. Returns the property
+-list of CHECK-SOLVER."
+-  (let* ((term (solver-term solver))
+-         (report (check-solver solver
+-                               (mapcar (lambda (v) (type-values (term-type v))) (term-variables term))
+-                               (type-values (term-type term)))))
+-    (when (and (getf report :sound) (or (null (solver-unique-guard solver)) (getf report :unique)))
++            (multiple-value-bind (failures applies)
++                (solver-case-failures solver term unknown unknown-values known-env env fuel)
++              (when applies (incf guarded))
++              (if (eq failures :undecided) (setf undecided t)
++                  (dolist (fail failures)
++                    (unless (assoc fail counterexamples) (push (list fail env) counterexamples)))))))))
++    (flet ((passed (kind) (not (or undecided (assoc kind counterexamples)))))
++      (list :sound (passed :unsound) :complete (passed :incomplete)
++            :unique (passed :not-unique) :exact (passed :not-exact)
++            :undecided undecided :rows-guarded guarded :counterexamples (nreverse counterexamples)))))
++
++(defun certify-solver (solver &key (fuel 1000000))
++  "Grade the answer and any uniqueness claim on the full finite domain.
++Require at least one defined case in which the answer is claimed."
++  (let* ((term (solver-term solver)) (vars (term-variables term))
++         (finite (and (finite-domain-size (term-type term))
++                      (every (lambda (v) (finite-domain-size (term-type v))) vars)))
++         (report (if finite
++                     (check-solver solver (mapcar (lambda (v) (type-values (term-type v))) vars)
++                                   (type-values (term-type term)) :fuel fuel)
++                     (list :undecided t :rows-guarded 0))))
++    (setf (solver-certificate solver) nil
++          (solver-grade solver) (when (or (assoc :unsound (getf report :counterexamples))
++                                          (assoc :not-unique (getf report :counterexamples)))
++                                  :refuted))
++    (when (and (getf report :sound) (plusp (getf report :rows-guarded))
++               (or (null (solver-unique-guard solver)) (getf report :unique)))
+       (setf (solver-grade solver) :certified
+-            (solver-certificate solver)
+-            (apply #'attest :certified :exhaustive
+-                   (remove nil (list term (solver-answer solver) (solver-guard solver)
+-                                     (solver-unique-guard solver))))))
++            (solver-certificate solver) (apply #'attest :certified :exhaustive (solver-statement solver))))
+     report))
+ 
+ ;;; --- Sequence quotient solvers & dual charts (claim_c_reflection_plan.md §5 Phase 2.3; claim_c_audit.md §3.1) ---
+@@ -247,7 +285,8 @@ list of CHECK-SOLVER."
+ 
+ (defvar *dual-charts* :auto
+   "When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.")
+-(defvar *kernel-reorient-cache* (make-hash-table :test 'eq :weakness :key))
++(defvar *quotient-solvers* :auto
++  "With :AUTO, use the scope audit. A learned model supplies its vetted subset.")
+ 
+ (defun random-int-vec (len span state)
+   (coerce (loop repeat len collect (- (random (1+ (* 2 span)) state) span)) 'simple-vector))
+@@ -268,13 +307,7 @@ list of CHECK-SOLVER."
+       (and hit (cls-term hit)))))
+ 
+ (defun subst-var-by-name (tm var-name repl)
+-  "Substitute REPL for free variable VAR-NAME by symbol name (robust across COMPACT-TERMS)."
+-  (ecase (term-kind tm)
+-    (:var (if (eq (term-head tm) var-name) repl (var (term-head tm) (term-type tm))))
+-    (:const (const (term-head tm) (term-type tm)))
+-    (:app (app-op (term-head tm)
+-                  (mapcar (lambda (a) (subst-var-by-name a var-name repl)) (term-args tm))))
+-    (:lam (lam (term-head tm) (subst-var-by-name (term-body tm) var-name repl)))))
++  (substitute-free tm (list (cons (var var-name (term-type repl)) repl))))
+ 
+ (defun qsolver-length-spec (sub ucol kcol ccol kvar cvar ledger)
+   "Determine on probe space SUB whether |u| is an exact function of (|k|, |c|) (:EXACT) or
+@@ -310,7 +343,7 @@ determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md sec
+             (let* ((lib-ops (remove-if-not
+                              (lambda (nm)
+                                (let ((e (gethash nm (kernel-library-entries *kernel*))))
+-                                 (and (or (null e) (not (member (entry-origin e) '(:replay :hof))))
++                                 (and (ground-entry-p e)
+                                       (some (lambda (d)
+                                               (and (in-scope-p d) (<= (length (opdef-args d)) 2)
+                                                    (member (type-kind (opdef-res d)) '(:int :bool))))
+@@ -326,8 +359,7 @@ determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md sec
+ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient solver."
+   (let* ((u (var 'u (seq-of :int))) (k (var 'k (seq-of :int))) (c (var 'c (seq-of :int)))
+          (iv (var 'i :int)) (term (if (= pos 0) (app name u k) (app name k u))))
+-    (multiple-value-bind (sp leaves val) (term-table term (list u k) (list seqs seqs))
+-      (charge ledger :reorient (space-n sp))
++    (multiple-value-bind (sp leaves val) (term-table term (list u k) (list seqs seqs) ledger)
+       (let ((vmask (map 'simple-vector #'simple-vector-p val)))
+         (when (>= (count t vmask) 16)
+           (multiple-value-bind (sub back) (subspace sp vmask)
+@@ -362,7 +394,7 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
+ (defun unary-seq-ops (names)
+   (loop for name in names
+         for op = (find-op name (list (seq-of :int)) nil)
+-        when op when (equal (op-res op) (seq-of :int)) collect name))
++        when (and op (in-scope-p (op-def op)) (equal (op-res op) (seq-of :int))) collect name))
+ 
+ (defun audit-one-dual-chart (name sp ucol n cvar uops ledger)
+   (let ((op (find-op name (list (seq-of :int)) nil)) (out (make-array n)))
+@@ -392,9 +424,8 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
+ 
+ (defun ensure-scope-kind (kind)
+   (unless *library* (return-from ensure-scope-kind '(nil . 0)))
+-  (let* ((ktable (or (gethash *kernel* *kernel-reorient-cache*)
+-                     (setf (gethash *kernel* *kernel-reorient-cache*) (make-hash-table :test 'equal))))
+-         (key (cons kind (mapcar (lambda (n) (cons n (gethash n (kernel-versions *kernel*) 0))) *library*))))
++  (let* ((ktable (kernel-reorient-cache *kernel*))
++         (key (list kind (kernel-generation *kernel*) (copy-list *library*) *cell-fuel*)))
+     (or (gethash key ktable)
+         (let* ((probe-ledger (make-ledger))
+                (val (ecase kind
+@@ -402,15 +433,26 @@ checking DEPENDENCY of u[i] on (k, c, i), and synthesizing a TABULATE quotient s
+                       (:dual-charts (audit-dual-charts *library* probe-ledger)))))
+           (setf (gethash key ktable) (cons val (ledger-total probe-ledger)))))))
+ 
+-(defun scope-qsolvers () (car (ensure-scope-kind :qsolvers)))
++(defun transport-in-scope-p (name types tm)
++  "An ablation can remove either half of an observed correspondence."
++  (let ((op (and (member name *library*) (find-op name types nil))))
++    (and op (in-scope-p (op-def op)) (term-in-scope-p tm))))
++
++(defun scope-qsolvers ()
++  (if (eq *quotient-solvers* :auto) (car (ensure-scope-kind :qsolvers))
++      (remove-if-not (lambda (q) (transport-in-scope-p (qsolver-op q) (qsolver-arg-types q)
++                                                       (qsolver-answer q)))
++                     *quotient-solvers*)))
+ 
+ (defun scope-dual-charts ()
+-  (if (eq *dual-charts* :auto) (car (ensure-scope-kind :dual-charts)) *dual-charts*))
++  (if (eq *dual-charts* :auto) (car (ensure-scope-kind :dual-charts))
++      (remove-if-not (lambda (dc) (transport-in-scope-p (dual-chart-phi dc) (list (seq-of :int))
++                                                        (dual-chart-psi dc)))
++                     *dual-charts*)))
+ 
+ (defun scope-reorient-work ()
+-  (let ((ktable (gethash *kernel* *kernel-reorient-cache*)) (total 0))
+-    (when ktable
+-      (maphash (lambda (k v) (declare (ignore k)) (incf total (cdr v))) ktable))
++  (let ((ktable (kernel-reorient-cache *kernel*)) (total 0))
++    (maphash (lambda (k v) (declare (ignore k)) (incf total (cdr v))) ktable)
+     total))
+ 
+ ;;; --- Operator-table analogies / homomorphisms (docs/plan_v2c.md §11.1 Gate X9; docs/research/cross-space.md §M2) ---

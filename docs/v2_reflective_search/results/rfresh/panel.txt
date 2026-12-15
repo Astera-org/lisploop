@@ -1,0 +1,3 @@
+Counter({'one': 120, 'two': 120, 'integer': 96, 'shuffled': 48})
+6f4c23ee5bceb0c3d89ffd31355c3a9a244cf29dd76eabcb3cebed26fa227249 .json
+cba9cec91e27b6ad6614fc54e605f7bc98158161762ac7dbfe4e5e6fd19910e2 .sexp

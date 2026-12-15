@@ -1,0 +1,5 @@
+(load "package.lisp")
+(defvar lisploop2::*guarded-projections* 3)
+(let ((target (second sb-ext:*posix-argv*))
+      (sb-ext:*posix-argv* (rest sb-ext:*posix-argv*)))
+  (load target))

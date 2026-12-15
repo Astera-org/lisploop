@@ -1,0 +1,6 @@
+study	hour	arm	group	recipes	checked	checked_low	checked_high	wrong	wrong_low	wrong_high	saved	saved_low	saved_high	shared	shared_low	shared_high
+frozen	h01	full	all	144	0	0	0	0	0	0	19985999	-15344	59984531	9987159	-15344	29988011
+frozen	h01	full	s	144	0	0	0	0	0	0	4996127	-4334	14995862	2496423	-4334	7496750
+frozen	h01	full	d	144	0	0	0	0	0	0	4996007	-4484	14995786	2496307	-4484	7496686
+frozen	h01	full	g	144	0	0	0	0	0	0	4997039	-3189	14996597	2497319	-3189	7497437
+frozen	h01	full	b	144	0	0	0	0	0	0	4996826	-3478	14996428	2497110	-3478	7497280

@@ -1,0 +1,41 @@
+panel	arm	suite	name	i	method	before	after	saved	first	program
+recurrences	grid	trace	example	46	off	sound	sound	220	(tabulate (length xs) (lambda (v0) (* v0 -1)))	(scan 1 (lambda (v0 v1) (+ v0 -1)) xs)
+recurrences	grid	trace	example	46	select	sound	sound	220	(tabulate (length xs) (lambda (v0) (* v0 -1)))	(scan 1 (lambda (v0 v1) (+ v0 -1)) xs)
+eclist-lib	grid	public/eclist	ec168	169	off	sound	sound	-1284969	(tabulate (fold 0 (lambda (v0 v1) (+ v0 2)) x0) (lambda (v0) (at x0 (mod v0 (length x0)))))	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+eclist-lib	grid	public/eclist	ec168	169	select	sound	sound	-56734	(tabulate (fold 0 (lambda (v0 v1) (+ v0 2)) x0) (lambda (v0) (at x0 (mod v0 (length x0)))))	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+1darc-lib	grid	public/1darc	1d-move-1p-1	302	off	sound	sound	266748	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-1	302	select	sound	sound	266742	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-3	304	off	sound	sound	268841	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-3	304	select	sound	sound	268835	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-5	306	select	sound	sound	247925	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-6	307	select	sound	sound	104176	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-7	308	select	sound	sound	4493	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-11	312	select	sound	sound	214268	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-16	317	select	sound	sound	214327	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-22	323	select	sound	sound	94575	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-28	329	select	sound	sound	299568	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-30	331	select	sound	sound	102002	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-35	336	select	sound	sound	214831	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-45	346	select	sound	sound	134556	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-49	350	off	sound	sound	282170	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-1p-49	350	select	sound	sound	282164	(cons 0 (init x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (dec v0)) 0)))
+1darc-lib	grid	public/1darc	1d-move-2p-39	390	off	underdetermined-with-a-fit	sound	165388	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1darc-lib	grid	public/1darc	1d-move-2p-39	390	select	underdetermined-with-a-fit	sound	164831	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -2)) 0)))
+1darc-lib	grid	public/1darc	1d-move-3p-39	490	off	underdetermined-with-a-fit	sound	168394	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1darc-lib	grid	public/1darc	1d-move-3p-39	490	select	underdetermined-with-a-fit	sound	167739	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+1darc-lib	grid	public/1darc	1d-move-3p-44	495	select	sound	sound	59243	(shift1 (reverse x0))	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 -3)) 0)))
+x7-lifted-lib	grid	x7-lifted	x7-pfold_horner2	91	off	sound	unsolved	-2819587	(fold 0 (lambda (v0 v1) (+ v1 (dbl v0))) x0)	none
+x7-lifted-lib	grid	x7-lifted	x7-pfold_horner2	91	select	sound	sound	54530	(fold 0 (lambda (v0 v1) (+ v1 (dbl v0))) x0)	(fold 0 (lambda (v0 v1) (+ (dbl v0) v1)) x0)
+x7-lifted-lib	grid	x7-lifted	x7-pfold_horner2_sub	92	off	sound	unsolved	-2834986	(fold 0 (lambda (v0 v1) (- (dbl v0) v1)) x0)	none
+x7-lifted-cold	grid	x7-lifted	x7-sum_pos_part	48	select	unsolved	sound	1755643	none	(fold 0 (lambda (v0 v1) (+ v0 (if (< 0 v1) v1 0))) x0)
+x7-lifted-cold	parallel	x7-lifted	x7-sum_pos_part	48	select	unsolved	sound	1738713	none	(fold 0 (lambda (v0 v1) (+ v0 (if (< 0 v1) v1 0))) x0)
+x7-lifted-cold	race	x7-lifted	x7-sum_pos_part	48	select	unsolved	sound	1738713	none	(fold 0 (lambda (v0 v1) (+ v0 (if (< 0 v1) v1 0))) x0)
+x7-lifted-cold	grid	x7-lifted	x7-pfold_abs	94	off	sound	unsolved	-420560	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)	none
+x7-lifted-cold	grid	x7-lifted	x7-pfold_inc	96	off	sound	sound	-1631275	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted-cold	grid	x7-lifted	x7-pfold_inc	96	select	sound	sound	-5128	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted-cold	grid	x7-lifted	x7-pfold_max0	98	off	sound	unsolved	-2977927	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)	none
+x7-lifted-cold	grid	x7-lifted	x7-pfold_max0	98	select	sound	underdetermined-with-a-fit	-105552	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted-cold	grid	x7-lifted	x7-pfold_min0	99	off	underdetermined-with-a-fit	unsolved	-2976154	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)	none
+x7-lifted-cold	grid	x7-lifted	x7-pfold_min0	99	select	underdetermined-with-a-fit	underdetermined-with-a-fit	-120599	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)	(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+x7-lifted-cold	grid	x7-lifted	x7-pfold_pos_sum	100	off	sound	unsolved	-2684328	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)	none
+x7-lifted-cold	grid	x7-lifted	x7-pfold_pos_sum	100	select	sound	sound	-68624	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)	(fold 0 (lambda (v0 v1) (+ v0 (if (< v1 0) 0 v1))) x0)

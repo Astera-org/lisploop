@@ -1,0 +1,6 @@
+Checking graph, streaming nil
+1082 trees, 504 faulty, 102 distinct defined, 203 queries, sizes and misses confirmed.
+2278 trees, 1162 faulty, 81 distinct defined, 182 queries, sizes and misses confirmed.
+Checking graph, streaming t
+1082 trees, 504 faulty, 102 distinct defined, 203 queries, sizes and misses confirmed.
+2278 trees, 1162 faulty, 81 distinct defined, 182 queries, sizes and misses confirmed.

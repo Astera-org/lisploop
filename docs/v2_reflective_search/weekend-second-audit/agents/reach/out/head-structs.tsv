@@ -1,0 +1,41 @@
+name	file	line0	line1	nslots	options	slots	numeric_slot_defaults
+ledger	ledger.lisp	9	9	2	nil	total counts	
+status	values.lisp	30	30	0	nil		
+none	values.lisp	31	31	0	((:include status))		
+fault	values.lisp	32	32	2	((:include status) (:constructor make-fault (op args)))	op args	
+fuel-out	values.lisp	33	33	0	((:include status))		
+pending	values.lisp	34	34	1	((:include status) (:constructor make-pending (call)))	call	
+fnval	values.lisp	39	43	3	((:constructor make-fnval (name arity fn)))	name arity fn	
+kernel	kernel.lisp	38	68	15	((:constructor %make-kernel))	opdefs ops op-count versions terms term-count space-count offers-refused defer-counts label-counts law-counts last-ledger library-entries route-policy problem-memo	
+opdef	ops.lisp	33	39	6	nil	name args res maker strict library	
+op	ops.lisp	41	42	8	((:constructor %make-op))	id name args res fn arity strict def	
+entry	ops.lisp	66	79	12	nil	name params returns program origin work evidence note ast deps guard guard-fn	
+term	terms.lisp	22	24	5	((:constructor %make-term))	id kind head args type	
+space	store.lisp	11	16	3	((:constructor make-space (n &key name)))	id n name	
+cls	store.lisp	339	343	7	((:constructor %make-cls))	id col base type size term grade	
+bank	store.lisp	348	394	36	((:constructor %make-bank))	space op-names types operators leaves late-leaves table by all done levels next cursor staged debt buffer candidates cells collisions dropped skip-op skipped skip-candidate pruned on-evaluate on-new on-collision defer marks ranks waiting put-off pass-starts costs base-map base-n	
+cursor	store.lisp	518	534	16	nil	size ops op splits vectors index starts limits blocks count seen rank need without window every	
+law	laws.lisp	120	123	4	((:constructor make-law (lhs rhs &optional (grade :observed))))	lhs rhs grade certificate	
+law-book	laws.lisp	161	174	8	((:constructor %make-law-book))	bank grade laws rules loose table collisions instances	
+solver	reorient.lisp	33	45	14	nil	term unknown result share answer reading guard unique-guard grade certificate rows work candidates notes	
+qsolver	reorient.lisp	245	245	6	nil	kind op arg-types res-type pos answer	
+dual-chart	reorient.lisp	246	246	2	nil	phi psi	
+certificate	evidence.lisp	18	22	4	nil	grade method statement dependencies	
+word	vocab.lisp	12	15	5	nil	seq-term seq-cells int-term int-cells by-type	
+vocabulary	vocab.lisp	24	27	8	nil	words tables library fast vbundle cells seconds notes	
+aim	vocab.lisp	509	509	3	nil	types free masks	
+search-state	synth.lisp	198	222	12	((:conc-name search-))	ledger banks problems notes classes costs alternates extra-constants wakes wake-dp step-end last-cursor	
+problem	synth.lisp	255	306	40	((:constructor %make-problem))	label space leaves parent construct row type requirement hole rows target target-mask reader variants witness depth owner ways bound projected alone shared readings routes solution held exhausted baseline tries evidence undetermined reason winner best-residual home coords guards memo-probe spent confirm-limit	
+res-cand	synth.lisp	308	309	7	nil	bits corr-bits term col row-diffs cell-diffs rivals	
+shared	synth.lisp	345	352	7	nil	bank space terms goals problems costs pruned	
+fit	synth.lisp	356	361	6	nil	term evidence strict size find-spent own	
+route	synth.lisp	363	370	7	nil	name step cost bound own targetless status	
+memo-key	synth.lisp	3866	3866	3	nil	hash sig cols	
+memo-entry	synth.lisp	3867	3867	5	nil	key status sexp evidence rivals	
+vbundle	wake.lisp	23	42	23	((:conc-name vb-))	types words library pools ext-cache atoms merged-sizes full-masks tuple-ids offsets total max-op-id unary-tab unary-bvec unary-seen unary-lseen len-counts binary-tab uby-in uby-out bby0 bby1 bby-out	
+kw-aim	wake.lisp	44	46	10	((:conc-name kwa-))	problem goal-type goal-kind seen target-labs target-masks check-rows wild-bounds row-step-d row-op-cache	
+kw-catch	wake.lisp	48	49	11	((:conc-name kwc-))	top level stages stage ops op splits cursor marks eval-level pending	
+kw-state	wake.lisp	51	65	23	((:conc-name kws-))	bank shared vb n started off bound known aims base-leaves late-cols op-present h row-labs asleep queue sleep sleep-cnt woken-evals woken-cmps guaranteed enum-limit catch	bound=2.0d0
+record	record.lisp	58	68	8	nil	live fresh problems steps paths path-ids roots work	
+task	task.lisp	20	24	4	nil	name params returns rows	
+outcome	task.lisp	39	48	9	nil	status program evidence work search-work seconds held rival notes	

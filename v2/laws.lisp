@@ -24,10 +24,11 @@
                       append (loop for rest in (type-values (cons :tuple (cddr type)))
                                    collect (cons v rest)))))))
 
-(defun exhaustive-space (variables)
+(defun exhaustive-space (variables &key faults)
   "The space with one row for each assignment of the VARIABLES, which must have finite types.
 Returns the space and an alist from variable name to column. The first variable varies slowest."
-  (let* ((domains (mapcar (lambda (v) (type-values (term-type v))) variables))
+  (let* ((domains (loop for v in variables for values = (type-values (term-type v))
+                        collect (if faults (cons (make-fault 'substitution nil) values) values)))
          (rows (reduce (lambda (domain rows)
                          (loop for v in domain append (mapcar (lambda (row) (cons v row)) rows)))
                        domains :from-end t :initial-value (list '())))
@@ -37,15 +38,38 @@ Returns the space and an alist from variable name to column. The first variable 
                   collect (cons (term-head v)
                                 (map 'simple-vector (lambda (row) (nth k row)) rows))))))
 
-(defun certify-equation (lhs rhs)
+(defun finite-domain-size (type)
+  (case (type-kind type)
+    (:bool 2)
+    (:gf (let ((p (second type))) (and (integerp p) (> p 1) p)))
+    (:tuple (let ((sizes (mapcar #'finite-domain-size (rest type))))
+              (when (every #'identity sizes) (reduce #'* sizes :initial-value 1))))))
+
+(defun equation-variables (lhs rhs)
+  (union (term-variables lhs) (term-variables rhs)))
+
+(defun equation-context-p (lhs rhs &optional (variables (equation-variables lhs rhs)))
+  ;; Columns are addressed by name. In the VM a zero of GF(3) also
+  ;; looks like the integer zero, so value equality alone cannot check
+  ;; either the input environment or the type of the result.
+  (and (equal (term-type lhs) (term-type rhs))
+       (not (term-holes lhs)) (not (term-holes rhs))
+       (= (length variables) (length (remove-duplicates variables :key #'term-head)))))
+
+(defun certify-equation (lhs rhs &key faults)
   "Check the equation LHS = RHS on every assignment of its variables, which must have finite
 types. Returns :CERTIFIED, or :REFUTED with a counterexample as an alist from variable name to
 value, or :UNDECIDED with an assignment on which a side ran out of fuel: two computations that
 were both cut off are equal as cells, and that is not a proof that they are equal; and one that
 was cut off, beside one that was not, refutes nothing. This is the
-one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field certification)."
-  (let ((variables (union (term-variables lhs) (term-variables rhs))))
-    (multiple-value-bind (space leaves) (exhaustive-space variables)
+one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field certification).
+When the programs lack a common finite input context or result type, return :UNDECIDED."
+  (let ((variables (equation-variables lhs rhs)))
+    (unless (and (equation-context-p lhs rhs variables)
+                 (binder-free-p lhs) (binder-free-p rhs)
+                 (every (lambda (v) (finite-domain-size (term-type v))) variables))
+      (return-from certify-equation :undecided))
+    (multiple-value-bind (space leaves) (exhaustive-space variables :faults faults)
       (let* ((memo (make-hash-table :test 'eq))
              (a (term-column lhs space leaves memo))
              (b (term-column rhs space leaves memo)))
@@ -120,25 +144,42 @@ from variable to term, or :FAIL."
 (defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed))))
   "The equation LHS = RHS, with RHS the earlier side under TERM<."
   lhs rhs grade
-  certificate)   ; set by CERTIFY-LAW (evidence.lisp)
+  certificate)  ; set by CERTIFY-LAW (evidence.lisp)
 
 (defmethod print-object ((law law) stream)
   (format stream "~a = ~a" (law-lhs law) (law-rhs law)))
 
+(defstruct (rewrite-rule (:constructor rewrite-rule (law from to))) law from to)
+
 (defun law-rules (law)
-  "The directions in which LAW may rewrite: from a side to the other when the other side has no
-variable that the first lacks."
+  "Only certified laws give global rules. Each rule retains its proof for use-time checks."
+  (unless (current-law-p law) (return-from law-rules nil))
   (let ((l (law-lhs law)) (r (law-rhs law)))
-    (append (when (subsetp (term-variables r) (term-variables l)) (list (cons l r)))
+    (append (when (subsetp (term-variables r) (term-variables l)) (list (rewrite-rule law l r)))
             (when (and (eq :app (term-kind r)) (subsetp (term-variables l) (term-variables r)))
-              (list (cons r l))))))
+              (list (rewrite-rule law r l))))))
+
+(defun safe-law-instance-p (law bindings)
+  ;; A proof over values alone does not justify (try (/ x 0) y) -> (/ x 0).
+  ;; In that case only actual value leaves may be substituted.
+  (and (current-law-p law)
+       (or (law-fault-closed law)
+           (every (lambda (b) (member (term-kind (cdr b)) '(:const :var))) bindings))))
+
+(defun rule-statement-p (rule)
+  ;; An existing LAW can be edited and certified again. A cached
+  ;; rule still names the original terms, in either orientation.
+  (let ((law (rewrite-rule-law rule)) (a (rewrite-rule-from rule)) (b (rewrite-rule-to rule)))
+    (or (and (eq a (law-lhs law)) (eq b (law-rhs law)))
+        (and (eq b (law-lhs law)) (eq a (law-rhs law))))))
 
 (defun rewrite-at-root (term rules)
   "A term earlier than TERM that one instance of a rule gives at the root, or nil."
-  (loop for (from . to) in rules
-        for b = (match-pattern from term nil)
-        unless (eq b :fail)
-          do (let ((new (substitute-term to b)))
+  (loop for rule in rules
+        for b = (match-pattern (rewrite-rule-from rule) term nil)
+        when (and (not (eq b :fail)) (rule-statement-p rule)
+                  (safe-law-instance-p (rewrite-rule-law rule) b))
+          do (let ((new (substitute-term (rewrite-rule-to rule) b)))
                (if (term< new term) (return new)))))
 
 (defun rewrite-step (term rules)
@@ -173,6 +214,28 @@ did not follow from the laws kept.)"
   table                         ; when every collision is kept: the colliding term -> the class's term
   (collisions 0) (instances 0))
 
+(defun small-finite-equation-p (lhs rhs &optional faults)
+  ;; A discovery job must never allocate an unbounded Cartesian product for a proof.
+  (and (equal (term-type lhs) (term-type rhs))
+       (binder-free-p lhs) (binder-free-p rhs) (not (term-holes lhs)) (not (term-holes rhs))
+       (loop with n = 1 for v in (union (term-variables lhs) (term-variables rhs))
+             for k = (finite-domain-size (term-type v))
+             always (and k (<= (setf n (* n (+ k (if faults 1 0)))) 65536)))))
+
+(defun keep-collision (book a b)
+  (let ((law (if (term< a b) (make-law b a) (make-law a b))))
+    (vector-push-extend law (law-book-laws book))
+    ;; A requested grade or a space's name is never itself a proof. Recheck the
+    ;; normalized sides, including their definedness, on the actual finite domain.
+    (when (and (or (eq (law-book-grade book) :certified)
+                   (eq (space-name (bank-space (law-book-bank book))) :exhaustive))
+               (small-finite-equation-p a b)
+               (eq :certified (certify-law law)))
+      (let ((rules (law-rules law)))
+        (if rules
+            (setf (law-book-rules book) (append (law-book-rules book) rules))
+            (push law (law-book-loose book)))))))
+
 (defun collect-laws (bank &key (grade :observed) every)
   "Record the laws that further enumeration of BANK finds. Returns the law book. With EVERY, each
 collision is also kept in a table from the colliding term to the smallest term of its class."
@@ -194,12 +257,7 @@ collision is also kept in a table from the colliding term to the smallest term o
                     ;; the one that applies to its later side. Kept as the collision stood, a
                     ;; law could be shut out by an older rule that rewrote its later side to
                     ;; some third term, and would then give nothing.
-                    (let* ((law (if (term< a b) (make-law b a grade) (make-law a b grade)))
-                           (rules (law-rules law)))
-                      (vector-push-extend law (law-book-laws book))
-                      (if rules
-                          (setf (law-book-rules book) (append (law-book-rules book) rules))
-                          (push law (law-book-loose book)))))))
+                    (keep-collision book a b))))
             nil))
     book))
 
@@ -207,8 +265,8 @@ collision is also kept in a table from the colliding term to the smallest term o
   "True when the equation A = B is LAW with terms put for its variables, either way round."
   (flet ((matches (x y)
            (let ((bindings (match-pattern (law-lhs law) x nil)))
-             (and (not (eq bindings :fail))
-                  (not (eq :fail (match-pattern (law-rhs law) y bindings)))))))
+             (let ((all (match-pattern (law-rhs law) y bindings)))
+               (and (not (eq all :fail)) (safe-law-instance-p law all))))))
     (or (matches a b) (matches b a))))
 
 (defun follows-p (lhs rhs book)

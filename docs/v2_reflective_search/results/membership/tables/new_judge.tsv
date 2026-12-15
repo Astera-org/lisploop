@@ -1,0 +1,17 @@
+draw	suite	id	method	old	verdict	status	winner	paid	rounds	labels	asks	answered	overlap	teacher	membership	oracle	reconsider	graphs	different	old_errors	errors	rival_errors	judge	program	rival
+20270828	fold	80	finite	wrong	checked	consistent	fold	559197	2	1	0	0	0	0	0	935	0	2	1	1	0	-1	9984	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	80	decline	wrong	checked	consistent	fold	559197	2	1	0	0	0	0	0	935	0	2	1	1	0	-1	9984	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	80	blind	wrong	checked	consistent	fold	559197	2	1	0	0	0	0	0	935	0	2	1	1	0	-1	9984	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	80	separate	wrong	checked	consistent	fold	559197	2	1	0	0	0	0	0	935	0	2	1	1	0	-1	9984	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	85	finite	wrong	checked	consistent	fold	787278	1	0	0	0	0	0	0	783	0	0	1	1	0	-1	9993	(fold (at xs 0) (lambda (v0 v1) (if (= 1 v1) v0 v1)) xs)	nil
+20270828	fold	85	decline	wrong	checked	consistent	fold	787278	1	0	0	0	0	0	0	783	0	0	1	1	0	-1	9993	(fold (at xs 0) (lambda (v0 v1) (if (= 1 v1) v0 v1)) xs)	nil
+20270828	fold	85	blind	wrong	checked	consistent	fold	787278	1	0	0	0	0	0	0	783	0	0	1	1	0	-1	9993	(fold (at xs 0) (lambda (v0 v1) (if (= 1 v1) v0 v1)) xs)	nil
+20270828	fold	85	separate	wrong	checked	consistent	fold	787278	1	0	0	0	0	0	0	783	0	0	1	1	0	-1	9993	(fold (at xs 0) (lambda (v0 v1) (if (= 1 v1) v0 v1)) xs)	nil
+20270828	fold	91	finite	wrong	checked	consistent	fold	634420	2	1	0	0	0	0	0	731	0	2	1	1	0	-1	9888	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	91	decline	wrong	checked	consistent	fold	634420	2	1	0	0	0	0	0	731	0	2	1	1	0	-1	9888	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	91	blind	wrong	checked	consistent	fold	634420	2	1	0	0	0	0	0	731	0	2	1	1	0	-1	9888	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+20270828	fold	91	separate	wrong	checked	consistent	fold	634420	2	1	0	0	0	0	0	731	0	2	1	1	0	-1	9888	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	nil
+dev	fold	92	finite	wrong	checked	consistent	fold	777488	2	1	0	0	0	0	0	631	0	1	0	1	0	-1	9557	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+dev	fold	92	decline	wrong	checked	consistent	fold	777488	2	1	0	0	0	0	0	631	0	1	0	1	0	-1	9557	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+dev	fold	92	blind	wrong	checked	consistent	fold	777488	2	1	0	0	0	0	0	631	0	1	0	1	0	-1	9557	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+dev	fold	92	separate	wrong	checked	consistent	fold	777488	2	1	0	0	0	0	0	631	0	1	0	1	0	-1	9557	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil

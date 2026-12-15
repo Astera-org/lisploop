@@ -1,0 +1,1 @@
+420 frames (:stages 1680 :tuples 4365503 :survivors 2851327 :skipped 1503523)

@@ -1,0 +1,33 @@
+;;; Independent repeat with the same training inputs and a per-job
+;;; observation meter. No scoring data or prior journal are loaded.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(in-package #:lisploop2)
+
+(defun repeat-stage (shop stream)
+  (loop
+    (let* ((*linear-meter* (list 0 0 0))
+           (event (discovery-step shop)))
+      (unless event (return))
+      (write event :stream stream :readably t)
+      (terpri stream)
+      (format t "~d ~a ~d ~d ~d ~d~%" (getf event :step) (getf event :job)
+              (getf event :work) (first *linear-meter*) (second *linear-meter*)
+              (third *linear-meter*)))))
+
+(destructuring-bind (order digest file) (rest sb-ext:*posix-argv*)
+  (let* ((*kernel* (fresh-kernel)) (*read-eval* nil)
+         (*print-length* nil) (*print-level* nil)
+         (*library* nil) (*vocabulary* nil) (*record* nil)
+         (*use-packed-witnesses* t) (*stage-witnesses* t)
+         (*use-linear-pullbacks* t) (*acquisition-policy* :roots)
+         (*placement-order* '(:witness :general))
+         (shop (x5-workshop (parse-integer order) digest 24 24 5000000 1000000 nil))
+         (a (workshop-state shop)))
+    (setf (agenda-stage a) :catalog)
+    (with-open-file (out file :direction :output :if-exists :error)
+      (repeat-stage shop out)
+      (assert (eq (advance-curriculum a) :stream))
+      (repeat-stage shop out)
+      (advance-curriculum a))))

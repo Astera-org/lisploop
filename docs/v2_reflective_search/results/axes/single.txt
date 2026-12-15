@@ -1,0 +1,200 @@
+group arm n sound wrong ambiguous gains losses bettered_wrong new_wrong mutual cold_mutual arm_mutual search charged judge route complete cuts eliminated blocked rounds added oracle cpu
+all cold 228 43 0 2 0 0 0 0 43 28334700 28334700 377552298 377552298 325364 0 0 0 0 0 228 0 62198 20.88
+all product 228 24 0 0 0 19 0 0 24 8931997 10194261 228963500 228963500 81278 69411971 454390 0 0 0 228 0 213428 13.283
+all prefix 228 24 0 0 0 19 0 0 24 8931997 10153322 227929705 227929705 81278 68969904 631 3235 938395 0 228 0 213428 16.706
+all pullback 228 17 0 0 0 26 0 0 17 2962407 990328 101140657 101140657 6298 33793697 214 446 2832 572 228 0 666180 12.939
+rank1 cold 12 12 0 0 0 0 0 0 12 2426942 2426942 2426942 2426942 5068 0 0 0 0 0 12 0 1062 0.23
+rank1 product 12 12 0 0 0 0 0 0 12 2426942 693534 693534 693534 4764 265876 182 0 0 0 12 0 1010 0.086
+rank1 prefix 12 12 0 0 0 0 0 0 12 2426942 694175 694175 694175 4764 266317 62 52 197 0 12 0 1010 0.147
+rank1 pullback 12 12 0 0 0 0 0 0 12 2426942 684193 684193 684193 4764 260228 10 0 0 0 12 0 1010 0.083
+rank2 cold 144 30 0 2 0 0 0 0 30 25161772 25161772 232379370 232379370 314612 0 0 0 0 0 144 0 60074 12.936
+rank2 product 144 11 0 0 0 19 0 0 11 5759069 7924953 84694192 84694192 70830 33159473 186076 0 0 0 144 0 211356 5.418
+rank2 prefix 144 11 0 0 0 19 0 0 11 5759069 7883373 83659756 83659756 70830 32716965 545 1273 729516 0 144 0 211356 5.84
+rank2 pullback 144 5 0 0 0 25 0 0 5 535465 306135 24881585 24881585 1534 10267564 142 0 0 284 144 0 260767 2.567
+rank3 cold 72 1 0 0 0 0 0 0 1 745986 745986 142745986 142745986 5684 0 0 0 0 0 72 0 1062 7.714
+rank3 product 72 1 0 0 0 0 0 0 1 745986 1575774 143575774 143575774 5684 35986622 268132 0 0 0 72 0 1062 7.779
+rank3 prefix 72 1 0 0 0 0 0 0 1 745986 1575774 143575774 143575774 5684 35986622 24 1910 208682 0 72 0 1062 10.719
+rank3 pullback 72 0 0 0 0 1 0 0 0 0 0 75574879 75574879 0 23265905 62 446 2832 288 72 0 404403 10.288
+unique cold 114 21 0 2 0 0 0 0 21 11589738 11589738 184530047 184530047 148992 0 0 0 0 0 114 0 34760 9.689
+unique product 114 16 0 0 0 5 0 0 16 7286781 9298139 114339320 114339320 78216 34697957 227195 0 0 0 114 0 108919 5.907
+unique prefix 114 16 0 0 0 5 0 0 16 7286781 9261670 113826950 113826950 78216 34483571 279 759 486773 0 114 0 108919 7.5
+unique pullback 114 10 0 0 0 11 0 0 10 2089820 688520 31530332 31530332 3908 11811565 112 0 0 358 114 0 483561 6.341
+repeated cold 114 22 0 0 0 0 0 0 22 16744962 16744962 193022251 193022251 176372 0 0 0 0 0 114 0 27438 11.191
+repeated product 114 8 0 0 0 14 0 0 8 1645216 896122 114624180 114624180 3062 34714014 227195 0 0 0 114 0 104509 7.376
+repeated prefix 114 8 0 0 0 14 0 0 8 1645216 891652 114102755 114102755 3062 34486333 352 2476 451622 0 114 0 104509 9.205
+repeated pullback 114 7 0 0 0 15 0 0 7 872587 301808 69610325 69610325 2390 21982132 102 446 2832 214 114 0 182619 6.598
+product vs pullback program differences 66
+product vs pullback verdict differences 64
+prefix vs pullback program differences 66
+prefix vs pullback verdict differences 64
+(2, 7, 0) unsolved refuted coordinate
+(2, 7, 1) unsolved refuted coordinate
+(2, 8, 0) unsolved refuted coordinate
+(2, 8, 1) unsolved refuted coordinate
+(2, 9, 0) unsolved refuted coordinate
+(2, 9, 1) unsolved refuted coordinate
+(2, 10, 0) budget refuted coordinate
+(2, 10, 1) unsolved refuted coordinate
+(2, 11, 1) unsolved refuted coordinate
+(2, 12, 0) sound refuted coordinate
+(2, 12, 1) sound refuted coordinate
+(2, 13, 0) unsolved refuted coordinate
+(2, 13, 1) unsolved refuted coordinate
+(2, 14, 0) unsolved refuted coordinate
+(2, 14, 1) unsolved refuted coordinate
+(2, 15, 0) unsolved refuted coordinate
+(2, 15, 1) unsolved refuted coordinate
+(2, 16, 0) unsolved refuted coordinate
+(2, 16, 1) unsolved refuted coordinate
+(2, 17, 0) unsolved refuted coordinate
+(2, 17, 1) unsolved refuted coordinate
+(2, 18, 0) sound refuted coordinate
+(2, 18, 1) sound refuted coordinate
+(2, 19, 0) unsolved refuted coordinate
+(2, 19, 1) unsolved refuted coordinate
+(2, 20, 0) unsolved refuted coordinate
+(2, 20, 1) unsolved refuted coordinate
+(2, 21, 0) unsolved refuted coordinate
+(2, 21, 1) unsolved refuted coordinate
+(2, 22, 0) unsolved refuted coordinate
+(2, 22, 1) unsolved refuted coordinate
+(2, 23, 0) unsolved refuted coordinate
+(2, 23, 1) unsolved refuted coordinate
+(2, 24, 1) sound refuted coordinate
+(2, 25, 0) sound refuted coordinate
+(2, 25, 1) sound refuted coordinate
+(2, 26, 0) unsolved refuted coordinate
+(2, 26, 1) sound refuted coordinate
+(2, 27, 0) sound refuted coordinate
+(2, 27, 1) sound refuted coordinate
+(2, 28, 0) sound refuted coordinate
+(2, 28, 1) sound refuted coordinate
+(2, 29, 0) sound refuted coordinate
+(2, 29, 1) sound refuted coordinate
+(2, 30, 1) sound refuted coordinate
+(2, 31, 0) sound refuted coordinate
+(2, 31, 1) sound refuted coordinate
+(2, 32, 0) unsolved refuted coordinate
+(2, 32, 1) sound refuted coordinate
+(2, 33, 0) sound refuted coordinate
+(2, 33, 1) sound refuted coordinate
+(2, 34, 0) sound refuted coordinate
+(2, 34, 1) sound refuted coordinate
+(2, 35, 0) sound refuted coordinate
+(2, 35, 1) sound refuted coordinate
+(2, 36, 1) sound refuted coordinate
+(2, 37, 0) unsolved refuted coordinate
+(2, 37, 1) unsolved refuted coordinate
+(2, 38, 0) unsolved refuted coordinate
+(2, 38, 1) unsolved refuted coordinate
+(2, 39, 0) unsolved refuted coordinate
+(2, 39, 1) unsolved refuted coordinate
+(2, 40, 0) underdetermined refuted coordinate
+(2, 40, 1) unsolved refuted coordinate
+(2, 41, 0) underdetermined refuted coordinate
+(2, 41, 1) unsolved refuted coordinate
+(2, 43, 0) unsolved refuted coordinate
+(2, 43, 1) unsolved refuted coordinate
+(2, 44, 0) unsolved refuted coordinate
+(2, 44, 1) unsolved refuted coordinate
+(2, 46, 0) unsolved refuted coordinate
+(2, 46, 1) unsolved refuted coordinate
+(2, 47, 1) unsolved refuted coordinate
+(2, 49, 0) unsolved refuted coordinate
+(2, 49, 1) unsolved refuted coordinate
+(2, 50, 0) unsolved refuted coordinate
+(2, 50, 1) unsolved refuted coordinate
+(2, 51, 0) unsolved refuted coordinate
+(2, 51, 1) unsolved refuted coordinate
+(2, 52, 0) unsolved refuted coordinate
+(2, 52, 1) unsolved refuted coordinate
+(2, 53, 0) unsolved refuted coordinate
+(2, 53, 1) unsolved refuted coordinate
+(2, 54, 1) unsolved refuted coordinate
+(2, 55, 0) unsolved refuted coordinate
+(2, 55, 1) unsolved refuted coordinate
+(2, 56, 0) unsolved refuted coordinate
+(2, 56, 1) unsolved refuted coordinate
+(2, 57, 0) unsolved refuted coordinate
+(2, 57, 1) unsolved refuted coordinate
+(2, 58, 0) unsolved refuted coordinate
+(2, 58, 1) unsolved refuted coordinate
+(2, 59, 0) unsolved refuted coordinate
+(2, 59, 1) unsolved refuted coordinate
+(2, 61, 0) unsolved refuted coordinate
+(2, 61, 1) unsolved refuted coordinate
+(2, 62, 0) unsolved refuted coordinate
+(2, 62, 1) unsolved refuted coordinate
+(2, 63, 0) unsolved refuted coordinate
+(2, 63, 1) unsolved refuted coordinate
+(2, 64, 0) unsolved refuted coordinate
+(2, 64, 1) unsolved refuted coordinate
+(2, 65, 0) unsolved refuted coordinate
+(2, 65, 1) unsolved refuted coordinate
+(2, 67, 0) unsolved refuted coordinate
+(2, 67, 1) unsolved refuted coordinate
+(2, 68, 0) unsolved refuted coordinate
+(2, 68, 1) unsolved refuted coordinate
+(2, 69, 0) unsolved refuted coordinate
+(2, 69, 1) unsolved refuted coordinate
+(2, 70, 0) unsolved refuted coordinate
+(2, 70, 1) unsolved refuted coordinate
+(2, 71, 0) unsolved refuted coordinate
+(2, 71, 1) unsolved refuted coordinate
+(2, 73, 0) unsolved refuted coordinate
+(2, 73, 1) unsolved refuted coordinate
+(2, 74, 0) unsolved refuted coordinate
+(2, 74, 1) unsolved refuted coordinate
+(2, 75, 1) unsolved refuted coordinate
+(2, 76, 0) unsolved refuted coordinate
+(2, 76, 1) unsolved refuted coordinate
+(2, 77, 1) unsolved refuted coordinate
+(3, 78, 0) unsolved refuted coordinate
+(3, 78, 1) unsolved refuted coordinate
+(3, 79, 0) unsolved refuted coordinate
+(3, 80, 0) unsolved refuted coordinate
+(3, 81, 0) unsolved refuted coordinate
+(3, 82, 0) sound refuted coordinate
+(3, 83, 0) unsolved refuted coordinate
+(3, 83, 1) unsolved refuted coordinate
+(3, 84, 0) unsolved refuted coordinate
+(3, 84, 1) unsolved refuted coordinate
+(3, 85, 0) unsolved refuted coordinate
+(3, 86, 0) unsolved refuted coordinate
+(3, 87, 0) unsolved refuted coordinate
+(3, 88, 0) unsolved refuted coordinate
+(3, 89, 0) unsolved refuted coordinate
+(3, 89, 1) unsolved refuted coordinate
+(3, 90, 0) unsolved refuted coordinate
+(3, 90, 1) unsolved refuted coordinate
+(3, 91, 0) unsolved refuted coordinate
+(3, 92, 0) unsolved refuted coordinate
+(3, 93, 0) unsolved refuted coordinate
+(3, 94, 0) unsolved refuted coordinate
+(3, 95, 0) unsolved refuted coordinate
+(3, 95, 1) unsolved refuted coordinate
+(3, 96, 0) unsolved refuted coordinate
+(3, 96, 1) unsolved refuted coordinate
+(3, 97, 0) unsolved refuted coordinate
+(3, 98, 0) unsolved refuted coordinate
+(3, 99, 0) unsolved refuted coordinate
+(3, 100, 0) unsolved refuted coordinate
+(3, 101, 0) unsolved refuted coordinate
+(3, 101, 1) unsolved refuted coordinate
+(3, 102, 0) unsolved refuted coordinate
+(3, 102, 1) unsolved refuted coordinate
+(3, 103, 0) unsolved refuted coordinate
+(3, 104, 0) unsolved refuted coordinate
+(3, 105, 0) unsolved refuted coordinate
+(3, 106, 0) unsolved refuted coordinate
+(3, 107, 0) unsolved refuted coordinate
+(3, 107, 1) unsolved refuted coordinate
+(3, 108, 0) unsolved refuted coordinate
+(3, 108, 1) unsolved refuted coordinate
+(3, 109, 0) unsolved refuted coordinate
+(3, 110, 0) unsolved refuted coordinate
+(3, 111, 0) unsolved refuted coordinate
+(3, 112, 0) unsolved refuted coordinate
+(3, 112, 1) unsolved refuted coordinate
+(3, 113, 0) unsolved refuted coordinate
+(3, 113, 1) unsolved refuted coordinate

@@ -1,0 +1,11 @@
+product (+ (* v0 v1) 1) 24 1774
+permutation (+ (* v0 v0) 1) 24 893
+binder (fold 0 (lambda (v2 v3) (+ v2 (at v1 0))) v1) 198 4290
+truncated (+ k 1) 4 462
+rival (+ k 1) 4 671
+grammar none nil 846
+baseline none nil 1774
+limit none nil 10
+shared (+ (* v u) (* v u)) 12 1303
+unequal none nil 2879
+Owner, multiplicity, validation, prices and scope checked.

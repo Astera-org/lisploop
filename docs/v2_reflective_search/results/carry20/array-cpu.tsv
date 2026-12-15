@@ -1,0 +1,5 @@
+task	mode	view	cpu
+shifted	batch	factor-dependency	101.035563
+shifted	batch	factor-dependency-carry	82.062837
+shifted	batch	factor-ranked	50.012277
+shifted	batch	factor-ranked-carry	29.624445

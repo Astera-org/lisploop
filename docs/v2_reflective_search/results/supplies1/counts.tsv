@@ -1,0 +1,7 @@
+mode	control	ground	proposed	opened	evaluations	hits	indirect	direct
+wider	direct	1901	5616	5616	0	0	171	119
+wider	direct	2919	5692	5692	0	0	171	119
+wider	columns	1901	5616	5616	1633	3983	171	119
+wider	columns	2919	5692	5692	1656	4036	171	119
+wider	defer	1901	5616	3896	1633	2263	34	119
+wider	defer	2919	5692	3942	1656	2286	34	119

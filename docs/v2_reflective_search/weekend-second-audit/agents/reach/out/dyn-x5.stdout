@@ -1,0 +1,31 @@
+kernel loaded with 1444 counted functions
+phase load done
+
+; file: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/dyn.lisp
+; in: DEFUN DYN-DEFAULT
+;     (LISPLOOP2::INTEGER-SOLVERS)
+; 
+; caught STYLE-WARNING:
+;   undefined function: LISPLOOP2::INTEGER-SOLVERS
+
+;     (LISPLOOP2::LIBRARY-PATH)
+; 
+; caught STYLE-WARNING:
+;   undefined function: LISPLOOP2::LIBRARY-PATH
+; 
+; compilation unit finished
+;   Undefined functions:
+;     INTEGER-SOLVERS LIBRARY-PATH
+;   caught 2 STYLE-WARNING conditions
+x5 arguments (/tmp/claude-1000/s/059147338321/scratchpad/agents/reach/out/x5-run-default/
+              reach-dynamic 1901 6 24 5000000 150000 0 0 0 0 0 0 0 0 0 0 0 0 0
+              0 0 0 0 0 150 260 120 0 0)
+Initialization including reload 0.340s 0 cells.
+seed 1901 job 0 at 0.00s (0.00s CPU), 0 cells. 0 checked roots, 0 definitions, 0 active. 0 trials, epoch 0.
+seed 1901 job 260 at 46.26s (46.23s CPU), 1,433,968,796 cells. 57 checked roots, 85 definitions, 10 active. 145 trials, epoch 0.
+Per-kind counts and charges ((:equations 3 0) (:inspect 17 2530703) (:policy 1 1876126) (:lift 16 12575002) (:ablate 149 1284407788) (:campaign 2 27617909) (:abstract 1 1840549) (:solve 71 103120719))
+phase x5 done
+
+real	0m50.100s
+user	0m49.575s
+sys	0m0.508s

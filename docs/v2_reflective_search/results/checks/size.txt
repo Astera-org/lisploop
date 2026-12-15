@@ -1,0 +1,8 @@
+cccc 1.9.2
+baseline {'files': 22, 'functions': 1289, 'mean': 4363.0, 'max': 25}
+working {'files': 39, 'functions': 2081, 'mean': 7441.5, 'max': 25}
+v2
+{
+  "mean_sum": 7442,
+  "max": 25
+}

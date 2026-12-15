@@ -1,0 +1,4 @@
+recurrences	256	8192	32	0	3b4efcd0ce59b6df8182edb0c3a313128f5d63240304e7aecfc50f7e094ef882
+checked 61440 rows with 1770255 verification cells
+pairs	288	9216	60	0	4c05a485743f0d222b1e5bd161cc2abda6c39b2656a00a3654bc53852c563875
+checked 69120 rows with 1813195 verification cells

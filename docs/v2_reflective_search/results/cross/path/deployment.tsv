@@ -1,0 +1,9 @@
+run	left	right	added	retired	unfinished	general_changed	witness_changed	guard_changed	probe_changed
+p14503	763	869	0	0	0	0	0	0	0
+p17891	750	859	0	0	0	0	0	0	0
+r14503	778	863	0	0	0	0	0	0	0
+r17891	703	855	0	0	0	0	0	6	0
+t14503	786	878	0	0	0	0	0	0	0
+t17891	754	848	0	0	0	0	0	0	0
+u14503	819	910	0	0	0	0	0	0	0
+u17891	783	908	0	0	0	0	0	0	0

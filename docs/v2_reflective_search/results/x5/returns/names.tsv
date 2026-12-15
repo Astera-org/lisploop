@@ -1,0 +1,9 @@
+run	hour	active	used	in_cone	gain	gain_with_use	paid_saved	strict	strict_and_paid	indirect_strict	strict_and_paid_and_used	at_least_one_loss	rebuild_any	positive_including_rebuild	new	retired	new_used	new_strict	late_born	still_used	still_strict
+b1901	1	31	27	28	29	24	19	7	6	0	6	22	0	19	0	0	0	0	0	27	7
+b1901	10	34	29	30	30	22	15	4	4	0	4	29	0	15	4	1	4	0	3	25	3
+b2919	1	34	28	28	25	25	25	6	6	0	6	25	0	25	0	0	0	0	0	28	6
+b2919	10	35	28	28	34	22	6	2	2	0	2	33	35	6	1	0	0	0	1	26	1
+t1901	1	26	19	19	14	12	12	2	2	0	2	24	26	20	0	0	0	0	0	19	2
+t1901	10	27	20	20	14	14	17	10	10	0	10	9	0	17	2	1	2	0	0	17	2
+t2919	1	29	25	25	23	21	21	7	7	2	5	21	0	21	0	0	0	0	0	25	7
+t2919	10	34	28	28	24	22	13	3	3	0	3	31	34	29	5	0	4	1	1	24	0

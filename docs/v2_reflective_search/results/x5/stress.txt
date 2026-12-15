@@ -1,0 +1,8 @@
+Training-side finite oracle results on 60 initially unresolved cases.
+order mode paid wall checked unique gained_over_plain lost_from_plain outcomes routes
+b2919 plain 14054582071 985.0 3 2 0 0 {'unsolved': 57, 'consistent': 3} {':leaf': 2, ':tabulate': 1}
+b2919 active 14447935006 856.6 4 2 3 2 {'unsolved': 55, 'budget': 1, 'consistent': 4} {':tabulate': 2, ':witness': 2}
+b2919 explore 13309306985 642.1 7 5 6 2 {'unsolved': 53, 'consistent': 7} {':witness': 7}
+t1901 plain 14531385907 900.8 2 1 0 0 {'unsolved': 58, 'consistent': 2} {':tabulate': 2}
+t1901 active 14800645383 1851.1 1 0 0 1 {'unsolved': 58, 'budget': 1, 'consistent': 1} {':tabulate': 1}
+t1901 explore 12463899168 249.7 11 10 10 1 {'consistent': 11, 'unsolved': 49} {':witness': 11}

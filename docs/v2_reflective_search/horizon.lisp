@@ -1,0 +1,98 @@
+;;; Price word look-ahead inside the packed quotient. This diagnostic
+;;; works only on proposals and does not install an acceptance policy.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+
+(defun aim-first-row (p bank ledger method bound)
+  (let* ((vb (vocabulary-vbundle *vocabulary*)) (goal (problem-type p))
+         (state (make-kw-state :bank bank :n 1 :vb vb))
+         (q (%make-problem :space (bank-space bank) :type goal
+                           :target (vector (svref (problem-target p) 0))))
+         (aim (kw-make-aim vb q 1)))
+    (assert (and (eql ledger (search-ledger *search*)) (kw-kind-idx vb goal)))
+    (kw-init-leaf-meta state)
+    (flet ((distance (op args) (kw-op-row-bounds state aim op args 0)))
+      (ecase method
+        ((:label :reverse)
+         (setf (bank-defer bank)
+               (lambda (op args)
+                 (cond ((not (equal (op-res op) goal)) 2)
+                       ((eq (eq method :reverse) (zerop (distance op args))) 1)
+                       (t 0)))))
+        (:distance (setf (bank-defer bank) #'distance))
+        (:screen
+         (setf (bank-skip-candidate bank)
+               (lambda (op args)
+                 (> (+ (distance op args) (cursor-size (bank-cursor bank))) bound))))))))
+
+(defun order-bank (p bank ledger method size)
+  (unless (eq method :base)
+    (let ((goal (problem-type p)) (ops (copy-list (fix-operators bank))))
+      (charge ledger :arrange (length ops))
+      (setf (bank-operators bank) (stable-sort ops #'< :key (lambda (op) (if (equal (op-res op) goal) 0 1))))
+      (unless (eq method :types) (aim-first-row p bank ledger method size)))))
+
+(defun priced-graph (p names method size cap ledger)
+  (let* ((graph (make-forest :ledger ledger)) (plan (make-packing graph))
+         (result (packing-result plan))
+         (status
+           (catch 'forest-limit
+             (with-work-limit (ledger cap :cutoff)
+               (start-packing plan p names nil)
+               (let ((bank (packing-bank plan)))
+                 (order-bank p bank ledger method size)
+                 (forest-levels graph p bank (packing-nodes plan) result size t 1 size)))))
+         (bank (packing-bank plan)))
+    (assert (member status '(:miss :fit :cutoff :memory :fuel)))
+    (values (witness-result-program result) status (if bank (bank-put-off bank) 0)
+            (if bank (bank-pruned bank) 0)
+            (if bank (+ (bank-candidates bank) (forest-calls graph)) 0))))
+
+(defun price-order (task names method size cap ledger)
+  (let* ((*search* (make-search-state :ledger ledger))
+         (root (root-problem task (task-rows task)))
+         (tentative (eq method :screen)))
+    (multiple-value-bind (tm status deferred pruned evaluated)
+        (priced-graph root names method size (if tentative (floor (* cap 3) 4) cap) ledger)
+      (let ((first (ledger-total ledger)) (retry :none))
+        (when (eq status :cutoff) (assert (= first (if tentative (floor (* cap 3) 4) cap))))
+        (when (and tentative (null tm))
+          (let ((attempt (forest-search root names ledger (- cap first) :max-size size)))
+            (setf tm (witness-result-program attempt) retry (witness-result-status attempt))
+            (incf evaluated (witness-result-candidates attempt))))
+        (values tm status deferred pruned evaluated first retry)))))
+
+(defun horizon-run (state scope arm size cap)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*record* nil) (a (first (read-forms state)))
+         (problems (x5-validation)))
+    (dolist (e (agenda-entries a)) (define-entry (form-entry e)))
+    (setf *library* (ecase scope
+                      (:active (deployed-names a))
+                      (:roots (remove-if (lambda (n) (entry-deps (archive-entry n))) (archive-names a)))))
+    (let* ((names (remove-if-not (lambda (n) (ground-entry-p (archive-entry n))) *library*))
+           (*vocabulary* (unless (member arm '(:base :types)) (build-vocabulary names))))
+      (x5-row t 'id 'ops 'arm 'size 'cap 'setup 'construction-sec 'status 'retry 'checked 'work 'first
+              'labels 'postponed 'pruned 'evaluated 'judge 'cpu-us 'nodes 'program)
+      (loop for c across problems for i from 0 for tk = (validation-task c)
+            for ledger = (make-ledger) for start = (get-internal-run-time) do
+        (multiple-value-bind (tm status postponed pruned count first retry)
+            (price-order tk names arm size cap ledger)
+          (let* ((cost (ledger-total ledger))
+                 (elapsed (round (* 1000000 (/ (- (get-internal-run-time) start) internal-time-units-per-second))))
+                 (ok (and tm (not (check-sample tm tk (validation-checks c) ledger)))))
+            (assert (<= 0 first cost cap))
+            (when tm (assert (fits-rows-p tm tk (task-rows tk))))
+            (x5-row t i (length names) arm size cap
+                    (if *vocabulary* (vocabulary-cells *vocabulary*) 0)
+                    (if *vocabulary* (vocabulary-seconds *vocabulary*) 0)
+                    status retry (if tm (if ok 1 -1) 0) cost first (ledger-count ledger :label)
+                    postponed pruned count (- (ledger-total ledger) cost) elapsed
+                    (if tm (nodes (term-size tm)) 0) (and tm (term->sexp tm)))))
+        (when (zerop (mod i 16)) (compact-terms) (finish-output))))))
+
+(destructuring-bind (file group method size budget) (rest sb-ext:*posix-argv*)
+  (flet ((key (s) (intern (string-upcase s) :keyword)))
+    (horizon-run file (key group) (key method) (parse-integer size) (parse-integer budget))))

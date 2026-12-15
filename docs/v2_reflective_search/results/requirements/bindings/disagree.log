@@ -1,0 +1,5 @@
+Mode NIL  SOLVED :SCAN  search 5221  total 8728  (scan 0 (lambda (v0 v1) (* v1 v1)) a)  NIL  NIL
+Mode T  SOLVED :CALLBACK  search 4386  total 5431  (masked (lambda (v0 v1) v0) a b)  NIL  ((:CLOSED . 0) (:OBSERVED . 116) (:TESTED . 1) (:PAID . 3969) (:HELD . 1) (:OPENED . 1) (:PLANS . 2))
+Mode :BRANCH  UNDERDETERMINED :CALLBACK  search 8124  total 9860  (masked (lambda (v0 v1) v0) a b)  (masked (lambda (v0 v1) v1) a b)  ((:CLOSED . 2) (:OBSERVED . 240) (:TESTED . 4) (:PAID . 7707) (:HELD . 1) (:EXTRA . 1) (:SEPARATE . 3738) (:OPENED . 1) (:PLANS . 2))
+Mode :COMPLETE  UNDERDETERMINED :CALLBACK  search 8124  total 9860  (masked (lambda (v0 v1) v0) a b)  (masked (lambda (v0 v1) v1) a b)  ((:CLOSED . 2) (:OBSERVED . 240) (:TESTED . 4) (:PAID . 7707) (:HELD . 1) (:EXTRA . 1) (:SEPARATE . 3738) (:OPENED . 1) (:PLANS . 2))
+Refine CONSISTENT  2 rounds  16255 cells  (masked (lambda (v0 v1) v1) a b)

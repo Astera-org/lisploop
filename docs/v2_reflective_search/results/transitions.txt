@@ -1,0 +1,43 @@
+x4-early-tasks.txt to x4-early.txt on 339
+Counter({('sound', 'sound'): 298, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 24, ('unsolved', 'unsolved'): 10, ('impostor', 'impostor'): 6, ('sound', 'underdetermined-with-a-fit'): 1})
+  all 339 tasks, 1263317626 -> 1227744612 cells, 2.82% saved
+  common sound 298 tasks, 636640354 -> 605880207 cells, 4.83% saved
+task-0097 sound 583554 (dec_all (filter_odd (take2 xs))) -> underdetermined-with-a-fit 357787 (tabulate (length (filter_odd (take2 xs))) (lambda (v0) (+ (at (filter_odd (take2 xs)) v0) -1)))
+x4-wake-tasks.txt to x4-wake.txt on 339
+Counter({('sound', 'sound'): 307, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 24, ('underdetermined-with-a-fit', 'unsolved'): 2, ('unsolved', 'unsolved'): 2, ('impostor', 'impostor'): 2, ('underdetermined-with-a-fit', 'impostor'): 1, ('sound', 'unsolved'): 1})
+  all 339 tasks, 939068667 -> 882440188 cells, 6.03% saved
+  common sound 307 tasks, 559119122 -> 511910184 cells, 8.44% saved
+task-0050 underdetermined-with-a-fit 50000010 (length (map_adj_add (take_n (max_el ys) xs))) -> impostor 49486618 (+ (length (drop2 xs)) (min 1 (max_el ys)))
+task-0074 underdetermined-with-a-fit 49802196 (reverse (shift1 (zip_add ys (odds_idx xs)))) -> unsolved 50000000 
+task-0740 sound 50000010 (* (sq (sum (zip_add xs ys))) 4) -> unsolved 50000000 
+task-1034 underdetermined-with-a-fit 45434942 (init (running_sum (zip_sub xs (filter_odd ys)))) -> unsolved 50000000 
+x4-early.txt to x4-wake.txt on 339
+Counter({('sound', 'sound'): 298, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 24, ('unsolved', 'unsolved'): 5, ('unsolved', 'sound'): 5, ('impostor', 'impostor'): 3, ('impostor', 'sound'): 3, ('underdetermined-with-a-fit', 'sound'): 1})
+  all 339 tasks, 1227744612 -> 882440188 cells, 28.13% saved
+  common sound 298 tasks, 605880207 -> 340073721 cells, 43.87% saved
+task-0286 impostor 641529 (tabulate (count_pos ys) (lambda (v0) (at (neg_all xs) v0))) -> sound 1197587 (take_n (count_pos ys) (neg_all xs))
+task-0464 unsolved 50000000  -> sound 29140067 (reverse (running_max (zip_mul xs (inc_all ys))))
+task-0530 underdetermined-with-a-fit 9307454 (tabulate (count_pos (running_max (shift1 (drop2 xs)))) (lambda (v0) (at (map_adj_add (map_adj_mul xs)) v0))) -> sound 6709878 (take_n (count_pos xs) (map_adj_add (map_adj_mul xs)))
+task-0668 unsolved 50000000  -> sound 27170636 (abs_all (init (zip_add ys (running_max ys))))
+task-0704 unsolved 50000000  -> sound 31250197 (filter_neg (cons (inc (head ys)) xs))
+task-0902 unsolved 50000000  -> sound 37500000 (shift1 (init (zip_sub xs (dbl_all ys))))
+task-1066 impostor 712777 (tabulate (count_even ys) (lambda (v0) (at (dbl_all xs) v0))) -> sound 1127676 (take_n (count_even ys) (dbl_all xs))
+task-1100 unsolved 50000000  -> sound 37500000 (tabulate (length (filter_pos (mul_k (min_el ys) xs))) (lambda (v0) (+ (at (filter_pos (mul_k (min_el ys) xs)) v0) (at (filter_pos (mul_k (min_el ys) xs)) v0))))
+task-1117 impostor 303710 (tabulate (count_even (take2 xs)) (lambda (v0) (at (sq_all xs) v0))) -> sound 240422 (sq_all (filter_even (take2 xs)))
+x4-wake.txt to x4-projected.txt on 339
+Counter({('sound', 'sound'): 307, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 24, ('unsolved', 'unsolved'): 5, ('impostor', 'impostor'): 3})
+  all 339 tasks, 882440188 -> 897513284 cells, -1.71% saved
+  common sound 307 tasks, 511910184 -> 525253585 cells, -2.61% saved
+lifted-early.txt to lifted-wake.txt on 120
+Counter({('sound', 'sound'): 105, ('unsolved', 'unsolved'): 6, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 4, ('unsolved', 'sound'): 2, ('impostor', 'impostor'): 1, ('impostor', 'sound'): 1, ('sound', 'unsolved'): 1})
+  all 120 tasks, 196315551 -> 191976700 cells, 2.21% saved
+  common sound 105 tasks, 50377307 -> 55472315 cells, -10.11% saved
+x7-sum_idx_add unsolved 15000000  -> sound 11250000 (- (sum (dec_all (running_sum (inc_all x0)))) (sum (running_sum (init x0))))
+x7-keep_gt_len unsolved 15000000  -> sound 8238469 (gather x0 (where (length x0) (lambda (v0) (< (len x0) (at x0 v0)))))
+x7-idx_eq_head impostor 9892144 (tabulate (max 1 (count_even (running_sum (filter_neg x0)))) (lambda (v0) (* v0 (count_pos x0)))) -> sound 11250000 (where (length x0) (lambda (v0) (= (head x0) (at x0 v0))))
+x7-idx_gt_head sound 15000000 (where (length x0) (lambda (v0) (< (head x0) (at x0 v0)))) -> unsolved 15000000 
+lifted-wake.txt to lifted-projected.txt on 120
+Counter({('sound', 'sound'): 107, ('unsolved', 'unsolved'): 7, ('underdetermined-with-a-fit', 'underdetermined-with-a-fit'): 4, ('sound', 'unsolved'): 1, ('impostor', 'impostor'): 1})
+  all 120 tasks, 191976700 -> 199669615 cells, -4.01% saved
+  common sound 107 tasks, 74960784 -> 78807662 cells, -5.13% saved
+x7-sum_idx_add sound 11250000 (- (sum (dec_all (running_sum (inc_all x0)))) (sum (running_sum (init x0)))) -> unsolved 15000000 

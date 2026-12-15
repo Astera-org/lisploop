@@ -1,0 +1,13 @@
+start solved leaf (succ-k (succ-k x)) cells 225 nil
+again solved memo (succ-k (succ-k x)) cells 119 nil
+replay-warm solved memo (succ-k (succ-k x)) cells 119 nil
+replay-cold unsolved nil nil cells 55 nil
+found solved leaf (succ-k (succ-k x)) cells 225 nil
+guard-warm solved memo (succ-k (succ-k x)) cells 154 nil
+guard-cold solved leaf (succ-k (succ-k x)) cells 260 ("plain reserve: 331 cells available")
+early=t solved leaf (succ-k x) cells 85 nil
+early=nil solved leaf (succ-k x) cells 85 nil
+early=t unsolved nil nil cells 486 nil
+early=nil solved leaf (+ x (succ-k x)) cells 357 nil
+early=t unsolved nil nil cells 486 nil
+early=nil solved leaf (+ (succ-k x) (succ-k x)) cells 578 nil

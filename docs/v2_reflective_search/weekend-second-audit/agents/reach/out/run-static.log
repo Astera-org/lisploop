@@ -1,0 +1,11 @@
+R0: 690 nodes, 511 defuns
+R0+R1 (no pruning): 1256 nodes, 996 defuns
+R2a (x5.lisp, defaults): 1248 nodes, 994 defuns
+R2b (x5 scripts, options free): 1529 nodes, 1239 defuns
+R2c (x5 scripts, all free): 1616 nodes, 1319 defuns
+gates (all free): 1673 nodes, 1398 defuns; tests: 1713 nodes, 1435 defuns
+edge filter: 5 compiled callees unexplained by source or macros; 369 symbol-level references dropped as not calls
+default solve-task: 410 functions ran; 511 static R0; ran but not R0: 0
+dyn-x5.tsv: 680 functions ran; 994 in static default-X5 reach; ran but not in it: 0
+X5 runs with option flags: 895 functions ran; 1236 in the static reach of the runner with its options free; ran but not in it: 0
+tables: /tmp/claude-1000/s/059147338321/scratchpad/agents/reach/out/tables.md

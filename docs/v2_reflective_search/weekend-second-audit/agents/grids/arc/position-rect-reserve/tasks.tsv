@@ -1,0 +1,201 @@
+index	verdict	matches	tests	judge	status	winner	search	charged	seconds	cpu	allocated	labels	coordinate	complete	cuts	eliminated	blocked	program	file
+0	sound	1	1	996	solved	coordinate	80384	174097	0.02	0.017375d0	13632976	0	36460	1	0	0	2	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x (- (length x) (+ v0 1))) v1)))))	68b16354.json
+1	sound	1	1	900	solved	coordinate	22680	61740	0.008	0.007213d0	4377472	0	10276	0	0	0	0	(tabulate (length (at x 0)) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (at (at x (+ v0 (length (at x 0)))) v1)) 2 0)))))	94f9d214.json
+2	unsolved	nil	1	0	unsolved	nil	20000000	20000444	0.735994	0.733852d0	259844144	0	347463	0	0	0	0	nil	2bcee788.json
+3	unsolved	nil	1	0	unsolved	nil	20000000	20000273	1.075992	1.075044d0	338384384	0	578091	0	0	0	4	nil	7c008303.json
+4	unsolved	nil	1	0	unsolved	nil	20000000	20000095	1.383992	1.383386d0	503258448	0	196990	0	0	0	2	nil	1e0a9b12.json
+5	unsolved	nil	1	0	unsolved	nil	20000000	20000281	0.991993	0.99326d0	339151904	0	934695	59	59	1419	0	nil	47c1f68c.json
+6	unsolved	nil	1	0	unsolved	nil	20000000	20000333	1.127994	1.12764d0	322311712	0	1088516	0	0	0	0	nil	22233c11.json
+7	unsolved	nil	1	0	unsolved	nil	20000000	20001372	0.667996	0.668416d0	261982496	0	1444569	15	15	20	0	nil	29ec7d0e.json
+8	unsolved	nil	1	0	unsolved	nil	20000000	20000219	1.419989	1.422646d0	436957968	0	325290	0	0	0	4	nil	28bf18c6.json
+9	unsolved	nil	1	0	unsolved	nil	20000000	20000532	0.847995	0.846217d0	304342224	0	579251	0	0	0	3	nil	09629e4f.json
+10	unsolved	nil	1	0	unsolved	nil	20000000	20000797	0.779993	0.781912d0	266708016	0	1978008	0	0	0	0	nil	00d62c1b.json
+11	unsolved	nil	1	0	unsolved	nil	69791	71054	0.016	0.016767d0	8535504	0	8574	0	0	0	0	nil	8efcae92.json
+12	unsolved	nil	1	0	unsolved	nil	20000000	20002117	1.091993	1.090562d0	321125136	0	16505	0	0	0	0	nil	c909285e.json
+13	unsolved	nil	1	0	unsolved	nil	20000000	20001389	0.763995	0.763702d0	250514320	0	1596620	9	9	3	0	nil	0dfd9992.json
+14	unsolved	nil	3	0	unsolved	nil	622989	623080	0.068	0.068146d0	33682576	0	3421	0	0	0	0	nil	27a28665.json
+15	unsolved	nil	1	0	unsolved	nil	20000000	20000182	1.127992	1.127638d0	391330896	0	497712	0	0	0	0	nil	60b61512.json
+16	unsolved	nil	1	0	unsolved	nil	20000000	20000075	1.655989	1.656772d0	537385232	0	124807	0	0	0	0	nil	f76d97a5.json
+17	sound	1	1	255	solved	tabulate	903242	925658	0.075999	0.07635d0	34092544	0	215882	0	0	0	2	(tabulate (+ 0 6) (lambda (v0) (at x (if (< (length x) v0) (/ 1 (- v0 (length x))) (- v0 (/ v0 (length x)))))))	6fa7a44f.json
+18	unsolved	nil	1	0	unsolved	nil	20000000	20000633	1.099992	1.099956d0	270493808	0	1112712	0	0	0	4	nil	4093f84a.json
+19	ambiguous-fit	1	1	20549	underdetermined	coordinate	184303	748859	0.036	0.036604d0	31438896	0	89519	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< (length (where (length x) (lambda (v2) (if (< v0 v2) (= (at (at x v2) v1) 2) false)))) (length (where v0 (lambda (v2) (= (at (at x v2) v1) 2))))) 8 (at (at x v0) v1))))))	ce9e57f2.json
+20	unsolved	nil	1	0	unsolved	nil	20000000	20000606	1.055993	1.056772d0	282383376	0	709001	0	0	0	3	nil	928ad970.json
+21	unsolved	nil	1	0	unsolved	nil	20000000	20000105	1.467991	1.466634d0	476500896	0	179086	0	0	0	0	nil	db3e9e38.json
+22	unsolved	nil	1	0	unsolved	nil	20000000	20000222	1.143994	1.147264d0	343087392	0	209764	0	0	0	0	nil	d364b489.json
+23	unsolved	nil	1	0	unsolved	nil	20000000	20000330	1.24799	1.24768d0	359106832	0	588627	0	0	0	1	nil	a1570a43.json
+24	unsolved	nil	1	0	unsolved	nil	20000000	20000482	1.231991	1.233055d0	318076560	0	802018	0	0	0	0	nil	41e4d17e.json
+25	impostor	0	1	301	solved	tabulate	1146611	1227484	0.155999	0.157958d0	51073776	0	13024	0	0	0	0	(tabulate (/ (length x) (+ 1 (+ 1 (+ 1 1)))) (lambda (v0) (tabulate (/ (length x) (+ 1 (+ 1 (+ 1 1)))) (lambda (v1) (if (< v0 v1) 0 (* (try (/ v1 v0) 1) 8))))))	d0f5fe59.json
+26	unsolved	nil	1	0	unsolved	nil	20000000	20000460	1.203992	1.207568d0	324291888	0	999492	0	0	0	0	nil	dbc1a6ce.json
+27	unsolved	nil	1	0	unsolved	nil	20000000	20000145	1.071993	1.071655d0	321706944	0	1092854	0	0	0	0	nil	54d82841.json
+28	unsolved	nil	1	0	unsolved	nil	20000000	20000123	1.403991	1.405455d0	388855504	0	234357	0	0	0	0	nil	e179c5f4.json
+29	unsolved	nil	1	0	unsolved	nil	126688	127632	0.024	0.025521d0	13325392	0	17358	0	0	0	0	nil	e6721834.json
+30	unsolved	nil	1	0	unsolved	nil	20000000	20000593	0.927993	0.929308d0	300071584	0	2346866	0	0	0	0	nil	a2fd1cf0.json
+31	unsolved	nil	1	0	unsolved	nil	67293	68682	0.016	0.015669d0	8264960	0	8430	0	0	0	0	nil	90c28cc7.json
+32	unsolved	nil	1	0	unsolved	nil	20000000	20000895	2.075986	2.075679d0	636104624	0	9794	0	0	0	0	nil	9f236235.json
+33	unsolved	nil	1	0	unsolved	nil	20000000	20000052	2.039986	2.041585d0	897749776	0	145777	0	0	0	0	nil	0d3d703e.json
+34	unsolved	nil	1	0	unsolved	nil	20000000	20000075	1.471989	1.473032d0	424848128	0	183620	0	0	0	0	nil	017c7c7b.json
+35	unsolved	nil	1	0	unsolved	nil	20000000	20000346	1.243992	1.243837d0	358439200	0	433485	0	0	0	3	nil	82819916.json
+36	unsolved	nil	3	0	unsolved	nil	20000000	20000346	1.515989	1.515681d0	434651488	0	489767	0	0	0	0	nil	ff28f65a.json
+37	impostor	0	2	135745	solved	coordinate	377375	2036573	0.056	0.054965d0	69251824	0	184884	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= 1 (length (where (length x) (lambda (v2) (if (< v0 v2) (= (= (at (at x v2) v1) (at (at x v0) v1)) false) false))))) 3 0)))))	d5d6de2d.json
+38	unsolved	nil	1	0	unsolved	nil	20000000	20000373	1.407992	1.40754d0	349324064	0	1682395	0	0	0	0	nil	d4a91cb9.json
+39	unsolved	nil	1	0	unsolved	nil	20000000	20001862	2.427984	2.426799d0	705363120	0	8958	0	0	0	0	nil	1f85a75f.json
+40	sound	1	1	862	solved	coordinate	150089	263694	0.024	0.022319d0	14142672	0	72909	1	0	0	1	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x v0) (- (length (at x 0)) (+ v1 1)))))))	67a3c6ac.json
+41	unsolved	nil	1	0	unsolved	nil	20000000	20000123	1.111992	1.113441d0	471170528	0	722769	0	0	0	2	nil	963e52fc.json
+42	unsolved	nil	1	0	unsolved	nil	20000000	20000814	0.815993	0.81324d0	279931328	0	2217943	173	173	1556	0	nil	42a50994.json
+43	unsolved	nil	1	0	unsolved	nil	20000000	20000222	1.39199	1.392505d0	365858384	0	219515	0	0	0	3	nil	8d510a79.json
+44	unsolved	nil	1	0	unsolved	nil	20000000	20000614	0.971993	0.974701d0	252847088	0	728002	0	0	0	0	nil	673ef223.json
+45	sound	1	1	216	solved	coordinate	6406	13852	0.004	0.002013d0	1818528	0	2123	1	0	0	2	(tabulate (length x) (lambda (v0) (tabulate (length x) (lambda (v1) (at (at x v0) v1)))))	2dee498d.json
+46	unsolved	nil	1	0	unsolved	nil	20000000	20000273	0.747995	0.747712d0	273079920	0	238611	0	0	0	0	nil	0ca9ddb6.json
+47	unsolved	nil	1	0	unsolved	nil	20000000	20000111	2.143985	2.145147d0	605691664	0	144787	0	0	0	4	nil	8e5a5113.json
+48	unsolved	nil	1	0	unsolved	nil	20000000	20000573	1.275993	1.27423d0	325904064	0	1034654	0	0	0	0	nil	810b9b61.json
+49	unsolved	nil	1	0	unsolved	nil	20000000	20000132	0.535996	0.538377d0	333928640	0	191447	0	0	0	2	nil	b8cdaf2b.json
+50	unsolved	nil	1	0	unsolved	nil	20000000	20001017	0.903994	0.906983d0	271762144	0	1073078	0	0	0	0	nil	868de0fa.json
+51	unsolved	nil	1	0	unsolved	nil	20000000	20000128	1.779988	1.781943d0	590105936	0	7752	0	0	0	0	nil	eb281b96.json
+52	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.807993	0.808779d0	240026320	0	1291982	0	0	0	0	nil	af902bf9.json
+53	unsolved	nil	1	0	unsolved	nil	20000000	20000286	0.655995	0.654168d0	335977024	0	373384	0	0	0	0	nil	97999447.json
+54	unsolved	nil	1	0	unsolved	nil	20000000	20003256	1.62799	1.626424d0	478393856	0	546043	0	0	0	4	nil	7837ac64.json
+55	unsolved	nil	1	0	unsolved	nil	20000000	20000026	1.471991	1.473119d0	378854064	0	258135	7	7	4	0	nil	4522001f.json
+56	sound	1	1	220	solved	tabulate	9196	14711	0.004	0.004275d0	2373296	0	2611	1	0	0	2	(tabulate (length x) (lambda (v0) (scan v0 (lambda (v1 v2) (at v2 v0)) x)))	9dfd6313.json
+57	unsolved	nil	1	0	unsolved	nil	20000000	20000432	1.303991	1.303199d0	615798848	0	11474	0	0	0	0	nil	1cf80156.json
+58	unsolved	nil	1	0	unsolved	nil	20000000	20000129	1.459989	1.459695d0	459958576	0	412162	0	0	0	0	nil	dc1df850.json
+59	unsolved	nil	1	0	unsolved	nil	20000000	20000205	1.127993	1.126754d0	508045888	0	293097	12	12	19	0	nil	bc1d5164.json
+60	unsolved	nil	1	0	unsolved	nil	20000000	20000209	1.275993	1.275645d0	395543792	0	275545	0	0	0	0	nil	a65b410d.json
+61	unsolved	nil	1	0	unsolved	nil	20000000	20000542	0.847994	0.848077d0	317892016	0	669304	0	0	0	0	nil	272f95fa.json
+62	unsolved	nil	1	0	unsolved	nil	20000000	20000244	2.287986	2.288039d0	587111072	0	180203	0	0	0	0	nil	995c5fa3.json
+63	unsolved	nil	1	0	unsolved	nil	20000000	20000365	0.803994	0.80542d0	432875024	0	410201	0	0	0	4	nil	75b8110e.json
+64	impostor	0	1	9707	solved	coordinate	1070112	1412978	0.095999	0.094057d0	42887728	0	526787	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) 4) (at (at x v0) (- (length (at x 0)) (+ v1 1))) (at (at x v0) v1))))))	b8825c91.json
+65	unsolved	nil	1	0	unsolved	nil	20000000	20000648	0.447998	0.451086d0	245723648	0	1622585	0	0	0	0	nil	b2862040.json
+66	unsolved	nil	1	0	unsolved	nil	20000000	20001047	0.859993	0.861026d0	248397920	0	1034561	0	0	0	0	nil	f35d900a.json
+67	unsolved	nil	1	0	unsolved	nil	20000000	20000487	0.595995	0.593615d0	234007328	0	752749	0	0	0	2	nil	d687bc17.json
+68	unsolved	nil	1	0	unsolved	nil	20000000	20000182	1.087993	1.089038d0	331715568	0	192097	0	0	0	0	nil	08ed6ac7.json
+69	unsolved	nil	1	0	unsolved	nil	20000000	20001607	1.275992	1.273458d0	592394560	0	1135336	234	234	2564	0	nil	5ad4f10b.json
+70	unsolved	nil	1	0	unsolved	nil	20000000	20000101	1.511991	1.512597d0	460139280	0	323152	1	1	0	0	nil	ea786f4a.json
+71	unsolved	nil	1	0	unsolved	nil	20000000	20000384	0.723996	0.723973d0	347412704	0	716108	1	1	0	0	nil	85c4e7cd.json
+72	unsolved	nil	1	0	unsolved	nil	20000000	20001191	2.151985	2.151881d0	659198544	0	21980	0	0	0	0	nil	23b5c85d.json
+73	unsolved	nil	1	0	unsolved	nil	20000000	20000137	0.667995	0.669995d0	345707632	0	334803	0	0	0	0	nil	67a423a3.json
+74	unsolved	nil	1	0	unsolved	nil	20000000	20000482	1.32799	1.329671d0	344796416	0	434626	0	0	0	0	nil	543a7ed5.json
+75	unsolved	nil	1	0	unsolved	nil	20000000	20000547	0.683996	0.683827d0	327348848	0	1092422	53	53	72	0	nil	7f4411dc.json
+76	unsolved	nil	1	0	unsolved	nil	20000000	20000549	1.111992	1.111427d0	266358848	0	1940734	0	0	0	4	nil	447fd412.json
+77	unsolved	nil	2	0	unsolved	nil	20000000	20000217	0.855994	0.853514d0	456361648	0	274400	0	0	0	0	nil	d4469b4b.json
+78	unsolved	nil	2	0	unsolved	nil	20000000	20000159	1.059993	1.057051d0	433843648	0	290028	4	4	6	0	nil	bda2d7a6.json
+79	unsolved	nil	1	0	unsolved	nil	20000000	20000733	0.519995	0.520982d0	289455568	0	916641	0	0	0	2	nil	0e206a2e.json
+80	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.663996	0.666482d0	283188048	0	289725	0	0	0	4	nil	1f642eb9.json
+81	unsolved	nil	1	0	unsolved	nil	20000000	20001361	0.563996	0.563984d0	229120016	0	16865	0	0	0	0	nil	6b9890af.json
+82	unsolved	nil	1	0	unsolved	nil	20000000	20000399	0.943993	0.946237d0	540528704	0	394712	0	0	0	4	nil	137eaa0f.json
+83	unsolved	nil	1	0	unsolved	nil	20000000	20002115	0.403999	0.402538d0	274575712	0	1889812	0	0	0	4	nil	39e1d7f9.json
+84	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.711994	0.715016d0	358690576	0	3429571	0	0	0	4	nil	63613498.json
+85	unsolved	nil	1	0	unsolved	nil	20000000	20001387	0.571997	0.573068d0	272363184	0	4080626	0	0	0	0	nil	50846271.json
+86	unsolved	nil	1	0	unsolved	nil	20000000	20000936	0.571997	0.570845d0	237253616	0	13884	0	0	0	0	nil	8a004b2b.json
+87	sound	1	1	1220	solved	coordinate	84732	131427	0.007999	0.008554d0	8475696	0	41304	0	0	0	0	(tabulate (length (at x 0)) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (- (at (at x (+ v0 (+ (length (at x 0)) 1))) v1) (at (at x v0) v1))) 0 3)))))	99b1bc43.json
+88	unsolved	nil	1	0	unsolved	nil	20000000	20000472	0.807995	0.805574d0	418947008	0	808992	0	0	0	0	nil	b782dc8a.json
+89	unsolved	nil	1	0	unsolved	nil	20000000	20000030	0.627994	0.628556d0	335014384	0	187255	2	2	0	0	nil	8d5021e8.json
+90	unsolved	nil	1	0	unsolved	nil	20000000	20002212	0.491996	0.494325d0	293695984	0	4190991	0	0	0	4	nil	7df24a62.json
+91	unsolved	nil	1	0	unsolved	nil	20000000	20001131	0.503997	0.505315d0	237412736	0	13256	0	0	0	0	nil	1190e5a7.json
+92	unsolved	nil	1	0	unsolved	nil	20000000	20000463	0.719996	0.719921d0	300344544	0	466723	0	0	0	0	nil	95990924.json
+93	unsolved	nil	1	0	unsolved	nil	20000000	20000732	0.511998	0.51213d0	264932656	0	606806	0	0	0	4	nil	3e980e27.json
+94	unsolved	nil	1	0	unsolved	nil	20000000	20000418	0.787996	0.785532d0	395467552	0	863872	63	63	855	0	nil	7e0986d6.json
+95	unsolved	nil	1	0	unsolved	nil	20000000	20000073	0.851994	0.850379d0	477311312	0	232230	0	0	0	0	nil	aedd82e4.json
+96	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.427996	0.427433d0	228695968	0	1442461	0	0	0	0	nil	d6ad076f.json
+97	unsolved	nil	1	0	unsolved	nil	20000000	20001702	0.551995	0.548914d0	243766464	0	17559	0	0	0	0	nil	eb5a1d5d.json
+98	unsolved	nil	1	0	unsolved	nil	20000000	20000673	0.547996	0.547034d0	267298736	0	1909567	0	0	0	0	nil	253bf280.json
+99	unsolved	nil	1	0	unsolved	nil	20000000	20000595	0.667996	0.669341d0	302206064	0	767881	0	0	0	2	nil	e8dc4411.json
+100	unsolved	nil	1	0	unsolved	nil	20000000	20000171	1.127993	1.128384d0	598380576	0	175790	0	0	0	4	nil	05269061.json
+101	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.683997	0.687447d0	348229216	0	798338	0	0	0	0	nil	1b60fb0c.json
+102	unsolved	nil	1	0	unsolved	nil	20000000	20002793	0.475996	0.47794d0	276627568	0	4151928	0	0	0	0	nil	a64e4611.json
+103	unsolved	nil	1	0	unsolved	nil	20000000	20000628	0.595995	0.595026d0	300130832	0	1404530	0	0	0	0	nil	44d8ac46.json
+104	unsolved	nil	1	0	unsolved	nil	20000000	20000039	0.703995	0.70224d0	345413504	0	118396	0	0	0	4	nil	7fe24cdd.json
+105	unsolved	nil	2	0	unsolved	nil	20000000	20000212	0.567996	0.567235d0	289822320	0	932923	0	0	0	1	nil	53b68214.json
+106	unsolved	nil	1	0	unsolved	nil	20000000	20000048	0.635996	0.633894d0	319124912	0	250801	23	23	47	0	nil	3af2c5a8.json
+107	unsolved	nil	1	0	unsolved	nil	20000000	20000364	0.931994	0.930683d0	504697040	0	826843	7	7	8	0	nil	ae4f1146.json
+108	sound	1	1	101832	solved	coordinate	3140018	5810091	0.127999	0.131442d0	156280656	0	1566467	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (if (= 2 (length (where (length x) (lambda (v2) (= (= (at (at x v2) v1) (at (at x v0) v1)) false))))) true (= 2 (length (where (length (at x 0)) (lambda (v2) (= (= (at (at x v0) v2) (at (at x v0) v1)) false)))))) 3 (at (at x v0) v1))))))	2bee17df.json
+109	unsolved	nil	1	0	unsolved	nil	20000000	20000399	0.743994	0.741017d0	394257904	0	466840	0	0	0	3	nil	e98196ab.json
+110	sound	1	1	980	solved	coordinate	72176	115896	0.008	0.007718d0	7347616	0	35025	0	0	0	0	(tabulate (length (at x 0)) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (at (at x (+ v0 (+ (length (at x 0)) 1))) v1)) 3 0)))))	6430c8c4.json
+111	unsolved	nil	1	0	unsolved	nil	20000000	20000418	1.207991	1.208754d0	521362192	0	990129	3	3	2	1	nil	3bdb4ada.json
+112	unsolved	nil	1	0	unsolved	nil	20000000	20000175	1.375992	1.369303d0	659449520	0	445443	0	0	0	0	nil	a87f7484.json
+113	unsolved	nil	1	0	unsolved	nil	20000000	20000148	1.399991	1.399787d0	670235984	0	10480	0	0	0	0	nil	a740d043.json
+114	unsolved	nil	1	0	unsolved	nil	20000000	20000633	1.031993	1.032747d0	518651040	0	513196	33	33	90	0	nil	39a8645d.json
+115	unsolved	nil	1	0	unsolved	nil	20000000	20000196	0.815995	0.81457d0	442345344	0	245380	0	0	0	0	nil	54d9e175.json
+116	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.687994	0.687632d0	316374496	0	354031	3	3	3	0	nil	a78176bb.json
+117	unsolved	nil	1	0	unsolved	nil	20000000	20002613	0.511996	0.513842d0	263059248	0	2808625	2	2	7	1	nil	484b58aa.json
+118	unsolved	nil	1	0	unsolved	nil	20000000	20000222	0.655995	0.654871d0	388928512	0	442121	9	9	25	1	nil	025d127b.json
+119	unsolved	nil	1	0	unsolved	nil	20000000	20000579	0.719996	0.71665d0	297102608	0	567388	0	0	0	2	nil	4c5c2cf0.json
+120	unsolved	nil	1	0	unsolved	nil	20000000	20000222	0.583997	0.585537d0	329410688	0	280795	3	3	3	0	nil	e76a88a6.json
+121	sound	1	1	11964	solved	coordinate	465541	489701	0.024	0.022905d0	19023648	0	221385	2	2	0	0	(tabulate (* (length x) (length x)) (lambda (v0) (tabulate (* (length x) (length x)) (lambda (v1) (if (< (at (at x (/ v0 (length x))) (/ v1 (length (at x 0)))) (at (at x (mod v0 (length x))) (mod v1 (length (at x 0))))) (at (at x (/ v0 (length x))) (/ v1 (length (at x 0)))) (at (at x (mod v0 (length x))) (mod v1 (length (at x 0)))))))))	007bbfb7.json
+122	unsolved	nil	1	0	unsolved	nil	20000000	20000029	0.983993	0.984886d0	539507056	0	152894	0	0	0	0	nil	49d1d64f.json
+123	unsolved	nil	1	0	unsolved	nil	20000000	20000221	1.247992	1.24773d0	698951136	0	356993	0	0	0	0	nil	2dc579da.json
+124	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.571996	0.570075d0	303095264	0	293764	0	0	0	4	nil	d43fd935.json
+125	unsolved	nil	1	0	unsolved	nil	20000000	20000805	0.595997	0.596405d0	290366304	0	1236997	4	4	2	2	nil	98cf29f8.json
+126	unsolved	nil	1	0	unsolved	nil	20000000	20000516	0.615997	0.617331d0	309464528	0	1092220	4	4	2	2	nil	4347f46a.json
+127	unsolved	nil	1	0	unsolved	nil	20000000	20001251	1.411989	1.4138d0	910277984	0	17034	0	0	0	0	nil	780d0b14.json
+128	unsolved	nil	2	0	unsolved	nil	1404601	1404863	0.103999	0.103829d0	98547424	0	8234	16	16	4	0	nil	239be575.json
+129	unsolved	nil	1	0	unsolved	nil	37827	38100	0.008	0.007211d0	5953744	0	5396	0	0	0	0	nil	f25fbde4.json
+130	unsolved	nil	1	0	unsolved	nil	20000000	20000932	0.503997	0.503031d0	244611616	0	1965585	0	0	0	3	nil	855e0971.json
+131	unsolved	nil	1	0	unsolved	nil	20000000	20000666	0.367998	0.368322d0	195558544	0	7804	0	0	0	0	nil	a3325580.json
+132	unsolved	nil	1	0	unsolved	nil	20000000	20000514	0.543996	0.546527d0	327245696	0	818781	0	0	0	0	nil	25d487eb.json
+133	unsolved	nil	1	0	unsolved	nil	20000000	20000273	1.31199	1.311514d0	557195648	0	55448	94	94	612	0	nil	1fad071e.json
+134	unsolved	nil	1	0	unsolved	nil	20000000	20000546	0.643994	0.645934d0	332694896	0	586219	7	7	11	0	nil	3345333e.json
+135	unsolved	nil	1	0	unsolved	nil	20000000	20000333	1.027994	1.026114d0	541873888	0	399141	47	47	150	0	nil	48d8fb45.json
+136	unsolved	nil	1	0	unsolved	nil	20000000	20000399	0.511997	0.509902d0	241038672	0	453824	12	12	19	0	nil	29623171.json
+137	unsolved	nil	1	0	unsolved	nil	20000000	20000222	0.651996	0.651838d0	340919280	0	211081	0	0	0	0	nil	b6afb2da.json
+138	unsolved	nil	1	0	unsolved	nil	20000000	20000103	0.855996	0.854149d0	459567824	0	216107	0	0	0	3	nil	bd4472b8.json
+139	unsolved	nil	1	0	unsolved	nil	20000000	20000093	0.499995	0.500167d0	246827376	0	403009	7	7	20	0	nil	539a4f51.json
+140	unsolved	nil	1	0	unsolved	nil	20000000	20000063	0.831995	0.832056d0	390425648	0	11342	0	0	0	0	nil	9af7a82c.json
+141	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.891994	0.895176d0	323977520	0	287386	0	0	0	0	nil	6e82a1ae.json
+142	unsolved	nil	1	0	unsolved	nil	20000000	20000314	0.691995	0.692885d0	355712576	0	368532	3	3	1	1	nil	c9f8e694.json
+143	unsolved	nil	1	0	unsolved	nil	20000000	20000921	0.455998	0.455503d0	296688896	0	972345	38	38	131	0	nil	1e32b0e9.json
+144	unsolved	nil	1	0	unsolved	nil	20000000	20000076	0.895993	0.895391d0	463235600	0	77792	0	0	0	0	nil	a9f96cdd.json
+145	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.487996	0.488004d0	260960480	0	283467	0	0	0	4	nil	952a094c.json
+146	unsolved	nil	1	0	unsolved	nil	20000000	20000921	0.547995	0.545553d0	266970336	0	3234991	0	0	0	0	nil	32597951.json
+147	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.739995	0.741388d0	377313408	0	968295	0	0	0	4	nil	e5062a87.json
+148	unsolved	nil	1	0	unsolved	nil	20000000	20000046	0.499997	0.502299d0	286053824	0	215015	0	0	0	2	nil	bbc9ae5d.json
+149	unsolved	nil	1	0	unsolved	nil	20000000	20000657	0.575997	0.572409d0	314278144	0	1198536	0	0	0	2	nil	e26a3af2.json
+150	unsolved	nil	1	0	unsolved	nil	20000000	20000279	0.795996	0.79643d0	334188928	0	402585	0	0	0	0	nil	150deff5.json
+151	unsolved	nil	1	0	unsolved	nil	20000000	20000039	0.727994	0.727347d0	374249936	0	122628	0	0	0	2	nil	62c24649.json
+152	unsolved	nil	1	0	unsolved	nil	20000000	20000191	0.819995	0.818962d0	378135616	0	456266	0	0	0	0	nil	aba27056.json
+153	unsolved	nil	1	0	unsolved	nil	20000000	20000471	0.559995	0.563624d0	291700256	0	2328121	0	0	0	0	nil	508bd3b6.json
+154	unsolved	nil	1	0	unsolved	nil	20000000	20000364	0.467997	0.467906d0	242719552	0	587782	0	0	0	0	nil	ec883f72.json
+155	ambiguous-fit	1	1	290806	underdetermined	coordinate	759506	4716889	0.195999	0.193998d0	192331344	0	349868	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< (try (at (where (length (at x 0)) (lambda (v2) (= (= (at (at x v0) v2) 0) false))) 0) (length (at x 0))) (length (where (length x) (lambda (v2) (= (= (at (at x v2) v1) 0) false))))) (at (at x v0) v1) 2)))))	c1d99e64.json
+156	unsolved	nil	1	0	unsolved	nil	20000000	20000075	1.563988	1.56393d0	740927472	0	23399	0	0	0	0	nil	0520fde7.json
+157	unsolved	nil	1	0	unsolved	nil	20000000	20000819	0.611997	0.611883d0	301256448	0	1294290	70	70	134	0	nil	c3f564a4.json
+158	unsolved	nil	1	0	unsolved	nil	20000000	20000523	0.463997	0.465984d0	236472080	0	1813399	0	0	0	0	nil	50cb2852.json
+159	unsolved	nil	1	0	unsolved	nil	20000000	20000222	0.727995	0.73097d0	351146576	0	564497	0	0	0	0	nil	d4f3cd78.json
+160	unsolved	nil	1	0	unsolved	nil	20000000	20002793	0.367999	0.36729d0	229497840	0	2141697	0	0	0	4	nil	264363fd.json
+161	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.787995	0.787836d0	312551840	0	292179	0	0	0	0	nil	b230c067.json
+162	unsolved	nil	1	0	unsolved	nil	20000000	20000314	0.807994	0.80652d0	319005056	0	349255	0	0	0	0	nil	0962bcdd.json
+163	unsolved	nil	1	0	unsolved	nil	20000000	20001803	1.143992	1.142215d0	481269520	0	9815	0	0	0	0	nil	ff805c23.json
+164	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.599995	0.60016d0	246273072	0	296920	0	0	0	2	nil	3906de3d.json
+165	unsolved	nil	1	0	unsolved	nil	20000000	20000819	0.847994	0.846418d0	493290880	0	1681741	0	0	0	4	nil	dc0a314f.json
+166	unsolved	nil	1	0	unsolved	nil	20000000	20000465	0.803995	0.805238d0	332274768	0	975848	0	0	0	0	nil	4612dd53.json
+167	unsolved	nil	1	0	unsolved	nil	20000000	20000637	1.411992	1.412039d0	515656576	0	14377	0	0	0	0	nil	7468f01a.json
+168	unsolved	nil	1	0	unsolved	nil	20000000	20000092	0.767994	0.769642d0	313002624	0	183956	0	0	0	0	nil	6f8cd79b.json
+169	unsolved	nil	1	0	unsolved	nil	20000000	20000063	0.543996	0.542571d0	326372592	0	299457	0	0	0	0	nil	f5b8619d.json
+170	unsolved	nil	1	0	unsolved	nil	20000000	20000273	0.623995	0.622881d0	300406992	0	254457	0	0	0	4	nil	8f2ea7aa.json
+171	unsolved	nil	1	0	unsolved	nil	20000000	20000751	0.607995	0.607031d0	313350336	0	944531	0	0	0	3	nil	72322fa7.json
+172	unsolved	nil	1	0	unsolved	nil	20000000	20001106	0.751996	0.750133d0	347010224	0	20716	0	0	0	2	nil	de1cd16c.json
+173	unsolved	nil	1	0	unsolved	nil	20000000	20000699	0.527997	0.53036d0	278401152	0	832532	0	0	0	3	nil	2c608aff.json
+174	ambiguous-fit	1	1	808	underdetermined	coordinate	16400	62259	0.004	0.004203d0	5044816	0	7299	1	0	0	2	(tabulate (length x) (lambda (v0) (tabulate (+ (length (at x 0)) (length (at x 0))) (lambda (v1) (at (at x v0) (mod v1 (length (at x 0))))))))	a416b8f3.json
+175	impostor	0	1	274	solved	coordinate	111805	139743	0.059999	0.059905d0	15379184	0	55780	55	54	603	0	(tabulate (+ 1 (mod (length x) (+ 1 1))) (lambda (v0) (tabulate (+ 1 (mod (length x) (+ 1 1))) (lambda (v1) (at (at x (- (+ 1 (mod (length x) (+ 1 1))) v1)) (mod (- v0 (+ 1 (mod (length x) (+ 1 1)))) (length (at x 0))))))))	f9012d9b.json
+176	ambiguous-fit	1	1	430	underdetermined	coordinate	8537	38197	0.004	0.003057d0	3558816	0	3683	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) 7) 5 (at (at x v0) v1))))))	c8f0f002.json
+177	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.619995	0.618275d0	307348800	0	301245	0	0	0	2	nil	ddf7fa4f.json
+178	unsolved	nil	1	0	unsolved	nil	20000000	20000843	0.603996	0.603976d0	288985120	0	1249922	0	0	0	2	nil	1a07d186.json
+179	unsolved	nil	1	0	unsolved	nil	20000000	20000819	1.103994	1.10412d0	522914512	0	4999883	0	0	0	4	nil	9ecd008a.json
+180	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.607995	0.607901d0	276501184	0	291863	0	0	0	3	nil	444801d8.json
+181	sound	2	2	2334	solved	coordinate	133758	207353	0.02	0.019701d0	22580144	0	65044	0	0	0	0	(tabulate (+ (length (at x 0)) 1) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (at (at x (+ v0 (+ (+ (length (at x 0)) 1) 1))) v1)) 0 3)))))	3428a4f5.json
+182	unsolved	nil	1	0	unsolved	nil	20000000	20000311	0.839995	0.839612d0	364482480	0	375266	0	0	0	0	nil	3bd67248.json
+183	ambiguous-fit	1	1	1209	underdetermined	coordinate	92362	323871	0.016	0.015338d0	18712208	0	43143	0	0	0	2	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (+ (at (at x v0) v1) (at (at x (- (length x) (+ v0 1))) v1))))))	f25ffba3.json
+184	sound	1	1	225	solved	tabulate	724090	750278	0.040001	0.04277d0	34329360	0	199305	6	6	35	0	(tabulate (+ 0 6) (lambda (v0) (at x (if (< v0 (length x)) (+ 1 (- 1 v0)) (- v0 (length x))))))	4c4377d9.json
+185	unsolved	nil	1	0	unsolved	nil	20000000	20000539	0.519997	0.518081d0	283329744	0	520824	0	0	0	4	nil	623ea044.json
+186	unsolved	nil	1	0	unsolved	nil	20000000	20000129	0.951993	0.950916d0	449335408	0	449051	0	0	0	0	nil	a5f85a15.json
+187	unsolved	nil	1	0	unsolved	nil	20000000	20000734	0.703994	0.704967d0	314400240	0	1813715	0	0	0	0	nil	e73095fd.json
+188	unsolved	nil	1	0	unsolved	nil	20000000	20000333	1.907986	1.907435d0	690679344	0	4573	0	0	0	0	nil	72ca375d.json
+189	unsolved	nil	1	0	unsolved	nil	20000000	20000322	0.983993	0.986306d0	463177552	0	376895	0	0	0	0	nil	6a1e5592.json
+190	unsolved	nil	1	0	unsolved	nil	20000000	20001263	0.415998	0.417962d0	270457952	0	2772984	0	0	0	0	nil	6cf79266.json
+191	unsolved	nil	1	0	unsolved	nil	20000000	20000222	1.055993	1.054586d0	374504848	0	221624	0	0	0	4	nil	321b1fc6.json
+192	unsolved	nil	1	0	unsolved	nil	20000000	20000723	1.039993	1.036174d0	274618656	0	675834	2	2	1	1	nil	5521c0d9.json
+193	unsolved	nil	1	0	unsolved	nil	20000000	20000299	1.259991	1.259657d0	605677376	0	15368	0	0	0	0	nil	be94b721.json
+194	unsolved	nil	1	0	unsolved	nil	20000000	20000189	1.395989	1.396434d0	601441184	0	7659	0	0	0	0	nil	77fdfe62.json
+195	unsolved	nil	1	0	unsolved	nil	20000000	20000093	2.011986	2.012771d0	743907264	0	94752	93	93	387	0	nil	88a62173.json
+196	sound	2	2	697	solved	coordinate	16990	22342	0.004	0.005022d0	3271472	0	6968	0	0	0	0	(tabulate (length x) (lambda (v0) (tabulate (length x) (lambda (v1) (if (= (at (at x v0) v1) (at (at x v0) (+ v1 (length x)))) (at (at x v0) v1) 6)))))	dae9d2b5.json
+197	unsolved	nil	1	0	unsolved	nil	20000000	20000089	1.375992	1.375306d0	678719712	0	18839	0	0	0	0	nil	746b3537.json
+198	unsolved	nil	1	0	unsolved	nil	20000000	20000436	0.787995	0.785479d0	351941888	0	742604	2	2	0	0	nil	b548a754.json
+199	unsolved	nil	1	0	unsolved	nil	20000000	20001167	0.747996	0.748817d0	299425632	0	17178	0	0	0	0	nil	0b148d64.json

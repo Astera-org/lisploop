@@ -1,0 +1,7 @@
+panel	suite	i	method	former	prior	now	labels	rounds
+pairs	call	87	cold-counterexample	solved-with-residual	inconsistent	underdetermined	1	2
+pairs	call	87	cold-batch	solved-with-residual	inconsistent	underdetermined	1	2
+pairs	call	87	full-counterexample	solved-with-residual	inconsistent	underdetermined	1	2
+pairs	call	87	full-batch	solved-with-residual	inconsistent	underdetermined	1	2
+pairs	call	87	branch-counterexample	solved-with-residual	inconsistent	underdetermined	1	2
+pairs	call	87	branch-batch	solved-with-residual	inconsistent	underdetermined	1	2

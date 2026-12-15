@@ -1,0 +1,4 @@
+Strata [((2, 'scalar'), 16), ((2, 'sequence'), 16), ((2, 'unary'), 16), ((3, 'scalar'), 16), ((3, 'sequence'), 16), ((3, 'unary'), 16)]
+fourth 20271201 96 312
+Strata [((2, 'scalar'), 16), ((2, 'sequence'), 16), ((2, 'unary'), 16), ((3, 'scalar'), 16), ((3, 'sequence'), 16), ((3, 'unary'), 16)]
+fifth 20271215 96 408

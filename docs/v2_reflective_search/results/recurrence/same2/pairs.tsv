@@ -1,0 +1,193 @@
+mode	seed	world	target	own	before	part	context	either	named	active	called	necessary	uses	needed	same_pair	same_needed	entries
+direct	10193	A	a00	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	a01	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00147
+direct	10193	A	a02	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00136
+direct	10193	A	a03	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00138
+direct	10193	A	a04	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	a05	1	0	0	1	1	1	0	0	0	0	0	0	0	disc00119
+direct	10193	A	a06	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00118
+direct	10193	A	a07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	a08	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00146
+direct	10193	A	a09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	a10	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00116
+direct	10193	A	a11	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00114
+direct	10193	A	b00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b02	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b05	0	0	1	0	1	0	0	0	0	0	0	0	0	
+direct	10193	A	b06	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	A	b11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a02	0	0	0	1	1	0	0	0	0	0	0	0	0	
+direct	10193	B	a03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a05	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a06	0	0	1	0	1	0	0	0	0	0	0	0	0	
+direct	10193	B	a07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	a11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	b00	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00114
+direct	10193	B	b01	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00146
+direct	10193	B	b02	1	0	1	0	1	1	1	1	1	6	4	6	4	disc00136
+direct	10193	B	b03	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	b04	1	0	0	1	1	1	0	0	0	0	0	0	0	disc00112
+direct	10193	B	b05	1	0	0	1	1	1	1	1	0	5	0	4	0	disc00118
+direct	10193	B	b06	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00117
+direct	10193	B	b07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	b08	1	0	1	0	1	1	1	1	1	3	1	3	1	disc00144
+direct	10193	B	b09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	10193	B	b10	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00115
+direct	10193	B	b11	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a00	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a01	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a02	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a03	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a04	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a05	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a06	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a08	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	a09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a10	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	a11	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	b00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b02	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b05	0	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	A	b06	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	A	b11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a02	0	0	0	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	a03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a05	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a06	0	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	a07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	a11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b00	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b01	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b02	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b03	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b04	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b05	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b06	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b08	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	10193	B	b09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b10	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	10193	B	b11	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	a00	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	a01	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00111
+direct	12409	A	a02	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00109
+direct	12409	A	a03	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00102
+direct	12409	A	a04	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	a05	1	0	0	1	1	1	0	0	0	0	0	0	0	disc00110
+direct	12409	A	a06	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00107
+direct	12409	A	a07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	a08	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00112
+direct	12409	A	a09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	a10	1	0	0	0	1	1	0	0	0	0	0	0	0	disc00108
+direct	12409	A	a11	1	0	1	1	1	1	0	0	0	0	0	0	0	disc00142
+direct	12409	A	b00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b02	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b05	0	0	1	0	1	0	0	0	0	0	0	0	0	
+direct	12409	A	b06	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	A	b11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a02	0	0	0	1	1	0	0	0	0	0	0	0	0	
+direct	12409	B	a03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a05	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a06	0	0	1	0	1	0	0	0	0	0	0	0	0	
+direct	12409	B	a07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	a11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	b00	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00110
+direct	12409	B	b01	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00107
+direct	12409	B	b02	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00105
+direct	12409	B	b03	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	b04	1	0	0	0	1	1	0	0	0	0	0	0	0	disc00121
+direct	12409	B	b05	1	0	0	1	1	1	0	0	0	0	0	0	0	disc00106
+direct	12409	B	b06	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00102
+direct	12409	B	b07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	b08	1	0	1	0	1	1	0	0	0	0	0	0	0	disc00108
+direct	12409	B	b09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+direct	12409	B	b10	1	0	0	0	1	1	0	0	0	0	0	0	0	disc00103
+direct	12409	B	b11	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a00	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a01	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a02	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a03	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a04	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a05	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a06	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a08	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	a09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a10	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	a11	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	b00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b02	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b05	0	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	A	b06	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	A	b11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a00	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a01	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a02	0	0	0	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	a03	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a04	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a05	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a06	0	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	a07	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a08	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a09	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a10	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	a11	0	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	b00	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b01	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b02	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b03	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	b04	1	0	0	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b05	1	0	1	1	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b06	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b07	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	b08	1	0	1	0	1	0	0	0	0	0	0	0	0	
+indirect	12409	B	b09	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	b10	1	0	0	0	0	0	0	0	0	0	0	0	0	
+indirect	12409	B	b11	1	0	0	0	0	0	0	0	0	0	0	0	0	

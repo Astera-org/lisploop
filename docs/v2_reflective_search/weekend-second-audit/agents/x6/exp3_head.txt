@@ -1,0 +1,5 @@
+HEAD extract-hof-entries on 51 roots: 4 entries
+hof_0 support=3.0d0 roots=(7 8 9) (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+hof_1 support=4.0d0 roots=(17 18 19 20) (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+hof_2 support=5.0d0 roots=(2 3 5 6 31) (scan 0 (lambda (v0 v1) (call f v0 v1)) $0)
+hof_3 support=2.0d0 roots=(32 33) (scan (try (at $0 0) 0) (lambda (v0 v1) (call f v0 v1)) $0)

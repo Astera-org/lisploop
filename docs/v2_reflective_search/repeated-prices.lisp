@@ -1,0 +1,90 @@
+;;; Replay already paid *passive* validation contexts, including both
+;;; dictionary views and the changing order of the fixed module panel.
+;;; This script does no search and does not alter the agenda. Run only
+;;; on a checked original checkpoint with its matching journal.
+(load "gates/common.lisp")
+(in-package #:lisploop2)
+
+(defun repeated-prices (path width roll)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (a (first (read-forms path)))
+         (history (make-hash-table :test 'equal))
+         (general nil) (witness nil) (scope nil) (ch nil)
+         (totals (make-hash-table :test 'equal))
+         (checked 0) (paid 0) (saved 0) (hits 0) (diffs 0))
+    (dolist (form (agenda-entries a)) (define-entry (form-entry form)))
+    (labels ((record (key shift vector cost bill)
+               (assert (= width (length vector)))
+               (let ((rows (or (gethash key history)
+                               (setf (gethash key history) (make-array width :initial-element nil))))
+                     (stats (or (gethash bill totals)
+                                (setf (gethash bill totals) (list 0 0 0 0 0)))))
+                 (loop for item in vector for r from shift for i = (mod r width)
+                       unless (eq :skipped (car item)) do
+                         (let ((prior (svref rows i)))
+                           (when prior
+                             (incf checked)
+                             (unless (equal item prior)
+                               (incf diffs)
+                               (when (<= diffs 2)
+                                 (format t "Changed ~s ~d ~s -> ~s~%" key i prior item))))
+                           (when cost
+                             (incf paid (cdr item))
+                             (incf (first stats))
+                             (incf (second stats) (cdr item))
+                             (when prior
+                               (incf hits)
+                               (incf saved (cdr item))
+                               (incf (third stats))
+                               (incf (fourth stats) (cdr item)))
+                             (when (eq :miss (car item)) (incf (fifth stats) (cdr item))))
+                           (setf (svref rows i) item)))))
+             (key (names)
+               (ecase ch
+                 (:general (list ch names witness))
+                 (:witness (list :general general names))))
+             (base () (if (eq ch :general) general witness)))
+      (with-open-file (s (merge-pathnames "events.sexp" path))
+        (loop for j from 1 to (agenda-steps a) for event = (read s)
+              for d = (getf event :details) for job = (getf event :job)
+              for shift = (mod (* (getf event :epoch) roll) width) do
+          (assert (= j (getf event :step)))
+          (case job
+            (:campaign
+             (setf ch (getf d :channel)
+                   scope (dictionary-scope a (append (base) (getf d :proposed)))))
+            (:guards
+             (when (getf d :observations)
+               (let ((omit (getf d :omit)))
+                 (record (list :guards (dictionary-minus general omit) (dictionary-minus witness omit))
+                         0 (getf d :observations) t :guard))))
+            (:ablate
+             (cond ((getf d :name)
+                    (let* ((nm (getf d :name))
+                           (adding (eq (getf d :mode) :single))
+                           (alt (if adding (dictionary-scope a (cons nm scope)) (dictionary-minus scope nm)))
+                           (incumbent (not (null (member nm (base)))))
+                           (bill (list ch (getf d :mode) (if incumbent :old :new)))
+                           (cost (cdr (assoc :solve (getf event :counts))))
+                           (cur (getf d (if adding :trials-without :trials-with)))
+                           (other (getf d (if adding :trials-with :trials-without))))
+                      (assert (and (eq incumbent (getf d :incumbent))
+                                   (or (null cost) (= cost (reduce #'+ other :key #'cdr)))))
+                      (record (key scope) shift cur nil bill)
+                      (record (key alt) shift other cost bill)
+                      (when (if adding (getf d :keep) (not (getf d :keep))) (setf scope alt))))
+                   ((eq (getf d :next) :single) (setf scope (base)))
+                   ((getf d :before)
+                    (let ((new (dictionary-scope a (append (set-difference (base) (getf d :retired))
+                                                           (getf d :admitted)))))
+                      (if (eq ch :general) (setf general new) (setf witness new))
+                      (assert (equal (dictionary-scope a (append general witness)) (getf d :active))))))))))
+      (assert (and (equal general (agenda-active a)) (equal witness (agenda-composed a))))
+      (format t "Bill, paid rows, paid search, already priced rows, already priced search, miss search~%")
+      (maphash (lambda (k v) (format t "~s ~{~d~^ ~}~%" k v)) totals)
+      (format t "Checked ~d observations, disagreements ~d. Paid ~d, repeat rows ~d, repeat search ~d.~%"
+              checked diffs paid hits saved)
+      (assert (zerop diffs)))))
+
+(destructuring-bind (file &optional (width "64") (stride "24")) (rest sb-ext:*posix-argv*)
+  (repeated-prices (pathname file) (parse-integer width) (parse-integer stride)))

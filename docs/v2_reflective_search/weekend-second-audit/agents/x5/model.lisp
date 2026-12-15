@@ -1,0 +1,16 @@
+(defpackage #:lisploop2 (:use #:cl))
+(in-package #:lisploop2)
+(defstruct ledger total counts)
+(defun summarize (path)
+  (let* ((*read-eval* nil) (*package* (find-package '#:lisploop2))
+         (m (with-open-file (in path) (read in))))
+    (format t "~a~%  active ~d general ~d witness ~d vocab ~a policy-entries ~d inverses ~d equations ~d orientations ~d factors ~d specializations ~a defined ~d trials ~d revision ~d~%"
+            path (length (getf m :active)) (length (getf m :general)) (length (getf m :witness))
+            (and (getf m :vocabulary) (list :seed (getf (getf m :vocabulary) :seed) :words (length (getf (getf m :vocabulary) :dictionary))))
+            (length (getf m :policy)) (length (getf m :inverses)) (length (getf m :equations))
+            (length (getf m :orientations)) (length (getf m :factors)) (getf m :specializations)
+            (length (getf m :defined)) (getf m :trials) (getf m :revision))
+    (format t "  inverses ~s~%  equations ~s~%  orientations ~s~%  defined ~s~%" 
+            (mapcar (lambda (i) (fifth i)) (getf m :inverses))
+            (mapcar #'cddr (getf m :equations)) (getf m :orientations) (getf m :defined))))
+(dolist (p (cdr sb-ext:*posix-argv*)) (summarize p))

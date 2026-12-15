@@ -1,0 +1,27 @@
+category n before after wrong_before wrong_after paid_before paid_after witness saving common common_before common_after
+x4 early online
+all 339 298 321 6 9 1243963716 744523380 284730865 499440336 296 619730603 384485635
+won 282 251 273 5 8 938505466 294982107 168606476 643523359 249 558373339 224659628
+other 57 47 48 1 1 305458250 449541273 116124389 -144083023 47 61357264 159826007
+loss task-0484 leaf 838693 witness -1 445781 162027 (take_n (last xs) (evens_idx xs)) (evens_idx (take_n (last xs) xs))
+loss task-1025 leaf 286525 witness -1 5223773 2731159 (+ (max_el xs) (sum (abs_all xs))) (sum (abs_all (cons (max_el xs) xs)))
+x4 wake online
+all 339 307 319 3 8 897429148 672743966 283650254 224685182 305 494211449 411499385
+won 259 238 251 2 7 639601507 257179274 165165078 382422233 237 398317431 213122723
+other 80 69 68 1 1 257827641 415564692 118485176 -157737051 68 95894018 198376662
+loss task-0704 leaf 31301007 nil 0 50000000 8041560 (filter_neg (cons (inc (head ys)) xs)) -
+loss task-1025 leaf 252476 witness -1 4191103 2731159 (+ (max_el xs) (sum (abs_all xs))) (sum (abs_all (cons (max_el xs) xs)))
+lifted early online
+all 120 106 105 2 4 200006741 315743834 106434803 -115737093 104 50573143 156869957
+won 74 70 70 1 3 28244519 11808650 5652054 16435869 69 24104040 10832519
+other 46 36 35 1 1 171762222 303935184 100782749 -132172962 35 26469103 146037438
+loss x7-keep_gt_idx aligned 3358674 witness -1 700626 248283 (gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0))))) (reverse (take2 (filter_pos (reverse x0))))
+loss x7-idx_gt_head where 15021962 nil 0 15000000 3736549 (where (length x0) (lambda (v0) (< (head x0) (at x0 v0)))) -
+lifted wake online
+all 120 108 104 1 3 195259877 289596939 81002492 -94337062 104 64274780 141359876
+won 61 60 59 1 2 19041134 11963001 5576318 7078133 59 17997313 11228452
+other 59 48 45 0 1 176218743 277633938 75426174 -101415195 45 46277467 130131424
+loss x7-sum_idx_add leaf 11304880 nil 0 15000000 2805496 (- (sum (dec_all (running_sum (inc_all x0)))) (sum (running_sum (init x0)))) -
+loss x7-keep_gt_idx aligned 726608 witness -1 597824 248283 (gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0))))) (reverse (take2 (filter_pos (reverse x0))))
+loss x7-idx_odd_val where 1869193 tabulate 0 10089581 2796121 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (dbl 1))))) (tabulate (length (filter_odd x0)) (lambda (v0) (+ v0 (count_even (init (running_sum x0))))))
+loss x7-idx_eq_head where 11271906 tabulate -1 11326288 2797432 (where (length x0) (lambda (v0) (= (head x0) (at x0 v0)))) (tabulate (max 1 (count_even (running_sum (filter_neg x0)))) (lambda (v0) (* v0 (count_pos x0))))

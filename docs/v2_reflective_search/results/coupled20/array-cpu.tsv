@@ -1,0 +1,6 @@
+task	mode	view	cpu
+moving	batch	factor	282.813852
+moving	batch	factor-common	193.373246
+moving	batch	factor-aligned	89.843864
+moving	batch	factor-union	28.886888
+moving	batch	factor-local	28.163946

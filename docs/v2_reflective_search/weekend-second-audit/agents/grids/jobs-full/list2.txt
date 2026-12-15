@@ -1,0 +1,15 @@
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250-noguard.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/eclist-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/eclist-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/eclist-noguard.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/sygus-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/sygus-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/sygus-noguard.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/x4-noguard.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/1darc-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/1darc-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/1darc-noguard.sh

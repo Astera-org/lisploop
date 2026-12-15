@@ -1,0 +1,2 @@
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/1darc-coord.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/1darc-pos.sh

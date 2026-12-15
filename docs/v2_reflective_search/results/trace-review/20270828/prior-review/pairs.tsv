@@ -1,0 +1,289 @@
+suite	id	method	verdict	status	winner	work	paid	judge	errors	rival_errors	opened	tested	hit	reviewed	cost	different	stopped	program	rival
+call	1	base	checked	solved	leaf	847	1698	576	0	0	0	0	0	0	0	0	0	(- (length xs) y)	nil
+fold	1	base	checked	solved	fold	139691	143884	4206	0	0	1	99	1	1	11649	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	1	base	checked	solved	scan	5906	10068	4206	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+call	2	base	checked	solved	leaf	167651	176626	960	0	0	1	182	0	0	0	0	0	(+ y (- (at xs 1) (length xs)))	nil
+fold	2	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	2	base	checked	solved	scan	2407759	2453219	6754	0	0	1	865	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	nil
+call	3	base	checked	solved	leaf	5097	6798	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 0))	nil
+fold	3	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	3	base	checked	solved	scan	40616	48932	4206	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+call	4	base	checked	solved	leaf	162549	171526	960	0	0	1	182	0	0	0	0	0	(+ (length xs) (- (at xs 1) y))	nil
+fold	4	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3022	0	0	0	0	0	nil	nil
+each	4	base	checked	solved	scan	2154855	2200327	6754	0	0	1	775	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 1) v1))) xs)	nil
+call	5	base	checked	solved	leaf	762	2461	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+fold	5	base	checked	solved	fold	158237	162430	4206	0	0	1	172	1	1	10635	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+each	5	base	checked	solved	scan	5903	14207	4206	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	6	base	checked	solved	leaf	92616	97744	960	0	0	1	145	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+fold	6	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3019	0	0	0	0	0	nil	nil
+each	6	base	checked	solved	scan	1377328	1403303	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+call	7	base	checked	solved	leaf	5106	6807	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 1))	nil
+fold	7	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	7	base	checked	solved	scan	39499	47815	4206	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+call	8	base	checked	solved	leaf	5175	6028	576	0	0	1	12	0	0	0	0	0	(- y (at xs 1))	nil
+fold	8	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3039	0	0	0	0	0	nil	nil
+each	8	base	checked	solved	scan	40868	45042	4206	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+call	9	base	checked	solved	leaf	844	1695	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+fold	9	base	checked	solved	fold	137909	142102	4206	0	0	1	93	1	1	11605	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	9	base	checked	solved	scan	5768	9930	4206	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	10	base	checked	solved	leaf	1009782	1014288	1152	0	0	1	1657	0	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) -1)	nil
+fold	10	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3017	0	0	0	0	0	nil	nil
+each	10	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1503	0	0	0	0	0	nil	nil
+call	11	base	checked	solved	leaf	10333	14599	768	0	0	1	17	0	0	0	0	0	(- 1 (+ y (length xs)))	nil
+fold	11	base	checked	solved	fold	220455	224648	4206	0	0	1	408	1	1	7103	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+each	11	base	checked	solved	scan	75138	96447	5480	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)	nil
+call	12	base	checked	solved	leaf	5393	6246	576	0	0	1	12	0	0	0	0	0	(- (at xs 0) y)	nil
+fold	12	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3011	0	0	0	0	0	nil	nil
+each	12	base	checked	solved	scan	39831	44005	4206	0	0	1	10	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+call	13	base	checked	solved	leaf	1049200	1052210	1152	0	0	1	1690	0	0	0	0	0	(+ (- y (+ (length xs) (length xs))) -1)	nil
+fold	13	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3029	0	0	0	0	0	nil	nil
+each	13	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1600	0	0	0	0	0	nil	nil
+call	14	base	checked	solved	leaf	96438	99006	960	0	0	1	150	0	0	0	0	0	(- y (+ (length xs) (length xs)))	nil
+fold	14	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	14	base	checked	solved	scan	1569116	1582127	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+call	15	base	checked	solved	leaf	5129	5982	576	0	0	1	12	0	0	0	0	0	(- (at xs 1) y)	nil
+fold	15	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3020	0	0	0	0	0	nil	nil
+each	15	base	checked	solved	scan	39976	44150	4206	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+call	16	base	checked	solved	leaf	68450	70592	768	0	0	1	162	0	0	0	0	0	(+ (+ y (at xs 0)) -1)	nil
+fold	16	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3023	0	0	0	0	0	nil	nil
+each	16	base	checked	solved	scan	1659112	1669820	5480	0	0	1	929	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+call	17	base	checked	solved	leaf	1007994	1012500	1152	0	0	1	1658	0	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) 1)	nil
+fold	17	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	17	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1569	0	0	0	0	0	nil	nil
+call	18	base	checked	solved	leaf	62674	64815	768	0	0	1	147	0	0	0	0	0	(* (+ y (at xs 0)) -1)	nil
+fold	18	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	18	base	checked	solved	scan	1505253	1515955	5480	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 0)) -1)) xs)	nil
+call	19	base	checked	solved	leaf	8924	11062	768	0	0	1	15	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+fold	19	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	19	base	checked	solved	scan	74643	85328	5480	0	0	1	65	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	20	base	checked	solved	leaf	8900	11038	768	0	0	1	15	0	0	0	0	0	(+ (+ y (length xs)) 1)	nil
+fold	20	base	checked	solved	fold	212631	216824	4206	0	0	1	373	1	1	10094	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+each	20	base	checked	solved	scan	69500	80185	5480	0	0	1	61	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+call	21	base	checked	solved	leaf	92616	97744	960	0	0	1	145	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+fold	21	base	checked	solved	fold	1767447	1772837	5480	0	0	1	2074	1	1	30558	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)	nil
+each	21	base	checked	solved	scan	1377328	1403303	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+call	22	base	checked	solved	leaf	844	1695	576	0	0	0	0	0	0	0	0	0	(- y (length xs))	nil
+fold	22	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3016	0	0	0	0	0	nil	nil
+each	22	base	checked	solved	scan	5768	9930	4206	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	23	base	checked	solved	leaf	5302	6155	576	0	0	1	12	0	0	0	0	0	(- y (at xs 0))	nil
+fold	23	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3011	0	0	0	0	0	nil	nil
+each	23	base	checked	solved	scan	40052	44226	4206	0	0	1	10	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+call	24	base	checked	solved	leaf	9521	10596	768	0	0	1	16	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+fold	24	base	checked	solved	fold	181928	186121	4206	0	0	1	255	1	1	11379	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	24	base	checked	solved	scan	74056	79429	5480	0	0	1	68	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	25	base	checked	solved	leaf	100148	105284	960	0	0	1	177	0	0	0	0	0	(+ (length xs) (- (length xs) y))	nil
+fold	25	base	checked	solved	fold	1524761	1530180	5480	0	0	1	1481	1	1	36111	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (- 1 v1) 1))) xs)	nil
+each	25	base	checked	solved	scan	1603736	1629740	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+call	26	base	checked	solved	leaf	160473	169448	960	0	0	1	182	0	0	0	0	0	(+ y (+ (length xs) (at xs 0)))	nil
+fold	26	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	26	base	checked	solved	scan	2313881	2359341	6754	0	0	1	784	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 0)))) xs)	nil
+call	27	base	checked	solved	leaf	1013294	1018437	960	0	0	1	1658	0	0	0	0	0	(* (+ y (+ 1 (at xs 1))) -1)	nil
+fold	27	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	27	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1417	0	0	0	0	0	nil	nil
+call	28	base	checked	solved	leaf	179575	188552	960	0	0	1	214	0	0	0	0	0	(+ (length xs) (- (at xs 0) y))	nil
+fold	28	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2997	0	0	0	0	0	nil	nil
+each	28	base	checked	solved	scan	2353507	2398979	6754	0	0	1	815	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 0) v1))) xs)	nil
+call	29	base	checked	solved	leaf	175119	180254	960	0	0	1	191	0	0	0	0	0	(- y (+ (length xs) (at xs 0)))	nil
+fold	29	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3020	0	0	0	0	0	nil	nil
+each	29	base	checked	solved	scan	2277913	2303927	6754	0	0	1	801	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (at xs 0)))) xs)	nil
+call	30	base	checked	solved	leaf	8924	11062	768	0	0	1	15	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+fold	30	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3031	0	0	0	0	0	nil	nil
+each	30	base	checked	solved	scan	74643	85328	5480	0	0	1	65	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	31	base	checked	solved	leaf	72936	74014	768	0	0	1	164	0	0	0	0	0	(+ (- y (at xs 0)) 1)	nil
+fold	31	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3017	0	0	0	0	0	nil	nil
+each	31	base	checked	solved	scan	1709714	1715110	5480	0	0	1	956	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+call	32	base	checked	solved	leaf	70178	71255	768	0	0	1	147	0	0	0	0	0	(+ (- (at xs 0) y) -1)	nil
+fold	32	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3028	0	0	0	0	0	nil	nil
+each	32	base	checked	solved	scan	1503193	1508583	5480	0	0	1	715	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)	nil
+call	33	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	33	base	checked	solved	index	2373	3445	768	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))	nil
+each	33	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	34	base	checked	solved	leaf	63578	65719	768	0	0	1	145	0	0	0	0	0	(+ (+ y (at xs 0)) 1)	nil
+fold	34	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3013	0	0	0	0	0	nil	nil
+each	34	base	checked	solved	scan	1516315	1527017	5480	0	0	1	662	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) 1)) xs)	nil
+call	35	base	checked	solved	leaf	180	812	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	35	base	checked	solved	leaf	145	777	384	0	0	0	0	0	0	0	0	0	(length xs)	nil
+each	35	base	checked	solved	project	1519	4708	3124	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (length xs)))	nil
+call	36	base	checked	solved	leaf	66642	67719	768	0	0	1	145	0	0	0	0	0	(+ (- y (at xs 1)) 1)	nil
+fold	36	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3017	0	0	0	0	0	nil	nil
+each	36	base	checked	solved	scan	1535647	1541037	5480	0	0	1	716	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)	nil
+call	37	base	checked	solved	leaf	762	2461	576	0	0	0	0	0	0	0	0	0	(+ y (length xs))	nil
+fold	37	base	checked	solved	fold	27006	29993	2932	0	0	1	47	1	1	3056	0	0	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+each	37	base	checked	solved	scan	5903	14207	4206	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	38	base	checked	solved	leaf	100148	105284	960	0	0	1	177	0	0	0	0	0	(+ (length xs) (- (length xs) y))	nil
+fold	38	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	38	base	checked	solved	scan	1603736	1629740	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+call	39	base	checked	solved	leaf	166	800	384	0	0	0	0	0	0	0	0	0	(* y -1)	nil
+fold	39	base	checked	solved	leaf	25777	27077	960	0	0	1	20	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)	nil
+each	39	base	checked	solved	scan	3930	6917	2932	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+call	40	base	checked	solved	leaf	97248	98323	768	0	0	1	145	0	0	0	0	0	(- (* y y) (at xs 1))	nil
+fold	40	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3026	0	0	0	0	0	nil	nil
+each	40	base	checked	solved	scan	1695418	1700796	5480	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (* v1 v1) (at xs 1))) xs)	nil
+call	41	base	checked	solved	leaf	8924	11062	768	0	0	1	15	0	0	0	0	0	(+ (+ y (length xs)) -1)	nil
+fold	41	base	checked	solved	fold	22396	25383	2932	0	0	1	15	1	1	3056	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+each	41	base	checked	solved	scan	74643	85328	5480	0	0	1	65	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	42	base	checked	solved	leaf	63510	65651	768	0	0	1	147	0	0	0	0	0	(* (+ y (at xs 1)) -1)	nil
+fold	42	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3000	0	0	0	0	0	nil	nil
+each	42	base	checked	solved	scan	1460453	1471155	5480	0	0	1	644	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 1)) -1)) xs)	nil
+call	43	base	checked	solved	leaf	8594	10732	768	0	0	1	15	0	0	0	0	0	(* (+ y (length xs)) -1)	nil
+fold	43	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3031	0	0	0	0	0	nil	nil
+each	43	base	checked	solved	scan	69650	80335	5480	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+call	44	base	checked	solved	leaf	92616	97744	960	0	0	1	145	0	0	0	0	0	(+ y (+ (length xs) (length xs)))	nil
+fold	44	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	44	base	checked	solved	scan	1377328	1403303	6754	0	0	1	640	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+call	45	base	checked	solved	leaf	1400066	1405202	960	0	0	1	1697	0	0	0	0	0	(+ (at xs 0) (- (at xs 0) y))	nil
+fold	45	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3026	0	0	0	0	0	nil	nil
+each	45	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1059	0	0	0	0	0	nil	nil
+call	46	base	checked	solved	leaf	9286	10361	768	0	0	1	15	0	0	0	0	0	(+ (- y (length xs)) -1)	nil
+fold	46	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3020	0	0	0	0	0	nil	nil
+each	46	base	checked	solved	scan	68201	73574	5480	0	0	1	61	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	47	base	checked	solved	leaf	63578	65719	768	0	0	1	145	0	0	0	0	0	(+ (+ y (at xs 0)) 1)	nil
+fold	47	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	47	base	checked	solved	scan	1516315	1527017	5480	0	0	1	662	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) 1)) xs)	nil
+call	48	base	checked	solved	leaf	62674	64815	768	0	0	1	147	0	0	0	0	0	(* (+ y (at xs 0)) -1)	nil
+fold	48	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2422	0	0	0	0	0	nil	nil
+each	48	base	checked	solved	scan	1505253	1515955	5480	0	0	1	648	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (at xs 0)) -1)) xs)	nil
+call	49	base	checked	solved	leaf	9673	10748	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+fold	49	base	checked	solved	fold	1524761	1530180	5480	0	0	1	1481	1	1	36111	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ (- 1 v1) 1))) xs)	nil
+each	49	base	checked	solved	scan	73415	78788	5480	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	50	base	checked	solved	leaf	10333	14599	768	0	0	1	17	0	0	0	0	0	(- 1 (+ y (length xs)))	nil
+fold	50	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3017	0	0	0	0	0	nil	nil
+each	50	base	checked	solved	scan	75138	96447	5480	0	0	1	69	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)	nil
+call	51	base	checked	solved	leaf	5097	6798	576	0	0	1	12	0	0	0	0	0	(+ y (at xs 0))	nil
+fold	51	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2414	0	0	0	0	0	nil	nil
+each	51	base	checked	solved	scan	40616	48932	4206	0	0	1	9	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+call	52	base	checked	solved	leaf	112145	117280	960	0	0	1	145	0	0	0	0	0	(* (+ y (+ y (length xs))) -1)	nil
+fold	52	base	checked	solved	fold	1868712	1874102	5480	0	0	1	2353	1	1	16456	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 (+ v1 1)))) xs)	nil
+each	52	base	checked	solved	scan	1997007	2023023	6754	0	0	1	725	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (+ v1 (length xs))) -1)) xs)	nil
+call	53	base	checked	solved	leaf	666	1517	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+fold	53	base	checked	solved	leaf	432	1283	576	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)	nil
+each	53	base	checked	solved	tabulate	4271	8651	4398	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (length xs) 1)))	nil
+call	54	base	checked	solved	leaf	9521	10596	768	0	0	1	16	0	0	0	0	0	(+ (- y (length xs)) 1)	nil
+fold	54	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3026	0	0	0	0	0	nil	nil
+each	54	base	checked	solved	scan	74056	79429	5480	0	0	1	68	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	55	base	checked	solved	index	342	975	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	55	base	checked	solved	index	276	909	384	0	0	0	0	0	0	0	0	0	(at xs 1)	nil
+each	55	base	checked	solved	tabulate	3117	6314	3124	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))	nil
+call	56	base	checked	solved	leaf	4589	5442	576	0	0	1	12	0	0	0	0	0	(+ (at xs 1) -1)	nil
+fold	56	base	checked	solved	leaf	1719	2572	576	0	0	1	1	0	0	0	0	0	(+ (at xs 1) -1)	nil
+each	56	base	checked	solved	tabulate	21310	25703	4398	0	0	1	9	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (+ (at xs 1) -1)))	nil
+call	57	base	checked	solved	leaf	1009782	1014288	1152	0	0	1	1657	0	0	0	0	0	(+ (+ y (+ (length xs) (length xs))) -1)	nil
+fold	57	base	checked	solved	fold	158237	162430	4206	0	0	1	172	1	1	10635	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+each	57	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1503	0	0	0	0	0	nil	nil
+call	58	base	checked	solved	leaf	63636	65777	768	0	0	1	145	0	0	0	0	0	(+ (+ y (at xs 1)) 1)	nil
+fold	58	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	58	base	checked	solved	scan	1471730	1482432	5480	0	0	1	657	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)	nil
+call	59	base	checked	solved	leaf	9673	10748	768	0	0	1	17	0	0	0	0	0	(+ (- (length xs) y) 1)	nil
+fold	59	base	checked	solved	fold	183092	187285	4206	0	0	1	267	1	1	11294	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	59	base	checked	solved	scan	73415	78788	5480	0	0	1	64	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	60	base	checked	solved	leaf	1007728	1012234	1152	0	0	1	1660	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)	nil
+fold	60	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3015	0	0	0	0	0	nil	nil
+each	60	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1594	0	0	0	0	0	nil	nil
+call	61	base	checked	solved	leaf	92108	96376	768	0	0	1	145	0	0	0	0	0	(+ y (- y (at xs 1)))	nil
+fold	61	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3030	0	0	0	0	0	nil	nil
+each	61	base	checked	solved	scan	1536978	1558297	5480	0	0	1	715	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (at xs 1)))) xs)	nil
+call	62	base	checked	solved	leaf	10726	11798	768	0	0	1	18	0	0	0	0	0	(- (* y y) (length xs))	nil
+fold	62	base	checked	solved	fold	1339639	1345041	5480	0	0	1	1184	1	1	14862	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- (* v1 v1) 1))) xs)	nil
+each	62	base	checked	solved	scan	76962	82323	5480	0	0	1	73	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (* v1 v1) (length xs))) xs)	nil
+call	63	base	checked	solved	leaf	98494	102763	768	0	0	1	150	0	0	0	0	0	(- 1 (+ y (at xs 0)))	nil
+fold	63	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2455	0	0	0	0	0	nil	nil
+each	63	base	checked	solved	scan	1867328	1888654	5480	0	0	1	723	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)	nil
+call	64	base	checked	solved	leaf	1411616	1422106	1152	0	0	1	1684	0	0	0	0	0	(- 1 (+ y (+ (length xs) (length xs))))	nil
+fold	64	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	3022	0	0	0	0	0	nil	nil
+each	64	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	1546	0	0	0	0	0	nil	nil
+call	65	base	miss	underdetermined	leaf	13991	15077	1347	9	0	1	14	0	0	0	0	0	(if (< 0 y) 0 (at xs 1))	(if (< 1 y) 0 (at xs 1))
+fold	65	base	wrong	solved	leaf	26425	28563	768	24	0	2	13	0	0	0	0	0	(if (= 1 (at xs 1)) 1 0)	nil
+each	65	base	checked	solved	scan	94221	99139	4952	0	0	1	56	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (at xs 1))) xs)	nil
+call	66	base	wrong	solved	leaf	180	812	384	12	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	66	base	miss	unsolved	leaf	5000000	5000000	0	0	0	3	1116	0	0	0	0	0	nil	nil
+each	66	base	checked	solved	scan	89107	99534	5409	0	0	1	57	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (length xs))) xs)	nil
+call	67	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	67	base	miss	unsolved	leaf	5000000	5000000	0	0	0	1	2145	0	0	0	0	0	nil	nil
+each	67	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	68	base	miss	underdetermined	leaf	13839	14925	1347	0	8	1	14	0	0	0	0	0	(if (< 0 y) 1 (at xs 1))	(if (< 1 y) 1 (at xs 1))
+fold	68	base	wrong	solved	leaf	129	545	192	15	0	0	0	0	0	0	0	0	1	nil
+each	68	base	checked	solved	scan	93077	97895	4885	0	0	1	45	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 1) 1)) xs)	nil
+call	69	base	checked	solved	index	290	923	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	69	base	checked	solved	index	230	863	384	0	0	0	0	0	0	0	0	0	(at xs 0)	nil
+each	69	base	checked	solved	tabulate	3159	6356	3124	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+call	70	base	wrong	solved	index	342	975	384	12	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	70	base	checked	solved	fold	597962	602372	4398	0	0	4	235	1	1	3434	0	0	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)	nil
+each	70	base	checked	solved	scan	343365	353802	5409	0	0	2	168	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (at xs 1))) xs)	nil
+call	71	base	wrong	solved	leaf	180	812	384	12	0	0	0	0	0	0	0	0	(length xs)	nil
+fold	71	base	wrong	solved	leaf	5000000	5005757	1475	77	0	2	1453	0	0	0	0	0	(if (< 1 (- (try (at xs (+ 1 1)) 0) 1)) 0 (length xs))	nil
+each	71	base	checked	solved	scan	88897	99317	5409	0	0	1	58	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (length xs))) xs)	nil
+call	72	base	miss	underdetermined	leaf	16023	17099	1362	12	0	1	16	0	0	0	0	0	(if (< y 0) 1 (length xs))	(if (< y 1) 1 (length xs))
+fold	72	base	wrong	solved	leaf	128680	131326	973	18	0	3	56	0	0	0	0	0	(if (= (at xs 0) (at xs 1)) (length xs) 1)	nil
+each	72	base	checked	solved	scan	90679	95386	4801	0	0	1	57	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (length xs))) xs)	nil
+call	73	base	checked	solved	leaf	78612	79792	852	0	0	1	66	0	0	0	0	0	(if (< y (at xs 0)) (at xs 0) y)	nil
+fold	73	base	miss	underdetermined	fold	962575	967491	8604	0	10	4	518	1	1	4852	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+each	73	base	checked	solved	scan	5000000	5005727	5989	0	0	2	2852	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (at xs 0)) (at xs 0) v1)) xs)	nil
+call	74	base	wrong	solved	leaf	132	548	192	13	0	0	0	0	0	0	0	0	y	nil
+fold	74	base	checked	solved	fold	953721	958203	4398	0	0	4	524	1	1	3991	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+each	74	base	wrong	solved	leaf	49	465	192	12	0	0	0	0	0	0	0	0	xs	nil
+call	75	base	miss	underdetermined	leaf	9001	10087	1347	12	21	1	13	0	0	0	0	0	(if (< 0 y) y (length xs))	(if (< 1 y) y (length xs))
+fold	75	base	miss	underdetermined	fold	519091	524013	8604	10	10	4	198	1	1	101	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	75	base	checked	solved	scan	94947	99635	4814	0	0	1	54	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)	nil
+call	76	base	checked	solved	leaf	21375	22639	923	0	0	1	22	0	0	0	0	0	(if (< y (length xs)) (length xs) 1)	nil
+fold	76	base	miss	unsolved	nil	5000000	5000000	0	0	0	3	1099	0	0	0	0	0	nil	nil
+each	76	base	checked	solved	scan	209596	216018	6585	0	0	1	83	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) (length xs) 1)) xs)	nil
+call	77	base	wrong	solved	project	709	1560	576	10	0	0	0	0	0	0	0	0	(- 1 (length xs))	nil
+fold	77	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2982	0	0	0	0	0	nil	nil
+each	77	base	checked	solved	scan	3275599	3301779	9140	0	0	1	1091	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 (- 1 (length xs))) 1 (- 1 (length xs)))) xs)	nil
+call	78	base	miss	underdetermined	leaf	173657	174820	1536	0	11	3	184	0	0	0	0	0	(if (< (at xs 0) 0) y 0)	(if (< (at xs 0) 1) y 0)
+fold	78	base	wrong	solved	leaf	97	513	192	18	0	0	0	0	0	0	0	0	0	nil
+each	78	base	wrong	solved	scan	2442842	2448203	5480	57	0	1	1056	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 (at xs 0)) 0 v1)) xs)	nil
+call	79	base	miss	underdetermined	leaf	14777	17083	1542	0	9	1	20	0	0	0	0	0	(if (< 0 y) y (+ 1 (length xs)))	(if (< 1 y) y (+ 1 (length xs)))
+fold	79	base	wrong	solved	index	70457	75837	5377	15	0	4	48	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (at xs v0))))))	nil
+each	79	base	checked	solved	scan	226224	237096	5564	0	0	1	93	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (+ 1 (length xs)))) xs)	nil
+call	80	base	wrong	solved	leaf	132	548	192	12	0	0	0	0	0	0	0	0	y	nil
+fold	80	base	wrong	solved	leaf	65311	68738	1330	26	0	4	82	0	0	0	0	0	(if (= 1 (at xs 0)) (- (length xs) 1) (at xs (- (length xs) 1)))	nil
+each	80	base	checked	solved	scan	93697	102225	4277	0	0	1	52	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (length xs) v1)) xs)	nil
+call	81	base	wrong	solved	index	342	975	384	13	0	0	0	0	0	0	0	0	(at xs 1)	nil
+fold	81	base	wrong	solved	index	276	909	384	12	0	0	0	0	0	0	0	0	(at xs 1)	nil
+each	81	base	wrong	solved	tabulate	3117	6314	3124	12	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 1)))	nil
+call	82	base	checked	solved	leaf	132	548	192	0	0	0	0	0	0	0	0	0	y	nil
+fold	82	base	checked	solved	fold	1523222	1527439	4206	0	0	1	804	1	1	4880	0	0	(fold 1 (lambda (v0 v1) (if (< v0 1) 0 v1)) xs)	nil
+each	82	base	checked	solved	leaf	49	465	192	0	0	0	0	0	0	0	0	0	xs	nil
+call	83	base	checked	solved	leaf	186787	187864	768	0	0	3	180	0	0	0	0	0	(if (< 1 (at xs 0)) 1 y)	nil
+fold	83	base	wrong	solved	leaf	5000000	5002744	2112	67	0	1	2330	0	0	0	0	0	(if (< (at xs (/ (length xs) (+ 1 1))) (length xs)) (at xs (- (length xs) 1)) (mod (length xs) (+ 1 1)))	nil
+each	83	base	checked	solved	scan	749606	754984	5480	0	0	1	112	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 (at xs 0)) v0 v1)) xs)	nil
+call	84	base	miss	underdetermined	leaf	9001	10087	1347	9	0	1	13	0	0	0	0	0	(if (< 0 y) y (length xs))	(if (< 1 y) y (length xs))
+fold	84	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2987	0	0	0	0	0	nil	nil
+each	84	base	checked	solved	scan	87160	92054	4952	0	0	1	57	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (length xs))) xs)	nil
+call	85	base	wrong	solved	leaf	132	548	192	9	0	0	0	0	0	0	0	0	y	nil
+fold	85	base	wrong	solved	fold	759700	768236	4398	1	0	4	251	1	1	3929	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= 1 v1) v0 v1)) xs)	nil
+each	85	base	checked	solved	scan	92601	101105	4273	0	0	1	60	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) (length xs) v1)) xs)	nil
+call	86	base	miss	underdetermined	leaf	15061	17279	1530	0	9	1	17	0	0	0	0	0	(if (< 0 y) (+ 1 (length xs)) y)	(if (< 1 y) (+ 1 (length xs)) y)
+fold	86	base	miss	unsolved	nil	5000000	5000000	0	0	0	1	2342	0	0	0	0	0	nil	nil
+each	86	base	checked	solved	scan	103076	108357	5396	0	0	1	57	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ (length xs) 1))) xs)	nil
+call	87	base	wrong	solved	leaf	132	548	192	12	0	0	0	0	0	0	0	0	y	nil
+fold	87	base	wrong	solved	leaf	65311	68738	1330	25	0	4	82	0	0	0	0	0	(if (= 1 (at xs 0)) (- (length xs) 1) (at xs (- (length xs) 1)))	nil
+each	87	base	wrong	solved	scan	310958	318644	4122	58	0	2	142	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (mod 1 v0) v1)) xs)	nil
+call	88	base	checked	solved	leaf	70218	71390	874	0	0	1	53	0	0	0	0	0	(if (< y (at xs 1)) y (at xs 1))	nil
+fold	88	base	checked	solved	fold	957593	962116	4398	0	0	4	519	1	1	5430	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+each	88	base	checked	solved	scan	5000000	5005741	6019	0	0	2	2770	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (at xs 1) v1) (at xs 1) v1)) xs)	nil
+call	89	base	wrong	solved	index	290	923	384	11	0	0	0	0	0	0	0	0	(at xs 0)	nil
+fold	89	base	miss	solved-with-residual	leaf	5000000	5000631	384	57	0	1	2497	0	0	0	0	0	(at xs 0)	nil
+each	89	base	checked	solved	scan	96892	107453	5409	0	0	1	39	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (at xs 0))) xs)	nil
+call	90	base	checked	solved	leaf	15181	18148	1102	0	0	1	17	0	0	0	0	0	(if (< (length xs) y) y (+ 1 (length xs)))	nil
+fold	90	base	wrong	solved	leaf	5000000	5007466	1984	58	0	1	3004	0	0	0	0	0	(if (= 1 (mod (/ (at xs 1) (length xs)) (length xs))) (at xs (- 0 (/ 1 (at xs 0)))) (+ 1 (length xs)))	nil
+each	90	base	wrong	solved	scan	210410	223782	6802	3	0	1	83	0	0	0	0	0	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (+ 1 (length xs)))) xs)	nil
+call	91	base	wrong	solved	leaf	132	548	192	12	0	0	0	0	0	0	0	0	y	nil
+fold	91	base	wrong	solved	leaf	65311	68738	1330	26	0	4	82	0	0	0	0	0	(if (= 1 (at xs 0)) (- (length xs) 1) (at xs (- (length xs) 1)))	nil
+each	91	base	checked	solved	scan	231200	239992	4348	0	0	1	94	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (- v1 (length xs)) v1)) xs)	nil
+call	92	base	miss	underdetermined	leaf	9183	10269	1347	9	0	1	12	0	0	0	0	0	(if (< 0 y) 0 (at xs 0))	(if (< 1 y) 0 (at xs 0))
+fold	92	base	wrong	solved	leaf	18382	20572	782	24	0	1	6	0	0	0	0	0	(if (= 1 (at xs 1)) (at xs 0) 0)	nil
+each	92	base	checked	solved	scan	94823	99741	4952	0	0	1	47	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (at xs 0))) xs)	nil
+call	93	base	miss	underdetermined	leaf	12670	13746	1362	12	0	1	14	0	0	0	0	0	(if (< y 0) 0 (length xs))	(if (< y 1) 0 (length xs))
+fold	93	base	wrong	solved	leaf	125694	128340	973	18	0	2	56	0	0	0	0	0	(if (= (at xs 0) (at xs 1)) (length xs) 0)	nil
+each	93	base	checked	solved	scan	89769	94476	4801	0	0	1	57	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 (length xs))) xs)	nil
+call	94	base	wrong	solved	leaf	78100	79278	871	13	0	1	63	0	0	0	0	0	(if (< 0 (at xs 1)) y (at xs 1))	nil
+fold	94	base	miss	underdetermined	fold	957249	961974	8796	58	40	4	526	1	1	5073	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+each	94	base	miss	unsolved	nil	5000000	5000000	0	0	0	2	1770	0	0	0	0	0	nil	nil
+call	95	base	checked	solved	leaf	15131	16213	793	0	0	1	20	0	0	0	0	0	(if (< (length xs) y) (length xs) y)	nil
+fold	95	base	wrong	solved	fold	957593	962116	4398	1	0	4	519	1	1	5430	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+each	95	base	checked	solved	scan	229266	234652	5595	0	0	1	93	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) (length xs) v1)) xs)	nil
+call	96	base	checked	solved	leaf	74374	75537	866	0	0	1	55	0	0	0	0	0	(if (< (at xs 0) y) (at xs 0) y)	nil
+fold	96	base	checked	solved	fold	957593	962116	4398	0	0	4	519	1	1	5430	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	nil
+each	96	base	checked	solved	scan	5000000	5005829	5993	0	0	2	2821	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< (at xs 0) v1) (at xs 0) v1)) xs)	nil

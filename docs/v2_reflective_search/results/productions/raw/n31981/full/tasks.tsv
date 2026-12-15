@@ -1,0 +1,193 @@
+task	verdict	status	winner	search	verification	judge	seconds	cpu	allocated	reserve	wake-banks	witness	witness-cells	rows	observation-cells	sites	replays	used	program	d-opened	d-selected	d-paid	d-tested	d-hit	d-unverified	d-reviewed	d-rival-cost	d-retained	d-stopped	c-plans	c-opened	c-paid	c-tested	c-observed	c-closed	c-held	c-cutoff	c-unverified	c-separate	c-extra	c-interrupted
+validation-00000	checked	solved	fold	2599230	6809	4597	0.275999	0.195784d0	125007408	0	0	1	187727	((0 1 3 6))	0	0	0	disc00122	(fold 0 (lambda (v0 v1) (if (< 1 v0) 0 (disc00122 xs))) xs)	1	0	322968	1225	1	0	1	37	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00001	checked	solved	scan	42878	3763	2640	0.004	0.004411d0	2345888	0	0	1	26013	((0))	0	0	0	disc00122	(scan (disc00122 xs) (lambda (v0 v1) (- v1 v0)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00002	miss	unsolved	nil	5000000	0	0	0.356	0.270007d0	105361248	1	0	1	11415	((0))	0	0	0		nil	2	0	505014	1802	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00003	checked	solved	where	765508	14744	3231	0.056	0.037348d0	18248816	0	0	1	527481	((0 2 3 4))	0	0	0		(where (length xs) (lambda (v0) (= v0 (at xs v0))))	5	0	16349	63	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00004	miss	unsolved	nil	5000000	0	0	0.435999	0.425906d0	211337488	1	0	1	40325	((0 1))	0	0	0		nil	2	0	762751	1837	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00005	checked	solved	scan	569757	19103	3900	0.04	0.036337d0	15302304	0	0	1	64538	((0))	0	0	0		(scan 1 (lambda (v0 v1) (- (* v1 (length xs)) v0)) xs)	1	0	47134	147	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00006	checked	solved	hof	40373	18423	6088	0.008	0.0049d0	3234720	0	0	1	2528	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (* v0 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00007	checked	solved	where	3725533	61229	5982	0.304001	0.255498d0	93838496	0	0	1	257823	((0 1 4 3 5))	0	0	0	disc00122	(where (length xs) (lambda (v0) (= v0 (- (disc00122 xs) (at xs v0)))))	4	0	388592	1314	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00008	miss	unsolved	nil	5000000	0	0	0.743999	0.418943d0	215347232	1	0	1	230344	((0 2))	0	0	0		nil	2	0	931897	2242	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00009	checked	solved	scan	3750651	49659	8536	0.348001	0.196892d0	63518592	0	0	1	2540	((0))	0	0	0	disc00122	(scan 1 (lambda (v0 v1) (- (+ v0 (+ v1 1)) (+ (disc00122 xs) (disc00122 xs)))) xs)	1	0	254734	1184	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00010	checked	solved	hof	3753064	32544	11118	0.34	0.170356d0	59522576	0	0	1	12193	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (- (- (+ 1 (+ 1 (- (length v0) v2))) v1) v2)) xs)	1	0	163548	674	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00011	checked	solved	hof	75403	10271	7142	0.016	0.007301d0	3187488	0	0	1	49865	((0 1))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< v0 1)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00012	checked	solved	fold	2526392	8523	5560	0.528	0.267092d0	127382832	0	0	1	1620	((0))	0	0	0	disc00122	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (disc00122 xs))))) xs)	1	0	503767	988	1	0	1	31896	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00013	miss	solved-with-residual	leaf	5000000	430	0	0.671998	0.32327d0	152772128	1	0	1	31001	((0 24))	0	0	0		xs	2	0	396976	1085	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00014	checked	solved	hof	1203391	34428	7942	0.152	0.069693d0	31416592	0	0	1	6231	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (= v0 0) v1 (* v0 v2))) xs)	1	0	172226	807	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00015	checked	solved	witness	4789	21806	15067	0.0	5.2d-4	294352	0	0	1	2615	((0 1))	0	0	0	disc00810,disc00177	(disc00810 (disc00177 xs))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00016	miss	unsolved	nil	5000000	0	0	1.132001	0.449977d0	188001968	1	0	1	5665	((0 1))	0	0	0		nil	2	0	782705	2932	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00017	miss	unsolved	nil	5000000	0	0	0.52	0.278262d0	87633696	1	0	1	2534	((0))	0	0	0		nil	2	0	413767	2096	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00018	miss	unsolved	nil	5000000	0	0	0.592	0.355626d0	97683424	1	0	1	22087	((0))	0	0	0		nil	2	0	341414	1260	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00019	checked	solved	hof	335611	52249	8900	0.032	0.018326d0	12159520	0	0	1	83513	((0 1))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< (+ v0 v1) (+ 1 1))) xs)	4	0	12302	56	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00020	checked	solved	fold	1024423	4561	3076	0.147999	0.074496d0	47145360	0	0	1	125079	((0 1))	0	0	0		(fold 0 (lambda (v0 v1) (if (< v1 v0) v1 1)) xs)	1	0	178558	650	1	0	1	3656	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00021	checked	solved	witness	7635	23547	16777	0.0	5.85d-4	458400	0	0	1	4875	((0 1))	0	0	0	disc01479,disc00177,disc00095	(disc01479 (disc00095 (disc00177 xs)))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00022	checked	solved	hof	1146196	11999	8024	0.08	0.058d0	28408432	0	0	1	44470	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (+ v0 (+ v2 (+ v0 v0)))) xs)	1	0	121567	356	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00023	checked	solved	where	1224122	51128	5898	0.084	0.076714d0	30511552	0	0	1	43122	((0 1))	0	0	0	disc00030	(where (length xs) (lambda (v0) (< 0 (+ (disc00030 xs) (at xs v0)))))	4	0	104791	351	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00024	miss	unsolved	nil	5000000	0	0	0.499999	0.492482d0	211193072	1	0	1	27132	((0))	0	0	0		nil	2	0	880395	2461	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00025	miss	unsolved	nil	5000000	0	0	0.344001	0.297315d0	101980608	1	0	1	21614	((0))	0	0	0		nil	2	0	379272	1256	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00026	miss	unsolved	nil	5000000	0	0	0.463999	0.308302d0	115014416	1	0	1	32361	((0))	0	0	0		nil	2	0	534907	1229	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00027	checked	solved	where	2344739	60137	6739	0.256001	0.13047d0	58494864	0	0	1	1249935	((0 1 2 4 6 13 5))	0	0	0	disc00030	(where (length xs) (lambda (v0) (< (+ (disc00030 xs) (at xs v0)) (- 0 1))))	4	0	113175	268	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00028	miss	unsolved	nil	5000000	0	0	0.488	0.383546d0	203179568	1	0	1	23542	((0))	0	0	0		nil	2	0	660448	1934	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00029	checked	solved	scan	1410637	18900	4191	0.079999	0.081019d0	27392400	0	0	1	2540	((0))	0	0	0		(scan 1 (lambda (v0 v1) (if (< 0 v1) 0 (+ v0 (length xs)))) xs)	1	0	172075	568	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00030	checked	solved	hof	1308961	34985	8248	0.08	0.07481d0	29488032	0	0	1	13949	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (* (+ v0 v2) (- 0 v2))) xs)	1	0	62843	263	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00031	miss	unsolved	nil	5000000	0	0	0.512	0.315248d0	118016064	1	0	1	514008	((0 1 6))	0	0	0		nil	8	0	323914	1075	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00032	miss	unsolved	nil	5000000	0	0	0.575999	0.333115d0	209620496	1	0	1	326408	((0 1 2))	0	0	0		nil	2	0	842848	2303	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00033	checked	solved	scan	3123696	12465	4236	0.200001	0.144765d0	49927984	0	0	1	2549	((0))	0	0	0		(scan (length xs) (lambda (v0 v1) (+ (- v0 (* v1 v1)) 2)) xs)	1	0	183032	742	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00034	checked	solved	hof	1354781	44683	8144	0.136	0.108966d0	43013840	0	0	1	23212	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< v2 1) v2 (+ v1 v2))) xs)	1	0	36483	153	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00035	miss	unsolved	nil	5000000	0	0	0.651999	0.374167d0	122069088	1	0	1	292929	((0 1 2))	0	0	0		nil	8	0	447335	1432	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00036	miss	unsolved	nil	5000000	0	0	0.516001	0.501541d0	218494944	1	0	1	34593	((0))	0	0	0		nil	2	0	944147	1940	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00037	miss	unsolved	nil	5000000	0	0	0.299998	0.298748d0	101118960	1	0	1	68659	((0 1))	0	0	0		nil	2	0	315364	1458	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00038	checked	solved	hof	46363	8995	6092	0.008	0.005682d0	3070032	0	0	1	12361	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (- v1 v0)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00039	miss	unsolved	nil	5000000	0	0	0.580001	0.375624d0	128422240	1	0	1	47346	((0 1))	0	0	0		nil	8	0	513720	1816	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00040	miss	unsolved	nil	5000000	0	0	0.535999	0.406483d0	215682640	1	0	1	445587	((0 1 3 4))	0	0	0		nil	2	0	784251	1612	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00041	checked	solved	scan	34712	3283	2302	0.004	0.004855d0	2713360	0	0	1	2540	((0))	0	0	0		(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00042	checked	solved	hof	40758	8875	6284	0.004	0.004357d0	2775728	0	0	1	12377	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (- v2 v0)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00043	miss	unsolved	nil	5000000	0	0	0.356001	0.310714d0	121521024	1	0	1	36824	((0 4))	0	0	0		nil	8	0	487777	1865	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00044	miss	solved-with-residual	leaf	5000000	5905	0	0.783999	0.390099d0	205882160	1	0	1	167018	((0 14 1))	0	0	0	disc00122	(* (disc00122 xs) (mod 1 (- (length xs) 1)))	2	0	668019	1449	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00045	checked	solved	hof	771492	10556	7111	0.092	0.04536d0	22370784	0	0	1	41528	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (< v1 1) v0 v2)) xs)	2	1	51184	164	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00046	miss	unsolved	nil	5000000	0	0	0.52	0.240321d0	93486016	1	0	1	11832	((0))	0	0	0		nil	2	0	410984	1445	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00047	checked	solved	witness	5638	17499	12200	0.0	8.48d-4	295776	0	0	1	3645	((0 1 6))	0	0	0	disc01413,disc00095	(disc01413 (disc00095 xs))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00048	miss	unsolved	nil	5000000	0	0	1.147999	0.533992d0	202192080	1	0	1	66482	((0 1 2 3))	0	0	0		nil	8	2	712381	2327	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00049	miss	unsolved	nil	5000000	0	0	0.548001	0.257556d0	97296528	1	0	1	50867	((0))	0	0	0		nil	2	0	439838	1349	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00050	miss	unsolved	nil	5000000	0	0	0.531998	0.298257d0	103148672	1	0	1	44175	((0))	0	0	0		nil	2	0	487116	1317	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00051	miss	unsolved	nil	5000000	0	0	0.496001	0.337184d0	118323056	1	0	1	140128	((0 1 2))	0	0	0		nil	8	0	428416	1751	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00052	miss	unsolved	nil	5000000	0	0	0.475999	0.40981d0	213274512	1	0	1	136734	((0 2 1 3))	0	0	0		nil	2	0	938965	2818	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00053	checked	solved	scan	2181875	9969	6602	0.124	0.117296d0	41616880	0	0	1	22651	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (- (+ v0 (+ v0 (- (disc00122 xs) v1))) v1)) xs)	1	0	212301	709	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00054	checked	solved	hof	427241	25823	9053	0.048	0.023935d0	11267344	0	0	1	12669	((0))	0	0	0	disc01720,disc00122	(disc01720 (lambda (v0 v1 v2) (- v2 (* v1 (disc00122 v0)))) xs)	1	0	13868	94	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00055	miss	unsolved	nil	5000000	0	0	0.516001	0.319728d0	112459024	1	0	1	650448	((0 2 1))	0	0	0		nil	8	0	294889	1329	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00056	miss	unsolved	nil	5000000	0	0	0.691999	0.434996d0	213815552	1	0	1	91719	((0 1 2 6))	0	0	0		nil	2	0	878201	2047	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00057	miss	unsolved	nil	5000000	0	0	0.439999	0.240346d0	98148432	1	0	1	28074	((0 9))	0	0	0		nil	2	0	449516	1439	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00058	checked	solved	hof	43951	17917	6266	0.016	0.005221d0	3323104	0	0	1	11968	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (* v1 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00059	miss	unsolved	nil	5000000	0	0	0.740001	0.475555d0	133611616	1	0	1	55138	((0))	0	0	0		nil	8	0	575317	1188	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00060	miss	unsolved	nil	5000000	0	0	0.579998	0.406832d0	208556096	1	0	1	218322	((0 1 2))	0	0	0		nil	2	0	726923	1512	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00061	miss	unsolved	nil	5000000	0	0	0.452001	0.308092d0	94672352	1	0	1	5336	((0))	0	0	0		nil	2	0	421853	1755	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00062	checked	solved	tabulate	201780	33895	6090	0.028	0.016588d0	8028208	0	0	1	2531	((0))	0	0	0	disc00030	(tabulate (length xs) (lambda (v0) (* (* (disc00030 xs) (at xs v0)) 2)))	1	0	5278	73	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00063	miss	unsolved	nil	5000000	0	0	0.519999	0.328275d0	122797184	1	0	1	739123	((0 1 3 5))	0	0	0		nil	8	0	384776	933	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00064	miss	solved-with-residual	leaf	5000000	2478	0	0.452	0.351391d0	218549696	1	0	1	136913	((0 1 2 3))	0	0	0		(at xs (- (length xs) 1))	2	0	948763	2261	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00065	checked	solved	scan	1282185	31024	5266	0.091999	0.070336d0	24311376	0	0	1	1870	((0))	0	0	0	disc00122	(scan (length xs) (lambda (v0 v1) (if (= v1 (disc00122 xs)) (+ v0 v1) 0)) xs)	1	0	118611	498	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00066	checked	solved	scan	1606610	18322	5914	0.096	0.092359d0	35064592	0	0	1	14149	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) (disc00122 xs) (- (length xs) v1))) xs)	1	0	166444	640	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00067	checked	solved	hof	4062500	200419	10040	0.364	0.359845d0	133316256	0	0	1	1249935	((0 2 6 4 5 14))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (= (+ v0 v0) (+ v1 (- 1 v0)))) xs)	4	0	166379	579	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00068	miss	unsolved	nil	5000000	0	0	0.464	0.363487d0	204441632	1	0	1	58416	((0 1))	0	0	0		nil	2	0	1009240	2919	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00069	checked	solved	hof	793639	20948	7258	0.064	0.063695d0	22939424	0	0	1	44017	((0 1))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (= v1 0) v1 v2)) xs)	2	1	51094	176	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00070	checked	solved	hof	35372	8997	6494	0.004	0.003663d0	2484272	0	0	1	9127	((0 1))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (+ v0 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00071	checked	solved	witness	4520	16111	11641	0.0	4.19d-4	294848	0	0	1	2724	((0 1))	0	0	0	disc00344,disc00095	(disc00344 (disc00095 xs))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00072	wrong	solved	witness	263	896	27	0.0	1.5d-4	65040	0	0	1	102	((0))	0	0	0	disc00030	(disc00030 xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00073	miss	unsolved	nil	5000000	0	0	0.307999	0.261755d0	100107920	1	0	1	13924	((0))	0	0	0		nil	2	0	366124	1442	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00074	checked	solved	hof	1455869	29343	10436	0.112	0.095406d0	30673888	0	0	1	2573	((0))	0	0	0	disc01720,disc00122	(disc01720 (lambda (v0 v1 v2) (if (< (disc00122 v0) 0) (+ v2 (disc00122 v0)) 1)) xs)	1	0	32084	232	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00075	miss	unsolved	nil	5000000	0	0	0.352001	0.278524d0	113714640	1	0	1	1249935	((0 4 5 1 12 3 7 2 10 14))	0	0	0		nil	8	0	281514	1080	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00076	miss	unsolved	nil	5000000	0	0	0.583998	0.416239d0	193084848	1	0	1	1114192	((0 1 2 4 6))	0	0	0		nil	2	0	426377	1391	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00077	checked	solved	hof	467518	20454	7583	0.036	0.029388d0	14183152	0	0	1	40872	((0 1))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (= v0 1) v1 0)) xs)	1	0	6163	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00078	checked	solved	hof	894769	22103	7596	0.104001	0.055127d0	25588432	0	0	1	24644	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< v0 0) v0 (+ v2 1))) xs)	1	0	138407	406	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00079	checked	solved	where	3635729	35120	6318	0.472	0.283053d0	96550016	0	0	1	19985	((0))	0	0	0	disc00122	(where (length xs) (lambda (v0) (< (disc00122 xs) (- v0 (at xs v0)))))	4	0	406986	963	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00080	miss	unsolved	nil	5000000	0	0	0.468	0.435293d0	215642432	1	0	1	120318	((0 1))	0	0	0		nil	2	0	814350	1715	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00081	miss	unsolved	nil	5000000	0	0	0.532	0.295935d0	122362576	1	0	1	28559	((0))	0	0	0		nil	2	0	652660	1448	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00082	checked	solved	hof	530079	23303	8336	0.059999	0.037706d0	16417984	0	0	1	7171	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (- (- 0 v1) (* v1 v2))) xs)	1	0	76233	411	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00083	miss	unsolved	nil	5000000	0	0	0.46	0.364428d0	134394656	1	0	1	91827	((0 1))	0	0	0		nil	8	0	554247	1255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00084	checked	solved	fold	682820	7186	5010	0.12	0.061633d0	37511616	0	0	1	38146	((0 1 2))	0	0	0	disc00122	(fold 0 (lambda (v0 v1) (- (- (disc00122 xs) v1) v0)) xs)	1	0	94736	378	1	0	1	18976	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00085	miss	unsolved	nil	5000000	0	0	0.367999	0.263416d0	108086368	1	0	1	29568	((0))	0	0	0		nil	2	0	479774	1231	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00086	miss	unsolved	nil	5000000	0	0	0.476001	0.328814d0	109959952	1	0	1	15135	((0))	0	0	0		nil	2	0	631027	2237	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00087	checked	solved	hof	3589117	113056	9620	0.463999	0.280008d0	98283424	0	0	1	55175	((0 1))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< (+ v0 v1) (+ 1 (+ 1 1)))) xs)	4	0	286616	744	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00088	miss	unsolved	nil	5000000	0	0	0.788	0.468541d0	208435952	1	0	1	38948	((0))	0	0	0		nil	2	0	757397	1835	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00089	checked	solved	scan	869359	11194	3297	0.128	0.112275d0	37275664	0	0	1	56769	((0))	0	0	0		(scan (length xs) (lambda (v0 v1) (- (length xs) v0)) xs)	1	0	28236	107	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00090	checked	solved	hof	513119	20449	7128	0.079999	0.076587d0	28877856	0	0	1	2537	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (- (+ v1 v2) 1)) xs)	1	0	2489	29	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00091	miss	unsolved	nil	5000000	0	0	0.496001	0.35163d0	132785920	1	0	1	69495	((0 2))	0	0	0		nil	8	0	550043	1414	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00092	miss	unsolved	nil	5000000	0	0	0.667998	0.437131d0	203236464	1	0	1	22130	((0 2))	0	0	0		nil	2	0	872203	2813	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00093	miss	unsolved	nil	5000000	0	0	0.468001	0.282355d0	98625664	1	0	1	1620	((0))	0	0	0		nil	2	0	541392	1905	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00094	checked	solved	hof	569205	10300	7177	0.052	0.033922d0	14425552	0	0	1	6230	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< v0 v2) v0 0)) xs)	1	0	9610	82	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00095	miss	unsolved	nil	5000000	0	0	0.647999	0.430516d0	129729152	1	0	1	100703	((0 2 7 1))	0	0	0		nil	8	0	359062	1155	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00096	miss	unsolved	nil	5000000	0	0	0.631998	0.382702d0	215444832	1	0	1	65746	((0))	0	0	0		nil	2	0	809688	1775	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00097	checked	solved	scan	602789	9617	3216	0.048	0.038779d0	18143168	0	0	1	27737	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) 0)) xs)	2	0	54475	185	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00098	checked	solved	tabulate	3753307	22757	5065	0.264	0.183159d0	61418592	0	0	1	13164	((0))	0	0	0		(tabulate (length xs) (lambda (v0) (if (< 1 v0) (at xs (/ 1 v0)) (+ v0 (at xs v0)))))	1	0	199957	783	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00099	checked	solved	hof	84227	10320	6967	0.008	0.007933d0	3431840	0	0	1	56783	((0))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< v0 v1)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00100	miss	solved-with-residual	leaf	5000000	890	0	0.64	0.405833d0	220777744	1	0	1	104846	((0 8))	0	0	0	disc00122	(disc00122 xs)	2	0	737376	1559	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00101	checked	solved	scan	950596	13046	3945	0.108	0.062617d0	23701488	0	0	1	14351	((0))	0	0	0		(scan 1 (lambda (v0 v1) (if (< (length xs) v1) (length xs) v0)) xs)	1	0	136770	519	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00102	miss	unsolved	nil	5000000	0	0	0.480001	0.31209d0	100172992	1	0	1	28263	((0))	0	0	0		nil	2	0	405810	1248	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00103	checked	solved	hof	202127	34821	8400	0.039999	0.017749d0	8915200	0	0	1	72224	((0 1))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< v0 (- 1 v1))) xs)	4	0	12148	58	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00104	miss	unsolved	nil	5000000	0	0	0.447999	0.360357d0	206954096	1	0	1	110713	((0 3))	0	0	0		nil	2	0	822722	1863	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00105	miss	unsolved	nil	5000000	0	0	0.488001	0.323529d0	113319840	1	0	1	55385	((0))	0	0	0		nil	2	0	566215	1171	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00106	checked	solved	scan	175805	4551	3223	0.04	0.017885d0	7706752	0	0	1	40988	((0))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v1 0) 0 v1)) xs)	1	0	6097	23	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00107	checked	solved	where	3839358	26469	6024	0.475999	0.271997d0	97020512	0	0	1	357369	((0 1 3))	0	0	0	disc00122	(where (length xs) (lambda (v0) (< (* v0 (at xs v0)) (disc00122 xs))))	4	0	370343	1053	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00108	miss	unsolved	nil	5000000	0	0	0.816	0.501966d0	218618992	1	0	1	145345	((0 1 2))	0	0	0		nil	2	0	954078	2883	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00109	checked	solved	scan	516482	4616	3112	0.032	0.027119d0	14542960	0	0	1	32535	((0 1))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v0 v1) 1 v0)) xs)	1	0	9824	96	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00110	checked	solved	hof	1403830	23328	7816	0.115999	0.076907d0	28850208	0	0	1	4375	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< 0 v2) (- 1 v2) (* v0 v1))) xs)	1	0	124490	459	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00111	miss	unsolved	nil	5000000	0	0	0.512001	0.358298d0	130212800	1	0	1	84451	((0 1))	0	0	0		nil	8	0	506030	1095	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00112	checked	solved	witness	4023	12405	8928	0.0	7.86d-4	365392	0	0	1	2670	((0 2))	0	0	0	disc00177,disc00132,disc00004	(disc00004 (disc00132 (disc00177 xs)))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00113	checked	solved	scan	430352	4544	3127	0.048	0.024251d0	11828160	0	0	1	38489	((0 1))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	1	0	11587	94	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00114	miss	unsolved	nil	5000000	0	0	0.451998	0.333771d0	94079072	1	0	1	11973	((0))	0	0	0		nil	2	0	390996	1446	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00115	wrong	solved	witness	21698	42046	273	0.0	0.001698d0	853408	0	0	1	16979	((0 7 16))	0	0	0	disc01479,disc00344,disc00177,disc00095	(disc00344 (disc01479 (disc00177 (disc01479 (disc00095 xs)))))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00116	miss	solved-with-residual	leaf	3256897	1555	0	0.328001	0.266279d0	129709536	1	0	1	57013	((0 11))	0	0	0	disc00030	(disc00030 xs)	2	0	457454	1564	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00117	miss	unsolved	nil	5000000	0	0	0.328	0.276544d0	97521744	1	0	1	31474	((0))	0	0	0		nil	2	0	419216	1342	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00118	checked	solved	scan	1227105	13459	4250	0.104	0.070807d0	25849440	0	0	1	12978	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) 0 (disc00122 xs))) xs)	1	0	128163	470	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00119	miss	unsolved	nil	5000000	0	0	0.507999	0.32358d0	109594544	1	0	1	1064975	((0 1 5 6 8))	0	0	0		nil	8	0	283786	1012	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00120	miss	unsolved	nil	5000000	0	0	0.683999	0.387778d0	211848032	1	0	1	16301	((0 1))	0	0	0		nil	2	0	997217	2949	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00121	miss	unsolved	nil	5000000	0	0	0.572001	0.335592d0	113661920	1	0	1	60743	((0 1 2))	0	0	0		nil	2	0	343290	1720	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00122	checked	solved	hof	292838	10284	7513	0.04	0.021006d0	8299552	0	0	1	2558	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (- (+ v2 3) v1)) xs)	1	0	5452	72	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00123	miss	unsolved	nil	5000000	0	0	0.679998	0.332518d0	113591824	1	0	1	785463	((0 4 1))	0	0	0		nil	8	0	293332	1064	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00124	checked	solved	fold	2351596	7202	4920	0.632	0.288545d0	133920624	0	0	1	97917	((0 1 2))	0	0	0	disc00122	(fold 1 (lambda (v0 v1) (- (disc00122 xs) (+ v0 v1))) xs)	1	0	480400	1173	1	0	1	17502	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00125	checked	solved	hof	476502	10786	7377	0.044	0.027402d0	12616864	0	0	1	45245	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (< v2 1) v1 1)) xs)	1	0	18546	80	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00126	checked	solved	hof	103159	9009	6206	0.016	0.011095d0	5519936	0	0	1	39525	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (+ v1 1)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00127	miss	unsolved	nil	5000000	0	0	0.788001	0.356328d0	133152304	1	0	1	108576	((0 1 3))	0	0	0		nil	8	0	542856	1388	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00128	checked	solved	fold	392123	4658	3082	0.071999	0.036948d0	20590336	0	0	1	78320	((0 1))	0	0	0		(fold 0 (lambda (v0 v1) (- 0 (+ v0 v1))) xs)	1	0	104883	242	1	0	1	16693	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00129	checked	solved	scan	3751201	13110	4132	0.460001	0.22959d0	87559632	0	0	1	4742	((0 9))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v0 (length xs)) v1 v0)) xs)	2	1	514908	1512	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00130	checked	solved	tabulate	3239793	66291	8504	0.408	0.174927d0	55869776	0	0	1	47380	((0))	0	0	0	disc00122,disc00030	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) 0 (+ (disc00030 xs) (disc00122 xs)))))	1	0	165591	426	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00131	checked	solved	hof	443144	23203	8520	0.04	0.022991d0	10917264	0	0	1	309715	((0 1 2))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< v0 (- v1 v0))) xs)	4	0	5367	47	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00132	checked	solved	leaf	2032350	12799	1818	0.303999	0.150573d0	72545696	0	0	1	400512	((0 1 2))	0	0	0	disc00122	(if (< (disc00122 xs) 1) (- 0 (try (at xs (disc00122 xs)) 0)) (at xs (- (length xs) 1)))	1	0	259889	652	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00133	checked	solved	scan	542426	4612	3157	0.08	0.038441d0	16515616	0	0	1	25172	((0))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	1	0	25457	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00134	miss	unsolved	nil	5000000	0	0	0.727999	0.362574d0	128787824	1	0	1	25478	((0 1))	0	0	0		nil	4	2	701290	1769	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00135	miss	unsolved	nil	5000000	0	0	0.532001	0.343494d0	122475264	1	0	1	82245	((0 3))	0	0	0		nil	8	0	487076	1761	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00136	checked	solved	fold	2793131	6005	4016	0.395999	0.263915d0	140136096	0	0	1	1624	((0))	0	0	0		(fold 1 (lambda (v0 v1) (+ v0 (if (< v0 1) 0 v1))) xs)	1	0	618581	1518	1	0	1	29395	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00137	checked	solved	hof	522292	10359	7331	0.024	0.025796d0	13689184	0	0	1	2499	((0 2))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< v0 v1) v0 0)) xs)	1	0	8546	91	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00138	checked	solved	scan	1480391	19919	4246	0.127999	0.080769d0	30774832	0	0	1	62564	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) (+ v1 (disc00122 xs)) 1)) xs)	1	0	165653	364	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00139	checked	solved	hof	1541189	13302	9170	0.136	0.070886d0	37032368	0	0	1	1249935	((0 3 1 4 5 2 7 8 6 15))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< (* v0 v0) (- v1 1))) xs)	4	0	10764	54	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00140	checked	solved	fold	411452	19128	4496	0.088	0.042253d0	19802592	0	0	1	2520	((0 3))	0	0	0	disc00122	(fold (disc00122 xs) (lambda (v0 v1) (try (at xs (/ 0 v0)) v1)) xs)	4	1	46895	88	1	0	1	16606	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00141	checked	solved	hof	544723	10657	7461	0.052001	0.032377d0	14207856	0	0	1	48632	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (< v1 1) v2 0)) xs)	1	0	17738	81	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00142	checked	solved	hof	30776	9003	6008	0.008	0.004015d0	2389760	0	0	1	5345	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (- v1 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00143	miss	unsolved	nil	5000000	0	0	0.579999	0.29577d0	123562512	1	0	1	383146	((0 1 3))	0	0	0		nil	8	0	386329	929	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00144	miss	unsolved	nil	5000000	0	0	0.916	0.452037d0	192022416	1	0	1	1618	((0))	0	0	0		nil	2	0	1009825	2799	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00145	checked	solved	scan	213881	14383	4845	0.035999	0.015024d0	7319664	0	0	1	1855	((0))	0	0	0	disc00122	(scan 0 (lambda (v0 v1) (- (+ v0 (disc00122 xs)) v1)) xs)	1	0	8591	97	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00146	checked	solved	hof	1240293	11105	7829	0.16	0.072586d0	28737504	0	0	1	40934	((0 1))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (if (< v0 1) (- 0 v2) v0)) xs)	1	0	140704	686	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00147	checked	solved	hof	1362916	11478	8000	0.128	0.063007d0	36137104	0	0	1	1249935	((0 1 2 5 9))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< (* v0 v0) v1)) xs)	4	0	13064	56	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00148	miss	solved-with-residual	leaf	5000000	2947	0	0.831999	0.381436d0	197605104	1	0	1	641787	((0 1 2))	0	0	0		(- (at xs (- (length xs) 1)) 1)	2	0	656342	1732	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00149	miss	unsolved	nil	5000000	0	0	0.468001	0.262749d0	96243024	1	0	1	4399	((0))	0	0	0		nil	2	0	337962	1544	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00150	miss	unsolved	nil	5000000	0	0	0.372	0.26736d0	100236752	1	0	1	6230	((0))	0	0	0		nil	2	0	410042	2060	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00151	miss	unsolved	nil	5000000	0	0	0.615999	0.400568d0	136848864	1	0	1	35099	((0 1 3))	0	0	0		nil	8	0	617657	1786	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00152	checked	solved	fold	1326117	7037	4660	0.144	0.104109d0	44472624	0	0	1	37056	((0 3))	0	0	0	disc00122	(fold (disc00122 xs) (lambda (v0 v1) (if (< v0 1) (disc00122 xs) v1)) xs)	4	1	157644	485	1	0	1	14689	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00153	checked	solved	scan	18456	3733	2600	0.004	0.003077d0	1794928	0	0	1	1632	((0))	0	0	0	disc00122	(scan (disc00122 xs) (lambda (v0 v1) (+ v0 1)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00154	checked	solved	scan	147293	4615	3100	0.012	0.012493d0	6730928	0	0	1	12307	((0))	0	0	0		(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) xs)	1	0	4006	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00155	checked	solved	hof	172469	23169	7984	0.012	0.012401d0	7250128	0	0	1	63564	((0 1 2))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	3	0	7589	54	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00156	checked	solved	leaf	81718	2027	600	0.004	0.002555d0	1862336	0	0	1	80508	((0 1))	0	0	0		(+ (length xs) 1)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00157	miss	unsolved	nil	5000000	0	0	0.287999	0.287868d0	110826128	1	0	1	53667	((0))	0	0	0		nil	2	0	466973	1027	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00158	miss	unsolved	nil	5000000	0	0	0.276	0.276491d0	102378560	1	0	1	76183	((0 4))	0	0	0		nil	2	0	513594	1798	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00159	miss	unsolved	nil	5000000	0	0	0.675999	0.358612d0	122894688	1	0	1	178059	((0 1 3))	0	0	0		nil	8	0	468754	1998	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00160	miss	unsolved	nil	5000000	0	0	0.524001	0.343343d0	212501824	1	0	1	433563	((0 1 2))	0	0	0		nil	2	0	890115	2133	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00161	checked	solved	hof	1254356	32429	7661	0.168	0.084265d0	33657920	0	0	1	27635	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (= v1 v2) (+ v0 v1) 1)) xs)	1	0	141131	465	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00162	checked	solved	hof	43696	9213	6442	0.008	0.005832d0	3267920	0	0	1	6853	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (- -1 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00163	checked	solved	hof	715327	69435	7968	0.044	0.024935d0	17819008	0	0	1	594167	((0 1 2))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (= v0 (- 0 1))) xs)	4	0	12124	57	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00164	miss	unsolved	nil	5000000	0	0	0.683999	0.432851d0	208500208	1	0	1	85069	((0 1 2))	0	0	0		nil	2	0	917158	2495	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00165	checked	solved	scan	554596	17150	5890	0.08	0.041395d0	16853696	0	0	1	66831	((0))	0	0	0	disc00122	(scan 1 (lambda (v0 v1) (+ (+ v0 (disc00122 xs)) (* v1 v1))) xs)	1	0	21420	84	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00166	checked	solved	scan	157502	4555	2899	0.04	0.016159d0	7961040	0	0	1	25787	((0))	0	0	0		(scan 0 (lambda (v0 v1) (if (< v1 1) v1 0)) xs)	1	0	5235	23	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00167	checked	solved	where	1528510	26912	5760	0.212	0.109536d0	39405472	0	0	1	81394	((0 1))	0	0	0	disc00122	(where (length xs) (lambda (v0) (< (- 0 (disc00122 xs)) (+ v0 v0))))	4	0	135905	387	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00168	miss	underdetermined	leaf	1895715	8163	0	0.339999	0.151389d0	70845616	0	0	1	110779	((0 1))	0	0	0		(if (= 0 (+ (length xs) (at xs 1))) 1 (at xs (- (length xs) 1)))	3	1	307014	621	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00169	checked	solved	hof	799306	21563	7300	0.12	0.059384d0	22133920	0	0	1	27227	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (if (= v1 0) v2 v0)) xs)	2	1	33719	112	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00170	miss	unsolved	nil	5000000	0	0	0.592	0.257159d0	93463888	1	0	1	13557	((0))	0	0	0		nil	2	0	349954	1400	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00171	miss	unsolved	nil	5000000	0	0	0.592	0.287599d0	128122032	1	0	1	1249935	((0 5 6 1 11 10 3 12 13))	0	0	0		nil	8	0	342838	900	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00172	checked	solved	project	96021	1621	1220	0.008	0.005967d0	3768512	0	0	1	79825	((0 1 2 3))	0	0	0	disc00122	(if (< (disc00122 xs) 1) (disc00122 xs) 0)	1	0	603	6	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00173	checked	solved	scan	65448	7291	2400	0.016	0.006475d0	3392048	0	0	1	44225	((0))	0	0	0		(scan (length xs) (lambda (v0 v1) (- v1 v0)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00174	miss	underdetermined	scan	954303	11300	0	0.104	0.051625d0	18789632	0	0	1	56900	((0 2))	0	0	0	disc00122	(scan (length xs) (lambda (v0 v1) (if (< 0 (disc00122 xs)) v0 v1)) xs)	1	0	49700	148	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00175	checked	solved	where	3064876	42679	4284	0.499998	0.207973d0	64183008	0	0	1	461796	((0 1 3 5 6))	0	0	0		(where (length xs) (lambda (v0) (= v0 (- (at xs v0) 1))))	4	0	174819	554	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00176	miss	unsolved	nil	5000000	0	0	0.848	0.368895d0	208920032	1	0	1	108486	((0 1 2))	0	0	0		nil	2	0	908672	2431	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00177	miss	unsolved	nil	5000000	0	0	0.420001	0.333867d0	102978352	1	0	1	45714	((0))	0	0	0		nil	2	0	474729	1361	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00178	checked	solved	hof	366614	35425	8320	0.027999	0.024291d0	11185504	0	0	1	11198	((0))	0	0	0	disc01720	(disc01720 (lambda (v0 v1 v2) (- v2 (* v1 (length v0)))) xs)	1	0	10728	76	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00179	checked	solved	witness	12769	37975	26086	0.0	0.001037d0	653760	0	0	1	8722	((0 1 4))	0	0	0	disc01479,disc00810,disc00177	(disc00810 (disc00177 (disc01479 (disc00177 xs))))	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00180	miss	unsolved	nil	5000000	0	0	0.859999	0.419138d0	201835248	1	0	1	11537	((0))	0	0	0		nil	2	0	809500	1999	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00181	checked	solved	scan	585319	4652	3145	0.088001	0.03844d0	17072496	0	0	1	51636	((0))	0	0	0		(scan 1 (lambda (v0 v1) (if (< v1 v0) v0 0)) xs)	1	0	22881	96	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00182	miss	solved-with-residual	leaf	5000000	431	0	0.591998	0.281754d0	94390912	1	0	1	12913	((0 26))	0	0	0		xs	2	0	390402	1512	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00183	miss	unsolved	nil	5000000	0	0	0.796001	0.35972d0	130199472	1	0	1	477425	((0 5 2 3 9))	0	0	0		nil	8	0	456558	1648	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00184	checked	solved	fold	309952	13049	3960	0.056	0.028937d0	18305872	0	0	1	3605	((0 1 2))	0	0	0		(fold 1 (lambda (v0 v1) (+ v0 (- v1 (length xs)))) xs)	1	0	116702	466	1	0	1	28829	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00185	miss	unsolved	nil	5000000	0	0	0.611999	0.280506d0	96779088	1	0	1	2558	((0))	0	0	0		nil	2	0	324519	1683	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00186	miss	unsolved	nil	5000000	0	0	0.611999	0.303801d0	114654640	1	0	1	37526	((0))	0	0	0		nil	2	0	670493	1635	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00187	checked	solved	where	3817182	129404	11169	0.452	0.223872d0	82409952	0	0	1	268666	((0 3 1))	0	0	0	disc00030	(where (length xs) (lambda (v0) (= (+ (disc00030 xs) (at xs v0)) (try (/ (disc00030 xs) (at xs v0)) (disc00030 xs)))))	4	0	223155	957	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00188	miss	unsolved	nil	5000000	0	0	1.016	0.479159d0	212686896	1	0	1	126432	((0 1))	0	0	0		nil	2	0	833641	2162	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00189	checked	solved	hof	80907	9259	6778	0.008	0.006167d0	3612720	0	0	1	55343	((0))	0	0	0	disc01108	(disc01108 (lambda (v0 v1 v2) (- v1 v2)) xs)	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00190	checked	solved	hof	292025	20673	7002	0.04	0.017832d0	9089632	0	0	1	6569	((0))	0	0	0	disc01071	(disc01071 (lambda (v0 v1 v2) (+ v2 (* v0 v2))) xs)	1	0	12817	103	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+validation-00191	checked	solved	hof	191904	23208	7840	0.048	0.016835d0	7638224	0	0	1	41623	((0 3))	0	0	0	disc01301	(disc01301 (lambda (v0 v1) (< 0 (* v0 v1))) xs)	4	0	7378	53	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0

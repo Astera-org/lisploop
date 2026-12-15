@@ -1,0 +1,35 @@
+;;; Scorer only. Programs are already fixed. The two files on the
+;;; second stream are unavailable to admission and ordinary search.
+(defvar cl-user::*load-credit-only* t)
+(load (merge-pathnames "credit.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun extra-extrapolations (n)
+  (with-open-file (in (supply-path "x5/retention.sexp"))
+    (with-open-file (src (supply-path "x5/stream.sexp"))
+      (let ((*read-eval* nil))
+        (loop repeat n do (read in))
+        (coerce (loop for f = (read src nil) while f for c = (read in)
+                      do (assert (eql (getf c :name) (getf f :name)))
+                      collect (task-rows (examples-from (append c f) :held-out)))
+                'vector)))))
+
+(defun receipt-scorer (shop file mode)
+  (declare (ignore mode))
+  (let* ((a (workshop-state shop)) (n (agenda-catalog-size a))
+         (extra (extra-extrapolations n)) (bill (make-ledger))
+         (table (read-forms file)))
+    (x5-row t 'arm 'id 'status 'wide 'judging 'cost)
+    (loop for (arm i status scope answer) in table
+          for case = (svref (workshop-cases shop) (+ n i))
+          for task = (learning-case-task case) for rows = (svref extra i)
+          for env = (loop for v in (task-params task) collect (cons (term-head v) (term-type v))) do
+      (let* ((*library* scope)
+             (tm (parse-term answer env (task-returns task)))
+             (judge (make-ledger)) (wide (make-ledger)))
+        (assert (and (= 200 (length rows) (length (learning-case-checks case)))
+                     (every #'definition-enabled-p (term-definitions tm))
+                     (not (check-sample tm task (task-rows task) bill :judge))
+                     (eq status (x5-assess tm task (learning-case-checks case) judge))))
+        (x5-row t arm i status (x5-assess tm task rows wide) (ledger-total judge) (ledger-total wide))))))
+(credit-main #'receipt-scorer)

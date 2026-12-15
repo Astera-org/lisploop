@@ -1,0 +1,4 @@
+correct sound=T unknown=NIL grade=:CERTIFIED licensed=T
+Edited certified solver eligible T
+wrong sound=NIL unknown=NIL grade=:CERTIFIED licensed=T
+wrong with interrupted guard sound=T unknown=NIL grade=:CERTIFIED licensed=T

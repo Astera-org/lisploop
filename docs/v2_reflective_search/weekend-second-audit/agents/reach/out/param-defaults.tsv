@@ -1,0 +1,16 @@
+function	file	line0	parameter	default
+reset-tallies	kernel.lisp	74	kernel	*kernel*
+fresh-kernel	kernel.lisp	87	from	*kernel*
+build-vocabulary	vocab.lisp	422	replay	*use-replay-words*
+order-library-by-counts	synth.lisp	910	counts	(or *name-counts* (gethash :name-counts (kernel-route-policy *kernel*)))
+pullback-ast-fiber	synth.lisp	3749	ledger	(search-ledger *search*)
+problem-cells	record.lisp	172	record	*record*
+solve-task	task.lisp	594	require-defined	*require-defined*
+witness-search	witness.lisp	33	max-size	*max-size*
+forest-search	forest.lisp	314	max-size	*max-size*
+solve-with-counterexamples	validation.lisp	352	require-defined	*require-defined*
+construct-table	reflect.lisp	120	library	*library*
+clear-reflection	reflect.lisp	922	kernel	*kernel*
+probe-closures	function-space.lisp	34	names	*grammar*
+discover-function-laws	function-space.lisp	129	body-ops	*grammar*
+trace-rivals	demand.lisp	747	meter	*demand-meter*

@@ -1,0 +1,5 @@
+leaf | size | code | baseline | reused | evidence | underdetermined
+X | 1.0d0 | 2 | 4 | NIL | 2 | NIL
+Y | 1.0d0 | 2 | 4 | T | 2 | NIL
+1 | 1.0d0 | 6 | 4 | NIL | NIL | T
+1 | 1.0d0 | 6 | 4 | NIL | NIL | T

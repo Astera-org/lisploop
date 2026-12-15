@@ -1,0 +1,328 @@
+tag	key	cap	id	mode	verdict	paid	status	winner	bits	errors	answer	mistakes	rival
+g45247	c10000000000	5000000	15	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+g45247	c10000000000	5000000	15	prefix	checked	5000000	solved	callback	25.32773	0	(disc00219 (lambda (v0 v1 v2) (= v1 (* v2 (- (length v0) v1)))) xs)	nil	nil
+g45247	c10000000000	5000000	15	predicate	checked	5000000	solved	callback	25.32773	0	(disc00219 (lambda (v0 v1 v2) (= v1 (* v2 (- (length v0) v1)))) xs)	nil	nil
+g45247	c10000000000	5000000	79	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+g45247	c10000000000	5000000	79	prefix	checked	5000000	solved	callback	417.58334	0	(disc00212 (lambda (v0 v1) (< v0 (try (/ 0 (at xs 0)) v0))) xs)	nil	nil
+g45247	c10000000000	5000000	79	predicate	checked	5000000	solved	callback	417.58334	0	(disc00212 (lambda (v0 v1) (< v0 (try (/ 0 (at xs 0)) v0))) xs)	nil	nil
+g45247	c10000000000	5000000	187	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+g45247	c10000000000	5000000	187	prefix	wrong	4866332	solved	callback	455.32773	12	(disc00219 (lambda (v0 v1 v2) (< v2 (- (* v1 (length v0)) v2))) xs)	nil	nil
+g45247	c10000000000	5000000	187	predicate	wrong	4866334	solved	callback	455.32773	12	(disc00219 (lambda (v0 v1 v2) (< v2 (- (* v1 (length v0)) v2))) xs)	nil	nil
+g45247	c10000000000	5000000	191	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+g45247	c10000000000	5000000	191	prefix	checked	5000000	solved	callback	367.58334	0	(disc00212 (lambda (v0 v1) (< 0 (try (/ (at xs 0) v0) v1))) xs)	nil	nil
+g45247	c10000000000	5000000	191	predicate	checked	5000000	solved	callback	367.58334	0	(disc00212 (lambda (v0 v1) (< 0 (try (/ (at xs 0) v0) v1))) xs)	nil	nil
+p45247	c4000000000	1000000	2	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	2	prefix	checked	451341	solved	callback	1016.6332	0	(disc00124 (lambda (v0) (if (= 0 (at xs v0)) v0 (length xs))) xs)	nil	nil
+p45247	c4000000000	1000000	2	predicate	checked	253621	solved	callback	1016.6332	0	(disc00124 (lambda (v0) (if (= 0 (at xs v0)) v0 (length xs))) xs)	nil	nil
+p45247	c4000000000	1000000	6	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	6	prefix	checked	188686	solved	callback	990.0617	0	(disc00124 (lambda (v0) (+ (length xs) (- (at xs v0) v0))) xs)	nil	nil
+p45247	c4000000000	1000000	6	predicate	checked	186966	solved	callback	990.0617	0	(disc00124 (lambda (v0) (+ (length xs) (- (at xs v0) v0))) xs)	nil	nil
+p45247	c4000000000	1000000	30	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	30	prefix	checked	518722	solved	callback	1193.8145	0	(disc00124 (lambda (v0) (+ (at xs 0) (* (at xs v0) (at xs v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	30	predicate	checked	509998	solved	callback	1193.8145	0	(disc00124 (lambda (v0) (+ (at xs 0) (* (at xs v0) (at xs v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	34	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	34	prefix	checked	376094	solved	callback	984.6332	0	(disc00124 (lambda (v0) (* v0 (- (at xs v0) (at xs 0)))) xs)	nil	nil
+p45247	c4000000000	1000000	34	predicate	checked	371962	solved	callback	984.6332	0	(disc00124 (lambda (v0) (* v0 (- (at xs v0) (at xs 0)))) xs)	nil	nil
+p45247	c4000000000	1000000	38	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	38	prefix	checked	210547	solved	callback	1276.6332	0	(disc00124 (lambda (v0) (* (- (at xs v0) 1) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	1000000	38	predicate	checked	209321	solved	callback	1276.6332	0	(disc00124 (lambda (v0) (* (- (at xs v0) 1) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	1000000	74	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	74	prefix	checked	128718	solved	callback	1775.6332	0	(disc00124 (lambda (v0) (- (* (length xs) (length xs)) (at xs v0))) xs)	nil	nil
+p45247	c4000000000	1000000	74	predicate	checked	117228	solved	callback	1775.6332	0	(disc00124 (lambda (v0) (- (* (length xs) (length xs)) (at xs v0))) xs)	nil	nil
+p45247	c4000000000	1000000	82	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	82	prefix	checked	287093	solved	callback	1386.1202	0	(disc00124 (lambda (v0) (+ v0 (* (length xs) (- (at xs v0) v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	82	predicate	checked	282585	solved	callback	1386.1202	0	(disc00124 (lambda (v0) (+ v0 (* (length xs) (- (at xs v0) v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	90	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	90	prefix	checked	569418	solved	callback	1035.8145	0	(disc00124 (lambda (v0) (+ (* v0 (- (at xs 0) (at xs v0))) 1)) xs)	nil	nil
+p45247	c4000000000	1000000	90	predicate	checked	564952	solved	callback	1035.8145	0	(disc00124 (lambda (v0) (+ (* v0 (- (at xs 0) (at xs v0))) 1)) xs)	nil	nil
+p45247	c4000000000	1000000	93	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	93	prefix	checked	261391	solved	callback	1333.1202	0	(disc00124 (lambda (v0) (* (at xs 0) (- (length xs) (at xs v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	93	predicate	checked	259363	solved	callback	1333.1202	0	(disc00124 (lambda (v0) (* (at xs 0) (- (length xs) (at xs v0)))) xs)	nil	nil
+p45247	c4000000000	1000000	94	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	94	prefix	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	94	predicate	checked	1000000	solved	callback	1044.8145	0	(disc00124 (lambda (v0) (if (< (at xs 0) (at xs v0)) 1 (length xs))) xs)	nil	nil
+p45247	c4000000000	1000000	102	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	102	prefix	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	102	predicate	checked	1000000	solved	callback	672.6332	0	(disc00124 (lambda (v0) (if (< (length xs) (at xs v0)) 0 v0)) xs)	nil	nil
+p45247	c4000000000	1000000	122	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	122	prefix	checked	376571	solved	callback	396.06168	0	(disc00124 (lambda (v0) (if (< v0 (at xs v0)) v0 0)) xs)	nil	nil
+p45247	c4000000000	1000000	122	predicate	checked	375623	solved	callback	396.06168	0	(disc00124 (lambda (v0) (if (< v0 (at xs v0)) v0 0)) xs)	nil	nil
+p45247	c4000000000	1000000	134	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	134	prefix	checked	526717	solved	callback	1227.6332	0	(disc00124 (lambda (v0) (* (* v0 (at xs 0)) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	1000000	134	predicate	checked	523447	solved	callback	1227.6332	0	(disc00124 (lambda (v0) (* (* v0 (at xs 0)) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	1000000	145	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	1000000	145	prefix	checked	194043	solved	callback	1503.6332	0	(disc00124 (lambda (v0) (* (+ (at xs v0) (length xs)) (length xs))) xs)	nil	nil
+p45247	c4000000000	1000000	145	predicate	checked	192553	solved	callback	1503.6332	0	(disc00124 (lambda (v0) (* (+ (at xs v0) (length xs)) (length xs))) xs)	nil	nil
+p45247	c4000000000	5000000	54	ordinary	checked	5000000	solved	tabulate	1025.9053	0	(tabulate (length xs) (lambda (v0) (if (< 0 (at xs v0)) (length xs) (- (at xs 0) (length xs)))))	nil	nil
+p45247	c4000000000	5000000	54	prefix	miss	5000000	unsolved	scan	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	54	predicate	miss	5000000	unsolved	scan	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	134	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	134	prefix	checked	526717	solved	callback	1227.6332	0	(disc00124 (lambda (v0) (* (* v0 (at xs 0)) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	5000000	134	predicate	checked	523447	solved	callback	1227.6332	0	(disc00124 (lambda (v0) (* (* v0 (at xs 0)) (at xs 0))) xs)	nil	nil
+p45247	c4000000000	5000000	142	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	142	prefix	checked	2620195	solved	callback	642.1071	0	(disc00124 (lambda (v0) (if (= (at xs v0) (at xs 0)) (at xs v0) v0)) xs)	nil	nil
+p45247	c4000000000	5000000	142	predicate	checked	2584002	solved	callback	642.1071	0	(disc00124 (lambda (v0) (if (= (at xs v0) (at xs 0)) (at xs v0) v0)) xs)	nil	nil
+p45247	c4000000000	5000000	150	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	150	prefix	checked	1500628	solved	callback	1367.107	0	(disc00124 (lambda (v0) (* (at xs v0) (+ v0 (+ (length xs) (at xs v0))))) xs)	nil	nil
+p45247	c4000000000	5000000	150	predicate	checked	1483750	solved	callback	1367.107	0	(disc00124 (lambda (v0) (* (at xs v0) (+ v0 (+ (length xs) (at xs v0))))) xs)	nil	nil
+p45247	c4000000000	5000000	174	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c4000000000	5000000	174	prefix	checked	1070817	solved	callback	1753.107	0	(disc00124 (lambda (v0) (+ v0 (* (+ v0 1) (* (length xs) (at xs v0))))) xs)	nil	nil
+p45247	c4000000000	5000000	174	predicate	checked	964075	solved	callback	1753.107	0	(disc00124 (lambda (v0) (+ v0 (* (+ v0 1) (* (length xs) (at xs v0))))) xs)	nil	nil
+p45247	c10000000000	1000000	2	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	2	prefix	checked	209157	solved	callback	1019.0969	0	(disc00156 (lambda (v0 v1) (if (= v0 0) v1 (length xs))) xs)	nil	nil
+p45247	c10000000000	1000000	2	predicate	checked	198330	solved	callback	1019.0969	0	(disc00156 (lambda (v0 v1) (if (= v0 0) v1 (length xs))) xs)	nil	nil
+p45247	c10000000000	1000000	6	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	6	prefix	checked	143160	solved	callback	992.3873	0	(disc00156 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil	nil
+p45247	c10000000000	1000000	6	predicate	checked	142322	solved	callback	992.3873	0	(disc00156 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	nil	nil
+p45247	c10000000000	1000000	29	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	29	prefix	checked	1000000	solved	callback	473.10233	0	(disc00156 (lambda (v0 v1) (if (< 1 (disc00001 xs)) v0 (disc00001 xs))) xs)	nil	nil
+p45247	c10000000000	1000000	29	predicate	checked	1000000	solved	callback	473.10233	0	(disc00156 (lambda (v0 v1) (if (< 1 (disc00001 xs)) v0 (disc00001 xs))) xs)	nil	nil
+p45247	c10000000000	1000000	42	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	42	prefix	checked	759870	solved	callback	1470.9474	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (* (disc00001 xs) (- v0 1)))) xs)	nil	nil
+p45247	c10000000000	1000000	42	predicate	checked	750033	solved	callback	1470.9474	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (* (disc00001 xs) (- v0 1)))) xs)	nil	nil
+p45247	c10000000000	1000000	69	ordinary	wrong	966356	solved	tabulate	235.36247	1	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (if (= (length xs) (disc00001 xs)) (length xs) 1))))	nil	nil
+p45247	c10000000000	1000000	69	prefix	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	69	predicate	wrong	992156	solved	tabulate	235.36247	1	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (if (= (length xs) (disc00001 xs)) (length xs) 1))))	nil	nil
+p45247	c10000000000	1000000	82	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	82	prefix	checked	284574	solved	callback	1388.1023	0	(disc00156 (lambda (v0 v1) (+ v1 (* (- v0 v1) (length xs)))) xs)	nil	nil
+p45247	c10000000000	1000000	82	predicate	checked	277118	solved	callback	1388.1023	0	(disc00156 (lambda (v0 v1) (+ v1 (* (- v0 v1) (length xs)))) xs)	nil	nil
+p45247	c10000000000	1000000	93	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	93	prefix	checked	198176	solved	callback	1337.0969	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (- (length xs) v0))) xs)	nil	nil
+p45247	c10000000000	1000000	93	predicate	checked	194926	solved	callback	1337.0969	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (- (length xs) v0))) xs)	nil	nil
+p45247	c10000000000	1000000	102	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	102	prefix	checked	787002	solved	callback	675.0969	0	(disc00156 (lambda (v0 v1) (if (< (length xs) v0) 0 v1)) xs)	nil	nil
+p45247	c10000000000	1000000	102	predicate	checked	547072	solved	callback	675.0969	0	(disc00156 (lambda (v0 v1) (if (< (length xs) v0) 0 v1)) xs)	nil	nil
+p45247	c10000000000	1000000	134	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	134	prefix	checked	248562	solved	callback	1231.625	0	(disc00124 (lambda (v0) (* (* v0 (disc00001 xs)) (disc00001 xs))) xs)	nil	nil
+p45247	c10000000000	1000000	134	predicate	checked	246782	solved	callback	1231.625	0	(disc00124 (lambda (v0) (* (* v0 (disc00001 xs)) (disc00001 xs))) xs)	nil	nil
+p45247	c10000000000	1000000	150	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	1000000	150	prefix	checked	368160	solved	callback	1375.1023	0	(disc00156 (lambda (v0 v1) (* v0 (+ v0 (+ v1 (length xs))))) xs)	nil	nil
+p45247	c10000000000	1000000	150	predicate	checked	361680	solved	callback	1375.1023	0	(disc00156 (lambda (v0 v1) (* v0 (+ v0 (+ v1 (length xs))))) xs)	nil	nil
+p45247	c10000000000	5000000	3	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	3	prefix	checked	3941195	solved	callback	244.93182	0	(disc00155 (lambda (v0 v1) (< v1 (* (disc00001 v0) (- 1 (at v0 v1))))) xs)	nil	nil
+p45247	c10000000000	5000000	3	predicate	checked	3938679	solved	callback	244.93182	0	(disc00155 (lambda (v0 v1) (< v1 (* (disc00001 v0) (- 1 (at v0 v1))))) xs)	nil	nil
+p45247	c10000000000	5000000	14	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	14	prefix	checked	2372934	solved	callback	858.9473	0	(disc00156 (lambda (v0 v1) (if (= v0 1) (- 0 (disc00001 xs)) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	14	predicate	checked	2357270	solved	callback	858.9473	0	(disc00156 (lambda (v0 v1) (if (= v0 1) (- 0 (disc00001 xs)) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	23	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	23	prefix	checked	3499240	solved	callback	684.9318	0	(disc00155 (lambda (v0 v1) (< (/ (+ 1 (at v0 v1)) (length v0)) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	23	predicate	checked	3371646	solved	callback	684.9318	0	(disc00155 (lambda (v0 v1) (< (/ (+ 1 (at v0 v1)) (length v0)) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	35	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	35	prefix	checked	2654721	solved	callback	331.93182	0	(disc00155 (lambda (v0 v1) (< 1 (- (* v1 (at v0 v1)) (disc00001 v0)))) xs)	nil	nil
+p45247	c10000000000	5000000	35	predicate	checked	2529575	solved	callback	331.93182	0	(disc00155 (lambda (v0 v1) (< 1 (- (* v1 (at v0 v1)) (disc00001 v0)))) xs)	nil	nil
+p45247	c10000000000	5000000	42	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	42	prefix	checked	759870	solved	callback	1470.9474	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (* (disc00001 xs) (- v0 1)))) xs)	nil	nil
+p45247	c10000000000	5000000	42	predicate	checked	750033	solved	callback	1470.9474	0	(disc00156 (lambda (v0 v1) (* (disc00001 xs) (* (disc00001 xs) (- v0 1)))) xs)	nil	nil
+p45247	c10000000000	5000000	71	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	71	prefix	checked	5000000	solved	callback	416.75717	0	(disc00155 (lambda (v0 v1) (< 0 (* (- 1 (+ v1 v1)) (at v0 v1)))) xs)	nil	nil
+p45247	c10000000000	5000000	71	predicate	checked	5000000	solved	callback	416.75717	0	(disc00155 (lambda (v0 v1) (< 0 (* (- 1 (+ v1 v1)) (at v0 v1)))) xs)	nil	nil
+p45247	c10000000000	5000000	75	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	75	prefix	checked	3251789	solved	callback	426.93182	0	(disc00155 (lambda (v0 v1) (< (/ (- 1 v1) (length v0)) (at v0 v1))) xs)	nil	nil
+p45247	c10000000000	5000000	75	predicate	checked	3251933	solved	callback	426.93182	0	(disc00155 (lambda (v0 v1) (< (/ (- 1 v1) (length v0)) (at v0 v1))) xs)	nil	nil
+p45247	c10000000000	5000000	79	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	79	prefix	checked	5000000	solved	callback	412.75717	0	(disc00155 (lambda (v0 v1) (< (at v0 (if (= 0 (disc00001 v0)) 0 v1)) 0)) xs)	nil	nil
+p45247	c10000000000	5000000	79	predicate	checked	5000000	solved	callback	412.75717	0	(disc00155 (lambda (v0 v1) (< (at v0 (if (= 0 (disc00001 v0)) 0 v1)) 0)) xs)	nil	nil
+p45247	c10000000000	5000000	83	ordinary	wrong	2485352	solved	tabulate	25.088232	22	(tabulate (if (= 1 (+ (length xs) (disc00001 xs))) 1 (try (/ 0 (disc00001 xs)) 1)) (lambda (v0) (- v0 (disc00001 xs))))	nil	nil
+p45247	c10000000000	5000000	83	prefix	miss	3261423	underdetermined	callback	26.850422	31	(disc00155 (lambda (v0 v1) (= v1 (* (disc00001 v0) (- v1 (length v0))))) xs)	4	(disc00155 (lambda (v0 v1) (= (at xs v1) (* (disc00001 xs) (length xs)))) xs)
+p45247	c10000000000	5000000	83	predicate	miss	3246517	underdetermined	callback	26.850422	31	(disc00155 (lambda (v0 v1) (= v1 (* (disc00001 v0) (- v1 (length v0))))) xs)	4	(disc00155 (lambda (v0 v1) (= (at xs v1) (* (disc00001 xs) (length xs)))) xs)
+p45247	c10000000000	5000000	98	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	98	prefix	checked	1901288	solved	callback	1267.7058	0	(disc00156 (lambda (v0 v1) (+ (* v1 (disc00001 xs)) (+ (* v0 v0) 1))) xs)	nil	nil
+p45247	c10000000000	5000000	98	predicate	checked	1874562	solved	callback	1267.7058	0	(disc00156 (lambda (v0 v1) (+ (* v1 (disc00001 xs)) (+ (* v0 v0) 1))) xs)	nil	nil
+p45247	c10000000000	5000000	106	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	106	prefix	checked	4887895	solved	callback	937.1023	0	(disc00156 (lambda (v0 v1) (if (= v0 (length xs)) (disc00001 xs) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	106	predicate	checked	4734168	solved	callback	937.1023	0	(disc00156 (lambda (v0 v1) (if (= v0 (length xs)) (disc00001 xs) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	118	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	118	prefix	checked	4932123	solved	callback	929.7059	0	(disc00156 (lambda (v0 v1) (+ v1 (if (< (disc00001 xs) v0) (length xs) 0))) xs)	nil	nil
+p45247	c10000000000	5000000	118	predicate	checked	4929901	solved	callback	929.7059	0	(disc00156 (lambda (v0 v1) (+ v1 (if (< (disc00001 xs) v0) (length xs) 0))) xs)	nil	nil
+p45247	c10000000000	5000000	123	ordinary	checked	2709021	solved	tabulate	445.91312	0	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (fold (if (< (at xs 1) 1) 1 (+ 1 1)) (lambda (v1 v2) (+ v1 1)) (tabulate v0 (lambda (v2) v2)))))	nil	nil
+p45247	c10000000000	5000000	123	prefix	miss	4475491	underdetermined	callback	662.9318	14	(disc00155 (lambda (v0 v1) (< (if (< v1 (at v0 v1)) 1 0) v1)) xs)	0	(disc00155 (lambda (v0 v1) (< (if (< 0 (at xs v1)) 1 0) v1)) xs)
+p45247	c10000000000	5000000	123	predicate	miss	4470946	underdetermined	callback	662.9318	14	(disc00155 (lambda (v0 v1) (< (if (< v1 (at v0 v1)) 1 0) v1)) xs)	0	(disc00155 (lambda (v0 v1) (< (if (< 0 (at xs v1)) 1 0) v1)) xs)
+p45247	c10000000000	5000000	150	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	150	prefix	checked	368160	solved	callback	1375.1023	0	(disc00156 (lambda (v0 v1) (* v0 (+ v0 (+ v1 (length xs))))) xs)	nil	nil
+p45247	c10000000000	5000000	150	predicate	checked	361680	solved	callback	1375.1023	0	(disc00156 (lambda (v0 v1) (* v0 (+ v0 (+ v1 (length xs))))) xs)	nil	nil
+p45247	c10000000000	5000000	158	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	158	prefix	checked	4580493	solved	callback	1651.7058	0	(disc00156 (lambda (v0 v1) (- v1 (* v0 (* v0 (* v1 (length xs)))))) xs)	nil	nil
+p45247	c10000000000	5000000	158	predicate	checked	4570445	solved	callback	1651.7058	0	(disc00156 (lambda (v0 v1) (- v1 (* v0 (* v0 (* v1 (length xs)))))) xs)	nil	nil
+p45247	c10000000000	5000000	162	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	162	prefix	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	162	predicate	checked	4597028	solved	callback	698.7059	0	(disc00156 (lambda (v0 v1) (if (= v0 (- v1 (disc00001 xs))) v0 (disc00001 xs))) xs)	nil	nil
+p45247	c10000000000	5000000	163	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	163	prefix	checked	2963992	solved	callback	760.9318	0	(disc00155 (lambda (v0 v1) (< (/ (at v0 v1) (+ 1 (length v0))) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	163	predicate	checked	2960588	solved	callback	760.9318	0	(disc00155 (lambda (v0 v1) (< (/ (at v0 v1) (+ 1 (length v0))) v1)) xs)	nil	nil
+p45247	c10000000000	5000000	174	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	174	prefix	checked	1939186	solved	callback	1754.7058	0	(disc00156 (lambda (v0 v1) (+ v1 (* v0 (* (+ v1 1) (length xs))))) xs)	nil	nil
+p45247	c10000000000	5000000	174	predicate	checked	1911498	solved	callback	1754.7058	0	(disc00156 (lambda (v0 v1) (+ v1 (* v0 (* (+ v1 1) (length xs))))) xs)	nil	nil
+p45247	c10000000000	5000000	187	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p45247	c10000000000	5000000	187	prefix	wrong	5000000	solved	callback	449.93182	12	(disc00155 (lambda (v0 v1) (< v1 (- (* (at v0 v1) (length v0)) v1))) xs)	nil	nil
+p45247	c10000000000	5000000	187	predicate	wrong	5000000	solved	callback	449.93182	12	(disc00155 (lambda (v0 v1) (< v1 (- (* (at v0 v1) (length v0)) v1))) xs)	nil	nil
+p50417	c4000000000	1000000	2	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	2	prefix	checked	713807	solved	callback	1016.1098	0	(disc00076 (lambda (v0 v1) (if (= 0 (at v0 v1)) v1 (length v0))) xs)	nil	nil
+p50417	c4000000000	1000000	2	predicate	checked	611618	solved	callback	1016.1098	0	(disc00076 (lambda (v0 v1) (if (= 0 (at v0 v1)) v1 (length v0))) xs)	nil	nil
+p50417	c4000000000	1000000	6	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	6	prefix	checked	225890	solved	callback	988.52094	0	(disc00076 (lambda (v0 v1) (+ (length v0) (- (at v0 v1) v1))) xs)	nil	nil
+p50417	c4000000000	1000000	6	predicate	checked	224634	solved	callback	988.52094	0	(disc00076 (lambda (v0 v1) (+ (length v0) (- (at v0 v1) v1))) xs)	nil	nil
+p50417	c4000000000	1000000	29	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	29	prefix	checked	1000000	solved	callback	472.10977	0	(disc00076 (lambda (v0 v1) (at v0 (if (< 1 (disc00037 v0)) v1 0))) xs)	nil	nil
+p50417	c4000000000	1000000	29	predicate	checked	1000000	solved	callback	472.10977	0	(disc00076 (lambda (v0 v1) (at v0 (if (< 1 (disc00037 v0)) v1 0))) xs)	nil	nil
+p50417	c4000000000	1000000	34	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	34	prefix	checked	404836	solved	callback	987.52094	0	(disc00076 (lambda (v0 v1) (* v1 (- (at v0 v1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	34	predicate	checked	324116	solved	callback	987.52094	0	(disc00076 (lambda (v0 v1) (* v1 (- (at v0 v1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	42	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	42	prefix	checked	807981	solved	callback	1468.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	42	predicate	checked	799703	solved	callback	1468.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	69	ordinary	wrong	970339	solved	tabulate	235.36247	1	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (if (= (length xs) (disc00037 xs)) (length xs) 1))))	nil	nil
+p50417	c4000000000	1000000	69	prefix	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	69	predicate	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	74	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	74	prefix	checked	210266	solved	callback	1775.1097	0	(disc00076 (lambda (v0 v1) (- (* (length v0) (length v0)) (at v0 v1))) xs)	nil	nil
+p50417	c4000000000	1000000	74	predicate	checked	208154	solved	callback	1775.1097	0	(disc00076 (lambda (v0 v1) (- (* (length v0) (length v0)) (at v0 v1))) xs)	nil	nil
+p50417	c4000000000	1000000	82	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	82	prefix	checked	394319	solved	callback	1384.4594	0	(disc00076 (lambda (v0 v1) (+ v1 (* (length v0) (- (at v0 v1) v1)))) xs)	nil	nil
+p50417	c4000000000	1000000	82	predicate	checked	389840	solved	callback	1384.4594	0	(disc00076 (lambda (v0 v1) (+ v1 (* (length v0) (- (at v0 v1) v1)))) xs)	nil	nil
+p50417	c4000000000	1000000	93	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	93	prefix	checked	212934	solved	callback	1334.1097	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (- (length v0) (at v0 v1)))) xs)	nil	nil
+p50417	c4000000000	1000000	93	predicate	checked	211293	solved	callback	1334.1097	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (- (length v0) (at v0 v1)))) xs)	nil	nil
+p50417	c4000000000	1000000	109	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	109	prefix	wrong	221533	solved	callback	802.1098	11	(disc00076 (lambda (v0 v1) (try (/ v1 v1) (+ (disc00037 v0) (length v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	109	predicate	wrong	217195	solved	callback	802.1098	11	(disc00076 (lambda (v0 v1) (try (/ v1 v1) (+ (disc00037 v0) (length v0)))) xs)	nil	nil
+p50417	c4000000000	1000000	122	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	122	prefix	checked	664278	solved	callback	394.52094	0	(disc00076 (lambda (v0 v1) (if (< v1 (at v0 v1)) v1 0)) xs)	nil	nil
+p50417	c4000000000	1000000	122	predicate	checked	663468	solved	callback	394.52094	0	(disc00076 (lambda (v0 v1) (if (< v1 (at v0 v1)) v1 0)) xs)	nil	nil
+p50417	c4000000000	1000000	134	ordinary	miss	1000000	unsolved	hof	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	134	prefix	checked	206075	solved	callback	1232.9761	0	(disc00076 (lambda (v0 v1) (* (* v1 (disc00037 v0)) (disc00037 v0))) xs)	nil	nil
+p50417	c4000000000	1000000	134	predicate	checked	205366	solved	callback	1232.9761	0	(disc00076 (lambda (v0 v1) (* (* v1 (disc00037 v0)) (disc00037 v0))) xs)	nil	nil
+p50417	c4000000000	1000000	142	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	142	prefix	checked	589167	solved	callback	646.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c4000000000	1000000	142	predicate	checked	573879	solved	callback	646.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c4000000000	1000000	145	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	1000000	145	prefix	checked	230430	solved	callback	1503.1097	0	(disc00076 (lambda (v0 v1) (* (+ (at v0 v1) (length v0)) (length v0))) xs)	nil	nil
+p50417	c4000000000	1000000	145	predicate	checked	225824	solved	callback	1503.1097	0	(disc00076 (lambda (v0 v1) (* (+ (at v0 v1) (length v0)) (length v0))) xs)	nil	nil
+p50417	c4000000000	5000000	14	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	14	prefix	checked	4936393	solved	callback	856.12213	0	(disc00076 (lambda (v0 v1) (if (= 1 (at v0 v1)) (- 0 (disc00037 v0)) v1)) xs)	nil	nil
+p50417	c4000000000	5000000	14	predicate	checked	4928609	solved	callback	856.12213	0	(disc00076 (lambda (v0 v1) (if (= 1 (at v0 v1)) (- 0 (disc00037 v0)) v1)) xs)	nil	nil
+p50417	c4000000000	5000000	41	ordinary	miss	5000000	unsolved	scan	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	41	prefix	checked	5000000	solved	scan	1047.2397	0	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 (- (disc00037 xs) v1)))) xs)	nil	nil
+p50417	c4000000000	5000000	41	predicate	checked	5000000	solved	scan	1047.2397	0	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 (- (disc00037 xs) v1)))) xs)	nil	nil
+p50417	c4000000000	5000000	42	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	42	prefix	checked	807981	solved	callback	1468.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	5000000	42	predicate	checked	799703	solved	callback	1468.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c4000000000	5000000	142	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	142	prefix	checked	589167	solved	callback	646.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c4000000000	5000000	142	predicate	checked	573879	solved	callback	646.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c4000000000	5000000	150	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	150	prefix	checked	2154757	solved	callback	1365.3323	0	(disc00076 (lambda (v0 v1) (* (at v0 v1) (+ v1 (+ (at v0 v1) (length v0))))) xs)	nil	nil
+p50417	c4000000000	5000000	150	predicate	checked	2140364	solved	callback	1365.3323	0	(disc00076 (lambda (v0 v1) (* (at v0 v1) (+ v1 (+ (at v0 v1) (length v0))))) xs)	nil	nil
+p50417	c4000000000	5000000	174	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c4000000000	5000000	174	prefix	checked	2087467	solved	callback	1751.3323	0	(disc00076 (lambda (v0 v1) (+ v1 (* (+ v1 1) (* (length v0) (at v0 v1))))) xs)	nil	nil
+p50417	c4000000000	5000000	174	predicate	checked	2072769	solved	callback	1751.3323	0	(disc00076 (lambda (v0 v1) (+ v1 (* (+ v1 1) (* (length v0) (at v0 v1))))) xs)	nil	nil
+p50417	c10000000000	1000000	2	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	2	prefix	checked	713951	solved	callback	1015.1098	0	(disc00076 (lambda (v0 v1) (if (= 0 (at v0 v1)) v1 (length v0))) xs)	nil	nil
+p50417	c10000000000	1000000	2	predicate	checked	611762	solved	callback	1015.1098	0	(disc00076 (lambda (v0 v1) (if (= 0 (at v0 v1)) v1 (length v0))) xs)	nil	nil
+p50417	c10000000000	1000000	6	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	6	prefix	checked	225994	solved	callback	987.52094	0	(disc00076 (lambda (v0 v1) (+ (length v0) (- (at v0 v1) v1))) xs)	nil	nil
+p50417	c10000000000	1000000	6	predicate	checked	224706	solved	callback	987.52094	0	(disc00076 (lambda (v0 v1) (+ (length v0) (- (at v0 v1) v1))) xs)	nil	nil
+p50417	c10000000000	1000000	23	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	23	prefix	checked	1000000	solved	callback	690.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (- (* v2 (length v0)) 1))) xs)	nil	nil
+p50417	c10000000000	1000000	23	predicate	checked	1000000	solved	callback	690.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (- (* v2 (length v0)) 1))) xs)	nil	nil
+p50417	c10000000000	1000000	29	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	29	prefix	checked	1000000	solved	callback	471.10977	0	(disc00076 (lambda (v0 v1) (at v0 (if (< 1 (disc00037 v0)) v1 0))) xs)	nil	nil
+p50417	c10000000000	1000000	29	predicate	checked	1000000	solved	callback	471.10977	0	(disc00076 (lambda (v0 v1) (at v0 (if (< 1 (disc00037 v0)) v1 0))) xs)	nil	nil
+p50417	c10000000000	1000000	34	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	34	prefix	checked	404982	solved	callback	986.52094	0	(disc00076 (lambda (v0 v1) (* v1 (- (at v0 v1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	34	predicate	checked	324226	solved	callback	986.52094	0	(disc00076 (lambda (v0 v1) (* v1 (- (at v0 v1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	35	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	35	prefix	checked	1000000	solved	callback	337.9127	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (- (* v1 v2) 1))) xs)	nil	nil
+p50417	c10000000000	1000000	35	predicate	checked	1000000	solved	callback	337.9127	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (- (* v1 v2) 1))) xs)	nil	nil
+p50417	c10000000000	1000000	42	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	42	prefix	checked	808089	solved	callback	1467.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	42	predicate	checked	799811	solved	callback	1467.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	69	ordinary	wrong	970621	solved	tabulate	235.36247	1	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (if (= (length xs) (disc00037 xs)) (length xs) 1))))	nil	nil
+p50417	c10000000000	1000000	69	prefix	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	69	predicate	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	74	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	74	prefix	checked	210338	solved	callback	1774.1097	0	(disc00076 (lambda (v0 v1) (- (* (length v0) (length v0)) (at v0 v1))) xs)	nil	nil
+p50417	c10000000000	1000000	74	predicate	checked	208226	solved	callback	1774.1097	0	(disc00076 (lambda (v0 v1) (- (* (length v0) (length v0)) (at v0 v1))) xs)	nil	nil
+p50417	c10000000000	1000000	79	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	79	prefix	checked	1000000	solved	callback	421.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (try (/ 0 (disc00037 v0)) v1))) xs)	nil	nil
+p50417	c10000000000	1000000	79	predicate	checked	1000000	solved	callback	421.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (try (/ 0 (disc00037 v0)) v1))) xs)	nil	nil
+p50417	c10000000000	1000000	82	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	82	prefix	checked	394461	solved	callback	1383.4594	0	(disc00076 (lambda (v0 v1) (+ v1 (* (length v0) (- (at v0 v1) v1)))) xs)	nil	nil
+p50417	c10000000000	1000000	82	predicate	checked	389912	solved	callback	1383.4594	0	(disc00076 (lambda (v0 v1) (+ v1 (* (length v0) (- (at v0 v1) v1)))) xs)	nil	nil
+p50417	c10000000000	1000000	93	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	93	prefix	checked	213006	solved	callback	1333.1097	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (- (length v0) (at v0 v1)))) xs)	nil	nil
+p50417	c10000000000	1000000	93	predicate	checked	211365	solved	callback	1333.1097	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (- (length v0) (at v0 v1)))) xs)	nil	nil
+p50417	c10000000000	1000000	109	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	109	prefix	wrong	221677	solved	callback	801.1098	11	(disc00076 (lambda (v0 v1) (try (/ v1 v1) (+ (disc00037 v0) (length v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	109	predicate	wrong	217343	solved	callback	801.1098	11	(disc00076 (lambda (v0 v1) (try (/ v1 v1) (+ (disc00037 v0) (length v0)))) xs)	nil	nil
+p50417	c10000000000	1000000	111	ordinary	checked	708993	solved	hof	179.93349	0	(disc00160 (lambda (v0 v1 v2) (if (< v2 1) (< v1 v1) (< v2 v1))) xs)	nil	nil
+p50417	c10000000000	1000000	111	prefix	miss	347529	underdetermined	callback	179.13422	0	(disc00160 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	12	(disc00160 (lambda (v0 v1 v2) (< 1 (* (- v1 v2) v2))) xs)
+p50417	c10000000000	1000000	111	predicate	miss	346573	underdetermined	callback	179.13422	0	(disc00160 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	12	(disc00160 (lambda (v0 v1 v2) (< 1 (* (- v1 v2) v2))) xs)
+p50417	c10000000000	1000000	122	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	122	prefix	checked	664378	solved	callback	393.52094	0	(disc00076 (lambda (v0 v1) (if (< v1 (at v0 v1)) v1 0)) xs)	nil	nil
+p50417	c10000000000	1000000	122	predicate	checked	663568	solved	callback	393.52094	0	(disc00076 (lambda (v0 v1) (if (< v1 (at v0 v1)) v1 0)) xs)	nil	nil
+p50417	c10000000000	1000000	123	ordinary	checked	733530	solved	hof	671.5223	0	(disc00160 (lambda (v0 v1 v2) (if (= v2 1) (< v1 v2) (< 0 v2))) xs)	nil	nil
+p50417	c10000000000	1000000	123	prefix	miss	727636	underdetermined	callback	668.9127	0	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	14	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+p50417	c10000000000	1000000	123	predicate	miss	727064	underdetermined	callback	668.9127	0	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	14	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+p50417	c10000000000	1000000	134	ordinary	miss	1000000	unsolved	hof	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	134	prefix	checked	206166	solved	callback	1231.9761	0	(disc00076 (lambda (v0 v1) (* (* v1 (disc00037 v0)) (disc00037 v0))) xs)	nil	nil
+p50417	c10000000000	1000000	134	predicate	checked	205457	solved	callback	1231.9761	0	(disc00076 (lambda (v0 v1) (* (* v1 (disc00037 v0)) (disc00037 v0))) xs)	nil	nil
+p50417	c10000000000	1000000	142	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	142	prefix	checked	589311	solved	callback	645.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c10000000000	1000000	142	predicate	checked	574023	solved	callback	645.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c10000000000	1000000	145	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	145	prefix	checked	230574	solved	callback	1502.1097	0	(disc00076 (lambda (v0 v1) (* (+ (at v0 v1) (length v0)) (length v0))) xs)	nil	nil
+p50417	c10000000000	1000000	145	predicate	checked	225968	solved	callback	1502.1097	0	(disc00076 (lambda (v0 v1) (* (+ (at v0 v1) (length v0)) (length v0))) xs)	nil	nil
+p50417	c10000000000	1000000	163	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	163	prefix	checked	1000000	solved	callback	766.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil	nil
+p50417	c10000000000	1000000	163	predicate	checked	1000000	solved	callback	766.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil	nil
+p50417	c10000000000	1000000	191	ordinary	miss	1000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	1000000	191	prefix	checked	1000000	solved	callback	371.9127	0	(disc00160 (lambda (v0 v1 v2) (< 0 (try (/ (disc00037 v0) v1) 1))) xs)	nil	nil
+p50417	c10000000000	1000000	191	predicate	checked	1000000	solved	callback	371.9127	0	(disc00160 (lambda (v0 v1 v2) (< 0 (try (/ (disc00037 v0) v1) 1))) xs)	nil	nil
+p50417	c10000000000	5000000	14	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	14	prefix	checked	4936543	solved	callback	855.12213	0	(disc00076 (lambda (v0 v1) (if (= 1 (at v0 v1)) (- 0 (disc00037 v0)) v1)) xs)	nil	nil
+p50417	c10000000000	5000000	14	predicate	checked	4928759	solved	callback	855.12213	0	(disc00076 (lambda (v0 v1) (if (= 1 (at v0 v1)) (- 0 (disc00037 v0)) v1)) xs)	nil	nil
+p50417	c10000000000	5000000	23	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	23	prefix	checked	2112991	solved	callback	690.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (- (* v2 (length v0)) 1))) xs)	nil	nil
+p50417	c10000000000	5000000	23	predicate	checked	2108969	solved	callback	690.9127	0	(disc00160 (lambda (v0 v1 v2) (< v1 (- (* v2 (length v0)) 1))) xs)	nil	nil
+p50417	c10000000000	5000000	35	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	35	prefix	checked	2044503	solved	callback	337.9127	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (- (* v1 v2) 1))) xs)	nil	nil
+p50417	c10000000000	5000000	35	predicate	checked	2028685	solved	callback	337.9127	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (- (* v1 v2) 1))) xs)	nil	nil
+p50417	c10000000000	5000000	41	ordinary	miss	5000000	unsolved	scan	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	41	prefix	checked	5000000	solved	scan	1047.2397	0	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 (- (disc00037 xs) v1)))) xs)	nil	nil
+p50417	c10000000000	5000000	41	predicate	checked	5000000	solved	scan	1047.2397	0	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 (- (disc00037 xs) v1)))) xs)	nil	nil
+p50417	c10000000000	5000000	42	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	42	prefix	checked	808089	solved	callback	1467.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	5000000	42	predicate	checked	799811	solved	callback	1467.1222	0	(disc00076 (lambda (v0 v1) (* (disc00037 v0) (* (- (at v0 v1) 1) (disc00037 v0)))) xs)	nil	nil
+p50417	c10000000000	5000000	59	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	59	prefix	checked	4383266	solved	callback	511.92102	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (* v2 (length v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	59	predicate	checked	4366444	solved	callback	511.92102	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (* v2 (length v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	91	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	91	prefix	wrong	5000000	solved	callback	335.92102	6	(disc00160 (lambda (v0 v1 v2) (< v1 (/ (- (disc00037 v0) v1) (length v0)))) xs)	nil	nil
+p50417	c10000000000	5000000	91	predicate	wrong	5000000	solved	callback	335.92102	6	(disc00160 (lambda (v0 v1 v2) (< v1 (/ (- (disc00037 v0) v1) (length v0)))) xs)	nil	nil
+p50417	c10000000000	5000000	99	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	99	prefix	checked	4311113	solved	callback	561.921	0	(disc00160 (lambda (v0 v1 v2) (< (* v1 v2) (+ v2 (+ 1 1)))) xs)	nil	nil
+p50417	c10000000000	5000000	99	predicate	checked	4310284	solved	callback	561.921	0	(disc00160 (lambda (v0 v1 v2) (< (* v1 v2) (+ v2 (+ 1 1)))) xs)	nil	nil
+p50417	c10000000000	5000000	103	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	103	prefix	checked	5000000	solved	callback	284.92102	0	(disc00160 (lambda (v0 v1 v2) (< (length v0) (+ v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	103	predicate	checked	5000000	solved	callback	284.92102	0	(disc00160 (lambda (v0 v1 v2) (< (length v0) (+ v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	107	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	107	prefix	checked	4956495	solved	callback	609.921	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	107	predicate	checked	4930063	solved	callback	609.921	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	123	ordinary	checked	1733527	solved	hof	671.5223	0	(disc00160 (lambda (v0 v1 v2) (if (= v2 1) (< v1 v2) (< 0 v2))) xs)	nil	nil
+p50417	c10000000000	5000000	123	prefix	miss	1227636	underdetermined	callback	668.9127	0	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	14	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+p50417	c10000000000	5000000	123	predicate	miss	1227064	underdetermined	callback	668.9127	0	(disc00160 (lambda (v0 v1 v2) (< (if (< 0 v1) 1 0) v2)) xs)	14	(disc00160 (lambda (v0 v1 v2) (< (if (< 1 v1) 1 0) v2)) xs)
+p50417	c10000000000	5000000	139	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	139	prefix	checked	5000000	solved	callback	417.92102	0	(disc00160 (lambda (v0 v1 v2) (< (* (disc00037 v0) (length v0)) (* v1 v2))) xs)	nil	nil
+p50417	c10000000000	5000000	139	predicate	checked	5000000	solved	callback	417.92102	0	(disc00160 (lambda (v0 v1 v2) (< (* (disc00037 v0) (length v0)) (* v1 v2))) xs)	nil	nil
+p50417	c10000000000	5000000	142	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	142	prefix	checked	589311	solved	callback	645.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c10000000000	5000000	142	predicate	checked	574023	solved	callback	645.4593	0	(disc00076 (lambda (v0 v1) (if (= (at v0 v1) (disc00037 v0)) (disc00037 v0) v1)) xs)	nil	nil
+p50417	c10000000000	5000000	150	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	150	prefix	checked	2154847	solved	callback	1364.3323	0	(disc00076 (lambda (v0 v1) (* (at v0 v1) (+ v1 (+ (at v0 v1) (length v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	150	predicate	checked	2140454	solved	callback	1364.3323	0	(disc00076 (lambda (v0 v1) (* (at v0 v1) (+ v1 (+ (at v0 v1) (length v0))))) xs)	nil	nil
+p50417	c10000000000	5000000	174	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	174	prefix	checked	2087557	solved	callback	1750.3323	0	(disc00076 (lambda (v0 v1) (+ v1 (* (+ v1 1) (* (length v0) (at v0 v1))))) xs)	nil	nil
+p50417	c10000000000	5000000	174	predicate	checked	2072859	solved	callback	1750.3323	0	(disc00076 (lambda (v0 v1) (+ v1 (* (+ v1 1) (* (length v0) (at v0 v1))))) xs)	nil	nil
+p50417	c10000000000	5000000	175	ordinary	miss	5000000	unsolved	nil	nil	nil	nil	nil	nil
+p50417	c10000000000	5000000	175	prefix	checked	5000000	solved	callback	603.46216	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* (- v1 1) (- v1 1)))) xs)	nil	nil
+p50417	c10000000000	5000000	175	predicate	checked	5000000	solved	callback	603.46216	0	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* (- v1 1) (- v1 1)))) xs)	nil	nil

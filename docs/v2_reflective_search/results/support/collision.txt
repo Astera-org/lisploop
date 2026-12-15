@@ -1,0 +1,25 @@
+Minimum over training supports 5659/21890, 18508 cells.
+ Learning 270403 cells, 5 ground definitions
+1darc-xfer 900 tasks, 900 original, 700 density, 700 both (77.78%), 140988 extra cells.
+eclist 217 tasks, 202 original, 25 density, 24 both (11.06%), 23866 extra cells.
+lf250 250 tasks, 215 original, 1 density, 0 both (0.00%), 28002 extra cells.
+
+286.20 elapsed seconds
+1darc-xfer 700/900 screen on. Sound, wrong, search, charged
+never (176, 27, 13931315564, 13940977237) always (282, 17, 12198042694, 12697041032) screen (239, 27, 12685346621, 12981776862) losses []
+  sound placebo mean 258.408 range95 [250, 266] fraction at least as good 1.00000
+  wrong placebo mean 19.222 range95 [16, 23] fraction at least as good 1.00000
+  search placebo mean 12583949940.534 range95 [12447686397, 12726110914] fraction at least as good 0.91951
+  charged placebo mean 12974079516.337 range95 [12862351919, 13090517270] fraction at least as good 0.55734
+eclist 25/217 screen on. Sound, wrong, search, charged
+never (169, 7, 1334018838, 1338291566) always (165, 8, 1392442779, 1397297886) screen (169, 7, 1334348875, 1338621603) losses []
+  sound placebo mean 168.543 range95 [167, 169] fraction at least as good 0.61074
+  wrong placebo mean 7.111 range95 [6, 8] fraction at least as good 0.80612
+  search placebo mean 1340840333.020 range95 [1302990651, 1370567852] fraction at least as good 0.30127
+  charged placebo mean 1345179676.464 range95 [1307291464, 1374933305] fraction at least as good 0.29957
+lf250 1/250 screen on. Sound, wrong, search, charged
+never (127, 6, 6345716355, 6351823372) always (112, 11, 6538747078, 6549069012) screen (127, 6, 6345716355, 6351823372) losses []
+  sound placebo mean 126.943 range95 [126, 127] fraction at least as good 0.93361
+  wrong placebo mean 6.019 range95 [6, 6] fraction at least as good 0.97560
+  search placebo mean 6346489213.297 range95 [6344041538, 6356112421] fraction at least as good 0.52255
+  charged placebo mean 6352612655.830 range95 [6350403335, 6362219644] fraction at least as good 0.52255

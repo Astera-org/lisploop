@@ -1,0 +1,1187 @@
+panel	suite	i	method	base	before	after	labels	prior	returned
+extra	last	10	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (try (at xs (- (length xs) 1)) 1)) (try (mod 1 (- 1 (at xs 1))) 1) (- 0 (at xs (- (length xs) 1))))	none
+extra	last	23	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 0 (try (at xs (- (length xs) 1)) 0)) (- 1 (try (at xs 0) 1)) (* (+ 1 1) (at xs (- (length xs) 1))))	none
+extra	last	27	cold-counterexample	cold-off	sound	budget	0	(try (at (where (length xs) (lambda (v0) (< 0 (try (at xs (- (length xs) v0)) v0)))) 0) (length xs))	none
+extra	last	33	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 0 (try (at xs (- (length xs) 1)) 1)) (+ 1 1) (try (at xs (- (length xs) 1)) 0))	none
+extra	last	38	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (- 0 (at xs (/ (length xs) (+ 1 1)))) (try (+ 1 (at xs (- (length xs) 1))) 0))	none
+extra	last	47	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 0 (try (at xs (/ 1 (length xs))) 0)) (mod 1 (+ 1 (- 1 (length xs)))) (at xs (- (length xs) 1)))	none
+extra	last	56	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (try (/ 1 (at xs 0)) (+ 1 1)) (try (- (at xs (- (length xs) 1)) 1) 1))	none
+extra	last	62	cold-counterexample	cold-off	impostor	unsolved	1	(fold 1 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< v0 1))))	none
+extra	last	67	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold 1 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(fold 1 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	71	cold-counterexample	cold-off	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (- (if (= v0 0) 1 v1) v0)) xs)
+extra	last	86	cold-counterexample	cold-off	impostor	budget	0	(if (< 0 (try (at xs (- 1 (at xs 0))) 1)) (- 0 (try (at xs (- (length xs) 1)) 0)) 1)	none
+extra	last	96	cold-counterexample	cold-off	impostor	sound	1	(if (= 0 (try (at xs 0) 0)) (+ (length xs) (length xs)) (+ (at xs 0) (at xs 0)))	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	97	cold-counterexample	cold-off	impostor	budget	0	(if (< 0 (try (at xs (- (at xs 1) 1)) 1)) (try (at xs (- (length xs) 1)) 1) (+ (length xs) (at xs (/ 1 (at xs 1)))))	none
+extra	last	103	cold-counterexample	cold-off	impostor	unsolved	3	(if (< 1 (- (length xs) 1)) (- 0 (at xs (- (length xs) 1))) (- 0 (length xs)))	none
+extra	last	117	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (/ (- (length xs) 1) (+ 1 1))) (mod (at xs 1) (at xs (- (length xs) 1))) (try (+ 1 (at xs (- (length xs) 1))) 0))	none
+extra	last	133	cold-counterexample	cold-off	impostor	sound	2	(if (< 1 (- (length xs) 1)) 0 (- 1 (length xs)))	(fold 1 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	cold-counterexample	cold-off	impostor	sound	1	(fold 0 (lambda (v0 v1) (try (mod v0 v1) 1)) xs)	(fold 0 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	cold-counterexample	cold-off	impostor	sound	1	(fold 0 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)	(fold 0 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	cold-counterexample	cold-off	impostor	sound	1	(fold 0 (lambda (v0 v1) (try (/ 1 v1) (+ v0 v0))) xs)	(fold 0 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	trace	66	cold-counterexample	cold-off	impostor	budget	0	(tabulate (length xs) (lambda (v0) (if (= v0 (- (at xs v0) 1)) 1 (+ (at xs v0) (at xs v0)))))	none
+extra	trace	67	cold-counterexample	cold-off	impostor	sound	1	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 1)) xs)	(scan 1 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	cold-counterexample	cold-off	impostor	sound	1	(scan 1 (lambda (v0 v1) (if (= v0 v1) (+ v0 v0) (- 0 v0))) xs)	(scan 1 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	cold-counterexample	cold-off	impostor	sound	1	(length xs)	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	cold-counterexample	cold-off	impostor	sound	2	y	(if (= y (length xs)) 0 y)
+pairs	call	86	cold-counterexample	cold-off	impostor	sound	2	(length xs)	(if (< y (length xs)) (length xs) 1)
+pairs	call	87	cold-counterexample	cold-off	impostor	underdetermined	1	y	none
+pairs	call	88	cold-counterexample	cold-off	impostor	sound	1	y	(if (= 0 (at xs 0)) 0 y)
+pairs	call	90	cold-counterexample	cold-off	impostor	unsolved	1	(if (< (* y (at xs 0)) 1) y 0)	none
+pairs	call	93	cold-counterexample	cold-off	impostor	sound	2	1	(if (< (length xs) y) y 1)
+pairs	call	96	cold-counterexample	cold-off	impostor	sound	1	(length xs)	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	cold-counterexample	cold-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 0 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	88	cold-counterexample	cold-off	impostor	budget	1	xs	none
+pairs	each	95	cold-counterexample	cold-off	impostor	sound	1	xs	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	cold-counterexample	cold-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) 1 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	65	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 0 (at xs 1)) (/ 1 (+ 1 (at xs 1))) (- (length xs) 1))	none
+pairs	fold	66	cold-counterexample	cold-off	impostor	sound	1	(if (= 0 (at xs 1)) 0 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	67	cold-counterexample	cold-off	impostor	unsolved	2	(if (= 0 (at xs 1)) 0 (length xs))	none
+pairs	fold	73	cold-counterexample	cold-off	impostor	sound	4	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	74	cold-counterexample	cold-off	impostor	unsolved	2	(* (/ 1 (- (length xs) 1)) 2)	none
+pairs	fold	77	cold-counterexample	cold-off	impostor	unsolved	3	(if (= 0 (at xs 1)) 1 (length xs))	none
+pairs	fold	80	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 0)) 1 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	81	cold-counterexample	cold-off	impostor	unsolved	2	(at xs (+ (length xs) -1))	none
+pairs	fold	82	cold-counterexample	cold-off	impostor	unsolved	3	1	none
+pairs	fold	87	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 0)) 1 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	88	cold-counterexample	cold-off	impostor	sound	1	(if (= 0 (at xs 1)) 0 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	90	cold-counterexample	cold-off	impostor	unsolved	2	(if (< (at xs (- (length xs) 1)) 1) 0 (at xs (- (length xs) 1)))	none
+pairs	fold	93	cold-counterexample	cold-off	impostor	sound	2	(if (< 1 (at xs (- (length xs) 1))) (at xs (- (length xs) 1)) 1)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	last	114	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (try (/ (at xs 0) (length xs)) 1)) (+ (length xs) (try (at xs 1) 1)) (+ 1 (/ (at xs 0) (length xs))))	none
+recurrences	last	127	cold-counterexample	cold-off	impostor	unsolved	1	(fold 0 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+recurrences	trace	127	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+selectors	last	1	cold-counterexample	cold-off	impostor	sound	2	(at xs (+ (length xs) -1))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	last	3	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 1)) 0 (at xs 0))	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+selectors	last	4	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	5	cold-counterexample	cold-off	impostor	unsolved	2	(if (< (at xs (- (length xs) 1)) 0) (at xs (- (length xs) 1)) (/ (at xs (+ 1 1)) (at xs 0)))	none
+selectors	last	8	cold-counterexample	cold-off	impostor	budget	3	(at xs (+ (length xs) -1))	none
+selectors	last	9	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+selectors	last	13	cold-counterexample	cold-off	impostor	budget	2	(if (= 1 (at xs 1)) 1 (at xs (- (length xs) 1)))	none
+selectors	last	15	cold-counterexample	cold-off	impostor	sound	2	(if (= 1 (at xs 1)) 1 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+selectors	last	16	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 1)) 1 (at xs (- (length xs) 1)))	(fold (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	last	21	cold-counterexample	cold-off	underdetermined-with-a-fit	impostor	1	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) v0))) 0))	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+selectors	last	25	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v0 v1)) xs)
+selectors	last	27	cold-counterexample	cold-off	impostor	sound	1	(if (< (at xs 1) (length xs)) (at xs (- (length xs) 1)) (at xs (- (at xs 1) (+ 1 1))))	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- v0 v1)) v0 v1)) xs)
+selectors	last	31	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	2	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)
+selectors	last	33	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 1)) 0 (at xs 1))	(fold (at xs 1) (lambda (v0 v1) (if (= (* v0 v1) 0) v1 v0)) xs)
+selectors	last	35	cold-counterexample	cold-off	impostor	unsolved	1	(fold (at xs 1) (lambda (v0 v1) (if (< (/ v1 v0) v0) v0 v1)) xs)	none
+selectors	last	36	cold-counterexample	cold-off	underdetermined-with-a-fit	impostor	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ v1 v1)) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ v1 v1)) v0 v1)) xs)
+selectors	last	38	cold-counterexample	cold-off	impostor	sound	1	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 0)))))	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	42	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+selectors	last	45	cold-counterexample	cold-off	impostor	sound	1	(if (= 1 (at xs 1)) 0 (at xs 1))	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+selectors	last	49	cold-counterexample	cold-off	impostor	underdetermined	4	(if (= 1 (at xs 1)) 1 (at xs (- (length xs) 1)))	none
+selectors	last	50	cold-counterexample	cold-off	impostor	unsolved	1	(at xs 1)	none
+selectors	last	52	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	last	53	cold-counterexample	cold-off	impostor	unsolved	3	(at xs (+ (length xs) -1))	none
+selectors	last	54	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+selectors	last	57	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)
+selectors	last	58	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)	(fold (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	65	cold-counterexample	cold-off	impostor	unsolved	1	(if (= 1 (at xs 0)) (length xs) (at xs 0))	none
+selectors	last	66	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	2	(fold (at xs 0) (lambda (v0 v1) (if (< (length xs) v1) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< (- (length xs) v0) v1) v0 v1)) xs)
+selectors	last	67	cold-counterexample	cold-off	impostor	budget	0	(fold (at xs 0) (lambda (v0 v1) (if (< (* v1 (length xs)) v0) v0 v1)) xs)	none
+selectors	last	68	cold-counterexample	cold-off	impostor	unsolved	3	(if (= 0 (+ 1 (at xs 1))) (+ 1 (length xs)) (at xs (- (length xs) 1)))	none
+selectors	last	70	cold-counterexample	cold-off	impostor	unsolved	1	(if (< 1 (mod (+ 1 (at xs 0)) (length xs))) (at xs (mod (/ 1 (at xs 1)) (length xs))) (at xs (mod (at xs 0) (- (length xs) 1))))	none
+selectors	last	73	cold-counterexample	cold-off	impostor	unsolved	1	(at xs 0)	none
+selectors	last	74	cold-counterexample	cold-off	impostor	budget	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)	none
+selectors	last	77	cold-counterexample	cold-off	impostor	unsolved	1	(if (= (length xs) (at xs 1)) (length xs) (at xs 0))	none
+selectors	last	81	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 1) v1 v0)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 (length xs))) v0 v1)) xs)
+selectors	last	82	cold-counterexample	cold-off	impostor	budget	2	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 0)))))	none
+selectors	last	84	cold-counterexample	cold-off	impostor	budget	1	(if (= 0 (+ 1 (at xs 1))) (at xs (- (length xs) (+ 1 1))) (at xs (- (length xs) 1)))	none
+selectors	last	88	cold-counterexample	cold-off	sound	budget	0	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- (length xs) v1)) v0 v1)) xs)	none
+selectors	last	90	cold-counterexample	cold-off	sound	budget	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 (+ v1 (length xs))) v1 v0)) xs)	none
+selectors	last	95	cold-counterexample	cold-off	sound	budget	0	(fold (at xs 0) (lambda (v0 v1) (if (< (length xs) (* v0 v1)) v1 v0)) xs)	none
+selectors	last	96	cold-counterexample	cold-off	impostor	unsolved	2	(at xs (+ (length xs) -1))	none
+selectors	last	98	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	2	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)	(fold 0 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	113	cold-counterexample	cold-off	impostor	sound	1	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) 1)))))	(fold 0 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	114	cold-counterexample	cold-off	impostor	unsolved	2	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 1)) v1 v0)) xs)	none
+selectors	last	128	cold-counterexample	cold-off	impostor	unsolved	1	(if (< (at xs 0) (- 1 (at xs 1))) (at xs (+ 1 (/ (at xs 0) (length xs)))) (try (at xs (at xs 0)) 0))	none
+selectors	trace	1	cold-counterexample	cold-off	impostor	sound	1	xs	(scan 1 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(scan (- 0 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)	(scan (- 0 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	trace	6	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (if (= v0 (- 0 v1)) v0 v1)) xs)	none
+selectors	trace	13	cold-counterexample	cold-off	impostor	sound	1	(scan 0 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)
+selectors	trace	17	cold-counterexample	cold-off	impostor	sound	1	(scan 0 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	(scan 0 (lambda (v0 v1) (if (= v1 (* v0 v1)) v0 v1)) xs)
+selectors	trace	18	cold-counterexample	cold-off	impostor	budget	1	(scan (- 0 1) (lambda (v0 v1) (if (= v0 (- v1 1)) v0 v1)) xs)	none
+selectors	trace	20	cold-counterexample	cold-off	impostor	sound	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	(scan 0 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)
+selectors	trace	26	cold-counterexample	cold-off	impostor	sound	1	(scan 0 (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+selectors	trace	33	cold-counterexample	cold-off	impostor	budget	1	(scan (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)	none
+selectors	trace	42	cold-counterexample	cold-off	impostor	unsolved	1	(scan (at xs 1) (lambda (v0 v1) (if (< 0 (* v0 v1)) v1 v0)) xs)	none
+selectors	trace	49	cold-counterexample	cold-off	impostor	budget	1	(scan 1 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)	none
+selectors	trace	50	cold-counterexample	cold-off	impostor	unsolved	2	(tabulate (length xs) (lambda (v0) (at xs 1)))	none
+selectors	trace	52	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	trace	57	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)	(scan (at xs 1) (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+selectors	trace	58	cold-counterexample	cold-off	underdetermined-with-a-fit	sound	1	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	trace	73	cold-counterexample	cold-off	impostor	unsolved	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	none
+selectors	trace	74	cold-counterexample	cold-off	impostor	unsolved	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)	none
+selectors	trace	77	cold-counterexample	cold-off	impostor	unsolved	2	(tabulate (length xs) (lambda (v0) (if (< 1 v0) (if (= (length xs) (at xs 1)) (length xs) (at xs 0)) (if (= (length xs) (at xs v0)) (length xs) (at xs 0)))))	none
+selectors	trace	87	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (if (= v1 (* v0 v0)) v0 v1)) xs)	none
+selectors	trace	89	cold-counterexample	cold-off	impostor	unsolved	1	(scan 1 (lambda (v0 v1) (if (= v1 (/ 1 v0)) v0 v1)) xs)	none
+selectors	trace	97	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (if (< (* v0 v0) v1) v1 v0)) xs)	none
+selectors	trace	105	cold-counterexample	cold-off	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) (+ v0 (/ 0 v1)) v1)) xs)	none
+selectors	trace	107	cold-counterexample	cold-off	impostor	sound	1	(scan 0 (lambda (v0 v1) (try (/ v0 (+ v1 1)) v1)) xs)	(scan 0 (lambda (v0 v1) (if (= v0 (+ v1 1)) v1 v0)) xs)
+selectors	trace	112	cold-counterexample	cold-off	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 0 1)) (+ v1 (/ 0 v1)) v0)) xs)	none
+selectors	trace	117	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)	none
+selectors	trace	121	cold-counterexample	cold-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (if (< (* v0 v0) v1) v0 v1)) xs)	none
+extra	last	18	cold-counterexample	cold-single	refuted	impostor	1	none	(try (at (where (length xs) (lambda (v0) (< 0 (at xs (- (length xs) (+ v0 1)))))) 0) 1)
+extra	last	67	cold-counterexample	cold-single	refuted	sound	1	none	(fold 1 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	96	cold-counterexample	cold-single	refuted	sound	1	none	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	133	cold-counterexample	cold-single	refuted	sound	2	none	(fold 1 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	trace	67	cold-counterexample	cold-single	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	cold-counterexample	cold-single	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	cold-counterexample	cold-single	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	cold-counterexample	cold-single	refuted	sound	2	none	(if (= y (length xs)) 0 y)
+pairs	call	86	cold-counterexample	cold-single	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	cold-counterexample	cold-single	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	cold-counterexample	cold-single	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	cold-counterexample	cold-single	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	95	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	66	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	73	cold-counterexample	cold-single	refuted	sound	4	none	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	80	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	87	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	88	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	93	cold-counterexample	cold-single	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	1	cold-counterexample	cold-single	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	last	3	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+selectors	last	4	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	6	cold-counterexample	cold-single	refuted	impostor	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	last	9	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+selectors	last	15	cold-counterexample	cold-single	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+selectors	last	16	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	last	21	cold-counterexample	cold-single	refuted	impostor	1	none	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+selectors	last	25	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v0 v1)) xs)
+selectors	last	27	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- v0 v1)) v0 v1)) xs)
+selectors	last	31	cold-counterexample	cold-single	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)
+selectors	last	33	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (= (* v0 v1) 0) v1 v0)) xs)
+selectors	last	36	cold-counterexample	cold-single	refuted	impostor	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ v1 v1)) v0 v1)) xs)
+selectors	last	38	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	40	cold-counterexample	cold-single	refuted	impostor	2	none	(if (= 0 (at xs 1)) (at xs 0) (at xs 1))
+selectors	last	42	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+selectors	last	45	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)
+selectors	last	52	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	last	54	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+selectors	last	57	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)
+selectors	last	58	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	66	cold-counterexample	cold-single	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (< (- (length xs) v0) v1) v0 v1)) xs)
+selectors	last	81	cold-counterexample	cold-single	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 (length xs))) v0 v1)) xs)
+selectors	last	98	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	cold-counterexample	cold-single	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	113	cold-counterexample	cold-single	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	trace	1	cold-counterexample	cold-single	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	cold-counterexample	cold-single	refuted	sound	1	none	(scan (- 0 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	trace	13	cold-counterexample	cold-single	refuted	sound	1	none	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)
+selectors	trace	17	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (* v0 v1)) v0 v1)) xs)
+selectors	trace	20	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)
+selectors	trace	26	cold-counterexample	cold-single	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)
+selectors	trace	40	cold-counterexample	cold-single	refuted	impostor	1	none	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 1)) (at xs 0) (at xs 1)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))
+selectors	trace	52	cold-counterexample	cold-single	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	trace	57	cold-counterexample	cold-single	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+selectors	trace	58	cold-counterexample	cold-single	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	trace	107	cold-counterexample	cold-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v0 (+ v1 1)) v1 v0)) xs)
+extra	last	18	cold-counterexample	cold-sequential	budget	impostor	1	none	(try (at (where (length xs) (lambda (v0) (< 0 (at xs (- (length xs) (+ v0 1)))))) 0) 1)
+extra	last	133	cold-counterexample	cold-sequential	refuted	sound	2	none	(fold 1 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	cold-counterexample	cold-sequential	unsolved	sound	1	none	(fold 0 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	trace	113	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	cold-counterexample	cold-sequential	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	cold-counterexample	cold-sequential	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	cold-counterexample	cold-sequential	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	cold-counterexample	cold-sequential	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	cold-counterexample	cold-sequential	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	fold	73	cold-counterexample	cold-sequential	refuted	sound	4	none	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	80	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	88	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	93	cold-counterexample	cold-sequential	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	1	cold-counterexample	cold-sequential	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	last	4	cold-counterexample	cold-sequential	budget	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	9	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+selectors	last	21	cold-counterexample	cold-sequential	sound	impostor	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+selectors	last	36	cold-counterexample	cold-sequential	refuted	impostor	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ v1 v1)) v0 v1)) xs)
+selectors	last	38	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	40	cold-counterexample	cold-sequential	refuted	impostor	2	none	(if (= 0 (at xs 1)) (at xs 0) (at xs 1))
+selectors	last	54	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< (* v0 v1) 1) v1 v0)) xs)
+selectors	last	66	cold-counterexample	cold-sequential	budget	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (< (- (length xs) v0) v1) v0 v1)) xs)
+selectors	last	81	cold-counterexample	cold-sequential	underdetermined	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 (length xs))) v0 v1)) xs)
+selectors	last	103	cold-counterexample	cold-sequential	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	113	cold-counterexample	cold-sequential	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	trace	13	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)
+selectors	trace	17	cold-counterexample	cold-sequential	budget	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (* v0 v1)) v0 v1)) xs)
+selectors	trace	20	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)
+selectors	trace	40	cold-counterexample	cold-sequential	refuted	impostor	1	none	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 1)) (at xs 0) (at xs 1)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))
+selectors	trace	52	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	trace	57	cold-counterexample	cold-sequential	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+selectors	trace	107	cold-counterexample	cold-sequential	budget	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v0 (+ v1 1)) v1 v0)) xs)
+extra	last	5	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (if (= 1 v1) (* v0 v0) v1)) xs)
+extra	last	7	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (if (< v1 1) (- 0 v0) v1)) xs)
+extra	last	18	cold-counterexample	cold-first	budget	impostor	1	none	(try (at (where (length xs) (lambda (v0) (< 0 (at xs (- (length xs) (+ v0 1)))))) 0) 1)
+extra	last	23	cold-counterexample	cold-first	sound	unsolved	1	(fold 0 (lambda (v0 v1) (+ v1 (if (= 0 v1) v0 v1))) xs)	none
+extra	last	31	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (- v0 (if (= v1 1) v0 v1))) xs)	none
+extra	last	44	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (if (< 1 v1) (+ v1 1) v0)) xs)	none
+extra	last	46	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (+ v1 (if (= v1 1) v0 v1))) xs)	none
+extra	last	52	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (+ v0 (if (< 1 v1) 0 v0))) xs)
+extra	last	53	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)
+extra	last	60	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (- v1 (if (= 0 v1) v1 v0))) xs)
+extra	last	65	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (- v1 (if (= v0 v1) 1 0))) xs)
+extra	last	70	cold-counterexample	cold-first	refuted	sound	0	none	(fold 1 (lambda (v0 v1) (if (< v0 1) 0 v1)) xs)
+extra	last	74	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (if (= v0 1) (- 0 v0) v1)) xs)
+extra	last	85	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) 1 (- v0 v1))) xs)	none
+extra	last	93	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (- v0 (if (= v0 1) 0 v1))) xs)	none
+extra	last	94	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+extra	last	98	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (+ v1 (if (< v0 0) 0 v1))) xs)	none
+extra	last	100	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (if (< v0 v1) (* v0 v1) 1)) xs)
+extra	last	106	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (if (< v0 1) (+ v0 v0) v1)) xs)
+extra	last	115	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (if (< v0 v1) v1 (- v0 v1))) xs)
+extra	last	122	cold-counterexample	cold-first	unsolved	impostor	0	none	(fold 0 (lambda (v0 v1) (* v1 (if (= v0 v1) v0 1))) xs)
+extra	last	123	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (if (= v0 1) v1 (+ v0 1))) xs)
+extra	last	133	cold-counterexample	cold-first	refuted	sound	2	none	(fold 1 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	cold-counterexample	cold-first	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	cold-counterexample	cold-first	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	trace	66	cold-counterexample	cold-first	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)	none
+extra	trace	102	cold-counterexample	cold-first	unsolved	sound	0	none	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 1)) (+ v0 (+ v0 v1)))) xs)
+extra	trace	113	cold-counterexample	cold-first	refuted	sound	1	none	(scan 1 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	cold-counterexample	cold-first	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	cold-counterexample	cold-first	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	cold-counterexample	cold-first	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	cold-counterexample	cold-first	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	cold-counterexample	cold-first	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	cold-counterexample	cold-first	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	84	cold-counterexample	cold-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v1 (- 1 (length xs))) 0 (- 1 (length xs)))) xs)
+pairs	each	87	cold-counterexample	cold-first	budget	sound	0	none	(scan 1 (lambda (v0 v1) (if (= 1 (at xs 0)) v0 v1)) xs)
+pairs	fold	7	cold-counterexample	cold-first	unsolved	sound	0	none	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)
+pairs	fold	73	cold-counterexample	cold-first	refuted	sound	4	none	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	80	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)
+pairs	fold	88	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+pairs	fold	93	cold-counterexample	cold-first	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	last	84	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	none
+recurrences	last	93	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 1)))) xs)	none
+recurrences	last	114	cold-counterexample	cold-first	sound	unsolved	1	(fold 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	none
+recurrences	last	116	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)	none
+recurrences	last	126	cold-counterexample	cold-first	sound	unsolved	0	(fold 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	none
+selectors	last	1	cold-counterexample	cold-first	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	last	4	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v1 v0)) xs)
+selectors	last	9	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) xs)
+selectors	last	19	cold-counterexample	cold-first	budget	sound	0	none	(fold (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v1 v0)) xs)
+selectors	last	21	cold-counterexample	cold-first	sound	impostor	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))
+selectors	last	27	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (- v0 v1)) v0 v1)) xs)
+selectors	last	28	cold-counterexample	cold-first	sound	unsolved	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 (* v0 v0)) v1 v0)) xs)	none
+selectors	last	33	cold-counterexample	cold-first	budget	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (= (* v0 v1) 0) v1 v0)) xs)
+selectors	last	36	cold-counterexample	cold-first	refuted	impostor	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (+ v1 v1)) v0 v1)) xs)
+selectors	last	38	cold-counterexample	cold-first	refuted	sound	1	none	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	40	cold-counterexample	cold-first	refuted	impostor	2	none	(if (= 0 (at xs 1)) (at xs 0) (at xs 1))
+selectors	last	47	cold-counterexample	cold-first	budget	sound	0	none	(fold (at xs 1) (lambda (v0 v1) (if (< v0 (- 0 v1)) v1 v0)) xs)
+selectors	last	66	cold-counterexample	cold-first	refuted	sound	2	none	(fold (at xs 0) (lambda (v0 v1) (if (< (- (length xs) v0) v1) v0 v1)) xs)
+selectors	last	68	cold-counterexample	cold-first	sound	unsolved	3	(fold (at xs 0) (lambda (v0 v1) (if (= v0 (- (length xs) v1)) v0 v1)) xs)	none
+selectors	last	81	cold-counterexample	cold-first	underdetermined	sound	1	none	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 (length xs))) v0 v1)) xs)
+selectors	last	83	cold-counterexample	cold-first	budget	sound	0	none	(fold (at xs 0) (lambda (v0 v1) (if (< (- (length xs) v0) v1) v1 v0)) xs)
+selectors	last	86	cold-counterexample	cold-first	budget	sound	0	none	(fold (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 (length xs))) v1 v0)) xs)
+selectors	last	103	cold-counterexample	cold-first	refuted	sound	2	none	(fold 0 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	113	cold-counterexample	cold-first	refuted	sound	1	none	(fold 0 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	trace	5	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v0)) v1 v0)) xs)
+selectors	trace	7	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (+ v1 v1)) v1 v0)) xs)
+selectors	trace	10	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+selectors	trace	13	cold-counterexample	cold-first	refuted	sound	1	none	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)
+selectors	trace	16	cold-counterexample	cold-first	budget	impostor	0	none	(scan 1 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	17	cold-counterexample	cold-first	budget	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (* v0 v1)) v0 v1)) xs)
+selectors	trace	19	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v1 v0)) xs)
+selectors	trace	20	cold-counterexample	cold-first	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)
+selectors	trace	22	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (* v1 v1)) v0 v1)) xs)
+selectors	trace	24	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v1 v0)) xs)
+selectors	trace	27	cold-counterexample	cold-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v0 (+ v1 v1)) v0 v1)) xs)
+selectors	trace	28	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v1 (* v0 v0)) v1 v0)) xs)
+selectors	trace	29	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+selectors	trace	30	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 0 v1)) v1 v0)) xs)
+selectors	trace	31	cold-counterexample	cold-first	unsolved	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)
+selectors	trace	40	cold-counterexample	cold-first	refuted	impostor	1	none	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 1)) (at xs 0) (at xs 1)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))
+selectors	trace	46	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 1) (lambda (v0 v1) (if (< 0 (* v0 v1)) v1 v0)) xs)
+selectors	trace	51	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 1) (lambda (v0 v1) (if (= v0 (+ v1 v1)) v1 v0)) xs)
+selectors	trace	52	cold-counterexample	cold-first	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+selectors	trace	55	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 (- v1 1)) v0 v1)) xs)
+selectors	trace	57	cold-counterexample	cold-first	refuted	sound	1	none	(scan (at xs 1) (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+selectors	trace	65	cold-counterexample	cold-first	refuted	impostor	0	none	(tabulate (length xs) (lambda (v0) (try (at xs (- v0 (* v0 v0))) (if (= 1 (at xs 0)) (length xs) (at xs 0)))))
+selectors	trace	79	cold-counterexample	cold-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< 0 (* v0 v1)) v1 v0)) xs)
+selectors	trace	105	cold-counterexample	cold-first	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (* v0 v1)) (+ v0 (/ 0 v1)) v1)) xs)	none
+selectors	trace	106	cold-counterexample	cold-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v0 (- 0 v1)) v1 v0)) xs)
+selectors	trace	112	cold-counterexample	cold-first	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 0 1)) (+ v1 (/ 0 v1)) v0)) xs)	none
+extra	last	2	full-counterexample	full-off	impostor	unsolved	1	(lift_5 (lambda (v0 v1) (if (< v1 0) (- v0 1) v1)) xs)	none
+extra	last	10	full-counterexample	full-off	impostor	budget	0	(if (= 1 (try (at xs (- (length xs) 1)) 1)) (try (mod 1 (- 1 (at xs 1))) 1) (- 0 (at xs (- (length xs) 1))))	none
+extra	last	14	full-counterexample	full-off	impostor	unsolved	1	(lift_5 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 0)) xs)	none
+extra	last	18	full-counterexample	full-off	impostor	budget	1	(lift_5 (lambda (v0 v1) (try (/ (- v1 1) v1) 1)) xs)	none
+extra	last	38	full-counterexample	full-off	impostor	unsolved	1	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (- 0 (at xs (/ (length xs) (+ 1 1)))) (try (+ 1 (at xs (- (length xs) 1))) 0))	none
+extra	last	56	full-counterexample	full-off	impostor	budget	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (try (/ 1 (at xs 0)) (+ 1 1)) (try (- (at xs (- (length xs) 1)) 1) 1))	none
+extra	last	62	full-counterexample	full-off	impostor	unsolved	1	(lift_5 (lambda (v0 v1) 0) xs)	none
+extra	last	67	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	82	full-counterexample	full-off	sound	budget	0	(lift_8 (lambda (v0 v1) (+ (if (= v0 v1) 0 v0) 1)) xs)	none
+extra	last	96	full-counterexample	full-off	impostor	sound	1	(if (= 0 (try (at xs 0) 0)) (+ (length xs) (length xs)) (+ (at xs 0) (at xs 0)))	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	103	full-counterexample	full-off	impostor	unsolved	2	(if (< 1 (- (length xs) 1)) (- 0 (at xs (- (length xs) 1))) (- 0 (length xs)))	none
+extra	last	133	full-counterexample	full-off	impostor	sound	2	(if (< 1 (- (length xs) 1)) 0 (- 1 (length xs)))	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	full-counterexample	full-off	impostor	sound	1	(lift_8 (lambda (v0 v1) (try (mod v0 v1) 1)) xs)	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	full-counterexample	full-off	impostor	sound	1	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	full-counterexample	full-off	impostor	sound	1	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 v0))) xs)	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	66	full-counterexample	full-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (= v0 v1) v0 (+ v1 v1))) xs)	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	67	full-counterexample	full-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (< 0 v1) v1 1)) xs)	(lift_7 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	full-counterexample	full-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 v0) (- 0 v0))) xs)	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+extra	trace	164	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (try (+ -1 (/ v0 v1)) v0)) xs)	none
+extra	trace	184	full-counterexample	full-off	sound	budget	0	(lift_7 (lambda (v0 v1) (try (+ 1 (/ v1 v0)) (- 1 v1))) xs)	none
+extra	trace	188	full-counterexample	full-off	sound	budget	0	(lift_7 (lambda (v0 v1) (if (= v0 0) (+ v1 1) (mod (- v0 v1) v0))) xs)	none
+pairs	call	76	full-counterexample	full-off	impostor	sound	1	(length xs)	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	full-counterexample	full-off	impostor	sound	2	y	(if (= y (length xs)) 0 y)
+pairs	call	86	full-counterexample	full-off	impostor	sound	2	(length xs)	(if (< y (length xs)) (length xs) 1)
+pairs	call	87	full-counterexample	full-off	impostor	underdetermined	1	y	none
+pairs	call	88	full-counterexample	full-off	impostor	sound	1	y	(if (= 0 (at xs 0)) 0 y)
+pairs	call	90	full-counterexample	full-off	impostor	unsolved	1	(if (< (* y (at xs 0)) 1) y 0)	none
+pairs	call	93	full-counterexample	full-off	impostor	sound	2	1	(if (< (length xs) y) y 1)
+pairs	call	96	full-counterexample	full-off	impostor	sound	1	(length xs)	(if (< (length xs) y) 1 (length xs))
+pairs	each	14	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	none
+pairs	each	20	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	24	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	25	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 1) v1))) xs)	none
+pairs	each	76	full-counterexample	full-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 0 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	84	full-counterexample	full-off	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 1 (length xs))) 0 (- 1 (length xs)))) xs)	none
+pairs	each	87	full-counterexample	full-off	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= 1 (at xs 0)) v0 v1)) xs)	none
+pairs	each	88	full-counterexample	full-off	impostor	budget	1	xs	none
+pairs	each	95	full-counterexample	full-off	impostor	sound	1	xs	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	full-counterexample	full-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) 1 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	39	full-counterexample	full-off	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)
+pairs	fold	65	full-counterexample	full-off	impostor	unsolved	1	(if (= 0 (at xs 1)) (/ 1 (+ 1 (at xs 1))) (- (length xs) 1))	none
+pairs	fold	67	full-counterexample	full-off	impostor	unsolved	2	(if (= 0 (at xs 1)) 0 (length xs))	none
+pairs	fold	74	full-counterexample	full-off	impostor	unsolved	2	(* (/ 1 (- (length xs) 1)) 2)	none
+pairs	fold	77	full-counterexample	full-off	impostor	unsolved	2	(if (= 0 (at xs 1)) 1 (length xs))	none
+pairs	fold	79	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v0 1) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	full-counterexample	full-off	impostor	sound	2	(lift_5 (lambda (v0 v1) v1) xs)	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	82	full-counterexample	full-off	impostor	unsolved	3	1	none
+pairs	fold	90	full-counterexample	full-off	impostor	unsolved	2	(if (< (at xs (- (length xs) 1)) 1) 0 (at xs (- (length xs) 1)))	none
+pairs	fold	93	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	last	127	full-counterexample	full-off	impostor	unsolved	1	(lift_8 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+recurrences	trace	127	full-counterexample	full-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+selectors	last	1	full-counterexample	full-off	impostor	sound	1	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	4	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	5	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (* v0 v0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	8	full-counterexample	full-off	impostor	sound	2	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	13	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (= v1 0)) xs)	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	16	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (= v1 0)) xs)	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	18	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (length xs) v1)) xs)	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_293 (lambda (v0 v1) (< v0 0)) xs)	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	31	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	last	33	full-counterexample	full-off	impostor	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v1 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= (* v0 v1) 0)) xs)
+selectors	last	35	full-counterexample	full-off	impostor	unsolved	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 (/ v1 v0))) xs)	none
+selectors	last	38	full-counterexample	full-off	impostor	sound	1	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	40	full-counterexample	full-off	impostor	sound	1	(at xs 1)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	46	full-counterexample	full-off	impostor	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (* v0 v1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	50	full-counterexample	full-off	impostor	unsolved	1	(at xs 1)	none
+selectors	last	52	full-counterexample	full-off	impostor	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 v0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (+ v0 1))) xs)
+selectors	last	53	full-counterexample	full-off	impostor	budget	2	(lift_5 (lambda (v0 v1) v1) xs)	none
+selectors	last	56	full-counterexample	full-off	impostor	budget	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< (* v0 v1) 1)) xs)	none
+selectors	last	57	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 1)) xs)
+selectors	last	58	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	63	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (= v1 (mod v1 (- 0 v0)))) xs)	none
+selectors	last	65	full-counterexample	full-off	impostor	sound	2	(if (= 1 (at xs 0)) (length xs) (at xs 0))	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (length xs) v1)) xs)	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (* v1 (length xs)) v0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	full-counterexample	full-off	impostor	sound	2	(lift_293 (lambda (v0 v1) (= v1 (- 0 1))) xs)	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	73	full-counterexample	full-off	impostor	unsolved	2	(at xs 0)	none
+selectors	last	74	full-counterexample	full-off	impostor	unsolved	3	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 1))) xs)	none
+selectors	last	76	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (- 0 (mod 1 v0)))) xs)	none
+selectors	last	77	full-counterexample	full-off	impostor	unsolved	1	(if (= (length xs) (at xs 1)) (length xs) (at xs 0))	none
+selectors	last	81	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< v0 (- v1 (length xs)))) xs)
+selectors	last	82	full-counterexample	full-off	impostor	sound	2	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	full-counterexample	full-off	impostor	sound	1	(if (= 0 (+ 1 (at xs 1))) (at xs (- (length xs) (+ 1 1))) (at xs (- (length xs) 1)))	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	91	full-counterexample	full-off	underdetermined-with-a-fit	impostor	2	(lift_293 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	full-counterexample	full-off	impostor	sound	1	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	97	full-counterexample	full-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	98	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< v1 v0)) xs)	(lift_8 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< v0 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	full-counterexample	full-off	impostor	sound	2	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	full-counterexample	full-off	impostor	sound	2	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	105	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (* v0 v1))) xs)	none
+selectors	last	107	full-counterexample	full-off	impostor	budget	0	(lift_8 (lambda (v0 v1) (try (/ v0 (+ v1 1)) v1)) xs)	none
+selectors	last	111	full-counterexample	full-off	impostor	unsolved	2	(lift_293 (lambda (v0 v1) (< v1 (try (/ v0 v1) v1))) xs)	none
+selectors	last	113	full-counterexample	full-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	114	full-counterexample	full-off	impostor	unsolved	2	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- v1 1))) xs)	none
+selectors	last	117	full-counterexample	full-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	none
+selectors	last	119	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	120	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v0 (- v1 (+ 1 1)))) xs)	none
+selectors	last	121	full-counterexample	full-off	impostor	unsolved	2	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	none
+selectors	last	122	full-counterexample	full-off	impostor	unsolved	2	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	none
+selectors	last	123	full-counterexample	full-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	125	full-counterexample	full-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	none
+selectors	last	128	full-counterexample	full-off	impostor	budget	0	(if (< (at xs 0) (- 1 (at xs 1))) (at xs (+ 1 (/ (at xs 0) (length xs)))) (try (at xs (at xs 0)) 0))	none
+selectors	trace	1	full-counterexample	full-off	impostor	sound	2	xs	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	5	full-counterexample	full-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (< (- 1 v0) (- v1 (* v0 v0)))) xs)	none
+selectors	trace	6	full-counterexample	full-off	impostor	unsolved	1	(lift_207 (lambda (v0 v1) (- 0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	13	full-counterexample	full-off	impostor	unsolved	2	(lift_314 (lambda (v0 v1) (= v1 0)) xs)	none
+selectors	trace	17	full-counterexample	full-off	impostor	sound	1	(lift_207 (lambda (v0 v1) 1) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	(lift_126 (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	20	full-counterexample	full-off	impostor	sound	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	21	full-counterexample	full-off	impostor	sound	1	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< 0 v0)) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) 0) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	27	full-counterexample	full-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (= (- 0 v0) (* v1 v1))) xs)	(lift_207 (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	32	full-counterexample	full-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (= (- 0 v1) (* v0 v0))) xs)	none
+selectors	trace	33	full-counterexample	full-off	impostor	sound	1	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v1 0)) xs)	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	40	full-counterexample	full-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< 0 1)) xs)	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	full-counterexample	full-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< (* v0 v1) 1)) xs)	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	50	full-counterexample	full-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (< 0 1)) xs)	none
+selectors	trace	52	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_314 (lambda (v0 v1) (< v0 0)) xs)	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	53	full-counterexample	full-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (= v1 (+ 1 1))) xs)	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	full-counterexample	full-off	underdetermined-with-a-fit	sound	2	(lift_314 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	full-counterexample	full-off	underdetermined-with-a-fit	sound	2	(lift_314 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	58	full-counterexample	full-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< 0 v0)) xs)	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	63	full-counterexample	full-off	underdetermined-with-a-fit	sound	1	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	66	full-counterexample	full-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (= (- v1 v0) (/ (+ v1 1) v0))) xs)	none
+selectors	trace	73	full-counterexample	full-off	impostor	unsolved	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	none
+selectors	trace	74	full-counterexample	full-off	impostor	unsolved	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)	none
+selectors	trace	87	full-counterexample	full-off	impostor	unsolved	2	(lift_314 (lambda (v0 v1) (= v1 (* v0 v0))) xs)	none
+selectors	trace	89	full-counterexample	full-off	impostor	unsolved	1	(scan 1 (lambda (v0 v1) (if (= v1 (/ 1 v0)) v0 v1)) xs)	none
+selectors	trace	97	full-counterexample	full-off	impostor	sound	2	(lift_98 (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	117	full-counterexample	full-off	impostor	unsolved	1	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	none
+selectors	trace	121	full-counterexample	full-off	impostor	sound	1	(lift_98 (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	full-counterexample	full-off	impostor	sound	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	67	full-counterexample	full-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	96	full-counterexample	full-single	refuted	sound	1	none	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	133	full-counterexample	full-single	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	full-counterexample	full-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	66	full-counterexample	full-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	67	full-counterexample	full-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	full-counterexample	full-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	full-counterexample	full-single	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	full-counterexample	full-single	refuted	sound	2	none	(if (= y (length xs)) 0 y)
+pairs	call	86	full-counterexample	full-single	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	full-counterexample	full-single	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	full-counterexample	full-single	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	full-counterexample	full-single	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	full-counterexample	full-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	95	full-counterexample	full-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	full-counterexample	full-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	73	full-counterexample	full-single	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	full-counterexample	full-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	full-counterexample	full-single	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	full-counterexample	full-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	1	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	4	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	5	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	6	full-counterexample	full-single	refuted	impostor	1	none	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	8	full-counterexample	full-single	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	13	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	16	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	18	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	31	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	last	33	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= (* v0 v1) 0)) xs)
+selectors	last	38	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	40	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	46	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	49	full-counterexample	full-single	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	52	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (+ v0 1))) xs)
+selectors	last	57	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 1)) xs)
+selectors	last	58	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	65	full-counterexample	full-single	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	full-counterexample	full-single	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	81	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 (length xs)))) xs)
+selectors	last	82	full-counterexample	full-single	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	full-counterexample	full-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	91	full-counterexample	full-single	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	full-counterexample	full-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	98	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	full-counterexample	full-single	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	full-counterexample	full-single	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	full-counterexample	full-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	full-counterexample	full-single	refuted	impostor	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	full-counterexample	full-single	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	full-counterexample	full-single	refuted	sound	1	none	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	16	full-counterexample	full-single	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	17	full-counterexample	full-single	refuted	sound	1	none	(lift_126 (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	20	full-counterexample	full-single	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	21	full-counterexample	full-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) 0) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	27	full-counterexample	full-single	refuted	sound	1	none	(lift_207 (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	33	full-counterexample	full-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	40	full-counterexample	full-single	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	full-counterexample	full-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	52	full-counterexample	full-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	53	full-counterexample	full-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	full-counterexample	full-single	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	full-counterexample	full-single	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	58	full-counterexample	full-single	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	63	full-counterexample	full-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	97	full-counterexample	full-single	refuted	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	full-counterexample	full-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	full-counterexample	full-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	133	full-counterexample	full-sequential	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	full-counterexample	full-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	full-counterexample	full-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	full-counterexample	full-sequential	unsolved	sound	1	none	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	full-counterexample	full-sequential	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	113	full-counterexample	full-sequential	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	full-counterexample	full-sequential	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	full-counterexample	full-sequential	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	full-counterexample	full-sequential	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	full-counterexample	full-sequential	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	full-counterexample	full-sequential	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	full-counterexample	full-sequential	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	fold	73	full-counterexample	full-sequential	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	full-counterexample	full-sequential	unsolved	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	full-counterexample	full-sequential	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	full-counterexample	full-sequential	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	4	full-counterexample	full-sequential	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	13	full-counterexample	full-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	18	full-counterexample	full-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	38	full-counterexample	full-sequential	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	46	full-counterexample	full-sequential	budget	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	65	full-counterexample	full-sequential	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	full-counterexample	full-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	full-counterexample	full-sequential	unsolved	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	91	full-counterexample	full-sequential	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	full-counterexample	full-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	103	full-counterexample	full-sequential	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	full-counterexample	full-sequential	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	full-counterexample	full-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	full-counterexample	full-sequential	refuted	impostor	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	full-counterexample	full-sequential	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	16	full-counterexample	full-sequential	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	20	full-counterexample	full-sequential	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	40	full-counterexample	full-sequential	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	52	full-counterexample	full-sequential	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	54	full-counterexample	full-sequential	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	97	full-counterexample	full-sequential	unsolved	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	full-counterexample	full-sequential	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	full-counterexample	full-sequential	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	15	full-counterexample	full-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v1 0) v1 (- v0 1))) xs)
+extra	last	16	full-counterexample	full-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (= 1 v1) v1 (- v0 1))) xs)
+extra	last	27	full-counterexample	full-first	sound	unsolved	0	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) v0 0) 1)) xs)	none
+extra	last	70	full-counterexample	full-first	refuted	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v0 1) 0 v1)) xs)
+extra	last	82	full-counterexample	full-first	sound	budget	0	(lift_8 (lambda (v0 v1) (+ (if (= v0 v1) 0 v0) 1)) xs)	none
+extra	last	88	full-counterexample	full-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (< 1 v0) 1 (* v0 v1))) xs)
+extra	last	133	full-counterexample	full-first	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	full-counterexample	full-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	full-counterexample	full-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	170	full-counterexample	full-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	40	full-counterexample	full-first	budget	sound	0	none	(scan 1 (lambda (v0 v1) (if (= v1 0) 0 (+ v0 (+ v0 v1)))) xs)
+extra	trace	50	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v1 1) (mod v1 (- v1 1)) (+ v1 (* v0 v1)))) xs)
+extra	trace	55	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 (- v0 1)) 0)) xs)
+extra	trace	58	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v1 1) (/ v0 v1) (- v1 (* v1 v1)))) xs)
+extra	trace	59	full-counterexample	full-first	budget	sound	0	none	(lift_7 (lambda (v0 v1) (if (= v1 1) v0 (+ v0 (+ v1 1)))) xs)
+extra	trace	63	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< 1 v1) (+ v0 (+ 1 1)) 0)) xs)
+extra	trace	99	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v0 1) (- v0 1) (- (* v1 v1) v0))) xs)
+extra	trace	102	full-counterexample	full-first	unsolved	sound	0	none	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 1)) (+ v0 (+ v0 v1)))) xs)
+extra	trace	113	full-counterexample	full-first	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+extra	trace	122	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v0 v1) (+ v0 (+ v0 v0)) v1)) xs)
+extra	trace	128	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v0 v1) 0 (+ 1 (- 1 v1)))) xs)
+extra	trace	184	full-counterexample	full-first	sound	budget	0	(lift_7 (lambda (v0 v1) (try (+ 1 (/ v1 v0)) (- 1 v1))) xs)	none
+pairs	call	76	full-counterexample	full-first	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	full-counterexample	full-first	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	full-counterexample	full-first	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	full-counterexample	full-first	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	full-counterexample	full-first	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	13	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+pairs	each	35	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 1)))) xs)
+pairs	each	37	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+pairs	each	76	full-counterexample	full-first	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	fold	39	full-counterexample	full-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)
+pairs	fold	46	full-counterexample	full-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 1)))) xs)
+pairs	fold	73	full-counterexample	full-first	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	full-counterexample	full-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	full-counterexample	full-first	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	full-counterexample	full-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	last	119	full-counterexample	full-first	sound	unsolved	0	(lift_8 (lambda (v0 v1) (mod (- 0 (+ v0 v1)) (length xs))) xs)	none
+recurrences	trace	82	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)
+recurrences	trace	94	full-counterexample	full-first	budget	sound	0	none	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)
+recurrences	trace	101	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (* v1 (/ v0 (length xs))))) xs)
+recurrences	trace	114	full-counterexample	full-first	budget	sound	0	none	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)
+recurrences	trace	117	full-counterexample	full-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 v1)))) xs)
+selectors	last	4	full-counterexample	full-first	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	13	full-counterexample	full-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	18	full-counterexample	full-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	38	full-counterexample	full-first	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	62	full-counterexample	full-first	sound	unsolved	2	(lift_293 (lambda (v0 v1) (= v0 (- 1 (+ v0 v1)))) xs)	none
+selectors	last	65	full-counterexample	full-first	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	full-counterexample	full-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	full-counterexample	full-first	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	74	full-counterexample	full-first	sound	unsolved	3	(lift_293 (lambda (v0 v1) (< v0 (+ v1 (length xs)))) xs)	none
+selectors	last	91	full-counterexample	full-first	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	full-counterexample	full-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	103	full-counterexample	full-first	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	full-counterexample	full-first	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	full-counterexample	full-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	full-counterexample	full-first	refuted	impostor	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	full-counterexample	full-first	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	7	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (+ v1 v1)) v1 v0)) xs)
+selectors	trace	10	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+selectors	trace	16	full-counterexample	full-first	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	19	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v1 v0)) xs)
+selectors	trace	20	full-counterexample	full-first	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	22	full-counterexample	full-first	unsolved	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (* v1 v1)) v0 v1)) xs)
+selectors	trace	24	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v1 v0)) xs)
+selectors	trace	28	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v1 (* v0 v0)) v1 v0)) xs)
+selectors	trace	29	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+selectors	trace	30	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 0 v1)) v1 v0)) xs)
+selectors	trace	31	full-counterexample	full-first	unsolved	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)
+selectors	trace	40	full-counterexample	full-first	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	51	full-counterexample	full-first	budget	sound	0	none	(lift_314 (lambda (v0 v1) (= (< v0 v0) (= v0 (+ v1 v1)))) xs)
+selectors	trace	52	full-counterexample	full-first	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	54	full-counterexample	full-first	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	63	full-counterexample	full-first	budget	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	79	full-counterexample	full-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< 0 (* v0 v1)) v1 v0)) xs)
+selectors	trace	97	full-counterexample	full-first	refuted	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	full-counterexample	full-first	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	full-counterexample	full-first	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	11	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (* v0 v1) 1)) xs)
+extra	last	12	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 0) (- 0 v0) v1)) xs)
+extra	last	15	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v1 0) v1 (- v0 1))) xs)
+extra	last	16	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (= 1 v1) v1 (- v0 1))) xs)
+extra	last	18	full-counterexample	cold-counterexample	impostor	budget	1	(try (at (where (length xs) (lambda (v0) (< 0 (at xs (- (length xs) (+ v0 1)))))) 0) 1)	none
+extra	last	20	full-counterexample	cold-counterexample	impostor	sound	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs 0)) (+ 1 1)) (try (at xs (- (length xs) 1)) 1))	(lift_5 (lambda (v0 v1) (if (= 1 v1) (- v0 v1) v1)) xs)
+extra	last	23	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (= 0 v1) v0 v1))) xs)
+extra	last	32	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 1) 1 (+ v0 v0))) xs)
+extra	last	33	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (= 0 v1) (+ v0 v0) v1)) xs)
+extra	last	44	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) (+ v1 1) v0)) xs)
+extra	last	46	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (= v1 1) v0 v1))) xs)
+extra	last	47	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (- v1 (if (= 1 v1) v0 0))) xs)
+extra	last	49	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ (if (= 0 v1) v1 v0) v1)) xs)
+extra	last	88	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (< 1 v0) 1 (* v0 v1))) xs)
+extra	last	98	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (< v0 0) 0 v1))) xs)
+extra	last	117	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (= v0 1) 0 (+ v1 1))) xs)
+extra	last	120	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (- 1 (if (< 0 v0) v1 0))) xs)
+extra	trace	66	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	125	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 0 (+ v0 (- v1 1)))) xs)
+extra	trace	164	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (try (+ -1 (/ v0 v1)) v0)) xs)	none
+extra	trace	184	full-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- 1 v1) (+ 1 (/ v1 v0)))) xs)	none
+extra	trace	188	full-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) (mod (- v0 v1) v0))) xs)	none
+pairs	each	14	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	none
+pairs	each	20	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	24	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	25	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 1) v1))) xs)	none
+pairs	each	84	full-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 1 (length xs))) 0 (- 1 (length xs)))) xs)	none
+pairs	each	87	full-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= 1 (at xs 0)) v0 v1)) xs)	none
+pairs	fold	73	full-counterexample	cold-counterexample	sound	impostor	4	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	81	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+recurrences	last	84	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)
+recurrences	last	87	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (mod (+ (* v0 v1) v1) (length xs))) xs)
+recurrences	last	88	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)
+recurrences	last	93	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 1)))) xs)
+recurrences	last	114	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)
+recurrences	last	116	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)
+recurrences	last	126	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)
+recurrences	trace	94	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)
+selectors	last	2	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v1 (+ v0 (* v0 v1)))) xs)
+selectors	last	5	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	7	full-counterexample	cold-counterexample	underdetermined	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	8	full-counterexample	cold-counterexample	budget	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	13	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	14	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (* v1 (- v1 v0)))) xs)
+selectors	last	18	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	full-counterexample	cold-counterexample	impostor	sound	1	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	23	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (* v0 (+ v0 v1)))) xs)
+selectors	last	28	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 v0))) xs)
+selectors	last	40	full-counterexample	cold-counterexample	impostor	sound	1	(if (= 0 (at xs 1)) (at xs 0) (at xs 1))	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	41	full-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+selectors	last	44	full-counterexample	cold-counterexample	underdetermined	sound	0	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 (- v1 v0))) xs)
+selectors	last	46	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	49	full-counterexample	cold-counterexample	underdetermined	impostor	2	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	55	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	65	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	67	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	70	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v1 (* v0 (length xs)))) xs)
+selectors	last	71	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	72	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (+ v1 (length xs)))) xs)
+selectors	last	75	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= (length xs) (* v0 v1))) xs)
+selectors	last	80	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (- 1 (length xs)))) xs)
+selectors	last	82	full-counterexample	cold-counterexample	budget	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	88	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	90	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	91	full-counterexample	cold-counterexample	budget	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	93	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	95	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (length xs) (* v0 v1))) xs)
+selectors	last	96	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	99	full-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	102	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	104	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	109	full-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	110	full-counterexample	cold-counterexample	unsolved	impostor	0	none	(lift_293 (lambda (v0 v1) (< v1 (+ v0 (- v0 1)))) xs)
+selectors	last	118	full-counterexample	cold-counterexample	unsolved	impostor	2	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	5	full-counterexample	cold-counterexample	sound	unsolved	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v0)) v1 v0)) xs)	none
+selectors	trace	13	full-counterexample	cold-counterexample	sound	unsolved	2	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)	none
+selectors	trace	15	full-counterexample	cold-counterexample	sound	impostor	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	(lift_314 (lambda (v0 v1) (= v1 0)) xs)
+selectors	trace	33	full-counterexample	cold-counterexample	budget	sound	1	none	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	34	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 1 v0) (* v0 v1))) xs)
+selectors	trace	35	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 0 v0) (+ v0 v1))) xs)
+selectors	trace	36	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< v0 (+ v1 v1))) xs)
+selectors	trace	40	full-counterexample	cold-counterexample	impostor	sound	1	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 1)) (at xs 0) (at xs 1)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	47	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 0 v0) (+ v1 1))) xs)
+selectors	trace	49	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_314 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	trace	53	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	full-counterexample	cold-counterexample	budget	sound	2	none	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	61	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (+ v0 v1) (+ 1 1))) xs)
+selectors	trace	62	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (- 1 v1))) xs)
+selectors	trace	63	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	65	full-counterexample	cold-counterexample	impostor	unsolved	0	(tabulate (length xs) (lambda (v0) (try (at xs (- v0 (* v0 v0))) (if (= 1 (at xs 0)) (length xs) (at xs 0)))))	none
+selectors	trace	97	full-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	101	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	105	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	108	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 1) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	111	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) 1) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	112	full-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- 0 1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	116	full-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	full-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+extra	last	10	branch-counterexample	branch-off	impostor	budget	0	(if (= 1 (try (at xs (- (length xs) 1)) 1)) (try (mod 1 (- 1 (at xs 1))) 1) (- 0 (at xs (- (length xs) 1))))	none
+extra	last	14	branch-counterexample	branch-off	impostor	unsolved	1	(lift_5 (lambda (v0 v1) (if (< v0 (- v1 1)) v1 0)) xs)	none
+extra	last	18	branch-counterexample	branch-off	impostor	budget	1	(lift_5 (lambda (v0 v1) (try (/ (- v1 1) v1) 1)) xs)	none
+extra	last	33	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_8 (lambda (v0 v1) (if (= 0 v1) (+ v0 v0) v1)) xs)	(lift_8 (lambda (v0 v1) (if (= 0 v1) (+ v0 v0) v1)) xs)
+extra	last	38	branch-counterexample	branch-off	impostor	unsolved	1	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (- 0 (at xs (/ (length xs) (+ 1 1)))) (try (+ 1 (at xs (- (length xs) 1))) 0))	none
+extra	last	53	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)
+extra	last	56	branch-counterexample	branch-off	impostor	budget	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (try (/ 1 (at xs 0)) (+ 1 1)) (try (- (at xs (- (length xs) 1)) 1) 1))	none
+extra	last	62	branch-counterexample	branch-off	impostor	unsolved	1	(lift_5 (lambda (v0 v1) 0) xs)	none
+extra	last	67	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	82	branch-counterexample	branch-off	sound	budget	0	(lift_8 (lambda (v0 v1) (+ (if (= v0 v1) 0 v0) 1)) xs)	none
+extra	last	96	branch-counterexample	branch-off	impostor	sound	1	(if (= 0 (try (at xs 0) 0)) (+ (length xs) (length xs)) (+ (at xs 0) (at xs 0)))	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	103	branch-counterexample	branch-off	impostor	unsolved	2	(if (< 1 (- (length xs) 1)) (- 0 (at xs (- (length xs) 1))) (- 0 (length xs)))	none
+extra	last	133	branch-counterexample	branch-off	impostor	sound	2	(if (< 1 (- (length xs) 1)) 0 (- 1 (length xs)))	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	branch-counterexample	branch-off	impostor	sound	1	(lift_8 (lambda (v0 v1) (try (mod v0 v1) 1)) xs)	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	160	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)
+extra	last	169	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 v0))) xs)	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	last	191	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (try (mod (* v0 v0) v1) v1)) xs)	(lift_5 (lambda (v0 v1) (try (mod (* v0 v0) v1) v1)) xs)
+extra	trace	66	branch-counterexample	branch-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (= v0 v1) v0 (+ v1 v1))) xs)	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	67	branch-counterexample	branch-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (< 0 v1) v1 1)) xs)	(lift_7 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	branch-counterexample	branch-off	impostor	sound	1	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 v0) (- 0 v0))) xs)	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+extra	trace	164	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (try (+ -1 (/ v0 v1)) v0)) xs)	none
+extra	trace	184	branch-counterexample	branch-off	sound	budget	0	(lift_7 (lambda (v0 v1) (try (+ 1 (/ v1 v0)) (- 1 v1))) xs)	none
+extra	trace	188	branch-counterexample	branch-off	sound	budget	0	(lift_7 (lambda (v0 v1) (if (= v0 0) (+ v1 1) (mod (- v0 v1) v0))) xs)	none
+pairs	call	76	branch-counterexample	branch-off	impostor	sound	1	(length xs)	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	branch-counterexample	branch-off	impostor	sound	2	y	(if (= y (length xs)) 0 y)
+pairs	call	86	branch-counterexample	branch-off	impostor	sound	2	(length xs)	(if (< y (length xs)) (length xs) 1)
+pairs	call	87	branch-counterexample	branch-off	impostor	underdetermined	1	y	none
+pairs	call	88	branch-counterexample	branch-off	impostor	sound	1	y	(if (= 0 (at xs 0)) 0 y)
+pairs	call	90	branch-counterexample	branch-off	impostor	unsolved	1	(if (< (* y (at xs 0)) 1) y 0)	none
+pairs	call	93	branch-counterexample	branch-off	impostor	sound	2	1	(if (< (length xs) y) y 1)
+pairs	call	96	branch-counterexample	branch-off	impostor	sound	1	(length xs)	(if (< (length xs) y) 1 (length xs))
+pairs	each	14	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	none
+pairs	each	20	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	24	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	25	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 1) v1))) xs)	none
+pairs	each	76	branch-counterexample	branch-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 0 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	84	branch-counterexample	branch-off	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 1 (length xs))) 0 (- 1 (length xs)))) xs)	none
+pairs	each	87	branch-counterexample	branch-off	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= 1 (at xs 0)) v0 v1)) xs)	none
+pairs	each	88	branch-counterexample	branch-off	impostor	budget	1	xs	none
+pairs	each	95	branch-counterexample	branch-off	impostor	sound	1	xs	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	branch-counterexample	branch-off	impostor	sound	1	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) 1 (length xs))) xs)	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	39	branch-counterexample	branch-off	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)
+pairs	fold	65	branch-counterexample	branch-off	impostor	unsolved	1	(if (= 0 (at xs 1)) (/ 1 (+ 1 (at xs 1))) (- (length xs) 1))	none
+pairs	fold	67	branch-counterexample	branch-off	impostor	unsolved	2	(if (= 0 (at xs 1)) 0 (length xs))	none
+pairs	fold	74	branch-counterexample	branch-off	impostor	unsolved	2	(* (/ 1 (- (length xs) 1)) 2)	none
+pairs	fold	77	branch-counterexample	branch-off	impostor	unsolved	2	(if (= 0 (at xs 1)) 1 (length xs))	none
+pairs	fold	79	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v0 1) 1 v1)) xs)	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	branch-counterexample	branch-off	impostor	sound	2	(lift_5 (lambda (v0 v1) v1) xs)	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	82	branch-counterexample	branch-off	impostor	unsolved	3	1	none
+pairs	fold	90	branch-counterexample	branch-off	impostor	unsolved	2	(if (< (at xs (- (length xs) 1)) 1) 0 (at xs (- (length xs) 1)))	none
+pairs	fold	93	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	last	127	branch-counterexample	branch-off	impostor	unsolved	1	(lift_8 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+recurrences	trace	127	branch-counterexample	branch-off	impostor	unsolved	1	(scan 0 (lambda (v0 v1) (/ v1 (+ (length xs) (length xs)))) xs)	none
+selectors	last	1	branch-counterexample	branch-off	impostor	sound	1	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	4	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	5	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (* v0 v0) v1)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	8	branch-counterexample	branch-off	impostor	sound	3	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	11	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	13	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (= v1 0)) xs)	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	16	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (= v1 0)) xs)	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	18	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (length xs) v1)) xs)	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_293 (lambda (v0 v1) (< v0 0)) xs)	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	31	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	2	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	last	33	branch-counterexample	branch-off	impostor	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v1 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= (* v0 v1) 0)) xs)
+selectors	last	35	branch-counterexample	branch-off	impostor	unsolved	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 (/ v1 v0))) xs)	none
+selectors	last	38	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	40	branch-counterexample	branch-off	impostor	sound	1	(at xs 1)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	42	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (* v0 v1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	last	46	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (* v0 v1))) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	50	branch-counterexample	branch-off	impostor	unsolved	1	(at xs 1)	none
+selectors	last	52	branch-counterexample	branch-off	impostor	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 v0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (+ v0 1))) xs)
+selectors	last	53	branch-counterexample	branch-off	impostor	budget	2	(lift_5 (lambda (v0 v1) v1) xs)	none
+selectors	last	55	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	56	branch-counterexample	branch-off	impostor	budget	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< (* v0 v1) 1)) xs)	none
+selectors	last	57	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 1)) xs)
+selectors	last	58	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	63	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (= v1 (mod v1 (- 0 v0)))) xs)	none
+selectors	last	65	branch-counterexample	branch-off	impostor	sound	2	(if (= 1 (at xs 0)) (length xs) (at xs 0))	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (length xs) v1)) xs)	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< (* v1 (length xs)) v0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	branch-counterexample	branch-off	impostor	sound	2	(lift_293 (lambda (v0 v1) (= v1 (- 0 1))) xs)	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	71	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	73	branch-counterexample	branch-off	impostor	unsolved	2	(at xs 0)	none
+selectors	last	75	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= (length xs) (* v0 v1))) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= (length xs) (* v0 v1))) xs)
+selectors	last	76	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (- 0 (mod 1 v0)))) xs)	none
+selectors	last	77	branch-counterexample	branch-off	impostor	unsolved	1	(if (= (length xs) (at xs 1)) (length xs) (at xs 0))	none
+selectors	last	81	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_293 (lambda (v0 v1) (< v0 (- v1 (length xs)))) xs)
+selectors	last	82	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	2	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	branch-counterexample	branch-off	impostor	sound	1	(if (= 0 (+ 1 (at xs 1))) (at xs (- (length xs) (+ 1 1))) (at xs (- (length xs) 1)))	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	91	branch-counterexample	branch-off	underdetermined-with-a-fit	impostor	2	(lift_293 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	branch-counterexample	branch-off	impostor	sound	2	(lift_5 (lambda (v0 v1) v1) xs)	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	97	branch-counterexample	branch-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	98	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< v1 v0)) xs)	(lift_8 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< v0 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	branch-counterexample	branch-off	impostor	sound	2	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	branch-counterexample	branch-off	impostor	sound	3	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	105	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (* v0 v1))) xs)	none
+selectors	last	107	branch-counterexample	branch-off	impostor	budget	0	(lift_8 (lambda (v0 v1) (try (/ v0 (+ v1 1)) v1)) xs)	none
+selectors	last	113	branch-counterexample	branch-off	impostor	sound	1	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	117	branch-counterexample	branch-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	none
+selectors	last	119	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	120	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v0 (- v1 (+ 1 1)))) xs)	none
+selectors	last	121	branch-counterexample	branch-off	impostor	unsolved	2	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	none
+selectors	last	122	branch-counterexample	branch-off	impostor	unsolved	2	(lift_293 (lambda (v0 v1) (< v1 (- v0 v1))) xs)	none
+selectors	last	123	branch-counterexample	branch-off	impostor	unsolved	1	(lift_293 (lambda (v0 v1) (< v1 (+ v0 v0))) xs)	none
+selectors	last	125	branch-counterexample	branch-off	impostor	unsolved	3	(lift_293 (lambda (v0 v1) (< 1 v1)) xs)	none
+selectors	last	128	branch-counterexample	branch-off	impostor	budget	0	(if (< (at xs 0) (- 1 (at xs 1))) (at xs (+ 1 (/ (at xs 0) (length xs)))) (try (at xs (at xs 0)) 0))	none
+selectors	trace	1	branch-counterexample	branch-off	impostor	sound	2	xs	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	5	branch-counterexample	branch-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (< (- 1 v0) (- v1 (* v0 v0)))) xs)	none
+selectors	trace	6	branch-counterexample	branch-off	impostor	unsolved	1	(lift_207 (lambda (v0 v1) (- 0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	none
+selectors	trace	13	branch-counterexample	branch-off	impostor	unsolved	2	(lift_314 (lambda (v0 v1) (= v1 0)) xs)	none
+selectors	trace	17	branch-counterexample	branch-off	impostor	sound	1	(lift_207 (lambda (v0 v1) 1) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	(lift_126 (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	20	branch-counterexample	branch-off	impostor	sound	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	21	branch-counterexample	branch-off	impostor	sound	1	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< 0 v0)) xs)	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) 0) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	27	branch-counterexample	branch-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (= (- 0 v0) (* v1 v1))) xs)	(lift_207 (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	32	branch-counterexample	branch-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (= (- 0 v1) (* v0 v0))) xs)	none
+selectors	trace	33	branch-counterexample	branch-off	impostor	sound	1	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v1 0)) xs)	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	40	branch-counterexample	branch-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< 0 1)) xs)	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	branch-counterexample	branch-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< (* v0 v1) 1)) xs)	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	50	branch-counterexample	branch-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (< 0 1)) xs)	none
+selectors	trace	52	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_314 (lambda (v0 v1) (< v0 0)) xs)	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	53	branch-counterexample	branch-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (= v1 (+ 1 1))) xs)	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	2	(lift_314 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	2	(lift_314 (lambda (v0 v1) (< v0 (* v0 v1))) xs)	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	58	branch-counterexample	branch-off	impostor	sound	1	(lift_314 (lambda (v0 v1) (< 0 v0)) xs)	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	63	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	66	branch-counterexample	branch-off	impostor	unsolved	1	(lift_314 (lambda (v0 v1) (= (- v1 v0) (/ (+ v1 1) v0))) xs)	none
+selectors	trace	73	branch-counterexample	branch-off	impostor	unsolved	1	(tabulate (length xs) (lambda (v0) (at xs 0)))	none
+selectors	trace	74	branch-counterexample	branch-off	impostor	unsolved	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v1 v0)) xs)	none
+selectors	trace	87	branch-counterexample	branch-off	impostor	unsolved	2	(lift_314 (lambda (v0 v1) (= v1 (* v0 v0))) xs)	none
+selectors	trace	89	branch-counterexample	branch-off	impostor	unsolved	1	(scan 1 (lambda (v0 v1) (if (= v1 (/ 1 v0)) v0 v1)) xs)	none
+selectors	trace	97	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	2	(lift_98 (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	117	branch-counterexample	branch-off	impostor	unsolved	1	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	none
+selectors	trace	121	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_98 (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	branch-counterexample	branch-off	underdetermined-with-a-fit	sound	1	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	33	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (= 0 v1) (+ v0 v0) v1)) xs)
+extra	last	53	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)
+extra	last	67	branch-counterexample	branch-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	last	96	branch-counterexample	branch-single	refuted	sound	1	none	(if (= 0 (try (at xs 0) 0)) (* (+ 1 1) (try (at xs 1) 0)) (+ (at xs 0) (at xs 0)))
+extra	last	133	branch-counterexample	branch-single	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	160	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)
+extra	last	169	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	branch-counterexample	branch-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	last	191	branch-counterexample	branch-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (* v0 v0) v1) v1)) xs)
+extra	trace	66	branch-counterexample	branch-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	67	branch-counterexample	branch-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+extra	trace	113	branch-counterexample	branch-single	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	branch-counterexample	branch-single	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	81	branch-counterexample	branch-single	refuted	sound	2	none	(if (= y (length xs)) 0 y)
+pairs	call	86	branch-counterexample	branch-single	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	branch-counterexample	branch-single	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	branch-counterexample	branch-single	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	branch-counterexample	branch-single	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	branch-counterexample	branch-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	each	95	branch-counterexample	branch-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs 1) v1)) xs)
+pairs	each	96	branch-counterexample	branch-single	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 (length xs))) xs)
+pairs	fold	73	branch-counterexample	branch-single	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	branch-counterexample	branch-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	branch-counterexample	branch-single	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	branch-counterexample	branch-single	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	1	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	4	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	5	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	6	branch-counterexample	branch-single	refuted	impostor	1	none	(lift_293 (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	8	branch-counterexample	branch-single	refuted	sound	3	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	11	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	13	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	16	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	18	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	31	branch-counterexample	branch-single	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (- v0 v1))) xs)
+selectors	last	33	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= (* v0 v1) 0)) xs)
+selectors	last	38	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	40	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	42	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	last	46	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	49	branch-counterexample	branch-single	refuted	impostor	3	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	52	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (+ v0 1))) xs)
+selectors	last	55	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	57	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 1)) xs)
+selectors	last	58	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	65	branch-counterexample	branch-single	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	branch-counterexample	branch-single	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	71	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	75	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= (length xs) (* v0 v1))) xs)
+selectors	last	81	branch-counterexample	branch-single	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 (length xs)))) xs)
+selectors	last	82	branch-counterexample	branch-single	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	branch-counterexample	branch-single	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	91	branch-counterexample	branch-single	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	branch-counterexample	branch-single	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	98	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+selectors	last	100	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< v0 v1) v0 v1)) xs)
+selectors	last	103	branch-counterexample	branch-single	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	branch-counterexample	branch-single	refuted	sound	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	branch-counterexample	branch-single	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	branch-counterexample	branch-single	refuted	impostor	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	branch-counterexample	branch-single	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	4	branch-counterexample	branch-single	refuted	sound	1	none	(lift_311 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	16	branch-counterexample	branch-single	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	17	branch-counterexample	branch-single	refuted	sound	1	none	(lift_126 (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	20	branch-counterexample	branch-single	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	21	branch-counterexample	branch-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v0) (lambda (v0 v1) 0) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	27	branch-counterexample	branch-single	refuted	sound	1	none	(lift_207 (lambda (v0 v1) (+ v1 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	33	branch-counterexample	branch-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	40	branch-counterexample	branch-single	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	branch-counterexample	branch-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	52	branch-counterexample	branch-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	53	branch-counterexample	branch-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	branch-counterexample	branch-single	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	branch-counterexample	branch-single	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	58	branch-counterexample	branch-single	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	63	branch-counterexample	branch-single	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	97	branch-counterexample	branch-single	refuted	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	branch-counterexample	branch-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	branch-counterexample	branch-single	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	53	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)
+extra	last	133	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	169	branch-counterexample	branch-sequential	unsolved	sound	1	none	(lift_8 (lambda (v0 v1) (try (/ 1 v1) (+ v0 1))) xs)
+extra	last	170	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	113	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+pairs	call	76	branch-counterexample	branch-sequential	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	branch-counterexample	branch-sequential	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	branch-counterexample	branch-sequential	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	branch-counterexample	branch-sequential	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	branch-counterexample	branch-sequential	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	76	branch-counterexample	branch-sequential	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	fold	73	branch-counterexample	branch-sequential	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	branch-counterexample	branch-sequential	unsolved	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+selectors	last	4	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	13	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	18	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	38	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	46	branch-counterexample	branch-sequential	budget	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	55	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	65	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	branch-counterexample	branch-sequential	unsolved	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	91	branch-counterexample	branch-sequential	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	103	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	branch-counterexample	branch-sequential	refuted	sound	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	branch-counterexample	branch-sequential	refuted	impostor	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	16	branch-counterexample	branch-sequential	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	20	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	40	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	52	branch-counterexample	branch-sequential	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	54	branch-counterexample	branch-sequential	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	97	branch-counterexample	branch-sequential	budget	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	branch-counterexample	branch-sequential	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	branch-counterexample	branch-sequential	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	15	branch-counterexample	branch-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v1 0) v1 (- v0 1))) xs)
+extra	last	16	branch-counterexample	branch-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (= 1 v1) v1 (- v0 1))) xs)
+extra	last	27	branch-counterexample	branch-first	sound	unsolved	0	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) v0 0) 1)) xs)	none
+extra	last	53	branch-counterexample	branch-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (+ (if (< v1 1) 0 v0) v1)) xs)
+extra	last	70	branch-counterexample	branch-first	refuted	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v0 1) 0 v1)) xs)
+extra	last	82	branch-counterexample	branch-first	sound	budget	0	(lift_8 (lambda (v0 v1) (+ (if (= v0 v1) 0 v0) 1)) xs)	none
+extra	last	88	branch-counterexample	branch-first	budget	sound	0	none	(lift_5 (lambda (v0 v1) (if (< 1 v0) 1 (* v0 v1))) xs)
+extra	last	133	branch-counterexample	branch-first	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 v0) v1) v1)) xs)
+extra	last	134	branch-counterexample	branch-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod v0 v1) (- 1 v0))) xs)
+extra	last	159	branch-counterexample	branch-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (try (mod 1 v1) v0)) xs)
+extra	last	170	branch-counterexample	branch-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (try (mod (- v1 1) v1) v0)) xs)
+extra	trace	40	branch-counterexample	branch-first	budget	sound	0	none	(scan 1 (lambda (v0 v1) (if (= v1 0) 0 (+ v0 (+ v0 v1)))) xs)
+extra	trace	50	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v1 1) (mod v1 (- v1 1)) (+ v1 (* v0 v1)))) xs)
+extra	trace	55	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 (- v0 1)) 0)) xs)
+extra	trace	58	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v1 1) (/ v0 v1) (- v1 (* v1 v1)))) xs)
+extra	trace	59	branch-counterexample	branch-first	budget	sound	0	none	(lift_7 (lambda (v0 v1) (if (= v1 1) v0 (+ v0 (+ v1 1)))) xs)
+extra	trace	63	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< 1 v1) (+ v0 (+ 1 1)) 0)) xs)
+extra	trace	99	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v0 1) (- v0 1) (- (* v1 v1) v0))) xs)
+extra	trace	102	branch-counterexample	branch-first	unsolved	sound	0	none	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod v0 (+ v0 1)) (+ v0 (+ v0 v1)))) xs)
+extra	trace	113	branch-counterexample	branch-first	refuted	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) (+ v0 1) (- 0 v0))) xs)
+extra	trace	122	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (= v0 v1) (+ v0 (+ v0 v0)) v1)) xs)
+extra	trace	128	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (if (< v0 v1) 0 (+ 1 (- 1 v1)))) xs)
+extra	trace	184	branch-counterexample	branch-first	sound	budget	0	(lift_7 (lambda (v0 v1) (try (+ 1 (/ v1 v0)) (- 1 v1))) xs)	none
+pairs	call	76	branch-counterexample	branch-first	refuted	sound	1	none	(if (= y (length xs)) 0 (length xs))
+pairs	call	86	branch-counterexample	branch-first	refuted	sound	2	none	(if (< y (length xs)) (length xs) 1)
+pairs	call	88	branch-counterexample	branch-first	refuted	sound	1	none	(if (= 0 (at xs 0)) 0 y)
+pairs	call	93	branch-counterexample	branch-first	refuted	sound	2	none	(if (< (length xs) y) y 1)
+pairs	call	96	branch-counterexample	branch-first	refuted	sound	1	none	(if (< (length xs) y) 1 (length xs))
+pairs	each	13	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+pairs	each	35	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 1)))) xs)
+pairs	each	37	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+pairs	each	76	branch-counterexample	branch-first	refuted	sound	1	none	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+pairs	fold	39	branch-counterexample	branch-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)
+pairs	fold	46	branch-counterexample	branch-first	unsolved	sound	0	none	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 1)))) xs)
+pairs	fold	73	branch-counterexample	branch-first	refuted	impostor	4	none	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	79	branch-counterexample	branch-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)
+pairs	fold	81	branch-counterexample	branch-first	refuted	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+pairs	fold	93	branch-counterexample	branch-first	refuted	sound	1	none	(lift_5 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)
+recurrences	trace	82	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)
+recurrences	trace	94	branch-counterexample	branch-first	budget	sound	0	none	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)
+recurrences	trace	101	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v1 (* v1 (/ v0 (length xs))))) xs)
+recurrences	trace	114	branch-counterexample	branch-first	budget	sound	0	none	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)
+recurrences	trace	117	branch-counterexample	branch-first	budget	sound	0	none	(scan 0 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 v1)))) xs)
+selectors	last	4	branch-counterexample	branch-first	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	13	branch-counterexample	branch-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	18	branch-counterexample	branch-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	38	branch-counterexample	branch-first	refuted	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	55	branch-counterexample	branch-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	62	branch-counterexample	branch-first	sound	unsolved	2	(lift_293 (lambda (v0 v1) (= v0 (- 1 (+ v0 v1)))) xs)	none
+selectors	last	65	branch-counterexample	branch-first	refuted	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	66	branch-counterexample	branch-first	refuted	sound	1	none	(lift_293 (lambda (v0 v1) (< (length xs) (+ v0 v1))) xs)
+selectors	last	67	branch-counterexample	branch-first	refuted	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	74	branch-counterexample	branch-first	sound	unsolved	3	(lift_293 (lambda (v0 v1) (< v0 (+ v1 (length xs)))) xs)	none
+selectors	last	91	branch-counterexample	branch-first	refuted	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	96	branch-counterexample	branch-first	refuted	sound	2	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	103	branch-counterexample	branch-first	refuted	sound	2	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+selectors	last	104	branch-counterexample	branch-first	refuted	sound	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	113	branch-counterexample	branch-first	refuted	sound	1	none	(lift_8 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+selectors	last	118	branch-counterexample	branch-first	refuted	impostor	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	1	branch-counterexample	branch-first	refuted	sound	2	none	(lift_7 (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+selectors	trace	7	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (+ v1 v1)) v1 v0)) xs)
+selectors	trace	10	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v1)) v1 v0)) xs)
+selectors	trace	16	branch-counterexample	branch-first	refuted	impostor	1	none	(lift_7 (lambda (v0 v1) (if (= v0 (- 1 v1)) v0 v1)) xs)
+selectors	trace	19	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 1 v1)) v1 v0)) xs)
+selectors	trace	20	branch-counterexample	branch-first	refuted	sound	1	none	(lift_207 (lambda (v0 v1) 0) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	22	branch-counterexample	branch-first	unsolved	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (* v1 v1)) v0 v1)) xs)
+selectors	trace	24	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v0 (- v1 v0)) v1 v0)) xs)
+selectors	trace	28	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v1 (* v0 v0)) v1 v0)) xs)
+selectors	trace	29	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 1)) v0 v1)) xs)
+selectors	trace	30	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (= v0 (- 0 v1)) v1 v0)) xs)
+selectors	trace	31	branch-counterexample	branch-first	unsolved	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (- v0 v1)) v1 v0)) xs)
+selectors	trace	40	branch-counterexample	branch-first	refuted	sound	1	none	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	51	branch-counterexample	branch-first	budget	sound	0	none	(lift_314 (lambda (v0 v1) (= (< v0 v0) (= v0 (+ v1 v1)))) xs)
+selectors	trace	52	branch-counterexample	branch-first	refuted	sound	1	none	(lift_314 (lambda (v0 v1) (< v0 0)) xs)
+selectors	trace	54	branch-counterexample	branch-first	refuted	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	63	branch-counterexample	branch-first	budget	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	79	branch-counterexample	branch-first	budget	sound	0	none	(scan (at xs 0) (lambda (v0 v1) (if (< 0 (* v0 v1)) v1 v0)) xs)
+selectors	trace	97	branch-counterexample	branch-first	refuted	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	121	branch-counterexample	branch-first	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	122	branch-counterexample	branch-first	refuted	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+extra	last	11	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 1) (* v0 v1) 1)) xs)
+extra	last	12	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 0) (- 0 v0) v1)) xs)
+extra	last	15	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (< v1 0) v1 (- v0 1))) xs)
+extra	last	16	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (= 1 v1) v1 (- v0 1))) xs)
+extra	last	18	branch-counterexample	cold-counterexample	impostor	budget	1	(try (at (where (length xs) (lambda (v0) (< 0 (at xs (- (length xs) (+ v0 1)))))) 0) 1)	none
+extra	last	20	branch-counterexample	cold-counterexample	impostor	sound	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs 0)) (+ 1 1)) (try (at xs (- (length xs) 1)) 1))	(lift_5 (lambda (v0 v1) (if (= 1 v1) (- v0 v1) v1)) xs)
+extra	last	23	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (= 0 v1) v0 v1))) xs)
+extra	last	32	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 1) 1 (+ v0 v0))) xs)
+extra	last	33	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_8 (lambda (v0 v1) (if (= 0 v1) (+ v0 v0) v1)) xs)
+extra	last	44	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< 1 v1) (+ v1 1) v0)) xs)
+extra	last	46	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (= v1 1) v0 v1))) xs)
+extra	last	47	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (- v1 (if (= 1 v1) v0 0))) xs)
+extra	last	49	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ (if (= 0 v1) v1 v0) v1)) xs)
+extra	last	88	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (if (< 1 v0) 1 (* v0 v1))) xs)
+extra	last	98	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (if (< v0 0) 0 v1))) xs)
+extra	last	117	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (= v0 1) 0 (+ v1 1))) xs)
+extra	last	120	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (- 1 (if (< 0 v0) v1 0))) xs)
+extra	trace	66	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 1 (+ v1 v1))) xs)
+extra	trace	125	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_7 (lambda (v0 v1) (if (= v0 v1) 0 (+ v0 (- v1 1)))) xs)
+extra	trace	164	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (try (+ -1 (/ v0 v1)) v0)) xs)	none
+extra	trace	184	branch-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- 1 v1) (+ 1 (/ v1 v0)))) xs)	none
+extra	trace	188	branch-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) (mod (- v0 v1) v0))) xs)	none
+pairs	each	14	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	none
+pairs	each	20	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	24	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 1) (length xs)))) xs)	none
+pairs	each	25	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (at xs 1) v1))) xs)	none
+pairs	each	84	branch-counterexample	cold-counterexample	sound	budget	0	(scan 0 (lambda (v0 v1) (if (< v1 (- 1 (length xs))) 0 (- 1 (length xs)))) xs)	none
+pairs	each	87	branch-counterexample	cold-counterexample	sound	budget	0	(scan 1 (lambda (v0 v1) (if (= 1 (at xs 0)) v0 v1)) xs)	none
+pairs	fold	73	branch-counterexample	cold-counterexample	sound	impostor	4	(fold 0 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)	(lift_5 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+pairs	fold	81	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_5 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+recurrences	last	84	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)
+recurrences	last	87	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (mod (+ (* v0 v1) v1) (length xs))) xs)
+recurrences	last	88	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)
+recurrences	last	93	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v0 (- (length xs) (+ v1 1)))) xs)
+recurrences	last	114	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)
+recurrences	last	116	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)
+recurrences	last	126	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)
+recurrences	trace	94	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)
+selectors	last	2	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v1 (+ v0 (* v0 v1)))) xs)
+selectors	last	5	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (* v0 v0))) xs)
+selectors	last	7	branch-counterexample	cold-counterexample	underdetermined	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (- v0 v1))) xs)
+selectors	last	8	branch-counterexample	cold-counterexample	budget	sound	3	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (- 1 v0)))) xs)
+selectors	last	13	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_293 (lambda (v0 v1) (= 0 (* v0 v1))) xs)
+selectors	last	14	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (* v1 (- v1 v0)))) xs)
+selectors	last	18	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 1))) xs)
+selectors	last	21	branch-counterexample	cold-counterexample	impostor	sound	1	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 0))) 0))	(lift_293 (lambda (v0 v1) (< v0 0)) xs)
+selectors	last	23	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (* v0 (+ v0 v1)))) xs)
+selectors	last	28	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 v0))) xs)
+selectors	last	40	branch-counterexample	cold-counterexample	impostor	sound	1	(if (= 0 (at xs 1)) (at xs 0) (at xs 1))	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	last	41	branch-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< 0 v1)) xs)
+selectors	last	44	branch-counterexample	cold-counterexample	underdetermined	sound	0	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (= v0 (- v1 v0))) xs)
+selectors	last	46	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_285 (lambda (v0) 1) (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	last	49	branch-counterexample	cold-counterexample	underdetermined	impostor	3	none	(lift_293 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	last	55	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	65	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (* v0 (length xs)))) xs)
+selectors	last	67	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (* v1 (length xs)))) xs)
+selectors	last	68	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_293 (lambda (v0 v1) (= v0 (- (length xs) v1))) xs)
+selectors	last	70	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v1 (* v0 (length xs)))) xs)
+selectors	last	71	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_293 (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	72	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (+ v1 (length xs)))) xs)
+selectors	last	75	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= (length xs) (* v0 v1))) xs)
+selectors	last	80	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (- 1 (length xs)))) xs)
+selectors	last	82	branch-counterexample	cold-counterexample	budget	sound	2	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v1 (+ v0 (length xs)))) xs)
+selectors	last	84	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	88	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_293 (lambda (v0 v1) (< v0 (- (length xs) v1))) xs)
+selectors	last	90	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v0 (+ v1 (length xs)))) xs)
+selectors	last	91	branch-counterexample	cold-counterexample	budget	impostor	2	none	(lift_293 (lambda (v0 v1) (< (at xs 1) (* v0 v1))) xs)
+selectors	last	93	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	95	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_285 (lambda (v0) 0) (lambda (v0 v1) (< (length xs) (* v0 v1))) xs)
+selectors	last	96	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_293 (lambda (v0 v1) (= v1 (+ v0 (length xs)))) xs)
+selectors	last	99	branch-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< v0 (- v1 1))) xs)
+selectors	last	102	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_8 (lambda (v0 v1) (if (< v1 0) v1 v0)) xs)
+selectors	last	104	branch-counterexample	cold-counterexample	unsolved	sound	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	last	109	branch-counterexample	cold-counterexample	underdetermined	impostor	0	none	(lift_293 (lambda (v0 v1) (< v1 0)) xs)
+selectors	last	110	branch-counterexample	cold-counterexample	unsolved	impostor	0	none	(lift_293 (lambda (v0 v1) (< v1 (+ v0 (- v0 1)))) xs)
+selectors	last	118	branch-counterexample	cold-counterexample	unsolved	impostor	3	none	(lift_8 (lambda (v0 v1) (if (< v1 1) v0 v1)) xs)
+selectors	trace	5	branch-counterexample	cold-counterexample	sound	unsolved	1	(scan (at xs 0) (lambda (v0 v1) (if (< v1 (* v0 v0)) v1 v0)) xs)	none
+selectors	trace	13	branch-counterexample	cold-counterexample	sound	unsolved	2	(scan (at xs 0) (lambda (v0 v1) (if (= 0 (* v0 v1)) v0 v1)) xs)	none
+selectors	trace	15	branch-counterexample	cold-counterexample	sound	impostor	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)	(lift_314 (lambda (v0 v1) (= v1 0)) xs)
+selectors	trace	33	branch-counterexample	cold-counterexample	budget	sound	1	none	(lift_314 (lambda (v0 v1) (= (= v0 0) (= v1 0))) xs)
+selectors	trace	34	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 1 v0) (* v0 v1))) xs)
+selectors	trace	35	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 0 v0) (+ v0 v1))) xs)
+selectors	trace	36	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< v0 (+ v1 v1))) xs)
+selectors	trace	40	branch-counterexample	cold-counterexample	impostor	sound	1	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 1)) (at xs 0) (at xs 1)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	(lift_311 (lambda (v0) 1) (lambda (v0 v1) (= v0 0)) xs)
+selectors	trace	42	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v0 v1) (+ v1 1))) xs)
+selectors	trace	47	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (- 0 v0) (+ v1 1))) xs)
+selectors	trace	49	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_314 (lambda (v0 v1) (= v0 (- 1 v1))) xs)
+selectors	trace	53	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (* v0 v1))) xs)
+selectors	trace	54	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_314 (lambda (v0 v1) (< 0 (* v0 v1))) xs)
+selectors	trace	56	branch-counterexample	cold-counterexample	budget	sound	2	none	(lift_314 (lambda (v0 v1) (< v1 (* v0 v1))) xs)
+selectors	trace	61	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (< (+ v0 v1) (+ 1 1))) xs)
+selectors	trace	62	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_314 (lambda (v0 v1) (= (+ v0 v0) (- 1 v1))) xs)
+selectors	trace	63	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_314 (lambda (v0 v1) (< (* v1 (+ v0 v1)) (+ v1 1))) xs)
+selectors	trace	65	branch-counterexample	cold-counterexample	impostor	unsolved	0	(tabulate (length xs) (lambda (v0) (try (at xs (- v0 (* v0 v0))) (if (= 1 (at xs 0)) (length xs) (at xs 0)))))	none
+selectors	trace	97	branch-counterexample	cold-counterexample	unsolved	sound	2	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	101	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	105	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	108	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 1) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	111	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) 1) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	112	branch-counterexample	cold-counterexample	budget	sound	0	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (- 0 1)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	116	branch-counterexample	cold-counterexample	unsolved	sound	0	none	(lift_98 (lambda (v0 v1) 0) (lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) v0) (lambda (v0 v1) v1) xs)
+selectors	trace	119	branch-counterexample	cold-counterexample	impostor	underdetermined	0	(scan 0 (lambda (v0 v1) (if (< (* v0 v0) v1) v1 v0)) xs)	none
+selectors	trace	121	branch-counterexample	cold-counterexample	unsolved	sound	1	none	(lift_98 (lambda (v0 v1) v1) (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)
+selectors	trace	119	branch-counterexample	full-counterexample	impostor	underdetermined	0	(lift_98 (lambda (v0 v1) (* v0 v0)) (lambda (v0 v1) v1) (lambda (v0 v1) v1) (lambda (v0 v1) v0) xs)	none

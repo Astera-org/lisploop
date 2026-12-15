@@ -1,0 +1,22 @@
+transfer=nil selection=knapsack: 4 defs ((hof_0 5) (hof_3 3) (hof_10 4) (hof_13 5)); 2758 -> 2424 bits; extraction 648853 cells, selection 3607 cells
+    hof_0 (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $1 (at $0 v0) v0)))
+    hof_3 (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+    hof_10 (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+    hof_13 (gather $0 (where (length $0) (lambda (v0) (call f v0))))
+transfer=nil selection=greedy: 4 defs ((hof_0 5) (hof_3 3) (hof_10 4) (hof_13 5)); 2758 -> 2424 bits; extraction 648853 cells, selection 0 cells
+    hof_0 (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $1 (at $0 v0) v0)))
+    hof_3 (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+    hof_10 (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+    hof_13 (gather $0 (where (length $0) (lambda (v0) (call f v0))))
+transfer=t selection=knapsack: 5 defs ((hof_9 5) (hof_3 3) (hof_10 4) (hof_13 5) (hof_19 7)); 2758 -> 2311 bits; extraction 897882 cells, selection 4250 cells
+    hof_9 (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f (at $0 v0) (at $1 v0))))
+    hof_3 (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+    hof_10 (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+    hof_13 (gather $0 (where (length $0) (lambda (v0) (call f v0))))
+    hof_19 (scan 0 (lambda (v0 v1) (call f v1)) $0)
+transfer=t selection=greedy: 5 defs ((hof_9 5) (hof_3 3) (hof_19 7) (hof_10 4) (hof_13 5)); 2758 -> 2311 bits; extraction 897882 cells, selection 0 cells
+    hof_9 (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f (at $0 v0) (at $1 v0))))
+    hof_3 (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+    hof_19 (scan 0 (lambda (v0 v1) (call f v1)) $0)
+    hof_10 (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+    hof_13 (gather $0 (where (length $0) (lambda (v0) (call f v0))))

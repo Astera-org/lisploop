@@ -1,0 +1,769 @@
+suite	id	method	verdict	work	paid	near	far	judge	winner	demands	program	scope	used	name	width	c-paid	c-held	c-declined	c-unsupported	c-disabled	c-fuel	c-cutoff	c-unverified	c-empty	c-next	c-miss	c-plans	c-opened	c-tested	c-observed	c-closed	c-separate	c-extra	c-interrupted
+last	2	full	sound	22773	44207	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8521	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+last	2	branch-full	sound	22773	44207	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8521	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+last	2	complete-full	sound	22773	44207	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8521	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+last	2	select-full	sound	23771	45205	96	96	6884	hof	3919	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8883	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+last	2	branch-select-full	sound	23771	45205	96	96	6884	hof	3919	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8883	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+last	2	complete-select-full	sound	23771	45205	96	96	6884	hof	3919	(lift_5 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_5)	lift_5	1	8883	0	0	0	0	0	0	0	0	11	0	4	4	47	161	47	0	0	0
+trace	2	full	sound	110388	131824	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	68178	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	227	0	0	0
+trace	2	branch-full	sound	110388	131824	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	68178	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	227	0	0	0
+trace	2	complete-full	sound	110388	131824	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	68178	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	227	0	0	0
+trace	2	select-full	sound	111776	133212	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	69341	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	228	0	0	0
+trace	2	branch-select-full	sound	111776	133212	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	69341	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	228	0	0	0
+trace	2	complete-select-full	sound	111776	133212	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_7)	lift_7	1	69341	0	0	0	0	0	1	0	0	13	0	8	8	228	2063	228	0	0	0
+last	4	full	sound	1392	4931	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	238	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+last	4	branch-full	sound	1392	4931	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	238	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+last	4	complete-full	sound	1392	4931	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	238	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+last	4	select-full	sound	1437	4976	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	277	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+last	4	branch-select-full	sound	1437	4976	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	277	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+last	4	complete-select-full	sound	1437	4976	96	96	4284	hof	0	(lift_8 (lambda (v0 v1) v1) xs)	12	(lift_8)	lift_8	1	277	0	0	0	0	0	0	0	0	1	0	4	1	1	0	1	0	0	0
+trace	4	full	sound	48	464	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+trace	4	branch-full	sound	48	464	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+trace	4	complete-full	sound	48	464	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+trace	4	select-full	sound	49	465	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+trace	4	branch-select-full	sound	49	465	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+trace	4	complete-select-full	sound	49	465	96	96	192	leaf	0	xs	12	none	none	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+last	6	full	sound	2385	4829	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1431	0	0	0	0	0	1	0	0	4	0	4	4	8	18	7	0	0	0
+last	6	branch-full	sound	2385	4829	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1431	0	0	0	0	0	1	0	0	4	0	4	4	8	18	7	0	0	0
+last	6	complete-full	sound	2385	4829	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1431	0	0	0	0	0	1	0	0	4	0	4	4	8	18	7	0	0	0
+last	6	select-full	sound	2471	4915	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1513	0	0	0	0	0	1	0	0	4	0	4	4	7	14	7	0	0	0
+last	6	branch-select-full	sound	2471	4915	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1513	0	0	0	0	0	1	0	0	4	0	4	4	7	14	7	0	0	0
+last	6	complete-select-full	sound	2471	4915	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1513	0	0	0	0	0	1	0	0	4	0	4	4	7	14	7	0	0	0
+trace	6	full	sound	5906	8350	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3230	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	6	branch-full	sound	5906	8350	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3230	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	6	complete-full	sound	5906	8350	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3230	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	6	select-full	sound	5998	8442	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3315	0	0	0	0	0	1	0	0	3	0	8	4	13	70	13	0	0	0
+trace	6	branch-select-full	sound	5998	8442	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3315	0	0	0	0	0	1	0	0	3	0	8	4	13	70	13	0	0	0
+trace	6	complete-select-full	sound	5998	8442	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3315	0	0	0	0	0	1	0	0	3	0	8	4	13	70	13	0	0	0
+last	8	full	sound	2409	4853	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1443	0	0	0	0	0	1	0	0	5	0	4	4	8	18	7	0	0	0
+last	8	branch-full	sound	2409	4853	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1443	0	0	0	0	0	1	0	0	5	0	4	4	8	18	7	0	0	0
+last	8	complete-full	sound	2409	4853	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1443	0	0	0	0	0	1	0	0	5	0	4	4	8	18	7	0	0	0
+last	8	select-full	sound	2495	4939	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1525	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+last	8	branch-select-full	sound	2495	4939	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1525	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+last	8	complete-select-full	sound	2495	4939	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	1525	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+trace	8	full	sound	6128	8572	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3341	0	0	0	0	0	1	0	0	3	0	8	4	15	83	14	0	0	0
+trace	8	branch-full	sound	6128	8572	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3341	0	0	0	0	0	1	0	0	3	0	8	4	15	83	14	0	0	0
+trace	8	complete-full	sound	6128	8572	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3341	0	0	0	0	0	1	0	0	3	0	8	4	15	83	14	0	0	0
+trace	8	select-full	sound	6220	8664	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3426	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	8	branch-select-full	sound	6220	8664	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3426	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	8	complete-select-full	sound	6220	8664	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (- v0 v1)) xs)	12	none	none	0	3426	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+last	10	full	sound	22169	43603	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	10	branch-full	sound	22169	43603	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	10	complete-full	sound	22169	43603	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	10	select-full	sound	23159	44593	96	96	6884	hof	3561	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	10	branch-select-full	sound	23159	44593	96	96	6884	hof	3561	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	10	complete-select-full	sound	23159	44593	96	96	6884	hof	3561	(lift_8 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+trace	10	full	sound	91473	104819	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	49190	0	0	0	0	0	1	0	0	11	0	8	8	173	1495	173	0	0	0
+trace	10	branch-full	sound	91473	104819	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	49190	0	0	0	0	0	1	0	0	11	0	8	8	173	1495	173	0	0	0
+trace	10	complete-full	sound	91473	104819	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	49190	0	0	0	0	0	1	0	0	11	0	8	8	173	1495	173	0	0	0
+trace	10	select-full	sound	92861	106207	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	50353	0	0	0	0	0	1	0	0	11	0	8	8	174	1507	173	0	0	0
+trace	10	branch-select-full	sound	92861	106207	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	50353	0	0	0	0	0	1	0	0	11	0	8	8	174	1507	173	0	0	0
+trace	10	complete-select-full	sound	92861	106207	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	none	none	0	50353	0	0	0	0	0	1	0	0	11	0	8	8	174	1507	173	0	0	0
+last	12	full	sound	2393	4840	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1435	0	0	0	0	0	1	0	0	4	0	4	4	8	19	7	0	0	0
+last	12	branch-full	sound	2393	4840	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1435	0	0	0	0	0	1	0	0	4	0	4	4	8	19	7	0	0	0
+last	12	complete-full	sound	2393	4840	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1435	0	0	0	0	0	1	0	0	4	0	4	4	8	19	7	0	0	0
+last	12	select-full	sound	2479	4926	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1517	0	0	0	0	0	1	0	0	4	0	4	4	7	15	7	0	0	0
+last	12	branch-select-full	sound	2479	4926	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1517	0	0	0	0	0	1	0	0	4	0	4	4	7	15	7	0	0	0
+last	12	complete-select-full	sound	2479	4926	96	96	2792	prefix-fold	0	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	1517	0	0	0	0	0	1	0	0	4	0	4	4	7	15	7	0	0	0
+trace	12	full	sound	6054	8498	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3304	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+trace	12	branch-full	sound	6054	8498	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3304	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+trace	12	complete-full	sound	6054	8498	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3304	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+trace	12	select-full	sound	6146	8590	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3389	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	12	branch-select-full	sound	6146	8590	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3389	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+trace	12	complete-select-full	sound	6146	8590	96	96	2792	scan	0	(scan 1 (lambda (v0 v1) (- v1 v0)) xs)	12	none	none	0	3389	0	0	0	0	0	1	0	0	3	0	8	4	14	78	13	0	0	0
+last	14	full	sound	16884	27670	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7509	0	0	0	0	0	1	0	0	10	0	4	4	40	136	40	0	0	0
+last	14	branch-full	sound	16884	27670	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7509	0	0	0	0	0	1	0	0	10	0	4	4	40	136	40	0	0	0
+last	14	complete-full	sound	16884	27670	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7509	0	0	0	0	0	1	0	0	10	0	4	4	40	136	40	0	0	0
+last	14	select-full	sound	17424	28210	96	96	6884	hof	2309	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5734	0	0	0	0	0	1	0	0	10	0	4	4	27	86	27	0	0	0
+last	14	branch-select-full	sound	17424	28210	96	96	6884	hof	2309	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5734	0	0	0	0	0	1	0	0	10	0	4	4	27	86	27	0	0	0
+last	14	complete-select-full	sound	17424	28210	96	96	6884	hof	2309	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5734	0	0	0	0	0	1	0	0	10	0	4	4	27	86	27	0	0	0
+trace	14	full	sound	87682	94390	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	45600	0	0	0	0	0	1	0	0	11	0	8	8	163	1375	162	0	0	0
+trace	14	branch-full	sound	87682	94390	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	45600	0	0	0	0	0	1	0	0	11	0	8	8	163	1375	162	0	0	0
+trace	14	complete-full	sound	87682	94390	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	45600	0	0	0	0	0	1	0	0	11	0	8	8	163	1375	162	0	0	0
+trace	14	select-full	sound	89138	95846	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	46797	0	0	0	0	0	1	0	0	11	0	8	8	164	1387	163	0	0	0
+trace	14	branch-select-full	sound	89138	95846	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	46797	0	0	0	0	0	1	0	0	11	0	8	8	164	1387	163	0	0	0
+trace	14	complete-select-full	sound	89138	95846	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) xs)	12	none	none	0	46797	0	0	0	0	0	1	0	0	11	0	8	8	164	1387	163	0	0	0
+last	16	full	sound	22105	48850	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8354	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+last	16	branch-full	sound	22105	48850	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8354	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+last	16	complete-full	sound	22105	48850	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8354	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+last	16	select-full	sound	22645	49390	96	96	6884	hof	3312	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8716	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+last	16	branch-select-full	sound	22645	49390	96	96	6884	hof	3312	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8716	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+last	16	complete-select-full	sound	22645	49390	96	96	6884	hof	3312	(lift_5 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8716	0	0	0	0	0	0	0	0	11	0	4	4	46	158	46	0	0	0
+trace	16	full	sound	113830	140577	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	69899	0	0	0	0	0	1	0	0	13	0	8	8	233	2101	232	0	0	0
+trace	16	branch-full	sound	113830	140577	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	69899	0	0	0	0	0	1	0	0	13	0	8	8	233	2101	232	0	0	0
+trace	16	complete-full	sound	113830	140577	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	69899	0	0	0	0	0	1	0	0	13	0	8	8	233	2101	232	0	0	0
+trace	16	select-full	sound	115594	142341	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	71250	0	0	0	0	0	1	0	0	13	0	8	8	234	2111	233	0	0	0
+trace	16	branch-select-full	sound	115594	142341	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	71250	0	0	0	0	0	1	0	0	13	0	8	8	234	2111	233	0	0	0
+trace	16	complete-select-full	sound	115594	142341	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	71250	0	0	0	0	0	1	0	0	13	0	8	8	234	2111	233	0	0	0
+last	18	full	sound	21559	32305	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	18	branch-full	sound	21559	32305	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	18	complete-full	sound	21559	32305	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	18	select-full	sound	22545	33291	96	96	6884	hof	3535	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	18	branch-select-full	sound	22545	33291	96	96	6884	hof	3535	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	18	complete-select-full	sound	22545	33291	96	96	6884	hof	3535	(lift_8 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+trace	18	full	sound	86687	93375	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	47093	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	18	branch-full	sound	86687	93375	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	47093	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	18	complete-full	sound	86687	93375	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	47093	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	18	select-full	sound	88087	94775	96	96	4092	scan	1116	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	48262	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+trace	18	branch-select-full	sound	88087	94775	96	96	4092	scan	1116	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	48262	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+trace	18	complete-select-full	sound	88087	94775	96	96	4092	scan	1116	(scan 0 (lambda (v0 v1) (- v0 (+ v1 v1))) xs)	12	none	none	0	48262	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+last	20	full	sound	22255	43707	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+last	20	branch-full	sound	22255	43707	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+last	20	complete-full	sound	22255	43707	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+last	20	select-full	sound	22799	44251	96	96	6884	hof	3332	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+last	20	branch-select-full	sound	22799	44251	96	96	6884	hof	3332	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+last	20	complete-select-full	sound	22799	44251	96	96	6884	hof	3332	(lift_5 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	163	47	0	0	0
+trace	20	full	sound	119918	141372	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	72943	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	20	branch-full	sound	119918	141372	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	72943	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	20	complete-full	sound	119918	141372	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	72943	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	20	select-full	sound	121756	143210	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	74331	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	20	branch-select-full	sound	121756	143210	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	74331	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	20	complete-select-full	sound	121756	143210	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (- 1 (+ v0 v1))) xs)	12	(lift_7)	lift_7	1	74331	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+last	22	full	sound	17616	28402	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	8285	0	0	0	0	0	1	0	0	9	0	4	4	45	155	45	0	0	0
+last	22	branch-full	sound	17616	28402	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	8285	0	0	0	0	0	1	0	0	9	0	4	4	45	155	45	0	0	0
+last	22	complete-full	sound	17616	28402	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	8285	0	0	0	0	0	1	0	0	9	0	4	4	45	155	45	0	0	0
+last	22	select-full	sound	18156	28942	96	96	6884	hof	2373	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	6446	0	0	0	0	0	1	0	0	9	0	4	4	32	103	32	0	0	0
+last	22	branch-select-full	sound	18156	28942	96	96	6884	hof	2373	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	6446	0	0	0	0	0	1	0	0	9	0	4	4	32	103	32	0	0	0
+last	22	complete-select-full	sound	18156	28942	96	96	6884	hof	2373	(lift_5 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_5)	lift_5	1	6446	0	0	0	0	0	1	0	0	9	0	4	4	32	103	32	0	0	0
+trace	22	full	sound	100669	111457	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	63318	0	0	0	0	0	1	0	0	12	0	8	8	212	1935	212	0	0	0
+trace	22	branch-full	sound	100669	111457	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	63318	0	0	0	0	0	1	0	0	12	0	8	8	212	1935	212	0	0	0
+trace	22	complete-full	sound	100669	111457	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	63318	0	0	0	0	0	1	0	0	12	0	8	8	212	1935	212	0	0	0
+trace	22	select-full	sound	102455	113243	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	64680	0	0	0	0	0	1	0	0	12	0	8	8	214	1951	214	0	0	0
+trace	22	branch-select-full	sound	102455	113243	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	64680	0	0	0	0	0	1	0	0	12	0	8	8	214	1951	214	0	0	0
+trace	22	complete-select-full	sound	102455	113243	96	96	6884	hof	1273	(lift_7 (lambda (v0 v1) (+ (+ v0 v1) 1)) xs)	12	(lift_7)	lift_7	1	64680	0	0	0	0	0	1	0	0	12	0	8	8	214	1951	214	0	0	0
+last	24	full	sound	16958	22436	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	7100	0	0	0	0	0	0	0	0	11	0	4	4	38	133	38	0	0	0
+last	24	branch-full	sound	16958	22436	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	7100	0	0	0	0	0	0	0	0	11	0	4	4	38	133	38	0	0	0
+last	24	complete-full	sound	16958	22436	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	7100	0	0	0	0	0	0	0	0	11	0	4	4	38	133	38	0	0	0
+last	24	select-full	sound	17498	22976	96	96	6884	hof	2281	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	5520	0	0	0	0	0	1	0	0	10	0	4	4	27	91	27	0	0	0
+last	24	branch-select-full	sound	17498	22976	96	96	6884	hof	2281	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	5520	0	0	0	0	0	1	0	0	10	0	4	4	27	91	27	0	0	0
+last	24	complete-select-full	sound	17498	22976	96	96	6884	hof	2281	(lift_8 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	(lift_8)	lift_8	1	5520	0	0	0	0	0	1	0	0	10	0	4	4	27	91	27	0	0	0
+trace	24	full	sound	87111	90496	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	56393	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	24	branch-full	sound	87111	90496	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	56393	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	24	complete-full	sound	87111	90496	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	56393	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	24	select-full	sound	88587	91972	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	57600	0	0	0	0	0	1	0	0	11	0	8	8	194	1747	193	0	0	0
+trace	24	branch-select-full	sound	88587	91972	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	57600	0	0	0	0	0	1	0	0	11	0	8	8	194	1747	193	0	0	0
+trace	24	complete-select-full	sound	88587	91972	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ (- v1 v0) -1)) xs)	12	none	none	0	57600	0	0	0	0	0	1	0	0	11	0	8	8	194	1747	193	0	0	0
+last	26	full	sound	22963	44397	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+last	26	branch-full	sound	22963	44397	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+last	26	complete-full	sound	22963	44397	96	96	6884	hof	0	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8507	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+last	26	select-full	sound	23949	45383	96	96	6884	hof	3945	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+last	26	branch-select-full	sound	23949	45383	96	96	6884	hof	3945	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+last	26	complete-select-full	sound	23949	45383	96	96	6884	hof	3945	(lift_5 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_5)	lift_5	1	8869	0	0	0	0	0	0	0	0	11	0	4	4	47	162	47	0	0	0
+trace	26	full	sound	85673	107109	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	55820	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	191	0	0	0
+trace	26	branch-full	sound	85673	107109	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	55820	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	191	0	0	0
+trace	26	complete-full	sound	85673	107109	96	96	6884	hof	0	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	55820	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	191	0	0	0
+trace	26	select-full	sound	87081	108517	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	56993	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	192	0	0	0
+trace	26	branch-select-full	sound	87081	108517	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	56993	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	192	0	0	0
+trace	26	complete-select-full	sound	87081	108517	96	96	6884	hof	1104	(lift_7 (lambda (v0 v1) (+ v1 (- v1 v0))) xs)	12	(lift_7)	lift_7	1	56993	0	0	0	0	0	1	0	0	11	0	8	8	192	1723	192	0	0	0
+last	28	full	sound	16696	22149	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7444	0	0	0	0	0	1	0	0	10	0	4	4	40	135	39	0	0	0
+last	28	branch-full	sound	16696	22149	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7444	0	0	0	0	0	1	0	0	10	0	4	4	40	135	39	0	0	0
+last	28	complete-full	sound	16696	22149	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	7444	0	0	0	0	0	1	0	0	10	0	4	4	40	135	39	0	0	0
+last	28	select-full	sound	17236	22689	96	96	6884	hof	2275	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5703	0	0	0	0	0	1	0	0	10	0	4	4	27	85	27	0	0	0
+last	28	branch-select-full	sound	17236	22689	96	96	6884	hof	2275	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5703	0	0	0	0	0	1	0	0	10	0	4	4	27	85	27	0	0	0
+last	28	complete-select-full	sound	17236	22689	96	96	6884	hof	2275	(lift_8 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	(lift_8)	lift_8	1	5703	0	0	0	0	0	1	0	0	10	0	4	4	27	85	27	0	0	0
+trace	28	full	sound	85857	89242	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	55766	0	0	0	0	0	1	0	0	11	0	8	8	192	1719	191	0	0	0
+trace	28	branch-full	sound	85857	89242	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	55766	0	0	0	0	0	1	0	0	11	0	8	8	192	1719	191	0	0	0
+trace	28	complete-full	sound	85857	89242	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	55766	0	0	0	0	0	1	0	0	11	0	8	8	192	1719	191	0	0	0
+trace	28	select-full	sound	88013	91398	96	96	4092	scan	1460	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	57313	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	28	branch-select-full	sound	88013	91398	96	96	4092	scan	1460	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	57313	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	28	complete-select-full	sound	88013	91398	96	96	4092	scan	1460	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	12	none	none	0	57313	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+last	30	full	sound	21711	43123	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	30	branch-full	sound	21711	43123	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	30	complete-full	sound	21711	43123	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7536	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	30	select-full	sound	22697	44109	96	96	6884	hof	3554	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	30	branch-select-full	sound	22697	44109	96	96	6884	hof	3554	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+last	30	complete-select-full	sound	22697	44109	96	96	6884	hof	3554	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	(lift_8)	lift_8	1	7898	0	0	0	0	0	0	0	0	11	0	4	4	40	135	40	0	0	0
+trace	30	full	sound	86481	99815	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	47084	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	30	branch-full	sound	86481	99815	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	47084	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	30	complete-full	sound	86481	99815	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	47084	0	0	0	0	0	1	0	0	11	0	8	8	167	1423	167	0	0	0
+trace	30	select-full	sound	87837	101171	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	48231	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+trace	30	branch-select-full	sound	87837	101171	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	48231	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+trace	30	complete-select-full	sound	87837	101171	96	96	4092	scan	1104	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) xs)	12	none	none	0	48231	0	0	0	0	0	1	0	0	11	0	8	8	168	1435	167	0	0	0
+last	32	full	sound	22181	32927	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7517	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+last	32	branch-full	sound	22181	32927	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7517	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+last	32	complete-full	sound	22181	32927	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7517	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+last	32	select-full	sound	23181	33927	96	96	6884	hof	3606	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7879	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+last	32	branch-select-full	sound	23181	33927	96	96	6884	hof	3606	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7879	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+last	32	complete-select-full	sound	23181	33927	96	96	6884	hof	3606	(lift_8 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	7879	0	0	0	0	0	0	0	0	11	0	4	4	40	136	40	0	0	0
+trace	32	full	sound	90466	97154	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	58071	0	0	0	0	0	1	0	0	11	0	8	8	198	1795	197	0	0	0
+trace	32	branch-full	sound	90466	97154	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	58071	0	0	0	0	0	1	0	0	11	0	8	8	198	1795	197	0	0	0
+trace	32	complete-full	sound	90466	97154	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	58071	0	0	0	0	0	1	0	0	11	0	8	8	198	1795	197	0	0	0
+trace	32	select-full	sound	91896	98584	96	96	4092	scan	1114	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	59255	0	0	0	0	0	1	0	0	11	0	8	8	199	1803	198	0	0	0
+trace	32	branch-select-full	sound	91896	98584	96	96	4092	scan	1114	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	59255	0	0	0	0	0	1	0	0	11	0	8	8	199	1803	198	0	0	0
+trace	32	complete-select-full	sound	91896	98584	96	96	4092	scan	1114	(scan 0 (lambda (v0 v1) (- v1 (+ v0 v0))) xs)	12	none	none	0	59255	0	0	0	0	0	1	0	0	11	0	8	8	199	1803	198	0	0	0
+last	34	full	sound	187540	200110	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	59154	1	0	0	0	0	0	0	0	18	0	4	4	164	655	163	0	0	0
+last	34	branch-full	sound	218275	230845	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	89889	1	0	0	0	0	0	0	0	18	0	4	4	267	1056	266	30735	0	0
+last	34	complete-full	sound	218275	230845	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	89889	1	0	0	0	0	0	0	0	18	0	4	4	267	1056	266	30735	0	0
+last	34	select-full	sound	219676	232246	96	96	8184	callback	66194	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	69874	1	0	0	0	0	0	0	0	18	0	4	4	196	783	195	0	0	0
+last	34	branch-select-full	sound	252254	264824	96	96	8184	callback	66194	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	102452	1	0	0	0	0	0	0	0	18	0	4	4	306	1212	305	32578	0	0
+last	34	complete-select-full	sound	252254	264824	96	96	8184	callback	66194	(lift_8 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	102452	1	0	0	0	0	0	0	0	18	0	4	4	306	1212	305	32578	0	0
+trace	34	full	sound	98515	107017	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	61950	0	0	0	0	0	1	0	0	12	0	8	8	207	1895	207	0	0	0
+trace	34	branch-full	sound	98515	107017	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	61950	0	0	0	0	0	1	0	0	12	0	8	8	207	1895	207	0	0	0
+trace	34	complete-full	sound	98515	107017	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	61950	0	0	0	0	0	1	0	0	12	0	8	8	207	1895	207	0	0	0
+trace	34	select-full	sound	99744	108246	96	96	5392	scan	10663	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	53620	0	0	0	0	0	1	0	0	11	0	8	8	183	1615	182	0	0	0
+trace	34	branch-select-full	sound	99744	108246	96	96	5392	scan	10663	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	53620	0	0	0	0	0	1	0	0	11	0	8	8	183	1615	182	0	0	0
+trace	34	complete-select-full	sound	99744	108246	96	96	5392	scan	10663	(scan 0 (lambda (v0 v1) (- v0 (* v1 (length xs)))) xs)	12	none	none	0	53620	0	0	0	0	0	1	0	0	11	0	8	8	183	1615	182	0	0	0
+last	36	full	sound	49960	75132	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	29507	0	0	0	0	0	0	0	0	15	0	4	4	118	447	118	0	0	0
+last	36	branch-full	sound	49960	75132	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	29507	0	0	0	0	0	0	0	0	15	0	4	4	118	447	118	0	0	0
+last	36	complete-full	sound	49960	75132	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	29507	0	0	0	0	0	0	0	0	15	0	4	4	118	447	118	0	0	0
+last	36	select-full	sound	56222	81394	96	96	8184	hof	2991	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	33250	0	0	0	0	0	0	0	0	15	0	4	4	135	515	135	0	0	0
+last	36	branch-select-full	sound	56222	81394	96	96	8184	hof	2991	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	33250	0	0	0	0	0	0	0	0	15	0	4	4	135	515	135	0	0	0
+last	36	complete-select-full	sound	56222	81394	96	96	8184	hof	2991	(lift_8 (lambda (v0 v1) (- (- 0 v0) (+ v1 1))) xs)	12	(lift_8)	lift_8	1	33250	0	0	0	0	0	0	0	0	15	0	4	4	135	515	135	0	0	0
+trace	36	full	sound	3182568	3199562	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	36	branch-full	sound	3182568	3199562	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	36	complete-full	sound	3182568	3199562	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	36	select-full	sound	3018315	3035309	96	96	5392	scan	223853	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	36	branch-select-full	sound	3018315	3035309	96	96	5392	scan	223853	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	36	complete-select-full	sound	3018315	3035309	96	96	5392	scan	223853	(scan 0 (lambda (v0 v1) (* (+ v0 (+ v1 1)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	38	full	sound	149022	155362	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	45406	1	0	0	0	0	0	0	0	18	0	4	4	145	585	144	0	0	0
+last	38	branch-full	sound	187851	194191	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	84235	1	0	0	0	0	0	0	0	18	0	4	4	264	1059	263	38829	0	0
+last	38	complete-full	sound	187851	194191	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	84235	1	0	0	0	0	0	0	0	18	0	4	4	264	1059	263	38829	0	0
+last	38	select-full	sound	168890	175230	96	96	8184	callback	50009	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	53447	1	0	0	0	0	0	0	0	18	0	4	4	168	684	167	0	0	0
+last	38	branch-select-full	sound	212260	218600	96	96	8184	callback	50009	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	96817	1	0	0	0	0	0	0	0	18	0	4	4	301	1214	300	43370	0	0
+last	38	complete-select-full	sound	212260	218600	96	96	8184	callback	50009	(lift_8 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	(lift_8)	lift_8	1	96817	1	0	0	0	0	0	0	0	18	0	4	4	301	1214	300	43370	0	0
+trace	38	full	sound	119505	123787	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	72445	0	0	0	0	0	1	0	0	14	0	8	8	239	2147	239	0	0	0
+trace	38	branch-full	sound	119505	123787	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	72445	0	0	0	0	0	1	0	0	14	0	8	8	239	2147	239	0	0	0
+trace	38	complete-full	sound	119505	123787	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	72445	0	0	0	0	0	1	0	0	14	0	8	8	239	2147	239	0	0	0
+trace	38	select-full	sound	121184	125466	96	96	5392	scan	10466	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	38	branch-select-full	sound	121184	125466	96	96	5392	scan	10466	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	38	complete-select-full	sound	121184	125466	96	96	5392	scan	10466	(scan 0 (lambda (v0 v1) (- (/ v1 (length xs)) v0)) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+last	40	full	sound	180777	193383	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	76717	1	0	0	0	0	0	0	0	17	0	4	4	233	903	232	0	0	0
+last	40	branch-full	sound	216466	229072	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	112406	1	0	0	0	0	0	0	0	17	0	4	4	336	1308	335	35689	0	0
+last	40	complete-full	sound	216466	229072	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	112406	1	0	0	0	0	0	0	0	17	0	4	4	336	1308	335	35689	0	0
+last	40	select-full	sound	231401	244007	96	96	8184	callback	80605	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	84805	1	0	0	0	0	0	0	0	17	0	4	4	249	977	248	0	0	0
+last	40	branch-select-full	sound	268447	281053	96	96	8184	callback	80605	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	121851	1	0	0	0	0	0	0	0	17	0	4	4	356	1401	355	37046	0	0
+last	40	complete-select-full	sound	268447	281053	96	96	8184	callback	80605	(lift_5 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	121851	1	0	0	0	0	0	0	0	17	0	4	4	356	1401	355	37046	0	0
+trace	40	full	sound	125597	134111	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	75491	0	0	0	0	0	1	0	0	14	0	8	8	250	2226	250	0	0	0
+trace	40	branch-full	sound	125597	134111	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	75491	0	0	0	0	0	1	0	0	14	0	8	8	250	2226	250	0	0	0
+trace	40	complete-full	sound	125597	134111	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	75491	0	0	0	0	0	1	0	0	14	0	8	8	250	2226	250	0	0	0
+trace	40	select-full	sound	128683	137197	96	96	5392	scan	6348	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72222	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	40	branch-select-full	sound	128683	137197	96	96	5392	scan	6348	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72222	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	40	complete-select-full	sound	128683	137197	96	96	5392	scan	6348	(scan 1 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72222	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+last	42	full	sound	188941	195281	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	83778	1	0	0	0	0	0	0	0	17	0	4	4	236	957	235	0	0	0
+last	42	branch-full	sound	215293	221633	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	110130	1	0	0	0	0	0	0	0	17	0	4	4	326	1306	325	26352	0	0
+last	42	complete-full	sound	215293	221633	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	110130	1	0	0	0	0	0	0	0	17	0	4	4	326	1306	325	26352	0	0
+last	42	select-full	sound	247609	253949	96	96	8184	callback	91001	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	95468	1	0	0	0	0	0	0	0	17	0	4	4	271	1097	270	0	0	0
+last	42	branch-select-full	sound	275122	281462	96	96	8184	callback	91001	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	122981	1	0	0	0	0	0	0	0	17	0	4	4	365	1462	364	27513	0	0
+last	42	complete-select-full	sound	275122	281462	96	96	8184	callback	91001	(lift_5 (lambda (v0 v1) (- (- (length xs) v1) v0)) xs)	12	(lift_5)	lift_5	1	122981	1	0	0	0	0	0	0	0	17	0	4	4	365	1462	364	27513	0	0
+trace	42	full	sound	122933	139887	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	74159	0	0	0	0	0	1	0	0	14	0	8	8	246	2192	245	0	0	0
+trace	42	branch-full	sound	122933	139887	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	74159	0	0	0	0	0	1	0	0	14	0	8	8	246	2192	245	0	0	0
+trace	42	complete-full	sound	122933	139887	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	74159	0	0	0	0	0	1	0	0	14	0	8	8	246	2192	245	0	0	0
+trace	42	select-full	sound	124373	141327	96	96	5392	scan	10351	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	42	branch-select-full	sound	124373	141327	96	96	5392	scan	10351	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	42	complete-select-full	sound	124373	141327	96	96	5392	scan	10351	(scan 1 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+last	44	full	sound	50222	69070	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	29771	0	0	0	0	0	0	0	0	15	0	4	4	118	439	118	0	0	0
+last	44	branch-full	sound	50222	69070	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	29771	0	0	0	0	0	0	0	0	15	0	4	4	118	439	118	0	0	0
+last	44	complete-full	sound	50222	69070	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	29771	0	0	0	0	0	0	0	0	15	0	4	4	118	439	118	0	0	0
+last	44	select-full	sound	56544	75392	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	33526	0	0	0	0	0	0	0	0	15	0	4	4	135	507	135	0	0	0
+last	44	branch-select-full	sound	56544	75392	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	33526	0	0	0	0	0	0	0	0	15	0	4	4	135	507	135	0	0	0
+last	44	complete-select-full	sound	56544	75392	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (* v1 v1))) xs)	12	(lift_8)	lift_8	1	33526	0	0	0	0	0	0	0	0	15	0	4	4	135	507	135	0	0	0
+trace	44	full	sound	1276072	1309910	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	891941	0	0	0	0	0	1	0	0	26	0	8	8	2766	25934	2765	0	0	0
+trace	44	branch-full	sound	1276072	1309910	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	891941	0	0	0	0	0	1	0	0	26	0	8	8	2766	25934	2765	0	0	0
+trace	44	complete-full	sound	1276072	1309910	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	891941	0	0	0	0	0	1	0	0	26	0	8	8	2766	25934	2765	0	0	0
+trace	44	select-full	sound	1317234	1351072	96	96	5392	scan	18428	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	915541	0	0	0	0	0	1	0	0	26	0	8	8	2808	26300	2808	0	0	0
+trace	44	branch-select-full	sound	1317234	1351072	96	96	5392	scan	18428	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	915541	0	0	0	0	0	1	0	0	26	0	8	8	2808	26300	2808	0	0	0
+trace	44	complete-select-full	sound	1317234	1351072	96	96	5392	scan	18428	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) xs)	12	none	none	0	915541	0	0	0	0	0	1	0	0	26	0	8	8	2808	26300	2808	0	0	0
+last	46	full	sound	1766	2619	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	584	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+last	46	branch-full	sound	1766	2619	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	584	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+last	46	complete-full	sound	1766	2619	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	584	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+last	46	select-full	sound	1852	2705	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	664	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+last	46	branch-select-full	sound	1852	2705	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	664	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+last	46	complete-select-full	sound	1852	2705	96	96	384	leaf	0	(* (length xs) -1)	12	none	none	0	664	0	0	0	0	0	1	0	0	2	0	4	3	2	0	2	0	0	0
+trace	46	full	sound	5181	7625	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2868	0	0	0	0	0	1	0	0	3	0	8	4	12	62	12	0	0	0
+trace	46	branch-full	sound	5181	7625	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2868	0	0	0	0	0	1	0	0	3	0	8	4	12	62	12	0	0	0
+trace	46	complete-full	sound	5181	7625	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2868	0	0	0	0	0	1	0	0	3	0	8	4	12	62	12	0	0	0
+trace	46	select-full	sound	5275	7719	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2954	0	0	0	0	0	1	0	0	3	0	8	4	12	62	11	0	0	0
+trace	46	branch-select-full	sound	5275	7719	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2954	0	0	0	0	0	1	0	0	3	0	8	4	12	62	11	0	0	0
+trace	46	complete-select-full	sound	5275	7719	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (+ v0 -1)) xs)	12	none	none	0	2954	0	0	0	0	0	1	0	0	3	0	8	4	12	62	11	0	0	0
+last	48	full	sound	173884	180224	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	70978	1	0	0	0	0	0	0	0	18	0	4	4	184	755	183	0	0	0
+last	48	branch-full	sound	198041	204381	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	95135	1	0	0	0	0	0	0	0	18	0	4	4	254	1029	253	24157	0	0
+last	48	complete-full	sound	198041	204381	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	95135	1	0	0	0	0	0	0	0	18	0	4	4	254	1029	253	24157	0	0
+last	48	select-full	sound	218525	224865	96	96	8184	callback	77538	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	81477	1	0	0	0	0	0	0	0	18	0	4	4	214	883	213	0	0	0
+last	48	branch-select-full	sound	243531	249871	96	96	8184	callback	77538	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	106483	1	0	0	0	0	0	0	0	18	0	4	4	286	1165	285	25006	0	0
+last	48	complete-select-full	sound	243531	249871	96	96	8184	callback	77538	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	106483	1	0	0	0	0	0	0	0	18	0	4	4	286	1165	285	25006	0	0
+trace	48	full	sound	116387	145989	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	70886	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	48	branch-full	sound	116387	145989	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	70886	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	48	complete-full	sound	116387	145989	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	70886	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	48	select-full	sound	117837	147439	96	96	5392	scan	10007	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	62322	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	205	0	0	0
+trace	48	branch-select-full	sound	117837	147439	96	96	5392	scan	10007	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	62322	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	205	0	0	0
+trace	48	complete-select-full	sound	117837	147439	96	96	5392	scan	10007	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	12	none	none	0	62322	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	205	0	0	0
+last	50	full	sound	180573	186920	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	78542	1	0	0	0	0	0	0	0	17	0	4	4	226	897	225	0	0	0
+last	50	branch-full	sound	208477	214824	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	106446	1	0	0	0	0	0	0	0	17	0	4	4	325	1281	324	27904	0	0
+last	50	complete-full	sound	208477	214824	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	106446	1	0	0	0	0	0	0	0	17	0	4	4	325	1281	324	27904	0	0
+last	50	select-full	sound	235811	242158	96	96	8184	callback	85943	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	90257	1	0	0	0	0	0	0	0	17	0	4	4	261	1037	260	0	0	0
+last	50	branch-select-full	sound	265029	271376	96	96	8184	callback	85943	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	119475	1	0	0	0	0	0	0	0	17	0	4	4	364	1437	363	29218	0	0
+last	50	complete-select-full	sound	265029	271376	96	96	8184	callback	85943	(lift_5 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	119475	1	0	0	0	0	0	0	0	17	0	4	4	364	1437	363	29218	0	0
+trace	50	full	sound	107493	115995	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	66439	0	0	0	0	0	1	0	0	13	0	8	8	222	2015	221	0	0	0
+trace	50	branch-full	sound	107493	115995	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	66439	0	0	0	0	0	1	0	0	13	0	8	8	222	2015	221	0	0	0
+trace	50	complete-full	sound	107493	115995	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	66439	0	0	0	0	0	1	0	0	13	0	8	8	222	2015	221	0	0	0
+trace	50	select-full	sound	108776	117278	96	96	5392	scan	10663	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	58136	0	0	0	0	0	1	0	0	11	0	8	8	195	1759	195	0	0	0
+trace	50	branch-select-full	sound	108776	117278	96	96	5392	scan	10663	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	58136	0	0	0	0	0	1	0	0	11	0	8	8	195	1759	195	0	0	0
+trace	50	complete-select-full	sound	108776	117278	96	96	5392	scan	10663	(scan 1 (lambda (v0 v1) (+ v0 (mod v1 (length xs)))) xs)	12	none	none	0	58136	0	0	0	0	0	1	0	0	11	0	8	8	195	1759	195	0	0	0
+last	52	full	sound	183344	195936	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	78543	1	0	0	0	0	0	0	0	18	0	4	4	223	909	222	0	0	0
+last	52	branch-full	sound	198177	210769	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	93376	1	0	0	0	0	0	0	0	18	0	4	4	269	1091	268	14833	0	0
+last	52	complete-full	sound	198177	210769	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	93376	1	0	0	0	0	0	0	0	18	0	4	4	269	1091	268	14833	0	0
+last	52	select-full	sound	272424	285016	96	96	8184	callback	77263	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	90352	1	0	0	0	0	0	0	0	18	0	4	4	259	1054	258	0	0	0
+last	52	branch-select-full	sound	253405	265997	96	96	8184	callback	85988	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	105813	1	0	0	0	0	0	0	0	18	0	4	4	307	1244	306	15461	0	0
+last	52	complete-select-full	sound	253405	265997	96	96	8184	callback	85988	(lift_8 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	(lift_8)	lift_8	1	105813	1	0	0	0	0	0	0	0	18	0	4	4	307	1244	306	15461	0	0
+trace	52	full	sound	121177	138131	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	73281	0	0	0	0	0	1	0	0	14	0	8	8	242	2161	241	0	0	0
+trace	52	branch-full	sound	121177	138131	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	73281	0	0	0	0	0	1	0	0	14	0	8	8	242	2161	241	0	0	0
+trace	52	complete-full	sound	121177	138131	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	73281	0	0	0	0	0	1	0	0	14	0	8	8	242	2161	241	0	0	0
+trace	52	select-full	sound	122967	139921	96	96	5392	scan	12166	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	52	branch-select-full	sound	122967	139921	96	96	5392	scan	12166	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	52	complete-select-full	sound	122967	139921	96	96	5392	scan	12166	(scan 0 (lambda (v0 v1) (- (length xs) (+ v0 v1))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+last	54	full	sound	260333	279133	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	96689	1	0	0	0	0	0	0	0	17	0	4	4	285	1124	284	0	0	0
+last	54	branch-full	sound	270002	288802	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	106358	1	0	0	0	0	0	0	0	17	0	4	4	324	1276	323	9669	0	0
+last	54	complete-full	sound	270002	288802	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	106358	1	0	0	0	0	0	0	0	17	0	4	4	324	1276	323	9669	0	0
+last	54	select-full	sound	332707	351507	96	96	8184	callback	104479	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	109404	1	0	0	0	0	0	0	0	17	0	4	4	324	1280	323	0	0	0
+last	54	branch-select-full	sound	342478	361278	96	96	8184	callback	104479	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	119175	1	0	0	0	0	0	0	0	17	0	4	4	363	1432	362	9771	0	0
+last	54	complete-select-full	sound	342478	361278	96	96	8184	callback	104479	(lift_5 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	(lift_5)	lift_5	1	119175	1	0	0	0	0	0	0	0	17	0	4	4	363	1432	362	9771	0	0
+trace	54	full	sound	95856	108578	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	60766	0	0	0	0	0	1	0	0	11	0	8	8	205	1879	205	0	0	0
+trace	54	branch-full	sound	95856	108578	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	60766	0	0	0	0	0	1	0	0	11	0	8	8	205	1879	205	0	0	0
+trace	54	complete-full	sound	95856	108578	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	60766	0	0	0	0	0	1	0	0	11	0	8	8	205	1879	205	0	0	0
+trace	54	select-full	sound	97204	109926	96	96	5392	scan	9702	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	53311	0	0	0	0	0	1	0	0	11	0	8	8	182	1603	181	0	0	0
+trace	54	branch-select-full	sound	97204	109926	96	96	5392	scan	9702	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	53311	0	0	0	0	0	1	0	0	11	0	8	8	182	1603	181	0	0	0
+trace	54	complete-select-full	sound	97204	109926	96	96	5392	scan	9702	(scan 1 (lambda (v0 v1) (+ v0 (* v1 (length xs)))) xs)	12	none	none	0	53311	0	0	0	0	0	1	0	0	11	0	8	8	182	1603	181	0	0	0
+last	56	full	sound	50535	94329	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	56	branch-full	sound	50535	94329	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	56	complete-full	sound	50535	94329	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	56	select-full	sound	56865	100659	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+last	56	branch-select-full	sound	56865	100659	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+last	56	complete-select-full	sound	56865	100659	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v0 v1) (- v1 1))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+trace	56	full	sound	1128926	1141684	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	818367	0	0	0	0	0	1	0	0	26	0	8	8	2553	23497	2553	0	0	0
+trace	56	branch-full	sound	1128926	1141684	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	818367	0	0	0	0	0	1	0	0	26	0	8	8	2553	23497	2553	0	0	0
+trace	56	complete-full	sound	1128926	1141684	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	818367	0	0	0	0	0	1	0	0	26	0	8	8	2553	23497	2553	0	0	0
+trace	56	select-full	sound	1345426	1358184	96	96	5392	scan	106122	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	929636	0	0	0	0	0	1	0	0	26	0	8	8	2849	26765	2848	0	0	0
+trace	56	branch-select-full	sound	1345426	1358184	96	96	5392	scan	106122	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	929636	0	0	0	0	0	1	0	0	26	0	8	8	2849	26765	2848	0	0	0
+trace	56	complete-select-full	sound	1345426	1358184	96	96	5392	scan	106122	(scan 0 (lambda (v0 v1) (+ (+ v0 (+ v1 v1)) -1)) xs)	12	none	none	0	929636	0	0	0	0	0	1	0	0	26	0	8	8	2849	26765	2848	0	0	0
+last	58	full	sound	180	812	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+last	58	branch-full	sound	180	812	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+last	58	complete-full	sound	180	812	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+last	58	select-full	sound	181	813	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+last	58	branch-select-full	sound	181	813	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+last	58	complete-select-full	sound	181	813	96	96	192	leaf	0	(length xs)	12	none	none	0	36	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0
+trace	58	full	sound	3273	5937	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1912	0	0	0	0	0	1	0	0	3	0	8	4	8	30	7	0	0	0
+trace	58	branch-full	sound	3273	5937	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1912	0	0	0	0	0	1	0	0	3	0	8	4	8	30	7	0	0	0
+trace	58	complete-full	sound	3273	5937	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1912	0	0	0	0	0	1	0	0	3	0	8	4	8	30	7	0	0	0
+trace	58	select-full	sound	3365	6029	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1997	0	0	0	0	0	1	0	0	3	0	8	4	7	22	7	0	0	0
+trace	58	branch-select-full	sound	3365	6029	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1997	0	0	0	0	0	1	0	0	3	0	8	4	7	22	7	0	0	0
+trace	58	complete-select-full	sound	3365	6029	96	96	2984	tabulate	0	(tabulate (length xs) (lambda (v0) (+ v0 1)))	12	none	none	0	1997	0	0	0	0	0	1	0	0	3	0	8	4	7	22	7	0	0	0
+last	60	full	sound	299834	312426	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	58271	1	0	0	0	0	0	0	0	17	0	4	4	163	666	162	0	0	0
+last	60	branch-full	sound	347577	360169	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	106014	1	0	0	0	0	0	0	0	17	0	4	4	327	1323	326	47743	0	0
+last	60	complete-full	sound	347577	360169	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	106014	1	0	0	0	0	0	0	0	17	0	4	4	327	1323	326	47743	0	0
+last	60	select-full	sound	336541	342903	96	96	8184	callback	64107	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	67704	1	0	0	0	0	0	0	0	17	0	4	4	191	778	190	0	0	0
+last	60	branch-select-full	sound	387716	394078	96	96	8184	callback	64107	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	118879	1	0	0	0	0	0	0	0	17	0	4	4	366	1479	365	51175	0	0
+last	60	complete-select-full	sound	387716	394078	96	96	8184	callback	64107	(lift_5 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_5)	lift_5	1	118879	1	0	0	0	0	0	0	0	17	0	4	4	366	1479	365	51175	0	0
+trace	60	full	sound	119743	128257	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	72564	0	0	0	0	0	1	0	0	14	0	8	8	240	2151	239	0	0	0
+trace	60	branch-full	sound	119743	128257	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	72564	0	0	0	0	0	1	0	0	14	0	8	8	240	2151	239	0	0	0
+trace	60	complete-full	sound	119743	128257	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	72564	0	0	0	0	0	1	0	0	14	0	8	8	240	2151	239	0	0	0
+trace	60	select-full	sound	122561	131075	96	96	5392	scan	5479	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	69896	0	0	0	0	0	1	0	0	13	0	8	8	230	2079	230	0	0	0
+trace	60	branch-select-full	sound	122561	131075	96	96	5392	scan	5479	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	69896	0	0	0	0	0	1	0	0	13	0	8	8	230	2079	230	0	0	0
+trace	60	complete-select-full	sound	122561	131075	96	96	5392	scan	5479	(scan 1 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	69896	0	0	0	0	0	1	0	0	13	0	8	8	230	2079	230	0	0	0
+last	62	full	sound	51484	89022	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	62	branch-full	sound	51484	89022	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	62	complete-full	sound	51484	89022	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	29626	0	0	0	0	0	0	0	0	15	0	4	4	118	442	118	0	0	0
+last	62	select-full	sound	57810	95348	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+last	62	branch-select-full	sound	57810	95348	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+last	62	complete-select-full	sound	57810	95348	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (+ (+ v1 v1) (- 1 v0))) xs)	12	(lift_8)	lift_8	1	33381	0	0	0	0	0	0	0	0	15	0	4	4	135	510	135	0	0	0
+trace	62	full	sound	3140434	3153208	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	62	branch-full	sound	3140434	3153208	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	62	complete-full	sound	3140434	3153208	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	62	select-full	sound	3151094	3163868	96	96	5392	scan	326484	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	62	branch-select-full	sound	3151094	3163868	96	96	5392	scan	326484	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	62	complete-select-full	sound	3151094	3163868	96	96	5392	scan	326484	(scan 0 (lambda (v0 v1) (+ (+ v1 (- v1 v0)) 1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	64	full	sound	22315	43749	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7598	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+last	64	branch-full	sound	22315	43749	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7598	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+last	64	complete-full	sound	22315	43749	96	96	6884	hof	0	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7598	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+last	64	select-full	sound	23305	44739	96	96	6884	hof	3625	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7960	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+last	64	branch-select-full	sound	23305	44739	96	96	6884	hof	3625	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7960	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+last	64	complete-select-full	sound	23305	44739	96	96	6884	hof	3625	(lift_8 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	(lift_8)	lift_8	1	7960	0	0	0	0	0	0	0	0	11	0	4	4	41	142	41	0	0	0
+trace	64	full	sound	90946	104292	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	58311	0	0	0	0	0	1	0	0	11	0	8	8	199	1798	198	0	0	0
+trace	64	branch-full	sound	90946	104292	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	58311	0	0	0	0	0	1	0	0	11	0	8	8	199	1798	198	0	0	0
+trace	64	complete-full	sound	90946	104292	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	58311	0	0	0	0	0	1	0	0	11	0	8	8	199	1798	198	0	0	0
+trace	64	select-full	sound	92702	106048	96	96	4092	scan	1273	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	59658	0	0	0	0	0	1	0	0	11	0	8	8	200	1819	199	0	0	0
+trace	64	branch-select-full	sound	92702	106048	96	96	4092	scan	1273	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	59658	0	0	0	0	0	1	0	0	11	0	8	8	200	1819	199	0	0	0
+trace	64	complete-select-full	sound	92702	106048	96	96	4092	scan	1273	(scan 0 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	12	none	none	0	59658	0	0	0	0	0	1	0	0	11	0	8	8	200	1819	199	0	0	0
+last	66	full	sound	233904	246496	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	67282	1	0	0	0	0	0	0	0	18	0	4	4	193	801	192	0	0	0
+last	66	branch-full	sound	256879	269471	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	90257	1	0	0	0	0	0	0	0	18	0	4	4	269	1112	268	22975	0	0
+last	66	complete-full	sound	256879	269471	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	90257	1	0	0	0	0	0	0	0	18	0	4	4	269	1112	268	22975	0	0
+last	66	select-full	sound	284027	290389	96	96	8184	callback	74689	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	78696	1	0	0	0	0	0	0	0	18	0	4	4	226	939	225	0	0	0
+last	66	branch-select-full	sound	308054	314416	96	96	8184	callback	74689	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	102723	1	0	0	0	0	0	0	0	18	0	4	4	305	1262	304	24027	0	0
+last	66	complete-select-full	sound	308054	314416	96	96	8184	callback	74689	(lift_8 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	102723	1	0	0	0	0	0	0	0	18	0	4	4	305	1262	304	24027	0	0
+trace	66	full	sound	117109	125623	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	71247	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	66	branch-full	sound	117109	125623	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	71247	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	66	complete-full	sound	117109	125623	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	71247	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	66	select-full	sound	118665	127179	96	96	5392	scan	10111	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	62685	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+trace	66	branch-select-full	sound	118665	127179	96	96	5392	scan	10111	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	62685	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+trace	66	complete-select-full	sound	118665	127179	96	96	5392	scan	10111	(scan 0 (lambda (v0 v1) (mod (+ v0 v1) (length xs))) xs)	12	none	none	0	62685	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+last	68	full	sound	183641	196218	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	81328	1	0	0	0	0	0	0	0	18	0	4	4	234	952	233	0	0	0
+last	68	branch-full	sound	191601	204178	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	89288	1	0	0	0	0	0	0	0	18	0	4	4	254	1030	253	7960	0	0
+last	68	complete-full	sound	191601	204178	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	89288	1	0	0	0	0	0	0	0	18	0	4	4	254	1030	253	7960	0	0
+last	68	select-full	sound	270937	283514	96	96	8184	callback	76074	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	92544	1	0	0	0	0	0	0	0	18	0	4	4	266	1084	265	0	0	0
+last	68	branch-select-full	sound	281040	293617	96	96	8184	callback	78095	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	100626	1	0	0	0	0	0	0	0	18	0	4	4	286	1162	285	8082	0	0
+last	68	complete-select-full	sound	281040	293617	96	96	8184	callback	78095	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	100626	1	0	0	0	0	0	0	0	18	0	4	4	286	1162	285	8082	0	0
+trace	68	full	sound	114985	131927	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	70185	0	0	0	0	0	1	0	0	13	0	8	8	234	2106	233	0	0	0
+trace	68	branch-full	sound	114985	131927	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	70185	0	0	0	0	0	1	0	0	13	0	8	8	234	2106	233	0	0	0
+trace	68	complete-full	sound	114985	131927	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	70185	0	0	0	0	0	1	0	0	13	0	8	8	234	2106	233	0	0	0
+trace	68	select-full	sound	116473	133415	96	96	5392	scan	10567	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	68	branch-select-full	sound	116473	133415	96	96	5392	scan	10567	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	68	complete-select-full	sound	116473	133415	96	96	5392	scan	10567	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+last	70	full	sound	2472	4908	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1475	0	0	0	0	0	1	0	0	5	0	4	4	8	18	8	0	0	0
+last	70	branch-full	sound	2472	4908	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1475	0	0	0	0	0	1	0	0	5	0	4	4	8	18	8	0	0	0
+last	70	complete-full	sound	2472	4908	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1475	0	0	0	0	0	1	0	0	5	0	4	4	8	18	8	0	0	0
+last	70	select-full	sound	2558	4994	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1557	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+last	70	branch-select-full	sound	2558	4994	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1557	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+last	70	complete-select-full	sound	2558	4994	96	96	2792	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	1557	0	0	0	0	0	1	0	0	5	0	4	4	7	14	7	0	0	0
+trace	70	full	sound	7282	9718	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	4414	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	70	branch-full	sound	7282	9718	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	4414	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	70	complete-full	sound	7282	9718	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	4414	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	70	select-full	sound	6382	8818	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	3507	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+trace	70	branch-select-full	sound	6382	8818	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	3507	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+trace	70	complete-select-full	sound	6382	8818	96	96	2792	scan	0	(scan 0 (lambda (v0 v1) (* v1 v1)) xs)	12	none	none	0	3507	0	0	0	0	0	1	0	0	3	0	8	4	14	78	14	0	0	0
+last	72	full	sound	214565	220905	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	80596	1	0	0	0	0	0	0	0	17	0	4	4	221	877	220	0	0	0
+last	72	branch-full	sound	248139	254479	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	114170	1	0	0	0	0	0	0	0	17	0	4	4	325	1280	324	33574	0	0
+last	72	complete-full	sound	248139	254479	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	114170	1	0	0	0	0	0	0	0	17	0	4	4	325	1280	324	33574	0	0
+last	72	select-full	sound	269573	275913	96	96	8184	callback	87577	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	91841	1	0	0	0	0	0	0	0	17	0	4	4	256	1017	255	0	0	0
+last	72	branch-select-full	sound	304719	311059	96	96	8184	callback	87577	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	126987	1	0	0	0	0	0	0	0	17	0	4	4	364	1436	363	35146	0	0
+last	72	complete-select-full	sound	304719	311059	96	96	8184	callback	87577	(lift_5 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	(lift_5)	lift_5	1	126987	1	0	0	0	0	0	0	0	17	0	4	4	364	1436	363	35146	0	0
+trace	72	full	sound	105305	134907	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	65345	0	0	0	0	0	1	0	0	12	0	8	8	219	1991	218	0	0	0
+trace	72	branch-full	sound	105305	134907	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	65345	0	0	0	0	0	1	0	0	12	0	8	8	219	1991	218	0	0	0
+trace	72	complete-full	sound	105305	134907	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	65345	0	0	0	0	0	1	0	0	12	0	8	8	219	1991	218	0	0	0
+trace	72	select-full	sound	106680	136282	96	96	5392	scan	10426	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	57325	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	72	branch-select-full	sound	106680	136282	96	96	5392	scan	10426	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	57325	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+trace	72	complete-select-full	sound	106680	136282	96	96	5392	scan	10426	(scan 1 (lambda (v0 v1) (+ v0 (- (length xs) v1))) xs)	12	none	none	0	57325	0	0	0	0	0	1	0	0	11	0	8	8	193	1735	193	0	0	0
+last	74	full	sound	201846	214429	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	99899	1	0	0	0	0	0	0	0	17	0	4	4	309	1248	308	0	0	0
+last	74	branch-full	sound	208909	221492	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	106962	1	0	0	0	0	0	0	0	17	0	4	4	331	1333	330	7063	0	0
+last	74	complete-full	sound	208909	221492	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	106962	1	0	0	0	0	0	0	0	17	0	4	4	331	1333	330	7063	0	0
+last	74	select-full	sound	298038	310621	96	96	8184	callback	85672	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	110413	1	0	0	0	0	0	0	0	17	0	4	4	340	1375	339	0	0	0
+last	74	branch-select-full	sound	306963	319546	96	96	8184	callback	87457	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	117553	1	0	0	0	0	0	0	0	17	0	4	4	362	1460	361	7140	0	0
+last	74	complete-select-full	sound	306963	319546	96	96	8184	callback	87457	(lift_5 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	(lift_5)	lift_5	1	117553	1	0	0	0	0	0	0	0	17	0	4	4	362	1460	361	7140	0	0
+trace	74	full	sound	117593	134535	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	71489	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	74	branch-full	sound	117593	134535	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	71489	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	74	complete-full	sound	117593	134535	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	71489	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	74	select-full	sound	119049	135991	96	96	5392	scan	10316	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	62622	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+trace	74	branch-select-full	sound	119049	135991	96	96	5392	scan	10316	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	62622	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+trace	74	complete-select-full	sound	119049	135991	96	96	5392	scan	10316	(scan 1 (lambda (v0 v1) (- v1 (+ v0 (length xs)))) xs)	12	none	none	0	62622	0	0	0	0	0	1	0	0	12	0	8	8	206	1887	206	0	0	0
+last	76	full	sound	140337	146677	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	41154	1	0	0	0	0	0	0	0	17	0	4	4	147	585	146	0	0	0
+last	76	branch-full	sound	199942	206282	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	100759	1	0	0	0	0	0	0	0	17	0	4	4	326	1284	325	59605	0	0
+last	76	complete-full	sound	199942	206282	96	96	8184	callback	0	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	100759	1	0	0	0	0	0	0	0	17	0	4	4	326	1284	325	59605	0	0
+last	76	select-full	sound	145224	151564	96	96	8184	callback	42948	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	46309	1	0	0	0	0	0	0	0	17	0	4	4	165	657	164	0	0	0
+last	76	branch-select-full	sound	212491	218831	96	96	8184	callback	42948	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	113576	1	0	0	0	0	0	0	0	17	0	4	4	365	1440	364	67267	0	0
+last	76	complete-select-full	sound	212491	218831	96	96	8184	callback	42948	(lift_5 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	(lift_5)	lift_5	1	113576	1	0	0	0	0	0	0	0	17	0	4	4	365	1440	364	67267	0	0
+trace	76	full	sound	116897	121179	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	71141	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	76	branch-full	sound	116897	121179	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	71141	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	76	complete-full	sound	116897	121179	96	96	5392	scan	0	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	71141	0	0	0	0	0	1	0	0	14	0	8	8	235	2119	235	0	0	0
+trace	76	select-full	sound	118686	122968	96	96	5392	scan	13718	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	60205	0	0	0	0	0	1	0	0	11	0	8	8	201	1831	201	0	0	0
+trace	76	branch-select-full	sound	118686	122968	96	96	5392	scan	13718	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	60205	0	0	0	0	0	1	0	0	11	0	8	8	201	1831	201	0	0	0
+trace	76	complete-select-full	sound	118686	122968	96	96	5392	scan	13718	(scan 1 (lambda (v0 v1) (- (/ v0 (length xs)) v1)) xs)	12	none	none	0	60205	0	0	0	0	0	1	0	0	11	0	8	8	201	1831	201	0	0	0
+last	78	full	sound	149487	162100	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	46367	1	0	0	0	0	0	0	0	18	0	4	4	139	577	138	0	0	0
+last	78	branch-full	sound	188891	201504	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	85771	1	0	0	0	0	0	0	0	18	0	4	4	259	1048	258	39404	0	0
+last	78	complete-full	sound	188891	201504	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	85771	1	0	0	0	0	0	0	0	18	0	4	4	259	1048	258	39404	0	0
+last	78	select-full	sound	170373	182986	96	96	8184	callback	50897	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	54362	1	0	0	0	0	0	0	0	18	0	4	4	163	692	162	0	0	0
+last	78	branch-select-full	sound	213228	225841	96	96	8184	callback	50897	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	97217	1	0	0	0	0	0	0	0	18	0	4	4	294	1212	293	42855	0	0
+last	78	complete-select-full	sound	213228	225841	96	96	8184	callback	50897	(lift_8 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	97217	1	0	0	0	0	0	0	0	18	0	4	4	294	1212	293	42855	0	0
+trace	78	full	sound	120573	129087	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72979	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	78	branch-full	sound	120573	129087	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72979	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	78	complete-full	sound	120573	129087	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	72979	0	0	0	0	0	1	0	0	14	0	8	8	241	2158	241	0	0	0
+trace	78	select-full	sound	122239	130753	96	96	5392	scan	10682	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	78	branch-select-full	sound	122239	130753	96	96	5392	scan	10682	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+trace	78	complete-select-full	sound	122239	130753	96	96	5392	scan	10682	(scan 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	12	none	none	0	61770	0	0	0	0	0	0	0	0	12	0	8	8	205	1879	205	0	0	0
+last	80	full	sound	167066	179630	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	64444	1	0	0	0	0	0	0	0	18	0	4	4	183	738	182	0	0	0
+last	80	branch-full	sound	188044	200608	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	85422	1	0	0	0	0	0	0	0	18	0	4	4	257	1028	256	20978	0	0
+last	80	complete-full	sound	188044	200608	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	85422	1	0	0	0	0	0	0	0	18	0	4	4	257	1028	256	20978	0	0
+last	80	select-full	sound	207752	214086	96	96	8184	callback	69727	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	73588	1	0	0	0	0	0	0	0	18	0	4	4	210	852	209	0	0	0
+last	80	branch-select-full	sound	229654	235988	96	96	8184	callback	69727	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	95490	1	0	0	0	0	0	0	0	18	0	4	4	287	1154	286	21902	0	0
+last	80	complete-select-full	sound	229654	235988	96	96	8184	callback	69727	(lift_8 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	95490	1	0	0	0	0	0	0	0	18	0	4	4	287	1154	286	21902	0	0
+trace	80	full	sound	121793	130289	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	73589	0	0	0	0	0	1	0	0	14	0	8	8	243	2174	242	0	0	0
+trace	80	branch-full	sound	121793	130289	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	73589	0	0	0	0	0	1	0	0	14	0	8	8	243	2174	242	0	0	0
+trace	80	complete-full	sound	121793	130289	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	73589	0	0	0	0	0	1	0	0	14	0	8	8	243	2174	242	0	0	0
+trace	80	select-full	sound	123317	131813	96	96	5392	scan	10692	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	64414	0	0	0	0	0	1	0	0	12	0	8	8	213	1943	212	0	0	0
+trace	80	branch-select-full	sound	123317	131813	96	96	5392	scan	10692	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	64414	0	0	0	0	0	1	0	0	12	0	8	8	213	1943	212	0	0	0
+trace	80	complete-select-full	sound	123317	131813	96	96	5392	scan	10692	(scan 0 (lambda (v0 v1) (mod v1 (+ v0 (length xs)))) xs)	12	none	none	0	64414	0	0	0	0	0	1	0	0	12	0	8	8	213	1943	212	0	0	0
+last	82	full	sound	191616	197978	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	49526	1	0	0	0	0	0	0	0	18	0	4	4	154	632	153	0	0	0
+last	82	branch-full	sound	227880	234242	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	85790	1	0	0	0	0	0	0	0	18	0	4	4	269	1112	268	36264	0	0
+last	82	complete-full	sound	227880	234242	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	85790	1	0	0	0	0	0	0	0	18	0	4	4	269	1112	268	36264	0	0
+last	82	select-full	sound	319762	326124	96	96	8184	callback	55422	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	58927	1	0	0	0	0	0	0	0	18	0	4	4	179	738	178	0	0	0
+last	82	branch-select-full	sound	359091	365453	96	96	8184	callback	55422	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	98256	1	0	0	0	0	0	0	0	18	0	4	4	305	1262	304	39329	0	0
+last	82	complete-select-full	sound	359091	365453	96	96	8184	callback	55422	(lift_8 (lambda (v0 v1) (mod (- v0 v1) (length xs))) xs)	12	(lift_8)	lift_8	1	98256	1	0	0	0	0	0	0	0	18	0	4	4	305	1262	304	39329	0	0
+trace	82	full	sound	3635607	3656213	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	82	branch-full	sound	3635607	3656213	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	82	complete-full	sound	3635607	3656213	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	82	select-full	sound	3864837	3885443	96	96	6692	scan	216097	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	82	branch-select-full	sound	3864837	3885443	96	96	6692	scan	216097	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	82	complete-select-full	sound	3864837	3885443	96	96	6692	scan	216097	(scan 0 (lambda (v0 v1) (mod (- v0 (+ v1 1)) (length xs))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	84	full	sound	2103947	2118386	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	764033	1	0	0	0	0	0	0	0	26	0	4	4	1551	6149	1550	0	0	0
+last	84	branch-full	sound	2347096	2361535	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	1007182	1	0	0	0	0	0	0	0	26	0	4	4	2062	8164	2060	243149	0	1
+last	84	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1006826	0	0	0	0	0	1	0	0	26	0	4	4	2062	8164	2060	243149	0	1
+last	84	select-full	sound	3251229	3265668	96	96	9484	callback	884091	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	1027218	1	0	0	0	0	0	0	0	26	0	4	4	2109	8393	2108	0	0	0
+last	84	branch-select-full	sound	3390674	3405113	96	96	9484	callback	911980	(lift_8 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	(lift_8)	lift_8	1	1138774	1	0	0	0	0	0	0	0	26	0	4	4	2349	9333	2348	111556	0	1
+last	84	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	441133	none	12	none	none	0	1138418	0	0	0	0	0	1	0	0	26	0	4	4	2349	9333	2348	111556	0	1
+trace	84	full	sound	3437891	3448238	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1100338	0	0	0	0	0	0	0	0	27	0	8	8	3347	32690	3347	0	0	0
+trace	84	branch-full	sound	3437891	3448238	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1100338	0	0	0	0	0	0	0	0	27	0	8	8	3347	32690	3347	0	0	0
+trace	84	complete-full	sound	3437891	3448238	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1100338	0	0	0	0	0	0	0	0	27	0	8	8	3347	32690	3347	0	0	0
+trace	84	select-full	sound	3756940	3767287	96	96	6692	scan	306074	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1114148	0	0	0	0	0	0	0	0	27	0	8	8	3363	32754	3363	0	0	0
+trace	84	branch-select-full	sound	3756940	3767287	96	96	6692	scan	306074	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1114148	0	0	0	0	0	0	0	0	27	0	8	8	3363	32754	3363	0	0	0
+trace	84	complete-select-full	sound	3756940	3767287	96	96	6692	scan	306074	(scan 0 (lambda (v0 v1) (mod (- v1 v0) (+ v0 (length xs)))) xs)	12	none	none	0	1114148	0	0	0	0	0	0	0	0	27	0	8	8	3363	32754	3363	0	0	0
+last	86	full	sound	3086	9754	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1782	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+last	86	branch-full	sound	3086	9754	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1782	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+last	86	complete-full	sound	3086	9754	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1782	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+last	86	select-full	sound	3172	9840	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1864	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+last	86	branch-select-full	sound	3172	9840	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1864	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+last	86	complete-select-full	sound	3172	9840	96	96	4092	prefix-fold	0	(fold 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	1864	0	0	0	0	0	1	0	0	7	0	4	4	8	18	8	0	0	0
+trace	86	full	sound	8244	14912	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4399	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	86	branch-full	sound	8244	14912	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4399	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	86	complete-full	sound	8244	14912	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4399	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	86	select-full	sound	8336	15004	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4484	0	0	0	0	0	1	0	0	3	0	8	4	19	115	18	0	0	0
+trace	86	branch-select-full	sound	8336	15004	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4484	0	0	0	0	0	1	0	0	3	0	8	4	19	115	18	0	0	0
+trace	86	complete-select-full	sound	8336	15004	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (* v1 (length xs))) xs)	12	none	none	0	4484	0	0	0	0	0	1	0	0	3	0	8	4	19	115	18	0	0	0
+last	88	full	sound	2335434	2342731	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	894409	1	0	0	0	0	0	0	0	26	0	4	4	1789	7111	1788	0	0	0
+last	88	branch-full	sound	2513395	2520692	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	1072370	1	0	0	0	0	0	0	0	26	0	4	4	2163	8598	2162	177961	0	1
+last	88	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1072014	0	0	0	0	0	1	0	0	26	0	4	4	2163	8598	2162	177961	0	1
+last	88	select-full	sound	3542285	3549582	96	96	9484	callback	916036	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	1185218	1	0	0	0	0	0	0	0	26	0	4	4	2447	9748	2446	0	0	0
+last	88	branch-select-full	sound	3582980	3590277	96	96	9484	callback	924175	(lift_8 (lambda (v0 v1) (+ (* v1 v1) (- (length xs) v0))) xs)	12	(lift_8)	lift_8	1	1217774	1	0	0	0	0	0	0	0	26	0	4	4	2496	9942	2495	32556	0	1
+last	88	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	484538	none	12	none	none	0	1217418	0	0	0	0	0	1	0	0	26	0	4	4	2496	9942	2495	32556	0	1
+trace	88	full	sound	1486270	1522207	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	997040	0	0	0	0	0	1	0	0	26	0	8	8	3064	29365	3063	0	0	0
+trace	88	branch-full	sound	1486270	1522207	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	997040	0	0	0	0	0	1	0	0	26	0	8	8	3064	29365	3063	0	0	0
+trace	88	complete-full	sound	1486270	1522207	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	997040	0	0	0	0	0	1	0	0	26	0	8	8	3064	29365	3063	0	0	0
+trace	88	select-full	sound	1787747	1823684	96	96	6692	scan	148607	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	88	branch-select-full	sound	1787747	1823684	96	96	6692	scan	148607	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	88	complete-select-full	sound	1787747	1823684	96	96	6692	scan	148607	(scan 0 (lambda (v0 v1) (+ (length xs) (- (* v1 v1) v0))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	90	full	sound	2396298	2410756	96	96	9484	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (+ 1 (mod v1 (length xs))))) xs)	12	(lift_5)	lift_5	1	985870	1	0	0	0	0	0	0	0	25	0	4	4	1987	7892	1986	0	0	0
+last	90	branch-full	sound	2528528	2542986	96	96	9484	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (+ 1 (mod v1 (length xs))))) xs)	12	(lift_5)	lift_5	1	1118100	1	0	0	0	0	0	0	0	25	0	4	4	2251	8942	2250	132230	0	1
+last	90	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1117744	0	0	0	0	0	1	0	0	25	0	4	4	2251	8942	2250	132230	0	1
+last	90	select-full	unsolved	5000000	5000000	0	0	0	nil	539008	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2614	10363	2614	0	0	0
+last	90	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	539008	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2614	10363	2614	0	0	0
+last	90	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	539008	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2614	10363	2614	0	0	0
+trace	90	full	sound	1373992	1384352	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	940901	0	0	0	0	0	1	0	0	26	0	8	8	2903	27502	2902	0	0	0
+trace	90	branch-full	sound	1373992	1384352	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	940901	0	0	0	0	0	1	0	0	26	0	8	8	2903	27502	2902	0	0	0
+trace	90	complete-full	sound	1373992	1384352	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	940901	0	0	0	0	0	1	0	0	26	0	8	8	2903	27502	2902	0	0	0
+trace	90	select-full	sound	1686224	1696584	96	96	6692	scan	153990	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	1100036	0	0	0	0	0	1	0	0	26	0	8	8	3329	32305	3328	0	0	0
+trace	90	branch-select-full	sound	1686224	1696584	96	96	6692	scan	153990	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	1100036	0	0	0	0	0	1	0	0	26	0	8	8	3329	32305	3328	0	0	0
+trace	90	complete-select-full	sound	1686224	1696584	96	96	6692	scan	153990	(scan 1 (lambda (v0 v1) (+ (+ v0 (mod v1 (length xs))) 1)) xs)	12	none	none	0	1100036	0	0	0	0	0	1	0	0	26	0	8	8	3329	32305	3328	0	0	0
+last	92	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2600	10387	2600	0	0	0
+last	92	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2600	10387	2600	0	0	0
+last	92	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2600	10387	2600	0	0	0
+last	92	select-full	unsolved	5000000	5000000	0	0	0	nil	522130	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2643	10649	2643	0	0	0
+last	92	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	522130	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2643	10649	2643	0	0	0
+last	92	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	522130	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2643	10649	2643	0	0	0
+trace	92	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	92	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	92	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	92	select-full	unsolved	5000000	5000000	0	0	0	nil	419076	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	92	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	419076	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	92	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	419076	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	94	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10290	2575	0	0	0
+last	94	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10290	2575	0	0	0
+last	94	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10290	2575	0	0	0
+last	94	select-full	unsolved	5000000	5000000	0	0	0	nil	545012	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2603	10487	2603	0	0	0
+last	94	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	545012	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2603	10487	2603	0	0	0
+last	94	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	545012	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2603	10487	2603	0	0	0
+trace	94	full	sound	4436755	4451241	96	96	9484	hof	0	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	94	branch-full	sound	4436755	4451241	96	96	9484	hof	0	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	94	complete-full	sound	4436755	4451241	96	96	9484	hof	0	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	94	select-full	sound	4922424	4936910	96	96	9484	hof	379022	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	94	branch-select-full	sound	4922424	4936910	96	96	9484	hof	379022	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	94	complete-select-full	sound	4922424	4936910	96	96	9484	hof	379022	(lift_7 (lambda (v0 v1) (- (+ v0 v1) (/ v0 (+ 1 1)))) xs)	12	(lift_7)	lift_7	1	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	96	full	sound	2498368	2527080	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	(lift_8)	lift_8	1	1062648	1	0	0	0	0	0	0	0	26	0	4	4	2154	8572	2153	0	0	0
+last	96	branch-full	sound	2561166	2589878	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	(lift_8)	lift_8	1	1125446	1	0	0	0	0	0	0	0	26	0	4	4	2256	8972	2255	62798	0	0
+last	96	complete-full	sound	2561166	2589878	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	(lift_8)	lift_8	1	1125446	1	0	0	0	0	0	0	0	26	0	4	4	2256	8972	2255	62798	0	0
+last	96	select-full	unsolved	5000000	5000000	0	0	0	nil	473342	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2654	10553	2654	0	0	0
+last	96	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	473342	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2654	10553	2654	0	0	0
+last	96	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	473342	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2654	10553	2654	0	0	0
+trace	96	full	sound	3314177	3380816	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	96	branch-full	sound	3314177	3380816	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	96	complete-full	sound	3314177	3380816	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	96	select-full	sound	3570910	3637549	96	96	6692	scan	304042	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	96	branch-select-full	sound	3570910	3637549	96	96	6692	scan	304042	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	96	complete-select-full	sound	3570910	3637549	96	96	6692	scan	304042	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	98	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2605	10494	2604	0	0	0
+last	98	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2605	10494	2604	0	0	0
+last	98	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2605	10494	2604	0	0	0
+last	98	select-full	unsolved	5000000	5000000	0	0	0	nil	487870	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2668	10804	2667	0	0	0
+last	98	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	487870	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2668	10804	2667	0	0	0
+last	98	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	487870	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2668	10804	2667	0	0	0
+trace	98	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36202	3795	0	0	0
+trace	98	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36202	3795	0	0	0
+trace	98	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36202	3795	0	0	0
+trace	98	select-full	unsolved	5000000	5000000	0	0	0	nil	353976	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35926	3768	0	0	0
+trace	98	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	353976	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35926	3768	0	0	0
+trace	98	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	353976	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35926	3768	0	0	0
+last	100	full	sound	1808703	1823157	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v0 (* (+ v1 1) (length xs)))) xs)	12	(lift_8)	lift_8	1	407422	1	0	0	0	0	0	0	0	26	0	4	4	935	3688	934	0	0	0
+last	100	branch-full	sound	2257354	2271808	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v0 (* (+ v1 1) (length xs)))) xs)	12	(lift_8)	lift_8	1	828876	1	0	0	0	0	0	0	0	26	0	4	4	1682	6655	1681	421454	0	1
+last	100	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	828520	0	0	0	0	0	1	0	0	26	0	4	4	1682	6655	1681	421454	0	1
+last	100	select-full	sound	1473616	1488070	96	96	9484	callback	503518	(lift_8 (lambda (v0 v1) (+ v0 (* (+ v1 1) (length xs)))) xs)	12	(lift_8)	lift_8	1	517554	1	0	0	0	0	0	0	0	26	0	4	4	1174	4644	1173	0	0	0
+last	100	branch-select-full	sound	1840004	1854458	96	96	9484	callback	503518	(lift_8 (lambda (v0 v1) (+ v0 (* (+ v1 1) (length xs)))) xs)	12	(lift_8)	lift_8	1	883942	1	0	0	0	0	0	0	0	26	0	4	4	1769	7020	1768	366388	0	1
+last	100	complete-select-full	sound	4467311	4477667	96	96	6692	fold	503518	(fold 0 (lambda (v0 v1) (+ v0 (* (+ v1 1) (length xs)))) xs)	12	none	none	0	883586	0	0	0	0	0	1	0	0	26	0	4	4	1769	7020	1768	366388	0	1
+trace	100	full	sound	3224073	3244663	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	100	branch-full	sound	3224073	3244663	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	100	complete-full	sound	3224073	3244663	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	100	select-full	sound	3381889	3402479	96	96	6692	scan	221176	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	100	branch-select-full	sound	3381889	3402479	96	96	6692	scan	221176	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	100	complete-select-full	sound	3381889	3402479	96	96	6692	scan	221176	(scan 0 (lambda (v0 v1) (+ v0 (* (length xs) (+ v1 1)))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	102	full	sound	2763194	2784749	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1056322	1	0	0	0	0	0	0	0	26	0	4	4	2134	8545	2133	0	0	0
+last	102	branch-full	sound	2833827	2855382	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1126955	1	0	0	0	0	0	0	0	26	0	4	4	2248	8996	2247	70633	0	0
+last	102	complete-full	sound	2833827	2855382	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1126955	1	0	0	0	0	0	0	0	26	0	4	4	2248	8996	2247	70633	0	0
+last	102	select-full	unsolved	5000000	5000000	0	0	0	nil	401559	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2646	10587	2646	0	0	0
+last	102	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	401559	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2646	10587	2646	0	0	0
+last	102	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	401559	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2646	10587	2646	0	0	0
+trace	102	full	sound	3247899	3324760	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	102	branch-full	sound	3247899	3324760	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	102	complete-full	sound	3247899	3324760	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	102	select-full	sound	3485143	3562004	96	96	6692	scan	304196	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	102	branch-select-full	sound	3485143	3562004	96	96	6692	scan	304196	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	102	complete-select-full	sound	3485143	3562004	96	96	6692	scan	304196	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 (- v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	104	full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2325	9231	2325	0	0	0
+last	104	branch-full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2325	9231	2325	0	0	0
+last	104	complete-full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2325	9231	2325	0	0	0
+last	104	select-full	unsolved	5000000	5000000	0	0	0	nil	527810	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2496	10244	2496	0	0	0
+last	104	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	527810	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2496	10244	2496	0	0	0
+last	104	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	527810	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2496	10244	2496	0	0	0
+trace	104	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	104	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	104	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	104	select-full	unsolved	5000000	5000000	0	0	0	nil	411563	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3732	36106	3731	0	0	0
+trace	104	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	411563	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3732	36106	3731	0	0	0
+trace	104	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	411563	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3732	36106	3731	0	0	0
+last	106	full	sound	50508	56878	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	29866	0	0	0	0	0	0	0	0	15	0	4	4	119	446	119	0	0	0
+last	106	branch-full	sound	50508	56878	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	29866	0	0	0	0	0	0	0	0	15	0	4	4	119	446	119	0	0	0
+last	106	complete-full	sound	50508	56878	96	96	8184	hof	0	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	29866	0	0	0	0	0	0	0	0	15	0	4	4	119	446	119	0	0	0
+last	106	select-full	sound	56830	63200	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	33621	0	0	0	0	0	0	0	0	15	0	4	4	136	514	136	0	0	0
+last	106	branch-select-full	sound	56830	63200	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	33621	0	0	0	0	0	0	0	0	15	0	4	4	136	514	136	0	0	0
+last	106	complete-select-full	sound	56830	63200	96	96	8184	hof	3027	(lift_8 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	(lift_8)	lift_8	1	33621	0	0	0	0	0	0	0	0	15	0	4	4	136	514	136	0	0	0
+trace	106	full	sound	1219447	1227961	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	863628	0	0	0	0	0	1	0	0	26	0	8	8	2684	24991	2683	0	0	0
+trace	106	branch-full	sound	1219447	1227961	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	863628	0	0	0	0	0	1	0	0	26	0	8	8	2684	24991	2683	0	0	0
+trace	106	complete-full	sound	1219447	1227961	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	863628	0	0	0	0	0	1	0	0	26	0	8	8	2684	24991	2683	0	0	0
+trace	106	select-full	sound	1559671	1568185	96	96	5392	scan	167977	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	1036759	0	0	0	0	0	1	0	0	26	0	8	8	3155	30265	3155	0	0	0
+trace	106	branch-select-full	sound	1559671	1568185	96	96	5392	scan	167977	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	1036759	0	0	0	0	0	1	0	0	26	0	8	8	3155	30265	3155	0	0	0
+trace	106	complete-select-full	sound	1559671	1568185	96	96	5392	scan	167977	(scan 0 (lambda (v0 v1) (- (* v1 v1) (+ v0 v0))) xs)	12	none	none	0	1036759	0	0	0	0	0	1	0	0	26	0	8	8	3155	30265	3155	0	0	0
+last	108	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2564	10125	2564	0	0	0
+last	108	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2564	10125	2564	0	0	0
+last	108	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2564	10125	2564	0	0	0
+last	108	select-full	unsolved	5000000	5000000	0	0	0	nil	548266	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2617	10353	2616	0	0	0
+last	108	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	548266	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2617	10353	2616	0	0	0
+last	108	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	548266	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2617	10353	2616	0	0	0
+trace	108	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	108	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	108	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	108	select-full	unsolved	5000000	5000000	0	0	0	nil	506445	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	108	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	506445	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	108	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	506445	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	110	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2468	9735	2468	0	0	0
+last	110	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2468	9735	2468	0	0	0
+last	110	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2468	9735	2468	0	0	0
+last	110	select-full	unsolved	5000000	5000000	0	0	0	nil	472414	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2666	10537	2665	0	0	0
+last	110	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	472414	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2666	10537	2665	0	0	0
+last	110	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	472414	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	26	0	4	4	2666	10537	2665	0	0	0
+trace	110	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	110	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	110	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	110	select-full	unsolved	5000000	5000000	0	0	0	nil	493138	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	110	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	493138	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	110	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	493138	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	112	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2488	10052	2488	0	0	0
+last	112	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2488	10052	2488	0	0	0
+last	112	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	30	0	4	4	2488	10052	2488	0	0	0
+last	112	select-full	unsolved	5000000	5000000	0	0	0	nil	427844	none	12	none	none	0	1249974	0	0	0	0	0	1	0	0	26	0	4	4	2570	10496	2570	0	0	0
+last	112	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	427844	none	12	none	none	0	1249974	0	0	0	0	0	1	0	0	26	0	4	4	2570	10496	2570	0	0	0
+last	112	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	427844	none	12	none	none	0	1249974	0	0	0	0	0	1	0	0	26	0	4	4	2570	10496	2570	0	0	0
+trace	112	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	112	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	112	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	112	select-full	unsolved	5000000	5000000	0	0	0	nil	351352	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	112	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	351352	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	112	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	351352	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	114	full	sound	1950159	1964665	96	96	9484	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	(lift_5)	lift_5	1	639784	1	0	0	0	0	0	0	0	25	0	4	4	1397	5687	1396	0	0	0
+last	114	branch-full	sound	2255432	2269938	96	96	9484	callback	0	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	(lift_5)	lift_5	1	945057	1	0	0	0	0	0	0	0	25	0	4	4	1930	7915	1929	305273	0	1
+last	114	complete-full	impostor	4238860	4249369	47	37	1920	leaf	0	(if (= 1 (try (/ (at xs 0) (length xs)) 1)) (+ (length xs) (try (at xs 1) 1)) (+ 1 (/ (at xs 0) (length xs))))	12	none	none	0	944701	0	0	0	0	0	1	0	0	25	0	4	4	1930	7915	1929	305273	0	1
+last	114	select-full	sound	2099656	2114162	96	96	9484	callback	802577	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	(lift_5)	lift_5	1	824321	1	0	0	0	0	0	0	0	25	0	4	4	1858	7666	1857	0	0	0
+last	114	branch-select-full	sound	2312661	2327167	96	96	9484	callback	802577	(lift_5 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	(lift_5)	lift_5	1	1037326	1	0	0	0	0	0	0	0	25	0	4	4	2228	9259	2227	213005	0	1
+last	114	complete-select-full	impostor	5000000	5010509	47	37	1920	leaf	546019	(if (= 1 (try (/ (at xs 0) (length xs)) 1)) (+ (length xs) (try (at xs 1) 1)) (+ 1 (/ (at xs 0) (length xs))))	12	none	none	0	1036970	0	0	0	0	0	1	0	0	25	0	4	4	2228	9259	2227	213005	0	1
+trace	114	full	sound	1818653	1834151	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1144312	0	0	0	0	0	0	0	0	27	0	8	8	3256	31729	3256	0	0	0
+trace	114	branch-full	sound	1818653	1834151	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1144312	0	0	0	0	0	0	0	0	27	0	8	8	3256	31729	3256	0	0	0
+trace	114	complete-full	sound	1818653	1834151	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1144312	0	0	0	0	0	0	0	0	27	0	8	8	3256	31729	3256	0	0	0
+trace	114	select-full	sound	2163165	2178663	96	96	6692	scan	170165	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1156751	0	0	0	0	0	0	0	0	27	0	8	8	3268	31778	3268	0	0	0
+trace	114	branch-select-full	sound	2163165	2178663	96	96	6692	scan	170165	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1156751	0	0	0	0	0	0	0	0	27	0	8	8	3268	31778	3268	0	0	0
+trace	114	complete-select-full	sound	2163165	2178663	96	96	6692	scan	170165	(scan 1 (lambda (v0 v1) (+ v0 (/ (* v0 v1) (length xs)))) xs)	12	none	none	0	1156751	0	0	0	0	0	0	0	0	27	0	8	8	3268	31778	3268	0	0	0
+last	116	full	sound	2260735	2289452	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)	12	(lift_8)	lift_8	1	854528	1	0	0	0	0	0	0	0	26	0	4	4	1653	6748	1652	0	0	0
+last	116	branch-full	sound	2458636	2487353	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)	12	(lift_8)	lift_8	1	1052429	1	0	0	0	0	0	0	0	26	0	4	4	2017	8228	2016	197901	0	1
+last	116	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1052073	0	0	0	0	0	1	0	0	26	0	4	4	2017	8228	2016	197901	0	1
+last	116	select-full	sound	3450477	3479194	96	96	9484	callback	908124	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)	12	(lift_8)	lift_8	1	1136140	1	0	0	0	0	0	0	0	26	0	4	4	2247	9298	2246	0	0	0
+last	116	branch-select-full	sound	3521846	3550563	96	96	9484	callback	922398	(lift_8 (lambda (v0 v1) (+ v1 (- (length xs) (+ v0 1)))) xs)	12	(lift_8)	lift_8	1	1193235	1	0	0	0	0	0	0	0	26	0	4	4	2298	9505	2297	57095	0	1
+last	116	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	488614	none	12	none	none	0	1192879	0	0	0	0	0	1	0	0	26	0	4	4	2298	9505	2297	57095	0	1
+trace	116	full	sound	3328134	3343611	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	116	branch-full	sound	3328134	3343611	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	116	complete-full	sound	3328134	3343611	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	116	select-full	sound	3661253	3676730	96	96	6692	scan	320073	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	116	branch-select-full	sound	3661253	3676730	96	96	6692	scan	320073	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	116	complete-select-full	sound	3661253	3676730	96	96	6692	scan	320073	(scan 0 (lambda (v0 v1) (+ (+ v1 (- (length xs) v0)) -1)) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	118	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10189	2575	0	0	0
+last	118	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10189	2575	0	0	0
+last	118	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2575	10189	2575	0	0	0
+last	118	select-full	unsolved	5000000	5000000	0	0	0	nil	540281	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2635	10449	2635	0	0	0
+last	118	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	540281	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2635	10449	2635	0	0	0
+last	118	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	540281	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2635	10449	2635	0	0	0
+trace	118	full	sound	1577820	1644459	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1042815	0	0	0	0	0	1	0	0	26	0	8	8	3196	30845	3195	0	0	0
+trace	118	branch-full	sound	1577820	1644459	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1042815	0	0	0	0	0	1	0	0	26	0	8	8	3196	30845	3195	0	0	0
+trace	118	complete-full	sound	1577820	1644459	96	96	6692	scan	0	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1042815	0	0	0	0	0	1	0	0	26	0	8	8	3196	30845	3195	0	0	0
+trace	118	select-full	sound	1783784	1850423	96	96	6692	scan	108713	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	118	branch-select-full	sound	1783784	1850423	96	96	6692	scan	108713	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	118	complete-select-full	sound	1783784	1850423	96	96	6692	scan	108713	(scan 1 (lambda (v0 v1) (+ v1 (- v1 (+ v0 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	120	full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2592	10678	2591	0	0	0
+last	120	branch-full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2592	10678	2591	0	0	0
+last	120	complete-full	unsolved	5000000	5000000	0	0	0	leaf	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2592	10678	2591	0	0	0
+last	120	select-full	unsolved	5000000	5000000	0	0	0	nil	508580	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2640	11250	2640	0	0	0
+last	120	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	508580	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2640	11250	2640	0	0	0
+last	120	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	508580	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2640	11250	2640	0	0	0
+trace	120	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	120	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	120	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3777	36521	3776	0	0	0
+trace	120	select-full	unsolved	5000000	5000000	0	0	0	nil	346961	none	12	none	none	0	1119061	0	0	0	0	0	1	0	0	27	0	8	8	3337	33012	3337	0	0	0
+trace	120	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	346961	none	12	none	none	0	1119061	0	0	0	0	0	1	0	0	27	0	8	8	3337	33012	3337	0	0	0
+trace	120	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	346961	none	12	none	none	0	1119061	0	0	0	0	0	1	0	0	27	0	8	8	3337	33012	3337	0	0	0
+last	122	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2619	10577	2619	0	0	0
+last	122	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2619	10577	2619	0	0	0
+last	122	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2619	10577	2619	0	0	0
+last	122	select-full	unsolved	5000000	5000000	0	0	0	nil	510971	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2719	11162	2719	0	0	0
+last	122	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	510971	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2719	11162	2719	0	0	0
+last	122	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	510971	none	12	none	none	0	1249975	0	0	0	0	0	1	0	0	25	0	4	4	2719	11162	2719	0	0	0
+trace	122	full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	122	branch-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	122	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1249947	0	0	0	0	0	1	0	0	28	0	8	8	3796	36188	3795	0	0	0
+trace	122	select-full	unsolved	5000000	5000000	0	0	0	nil	305504	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	122	branch-select-full	unsolved	5000000	5000000	0	0	0	nil	305504	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+trace	122	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	305504	none	12	none	none	0	1249946	0	0	0	0	0	1	0	0	28	0	8	8	3768	35914	3768	0	0	0
+last	124	full	sound	18121	23494	96	96	6884	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	7255	1	0	0	0	0	0	0	0	10	0	4	4	30	146	29	0	0	0
+last	124	branch-full	sound	19170	24543	96	96	6884	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	8304	1	0	0	0	0	0	0	0	10	0	4	4	38	177	37	1049	0	0
+last	124	complete-full	sound	19170	24543	96	96	6884	callback	0	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	8304	1	0	0	0	0	0	0	0	10	0	4	4	38	177	37	1049	0	0
+last	124	select-full	sound	30051	35424	96	96	6884	callback	5883	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	7615	1	0	0	0	0	0	0	0	10	0	4	4	30	146	29	0	0	0
+last	124	branch-select-full	sound	31100	36473	96	96	6884	callback	5883	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	8664	1	0	0	0	0	0	0	0	10	0	4	4	38	177	37	1049	0	0
+last	124	complete-select-full	sound	31100	36473	96	96	6884	callback	5883	(lift_8 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	(lift_8)	lift_8	1	8664	1	0	0	0	0	0	0	0	10	0	4	4	38	177	37	1049	0	0
+trace	124	full	sound	8500	11845	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4420	0	0	0	0	0	0	0	0	4	0	8	4	19	118	19	0	0	0
+trace	124	branch-full	sound	8500	11845	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4420	0	0	0	0	0	0	0	0	4	0	8	4	19	118	19	0	0	0
+trace	124	complete-full	sound	8500	11845	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4420	0	0	0	0	0	0	0	0	4	0	8	4	19	118	19	0	0	0
+trace	124	select-full	sound	8592	11937	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4612	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	124	branch-select-full	sound	8592	11937	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4612	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+trace	124	complete-select-full	sound	8592	11937	96	96	4092	scan	0	(scan 0 (lambda (v0 v1) (mod v1 (length xs))) xs)	12	none	none	0	4612	0	0	0	0	0	1	0	0	3	0	8	4	19	118	19	0	0	0
+last	126	full	sound	2206454	2228031	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	792262	1	0	0	0	0	0	0	0	26	0	4	4	1604	6361	1603	0	0	0
+last	126	branch-full	sound	2435488	2457065	96	96	9484	callback	0	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1021296	1	0	0	0	0	0	0	0	26	0	4	4	2074	8224	2073	229034	0	1
+last	126	complete-full	unsolved	5000000	5000000	0	0	0	nil	0	none	12	none	none	0	1020940	0	0	0	0	0	1	0	0	26	0	4	4	2074	8224	2073	229034	0	1
+last	126	select-full	sound	3358951	3380528	96	96	9484	callback	883933	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1060820	1	0	0	0	0	0	0	0	26	0	4	4	2192	8713	2191	0	0	0
+last	126	branch-select-full	sound	3477395	3498972	96	96	9484	callback	907622	(lift_8 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	(lift_8)	lift_8	1	1155575	1	0	0	0	0	0	0	0	26	0	4	4	2364	9394	2363	94755	0	1
+last	126	complete-select-full	unsolved	5000000	5000000	0	0	0	nil	493669	none	12	none	none	0	1155219	0	0	0	0	0	1	0	0	26	0	4	4	2364	9394	2363	94755	0	1
+trace	126	full	sound	3276295	3301998	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	126	branch-full	sound	3276295	3301998	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	126	complete-full	sound	3276295	3301998	96	96	6692	scan	0	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1103234	0	0	0	0	0	0	0	0	27	0	8	8	3356	32746	3356	0	0	0
+trace	126	select-full	sound	3513166	3538869	96	96	6692	scan	304828	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	126	branch-select-full	sound	3513166	3538869	96	96	6692	scan	304828	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+trace	126	complete-select-full	sound	3513166	3538869	96	96	6692	scan	304828	(scan 0 (lambda (v0 v1) (- v1 (+ v0 (* v1 (length xs))))) xs)	12	none	none	0	1117122	0	0	0	0	0	0	0	0	27	0	8	8	3372	32810	3372	0	0	0
+last	128	full	sound	184977	191324	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	81201	1	0	0	0	0	0	0	0	18	0	4	4	249	999	248	0	0	0
+last	128	branch-full	sound	188700	195047	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	84924	1	0	0	0	0	0	0	0	18	0	4	4	266	1066	265	3723	0	0
+last	128	complete-full	sound	188700	195047	96	96	8184	callback	0	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	84924	1	0	0	0	0	0	0	0	18	0	4	4	266	1066	265	3723	0	0
+last	128	select-full	sound	275636	281983	96	96	8184	callback	78162	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	93692	1	0	0	0	0	0	0	0	18	0	4	4	288	1155	287	0	0	0
+last	128	branch-select-full	sound	280306	286653	96	96	8184	callback	79096	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	97428	1	0	0	0	0	0	0	0	18	0	4	4	305	1222	304	3736	0	0
+last	128	complete-select-full	sound	280306	286653	96	96	8184	callback	79096	(lift_8 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	(lift_8)	lift_8	1	97428	1	0	0	0	0	0	0	0	18	0	4	4	305	1222	304	3736	0	0
+trace	128	full	sound	107095	111377	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	66240	0	0	0	0	0	1	0	0	13	0	8	8	221	2007	220	0	0	0
+trace	128	branch-full	sound	107095	111377	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	66240	0	0	0	0	0	1	0	0	13	0	8	8	221	2007	220	0	0	0
+trace	128	complete-full	sound	107095	111377	96	96	5392	scan	0	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	66240	0	0	0	0	0	1	0	0	13	0	8	8	221	2007	220	0	0	0
+trace	128	select-full	sound	108498	112780	96	96	5392	scan	9702	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	58958	0	0	0	0	0	1	0	0	11	0	8	8	198	1793	197	0	0	0
+trace	128	branch-select-full	sound	108498	112780	96	96	5392	scan	9702	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	58958	0	0	0	0	0	1	0	0	11	0	8	8	198	1793	197	0	0	0
+trace	128	complete-select-full	sound	108498	112780	96	96	5392	scan	9702	(scan 0 (lambda (v0 v1) (- v0 (mod v1 (length xs)))) xs)	12	none	none	0	58958	0	0	0	0	0	1	0	0	11	0	8	8	198	1793	197	0	0	0

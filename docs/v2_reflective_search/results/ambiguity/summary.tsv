@@ -1,0 +1,15 @@
+set	dictionary	group	probes	tasks	sound	wrong	lost	prevented	none	absent	cutoff	fuel	other	extra	ids
+functional	basisshort	functions	sample	208	105	0	0	0	90	6	9	0	0	6378034	
+functional	basisshort	functions	functions	208	105	0	1	0	85	6	9	4	0	5999402	107
+triple	basisshort	functions	sample	213	91	3	0	0	69	1	24	0	0	10858116	
+triple	basisshort	functions	functions	213	91	3	0	3	63	1	23	4	0	10389201	85,98,155
+triple	vetted	functions	sample	213	89	3	0	0	70	1	21	0	0	9362190	
+triple	vetted	functions	functions	213	89	3	0	3	65	1	14	9	0	8636508	85,98,155
+1877	off	validation	sample	192	101	1	0	0	59	0	43	0	0	76455521	
+1877	off	stream	sample	384	219	3	1	0	128	0	93	0	0	164636263	69
+1877	both	validation	sample	192	89	1	0	0	37	0	53	0	0	78255490	
+1877	both	stream	sample	384	192	4	0	0	70	0	126	0	0	186994259	
+4195	off	validation	sample	192	83	2	0	0	58	0	27	0	0	49205595	
+4195	off	stream	sample	384	113	5	1	0	71	0	46	0	0	78531793	176
+4195	both	validation	sample	192	85	1	0	0	49	0	37	0	0	66240062	
+4195	both	stream	sample	384	111	7	0	1	55	0	62	0	0	92163408	66

@@ -1,0 +1,14 @@
+scope	code	id	old-result	old-program	old-status	result	program	status
+active	000	15	wrong	(disc00013 (disc00033 (disc00049 (disc00045 (disc00045 xs)))))	fit	missing	nil	cutoff
+active	000	30	checked	(disc00013 (disc00021 (disc00012 (disc00035 (disc00047 xs)))))	fit	missing	nil	cutoff
+roots	000	80	checked	(disc00038 ys (disc00014 xs xs))	fit	missing	nil	cutoff
+active	001	15	wrong	(disc00013 (disc00033 (disc00049 (disc00045 (disc00045 xs)))))	fit	missing	nil	cutoff
+active	001	30	checked	(disc00013 (disc00021 (disc00012 (disc00035 (disc00047 xs)))))	fit	missing	nil	cutoff
+active	010	15	wrong	(disc00013 (disc00033 (disc00049 (disc00045 (disc00045 xs)))))	fit	missing	nil	cutoff
+active	010	30	checked	(disc00013 (disc00021 (disc00012 (disc00035 (disc00047 xs)))))	fit	missing	nil	cutoff
+roots	010	80	checked	(disc00038 ys (disc00014 xs xs))	fit	missing	nil	cutoff
+active	011	15	wrong	(disc00013 (disc00033 (disc00049 (disc00045 (disc00045 xs)))))	fit	missing	nil	cutoff
+active	100	15	wrong	(disc00013 (disc00033 (disc00049 (disc00045 (disc00045 xs)))))	fit	missing	nil	cutoff
+active	100	30	checked	(disc00013 (disc00021 (disc00012 (disc00035 (disc00047 xs)))))	fit	missing	nil	cutoff
+roots	100	80	checked	(disc00038 ys (disc00014 xs xs))	fit	missing	nil	cutoff
+roots	110	80	checked	(disc00038 ys (disc00014 xs xs))	fit	missing	nil	cutoff

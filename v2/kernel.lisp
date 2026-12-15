@@ -41,6 +41,7 @@
   (ops (make-hash-table :test 'equal))     ; (name . argument types) -> operator
   (op-count 0 :type fixnum)
   (versions (make-hash-table :test 'eq))   ; name -> how many times the operator has been defined
+  (generation 0)  ; changes only when definitions change, never when an overload is instantiated
   ;; the terms (terms.lisp)
   (terms (make-term-table))                ; the key of a term -> the term
   (term-count 0 :type fixnum)
@@ -65,6 +66,7 @@
   ;; Kept per-kernel so FRESH-KERNEL and worker threads share no mutable tables.
   (library-entries (make-hash-table :test 'eq))
   (route-policy (make-hash-table :test 'equal))
+  (reorient-cache (make-hash-table :test 'equal))
   (problem-memo (make-hash-table :test 'eql)))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
@@ -77,9 +79,9 @@
         (kernel-law-counts kernel) (list 0 0 0))
   kernel)
 
-(defun copy-table (table)
+(defun copy-table (table &optional (copy-value #'identity))
   (let ((copy (make-hash-table :test (hash-table-test table) :size (max 16 (hash-table-count table)))))
-    (maphash (lambda (key value) (setf (gethash key copy) value)) table)
+    (maphash (lambda (key value) (setf (gethash key copy) (funcall copy-value value))) table)
     copy))
 
 (defun fresh-kernel (&optional (from *kernel*))
@@ -91,6 +93,7 @@ from FROM holds."
                 :ops (copy-table (kernel-ops from))
                 :op-count (kernel-op-count from)
                 :versions (copy-table (kernel-versions from))
+                :generation (kernel-generation from)
                 :term-count (kernel-term-count from)
                 :space-count (kernel-space-count from)
-                :library-entries (copy-table (kernel-library-entries from))))
+                :library-entries (copy-table (kernel-library-entries from) #'fork-entry)))

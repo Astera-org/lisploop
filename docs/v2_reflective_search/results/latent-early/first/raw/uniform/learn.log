@@ -1,0 +1,118 @@
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f (at $0 v0) (at $1 v0)))) solo-net=303 definition=168 uses=5
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $1 (at $0 v0) v0))) solo-net=220 definition=174 uses=5
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $0 (at $1 v0) v0))) solo-net=220 definition=174 uses=5
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f (at $1 v0) (at $0 v0)))) solo-net=216 definition=168 uses=4
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $0 $1 v0))) solo-net=160 definition=171 uses=5
+Candidate (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f $1 $0 v0))) solo-net=93 definition=171 uses=4
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0)))) solo-net=74 definition=142 uses=3
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f $0 (+ v0 1) (at $0 v0)))) solo-net=38 definition=148 uses=3
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f $0 (at $0 (+ v0 1)) v0))) solo-net=38 definition=148 uses=3
+Candidate (scan 0 (lambda (v0 v1) (call f v1)) $0) solo-net=30 definition=67 uses=7
+Candidate (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0))))) solo-net=24 definition=88 uses=4
+Candidate (tabulate (length $0) (lambda (v0) (call f (at $0 v0)))) solo-net=18 definition=79 uses=7
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f $0 (+ v0 1) v0))) solo-net=17 definition=139 uses=3
+Candidate (gather $0 (where (length $0) (lambda (v0) (call f v0)))) solo-net=16 definition=79 uses=5
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f $0 (at $0 v0) v0))) solo-net=12 definition=135 uses=3
+Candidate (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f $0 v0))) solo-net=6 definition=117 uses=3
+Candidate (gather $0 (where (length $0) (lambda (v0) (call f $0 v0)))) solo-net=-3 definition=93 uses=5
+Candidate (gather $0 (where (length $0) (lambda (v0) (call f (mod (at $0 v0) (+ 1 1)))))) solo-net=-6 definition=114 uses=2
+Candidate (tabulate (length $0) (lambda (v0) (call f $0 v0))) solo-net=-42 definition=84 uses=5
+Candidate (scan (try (at $0 0) 0) (lambda (v0 v1) (call f v0 v1)) $0) solo-net=-45 definition=95 uses=2
+Candidate (tabulate (length $0) (lambda (v0) (call f $0 (length $0) v0))) solo-net=-69 definition=103 uses=2
+Typed options 6 for 5 groups, 623 independent definition bits, 6951 pricing and inference cells
+51 checked instances. Syntactic groups alone ((hof_0 220) (hof_1 220) (hof_2 129) (hof_3 74) (hof_4 38) (hof_5 38) (hof_6 26) (hof_10 24) (hof_8 17) (hof_13 16) (hof_7 12) (hof_9 6) (hof_11 6) (hof_12 -3) (hof_15 -6) (hof_16 -13) (hof_19 -36) (hof_14 -37) (hof_17 -42) (hof_18 -45) (hof_20 -69))
+Accepted hof_9 (tabulate (fold (length $0) (lambda (v0 v1) v1) (where (length $0) (lambda (v0) (= v0 (length $1))))) (lambda (v0) (call f (at $0 v0) (at $1 v0))))
+Accepted hof_3 (tabulate (try (mod (- 0 1) (length $0)) 0) (lambda (v0) (call f (at $0 (+ v0 1)) (at $0 v0))))
+Accepted hof_10 (gather $0 (where (length $0) (lambda (v0) (call f (at $0 v0)))))
+Accepted hof_13 (gather $0 (where (length $0) (lambda (v0) (call f v0))))
+Accepted hof_19 (scan 0 (lambda (v0 v1) (call f v1)) $0)
+  12 28 bits (hof_9 (lambda (v0 v1) (+ v0 v1)) x0 x1)
+  13 28 bits (hof_9 (lambda (v0 v1) (- v0 v1)) x0 x1)
+  14 28 bits (hof_9 (lambda (v0 v1) (* v0 v1)) x1 x0)
+  15 41 bits (hof_9 (lambda (v0 v1) (if (< v1 v0) v1 v0)) x1 x0)
+  16 41 bits (hof_9 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x1 x0)
+  7 24 bits (hof_3 (lambda (v0 v1) (+ v1 v0)) x0)
+  8 24 bits (hof_3 (lambda (v0 v1) (- v0 v1)) x0)
+  9 24 bits (hof_3 (lambda (v0 v1) (* v1 v0)) x0)
+  17 23 bits (hof_10 (lambda (v0) (< 0 v0)) x0)
+  18 23 bits (hof_10 (lambda (v0) (< v0 0)) x0)
+  19 52 bits (hof_10 (lambda (v0) (< (mod v0 (+ 1 1)) 1)) x0)
+  20 49 bits (hof_10 (lambda (v0) (< 0 (mod v0 (+ 1 1)))) x0)
+  25 23 bits (hof_13 (lambda (v0) (< 0 v0)) x0)
+  27 39 bits (hof_13 (lambda (v0) (< v0 (+ 1 1))) x0)
+  28 52 bits (hof_13 (lambda (v0) (< v0 (+ 1 (+ 1 1)))) x0)
+  29 26 bits (hof_13 (lambda (v0) (< 1 v0)) x0)
+  35 52 bits (hof_13 (lambda (v0) (< (mod v0 (+ 1 1)) 1)) x0)
+  2 44 bits (hof_19 (lambda (v0) (if (< v0 0) (- 0 v0) v0)) x0)
+  3 26 bits (hof_19 (lambda (v0) (* v0 -1)) x0)
+  5 22 bits (hof_19 (lambda (v0) (* v0 v0)) x0)
+  6 39 bits (hof_19 (lambda (v0) (/ v0 (+ 1 1))) x0)
+  0 26 bits (hof_19 (lambda (v0) (+ v0 1)) x0)
+  1 22 bits (hof_19 (lambda (v0) (+ v0 v0)) x0)
+  4 26 bits (hof_19 (lambda (v0) (+ v0 -1)) x0)
+Joint dictionary 2758 -> 2311 bits. Leave-one-out costs ((hof_9 303) (hof_3 74) (hof_10 24) (hof_13 16) (hof_19 30))
+Operators (call fold hof_10 hof_13 hof_19 hof_3 hof_9 scan tabulate where)
+Training functions ((lambda (v0) v0) (lambda (v0) (+ v0 v0)) (lambda (v0) (+ v0 1)) (lambda (v0) (- v0 1)) (lambda (v0) (- 0 v0)) (lambda (v0) (- 1 v0)))
+Independent functions ((lambda (v0) (* v0 v0)) (lambda (v0) (+ v0 (+ v0 v0))) (lambda (v0) (+ v0 (+ v0 1))) (lambda (v0) (+ v0 (+ 1 1))) (lambda (v0) (+ v0 (- v0 1))) (lambda (v0) (+ v0 (* v0 v0))) (lambda (v0) (+ 1 (- 1 v0))) (lambda (v0) (+ 1 (* v0 v0))) (lambda (v0) (/ v0 v0)) (lambda (v0) (/ 0 v0)) (lambda (v0) (/ 1 v0)))
+Training rows 144, test rows 968
+Observed 2, tested 1, classes 127, cutoff nil
+  (hof_19 (lambda (v0) (call p (call q v0))) xs) = (hof_19 p (hof_19 q xs)) (:tested)
+Row check 0 equality=t sensitive=t defined=707 faults=157
+Challenge rows 864 surviving 1/1. Judge 104341 cells.
+Map candidates and marginal savings ((hof_19 30))
+Acquisition #S(ledger :total 83988184 :counts ((:dictionary . 102) (:instance . 1546633) (:validation . 169035) (:oracle . 77188) (:verify . 372692) (:solve . 81822534)))
+Checking #S(ledger :total 223216 :counts ((:enumerate . 7128) (:instance . 216088)))
+Algebra #S(ledger :total 633052 :counts ((:functions . 111332) (:enumerate . 521720)))
+Transfer pq primitives solved sound 71595 search 80093 including checks 3528 judge winner=:scan program=(scan 0 (lambda (v0 v1) (call p (call q v1))) xs)
+Transfer pq library solved sound 12701 search 22758 including checks 4320 judge winner=:leaf program=(hof_19 p (hof_19 q xs))
+Transfer pq equations solved sound 5261 search 15318 including checks 4320 judge winner=:equation program=(hof_19 p (hof_19 q xs))
+Transfer qp primitives solved sound 71375 search 79873 including checks 3528 judge winner=:scan program=(scan 0 (lambda (v0 v1) (call q (call p v1))) xs)
+Transfer qp library solved sound 12445 search 22502 including checks 4320 judge winner=:leaf program=(hof_19 q (hof_19 p xs))
+Transfer qp equations solved sound 6423 search 16480 including checks 4320 judge winner=:equation program=(hof_19 q (hof_19 p xs))
+Transfer sum primitives unsolved miss 1000000 search 1000000 including checks 0 judge winner=nil program=nil
+Transfer sum library solved sound 26406 search 75811 including checks 17640 judge winner=:leaf program=(tabulate (length (hof_19 q xs)) (lambda (v0) (+ (at (hof_19 q xs) v0) (at (hof_19 p xs) v0))))
+Transfer sum equations solved sound 26697 search 76102 including checks 17640 judge winner=:leaf program=(tabulate (length (hof_19 q xs)) (lambda (v0) (+ (at (hof_19 q xs) v0) (at (hof_19 p xs) v0))))
+
+Mixed arities. Binary arguments ((lambda (v0 v1) (+ v0 v1)) (lambda (v0 v1) (- v0 v1)) (lambda (v0 v1) (- v1 v0)) (lambda (v0 v1) (* v0 v1)) (lambda (v0 v1) (+ v0 (+ v0 v1))) (lambda (v0 v1) (+ v0 (+ v1 v1))) (lambda (v0 v1) (+ v0 (+ v1 1))) (lambda (v0 v1) (+ v0 (- v0 v1))) (lambda (v0 v1) (+ v0 (- v1 1))) (lambda (v0 v1) (+ v0 (- 1 v1)))), training rows 128, test rows 810
+Mixed observed 17, tested 13, classes 568, cutoff nil
+  (call (lambda (v0 v1) (call q v1)) i (fold i p xs)) = (call q (fold i p xs)) (:tested)
+  (call (lambda (v0 v1) (call q v0)) (fold i p xs) i) = (call q (fold i p xs)) (:tested)
+  (fold i (lambda (v0 v1) (call p v0 (call q v1))) xs) = (fold i p (hof_19 q xs)) (:tested)
+  (fold i (lambda (v0 v1) (call p (call q v1) v0)) xs) = (fold i (lambda (v0 v1) (call p v1 v0)) (hof_19 q xs)) (:tested)
+  (hof_9 (lambda (v0 v1) (call q v1)) xs (scan i p xs)) = (hof_19 q (scan i p xs)) (:tested)
+  (hof_9 (lambda (v0 v1) (call q v0)) (scan i p xs) xs) = (hof_19 q (scan i p xs)) (:tested)
+  (hof_9 (lambda (v0 v1) (call p v1 v0)) xs (tabulate i q)) = (hof_9 p (tabulate i q) xs) (:tested)
+  (hof_9 (lambda (v0 v1) (call p v1 v1)) xs (tabulate i q)) = (hof_9 (lambda (v0 v1) (call p v0 v0)) (tabulate i q) xs) (:tested)
+  (hof_9 (lambda (v0 v1) (call p v1 v0)) (tabulate i q) xs) = (hof_9 p xs (tabulate i q)) (:tested)
+  (hof_9 (lambda (v0 v1) (call p v1 v1)) (tabulate i q) xs) = (hof_9 (lambda (v0 v1) (call p v0 v0)) xs (tabulate i q)) (:tested)
+  (scan i (lambda (v0 v1) (call q v1)) (scan i p xs)) = (hof_19 q (scan i p xs)) (:tested)
+  (scan i (lambda (v0 v1) (call p v0 (call q v1))) xs) = (scan i p (hof_19 q xs)) (:tested)
+  (scan i (lambda (v0 v1) (call p (call q v1) v0)) xs) = (scan i (lambda (v0 v1) (call p v1 v0)) (hof_19 q xs)) (:tested)
+Mixed total #S(ledger :total 2798453 :counts ((:functions . 652260) (:enumerate . 2146193)))
+Row check 0 equality=t sensitive=t defined=2247 faults=345
+Row check 1 equality=t sensitive=t defined=2247 faults=345
+Row check 2 equality=t sensitive=t defined=2088 faults=504
+Row check 3 equality=t sensitive=t defined=2121 faults=471
+Row check 4 equality=t sensitive=t defined=2163 faults=429
+Row check 5 equality=t sensitive=t defined=2163 faults=429
+Row check 6 equality=t sensitive=t defined=1457 faults=1135
+Row check 7 equality=t sensitive=t defined=1457 faults=1135
+Row check 8 equality=t sensitive=t defined=1446 faults=1146
+Row check 9 equality=t sensitive=nil defined=1446 faults=1146
+Row check 10 equality=t sensitive=t defined=2163 faults=429
+Row check 11 equality=t sensitive=t defined=2088 faults=504
+Row check 12 equality=t sensitive=t defined=2121 faults=471
+Challenge rows 2592 surviving 12/13. Judge 3172644 cells.
+Draw choices 8 pool 8 target 5 size 7 law 0
+Draw choices 77 pool 77 target 6 size 9 law 1
+Draw choices 76 pool 76 target 6 size 8 law 0
+Draw choices 75 pool 75 target 9 size 9 law 0
+Draw choices 123 pool 123 target 6 size 9 law 0
+Draw choices 122 pool 122 target 6 size 9 law 0
+Draw choices 121 pool 121 target 9 size 8 law 0
+Draw choices 120 pool 120 target 6 size 9 law 0
+Draw choices 119 pool 119 target 9 size 9 law 0
+Draw choices 118 pool 118 target 6 size 9 law 0
+Draw choices 117 pool 117 target 9 size 9 law 0
+Selection 6883 diagnostics 173944
+X6 passed

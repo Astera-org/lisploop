@@ -1,0 +1,17 @@
+stream	seed	checkpoint	jobs	entries	arms	cases
+directA	10193	pass1	221	105	3	1440
+directA	10193	state	591	147	24	11520
+directA	12409	pass1	221	99	3	1440
+directA	12409	state	462	154	15	7200
+directB	10193	pass1	221	105	3	1440
+directB	10193	state	596	147	26	12480
+directB	12409	pass1	221	99	3	1440
+directB	12409	state	465	142	15	7200
+indirectA	10193	pass1	221	105	3	1440
+indirectA	10193	state	536	144	24	11520
+indirectA	12409	pass1	221	99	3	1440
+indirectA	12409	state	442	147	15	7200
+indirectB	10193	pass1	221	105	3	1440
+indirectB	10193	state	456	143	20	9600
+indirectB	12409	pass1	221	99	3	1440
+indirectB	12409	state	375	134	14	6720

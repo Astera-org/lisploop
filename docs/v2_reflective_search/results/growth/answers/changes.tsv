@@ -1,0 +1,11 @@
+order	suite	id	start	end	before	now	old	status	prior	paid	rows	new_rows	old_program	program	alternative
+fixed	fold	69	base	review	checked	checked	consistent	consistent	1219869	1363463	nil	(20 21)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fixed	fold	69	spent	review	checked	checked	consistent	consistent	1226126	1363463	nil	(20 21)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fixed	fold	79	base	review	checked	miss	consistent	underdetermined	1219812	1297549	nil	(2)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+fixed	fold	79	spent	review	checked	miss	consistent	underdetermined	1226069	1297549	nil	(2)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+fixed	last	125	base	review	checked	checked	consistent	consistent	1866509	1991506	nil	(15)	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	nil
+fixed	last	125	spent	review	checked	checked	consistent	consistent	1980177	1991506	nil	(15)	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	(fold 1 (lambda (v0 v1) (* v1 (mod (* v0 v0) (length xs)))) xs)	nil
+increasing	fold	69	base	review	checked	checked	consistent	consistent	1661015	1754993	nil	(20 21)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+increasing	fold	69	spent	review	checked	checked	consistent	consistent	1667278	1754993	nil	(20 21)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+increasing	fold	79	base	review	checked	miss	consistent	underdetermined	1660958	1714622	nil	(2)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+increasing	fold	79	spent	review	checked	miss	consistent	underdetermined	1667221	1714622	nil	(2)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)

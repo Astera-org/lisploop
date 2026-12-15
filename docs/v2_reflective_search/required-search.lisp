@@ -1,0 +1,60 @@
+;;; Ground tasks, anonymous solver, paid preflight. The independent
+;;; judge in latent.lisp can read the same answers without modification.
+(defvar cl-user::*x6-load-only* t)
+(load "gates/x6.lisp")
+(load "gates/x6-depth.lisp")
+(in-package #:lisploop2)
+(setf *read-eval* nil *print-pretty* nil *print-case* :downcase)
+
+(load (merge-pathnames "answer-counts.lisp" *load-truename*))
+
+(defun solve-for-arguments (task budget dest id)
+  (let* ((offers nil)
+         (*observe-call-offer*
+           (lambda (program p tm)
+             (when (and tm (null (problem-parent p))) (push (cons program tm) offers))))
+         (*callback-meter* (make-ledger)) (*step-meter* (make-ledger))
+         (*answer-meter* (make-ledger)) (*dependent-meter* (make-ledger))
+         (*record* (make-record)) (bill (make-ledger))
+         (start (get-internal-run-time))
+         (ans (solve-task task :budget budget :account bill))
+         (elapsed (/ (- (get-internal-run-time) start) (float internal-time-units-per-second 1d0)))
+         (tm (outcome-program ans)) (program (and tm (term->sexp tm)))
+         (source (cdr (assoc tm offers))))
+    (assert (and (<= (outcome-work ans) budget) (<= (outcome-work ans) (ledger-total bill))
+                 (not (eq (outcome-status ans) :unverified))))
+    (when (eq (outcome-status ans) :solved)
+      (assert (and tm (eq tm (depth-parse program task)))))
+    (apply #'x5-row dest id (answer-counts))
+    (list id (outcome-status ans) (outcome-work ans) (ledger-total bill) elapsed
+          (outcome-winner ans) program (and source (term->sexp source))
+          (not (null (outcome-rival ans)))
+          (loop for key in '(:plans :opened :sides :side-opened :tested :closed :paid :side-work
+                             :held :side-held :cutoff :unsupported :interrupted)
+                collect (ledger-count *callback-meter* key))
+          (ledger-count *step-meter* :excluded))))
+
+(defun answer-panel (tasks dir budget)
+  (save-library (merge-pathnames "entries.sexp" dir) (mapcar #'archive-entry *library*))
+  (with-open-file (out (merge-pathnames "answers.sexp" dir) :direction :output :if-exists :error)
+    (with-open-file (meter (merge-pathnames "proof.tsv" dir) :direction :output :if-exists :error)
+      (apply #'x5-row meter 'id (answer-titles))
+      (loop for task in tasks for id from 0 do
+        (setf (task-name task) 'anonymous)
+        (format out "~s~%" (solve-for-arguments task budget meter id))
+        (finish-output out)))))
+
+(defun x6-answer-panel (laws banks data dir arm budget)
+  (declare (ignore banks))
+  (assert (member arm '(:calls :short :long :both)))
+  (let* ((*function-laws* (unless (eq arm :calls) laws))
+         (*call-contexts* (when *function-laws* arm))
+         (*open-calls* :branch) (*refine-requirements* :select) (*use-packed-witnesses* t))
+    (answer-panel (mapcar #'examples-from (read-forms data)) dir budget)))
+
+(destructuring-bind (data dir arm cap method) (rest sb-ext:*posix-argv*)
+  (let ((*required-answers* (unless (equal method "base") (intern (string-upcase method) :keyword))))
+    (assert (member *required-answers* '(nil :reject :first :all :dependent)))
+    (assert (x6-experiment (lambda (laws banks)
+                             (x6-answer-panel laws banks data dir (intern (string-upcase arm) :keyword)
+                                              (parse-integer cap)))))))

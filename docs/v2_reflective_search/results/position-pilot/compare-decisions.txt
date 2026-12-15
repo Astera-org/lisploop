@@ -1,0 +1,1 @@
+Exact matches on singles, direct pairs and shared pairs, including ties (:single 416 :double 157 :neither 207)

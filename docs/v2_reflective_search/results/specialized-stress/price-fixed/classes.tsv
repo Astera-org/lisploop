@@ -1,0 +1,5 @@
+contrast	hour	arm	before	after	stress_before	stress_after	tests	saved	cheaper	dearer
+frozen	h01	full	checked	checked	checked	checked	581	-11595	0	189
+frozen	h01	full	checked	checked	wrong	wrong	10	9998754	8	2
+frozen	h01	full	miss	miss	miss	miss	1705	0	0	0
+frozen	h01	full	wrong	wrong	wrong	wrong	8	9998840	8	0

@@ -1,0 +1,51 @@
+index	verdict	matches	tests	judge	status	winner	search	charged	seconds	cpu	allocated	labels	coordinate	complete	cuts	eliminated	blocked	program
+1	sound	1	1	900	solved	coordinate	22680	61740	0.004	0.003926d0	4377488	0	10276	0	0	0	0	(tabulate (length (at x 0)) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (at (at x (+ v0 (length (at x 0)))) v1)) 2 0)))))
+5	unsolved	nil	1	0	unsolved	nil	20000000	20000281	0.499995	0.500682d0	339151968	0	934695	59	59	1419	0	nil
+9	unsolved	nil	1	0	unsolved	nil	20000000	20000532	0.371999	0.370276d0	304385552	0	572475	0	0	0	3	nil
+13	unsolved	nil	1	0	unsolved	nil	20000000	20001389	0.339997	0.341097d0	250434544	0	1578098	9	9	3	0	nil
+17	sound	1	1	255	solved	tabulate	903242	925658	0.036	0.034639d0	34091872	0	215882	0	0	0	2	(tabulate (+ 0 6) (lambda (v0) (at x (if (< (length x) v0) (/ 1 (- v0 (length x))) (- v0 (/ v0 (length x)))))))
+21	unsolved	nil	1	0	unsolved	nil	20000000	20000105	0.663995	0.664778d0	476530768	0	177812	0	0	0	0	nil
+25	impostor	0	1	301	solved	tabulate	1146611	1227484	0.076	0.074876d0	51069104	0	13024	0	0	0	0	(tabulate (/ (length x) (+ 1 (+ 1 (+ 1 1)))) (lambda (v0) (tabulate (/ (length x) (+ 1 (+ 1 (+ 1 1)))) (lambda (v1) (if (< v0 v1) 0 (* (try (/ v1 v0) 1) 8))))))
+29	unsolved	nil	1	0	unsolved	nil	126688	127632	0.012	0.012781d0	13357504	0	17358	0	0	0	0	nil
+33	unsolved	nil	1	0	unsolved	nil	20000000	20000052	1.283991	1.285352d0	897776160	0	145273	0	0	0	0	nil
+37	unsolved	nil	2	0	unsolved	nil	20000000	20000463	0.619996	0.619628d0	331395936	0	490952	0	0	0	0	nil
+41	unsolved	nil	1	0	unsolved	nil	20000000	20000123	0.723994	0.724495d0	471334768	0	722769	0	0	0	2	nil
+45	sound	1	1	216	solved	coordinate	6406	13852	0.004	0.001603d0	1785712	0	2123	1	0	0	2	(tabulate (length x) (lambda (v0) (tabulate (length x) (lambda (v1) (at (at x v0) v1)))))
+49	unsolved	nil	1	0	unsolved	nil	20000000	20000132	0.535997	0.536173d0	333830512	0	189935	0	0	0	2	nil
+53	unsolved	nil	1	0	unsolved	nil	20000000	20000286	0.531996	0.534644d0	336086816	0	369800	0	0	0	0	nil
+57	unsolved	nil	1	0	unsolved	nil	20000000	20000432	1.279992	1.280212d0	615765328	0	11474	0	0	0	0	nil
+61	unsolved	nil	1	0	unsolved	nil	20000000	20000542	0.691994	0.690138d0	318054656	0	662164	0	0	0	0	nil
+65	unsolved	nil	1	0	unsolved	nil	20000000	20000648	0.311999	0.312156d0	255996128	0	829187	0	0	0	0	nil
+69	unsolved	nil	1	0	unsolved	nil	20000000	20001607	0.899994	0.899284d0	592362848	0	1135336	234	234	2564	0	nil
+73	unsolved	nil	1	0	unsolved	nil	20000000	20000137	0.703994	0.704091d0	344399296	0	207512	0	0	0	0	nil
+77	unsolved	nil	2	0	unsolved	nil	20000000	20000217	0.739996	0.740189d0	456396224	0	274400	0	0	0	0	nil
+81	unsolved	nil	1	0	unsolved	nil	20000000	20001361	0.411996	0.413431d0	229109936	0	16865	0	0	0	0	nil
+85	unsolved	nil	1	0	unsolved	nil	20000000	20001387	0.451998	0.451596d0	289603648	0	1588735	0	0	0	0	nil
+89	unsolved	nil	1	0	unsolved	nil	20000000	20000030	0.463996	0.461219d0	335102048	0	187255	2	2	0	0	nil
+93	unsolved	nil	1	0	unsolved	nil	20000000	20000732	0.423998	0.423848d0	265014800	0	597342	0	0	0	4	nil
+97	unsolved	nil	1	0	unsolved	nil	20000000	20001702	0.435996	0.437961d0	243748512	0	17559	0	0	0	0	nil
+101	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.639997	0.638953d0	346347328	0	275623	0	0	0	0	nil
+105	unsolved	nil	2	0	unsolved	nil	20000000	20000212	0.495995	0.497083d0	289896960	0	932923	0	0	0	1	nil
+109	unsolved	nil	1	0	unsolved	nil	20000000	20000399	0.679997	0.678445d0	394310528	0	466840	0	0	0	3	nil
+113	unsolved	nil	1	0	unsolved	nil	20000000	20000148	1.107991	1.108378d0	670243728	0	10480	0	0	0	0	nil
+117	unsolved	nil	1	0	unsolved	nil	20000000	20002613	0.407997	0.408009d0	263751184	0	2773303	2	2	7	1	nil
+121	sound	1	1	11964	solved	coordinate	465541	489701	0.016001	0.016448d0	18991904	0	221385	2	2	0	0	(tabulate (* (length x) (length x)) (lambda (v0) (tabulate (* (length x) (length x)) (lambda (v1) (if (< (at (at x (/ v0 (length x))) (/ v1 (length (at x 0)))) (at (at x (mod v0 (length x))) (mod v1 (length (at x 0))))) (at (at x (/ v0 (length x))) (/ v1 (length (at x 0)))) (at (at x (mod v0 (length x))) (mod v1 (length (at x 0)))))))))
+125	unsolved	nil	1	0	unsolved	nil	20000000	20000805	0.411997	0.413807d0	290331504	0	1226399	4	4	2	2	nil
+129	unsolved	nil	1	0	unsolved	nil	37827	38100	0.004	0.004957d0	5953792	0	5396	0	0	0	0	nil
+133	unsolved	nil	1	0	unsolved	nil	20000000	20000273	1.091992	1.093261d0	557236320	0	55448	94	94	612	0	nil
+137	unsolved	nil	1	0	unsolved	nil	20000000	20000222	0.595997	0.595867d0	340996992	0	208281	0	0	0	0	nil
+141	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.479995	0.479427d0	324099760	0	283186	0	0	0	0	nil
+145	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.387998	0.387823d0	258421184	0	279267	0	0	0	4	nil
+149	unsolved	nil	1	0	unsolved	nil	20000000	20000657	0.619996	0.620844d0	314181584	0	1189954	0	0	0	2	nil
+153	unsolved	nil	1	0	unsolved	nil	20000000	20000471	0.635996	0.634485d0	308911408	0	372073	0	0	0	0	nil
+157	unsolved	nil	1	0	unsolved	nil	20000000	20000819	0.511996	0.511588d0	301576160	0	1283538	70	70	134	0	nil
+161	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.455998	0.45742d0	312688768	0	287979	0	0	0	0	nil
+165	unsolved	nil	1	0	unsolved	nil	20000000	20000819	0.899994	0.900123d0	493321712	0	1681741	0	0	0	4	nil
+169	unsolved	nil	1	0	unsolved	nil	20000000	20000063	0.615994	0.615687d0	326271776	0	299457	0	0	0	0	nil
+173	unsolved	nil	1	0	unsolved	nil	20000000	20000699	0.439998	0.44011d0	278504048	0	823460	0	0	0	3	nil
+177	unsolved	nil	1	0	unsolved	nil	20000000	20000333	0.483996	0.484294d0	307371344	0	297045	0	0	0	2	nil
+181	sound	2	2	2334	solved	coordinate	133758	207353	0.02	0.018245d0	22563840	0	65044	0	0	0	0	(tabulate (+ (length (at x 0)) 1) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= (at (at x v0) v1) (at (at x (+ v0 (+ (+ (length (at x 0)) 1) 1))) v1)) 0 3)))))
+185	unsolved	nil	1	0	unsolved	nil	20000000	20000539	0.531997	0.530963d0	283319632	0	513838	0	0	0	4	nil
+189	unsolved	nil	1	0	unsolved	nil	20000000	20000322	0.695995	0.698702d0	463139776	0	372695	0	0	0	0	nil
+193	unsolved	nil	1	0	unsolved	nil	20000000	20000299	1.207992	1.206602d0	605724912	0	15368	0	0	0	0	nil
+197	unsolved	nil	1	0	unsolved	nil	20000000	20000089	1.355991	1.356446d0	678700672	0	18839	0	0	0	0	nil

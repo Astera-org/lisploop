@@ -1,0 +1,46 @@
+;;; Development and follow-up. Only REC-TASK builds the task, without
+;;; its transition, generator label, length or later checks.
+(in-package #:lisploop2)
+(defvar *only-recurrence-tools* t)
+(load (merge-pathnames "recurrences.lisp" *load-truename*))
+
+(defvar *partition-meter* nil)
+
+(defun row-result (form cap)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*record* nil)
+         (*use-problem-memo* :task) (*refine-requirements* :select)
+         (*work-by-reader* (make-array 9 :initial-element 0)) (*partition-meter* (make-ledger))
+         (*demand-meter* (make-ledger)) (*row-meter* (make-ledger))
+         (ledger (make-ledger)) (task (rec-task form :rows))
+         (out (solve-task task :budget cap :account ledger))
+         (tm (outcome-program out)) (judge (make-ledger))
+         (rows (append (task-rows (rec-task form :test)) (task-rows (rec-task form :wide))))
+         (pass (and (eq (outcome-status out) :solved) tm))
+         (failures (when pass
+                     (loop for row in rows count (check-sample tm task (list row) judge)))))
+    (assert (and (= 16 (length (task-rows task))) (= 192 (length rows))
+                 (<= (outcome-work out) cap)
+                 (or (null pass) (fits-rows-p tm task (task-rows task)))
+                 (not (eq (outcome-status out) :unverified))
+                 (zerop (ledger-count *demand-meter* :unverified))
+                 (zerop (kernel-offers-refused *kernel*))))
+    (flet ((meter (k) (ledger-count *row-meter* k))
+           (demand (k) (ledger-count *demand-meter* k)))
+      (put-row (or (getf form :case) (getf form :kind)) (getf form :id)
+               (or *replay-row* :plain) (cond ((null pass) :miss) ((plusp failures) :wrong) (t :checked))
+               (outcome-work out) (ledger-total ledger) (outcome-status out) (outcome-winner out)
+               (or failures 0) (ledger-total judge) (demand :paid) (demand :opened)
+               (demand :tested) (demand :hit) (demand :fuel)
+               (meter :rows) (meter :replays) (meter :excluded) (meter :asked)
+               (ledger-count (kernel-last-ledger *kernel*) :premise)
+               (ledger-count *partition-meter* :classes) (ledger-count *partition-meter* :edges)
+               (and tm (term->sexp tm))))))
+
+(destructuring-bind (input start stride budget) (rest sb-ext:*posix-argv*)
+  (put-row 'suite 'id 'method 'verdict 'work 'total 'status 'winner 'errors 'judge 'cost
+           'opened 'tested 'hits 'fuel 'claims 'replays 'excluded 'asked 'premise 'classes 'edges 'program)
+  (loop with cap = (parse-integer budget)
+        with k = (parse-integer start) with n = (parse-integer stride)
+        for f in (read-forms input) when (= k (mod (1- (getf f :id)) n)) do
+          (row-result f cap)
+          (finish-output)))

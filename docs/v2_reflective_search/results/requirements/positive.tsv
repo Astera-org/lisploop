@@ -1,0 +1,29 @@
+context	cost	bound	assignments	outputs	groups	queries	unused	tested	retained	ambiguous
+straight	unit	6	174	17	17	102	0	1974	34	9
+guard	unit	6	174	12	12	48	0	1152	30	8
+divide	unit	6	597	117	117	702	0	54297	228	59
+fold	unit	6	174	11	11	120	0	1170	25	6
+caught	unit	6	174	41	41	448	0	5334	68	19
+(joint same)	unit	6	1737	37	74	444	0	4686	104	14
+(joint fault)	unit	6	1737	46	92	325	11	8232	158	40
+(joint branch)	unit	6	351	25	50	227	1	570	59	6
+(joint repeat)	unit	6	1737	51	102	612	0	6372	152	22
+(joint unread)	unit	6	1737	11	22	66	11	1290	57	16
+(joint three)	unit	7	1539	72	216	864	6	2070	263	29
+(joint fold)	unit	6	296	27	54	543	0	1080	82	12
+(joint scan)	unit	6	296	22	44	439	0	925	71	11
+(joint caught)	unit	6	296	74	148	1444	0	3573	194	30
+straight	weighted	6	94	9	9	54	0	142	22	5
+guard	weighted	6	94	9	9	36	0	142	22	5
+divide	weighted	6	300	67	67	402	0	13701	153	42
+fold	weighted	6	94	7	7	79	0	106	19	4
+caught	weighted	6	94	29	29	312	0	1782	53	16
+(joint same)	weighted	6	522	31	62	372	0	1176	92	14
+(joint fault)	weighted	6	522	14	28	88	10	471	63	17
+(joint branch)	weighted	6	27	10	20	90	1	120	25	2
+(joint repeat)	weighted	6	522	45	90	540	0	1791	140	22
+(joint unread)	weighted	6	522	10	20	60	10	375	53	15
+(joint three)	weighted	7	81	17	51	204	3	255	66	6
+(joint fold)	weighted	6	98	20	40	402	0	288	66	10
+(joint scan)	weighted	6	98	16	32	318	0	235	57	9
+(joint caught)	weighted	6	98	37	74	723	0	501	102	12

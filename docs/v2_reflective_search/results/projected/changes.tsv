@@ -1,0 +1,15 @@
+seed	cap	kind	names	position	incumbent	before	after	used_before	used_after	saved
+45247	1000000	lifted	disc00089	23	checked	miss	checked	0	0	0
+45247	1000000	lifted	disc00125	23	checked	miss	checked	0	0	0
+45247	1000000	lifted	disc00201	61	checked	miss	checked	0	0	0
+45247	1000000	lifted	disc00202	23	checked	miss	checked	0	0	0
+50417	1000000	lifted	disc00089	2	checked	miss	checked	0	0	0
+50417	1000000	lifted	disc00125	2	checked	miss	checked	0	0	0
+45247	1000000	other	disc00056	23	checked	miss	checked	0	0	0
+45247	1000000	other	disc00060	23	checked	miss	checked	0	0	0
+45247	1000000	other	disc00062	23	checked	miss	checked	0	0	0
+50417	1000000	other	disc00056	2	checked	miss	checked	0	0	0
+50417	1000000	other	disc00060	2	checked	miss	checked	0	0	0
+45247	1000000	all-other	disc00056,disc00057,disc00058,disc00059,disc00060,disc00061,disc00062	8	checked	checked	checked	0	1	255075
+45247	1000000	all-other	disc00056,disc00057,disc00058,disc00059,disc00060,disc00061,disc00062	23	checked	miss	checked	0	0	0
+45247	5000000	all-other	disc00056,disc00057,disc00058,disc00059,disc00060,disc00061,disc00062	8	checked	checked	checked	0	1	255075

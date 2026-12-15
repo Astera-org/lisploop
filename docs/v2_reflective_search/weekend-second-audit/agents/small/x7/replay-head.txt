@@ -1,0 +1,24 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: replay | Arms: cold-p4, memo, replay, replay+memo, full | Workers: 3
+
+====================================================================================================
+SUITE REPLAY: Replay & Memo positive control (12 train -> 12 fresh/permuted test, 51 ops)
+Tasks: 24 total (12 scored across 1 non-circular fold) | Library: 51 ops | Budget: 10,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4              10     0      0      2     23,366,432           0     23,366,432     0.0%    1.00x
+memo                 10     0      0      2     23,167,655         204     23,167,859    -0.8%    1.06x
+replay               10     0      0      2     21,492,237       6,738     21,498,975    -8.0%    2.26x
+replay+memo          10     0      0      2     21,432,888       6,942     21,439,830    -8.2%    2.35x
+full                 10     0      0      2     21,523,348       8,760     21,532,108    -7.9%    2.21x
+Elapsed: 7.5 s
+
+GATE X7
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: yes
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 0
+  total elapsed: 7.5 s
+  passed
+exit 0 seconds 9

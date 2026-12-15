@@ -1,0 +1,1492 @@
+panel	suite	id	method	kind	known	given	verdict	before	program	slots
+recurrences	last	1	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+recurrences	last	1	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+recurrences	last	1	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+recurrences	last	1	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+recurrences	last	1	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+recurrences	last	3	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(0 (+ v1 (+ v2 v2)))
+recurrences	last	3	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(0 (+ v1 (+ v2 v2)))
+recurrences	last	3	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(0 (+ v1 (+ v2 v2)))
+recurrences	last	3	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(0 (+ v1 (+ v2 v2)))
+recurrences	last	3	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	nil
+recurrences	last	5	root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+recurrences	last	5	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+recurrences	last	5	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+recurrences	last	5	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+recurrences	last	5	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	nil
+recurrences	last	7	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v2 v1)) xs)	(0 (- v2 v1))
+recurrences	last	7	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 v1)) xs)	(0 (- v2 v1))
+recurrences	last	7	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 v1)) xs)	(0 (- v2 v1))
+recurrences	last	7	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 v1)) xs)	(0 (- v2 v1))
+recurrences	last	7	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 v1)) xs)	nil
+recurrences	last	9	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	(0 (- 1 (+ v1 v2)))
+recurrences	last	9	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	(0 (- 1 (+ v1 v2)))
+recurrences	last	9	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	(0 (- 1 (+ v1 v2)))
+recurrences	last	9	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	nil
+recurrences	last	11	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(1 (+ v1 (- v1 v2)))
+recurrences	last	11	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(1 (+ v1 (- v1 v2)))
+recurrences	last	11	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(1 (+ v1 (- v1 v2)))
+recurrences	last	11	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	nil
+recurrences	last	13	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- 1 v1) v2)) xs)	(1 (- (- 1 v1) v2))
+recurrences	last	13	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- 1 v1) v2)) xs)	(1 (- (- 1 v1) v2))
+recurrences	last	13	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	(1 (- 1 (+ v1 v2)))
+recurrences	last	13	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	nil
+recurrences	last	15	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- v1 1) v2)) xs)	(1 (+ (- v1 1) v2))
+recurrences	last	15	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- v1 1) v2)) xs)	(1 (+ (- v1 1) v2))
+recurrences	last	15	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(1 (+ v1 (- v2 1)))
+recurrences	last	15	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	nil
+recurrences	last	17	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+recurrences	last	17	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+recurrences	last	17	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+recurrences	last	19	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(1 (+ v1 (* v2 v2)))
+recurrences	last	19	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(1 (+ v1 (* v2 v2)))
+recurrences	last	19	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(1 (+ v1 (* v2 v2)))
+recurrences	last	19	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	(1 (+ v1 (* v2 v2)))
+recurrences	last	19	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	nil
+recurrences	last	21	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+recurrences	last	21	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+recurrences	last	21	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+recurrences	last	21	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	nil
+recurrences	last	23	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(1 (- v2 (+ v1 1)))
+recurrences	last	23	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(1 (- v2 (+ v1 1)))
+recurrences	last	23	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(1 (- v2 (+ v1 1)))
+recurrences	last	23	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	nil
+recurrences	last	25	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(0 (- 0 (+ v1 v2)))
+recurrences	last	25	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(0 (- 0 (+ v1 v2)))
+recurrences	last	25	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(0 (- 0 (+ v1 v2)))
+recurrences	last	25	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(0 (- 0 (+ v1 v2)))
+recurrences	last	25	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	nil
+recurrences	last	27	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(1 (+ v1 (+ v1 v2)))
+recurrences	last	27	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(1 (+ v1 (+ v1 v2)))
+recurrences	last	27	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(1 (+ v1 (+ v1 v2)))
+recurrences	last	27	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	nil
+recurrences	last	29	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(1 (- v2 (+ v1 v1)))
+recurrences	last	29	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(1 (- v2 (+ v1 v1)))
+recurrences	last	29	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(1 (- v2 (+ v1 v1)))
+recurrences	last	31	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(1 (+ v1 (+ v2 v2)))
+recurrences	last	31	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(1 (+ v1 (+ v2 v2)))
+recurrences	last	31	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(1 (+ v1 (+ v2 v2)))
+recurrences	last	31	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	(1 (+ v1 (+ v2 v2)))
+recurrences	last	31	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	nil
+recurrences	last	33	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	(1 (/ (* v1 v2) (length v0)))
+recurrences	last	33	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	(1 (/ (* v1 v2) (length v0)))
+recurrences	last	33	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	(1 (/ (* v1 v2) (length v0)))
+recurrences	last	33	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	(1 (/ (* v1 v2) (length v0)))
+recurrences	last	33	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	nil
+recurrences	last	35	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(0 (+ v2 (- (length v0) v1)))
+recurrences	last	35	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(0 (+ v2 (- (length v0) v1)))
+recurrences	last	35	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(0 (+ v2 (- (length v0) v1)))
+recurrences	last	35	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(0 (+ v2 (- (length v0) v1)))
+recurrences	last	35	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	nil
+recurrences	last	37	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (* (mod v1 (length xs)) v2)) xs)	(1 (* (mod v1 (length v0)) v2))
+recurrences	last	37	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* (mod v1 (length xs)) v2)) xs)	(1 (* (mod v1 (length v0)) v2))
+recurrences	last	37	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* (mod v1 (length xs)) v2)) xs)	(1 (* (mod v1 (length v0)) v2))
+recurrences	last	37	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* (mod v1 (length xs)) v2)) xs)	(1 (* (mod v1 (length v0)) v2))
+recurrences	last	39	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(1 (+ v1 (* v2 (length v0))))
+recurrences	last	39	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(1 (+ v1 (* v2 (length v0))))
+recurrences	last	39	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(1 (+ v1 (* v2 (length v0))))
+recurrences	last	39	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(1 (+ v1 (* v2 (length v0))))
+recurrences	last	39	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	nil
+recurrences	last	41	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	(0 (- (* v2 (length v0)) v1))
+recurrences	last	41	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	(0 (- (* v2 (length v0)) v1))
+recurrences	last	41	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	(0 (- (* v2 (length v0)) v1))
+recurrences	last	41	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	(0 (- (* v2 (length v0)) v1))
+recurrences	last	41	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	nil
+recurrences	last	43	root	combined	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(0 (- (/ v2 (length v0)) v1))
+recurrences	last	43	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(0 (- (/ v2 (length v0)) v1))
+recurrences	last	43	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(0 (- (/ v2 (length v0)) v1))
+recurrences	last	43	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(0 (- (/ v2 (length v0)) v1))
+recurrences	last	45	root	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	(0 (/ (- v2 v1) (length v0)))
+recurrences	last	45	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	(0 (/ (- v2 v1) (length v0)))
+recurrences	last	45	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	(0 (/ (- v2 v1) (length v0)))
+recurrences	last	45	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	(0 (/ (- v2 v1) (length v0)))
+recurrences	last	45	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	nil
+recurrences	last	47	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(0 (+ v1 (- v2 (length v0))))
+recurrences	last	47	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(0 (+ v1 (- v2 (length v0))))
+recurrences	last	47	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(0 (+ v1 (- v2 (length v0))))
+recurrences	last	47	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(0 (+ v1 (- v2 (length v0))))
+recurrences	last	47	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	nil
+recurrences	last	49	root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(1 (+ v1 (- v2 (length v0))))
+recurrences	last	49	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(1 (+ v1 (- v2 (length v0))))
+recurrences	last	49	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(1 (+ v1 (- v2 (length v0))))
+recurrences	last	49	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	(1 (+ v1 (- v2 (length v0))))
+recurrences	last	51	root	combined	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (- (mod v2 (length xs)) v1)) xs)	(1 (- (mod v2 (length v0)) v1))
+recurrences	last	51	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (mod v2 (length xs)) v1)) xs)	(1 (- (mod v2 (length v0)) v1))
+recurrences	last	51	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (mod v2 (length xs)) v1)) xs)	(1 (- (mod v2 (length v0)) v1))
+recurrences	last	51	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (mod v2 (length xs)) v1)) xs)	(1 (- (mod v2 (length v0)) v1))
+recurrences	last	53	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- 0 (+ v1 (+ v2 1)))) xs)	(0 (- 0 (+ v1 (+ v2 1))))
+recurrences	last	53	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 (+ v2 1)))) xs)	(0 (- 0 (+ v1 (+ v2 1))))
+recurrences	last	53	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 (+ v2 1)))) xs)	(0 (- 0 (+ v1 (+ v2 1))))
+recurrences	last	53	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- 0 (+ v1 (+ v2 1)))) xs)	(0 (- 0 (+ v1 (+ v2 1))))
+recurrences	last	55	root	combined	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (mod v2 (+ v1 (length xs)))) xs)	(0 (mod v2 (+ v1 (length v0))))
+recurrences	last	55	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (mod v2 (+ v1 (length xs)))) xs)	(0 (mod v2 (+ v1 (length v0))))
+recurrences	last	55	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (mod v2 (+ v1 (length xs)))) xs)	(0 (mod v2 (+ v1 (length v0))))
+recurrences	last	55	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (mod v2 (+ v1 (length xs)))) xs)	(0 (mod v2 (+ v1 (length v0))))
+recurrences	last	57	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(0 (- v1 (+ v2 (length v0))))
+recurrences	last	57	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(0 (- v1 (+ v2 (length v0))))
+recurrences	last	57	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(0 (- v1 (+ v2 (length v0))))
+recurrences	last	57	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(0 (- v1 (+ v2 (length v0))))
+recurrences	last	57	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	nil
+recurrences	last	59	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (length xs))) xs)	(1 (+ (mod v2 v1) (length v0)))
+recurrences	last	59	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (length xs))) xs)	(1 (+ (mod v2 v1) (length v0)))
+recurrences	last	59	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (length xs))) xs)	(1 (+ (mod v2 v1) (length v0)))
+recurrences	last	59	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (length xs))) xs)	(1 (+ (mod v2 v1) (length v0)))
+recurrences	last	59	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (length xs))) xs)	nil
+recurrences	last	61	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(0 (+ v1 (- (length v0) v2)))
+recurrences	last	61	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(0 (+ v1 (- (length v0) v2)))
+recurrences	last	61	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(0 (+ v1 (- (length v0) v2)))
+recurrences	last	61	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(0 (+ v1 (- (length v0) v2)))
+recurrences	last	61	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	nil
+recurrences	last	63	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (* v1 (mod v2 (length xs)))) xs)	(1 (* v1 (mod v2 (length v0))))
+recurrences	last	63	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v1 (mod v2 (length xs)))) xs)	(1 (* v1 (mod v2 (length v0))))
+recurrences	last	63	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v1 (mod v2 (length xs)))) xs)	(1 (* v1 (mod v2 (length v0))))
+recurrences	last	63	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v1 (mod v2 (length xs)))) xs)	(1 (* v1 (mod v2 (length v0))))
+recurrences	last	65	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(0 (- v1 (* v2 (length v0))))
+recurrences	last	65	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(0 (- v1 (* v2 (length v0))))
+recurrences	last	65	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(0 (- v1 (* v2 (length v0))))
+recurrences	last	65	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(0 (- v1 (* v2 (length v0))))
+recurrences	last	65	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	nil
+recurrences	last	67	root	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(0 (/ (+ v1 v2) (length v0)))
+recurrences	last	67	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(0 (/ (+ v1 v2) (length v0)))
+recurrences	last	67	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(0 (/ (+ v1 v2) (length v0)))
+recurrences	last	67	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(0 (/ (+ v1 v2) (length v0)))
+recurrences	last	67	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	nil
+recurrences	last	69	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v2 v2)) xs)	(1 (* v2 v2))
+recurrences	last	69	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v2 v2)) xs)	(1 (* v2 v2))
+recurrences	last	69	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v2 v2)) xs)	(1 (* v2 v2))
+recurrences	last	71	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (+ v2 1)))) xs)	(0 (+ v1 (+ v1 (+ v2 1))))
+recurrences	last	71	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (+ v2 1)))) xs)	(0 (+ v1 (+ v1 (+ v2 1))))
+recurrences	last	71	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (+ v2 1)))) xs)	(0 (+ v1 (+ v1 (+ v2 1))))
+recurrences	last	71	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (+ v2 1)))) xs)	(0 (+ v1 (+ v1 (+ v2 1))))
+recurrences	last	73	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- v2 1)))) xs)	(0 (+ v1 (+ v1 (- v2 1))))
+recurrences	last	73	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- v2 1)))) xs)	(0 (+ v1 (+ v1 (- v2 1))))
+recurrences	last	73	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- v2 1)))) xs)	(0 (+ v1 (+ v1 (- v2 1))))
+recurrences	last	73	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- v2 1)))) xs)	(0 (+ v1 (+ v1 (- v2 1))))
+recurrences	last	75	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(1 (- (/ v2 (length v0)) v1))
+recurrences	last	75	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(1 (- (/ v2 (length v0)) v1))
+recurrences	last	75	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(1 (- (/ v2 (length v0)) v1))
+recurrences	last	75	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	(1 (- (/ v2 (length v0)) v1))
+recurrences	last	75	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	nil
+recurrences	last	77	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (mod (- v2 v1) (length xs))) xs)	(1 (mod (- v2 v1) (length v0)))
+recurrences	last	77	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (mod (- v2 v1) (length xs))) xs)	(1 (mod (- v2 v1) (length v0)))
+recurrences	last	77	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (mod (- v2 v1) (length xs))) xs)	(1 (mod (- v2 v1) (length v0)))
+recurrences	last	77	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (mod (- v2 v1) (length xs))) xs)	(1 (mod (- v2 v1) (length v0)))
+recurrences	last	79	root	combined	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (- v1 (/ v2 (length xs)))) xs)	(1 (- v1 (/ v2 (length v0))))
+recurrences	last	79	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (/ v2 (length xs)))) xs)	(1 (- v1 (/ v2 (length v0))))
+recurrences	last	79	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (/ v2 (length xs)))) xs)	(1 (- v1 (/ v2 (length v0))))
+recurrences	last	79	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (/ v2 (length xs)))) xs)	(1 (- v1 (/ v2 (length v0))))
+recurrences	last	81	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (+ v2 v2))) xs)	(1 (+ 1 (+ v2 v2)))
+recurrences	last	81	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (+ v2 v2))) xs)	(1 (+ 1 (+ v2 v2)))
+recurrences	last	81	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (+ v2 v2))) xs)	(1 (+ 1 (+ v2 v2)))
+recurrences	last	83	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(1 (- (length v0) (+ v1 v2)))
+recurrences	last	83	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(1 (- (length v0) (+ v1 v2)))
+recurrences	last	83	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(1 (- (length v0) (+ v1 v2)))
+recurrences	last	83	grid-wide	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- (length xs) v1) v2)) xs)	(1 (- (- (length v0) v1) v2))
+recurrences	last	83	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	nil
+recurrences	last	85	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	(1 (+ v1 (/ v2 (length v0))))
+recurrences	last	85	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	(1 (+ v1 (/ v2 (length v0))))
+recurrences	last	85	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	(1 (+ v1 (/ v2 (length v0))))
+recurrences	last	85	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	(1 (+ v1 (/ v2 (length v0))))
+recurrences	last	85	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	nil
+recurrences	last	87	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v2 (- v2 (/ v1 (length xs))))) xs)	(0 (+ v2 (- v2 (/ v1 (length v0)))))
+recurrences	last	87	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 (/ v1 (length xs))))) xs)	(0 (+ v2 (- v2 (/ v1 (length v0)))))
+recurrences	last	87	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 (/ v1 (length xs))))) xs)	(0 (+ v2 (- v2 (/ v1 (length v0)))))
+recurrences	last	87	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 (/ v1 (length xs))))) xs)	(0 (+ v2 (- v2 (/ v1 (length v0)))))
+recurrences	last	91	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (* v2 v2)))) xs)	(0 (+ v1 (+ 1 (* v2 v2))))
+recurrences	last	91	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (* v2 v2)))) xs)	(0 (+ v1 (+ 1 (* v2 v2))))
+recurrences	last	91	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (* v2 v2)))) xs)	(0 (+ v1 (+ 1 (* v2 v2))))
+recurrences	last	91	grid-wide	new-piece	0	0	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	((length v0) (+ v1 (* v2 v2)))
+recurrences	last	97	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- (* (length xs) (+ v2 1)) v1)) xs)	(0 (- (* (length v0) (+ v2 1)) v1))
+recurrences	last	97	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (* (length xs) (+ v2 1)) v1)) xs)	(0 (- (* (length v0) (+ v2 1)) v1))
+recurrences	last	97	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (* (length xs) (+ v2 1)) v1)) xs)	(0 (- (* (length v0) (+ v2 1)) v1))
+recurrences	last	97	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (* (length xs) (+ v2 1)) v1)) xs)	(0 (- (* (length v0) (+ v2 1)) v1))
+recurrences	last	101	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (- (- (mod v2 (length xs)) v1) v2)) xs)	(1 (- (- (mod v2 (length v0)) v1) v2))
+recurrences	last	101	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (- (mod v2 (length xs)) v1) v2)) xs)	(1 (- (- (mod v2 (length v0)) v1) v2))
+recurrences	last	101	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (- (mod v2 (length xs)) v1) v2)) xs)	(1 (- (- (mod v2 (length v0)) v1) v2))
+recurrences	last	101	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- (mod v2 (length xs)) (+ v1 v2))) xs)	(1 (- (mod v2 (length v0)) (+ v1 v2)))
+recurrences	last	103	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (length xs)) xs)	(1 (length v0))
+recurrences	last	103	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (length xs)) xs)	(1 (length v0))
+recurrences	last	103	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (length xs)) xs)	(1 (length v0))
+recurrences	last	105	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 v2)) xs)	(1 (+ 1 v2))
+recurrences	last	105	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 v2)) xs)	(1 (+ 1 v2))
+recurrences	last	105	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 v2)) xs)	(1 (+ 1 v2))
+recurrences	last	109	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ 1 (+ v2 (length v0)))))
+recurrences	last	109	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ 1 (+ v2 (length v0)))))
+recurrences	last	109	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ 1 (+ v2 (length v0)))))
+recurrences	last	109	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ 1 (+ v2 (length v0)))))
+recurrences	last	111	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ (mod v2 (length xs)) (length xs)))) xs)	(0 (+ v1 (+ (mod v2 (length v0)) (length v0))))
+recurrences	last	111	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ (mod v2 (length xs)) (length xs)))) xs)	(0 (+ v1 (+ (mod v2 (length v0)) (length v0))))
+recurrences	last	113	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- (/ (- v1 v2) (length xs)) 1)) xs)	(0 (- (/ (- v1 v2) (length v0)) 1))
+recurrences	last	113	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ (- v1 v2) (length xs)) 1)) xs)	(0 (- (/ (- v1 v2) (length v0)) 1))
+recurrences	last	113	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ (- v1 v2) (length xs)) 1)) xs)	(0 (- (/ (- v1 v2) (length v0)) 1))
+recurrences	last	113	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (/ (- v1 v2) (length xs)) 1)) xs)	(0 (- (/ (- v1 v2) (length v0)) 1))
+recurrences	last	115	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ (mod v1 (length xs)) v2)) xs)	(1 (+ (mod v1 (length v0)) v2))
+recurrences	last	115	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v1 (length xs)) v2)) xs)	(1 (+ (mod v1 (length v0)) v2))
+recurrences	last	115	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v1 (length xs)) v2)) xs)	(1 (+ (mod v1 (length v0)) v2))
+recurrences	last	115	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v1 (length xs)) v2)) xs)	(1 (+ (mod v1 (length v0)) v2))
+recurrences	last	115	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v1 (length xs)) v2)) xs)	nil
+recurrences	last	119	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (* (mod v2 (length xs)) (length xs))) xs)	(0 (* (mod v2 (length v0)) (length v0)))
+recurrences	last	119	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (* (mod v2 (length xs)) (length xs))) xs)	(0 (* (mod v2 (length v0)) (length v0)))
+recurrences	last	119	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (* (mod v2 (length xs)) (length xs))) xs)	(0 (* (mod v2 (length v0)) (length v0)))
+recurrences	last	119	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (* (mod v2 (length xs)) (length xs))) xs)	(0 (* (mod v2 (length v0)) (length v0)))
+recurrences	last	123	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (/ (* (- 1 v1) v2) (length xs))) xs)	(1 (/ (* (- 1 v1) v2) (length v0)))
+recurrences	last	123	grid-root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (/ (* (- 1 v1) v2) (length xs))) xs)	(1 (/ (* (- 1 v1) v2) (length v0)))
+recurrences	last	123	grid-first	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (/ (* (- 1 v1) v2) (length xs))) xs)	(1 (/ (* (- 1 v1) v2) (length v0)))
+recurrences	last	123	grid-wide	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (/ (- v2 (* v1 v2)) (length xs))) xs)	(1 (/ (- v2 (* v1 v2)) (length v0)))
+recurrences	last	127	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (/ v2 (length xs))) xs)	(0 (/ v2 (length v0)))
+recurrences	last	127	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (/ v2 (length xs))) xs)	(0 (/ v2 (length v0)))
+recurrences	last	127	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (/ v2 (length xs))) xs)	(0 (/ v2 (length v0)))
+recurrences	last	127	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (/ v2 (length xs))) xs)	(0 (/ v2 (length v0)))
+recurrences	last	127	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (/ v2 (length xs))) xs)	nil
+recurrences	trace	1	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+recurrences	trace	3	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	nil
+recurrences	trace	7	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 v1)) xs)	nil
+recurrences	trace	9	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	nil
+recurrences	trace	11	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	nil
+recurrences	trace	13	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- 1 (+ v1 v2))) xs)	nil
+recurrences	trace	19	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (* v2 v2))) xs)	nil
+recurrences	trace	21	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ (- v1 v2) 1)) xs)	nil
+recurrences	trace	27	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	nil
+recurrences	trace	31	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	nil
+recurrences	trace	33	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (/ (* v1 v2) (length xs))) xs)	nil
+recurrences	trace	35	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	nil
+recurrences	trace	39	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	nil
+recurrences	trace	41	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- (* v2 (length xs)) v1)) xs)	nil
+recurrences	trace	45	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (/ (- v2 v1) (length xs))) xs)	nil
+recurrences	trace	47	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (- v2 (length xs)))) xs)	nil
+recurrences	trace	57	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	nil
+recurrences	trace	59	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ (length xs) (mod v2 v1))) xs)	nil
+recurrences	trace	61	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	nil
+recurrences	trace	65	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	nil
+recurrences	trace	67	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	nil
+recurrences	trace	75	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- (/ v2 (length xs)) v1)) xs)	nil
+recurrences	trace	83	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	nil
+recurrences	trace	85	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (/ v2 (length xs)))) xs)	nil
+recurrences	trace	103	grid-closed	closed	1	1	sound	sound	(tabulate (length xs) (lambda (v1) (length xs)))	nil
+recurrences	trace	115	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v2 (mod v1 (length xs)))) xs)	nil
+recurrences	last	2	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+recurrences	last	2	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+recurrences	last	2	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+recurrences	last	2	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+recurrences	last	2	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+recurrences	last	4	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 v2)) xs)	(1 (- v1 v2))
+recurrences	last	4	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 v2)) xs)	(1 (- v1 v2))
+recurrences	last	4	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 v2)) xs)	(1 (- v1 v2))
+recurrences	last	4	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 v2)) xs)	nil
+recurrences	last	6	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+recurrences	last	6	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+recurrences	last	6	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+recurrences	last	6	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	nil
+recurrences	last	8	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+recurrences	last	8	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+recurrences	last	8	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+recurrences	last	8	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 v2)) xs)	((length v0) (+ v1 v2))
+recurrences	last	8	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	nil
+recurrences	last	10	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v1 v2)) xs)	(0 (- v1 v2))
+recurrences	last	10	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 v2)) xs)	(0 (- v1 v2))
+recurrences	last	10	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 v2)) xs)	(0 (- v1 v2))
+recurrences	last	10	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 v2)) xs)	(0 (- v1 v2))
+recurrences	last	10	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 v2)) xs)	nil
+recurrences	last	12	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(0 (+ v1 (- v1 v2)))
+recurrences	last	12	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(0 (+ v1 (- v1 v2)))
+recurrences	last	12	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(0 (+ v1 (- v1 v2)))
+recurrences	last	12	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	(0 (+ v1 (- v1 v2)))
+recurrences	last	12	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	nil
+recurrences	last	14	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+recurrences	last	14	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+recurrences	last	14	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+recurrences	last	14	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (- v1 v2)) xs)	((length v0) (- v1 v2))
+recurrences	last	14	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	nil
+recurrences	last	16	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+recurrences	last	16	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+recurrences	last	16	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+recurrences	last	16	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	nil
+recurrences	last	18	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+recurrences	last	18	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+recurrences	last	18	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+recurrences	last	18	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+recurrences	last	18	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	nil
+recurrences	last	20	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- 1 v1))) xs)	(0 (+ v2 (- 1 v1)))
+recurrences	last	20	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- 1 v1))) xs)	(0 (+ v2 (- 1 v1)))
+recurrences	last	20	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- 1 v1))) xs)	(0 (+ v2 (- 1 v1)))
+recurrences	last	20	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- 1 v1))) xs)	nil
+recurrences	last	22	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 v1)) xs)	(1 (- 0 v1))
+recurrences	last	22	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 v1)) xs)	(1 (- 0 v1))
+recurrences	last	22	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 v1)) xs)	(1 (- 0 v1))
+recurrences	last	22	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 v1)) xs)	nil
+recurrences	last	24	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(0 (+ v1 (+ v1 v2)))
+recurrences	last	24	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(0 (+ v1 (+ v1 v2)))
+recurrences	last	24	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(0 (+ v1 (+ v1 v2)))
+recurrences	last	24	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	(0 (+ v1 (+ v1 v2)))
+recurrences	last	24	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	nil
+recurrences	last	26	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(0 (- v2 (+ v1 v1)))
+recurrences	last	26	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(0 (- v2 (+ v1 v1)))
+recurrences	last	26	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(0 (- v2 (+ v1 v1)))
+recurrences	last	26	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	(0 (- v2 (+ v1 v1)))
+recurrences	last	26	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	nil
+recurrences	last	28	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- 1 v1) v2)) xs)	(1 (+ (- 1 v1) v2))
+recurrences	last	28	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- 1 v1) v2)) xs)	(1 (+ (- 1 v1) v2))
+recurrences	last	28	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (- v2 v1))) xs)	(1 (+ 1 (- v2 v1)))
+recurrences	last	28	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (- v2 v1))) xs)	nil
+recurrences	last	30	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(0 (- v2 (+ v1 1)))
+recurrences	last	30	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(0 (- v2 (+ v1 1)))
+recurrences	last	30	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 1))) xs)	(0 (- v2 (+ v1 1)))
+recurrences	last	32	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	(0 (- v1 (+ v2 v2)))
+recurrences	last	32	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	(0 (- v1 (+ v2 v2)))
+recurrences	last	32	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	(0 (- v1 (+ v2 v2)))
+recurrences	last	32	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	(0 (- v1 (+ v2 v2)))
+recurrences	last	32	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	nil
+recurrences	last	34	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(1 (+ v1 (- (length v0) v2)))
+recurrences	last	34	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(1 (+ v1 (- (length v0) v2)))
+recurrences	last	34	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(1 (+ v1 (- (length v0) v2)))
+recurrences	last	34	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	(1 (+ v1 (- (length v0) v2)))
+recurrences	last	34	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	nil
+recurrences	last	36	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v1 1) v2)) xs)	(1 (- (- v1 1) v2))
+recurrences	last	36	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v1 1) v2)) xs)	(1 (- (- v1 1) v2))
+recurrences	last	36	grid-wide	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ 1 v2))) xs)	(1 (- v1 (+ 1 v2)))
+recurrences	last	36	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	nil
+recurrences	last	38	root	combined	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(0 (- (length v0) (+ v1 v2)))
+recurrences	last	38	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(0 (- (length v0) (+ v1 v2)))
+recurrences	last	38	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(0 (- (length v0) (+ v1 v2)))
+recurrences	last	38	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (length xs) (+ v1 v2))) xs)	(0 (- (length v0) (+ v1 v2)))
+recurrences	last	40	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(0 (mod (+ v1 v2) (length v0)))
+recurrences	last	40	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(0 (mod (+ v1 v2) (length v0)))
+recurrences	last	40	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(0 (mod (+ v1 v2) (length v0)))
+recurrences	last	40	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(0 (mod (+ v1 v2) (length v0)))
+recurrences	last	40	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	nil
+recurrences	last	42	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (+ v1 1))) xs)	(1 (+ (mod v2 v1) (+ v1 1)))
+recurrences	last	42	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (+ v1 1))) xs)	(1 (+ (mod v2 v1) (+ v1 1)))
+recurrences	last	42	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ (mod v2 v1) (+ v1 1))) xs)	(1 (+ (mod v2 v1) (+ v1 1)))
+recurrences	last	42	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (mod v2 v1)))) xs)	(1 (+ v1 (+ 1 (mod v2 v1))))
+recurrences	last	44	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(0 (+ v1 (* v2 (length v0))))
+recurrences	last	44	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(0 (+ v1 (* v2 (length v0))))
+recurrences	last	44	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(0 (+ v1 (* v2 (length v0))))
+recurrences	last	44	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	(0 (+ v1 (* v2 (length v0))))
+recurrences	last	44	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	nil
+recurrences	last	46	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(0 (+ v1 (+ v2 (length v0))))
+recurrences	last	46	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(0 (+ v1 (+ v2 (length v0))))
+recurrences	last	46	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(0 (+ v1 (+ v2 (length v0))))
+recurrences	last	46	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(0 (+ v1 (+ v2 (length v0))))
+recurrences	last	46	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	nil
+recurrences	last	48	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(1 (+ v1 (+ v2 (length v0))))
+recurrences	last	48	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(1 (+ v1 (+ v2 (length v0))))
+recurrences	last	48	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(1 (+ v1 (+ v2 (length v0))))
+recurrences	last	48	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	(1 (+ v1 (+ v2 (length v0))))
+recurrences	last	48	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	nil
+recurrences	last	50	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 v2)))) xs)	(1 (+ v1 (+ 1 (+ v2 v2))))
+recurrences	last	50	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 v2)))) xs)	(1 (+ v1 (+ 1 (+ v2 v2))))
+recurrences	last	50	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ v2 v2)))) xs)	(1 (+ v1 (+ 1 (+ v2 v2))))
+recurrences	last	52	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(1 (- v1 (+ v2 (length v0))))
+recurrences	last	52	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(1 (- v1 (+ v2 (length v0))))
+recurrences	last	52	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(1 (- v1 (+ v2 (length v0))))
+recurrences	last	52	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	(1 (- v1 (+ v2 (length v0))))
+recurrences	last	52	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	nil
+recurrences	last	54	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (- (- v2 (length xs)) v1)) xs)	(1 (- (- v2 (length v0)) v1))
+recurrences	last	54	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v2 (length xs)) v1)) xs)	(1 (- (- v2 (length v0)) v1))
+recurrences	last	54	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v2 (length xs)) v1)) xs)	(1 (- (- v2 (length v0)) v1))
+recurrences	last	54	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	(1 (- v2 (+ v1 (length v0))))
+recurrences	last	54	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	nil
+recurrences	last	56	root	literal	1	1	sound	impostor	(fold 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(1 (/ (+ v1 v2) (length v0)))
+recurrences	last	56	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(1 (/ (+ v1 v2) (length v0)))
+recurrences	last	56	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(1 (/ (+ v1 v2) (length v0)))
+recurrences	last	56	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	(1 (/ (+ v1 v2) (length v0)))
+recurrences	last	56	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	nil
+recurrences	last	58	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	(0 (- v2 (+ v1 (length v0))))
+recurrences	last	58	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	(0 (- v2 (+ v1 (length v0))))
+recurrences	last	58	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	(0 (- v2 (+ v1 (length v0))))
+recurrences	last	58	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	(0 (- v2 (+ v1 (length v0))))
+recurrences	last	58	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	nil
+recurrences	last	60	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ (- 1 v1) (- 1 v2))) xs)	(1 (+ (- 1 v1) (- 1 v2)))
+recurrences	last	60	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- 1 v1) (- 1 v2))) xs)	(1 (+ (- 1 v1) (- 1 v2)))
+recurrences	last	60	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- 1 v1) (- 1 v2))) xs)	(1 (+ (- 1 v1) (- 1 v2)))
+recurrences	last	60	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (- 1 (+ v1 v2)))) xs)	(1 (+ 1 (- 1 (+ v1 v2))))
+recurrences	last	60	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ 1 (- 1 (+ v1 v2)))) xs)	nil
+recurrences	last	62	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- 1 v2)))) xs)	(0 (+ v1 (+ v1 (- 1 v2))))
+recurrences	last	62	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- 1 v2)))) xs)	(0 (+ v1 (+ v1 (- 1 v2))))
+recurrences	last	62	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- 1 v2)))) xs)	(0 (+ v1 (+ v1 (- 1 v2))))
+recurrences	last	62	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v1 (- 1 v2)))) xs)	(0 (+ v1 (+ v1 (- 1 v2))))
+recurrences	last	64	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	(0 (+ v2 (- v2 v1)))
+recurrences	last	64	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	(0 (+ v2 (- v2 v1)))
+recurrences	last	64	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	(0 (+ v2 (- v2 v1)))
+recurrences	last	64	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	(0 (+ v2 (- v2 v1)))
+recurrences	last	64	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	nil
+recurrences	last	66	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (+ 1 1))) xs)	(0 (/ (+ v1 v2) (+ 1 1)))
+recurrences	last	66	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (+ 1 1))) xs)	(0 (/ (+ v1 v2) (+ 1 1)))
+recurrences	last	66	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (+ 1 1))) xs)	(0 (/ (+ v1 v2) (+ 1 1)))
+recurrences	last	66	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (/ (+ v1 v2) (+ 1 1))) xs)	(0 (/ (+ v1 v2) (+ 1 1)))
+recurrences	last	68	root	literal	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	(0 (- v2 (/ v1 (length v0))))
+recurrences	last	68	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	(0 (- v2 (/ v1 (length v0))))
+recurrences	last	68	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	(0 (- v2 (/ v1 (length v0))))
+recurrences	last	68	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	(0 (- v2 (/ v1 (length v0))))
+recurrences	last	68	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	nil
+recurrences	last	70	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(0 (+ v1 (mod v2 (length v0))))
+recurrences	last	70	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(0 (+ v1 (mod v2 (length v0))))
+recurrences	last	70	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(0 (+ v1 (mod v2 (length v0))))
+recurrences	last	70	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(0 (+ v1 (mod v2 (length v0))))
+recurrences	last	72	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(1 (+ v2 (- (length v0) v1)))
+recurrences	last	72	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(1 (+ v2 (- (length v0) v1)))
+recurrences	last	72	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(1 (+ v2 (- (length v0) v1)))
+recurrences	last	72	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	(1 (+ v2 (- (length v0) v1)))
+recurrences	last	72	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	nil
+recurrences	last	74	root	combined	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- v1 (mod v2 (length xs)))) xs)	(0 (- v1 (mod v2 (length v0))))
+recurrences	last	74	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (mod v2 (length xs)))) xs)	(0 (- v1 (mod v2 (length v0))))
+recurrences	last	74	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (mod v2 (length xs)))) xs)	(0 (- v1 (mod v2 (length v0))))
+recurrences	last	74	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (mod v2 (length xs)))) xs)	(0 (- v1 (mod v2 (length v0))))
+recurrences	last	76	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	(1 (- (length v0) (mod v2 v1)))
+recurrences	last	76	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	(1 (- (length v0) (mod v2 v1)))
+recurrences	last	76	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	(1 (- (length v0) (mod v2 v1)))
+recurrences	last	76	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	(1 (- (length v0) (mod v2 v1)))
+recurrences	last	76	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	nil
+recurrences	last	80	root	new-piece	1	1	impostor	impostor	(fold 1 (lambda (v1 v2) 0) xs)	(1 0)
+recurrences	last	80	grid-root	new-piece	1	1	impostor	impostor	(fold 1 (lambda (v1 v2) 0) xs)	(1 0)
+recurrences	last	80	grid-first	new-piece	1	1	impostor	impostor	(fold 1 (lambda (v1 v2) 0) xs)	(1 0)
+recurrences	last	80	grid-wide	new-piece	1	1	impostor	impostor	(fold 1 (lambda (v1 v2) 0) xs)	(1 0)
+recurrences	last	90	root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod v2 (length xs))) xs)	(1 (mod v2 (length v0)))
+recurrences	last	90	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod v2 (length xs))) xs)	(1 (mod v2 (length v0)))
+recurrences	last	90	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod v2 (length xs))) xs)	(1 (mod v2 (length v0)))
+recurrences	last	90	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod v2 (length xs))) xs)	(1 (mod v2 (length v0)))
+recurrences	last	90	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod v2 (length xs))) xs)	nil
+recurrences	last	94	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ v2 (+ v2 (length v0)))))
+recurrences	last	94	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ v2 (+ v2 (length v0)))))
+recurrences	last	94	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ v2 (+ v2 (length v0)))))
+recurrences	last	94	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 (+ v2 (length xs))))) xs)	(1 (+ v1 (+ v2 (+ v2 (length v0)))))
+recurrences	last	96	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (- (- v2 (+ 1 (length xs))) v1)) xs)	(0 (- (- v2 (+ 1 (length v0))) v1))
+recurrences	last	96	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (- v2 (+ 1 (length xs))) v1)) xs)	(0 (- (- v2 (+ 1 (length v0))) v1))
+recurrences	last	96	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (- v2 (+ 1 (length xs))) v1)) xs)	(0 (- (- v2 (+ 1 (length v0))) v1))
+recurrences	last	96	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- (- v2 (+ 1 (length xs))) v1)) xs)	(0 (- (- v2 (+ 1 (length v0))) v1))
+recurrences	last	98	root	combined	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(1 (- v1 (* v2 (length v0))))
+recurrences	last	98	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(1 (- v1 (* v2 (length v0))))
+recurrences	last	98	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(1 (- v1 (* v2 (length v0))))
+recurrences	last	98	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (* v2 (length xs)))) xs)	(1 (- v1 (* v2 (length v0))))
+recurrences	last	100	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(1 (- 0 (+ v1 v2)))
+recurrences	last	100	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(1 (- 0 (+ v1 v2)))
+recurrences	last	100	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	(1 (- 0 (+ v1 v2)))
+recurrences	last	100	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	nil
+recurrences	last	102	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (/ v1 (length xs)) v2)) xs)	(0 (+ (/ v1 (length v0)) v2))
+recurrences	last	102	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ (/ v1 (length xs)) v2)) xs)	(0 (+ (/ v1 (length v0)) v2))
+recurrences	last	102	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ (/ v1 (length xs)) v2)) xs)	(0 (+ (/ v1 (length v0)) v2))
+recurrences	last	102	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ (/ v1 (length xs)) v2)) xs)	(0 (+ (/ v1 (length v0)) v2))
+recurrences	last	104	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(1 (mod (+ v1 v2) (length v0)))
+recurrences	last	104	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(1 (mod (+ v1 v2) (length v0)))
+recurrences	last	104	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(1 (mod (+ v1 v2) (length v0)))
+recurrences	last	104	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	(1 (mod (+ v1 v2) (length v0)))
+recurrences	last	104	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	nil
+recurrences	last	106	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v2 (+ 1 v2))) xs)	(1 (* v2 (+ 1 v2)))
+recurrences	last	106	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (* v2 (+ 1 v2))) xs)	(1 (* v2 (+ 1 v2)))
+recurrences	last	106	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v2 (* v2 v2))) xs)	(1 (+ v2 (* v2 v2)))
+recurrences	last	112	root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (/ (- 1 v2) (length xs))) xs)	(0 (/ (- 1 v2) (length v0)))
+recurrences	last	112	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (/ (- 1 v2) (length xs))) xs)	(0 (/ (- 1 v2) (length v0)))
+recurrences	last	112	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (/ (- 1 v2) (length xs))) xs)	(0 (/ (- 1 v2) (length v0)))
+recurrences	last	112	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (/ (- 1 v2) (length xs))) xs)	(0 (/ (- 1 v2) (length v0)))
+recurrences	last	114	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- (length xs) v2)))) xs)	(0 (+ v1 (+ 1 (- (length v0) v2))))
+recurrences	last	114	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- (length xs) v2)))) xs)	(0 (+ v1 (+ 1 (- (length v0) v2))))
+recurrences	last	114	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- (length xs) v2)))) xs)	(0 (+ v1 (+ 1 (- (length v0) v2))))
+recurrences	last	114	grid-wide	new-piece	0	0	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	((length v0) (+ v1 (- (length v0) v2)))
+recurrences	last	116	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (* v2 (+ 1 (mod v1 (length xs))))) xs)	(1 (* v2 (+ 1 (mod v1 (length v0)))))
+recurrences	last	116	grid-root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (* v2 (+ 1 (mod v1 (length xs))))) xs)	(1 (* v2 (+ 1 (mod v1 (length v0)))))
+recurrences	last	116	grid-first	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (* v2 (+ 1 (mod v1 (length xs))))) xs)	(1 (* v2 (+ 1 (mod v1 (length v0)))))
+recurrences	last	118	root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (/ v2 (- 0 (length xs)))) xs)	(1 (/ v2 (- 0 (length v0))))
+recurrences	last	118	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (/ v2 (- 0 (length xs)))) xs)	(1 (/ v2 (- 0 (length v0))))
+recurrences	last	118	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (/ v2 (- 0 (length xs)))) xs)	(1 (/ v2 (- 0 (length v0))))
+recurrences	last	118	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (/ v2 (- 0 (length xs)))) xs)	(1 (/ v2 (- 0 (length v0))))
+recurrences	last	122	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (* (- v2 v1) (+ 1 1))) xs)	(0 (* (- v2 v1) (+ 1 1)))
+recurrences	last	122	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (* (- v2 v1) (+ 1 1))) xs)	(0 (* (- v2 v1) (+ 1 1)))
+recurrences	last	122	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (* (- v2 v1) (+ 1 1))) xs)	(0 (* (- v2 v1) (+ 1 1)))
+recurrences	last	122	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 (- v2 (+ v1 v1)))) xs)	(0 (+ v2 (- v2 (+ v1 v1))))
+recurrences	last	124	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 (+ 1 v2)))) xs)	(1 (- 0 (+ v1 (+ 1 v2))))
+recurrences	last	124	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 (+ 1 v2)))) xs)	(1 (- 0 (+ v1 (+ 1 v2))))
+recurrences	last	124	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 (+ 1 v2)))) xs)	(1 (- 0 (+ v1 (+ 1 v2))))
+recurrences	last	124	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 (+ v1 (+ 1 v2)))) xs)	nil
+recurrences	last	126	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(1 (+ v1 (mod v2 (length v0))))
+recurrences	last	126	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(1 (+ v1 (mod v2 (length v0))))
+recurrences	last	126	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(1 (+ v1 (mod v2 (length v0))))
+recurrences	last	126	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (mod v2 (length xs)))) xs)	(1 (+ v1 (mod v2 (length v0))))
+recurrences	trace	2	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+recurrences	trace	4	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- v1 v2)) xs)	nil
+recurrences	trace	6	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- v2 v1)) xs)	nil
+recurrences	trace	8	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v1 v2) 1)) xs)	nil
+recurrences	trace	10	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v1 v2)) xs)	nil
+recurrences	trace	12	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	nil
+recurrences	trace	14	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- v1 v2) 1)) xs)	nil
+recurrences	trace	16	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ (+ v1 v2) 1)) xs)	nil
+recurrences	trace	20	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- v2 v1) 1)) xs)	nil
+recurrences	trace	22	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (* v1 -1)) xs)	nil
+recurrences	trace	24	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	nil
+recurrences	trace	26	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	nil
+recurrences	trace	28	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ (- v2 v1) 1)) xs)	nil
+recurrences	trace	32	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	nil
+recurrences	trace	34	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (- (length xs) v2))) xs)	nil
+recurrences	trace	40	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	nil
+recurrences	trace	44	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (* v2 (length xs)))) xs)	nil
+recurrences	trace	46	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	nil
+recurrences	trace	48	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 (+ v2 (length xs)))) xs)	nil
+recurrences	trace	52	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- v1 (+ v2 (length xs)))) xs)	nil
+recurrences	trace	54	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	nil
+recurrences	trace	56	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (/ (+ v1 v2) (length xs))) xs)	nil
+recurrences	trace	58	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (+ v1 (length xs)))) xs)	nil
+recurrences	trace	60	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ (- 1 (+ v1 v2)) 1)) xs)	nil
+recurrences	trace	64	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	nil
+recurrences	trace	68	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (/ v1 (length xs)))) xs)	nil
+recurrences	trace	72	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v2 (- (length xs) v1))) xs)	nil
+recurrences	trace	76	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- (length xs) (mod v2 v1))) xs)	nil
+recurrences	trace	80	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (mod (* v1 v2) (length xs))) xs)	nil
+recurrences	trace	90	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (mod v2 (length xs))) xs)	nil
+recurrences	trace	104	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (mod (+ v1 v2) (length xs))) xs)	nil
+recurrences	trace	114	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v1 (- (length xs) v2)) 1)) xs)	nil
+extra	last	7	root	literal	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+extra	last	7	grid-root	literal	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+extra	last	7	grid-first	literal	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+extra	last	7	grid-wide	literal	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	(1 v2)
+extra	last	7	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+extra	last	13	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	13	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	13	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	13	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	13	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	nil
+extra	last	15	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (if (< 0 v2) 0 1))) xs)	(0 (+ v1 (if (< 0 v2) 0 1)))
+extra	last	19	root	new-piece	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 v1)) xs)	(0 (if (< 0 v2) v2 v1))
+extra	last	19	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 v1)) xs)	(0 (if (< 0 v2) v2 v1))
+extra	last	19	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 v1)) xs)	(0 (if (< 0 v2) v2 v1))
+extra	last	19	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+extra	last	19	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+extra	last	37	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (if (< 0 v2) v1 v2)) xs)	(1 (if (< 0 v2) v1 v2))
+extra	last	37	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (< 0 v2) v1 v2)) xs)	(1 (if (< 0 v2) v1 v2))
+extra	last	37	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (< 0 v2) v1 v2)) xs)	(1 (if (< 0 v2) v1 v2))
+extra	last	37	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	(1 (if (< v2 0) v2 v1))
+extra	last	39	root	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 0) (- v2 v1) 0)) xs)	(0 (if (< v2 0) (- v2 v1) 0))
+extra	last	39	grid-root	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 0) (- v2 v1) 0)) xs)	(0 (if (< v2 0) (- v2 v1) 0))
+extra	last	39	grid-first	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 0) (- v2 v1) 0)) xs)	(0 (if (< v2 0) (- v2 v1) 0))
+extra	last	41	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 (/ 1 v2)) v2)) xs)	(1 (try (/ v2 (/ 1 v2)) v2))
+extra	last	41	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 (/ 1 v2)) v2)) xs)	(1 (try (/ v2 (/ 1 v2)) v2))
+extra	last	41	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 (/ 1 v2)) v2)) xs)	(1 (try (/ v2 (/ 1 v2)) v2))
+extra	last	59	root	new-piece	0	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	59	grid-root	new-piece	0	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	59	grid-first	new-piece	0	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	59	grid-wide	literal	0	1	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) 0 v2)) xs)	(0 (if (< v2 v1) 0 v2))
+extra	last	59	grid-closed	closed	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) 0 v2)) xs)	nil
+extra	last	65	root	combined	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (= v1 1) v2 1)) xs)	(1 (if (= v1 1) v2 1))
+extra	last	65	grid-root	combined	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (= v1 1) v2 1)) xs)	(1 (if (= v1 1) v2 1))
+extra	last	65	grid-first	combined	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (= v1 1) v2 1)) xs)	(1 (if (= v1 1) v2 1))
+extra	last	65	grid-wide	combined	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (if (= v1 1) v2 1)) xs)	(1 (if (= v1 1) v2 1))
+extra	last	69	root	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	(0 (if (< v1 0) 0 v2))
+extra	last	69	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	(0 (if (< v1 0) 0 v2))
+extra	last	69	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	(0 (if (< v1 0) 0 v2))
+extra	last	69	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	(0 (if (< v1 0) 0 v2))
+extra	last	69	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	nil
+extra	last	75	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (if (< v2 v1) 0 v2))) xs)	(0 (+ v1 (if (< v2 v1) 0 v2)))
+extra	last	75	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (if (< v2 v1) 0 v2))) xs)	(0 (+ v1 (if (< v2 v1) 0 v2)))
+extra	last	75	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ v1 (if (< v2 v1) 0 v2))) xs)	(0 (+ v1 (if (< v2 v1) 0 v2)))
+extra	last	79	root	combined	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) 0 v2)) xs)	(0 (if (= v1 1) 0 v2))
+extra	last	79	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) 0 v2)) xs)	(0 (if (= v1 1) 0 v2))
+extra	last	79	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) 0 v2)) xs)	(0 (if (= v1 1) 0 v2))
+extra	last	79	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) 0 v2)) xs)	(0 (if (= v1 1) 0 v2))
+extra	last	83	grid-closed	closed	1	1	sound	impostor	(fold 1 (lambda (v1 v2) (try (/ 0 v1) v2)) xs)	nil
+extra	last	89	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+extra	last	89	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+extra	last	89	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	(1 (- v2 v1))
+extra	last	89	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v2 v1)) xs)	nil
+extra	last	91	root	new-piece	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 1)) xs)	(0 (if (< v1 1) v2 1))
+extra	last	91	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 1)) xs)	(0 (if (< v1 1) v2 1))
+extra	last	91	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 1)) xs)	(0 (if (< v1 1) v2 1))
+extra	last	91	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v1) 1 v2)) xs)	(0 (if (< 0 v1) 1 v2))
+extra	last	107	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	107	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	107	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	109	root	new-piece	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 1) 1 v2)) xs)	(0 (if (< v1 1) 1 v2))
+extra	last	109	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 1) 1 v2)) xs)	(0 (if (< v1 1) 1 v2))
+extra	last	109	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< v1 1) 1 v2)) xs)	(0 (if (< v1 1) 1 v2))
+extra	last	109	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v1) v2 1)) xs)	(0 (if (< 0 v1) v2 1))
+extra	last	109	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v1) v2 1)) xs)	nil
+extra	last	121	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (* v2 (if (= v1 v2) v1 1))) xs)	(0 (* v2 (if (= v1 v2) v1 1)))
+extra	last	121	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (* v2 (if (= v1 v2) v1 1))) xs)	(0 (* v2 (if (= v1 v2) v1 1)))
+extra	last	121	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (* v2 (if (= v1 v2) v1 1))) xs)	(0 (* v2 (if (= v1 v2) v1 1)))
+extra	last	125	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (- (/ v1 v1) v2) v2)) xs)	(1 (try (- (/ v1 v1) v2) v2))
+extra	last	125	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (- (/ v1 v1) v2) v2)) xs)	(1 (try (- (/ v1 v1) v2) v2))
+extra	last	125	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (- (/ v1 v1) v2) v2)) xs)	(1 (try (- (/ v1 v1) v2) v2))
+extra	last	125	grid-wide	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (- (/ v1 v1) v2) v2)) xs)	(1 (try (- (/ v1 v1) v2) v2))
+extra	last	129	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	129	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	129	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	129	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v2)) xs)	(1 (try (mod v1 v2) v2))
+extra	last	129	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v2)) xs)	nil
+extra	last	131	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 1)) xs)	(1 (try (/ v2 v1) 1))
+extra	last	131	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 1)) xs)	(1 (try (/ v2 v1) 1))
+extra	last	131	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 1)) xs)	(1 (try (/ v2 v1) 1))
+extra	last	131	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 1)) xs)	(1 (try (/ v2 v1) 1))
+extra	last	133	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 0)) xs)	(1 (try (/ v2 v1) 0))
+extra	last	133	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 0)) xs)	(1 (try (/ v2 v1) 0))
+extra	last	133	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) 0)) xs)	(1 (try (/ v2 v1) 0))
+extra	last	133	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) v1)) xs)	(1 (try (/ v2 v1) v1))
+extra	last	133	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) v1)) xs)	nil
+extra	last	135	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod v1 v2) 1)) xs)	(0 (try (mod v1 v2) 1))
+extra	last	135	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) 1)) xs)	(0 (try (mod v1 v2) 1))
+extra	last	135	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) 1)) xs)	(0 (try (mod v1 v2) 1))
+extra	last	135	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) 1)) xs)	(0 (try (mod v1 v2) 1))
+extra	last	137	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(1 (try (/ v2 v1) (+ 1 1)))
+extra	last	137	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(1 (try (/ v2 v1) (+ 1 1)))
+extra	last	137	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(1 (try (/ v2 v1) (+ 1 1)))
+extra	last	137	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(1 (try (/ v2 v1) (+ 1 1)))
+extra	last	139	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (+ 1 v2) v1) 1)) xs)	(1 (try (/ (+ 1 v2) v1) 1))
+extra	last	139	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ 1 v2) v1) 1)) xs)	(1 (try (/ (+ 1 v2) v1) 1))
+extra	last	139	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ 1 v2) v1) 1)) xs)	(1 (try (/ (+ 1 v2) v1) 1))
+extra	last	139	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ 1 v2) v1) 1)) xs)	(1 (try (/ (+ 1 v2) v1) 1))
+extra	last	141	root	new-piece	0	1	impostor	unsolved	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	141	grid-root	new-piece	0	1	impostor	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	141	grid-first	new-piece	0	1	impostor	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	141	grid-wide	new-piece	0	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) v1)) xs)	(0 (try (/ (+ v1 1) v2) v1))
+extra	last	141	grid-closed	closed	0	1	impostor	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) v2)) xs)	nil
+extra	last	143	root	new-piece	0	0	impostor	unsolved	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v2) 0) 1)) xs)	(1 (+ (try (/ v1 v2) 0) 1))
+extra	last	143	grid-root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v2) 0) 1)) xs)	(1 (+ (try (/ v1 v2) 0) 1))
+extra	last	143	grid-first	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v2) 0) 1)) xs)	(1 (+ (try (/ v1 v2) 0) 1))
+extra	last	143	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ 1 (try (/ v1 v2) v1))) xs)	(1 (+ 1 (try (/ v1 v2) v1)))
+extra	last	145	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (- v2 1))) xs)	(1 (try (/ v2 v1) (- v2 1)))
+extra	last	145	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (- v2 1))) xs)	(1 (try (/ v2 v1) (- v2 1)))
+extra	last	145	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (- v2 1))) xs)	(1 (try (/ v2 v1) (- v2 1)))
+extra	last	145	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (- v2 1))) xs)	(1 (try (/ v2 v1) (- v2 1)))
+extra	last	147	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(0 (try (mod v2 v1) v2))
+extra	last	147	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(0 (try (mod v2 v1) v2))
+extra	last	147	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(0 (try (mod v2 v1) v2))
+extra	last	147	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	nil
+extra	last	149	root	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (try (mod 1 v2) 1)) xs)	(0 (try (mod 1 v2) 1))
+extra	last	149	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod 1 v2) 1)) xs)	(0 (try (mod 1 v2) 1))
+extra	last	149	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod 1 v2) 1)) xs)	(0 (try (mod 1 v2) 1))
+extra	last	149	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod 1 v2) 1)) xs)	(0 (try (mod 1 v2) 1))
+extra	last	151	root	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v2) 0)) xs)	(0 (try (mod (+ 1 1) v2) 0))
+extra	last	151	grid-root	new-piece	0	0	impostor	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v2) 0)) xs)	(0 (try (mod (+ 1 1) v2) 0))
+extra	last	151	grid-first	new-piece	0	0	impostor	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v2) 0)) xs)	(0 (try (mod (+ 1 1) v2) 0))
+extra	last	151	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v2) v1)) xs)	(0 (try (mod (+ 1 1) v2) v1))
+extra	last	153	grid-closed	closed	1	1	sound	impostor	(fold 1 (lambda (v1 v2) (try (/ 0 v1) (+ v2 v2))) xs)	nil
+extra	last	155	root	new-piece	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	155	grid-root	new-piece	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	155	grid-first	new-piece	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) 0)) xs)	(0 (try (/ (+ v1 1) v2) 0))
+extra	last	155	grid-wide	new-piece	1	1	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) v1)) xs)	(0 (try (/ (+ v1 1) v2) v1))
+extra	last	155	grid-closed	closed	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) v2)) xs)	nil
+extra	last	157	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 (- 0 v1)) 0)) xs)	(1 (try (/ v2 (- 0 v1)) 0))
+extra	last	157	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 (- 0 v1)) 0)) xs)	(1 (try (/ v2 (- 0 v1)) 0))
+extra	last	157	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 (- 0 v1)) 0)) xs)	(1 (try (/ v2 (- 0 v1)) 0))
+extra	last	157	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (- 0 v2) v1) v1)) xs)	(1 (try (/ (- 0 v2) v1) v1))
+extra	last	159	root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	159	grid-root	new-piece	0	0	impostor	sound	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	159	grid-first	new-piece	0	0	impostor	sound	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	159	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod 1 v2) v1)) xs)	(1 (try (mod 1 v2) v1))
+extra	last	163	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ (+ v2 1) v1) 1)) xs)	(0 (try (/ (+ v2 1) v1) 1))
+extra	last	163	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v2 1) v1) 1)) xs)	(0 (try (/ (+ v2 1) v1) 1))
+extra	last	163	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v2 1) v1) 1)) xs)	(0 (try (/ (+ v2 1) v1) 1))
+extra	last	163	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (+ v2 1) v1) 1)) xs)	(0 (try (/ (+ v2 1) v1) 1))
+extra	last	165	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 1 v1) v2)) xs)	(0 (try (/ 1 v1) v2))
+extra	last	165	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 1 v1) v2)) xs)	(0 (try (/ 1 v1) v2))
+extra	last	165	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 1 v1) v2)) xs)	(0 (try (/ 1 v1) v2))
+extra	last	165	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 1 v1) v2)) xs)	nil
+extra	last	167	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- v2 1))) xs)	(0 (try (mod 1 v1) (- v2 1)))
+extra	last	167	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- v2 1))) xs)	(0 (try (mod 1 v1) (- v2 1)))
+extra	last	167	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- v2 1))) xs)	(0 (try (mod 1 v1) (- v2 1)))
+extra	last	167	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- v2 1))) xs)	(0 (try (mod 1 v1) (- v2 1)))
+extra	last	169	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	169	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	169	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	169	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) v1)) xs)	(1 (try (mod 1 v2) v1))
+extra	last	171	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(0 (try (mod (- 1 v1) v2) 0))
+extra	last	171	grid-root	new-piece	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(0 (try (mod (- 1 v1) v2) 0))
+extra	last	171	grid-first	new-piece	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(0 (try (mod (- 1 v1) v2) 0))
+extra	last	171	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod (- 1 v1) v2) v1)) xs)	(0 (try (mod (- 1 v1) v2) v1))
+extra	last	175	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 0 v1) (+ v2 1))) xs)	(1 (try (mod 0 v1) (+ v2 1)))
+extra	last	175	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 0 v1) (+ v2 1))) xs)	(1 (try (mod 0 v1) (+ v2 1)))
+extra	last	175	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (mod 0 v1) (+ v2 1))) xs)	(1 (try (mod 0 v1) (+ v2 1)))
+extra	last	175	grid-wide	combined	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (/ 0 v1) (+ v2 1))) xs)	(1 (try (/ 0 v1) (+ v2 1)))
+extra	last	177	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(1 (try (mod (+ 1 1) v1) v2))
+extra	last	177	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(1 (try (mod (+ 1 1) v1) v2))
+extra	last	177	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(1 (try (mod (+ 1 1) v1) v2))
+extra	last	177	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(1 (try (mod (+ 1 1) v1) v2))
+extra	last	179	root	new-piece	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	179	grid-root	new-piece	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	179	grid-first	new-piece	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) 0)) xs)	(1 (try (mod v1 v2) 0))
+extra	last	179	grid-wide	literal	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v2)) xs)	(1 (try (mod v1 v2) v2))
+extra	last	179	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v2)) xs)	nil
+extra	last	183	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (* v2 v2))) xs)	(1 (try (/ v2 v1) (* v2 v2)))
+extra	last	183	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (* v2 v2))) xs)	(1 (try (/ v2 v1) (* v2 v2)))
+extra	last	183	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (* v2 v2))) xs)	(1 (try (/ v2 v1) (* v2 v2)))
+extra	last	183	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ v2 v1) (* v2 v2))) xs)	(1 (try (/ v2 v1) (* v2 v2)))
+extra	last	187	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(1 (try (mod v2 v1) v2))
+extra	last	187	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(1 (try (mod v2 v1) v2))
+extra	last	187	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(1 (try (mod v2 v1) v2))
+extra	last	187	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	(1 (try (mod v2 v1) v2))
+extra	last	187	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	nil
+extra	last	191	root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	191	grid-root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	191	grid-first	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) 0)) xs)	(1 (try (mod 1 v2) 0))
+extra	last	191	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod 1 v2) v1)) xs)	(1 (try (mod 1 v2) v1))
+extra	trace	7	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v2 0) v1 v2)) xs)	nil
+extra	trace	13	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v2 0) (+ v1 1) v2)) xs)	nil
+extra	trace	19	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+extra	trace	55	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v2 1) v1 (+ v1 v2))) xs)	nil
+extra	trace	59	grid-closed	closed	1	1	sound	sound	(tabulate (length xs) (lambda (v1) (if (< (at xs v1) 0) 0 (at xs v1))))	nil
+extra	trace	61	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v2 1) (+ v1 v2) v2)) xs)	nil
+extra	trace	69	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 0) 0 v2)) xs)	nil
+extra	trace	73	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 1) (- v2 1) 1)) xs)	nil
+extra	trace	83	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (/ 0 v1) v2)) xs)	nil
+extra	trace	89	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (- v2 v1)) xs)	nil
+extra	trace	121	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v1 v2) (* v1 v1) v2)) xs)	nil
+extra	trace	129	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (mod v1 v2) v2)) xs)	nil
+extra	trace	133	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (/ v2 v1) v1)) xs)	nil
+extra	trace	147	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	nil
+extra	trace	153	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v1 0) (+ v2 v2) 0)) xs)	nil
+extra	trace	155	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (/ (+ v1 1) v2) v2)) xs)	nil
+extra	trace	165	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (/ 1 v1) v2)) xs)	nil
+extra	trace	175	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v1 0) (+ v2 1) 0)) xs)	nil
+extra	trace	187	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (mod v2 v1) v2)) xs)	nil
+extra	last	2	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	2	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	2	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	2	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+extra	last	2	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	nil
+extra	last	10	root	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< 0 v2) v1 (- 1 v2))) xs)	(0 (if (< 0 v2) v1 (- 1 v2)))
+extra	last	10	grid-root	new-piece	0	0	impostor	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) v1 (- 1 v2))) xs)	(0 (if (< 0 v2) v1 (- 1 v2)))
+extra	last	10	grid-first	new-piece	0	0	impostor	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) v1 (- 1 v2))) xs)	(0 (if (< 0 v2) v1 (- 1 v2)))
+extra	last	12	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 (- 1 v1))) xs)	(0 (if (< 0 v2) v2 (- 1 v1)))
+extra	last	12	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 (- 1 v1))) xs)	(0 (if (< 0 v2) v2 (- 1 v1)))
+extra	last	14	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+extra	last	14	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+extra	last	14	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	(1 (+ v1 v2))
+extra	last	14	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+extra	last	16	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= 0 v2) 0 v1) v2)) xs)	(0 (+ (if (= 0 v2) 0 v1) v2))
+extra	last	16	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= 0 v2) 0 v1) v2)) xs)	(0 (+ (if (= 0 v2) 0 v1) v2))
+extra	last	16	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= 0 v2) 0 v1) v2)) xs)	(0 (+ (if (= 0 v2) 0 v1) v2))
+extra	last	18	root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 1 v2) v2 0)) xs)	(0 (if (< 1 v2) v2 0))
+extra	last	18	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 1 v2) v2 0)) xs)	(0 (if (< 1 v2) v2 0))
+extra	last	18	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 1 v2) v2 0)) xs)	(0 (if (< 1 v2) v2 0))
+extra	last	18	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 1 v2) v2 0)) xs)	(0 (if (< 1 v2) v2 0))
+extra	last	28	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= v2 1) 0 v1) v2)) xs)	(0 (+ (if (= v2 1) 0 v1) v2))
+extra	last	28	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= v2 1) 0 v1) v2)) xs)	(0 (+ (if (= v2 1) 0 v1) v2))
+extra	last	28	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (= v2 1) 0 v1) v2)) xs)	(0 (+ (if (= v2 1) 0 v1) v2))
+extra	last	36	root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (< 0 v2) 0 (+ v1 1))) xs)	(0 (if (< 0 v2) 0 (+ v1 1)))
+extra	last	44	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 1 v2) 0 (+ v1 v2))) xs)	(0 (if (< 1 v2) 0 (+ v1 v2)))
+extra	last	44	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 1 v2) 0 (+ v1 v2))) xs)	(0 (if (< 1 v2) 0 (+ v1 v2)))
+extra	last	44	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< 1 v2) 0 (+ v1 v2))) xs)	(0 (if (< 1 v2) 0 (+ v1 v2)))
+extra	last	62	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (- v1 (/ v2 v2)) 0)) xs)	(1 (try (- v1 (/ v2 v2)) 0))
+extra	last	62	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (- v1 (/ v2 v2)) 0)) xs)	(1 (try (- v1 (/ v2 v2)) 0))
+extra	last	62	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (- v1 (/ v2 v2)) 0)) xs)	(1 (try (- v1 (/ v2 v2)) 0))
+extra	last	62	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (try (/ v2 v2) v1))) xs)	(1 (- v1 (try (/ v2 v2) v1)))
+extra	last	66	grid-closed	closed	1	1	sound	impostor	(fold 1 (lambda (v1 v2) (- 0 (try (/ 0 v1) v2))) xs)	nil
+extra	last	68	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (if (< v1 v2) v2 v1)) xs)	(1 (if (< v1 v2) v2 v1))
+extra	last	68	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< v1 v2) v2 v1)) xs)	(1 (if (< v1 v2) v2 v1))
+extra	last	68	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< v1 v2) v2 v1)) xs)	(1 (if (< v1 v2) v2 v1))
+extra	last	68	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	(1 (if (< v2 v1) v1 v2))
+extra	last	72	root	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+extra	last	72	grid-root	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+extra	last	72	grid-first	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+extra	last	72	grid-wide	literal	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+extra	last	72	grid-closed	closed	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	nil
+extra	last	74	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+extra	last	74	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+extra	last	74	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	(0 (+ v1 v2))
+extra	last	74	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+extra	last	78	root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (mod 1 (length xs)) v2)) xs)	(1 (+ (mod 1 (length v0)) v2))
+extra	last	78	grid-root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (mod 1 (length xs)) v2)) xs)	(1 (+ (mod 1 (length v0)) v2))
+extra	last	78	grid-first	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (mod 1 (length xs)) v2)) xs)	(1 (+ (mod 1 (length v0)) v2))
+extra	last	78	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (+ (mod 1 (length xs)) v2)) xs)	(1 (+ (mod 1 (length v0)) v2))
+extra	last	80	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (if (= 0 v1) 0 v2)) xs)	(1 (if (= 0 v1) 0 v2))
+extra	last	80	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (if (= 0 v1) 0 v2)) xs)	(1 (if (= 0 v1) 0 v2))
+extra	last	80	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (if (= 0 v1) 0 v2)) xs)	(1 (if (= 0 v1) 0 v2))
+extra	last	80	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 0) v1 v2)) xs)	(1 (if (= v1 0) v1 v2))
+extra	last	80	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 0) v1 v2)) xs)	nil
+extra	last	84	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v1) 0) v2)) xs)	(1 (+ (try (/ v1 v1) 0) v2))
+extra	last	84	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v1) 0) v2)) xs)	(1 (+ (try (/ v1 v1) 0) v2))
+extra	last	84	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (+ (try (/ v1 v1) 0) v2)) xs)	(1 (+ (try (/ v1 v1) 0) v2))
+extra	last	86	root	new-piece	1	1	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	86	grid-root	new-piece	1	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	86	grid-first	new-piece	1	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 0)) xs)	(0 (if (< 0 v2) v2 0))
+extra	last	86	grid-wide	literal	1	1	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) 0 v2)) xs)	(0 (if (< v2 v1) 0 v2))
+extra	last	86	grid-closed	closed	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) 0 v2)) xs)	nil
+extra	last	88	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (= v1 v2) 1 v2)) xs)	(0 (if (= v1 v2) 1 v2))
+extra	last	88	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 v2) 1 v2)) xs)	(0 (if (= v1 v2) 1 v2))
+extra	last	88	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 v2) 1 v2)) xs)	(0 (if (= v1 v2) 1 v2))
+extra	last	88	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 v2) 1 v2)) xs)	(0 (if (= v1 v2) 1 v2))
+extra	last	90	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 v2) v2 (- 0 v2))) xs)	(0 (if (< v1 v2) v2 (- 0 v2)))
+extra	last	92	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 v2) 0 v2)) xs)	(1 (if (= v1 v2) 0 v2))
+extra	last	92	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 v2) 0 v2)) xs)	(1 (if (= v1 v2) 0 v2))
+extra	last	92	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 v2) 0 v2)) xs)	(1 (if (= v1 v2) 0 v2))
+extra	last	100	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (< v1 1) v1 1) v2)) xs)	(0 (+ (if (< v1 1) v1 1) v2))
+extra	last	100	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (< v1 1) v1 1) v2)) xs)	(0 (+ (if (< v1 1) v1 1) v2))
+extra	last	100	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (+ (if (< v1 1) v1 1) v2)) xs)	(0 (+ (if (< v1 1) v1 1) v2))
+extra	last	106	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	106	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	106	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v2 1)) xs)	(0 (+ v2 1))
+extra	last	118	root	new-piece	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod 0 v1) v2)) xs)	(0 (try (mod 0 v1) v2))
+extra	last	118	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 0 v1) v2)) xs)	(0 (try (mod 0 v1) v2))
+extra	last	118	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 0 v1) v2)) xs)	(0 (try (mod 0 v1) v2))
+extra	last	118	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 0 v1) v2)) xs)	(0 (try (/ 0 v1) v2))
+extra	last	118	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ 0 v1) v2)) xs)	nil
+extra	last	120	root	new-piece	0	0	underdetermined-with-a-fit	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 (+ v1 1))) xs)	(0 (if (< v1 1) v2 (+ v1 1)))
+extra	last	120	grid-root	new-piece	0	0	underdetermined-with-a-fit	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 (+ v1 1))) xs)	(0 (if (< v1 1) v2 (+ v1 1)))
+extra	last	120	grid-first	new-piece	0	0	underdetermined-with-a-fit	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 1) v2 (+ v1 1))) xs)	(0 (if (< v1 1) v2 (+ v1 1)))
+extra	last	122	root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (+ (/ v1 v1) v2) 1)) xs)	(1 (try (+ (/ v1 v1) v2) 1))
+extra	last	122	grid-root	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (+ (/ v1 v1) v2) 1)) xs)	(1 (try (+ (/ v1 v1) v2) 1))
+extra	last	122	grid-first	new-piece	0	0	sound	impostor	(fold 1 (lambda (v1 v2) (try (+ (/ v1 v1) v2) 1)) xs)	(1 (try (+ (/ v1 v1) v2) 1))
+extra	last	130	root	new-piece	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	130	grid-root	new-piece	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	130	grid-first	new-piece	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	130	grid-closed	closed	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) v2)) xs)	nil
+extra	last	132	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	(1 (try (+ 1 (/ v2 v1)) v2))
+extra	last	132	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	(1 (try (+ 1 (/ v2 v1)) v2))
+extra	last	132	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	(1 (try (+ 1 (/ v2 v1)) v2))
+extra	last	132	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	(1 (try (+ 1 (/ v2 v1)) v2))
+extra	last	132	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	nil
+extra	last	134	root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ 1 1) v2) 0)) xs)	(0 (try (/ (+ 1 1) v2) 0))
+extra	last	134	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ 1 1) v2) 0)) xs)	(0 (try (/ (+ 1 1) v2) 0))
+extra	last	134	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ 1 1) v2) 0)) xs)	(0 (try (/ (+ 1 1) v2) 0))
+extra	last	134	grid-wide	new-piece	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (+ 1 1) v2) v1)) xs)	(0 (try (/ (+ 1 1) v2) v1))
+extra	last	136	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- 0 v2))) xs)	(0 (try (mod 1 v1) (- 0 v2)))
+extra	last	136	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- 0 v2))) xs)	(0 (try (mod 1 v1) (- 0 v2)))
+extra	last	136	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- 0 v2))) xs)	(0 (try (mod 1 v1) (- 0 v2)))
+extra	last	136	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) (- v1 v2))) xs)	(0 (try (mod 1 v1) (- v1 v2)))
+extra	last	138	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(1 (try (mod (- 1 v1) v2) 0))
+extra	last	138	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(1 (try (mod (- 1 v1) v2) 0))
+extra	last	138	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (- 1 v1) v2) 0)) xs)	(1 (try (mod (- 1 v1) v2) 0))
+extra	last	138	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod (- 1 v1) v2) v2)) xs)	(1 (try (mod (- 1 v1) v2) v2))
+extra	last	140	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(0 (try (/ v2 v1) (+ 1 1)))
+extra	last	140	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(0 (try (/ v2 v1) (+ 1 1)))
+extra	last	140	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(0 (try (/ v2 v1) (+ 1 1)))
+extra	last	140	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) (+ 1 1))) xs)	(0 (try (/ v2 v1) (+ 1 1)))
+extra	last	142	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) (- 0 v2))) xs)	(0 (try (mod v2 v1) (- 0 v2)))
+extra	last	142	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) (- 0 v2))) xs)	(0 (try (mod v2 v1) (- 0 v2)))
+extra	last	142	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v2 v1) (- v1 v2))) xs)	(0 (try (mod v2 v1) (- v1 v2)))
+extra	last	144	root	combined	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod v2 v1) (+ v2 1))) xs)	(1 (try (mod v2 v1) (+ v2 1)))
+extra	last	144	grid-root	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) (+ v2 1))) xs)	(1 (try (mod v2 v1) (+ v2 1)))
+extra	last	144	grid-first	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) (+ v2 1))) xs)	(1 (try (mod v2 v1) (+ v2 1)))
+extra	last	144	grid-wide	combined	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v2 v1) (+ v2 1))) xs)	(1 (try (mod v2 v1) (+ v2 1)))
+extra	last	146	root	new-piece	0	1	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(0 (try (/ (- v1 1) v2) 0))
+extra	last	146	grid-root	new-piece	0	1	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(0 (try (/ (- v1 1) v2) 0))
+extra	last	146	grid-first	new-piece	0	1	sound	impostor	(fold 0 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(0 (try (/ (- v1 1) v2) 0))
+extra	last	146	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (- v1 1) v2) v1)) xs)	(0 (try (/ (- v1 1) v2) v1))
+extra	last	146	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (- v1 1) v2) v1)) xs)	nil
+extra	last	148	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(0 (try (/ (- v2 v1) v2) 0))
+extra	last	148	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(0 (try (/ (- v2 v1) v2) 0))
+extra	last	148	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(0 (try (/ (- v2 v1) v2) 0))
+extra	last	148	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ (- v2 v1) v2) v2)) xs)	(0 (try (/ (- v2 v1) v2) v2))
+extra	last	152	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- 1 v2) v1) 0)) xs)	(1 (try (/ (- 1 v2) v1) 0))
+extra	last	152	grid-root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- 1 v2) v1) 0)) xs)	(1 (try (/ (- 1 v2) v1) 0))
+extra	last	152	grid-first	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- 1 v2) v1) 0)) xs)	(1 (try (/ (- 1 v2) v1) 0))
+extra	last	152	grid-wide	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- 1 v2) v1) v1)) xs)	(1 (try (/ (- 1 v2) v1) v1))
+extra	last	154	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) v2)) xs)	(0 (try (/ v2 v1) v2))
+extra	last	154	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) v2)) xs)	(0 (try (/ v2 v1) v2))
+extra	last	154	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) v2)) xs)	(0 (try (/ v2 v1) v2))
+extra	last	154	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 v1) v2)) xs)	nil
+extra	last	156	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (/ v2 (- 0 v1)) v2)) xs)	(0 (try (/ v2 (- 0 v1)) v2))
+extra	last	156	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 (- 0 v1)) v2)) xs)	(0 (try (/ v2 (- 0 v1)) v2))
+extra	last	156	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 (- 0 v1)) v2)) xs)	(0 (try (/ v2 (- 0 v1)) v2))
+extra	last	156	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (/ v2 (- 0 v1)) v2)) xs)	(0 (try (/ v2 (- 0 v1)) v2))
+extra	last	158	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) v2)) xs)	(0 (try (mod 1 v1) v2))
+extra	last	158	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) v2)) xs)	(0 (try (mod 1 v1) v2))
+extra	last	158	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod 1 v1) v2)) xs)	(0 (try (mod 1 v1) v2))
+extra	last	160	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(0 (try (mod (+ 1 1) v1) v2))
+extra	last	160	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(0 (try (mod (+ 1 1) v1) v2))
+extra	last	160	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(0 (try (mod (+ 1 1) v1) v2))
+extra	last	160	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ 1 1) v1) v2)) xs)	(0 (try (mod (+ 1 1) v1) v2))
+extra	last	164	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (+ v2 v2) v1) 0)) xs)	(1 (try (/ (+ v2 v2) v1) 0))
+extra	last	164	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ v2 v2) v1) 0)) xs)	(1 (try (/ (+ v2 v2) v1) 0))
+extra	last	164	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ v2 v2) v1) 0)) xs)	(1 (try (/ (+ v2 v2) v1) 0))
+extra	last	164	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (+ v2 v2) v1) v1)) xs)	(1 (try (/ (+ v2 v2) v1) v1))
+extra	last	166	root	new-piece	0	0	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (mod v1 v2) (- 0 1))) xs)	(1 (try (mod v1 v2) (- 0 1)))
+extra	last	166	grid-root	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) (- 0 1))) xs)	(1 (try (mod v1 v2) (- 0 1)))
+extra	last	166	grid-first	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) (- 0 1))) xs)	(1 (try (mod v1 v2) (- 0 1)))
+extra	last	166	grid-wide	new-piece	0	0	impostor	impostor	(fold 1 (lambda (v1 v2) (try (mod v1 v2) (- v2 1))) xs)	(1 (try (mod v1 v2) (- v2 1)))
+extra	last	168	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	168	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	168	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	168	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	174	root	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	174	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	174	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	174	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (mod v1 v2) (+ v1 1))) xs)	(0 (try (mod v1 v2) (+ v1 1)))
+extra	last	176	root	new-piece	0	0	sound	impostor	(fold 0 (lambda (v1 v2) (try (+ 1 (/ 1 v1)) v2)) xs)	(0 (try (+ 1 (/ 1 v1)) v2))
+extra	last	176	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (+ 1 (/ 1 v1)) v2)) xs)	(0 (try (+ 1 (/ 1 v1)) v2))
+extra	last	176	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (+ 1 (/ 1 v1)) v2)) xs)	(0 (try (+ 1 (/ 1 v1)) v2))
+extra	last	176	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (+ 1 (/ 1 v1)) v2)) xs)	(0 (try (+ 1 (/ 1 v1)) v2))
+extra	last	178	root	literal	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	(1 (try (mod v1 v2) v1))
+extra	last	178	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	(1 (try (mod v1 v2) v1))
+extra	last	178	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	(1 (try (mod v1 v2) v1))
+extra	last	178	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	(1 (try (mod v1 v2) v1))
+extra	last	178	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	nil
+extra	last	180	root	new-piece	0	0	sound	unsolved	(fold 1 (lambda (v1 v2) (+ (try (/ 1 v2) 0) v1)) xs)	(1 (+ (try (/ 1 v2) 0) v1))
+extra	last	180	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ (try (/ 1 v2) 0) v1)) xs)	(1 (+ (try (/ 1 v2) 0) v1))
+extra	last	180	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ (try (/ 1 v2) 0) v1)) xs)	(1 (+ (try (/ 1 v2) 0) v1))
+extra	last	180	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (try (/ 1 v2) v2))) xs)	(1 (+ v1 (try (/ 1 v2) v2)))
+extra	last	182	root	new-piece	1	1	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) 0)) xs)	(0 (try (mod (+ v1 1) v2) 0))
+extra	last	182	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) 0)) xs)	(0 (try (mod (+ v1 1) v2) 0))
+extra	last	182	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) 0)) xs)	(0 (try (mod (+ v1 1) v2) 0))
+extra	last	182	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) v2)) xs)	(0 (try (mod (+ v1 1) v2) v2))
+extra	last	182	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) v2)) xs)	nil
+extra	last	184	root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (* v1 v1) v2) 1)) xs)	(0 (try (/ (* v1 v1) v2) 1))
+extra	last	184	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (* v1 v1) v2) 1)) xs)	(0 (try (/ (* v1 v1) v2) 1))
+extra	last	184	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (* v1 v1) v2) 1)) xs)	(0 (try (/ (* v1 v1) v2) 1))
+extra	last	184	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ (* v1 v1) v2) 1)) xs)	(0 (try (/ (* v1 v1) v2) 1))
+extra	last	186	root	new-piece	0	1	impostor	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(1 (try (/ (- v1 1) v2) 0))
+extra	last	186	grid-root	new-piece	0	1	impostor	sound	(fold 1 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(1 (try (/ (- v1 1) v2) 0))
+extra	last	186	grid-first	new-piece	0	1	impostor	sound	(fold 1 (lambda (v1 v2) (try (/ (- v1 1) v2) 0)) xs)	(1 (try (/ (- v1 1) v2) 0))
+extra	last	186	grid-wide	combined	0	1	sound	sound	(fold 1 (lambda (v1 v2) (try (/ (- v1 1) v2) v1)) xs)	(1 (try (/ (- v1 1) v2) v1))
+extra	last	186	grid-closed	closed	0	1	impostor	sound	(fold 1 (lambda (v1 v2) (try (/ (- v1 1) v2) v2)) xs)	nil
+extra	last	188	root	combined	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (try (mod (- v1 1) v2) 1)) xs)	(0 (try (mod (- v1 1) v2) 1))
+extra	last	188	grid-root	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (- v1 1) v2) 1)) xs)	(0 (try (mod (- v1 1) v2) 1))
+extra	last	188	grid-first	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (- v1 1) v2) 1)) xs)	(0 (try (mod (- v1 1) v2) 1))
+extra	last	188	grid-wide	combined	0	0	sound	sound	(fold 0 (lambda (v1 v2) (try (mod (- v1 1) v2) 1)) xs)	(0 (try (mod (- v1 1) v2) 1))
+extra	last	190	grid-root	new-piece	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (/ (- v1 v2) v1)) xs)	(1 (/ (- v1 v2) v1))
+extra	last	190	grid-first	new-piece	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (/ (- v1 v2) v1)) xs)	(1 (/ (- v1 v2) v1))
+extra	last	190	grid-wide	new-piece	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (/ (- v1 v2) v1)) xs)	(1 (/ (- v1 v2) v1))
+extra	last	190	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) (try (/ (- v1 v2) v1) 1)) xs)	nil
+extra	last	192	root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	192	grid-root	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	192	grid-first	new-piece	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) 0)) xs)	(1 (try (/ (- v2 v1) v2) 0))
+extra	last	192	grid-closed	closed	1	1	sound	unsolved	(fold 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) v2)) xs)	nil
+extra	trace	14	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+extra	trace	22	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< 1 v2) v2 (+ v1 v2))) xs)	nil
+extra	trace	32	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (< 1 v2) (* v1 v2) v1)) xs)	nil
+extra	trace	40	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (< v2 1) (- 1 v2) v1)) xs)	nil
+extra	trace	66	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v1 0) (- v1 v2) 0)) xs)	nil
+extra	trace	70	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v1 1) (+ v1 v2) 1)) xs)	nil
+extra	trace	72	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	nil
+extra	trace	74	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v1 v2)) xs)	nil
+extra	trace	80	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v1 0) v1 v2)) xs)	nil
+extra	trace	94	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v1 v2) v1 (* v2 v2))) xs)	nil
+extra	trace	118	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (/ 0 v1) v2)) xs)	nil
+extra	trace	132	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (+ 1 (/ v2 v1)) v2)) xs)	nil
+extra	trace	148	grid-wide	combined	0	0	sound	unsolved	(scan 0 (lambda (v1 v2) (try (/ (- v2 v1) v2) v2)) xs)	(0 (try (/ (- v2 v1) v2) v2))
+extra	trace	154	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (/ v2 v1) v2)) xs)	nil
+extra	trace	178	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (mod v1 v2) v1)) xs)	nil
+extra	trace	182	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (try (mod (+ v1 1) v2) v2)) xs)	nil
+extra	trace	190	grid-closed	closed	1	1	underdetermined-with-a-fit	impostor	(scan 1 (lambda (v1 v2) (try (/ (- v1 v2) v1) 1)) xs)	nil
+extra	trace	192	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (try (/ (- v2 v1) v2) v2)) xs)	nil
+pairs	call	1	root	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	1	grid-root	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	1	grid-first	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	1	grid-wide	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	1	grid-closed	closed	1	1	sound	sound	(+ y (at xs 0))	nil
+pairs	call	3	grid-closed	closed	1	1	sound	sound	(- y (at xs 0))	nil
+pairs	call	5	grid-closed	closed	1	1	sound	sound	(- y (at xs 1))	nil
+pairs	call	9	grid-closed	closed	1	1	sound	sound	(- (at xs 1) y)	nil
+pairs	call	11	grid-closed	closed	1	1	sound	sound	(- (length xs) y)	nil
+pairs	call	13	grid-closed	closed	1	1	sound	sound	(+ (- y (length xs)) 1)	nil
+pairs	call	15	grid-wide	new-piece	0	0	sound	sound	(+ y (+ (- (length xs) 1) (length xs)))	(v1 (+ (- (length v0) 1) (length v0)))
+pairs	call	17	grid-closed	closed	1	1	sound	sound	(- 1 (+ y (at xs 0)))	nil
+pairs	call	19	grid-closed	closed	1	1	sound	sound	(- (at xs 0) y)	nil
+pairs	call	21	root	literal	1	1	sound	sound	(+ y (- (at xs 0) (length xs)))	(v1 (- (at v0 0) (length v0)))
+pairs	call	21	grid-root	literal	1	1	sound	sound	(+ y (- (at xs 0) (length xs)))	(v1 (- (at v0 0) (length v0)))
+pairs	call	21	grid-first	literal	1	1	sound	sound	(+ y (- (at xs 0) (length xs)))	(v1 (- (at v0 0) (length v0)))
+pairs	call	21	grid-closed	closed	1	1	sound	sound	(+ y (- (at xs 0) (length xs)))	nil
+pairs	call	25	grid-closed	closed	1	1	sound	sound	(+ y (length xs))	nil
+pairs	call	29	root	new-piece	0	0	sound	sound	(+ (length xs) (- (length xs) y))	((length v0) (- (length v0) v1))
+pairs	call	29	grid-root	new-piece	0	0	sound	sound	(+ (length xs) (- (length xs) y))	((length v0) (- (length v0) v1))
+pairs	call	29	grid-first	new-piece	0	0	sound	sound	(+ (length xs) (- (length xs) y))	((length v0) (- (length v0) v1))
+pairs	call	29	grid-wide	new-piece	0	0	sound	sound	(+ (length xs) (- (length xs) y))	((length v0) (- (length v0) v1))
+pairs	call	31	grid-closed	closed	1	1	sound	sound	(+ (- y (length xs)) 1)	nil
+pairs	call	33	root	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	33	grid-root	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	33	grid-first	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	33	grid-wide	literal	1	1	sound	sound	(+ y (+ (length xs) (length xs)))	(v1 (+ (length v0) (length v0)))
+pairs	call	33	grid-closed	closed	1	1	sound	sound	(+ y (+ (length xs) (length xs)))	nil
+pairs	call	37	root	literal	1	1	sound	sound	(+ (at xs 1) (- (at xs 1) y))	((at v0 1) (- (at v0 1) v1))
+pairs	call	37	grid-root	literal	1	1	sound	sound	(+ (at xs 1) (- (at xs 1) y))	((at v0 1) (- (at v0 1) v1))
+pairs	call	37	grid-first	literal	1	1	sound	sound	(+ (at xs 1) (- (at xs 1) y))	((at v0 1) (- (at v0 1) v1))
+pairs	call	37	grid-wide	literal	1	1	sound	sound	(+ (at xs 1) (- (at xs 1) y))	((at v0 1) (- (at v0 1) v1))
+pairs	call	37	grid-closed	closed	1	1	sound	sound	(+ (at xs 1) (- (at xs 1) y))	nil
+pairs	call	41	root	new-piece	1	1	sound	sound	(+ (at xs 1) (+ y y))	((at v0 1) (+ v1 v1))
+pairs	call	41	grid-root	new-piece	1	1	sound	sound	(+ (at xs 1) (+ y y))	((at v0 1) (+ v1 v1))
+pairs	call	41	grid-first	new-piece	1	1	sound	sound	(+ (at xs 1) (+ y y))	((at v0 1) (+ v1 v1))
+pairs	call	41	grid-wide	literal	1	1	sound	sound	(+ y (+ y (at xs 1)))	(v1 (+ v1 (at v0 1)))
+pairs	call	41	grid-closed	closed	1	1	sound	sound	(+ y (+ y (at xs 1)))	nil
+pairs	call	43	root	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	43	grid-root	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	43	grid-first	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	43	grid-wide	new-piece	1	1	sound	sound	(+ y (+ (at xs 1) 1))	(v1 (+ (at v0 1) 1))
+pairs	call	43	grid-closed	closed	1	1	sound	sound	(+ (+ y (at xs 1)) 1)	nil
+pairs	call	47	root	new-piece	0	0	sound	sound	(+ 1 (at xs 1))	(1 (at v0 1))
+pairs	call	47	grid-root	new-piece	0	0	sound	sound	(+ 1 (at xs 1))	(1 (at v0 1))
+pairs	call	47	grid-first	new-piece	0	0	sound	sound	(+ 1 (at xs 1))	(1 (at v0 1))
+pairs	call	47	grid-wide	combined	0	0	sound	sound	(+ (at xs 1) 1)	((at v0 1) 1)
+pairs	call	51	root	combined	0	0	sound	sound	(+ (at xs 1) (+ y (at xs 1)))	((at v0 1) (+ v1 (at v0 1)))
+pairs	call	51	grid-root	combined	0	0	sound	sound	(+ (at xs 1) (+ y (at xs 1)))	((at v0 1) (+ v1 (at v0 1)))
+pairs	call	51	grid-first	combined	0	0	sound	sound	(+ (at xs 1) (+ y (at xs 1)))	((at v0 1) (+ v1 (at v0 1)))
+pairs	call	51	grid-wide	new-piece	0	0	sound	sound	(+ y (+ (at xs 1) (at xs 1)))	(v1 (+ (at v0 1) (at v0 1)))
+pairs	call	55	root	new-piece	1	1	sound	sound	(+ 1 (+ (length xs) (- (length xs) y)))	(1 (+ (length v0) (- (length v0) v1)))
+pairs	call	55	grid-root	new-piece	1	1	sound	sound	(+ 1 (+ (length xs) (- (length xs) y)))	(1 (+ (length v0) (- (length v0) v1)))
+pairs	call	55	grid-first	new-piece	1	1	sound	sound	(+ 1 (+ (length xs) (- (length xs) y)))	(1 (+ (length v0) (- (length v0) v1)))
+pairs	call	55	grid-wide	new-piece	1	1	sound	sound	(+ 1 (+ (length xs) (- (length xs) y)))	(1 (+ (length v0) (- (length v0) v1)))
+pairs	call	55	grid-closed	closed	1	1	sound	sound	(+ (+ (length xs) (- (length xs) y)) 1)	nil
+pairs	call	61	grid-closed	closed	1	1	sound	sound	(+ (+ y (length xs)) 1)	nil
+pairs	call	73	grid-closed	closed	1	1	sound	sound	(if (< y 1) y (length xs))	nil
+pairs	call	87	grid-closed	closed	1	1	sound	sound	(if (= y 0) 1 (length xs))	nil
+pairs	call	91	grid-closed	closed	1	1	sound	sound	(if (< y 0) (length xs) y)	nil
+pairs	each	1	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (at xs 0))) xs)	nil
+pairs	each	3	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (at xs 0))) xs)	nil
+pairs	each	5	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (at xs 1))) xs)	nil
+pairs	each	9	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- (at xs 1) v2)) xs)	nil
+pairs	each	11	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- (length xs) v2)) xs)	nil
+pairs	each	13	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- v2 (length xs)) 1)) xs)	nil
+pairs	each	17	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- 1 (+ v2 (at xs 0)))) xs)	nil
+pairs	each	19	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- (at xs 0) v2)) xs)	nil
+pairs	each	21	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (- (at xs 0) (length xs)))) xs)	nil
+pairs	each	25	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (length xs))) xs)	nil
+pairs	each	31	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- v2 (length xs)) 1)) xs)	nil
+pairs	each	33	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (+ (length xs) (length xs)))) xs)	nil
+pairs	each	41	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (+ v2 (at xs 1)))) xs)	nil
+pairs	each	43	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v2 (at xs 1)) 1)) xs)	nil
+pairs	each	61	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v2 (length xs)) 1)) xs)	nil
+pairs	each	73	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 1) v2 (length xs))) xs)	nil
+pairs	each	77	grid-wide	new-piece	0	0	sound	unsolved	(scan 0 (lambda (v1 v2) (if (< v2 (at xs 1)) 1 v2)) xs)	(0 (if (< v2 (at v0 1)) 1 v2))
+pairs	each	87	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v2 0) 1 (length xs))) xs)	nil
+pairs	each	91	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 0) (length xs) v2)) xs)	nil
+pairs	fold	1	root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 0) (+ v1 v2))
+pairs	fold	1	grid-root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 0) (+ v1 v2))
+pairs	fold	1	grid-first	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 0) (+ v1 v2))
+pairs	fold	1	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 0) (+ v1 v2))
+pairs	fold	3	root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 0) (- v2 v1))
+pairs	fold	3	grid-root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 0) (- v2 v1))
+pairs	fold	3	grid-first	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 0) (- v2 v1))
+pairs	fold	3	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 0) (- v2 v1))
+pairs	fold	5	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 1) (- v2 v1))
+pairs	fold	5	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 1) (- v2 v1))
+pairs	fold	5	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 1) (- v2 v1))
+pairs	fold	5	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v2 v1)) xs)	((at v0 1) (- v2 v1))
+pairs	fold	7	grid-wide	new-piece	0	0	sound	unsolved	(fold (- 1 (length xs)) (lambda (v1 v2) (- v2 v1)) xs)	((- 1 (length v0)) (- v2 v1))
+pairs	fold	9	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 1) (- v1 v2))
+pairs	fold	9	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 1) (- v1 v2))
+pairs	fold	9	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 1) (- v1 v2))
+pairs	fold	9	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 1) (- v1 v2))
+pairs	fold	11	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+pairs	fold	11	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+pairs	fold	11	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(0 (+ v1 (- 1 v2)))
+pairs	fold	11	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (- v1 v2)) xs)	((length v0) (- v1 v2))
+pairs	fold	11	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	nil
+pairs	fold	13	root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- v1 1) v2)) xs)	(1 (+ (- v1 1) v2))
+pairs	fold	13	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- v1 1) v2)) xs)	(1 (+ (- v1 1) v2))
+pairs	fold	13	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ (- v1 1) v2)) xs)	(1 (+ (- v1 1) v2))
+pairs	fold	13	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(1 (+ v1 (- v2 1)))
+pairs	fold	13	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	nil
+pairs	fold	17	grid-wide	new-piece	0	0	sound	unsolved	(fold (- 1 (at xs 0)) (lambda (v1 v2) (- v1 v2)) xs)	((- 1 (at v0 0)) (- v1 v2))
+pairs	fold	19	root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 0) (- v1 v2))
+pairs	fold	19	grid-root	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 0) (- v1 v2))
+pairs	fold	19	grid-first	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 0) (- v1 v2))
+pairs	fold	19	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 0) (lambda (v1 v2) (- v1 v2)) xs)	((at v0 0) (- v1 v2))
+pairs	fold	23	grid-wide	new-piece	0	0	sound	unsolved	(fold (- (length xs) 1) (lambda (v1 v2) (- v1 v2)) xs)	((- (length v0) 1) (- v1 v2))
+pairs	fold	25	grid-wide	new-piece	0	0	sound	unsolved	(fold (- 0 (length xs)) (lambda (v1 v2) (- v2 v1)) xs)	((- 0 (length v0)) (- v2 v1))
+pairs	fold	27	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	(0 (- v1 (+ v2 1)))
+pairs	fold	27	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	(0 (- v1 (+ v2 1)))
+pairs	fold	27	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	(0 (- v1 (+ v2 1)))
+pairs	fold	27	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	(0 (- v1 (+ v2 1)))
+pairs	fold	27	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	nil
+pairs	fold	29	root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	29	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	29	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	29	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	((length v0) (+ v1 (- 1 v2)))
+pairs	fold	29	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ (- 1 v2) 1))) xs)	nil
+pairs	fold	31	grid-wide	new-piece	0	0	sound	unsolved	(fold (- (length xs) 1) (lambda (v1 v2) (- v2 v1)) xs)	((- (length v0) 1) (- v2 v1))
+pairs	fold	33	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	((length v0) (+ v1 (+ v1 v2)))
+pairs	fold	35	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+pairs	fold	35	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+pairs	fold	35	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+pairs	fold	35	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+pairs	fold	35	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) v2) xs)	nil
+pairs	fold	37	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	((at v0 1) (+ v1 (- v1 v2)))
+pairs	fold	37	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	((at v0 1) (+ v1 (- v1 v2)))
+pairs	fold	37	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	((at v0 1) (+ v1 (- v1 v2)))
+pairs	fold	37	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (- v1 v2))) xs)	((at v0 1) (+ v1 (- v1 v2)))
+pairs	fold	41	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	((at v0 1) (+ v1 (+ v2 v2)))
+pairs	fold	41	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	((at v0 1) (+ v1 (+ v2 v2)))
+pairs	fold	41	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	((at v0 1) (+ v1 (+ v2 v2)))
+pairs	fold	41	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 v2))) xs)	((at v0 1) (+ v1 (+ v2 v2)))
+pairs	fold	43	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((at v0 1) (+ v1 (+ v2 1)))
+pairs	fold	43	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((at v0 1) (+ v1 (+ v2 1)))
+pairs	fold	43	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((at v0 1) (+ v1 (+ v2 1)))
+pairs	fold	43	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((at v0 1) (+ v1 (+ v2 1)))
+pairs	fold	45	root	combined	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+pairs	fold	45	grid-root	combined	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+pairs	fold	45	grid-first	combined	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+pairs	fold	45	grid-wide	combined	1	1	sound	sound	(fold 0 (lambda (v1 v2) (- 0 v2)) xs)	(0 (- 0 v2))
+pairs	fold	45	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- 0 v2)) xs)	nil
+pairs	fold	49	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (+ v2 (- v2 v1))) xs)	((length v0) (+ v2 (- v2 v1)))
+pairs	fold	51	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	((at v0 1) (+ v1 (+ v1 v2)))
+pairs	fold	51	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	((at v0 1) (+ v1 (+ v1 v2)))
+pairs	fold	51	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	((at v0 1) (+ v1 (+ v1 v2)))
+pairs	fold	51	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 (+ v1 v2))) xs)	((at v0 1) (+ v1 (+ v1 v2)))
+pairs	fold	53	root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 (* v2 v2)))) xs)	(0 (+ v1 (- 1 (* v2 v2))))
+pairs	fold	53	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 (* v2 v2)))) xs)	(0 (+ v1 (- 1 (* v2 v2))))
+pairs	fold	53	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- 1 (* v2 v2)))) xs)	(0 (+ v1 (- 1 (* v2 v2))))
+pairs	fold	53	grid-wide	new-piece	0	0	sound	sound	(fold (length xs) (lambda (v1 v2) (- v1 (* v2 v2))) xs)	((length v0) (- v1 (* v2 v2)))
+pairs	fold	57	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	((at v0 1) (- 0 (+ v1 v2)))
+pairs	fold	57	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	((at v0 1) (- 0 (+ v1 v2)))
+pairs	fold	57	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	((at v0 1) (- 0 (+ v1 v2)))
+pairs	fold	57	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (- 0 (+ v1 v2))) xs)	((at v0 1) (- 0 (+ v1 v2)))
+pairs	fold	61	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	61	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	61	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	61	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((length v0) (+ v1 (+ v2 1)))
+pairs	fold	61	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	nil
+pairs	fold	71	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (if (= v1 v2) 0 v1)) xs)	((length v0) (if (= v1 v2) 0 v1))
+pairs	fold	77	root	new-piece	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (if (< v2 v1) 1 v2)) xs)	((at v0 1) (if (< v2 v1) 1 v2))
+pairs	fold	77	grid-root	new-piece	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (if (< v2 v1) 1 v2)) xs)	((at v0 1) (if (< v2 v1) 1 v2))
+pairs	fold	77	grid-first	new-piece	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (if (< v2 v1) 1 v2)) xs)	((at v0 1) (if (< v2 v1) 1 v2))
+pairs	fold	81	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	81	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	81	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	81	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	81	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	nil
+pairs	fold	89	root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< 0 v1) v2 v1)) xs)	(1 (if (< 0 v1) v2 v1))
+pairs	fold	89	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< 0 v1) v2 v1)) xs)	(1 (if (< 0 v1) v2 v1))
+pairs	fold	89	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< 0 v1) v2 v1)) xs)	(1 (if (< 0 v1) v2 v1))
+pairs	fold	89	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (if (< v1 1) v1 v2)) xs)	(1 (if (< v1 1) v1 v2))
+pairs	fold	93	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	93	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	93	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	93	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	(0 (if (= v2 1) v1 v2))
+pairs	fold	93	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v2 1) v1 v2)) xs)	nil
+pairs	call	4	grid-closed	closed	1	1	sound	sound	(+ y (length xs))	nil
+pairs	call	6	root	new-piece	1	1	sound	sound	(+ (at xs 1) y)	((at v0 1) v1)
+pairs	call	6	grid-root	new-piece	1	1	sound	sound	(+ (at xs 1) y)	((at v0 1) v1)
+pairs	call	6	grid-first	new-piece	1	1	sound	sound	(+ (at xs 1) y)	((at v0 1) v1)
+pairs	call	6	grid-wide	literal	1	1	sound	sound	(+ y (at xs 1))	(v1 (at v0 1))
+pairs	call	6	grid-closed	closed	1	1	sound	sound	(+ y (at xs 1))	nil
+pairs	call	8	grid-closed	closed	1	1	sound	sound	(+ (+ y (length xs)) 1)	nil
+pairs	call	10	grid-closed	closed	1	1	sound	sound	(- y (length xs))	nil
+pairs	call	12	root	new-piece	0	0	sound	sound	(+ y (- (length xs) (at xs 1)))	(v1 (- (length v0) (at v0 1)))
+pairs	call	12	grid-root	new-piece	0	0	sound	sound	(+ y (- (length xs) (at xs 1)))	(v1 (- (length v0) (at v0 1)))
+pairs	call	12	grid-first	new-piece	0	0	sound	sound	(+ y (- (length xs) (at xs 1)))	(v1 (- (length v0) (at v0 1)))
+pairs	call	16	grid-closed	closed	1	1	sound	sound	(- 1 (+ y (length xs)))	nil
+pairs	call	20	root	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	20	grid-root	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	20	grid-first	combined	1	1	sound	sound	(+ (+ y (length xs)) (length xs))	((+ v1 (length v0)) (length v0))
+pairs	call	20	grid-wide	literal	1	1	sound	sound	(+ y (+ (length xs) (length xs)))	(v1 (+ (length v0) (length v0)))
+pairs	call	20	grid-closed	closed	1	1	sound	sound	(+ y (+ (length xs) (length xs)))	nil
+pairs	call	24	grid-closed	closed	1	1	sound	sound	(- y (length xs))	nil
+pairs	call	26	grid-closed	closed	1	1	sound	sound	(- y (at xs 1))	nil
+pairs	call	30	root	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	30	grid-root	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	30	grid-first	new-piece	1	1	sound	sound	(+ 1 (+ y (at xs 1)))	(1 (+ v1 (at v0 1)))
+pairs	call	30	grid-wide	new-piece	1	1	sound	sound	(+ y (+ (at xs 1) 1))	(v1 (+ (at v0 1) 1))
+pairs	call	30	grid-closed	closed	1	1	sound	sound	(+ (+ y (at xs 1)) 1)	nil
+pairs	call	34	grid-closed	closed	1	1	sound	sound	(at xs 1)	nil
+pairs	call	36	grid-closed	closed	1	1	sound	sound	(- y (+ (length xs) (length xs)))	nil
+pairs	call	44	root	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	44	grid-root	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	44	grid-first	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	44	grid-wide	literal	1	1	sound	sound	(+ y (at xs 0))	(v1 (at v0 0))
+pairs	call	44	grid-closed	closed	1	1	sound	sound	(+ y (at xs 0))	nil
+pairs	call	46	grid-closed	closed	1	1	sound	sound	(+ (- (length xs) y) 1)	nil
+pairs	call	48	grid-closed	closed	1	1	sound	sound	(- y (+ (length xs) (length xs)))	nil
+pairs	call	52	grid-closed	closed	1	1	sound	sound	(+ (- (length xs) y) 1)	nil
+pairs	call	54	grid-closed	closed	1	1	sound	sound	(at xs 0)	nil
+pairs	call	56	grid-closed	closed	1	1	sound	sound	(+ (- y (length xs)) 1)	nil
+pairs	call	58	root	new-piece	0	0	sound	sound	(+ 1 (+ y (+ (length xs) (length xs))))	(1 (+ v1 (+ (length v0) (length v0))))
+pairs	call	58	grid-root	new-piece	0	0	sound	sound	(+ 1 (+ y (+ (length xs) (length xs))))	(1 (+ v1 (+ (length v0) (length v0))))
+pairs	call	58	grid-first	new-piece	0	0	sound	sound	(+ 1 (+ y (+ (length xs) (length xs))))	(1 (+ v1 (+ (length v0) (length v0))))
+pairs	call	58	grid-wide	new-piece	0	0	sound	sound	(+ y (+ 1 (+ (length xs) (length xs))))	(v1 (+ 1 (+ (length v0) (length v0))))
+pairs	call	64	root	new-piece	0	0	sound	unsolved	(+ (+ y (length xs)) (+ (length xs) (+ (length xs) (length xs))))	((+ v1 (length v0)) (+ (length v0) (+ (length v0) (length v0))))
+pairs	call	64	grid-root	new-piece	0	0	sound	unsolved	(+ (+ y (length xs)) (+ (length xs) (+ (length xs) (length xs))))	((+ v1 (length v0)) (+ (length v0) (+ (length v0) (length v0))))
+pairs	call	64	grid-first	new-piece	0	0	sound	unsolved	(+ (+ y (length xs)) (+ (length xs) (+ (length xs) (length xs))))	((+ v1 (length v0)) (+ (length v0) (+ (length v0) (length v0))))
+pairs	call	64	grid-wide	new-piece	0	0	sound	unsolved	(+ y (* (+ 1 1) (+ (length xs) (length xs))))	(v1 (* (+ 1 1) (+ (length v0) (length v0))))
+pairs	call	82	grid-closed	closed	1	1	sound	sound	(if (= y 0) y (at xs 1))	nil
+pairs	each	4	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (length xs))) xs)	nil
+pairs	each	6	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (at xs 1))) xs)	nil
+pairs	each	8	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v2 (length xs)) 1)) xs)	nil
+pairs	each	10	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (length xs))) xs)	nil
+pairs	each	16	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- 1 (+ v2 (length xs)))) xs)	nil
+pairs	each	20	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (+ (length xs) (length xs)))) xs)	nil
+pairs	each	24	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (length xs))) xs)	nil
+pairs	each	26	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (at xs 1))) xs)	nil
+pairs	each	30	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (+ v2 (at xs 1)) 1)) xs)	nil
+pairs	each	34	grid-closed	closed	1	1	sound	sound	(tabulate (length xs) (lambda (v1) (at xs 1)))	nil
+pairs	each	36	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (+ (length xs) (length xs)))) xs)	nil
+pairs	each	38	grid-closed	closed	1	1	sound	sound	(tabulate (length xs) (lambda (v1) (length xs)))	nil
+pairs	each	44	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ v2 (at xs 0))) xs)	nil
+pairs	each	46	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- (length xs) v2) 1)) xs)	nil
+pairs	each	48	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (- v2 (+ (length xs) (length xs)))) xs)	nil
+pairs	each	52	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- (length xs) v2) 1)) xs)	nil
+pairs	each	54	grid-closed	closed	1	1	sound	sound	(tabulate (length xs) (lambda (v1) (at xs 0)))	nil
+pairs	each	56	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (+ (- v2 (length xs)) 1)) xs)	nil
+pairs	each	82	grid-closed	closed	1	1	sound	underdetermined-with-a-fit	(scan 0 (lambda (v1 v2) (if (= v2 0) v2 (at xs 1))) xs)	nil
+pairs	each	84	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v2 (length xs)) 1 v2)) xs)	nil
+pairs	each	90	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< 0 v2) v2 (length xs))) xs)	nil
+pairs	fold	4	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+pairs	fold	4	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+pairs	fold	4	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	(0 (+ v1 (+ v2 1)))
+pairs	fold	4	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 v2)) xs)	((length v0) (+ v1 v2))
+pairs	fold	4	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	nil
+pairs	fold	6	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 1) (+ v1 v2))
+pairs	fold	6	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 1) (+ v1 v2))
+pairs	fold	6	grid-first	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 1) (+ v1 v2))
+pairs	fold	6	grid-wide	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (+ v1 v2)) xs)	((at v0 1) (+ v1 v2))
+pairs	fold	8	root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+pairs	fold	8	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+pairs	fold	8	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+pairs	fold	8	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 v2))) xs)	(1 (+ v1 (+ 1 v2)))
+pairs	fold	8	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	nil
+pairs	fold	10	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (- v2 v1)) xs)	((length v0) (- v2 v1))
+pairs	fold	14	grid-wide	new-piece	0	0	sound	unsolved	(fold (+ 1 (length xs)) (lambda (v1 v2) (- v2 v1)) xs)	((+ 1 (length v0)) (- v2 v1))
+pairs	fold	16	root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v1 1) v2)) xs)	(1 (- (- v1 1) v2))
+pairs	fold	16	grid-root	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v1 1) v2)) xs)	(1 (- (- v1 1) v2))
+pairs	fold	16	grid-first	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- (- v1 1) v2)) xs)	(1 (- (- v1 1) v2))
+pairs	fold	16	grid-wide	new-piece	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ 1 v2))) xs)	(1 (- v1 (+ 1 v2)))
+pairs	fold	16	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (- v1 (+ v2 1))) xs)	nil
+pairs	fold	18	root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (+ 1 1)))) xs)	(0 (- v1 (+ v2 (+ 1 1))))
+pairs	fold	18	grid-root	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (+ 1 1)))) xs)	(0 (- v1 (+ v2 (+ 1 1))))
+pairs	fold	18	grid-first	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (+ 1 1)))) xs)	(0 (- v1 (+ v2 (+ 1 1))))
+pairs	fold	18	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (- v1 (+ v2 (+ 1 1)))) xs)	(0 (- v1 (+ v2 (+ 1 1))))
+pairs	fold	20	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	20	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	20	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	(0 (+ v1 (+ v2 (+ 1 1))))
+pairs	fold	20	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (+ v2 1))) xs)	((length v0) (+ v1 (+ v2 1)))
+pairs	fold	20	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ v2 (+ 1 1)))) xs)	nil
+pairs	fold	22	grid-wide	new-piece	0	0	sound	unsolved	(fold (+ 1 (at xs 0)) (lambda (v1 v2) (- v2 v1)) xs)	((+ 1 (at v0 0)) (- v2 v1))
+pairs	fold	24	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+pairs	fold	24	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+pairs	fold	24	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+pairs	fold	24	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	(0 (+ v1 (- v2 1)))
+pairs	fold	24	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (- v2 1))) xs)	nil
+pairs	fold	26	grid-wide	new-piece	0	0	sound	unsolved	(fold (- 0 (at xs 1)) (lambda (v1 v2) (+ v1 v2)) xs)	((- 0 (at v0 1)) (+ v1 v2))
+pairs	fold	30	grid-wide	new-piece	0	0	sound	unsolved	(fold (+ (at xs 1) 1) (lambda (v1 v2) (+ v1 v2)) xs)	((+ (at v0 1) 1) (+ v1 v2))
+pairs	fold	32	grid-wide	new-piece	0	0	sound	unsolved	(fold (+ 1 1) (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	((+ 1 1) (+ v1 (- 1 v2)))
+pairs	fold	34	grid-closed	closed	1	1	sound	sound	(at xs 1)	nil
+pairs	fold	36	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (- v2 (+ v1 v1))) xs)	((length v0) (- v2 (+ v1 v1)))
+pairs	fold	40	root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ 1 v2)))) xs)	(1 (+ v1 (+ 1 (+ 1 v2))))
+pairs	fold	40	grid-root	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ 1 v2)))) xs)	(1 (+ v1 (+ 1 (+ 1 v2))))
+pairs	fold	40	grid-first	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ 1 v2)))) xs)	(1 (+ v1 (+ 1 (+ 1 v2))))
+pairs	fold	40	grid-wide	new-piece	0	0	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (+ 1 (+ 1 v2)))) xs)	(1 (+ v1 (+ 1 (+ 1 v2))))
+pairs	fold	44	grid-wide	new-piece	0	0	sound	unsolved	(fold (- 0 (at xs 0)) (lambda (v1 v2) (- v2 v1)) xs)	((- 0 (at v0 0)) (- v2 v1))
+pairs	fold	46	root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+pairs	fold	46	grid-root	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+pairs	fold	46	grid-first	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+pairs	fold	46	grid-wide	literal	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	(1 (+ v1 (- 1 v2)))
+pairs	fold	46	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	nil
+pairs	fold	48	grid-wide	new-piece	0	0	sound	unsolved	(fold (+ (length xs) (length xs)) (lambda (v1 v2) (- v2 v1)) xs)	((+ (length v0) (length v0)) (- v2 v1))
+pairs	fold	52	root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	52	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	52	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ 1 (- 1 v2)))) xs)	(0 (+ v1 (+ 1 (- 1 v2))))
+pairs	fold	52	grid-wide	new-piece	1	1	sound	sound	(fold (length xs) (lambda (v1 v2) (+ v1 (- 1 v2))) xs)	((length v0) (+ v1 (- 1 v2)))
+pairs	fold	52	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (+ v1 (+ (- 1 v2) 1))) xs)	nil
+pairs	fold	54	grid-closed	closed	1	1	sound	sound	(at xs 0)	nil
+pairs	fold	56	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (+ v2 (- 1 v1))) xs)	((length v0) (+ v2 (- 1 v1)))
+pairs	fold	72	root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (if (< v1 1) v2 0)) xs)	((at v0 1) (if (< v1 1) v2 0))
+pairs	fold	72	grid-root	combined	0	0	sound	unsolved	(fold (at xs 1) (lambda (v1 v2) (if (< v1 1) v2 0)) xs)	((at v0 1) (if (< v1 1) v2 0))
+pairs	fold	74	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	((length v0) (if (< v2 v1) v1 v2))
+pairs	fold	76	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	76	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	76	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	76	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	76	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	nil
+pairs	fold	80	grid-wide	new-piece	0	0	sound	underdetermined-with-a-fit	(fold (length xs) (lambda (v1 v2) (if (= v2 1) 0 v1)) xs)	((length v0) (if (= v2 1) 0 v1))
+pairs	fold	82	grid-closed	closed	1	1	sound	impostor	(fold (at xs 1) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+pairs	fold	86	grid-closed	closed	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (= v1 0) 1 v2)) xs)	nil
+pairs	fold	90	grid-wide	new-piece	0	0	sound	unsolved	(fold (length xs) (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	((length v0) (if (< v2 1) v1 v2))
+pairs	fold	94	root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	94	grid-root	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	94	grid-first	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	94	grid-wide	literal	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	(0 (if (= v1 1) v1 v2))
+pairs	fold	94	grid-closed	closed	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 1) v1 v2)) xs)	nil
+selectors	last	1	grid-wide	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 v2) v1 v2)) xs)	(0 (if (< v1 v2) v1 v2))
+selectors	last	3	grid-closed	closed	0	1	underdetermined-with-a-fit	sound	(fold (at xs 1) (lambda (v1 v2) (if (< v1 (- v2 1)) v2 v1)) xs)	nil
+selectors	last	7	grid-closed	closed	0	1	impostor	impostor	(fold (at xs 0) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	last	13	grid-wide	new-piece	0	0	sound	sound	(fold 0 (lambda (v1 v2) (if (= v1 0) v2 v1)) xs)	(0 (if (= v1 0) v2 v1))
+selectors	last	15	root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= 0 v2) v1 v2)) xs)	(0 (if (= 0 v2) v1 v2))
+selectors	last	15	grid-root	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= 0 v2) v1 v2)) xs)	(0 (if (= 0 v2) v1 v2))
+selectors	last	15	grid-first	new-piece	1	1	sound	sound	(fold 0 (lambda (v1 v2) (if (= 0 v2) v1 v2)) xs)	(0 (if (= 0 v2) v1 v2))
+selectors	last	15	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (= v2 0) v1 v2)) xs)	nil
+selectors	last	17	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (< v1 (- 1 v2)) v2 v1)) xs)	nil
+selectors	last	19	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	19	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	19	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	19	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	19	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	25	grid-closed	closed	1	1	sound	impostor	(fold (at xs 0) (lambda (v1 v2) (if (= v2 (- v1 v2)) v1 v2)) xs)	nil
+selectors	last	31	grid-closed	closed	0	1	impostor	impostor	(fold (at xs 0) (lambda (v1 v2) (if (= v2 (- v1 v2)) v1 v2)) xs)	nil
+selectors	last	33	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	33	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	33	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	33	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	33	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	39	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	39	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	39	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	39	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	39	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	43	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (= v2 (* v1 v2)) v1 v2)) xs)	nil
+selectors	last	47	grid-closed	closed	1	1	impostor	impostor	(at xs 1)	nil
+selectors	last	51	grid-closed	closed	0	1	impostor	impostor	(at xs 1)	nil
+selectors	last	55	grid-closed	closed	1	1	sound	sound	(fold (at xs 1) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	last	59	root	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	(0 (if (< v2 1) v2 v1))
+selectors	last	59	grid-root	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	(0 (if (< v2 1) v2 v1))
+selectors	last	59	grid-first	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	(0 (if (< v2 1) v2 v1))
+selectors	last	59	grid-wide	new-piece	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v1 v2)) xs)	(0 (if (< 0 v2) v1 v2))
+selectors	last	59	grid-closed	closed	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	last	63	grid-closed	closed	0	1	impostor	impostor	(at xs 1)	nil
+selectors	last	67	grid-closed	closed	0	1	impostor	solved-with-residual	(fold (at xs 0) (lambda (v1 v2) (if (= v2 (- v1 v2)) v2 v1)) xs)	nil
+selectors	last	73	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	73	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	73	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	73	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	73	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	75	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	75	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	75	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	75	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	75	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	79	grid-closed	closed	1	1	sound	solved-with-residual	(fold (at xs 0) (lambda (v1 v2) (if (< v1 (- (length xs) v2)) v1 v2)) xs)	nil
+selectors	last	81	grid-closed	closed	0	1	impostor	impostor	(at xs 0)	nil
+selectors	last	87	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	87	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	87	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	87	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	87	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	97	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 1)) v1 v2)) xs)	(0 (if (< v1 (- v2 1)) v1 v2))
+selectors	last	97	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 1)) v1 v2)) xs)	(0 (if (< v1 (- v2 1)) v1 v2))
+selectors	last	97	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 1)) v1 v2)) xs)	(0 (if (< v1 (- v2 1)) v1 v2))
+selectors	last	99	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	(0 (if (< v2 v1) v2 v1))
+selectors	last	99	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	(0 (if (< v2 v1) v2 v1))
+selectors	last	99	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	(0 (if (< v2 v1) v2 v1))
+selectors	last	99	grid-wide	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 v2) v1 v2)) xs)	(0 (if (< v1 v2) v1 v2))
+selectors	last	101	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	101	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	101	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	101	grid-wide	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	103	root	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	103	grid-root	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	103	grid-first	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	103	grid-wide	new-piece	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 v1)) xs)	(0 (if (< 0 v2) v2 v1))
+selectors	last	103	grid-closed	closed	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+selectors	last	105	root	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	105	grid-root	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	105	grid-first	new-piece	0	0	impostor	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	107	root	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	107	grid-root	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	107	grid-first	literal	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	(0 (if (< v2 1) v1 v2))
+selectors	last	107	grid-wide	new-piece	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 0 v2) v2 v1)) xs)	(0 (if (< 0 v2) v2 v1))
+selectors	last	107	grid-closed	closed	0	1	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+selectors	last	109	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v2 v1)) xs)	(0 (if (< v1 (- v2 v1)) v2 v1))
+selectors	last	109	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v2 v1)) xs)	(0 (if (< v1 (- v2 v1)) v2 v1))
+selectors	last	109	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v2 v1)) xs)	(0 (if (< v1 (- v2 v1)) v2 v1))
+selectors	last	111	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	last	113	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v1 v2)) xs)	(0 (if (< v1 (- v2 v1)) v1 v2))
+selectors	last	113	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v1 v2)) xs)	(0 (if (< v1 (- v2 v1)) v1 v2))
+selectors	last	113	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 (- v2 v1)) v1 v2)) xs)	(0 (if (< v1 (- v2 v1)) v1 v2))
+selectors	last	117	root	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	117	grid-root	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	117	grid-first	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	117	grid-wide	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	(0 (if (< v2 0) v1 v2))
+selectors	last	119	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	119	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	119	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v1 v2)) xs)	(0 (if (< v1 (- 1 v2)) v1 v2))
+selectors	last	121	root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	121	grid-root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	121	grid-first	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	123	root	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	123	grid-root	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	123	grid-first	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	125	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v2)) v1 v2)) xs)	(0 (if (< v2 (* v1 v2)) v1 v2))
+selectors	last	125	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v2)) v1 v2)) xs)	(0 (if (< v2 (* v1 v2)) v1 v2))
+selectors	last	125	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v2)) v1 v2)) xs)	(0 (if (< v2 (* v1 v2)) v1 v2))
+selectors	trace	1	grid-closed	closed	1	1	sound	sound	(scan (at xs 0) (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	nil
+selectors	trace	7	grid-closed	closed	0	1	impostor	impostor	(scan (at xs 0) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	trace	13	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (= v1 0) v2 v1)) xs)	nil
+selectors	trace	23	grid-closed	closed	1	1	sound	sound	(scan (at xs 0) (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+selectors	trace	43	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (= v2 (* v1 v2)) v1 v2)) xs)	nil
+selectors	trace	47	grid-closed	closed	0	1	impostor	impostor	(tabulate (length xs) (lambda (v1) (at xs 1)))	nil
+selectors	trace	51	grid-closed	closed	0	1	impostor	impostor	(tabulate (length xs) (lambda (v1) (at xs 1)))	nil
+selectors	trace	55	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	trace	59	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	trace	63	grid-closed	closed	0	1	impostor	impostor	(tabulate (length xs) (lambda (v1) (at xs 1)))	nil
+selectors	trace	67	grid-closed	closed	0	1	impostor	unsolved	(scan (at xs 0) (lambda (v1 v2) (if (= v1 (+ v2 v2)) v2 v1)) xs)	nil
+selectors	trace	81	grid-closed	closed	0	1	impostor	impostor	(tabulate (length xs) (lambda (v1) (at xs 0)))	nil
+selectors	trace	97	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 (- v2 1)) v1 v2)) xs)	nil
+selectors	trace	99	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	nil
+selectors	trace	101	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	nil
+selectors	trace	103	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+selectors	trace	107	grid-closed	closed	0	1	impostor	impostor	(scan 0 (lambda (v1 v2) (if (< v2 1) v1 v2)) xs)	nil
+selectors	trace	111	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v2 v1)) xs)	nil
+selectors	trace	117	grid-closed	closed	0	1	impostor	impostor	(scan 0 (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	nil
+selectors	trace	121	grid-closed	closed	0	1	impostor	impostor	(scan 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) (+ v2 (/ 0 v2)) v1)) xs)	nil
+selectors	trace	125	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 (* v1 v2)) v1 v2)) xs)	nil
+selectors	last	2	grid-wide	new-piece	0	0	impostor	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 v2) v1 v2)) xs)	(0 (if (< v1 v2) v1 v2))
+selectors	last	8	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (= v1 (* v1 v2)) v2 v1)) xs)	nil
+selectors	last	12	grid-closed	closed	1	1	sound	sound	(fold 1 (lambda (v1 v2) (if (= v1 0) v1 v2)) xs)	nil
+selectors	last	20	grid-closed	closed	1	1	sound	solved-with-residual	(fold (at xs 0) (lambda (v1 v2) (if (= v2 (- v1 v2)) v2 v1)) xs)	nil
+selectors	last	22	grid-closed	closed	1	1	impostor	impostor	(at xs 0)	nil
+selectors	last	24	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	last	26	grid-closed	closed	1	1	sound	sound	(at xs (fold 0 (lambda (v1 v2) v2) (where (length xs) (lambda (v1) (< (at xs v1) 0)))))	nil
+selectors	last	32	grid-closed	closed	1	1	sound	sound	(fold (at xs 0) (lambda (v1 v2) (if (< v1 (* v2 v2)) v1 v2)) xs)	nil
+selectors	last	36	grid-closed	closed	1	1	sound	sound	(fold (at xs 1) (lambda (v1 v2) (if (= v2 (+ v1 1)) v2 v1)) xs)	nil
+selectors	last	46	grid-closed	closed	1	1	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold (at xs 1) (lambda (v1 v2) (if (< v1 (- 1 v2)) v2 v1)) xs)	nil
+selectors	last	54	grid-closed	closed	1	1	sound	sound	(fold (at xs 1) (lambda (v1 v2) (if (< v1 (* v1 v2)) v2 v1)) xs)	nil
+selectors	last	58	grid-closed	closed	1	1	sound	sound	(fold (at xs 1) (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	nil
+selectors	last	60	grid-closed	closed	0	1	impostor	impostor	(at xs (fold 0 (lambda (v1 v2) v2) (where (length xs) (lambda (v1) (< (at xs v1) 0)))))	nil
+selectors	last	64	grid-closed	closed	1	1	sound	sound	(fold (at xs 1) (lambda (v1 v2) (if (< v2 (* v1 v2)) v2 v1)) xs)	nil
+selectors	last	70	grid-closed	closed	1	1	sound	impostor	(fold (at xs 0) (lambda (v1 v2) (if (< v1 0) v1 v2)) xs)	nil
+selectors	last	74	grid-closed	closed	0	1	impostor	impostor	(fold (at xs 0) (lambda (v1 v2) (if (< v1 0) v1 v2)) xs)	nil
+selectors	last	76	root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< 1 v1) v1 v2)) xs)	(0 (if (< 1 v1) v1 v2))
+selectors	last	76	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< 1 v1) v1 v2)) xs)	(0 (if (< 1 v1) v1 v2))
+selectors	last	76	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< 1 v1) v1 v2)) xs)	(0 (if (< 1 v1) v1 v2))
+selectors	last	76	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< 1 v1) v1 v2)) xs)	(0 (if (< 1 v1) v1 v2))
+selectors	last	82	grid-closed	closed	0	1	impostor	impostor	(at xs (fold 0 (lambda (v1 v2) v2) (where (length xs) (lambda (v1) (< (at xs v1) 0)))))	nil
+selectors	last	84	grid-closed	closed	0	1	impostor	impostor	(at xs (fold 0 (lambda (v1 v2) v2) (where (length xs) (lambda (v1) (< (at xs v1) 0)))))	nil
+selectors	last	92	root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	92	grid-root	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	92	grid-first	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	92	grid-wide	literal	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) v2) xs)	(0 v2)
+selectors	last	92	grid-closed	closed	0	1	impostor	impostor	(fold 1 (lambda (v1 v2) v2) xs)	nil
+selectors	last	100	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	(0 (if (< v2 0) v2 v1))
+selectors	last	100	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	(0 (if (< v2 0) v2 v1))
+selectors	last	100	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	(0 (if (< v2 0) v2 v1))
+selectors	last	100	grid-wide	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	(0 (if (< v2 0) v2 v1))
+selectors	last	102	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 0 v2)) v1 v2)) xs)	(0 (if (< v1 (- 0 v2)) v1 v2))
+selectors	last	102	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 0 v2)) v1 v2)) xs)	(0 (if (< v1 (- 0 v2)) v1 v2))
+selectors	last	102	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v1 (- 0 v2)) v1 v2)) xs)	(0 (if (< v1 (- 0 v2)) v1 v2))
+selectors	last	104	grid-closed	closed	1	1	sound	impostor	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	last	106	root	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	(0 (if (< v2 v1) v1 v2))
+selectors	last	106	grid-root	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	(0 (if (< v2 v1) v1 v2))
+selectors	last	106	grid-first	literal	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	(0 (if (< v2 v1) v1 v2))
+selectors	last	106	grid-wide	new-piece	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v1 v2) v2 v1)) xs)	(0 (if (< v1 v2) v2 v1))
+selectors	last	106	grid-closed	closed	1	1	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 v1) v1 v2)) xs)	nil
+selectors	last	108	root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< (* v1 v1) v2) 0 v2)) xs)	(0 (if (< (* v1 v1) v2) 0 v2))
+selectors	last	108	grid-root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< (* v1 v1) v2) 0 v2)) xs)	(0 (if (< (* v1 v1) v2) 0 v2))
+selectors	last	110	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	last	112	root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 1)) v2 v1)) xs)	(0 (if (< v2 (- v1 1)) v2 v1))
+selectors	last	112	grid-root	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 1)) v2 v1)) xs)	(0 (if (< v2 (- v1 1)) v2 v1))
+selectors	last	112	grid-first	new-piece	0	0	sound	unsolved	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 1)) v2 v1)) xs)	(0 (if (< v2 (- v1 1)) v2 v1))
+selectors	last	114	root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	114	grid-root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	114	grid-first	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) v2 v1)) xs)	(0 (if (< v2 (- v1 v2)) v2 v1))
+selectors	last	116	grid-closed	closed	0	1	impostor	impostor	(fold 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	last	118	root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (+ v1 v1)) v2 v1)) xs)	(0 (if (< v2 (+ v1 v1)) v2 v1))
+selectors	last	118	grid-root	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (+ v1 v1)) v2 v1)) xs)	(0 (if (< v2 (+ v1 v1)) v2 v1))
+selectors	last	118	grid-first	new-piece	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (+ v1 v1)) v2 v1)) xs)	(0 (if (< v2 (+ v1 v1)) v2 v1))
+selectors	last	120	root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< (* v1 v1) v2) 0 v2)) xs)	(0 (if (< (* v1 v1) v2) 0 v2))
+selectors	last	120	grid-root	new-piece	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< (* v1 v1) v2) 0 v2)) xs)	(0 (if (< (* v1 v1) v2) 0 v2))
+selectors	last	122	root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ v1 (/ 1 v2)) v2)) xs)	(0 (try (/ v1 (/ 1 v2)) v2))
+selectors	last	122	grid-root	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ v1 (/ 1 v2)) v2)) xs)	(0 (try (/ v1 (/ 1 v2)) v2))
+selectors	last	122	grid-first	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ v1 (/ 1 v2)) v2)) xs)	(0 (try (/ v1 (/ 1 v2)) v2))
+selectors	last	122	grid-wide	new-piece	0	0	impostor	impostor	(fold 0 (lambda (v1 v2) (try (/ v1 (/ 1 v2)) v2)) xs)	(0 (try (/ v1 (/ 1 v2)) v2))
+selectors	last	126	root	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	126	grid-root	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	126	grid-first	combined	0	0	underdetermined-with-a-fit	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	(0 (if (< v2 (* v1 v1)) v1 v2))
+selectors	last	128	root	combined	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 1 (+ v1 v2)) v1 v2)) xs)	(0 (if (< 1 (+ v1 v2)) v1 v2))
+selectors	last	128	grid-root	combined	0	0	sound	underdetermined-with-a-fit	(fold 0 (lambda (v1 v2) (if (< 1 (+ v1 v2)) v1 v2)) xs)	(0 (if (< 1 (+ v1 v2)) v1 v2))
+selectors	trace	2	grid-closed	closed	0	1	impostor	impostor	(scan (at xs 0) (lambda (v1 v2) (if (< v2 v1) v2 v1)) xs)	nil
+selectors	trace	8	grid-closed	closed	1	1	sound	unsolved	(scan 0 (lambda (v1 v2) (if (= v1 (* v1 v2)) v2 v1)) xs)	nil
+selectors	trace	12	grid-closed	closed	1	1	sound	sound	(scan 1 (lambda (v1 v2) (if (= v1 0) v1 v2)) xs)	nil
+selectors	trace	20	grid-closed	closed	1	1	sound	unsolved	(scan (at xs 0) (lambda (v1 v2) (if (= v1 (+ v2 v2)) v2 v1)) xs)	nil
+selectors	trace	22	grid-closed	closed	1	1	impostor	impostor	(tabulate (length xs) (lambda (v1) (at xs 0)))	nil
+selectors	trace	24	grid-closed	closed	1	1	sound	sound	(scan (at xs 0) (lambda (v1 v2) (if (= v2 0) v2 v1)) xs)	nil
+selectors	trace	26	grid-closed	closed	1	1	sound	sound	(scan (at xs 0) (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	nil
+selectors	trace	28	grid-closed	closed	1	1	sound	sound	(scan (at xs 0) (lambda (v1 v2) (if (< v2 (- v1 1)) v1 v2)) xs)	nil
+selectors	trace	34	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (< v2 0) v1 v2)) xs)	nil
+selectors	trace	36	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (= v1 (- v2 1)) v2 v1)) xs)	nil
+selectors	trace	54	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (< v1 (* v1 v2)) (+ v2 (/ 0 v1)) v1)) xs)	nil
+selectors	trace	58	grid-closed	closed	1	1	sound	unsolved	(scan (at xs 1) (lambda (v1 v2) (if (< v2 (* v1 v1)) v1 v2)) xs)	nil
+selectors	trace	64	grid-closed	closed	1	1	sound	sound	(scan (at xs 1) (lambda (v1 v2) (if (< v2 (* v1 v2)) (+ v2 (/ 0 v2)) v1)) xs)	nil
+selectors	trace	70	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 0) v1 v2)) xs)	nil
+selectors	trace	82	grid-closed	closed	0	1	impostor	impostor	(scan (at xs 0) (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	nil
+selectors	trace	88	grid-closed	closed	0	1	impostor	impostor	(scan (length xs) (lambda (v1 v2) (if (< v1 (length xs)) v1 v2)) xs)	nil
+selectors	trace	100	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) xs)	nil
+selectors	trace	102	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 (- 0 v2)) v1 v2)) xs)	nil
+selectors	trace	104	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 1) v2 v1)) xs)	nil
+selectors	trace	106	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v1 v2) v2 v1)) xs)	nil
+selectors	trace	112	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< v2 (- v1 1)) v2 v1)) xs)	nil
+selectors	trace	114	grid-closed	closed	1	1	sound	impostor	(scan 0 (lambda (v1 v2) (if (< v2 (- v1 v2)) (+ v2 (/ 0 v2)) v1)) xs)	nil
+selectors	trace	116	grid-closed	closed	0	1	impostor	impostor	(scan 0 (lambda (v1 v2) (if (< v1 (- 1 v2)) v2 v1)) xs)	nil
+selectors	trace	128	grid-closed	closed	1	1	sound	sound	(scan 0 (lambda (v1 v2) (if (< 1 (+ v1 v2)) v1 v2)) xs)	nil

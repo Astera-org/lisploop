@@ -1,0 +1,37 @@
+Exact costs and grammar sizes compared on 160 bounds
+:small 1000000 nil :unsolved 1000000 nil nil
+nil
+:small 1000000 :feedback :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:small 1000000 t :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:small 5000000 nil :unsolved 5000000 nil nil
+nil
+:small 5000000 :feedback :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:small 5000000 t :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:small 20000000 nil :unsolved 20000000 nil nil
+nil
+:small 20000000 :feedback :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:small 20000000 t :solved 187857 :fold (fold 0 (lambda (v0 v1) (+ (/ (+ v0 1) (length xs)) v1)) xs)
+((:hit . 1) (:fit . 1) (:opened . 1) (:tested . 427) (:paid . 174781) (:next . 7))
+:ordinary 1000000 nil :unsolved 1000000 nil nil
+nil
+:ordinary 1000000 :feedback :unsolved 1000000 nil nil
+((:opened . 1) (:tested . 432) (:paid . 94559) (:next . 5))
+:ordinary 1000000 t :unsolved 1000000 nil nil
+((:opened . 1) (:tested . 432) (:paid . 94559) (:next . 5))
+:ordinary 5000000 nil :unsolved 5000000 nil nil
+nil
+:ordinary 5000000 :feedback :unsolved 5000000 nil nil
+((:opened . 1) (:tested . 821) (:paid . 246430) (:next . 6))
+:ordinary 5000000 t :unsolved 5000000 nil nil
+((:opened . 1) (:tested . 821) (:paid . 246430) (:next . 6))
+:ordinary 20000000 nil :unsolved 20000000 nil nil
+nil
+:ordinary 20000000 :feedback :unsolved 20000000 nil nil
+((:opened . 1) (:tested . 3938) (:paid . 1422904) (:next . 7))
+:ordinary 20000000 t :unsolved 20000000 nil nil
+((:opened . 1) (:tested . 3938) (:paid . 1422904) (:next . 7))

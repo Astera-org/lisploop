@@ -1,0 +1,1 @@
+274 runs, 84 acquisition/activation records. All non-clock fields agree.

@@ -1,0 +1,3 @@
+solve complete after 48.1s
+check complete after 53.5s
+{'n': 200, 'counts': Counter({'unsolved': 178, 'sound': 13, 'ambiguous-fit': 5, 'impostor': 4}), 'winners': Counter({'coordinate': 10, 'tabulate': 3}), 'search': 3451905502, 'charged': 3462115464, 'judge': 582530, 'cpu': 161.800888, 'sha256': '2582c778d0c87304a2c51036d2a77c1670446834a1650b2c65ddd69b7596d0e7', 'wall': 53.534434619999956}

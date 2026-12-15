@@ -1,0 +1,97 @@
+id	status	verdict	search	verify	paid	judge	cpu	winner	program	source	rival	plans	opened	sides	started	tested	closed	callback	context	held	offered	cutoff	unsupported	interrupted	excluded	names
+0	unsolved	miss	10000000	0	10000000	0	1.85339d0	nil	nil	nil	0	4	4	0	0	0	0	1764	0	0	0	0	0	0	0	
+1	unsolved	miss	10000000	0	10000000	0	2.774274d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+2	unsolved	miss	10000000	0	10000000	0	1.739756d0	nil	nil	nil	0	4	4	0	0	0	0	1599	0	0	0	0	0	0	0	
+3	solved	checked	197214	69262	266476	2683	0.02404d0	hof	(hof_19 (lambda (v0) (+ (+ v0 v0) (+ v0 (- v0 1)))) xs)	nil	0	4	4	0	0	2	2	29138	0	0	0	0	0	0	6	
+4	solved	checked	17333	6531	23864	1979	0.00347d0	hof	(hof_19 (lambda (v0) (if (< 1 v0) 1 v0)) xs)	nil	0	4	4	0	0	4	4	6132	0	0	0	0	0	0	0	
+5	solved	checked	18880	7143	26023	2154	0.003335d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (- 0 v0) 0)) xs)	nil	0	4	4	0	0	8	8	9582	0	0	0	1	0	0	30	
+6	solved	checked	3818	5649	9467	850	0.001352d0	scan	(scan v0 (lambda (v1 v2) (+ v1 v2)) xs)	nil	0	4	4	0	0	0	0	1369	0	0	0	0	0	0	0	
+7	solved	checked	1927726	19800	1947526	1554	0.20453d0	scan	(scan v0 (lambda (v1 v2) (mod (+ v1 v2) (+ 1 1))) xs)	nil	0	4	4	0	0	0	0	1517	0	0	0	0	0	0	0	
+8	unsolved	miss	10000000	0	10000000	0	2.239351d0	leaf	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+9	solved	checked	573103	4044	577147	1202	0.106416d0	fold	(fold v0 (lambda (v1 v2) (- 0 (* v1 v2))) xs)	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+10	unsolved	miss	10000000	0	10000000	0	2.882384d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+11	underdetermined	miss	2370500	18062	2388562	0	0.329874d0	hof	(hof_19 (lambda (v0) (if (< 0 v0) (mod 1 v0) (mod v0 (+ 1 (+ 1 1))))) xs)	nil	1	4	4	0	0	60	60	771514	0	0	0	1	0	0	207	
+12	solved	checked	220227	22295	242522	2295	0.031956d0	hof	(hof_19 (lambda (v0) (if (< 1 v0) (+ v0 (- v0 1)) v0)) xs)	nil	0	4	4	0	0	58	58	81188	0	0	0	0	0	0	24	
+13	solved	checked	18556	7169	25725	2150	0.004575d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (- 0 v0) 1)) xs)	nil	0	4	4	0	0	17	17	8989	0	0	0	0	0	0	4	
+14	solved	checked	213977	50700	264677	2683	0.03216d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (/ 0 (/ 1 v0)) (mod v0 (+ 1 1)))) xs)	nil	0	4	4	0	0	30	30	102598	0	0	0	0	0	0	105	
+15	unsolved	miss	10000000	0	10000000	0	1.450297d0	nil	nil	nil	0	4	4	0	0	0	0	1410	0	0	0	0	0	0	0	
+16	unsolved	miss	10000000	0	10000000	0	2.589046d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+17	unsolved	miss	10000000	0	10000000	0	1.238758d0	nil	nil	nil	0	4	4	0	0	0	0	1365	0	0	0	0	0	0	0	
+18	unsolved	miss	10000000	0	10000000	0	2.333589d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+19	solved	checked	18439	15299	33738	2331	0.003974d0	hof	(hof_19 (lambda (v0) (* (+ v0 1) (+ v0 1))) xs)	nil	0	4	4	0	0	1	1	5365	0	0	0	0	0	0	12	
+20	solved	checked	4582269	23026	4605295	2331	0.236484d0	hof	(hof_19 (lambda (v0) (- 2 (mod v0 (+ 1 2)))) xs)	nil	0	4	4	0	0	33	33	148080	0	0	0	0	0	0	5	
+21	solved	checked	8427	19243	27670	1979	0.002324d0	hof	(hof_19 (lambda (v0) (- v0 (* v0 v0))) xs)	nil	0	4	4	0	0	2	2	3183	0	0	0	0	0	0	0	
+22	solved	checked	53439	2833	56272	850	0.007541d0	fold	(fold 1 (lambda (v1 v2) (+ v1 v2)) xs)	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+23	solved	checked	17480	7113	24593	2156	0.003986d0	hof	(hof_19 (lambda (v0) (if (< v0 1) 0 (- 0 v0))) xs)	nil	0	4	4	0	0	1	1	9443	0	0	0	1	0	0	5	
+24	solved	checked	39647	4004	43651	1202	0.005143d0	scan	(scan v0 (lambda (v1 v2) (+ (- v2 v1) -2)) xs)	nil	0	4	4	0	0	0	0	1477	0	0	0	0	0	0	0	
+25	unsolved	miss	10000000	0	10000000	0	2.60831d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+26	solved	checked	387820	17634	405454	2683	0.047435d0	callback	(hof_19 (lambda (v0) (+ v0 (* v0 (if (< 0 v0) 1 v0)))) xs)	nil	0	4	4	0	0	28	27	118764	0	1	0	0	0	0	44	
+27	solved	checked	171365	17333	188698	2683	0.023533d0	callback	(hof_19 (lambda (v0) (- v0 (* (+ v0 1) (+ v0 1)))) xs)	nil	0	4	4	0	0	3	2	60251	0	1	0	0	0	0	40	
+28	unsolved	miss	10000000	0	10000000	0	2.521397d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+29	solved	checked	17578	15314	32892	2331	0.004346d0	hof	(hof_19 (lambda (v0) (* (- v0 1) (- v0 1))) xs)	nil	0	4	4	0	0	0	0	8770	0	0	0	0	0	0	0	
+30	solved	checked	944193	31584	975777	3387	0.109763d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) 1) (- (mod (at xs v0) (- (at xs v0) 1)) 1) (- (at xs v0) (mod (at xs v0) (+ 1 1))))))	nil	0	4	4	0	0	40	40	141952	0	0	0	0	0	0	33	
+31	unsolved	miss	10000000	0	10000000	0	2.640766d0	leaf	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+32	unsolved	miss	10000000	0	10000000	0	2.831972d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+33	unsolved	miss	10000000	0	10000000	0	2.308915d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+34	solved	checked	221393	61441	282834	2683	0.046005d0	hof	(hof_19 (lambda (v0) (- (- 0 v0) (+ v0 (+ v0 1)))) xs)	nil	0	4	4	0	0	0	0	39089	0	0	0	0	0	0	0	
+35	unsolved	miss	10000000	0	10000000	0	2.551008d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+36	unsolved	miss	10000000	0	10000000	0	1.529571d0	nil	nil	nil	0	4	4	0	0	0	0	1410	0	0	0	0	0	0	0	
+37	unsolved	miss	10000000	0	10000000	0	1.485349d0	nil	nil	nil	0	4	4	0	0	3	3	2338934	0	0	0	0	0	0	552	
+38	solved	checked	7601965	20165	7622130	3035	1.144732d0	callback	(hof_19 (lambda (v0) (- 0 (try (mod v0 (mod v0 (- 1 v0))) 0))) xs)	nil	0	4	4	0	0	261	260	1423556	0	1	0	0	0	0	121	
+39	unsolved	miss	10000000	0	10000000	0	2.420828d0	leaf	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+40	solved	checked	3626013	16022	3642035	1627	0.365201d0	scan	(scan (- v0 1) (lambda (v1 v2) (+ (+ v1 (- v1 v2)) 1)) xs)	nil	0	4	4	0	0	0	0	1518	0	0	0	0	0	0	0	
+41	solved	checked	18132	7110	25242	2166	0.004559d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (+ v0 v0) 0)) xs)	nil	0	4	4	0	0	5	5	9698	0	0	0	1	0	0	3	
+42	unsolved	miss	10000000	0	10000000	0	2.641139d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+43	unsolved	miss	10000000	0	10000000	0	1.519068d0	nil	nil	nil	0	4	4	0	0	2	2	1451600	0	0	0	0	0	0	80	
+44	unsolved	miss	10000000	0	10000000	0	1.595348d0	nil	nil	nil	0	4	4	0	0	6	6	631615	0	0	0	0	0	0	141	
+45	unsolved	miss	10000000	0	10000000	0	1.705236d0	nil	nil	nil	0	4	4	0	0	0	0	1300	0	0	0	0	0	0	0	
+46	solved	checked	1075613	29203	1104816	3011	0.146006d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) 1) (at xs v0) (* (at xs v0) (+ (at xs v0) (+ (at xs v0) (at xs v0)))))))	nil	0	4	4	0	0	2	2	171758	0	0	0	0	0	0	95	
+47	solved	checked	892089	36150	928239	2803	0.135748d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) 1) 0 (+ (at xs v0) (+ (at xs v0) (+ (at xs v0) (at xs v0)))))))	nil	0	4	4	0	0	4	4	105623	0	0	0	0	0	0	84	
+48	unsolved	miss	10000000	0	10000000	0	1.896099d0	nil	nil	nil	0	4	4	0	0	0	0	1441	0	0	0	0	0	0	0	
+49	unsolved	miss	10000000	0	10000000	0	2.899709d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+50	unsolved	miss	10000000	0	10000000	0	2.469009d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+51	solved	checked	210588	15220	225808	2317	0.021616d0	hof	(hof_19 (lambda (v0) (if (< v0 1) v0 (+ v0 (+ v0 v0)))) xs)	nil	0	4	4	0	0	2	2	115570	0	0	0	0	0	0	26	
+52	unsolved	miss	10000000	0	10000000	0	2.332292d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+53	unsolved	miss	10000000	0	10000000	0	2.519458d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+54	unsolved	miss	10000000	0	10000000	0	2.391025d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+55	unsolved	miss	10000000	0	10000000	0	2.80826d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+56	solved	checked	85097	5209	90306	1554	0.013833d0	scan	(scan v0 (lambda (v1 v2) (if (< 1 v2) (- 1 v1) (- v2 v1))) xs)	nil	0	4	4	0	0	0	0	1528	0	0	0	0	0	0	0	
+57	solved	wrong	2420292	56671	2476963	425	0.408881d0	hof	(hof_19 (lambda (v0) (if (< 0 v0) (+ v0 (+ v0 1)) (- 0 (+ v0 (+ v0 1))))) xs)	nil	0	4	4	0	0	38	38	884113	0	0	0	1	0	0	52	
+58	unsolved	miss	10000000	0	10000000	0	2.480725d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+59	solved	checked	305	4275	4580	1275	7.99d-4	leaf	(tabulate (length xs) (lambda (v0) (+ (at xs v0) 2)))	nil	0	0	0	0	0	0	0	15	0	0	0	1	0	0	0	
+60	unsolved	miss	10000000	0	10000000	0	1.589577d0	nil	nil	nil	0	4	4	0	0	360	360	2499947	0	0	0	1	0	0	712	
+61	solved	checked	17824	7209	25033	2154	0.003352d0	hof	(hof_19 (lambda (v0) (if (< 0 v0) 1 (+ v0 v0))) xs)	nil	0	4	4	0	0	4	4	9227	0	0	0	0	0	0	31	
+62	unsolved	miss	10000000	0	10000000	0	2.201018d0	nil	nil	nil	0	4	4	0	0	0	0	1344	0	0	0	0	0	0	0	
+63	unsolved	miss	10000000	0	10000000	0	2.599492d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+64	unsolved	miss	10000000	0	10000000	0	1.408761d0	nil	nil	nil	0	4	4	0	0	0	0	1406	0	0	0	0	0	0	0	
+65	solved	checked	305	4257	4562	1275	8.21d-4	leaf	(tabulate (length xs) (lambda (v0) (+ (at xs v0) 1)))	nil	0	0	0	0	0	0	0	15	0	0	0	1	0	0	0	
+66	solved	checked	1213593	10765	1224358	3051	0.159171d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) 0) (- (mod 1 (at xs v0)) 1) (- (at xs v0) (mod (at xs v0) (+ 1 1))))))	nil	0	4	4	0	0	86	86	249379	0	0	0	0	0	0	169	
+67	solved	checked	11012	12843	23855	1979	0.003361d0	hof	(hof_19 (lambda (v0) (mod v0 (+ -1 -1))) xs)	nil	0	4	4	0	0	3	3	3937	0	0	0	0	0	0	0	
+68	unsolved	miss	10000000	0	10000000	0	2.34441d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+69	unsolved	miss	10000000	0	10000000	0	1.584931d0	nil	nil	nil	0	4	4	0	0	0	0	1561	0	0	0	0	0	0	0	
+70	unsolved	miss	10000000	0	10000000	0	2.244493d0	nil	nil	nil	0	4	4	0	0	0	0	1494	0	0	0	0	0	0	0	
+71	unsolved	miss	10000000	0	10000000	0	2.161446d0	nil	nil	nil	0	4	4	0	0	0	0	1748	0	0	0	0	0	0	0	
+72	unsolved	miss	10000000	0	10000000	0	2.631468d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+73	unsolved	miss	10000000	0	10000000	0	2.636756d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+74	solved	checked	18610	7101	25711	2171	0.004805d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (+ v0 v0) v0)) xs)	nil	0	4	4	0	0	4	4	9915	0	0	0	1	0	0	1	
+75	unsolved	miss	10000000	0	10000000	0	2.369713d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+76	solved	checked	18376	7815	26191	2331	0.004989d0	hof	(hof_19 (lambda (v0) (if (< 0 v0) (- v0 1) (- 1 v0))) xs)	nil	0	4	4	0	0	6	6	7254	0	0	0	0	0	0	1	
+77	solved	checked	3936	5385	9321	1627	0.001475d0	hof	(hof_19 (lambda (v0) (- 1 v0)) xs)	nil	0	4	4	0	0	1	1	1567	0	0	0	0	0	0	3	
+78	solved	checked	7586	6549	14135	1979	0.00192d0	hof	(hof_19 (lambda (v0) (+ (+ v0 v0) 1)) xs)	nil	0	4	4	0	0	0	0	3204	0	0	0	0	0	0	0	
+79	solved	checked	200678	17721	218399	2683	0.028207d0	hof	(hof_19 (lambda (v0) (+ (+ v0 v0) (mod v0 (+ 1 1)))) xs)	nil	0	4	4	0	0	17	17	47662	0	0	0	0	0	0	5	
+80	solved	checked	18166	15223	33389	2317	0.004633d0	hof	(hof_19 (lambda (v0) (if (= v0 0) 1 (* v0 v0))) xs)	nil	0	4	4	0	0	3	3	7612	0	0	0	0	0	0	0	
+81	solved	checked	18688	7095	25783	2162	0.00467d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (* v0 v0) 0)) xs)	nil	0	4	4	0	0	1	1	9892	0	0	0	1	0	0	9	
+82	unsolved	miss	10000000	0	10000000	0	3.003958d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+83	unsolved	miss	10000000	0	10000000	0	2.417976d0	leaf	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+84	solved	checked	12983	12886	25869	1979	0.003793d0	hof	(hof_19 (lambda (v0) (* (+ v0 1) -3)) xs)	nil	0	4	4	0	0	1	1	4167	0	0	0	0	0	0	0	
+85	solved	checked	18546	7254	25800	2155	0.004656d0	hof	(hof_19 (lambda (v0) (if (< v0 1) (- 0 v0) 1)) xs)	nil	0	4	4	0	0	3	3	7652	0	0	0	0	0	0	11	
+86	solved	checked	13624	6535	20159	1979	0.002903d0	hof	(hof_19 (lambda (v0) (* (* v0 v0) 3)) xs)	nil	0	4	4	0	0	0	0	3799	0	0	0	0	0	0	0	
+87	unsolved	miss	10000000	0	10000000	0	1.657145d0	nil	nil	nil	0	4	4	0	0	0	0	1518	0	0	0	0	0	0	0	
+88	unsolved	miss	10000000	0	10000000	0	2.944313d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+89	solved	checked	278142	23221	301363	2347	0.029549d0	hof	(hof_19 (lambda (v0) (if (< 0 v0) 3 (+ v0 (+ 1 1)))) xs)	nil	0	4	4	0	0	3	3	153070	0	0	0	1	0	0	30	
+90	solved	checked	17276	22629	39905	2331	0.004649d0	hof	(hof_19 (lambda (v0) (+ (+ v0 v0) (+ v0 1))) xs)	nil	0	4	4	0	0	1	1	5739	0	0	0	0	0	0	3	
+91	solved	checked	2247840	17678	2265518	2683	0.197735d0	hof	(hof_19 (lambda (v0) (+ (mod v0 (+ 1 (+ 1 1))) -3)) xs)	nil	0	4	4	0	0	2	2	180597	0	0	0	0	0	0	19	
+92	unsolved	miss	10000000	0	10000000	0	1.832673d0	nil	nil	nil	0	4	4	0	0	0	0	1442	0	0	0	0	0	0	0	
+93	unsolved	miss	10000000	0	10000000	0	1.376289d0	nil	nil	nil	0	4	4	0	0	0	0	1300	0	0	0	0	0	0	0	
+94	unsolved	miss	10000000	0	10000000	0	3.072488d0	nil	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	
+95	unsolved	miss	10000000	0	10000000	0	1.651463d0	leaf	nil	nil	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	

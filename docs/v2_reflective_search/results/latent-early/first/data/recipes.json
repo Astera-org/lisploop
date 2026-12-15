@@ -1,0 +1,1817 @@
+[
+  {
+    "id": 0,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "swap",
+    "q": "triple",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "b7d58a6154e9e733cc9e9b69aaefb8dcebe0e20d68a0870307f82fd788a20228",
+    "postscan": false
+  },
+  {
+    "id": 1,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        [
+          "zip",
+          "xs",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "norm",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "ecc9a5237230b0095b5d061eb380921ba07f8dd0017f97ce70df749bbfd24f74",
+    "postscan": false
+  },
+  {
+    "id": 2,
+    "tree": [
+      "left",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "double",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "7a23722a3cceaeb5d4ad58f62d91ef3dc016beac6a2b6aa6977f942bc54982a7",
+    "postscan": false
+  },
+  {
+    "id": 3,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "minus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "c66858cfb1a8dc4c8deba9fec1368f9a241c34db3b8410d5ef680ce84c286298",
+    "postscan": false
+  },
+  {
+    "id": 4,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "triple",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "2a5d31cebbac3fe3575dee7db38b1b27806c4b5df8e0eb59d4b5bbc57e58861a",
+    "postscan": false
+  },
+  {
+    "id": 5,
+    "tree": [
+      "q",
+      [
+        "left",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "reverse",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "c8dcaf0b5d369334381efcbf64a6f9f98abe196af0fe598afd73cc42285eb58b",
+    "postscan": true
+  },
+  {
+    "id": 6,
+    "tree": [
+      "q",
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "reverse",
+    "q": "low",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "76cb08ab9b8275c17add25d784f6a430061cc019e66afa6fdb52dcf9d0350fed",
+    "postscan": false
+  },
+  {
+    "id": 7,
+    "tree": [
+      "point",
+      [
+        "reduce",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "*",
+    "q": "double",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "2a3b651c97b3c34c8f49b3eaa41be6ee8c762590fe32ba674d03dba37456f1b8",
+    "postscan": false
+  },
+  {
+    "id": 8,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "dec",
+    "q": "neg",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "99d799692becd0aeed5939428df6ab317333f53882ec7a13e3e2e3965b8fe05d",
+    "postscan": false
+  },
+  {
+    "id": 9,
+    "tree": [
+      "p",
+      [
+        "q",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "high",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "22ffb300cbe17997b6d945df77d0e82fabaca421ed681536ce22471bba22ac33",
+    "postscan": false
+  },
+  {
+    "id": 10,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "low",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "ddbcb36a15f9d77bf38182668273e1e06205f082b7ceec4e0acb1ba78ea16569",
+    "postscan": false
+  },
+  {
+    "id": 11,
+    "tree": [
+      "p",
+      [
+        "*",
+        [
+          "q",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "reverse",
+    "q": "inc",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "d8a86866fc015a0dfc6c7121b79652caf4daa471f77f38347636d9346e6452e8",
+    "postscan": false
+  },
+  {
+    "id": 12,
+    "tree": [
+      "zip",
+      [
+        "right",
+        [
+          "q",
+          "xs"
+        ]
+      ],
+      "xs"
+    ],
+    "p": "*",
+    "q": "minus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "54e77792a7ce0fcb887e5c54c46ec8574de7f4fc085d67919825dd2d030a45a6",
+    "postscan": false
+  },
+  {
+    "id": 13,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "minus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "460405cf34d029709a78d7756f6defc70ea495aa6bd62661f6f6ba31ba88a290",
+    "postscan": false
+  },
+  {
+    "id": 14,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "high",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "cb46157782249a249f9145a4b2129103906c399de9db988567637d798b9f4fbd",
+    "postscan": false
+  },
+  {
+    "id": 15,
+    "tree": [
+      "*",
+      [
+        "q",
+        "xs"
+      ],
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "mod3",
+    "q": "positive",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "a17230b9e6458761aedada37d5dadcd443b762f1f1e4e519d9b5ec563cfccb9c",
+    "postscan": false
+  },
+  {
+    "id": 16,
+    "tree": [
+      "q",
+      [
+        "right",
+        "xs"
+      ]
+    ],
+    "p": "-",
+    "q": "minus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "975313c16863317cc2055a0f7a60768d17d343af4e9021ef9d83d9e05a00ab3b",
+    "postscan": true
+  },
+  {
+    "id": 17,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "inc",
+    "q": "reverse",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "22cebde6f49d1c3aaba54f0adf423d86a0decdc92f1389df74d4faf60b540310",
+    "postscan": false
+  },
+  {
+    "id": 18,
+    "tree": [
+      "q",
+      [
+        "right",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "double",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "81e704ebff2ee6fe77ea9c1bd9db1a460b3f7592bb59dc27a349e5eec1aa6271",
+    "postscan": true
+  },
+  {
+    "id": 19,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "swap",
+    "q": "inc",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "ec2fdf758be08b9f75a4f00b92f0c619c2bb191955eb8031904ee3dd3f71418a",
+    "postscan": false
+  },
+  {
+    "id": 20,
+    "tree": [
+      "q",
+      [
+        "left",
+        [
+          "zip",
+          "xs",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "min",
+    "q": "complement",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "2698b7f5c76ce272fd3edd53a51e404fe0caeaa456335036c26df911d289e583",
+    "postscan": true
+  },
+  {
+    "id": 21,
+    "tree": [
+      "+",
+      "xs",
+      [
+        "q",
+        [
+          "p",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "bit",
+    "q": "minus2",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "f27ef7c23d6a68383f567cfc5bc2bd72351a0bf2f85df9f1f295d53a376fc97b",
+    "postscan": false
+  },
+  {
+    "id": 22,
+    "tree": [
+      "q",
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "triple",
+    "q": "double",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "7432969a6a3442b1c93ee9bdcd287917ea13411e6642f19ff47d7790bf029d47",
+    "postscan": false
+  },
+  {
+    "id": 23,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "+",
+    "q": "plus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "a7148ce29a6f373f7466282d77d511470d6878a68fd542da5dff1b4b3b68d3ae",
+    "postscan": false
+  },
+  {
+    "id": 24,
+    "tree": [
+      "zip",
+      [
+        "q",
+        "xs"
+      ],
+      "xs"
+    ],
+    "p": "twice",
+    "q": "plus2",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "339d5132549a68bc29b9639e269592347ea41805ffd1a3324b75ad7d1b71d15d",
+    "postscan": false
+  },
+  {
+    "id": 25,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "neg",
+    "q": "double",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "45eae2ca986f7c9a65d60fd07846e941ab05c4aae59693be871020de5e15ad9b",
+    "postscan": false
+  },
+  {
+    "id": 26,
+    "tree": [
+      "point",
+      [
+        "reduce",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "high",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "5c72dab48f47bd3b84c0ca8119b46c3906c069dd460ad969b212aecd66790b6f",
+    "postscan": false
+  },
+  {
+    "id": 27,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        [
+          "zip",
+          "xs",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "*",
+    "q": "complement",
+    "initial": false,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "64049129aaea9da5162914709a85f0c2743fe33985f098fb5818488481b4cdf6",
+    "postscan": false
+  },
+  {
+    "id": 28,
+    "tree": [
+      "q",
+      [
+        "zip",
+        [
+          "left",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "+",
+    "q": "plus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "082f50ff65c1dc396ef4932b940e231839461aed25a52c7560ec0c1a02c302a3",
+    "postscan": false
+  },
+  {
+    "id": 29,
+    "tree": [
+      "point",
+      [
+        "reduce",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "-",
+    "q": "complement",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "b9fd698d7f863566aa0674e87b2b8605cfd94c84e8d8522ccdadce86882b6fec",
+    "postscan": false
+  },
+  {
+    "id": 30,
+    "tree": [
+      "q",
+      [
+        "-",
+        [
+          "p",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "reverse",
+    "q": "double",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "5318363fda4c71b08e2ebf96eedfe1d18ef35717e9e9fb8b153eb7351c0b9208",
+    "postscan": false
+  },
+  {
+    "id": 31,
+    "tree": [
+      "q",
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "minus2",
+    "q": "square",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "6c76497f010827a7040216a3ec4dad0904bdf4d615309d7b49b921c6b6679b30",
+    "postscan": false
+  },
+  {
+    "id": 32,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "+",
+    "q": "bit",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "7930211cc21229640aae984f8bb440116b5ce96262adf866f4c1058515788887",
+    "postscan": false
+  },
+  {
+    "id": 33,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "mod3",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "ff72e1227550fa20fc9fadc7f185e3c84c406e17c6ee3e7a212bfe4e50f9f0e6",
+    "postscan": false
+  },
+  {
+    "id": 34,
+    "tree": [
+      "right",
+      [
+        "left",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "high",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "e250437344a5c8b7b824e71b1b2ad6d1d1f61e599d78738a70a742881049162a",
+    "postscan": false
+  },
+  {
+    "id": 35,
+    "tree": [
+      "point",
+      [
+        "flipped",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "+",
+    "q": "inc",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "101a5f25d3b4b0415dc790913e340a83f26dbb02b2fe543af6c6c3b76ceca97a",
+    "postscan": false
+  },
+  {
+    "id": 36,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "inc",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "fdc9cdb85c50f67a6a6ead31c854ef6dadd82312744646b2e4ec5371f45359bc",
+    "postscan": false
+  },
+  {
+    "id": 37,
+    "tree": [
+      "-",
+      "xs",
+      [
+        "p",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "double",
+    "q": "low",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "e1ed44dd3652beac91c78482393825c113b5a9ad2ace6082da5ada87aca7654e",
+    "postscan": false
+  },
+  {
+    "id": 38,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "zip",
+        "xs",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "inc",
+    "initial": false,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "4141bea7ecf63aa61850916e47fbd71b68b9a93a356e9360bbf5b66b20e93192",
+    "postscan": false
+  },
+  {
+    "id": 39,
+    "tree": [
+      "q",
+      [
+        "q",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "swap",
+    "q": "triple",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "4393f1b59490fafc4af79551a2e4f2ae398da2f3e57082246cf944e2c8a2cdbc",
+    "postscan": false
+  },
+  {
+    "id": 40,
+    "tree": [
+      "q",
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "inc",
+    "q": "complement",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "13784cb7398d4a181e70f5521d2d72e1d3c08aad744a772693baf5e56a92a2e9",
+    "postscan": false
+  },
+  {
+    "id": 41,
+    "tree": [
+      "zip",
+      [
+        "q",
+        [
+          "left",
+          "xs"
+        ]
+      ],
+      "xs"
+    ],
+    "p": "acc",
+    "q": "minus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "94d9c75982057e0129675f607850307f71f453a6296531333f74239b87904e33",
+    "postscan": false
+  },
+  {
+    "id": 42,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "plus2",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "08042dcdbdd29fa9222406474a2809a4c98d6aa6a1af7e024bb6d05a2ec2b838",
+    "postscan": false
+  },
+  {
+    "id": 43,
+    "tree": [
+      "right",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "plus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "9ae1b9fb3f89be2138a230f9fe6049ef770a04b9a1eae74bef35430e8cb1ec64",
+    "postscan": false
+  },
+  {
+    "id": 44,
+    "tree": [
+      "point",
+      [
+        "flipped",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "square",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "95c3d1e09bb32532a22bff9b620fb908e115d2f433658eaa1affef19fb67f611",
+    "postscan": false
+  },
+  {
+    "id": 45,
+    "tree": [
+      "q",
+      [
+        "left",
+        "xs"
+      ]
+    ],
+    "p": "*",
+    "q": "complement",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "1ab19e5848cc2dead05aa0aefefb87d94e16d50d36ca2f4788cc4fe9219f61c0",
+    "postscan": true
+  },
+  {
+    "id": 46,
+    "tree": [
+      "point",
+      [
+        "point",
+        [
+          "reduce",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "positive",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "4b61543d138d8edd1ec01bb86ca89ffc8f127645c4f0d0d98657e0b2614cc5ff",
+    "postscan": false
+  },
+  {
+    "id": 47,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "*",
+    "q": "triple",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "07bc6f269eb579fafb535784bc9292db986705ca792d545c42bd32dce5014950",
+    "postscan": false
+  },
+  {
+    "id": 48,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "min",
+    "q": "bit",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "91bc62cd1197246153257eba139ae3406bebc4d072a80fae1f12a4c6341e3275",
+    "postscan": false
+  },
+  {
+    "id": 49,
+    "tree": [
+      "pair",
+      [
+        "flipped",
+        "xs"
+      ],
+      [
+        "point",
+        "i"
+      ]
+    ],
+    "p": "swap",
+    "q": "complement",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "28872f0dce483288ded99ae78fcbcfe3eef7a5a5ed8e5ef8441b259d9c9ffcbd",
+    "postscan": false
+  },
+  {
+    "id": 50,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "norm",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "a19ea410228028c4a2724235b48a84c39f28e17af94104cc2a6280d807e6477c",
+    "postscan": false
+  },
+  {
+    "id": 51,
+    "tree": [
+      "point",
+      [
+        "flipped",
+        "xs"
+      ]
+    ],
+    "p": "min",
+    "q": "triple",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "8ac3ed91915f7e511dd5ea0eb848fe050c58a5f7f8c9e7c75e51d3fdb8576deb",
+    "postscan": false
+  },
+  {
+    "id": 52,
+    "tree": [
+      "+",
+      "xs",
+      [
+        "p",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "inc",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "9de559795f6b96f873e9c02c3158e3e457505ceac64963f94cf362568cbc1920",
+    "postscan": false
+  },
+  {
+    "id": 53,
+    "tree": [
+      "pair",
+      [
+        "point",
+        "i"
+      ],
+      [
+        "flipped",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "inc",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "f42d5df170e2265a4ec9e22d7a8586c6480aad7de175e941f20a746e751c5df8",
+    "postscan": false
+  },
+  {
+    "id": 54,
+    "tree": [
+      "q",
+      [
+        "zip",
+        "xs",
+        [
+          "right",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "acc",
+    "q": "triple",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "e0b818a29d8fea010f9a341ba113f13c0f5455c47e42993967df10992af9de1c",
+    "postscan": false
+  },
+  {
+    "id": 55,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "twice",
+    "q": "reverse",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "4a9b81806357c8313bfa64cbacdcfac52a6452e867c4557f019f7ab8992a4e0f",
+    "postscan": false
+  },
+  {
+    "id": 56,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "zip",
+        [
+          "q",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "min",
+    "q": "dec",
+    "initial": false,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "acec4982d4563c74582eeff7eb7b4f9617aff46077968a9a36aebda55a50f644",
+    "postscan": false
+  },
+  {
+    "id": 57,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        [
+          "right",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "bit",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "b5e360a023856d1459f017dbdfa864e5e539b739c0d24a1b0928c3c2ddc6dcfe",
+    "postscan": false
+  },
+  {
+    "id": 58,
+    "tree": [
+      "point",
+      [
+        "reduce",
+        [
+          "right",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "*",
+    "q": "complement",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "e3e1f00d8ae7198de9ba9373c17eb071c03cb53826fe99a1aa6add646d415d9f",
+    "postscan": false
+  },
+  {
+    "id": 59,
+    "tree": [
+      "point",
+      [
+        "flipped",
+        "xs"
+      ]
+    ],
+    "p": "+",
+    "q": "mod3",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "2dd43d7e2bbd306c2081df4a0b0863e58f2ba598fcb99e9fb5beedbb5ea7c582",
+    "postscan": false
+  },
+  {
+    "id": 60,
+    "tree": [
+      "q",
+      [
+        "right",
+        "xs"
+      ]
+    ],
+    "p": "acc",
+    "q": "plus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "ab2c6c7610b13d44841e8cbf47e7eb62ac2ab0907353f761cf1266438c801175",
+    "postscan": true
+  },
+  {
+    "id": 61,
+    "tree": [
+      "reduce",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "double",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "31c2ef6956e519cfffd68da133d9091b8a3970abf93f22fefaa2a6adb8472b49",
+    "postscan": false
+  },
+  {
+    "id": 62,
+    "tree": [
+      "left",
+      [
+        "zip",
+        "xs",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "-",
+    "q": "norm",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "c0986ff8f3526ddb7d806c2bca2cdafb25d3d703376b40fca1d5ac1d5108dbcd",
+    "postscan": false
+  },
+  {
+    "id": 63,
+    "tree": [
+      "+",
+      "xs",
+      [
+        "p",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "inc",
+    "q": "bit",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "8553b2d07cc40b7e8f52b58b70e449009cc5ef03f59dfbb283e5b6f75fe3c114",
+    "postscan": false
+  },
+  {
+    "id": 64,
+    "tree": [
+      "pair",
+      [
+        "flipped",
+        [
+          "q",
+          "xs"
+        ]
+      ],
+      "i"
+    ],
+    "p": "-",
+    "q": "square",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "fc4afd188f40c0260eb3a0f80f4bb6db967506b7a343618ff810cfcdda05105f",
+    "postscan": false
+  },
+  {
+    "id": 65,
+    "tree": [
+      "q",
+      [
+        "p",
+        [
+          "+",
+          "xs",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "plus2",
+    "q": "plus2",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "979f34bf3f3e8f3a190d0a3da61cf5ef7767b0be337228dab3b7416242da4001",
+    "postscan": false
+  },
+  {
+    "id": 66,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "minus2",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "cc58761d1e60481cfb59bb4a70ecdd2e2b5d470d51962c1ca4de4b2f6d2db81b",
+    "postscan": false
+  },
+  {
+    "id": 67,
+    "tree": [
+      "left",
+      [
+        "zip",
+        [
+          "q",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "+",
+    "q": "double",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "33e1c48d6392a87fc77c42a392c64caf8241ffc273cfd2e990196e7553244f23",
+    "postscan": false
+  },
+  {
+    "id": 68,
+    "tree": [
+      "right",
+      [
+        "q",
+        [
+          "right",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "*",
+    "q": "inc",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "6968d745b7eac60c6a1ff9cc809dde9db9aa3c81fc8643cc4007718e1b6d5fe6",
+    "postscan": false
+  },
+  {
+    "id": 69,
+    "tree": [
+      "point",
+      [
+        "reduce",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "+",
+    "q": "neg",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "dc172f43f8a7b6e2b5466efa7358bbf5ce12dab27b6a9c0a6c52cfc1acbacb2d",
+    "postscan": false
+  },
+  {
+    "id": 70,
+    "tree": [
+      "q",
+      [
+        "*",
+        [
+          "p",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "mod3",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "fb98a807f76c442ba54b00d08f9f08ba7920ed5720b193b7b9361bd39a298597",
+    "postscan": false
+  },
+  {
+    "id": 71,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "low",
+    "q": "positive",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "60d787e531f26d2ff66d7df6f3ad97867c50361810c1400213e1c89fa96c84d8",
+    "postscan": false
+  },
+  {
+    "id": 72,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "triple",
+    "q": "minus2",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "ae987577c8bbfec168a3badd4e56e1006db5482c711a952646f049f074095d0a",
+    "postscan": false
+  },
+  {
+    "id": 73,
+    "tree": [
+      "p",
+      [
+        "+",
+        [
+          "q",
+          "xs"
+        ],
+        "xs"
+      ]
+    ],
+    "p": "high",
+    "q": "triple",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "660b5f8fe58b7ad753749d16b1778364a3cb64c228b4e4d75c1f88f242a7fcda",
+    "postscan": false
+  },
+  {
+    "id": 74,
+    "tree": [
+      "q",
+      [
+        "p",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "high",
+    "q": "minus2",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "28cd340ad859b4a7f321ee4af6eac140daa0b5014c2c8e4b658cf330053e6c16",
+    "postscan": false
+  },
+  {
+    "id": 75,
+    "tree": [
+      "q",
+      [
+        "q",
+        [
+          "left",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "max",
+    "q": "mod3",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "53d35e6dcdcd3edc081b70a6b77511d5cb8897988e9653eba9ca414ddc052683",
+    "postscan": false
+  },
+  {
+    "id": 76,
+    "tree": [
+      "left",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "+",
+    "q": "plus2",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "36b83b06d1ef0c601b2762b614a235803ea9a49c5efaa872cccda46829296e8c",
+    "postscan": false
+  },
+  {
+    "id": 77,
+    "tree": [
+      "q",
+      [
+        "p",
+        "xs"
+      ]
+    ],
+    "p": "norm",
+    "q": "complement",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "d1fceaa1ba44f307b2a9961138db27d530a606bdd2980fe9698436f6febc665d",
+    "postscan": false
+  },
+  {
+    "id": 78,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "low",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "b223ebe9bd32221b88f7197891c29a0e05aa14e6f249d928d4b3af1954c584af",
+    "postscan": false
+  },
+  {
+    "id": 79,
+    "tree": [
+      "point",
+      [
+        "pair",
+        "i",
+        [
+          "flipped",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "twice",
+    "q": "plus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "fa2b5135420e6a5eba8d22399ef13d75143fe2cf897f1b8f821e9f0b22bdaa7d",
+    "postscan": false
+  },
+  {
+    "id": 80,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "positive",
+    "q": "minus2",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "2a861510bfd93607f8f74a9e7f4b60a9414cf48232490cdfd886ae84c06dcc51",
+    "postscan": false
+  },
+  {
+    "id": 81,
+    "tree": [
+      "q",
+      [
+        "p",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "positive",
+    "q": "dec",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "046fb6b4e5c942be977fe712c021e19332dbaf376f1ca3247fc98cdd154de08c",
+    "postscan": false
+  },
+  {
+    "id": 82,
+    "tree": [
+      "p",
+      [
+        "q",
+        [
+          "p",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "plus2",
+    "q": "triple",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "d589d1ebfcf58ea4758b8a669e84a11aa64496357a4d7cd032d1436cc45e533e",
+    "postscan": false
+  },
+  {
+    "id": 83,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "high",
+    "q": "double",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "cc05701fc850b1cb761fdd1d220f5c8229362cf3096b591f36a4981d528dced8",
+    "postscan": false
+  },
+  {
+    "id": 84,
+    "tree": [
+      "q",
+      [
+        "left",
+        [
+          "right",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "min",
+    "q": "double",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "2bf3bdd476260781fe41cf0ac035748fcb0684156f9216963b5d026fd60d2946",
+    "postscan": true
+  },
+  {
+    "id": 85,
+    "tree": [
+      "q",
+      [
+        "right",
+        "xs"
+      ]
+    ],
+    "p": "min",
+    "q": "positive",
+    "initial": true,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "23b26eb19315818fce5a856071781e5c7a4d58d01947d6d78d65ad729483f3fa",
+    "postscan": true
+  },
+  {
+    "id": 86,
+    "tree": [
+      "right",
+      [
+        "q",
+        [
+          "q",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "-",
+    "q": "inc",
+    "initial": true,
+    "family": "sequence",
+    "cost": 3,
+    "fingerprint": "f6385417af3d536986f5d6ba7b0731d25426094edc94a9c14f0826e41c7ad7bb",
+    "postscan": false
+  },
+  {
+    "id": 87,
+    "tree": [
+      "point",
+      [
+        "flipped",
+        [
+          "zip",
+          "xs",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "acc",
+    "q": "inc",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "12ae7d8d38b851e0fa27a8429905ebcbc77485705e4963da9e329f75eafbc272",
+    "postscan": false
+  },
+  {
+    "id": 88,
+    "tree": [
+      "q",
+      [
+        "+",
+        "xs",
+        [
+          "p",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "high",
+    "q": "norm",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "41d66dd3b2f0f0e3f25adebae6cac9742dd3f4f946e0edc59a2d349675f42c14",
+    "postscan": false
+  },
+  {
+    "id": 89,
+    "tree": [
+      "p",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "complement",
+    "q": "high",
+    "initial": false,
+    "family": "unary",
+    "cost": 2,
+    "fingerprint": "4b1536ef0a5dea5fded2d0fc2bba3c4d26dfc7ccf9e09f63e17dd7111678ec89",
+    "postscan": false
+  },
+  {
+    "id": 90,
+    "tree": [
+      "point",
+      [
+        "pair",
+        [
+          "flipped",
+          "xs"
+        ],
+        "i"
+      ]
+    ],
+    "p": "max",
+    "q": "high",
+    "initial": true,
+    "family": "scalar",
+    "cost": 3,
+    "fingerprint": "6e7c0723b2875caa9c63a62a383253d77554d0cffa31b13ec53da5d0ff1ca575",
+    "postscan": false
+  },
+  {
+    "id": 91,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "swap",
+    "q": "triple",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "f7588cf71caa0c5bfaab3ba197e34d730d3d022977ca7274e862c25c4fa509f3",
+    "postscan": false
+  },
+  {
+    "id": 92,
+    "tree": [
+      "zip",
+      "xs",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "neg",
+    "initial": false,
+    "family": "sequence",
+    "cost": 2,
+    "fingerprint": "59e429ae5f2d8304a6c3bc4e96099c631fbe9d5dbdc3818c5ab5b9b058eed400",
+    "postscan": false
+  },
+  {
+    "id": 93,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "max",
+    "q": "minus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "f95c673c60aac1dd479d9f2c379dbe98070140ba0b6e7fa6081282783a7e7619",
+    "postscan": false
+  },
+  {
+    "id": 94,
+    "tree": [
+      "+",
+      "xs",
+      [
+        "q",
+        [
+          "p",
+          "xs"
+        ]
+      ]
+    ],
+    "p": "norm",
+    "q": "high",
+    "initial": false,
+    "family": "unary",
+    "cost": 3,
+    "fingerprint": "cb5e599b47f67a0f1dd00aa70f6939a25f948311a5b3802b6fa16a15d1ebc70d",
+    "postscan": false
+  },
+  {
+    "id": 95,
+    "tree": [
+      "flipped",
+      [
+        "q",
+        "xs"
+      ]
+    ],
+    "p": "swap",
+    "q": "minus2",
+    "initial": true,
+    "family": "scalar",
+    "cost": 2,
+    "fingerprint": "df719768194ec72c29fc86e6ac9a12604ddf60fd16fc195684237548f28b0239",
+    "postscan": false
+  }
+]

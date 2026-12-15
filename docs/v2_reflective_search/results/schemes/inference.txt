@@ -1,0 +1,29 @@
+Checked 50 discoveries 21 proposals
+selected hof_7 198 168 (12 13 14 15) (:fn ((:fn (?0 ?1) ?2) (:seq ?0) (:seq ?1)) (:seq ?2))
+rest hof_0 137 174 (12 13 14 15) (:fn ((:fn ((:seq ?0) ?1 :int) ?2) (:seq ?1) (:seq ?0)) (:seq ?2))
+rest hof_1 137 174 (12 13 14 15) (:fn ((:fn ((:seq ?0) ?1 :int) ?2) (:seq ?0) (:seq ?1)) (:seq ?2))
+rest hof_8 111 168 (12 14 15) (:fn ((:fn (?0 ?1) ?2) (:seq ?1) (:seq ?0)) (:seq ?2))
+rest hof_13 95 171 (12 13 14 15) (:fn ((:fn ((:seq ?0) (:seq ?1) :int) ?2) (:seq ?0) (:seq ?1)) (:seq ?2))
+selected hof_2 74 142 (7 8 9) (:fn ((:fn (?0 ?0) ?1) (:seq ?0)) (:seq ?1))
+rest hof_3 38 148 (7 8 9) (:fn ((:fn ((:seq ?0) :int ?0) ?1) (:seq ?0)) (:seq ?1))
+rest hof_4 38 148 (7 8 9) (:fn ((:fn ((:seq ?0) ?0 :int) ?1) (:seq ?0)) (:seq ?1))
+selected hof_19 30 67 (0 1 2 3 4 5 6) (:fn ((:fn (?0) :int) (:seq ?0)) (:seq :int))
+rest hof_14 28 171 (12 14 15) (:fn ((:fn ((:seq ?0) (:seq ?1) :int) ?2) (:seq ?1) (:seq ?0)) (:seq ?2))
+selected hof_9 24 88 (17 18 19 20) (:fn ((:fn (?0) :bool) (:seq ?0)) (:seq ?0))
+wider hof_16 18 79 (0 1 2 3 4 5 6) (:fn ((:fn (?0) ?1) (:seq ?0)) (:seq ?1))
+rest hof_6 17 139 (7 8 9) (:fn ((:fn ((:seq ?0) :int :int) ?1) (:seq ?0)) (:seq ?1))
+selected hof_12 16 79 (25 27 28 29 35) (:fn ((:fn (:int) :bool) (:seq ?0)) (:seq ?0))
+rest hof_5 12 135 (7 8 9) (:fn ((:fn ((:seq ?0) ?0 :int) ?1) (:seq ?0)) (:seq ?1))
+rest hof_10 6 117 (7 8 9) (:fn ((:fn ((:seq ?0) :int) ?1) (:seq ?0)) (:seq ?1))
+nil hof_11 -3 93 (17 18 19 20 26) (:fn ((:fn ((:seq ?0) :int) :bool) (:seq ?0)) (:seq ?0))
+nil hof_15 -6 114 (19 20) (:fn ((:fn (:int) :bool) (:seq :int)) (:seq :int))
+nil hof_17 -42 84 (0 1 4 23 24) (:fn ((:fn ((:seq ?0) :int) ?1) (:seq ?0)) (:seq ?1))
+nil hof_18 -45 95 (32 33) (:fn ((:fn (:int :int) :int) (:seq :int)) (:seq :int))
+nil hof_20 -69 103 (23 24) (:fn ((:fn ((:seq ?0) :int :int) ?1) (:seq ?0)) (:seq ?1))
+selected count 5 bits 544
+wider count 6 bits 623
+all count 16 bits 2168
+Applications 79
+Learn #S(ledger :total 85787237 :counts ((:instance . 809731) (:validation . 164163) (:oracle . 75160) (:verify . 360814) (:solve . 84377369)))
+Type #S(ledger :total 4047 :counts ((:inference . 4047)))
+Checks #S(ledger :total 742529 :counts ((:instance . 738500) (:inference . 4029)))

@@ -36,11 +36,11 @@
 (defvar *none* (make-none) "The one cell that holds nothing.")
 (defvar *fuel-out* (make-fuel-out) "The one out-of-fuel cell.")
 
-(defstruct (fnval (:constructor make-fnval (name arity fn)))
-  "A function as a value. NAME identifies it: two function cells are equal when their names are
-EQUAL. A function given as code is named by that code. FN takes ARITY values and returns a value
-or a status."
-  name arity fn)
+(defstruct (fnval (:constructor make-fnval (name arity fn &optional operator)))
+  "A function as a value. Code and environment identify a closure.
+A named operator also carries the precise instance it applies. Two
+definitions can share both name and type but disagree on a call."
+  name arity fn operator)
 
 (defmethod print-object ((n none) stream)
   (format stream "#<none>"))
@@ -72,7 +72,8 @@ or a status."
         ((none-p a) (none-p b))
         ((fault-p a) (fault-p b))
         ((pending-p a) (and (pending-p b) (name= (pending-call a) (pending-call b))))
-        ((fnval-p a) (and (fnval-p b) (name= (fnval-name a) (fnval-name b))))
+        ((fnval-p a) (and (fnval-p b) (eq (fnval-operator a) (fnval-operator b))
+                          (name= (fnval-name a) (fnval-name b))))
         (t nil)))
 
 (defun name= (a b)
@@ -181,7 +182,7 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
 
 (defun value-of-type-p (value type)
   "True when VALUE is a well-formed value of TYPE. Used at the boundary, where rows come in."
-  (declare (notinline term-p term-type space-n))   ; TERM and SPACE are defined after this file
+  (declare (notinline term-p term-type space-n op-args op-res))   ; defined after this file
   (case (type-kind type)
     (:int (integerp value))
     (:bool (typep value 'boolean))
@@ -190,7 +191,12 @@ TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a nu
                (every (lambda (v) (value-of-type-p v (second type))) value)))
     (:tuple (and (listp value) (= (length value) (length (rest type)))
                  (every #'value-of-type-p value (rest type))))
-    (:fn (and (fnval-p value) (= (fnval-arity value) (length (second type)))))
+    (:fn (and (fnval-p value) (= (fnval-arity value) (length (second type)))
+              (let ((op (fnval-operator value)))
+                ;; An opaque input carries only its arity. A named
+                ;; operator must agree at the entire concrete type.
+                (or (null op) (and (equal (second type) (op-args op))
+                                   (equal (third type) (op-res op)))))))
     (:term (and (term-p value) (equal (term-type value) (second type))))
     (:row (and (integerp value) (< -1 value (space-n (second type)))))
     (t nil)))

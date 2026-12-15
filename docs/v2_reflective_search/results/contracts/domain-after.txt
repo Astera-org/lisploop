@@ -1,0 +1,13 @@
+original SOLVED recovered SOLVED support CHECKED
+  domain (= X Y) rectangles NIL
+  domain (= X Y) rectangles NIL
+  domain (= X Y) rectangles NIL
+  checks 16 verify cells incl. generation 8652
+original SOLVED recovered SOLVED support CHECKED
+  domain NIL rectangles (X)
+  domain NIL rectangles (X)
+  domain NIL rectangles (X)
+  checks 16 verify cells incl. generation 426
+invalid given NIL invalid checks NIL -> CHECKED
+invalid given T invalid checks NIL -> Input 13 fails the declared precondition
+invalid given NIL invalid checks T -> Input 13 fails the declared precondition

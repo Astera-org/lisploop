@@ -1,0 +1,11 @@
+arm                          tasks  checked  wrong  other     search cells
+catalog-b1901-h01              480      154      2    324    1,828,223,614   {'checked': 154, 'miss': 324, 'wrong': 2}
+catalog-b2919-h01              480      153      1    326    1,843,089,000   {'checked': 153, 'miss': 326, 'wrong': 1}
+catalog-t1901-h01              480       85      1    394    2,144,008,992   {'checked': 85, 'miss': 394, 'wrong': 1}
+catalog-t2919-h01              480       87      1    392    2,145,231,498   {'checked': 87, 'miss': 392, 'wrong': 1}
+cold                           480       52      6    422    2,151,558,576   {'miss': 422, 'checked': 52, 'wrong': 6}
+flat-b1901-h01                 480       95      1    384    2,023,622,493   {'miss': 384, 'checked': 95, 'wrong': 1}
+pinned                         480      135      2    343    1,875,799,985   {'checked': 135, 'miss': 343, 'wrong': 2}
+solved-b1901-h01               480       53      0    427    2,276,156,939   {'miss': 427, 'checked': 53}
+work-cold                      480       52      6    422    2,152,092,843   {'miss': 422, 'checked': 52, 'wrong': 6}
+work-pinned                    480      135      2    343    1,878,343,658   {'checked': 135, 'miss': 343, 'wrong': 2}

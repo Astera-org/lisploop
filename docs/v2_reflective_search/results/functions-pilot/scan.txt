@@ -1,0 +1,15 @@
+fit 0 search 79738 (scan 0 (lambda (v1 v2) (if (< v2 0) v2 v1)) v0)
+fit 1 search 112093 (scan 0 (lambda (v1 v2) (if (< v2 0) (- 0 v2) v1)) v0)
+fit 2 search 111462 (scan 0 (lambda (v1 v2) (if (< v2 0) (+ v2 1) v1)) v0)
+fit 3 search 107285 (scan 0 (lambda (v1 v2) (if (< v2 0) (- v2 1) v1)) v0)
+fit 4 search 111103 (scan 0 (lambda (v1 v2) (if (< v2 0) (+ v1 v2) v1)) v0)
+fit 5 search 110834 (scan 0 (lambda (v1 v2) (if (< v2 0) (- v1 v2) v1)) v0)
+fit 6 search 116051 (scan 0 (lambda (v1 v2) (if (< v2 0) (- v2 v1) v1)) v0)
+fit 7 search 112118 (scan 0 (lambda (v1 v2) (if (< v2 0) (* v2 v2) v1)) v0)
+fit 8 search 106919 (scan 0 (lambda (v1 v2) (if (< v2 0) (+ v2 v2) v1)) v0)
+acquisition 1021401 judge 3305
+dictionary (:status :complete :candidates 1 :bits 162 :work 10236) total 1031637 definition (scan 0 (lambda (v1 v2) (if (< v2 0) (call arg0 v1 v2) v1)) v0) checks 206
+service cold winner scan search 239988 paid 245470 call 0 judge 6459 program (scan 0 (lambda (v1 v2) (if (< v2 0) (- (length v0) v2) v1)) v0)
+service nil winner scan search 247923 paid 253405 call 0 judge 6459 program (scan 0 (lambda (v1 v2) (if (< v2 0) (- (length v0) v2) v1)) v0)
+service t winner callback search 7355 paid 14145 call 2348 judge 8191 program (lift_0 (lambda (v1 v2) (- (length v0) v2)) v0)
+service branch winner callback search 7390 paid 14180 call 2383 judge 8191 program (lift_0 (lambda (v1 v2) (- (length v0) v2)) v0)

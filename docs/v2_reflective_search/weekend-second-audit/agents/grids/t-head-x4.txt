@@ -1,0 +1,7 @@
+(:place 1 :name task-0001 :verdict :sound :cells 509850 :search 509850 :winner nil :seconds 0.015999 :program "(dec_all (init (running_sum xs)))")
+(:place 102 :name task-0184 :verdict :sound :cells 855666 :search 855666 :winner nil :seconds 0.02 :program "(neg_all (init (running_max xs)))")
+(:place 203 :name task-0350 :verdict :sound :cells 819704 :search 819704 :winner nil :seconds 0.019999 :program "(- (sum (init ys)) (max_el xs))")
+(:place 304 :name task-0522 :verdict :sound :cells 362419 :search 362419 :winner nil :seconds 0.016 :program "(zip_add xs (drop2 ys))")
+(:place 405 :name task-0721 :verdict :sound :cells 95664 :search 95664 :winner nil :seconds 0.004 :program "(- (head xs) (min_el xs))")
+(:place 506 :name task-0903 :verdict :sound :cells 130959 :search 130959 :winner nil :seconds 0.004 :program "(evens_idx (evens_idx xs))")
+(:place 607 :name task-1062 :verdict :sound :cells 334 :search 334 :winner nil :seconds 0.0 :program "(length ys)")

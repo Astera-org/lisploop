@@ -1,0 +1,1 @@
+{'duplicate_or_trivial': 433, 'excluded': 2907, 'large': 74, 'prior_overflow': 4, 'replayed': 3088, 'transfer': 128, 'unchanged': 2, 'validation': 192}

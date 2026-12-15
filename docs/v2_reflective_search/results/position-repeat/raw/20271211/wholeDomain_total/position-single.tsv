@@ -1,0 +1,97 @@
+id	rank	verdict	short	long	judge	method	status	winner	search	paid	positions	arms	sites	gate	residue	cover	size	program	rival
+0	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000215	442895	2002	73861	24144	0	0	0	nil	nil
+1	2	checked	0	0	1417	position-single	solved	select	3861746	3881211	17189	0	0	0	0	0	13.5d0	(gather x (where (length x) (lambda (v0) (< -25 (at (at x v0) 0)))))	nil
+2	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000049	116100	484	7970	4096	0	0	0	nil	nil
+3	2	checked	0	0	37890	position-single	solved	coordinate	117717	744128	57137	1298	47882	1376	0	0	29.25d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= 0 (length (where v1 (lambda (v2) (= (at (at x v0) v2) (at (at x v0) v1)))))) -4 -10)))))	nil
+4	1	checked	0	0	2227	position-single	solved	coordinate	99442	119338	47352	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+5	3	checked	0	0	127727	position-single	solved	coordinate	308044	5001857	152590	2332	125932	5309	0	0	43.75d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (< v0 (fold -1 (lambda (v4 v5) v5) (where (length x) (lambda (v3) (= (at (at (at x v3) v1) v2) (at (at (at x v0) v1) v2)))))) 18 -15)))))))	nil
+6	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000047	112042	462	7542	7246	0	0	0	nil	nil
+7	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000047	156486	462	6052	547	0	0	0	nil	nil
+8	3	checked	0	0	139114	position-single	solved	coordinate	403013	4389392	199794	3025	162757	6122	0	0	50.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (= 1 (length (where (length (at (at x 0) 0)) (lambda (v3) (= (at (at (at x v0) v1) v3) (at (at (at x v0) v1) v2)))))) (at (at (at x v0) v1) v2) 6)))))))	nil
+9	2	checked	0	0	9051	position-single	solved	coordinate	113308	247041	49446	0	0	0	0	0	18.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x (- (length x) (+ v0 1))) v1)))))	nil
+10	3	checked	0	0	145495	position-single	solved	coordinate	315965	5656029	156592	2398	129504	4770	0	0	43.5d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (= 1 (length (where (length (at x 0)) (lambda (v3) (= (at (at (at x v0) v3) v2) (at (at (at x v0) v1) v2)))))) 5 28)))))))	nil
+11	1	wrong	1	11	2545	position-single	solved	coordinate	203577	228387	99011	539	98	0	0	0	21.0d0	(tabulate (length x) (lambda (v0) (if (< 6 (at x v0)) (at x (mod (+ v0 1) (length x))) (at x v0))))	nil
+12	1	wrong	0	11	3110	position-single	solved	aligned	2062499	2110623	7308	0	0	0	0	0	20.25d0	(gather x (where (length x) (lambda (v0) (if (< -13 (at x v0)) (= 0 (at x v0)) (< 0 1)))))	nil
+13	1	checked	0	0	1683	position-single	solved	aligned	387946	402798	7227	0	0	0	0	0	11.5d0	(gather x (where (length x) (lambda (v0) (= -19 (at x v0)))))	nil
+14	1	checked	0	0	32760	position-single	solved	coordinate	24718	166443	10865	429	5703	930	0	0	24.0d0	(tabulate (length x) (lambda (v0) (if (< v0 (fold -1 (lambda (v2 v3) v3) (where (length x) (lambda (v1) (= (at x v1) (at x v0)))))) 23 16)))	nil
+15	1	miss	1	9	4027	position-single	underdetermined	aligned	674927	727484	5584	0	0	0	0	0	20.0d0	(gather x (where (length x) (lambda (v0) (if (< (at x v0) (length x)) (< (at x v0) 0) (< 0 1)))))	(gather x (where (length x) (lambda (v0) (if (< (at x v0) (length x)) (< (at x v0) 1) (< 0 1)))))
+16	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000049	60510	484	88	0	0	0	0	nil	nil
+17	3	wrong	7	12	161242	position-single	solved	coordinate	168786	2418868	83154	1210	53585	19962	0	0	60.75d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (= (length (where v2 (lambda (v3) (= (at (at (at x v0) v1) v3) 4)))) (try (at (where (length (at (at x 0) 0)) (lambda (v3) (= (at (at (at x v0) v1) v3) 4))) 0) (length (at (at x 0) 0)))) 12 23)))))))	nil
+18	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000053	96225	528	6976	3956	0	0	0	nil	nil
+19	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000044	106245	429	5609	4047	0	0	0	nil	nil
+20	2	checked	0	0	10576	position-single	solved	coordinate	383773	580444	189582	0	0	0	0	0	20.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x v0) (- (length (at x 0)) (+ v1 1)))))))	nil
+21	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000254	1249508	1892	102024	52758	0	0	0	nil	nil
+22	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000046	41799	451	82	0	0	0	0	nil	nil
+23	2	checked	0	0	82885	position-single	solved	coordinate	132001	1193483	63882	1298	47936	3490	0	0	37.25d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< v1 (fold -1 (lambda (v3 v4) v4) (where (length (at x 0)) (lambda (v2) (= (at (at x v0) v2) (at (at x v0) v1)))))) (at (at x v0) v1) -11)))))	nil
+24	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000196	23157	0	0	0	0	0	0	nil	nil
+25	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000185	358722	1650	49640	26410	0	0	0	nil	nil
+26	2	checked	0	0	37784	position-single	solved	coordinate	91339	503805	44000	1199	35681	1181	0	0	32.25d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< (length (where v1 (lambda (v2) (= (at (at x v0) v2) (at (at x v0) v1))))) 1) -9 (at (at x v0) v1))))))	nil
+27	1	checked	0	0	16601	position-single	solved	coordinate	20380	128500	7912	484	4732	338	0	0	19.5d0	(tabulate (length x) (lambda (v0) (if (= 0 (length (where v0 (lambda (v1) (= (at x v1) (at x v0)))))) -11 -3)))	nil
+28	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000304	1249575	2354	126728	85661	0	0	0	nil	nil
+29	1	checked	0	0	29071	position-single	solved	coordinate	23037	172027	8714	440	4315	369	0	0	22.0d0	(tabulate (length x) (lambda (v0) (if (< 1 (length (where (length x) (lambda (v1) (= (at x v1) (at x v0)))))) 19 -17)))	nil
+30	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000174	390193	1606	59064	23844	0	0	0	nil	nil
+31	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000163	335265	1419	387	0	0	0	0	nil	nil
+32	2	checked	0	0	98083	position-single	solved	coordinate	203705	1354900	99761	2068	76351	2014	0	0	31.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< 1 (length (where (length x) (lambda (v2) (= (at (at x v2) v1) (at (at x v0) v1)))))) -19 20)))))	nil
+33	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000299	1249601	2255	121851	63994	0	0	0	nil	nil
+34	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000169	323599	1540	420	0	0	0	0	nil	nil
+35	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000045	141575	440	80	0	0	0	0	nil	nil
+36	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000180	318367	1606	438	0	0	0	0	nil	nil
+37	1	wrong	1	0	29	position-single	solved	leaf	15	2338	0	0	0	0	0	0	1.0d0	x	nil
+38	3	checked	0	0	772	position-single	solved	tabulate	494342	522972	352862	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+39	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000348	1249622	2860	153374	59689	0	0	0	nil	nil
+40	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000300	1249660	2442	888	0	0	0	0	nil	nil
+41	2	wrong	6	7	77847	position-single	solved	coordinate	211359	1046038	103501	2101	77656	4389	0	0	30.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< (fold -1 (lambda (v3 v4) v4) (where (length x) (lambda (v2) (= (= (at (at x v2) v1) -2) false)))) v0) 2 30)))))	nil
+42	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000163	433677	1474	54248	30126	0	0	0	nil	nil
+43	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000196	468980	1760	65089	26858	0	0	0	nil	nil
+44	1	wrong	6	8	29271	position-single	solved	coordinate	31780	190330	12497	506	6548	883	0	0	21.75d0	(tabulate (length x) (lambda (v0) (if (< 1 (length (where (length x) (lambda (v1) (= (at x v1) (at x v0)))))) -22 14)))	nil
+45	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000232	1249620	1694	91340	56124	0	0	0	nil	nil
+46	2	checked	0	0	90972	position-single	solved	coordinate	202497	1276528	99342	1969	72441	3254	0	0	32.5d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= v0 (fold -1 (lambda (v3 v4) v4) (where (length x) (lambda (v2) (= (at (at x v2) v1) (at (at x v0) v1)))))) 12 -14)))))	nil
+47	1	checked	0	0	472	position-single	solved	scan	1797	5693	235	0	0	0	0	0	5.25d0	(scan 14 (lambda (v0 v1) v0) x)	nil
+48	1	wrong	3	2	473	position-single	solved	scan	1473	5447	194	0	0	0	0	0	5.5d0	(scan -18 (lambda (v0 v1) v0) x)	nil
+49	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000219	502642	2035	75138	36782	0	0	0	nil	nil
+50	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000293	1249653	2310	840	0	0	0	0	nil	nil
+51	3	checked	0	0	124554	position-single	solved	coordinate	231164	4942275	114349	2024	89188	3998	0	0	47.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (< 1 (length (where (length (at x 0)) (lambda (v3) (= (at (at (at x v0) v3) v2) (at (at (at x v0) v1) v2)))))) (at (at (at x v0) v1) v2) -1)))))))	nil
+52	3	checked	0	0	727	position-single	solved	tabulate	308462	338523	185136	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+53	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000048	153416	473	7721	4379	0	0	0	nil	nil
+54	3	checked	0	0	682	position-single	solved	tabulate	245025	270490	151007	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+55	3	checked	0	0	26159	position-single	solved	coordinate	791123	1536789	394109	0	0	0	0	0	29.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (at (at (at x v0) (- (length (at x 0)) (+ v1 1))) v2)))))))	nil
+56	2	checked	0	0	93019	position-single	solved	coordinate	129375	1042139	62887	1496	45052	2266	0	0	34.25d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (= 1 (length (where (length (at x 0)) (lambda (v2) (= (at (at x v0) v2) (at (at x v0) v1)))))) (at (at x v0) v1) 2)))))	nil
+57	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000201	1249679	1408	76478	68387	0	0	0	nil	nil
+58	1	wrong	1	0	484	position-single	solved	tabulate	603	4812	0	0	0	0	0	0	4.0d0	(tabulate (length x) (lambda (v0) 1))	nil
+59	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000273	1249633	2222	808	0	0	0	0	nil	nil
+60	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000150	317496	1353	41084	16628	0	0	0	nil	nil
+61	3	wrong	0	6	1118	position-single	solved	select	4833548	4865117	29242	0	0	0	0	0	14.0d0	(gather x (where (length x) (lambda (v0) (< v0 (at (at (at x v0) 0) 0)))))	nil
+62	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000203	480844	1859	68626	24126	0	0	0	nil	nil
+63	3	checked	0	0	75890	position-single	solved	coordinate	325280	3238581	161002	2640	142555	3308	0	0	40.5d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (= 0 (length (where v2 (lambda (v3) (= (at (at (at x v0) v1) v3) (at (at (at x v0) v1) v2)))))) 4 -20)))))))	nil
+64	1	checked	0	0	34268	position-single	solved	coordinate	36476	200187	15800	539	8765	933	0	0	24.5d0	(tabulate (length x) (lambda (v0) (if (< v0 (fold -1 (lambda (v2 v3) v3) (where (length x) (lambda (v1) (= (at x v1) (at x v0)))))) (at x v0) 18)))	nil
+65	2	checked	0	0	11481	position-single	solved	coordinate	142703	275892	69176	0	0	0	0	0	20.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x v0) (- (length (at x 0)) (+ v1 1)))))))	nil
+66	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000141	347092	1199	44249	29282	0	0	0	nil	nil
+67	1	checked	0	0	2122	position-single	solved	coordinate	95836	115685	46099	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+68	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000284	546638	2695	98771	36791	0	0	0	nil	nil
+69	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000112	16702	0	0	0	0	0	0	nil	nil
+70	1	checked	0	0	1764	position-single	solved	aligned	350389	365424	7227	0	0	0	0	0	11.5d0	(gather x (where (length x) (lambda (v0) (= 21 (at x v0)))))	nil
+71	3	checked	0	0	126434	position-single	solved	coordinate	270617	4909404	133959	2024	109410	4515	0	0	44.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (= 1 (length (where (length (at x 0)) (lambda (v3) (= (at (at (at x v0) v3) v2) (at (at (at x v0) v1) v2)))))) 29 25)))))))	nil
+72	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000201	16920	0	0	0	0	0	0	nil	nil
+73	2	checked	0	0	8837	position-single	solved	coordinate	112516	247267	50509	0	0	0	0	0	18.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x (- (length x) (+ v0 1))) v1)))))	nil
+74	1	checked	0	0	29969	position-single	solved	coordinate	27650	162410	10864	462	6106	466	0	0	22.0d0	(tabulate (length x) (lambda (v0) (if (= 1 (length (where (length x) (lambda (v1) (= (at x v1) (at x v0)))))) -23 -18)))	nil
+75	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000170	367461	1551	57081	45323	0	0	0	nil	nil
+76	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000168	18015	0	0	0	0	0	0	nil	nil
+77	1	checked	0	0	2142	position-single	solved	coordinate	71541	91463	34062	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+78	2	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000154	332938	1386	378	0	0	0	0	nil	nil
+79	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000299	1249652	2431	131357	74531	0	0	0	nil	nil
+80	2	checked	0	0	82023	position-single	solved	coordinate	108913	1238415	52105	1232	37451	1694	0	0	30.75d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< 1 (length (where (length x) (lambda (v2) (= (at (at x v2) v1) (at (at x v0) v1)))))) 15 20)))))	nil
+81	1	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000046	137192	451	82	0	0	0	0	nil	nil
+82	1	checked	0	0	2202	position-single	solved	coordinate	76016	95531	35377	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+83	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000304	1249940	0	0	0	0	0	0	nil	nil
+84	2	checked	0	0	92627	position-single	solved	coordinate	227713	1420788	111083	2266	83106	2378	0	0	33.25d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (if (< 1 (length (where (length x) (lambda (v2) (= (at (at x v2) v1) (at (at x v0) v1)))))) (at (at x v0) v1) 15)))))	nil
+85	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000336	1249545	2728	146638	49376	0	0	0	nil	nil
+86	3	checked	0	0	137245	position-single	solved	coordinate	370033	5465829	183345	2794	149724	5015	0	0	48.5d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (< v0 (fold -1 (lambda (v4 v5) v5) (where (length x) (lambda (v3) (= (at (at (at x v3) v1) v2) (at (at (at x v0) v1) v2)))))) (at (at (at x v0) v1) v2) 23)))))))	nil
+87	1	checked	0	0	15914	position-single	solved	coordinate	18376	134159	7360	462	4328	304	0	0	21.5d0	(tabulate (length x) (lambda (v0) (if (< (length (where v0 (lambda (v1) (= (at x v1) (at x v0))))) 1) -16 (at x v0))))	nil
+88	1	wrong	5	1	29	position-single	solved	leaf	15	2357	0	0	0	0	0	0	1.0d0	x	nil
+89	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000185	1249586	1254	55470	55320	0	0	0	nil	nil
+90	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000295	29692	0	0	0	0	0	0	nil	nil
+91	1	wrong	1	0	461	position-single	solved	scan	1741	5879	229	0	0	0	0	0	5.25d0	(scan 13 (lambda (v0 v1) v0) x)	nil
+92	3	checked	0	0	60225	position-single	solved	coordinate	324381	2725981	160383	2640	142143	2990	0	0	45.5d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (if (< 0 (length (where v2 (lambda (v3) (= (at (at (at x v0) v1) v3) (at (at (at x v0) v1) v2)))))) (at (at (at x v0) v1) v2) 18)))))))	nil
+93	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000242	1249626	1936	104706	53642	0	0	0	nil	nil
+94	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000390	1249501	3190	1160	0	0	0	0	nil	nil
+95	3	miss	-1	-1	0	position-single	unsolved	nil	5000000	5000271	1249697	2167	117223	50454	0	0	0	nil	nil

@@ -1,0 +1,90 @@
+;;; Finite counterexample experiments at a common cost including oracle queries.
+;;; sbcl --dynamic-space-size 6000 --script gates/cegis.lisp counterexample 5000000 10 [stream] [--reuse]
+(load (merge-pathnames "common.lisp" *load-truename*))
+(load (merge-pathnames "discovery.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun blind-attempt (tk ledger budget)
+  (let ((result (make-refinement :task tk :rounds 1)))
+    (with-work-limit (ledger budget nil)
+      (let ((out (solve-task tk :budget budget :account ledger)))
+        (setf (refinement-outcome result) out
+              (refinement-status result) (outcome-status out))))
+    (setf (refinement-work result) (ledger-total ledger))
+    result))
+
+(defun run-intervention (form id mode n budget reuse)
+  ;; No task name or evaluation rows in either search. Only the finite
+  ;; oracle and the prefix of the ordinary initial observations.
+  (let* ((tk (examples-from form)) (ledger (make-ledger))
+         (oracle (unless (eq mode :direct) (task-rows (examples-from form :more-rows))))
+         (start (get-internal-real-time)) (cpu (get-internal-run-time)))
+    (setf (task-name tk) nil (task-rows tk) (subseq (task-rows tk) 0 n))
+    (let* ((res (if (eq mode :direct)
+                    (blind-attempt tk ledger budget)
+                    (solve-with-counterexamples tk oracle :budget budget :mode mode :ledger ledger :reuse reuse)))
+           (status (refinement-status res))
+           (program (if (eq mode :direct)
+                        (when (eq status :solved) (outcome-program (refinement-outcome res)))
+                        (accepted-refinement res))))
+      (assert (<= (refinement-work res) budget))
+      (assert (= (ledger-total ledger) (refinement-work res)))
+      (list :id id :mode mode :given n :status status :reuse reuse
+            :winner (and (refinement-outcome res) (outcome-winner (refinement-outcome res)))
+            :rounds (refinement-rounds res) :work (refinement-work res)
+            :solve (ledger-count ledger :solve) :oracle (ledger-count ledger :oracle)
+            :counts (ledger-counts ledger)
+            :added (mapcar (lambda (r) (position r oracle :test #'eq)) (refinement-examples res))
+            :elapsed-us (round (* 1000000 (- (get-internal-real-time) start)) internal-time-units-per-second)
+            :cpu-us (round (* 1000000 (- (get-internal-run-time) cpu)) internal-time-units-per-second)
+            :program (and program (term->sexp program))))))
+
+(defun judge-intervention (result form challenge test)
+  (let* ((tk (examples-from form)) (ledger (make-ledger))
+         (held (if test (cdr test) (task-rows (examples-from form :judging))))
+         (wide (task-rows (examples-from (append challenge form) :held-out)))
+         (printed (getf result :program))
+         (program (and printed
+                       (parse-term printed (mapcar (lambda (v) (cons (term-head v) (term-type v)))
+                                                   (task-params tk)) (task-returns tk)))))
+    (assert (and (= 200 (length held) (length wide))
+                 (eql (getf challenge :name) (getf form :name))))
+    (when program
+      (assert (equal (term-type program) (task-returns tk)))
+      (assert (fits-rows-p program tk (subseq (task-rows tk) 0 (getf result :given)))))
+    (flet ((judge (rows)
+             (cond ((not program) :missing)
+                   ((check-sample program tk rows ledger :judge) :wrong)
+                   (t :checked))))
+      (append result (list :name (if test (car test) (getf form :name))
+                           :held (judge held) :wide (judge wide) :judge (ledger-total ledger))))))
+
+(defun intervention-panel (mode budget n stream reuse)
+  (assert (and (member mode '(:direct :counterexample :sequential :single :batch))
+               (plusp budget) (<= 1 n (if stream 32 10))))
+  (let* ((*read-eval* nil) (*library* nil) (*solvers* nil)
+         (catalog (read-forms (supply-path "x5/catalog.sexp")))
+         (data (if stream
+                   (with-open-file (in (supply-path "x5/stream.sexp"))
+                     (loop repeat 192 collect (read in)))
+                   catalog))
+         (results (let ((*kernel* (fresh-kernel)))
+                    (loop for form in data for id from 0 do (compact-terms)
+                          collect (run-intervention form id mode n budget reuse))))
+         ;; Only after all hypotheses have been frozen, score in a new VM.
+         (*kernel* (fresh-kernel)) (tests (unless stream (recovery-tests))))
+    (unless stream
+      (assert (= (length catalog) (length tests)))
+      (assert (equalp (mapcar (lambda (row) (getf row :rows)) catalog)
+                      (mapcar (lambda (row) (getf row :rows)) (library-supply)))))
+    (with-open-file (extra (supply-path "x5/retention.sexp"))
+      (when stream (loop repeat (length catalog) do (read extra)))
+      (loop for form in data for result in results for id from 0
+            do (format t "~s~%" (judge-intervention result form (read extra) (nth id tests)))))))
+
+(destructuring-bind (&optional (mode "counterexample") (budget "5000000") (n "10") (panel "catalog"))
+    (remove "--reuse" (rest sb-ext:*posix-argv*) :test #'equal :count 1)
+  (assert (member panel '("catalog" "stream") :test #'equal))
+  (intervention-panel (intern (string-upcase mode) :keyword) (parse-integer budget)
+                      (parse-integer n) (equal panel "stream")
+                      (not (null (member "--reuse" (rest sb-ext:*posix-argv*) :test #'equal)))))

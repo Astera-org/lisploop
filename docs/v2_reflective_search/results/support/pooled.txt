@@ -1,0 +1,38 @@
+1darc-xfer fee 849528 never (without screen) 13940274640
+1darc-xfer 890/900 screen on. Sound, wrong, search, charged
+  >=90% coverage on 18/18 families. Full coverage on 14.
+never (176, 27, 13931462495, 13941124168) always (282, 17, 12198239292, 12697237630) screen (279, 19, 12203211062, 12689078586) losses ['1d-denoising-mc-33']
+  sound placebo mean 280.822 range95 [279, 282] fraction at least as good 0.97850
+  wrong placebo mean 17.109 range95 [16, 18] fraction at least as good 0.99960
+  search placebo mean 12217531303.850 range95 [12194081173, 12257382328] fraction at least as good 0.33097
+  charged placebo mean 12711079207.949 range95 [12692546288, 12745556096] fraction at least as good 0.00620
+eclist fee 138068 never (without screen) 1338256750
+eclist 15/217 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/56 families. Full coverage on 0.
+never (169, 7, 1334122090, 1338394818) always (165, 8, 1392544584, 1397399691) screen (169, 7, 1334499033, 1338771761) losses []
+  sound placebo mean 168.725 range95 [167, 169] fraction at least as good 0.75142
+  wrong placebo mean 7.072 range95 [6, 8] fraction at least as good 0.87281
+  search placebo mean 1338350763.270 range95 [1304507023, 1364203193] fraction at least as good 0.30677
+  charged placebo mean 1342663676.787 range95 [1308889136, 1368563790] fraction at least as good 0.30507
+lf250 fee 164012 never (without screen) 6351732502
+lf250 0/250 screen on. Sound, wrong, search, charged
+  >=90% coverage on 0/3 families. Full coverage on 0.
+never (127, 6, 6345789497, 6351896514) always (112, 11, 6538814172, 6549136106) screen (127, 6, 6345789497, 6351896514) losses []
+  sound placebo mean 127.000 range95 [127, 127] fraction at least as good 1.00000
+  wrong placebo mean 6.000 range95 [6, 6] fraction at least as good 1.00000
+  search placebo mean 6345789497.000 range95 [6345789497, 6345789497] fraction at least as good 1.00000
+  charged placebo mean 6351896514.000 range95 [6351896514, 6351896514] fraction at least as good 1.00000
+admit all 905/1367 screen on. Sound, wrong, search, charged
+  >=90% coverage on 18/77 families. Full coverage on 14.
+never (472, 40, 21611374082, 21631415500) always (559, 36, 20129598048, 20643773427) screen (575, 32, 19883499592, 20379746861) losses ['1d-denoising-mc-33']
+  sound placebo mean 529.511 range95 [519, 540] fraction at least as good 0.00010
+  wrong placebo mean 37.356 range95 [32, 43] fraction at least as good 0.03080
+  search placebo mean 20631658914.299 range95 [20448129832, 20812133582] fraction at least as good 0.00010
+  charged placebo mean 20978578708.552 range95 [20822833363, 21132554391] fraction at least as good 0.00010
+proposed all 869/1367 screen on. Sound, wrong, search, charged
+  >=90% coverage on 17/77 families. Full coverage on 10.
+never (472, 40, 21611374082, 21631415500) always (559, 36, 20129598048, 20643773427) screen (562, 38, 19950311183, 20376229489) losses []
+  sound placebo mean 527.316 range95 [517, 538] fraction at least as good 0.00010
+  wrong placebo mean 37.422 range95 [32, 43] fraction at least as good 0.65273
+  search placebo mean 20670084124.137 range95 [20487628927, 20859439045] fraction at least as good 0.00010
+  charged placebo mean 21004329343.169 range95 [20849334980, 21163622216] fraction at least as good 0.00010

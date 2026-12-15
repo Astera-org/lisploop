@@ -1,0 +1,101 @@
+name	file	line0	line1	nslots	options	slots	numeric_slot_defaults
+ledger	ledger.lisp	9	9	2	nil	total counts	
+status	values.lisp	30	30	0	nil		
+none	values.lisp	31	31	0	((:include status))		
+fault	values.lisp	32	32	2	((:include status) (:constructor make-fault (op args)))	op args	
+fuel-out	values.lisp	33	33	0	((:include status))		
+pending	values.lisp	34	34	1	((:include status) (:constructor make-pending (call)))	call	
+fnval	values.lisp	39	43	4	((:constructor make-fnval (name arity fn &optional operator)))	name arity fn operator	
+kernel	kernel.lisp	38	70	17	((:constructor %make-kernel))	opdefs ops op-count versions generation terms term-count space-count offers-refused defer-counts label-counts law-counts last-ledger library-entries route-policy reorient-cache problem-memo	
+opdef	ops.lisp	33	41	8	nil	name args res maker strict library requires instance-p	
+op	ops.lisp	43	44	8	((:constructor %make-op))	id name args res fn arity strict def	
+entry	ops.lisp	68	85	16	nil	name params returns program origin work evidence note ast definition deps probe guard guard-source guard-words guard-fn	
+library-interface	ops.lisp	118	118	3	nil	owner generation definitions	
+term	terms.lisp	22	24	5	((:constructor %make-term))	id kind head args type	
+space	store.lisp	11	16	3	((:constructor make-space (n &key name)))	id n name	
+cls	store.lisp	349	353	7	((:constructor %make-cls))	id col base type size term grade	
+bank	store.lisp	358	405	37	((:constructor %make-bank))	space op-names types unary-reader operators leaves late-leaves table by all done levels next cursor staged debt buffer candidates cells collisions dropped skip-op skipped skip-candidate pruned on-evaluate on-new on-collision defer marks ranks waiting put-off pass-starts costs base-map base-n	
+cursor	store.lisp	545	561	16	nil	size ops op splits vectors index starts limits blocks count seen rank need without window every	
+law	laws.lisp	144	147	4	((:constructor make-law (lhs rhs &optional (grade :observed))))	lhs rhs grade certificate	
+rewrite-rule	laws.lisp	152	152	3	((:constructor rewrite-rule (law from to)))	law from to	
+law-book	laws.lisp	202	215	8	((:constructor %make-law-book))	bank grade laws rules loose table collisions instances	
+solver	reorient.lisp	33	45	14	nil	term unknown result share answer reading guard unique-guard grade certificate rows work candidates notes	
+qsolver	reorient.lisp	283	283	6	nil	kind op arg-types res-type pos answer	
+dual-chart	reorient.lisp	284	284	2	nil	phi psi	
+certificate	evidence.lisp	18	23	5	nil	grade method statement dependencies definitions	
+word	vocab.lisp	12	15	5	nil	seq-term seq-cells int-term int-cells by-type	
+vocabulary	vocab.lisp	26	29	10	nil	words tables library dictionary reads fast vbundle cells seconds notes	
+aim	vocab.lisp	553	553	3	nil	types free masks	
+scope-policy	synth.lisp	108	108	10	nil	general witnesses basis witness-only factored provisional share language compose-inputs productions	
+search-state	synth.lisp	285	309	12	((:conc-name search-))	ledger banks problems notes classes costs alternates extra-constants wakes wake-dp step-end last-cursor	
+problem	synth.lisp	343	401	47	((:constructor %make-problem))	label space leaves parent construct row type requirement hole rows target target-mask reader variants joint-rivals variant-hole variant-source witness depth owner ways bound projected alone shared readings routes solution held exhausted baseline tries evidence undetermined reason winner best-residual home coords guards guard-bits conflicts separator memo-probe memo-choices spent confirm-limit	
+res-cand	synth.lisp	403	404	7	nil	bits corr-bits term col row-diffs cell-diffs rivals	
+shared	synth.lisp	440	447	7	nil	bank space terms goals problems costs pruned	
+fit	synth.lisp	451	457	7	nil	term evidence choices strict size find-spent own	
+route	synth.lisp	459	466	7	nil	name step cost bound own targetless status	
+guard-decision	synth.lisp	3160	3160	3	nil	name test admitted	
+memo-key	synth.lisp	4343	4343	3	nil	hash sig cols	
+memo-entry	synth.lisp	4344	4344	6	nil	key sexp evidence rivals context choices	
+conflict	separators.lisp	10	10	4	nil	left right keys uses	
+support-index	separators.lisp	228	228	8	nil	key values joint nv nj veto clauses capacity	
+gate-set	separators.lisp	575	575	3	nil	terms sides project	
+decision	positions.lisp	8	8	4	nil	positive negative left right	
+index-counts	coordinates.lisp	137	137	5	nil	complete cuts eliminated work blocked	
+axis-space	coordinates.lisp	139	139	4	nil	bank back limits masks	
+linked-readings	coordinates.lisp	304	304	1	nil	products	
+vbundle	wake.lisp	25	44	23	((:conc-name vb-))	types words library pools operators atoms merged-sizes full-masks tuple-ids offsets total max-op-id unary-tab unary-bvec unary-seen unary-lseen len-counts binary-tab uby-in uby-out bby0 bby1 bby-out	
+kw-aim	wake.lisp	46	48	10	((:conc-name kwa-))	problem goal-type goal-kind seen target-labs target-masks check-rows wild-bounds row-step-d row-op-cache	
+kw-catch	wake.lisp	50	51	11	((:conc-name kwc-))	top level stages stage ops op splits cursor marks eval-level pending	
+kw-state	wake.lisp	53	67	23	((:conc-name kws-))	bank shared vb n started off bound known aims base-leaves late-cols op-present h row-labs asleep queue sleep sleep-cnt woken-evals woken-cmps guaranteed enum-limit catch	bound=2.0d0
+record	record.lisp	58	81	12	nil	live fresh problems steps conflicts paths path-ids roots accepted contracts root-work work	
+task	task.lisp	22	28	6	nil	name params returns rectangles domain rows	
+outcome	task.lisp	43	59	16	nil	status program evidence work search-work seconds row winner witnesses wake-banks context screen-cost held rival disagreement notes	
+witness-result	witness.lisp	10	11	9	nil	program dense rows starts candidates classes collisions status work	
+derivations	forest.lisp	14	14	4	nil	value cost best edges	
+forest	forest.lisp	15	16	11	nil	ledger visit partitions unary-reader retain-faults links visits calls splits classes merges	
+packing	forest.lisp	261	262	6	((:constructor make-packing (graph)))	graph bank nodes next estimate result	
+selection	uniform.lisp	76	76	3	nil	length fuel value	
+validation	validation.lisp	6	6	2	nil	task checks	
+validation-receipt	validation.lisp	65	65	2	nil	trial ops	
+refutation-book	validation.lisp	195	196	3	nil	mode old fresh	
+refinement	validation.lisp	201	202	6	nil	task outcome status rounds examples work	
+instance	abstraction.lisp	6	6	4	((:constructor accepted-instance))	task program checks variants	
+abstraction	abstraction.lisp	7	7	5	nil	entry before after definition sites	
+lot	abstraction.lisp	128	128	5	nil	offer sites slope mask profit	
+scheme	schemes.lisp	6	6	4	nil	signature params program original	
+spelling	schemes.lisp	151	151	6	nil	source scheme group support gain bits	
+function-space	function-space.lisp	8	8	2	nil	space leaves	
+retry-history	retries.lisp	9	9	2	nil	last models	
+retry-partition	retries.lisp	10	10	2	nil	weight bins	
+learning-case	agenda.lisp	14	14	3	nil	task oracle checks	
+ticket	agenda.lisp	15	15	4	nil	kind payload priority created	
+agenda	agenda.lisp	16	29	46	nil	version identity seed stage steps wall cpu ledger jobs catalog-size unseen pending attempts revision expansion coverage counterexamples serial entries solutions active composed utility policy vocab grammar-through inverses equations domains factors lifted orientations epoch trials campaign model-price guard-trials guard-prices module-price catalog-complete last-cohort statistics round exposures model-prefix retries	
+workshop	agenda.lisp	31	33	9	nil	state cases validation vocabulary productions case-budget trial-budget panel-size batch-size	case-budget=5000000 trial-budget=1000000 panel-size=24 batch-size=24
+campaign	agenda.lisp	375	375	13	nil	base baseline scope full todo stage candidates cohort changed channel revisit prices columns	
+section-site	sections.lisp	9	9	3	nil	instance path arguments	
+transfer-source	transfer.lisp	6	6	4	nil	kernel names options ground	
+transfer-view	transfer.lisp	7	7	3	nil	kernel policy relations	
+scope-choice	transfer.lisp	78	78	3	nil	default program function	
+response	observations.lisp	10	10	2	((:constructor response (offset weights)))	offset weights	
+call-frame	observations.lisp	11	11	3	nil	ledger classes arguments	
+conditions-on-calls	observations.lisp	145	146	3	((:constructor conditions-on-calls (ledger)))	ledger pivots equations	
+affine-site	observations.lisp	226	226	4	nil	entry body type slots	
+affine-job	observations.lisp	227	227	7	nil	inner arguments posts frame formal inquiry alignment	
+inquiry	observations.lisp	228	234	8	nil	terms classes binders index guards allowance empty attempts	
+affine-context	observations.lisp	235	236	6	nil	root ledger sites checks columns bodies	
+call-plan	obligations.lisp	5	5	7	nil	entry data pattern frame level fixed template	
+step-test	obligations.lisp	28	28	7	nil	context output target bindings step marker positions	
+obligation	obligations.lisp	59	59	5	nil	test row columns inputs wanted	
+demand-test	demand.lisp	12	12	4	nil	query next closed request	
+negative-search	demand.lisp	13	13	9	nil	tests inputs rows grammar prices graph fuel through rejected	
+demand-trial	demand.lisp	14	15	14	nil	program bindings witness cost status tested rows observed new closed revisits skipped work level	
+demand-frame	demand.lisp	16	16	16	nil	problem inputs columns ledger graph trial retain tests grammar select review history survivors continuation negative step-test	
+demand-query	demand.lisp	17	17	5	nil	values leaves claim required memo	
+answer-symbol	required.lisp	9	9	1	((:constructor make-answer-symbol (id)))	id	
+answer-world	required.lisp	10	14	8	nil	ledger columns serial bodies sites calls selections values	
+answer-tail	required.lisp	279	279	5	nil	wanted steps facts key token	
+lifted-family	bindings.lisp	7	7	5	nil	body functions inputs sites order	
+program-grammar	productions.lisp	9	11	4	((:constructor %program-grammar (sources partition share &optional prepared)))	sources partition share prepared	
+grammar-record	productions.lisp	38	38	2	nil	seen checks	
+grammar-access	productions.lisp	40	41	4	nil	names ops proofs observations	
+prepared-grammar	productions.lisp	157	157	7	nil	params root terminals links observations bound owner	

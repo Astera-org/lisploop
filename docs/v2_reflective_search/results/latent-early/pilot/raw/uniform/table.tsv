@@ -1,0 +1,25 @@
+id	status	verdict	search	verify	paid	judge	cpu	winner	program	source	rival	plans	opened	sides	started	tested	closed	callback	context	held	offered	cutoff	unsupported	interrupted	excluded	names
+0	solved	checked	200803	15097	215900	2333	0.030672d0	hof	(hof_19 (lambda (v0) (if (< v0 1) 0 (+ v0 (+ v0 v0)))) xs)	nil	0	5	5	1	1	127	127	138182	40983	0	0	1	0	0	42	
+1	unsolved	miss	10000000	0	10000000	0	1.921328d0	nil	nil	nil	0	6	6	6	6	3673	3672	2499978	2499978	0	0	2	0	0	0	
+2	solved	checked	18925	6405	25330	1979	0.003681d0	hof	(hof_19 (lambda (v1) (mod v1 (+ 1 1))) xs)	nil	0	12	5	8	1	26	26	11887	3587	0	0	1	0	0	19	
+3	unsolved	miss	10000000	0	10000000	0	2.02752d0	nil	nil	nil	0	6	6	6	6	4297	4295	2499978	2499978	0	0	2	0	0	0	
+4	solved	wrong	4657497	24034	4681531	295	0.569671d0	scan	(scan (+ v0 (+ 1 1)) (lambda (v1 v2) (if (< v2 v1) v1 (+ v2 (+ 1 1)))) xs)	nil	0	12	12	8	8	1825	1825	1874951	696072	0	0	1	0	0	177	
+5	solved	checked	1067227	15212	1082439	2331	0.13136d0	tabulate	(tabulate (length xs) (lambda (v0) (+ (mod (at xs v0) (+ 1 (+ 1 1))) -1)))	nil	0	5	5	1	1	137	137	235177	45749	0	0	1	0	0	43	
+6	solved	checked	105125	8469	113594	1295	0.01293d0	scan	(scan v0 (lambda (v1 v2) (if (< v2 v1) (+ v2 1) v1)) xs)	nil	0	12	5	8	1	132	132	63674	33921	0	0	1	0	0	58	
+7	unsolved	miss	10000000	0	10000000	0	2.126199d0	nil	nil	nil	0	6	6	6	6	5172	5172	2499978	2499978	0	0	2	0	0	0	
+8	unsolved	miss	10000000	0	10000000	0	1.387145d0	nil	nil	nil	0	24	19	16	11	4575	4575	2499918	1392339	0	0	2	0	0	554	
+9	unsolved	miss	10000000	0	10000000	0	2.105492d0	nil	nil	nil	0	6	6	6	6	6128	6128	2499978	2499978	0	0	2	0	0	0	
+10	solved	checked	5656	5379	11035	1627	0.002362d0	hof	(hof_19 (lambda (v0) (* v0 v0)) xs)	nil	0	5	4	1	0	9	9	3275	0	0	0	0	0	0	3	
+11	solved	checked	11772	6472	18244	1979	0.002688d0	hof	(hof_19 (lambda (v0) (+ (+ v0 v0) 2)) xs)	nil	0	5	5	1	1	17	16	7335	1828	0	0	1	0	0	15	
+12	unsolved	miss	10000000	0	10000000	0	1.864673d0	nil	nil	nil	0	6	6	6	6	6797	6796	2499978	2499978	0	0	2	0	0	0	
+13	solved	checked	129924	23053	152977	2331	0.021394d0	hof	(hof_19 (lambda (v0) (+ (+ v0 (* v0 v0)) 2)) xs)	nil	0	5	5	1	1	93	92	87448	22010	0	0	1	0	0	26	
+14	solved	checked	536000	4108	540108	1202	0.091177d0	fold	(fold v0 (lambda (v1 v2) (- v1 (+ v2 v2))) xs)	nil	0	3	3	3	3	292	292	132302	132302	0	0	0	0	0	0	
+15	solved	checked	20208	7077	27285	2153	0.00519d0	hof	(hof_19 (lambda (v0) (if (< v0 1) v0 (- 1 v0))) xs)	nil	0	5	5	1	1	17	17	10522	1860	0	0	0	0	0	15	
+16	solved	checked	6883164	9038	6892202	2683	0.762032d0	hof	(hof_19 (lambda (v0) (+ (/ (mod v0 (- 1 -2)) -2) -1)) xs)	nil	0	5	5	1	1	1170	1170	1672256	434476	0	0	0	0	0	107	
+17	solved	checked	1957	2859	4816	850	0.001242d0	scan	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil	0	5	2	1	0	0	0	508	0	0	0	1	0	0	0	
+18	unsolved	miss	10000000	0	10000000	0	1.489855d0	nil	nil	nil	0	10	10	2	2	4261	4261	2499962	1285802	0	0	2	0	0	202	
+19	unsolved	miss	10000000	0	10000000	0	1.919714d0	nil	nil	nil	0	6	6	6	6	6897	6896	2499978	2499978	0	0	2	0	0	0	
+20	unsolved	miss	10000000	0	10000000	0	1.840607d0	nil	nil	nil	0	6	6	6	6	5607	5606	2499978	2499978	0	0	2	0	0	0	
+21	unsolved	miss	10000000	0	10000000	0	1.971741d0	nil	nil	nil	0	24	19	16	11	3562	3561	2499902	1238522	0	0	2	0	0	336	
+22	solved	checked	273897	32946	306843	2494	0.038397d0	hof	(hof_19 (lambda (v0) (if (< v0 0) (- 0 (+ v0 1)) (- v0 1))) xs)	nil	0	5	5	1	1	208	207	196404	59614	0	0	1	0	0	60	
+23	solved	checked	13812	26041	39853	1979	0.004058d0	hof	(hof_19 (lambda (v0) (+ v0 (* v0 v0))) xs)	nil	0	5	5	1	1	20	20	8346	2292	0	0	1	0	0	15	

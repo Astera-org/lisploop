@@ -1,0 +1,33 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: lifted, eclist | Arms: cold-p4, full, unrestricted | Workers: 3
+
+====================================================================================================
+SUITE LIFTED: Multi-route 51-operator lifted library battery (12 families, 6-fold LFO)
+Tasks: 120 total (120 scored across 6 non-circular folds) | Library: 51 ops | Budget: 15,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             106     2      4      8    202,808,728           0    202,808,728     0.0%    1.00x
+full                106     2      3      9    204,768,066  22,087,493    226,855,559    11.9%    0.98x
+unrestricted        107     3      3      7    209,059,196  22,087,493    231,146,689    14.0%    1.02x
+Elapsed: 28.1 s
+
+====================================================================================================
+SUITE ECLIST: DreamCoder list tasks (217 tasks, 56 families, 6-fold LFO)
+Tasks: 217 total (217 scored across 6 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             170     7     14     26  1,316,862,320           0  1,316,862,320     0.0%    1.00x
+full                179     6     10     22  1,164,113,942  11,280,676  1,175,394,618   -10.7%    1.08x
+unrestricted        174     5     10     28  1,492,265,906  11,280,676  1,503,546,582    14.2%    1.20x
+Elapsed: 80.1 s
+
+GATE X7 (selected suites)
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: untested
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 1
+  total elapsed: 108.2 s
+  incomplete (missing controls or held-out full arm)
+exit 2 seconds 111

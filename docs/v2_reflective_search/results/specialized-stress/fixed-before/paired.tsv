@@ -1,0 +1,5 @@
+test	run	hour	before	hour0	judging	common_saved	checked	wrong	gains	losses	new_wrong	mutual	paid	net_saved
+both	b71317	h01	s71317	h01	original	-39397791	76	1	3	6	0	73	1223236498	-40845837
+both	b71317	h01	s71317	h01	stress	-37775533	73	4	3	8	2	70	1223236498	-40845837
+both	b74729	h01	s74729	h01	original	-2564362	72	1	3	0	0	69	1214689597	-2865025
+both	b74729	h01	s74729	h01	stress	-2592767	71	2	3	0	0	68	1214689597	-2865025

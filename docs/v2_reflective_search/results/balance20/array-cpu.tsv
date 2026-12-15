@@ -1,0 +1,5 @@
+task	mode	view	cpu
+shifted	batch	factor-dependency	101.348293
+shifted	batch	factor-free	79.161877
+shifted	batch	factor-balanced	52.842577
+shifted	batch	factor-ranked	51.396497

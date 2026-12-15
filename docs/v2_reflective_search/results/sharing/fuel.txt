@@ -1,0 +1,2 @@
+Charged reuse preserved product guards, remaining fuel, faults and energy.
+Simulation preserved product guards, remaining fuel, faults and energy.

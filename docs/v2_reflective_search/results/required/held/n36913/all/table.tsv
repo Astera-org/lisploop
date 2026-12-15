@@ -1,0 +1,257 @@
+id	status	verdict	search	verify	paid	judge	cpu	winner	program	names	plans	opened	tested	closed	callback	held	cutoff	unsupported	interrupted	excluded
+transfer-00000	unsolved	miss	5000000	0	5000000	0	0.352613d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00001	solved	checked	1762395	15509	1777904	10733	0.148393d0	callback	(disc01019 (lambda (v0 v1 v2) (if (< (disc00043 xs) 0) v1 v0)) xs)	disc01019,disc00043	1	1	1	0	122973	1	0	0	0	0
+transfer-00002	solved	checked	1412378	15582	1427960	10909	0.105001d0	callback	(disc01019 (lambda (v0 v1 v2) (- (disc00043 xs) (+ v1 1))) xs)	disc01019,disc00043	1	1	1	0	64542	1	0	0	0	0
+transfer-00003	solved	checked	4018667	12451	4031118	4340	0.291586d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (+ v0 v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00004	unsolved	miss	5000000	0	5000000	0	0.320435d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00005	solved	wrong	13215	12928	26143	581	0.001086d0	witness	(disc00029 (disc00476 (disc00054 xs)))	disc00476,disc00054,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00006	solved	wrong	24456	16418	40874	481	0.001381d0	witness	(disc00029 (disc00053 (disc00029 (disc00053 xs))))	disc00053,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00007	solved	checked	1533408	106993	1640401	19029	0.039638d0	where	(where (length xs) (lambda (v0) (< (disc00084 xs) (- (at xs v0) 1))))	disc00084	0	0	0	0	5	0	0	0	0	0
+transfer-00008	solved	checked	1274486	3271	1277757	2206	0.059165d0	fold	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)		0	0	0	0	0	0	0	0	0	0
+transfer-00009	unsolved	miss	5000000	0	5000000	0	0.301276d0	nil	nil		1	1	0	0	937112	0	1	0	0	0
+transfer-00010	solved	checked	1345030	10232	1355262	7450	0.061197d0	hof	(disc01019 (lambda (v0 v1 v2) (- 1 v2)) xs)	disc01019	1	1	0	0	8968	0	0	0	0	0
+transfer-00011	unsolved	miss	5000000	0	5000000	0	0.25135d0	nil	nil		1	1	0	0	512	0	0	0	0	0
+transfer-00012	solved	checked	1266921	3292	1270213	2262	0.176658d0	fold	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)		0	0	0	0	0	0	0	0	0	0
+transfer-00013	unsolved	miss	5000000	0	5000000	0	0.750816d0	nil	nil		1	1	0	0	937111	0	1	0	0	0
+transfer-00014	solved	checked	1345368	11695	1357063	8256	0.086506d0	callback	(disc01019 (lambda (v0 v1 v2) (* v0 (+ v2 v2))) xs)	disc01019	1	1	1	0	49538	1	0	0	0	0
+transfer-00015	solved	checked	24451	27349	51800	19182	0.001273d0	witness	(disc00124 (disc00024 (disc00024 (disc00024 (disc00476 xs)))))	disc00476,disc00124,disc00024	0	0	0	0	0	0	0	0	0	0
+transfer-00016	unsolved	miss	5000000	0	5000000	0	0.352806d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00017	solved	checked	695182	16320	711502	11260	0.026912d0	witness	(disc00034 (disc00043 (disc00476 (disc00476 (disc00054 xs)))) xs)	disc00476,disc00054,disc00043,disc00034	0	0	0	0	0	0	0	0	0	0
+transfer-00018	solved	checked	3685032	17699	3702731	11804	0.229667d0	callback	(disc01019 (lambda (v0 v1 v2) (* (disc00043 xs) (- v2 (+ v0 v1)))) xs)	disc01019,disc00043	1	1	1	0	646255	1	0	0	0	0
+transfer-00019	solved	checked	258103	25377	283480	17768	0.007551d0	witness	(disc00124 (disc00577 (disc00577 xs)))	disc00577,disc00124	0	0	0	0	0	0	0	0	0	0
+transfer-00020	unsolved	miss	5000000	0	5000000	0	0.363047d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00021	unsolved	miss	5000000	0	5000000	0	0.381222d0	nil	nil		1	1	0	0	937055	0	1	0	0	0
+transfer-00022	solved	checked	1441135	20563	1461698	7520	0.129494d0	hof	(disc01019 (lambda (v0 v1 v2) (+ v1 v2)) xs)	disc01019	1	1	0	0	9811	0	0	0	0	0
+transfer-00023	solved	checked	94784	18278	113062	12644	0.004201d0	witness	(disc00124 (disc00577 (disc00053 xs)))	disc00577,disc00124,disc00053	0	0	0	0	0	0	0	0	0	0
+transfer-00024	solved-with-residual	miss	5000000	11297	5011297	0	0.392774d0	leaf	(- (at xs (disc00084 xs)) (length xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00025	unsolved	miss	5000000	0	5000000	0	0.393238d0	nil	nil		1	1	0	0	937081	0	1	0	0	0
+transfer-00026	solved-with-residual	miss	5000000	431	5000431	0	0.683662d0	leaf	xs		1	1	0	0	914699	0	0	0	0	0
+transfer-00027	solved	checked	1313686	4794	1318480	3327	0.091298d0	where	(where (length xs) (lambda (v0) (< (at xs v0) 0)))		0	0	0	0	5	0	0	0	0	0
+transfer-00028	unsolved	miss	5000000	0	5000000	0	0.624033d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00029	solved	checked	24818	16487	41305	11570	0.0015d0	witness	(disc00029 (disc00053 (disc00029 (disc00053 xs))))	disc00053,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00030	solved	checked	1364008	11638	1375646	7928	0.127871d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (+ v1 v2))) xs)	disc01019	1	1	1	0	65826	1	0	0	0	0
+transfer-00031	solved	checked	1405835	7412	1413247	5260	0.038482d0	where	(where (length xs) (lambda (v0) (< 0 (* (at xs v0) (at xs v0)))))		0	0	0	0	5	0	0	0	0	0
+transfer-00032	solved	checked	2994020	6676	3000696	4695	0.176885d0	index	(at xs (if (< (length xs) (at xs (disc00084 xs))) (disc00084 xs) 0))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00033	unsolved	miss	5000000	0	5000000	0	0.325999d0	nil	nil		1	1	0	0	937076	0	1	0	0	0
+transfer-00034	solved	checked	28399	19742	48141	13783	0.001669d0	witness	(disc00476 (disc00029 (disc00577 xs)))	disc00577,disc00476,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00035	solved	checked	4062500	41486	4103986	4965	0.238359d0	where	(where (length xs) (lambda (v0) (< (length xs) (* v0 (at xs v0)))))		0	0	0	0	5	0	0	0	0	0
+transfer-00036	unsolved	miss	5000000	0	5000000	0	0.300141d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00037	solved	checked	1555019	5366	1560385	3643	0.088679d0	scan	(scan (disc00043 xs) (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	disc00043	1	1	0	0	45412	0	0	0	0	0
+transfer-00038	unsolved	miss	5000000	0	5000000	0	0.356552d0	nil	nil		1	1	0	0	937063	0	1	0	0	0
+transfer-00039	solved	checked	2228687	12211	2240898	4128	0.125024d0	where	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00040	solved	checked	1764394	10022	1774416	7418	0.073647d0	leaf	(if (< (length xs) (at xs (disc00084 xs))) 0 (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00041	unsolved	miss	5000000	0	5000000	0	0.329243d0	nil	nil		1	1	0	0	937066	0	1	0	0	0
+transfer-00042	solved	checked	2384235	17279	2401514	11780	0.141295d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (+ (- v2 v1) (disc00043 xs)))) xs)	disc01019,disc00043	1	1	1	0	429763	1	0	0	0	0
+transfer-00043	solved	checked	1458041	22449	1480490	5240	0.04789d0	where	(where (length xs) (lambda (v0) (< (+ (at xs v0) 1) (- 0 1))))		0	0	0	0	5	0	0	0	0	0
+transfer-00044	unsolved	miss	5000000	0	5000000	0	0.347804d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00045	unsolved	miss	5000000	0	5000000	0	0.286367d0	nil	nil		1	1	0	0	937136	0	1	0	0	0
+transfer-00046	unsolved	miss	5000000	0	5000000	0	0.352424d0	nil	nil		1	1	0	0	925759	0	1	0	0	0
+transfer-00047	unsolved	miss	5000000	0	5000000	0	0.248586d0	nil	nil		1	1	0	0	450	0	0	0	0	0
+transfer-00048	solved	checked	1271027	2263	1273290	800	0.092245d0	leaf	(+ (length xs) (at xs 0))		0	0	0	0	0	0	0	0	0	0
+transfer-00049	solved-with-residual	miss	5000000	3533	5003533	0	0.437785d0	leaf	(disc00034 0 xs)	disc00034	1	1	0	0	861131	0	0	0	0	0
+transfer-00050	solved	checked	1289557	20259	1309816	7310	0.09257d0	hof	(disc01019 (lambda (v0 v1 v2) (+ v0 v1)) xs)	disc01019	1	1	0	0	8423	0	0	0	0	0
+transfer-00051	solved	checked	1320003	4826	1324829	3444	0.097743d0	where	(where (length xs) (lambda (v0) (< 0 (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00052	solved	checked	1413634	3747	1417381	2700	0.219659d0	leaf	(if (< 0 (at xs 0)) (at xs 0) (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00053	solved	checked	3826455	9272	3835727	6256	0.382751d0	scan	(scan 0 (lambda (v0 v1) (if (< (disc00043 xs) v1) (- v0 1) v1)) xs)	disc00043	1	1	0	0	937053	0	1	0	0	0
+transfer-00054	solved	checked	2664632	28921	2693553	10130	0.260599d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (+ v1 (+ (* v0 v1) v2)))) xs)	disc01019	1	1	1	0	500798	1	0	0	0	0
+transfer-00055	solved	checked	97209	20102	117311	13489	0.003233d0	witness	(disc00124 (disc00029 (disc00577 xs)))	disc00577,disc00124,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00056	solved	checked	2271890	19403	2291293	7337	0.147801d0	leaf	(if (= 0 (at xs (disc00084 xs))) 0 (- (at xs 0) (at xs (disc00084 xs))))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00057	solved	checked	1287478	3319	1290797	2190	0.213464d0	scan	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)		1	1	0	0	11941	0	0	0	0	0
+transfer-00058	unsolved	miss	5000000	0	5000000	0	0.440046d0	nil	nil		1	1	0	0	937076	0	1	0	0	0
+transfer-00059	solved	checked	1436863	4822	1441685	3315	0.069702d0	where	(where (length xs) (lambda (v0) (< v0 (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00060	underdetermined	miss	1656065	17805	1673870	0	0.106677d0	leaf	(if (< (at xs (disc00084 xs)) 0) 1 (+ (length xs) (at xs (disc00084 xs))))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00061	unsolved	miss	5000000	0	5000000	0	0.465337d0	nil	nil		1	1	0	0	937087	0	1	0	0	0
+transfer-00062	solved	checked	1380888	11641	1392529	8176	0.175701d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (+ v0 v1))) xs)	disc01019	1	1	1	0	50263	1	0	0	0	0
+transfer-00063	solved	checked	2554320	256669	2810989	21658	0.199202d0	where	(where (length xs) (lambda (v0) (= (+ (disc00084 xs) (at xs v0)) (- 0 1))))	disc00084	0	0	0	0	5	0	0	0	0	0
+transfer-00064	solved	wrong	2674812	2058	2676870	959	0.171813d0	leaf	(if (< 1 (/ (at xs 1) (length xs))) (at xs 1) (at xs 0))		0	0	0	0	0	0	0	0	0	0
+transfer-00065	unsolved	miss	5000000	0	5000000	0	0.248842d0	nil	nil		1	1	0	0	937124	0	1	0	0	0
+transfer-00066	unsolved	miss	5000000	0	5000000	0	0.274141d0	nil	nil		1	1	1	0	937091	0	1	0	0	0
+transfer-00067	solved	checked	2464402	262681	2727083	22838	0.135851d0	where	(where (length xs) (lambda (v0) (= (+ (disc00084 xs) 1) (+ (at xs v0) (at xs v0)))))	disc00084	0	0	0	0	5	0	0	0	0	0
+transfer-00068	solved	checked	2015748	5900	2021648	4020	0.11103d0	fold	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)		0	0	0	0	0	0	0	0	0	0
+transfer-00069	solved	checked	1357852	11811	1369663	8016	0.087475d0	callback	(disc01019 (lambda (v0 v1 v2) (- 1 (* v0 v1))) xs)	disc01019	1	1	1	0	38397	1	0	0	0	0
+transfer-00070	solved	checked	1355189	11693	1366882	8016	0.113412d0	callback	(disc01019 (lambda (v0 v1 v2) (- 0 (+ v0 v2))) xs)	disc01019	1	1	1	0	50626	1	0	0	0	0
+transfer-00071	unsolved	miss	5000000	0	5000000	0	0.239193d0	nil	nil		1	1	0	0	1567	0	0	0	0	0
+transfer-00072	solved	wrong	4062500	7475	4069975	90	0.233282d0	leaf	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))		0	0	0	0	0	0	0	0	0	0
+transfer-00073	unsolved	miss	5000000	0	5000000	0	0.490509d0	nil	nil		1	1	0	0	937098	0	1	0	0	0
+transfer-00074	solved	checked	1540259	23391	1563650	7904	0.17673d0	callback	(disc01019 (lambda (v0 v1 v2) (if (= v0 1) v1 v0)) xs)	disc01019	1	1	1	0	67515	1	0	0	0	0
+transfer-00075	solved	checked	2972313	6105	2978418	4232	0.143835d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (* v0 v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00076	unsolved	miss	5000000	0	5000000	0	0.32611d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00077	unsolved	miss	5000000	0	5000000	0	0.374896d0	nil	nil		1	1	0	0	937059	0	1	0	0	0
+transfer-00078	solved	checked	1333918	11535	1345453	8168	0.472119d0	callback	(disc01019 (lambda (v0 v1 v2) (+ (* v0 v2) 1)) xs)	disc01019	1	1	1	0	38728	1	0	0	0	0
+transfer-00079	unsolved	miss	5000000	0	5000000	0	0.342865d0	nil	nil		1	1	0	0	582	0	0	0	0	0
+transfer-00080	solved	wrong	1399162	5736	1404898	258	0.102641d0	leaf	(if (< 0 (at xs (disc00084 xs))) 1 (at xs 0))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00081	solved	checked	1896131	13656	1909787	4728	0.105186d0	scan	(scan (length xs) (lambda (v0 v1) (if (< v1 1) v0 (disc00043 xs))) xs)	disc00043	1	1	0	0	244328	0	1	0	0	0
+transfer-00082	solved	checked	1363554	11809	1375363	7768	0.160252d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (* v0 v2))) xs)	disc01019	1	1	1	0	58964	1	0	0	0	0
+transfer-00083	unsolved	miss	5000000	0	5000000	0	0.300037d0	nil	nil		1	1	0	0	546	0	0	0	0	0
+transfer-00084	solved	checked	1267524	5380	1272904	3748	0.071628d0	leaf	(* (at xs (disc00084 xs)) -1)	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00085	unsolved	miss	5000000	0	5000000	0	0.354084d0	nil	nil		1	1	0	0	658312	0	0	0	0	0
+transfer-00086	solved	checked	39735	59378	99113	35632	0.002065d0	witness	(disc00384 (disc00029 (disc00577 xs)))	disc00577,disc00384,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00087	unsolved	miss	5000000	0	5000000	0	0.331012d0	nil	nil		1	1	0	0	546	0	0	0	0	0
+transfer-00088	solved	wrong	1256037	5073	1261110	133	0.101237d0	leaf	(at xs (disc00084 xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00089	unsolved	miss	5000000	0	5000000	0	0.358214d0	nil	nil		1	1	0	0	937092	0	1	0	0	0
+transfer-00090	solved	checked	1615678	31399	1647077	10568	0.104493d0	callback	(disc01019 (lambda (v0 v1 v2) (if (= v0 (disc00043 xs)) 0 v1)) xs)	disc01019,disc00043	1	1	1	0	110575	1	0	0	0	0
+transfer-00091	unsolved	miss	5000000	0	5000000	0	0.240233d0	nil	nil		1	1	0	0	422	0	0	0	0	0
+transfer-00092	unsolved	miss	5000000	0	5000000	0	0.359011d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00093	unsolved	miss	5000000	0	5000000	0	0.50239d0	nil	nil		1	1	0	0	937109	0	1	0	0	0
+transfer-00094	unsolved	miss	5000000	0	5000000	0	0.33421d0	nil	nil		1	1	0	0	937084	0	1	0	0	0
+transfer-00095	unsolved	miss	5000000	0	5000000	0	0.273709d0	nil	nil		1	1	0	0	422	0	0	0	0	0
+transfer-00096	unsolved	miss	5000000	0	5000000	0	0.272685d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00097	solved	checked	2020672	9240	2029912	3067	0.098741d0	scan	(scan 1 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)		1	1	0	0	159156	0	0	0	0	0
+transfer-00098	solved	checked	1279007	10142	1289149	7366	0.729383d0	hof	(disc01019 (lambda (v0 v1 v2) (- 1 v0)) xs)	disc01019	1	1	0	0	8610	0	0	0	0	0
+transfer-00099	solved	checked	2231931	152865	2384796	21537	0.1159d0	where	(where (length xs) (lambda (v0) (< (+ (disc00084 xs) 1) (+ (at xs v0) (at xs v0)))))	disc00084	0	0	0	0	5	0	0	0	0	0
+transfer-00100	solved	wrong	1255832	5019	1260851	150	0.695495d0	leaf	(at xs (disc00084 xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00101	solved	checked	37331	16529	53860	11900	0.002289d0	witness	(disc00002 (disc00029 (disc00053 (disc00029 xs))))	disc00053,disc00029,disc00002	0	0	0	0	0	0	0	0	0	0
+transfer-00102	solved	checked	1791460	15521	1806981	10711	0.10327d0	callback	(disc01019 (lambda (v0 v1 v2) (if (< (disc00043 xs) 0) v0 v1)) xs)	disc01019,disc00043	1	1	1	0	132060	1	0	0	0	0
+transfer-00103	solved	checked	1359986	4880	1364866	3255	0.044336d0	where	(where (length xs) (lambda (v0) (< 1 (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+transfer-00104	solved	wrong	1305361	11091	1316452	468	0.151286d0	leaf	(+ (length xs) (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00105	solved	checked	1290587	7253	1297840	2362	0.147917d0	scan	(scan (length xs) (lambda (v0 v1) (- v0 v1)) xs)		1	1	0	0	11206	0	0	0	0	0
+transfer-00106	unsolved	miss	5000000	0	5000000	0	0.256208d0	nil	nil		1	1	0	0	855720	0	1	0	0	0
+transfer-00107	unsolved	miss	5000000	0	5000000	0	0.244917d0	nil	nil		1	1	0	0	546	0	0	0	0	0
+transfer-00108	solved-with-residual	miss	5000000	9941	5009941	0	0.412027d0	leaf	(+ (at xs (disc00084 xs)) (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+transfer-00109	unsolved	miss	5000000	0	5000000	0	0.566213d0	nil	nil		1	1	0	0	937095	0	1	0	0	0
+transfer-00110	unsolved	miss	5000000	0	5000000	0	0.270032d0	nil	nil		1	1	0	0	937016	0	1	0	0	0
+transfer-00111	unsolved	miss	5000000	0	5000000	0	0.238408d0	nil	nil		1	1	0	0	512	0	0	0	0	0
+transfer-00112	unsolved	miss	5000000	0	5000000	0	0.33806d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00113	solved	wrong	29124	17625	46749	809	0.001379d0	witness	(disc00029 (disc00476 (disc00029 (disc00053 xs))))	disc00476,disc00053,disc00029	0	0	0	0	0	0	0	0	0	0
+transfer-00114	unsolved	miss	5000000	0	5000000	0	0.254968d0	nil	nil		1	1	0	0	937055	0	1	0	0	0
+transfer-00115	solved	checked	1013919	34815	1048734	24068	0.024798d0	witness	(disc00573 (disc00577 (disc00053 (disc00577 xs))))	disc00577,disc00573,disc00053	0	0	0	0	0	0	0	0	0	0
+transfer-00116	unsolved	miss	5000000	0	5000000	0	0.321746d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00117	solved	checked	1923963	64521	1988484	6178	0.351563d0	scan	(scan (disc00043 xs) (lambda (v0 v1) (+ v1 (- (disc00043 xs) v0))) xs)	disc00043	1	1	0	0	65138	0	0	0	0	0
+transfer-00118	solved	checked	1754389	15427	1769816	10634	0.107445d0	callback	(disc01019 (lambda (v0 v1 v2) (if (< (disc00043 xs) v2) v2 v0)) xs)	disc01019,disc00043	1	1	1	0	121971	1	0	0	0	0
+transfer-00119	solved	checked	2353051	6050	2359101	4132	0.084935d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (length xs))))		0	0	0	0	5	0	0	0	0	0
+transfer-00120	unsolved	miss	5000000	0	5000000	0	0.518991d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+transfer-00121	solved	checked	1507851	18387	1526238	3082	0.081195d0	scan	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)		1	1	0	0	63582	0	0	0	0	0
+transfer-00122	unsolved	miss	5000000	0	5000000	0	0.592713d0	nil	nil		1	1	0	0	937087	0	1	0	0	0
+transfer-00123	solved	checked	1342556	9658	1352214	3402	0.128545d0	where	(where (length xs) (lambda (v0) (= (at xs v0) 0)))		0	0	0	0	5	0	0	0	0	0
+transfer-00124	solved	checked	3392056	5929	3397985	4164	0.224937d0	fold	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)		0	0	0	0	0	0	0	0	0	0
+transfer-00125	unsolved	miss	5000000	0	5000000	0	0.289522d0	nil	nil		1	1	0	0	937088	0	1	0	0	0
+transfer-00126	solved	checked	3546589	26567	3573156	9179	0.21845d0	callback	(disc01019 (lambda (v0 v1 v2) (if (< v0 (- v1 v2)) v2 0)) xs)	disc01019	1	1	1	0	490876	1	0	0	0	0
+transfer-00127	unsolved	miss	5000000	0	5000000	0	0.336638d0	nil	nil		1	1	0	0	582	0	0	0	0	0
+shift-00000	unsolved	miss	5000000	0	5000000	0	0.265094d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00001	underdetermined	miss	4818062	22952	4841014	0	0.200552d0	scan	(scan (length xs) (lambda (v0 v1) (if (< 0 (disc00043 xs)) v1 v0)) xs)	disc00043	1	1	0	0	936604	0	1	0	0	0
+shift-00002	solved	checked	1576731	32591	1609322	25066	0.089345d0	callback	(disc01019 (lambda (v0 v1 v2) (- (disc00043 xs) (+ v1 1))) xs)	disc01019,disc00043	1	1	1	0	165711	1	0	0	1	0
+shift-00003	solved	checked	4062500	24333	4086833	9324	0.202318d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (+ v0 v0))))		0	0	0	0	5	0	0	0	0	0
+shift-00004	unsolved	miss	5000000	0	5000000	0	0.235972d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00005	solved	checked	35413	37050	72463	28732	0.001847d0	witness	(disc00029 (disc00054 (disc00577 xs)))	disc00577,disc00054,disc00029	0	0	0	0	0	0	0	0	0	0
+shift-00006	unsolved	miss	5000000	0	5000000	0	0.285067d0	nil	nil		1	1	0	0	556350	0	0	0	0	0
+shift-00007	solved	checked	1977167	383263	2360430	89919	0.086731d0	where	(where (length xs) (lambda (v0) (< (disc00084 xs) (- (at xs v0) 1))))	disc00084	0	0	0	0	5	0	0	0	0	0
+shift-00008	solved	checked	1325816	6293	1332109	4910	0.061602d0	fold	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)		0	0	0	0	0	0	0	0	0	0
+shift-00009	unsolved	miss	5000000	0	5000000	0	0.184828d0	nil	nil		1	1	0	0	936570	0	1	0	0	0
+shift-00010	solved	checked	1529213	20837	1550050	16417	0.046036d0	hof	(disc01019 (lambda (v0 v1 v2) (- 1 v2)) xs)	disc01019	1	1	0	0	27400	0	0	0	0	0
+shift-00011	unsolved	miss	5000000	0	5000000	0	0.236439d0	nil	nil		1	1	0	0	620	0	0	0	0	0
+shift-00012	solved	checked	1282402	6317	1288719	4814	0.053144d0	fold	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)		0	0	0	0	0	0	0	0	0	0
+shift-00013	unsolved	miss	5000000	0	5000000	0	0.159685d0	nil	nil		1	1	0	0	936592	0	1	0	0	0
+shift-00014	solved	checked	1531005	23897	1554902	18440	0.075055d0	callback	(disc01019 (lambda (v0 v1 v2) (* v0 (+ v2 v2))) xs)	disc01019	1	1	1	0	119869	1	0	0	0	0
+shift-00015	solved	checked	97278	67553	164831	51758	0.002956d0	witness	(disc00124 (disc00024 (disc00024 (disc00024 (disc00024 (disc00476 xs))))))	disc00476,disc00124,disc00024	0	0	0	0	0	0	0	0	0	0
+shift-00016	unsolved	miss	5000000	0	5000000	0	0.238578d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00017	solved	checked	1618895	3737	1622632	1290	0.058694d0	leaf	(if (= 0 (disc00043 xs)) (disc00034 0 xs) xs)	disc00043,disc00034	1	1	0	0	63015	0	1	0	0	0
+shift-00018	solved	checked	4610029	35835	4645864	26744	0.207384d0	callback	(disc01019 (lambda (v0 v1 v2) (* (disc00043 xs) (- v2 (+ v0 v1)))) xs)	disc01019,disc00043	1	1	1	0	858315	1	0	0	0	0
+shift-00019	solved	checked	268756	51262	320018	40004	0.007528d0	witness	(disc00124 (disc00577 (disc00577 xs)))	disc00577,disc00124	0	0	0	0	0	0	0	0	0	0
+shift-00020	unsolved	miss	5000000	0	5000000	0	0.296945d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00021	unsolved	miss	5000000	0	5000000	0	0.181956d0	nil	nil		1	1	0	0	936620	0	1	0	0	0
+shift-00022	solved	checked	1845578	41819	1887397	16235	0.091512d0	hof	(disc01019 (lambda (v0 v1 v2) (+ v1 v2)) xs)	disc01019	1	1	0	0	30025	0	0	0	0	0
+shift-00023	solved	checked	407826	36506	444332	28460	0.010889d0	witness	(disc00124 (disc00577 (disc00053 xs)))	disc00577,disc00124,disc00053	0	0	0	0	0	0	0	0	0	0
+shift-00024	solved	wrong	1315200	10144	1325344	1338	0.04366d0	leaf	(- (at xs (disc00084 xs)) (length xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00025	unsolved	miss	5000000	0	5000000	0	0.319998d0	nil	nil		1	1	0	0	936604	0	1	0	0	0
+shift-00026	unsolved	miss	5000000	0	5000000	0	0.230528d0	nil	nil		1	1	0	0	936608	0	1	0	0	0
+shift-00027	solved	checked	1380220	9347	1389567	7212	0.056238d0	where	(where (length xs) (lambda (v0) (< (at xs v0) 0)))		0	0	0	0	5	0	0	0	0	0
+shift-00028	unsolved	miss	5000000	0	5000000	0	0.275468d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00029	solved	checked	107046	32274	139320	25090	0.003393d0	witness	(disc00053 (disc00029 (disc00053 (disc00029 xs))))	disc00053,disc00029	0	0	0	0	0	0	0	0	0	0
+shift-00030	solved	checked	1547130	24197	1571327	18800	0.073498d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (+ v1 v2))) xs)	disc01019	1	1	1	0	177729	1	0	0	0	0
+shift-00031	solved	wrong	771268	171845	943113	28789	0.016427d0	witness	(disc00384 (disc00476 (disc00054 xs)))	disc00476,disc00384,disc00054	0	0	0	0	0	0	0	0	0	0
+shift-00032	solved	checked	2267229	12940	2280169	8749	0.098399d0	leaf	(if (< (length xs) (at xs (disc00084 xs))) (at xs (disc00084 xs)) (at xs 0))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00033	unsolved	miss	5000000	0	5000000	0	0.232012d0	nil	nil		2	2	192	192	936464	0	2	0	0	0
+shift-00034	solved	checked	48214	39403	87617	30878	0.002074d0	witness	(disc00476 (disc00029 (disc00577 xs)))	disc00577,disc00476,disc00029	0	0	0	0	0	0	0	0	0	0
+shift-00035	unsolved	miss	5000000	0	5000000	0	0.234892d0	nil	nil		1	1	0	0	840	0	0	0	0	0
+shift-00036	unsolved	miss	5000000	0	5000000	0	0.294774d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00037	solved	checked	2742283	9896	2752179	7609	0.141824d0	scan	(scan (disc00043 xs) (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	disc00043	1	1	0	0	192848	0	0	0	0	0
+shift-00038	unsolved	miss	5000000	0	5000000	0	0.254998d0	nil	nil		1	1	0	0	936620	0	1	0	0	0
+shift-00039	solved	checked	2511525	24393	2535918	9204	0.091456d0	where	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+shift-00040	underdetermined	miss	1638235	25579	1663814	0	0.057809d0	leaf	(if (< (at xs (disc00084 xs)) (length xs)) (at xs (disc00084 xs)) 0)	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00041	unsolved	miss	5000000	0	5000000	0	0.240465d0	nil	nil		1	1	0	0	936580	0	1	0	0	0
+shift-00042	unsolved	miss	5000000	0	5000000	0	0.211103d0	nil	nil		1	1	1	0	936567	0	1	0	0	0
+shift-00043	solved	checked	1662437	45080	1707517	11635	0.08711d0	where	(where (length xs) (lambda (v0) (< (+ (at xs v0) 1) (- 0 1))))		0	0	0	0	5	0	0	0	0	0
+shift-00044	unsolved	miss	5000000	0	5000000	0	0.393597d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00045	unsolved	miss	5000000	0	5000000	0	0.212207d0	nil	nil		1	1	0	0	936637	0	1	0	0	0
+shift-00046	unsolved	miss	5000000	0	5000000	0	0.275809d0	nil	nil		1	1	0	0	936653	0	1	0	0	0
+shift-00047	unsolved	miss	5000000	0	5000000	0	0.216364d0	nil	nil		1	1	0	0	792	0	0	0	0	0
+shift-00048	solved	checked	1277678	2263	1279941	800	0.07192d0	leaf	(+ (length xs) (at xs 0))		0	0	0	0	0	0	0	0	0	0
+shift-00049	solved	wrong	3121413	24189	3145602	450	0.156464d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 0 (if (< v0 (mod (disc00043 xs) (length xs))) v0 (length xs)))))	disc00043	1	1	0	0	427452	0	0	0	0	0
+shift-00050	solved	checked	1361537	41587	1403124	15962	0.065502d0	hof	(disc01019 (lambda (v0 v1 v2) (+ v0 v1)) xs)	disc01019	1	1	0	0	28485	0	0	0	0	0
+shift-00051	solved	wrong	95703	73118	168821	2502	0.002663d0	witness	(disc00490 (disc00024 (disc00024 (disc00024 (disc00024 xs)))))	disc00490,disc00024	0	0	0	0	0	0	0	0	0	0
+shift-00052	underdetermined	miss	1581975	6941	1588916	0	0.052815d0	index	(at xs (if (< 0 (at xs 0)) 0 (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00053	solved	checked	5000000	18893	5018893	14541	0.156701d0	scan	(scan 0 (lambda (v0 v1) (if (< (disc00043 xs) v1) (- v0 1) v1)) xs)	disc00043	1	1	0	0	936657	0	1	0	0	0
+shift-00054	unsolved	miss	5000000	0	5000000	0	0.149936d0	nil	nil		1	1	0	0	936604	0	1	0	0	0
+shift-00055	solved	checked	306044	39829	345873	30831	0.006573d0	witness	(disc00124 (disc00029 (disc00577 xs)))	disc00577,disc00124,disc00029	0	0	0	0	0	0	0	0	0	0
+shift-00056	solved	wrong	1413179	10122	1423301	846	0.039232d0	leaf	(- (at xs 0) (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00057	solved	checked	1331089	6283	1337372	4754	0.089687d0	scan	(scan 1 (lambda (v0 v1) (- v0 v1)) xs)		1	1	0	0	28703	0	0	0	0	0
+shift-00058	unsolved	miss	5000000	0	5000000	0	0.230117d0	nil	nil		1	1	0	0	936589	0	1	0	0	0
+shift-00059	solved	checked	1691389	9335	1700724	7317	0.065124d0	where	(where (length xs) (lambda (v0) (< v0 (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+shift-00060	underdetermined	miss	1639041	33232	1672273	0	0.057549d0	leaf	(if (< (at xs (disc00084 xs)) 0) 1 (+ (length xs) (at xs (disc00084 xs))))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00061	unsolved	miss	5000000	0	5000000	0	0.230988d0	nil	nil		1	1	0	0	936574	0	1	0	0	0
+shift-00062	solved	checked	1488296	201339	1689635	73887	0.096968d0	leaf	(tabulate (length (disc00034 (+ 1 1) xs)) (lambda (v0) (+ (at (disc00034 (+ 1 1) xs) v0) (length xs))))	disc00034	1	1	1	0	90502	0	1	0	0	0
+shift-00063	solved	checked	2857082	904562	3761644	94498	0.162459d0	where	(where (length xs) (lambda (v0) (= (+ (disc00084 xs) (at xs v0)) (- 0 1))))	disc00084	0	0	0	0	5	0	0	0	0	0
+shift-00064	solved	checked	181629	1128	182757	800	0.00582d0	witness	(disc00043 xs)	disc00043	0	0	0	0	0	0	0	0	0	0
+shift-00065	unsolved	miss	5000000	0	5000000	0	0.258746d0	nil	nil		1	1	0	0	936585	0	1	0	0	0
+shift-00066	unsolved	miss	5000000	0	5000000	0	0.218397d0	nil	nil		1	1	0	0	936618	0	1	0	0	0
+shift-00067	solved	checked	2402358	939347	3341705	95187	0.090051d0	where	(where (length xs) (lambda (v0) (= (+ (disc00084 xs) 1) (+ (at xs v0) (at xs v0)))))	disc00084	0	0	0	0	5	0	0	0	0	0
+shift-00068	unsolved	miss	5000000	0	5000000	0	0.309613d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00069	solved	checked	1526835	24109	1550944	18600	0.0556d0	callback	(disc01019 (lambda (v0 v1 v2) (- 1 (* v0 v1))) xs)	disc01019	1	1	1	0	93801	1	0	0	0	0
+shift-00070	solved	checked	1498293	24158	1522451	18280	0.072696d0	callback	(disc01019 (lambda (v0 v1 v2) (- 0 (+ v0 v2))) xs)	disc01019	1	1	1	0	132674	1	0	0	0	0
+shift-00071	unsolved	miss	5000000	0	5000000	0	0.273412d0	nil	nil		1	1	0	0	620	0	0	0	0	0
+shift-00072	unsolved	miss	5000000	0	5000000	0	0.290033d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00073	unsolved	miss	5000000	0	5000000	0	0.209006d0	nil	nil		1	1	0	0	936578	0	1	0	0	0
+shift-00074	solved	checked	1833882	47342	1881224	18448	0.085979d0	callback	(disc01019 (lambda (v0 v1 v2) (if (= v0 1) v1 v0)) xs)	disc01019	1	1	1	0	118102	1	0	0	0	0
+shift-00075	solved	checked	4062500	12253	4074753	9296	0.198451d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (* v0 v0))))		0	0	0	0	5	0	0	0	0	0
+shift-00076	unsolved	miss	5000000	0	5000000	0	0.322507d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00077	unsolved	miss	5000000	0	5000000	0	0.232415d0	nil	nil		1	1	0	0	936625	0	1	0	0	0
+shift-00078	solved	checked	1510912	24213	1535125	18264	0.059158d0	callback	(disc01019 (lambda (v0 v1 v2) (+ (* v0 v2) 1)) xs)	disc01019	1	1	1	0	108751	1	0	0	0	0
+shift-00079	unsolved	miss	5000000	0	5000000	0	0.224628d0	nil	nil		1	1	0	0	702	0	0	0	0	0
+shift-00080	underdetermined	miss	1436279	13746	1450025	0	0.044914d0	leaf	(if (< 0 (at xs (disc00084 xs))) 1 (at xs 0))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00081	solved	checked	4080789	27305	4108094	9990	0.207229d0	scan	(scan (length xs) (lambda (v0 v1) (if (< v1 1) v0 (disc00043 xs))) xs)	disc00043	1	1	0	0	686463	0	0	0	0	0
+shift-00082	solved	checked	1486839	24243	1511082	18088	0.060468d0	callback	(disc01019 (lambda (v0 v1 v2) (+ v0 (* v0 v2))) xs)	disc01019	1	1	1	0	142892	1	0	0	0	0
+shift-00083	unsolved	miss	5000000	0	5000000	0	0.218188d0	nil	nil		1	1	0	0	746	0	0	0	0	0
+shift-00084	solved	checked	1274908	9904	1284812	7597	0.067979d0	leaf	(* (at xs (disc00084 xs)) -1)	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00085	unsolved	miss	5000000	0	5000000	0	0.192776d0	nil	nil		1	1	0	0	936623	0	1	0	0	0
+shift-00086	solved	checked	115901	190660	306561	133030	0.004239d0	witness	(disc00384 (disc00029 (disc00577 xs)))	disc00577,disc00384,disc00029	0	0	0	0	0	0	0	0	0	0
+shift-00087	unsolved	miss	5000000	0	5000000	0	0.245766d0	nil	nil		1	1	0	0	792	0	0	0	0	0
+shift-00088	solved	wrong	1260908	9576	1270484	126	0.040257d0	leaf	(at xs (disc00084 xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00089	unsolved	miss	5000000	0	5000000	0	0.197666d0	nil	nil		2	2	0	0	936566	0	2	0	0	0
+shift-00090	solved	checked	2164839	63595	2228434	25121	0.141597d0	callback	(disc01019 (lambda (v0 v1 v2) (if (= v0 (disc00043 xs)) 0 v1)) xs)	disc01019,disc00043	1	1	1	0	323544	1	0	0	0	0
+shift-00091	unsolved	miss	5000000	0	5000000	0	0.226546d0	nil	nil		1	1	0	0	702	0	0	0	0	0
+shift-00092	unsolved	miss	5000000	0	5000000	0	0.338644d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00093	unsolved	miss	5000000	0	5000000	0	0.204569d0	nil	nil		1	1	0	0	936596	0	1	0	0	0
+shift-00094	underdetermined	miss	2907499	129041	3036540	0	0.153881d0	tabulate	(tabulate (length xs) (lambda (v0) (if (< (+ 1 1) v0) (if (= (+ 1 1) (at xs (+ 1 1))) (+ 1 1) (+ 1 (length xs))) (if (= v0 (at xs v0)) v0 (+ 1 (length xs))))))		1	1	0	0	292258	0	0	0	0	0
+shift-00095	unsolved	miss	5000000	0	5000000	0	0.26323d0	nil	nil		1	1	0	0	792	0	0	0	0	0
+shift-00096	unsolved	miss	5000000	0	5000000	0	0.265967d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00097	solved	checked	4767881	18344	4786225	7009	0.220641d0	scan	(scan 1 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)		1	1	0	0	680943	0	0	0	0	0
+shift-00098	solved	checked	1331504	21122	1352626	16186	0.044398d0	hof	(disc01019 (lambda (v0 v1 v2) (- 1 v0)) xs)	disc01019	1	1	0	0	32011	0	0	0	0	0
+shift-00099	solved	checked	3143713	527768	3671481	94734	0.153256d0	where	(where (length xs) (lambda (v0) (< (+ (disc00084 xs) 1) (+ (at xs v0) (at xs v0)))))	disc00084	0	0	0	0	5	0	0	0	0	0
+shift-00100	solved-with-residual	miss	5000000	9535	5009535	0	0.304194d0	leaf	(at xs (disc00084 xs))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00101	solved	checked	93521	31751	125272	24310	0.003131d0	witness	(disc00002 (disc00029 (disc00053 (disc00029 xs))))	disc00053,disc00029,disc00002	0	0	0	0	0	0	0	0	0	0
+shift-00102	unsolved	miss	5000000	0	5000000	0	0.235026d0	nil	nil		2	2	0	0	936567	0	2	0	0	0
+shift-00103	solved	checked	1411259	9357	1420616	7167	0.054104d0	where	(where (length xs) (lambda (v0) (< 1 (at xs v0))))		0	0	0	0	5	0	0	0	0	0
+shift-00104	solved	wrong	1318681	20199	1338880	1791	0.045541d0	leaf	(+ (length xs) (at xs (disc00084 xs)))	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00105	solved	checked	1342154	13267	1355421	5006	0.03982d0	scan	(scan (length xs) (lambda (v0 v1) (- v0 v1)) xs)		1	1	0	0	30946	0	0	0	0	0
+shift-00106	unsolved	miss	5000000	0	5000000	0	0.247787d0	nil	nil		1	1	0	0	936631	0	1	0	0	0
+shift-00107	unsolved	miss	5000000	0	5000000	0	0.223141d0	nil	nil		1	1	0	0	620	0	0	0	0	0
+shift-00108	solved	wrong	1281597	9874	1291471	2148	0.03651d0	leaf	(* (at xs (disc00084 xs)) 2)	disc00084	0	0	0	0	0	0	0	0	0	0
+shift-00109	unsolved	miss	5000000	0	5000000	0	0.174148d0	nil	nil		1	1	0	0	936586	0	1	0	0	0
+shift-00110	unsolved	miss	5000000	0	5000000	0	0.179275d0	nil	nil		1	1	0	0	936553	0	1	0	0	0
+shift-00111	unsolved	miss	5000000	0	5000000	0	0.278618d0	nil	nil		1	1	0	0	702	0	0	0	0	0
+shift-00112	unsolved	miss	5000000	0	5000000	0	0.224112d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00113	solved	checked	108640	34270	142910	26488	0.002962d0	witness	(disc00476 (disc00029 (disc00002 (disc00476 xs))))	disc00476,disc00029,disc00002	0	0	0	0	0	0	0	0	0	0
+shift-00114	unsolved	miss	5000000	0	5000000	0	0.177265d0	nil	nil		1	1	0	0	936643	0	1	0	0	0
+shift-00115	solved	checked	840830	69275	910105	53623	0.019171d0	witness	(disc00573 (disc00577 (disc00053 (disc00577 xs))))	disc00577,disc00573,disc00053	0	0	0	0	0	0	0	0	0	0
+shift-00116	unsolved	miss	5000000	0	5000000	0	0.282104d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00117	solved	checked	4496136	128028	4624164	13786	0.149863d0	scan	(scan (disc00043 xs) (lambda (v0 v1) (+ v1 (- (disc00043 xs) v0))) xs)	disc00043	1	1	0	0	422149	0	0	0	0	0
+shift-00118	solved	checked	2436423	32333	2468756	25682	0.101366d0	callback	(disc01019 (lambda (v0 v1 v2) (if (< (disc00043 xs) v2) v2 v0)) xs)	disc01019,disc00043	1	1	1	0	379804	1	0	0	0	0
+shift-00119	solved	checked	2563260	12232	2575492	9532	0.135205d0	where	(where (length xs) (lambda (v0) (< (at xs v0) (length xs))))		0	0	0	0	5	0	0	0	0	0
+shift-00120	unsolved	miss	5000000	0	5000000	0	0.277644d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00121	solved	checked	2009747	36499	2046246	6955	0.061947d0	scan	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)		1	1	0	0	153443	0	0	0	0	0
+shift-00122	unsolved	miss	5000000	0	5000000	0	0.193627d0	nil	nil		1	1	0	0	862414	0	0	0	0	0
+shift-00123	solved	checked	1416711	18530	1435241	7128	0.032948d0	where	(where (length xs) (lambda (v0) (= (at xs v0) 0)))		0	0	0	0	5	0	0	0	0	0
+shift-00124	unsolved	miss	5000000	0	5000000	0	0.283857d0	nil	nil		0	0	0	0	0	0	0	0	0	0
+shift-00125	unsolved	miss	5000000	0	5000000	0	0.184582d0	nil	nil		1	1	0	0	936550	0	1	0	0	0
+shift-00126	unsolved	miss	5000000	0	5000000	0	0.236795d0	nil	nil		1	1	1	0	936628	0	1	0	0	0
+shift-00127	unsolved	miss	5000000	0	5000000	0	0.327212d0	nil	nil		1	1	0	0	702	0	0	0	0	0

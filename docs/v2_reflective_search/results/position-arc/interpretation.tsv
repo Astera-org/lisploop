@@ -1,0 +1,10 @@
+index	phase	pair	height	width	cells	mismatch	matches
+37	train	0	10	10	100	0	1
+37	train	1	10	10	100	0	1
+37	train	2	15	15	225	0	1
+37	test	0	10	10	100	2	0
+37	test	1	25	25	625	19	0
+108	train	0	12	12	144	0	1
+108	train	1	12	12	144	0	1
+108	train	2	10	10	100	0	1
+108	test	0	14	14	196	0	1

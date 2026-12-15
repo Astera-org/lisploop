@@ -1,0 +1,39 @@
+lf250 c006 sound 1944 1944 | (tabulate (+ 1 1) (lambda (v0) (at x0 v0))) | 
+lf250 c018 unsolved 50000000 50000000 |  | 
+lf250 c030 sound 7876 7876 | (tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0))) | 
+lf250 c042 sound 1066825 1066825 | (tabulate (+ 1 1) (lambda (v0) (if (< 0 v0) (+ 1 1) (+ v0 5)))) | 
+lf250 c054 sound 4528346 4528346 | (tabulate (length x0) (lambda (v0) (if (< 1 v0) (+ (/ 1 v0) (at x0 v0)) (at x0 (+ 1 1))))) | 
+lf250 c066 sound 59255 59255 | (tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0))))) | 
+lf250 c078 impostor 28230340 28230340 | (tabulate 1 (lambda (v0) (+ (mod (length x0) (+ 1 (/ (at x0 1) (+ 1 1)))) (try (at x0 (mod 1 (- (at x0 1) 1))) (length x0))))) | 
+lf250 c090 unsolved 50000000 50000000 |  | 
+lf250 c102 sound 8 8 | x0 | 
+lf250 c114 sound 1079817 1079817 | (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ (length x0) -1))))) | 
+lf250 c126 sound 5537 5537 | (gather x0 (where (length x0) (lambda (v0) (< 0 v0)))) | 
+lf250 c138 sound 5558187 5558187 | (gather x0 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< v0 v0) (< 0 v0))))) | 
+lf250 c150 unsolved 50000000 50000000 |  | 
+lf250 c162 sound 436397 436397 | (tabulate (length x0) (lambda (v0) (+ (+ (at x0 v0) (+ (at x0 v0) (at x0 v0))) 7))) | 
+lf250 c174 unsolved 50000000 50000000 |  | 
+lf250 c186 sound 807285 807285 | (gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))) | 
+lf250 c198 unsolved 50000000 50000000 |  | 
+lf250 c210 unsolved 50000000 50000000 |  | 
+lf250 c222 sound 2222 2222 | (scan (length x0) (lambda (v0 v1) v0) x0) | 
+lf250 c234 unsolved 50000000 50000000 |  | 
+lf250 c246 unsolved 15311347 15311347 |  | 
+eclist ec005 sound 481 481 | (tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5))) | 
+eclist ec017 impostor 1118 1118 | (tabulate (length x0) (lambda (v0) (< 0 1))) | 
+eclist ec029 sound 2295 2295 | (scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0) | 
+eclist ec041 sound 6132 6132 | (scan 0 (lambda (v0 v1) (- 1 v1)) x0) | 
+eclist ec053 sound 301328 301328 | (scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0) | 
+eclist ec065 impostor 808872 808872 | (+ (try (at x0 (at x0 (+ 1 1))) 1) -1) | 
+eclist ec077 sound 14531 14531 | (tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5)))) | 
+eclist ec089 sound 331 331 | (at x0 0) | 
+eclist ec101 underdetermined 6799 6799 |  | 
+eclist ec113 unsolved 50000000 50000000 |  | 
+eclist ec125 sound 1351 1351 | (tabulate (length x0) (lambda (v0) 0)) | 
+eclist ec137 sound 3206 3206 | (tabulate (- (length x0) 1) (lambda (v0) (at x0 v0))) | 
+eclist ec149 sound 205347 205347 | (tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1))) | 
+eclist ec161 sound 5101697 5101697 | (gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0)))))) | 
+eclist ec173 sound 5527 5527 | (tabulate (length x0) (lambda (v0) (at x0 0))) | 
+eclist ec185 sound 4659 4659 | (tabulate (+ 1 1) (lambda (v0) (at x0 v0))) | 
+eclist ec197 sound 14928 14928 | (tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2)))) | 
+eclist ec209 unsolved 50000000 50000000 |  | 

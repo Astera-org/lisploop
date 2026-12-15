@@ -5,6 +5,9 @@
   (load (merge-pathnames "../load.lisp" cl-user::*gates-directory*)))
 (in-package #:lisploop2)
 (setf *print-pretty* nil *print-case* :downcase)
+;; Reject a broken intermediate step even when another route would
+;; eventually solve the task. Apply equally during learning and scoring.
+(setf *stop-on-search-defect* t)
 
 (defun baseline-path (name)
   (merge-pathnames (concatenate 'string "../../baselines/" name) cl-user::*gates-directory*))

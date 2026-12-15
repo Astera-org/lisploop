@@ -1,0 +1,207 @@
+# name | classes (first letter = primary) | depth D=in depth S=read once | invariant | origin AU/LR/PR/TS | K/E | note
+# invariants: I1 cache==cold, I2 cutoff is no verdict, I3 accounting/budget, I4 scope/permission, I5 hygiene (names), I6 isolation/atomicity, I7 pruning==reference / soundness of a refutation or proof, det determinism
+# origin (R only): AU initial audit probe, LR seen in a long run / benchmark pilot / run trace, PR targeted probe or reasoning (small reproducer), TS caught by the suite
+# K = a failed check, stale memo/certificate, refuted guard or cost anomaly that the record could in principle expose; E = plain engineering
+## codec
+variable-and-literal-round-trip | RC | D | I5 | PR | E | an input named TRUE or FALSE was parsed as the literal
+code-length-needs-available-name | RC | D | I3 | PR | E | TERM-BITS priced an operator outside *names-in-scope*; price must equal encoded length
+## algebra
+rewrite-scope-and-definedness | RC | D | I7 | AU | K | law proved on values rewrote a faulting argument (TRY recovery lost); sampled variables certified by requested grade; lapsed rule kept in a book
+equation-context-and-recertification | RC | D | I7 | PR | K | equation certified across GF(3)/int; one name at two types; an old rewrite borrowed a new proof
+inverse-evidence-and-interruption | RC | D | I2 | PR | K | solver kept its certificate after its answer changed; a fuel-out guard counted as sound
+## kernel
+transitive-library-scope | RC | D | I4 | PR | K | redefined or replay-only helper still reachable through a compiled caller; proof did not lapse
+replay-is-a-complete-answer | R | D | I4 | PR | K | replay-only operation reused as an argument when early comparison is off
+permissions-on-warm-memo | RC | D | I1 | PR | K | warm memo kept a permission after role or guard changed
+tentative-reserve-and-work-accounting | RCN | D | I3 | LR | E | 834,144 cells used against an 800,000 budget: interrupted confirmation step escaped the limit
+independent-library-state | RC | D | I6 | AU | E | FRESH-KERNEL shared mutable library entries with its parent
+effective-prices-in-memo | RC | D | I1 | PR | K | memo reused across pricing contexts (name counts, policy, flat or usage prices)
+memo-leaf-codes | RC | D | I1 | PR | K | memo conflated a variable and a literal of equal size and column
+memo-conditional-support | RM | D | I1 | PR | K | memo conflated projected and ordinary confirmation rules
+memo-across-search-bounds | RC | D | I1 | AU | K | an 'exhausted' memo entry survived a larger size limit or other prices
+generator-reuse-preserves-draws | C | D | det | - | - | determinism pin for a refactor of MADE-UP-ROWS (passes on the HEAD kernel)
+## phase2
+phase2-endomap-roots | RM | D | - | LR | K | recurrence rule missed chain starts; invalid fold was offered and refused by the verifier
+persistent-conflict-cuts | MC | D | I7 | - | - | conflict cuts against DEPENDENCY for all 256 targets x 8 key subsets
+guarded-projection | M | D | - | - | - | partition route wins on a built switch task
+exhaustive-support-pruning | MC | D | I7 | - | - | support pruning against a pairwise specification for all Boolean functions on 3 bits
+support-domain | MR | D | - | PR | E | candidate filter dropped partially defined columns before the branch checks
+nested-chart-route | MC | D | I3 | - | - | two-level guarded projection on a built 4-way task; memo key carries the switches; budget
+chart-extension | MN | D | - | - | - | guarded-chart-route in isolation; CHART-DEPTH = 29
+position-map-domain | MR | D | I2 | LR | K | a pad search that missed under a zero cap must not block a later one ('mirror case')
+position-map-allowance | MCN | D | I3 | - | - | TRY-TABULATE-MAPS spends at most a third of its cap
+## x7
+signed-utility-and-guard-scope | RM | D | - | LR | K | guards learnt from one observed use stayed active everywhere (curriculum fell from 6 to 2); utility must not trade one solved task for another
+## discovery
+search-contract-boundaries | CR | D | I7 | LR | K | an invalid intermediate offer was not surfaced outside the X5 scorer; a wrong answer is :unverified
+bounded-counterexamples | MC | D | I3 | - | - | CEGIS loop (SOLVE-WITH-COUNTEREXAMPLES): statuses, ledger = work, never :consistent when cut
+refinement-cannot-except-a-counterexample | RM | D | - | LR | E | with a size limit the CEGIS loop reported 'inconsistent data' (noisy fit excepted the counterexample)
+hygienic-abstraction | RC | D | I5 | PR | E | generated lambda parameter V0 captured an input named V0
+measured-fold-and-choice-fibers | MR | D | - | PR | E | fold fibre vetoed or invented accumulators for rows without an observed predecessor
+equation-placement-permissions | RM | D | I4 | PR | K | a tested equation reintroduced a replay-only or guarded call
+tested-function-scope | MC | D | I1 | - | - | function equations tested on closures; evidence lapses when operator or grammar changes; a stale law costs nothing
+price-ties-and-real-probes | RM | D | - | LR | K | ranking rivals by expanded code raised X4 wake impostors from 2 to 12; a probe that faults
+wait-for-a-runnable-leaf-only | RN | D | I3 | LR | K | scheduler waited behind an empty higher-order route (500,000 empty steps)
+confirmation-starts-at-offer | RN | D | I3 | LR | K | a long enumeration step reset the confirmation clock (answer at 35.6M treated as found at 50M)
+independent-support-and-contractions | M | D | - | - | - | INDEPENDENT-SUPPORT-P; contraction rivals
+discovery-agenda | M | S | - | - | - | agenda/workshop step, archive, guards, readable checkpoint round trip
+rank-all-eligible-proposals | M | D | - | - | - | RANKED-PROPOSALS sorts and truncates
+cuts-across-multiple-binders | M | D | - | - | - | ABSTRACT-LAMBDA-SITES on one built term
+order-conservation | MN | D | - | - | - | occurrence/order tables; order-transport route on a built keyed task; route number in record column 12
+pullback-keeps-the-source-element-type | RC | D | - | LR | E | NIL padding for an integer lookup reached < and crashed a long run; constants must be typed
+example-refinement-reopens-collisions | MC | D | I3 | - | - | witness search: a subterm equal to an input on row 0 is recovered; cutoff exact; ablation of each name
+independent-panel-roles-and-coverage | M | S | - | - | - | agenda panels (fit/model/guards/deployment) disjoint; retirement and retry bookkeeping
+validate-orientations | M | D | I6 | - | - | orientation forms validate; scope of dual charts; reorient cache per kernel
+persistent-counterexamples | M | S | - | - | - | agenda remembers counterexamples per task
+transport-through-degrees | MC | D | I3 | - | - | degree-transport route on generated 'record low' task; 26 held-out rows; budget
+model-confirmation | MN | S | - | - | - | agenda model confirmation (strict Pareto adoption rule); trial counts
+counterexample-to-dominance | M | S | - | - | - | validation panel stops early on one observed loss
+provisional-scope-accounts-for-interrupted-search | MC | D | I3 | - | - | provisional scope share counts failed work; a zero share reproduces the baseline cost exactly
+typed-wake-replay | RC | D | I1 | LR | E | wake crashed on a DreamCoder fold (untyped pools); stale vocabulary after a definition changes
+parametric-selection | RC | D | - | LR | E | GATHER existed only at SEQ(INT); first ARC-AGI-1 pilot crashed
+all-two-axis-boolean-fibres | MC | D | I7 | - | - | PULLBACK-JOIN against naive enumeration for all 256 pairs of 2x2 arrays
+coordinate-search | MC | D | I3 | - | - | coordinate route (:product/:pullback) on a built transpose task; budget
+private-requirement-bindings | RC | D | I5 | LR | E | an input named WANTED overwrote the requirement's right-hand side and a wrong rule was accepted
+map-inside-a-recurrence | R | D | I5 | LR | E | nested map reused one variable name for a sequence and an integer accumulator
+projected-axis-constraints | MC | D | I7 | - | - | product, prefix and source-wise support give one first tuple on all 256 relations; bitsets beyond 64 bits
+actual-enumeration-limits | RC | D | I2 | PR | E | 18! permutations built before keeping four; inner cap reported as completion
+checked-call-nominations | M | S | - | - | - | agenda nominates only definitions seen in checked answers
+packed-refinement | MC | D | I2 | - | - | packed witness forest; every budget below the price gives :cutoff with exact ledger and no program
+splitting-aliased-leaves | M | D | - | - | - | forest splits leaves aliased on row 0
+select-witness-row | MN | D | - | - | - | *choose-witness-row*; counts of starts and choices
+paused-refinement | MC | D | det | - | - | paused packing gives the control's program, classes and work at every cap
+staged-discovery | M | S | - | - | - | agenda curriculum stages
+contrastive-word-counts | MN | D | - | - | - | SYMBOL-STATISTICS vector pinned; analytic null = mean over permutations
+contextual-scope | MC | D | I3 | - | - | input-language model; deferral; screened work = screen + ordinary
+retained-campaign-prices | MN | S | - | - | - | campaign price cache; trial counts
+reuse-after-voting-on-a-different-half | MRN | S | I1 | LR | E | module price receipt reused across panels and restart; counts 4, 36, 12
+acquisition-grammar | M | S | - | - | - | agenda acquisition policies; readable state round trip
+billed-acquisition | M | S | I3 | - | - | failed checks earn no credit; ledger = exposure row
+retry-evidence | MN | S | - | - | - | retry features vector and scores pinned
+retry-meter | M | S | I3 | - | - | ranking retries changes no result; forecast billed separately
+validation-call-groups | M | S | - | - | - | campaign groups from validation calls
+placement-closure-and-repricing | MN | S | - | - | - | campaign views close over dependencies; trial count
+functional-input-witnesses | MR | D | - | PR | E | packed search rejected function-valued inputs
+independent-witness-allowance | MCN | D | I3 | - | - | witness-only scope cannot fall through; quarter allowance; every cap respected
+priority-without-advice | RC | D | det | LR | K | an unrelated policy entry dropped a route prior and cut a one-shot bank by a quarter (937,308 of 937,772 'saved' cells)
+plain-tail-switches-between-steps | MN | D | - | LR | K | BOUNDED-ROOT-PASS switches to plain order between steps; call sequence pinned
+split-root-accounting | CM | D | I3 | - | - | staged witnesses: outcome work = ledger = record root work = validation charge; caps
+independent-price-columns | MRN | S | I1 | LR | E | validation price cache confused panel identity after restart; hit/miss counts pinned
+replay-of-an-empty-call-set | MRN | D | I1 | LR | E | stored verdict with no calls inherited by a shorter allowance
+rotated-view-columns | M | S | - | - | - | campaign columns per view order; no aliasing after restore
+independent-guard-price-columns | MN | S | I1 | - | - | guard price columns through the checkpoint form; cached = uncached
+price-of-unchanged-model-prefix | MN | S | I1 | - | - | model-prefix price cache; hit/miss counts pinned
+typed-reflection-features | RMN | D | I1 | PR | K | word evaluator outside int/seq-int; guard features stale across a consolidation; bits 13 and 14
+batched-rival-refutations | MC | D | I2 | - | - | CEGIS batch mode: fewer rounds; never :consistent when cut
+explicit-domain-during-review | M | D | - | - | - | task :domain restricts review probes; errors on invalid domain
+input-contract-in-abstraction | MR | D | - | PR | E | stored instance lost its domain and rectangles before pricing
+invalid-domain-in-validation | M | D | - | - | - | rows outside the declared precondition are rejected everywhere
+review-reuses-only-one-candidates-values | MN | D | - | - | - | review reader cache; exact verify charges
+uniform-library-types | M | S | I1 | - | - | uniform proofs (:move/:fixed/:read); retyping; proof lapses on redefinition
+position-table | MC | D | I7 | - | - | cached position action = direct evaluation over types, lengths, fuel caps and faults
+position-table-in-forest | MC | D | I1 | - | - | forest with a position table = control; warm table cannot change a price
+evidence-crosses-a-function-boundary | RN | D | I3 | PR | K | higher-order evidence ignored the number of input assignments; child candidate count lost
+abstraction-type-options | M | S | I6 | - | - | scheme options, grounding, specialization; interrupted install leaves the library empty
+scheme-constraints | M | S | I1 | - | - | INFER-SCHEME; scheme lapses when a dependency is redefined
+memo-keeps-count-without-rebilling | RC | D | I1 | PR | K | memo replay dropped the candidate count
+witness-at-the-quotient | M | D | - | - | - | witness route on projected problems; memo key carries the switches
+supplied-arguments | MR | D | - | LR | K | suppressing alternatives lost 12 checked answers; composed inputs for higher-order entries
+install-transfer-scope | M | S | I6 | - | - | transfer scope built in a child kernel; interrupted install changes nothing
+joint-definition-cost | MCN | D | I7 | - | - | dictionary pricing: five pinned cases, then claimed saving = encoded bits before - after
+transport-retains-the-direct-scope | M | S | - | - | - | retyped transfer keeps ground operations
+transfer-views | M | S | I6 | - | - | transfer snapshot isolated from later redefinition in the parent
+policy-on-classes | MN | D | - | - | - | SCOPE-KEY = 12 and 9; rule learnt from six hand-written gains
+step-choice | M | D | - | - | - | CHEAPEST-STEP evaluation order
+intersecting-conflicts | MC | D | I7 | - | - | conflict cuts over 131 classes; every pair accounted for
+mask-and-conditional-readings | MN | D | I3 | - | - | four factor modes solve 'abs'; shape count 13
+positive-product-domain | M | S | - | - | - | :rectangles contract on probe rows
+repeated-sections | M | S | - | - | - | repeated sections proposal; failed check vetoes
+proposal-in-inherited-store | R | D | - | TS | E | new agenda reused a name already taken in an inherited kernel
+conflict-packing | MC | D | I7 | - | - | PACK-LOTS against subset enumeration on 200 random instances
+## observations
+cutoff-cannot-supply-a-counterexample | RC | D | I2 | PR | K | a program out of fuel looked like a disagreement with a rival or the teacher
+replay-after-rival | MC | D | I3 | - | - | CEGIS :reuse reconsiders retained fits; caps
+reconsider-respects-definition-and-root | MC | D | I1 | - | - | a retained hypothesis is dropped when its definition changes
+coupled-coordinates | M | D | I3 | - | - | coupled coordinate mode on generated grids; status may be :solved or :underdetermined
+hidden-output-extents | M | D | - | - | - | rectangular axes with empty rows; coupled coordinates on subsampling
+domain-spend-precedes-search | CMN | D | I3 | - | - | domain check (160 cells) is charged before search inside one cap
+integer-observations | M | S | - | - | - | integer linear conditions on calls
+affine-joins | MN | S | - | - | - | SEPARATED-PAIRS and PAIR-PREFIX outputs pinned
+learned-observation-route | MN | D | I3 | - | - | linear-pullback route on the built sum((b-a)*a) fixture; meter <= 750,000
+restricted-observation-semantics | M | S | I1 | - | - | affine sites refuse 8 body shapes; checked body lapses on redefinition
+shared-call-coordinates | MN | S | - | - | - | inquiries shared between jobs; allowance 50
+ordinary-call-pricing | M | S | - | - | - | call subproblem finds IF and FOLD bodies
+projected-price-columns | RMC | D | I1 | LR | E | admission cache returned a 555,655-cell answer for what is a 3M miss after one operation was swapped
+staged-indirect-consumers | M | D | - | - | - | observation route with either scope; removing either operation gives :unsolved
+memo-evidence-allowance | RC | D | I1 | PR | K | memo lent a 12-bit baseline to a two-row problem
+fold-prefix-scope | RM | D | - | PR | K | record gave two fold searches one label, so route policy could credit the wrong one
+probe-as-a-question | MC | D | I3 | - | - | CEGIS membership questions; ledger = work; task rows untouched
+checked-question | M | S | - | - | - | membership question validated against domain and room
+contraction-review-interruption | RC | D | I2 | PR | K | review missed a timeout: an input that runs out of fuel is inconclusive
+gate-covers | MN | S | - | - | - | gate covers on four hand-built guards
+section-decisions | MN | S | - | - | - | section decisions; bit vectors pinned
+defined-rival-review | M | D | - | - | - | *require-defined* modes with rectangles
+## demand
+closed-without-a-read | MC | D | I7 | - | - | a requirement that never reads the hole is closed by one test (1 vs 6)
+failure-as-an-observation | MN | D | - | - | - | demand search with a caught fault; grammar count 74 = 2 + 8 + 64
+interrupted-demand-is-not-a-proof | CM | D | I2 | - | - | cutoff, memory, unsupported and fuel are distinct from :miss; no program unless :fit
+fold-beyond-probe-grid | MN | D | - | - | - | fold step found on 16 inputs mined by a script to defeat the old probe grid
+interrupted-demand-keeps-the-bank | MCN | D | I2 | - | - | interrupted demand route leaves the leaf route open; place = 2*2*20
+branches-in-a-requirement | M | D | - | - | - | demand through IF and TRY
+skipping-does-not-erase-a-branch | MN | D | - | - | - | SPLIT-QUOTIENT keeps a skipped branch
+guarded-requirement-price | MN | D | - | - | - | guarded mode place = 2*2*(4+16*4*4)
+bounded-type-construction | RM | D | - | PR | E | OP-INSTANCES diverged on TUPLE (times out on the HEAD kernel)
+new-cheaper-type-derivation | R | D | - | PR | E | type expansion did not restart for a cheaper derivation
+joint-demand-minimum-and-slot-identity | M | S | - | - | - | companion slots
+input-origin-is-a-grammar | M | S | - | - | - | :select sources
+successful-trace-retains-rivals | MN | S | - | - | - | rivals retained from a successful trace; meter counts
+answers-rejected-only-at-the-root | MCN | S | I7 | - | - | an answer pruned at the root stays usable below it; counts pinned
+replay-at-a-changed-reply | MC | D | I7 | - | - | a failed row refutes only paths with the same replies; fuel and TRY leave it open
+alternatives-on-other-traces | M | S | - | - | - | alternates kept, single and paired slots
+joint-start-with-no-unit-alternative | M | S | - | - | - | three requirement modes on a fold with no integer seed
+origin-through-a-fold | MN | S | - | - | - | :select mode on running maximum; meter counts
+memo-distinguishes-input-from-position | M | S | I1 | - | - | memo key roles
+counterexample-reopens-prior-failures | MC | D | I3 | - | - | refutation retention modes agree; caps
+reopen-only-the-matching-language | MCN | D | I7 | - | - | failures carried to a larger grammar leave the new fit alive
+refutation-needs-the-whole-grammar | MC | D | I7 | - | - | SAME-PRODUCTIONS-P on cyclic grammars
+## bindings
+quotient-is-the-call-interface | RM | D | I7 | LR | K | higher-order route used a raw input after a chart grouped rows; fit on representatives failed elsewhere
+learning-and-calling-an-open-operation | M | D | I6 | - | - | nine solves from one template, callback learnt from the record, tenth task cheaper
+open-operation-support | M | S | - | - | - | LEARN-CALLBACKS rejects duplicates and failed checks
+new-callback-is-a-proposal | M | S | - | - | - | lifted callback enters the agenda as a proposal
+callback-atomicity-and-refinement | MC | D | I3 | - | - | callback route pays exactly its cap and finds nothing below its price
+joint-policy-and-memo | RM | D | I1 | PR | K | memo reused across step-observation policies
+callback-dependency-closure | MC | D | I1 | - | - | callback proof lapses with any dependency
+mixed-function-columns | MN | S | - | - | - | closure panels; counts pinned
+disagreement-hidden-by-a-call | M | D | - | - | - | two equal-size callbacks that differ off the rows give :underdetermined
+placeability-precedes-higher-order-search | M | S | - | - | - | call placements need distinct inputs
+invariants-of-a-missing-function | MC | D | I7 | - | - | placement refuted from invariants of an unknown function; lapses if the body changes
+replies-on-a-changed-branch | MC | D | I7 | - | - | obligation refuted only on unchanged replies
+required-output-with-recovery | M | S | - | - | - | step tests under TRY
+unseen-placements-need-real-uses | MC | S | det | - | - | agenda probes; snapshot restart reproduces votes
+## required
+required-call-values | MC | D | I7 | - | - | necessary answers from SCAN; FOLD and TRY reveal nothing
+required-membership | M | S | - | - | - | necessary answers from WHERE and GATHER
+no-free-rejection-on-an-impossible-subsequence | CM | D | I2 | - | - | a cut one cell before the conflict has no logical consequence
+required-observations-include-captures | M | S | - | - | - | captured variables in necessary answers
+interrupting-required-answers | MCN | S | I2 | - | - | limits on required answers; one eighth of the allowance
+required-answer-prefix-and-reopened-grammar | MR | S | - | TS | K | a rejection by inferred answers was forgotten on the next round
+calling-a-repeated-free-function | MC | D | I5 | - | - | canonical binder must not capture the task parameter
+preparing-an-open-equation | MN | S | I1 | - | - | call contexts from tested equations; work = old + 1
+necessary-answer-needs-the-actual-implementation | MC | D | I1 | - | - | inferred answers refused when the entry changed
+nominating-a-learned-call-context | M | S | I6 | - | - | agenda nominates an equation side; interrupted nomination leaves nothing
+fuel-reports-no-necessary-observation | CM | D | I2 | - | - | lack of fuel and an impossible value are distinct
+following-a-required-answer | MN | S | - | - | - | dependent answers; meter counts
+a-conditional-question-may-repeat | M | S | - | - | - | conditional requests
+conditional-answers-across-a-new-row | M | S | - | - | - | F(F(x)) = x+2 across refutation modes
+## productions
+production-choices-respect-lexical-binding | MN | D | I5 | - | - | learned grammar count 12; variables stay in the interface
+production-permission-inside-lambda | MC | D | I4 | - | - | a learned grammar cannot authorize a removed or redefined name
+production-guard-reserve | RMN | D | I3 | LR | K | guarded attempt and retry split of the allowance; limit/32
+pricing-and-restoring-a-grammar | MN | S | I1 | - | - | agenda prices a grammar; restart needs a new paid comparison
+## interface
+private-implementation | MC | D | I4 | - | - | private definitions hidden from scope, grammar, vocabulary
+synthesis-with-private-definitions | MC | D | I1 | - | - | memo cannot return a program whose helper became private
+private-cached-productions | M | S | I1 | - | - | cached grammar and tested templates follow the interface
+private-pricing-and-banks | MR | S | I1 | PR | K | price receipt reused across an interface change
+named-function-scope | RC | D | I4 | PR | K | function constant usable after removal; program and its encoding disagreed after redefinition

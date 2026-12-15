@@ -1,0 +1,289 @@
+suite	id	method	verdict	work	total	status	winner	errors	judge	cost	opened	tested	hits	fuel	claims	replays	excluded	asked	premise	classes	edges	program
+call	1	test	checked	398766	401776	solved	leaf	0	1152	122175	1	202	0	0	202	693	674	0	17238	0	0	(+ (- y (+ (length xs) (length xs))) 1)
+fold	1	test	miss	5000000	5000000	unsolved	nil	0	0	1075993	1	1141	0	0	1141	1986	1855	0	59343	0	0	nil
+each	1	test	miss	5000000	5000000	unsolved	nil	0	0	906405	1	1171	0	0	1171	1754	1519	0	52639	0	0	nil
+call	2	test	checked	730	2429	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+fold	2	test	checked	38636	42829	solved	fold	0	4215	23366	1	25	1	0	24	61	60	0	1414	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+each	2	test	checked	6615	14958	solved	scan	0	4215	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+call	3	test	checked	7746	8820	solved	leaf	0	768	1915	1	15	0	0	15	1	1	0	69	0	0	(+ (- y (length xs)) -1)
+fold	3	test	miss	5000000	5000000	unsolved	nil	0	0	1074528	1	1138	0	0	1138	1986	1856	0	59334	0	0	nil
+each	3	test	checked	99810	105185	solved	scan	0	5492	15365	1	74	0	0	74	42	37	0	1318	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+call	4	test	checked	35310	36387	solved	leaf	0	768	10060	1	62	0	0	62	66	66	0	1770	0	0	(+ (- y (at xs 0)) 1)
+fold	4	test	miss	5000000	5000000	unsolved	nil	0	0	976735	1	979	0	0	979	1370	1298	0	38865	0	0	nil
+each	4	test	checked	1889856	1895239	solved	scan	0	5492	350453	1	481	0	0	481	672	589	0	19463	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	5	test	checked	7710	9848	solved	leaf	0	768	1837	1	15	0	0	15	1	0	0	45	0	0	(+ (+ y (length xs)) -1)
+fold	5	test	miss	5000000	5000000	unsolved	nil	0	0	1316747	1	1002	0	0	1002	2326	2180	0	61219	0	0	nil
+each	5	test	checked	111504	122223	solved	scan	0	5492	18132	1	57	0	0	57	72	61	0	2005	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	6	test	checked	802	1653	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+fold	6	test	miss	5000000	5000000	unsolved	nil	0	0	968336	1	919	0	0	919	1442	1386	0	41989	0	0	nil
+each	6	test	checked	6597	10774	solved	scan	0	4215	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+call	7	test	checked	384029	388542	solved	leaf	0	1152	120054	1	225	0	0	225	680	670	0	17099	0	0	(+ (+ (length xs) (- (length xs) y)) -1)
+fold	7	test	miss	5000000	5000000	unsolved	nil	0	0	1324943	1	908	0	0	908	2061	1970	0	56745	0	0	nil
+each	7	test	miss	5000000	5000000	unsolved	nil	0	0	1106831	1	916	0	0	915	2614	2432	0	71157	0	0	nil
+call	8	test	checked	4369	6070	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(+ y (at xs 1))
+fold	8	test	miss	5000000	5000000	unsolved	nil	0	0	1084657	1	252	0	0	252	2118	2092	0	47506	0	0	nil
+each	8	test	checked	51323	59672	solved	scan	0	4215	4967	1	35	0	0	35	33	31	0	897	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)
+call	9	test	checked	63578	68711	solved	leaf	0	960	15306	1	65	0	0	65	85	84	0	2235	0	0	(+ (length xs) (- (length xs) y))
+fold	9	test	checked	517722	523119	solved	fold	0	5492	180782	1	139	1	0	138	360	346	0	8684	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)
+each	9	test	checked	1541275	1567400	solved	scan	0	6769	338887	1	368	0	0	368	754	671	0	20625	0	0	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)
+call	10	test	checked	774	1625	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(- (length xs) y)
+fold	10	test	checked	42416	46609	solved	fold	0	4215	27490	1	28	1	0	27	79	75	0	1819	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)
+each	10	test	checked	6630	10807	solved	scan	0	4215	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)
+call	11	test	checked	67640	72768	solved	leaf	0	960	18113	1	94	0	0	94	76	68	0	2125	0	0	(+ y (+ (length xs) (length xs)))
+fold	11	test	checked	489025	494408	solved	fold	0	5492	152562	1	58	1	0	57	402	397	0	9015	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)
+each	11	test	checked	1426507	1452618	solved	scan	0	6769	257599	1	166	0	0	166	779	759	0	19366	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+call	12	test	checked	730	2429	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (length xs))
+fold	12	test	miss	5000000	5000000	unsolved	nil	0	0	968205	1	883	0	0	883	1455	1370	0	41541	0	0	nil
+each	12	test	checked	6615	14958	solved	scan	0	4215	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+call	13	test	checked	4267	5968	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(+ y (at xs 0))
+fold	13	test	miss	5000000	5000000	unsolved	nil	0	0	1124149	1	360	0	0	360	1926	1895	0	44328	0	0	nil
+each	13	test	checked	50545	58894	solved	scan	0	4215	4659	1	33	0	0	33	33	33	0	891	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+call	14	test	checked	11350	14277	solved	fold	0	2938	4122	1	24	1	0	23	21	20	0	573	0	0	(fold y (lambda (v0 v1) (- v1 y)) xs)
+fold	14	test	miss	5000000	5000000	unsolved	nil	0	0	1304101	1	962	0	0	962	1960	1879	0	53733	0	0	nil
+each	14	test	checked	590808	616702	solved	tabulate	0	33967	20404	1	66	1	0	65	58	44	0	1641	0	0	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (- v2 (at xs v0))) xs)))
+call	15	test	checked	8063	9137	solved	leaf	0	768	1981	1	15	0	0	15	1	1	0	69	0	0	(+ (- (length xs) y) -1)
+fold	15	test	miss	5000000	5000000	unsolved	nil	0	0	1209630	1	641	0	0	641	1945	1886	0	47735	0	0	nil
+each	15	test	checked	110970	116345	solved	scan	0	5492	16186	1	48	0	0	48	87	80	0	2233	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)
+call	16	test	checked	546328	550834	solved	leaf	0	1152	225793	1	583	0	0	583	778	702	0	22587	0	0	(+ (+ y (+ (length xs) (length xs))) 1)
+fold	16	test	checked	581772	587161	solved	fold	0	5492	245721	1	135	1	0	134	651	630	0	14788	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)
+each	16	test	miss	5000000	5000000	unsolved	nil	0	0	440937	1	307	0	0	307	1587	1529	0	39775	0	0	nil
+call	17	test	checked	65234	67802	solved	leaf	0	960	15885	1	68	0	0	68	84	83	0	2220	0	0	(- y (+ (length xs) (length xs)))
+fold	17	test	miss	5000000	5000000	unsolved	nil	0	0	1291559	1	851	0	0	851	2005	1935	0	56333	0	0	nil
+each	17	test	checked	1202029	1215096	solved	scan	0	6769	248866	1	302	0	0	302	575	530	0	15798	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+call	18	test	checked	4261	5114	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(- (at xs 0) y)
+fold	18	test	miss	5000000	5000000	unsolved	nil	0	0	1319340	1	937	0	0	937	2050	1948	0	56198	0	0	nil
+each	18	test	checked	52681	56864	solved	scan	0	4215	8061	1	55	0	0	55	40	36	0	1171	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+call	19	test	checked	7698	8772	solved	leaf	0	768	1906	1	15	0	0	15	1	1	0	69	0	0	(+ (- y (length xs)) 1)
+fold	19	test	checked	47148	51341	solved	fold	0	4215	32344	1	40	1	0	39	101	99	0	2339	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)
+each	19	test	checked	107456	112831	solved	scan	0	5492	17035	1	56	0	0	56	65	57	0	1746	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+call	20	test	checked	774000	779131	solved	leaf	0	960	178701	1	193	0	0	193	828	822	0	20451	0	0	(- y (+ (at xs 1) (at xs 1)))
+fold	20	test	miss	5000000	5000000	unsolved	nil	0	0	1128712	1	434	0	0	434	1831	1801	0	42646	0	0	nil
+each	20	test	miss	5000000	5000000	unsolved	nil	0	0	389521	1	250	0	0	250	1409	1377	0	34686	0	0	nil
+call	21	test	checked	39528	41669	solved	leaf	0	768	13644	1	82	0	0	82	55	51	0	1616	0	0	(+ (+ y (at xs 1)) 1)
+fold	21	test	miss	5000000	5000000	unsolved	nil	0	0	1153761	1	489	0	0	489	1880	1831	0	44758	0	0	nil
+each	21	test	checked	1819245	1829972	solved	scan	0	5492	278707	1	202	0	0	202	955	920	0	23902	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+call	22	test	checked	130899	139874	solved	leaf	0	960	27935	1	73	0	0	73	128	122	0	3291	0	0	(+ y (- (length xs) (at xs 0)))
+fold	22	test	miss	5000000	5000000	unsolved	nil	0	0	1258109	1	881	0	0	881	1833	1768	0	47669	0	0	nil
+each	22	test	checked	2240283	2285978	solved	scan	0	6769	376727	1	356	0	0	355	852	800	0	22293	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)
+call	23	test	checked	7698	8772	solved	leaf	0	768	1906	1	15	0	0	15	1	1	0	69	0	0	(+ (- y (length xs)) 1)
+fold	23	test	miss	5000000	5000000	unsolved	nil	0	0	1018826	1	1214	0	0	1214	1670	1533	0	49722	0	0	nil
+each	23	test	checked	107456	112831	solved	scan	0	5492	17035	1	56	0	0	56	65	57	0	1746	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+call	24	test	checked	86547	91686	solved	leaf	0	960	16013	1	84	0	0	84	73	70	0	2014	0	0	(* (+ y (+ 1 (length xs))) -1)
+fold	24	test	miss	5000000	5000000	unsolved	nil	0	0	1083731	1	283	0	0	283	2094	2069	0	47604	0	0	nil
+each	24	test	checked	2044271	2070412	solved	scan	0	6769	312534	1	177	0	0	177	1103	1077	0	27075	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (+ 1 (length xs))) -1)) xs)
+call	25	test	checked	7703	9841	solved	leaf	0	768	1842	1	15	0	0	15	0	0	0	45	0	0	(* (+ y (length xs)) -1)
+fold	25	test	checked	37849	42042	solved	fold	0	4215	22760	1	29	1	0	28	91	91	0	2086	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+each	25	test	checked	86189	96908	solved	scan	0	5492	19777	1	53	0	0	53	110	105	0	2799	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)
+call	26	test	checked	7713	9851	solved	leaf	0	768	1855	1	15	0	0	15	1	0	0	63	0	0	(+ (+ y (length xs)) 1)
+fold	26	test	checked	49258	53451	solved	fold	0	4215	34113	1	37	1	0	36	127	125	0	2902	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)
+each	26	test	checked	85755	96474	solved	scan	0	5492	19439	1	50	0	0	50	110	108	0	2794	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+call	27	test	checked	4208	5061	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(- y (at xs 0))
+fold	27	test	miss	5000000	5000000	unsolved	nil	0	0	1081011	1	1250	0	0	1250	1935	1767	0	57989	0	0	nil
+each	27	test	checked	55709	59892	solved	scan	0	4215	10058	1	67	0	0	67	33	31	0	1045	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+call	28	test	checked	141625	146762	solved	leaf	0	960	31761	1	110	0	0	110	111	101	0	3204	0	0	(- (length xs) (+ y (at xs 0)))
+fold	28	test	miss	5000000	5000000	unsolved	nil	0	0	1138254	1	460	0	0	460	1949	1905	0	45971	0	0	nil
+each	28	test	checked	2221367	2247502	solved	scan	0	6769	354987	1	246	0	0	246	1065	1023	0	26784	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 (at xs 0)))) xs)
+call	29	test	checked	7710	9848	solved	leaf	0	768	1837	1	15	0	0	15	1	0	0	45	0	0	(+ (+ y (length xs)) -1)
+fold	29	test	miss	5000000	5000000	unsolved	nil	0	0	911391	1	1452	0	0	1452	1679	1425	0	52918	0	0	nil
+each	29	test	checked	111504	122223	solved	scan	0	5492	18132	1	57	0	0	57	72	61	0	2005	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	30	test	checked	4208	5061	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(- y (at xs 0))
+fold	30	test	miss	5000000	5000000	unsolved	nil	0	0	1063450	1	1157	0	0	1157	1947	1809	0	57851	0	0	nil
+each	30	test	checked	55709	59892	solved	scan	0	4215	10058	1	67	0	0	67	33	31	0	1045	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+call	31	test	checked	4452	5305	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(- y (at xs 1))
+fold	31	test	miss	5000000	5000000	unsolved	nil	0	0	1286846	1	850	0	0	850	1996	1924	0	56070	0	0	nil
+each	31	test	checked	52441	56624	solved	scan	0	4215	5329	1	37	0	0	37	33	29	0	903	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+call	32	test	checked	4448	5301	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(- (at xs 1) y)
+fold	32	test	miss	5000000	5000000	unsolved	nil	0	0	1327625	1	975	0	0	975	1935	1853	0	52655	0	0	nil
+each	32	test	checked	54022	58205	solved	scan	0	4215	7448	1	56	0	0	56	37	28	0	1096	0	0	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)
+call	33	test	checked	663	1514	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(* (length xs) 2)
+fold	33	test	checked	453	1304	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(* (length xs) 2)
+each	33	test	checked	5412	9807	solved	tabulate	0	4407	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) 2)))
+call	34	test	checked	35310	36387	solved	leaf	0	768	10060	1	62	0	0	62	66	66	0	1770	0	0	(+ (- y (at xs 0)) 1)
+fold	34	test	miss	5000000	5000000	unsolved	nil	0	0	1081519	1	1249	0	0	1249	1936	1768	0	58016	0	0	nil
+each	34	test	checked	1889856	1895239	solved	scan	0	5492	350453	1	481	0	0	481	672	589	0	19463	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	35	test	checked	9178	11314	solved	leaf	0	768	2589	1	17	0	0	17	13	13	0	362	0	0	(- (length xs) (+ y y))
+fold	35	test	checked	507238	512627	solved	fold	0	5492	168405	1	68	1	0	67	474	467	0	10629	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)
+each	35	test	checked	110044	120757	solved	scan	0	5492	16095	1	43	0	0	43	86	82	0	2193	0	0	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)
+call	36	test	checked	166	800	solved	leaf	0	384	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+fold	36	test	checked	5718	8715	solved	fold	0	2938	2444	1	12	1	0	11	9	8	0	231	0	0	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)
+each	36	test	checked	4360	7357	solved	scan	0	2938	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+call	37	test	checked	647	1498	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(* (length xs) -1)
+fold	37	test	checked	434	1285	solved	leaf	0	576	0	0	0	0	0	0	0	0	0	0	0	0	(* (length xs) -1)
+each	37	test	checked	4659	9054	solved	tabulate	0	4407	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))
+call	38	test	checked	7710	9848	solved	leaf	0	768	1837	1	15	0	0	15	1	0	0	45	0	0	(+ (+ y (length xs)) -1)
+fold	38	test	checked	7369	10366	solved	fold	0	2938	4120	1	9	1	0	8	4	3	0	112	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)
+each	38	test	checked	111504	122223	solved	scan	0	5492	18132	1	57	0	0	57	72	61	0	2005	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	39	test	checked	371896	376409	solved	leaf	0	1152	113308	1	189	0	0	189	680	672	0	16903	0	0	(+ (+ (length xs) (- (length xs) y)) 1)
+fold	39	test	miss	5000000	5000000	unsolved	nil	0	0	961959	1	869	0	0	869	1509	1434	0	44294	0	0	nil
+each	39	test	miss	5000000	5000000	unsolved	nil	0	0	557367	1	458	0	0	458	1640	1548	0	42048	0	0	nil
+call	40	test	checked	9106	14432	solved	leaf	0	768	2506	1	17	0	0	17	10	10	0	291	0	0	(+ y (+ y (length xs)))
+fold	40	test	checked	507805	513188	solved	fold	0	5492	165840	1	113	1	0	112	382	374	0	8984	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ v1 1)))) xs)
+each	40	test	checked	110658	137397	solved	scan	0	5492	15652	1	41	0	0	41	79	76	0	2037	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)
+call	41	test	checked	3765	4618	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(* (at xs 0) -1)
+fold	41	test	checked	248179	253725	solved	leaf	0	1439	36347	1	78	0	0	78	179	167	0	4253	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (at xs 0)))
+each	41	test	checked	26714	31116	solved	tabulate	0	4407	5103	1	34	0	0	34	33	32	0	894	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 0) -1)))
+call	42	test	checked	65234	67802	solved	leaf	0	960	15885	1	68	0	0	68	84	83	0	2220	0	0	(- y (+ (length xs) (length xs)))
+fold	42	test	miss	5000000	5000000	unsolved	nil	0	0	1264018	1	874	0	0	874	1834	1771	0	47704	0	0	nil
+each	42	test	checked	1202029	1215096	solved	scan	0	6769	248866	1	302	0	0	302	575	530	0	15798	0	0	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)
+call	43	test	checked	132	548	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	43	test	checked	2477	3549	solved	index	0	768	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (+ (length xs) -1))
+each	43	test	checked	49	465	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	44	test	checked	36197	37274	solved	leaf	0	768	8971	1	63	0	0	63	66	63	0	1773	0	0	(+ (- y (at xs 0)) 2)
+fold	44	test	miss	5000000	5000000	unsolved	nil	0	0	1175665	1	608	0	0	608	1759	1725	0	46460	0	0	nil
+each	44	test	checked	1777403	1782786	solved	scan	0	5492	300786	1	306	0	0	306	795	742	0	20984	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 2)) xs)
+call	45	test	checked	82535	85113	solved	leaf	0	960	14288	1	64	0	0	64	83	83	0	2184	0	0	(* (+ (length xs) (* y y)) -1)
+fold	45	test	checked	473457	478846	solved	fold	0	5492	140718	1	59	1	0	58	528	528	0	11790	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ 1 (* v1 v1)))) xs)
+each	45	test	checked	1419203	1432298	solved	scan	0	6769	249696	1	137	0	0	137	951	939	0	23235	0	0	(scan 0 (lambda (v0 v1) (* (+ (length xs) (* v1 v1)) -1)) xs)
+call	46	test	checked	37743	38820	solved	leaf	0	768	8514	1	61	0	0	61	65	65	0	1743	0	0	(+ (- (at xs 0) y) 2)
+fold	46	test	miss	5000000	5000000	unsolved	nil	0	0	954202	1	875	0	0	875	1478	1399	0	42649	0	0	nil
+each	46	test	checked	1890369	1895752	solved	scan	0	5492	307012	1	281	0	0	281	812	758	0	21065	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) 2)) xs)
+call	47	test	checked	83321	88456	solved	leaf	0	960	14308	1	70	0	0	70	77	76	0	2058	0	0	(+ (+ y (+ y (length xs))) 1)
+fold	47	test	checked	557134	562523	solved	fold	0	5492	219265	1	94	1	0	93	663	654	0	14865	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ v1 v1)))) xs)
+each	47	test	checked	2206808	2232939	solved	scan	0	6769	328083	1	183	0	0	183	1156	1127	0	28385	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (+ v1 (length xs))) 1)) xs)
+call	48	test	checked	180	812	solved	leaf	0	384	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+fold	48	test	checked	145	777	solved	leaf	0	384	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+each	48	test	checked	1623	4828	solved	project	0	3130	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (length xs)))
+call	49	test	checked	290	923	solved	index	0	384	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	49	test	checked	230	863	solved	index	0	384	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+each	49	test	checked	3288	6498	solved	tabulate	0	3130	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+call	50	test	checked	65792	66867	solved	leaf	0	768	20649	1	66	0	0	66	92	92	0	2406	0	0	(- (at xs 0) (* y y))
+fold	50	test	wrong	3260689	3267271	solved	fold	13	6769	936352	1	129	1	0	128	1996	1990	0	44296	0	0	(fold 0 (lambda (v0 v1) (- (try (at xs v0) v0) (* v1 v1))) xs)
+each	50	test	checked	1490691	1496068	solved	scan	0	5492	263934	1	168	0	0	168	969	946	0	23840	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) (* v1 v1))) xs)
+call	51	test	checked	67640	72768	solved	leaf	0	960	18113	1	94	0	0	94	76	68	0	2125	0	0	(+ y (+ (length xs) (length xs)))
+fold	51	test	miss	5000000	5000000	unsolved	nil	0	0	1081878	1	215	0	0	215	2330	2305	0	51993	0	0	nil
+each	51	test	checked	1426507	1452618	solved	scan	0	6769	257599	1	166	0	0	166	779	759	0	19366	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+call	52	test	checked	88057	90635	solved	leaf	0	960	20493	1	66	0	0	66	92	92	0	2406	0	0	(+ (- (length xs) (+ y y)) 1)
+fold	52	test	checked	578033	583422	solved	fold	0	5492	241384	1	90	1	0	89	762	753	0	17031	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)
+each	52	test	checked	2197823	2210918	solved	scan	0	6769	338044	1	223	0	0	223	1113	1076	0	27857	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) (+ v1 v1)) 1)) xs)
+call	53	test	checked	3862	4715	solved	leaf	0	576	797	1	12	0	0	12	0	0	0	36	0	0	(* (at xs 1) -1)
+fold	53	test	checked	264621	270167	solved	leaf	0	1439	43517	1	123	0	0	123	184	172	0	4543	0	0	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))
+each	53	test	checked	26947	31349	solved	tabulate	0	4407	5474	1	38	0	0	38	33	31	0	906	0	0	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))
+call	54	test	checked	7877	8951	solved	leaf	0	768	1979	1	15	0	0	15	1	1	0	69	0	0	(+ (- (length xs) y) 1)
+fold	54	test	checked	517722	523119	solved	fold	0	5492	180782	1	139	1	0	138	360	346	0	8684	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)
+each	54	test	checked	115591	120966	solved	scan	0	5492	21089	1	75	0	0	75	80	72	0	2251	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)
+call	55	test	checked	71692	75961	solved	leaf	0	768	17784	1	77	0	0	77	88	78	0	2336	0	0	(- 1 (+ y (at xs 0)))
+fold	55	test	miss	5000000	5000000	unsolved	nil	0	0	1019636	1	1210	0	0	1210	1683	1544	0	50348	0	0	nil
+each	55	test	checked	1710439	1731854	solved	scan	0	5492	289580	1	189	0	0	189	972	950	0	23971	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 0)))) xs)
+call	56	test	checked	39528	41669	solved	leaf	0	768	13644	1	82	0	0	82	55	51	0	1616	0	0	(+ (+ y (at xs 1)) 1)
+fold	56	test	miss	5000000	5000000	unsolved	nil	0	0	1082519	1	252	0	0	252	2034	2012	0	45806	0	0	nil
+each	56	test	checked	1819245	1829972	solved	scan	0	5492	278707	1	202	0	0	202	955	920	0	23902	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)
+call	57	test	checked	7746	8820	solved	leaf	0	768	1915	1	15	0	0	15	1	1	0	69	0	0	(+ (- y (length xs)) -1)
+fold	57	test	miss	5000000	5000000	unsolved	nil	0	0	968117	1	919	0	0	919	1442	1386	0	41989	0	0	nil
+each	57	test	checked	99810	105185	solved	scan	0	5492	15365	1	74	0	0	74	42	37	0	1318	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+call	58	test	checked	70616	74885	solved	leaf	0	768	17615	1	87	0	0	86	76	72	0	2092	0	0	(- 1 (+ y (at xs 1)))
+fold	58	test	miss	5000000	5000000	unsolved	nil	0	0	1083049	1	281	0	0	281	2100	2074	0	47754	0	0	nil
+each	58	test	checked	1738967	1760382	solved	scan	0	5492	295269	1	172	0	0	172	1020	996	0	25068	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (at xs 1)))) xs)
+call	59	test	checked	7713	9851	solved	leaf	0	768	1855	1	15	0	0	15	1	0	0	63	0	0	(+ (+ y (length xs)) 1)
+fold	59	test	checked	489025	494408	solved	fold	0	5492	152562	1	58	1	0	57	402	397	0	9015	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (+ 1 1)))) xs)
+each	59	test	checked	85755	96474	solved	scan	0	5492	19439	1	50	0	0	50	110	108	0	2794	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+call	60	test	checked	9609	10683	solved	leaf	0	768	1955	1	15	0	0	15	1	1	0	69	0	0	(* (- y (length xs)) 2)
+fold	60	test	miss	5000000	5000000	unsolved	nil	0	0	1264532	1	880	0	0	880	1834	1771	0	47722	0	0	nil
+each	60	test	checked	135472	140847	solved	scan	0	5492	17667	1	52	0	0	52	80	72	0	2108	0	0	(scan 0 (lambda (v0 v1) (* (- v1 (length xs)) 2)) xs)
+call	61	test	checked	61880	67209	solved	leaf	0	768	14896	1	70	0	0	70	80	78	0	2112	0	0	(+ y (+ y (at xs 0)))
+fold	61	test	miss	5000000	5000000	unsolved	nil	0	0	1079538	1	281	0	0	281	2127	2101	0	48169	0	0	nil
+each	61	test	checked	1641715	1668462	solved	scan	0	5492	279350	1	169	0	0	169	986	963	0	24263	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+call	62	test	checked	7877	8951	solved	leaf	0	768	1979	1	15	0	0	15	1	1	0	69	0	0	(+ (- (length xs) y) 1)
+fold	62	test	checked	52934	57127	solved	fold	0	4215	38203	1	43	1	0	42	135	130	0	3096	0	0	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)
+each	62	test	checked	115591	120966	solved	scan	0	5492	21089	1	75	0	0	75	80	72	0	2251	0	0	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)
+call	63	test	checked	37360	39501	solved	leaf	0	768	12531	1	81	0	0	81	62	56	0	1746	0	0	(+ (+ y (at xs 0)) 1)
+fold	63	test	miss	5000000	5000000	unsolved	nil	0	0	1150638	1	503	0	0	503	1845	1795	0	43881	0	0	nil
+each	63	test	checked	1844206	1854933	solved	scan	0	5492	278645	1	175	0	0	175	886	864	0	21961	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) 1)) xs)
+call	64	test	checked	37594	38671	solved	leaf	0	768	10701	1	62	0	0	62	73	72	0	1938	0	0	(+ (- (at xs 0) y) -1)
+fold	64	test	miss	5000000	5000000	unsolved	nil	0	0	1208487	1	625	0	0	625	1979	1927	0	48519	0	0	nil
+each	64	test	checked	1758472	1763855	solved	scan	0	5492	281945	1	236	0	0	236	794	756	0	20310	0	0	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) -1)) xs)
+call	65	test	checked	7301	8281	solved	leaf	0	676	838	1	12	0	0	12	0	0	0	36	0	0	(if (< 0 y) 1 (at xs 0))
+fold	65	test	wrong	3137950	3142569	solved	leaf	24	1170	861556	3	1365	0	0	1365	1817	1556	0	53866	0	0	(if (< (length xs) (- 0 (at xs 0))) (at xs 0) 1)
+each	65	test	checked	119979	124830	solved	scan	0	4909	24519	1	87	0	0	87	59	51	0	1869	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (at xs 0))) xs)
+call	66	test	checked	132	548	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	66	test	checked	436746	440946	solved	fold	0	4215	59444	1	134	1	0	133	189	173	0	4690	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+each	66	test	checked	49	465	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	67	test	checked	7247	8229	solved	leaf	0	676	797	1	12	0	0	12	0	0	0	36	0	0	(if (< 0 y) y (length xs))
+fold	67	test	miss	5000000	5000000	unsolved	nil	0	0	1049224	1	1217	0	0	1217	1928	1777	0	57508	0	0	nil
+each	67	test	checked	109881	114707	solved	scan	0	4909	20005	1	54	0	0	54	90	82	0	2322	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+call	68	test	checked	8218	9982	solved	leaf	0	590	1093	1	2	0	0	2	0	0	0	6	0	0	(if (= y 1) (at xs 0) y)
+fold	68	test	checked	615400	623992	solved	fold	0	4407	83836	4	237	1	0	236	227	192	0	6794	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v0 v1)) xs)
+each	68	test	checked	347522	356100	solved	scan	0	4282	42515	2	166	0	0	166	69	35	0	2606	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) (at xs 0) v1)) xs)
+call	69	test	wrong	132	548	solved	leaf	16	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	69	test	wrong	618658	627299	solved	fold	1	4407	84962	4	236	1	0	235	227	192	0	6791	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+each	69	test	checked	279382	292881	solved	scan	0	4369	33167	1	73	0	0	73	135	124	0	3440	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (+ 1 (length xs)) v1)) xs)
+call	70	test	checked	12800	16540	solved	leaf	0	932	2360	1	16	0	0	16	4	3	0	144	0	0	(if (= y 1) y (+ 1 (length xs)))
+fold	70	test	miss	5000000	5000000	unsolved	nil	0	0	953304	1	930	0	0	930	1399	1326	0	40274	0	0	nil
+each	70	test	checked	239500	258493	solved	scan	0	6635	28072	1	72	0	0	72	114	105	0	2956	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (+ 1 (length xs)))) xs)
+call	71	test	wrong	1175	2026	solved	leaf	16	576	0	0	0	0	0	0	0	0	0	0	0	0	(+ (length xs) -1)
+fold	71	test	miss	5000000	5000000	unsolved	nil	0	0	808446	3	1255	0	0	1255	1960	1734	0	59338	0	0	nil
+each	71	test	checked	272028	284770	solved	scan	0	6615	36466	1	112	0	0	112	87	76	0	2610	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- (length xs) 1))) xs)
+call	72	test	wrong	648	1499	solved	leaf	16	576	0	0	0	0	0	0	0	0	0	0	0	0	(+ (length xs) 1)
+fold	72	test	miss	5000000	5000000	unsolved	nil	0	0	956867	1	895	0	0	895	1396	1323	0	39993	0	0	nil
+each	72	test	checked	253490	272510	solved	scan	0	6615	33341	1	72	0	0	72	114	105	0	2956	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (+ 1 (length xs)))) xs)
+call	73	test	miss	13391	14579	underdetermined	leaf	0	0	2775	1	16	0	0	16	4	4	0	144	0	0	(if (< y 0) 1 (- 0 (length xs)))
+fold	73	test	miss	49243	50667	underdetermined	leaf	0	0	6206	3	29	0	0	29	31	29	0	769	0	0	(if (< (length xs) (at xs 0)) (- 0 (length xs)) 1)
+each	73	test	checked	242358	247645	solved	scan	0	5381	26905	1	75	0	0	75	123	114	0	3197	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (- 0 (length xs)))) xs)
+call	74	test	checked	12909	14189	solved	leaf	0	924	2025	1	15	0	0	14	0	0	0	42	0	0	(if (< y (length xs)) (length xs) y)
+fold	74	test	miss	5000000	5000000	unsolved	nil	0	0	1066216	1	1257	0	0	1257	1921	1763	0	57004	0	0	nil
+each	74	test	wrong	106653	112199	solved	scan	8	5582	19052	1	54	0	0	54	78	70	0	2034	0	0	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (length xs))) xs)
+call	75	test	miss	12805	13220	solved-with-residual	leaf	0	0	1183	1	2	0	0	2	0	0	0	6	0	0	y
+fold	75	test	checked	655995	660451	solved	fold	0	4407	87430	4	243	1	0	242	229	193	0	6973	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)
+each	75	test	miss	701072	712373	underdetermined	tabulate	0	0	66343	2	159	0	0	159	46	6	0	2349	0	0	(tabulate (length xs) (lambda (v0) (try (at xs (* v0 (* v0 v0))) (if (= 0 (at xs 0)) 0 (at xs v0)))))
+call	76	test	wrong	132	548	solved	leaf	14	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	76	test	checked	615400	623992	solved	fold	0	4407	83836	4	237	1	0	236	227	192	0	6794	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v0 v1)) xs)
+each	76	test	checked	364124	372700	solved	scan	0	4282	41975	2	163	0	0	163	69	35	0	2597	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) (at xs v1) v1)) xs)
+call	77	test	miss	13385	14453	underdetermined	leaf	0	0	2146	1	15	0	0	15	0	0	0	45	0	0	(if (< y 0) 1 (length xs))
+fold	77	test	miss	49576	50983	underdetermined	leaf	0	0	8347	2	41	0	0	41	30	27	0	787	0	0	(if (< (length xs) (at xs 0)) (length xs) 1)
+each	77	test	checked	111693	116420	solved	scan	0	4798	22546	1	73	0	0	73	74	68	0	2013	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (length xs))) xs)
+call	78	test	miss	11577	12645	underdetermined	leaf	0	0	1494	1	15	0	0	14	0	0	0	42	0	0	(if (< y 0) 0 (length xs))
+fold	78	test	miss	40280	41687	underdetermined	leaf	0	0	7977	1	40	0	0	40	27	24	0	718	0	0	(if (< (length xs) (at xs 0)) (length xs) 0)
+each	78	test	checked	111381	116223	solved	scan	0	4875	22642	1	73	0	0	73	74	68	0	2013	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) 0 (length xs))) xs)
+call	79	test	miss	18324	19512	underdetermined	leaf	0	0	3380	1	20	0	0	19	8	6	0	265	0	0	(if (< y 0) y (- (length xs) 1))
+fold	79	test	wrong	477199	481381	solved	fold	5	4215	115429	1	275	1	0	274	296	249	0	8721	0	0	(fold 1 (lambda (v0 v1) (if (< 0 v1) v0 v1)) xs)
+each	79	test	checked	282316	287613	solved	scan	0	5381	33947	1	120	0	0	120	91	76	0	2810	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- (length xs) 1) v1)) xs)
+call	80	test	checked	8065	8996	solved	leaf	0	654	1079	1	12	0	0	12	0	0	0	36	0	0	(if (< 1 y) (at xs 1) 0)
+fold	80	test	miss	41546	42953	underdetermined	leaf	0	0	7786	1	37	0	0	37	28	24	0	733	0	0	(if (< (length xs) (at xs 0)) (at xs 1) 0)
+each	80	test	checked	134549	139181	solved	scan	0	4731	18241	1	60	0	0	60	52	46	0	1506	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (at xs 1) 0)) xs)
+call	81	test	checked	21675	23806	solved	leaf	0	768	3754	1	23	0	0	23	11	9	0	355	0	0	(if (= y (length xs)) 0 y)
+fold	81	test	wrong	1712825	1721564	solved	leaf	20	1689	252522	4	470	0	0	470	370	289	0	13277	0	0	(if (= 1 (- (at xs 1) (+ 1 1))) 0 (at xs (- (length xs) 1)))
+each	81	test	checked	262964	273668	solved	scan	0	5492	28386	1	78	0	0	78	123	112	0	3194	0	0	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 v1)) xs)
+call	82	test	checked	132	548	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	82	test	wrong	436779	441042	solved	fold	2	4215	75806	1	166	1	0	165	195	175	0	5174	0	0	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)
+each	82	test	checked	49	465	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	83	test	miss	7580	8653	underdetermined	leaf	0	0	865	1	2	0	0	2	0	0	0	6	0	0	(if (< y 0) (at xs 1) y)
+fold	83	test	checked	569304	573843	solved	fold	0	4407	83693	4	248	1	0	247	229	191	0	6942	0	0	(fold (at xs 1) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	83	test	checked	359407	364140	solved	scan	0	4832	25916	2	96	0	0	96	42	32	0	1461	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (at xs 1) v1)) xs)
+call	84	test	checked	132	548	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	84	test	miss	41546	42953	underdetermined	leaf	0	0	7786	1	37	0	0	37	28	24	0	733	0	0	(if (< (length xs) (at xs 0)) (at xs 1) 0)
+each	84	test	checked	49	465	solved	leaf	0	192	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	85	test	checked	8950	9898	solved	leaf	0	668	1750	1	13	0	0	13	0	0	0	39	0	0	(if (< 0 y) (length xs) y)
+fold	85	test	miss	5000000	5000000	unsolved	nil	0	0	1006744	1	1197	0	0	1197	1655	1517	0	49184	0	0	nil
+each	85	test	checked	115316	120039	solved	scan	0	4798	22949	1	73	0	0	73	74	68	0	2013	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (length xs) v1)) xs)
+call	86	test	checked	12406	14506	solved	leaf	0	754	1364	1	14	0	0	13	0	0	0	39	0	0	(if (= y 1) 0 (length xs))
+fold	86	test	miss	5000000	5000000	unsolved	nil	0	0	511030	2	730	0	0	730	1169	1076	0	30749	0	0	nil
+each	86	test	checked	111421	121928	solved	scan	0	5425	23907	1	77	0	0	77	75	66	0	2055	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) 0 (length xs))) xs)
+call	87	test	miss	224178	226904	underdetermined	leaf	0	0	39923	3	132	0	0	132	153	146	0	4342	0	0	(if (< 0 (+ y (length xs))) 1 y)
+fold	87	test	checked	465205	469390	solved	fold	0	4215	86582	1	244	1	0	243	248	209	0	7400	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 1 v1)) xs)
+each	87	test	checked	4595805	4622074	solved	scan	0	6769	694696	2	1223	0	0	1223	1021	805	0	33146	0	0	(scan 0 (lambda (v0 v1) (if (< 0 (+ v1 (length xs))) 1 v1)) xs)
+call	88	test	checked	63934	65134	solved	leaf	0	869	5701	1	18	0	0	18	5	2	0	229	0	0	(if (< (at xs 0) y) y (at xs 0))
+fold	88	test	checked	873459	877989	solved	fold	0	4407	93367	4	245	1	0	244	208	169	0	6198	0	0	(fold (at xs 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) xs)
+each	88	test	checked	5000000	5005764	solved	scan	0	6033	521910	2	1019	0	0	1019	669	454	0	24252	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (at xs 0)) (at xs 0) v1)) xs)
+call	89	test	checked	18642	19934	solved	leaf	0	934	3835	1	18	0	0	18	9	9	0	270	0	0	(if (< (length xs) y) 0 (length xs))
+fold	89	test	wrong	970185	972305	solved	leaf	59	1594	157926	2	393	0	0	393	334	286	0	10040	0	0	(if (< (at xs (- (length xs) 1)) (length xs)) (length xs) (try (at xs (at xs 1)) 0))
+each	89	test	checked	260234	266733	solved	scan	0	6658	35361	1	110	0	0	110	82	70	0	2498	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 0 (length xs))) xs)
+call	90	test	miss	6968	8041	underdetermined	leaf	0	0	803	1	12	0	0	12	0	0	0	36	0	0	(if (< y 0) (at xs 0) 0)
+fold	90	test	wrong	3354723	3359342	solved	leaf	19	1170	921208	2	1542	0	0	1542	1557	1259	0	47259	0	0	(if (< (length xs) (- 0 (at xs 0))) (at xs 0) 0)
+each	90	test	checked	120687	125423	solved	scan	0	4832	27992	1	93	0	0	93	76	65	0	2249	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (at xs 0) 0)) xs)
+call	91	test	miss	11577	12645	underdetermined	leaf	0	0	1494	1	15	0	0	14	0	0	0	42	0	0	(if (< y 0) 0 (length xs))
+fold	91	test	miss	40280	41687	underdetermined	leaf	0	0	7977	1	40	0	0	40	27	24	0	718	0	0	(if (< (length xs) (at xs 0)) (length xs) 0)
+each	91	test	checked	111309	116036	solved	scan	0	4798	22633	1	73	0	0	73	74	68	0	2013	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 (length xs))) xs)
+call	92	test	wrong	132	548	solved	leaf	16	192	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	92	test	wrong	618658	627299	solved	fold	1	4407	84962	4	236	1	0	235	227	192	0	6791	0	0	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+each	92	test	checked	121431	130058	solved	scan	0	4292	20019	1	52	0	0	52	65	57	0	1716	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (length xs) v1)) xs)
+call	93	test	checked	18746	19813	solved	leaf	0	768	3357	1	20	0	0	19	4	4	0	154	0	0	(if (< y (length xs)) 0 y)
+fold	93	test	checked	468119	472304	solved	fold	0	4215	60829	1	146	1	0	145	206	186	0	5310	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)
+each	93	test	checked	244752	250112	solved	scan	0	5492	26854	1	69	0	0	69	121	112	0	3111	0	0	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) 0 v1)) xs)
+call	94	test	checked	16876	19420	solved	leaf	0	950	3057	1	19	0	0	19	10	9	0	284	0	0	(if (= y (length xs)) 0 (length xs))
+fold	94	test	miss	5000000	5000000	unsolved	nil	0	0	515584	2	730	0	0	730	1169	1076	0	30749	0	0	nil
+each	94	test	checked	245480	258463	solved	scan	0	6706	30241	1	94	0	0	94	110	100	0	2950	0	0	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 0 (length xs))) xs)
+call	95	test	checked	17798	19897	solved	leaf	0	754	2033	1	15	0	0	15	0	0	0	45	0	0	(if (= y 1) y (length xs))
+fold	95	test	miss	5000000	5000000	unsolved	nil	0	0	490961	3	696	0	0	696	1169	1086	0	30882	0	0	nil
+each	95	test	checked	112099	122602	solved	scan	0	5425	23863	1	77	0	0	76	75	66	0	2052	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+call	96	test	checked	27125	28199	solved	leaf	0	768	5206	1	28	0	0	28	15	12	0	472	0	0	(if (< (length xs) y) 1 y)
+fold	96	test	checked	465205	469390	solved	fold	0	4215	86582	1	244	1	0	243	248	209	0	7400	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) 1 v1)) xs)
+each	96	test	checked	267438	272797	solved	scan	0	5492	32611	1	120	0	0	120	79	64	0	2522	0	0	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) 1 v1)) xs)

@@ -1,0 +1,1 @@
+Number consistent by minimum size, zero is no decision #(1029 204 93 52 48 14)

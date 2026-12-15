@@ -1,0 +1,17 @@
+group arm n sound wrong ambiguous gains losses bettered_wrong new_wrong mutual cold_mutual arm_mutual search charged judge route complete cuts eliminated blocked rounds added oracle cpu
+all cold 200 9 3 4 0 0 0 0 9 14088372 14088372 3614914761 3616035571 5391 0 0 0 0 0 0 0 0 195.684
+all product 200 14 5 4 5 0 0 2 9 14088372 12989351 3474649683 3475836234 11499 31815129 473011 0 0 0 0 0 0 155.404
+all prefix 200 14 5 4 5 0 0 2 9 14088372 12924539 3474532863 3475719414 11499 23583265 451 1236 454529 0 0 0 0 180.54
+all pullback 200 14 5 4 5 0 0 2 9 14088372 12683880 3473899921 3475086472 11499 4705395 188 176 889 285 0 0 0 194.344
+product vs pullback program differences 0
+product vs pullback verdict differences 0
+prefix vs pullback program differences 0
+prefix vs pullback verdict differences 0
+9172f3a0.json unsolved sound coordinate
+5bd6f4ac.json unsolved sound coordinate
+445eab21.json unsolved impostor coordinate
+7b7f7511.json ambiguous ambiguous-fit coordinate
+6150a2bd.json unsolved sound coordinate
+5614dbcf.json unsolved impostor coordinate
+3c9b0459.json unsolved sound coordinate
+c59eb873.json unsolved sound coordinate

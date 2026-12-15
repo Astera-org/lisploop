@@ -1,0 +1,790 @@
+scope	name	step	job	kind	regime	winner	task	catalog	signature	body	bits	deps	derived-dependency	plain-leaf
+deployed	disc00001	2	solve	found	plain	tabulate	57	1	23	69	92		0	0
+deployed	disc00002	3	solve	found	plain	leaf	53	1	17	13	30		0	1
+deployed	disc00003	4	solve	found	plain	leaf	4	1	20	45	65		0	0
+deployed	disc00004	5	solve	found	plain	tabulate	23	1	20	64	84		0	0
+deployed	disc00005	6	solve	found	plain	degree	43	1	17	52	69		0	0
+deployed	disc00006	7	solve	found	plain	leaf	39	1	17	22	39		0	1
+deployed	disc00009	10	solve	found	plain	leaf	0	1	20	45	65		0	0
+deployed	disc00010	13	solve	found	plain	leaf	56	1	17	26	43		0	1
+deployed	disc00013	16	solve	found	plain	project	47	1	14	15	29		0	0
+deployed	disc00015	18	solve	found	plain	scan	31	1	20	30	50		0	0
+deployed	disc00018	21	solve	found	plain	scan	3	1	20	33	53		0	0
+deployed	disc00019	22	solve	found	plain	degree	17	1	20	51	71		0	0
+deployed	disc00021	24	solve	found	plain	degree	44	1	17	81	98		0	0
+deployed	disc00023	26	solve	found	plain	aligned	35	1	20	77	97		0	0
+deployed	disc00024	27	solve	found	plain	scan	32	1	20	67	87		0	0
+deployed	disc00027	30	solve	found	plain	tabulate	8	1	20	105	125		0	0
+deployed	disc00030	33	solve	found	plain	degree	20	1	20	84	104		0	0
+deployed	disc00032	35	solve	found	plain	aligned	26	1	20	70	90		0	0
+deployed	disc00039	42	solve	found	plain	scan	6	1	20	49	69		0	0
+deployed	disc00041	45	solve	found	plain	leaf	1	1	20	55	75		0	0
+deployed	disc00048	53	solve	found	plain	fold	37	1	17	32	49		0	0
+deployed	disc00055	60	solve	found	plain	aligned	29	1	20	49	69		0	0
+deployed	disc00056	61	solve	found	plain	scan	5	1	20	32	52		0	0
+deployed	disc00209	2173	solve	found	active	witness	1836	0	20	18	38	disc00056,disc00015	0	0
+deployed	disc00228	2620	solve	found	active	witness	1461	0	20	18	38	disc00023,disc00027	0	0
+deployed	disc00436	6287	solve	found	active	fold	96	0	17	38	55		0	0
+deployed	disc00457	6475	solve	found	active	where	430	0	23	108	131		0	0
+general	disc00004	5	solve	found	plain	tabulate	23	1	20	64	84		0	0
+general	disc00006	7	solve	found	plain	leaf	39	1	17	22	39		0	1
+general	disc00010	13	solve	found	plain	leaf	56	1	17	26	43		0	1
+general	disc00013	16	solve	found	plain	project	47	1	14	15	29		0	0
+general	disc00018	21	solve	found	plain	scan	3	1	20	33	53		0	0
+general	disc00024	27	solve	found	plain	scan	32	1	20	62	82		0	0
+general	disc00048	53	solve	found	plain	fold	37	1	17	30	47		0	0
+general	disc00055	60	solve	found	plain	aligned	29	1	20	45	65		0	0
+general	disc00457	6475	solve	found	active	where	430	0	23	100	123		0	0
+witness	disc00001	2	solve	found	plain	tabulate	57	1	23	69	92		0	0
+witness	disc00002	3	solve	found	plain	leaf	53	1	17	13	30		0	1
+witness	disc00003	4	solve	found	plain	leaf	4	1	20	45	65		0	0
+witness	disc00004	5	solve	found	plain	tabulate	23	1	20	64	84		0	0
+witness	disc00005	6	solve	found	plain	degree	43	1	17	52	69		0	0
+witness	disc00006	7	solve	found	plain	leaf	39	1	17	22	39		0	1
+witness	disc00009	10	solve	found	plain	leaf	0	1	20	45	65		0	0
+witness	disc00015	18	solve	found	plain	scan	31	1	20	30	50		0	0
+witness	disc00019	22	solve	found	plain	degree	17	1	20	51	71		0	0
+witness	disc00021	24	solve	found	plain	degree	44	1	17	81	98		0	0
+witness	disc00023	26	solve	found	plain	aligned	35	1	20	71	91		0	0
+witness	disc00027	30	solve	found	plain	tabulate	8	1	20	96	116		0	0
+witness	disc00030	33	solve	found	plain	degree	20	1	20	77	97		0	0
+witness	disc00032	35	solve	found	plain	aligned	26	1	20	70	90		0	0
+witness	disc00039	42	solve	found	plain	scan	6	1	20	49	69		0	0
+witness	disc00041	45	solve	found	plain	leaf	1	1	20	55	75		0	0
+witness	disc00056	61	solve	found	plain	scan	5	1	20	32	52		0	0
+witness	disc00209	2173	solve	found	active	witness	1836	0	20	18	38	disc00056,disc00015	0	0
+witness	disc00228	2620	solve	found	active	witness	1461	0	20	18	38	disc00023,disc00027	0	0
+witness	disc00436	6287	solve	found	active	fold	96	0	17	38	55		0	0
+archive	disc00001	2	solve	found	plain	tabulate	57	1	23	69	92		0	0
+archive	disc00002	3	solve	found	plain	leaf	53	1	17	13	30		0	1
+archive	disc00003	4	solve	found	plain	leaf	4	1	20	45	65		0	0
+archive	disc00004	5	solve	found	plain	tabulate	23	1	20	64	84		0	0
+archive	disc00005	6	solve	found	plain	degree	43	1	17	52	69		0	0
+archive	disc00006	7	solve	found	plain	leaf	39	1	17	22	39		0	1
+archive	disc00007	8	solve	found	plain	fold	40	1	17	20	37		0	0
+archive	disc00008	9	solve	found	plain	tabulate	24	1	20	64	84		0	0
+archive	disc00009	10	solve	found	plain	leaf	0	1	20	45	65		0	0
+archive	disc00010	13	solve	found	plain	leaf	56	1	17	26	43		0	1
+archive	disc00011	14	solve	found	plain	leaf	52	1	17	13	30		0	1
+archive	disc00012	15	solve	found	plain	leaf	58	1	23	43	66		0	0
+archive	disc00013	16	solve	found	plain	project	47	1	14	15	29		0	0
+archive	disc00014	17	solve	found	plain	order	21	1	20	214	234		0	0
+archive	disc00015	18	solve	found	plain	scan	31	1	20	32	52		0	0
+archive	disc00016	19	solve	found	plain	tabulate	12	1	26	125	151		0	0
+archive	disc00017	20	solve	found	plain	aligned	60	1	23	47	70		0	0
+archive	disc00018	21	solve	found	plain	scan	3	1	20	35	55		0	0
+archive	disc00019	22	solve	found	plain	degree	17	1	20	56	76		0	0
+archive	disc00020	23	solve	found	plain	tabulate	30	1	26	102	128		0	0
+archive	disc00021	24	solve	found	plain	degree	44	1	17	88	105		0	0
+archive	disc00022	25	solve	found	plain	leaf	54	1	17	14	31		0	1
+archive	disc00023	26	solve	found	plain	aligned	35	1	20	77	97		0	0
+archive	disc00024	27	solve	found	plain	scan	32	1	20	67	87		0	0
+archive	disc00025	28	solve	found	plain	tabulate	14	1	26	125	151		0	0
+archive	disc00026	29	solve	found	plain	tabulate	7	1	20	105	125		0	0
+archive	disc00027	30	solve	found	plain	tabulate	8	1	20	105	125		0	0
+archive	disc00028	31	solve	found	plain	degree	45	1	17	144	161		0	0
+archive	disc00029	32	solve	found	plain	degree	19	1	20	87	107		0	0
+archive	disc00030	33	solve	found	plain	degree	20	1	20	84	104		0	0
+archive	disc00031	34	solve	found	plain	leaf	38	1	17	13	30		0	1
+archive	disc00032	35	solve	found	plain	aligned	26	1	20	70	90		0	0
+archive	disc00033	36	solve	found	plain	scan	2	1	20	57	77		0	0
+archive	disc00034	37	solve	found	plain	order	22	1	20	214	234		0	0
+archive	disc00035	38	solve	found	plain	leaf	55	1	17	28	45		0	1
+archive	disc00036	39	solve	found	plain	scan	59	1	23	33	56		0	0
+archive	disc00037	40	solve	found	plain	tabulate	36	1	20	87	107		0	0
+archive	disc00038	41	solve	found	plain	aligned	25	1	20	46	66		0	0
+archive	disc00039	42	solve	found	plain	scan	6	1	20	49	69		0	0
+archive	disc00040	43	solve	found	plain	project	46	1	14	16	30		0	0
+archive	disc00041	45	solve	found	plain	leaf	1	1	20	55	75		0	0
+archive	disc00042	46	solve	found	plain	leaf	50	1	14	36	50		0	1
+archive	disc00043	47	solve	found	plain	tabulate	9	1	20	105	125		0	0
+archive	disc00044	49	solve	found	plain	project	49	1	14	16	30		0	0
+archive	disc00045	50	solve	found	plain	degree	18	1	20	56	76		0	0
+archive	disc00046	51	solve	found	plain	aligned	28	1	20	83	103		0	0
+archive	disc00047	52	solve	found	plain	tabulate	13	1	26	135	161		0	0
+archive	disc00048	53	solve	found	plain	fold	37	1	17	34	51		0	0
+archive	disc00049	54	solve	found	plain	tabulate	15	1	26	172	198		0	0
+archive	disc00050	55	solve	found	plain	leaf	51	1	14	13	27		0	1
+archive	disc00051	56	solve	found	plain	degree	34	1	20	173	193		0	0
+archive	disc00052	57	solve	found	plain	scan	33	1	20	72	92		0	0
+archive	disc00053	58	solve	found	plain	leaf	48	1	14	18	32		0	1
+archive	disc00054	59	solve	found	plain	aligned	27	1	20	68	88		0	0
+archive	disc00055	60	solve	found	plain	aligned	29	1	20	53	73		0	0
+archive	disc00056	61	solve	found	plain	scan	5	1	20	34	54		0	0
+archive	disc00057	62	abstract	hof	nil	nil	nil	0	43	145	188		0	0
+archive	disc00058	62	abstract	hof	nil	nil	nil	0	50	142	192		0	0
+archive	disc00059	62	abstract	hof	nil	nil	nil	0	50	142	192		0	0
+archive	disc00060	62	abstract	hof	nil	nil	nil	0	43	145	188		0	0
+archive	disc00061	62	abstract	hof	nil	nil	nil	0	53	134	187		0	0
+archive	disc00062	62	abstract	hof	nil	nil	nil	0	40	194	234		0	0
+archive	disc00063	62	abstract	hof	nil	nil	nil	0	36	124	160		0	0
+archive	disc00064	62	abstract	hof	nil	nil	nil	0	43	121	164		0	0
+archive	disc00065	62	abstract	hof	nil	nil	nil	0	43	121	164		0	0
+archive	disc00066	62	abstract	hof	nil	nil	nil	0	33	38	71		0	0
+archive	disc00067	62	abstract	hof	nil	nil	nil	0	53	134	187		0	0
+archive	disc00068	62	abstract	hof	nil	nil	nil	0	33	65	98		0	0
+archive	disc00069	62	abstract	hof	nil	nil	nil	0	33	54	87		0	0
+archive	disc00070	62	abstract	hof	nil	nil	nil	0	43	110	153		0	0
+archive	disc00071	62	abstract	hof	nil	nil	nil	0	33	54	87		0	0
+archive	disc00072	62	abstract	hof	nil	nil	nil	0	43	106	149		0	0
+archive	disc00073	62	abstract	hof	nil	nil	nil	0	43	160	203		0	0
+archive	disc00074	62	abstract	hof	nil	nil	nil	0	39	90	129		0	0
+archive	disc00075	62	abstract	hof	nil	nil	nil	0	39	62	101		0	0
+archive	disc00076	62	abstract	hof	nil	nil	nil	0	33	95	128		0	0
+archive	disc00077	62	abstract	hof	nil	nil	nil	0	30	66	96		0	0
+archive	disc00078	62	abstract	hof	nil	nil	nil	0	39	51	90		0	0
+archive	disc00079	62	abstract	hof	nil	nil	nil	0	36	67	103		0	0
+archive	disc00080	62	abstract	hof	nil	nil	nil	0	36	63	99		0	0
+archive	disc00081	62	abstract	hof	nil	nil	nil	0	43	68	111		0	0
+archive	disc00082	62	abstract	found	nil	nil	nil	0	23	87	110		0	0
+archive	disc00083	62	abstract	found	nil	nil	nil	0	23	51	74		0	0
+archive	disc00084	62	abstract	found	nil	nil	nil	0	17	53	70		0	0
+archive	disc00085	62	abstract	found	nil	nil	nil	0	26	55	81		0	0
+archive	disc00086	62	abstract	found	nil	nil	nil	0	20	83	103		0	0
+archive	disc00087	62	abstract	found	nil	nil	nil	0	23	51	74		0	0
+archive	disc00088	62	abstract	found	nil	nil	nil	0	23	40	63		0	0
+archive	disc00089	62	abstract	found	nil	nil	nil	0	17	41	58		0	0
+archive	disc00090	63	solve	found	explore	witness	42	1	17	20	37	disc00034,disc00006	0	0
+archive	disc00091	64	solve	found	explore	hof	11	1	20	28	48	disc00010,disc00063	1	0
+archive	disc00092	65	solve	found	explore	witness	10	1	20	29	49	disc00063,disc00010,disc00091,disc00018	1	0
+archive	disc00093	66	solve	found	explore	witness	41	1	17	20	37	disc00014,disc00006	0	0
+archive	disc00094	535	solve	found	active	tabulate	16	1	26	120	146	disc00044,disc00010	0	0
+archive	disc00095	552	solve	found	active	scan	196	0	20	58	78	disc00044,disc00010	0	0
+archive	disc00096	565	solve	found	active	witness	702	0	17	29	46	disc00039,disc00030,disc00006	0	0
+archive	disc00097	570	solve	found	active	tabulate	532	0	20	151	171	disc00010,disc00044,disc00013	0	0
+archive	disc00098	577	solve	found	active	witness	661	0	17	29	46	disc00015,disc00056,disc00007	0	0
+archive	disc00099	591	solve	found	explore	leaf	1394	0	17	45	62	disc00013,disc00010,disc00097,disc00006,disc00044	0	0
+archive	disc00100	596	solve	found	explore	witness	417	0	20	29	49	disc00027,disc00056,disc00024	0	0
+archive	disc00101	598	solve	found	active	witness	1217	0	20	40	60	disc00041,disc00009,disc00007,disc00001	0	0
+archive	disc00102	606	solve	found	active	tabulate	1936	0	20	159	179	disc00044,disc00013,disc00010	0	0
+archive	disc00103	618	solve	found	active	witness	1971	0	20	20	40	disc00019,disc00023	0	0
+archive	disc00104	620	solve	found	active	witness	967	0	20	29	49	disc00041,disc00032,disc00004	0	0
+archive	disc00105	627	solve	found	active	scan	2016	0	20	72	92	disc00010	0	0
+archive	disc00106	638	solve	found	active	witness	167	0	20	38	58	disc00055,disc00027,disc00004	0	0
+archive	disc00107	649	solve	found	active	witness	491	0	20	31	51	disc00039,disc00007,disc00001	0	0
+archive	disc00108	651	solve	found	explore	hof	607	0	26	48	74	disc00057	1	0
+archive	disc00109	654	solve	found	explore	witness	1241	0	20	20	40	disc00034,disc00043	0	0
+archive	disc00110	655	solve	found	explore	witness	1886	0	17	22	39	disc00026,disc00005	0	0
+archive	disc00111	656	solve	found	explore	witness	487	0	20	32	52	disc00041,disc00038,disc00024	0	0
+archive	disc00112	660	solve	found	active	aligned	71	0	20	60	80		0	0
+archive	disc00113	664	solve	found	active	witness	506	0	17	34	51	disc00006,disc00021,disc00002	0	0
+archive	disc00114	665	abstract	hof	nil	nil	nil	0	43	44	87	disc00057	1	0
+archive	disc00115	665	abstract	hof	nil	nil	nil	0	43	58	101	disc00058	1	0
+archive	disc00116	665	abstract	hof	nil	nil	nil	0	43	58	101	disc00059	1	0
+archive	disc00117	665	abstract	hof	nil	nil	nil	0	43	70	113	disc00061	1	0
+archive	disc00118	665	abstract	hof	nil	nil	nil	0	43	70	113	disc00067	1	0
+archive	disc00119	665	abstract	hof	nil	nil	nil	0	50	66	116	disc00061	1	0
+archive	disc00120	665	abstract	hof	nil	nil	nil	0	50	66	116	disc00061	1	0
+archive	disc00121	665	abstract	hof	nil	nil	nil	0	40	85	125	disc00073	1	0
+archive	disc00122	665	abstract	hof	nil	nil	nil	0	36	66	102	disc00070	1	0
+archive	disc00123	665	abstract	hof	nil	nil	nil	0	36	69	105	disc00072	1	0
+archive	disc00124	665	abstract	hof	nil	nil	nil	0	36	80	116	disc00074	1	0
+archive	disc00125	665	abstract	hof	nil	nil	nil	0	43	76	119	disc00074	1	0
+archive	disc00126	665	abstract	hof	nil	nil	nil	0	43	76	119	disc00074	1	0
+archive	disc00127	665	abstract	found	nil	nil	nil	0	23	78	101	disc00044,disc00010	0	0
+archive	disc00128	665	abstract	found	nil	nil	nil	0	17	28	45		0	0
+archive	disc00129	835	solve	found	active	fold	837	0	17	64	81		0	0
+archive	disc00130	838	solve	found	active	witness	516	0	20	52	72	disc00015,disc00032,disc00027,disc00004	0	0
+archive	disc00131	847	solve	found	explore	witness	541	0	17	22	39	disc00056,disc00006,disc00014,disc00093	0	0
+archive	disc00132	998	solve	found	active	scan	1757	0	20	65	85	disc00013	0	0
+archive	disc00133	1004	solve	found	active	tabulate	851	0	20	160	180	disc00013	0	0
+archive	disc00134	1015	solve	found	explore	witness	1321	0	20	22	42	disc00037,disc00052	0	0
+archive	disc00135	1017	solve	found	explore	hof	501	0	20	56	76	disc00010,disc00063	1	0
+archive	disc00136	1096	solve	found	active	tabulate	657	0	20	132	152	disc00026,disc00013	0	0
+archive	disc00137	1123	solve	found	explore	witness	1313	0	17	22	39	disc00009,disc00006,disc00014,disc00093	0	0
+archive	disc00138	1124	solve	found	explore	witness	462	0	17	22	39	disc00029,disc00048	0	0
+archive	disc00139	1137	solve	found	active	tabulate	472	0	20	146	166	disc00010,disc00105,disc00013	0	0
+archive	disc00140	1138	solve	found	active	witness	457	0	20	42	62	disc00009,disc00056,disc00015,disc00027	0	0
+archive	disc00141	1141	solve	found	active	witness	381	0	17	22	39	disc00027,disc00006	0	0
+archive	disc00142	1151	solve	found	active	tabulate	197	0	20	92	112	disc00013	0	0
+archive	disc00143	1157	solve	found	explore	witness	1871	0	17	22	39	disc00129,disc00013	0	0
+archive	disc00144	1163	solve	found	active	tabulate	2046	0	20	136	156	disc00013	0	0
+archive	disc00145	1166	solve	found	active	tabulate	1811	0	20	114	134	disc00010	0	0
+archive	disc00146	1167	solve	found	active	witness	891	0	17	32	49	disc00015,disc00056,disc00007	0	0
+archive	disc00147	1177	solve	found	active	witness	1638	0	17	44	61	disc00005,disc00001,disc00003,disc00006	0	0
+archive	disc00148	1187	solve	found	explore	witness	1947	0	20	32	52	disc00063,disc00010,disc00091,disc00024,disc00003	1	0
+archive	disc00149	1202	solve	found	active	fold	1848	0	17	52	69		0	0
+archive	disc00150	1205	solve	found	active	tabulate	1828	0	20	93	113	disc00128	1	0
+archive	disc00151	1209	solve	found	active	fold	1691	0	17	36	53		0	0
+archive	disc00152	1214	solve	found	explore	tabulate	656	0	20	95	115	disc00063,disc00010,disc00091	1	0
+archive	disc00153	1215	abstract	hof	nil	nil	nil	0	43	58	101	disc00061,disc00119	1	0
+archive	disc00154	1215	abstract	hof	nil	nil	nil	0	43	58	101	disc00061,disc00120	1	0
+archive	disc00155	1215	abstract	hof	nil	nil	nil	0	33	78	111	disc00075	1	0
+archive	disc00156	1215	abstract	hof	nil	nil	nil	0	39	132	171	disc00013	0	0
+archive	disc00157	1215	abstract	landmark	nil	nil	nil	0	17	93	110	disc00013	0	0
+archive	disc00158	1215	abstract	found	nil	nil	nil	0	20	27	47		0	0
+archive	disc00159	1461	solve	found	active	witness	202	0	20	52	72	disc00032,disc00015,disc00027,disc00004	0	0
+archive	disc00160	1474	solve	found	active	witness	1191	0	17	22	39	disc00023,disc00005	0	0
+archive	disc00161	1480	solve	found	explore	witness	1537	0	20	32	52	disc00034,disc00054,disc00003	0	0
+archive	disc00162	1573	solve	found	active	leaf	992	0	17	37	54	disc00006	0	0
+archive	disc00163	1576	solve	found	active	fold	286	0	17	29	46	disc00006	0	0
+archive	disc00164	1583	solve	found	active	tabulate	936	0	20	141	161		0	0
+archive	disc00165	1584	solve	found	active	tabulate	1376	0	20	110	130	disc00055,disc00026	0	0
+archive	disc00166	1600	solve	found	active	leaf	2013	0	17	50	67	disc00006,disc00015	0	0
+archive	disc00167	1605	solve	found	active	witness	1763	0	17	32	49	disc00041,disc00003,disc00006	0	0
+archive	disc00168	1617	solve	found	explore	witness	1011	0	17	22	39	disc00037,disc00048	0	0
+archive	disc00169	1620	solve	found	explore	witness	1161	0	17	22	39	disc00063,disc00010,disc00091,disc00007	1	0
+archive	disc00170	1633	solve	found	active	tabulate	241	0	20	117	137	disc00026	0	0
+archive	disc00171	1640	solve	found	active	witness	1021	0	20	22	42	disc00004,disc00027	0	0
+archive	disc00172	1642	solve	found	active	fold	1257	0	17	39	56		0	0
+archive	disc00173	1650	solve	found	explore	witness	531	0	20	22	42	disc00043,disc00046	0	0
+archive	disc00174	1653	solve	found	active	witness	1721	0	20	22	42	disc00023,disc00015	0	0
+archive	disc00175	1664	solve	found	active	witness	1656	0	20	22	42	disc00023,disc00019	0	0
+archive	disc00176	1669	solve	found	active	leaf	237	0	17	121	138	disc00006	0	0
+archive	disc00177	1670	solve	found	active	witness	1898	0	20	22	42	disc00039,disc00023	0	0
+archive	disc00178	1676	solve	found	active	witness	1747	0	20	42	62	disc00015,disc00023,disc00027,disc00019	0	0
+archive	disc00179	1677	solve	found	explore	witness	1207	0	17	22	39	disc00029,disc00006,disc00034,disc00090	0	0
+archive	disc00180	1691	solve	found	active	leaf	946	0	17	31	48		0	0
+archive	disc00181	1703	solve	found	active	witness	1116	0	17	44	61	disc00041,disc00007,disc00002	0	0
+archive	disc00182	1714	solve	found	explore	scan	281	0	20	45	65	disc00048	0	0
+archive	disc00183	1715	abstract	hof	nil	nil	nil	0	39	42	81	disc00013,disc00156	1	0
+archive	disc00184	1715	abstract	hof	nil	nil	nil	0	33	33	66	disc00071	1	0
+archive	disc00185	1715	abstract	hof	nil	nil	nil	0	39	122	161		0	0
+archive	disc00186	1715	abstract	hof	nil	nil	nil	0	33	49	82		0	0
+archive	disc00187	1715	abstract	found	nil	nil	nil	0	17	60	77	disc00055,disc00026	0	0
+archive	disc00188	1715	abstract	landmark	nil	nil	nil	0	17	83	100		0	0
+archive	disc00189	1715	abstract	found	nil	nil	nil	0	20	45	65		0	0
+archive	disc00190	2007	solve	found	active	fold	1362	0	17	36	53		0	0
+archive	disc00191	2059	solve	found	explore	witness	1037	0	17	22	39	disc00027,disc00028	0	0
+archive	disc00192	2064	solve	found	active	fold	707	0	17	29	46	disc00006	0	0
+archive	disc00193	2077	solve	found	active	project	1516	0	17	34	51	disc00006	0	0
+archive	disc00194	2080	solve	found	active	degree	1165	0	17	102	119		0	0
+archive	disc00195	2085	solve	found	active	witness	1026	0	20	22	42	disc00056,disc00055	0	0
+archive	disc00196	2086	solve	found	active	witness	1086	0	20	32	52	disc00055,disc00015,disc00027	0	0
+archive	disc00197	2091	solve	found	explore	witness	651	0	20	22	42	disc00033,disc00026	0	0
+archive	disc00198	2095	solve	found	active	witness	1302	0	20	44	64	disc00015,disc00027,disc00006,disc00001	0	0
+archive	disc00199	2102	solve	found	active	witness	1056	0	20	22	42	disc00019,disc00003	0	0
+archive	disc00200	2113	solve	found	active	witness	676	0	20	32	52	disc00015,disc00027	0	0
+archive	disc00201	2122	solve	found	explore	witness	1108	0	17	22	39	disc00024,disc00038,disc00041,disc00111,disc00007	0	0
+archive	disc00202	2128	solve	found	active	witness	260	0	17	42	59	disc00041,disc00027,disc00006	0	0
+archive	disc00203	2134	solve	found	active	witness	1402	0	20	32	52	disc00027,disc00056,disc00039	0	0
+archive	disc00204	2139	solve	found	active	witness	1522	0	17	22	39	disc00019,disc00021	0	0
+archive	disc00205	2149	solve	found	explore	witness	1606	0	17	22	39	disc00063,disc00010,disc00091,disc00005	1	0
+archive	disc00206	2160	solve	found	active	tabulate	2058	0	20	87	107	disc00055,disc00006	0	0
+archive	disc00207	2161	solve	found	active	witness	1687	0	17	44	61	disc00005,disc00030,disc00021,disc00002	0	0
+archive	disc00208	2166	solve	found	active	witness	117	0	20	22	42	disc00041,disc00027	0	0
+archive	disc00209	2173	solve	found	active	witness	1836	0	20	22	42	disc00056,disc00015	0	0
+archive	disc00210	2175	solve	found	active	scan	1821	0	20	78	98		0	0
+archive	disc00211	2192	solve	found	active	fold	1196	0	17	48	65		0	0
+archive	disc00212	2199	solve	found	active	witness	223	0	20	42	62	disc00055,disc00041,disc00027,disc00023	0	0
+archive	disc00213	2201	solve	found	active	witness	1758	0	17	42	59	disc00039,disc00004,disc00027,disc00007	0	0
+archive	disc00214	2202	abstract	hof	nil	nil	nil	0	39	42	81	disc00156,disc00013,disc00183	1	0
+archive	disc00215	2202	abstract	hof	nil	nil	nil	0	33	46	79		0	0
+archive	disc00216	2373	solve	found	explore	witness	1851	0	20	22	42	disc00043,disc00038	0	0
+archive	disc00217	2459	solve	found	active	witness	476	0	20	22	42	disc00041,disc00056	0	0
+archive	disc00218	2464	solve	found	active	witness	296	0	26	36	62	disc00030,disc00005,disc00001	0	0
+archive	disc00219	2465	solve	found	active	witness	507	0	20	34	54	disc00005,disc00001,disc00039	0	0
+archive	disc00220	2467	solve	found	active	aligned	931	0	20	110	130	disc00013	0	0
+archive	disc00221	2492	solve	found	explore	leaf	1336	0	20	22	42	disc00043,disc00026	0	0
+archive	disc00222	2546	solve	found	active	witness	831	0	20	22	42	disc00030,disc00019	0	0
+archive	disc00223	2554	solve	found	explore	witness	613	0	17	22	39	disc00048,disc00029,disc00138,disc00042	0	0
+archive	disc00224	2580	solve	found	active	scan	1466	0	20	56	76	disc00013	0	0
+archive	disc00225	2593	solve	found	active	witness	1199	0	17	22	39	disc00021,disc00040	0	0
+archive	disc00226	2594	solve	found	active	leaf	686	0	17	113	130	disc00006,disc00055	0	0
+archive	disc00227	2614	solve	found	explore	witness	1052	0	20	32	52	disc00030,disc00043,disc00034,disc00109,disc00004	0	0
+archive	disc00228	2620	solve	found	active	witness	1461	0	20	22	42	disc00023,disc00027	0	0
+archive	disc00229	2621	solve	found	active	witness	221	0	20	22	42	disc00041,disc00019	0	0
+archive	disc00230	2625	solve	found	active	witness	1346	0	20	42	62	disc00056,disc00009,disc00030,disc00003	0	0
+archive	disc00231	2627	solve	found	active	tabulate	512	0	20	131	151	disc00013	0	0
+archive	disc00232	2635	solve	found	active	witness	911	0	20	22	42	disc00032,disc00003	0	0
+archive	disc00233	2647	solve	found	explore	witness	326	0	20	22	42	disc00056,disc00051	0	0
+archive	disc00234	2649	solve	found	explore	witness	1736	0	17	22	39	disc00028,disc00044	0	0
+archive	disc00235	2658	solve	found	active	witness	1454	0	17	32	49	disc00030,disc00015,disc00021	0	0
+archive	disc00236	2665	solve	found	active	witness	1876	0	20	22	42	disc00030,disc00041	0	0
+archive	disc00237	2684	solve	found	active	witness	341	0	20	22	42	disc00041,disc00003	0	0
+archive	disc00238	2692	solve	found	active	leaf	1857	0	17	27	44	disc00055	0	0
+archive	disc00239	2693	solve	found	active	witness	1437	0	20	46	66	disc00003,disc00030,disc00041,disc00027	0	0
+archive	disc00240	2859	solve	found	active	tabulate	122	0	26	145	171		0	0
+archive	disc00241	2861	solve	found	active	tabulate	802	0	20	124	144	disc00006	0	0
+archive	disc00242	3014	solve	found	active	fold	1512	0	17	49	66	disc00013	0	0
+archive	disc00243	3024	solve	found	active	tabulate	67	0	20	135	155		0	0
+archive	disc00244	3026	solve	found	active	witness	1276	0	20	24	44	disc00030,disc00027	0	0
+archive	disc00245	3027	solve	found	active	scan	431	0	26	53	79		0	0
+archive	disc00246	3042	solve	found	explore	witness	1098	0	20	35	55	disc00054,disc00033,disc00004	0	0
+archive	disc00247	3121	solve	found	active	witness	781	0	20	24	44	disc00055,disc00023	0	0
+archive	disc00248	3135	solve	found	active	witness	866	0	20	24	44	disc00015,disc00019	0	0
+archive	disc00249	3137	solve	found	active	witness	356	0	17	24	41	disc00005,disc00040	0	0
+archive	disc00250	3148	solve	found	explore	witness	351	0	17	24	41	disc00028,disc00013	0	0
+archive	disc00251	3157	solve	found	active	tabulate	1481	0	20	103	123	disc00055	0	0
+archive	disc00252	3166	solve	found	active	witness	1236	0	26	39	65	disc00015,disc00007,disc00001	0	0
+archive	disc00253	3178	solve	found	explore	witness	1057	0	20	24	44	disc00091,disc00010,disc00063,disc00152,disc00015	1	0
+archive	disc00254	3197	solve	found	active	witness	256	0	17	24	41	disc00056,disc00007	0	0
+archive	disc00255	3198	solve	found	active	witness	454	0	20	46	66	disc00056,disc00041,disc00027,disc00004	0	0
+archive	disc00256	3217	solve	found	active	project	563	0	17	98	115	disc00006	0	0
+archive	disc00257	3220	solve	found	active	scan	906	0	20	52	72	disc00010	0	0
+archive	disc00258	3242	solve	found	explore	hof	1751	0	26	50	76	disc00057	1	0
+archive	disc00259	3260	solve	found	active	witness	1074	0	17	35	52	disc00015,disc00027,disc00006	0	0
+archive	disc00260	3262	solve	found	active	tabulate	1271	0	20	152	172	disc00006,disc00013	0	0
+archive	disc00261	3265	solve	found	active	leaf	870	0	17	49	66	disc00055,disc00026	0	0
+archive	disc00262	3267	solve	found	active	witness	841	0	17	24	41	disc00032,disc00021	0	0
+archive	disc00263	3272	solve	found	explore	aggregate	536	0	17	53	70	disc00005,disc00007,disc00056,disc00254	0	0
+archive	disc00264	3273	abstract	hof	nil	nil	nil	0	36	48	84		0	0
+archive	disc00265	3544	solve	found	active	scan	711	0	20	76	96	disc00010,disc00006	0	0
+archive	disc00266	3553	solve	found	active	witness	232	0	20	35	55	disc00039,disc00041,disc00019	0	0
+archive	disc00267	3573	solve	found	active	witness	791	0	20	46	66	disc00009,disc00030,disc00004,disc00003	0	0
+archive	disc00268	3581	solve	found	active	witness	446	0	26	39	65	disc00003,disc00021,disc00001	0	0
+archive	disc00269	3583	solve	found	active	witness	901	0	23	39	62	disc00007,disc00006,disc00002	0	0
+archive	disc00270	3597	solve	found	active	scan	106	0	20	27	47		0	0
+archive	disc00271	3611	solve	found	active	leaf	1212	0	17	34	51		0	0
+archive	disc00272	3616	solve	found	active	witness	1941	0	20	46	66	disc00015,disc00027,disc00023	0	0
+archive	disc00273	3631	solve	found	active	fold	581	0	17	30	47	disc00006	0	0
+archive	disc00274	3633	solve	found	active	witness	1001	0	17	35	52	disc00004,disc00032,disc00006	0	0
+archive	disc00275	3640	solve	found	active	tabulate	502	0	26	166	192	disc00024	0	0
+archive	disc00276	3648	solve	found	active	witness	612	0	17	35	52	disc00056,disc00006	0	0
+archive	disc00277	3655	solve	found	explore	tabulate	1738	0	20	115	135	disc00015,disc00055,disc00019	0	0
+archive	disc00278	3664	solve	found	active	tabulate	1477	0	20	79	99	disc00006,disc00026	0	0
+archive	disc00279	3667	solve	found	active	leaf	1882	0	17	101	118	disc00026,disc00006,disc00010	0	0
+archive	disc00280	3673	solve	found	active	witness	191	0	17	24	41	disc00055,disc00005	0	0
+archive	disc00281	3675	solve	found	active	witness	1228	0	17	24	41	disc00023,disc00021	0	0
+archive	disc00282	3683	solve	found	explore	witness	1786	0	20	24	44	disc00023,disc00045	0	0
+archive	disc00283	3687	solve	found	active	tabulate	782	0	20	110	130	disc00055,disc00026	0	0
+archive	disc00284	3711	solve	found	explore	leaf	89	0	17	59	76	disc00027,disc00041,disc00007	0	0
+archive	disc00285	3713	solve	found	explore	hof	796	0	26	61	87	disc00013,disc00010,disc00057	1	0
+archive	disc00286	3717	solve	found	active	tabulate	131	0	20	83	103	disc00055	0	0
+archive	disc00287	3718	solve	found	active	witness	1901	0	20	24	44	disc00041,disc00004	0	0
+archive	disc00288	3726	solve	found	active	witness	1831	0	20	24	44	disc00023,disc00032	0	0
+archive	disc00289	3727	abstract	hof	nil	nil	nil	0	33	84	117	disc00055	0	0
+archive	disc00290	3727	abstract	hof	nil	nil	nil	0	39	79	118	disc00055	0	0
+archive	disc00291	3727	abstract	hof	nil	nil	nil	0	39	68	107	disc00055	0	0
+archive	disc00292	3727	abstract	hof	nil	nil	nil	0	43	60	103	disc00057	1	0
+archive	disc00293	3889	solve	found	active	leaf	1527	0	17	76	93	disc00026,disc00024,disc00013	0	0
+archive	disc00294	3902	solve	found	active	tabulate	1371	0	20	182	202		0	0
+archive	disc00295	3991	solve	found	active	tabulate	1146	0	20	189	209	disc00026,disc00010,disc00013	0	0
+archive	disc00296	3992	solve	found	active	leaf	611	0	20	24	44	disc00055,disc00027	0	0
+archive	disc00297	3998	solve	found	active	leaf	1724	0	20	169	189	disc00055,disc00026,disc00027	0	0
+archive	disc00298	3999	solve	found	active	leaf	1574	0	17	45	62	disc00027	0	0
+archive	disc00299	4020	solve	found	explore	hof	1487	0	20	87	107	disc00006,disc00075	1	0
+archive	disc00300	4024	solve	found	explore	witness	801	0	20	24	44	disc00018,disc00091,disc00010,disc00063,disc00092,disc00003	1	0
+archive	disc00301	4064	solve	found	active	leaf	1877	0	17	33	50		0	0
+archive	disc00302	4066	solve	found	active	tabulate	1536	0	20	144	164	disc00027,disc00006	0	0
+archive	disc00303	4078	solve	found	active	tabulate	1126	0	20	43	63	disc00027	0	0
+archive	disc00304	4088	solve	found	explore	witness	112	0	17	24	41	disc00014,disc00006,disc00192	0	0
+archive	disc00305	4099	solve	found	active	tabulate	1962	0	20	91	111	disc00006,disc00055,disc00027	0	0
+archive	disc00306	4103	solve	found	active	fold	401	0	17	51	68	disc00010	0	0
+archive	disc00307	4106	solve	found	active	scan	786	0	20	38	58		0	0
+archive	disc00308	4110	solve	found	active	witness	836	0	20	26	46	disc00005,disc00001	0	0
+archive	disc00309	4122	solve	found	explore	tabulate	79	0	20	104	124	disc00005	0	0
+archive	disc00310	4145	solve	found	active	leaf	1178	0	17	74	91		0	0
+archive	disc00311	4149	solve	found	explore	witness	737	0	20	24	44	disc00014,disc00055,disc00251	0	0
+archive	disc00312	4152	solve	found	explore	witness	1121	0	20	24	44	disc00045,disc00037	0	0
+archive	disc00313	4165	solve	found	active	witness	691	0	17	35	52	disc00030,disc00015,disc00007	0	0
+archive	disc00314	4174	solve	found	active	witness	999	0	17	35	52	disc00027,disc00056,disc00005	0	0
+archive	disc00315	4194	solve	found	active	tabulate	1629	0	20	90	110	disc00006	0	0
+archive	disc00316	4199	solve	found	active	tabulate	1306	0	20	143	163		0	0
+archive	disc00317	4200	abstract	hof	nil	nil	nil	0	33	135	168		0	0
+archive	disc00318	4200	abstract	hof	nil	nil	nil	0	36	83	119		0	0
+archive	disc00319	4200	abstract	hof	nil	nil	nil	0	39	105	144		0	0
+archive	disc00320	4200	abstract	hof	nil	nil	nil	0	39	99	138	disc00006	0	0
+archive	disc00321	4200	abstract	found	nil	nil	nil	0	17	47	64		0	0
+archive	disc00322	4200	abstract	found	nil	nil	nil	0	20	87	107		0	0
+archive	disc00323	4200	abstract	found	nil	nil	nil	0	20	60	80		0	0
+archive	disc00324	4200	abstract	found	nil	nil	nil	0	23	63	86		0	0
+archive	disc00325	4360	solve	found	active	witness	138	0	20	46	66	disc00055,disc00023,disc00015,disc00009	0	0
+archive	disc00326	4501	solve	found	active	tabulate	1356	0	20	186	206		0	0
+archive	disc00327	4502	solve	found	active	witness	1216	0	20	35	55	disc00032,disc00004,disc00023	0	0
+archive	disc00328	4520	solve	found	active	witness	411	0	20	35	55	disc00015,disc00056,disc00209,disc00027,disc00023	0	0
+archive	disc00329	4524	solve	found	active	witness	1101	0	20	24	44	disc00019,disc00055	0	0
+archive	disc00330	4527	solve	found	explore	witness	1006	0	20	26	46	disc00048,disc00012	0	0
+archive	disc00331	4535	solve	found	active	tabulate	1496	0	20	157	177	disc00055	0	0
+archive	disc00332	4539	solve	found	active	leaf	808	0	17	44	61	disc00055	0	0
+archive	disc00333	4546	solve	found	active	scan	696	0	20	76	96	disc00013,disc00006	0	0
+archive	disc00334	4547	solve	found	active	tabulate	2051	0	20	83	103	disc00026,disc00055	0	0
+archive	disc00335	4552	solve	found	active	project	186	0	17	78	95	disc00006	0	0
+archive	disc00336	4576	solve	found	active	leaf	754	0	17	40	57	disc00006	0	0
+archive	disc00337	4585	solve	found	explore	aggregate	746	0	17	53	70	disc00048,disc00006,disc00335	0	0
+archive	disc00338	4590	solve	found	explore	witness	1896	0	20	24	44	disc00063,disc00010,disc00091	1	0
+archive	disc00339	4594	solve	found	active	leaf	1540	0	17	50	67		0	0
+archive	disc00340	4615	solve	found	explore	hof	1601	0	26	50	76	disc00010,disc00057	1	0
+archive	disc00341	4618	solve	found	explore	degree	1933	0	20	166	186		0	0
+archive	disc00342	4640	solve	found	active	leaf	396	0	23	39	62	disc00006	0	0
+archive	disc00343	4643	solve	found	active	leaf	316	0	20	83	103	disc00027	0	0
+archive	disc00344	4659	solve	found	active	witness	346	0	20	24	44	disc00032	0	0
+archive	disc00345	4660	solve	found	active	witness	1426	0	20	24	44	disc00032,disc00019	0	0
+archive	disc00346	4662	solve	found	active	witness	627	0	20	35	55	disc00032,disc00030,disc00041	0	0
+archive	disc00347	4667	solve	found	active	witness	1861	0	20	24	44	disc00027,disc00023	0	0
+archive	disc00348	4671	solve	found	active	witness	761	0	17	24	41	disc00003,disc00021	0	0
+archive	disc00349	4672	abstract	hof	nil	nil	nil	0	43	148	191		0	0
+archive	disc00350	4672	abstract	hof	nil	nil	nil	0	36	39	75	disc00318	1	0
+archive	disc00351	4823	solve	found	active	witness	1596	0	20	24	44	disc00056,disc00003	0	0
+archive	disc00352	4825	solve	found	active	witness	1436	0	20	46	66	disc00039,disc00015,disc00027,disc00023	0	0
+archive	disc00353	4839	solve	found	explore	witness	1546	0	20	24	44	disc00051,disc00018	0	0
+archive	disc00354	4945	solve	found	active	leaf	1462	0	17	95	112	disc00027,disc00006	0	0
+archive	disc00355	4949	solve	found	active	witness	526	0	17	35	52	disc00041,disc00015,disc00007	0	0
+archive	disc00356	4957	solve	found	active	degree	127	0	17	72	89		0	0
+archive	disc00357	4991	solve	found	active	scan	771	0	20	48	68	disc00006	0	0
+archive	disc00358	4994	solve	found	active	leaf	1211	0	17	50	67		0	0
+archive	disc00359	4999	solve	found	explore	scan	556	0	26	61	87	disc00015,disc00007	0	0
+archive	disc00360	5000	solve	found	explore	witness	111	0	20	24	44	disc00063,disc00010,disc00091,disc00043	1	0
+archive	disc00361	5006	solve	found	active	aligned	161	0	20	86	106		0	0
+archive	disc00362	5036	solve	found	active	witness	1976	0	20	24	44	disc00015,disc00056	0	0
+archive	disc00363	5040	solve	found	active	scan	1887	0	26	64	90	disc00055	0	0
+archive	disc00364	5041	solve	found	active	witness	156	0	17	48	65	disc00007,disc00001,disc00003,disc00006	0	0
+archive	disc00365	5058	solve	found	explore	witness	2026	0	20	24	44	disc00063,disc00010,disc00091,disc00027	1	0
+archive	disc00366	5062	solve	found	explore	witness	1081	0	20	24	44	disc00033,disc00018,disc00091,disc00010,disc00063,disc00092	1	0
+archive	disc00367	5088	solve	found	explore	witness	951	0	17	24	41	disc00006,disc00034,disc00090,disc00040	0	0
+archive	disc00368	5093	solve	found	explore	witness	776	0	20	24	44	disc00051,disc00019	0	0
+archive	disc00369	5107	solve	found	active	fold	886	0	17	30	47	disc00006	0	0
+archive	disc00370	5108	solve	found	active	witness	998	0	20	35	55	disc00015,disc00056,disc00209,disc00055,disc00027	0	0
+archive	disc00371	5115	solve	found	active	tabulate	1502	0	20	196	216	disc00055,disc00026	0	0
+archive	disc00372	5117	solve	found	active	witness	1267	0	17	35	52	disc00015,disc00055,disc00007	0	0
+archive	disc00373	5122	solve	found	explore	leaf	1657	0	20	105	125	disc00056,disc00026	0	0
+archive	disc00374	5123	solve	found	explore	witness	1932	0	17	24	41	disc00090,disc00034,disc00006,disc00029,disc00179,disc00042	0	0
+archive	disc00375	5124	abstract	hof	nil	nil	nil	0	33	36	69	disc00349	1	0
+archive	disc00376	5124	abstract	hof	nil	nil	nil	0	33	35	68	disc00055,disc00289	1	0
+archive	disc00377	5124	abstract	hof	nil	nil	nil	0	36	39	75	disc00318,disc00350	1	0
+archive	disc00378	5124	abstract	hof	nil	nil	nil	0	46	52	98		0	0
+archive	disc00379	5305	solve	found	active	witness	1801	0	20	24	44	disc00015,disc00004	0	0
+archive	disc00380	5312	solve	found	active	tabulate	1316	0	20	145	165		0	0
+archive	disc00381	5315	solve	found	active	tabulate	1692	0	20	98	118	disc00027,disc00006,disc00055	0	0
+archive	disc00382	5319	solve	found	active	witness	2056	0	20	24	44	disc00055,disc00030	0	0
+archive	disc00383	5324	solve	found	explore	witness	168	0	17	24	41	disc00010,disc00257,disc00028	0	0
+archive	disc00384	5423	solve	found	active	witness	596	0	20	24	44	disc00027,disc00030	0	0
+archive	disc00385	5427	solve	found	active	tabulate	441	0	20	187	207		0	0
+archive	disc00386	5431	solve	found	active	tabulate	1132	0	20	174	194	disc00027,disc00006	0	0
+archive	disc00387	5434	solve	found	active	witness	978	0	17	35	52	disc00041,disc00015,disc00056,disc00209,disc00006	0	0
+archive	disc00388	5438	solve	found	active	witness	1266	0	20	24	44	disc00030,disc00032	0	0
+archive	disc00389	5445	solve	found	explore	witness	1226	0	17	24	41	disc00015,disc00006,disc00034,disc00090	0	0
+archive	disc00390	5481	solve	found	explore	witness	726	0	17	24	41	disc00043,disc00048	0	0
+archive	disc00391	5497	solve	found	active	witness	376	0	20	46	66	disc00015,disc00027,disc00023,disc00019	0	0
+archive	disc00392	5504	solve	found	active	witness	262	0	20	24	44	disc00004,disc00032	0	0
+archive	disc00393	5519	solve	found	active	witness	966	0	17	24	41	disc00041,disc00007	0	0
+archive	disc00394	5539	solve	found	explore	witness	331	0	17	24	41	disc00015,disc00028	0	0
+archive	disc00395	5540	solve	found	explore	leaf	301	0	17	37	54	disc00048,disc00006,disc00034,disc00090	0	0
+archive	disc00396	5543	solve	found	explore	fold	822	0	17	30	47	disc00028	0	0
+archive	disc00397	5548	solve	found	active	witness	366	0	20	24	44	disc00039,disc00023	0	0
+archive	disc00398	5553	solve	found	active	leaf	681	0	20	83	103	disc00026	0	0
+archive	disc00399	5554	solve	found	active	tabulate	1832	0	20	173	193	disc00027	0	0
+archive	disc00400	5567	solve	found	active	witness	1387	0	20	48	68	disc00032,disc00021,disc00001,disc00015	0	0
+archive	disc00401	5578	solve	found	active	witness	76	0	26	39	65	disc00041,disc00021,disc00001	0	0
+archive	disc00402	5591	solve	found	active	witness	1953	0	20	35	55	disc00055,disc00041,disc00009	0	0
+archive	disc00403	5592	abstract	hof	nil	nil	nil	0	33	35	68	disc00349,disc00375	1	0
+archive	disc00404	5592	abstract	found	nil	nil	nil	0	17	83	100		0	0
+archive	disc00405	5592	abstract	found	nil	nil	nil	0	17	50	67		0	0
+archive	disc00406	5759	solve	found	explore	witness	1686	0	20	24	44	disc00008,disc00024	0	0
+archive	disc00407	5850	solve	found	active	leaf	1283	0	17	34	51		0	0
+archive	disc00408	5860	solve	found	active	leaf	347	0	17	76	93	disc00055,disc00026	0	0
+archive	disc00409	5865	solve	found	active	tabulate	991	0	20	83	103	disc00026,disc00055	0	0
+archive	disc00410	5866	solve	found	active	tabulate	568	0	20	211	231	disc00027,disc00026,disc00055	0	0
+archive	disc00411	5867	solve	found	active	leaf	916	0	17	40	57	disc00006	0	0
+archive	disc00412	5872	solve	found	explore	witness	2001	0	20	24	44	disc00018,disc00004	0	0
+archive	disc00413	5877	solve	found	explore	witness	1091	0	17	24	41	disc00021,disc00013	0	0
+archive	disc00414	5878	solve	found	active	tabulate	1634	0	20	122	142	disc00027,disc00055	0	0
+archive	disc00415	5879	solve	found	active	scan	435	0	20	73	93	disc00055	0	0
+archive	disc00416	5886	solve	found	active	witness	1136	0	17	24	41	disc00003,disc00005	0	0
+archive	disc00417	5887	solve	found	active	leaf	701	0	20	103	123	disc00026	0	0
+archive	disc00418	5899	solve	found	active	witness	842	0	20	46	66	disc00015,disc00027,disc00228,disc00023	0	0
+archive	disc00419	5906	solve	found	explore	witness	1856	0	20	24	44	disc00019,disc00018	0	0
+archive	disc00420	5907	solve	found	explore	witness	61	0	20	24	44	disc00045,disc00032	0	0
+archive	disc00421	5908	solve	found	active	leaf	1290	0	17	124	141	disc00006,disc00055	0	0
+archive	disc00422	5933	solve	found	explore	witness	1323	0	20	24	44	disc00043,disc00010,disc00257	0	0
+archive	disc00423	5954	solve	found	active	aligned	1796	0	20	64	84		0	0
+archive	disc00424	5972	solve	found	active	witness	957	0	20	59	79	disc00004,disc00015,disc00056,disc00209,disc00006,disc00001	0	0
+archive	disc00425	5985	solve	found	active	witness	1231	0	17	24	41	disc00039,disc00006	0	0
+archive	disc00426	5993	solve	found	active	where	511	0	17	89	106		0	0
+archive	disc00427	5997	solve	found	explore	hof	636	0	20	46	66	disc00010,disc00063	1	0
+archive	disc00428	5998	solve	found	explore	witness	846	0	20	24	44	disc00063,disc00010,disc00091,disc00034	1	0
+archive	disc00429	6029	solve	found	explore	tabulate	819	0	20	67	87	disc00034,disc00006,disc00005	0	0
+archive	disc00430	6030	abstract	hof	nil	nil	nil	0	33	84	117	disc00026	0	0
+archive	disc00431	6030	abstract	hof	nil	nil	nil	0	36	108	144	disc00027,disc00055	0	0
+archive	disc00432	6030	abstract	hof	nil	nil	nil	0	36	97	133	disc00055	0	0
+archive	disc00433	6030	abstract	hof	nil	nil	nil	0	39	79	118	disc00026	0	0
+archive	disc00434	6030	abstract	hof	nil	nil	nil	0	39	68	107	disc00026	0	0
+archive	disc00435	6030	abstract	hof	nil	nil	nil	0	39	50	89		0	0
+archive	disc00436	6287	solve	found	active	fold	96	0	17	44	61		0	0
+archive	disc00437	6312	solve	found	active	witness	1961	0	20	24	44	disc00055,disc00019	0	0
+archive	disc00438	6321	solve	found	active	witness	1261	0	20	46	66	disc00015,disc00056,disc00209,disc00027,disc00004	0	0
+archive	disc00439	6345	solve	found	active	tabulate	282	0	20	210	230	disc00027,disc00006	0	0
+archive	disc00440	6347	solve	found	active	witness	467	0	20	35	55	disc00030,disc00004,disc00055	0	0
+archive	disc00441	6357	solve	found	active	leaf	1531	0	20	24	44	disc00027,disc00026	0	0
+archive	disc00442	6373	solve	found	active	fold	81	0	17	31	48	disc00006	0	0
+archive	disc00443	6379	solve	found	active	fold	1661	0	17	55	72		0	0
+archive	disc00444	6394	solve	found	explore	witness	1712	0	20	24	44	disc00045,disc00023,disc00282,disc00004	0	0
+archive	disc00445	6396	solve	found	explore	witness	437	0	20	24	44	disc00026,disc00033,disc00197,disc00054	0	0
+archive	disc00446	6407	solve	found	active	witness	1521	0	17	48	65	disc00007,disc00001,disc00003,disc00006	0	0
+archive	disc00447	6416	solve	found	active	witness	662	0	17	24	41	disc00003,disc00005	0	0
+archive	disc00448	6425	solve	found	explore	tabulate	693	0	20	131	151	disc00055,disc00033,disc00027,disc00006,disc00013,disc00010	0	0
+archive	disc00449	6432	solve	found	active	witness	311	0	20	26	46	disc00007,disc00001	0	0
+archive	disc00450	6433	solve	found	active	witness	1696	0	20	46	66	disc00056,disc00009,disc00030,disc00003	0	0
+archive	disc00451	6437	solve	found	active	witness	176	0	20	24	44	disc00055,disc00039	0	0
+archive	disc00452	6441	solve	found	active	tabulate	1281	0	20	72	92	disc00027	0	0
+archive	disc00453	6443	solve	found	active	witness	981	0	17	46	63	disc00015,disc00027,disc00023,disc00007	0	0
+archive	disc00454	6449	solve	found	active	tabulate	509	0	20	161	181		0	0
+archive	disc00455	6469	solve	found	active	leaf	1681	0	17	30	47	disc00006	0	0
+archive	disc00456	6471	solve	found	active	scan	206	0	26	50	76	disc00006	0	0
+archive	disc00457	6475	solve	found	active	where	430	0	23	132	155		0	0
+archive	disc00458	6477	solve	found	active	witness	1381	0	20	57	77	disc00041,disc00003,disc00056,disc00039	0	0
+archive	disc00459	6481	solve	found	active	fold	1878	0	17	75	92	disc00006	0	0
+archive	disc00460	6650	solve	found	explore	tabulate	91	0	20	81	101	disc00004	0	0
+archive	disc00461	6721	solve	found	active	fold	637	0	17	52	69	disc00013	0	0
+archive	disc00462	6725	solve	found	active	tabulate	1706	0	20	153	173	disc00013	0	0
+archive	disc00463	6768	solve	found	explore	leaf	1372	0	23	50	73	disc00004,disc00006,disc00436	0	0
+archive	disc00464	6769	solve	found	explore	hof	2021	0	26	50	76	disc00057	1	0
+archive	disc00465	6822	solve	found	active	aligned	141	0	26	93	119	disc00024,disc00436,disc00013	0	0
+archive	disc00466	6833	solve	found	active	leaf	1272	0	17	140	157	disc00004,disc00436,disc00006	0	0
+archive	disc00467	6837	solve	found	active	fold	1410	0	17	33	50		0	0
+archive	disc00468	6840	solve	found	active	leaf	741	0	17	66	83	disc00024,disc00004	0	0
+archive	disc00469	6843	solve	found	active	tabulate	666	0	20	103	123	disc00055	0	0
+archive	disc00470	6844	solve	found	active	witness	962	0	20	46	66	disc00055,disc00041,disc00015,disc00027	0	0
+archive	disc00471	6845	solve	found	active	witness	1666	0	17	24	41	disc00030,disc00005	0	0
+archive	disc00472	6846	solve	found	explore	witness	1742	0	17	24	41	disc00048,disc00043,disc00390,disc00044	0	0
+archive	disc00473	6881	solve	found	explore	leaf	1048	0	20	158	178	disc00004,disc00015,disc00027	0	0
+archive	disc00474	6886	solve	found	explore	witness	731	0	20	24	44	disc00045,disc00041	0	0
+archive	disc00475	6896	solve	found	explore	witness	1066	0	20	24	44	disc00014,disc00038	0	0
+archive	disc00476	6899	solve	found	explore	witness	582	0	20	24	44	disc00032,disc00045,disc00420,disc00015	0	0
+archive	disc00477	6902	solve	found	explore	project	207	0	17	42	59	disc00005,disc00013	0	0
+archive	disc00478	6903	solve	found	explore	witness	1347	0	17	24	41	disc00007,disc00015,disc00041,disc00355,disc00013	0	0
+archive	disc00479	6909	solve	found	explore	witness	1286	0	17	24	41	disc00028,disc00050	0	0
+archive	disc00480	6910	solve	found	explore	leaf	1233	0	20	35	55	disc00013,disc00462,disc00024,disc00045	0	0
+archive	disc00481	6921	solve	found	explore	leaf	1616	0	17	37	54	disc00007,disc00006,disc00010	0	0
+archive	disc00482	6929	solve	found	explore	witness	2036	0	20	24	44	disc00018,disc00091,disc00010,disc00063,disc00092,disc00037	1	0
+archive	disc00483	6933	solve	found	explore	witness	151	0	20	24	44	disc00033,disc00008	0	0
+archive	disc00484	6934	abstract	found	nil	nil	nil	0	26	73	99		0	0
+archive	disc00485	7279	solve	found	explore	witness	271	0	17	13	30	disc00044,disc00028,disc00234	0	0
+archive	disc00486	7380	solve	found	explore	hof	1036	0	20	46	66	disc00063	1	0
+archive	disc00487	7384	solve	found	explore	witness	641	0	20	24	44	disc00023,disc00018,disc00091,disc00010,disc00063,disc00092	1	0
+archive	disc00488	7389	solve	found	explore	hof	1293	0	20	67	87	disc00063	1	0
+archive	disc00489	7399	solve	found	explore	witness	1622	0	17	24	41	disc00019,disc00023,disc00027,disc00015,disc00391,disc00006	0	0
+archive	disc00490	7405	solve	found	explore	witness	1867	0	20	24	44	disc00038,disc00034	0	0
+archive	disc00491	7414	solve	found	explore	leaf	1188	0	17	37	54	disc00028,disc00006	0	0
+archive	disc00492	7422	solve	found	explore	leaf	427	0	17	41	58	disc00024,disc00028	0	0
+archive	disc00493	7436	solve	found	explore	witness	1845	0	20	24	44	disc00010,disc00145,disc00013,disc00220	0	0
+archive	disc00494	7438	solve	found	explore	witness	1054	0	20	26	46	disc00041,disc00045,disc00474,disc00018	0	0
+archive	disc00495	7439	solve	found	explore	degree	571	0	17	193	210		0	0
+archive	disc00496	7447	solve	found	explore	leaf	92	0	17	26	43	disc00034,disc00006,disc00028,disc00491	0	0
+archive	disc00497	7454	solve	found	explore	scan	386	0	20	51	71	disc00007	0	0
+archive	disc00498	7456	solve	found	explore	leaf	1746	0	17	38	55	disc00007,disc00497,disc00034,disc00006	0	0
+archive	disc00499	7464	solve	found	explore	leaf	826	0	17	26	43	disc00018,disc00006,disc00028,disc00491	0	0
+archive	disc00500	7469	solve	found	explore	witness	1131	0	20	26	46	disc00029,disc00043	0	0
+archive	disc00501	7471	solve	found	explore	witness	1639	0	20	26	46	disc00307,disc00023	0	0
+archive	disc00502	7477	solve	found	explore	witness	956	0	20	26	46	disc00056,disc00052	0	0
+archive	disc00503	7481	solve	found	explore	witness	1826	0	17	26	43	disc00018,disc00091,disc00010,disc00063,disc00092,disc00048	1	0
+archive	disc00504	7485	solve	found	explore	witness	1698	0	20	26	46	disc00037,disc00034	0	0
+archive	disc00505	7493	solve	found	explore	witness	1541	0	20	14	34	disc00027,disc00091,disc00010,disc00063,disc00365	1	0
+archive	disc00506	7505	solve	found	explore	witness	917	0	20	26	46	disc00091,disc00010,disc00063,disc00338,disc00043	1	0
+archive	disc00507	7509	solve	found	explore	witness	1441	0	17	26	43	disc00046,disc00006,disc00034,disc00090	0	0
+archive	disc00508	7513	solve	found	explore	witness	166	0	20	26	46	disc00043,disc00034	0	0
+archive	disc00509	7683	solve	found	explore	witness	352	0	20	26	46	disc00018,disc00023,disc00019,disc00103	0	0
+archive	disc00510	7777	solve	found	explore	witness	888	0	20	26	46	disc00018,disc00019,disc00419,disc00014	0	0
+archive	disc00511	7785	solve	found	explore	witness	606	0	20	26	46	disc00043	0	0
+archive	disc00512	7793	solve	found	explore	witness	66	0	20	14	34	disc00091,disc00010,disc00063,disc00152	1	0
+archive	disc00513	7799	solve	found	explore	witness	565	0	20	26	46	disc00052,disc00026	0	0
+archive	disc00514	7883	solve	found	explore	witness	1296	0	17	26	43	disc00192,disc00006,disc00014,disc00304,disc00044	0	0
+archive	disc00515	7894	solve	found	explore	witness	126	0	20	26	46	disc00056,disc00043	0	0
+archive	disc00516	7928	solve	found	explore	witness	559	0	20	26	46	disc00014,disc00419,disc00019,disc00018,disc00510,disc00013,disc00224	0	0
+archive	disc00517	7939	solve	found	explore	leaf	1031	0	20	26	46	disc00018,disc00014	0	0
+archive	disc00518	7943	solve	found	explore	fold	592	0	17	75	92	disc00048,disc00013	0	0
+archive	disc00519	7950	solve	found	explore	tabulate	90	0	20	222	242	disc00013	0	0
+archive	disc00520	7974	solve	found	explore	witness	1641	0	17	26	43	disc00034,disc00043,disc00508,disc00007	0	0
+archive	disc00521	7977	solve	found	explore	witness	976	0	20	26	46	disc00043,disc00045	0	0
+archive	disc00522	7978	solve	found	explore	witness	716	0	20	26	46	disc00045,disc00018	0	0
+archive	disc00523	7980	solve	found	explore	leaf	1177	0	20	113	133	disc00024,disc00023	0	0
+archive	disc00524	7982	solve	found	explore	witness	1881	0	20	26	46	disc00029,disc00014	0	0
+archive	disc00525	7995	solve	found	explore	leaf	1151	0	17	38	55	disc00023,disc00034,disc00006	0	0
+archive	disc00526	8016	solve	found	explore	witness	1726	0	17	26	43	disc00006,disc00014,disc00093,disc00042	0	0
+archive	disc00527	8033	solve	found	explore	leaf	1401	0	20	89	109	disc00045	0	0
+archive	disc00528	8035	solve	found	explore	witness	362	0	20	26	46	disc00026,disc00027,disc00441,disc00019	0	0
+archive	disc00529	8078	solve	found	explore	witness	892	0	20	26	46	disc00091,disc00010,disc00063,disc00152,disc00008	1	0
+archive	disc00530	8088	solve	found	explore	witness	367	0	20	26	46	disc00008,disc00033,disc00483,disc00003	0	0
+archive	disc00531	8090	solve	found	explore	witness	2011	0	20	26	46	disc00030,disc00018,disc00091,disc00010,disc00063,disc00092	1	0
+archive	disc00532	8097	solve	found	explore	witness	603	0	20	26	46	disc00013,disc00231,disc00004	0	0
+archive	disc00533	8445	solve	found	explore	leaf	948	0	17	94	111	disc00004,disc00006	0	0
+archive	disc00534	8447	solve	found	explore	witness	1732	0	17	26	43	disc00021,disc00050	0	0
+archive	disc00535	8459	solve	found	explore	witness	1762	0	20	26	46	disc00032,disc00030,disc00388,disc00008	0	0
+archive	disc00536	8556	solve	found	explore	witness	1986	0	20	26	46	disc00026,disc00043	0	0
+archive	disc00537	8563	solve	found	explore	witness	971	0	20	26	46	disc00045,disc00024	0	0
+archive	disc00538	8565	solve	found	explore	hof	1956	0	26	50	76	disc00010,disc00050,disc00057	1	0
+archive	disc00539	8569	solve	found	explore	witness	1067	0	20	26	46	disc00027,disc00052	0	0
+archive	disc00540	8570	solve	found	explore	witness	371	0	17	26	43	disc00006,disc00014,disc00093,disc00040	0	0
+archive	disc00541	8571	solve	found	explore	witness	121	0	17	26	43	disc00034,disc00037,disc00504,disc00006	0	0
+archive	disc00542	8580	solve	found	explore	witness	1767	0	20	26	46	disc00051,disc00056,disc00233,disc00015	0	0
+archive	disc00543	8591	solve	found	explore	witness	1366	0	20	26	46	disc00018,disc00091,disc00010,disc00063,disc00092,disc00045	1	0
+archive	disc00544	8612	solve	found	explore	leaf	1382	0	17	38	55	disc00043,disc00021,disc00013	0	0
+archive	disc00545	8618	solve	found	explore	witness	1576	0	17	26	43	disc00006,disc00034,disc00090,disc00013	0	0
+archive	disc00546	8626	solve	found	explore	leaf	1526	0	20	26	46	disc00034,disc00056	0	0
+archive	disc00547	8629	solve	found	explore	degree	1446	0	20	192	212		0	0
+archive	disc00548	8640	solve	found	explore	witness	646	0	20	26	46	disc00063,disc00010,disc00091,disc00019	1	0
+archive	disc00549	8645	solve	found	explore	witness	1841	0	20	26	46	disc00034,disc00033	0	0
+archive	disc00550	8659	solve	found	explore	project	1392	0	17	26	43	disc00006,disc00504,disc00037,disc00034,disc00541,disc00050	0	0
+archive	disc00551	8667	solve	found	explore	witness	1016	0	20	26	46	disc00014,disc00026	0	0
+archive	disc00552	8670	solve	found	explore	witness	1611	0	20	26	46	disc00019,disc00024	0	0
+archive	disc00553	8672	solve	found	explore	witness	1636	0	20	26	46	disc00015,disc00052	0	0
+archive	disc00554	8675	solve	found	explore	witness	436	0	17	14	31	disc00013,disc00021,disc00413	0	0
+archive	disc00555	8692	solve	found	explore	witness	1642	0	20	26	46	disc00034,disc00037,disc00504,disc00019	0	0
+archive	disc00556	8701	solve	found	explore	leaf	1331	0	20	89	109	disc00008	0	0
+archive	disc00557	8702	abstract	found	nil	nil	nil	0	20	178	198		0	0
+archive	disc00558	9059	solve	found	explore	leaf	1506	0	17	76	93	disc00024,disc00004,disc00006	0	0
+archive	disc00559	9074	solve	found	explore	witness	1197	0	20	26	46	disc00026,disc00055,disc00165,disc00056	0	0
+archive	disc00560	9080	solve	found	explore	witness	1806	0	20	26	46	disc00045,disc00018,disc00091,disc00010,disc00063,disc00092	1	0
+archive	disc00561	9082	solve	found	explore	witness	988	0	20	26	46	disc00006,disc00010,disc00265,disc00055	0	0
+archive	disc00562	9091	solve	found	explore	witness	1156	0	20	26	46	disc00019,disc00026	0	0
+archive	disc00563	9093	solve	found	explore	witness	1866	0	20	26	46	disc00014,disc00003	0	0
+archive	disc00564	9095	solve	found	explore	hof	181	0	26	53	79	disc00057	1	0
+archive	disc00565	9098	solve	found	explore	witness	927	0	20	26	46	disc00043,disc00004,disc00041,disc00287	0	0
+archive	disc00566	9112	solve	found	explore	leaf	451	0	17	38	55	disc00018,disc00091,disc00010,disc00063,disc00092,disc00014,disc00006	1	0
+archive	disc00567	9117	solve	found	explore	witness	222	0	20	26	46	disc00014,disc00018,disc00517,disc00046	0	0
+archive	disc00568	9124	solve	found	explore	witness	466	0	20	26	46	disc00029,disc00052	0	0
+archive	disc00569	9127	solve	found	explore	witness	1476	0	20	26	46	disc00029,disc00063,disc00010,disc00091	1	0
+archive	disc00570	9144	solve	found	explore	witness	428	0	17	26	43	disc00093,disc00014,disc00006,disc00009,disc00137,disc00013	0	0
+archive	disc00571	9159	solve	found	explore	fold	416	0	17	32	49	disc00006,disc00014,disc00093	0	0
+archive	disc00572	9167	solve	found	explore	witness	968	0	20	26	46	disc00004,disc00033,disc00054,disc00246,disc00041	0	0
+archive	disc00573	9172	solve	found	explore	hof	576	0	20	82	102	disc00063	1	0
+archive	disc00574	9208	solve	found	explore	witness	961	0	20	26	46	disc00051,disc00045	0	0
+archive	disc00575	9213	solve	found	explore	witness	1676	0	20	26	46	disc00056,disc00034	0	0
+archive	disc00576	9223	solve	found	explore	witness	1488	0	17	26	43	disc00007,disc00508,disc00043,disc00034,disc00520,disc00053	0	0
+archive	disc00577	9231	solve	found	explore	witness	504	0	17	14	31	disc00028,disc00396	0	0
+archive	disc00578	9232	solve	found	explore	witness	813	0	17	26	43	disc00021,disc00044	0	0
+archive	disc00579	9233	solve	found	explore	fold	306	0	17	32	49	disc00006,disc00014,disc00093	0	0
+archive	disc00580	9236	solve	found	explore	witness	1087	0	20	26	46	disc00056,disc00013,disc00044,disc00010,disc00097	0	0
+archive	disc00581	9258	solve	found	explore	witness	1852	0	20	26	46	disc00023,disc00027,disc00209,disc00056,disc00015,disc00328,disc00029	0	0
+archive	disc00582	9438	solve	found	explore	witness	1451	0	20	26	46	disc00063,disc00010,disc00091,disc00009	1	0
+archive	disc00583	9640	solve	found	explore	witness	1237	0	17	14	31	disc00044,disc00021,disc00578	0	0
+archive	disc00584	9647	solve	found	explore	witness	1577	0	20	26	46	disc00003,disc00092,disc00063,disc00010,disc00091,disc00018,disc00300,disc00029	1	0
+archive	disc00585	9648	solve	found	explore	witness	251	0	20	26	46	disc00063,disc00010,disc00091,disc00054	1	0
+archive	disc00586	9661	solve	found	explore	witness	1501	0	20	26	46	disc00026,disc00019	0	0
+archive	disc00587	9662	solve	found	explore	leaf	1625	0	23	54	77	disc00029,disc00006	0	0
+archive	disc00588	9665	solve	found	explore	witness	1141	0	20	26	46	disc00051,disc00009	0	0
+archive	disc00589	9668	solve	found	explore	witness	816	0	20	26	46	disc00056,disc00008	0	0
+archive	disc00590	9672	solve	found	explore	witness	116	0	17	14	31	disc00093,disc00014,disc00006,disc00571	0	0
+archive	disc00591	9674	solve	found	explore	witness	921	0	20	26	46	disc00045,disc00014	0	0
+archive	disc00592	9703	solve	found	explore	witness	1551	0	20	26	46	disc00043,disc00033	0	0
+archive	disc00593	9704	solve	found	explore	witness	1416	0	20	26	46	disc00014,disc00023	0	0
+archive	disc00594	9706	solve	found	explore	witness	1921	0	20	26	46	disc00037,disc00018	0	0
+archive	disc00595	9710	solve	found	explore	witness	1581	0	20	26	46	disc00018,disc00091,disc00010,disc00063,disc00092,disc00026	1	0
+archive	disc00596	9719	solve	found	explore	witness	561	0	17	26	43	disc00033,disc00028	0	0
+archive	disc00597	9741	solve	found	explore	witness	1679	0	17	26	43	disc00023,disc00055,disc00247,disc00006,disc00034,disc00090	0	0
+archive	disc00598	9764	solve	found	explore	witness	406	0	20	26	46	disc00014,disc00046	0	0
+archive	disc00599	9778	solve	found	explore	leaf	287	0	20	38	58	disc00043,disc00029,disc00023	0	0
+archive	disc00600	9792	solve	found	explore	tabulate	481	0	20	14	34	disc00018,disc00037,disc00594	0	0
+archive	disc00601	9797	solve	found	explore	witness	1716	0	17	26	43	disc00052,disc00037,disc00134,disc00007	0	0
+archive	disc00602	9800	solve	found	explore	witness	136	0	20	26	46	disc00009,disc00045	0	0
+archive	disc00603	9808	solve	found	explore	leaf	101	0	17	26	43	disc00055,disc00006,disc00014,disc00093	0	0
+archive	disc00604	9818	solve	found	explore	leaf	1024	0	20	113	133	disc00018,disc00091,disc00010,disc00063,disc00092,disc00043	1	0
+archive	disc00605	9832	solve	found	explore	witness	1406	0	20	26	46	disc00015,disc00051	0	0
+archive	disc00606	10015	solve	found	explore	witness	896	0	20	26	46	disc00030,disc00018	0	0
+archive	disc00607	10019	solve	found	explore	witness	1092	0	20	26	46	disc00013,disc00220,disc00052	0	0
+archive	disc00608	10034	solve	found	explore	witness	1463	0	20	26	46	disc00038,disc00014,disc00475,disc00027	0	0
+archive	disc00609	10201	solve	found	explore	witness	1731	0	20	26	46	disc00063,disc00010,disc00091,disc00051	1	0
+archive	disc00610	10202	solve	found	explore	witness	132	0	20	26	46	disc00043,disc00056,disc00015,disc00362	0	0
+archive	disc00611	10228	solve	found	explore	witness	1946	0	20	26	46	disc00037,disc00024	0	0
+archive	disc00612	10231	solve	found	explore	witness	521	0	20	26	46	disc00026,disc00018,disc00091,disc00010,disc00063,disc00092	1	0
+archive	disc00613	10235	solve	found	explore	witness	1632	0	17	14	31	disc00093,disc00014,disc00006,disc00579	0	0
+archive	disc00614	10240	solve	found	explore	witness	231	0	17	26	43	disc00014,disc00013,disc00129,disc00143	0	0
+archive	disc00615	10244	solve	found	explore	witness	211	0	20	26	46	disc00051,disc00004	0	0
+archive	disc00616	10246	solve	found	explore	witness	1926	0	20	26	46	disc00043,disc00216,disc00038	0	0
+archive	disc00617	10266	solve	found	explore	witness	706	0	20	26	46	disc00027,disc00063,disc00010,disc00091	1	0
+archive	disc00618	10272	solve	found	explore	fold	1337	0	17	80	97	disc00030	0	0
+archive	disc00619	10283	solve	found	explore	witness	1838	0	17	14	31	disc00040,disc00090,disc00034,disc00006,disc00367	0	0
+archive	disc00620	10289	solve	found	explore	aggregate	273	0	23	59	82	disc00006,disc00034,disc00090,disc00048	0	0
+archive	disc00621	10292	solve	found	explore	witness	588	0	20	26	46	disc00026,disc00034	0	0
+archive	disc00622	10300	solve	found	explore	witness	736	0	17	26	43	disc00034,disc00026,disc00621,disc00006	0	0
+archive	disc00623	10303	solve	found	explore	witness	1421	0	17	14	31	disc00002,disc00021,disc00030,disc00005,disc00207	0	0
+archive	disc00624	10305	solve	found	explore	leaf	1792	0	20	26	46	disc00037,disc00038,disc00043,disc00216	0	0
+archive	disc00625	10307	solve	found	explore	tabulate	318	0	20	75	95	disc00056,disc00005	0	0
+archive	disc00626	10311	solve	found	explore	witness	1061	0	20	26	46	disc00034,disc00055	0	0
+archive	disc00627	10313	solve	found	explore	witness	1112	0	20	26	46	disc00023,disc00027,disc00015,disc00039,disc00352,disc00046	0	0
+archive	disc00628	10317	solve	found	explore	leaf	1492	0	17	44	61	disc00039,disc00021	0	0
+archive	disc00629	10322	solve	found	explore	witness	1192	0	17	26	43	disc00039,disc00056,disc00003,disc00041,disc00458,disc00048	0	0
+archive	disc00630	10500	solve	found	explore	witness	566	0	20	26	46	disc00018,disc00092,disc00063,disc00010,disc00091	1	0
+archive	disc00631	10506	solve	found	explore	hof	361	0	26	53	79	disc00057	1	0
+archive	disc00632	10507	solve	found	explore	witness	1651	0	20	26	46	disc00051,disc00037	0	0
+archive	disc00633	10697	solve	found	explore	degree	546	0	17	189	206		0	0
+archive	disc00634	10698	solve	found	explore	witness	1672	0	17	26	43	disc00052,disc00021	0	0
+archive	disc00635	10699	solve	found	explore	witness	1491	0	20	26	46	disc00027,disc00024	0	0
+archive	disc00636	10703	solve	found	explore	witness	667	0	17	26	43	disc00002,disc00021,disc00030,disc00005,disc00207,disc00053	0	0
+archive	disc00637	10704	solve	found	explore	hof	1891	0	26	50	76	disc00010,disc00053,disc00057	1	0
+archive	disc00638	10705	solve	found	explore	witness	1457	0	17	26	43	disc00043,disc00021	0	0
+archive	disc00639	10706	solve	found	explore	leaf	1906	0	17	40	57	disc00006,disc00005	0	0
+archive	disc00640	10730	solve	found	explore	witness	1311	0	20	26	46	disc00032,disc00014	0	0
+archive	disc00641	10731	solve	found	explore	witness	1557	0	20	26	46	disc00039,disc00055,disc00451,disc00037	0	0
+archive	disc00642	10740	solve	found	explore	witness	1291	0	20	14	34	disc00019,disc00023,disc00027,disc00015,disc00391	0	0
+archive	disc00643	10743	solve	found	explore	degree	1673	0	17	214	231		0	0
+archive	disc00644	10745	solve	found	active	leaf	779	0	17	86	103	disc00048,disc00013	0	0
+archive	disc00645	10756	solve	found	active	leaf	2017	0	17	183	200	disc00004,disc00006,disc00024,disc00018,disc00055	0	0
+archive	disc00646	10781	solve	found	active	leaf	610	0	23	78	101	disc00055,disc00457	0	0
+archive	disc00647	10784	solve	found	active	leaf	583	0	17	62	79	disc00018,disc00024,disc00055,disc00004,disc00006	0	0
+archive	disc00648	10797	solve	found	active	tabulate	216	0	26	178	204	disc00048,disc00013	0	0
+archive	disc00649	10815	solve	found	active	leaf	321	0	17	86	103	disc00048	0	0
+archive	disc00650	10816	solve	found	active	witness	689	0	20	50	70	disc00004,disc00055,disc00032,disc00027	0	0
+archive	disc00651	10832	solve	found	active	witness	486	0	23	54	77	disc00001,disc00015,disc00007	0	0
+archive	disc00652	10834	solve	found	active	witness	1955	0	17	50	67	disc00032,disc00027,disc00019,disc00021	0	0
+archive	disc00653	10850	solve	found	active	witness	162	0	20	62	82	disc00019,disc00032,disc00004	0	0
+archive	disc00654	11046	solve	found	active	scan	226	0	26	53	79	disc00048	0	0
+archive	disc00655	11214	solve	found	active	leaf	239	0	17	105	122	disc00018,disc00024,disc00004,disc00006,disc00048	0	0
+archive	disc00656	11244	solve	found	active	leaf	1047	0	23	72	95	disc00048	0	0
+archive	disc00657	11252	solve	found	active	scan	817	0	20	124	144	disc00006	0	0
+archive	disc00658	11257	solve	found	active	tabulate	123	0	20	172	192	disc00013,disc00055	0	0
+archive	disc00659	11262	solve	found	active	leaf	238	0	17	91	108	disc00024,disc00004,disc00018,disc00006,disc00010	0	0
+archive	disc00660	11286	solve	found	active	aligned	471	0	20	85	105	disc00004,disc00006	0	0
+archive	disc00661	11304	solve	found	active	scan	672	0	26	80	106	disc00006	0	0
+archive	disc00662	11315	solve	found	active	scan	704	0	20	81	101	disc00013	0	0
+archive	disc00663	11321	solve	found	active	leaf	1586	0	23	57	80	disc00004,disc00006,disc00010	0	0
+archive	disc00664	11322	solve	found	active	leaf	904	0	17	112	129	disc00013,disc00010,disc00457,disc00048	0	0
+archive	disc00665	11355	solve	found	active	tabulate	1727	0	26	171	197	disc00024,disc00010,disc00013	0	0
+archive	disc00666	11357	solve	found	active	leaf	616	0	17	67	84	disc00024,disc00004,disc00006,disc00010	0	0
+archive	disc00667	11367	solve	found	active	tabulate	1511	0	26	196	222	disc00010,disc00004,disc00006	0	0
+archive	disc00668	11387	solve	found	active	leaf	1989	0	17	189	206	disc00004,disc00006,disc00024,disc00013,disc00010,disc00055	0	0
+archive	disc00669	11427	solve	found	active	leaf	717	0	17	86	103	disc00024,disc00004,disc00006,disc00013	0	0
+archive	disc00670	11428	solve	found	active	tabulate	663	0	20	170	190	disc00013	0	0
+archive	disc00671	11430	solve	found	active	tabulate	939	0	20	113	133	disc00024,disc00055	0	0
+archive	disc00672	11435	solve	found	active	scan	959	0	26	80	106	disc00004,disc00006	0	0
+archive	disc00673	11470	solve	found	active	tabulate	720	0	20	199	219	disc00024,disc00013,disc00010,disc00048	0	0
+archive	disc00674	11491	solve	found	active	leaf	252	0	23	78	101	disc00024,disc00004,disc00018,disc00006,disc00048	0	0
+archive	disc00675	11498	solve	found	active	tabulate	692	0	20	221	241	disc00013,disc00010,disc00004,disc00006	0	0
+archive	disc00676	11550	solve	found	active	leaf	1482	0	23	81	104	disc00018,disc00006,disc00010,disc00048	0	0
+archive	disc00677	11559	solve	found	active	scan	246	0	20	75	95	disc00024,disc00004,disc00006	0	0
+archive	disc00678	11866	solve	found	active	tabulate	1711	0	26	195	221	disc00018	0	0
+archive	disc00679	11900	solve	found	active	tabulate	1076	0	20	173	193	disc00024,disc00018,disc00013	0	0
+archive	disc00680	11915	solve	found	active	tabulate	1137	0	26	149	175	disc00024,disc00048	0	0
+archive	disc00681	11962	solve	found	active	leaf	1182	0	17	177	194	disc00024,disc00004,disc00006	0	0
+archive	disc00682	11986	solve	found	active	leaf	1918	0	17	76	93	disc00018,disc00024,disc00004,disc00006	0	0
+archive	disc00683	12012	solve	found	active	tabulate	1967	0	20	295	315	disc00055	0	0
+archive	disc00684	12014	solve	found	active	tabulate	1538	0	20	174	194	disc00018,disc00055,disc00457	0	0
+archive	disc00685	12056	solve	found	active	leaf	1717	0	17	71	88	disc00055,disc00004,disc00024	0	0
+archive	disc00686	12084	solve	found	active	tabulate	1386	0	26	288	314	disc00018,disc00457	0	0
+archive	disc00687	12085	solve	found	active	leaf	586	0	17	124	141	disc00024,disc00018,disc00004,disc00006	0	0
+archive	disc00688	12087	solve	found	active	witness	562	0	20	62	82	disc00027,disc00023,disc00015,disc00019	0	0
+archive	disc00689	12089	solve	found	active	tabulate	373	0	20	141	161	disc00024,disc00018,disc00006,disc00055,disc00010	0	0
+archive	disc00690	12109	solve	found	active	tabulate	1658	0	26	180	206	disc00048,disc00055,disc00013	0	0
+archive	disc00691	12137	solve	found	active	leaf	861	0	23	42	65	disc00048	0	0
+archive	disc00692	12149	solve	found	active	tabulate	1776	0	26	177	203	disc00018	0	0
+archive	disc00693	12171	solve	found	active	leaf	996	0	20	50	70	disc00024,disc00055,disc00018	0	0
+archive	disc00694	12172	solve	found	active	tabulate	1002	0	20	266	286	disc00018	0	0
+archive	disc00695	12185	solve	found	active	tabulate	1649	0	20	205	225	disc00010	0	0
+archive	disc00696	12189	solve	found	active	tabulate	1326	0	26	206	232	disc00018	0	0
+archive	disc00697	12194	solve	found	active	tabulate	513	0	20	145	165	disc00018	0	0
+archive	disc00698	12215	solve	found	active	tabulate	1181	0	26	194	220		0	0
+archive	disc00699	12243	solve	found	active	witness	838	0	20	50	70	disc00019,disc00032,disc00009,disc00015	0	0
+archive	disc00700	12256	solve	found	active	witness	638	0	17	62	79	disc00015,disc00027,disc00023,disc00030,disc00006	0	0
+archive	disc00701	12300	solve	found	active	leaf	1391	0	23	78	101	disc00018,disc00024,disc00004,disc00006	0	0
+archive	disc00702	12301	abstract	hof	nil	nil	nil	0	43	187	230	disc00018	0	0
+archive	disc00703	12301	abstract	hof	nil	nil	nil	0	50	181	231	disc00018	0	0
+archive	disc00704	12301	abstract	hof	nil	nil	nil	0	50	181	231	disc00018	0	0
+archive	disc00705	12301	abstract	hof	nil	nil	nil	0	53	170	223	disc00018	0	0
+archive	disc00706	12301	abstract	found	nil	nil	nil	0	20	26	46	disc00018,disc00024	0	0
+archive	disc00707	12301	abstract	found	nil	nil	nil	0	17	50	67	disc00024,disc00018,disc00004,disc00006	0	0
+archive	disc00708	12301	abstract	found	nil	nil	nil	0	17	38	55	disc00024,disc00004,disc00006	0	0
+archive	disc00709	12301	abstract	found	nil	nil	nil	0	20	38	58	disc00018,disc00024,disc00004	0	0
+archive	disc00710	12301	abstract	found	nil	nil	nil	0	17	62	79	disc00024,disc00018,disc00004,disc00006	0	0
+archive	disc00711	12612	solve	found	active	leaf	1626	0	23	42	65	disc00048,disc00006,disc00010	0	0
+archive	disc00712	12658	solve	found	active	leaf	1807	0	17	100	117	disc00018,disc00024,disc00004,disc00006	0	0
+archive	disc00713	12689	solve	found	active	tabulate	1564	0	20	171	191	disc00018,disc00055,disc00457	0	0
+archive	disc00714	12691	solve	found	active	tabulate	1398	0	20	154	174	disc00055,disc00457	0	0
+archive	disc00715	12750	solve	found	active	tabulate	453	0	26	223	249		0	0
+archive	disc00716	12787	solve	found	active	leaf	1783	0	17	128	145	disc00004,disc00006	0	0
+archive	disc00717	12809	solve	found	active	leaf	1375	0	23	75	98	disc00055,disc00006,disc00048	0	0
+archive	disc00718	12838	solve	found	active	tabulate	1793	0	20	180	200	disc00018,disc00055,disc00457	0	0
+archive	disc00719	12852	solve	found	active	tabulate	243	0	20	232	252	disc00018,disc00055	0	0
+archive	disc00720	12865	solve	found	active	tabulate	1395	0	20	284	304	disc00055	0	0
+archive	disc00721	12875	solve	found	active	leaf	414	0	17	164	181	disc00006,disc00004,disc00055	0	0
+archive	disc00722	12905	solve	found	active	tabulate	591	0	20	155	175	disc00018	0	0
+archive	disc00723	12967	solve	found	active	tabulate	107	0	26	150	176	disc00457	0	0
+archive	disc00724	13010	solve	found	active	tabulate	757	0	20	161	181	disc00018,disc00024,disc00013	0	0
+archive	disc00725	13070	solve	found	active	leaf	763	0	17	276	293	disc00018,disc00024,disc00004,disc00006	0	0
+archive	disc00726	13082	solve	found	plain	tabulate	1573	0	26	370	396		0	0
+archive	disc00727	13159	solve	found	plain	leaf	952	0	17	225	242		0	1
+archive	disc00728	13707	solve	found	plain	tabulate	621	0	26	247	273		0	0
+archive	disc00729	13821	solve	found	plain	tabulate	182	0	26	319	345		0	0
+archive	disc00730	13872	solve	found	plain	tabulate	984	0	20	387	407		0	0
+archive	disc00731	13938	solve	found	plain	tabulate	1176	0	20	143	163		0	0
+archive	disc00732	13951	solve	found	plain	leaf	324	0	23	276	299		0	1
+archive	disc00733	14066	solve	found	plain	tabulate	1097	0	20	271	291		0	0

@@ -1,0 +1,61 @@
+stage	base	arm	gain	loss	both	before	after	gained	lost	wrong
+tree14	repeated	plain	0	0	123	192707127	192335443			
+tree14	prefix-plain	plain	1	0	122	187795467	187335443	local-pair-3-35		
+tree14	prefix	plain	1	0	122	188167032	187335443	local-pair-3-35		
+tree14	index-plain	plain	1	0	122	187795467	187335443	local-pair-3-35		
+tree14	index	plain	1	0	122	188167032	187335443	local-pair-3-35		
+tree14	all-plain	plain	1	0	122	187795467	187335443	local-pair-3-35		
+tree14	all	plain	1	0	122	188167032	187335443	local-pair-3-35		
+tree14	plain	repeated	0	0	123	192335443	192707127			
+tree14	prefix-plain	repeated	1	0	122	187795467	187707127	local-pair-3-35		
+tree14	prefix	repeated	1	0	122	188167032	187707127	local-pair-3-35		
+tree14	index-plain	repeated	1	0	122	187795467	187707127	local-pair-3-35		
+tree14	index	repeated	1	0	122	188167032	187707127	local-pair-3-35		
+tree14	all-plain	repeated	1	0	122	187795467	187707127	local-pair-3-35		
+tree14	all	repeated	1	0	122	188167032	187707127	local-pair-3-35		
+tree14	plain	prefix-plain	0	1	122	187335443	187795467		local-pair-3-35	
+tree14	repeated	prefix-plain	0	1	122	187707127	187795467		local-pair-3-35	
+tree14	prefix	prefix-plain	0	0	122	188167032	187795467			
+tree14	index-plain	prefix-plain	0	0	122	187795467	187795467			
+tree14	index	prefix-plain	0	0	122	188167032	187795467			
+tree14	all-plain	prefix-plain	0	0	122	187795467	187795467			
+tree14	all	prefix-plain	0	0	122	188167032	187795467			
+tree14	plain	prefix	0	1	122	187335443	188167032		local-pair-3-35	
+tree14	repeated	prefix	0	1	122	187707127	188167032		local-pair-3-35	
+tree14	prefix-plain	prefix	0	0	122	187795467	188167032			
+tree14	index-plain	prefix	0	0	122	187795467	188167032			
+tree14	index	prefix	0	0	122	188167032	188167032			
+tree14	all-plain	prefix	0	0	122	187795467	188167032			
+tree14	all	prefix	0	0	122	188167032	188167032			
+tree14	plain	index-plain	0	1	122	187335443	187795467		local-pair-3-35	
+tree14	repeated	index-plain	0	1	122	187707127	187795467		local-pair-3-35	
+tree14	prefix-plain	index-plain	0	0	122	187795467	187795467			
+tree14	prefix	index-plain	0	0	122	188167032	187795467			
+tree14	index	index-plain	0	0	122	188167032	187795467			
+tree14	all-plain	index-plain	0	0	122	187795467	187795467			
+tree14	all	index-plain	0	0	122	188167032	187795467			
+tree14	plain	index	0	1	122	187335443	188167032		local-pair-3-35	
+tree14	repeated	index	0	1	122	187707127	188167032		local-pair-3-35	
+tree14	prefix-plain	index	0	0	122	187795467	188167032			
+tree14	prefix	index	0	0	122	188167032	188167032			
+tree14	index-plain	index	0	0	122	187795467	188167032			
+tree14	all-plain	index	0	0	122	187795467	188167032			
+tree14	all	index	0	0	122	188167032	188167032			
+tree14	plain	all-plain	0	1	122	187335443	187795467		local-pair-3-35	
+tree14	repeated	all-plain	0	1	122	187707127	187795467		local-pair-3-35	
+tree14	prefix-plain	all-plain	0	0	122	187795467	187795467			
+tree14	prefix	all-plain	0	0	122	188167032	187795467			
+tree14	index-plain	all-plain	0	0	122	187795467	187795467			
+tree14	index	all-plain	0	0	122	188167032	187795467			
+tree14	all	all-plain	0	0	122	188167032	187795467			
+tree14	plain	all	0	1	122	187335443	188167032		local-pair-3-35	
+tree14	repeated	all	0	1	122	187707127	188167032		local-pair-3-35	
+tree14	prefix-plain	all	0	0	122	187795467	188167032			
+tree14	prefix	all	0	0	122	188167032	188167032			
+tree14	index-plain	all	0	0	122	187795467	188167032			
+tree14	index	all	0	0	122	188167032	188167032			
+tree14	all-plain	all	0	0	122	187795467	188167032			
+tree15	small	medium	8	1	114	150033510	164569708	shared-pair-3-33,shared-pair-3-41,chain-flag-2-33,chain-flag-3-34,chain-pair-3-34,local-flag-2-40,local-pair-3-37,local-pair-3-38	chain-pair-3-36	
+tree15	medium	small	1	8	114	164569708	150033510	chain-pair-3-36	shared-pair-3-33,shared-pair-3-41,chain-flag-2-33,chain-flag-3-34,chain-pair-3-34,local-flag-2-40,local-pair-3-37,local-pair-3-38	
+panel15	small	medium	19	8	135	96043886	121808315	uneven-flag-2-604,uneven-flag-3-604,uneven-flag-3-616,echo-flag-2-602,echo-flag-2-605,echo-flag-2-610,echo-flag-2-614,echo-flag-3-606,echo-flag-3-613,echo-flag-3-614,echo-pair-2-604,echo-pair-2-605,echo-pair-2-607,echo-pair-2-608,echo-pair-2-609,echo-pair-2-611,echo-pair-2-613,echo-pair-2-616,length-pair-3-614	uneven-pair-3-602,uneven-pair-3-603,uneven-pair-3-605,uneven-pair-3-606,uneven-pair-3-609,uneven-pair-3-610,uneven-pair-3-612,uneven-pair-3-616	
+panel15	medium	small	8	19	135	121808315	96043886	uneven-pair-3-602,uneven-pair-3-603,uneven-pair-3-605,uneven-pair-3-606,uneven-pair-3-609,uneven-pair-3-610,uneven-pair-3-612,uneven-pair-3-616	uneven-flag-2-604,uneven-flag-3-604,uneven-flag-3-616,echo-flag-2-602,echo-flag-2-605,echo-flag-2-610,echo-flag-2-614,echo-flag-3-606,echo-flag-3-613,echo-flag-3-614,echo-pair-2-604,echo-pair-2-605,echo-pair-2-607,echo-pair-2-608,echo-pair-2-609,echo-pair-2-611,echo-pair-2-613,echo-pair-2-616,length-pair-3-614	

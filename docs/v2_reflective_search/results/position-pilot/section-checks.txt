@@ -1,0 +1,5 @@
+1 dimensions, 618 positions, 52 expressions, 32136 VM values
+2 dimensions, 439 positions, 104 expressions, 45656 VM values
+3 dimensions, 125 positions, 156 expressions, 19500 VM values
+4 dimensions, 134 positions, 208 expressions, 27872 VM values
+All 125164 outputs matched

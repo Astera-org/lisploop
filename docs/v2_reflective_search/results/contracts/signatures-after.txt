@@ -1,0 +1,2 @@
+((:seq :int) :word-properties (nil t t) :due 8 :paid 8 :outer 0 :dictionary (((((:seq :int) (length w) ((0 1) (1 2))))) nil))
+((:seq :bool) :word-properties (nil t t) :due 8 :paid 8 :outer 0 :dictionary (((((:seq :bool) (length w) ((0 1) (1 2))))) nil))

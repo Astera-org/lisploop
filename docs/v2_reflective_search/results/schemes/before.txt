@@ -1,0 +1,2 @@
+Bindings 3, compatible subproblems 1, offered choices 128, place at parent 1
+Root charge in bits 2.584961 for (apply-one (lambda (v0) v0) x)

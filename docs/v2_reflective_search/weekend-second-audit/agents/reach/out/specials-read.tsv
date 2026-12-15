@@ -1,0 +1,469 @@
+function	file	line0	specials
+remaining-work	ledger.lisp	15	*work-limit* *work-limit-ledger*
+with-work-limit	ledger.lisp	19	*work-limit* *work-limit-ledger* *work-limit-tag*
+charge	ledger.lisp	32	*work-limit* *work-limit-ledger* *work-limit-tag*
+hash-mix	values.lisp	130	+hash-mask+
+col-hash	values.lisp	136	+hash-seed+
+reset-tallies	kernel.lisp	74	*kernel*
+fresh-kernel	kernel.lisp	87	*kernel*
+definition-version	ops.lisp	53	*kernel*
+current-definition-p	ops.lisp	110	*kernel*
+compiled-imports	ops.lisp	121	*kernel* *library-interface*
+accessible-dependencies-p	ops.lisp	127	*library*
+definition-enabled-p	ops.lisp	133	*kernel* *library* *use-replay*
+active-library	ops.lisp	152	*kernel* *library*
+call-with-private-definitions	ops.lisp	161	*kernel* *library*
+define-op	ops.lisp	179	*kernel*
+price	ops.lisp	210	*prices*
+find-op	ops.lisp	216	*kernel*
+op-instances	ops.lisp	260	*kernel*
+times	ops.lisp	322	*fuel* *fuel-out* *spent*
+apply-fn	ops.lisp	377	*fuel* *fuel-out* *spent*
+intern-term	terms.lisp	29	*kernel*
+compact-terms	terms.lisp	38	*kernel*
+constant-size	terms.lisp	69	*constants*
+parse-application	terms.lisp	345	*kernel*
+term-energy	eval.lisp	56	*energy*
+ev-strict-call	eval.lisp	62	*energy*
+ev-app	eval.lisp	73	*energy* *fuel* *fuel-out* *spent*
+ev	eval.lisp	86	*energy*
+run-term	eval.lisp	106	*spent* *verification-ledger*
+emit-compiled-term	eval.lisp	129	*energy* *fuel* *fuel-out* *spent*
+compile-term-fn	eval.lisp	159	*energy*
+group-rows	store.lisp	82	+hash-seed+
+wl-channel-column	store.lisp	210	*none*
+apply-op-column	store.lisp	496	*cell-fuel* *fuel* *spent* +hash-seed+
+next-level	store.lisp	606	*kw-next-level-fn*
+candidate-matches-p	store.lisp	636	*cell-fuel* *fuel* *spent*
+next-candidate	store.lisp	774	*kw-next-candidate-fn*
+put-off	store.lisp	783	+last-rank+
+stage-candidate	store.lisp	816	+hash-seed+
+enumerate	store.lisp	915	*kw-enumerate-fn*
+operator-names	codec.lisp	44	*kernel* *names-in-scope*
+overloads-in-scope	codec.lisp	51	*kernel*
+exploded-pos-qsolver	reorient.lisp	334	*kernel* *library*
+audit-qsolvers	reorient.lisp	417	*kernel* *library*
+ensure-scope-kind	reorient.lisp	425	*cell-fuel* *kernel* *library*
+transport-in-scope-p	reorient.lisp	436	*library*
+scope-qsolvers	reorient.lisp	441	*quotient-solvers*
+scope-dual-charts	reorient.lisp	447	*dual-charts*
+scope-reorient-work	reorient.lisp	453	*kernel*
+analogy-probe-maps	reorient.lisp	466	*none*
+homomorphism-holds-on-order-p	reorient.lisp	498	*cell-fuel* *spent*
+verify-homomorphism-fresh-p	reorient.lisp	510	*cell-fuel* *spent*
+discover-operator-analogies	reorient.lisp	538	*library*
+probe-generator	probe.lisp	32	*boundary-integers*
+product-generator	probe.lisp	67	*verification-ledger*
+word-dictionary	vocab.lisp	42	*kernel*
+library-vocab-types	vocab.lisp	87	*kernel*
+eligible-word-lib-ops	vocab.lisp	167	*use-replay-words*
+candidate-words	vocab.lisp	174	*library* *word-constants*
+two-part-words	vocab.lisp	247	*word-constants*
+collect-vocab-observations	vocab.lisp	371	*grammar* *spent*
+build-vocabulary	vocab.lisp	422	*kernel* *use-replay-words*
+value-label	vocab.lisp	476	+other+
+column-labels	vocab.lisp	495	+other+
+labels-admit-p	vocab.lisp	502	+any-label+ +other+
+fast-tables	vocab.lisp	516	+any-label+
+fill-word-signature	vocab.lisp	528	+other+
+column-signature	vocab.lisp	543	+other+
+build-aim-reach	vocab.lisp	555	+other+
+labels-reach-p	vocab.lisp	598	+any-label+
+ledger-in-hand	synth.lisp	313	*search*
+library-op-p	synth.lisp	406	*library*
+make-problem	synth.lisp	559	*record* *search* *stepping*
+note-terms-still-held	synth.lisp	574	*search*
+chart-depth	synth.lisp	586	*guarded-projections*
+eval-one-root-coord	synth.lisp	619	*kernel* *use-scope-guards*
+eval-root-coords	synth.lisp	635	*library* *search* *use-scope-order*
+ensure-bank	synth.lisp	662	*search*
+replay-entry-name-p	synth.lisp	676	*kernel*
+omit-from-bank-p	synth.lisp	680	*kernel* *use-scope-guards*
+seed-shared-bank-leaves	synth.lisp	719	*search*
+new-shared-bank	synth.lisp	738	*alternates-kept* *constants* *grammar* *kernel* *library* *scope-policy* *search* *use-scope-order* *vocabulary*
+scope-names	synth.lisp	889	*grammar* *library* *witness-ops*
+use-prices	synth.lisp	894	*kernel* *name-counts*
+order-library-by-counts	synth.lisp	910	*kernel* *name-counts*
+use-adjustment	synth.lisp	918	*name-prices*
+name-bits	synth.lisp	932	*name-prices*
+least-bits	synth.lisp	940	*name-prices*
+check-determined	synth.lisp	960	*price-by-names* *search* *use-evidence*
+max-row-exceptions	synth.lisp	996	*min-residual-rows* *residual-mdl*
+compare-problem-candidate	synth.lisp	1032	*cell-fuel* *fuel* *spent*
+note-near-miss	synth.lisp	1045	*price-by-names* *use-evidence*
+rule-size	synth.lisp	1058	*size-measure*
+set-confirm-limit	synth.lisp	1068	*confirm-ratio* *search* *step-start* *stepping*
+macro-conditional-supported-p	synth.lisp	1094	*min-macro-conditional-evidence* *names-in-scope*
+needs-strict-conditional-p	synth.lisp	1112	*max-size* *min-residual-rows* *strict-conditionals-only*
+blocking-held-p	synth.lisp	1120	*max-size*
+report-search-defect	synth.lisp	1131	*stop-on-search-defect*
+offer	synth.lisp	1137	*kernel* *price-by-names* *search* *use-evidence* *use-size-order*
+finalize	synth.lisp	1178	*search*
+install-lookahead	synth.lisp	1239	*use-lookahead*
+try-one-inverse	synth.lisp	1385	*solvers*
+try-inverses	synth.lisp	1409	*solvers*
+seq-residual-proposals	synth.lisp	1461	*search*
+residual-proposals	synth.lisp	1484	*grammar* *search*
+path-scope-rank	synth.lisp	1550	*grammar* *kernel* *use-scope-order*
+order-ops-for-problem	synth.lisp	1561	*use-scope-order*
+leaf-route	synth.lisp	1568	*compare-own-level* *defer-mode* *finish-the-level* *kernel* *label-mode* *library* *max-classes* *max-size* *price-by-names* *search* *solvers* *use-decode* *use-early-comparison* *use-evidence* *use-inverses* *use-laws* *use-scope-order* *vocabulary*
+bound-var	synth.lisp	1963	*reserved-inputs*
+solve-oob-pad-hole	synth.lisp	2020	*search*
+try-one-pullback	synth.lisp	2048	*grammar* *search* *use-conflict-cuts*
+try-one-endomap	synth.lisp	2129	*none* *search*
+try-tabulate-maps	synth.lisp	2178	*search*
+tabulate-route	synth.lisp	2213	*use-endomaps*
+construct-fiber	synth.lisp	2287	*none*
+order-fiber	synth.lisp	2319	*none*
+active-vbundle-full-mask	synth.lisp	2340	*vocabulary*
+probe-determined-alternates	synth.lisp	2392	*search* *use-decode*
+supported-determined-problem	synth.lisp	2410	*min-determined-rows* *min-determined-share*
+offer-determined	synth.lisp	2423	*search*
+aligned-route	synth.lisp	2433	*use-determined*
+where-boundary-fallback	synth.lisp	2507	*grammar*
+where-index-route	synth.lisp	2526	*grammar* *none*
+only-position	synth.lisp	2571	*none*
+index-route	synth.lisp	2576	*use-determined*
+scan-route	synth.lisp	2608	*search*
+prefix-links	synth.lisp	2714	*none*
+prefix-fold-endomap	synth.lisp	2730	*search* *use-prefix-fold*
+make-prefix-fold-step	synth.lisp	2743	*search*
+seed-fold-singleton-mask	synth.lisp	2786	*search* *vocabulary*
+make-probe-grid-fold	synth.lisp	2799	*refine-requirements* *vocabulary*
+fold-route	synth.lisp	2882	*search*
+unary-pullback-target-mask	synth.lisp	2916	*vocabulary*
+aggregate-preimage-status	synth.lisp	2923	*search* *spent* *vocabulary*
+aggregate-functions	synth.lisp	2935	*library* *use-scope-guards*
+problem-guard-features	synth.lisp	3138	*guard-feature-names* *vocabulary*
+entry-admitted-on-root-p	synth.lisp	3162	*kernel* *spent* *vocabulary*
+position-element-partners	synth.lisp	3199	*grammar*
+position-coord-classes	synth.lisp	3235	*grammar*
+determining-chart-level2	synth.lisp	3266	*separator-budget*
+determining-chart	synth.lisp	3281	*search*
+chart-route	synth.lisp	3326	*max-chart-size* *use-projection*
+find-spine-solver	synth.lisp	3388	*law-solvers* *solvers*
+unfold-hof-spine	synth.lisp	3400	*kernel*
+hof-entry-spec	synth.lisp	3430	*kernel*
+hof-row-fiber	synth.lisp	3504	*none* *use-determined*
+pull-hof-at	synth.lisp	3536	*none*
+pull-hof-scan	synth.lisp	3558	*none*
+pull-hof-fold	synth.lisp	3582	*none*
+choice-demand	synth.lisp	3617	*none*
+pull-hof-solver	synth.lisp	3645	*none*
+input-transform	synth.lisp	3691	*kernel*
+compose-inputs-p	synth.lisp	3701	*scope-policy*
+supplied-bindings	synth.lisp	3717	*library* *witness-ops*
+pullback-ast-fiber	synth.lisp	3749	*search*
+active-hof-entries	synth.lisp	3773	*kernel* *library* *use-scope-guards*
+hof-library-route	synth.lisp	3801	*search*
+eval-qsolver-col	synth.lisp	3851	*cell-fuel* *fuel* *spent*
+make-clique-bank	synth.lisp	3881	*library* *search*
+clique-route	synth.lisp	3932	*search*
+add-root-reorient-routes	synth.lisp	4001	*library* *use-clique-cuts* *use-dual-charts*
+dominant-pad-cell	synth.lisp	4008	*min-determined-rows*
+unique-monotone-witness	synth.lisp	4024	*none*
+add-witness-sequence-routes	synth.lisp	4092	*grammar* *use-determined*
+add-sequence-routes	synth.lisp	4106	*use-alignment* *use-determined* *use-order-transport* *use-scan*
+witness-site-p	synth.lisp	4161	*witness-basis* *witness-ops* *witness-sites*
+add-root-routes	synth.lisp	4170	*call-contexts* *coordinate-mode* *function-laws* *kernel* *library* *open-calls* *refinement-fits* *use-degree-transport* *use-hof-routes* *use-linear-pullbacks* *witness-ops*
+add-projection-routes	synth.lisp	4189	*separator-budget* *use-projection*
+initial-routes	synth.lisp	4198	*refine-requirements* *search*
+make-routes	synth.lisp	4210	*scope-policy* *use-hof-routes* *use-index* *use-laws*
+policy-confirm-cap	synth.lisp	4241	*kernel* *max-size* *targetless-route-prior*
+live-routes	synth.lisp	4251	*refine-requirements*
+settle	synth.lisp	4271	*search*
+lookup-route-policy	synth.lisp	4295	*use-route-policy*
+policy-route-multiplier	synth.lisp	4303	*max-size* *targetless-route-prior* *use-scope-guards* *vocabulary*
+effective-route-cost	synth.lisp	4321	*kernel*
+active-problem-memo-table	synth.lisp	4346	*kernel* *task-problem-memo* *use-problem-memo*
+instantiate-by-leaves	synth.lisp	4375	*grammar* *library*
+memoizable-problem-p	synth.lisp	4389	*refinement-fits*
+memo-name-prices	synth.lisp	4405	*name-prices* *price-by-names*
+memo-input-roles	synth.lisp	4435	*refine-requirements*
+memo-search-settings	synth.lisp	4448	*defer-mode* *function-laws* *law-solvers* *max-classes* *min-determined-rows* *min-determined-share* *residual-mdl* *solvers* *targetless-route-prior* *use-alignment* *use-clique-cuts* *use-decode* *use-determined* *use-dual-charts* *use-early-comparison* *use-endomaps* *use-hof-routes* *use-index* *use-inverses* *use-laws* *use-lookahead* *use-prefix-fold* *use-replay-words* *use-route-policy* *use-scan* *use-scope-order* *use-wake*
+build-problem-memo-key	synth.lisp	4458	*alternates-kept* *call-contexts* *cell-fuel* *choose-witness-row* *compare-own-level* *confirm-ratio* *constants* *coordinate-mode* *finish-the-level* *forest-limit* *grammar* *guarded-projections* *kernel* *library* *local-witness-size* *max-chart-size* *max-size* *min-macro-conditional-evidence* *min-residual-rows* *observe-steps* *open-calls* *pace-witnesses* *price-by-names* *prices* *refine-requirements* *refine-witnesses* *required-answers* *scope-policy* *search* *separator-budget* *size-measure* *strict-conditionals-only* *use-conflict-cuts* *use-degree-transport* *use-evidence* *use-linear-pullbacks* *use-order-transport* *use-packed-witnesses* *use-projection* *use-replay* *use-scope-guards* *use-size-order* *witness-basis* *witness-ops* *witness-sites*
+try-problem-memo	synth.lisp	4503	*search*
+store-problem-memo	synth.lisp	4524	*max-problem-memo-entries* *search*
+execute-route-step	synth.lisp	4541	*record* *search* *trace-steps*
+perform-problem-step	synth.lisp	4571	*record* *search*
+step-problem	synth.lisp	4595	*record* *search*
+advance	synth.lisp	4610	*search*
+check-columns	separators.lisp	79	*use-conflict-cuts*
+map-chart-keys	separators.lisp	111	*use-conflict-cuts*
+extend-chart	separators.lisp	142	*separator-budget*
+conditional-chart	separators.lisp	371	*separator-budget*
+guard-bank	separators.lisp	477	*max-classes* *max-size* *search*
+guarded-chart-route	separators.lisp	538	*search*
+order-route	transport.lisp	62	*reserved-inputs* *search*
+add-order-routes	transport.lisp	86	*grammar*
+relation-tests	transport.lisp	107	*constants* *grammar* *search*
+degree-route	transport.lisp	207	*grammar* *search*
+add-degree-routes	transport.lisp	235	*grammar*
+section-terms	positions.lisp	81	*grammar*
+site-literals	positions.lisp	129	*constants*
+comparison-guard	positions.lisp	170	*grammar*
+propose-positions	positions.lisp	283	*search*
+index-bank	coordinates.lisp	64	*constants* *grammar*
+grow-index-bank	coordinates.lisp	79	*search*
+axis-space-for	coordinates.lisp	141	*index-counts*
+restrict-indices	coordinates.lisp	201	*index-counts*
+pullback-join	coordinates.lisp	216	*index-counts*
+access-price	coordinates.lisp	265	*constants* *grammar*
+synthesize-indices	coordinates.lisp	274	*coordinate-mode*
+independent-stages	coordinates.lisp	417	*constants*
+coupled-stages	coordinates.lisp	431	*coordinate-mode*
+point-function	coordinates.lisp	468	*constants* *grammar*
+value-chart	coordinates.lisp	493	*coordinate-mode* *use-conflict-cuts*
+factor-values	coordinates.lisp	534	*grammar*
+try-coordinates	coordinates.lisp	558	*coordinate-mode*
+coordinate-route	coordinates.lisp	587	*grammar* *index-counts* *search*
+add-coordinate-routes	coordinates.lisp	599	*grammar*
+kw-charge	wake.lisp	71	*search*
+live-vocabulary	wake.lisp	95	*kernel*
+kw-atom-eval	wake.lisp	115	*kw-atom-eval-cache* +other+
+kw-cell-label	wake.lisp	133	+kw-wild+ +other+
+kw-build-atom-col	wake.lisp	144	+other+
+kw-pack-row-atoms	wake.lisp	152	+other+
+kw-build-kind-tuples	wake.lisp	159	+kw-wild+ +other+
+kw-sample-op-obs	wake.lisp	180	*spent*
+build-vbundle	wake.lisp	392	*grammar*
+kw-vbundle-for-bank	wake.lisp	484	*wake-extensions*
+kw-backward-dp	wake.lisp	598	*grammar* *use-decode*
+kw-build-one-play-bank	wake.lisp	640	*constants* *grammar*
+kw-judge-replay-words	wake.lisp	699	*search*
+kw-eval-slot	wake.lisp	767	+kw-uncomputed+ +kw-wild+
+kw-class-row-label	wake.lisp	775	+kw-uncomputed+
+kw-init-leaf-meta	wake.lisp	844	+kw-uncomputed+
+kw-wild-bounds	wake.lisp	862	+kw-wild+
+kw-row-step-d	wake.lisp	884	*search*
+kw-probe-op-bounds	wake.lisp	918	*search*
+kw-push-sleep	wake.lisp	1036	+kw-max-bucket+
+kw-make-aim	wake.lisp	1048	+kw-uncomputed+
+kw-wake-one-entry	wake.lisp	1074	*max-size*
+kw-wake-buckets	wake.lisp	1097	+kw-max-bucket+
+kw-admit-compare-p	wake.lisp	1170	*max-size*
+kw-min-wake-bound	wake.lisp	1301	*max-size* +kw-max-bucket+
+kw-skip-candidate-p	wake.lisp	1312	*max-size* *search*
+kw-attach-bank	wake.lisp	1325	*defer-mode* *label-mode* *library* *search* *use-wake* *vocabulary* *wake-banks*
+kw-bank-state	wake.lisp	1357	*search*
+kw-prepare-cursor	wake.lisp	1371	*search* *stepping*
+kw-next-candidate	wake.lisp	1383	*search*
+solve-for	law.lisp	44	*law-solvers*
+law-route	law.lisp	63	*constants* *kernel* *law-size* *law-solvers* *max-classes* *max-size* *search*
+solve-dual-fiber	law.lisp	182	*library*
+step-dual-charts	law.lisp	237	*search*
+record-problem	record.lisp	83	*record*
+record-step	record.lisp	85	*record*
+route-number	record.lisp	88	*route-names*
+problem-reason-code	record.lisp	101	*reason-names*
+problem-winner-code	record.lisp	109	*none*
+word-invariant-bits	record.lisp	119	+other+
+metered-col-sig	record.lisp	135	*vocabulary*
+vocab-signature-bits	record.lisp	141	*vocabulary*
+problem-cells	record.lisp	172	*none* *record*
+settle-record	record.lisp	209	*none*
+tentative-search-p	task.lisp	87	*call-contexts* *dual-charts* *function-laws* *law-solvers* *library* *quotient-solvers* *solvers* *use-clique-cuts* *use-dual-charts* *use-inverses* *use-laws* *use-scope-guards* *use-wake* *vocabulary* *witness-ops*
+finish-at-cutoff	task.lisp	102	*search*
+bounded-root-pass	task.lisp	109	*kernel* *search*
+reserve-witnesses	task.lisp	126	*witness-events* *witness-ops*
+solve-rows	task.lisp	135	*call-contexts* *function-laws* *law-solvers* *library* *price-by-names* *record* *scope-policy* *search* *solvers* *use-laws* *witness-basis* *witness-events* *witness-ops*
+single-substitutions	task.lisp	222	*search*
+review-reader	task.lisp	263	*verification-ledger*
+find-rival	task.lisp	280	*observe-variants* *require-defined*
+adopt-residual-fit	task.lisp	320	*residual-mdl* *search*
+classify-task-status	task.lisp	380	*search*
+check-fuzz-undefined	task.lisp	393	*require-defined* *search*
+policy-scope	task.lisp	412	*library*
+policy-basis	task.lisp	416	*grammar*
+note-rival	task.lisp	427	*search*
+settle-root	task.lisp	437	*record* *search*
+defer-provisional-scope	task.lisp	448	*library* *scope-policy* *use-scope-guards*
+review-candidate	task.lisp	460	*search*
+solve-once	task.lisp	486	*function-laws* *kernel* *law-solvers* *library* *price-by-names* *record* *route-names* *scope-policy* *search* *solvers* *use-problem-memo* *use-route-policy* *use-scope-order* *use-wake* *vocabulary* *wake-banks* *witness-events*
+staged-search-p	task.lisp	551	*scope-policy* *stage-witnesses* *witness-sites*
+indirect-witnesses-p	task.lisp	555	*use-linear-pullbacks* *witness-sites*
+search-plan	task.lisp	560	*scope-policy* *witness-sites*
+solve-task	task.lisp	594	*kernel* *require-defined* *stage-witnesses*
+define-from-task	task.lisp	665	*library*
+witness-search	witness.lisp	33	*max-size*
+witness-operators	witness.lisp	73	*kernel* *library* *witness-basis*
+witness-start-cost	witness.lisp	80	*witness-basis* *witness-ops*
+witness-size-limit	witness.lisp	83	*local-witness-size* *max-size*
+witness-limit	witness.lisp	86	*scope-policy*
+report-witness	witness.lisp	91	*witness-events*
+witness-route	witness.lisp	110	*pace-witnesses* *refine-witnesses* *search* *use-packed-witnesses* *witness-ops*
+forest-link	forest.lisp	21	*forest-limit*
+first-quotient	forest.lisp	51	*position-table*
+forest-apply	forest.lisp	90	*cell-fuel* *spent*
+split-quotient	forest.lisp	146	*partition-meter*
+start-packing	forest.lisp	264	*choose-witness-row*
+forest-search	forest.lisp	314	*max-size*
+paced-witness-route	forest.lisp	320	*search* *witness-ops*
+library-entry-ast	library.lisp	20	*kernel*
+compile-entry-guard-sexp	library.lisp	35	*guard-feature-names*
+captured-library-names	library.lisp	42	*grammar* *library*
+define-entry	library.lisp	53	*kernel* *library*
+uniform-instance-p	uniform.lisp	18	*uniform-primitives*
+uniform-proof	uniform.lisp	41	*kernel*
+retype-entry	uniform.lisp	60	*kernel*
+selection-at	uniform.lisp	89	*fuel* *spent*
+position-reader	uniform.lisp	105	*energy*
+record-validation-uses	validation.lisp	38	*validation-uses*
+validation-result	validation.lisp	43	*validation-uses*
+validation-attempt	validation.lisp	73	*scope-policy* *validation-prices* *validation-uses*
+validation-panel	validation.lisp	121	*use-validation-witnesses*
+validation-trials	validation.lisp	137	*use-problem-memo*
+vet-entries-counterfactually	validation.lisp	164	*library*
+reconsider-route	validation.lisp	254	*library* *names-in-scope* *refinement-fits* *search* *witness-ops*
+solve-with-counterexamples	validation.lisp	352	*refutation-book* *require-defined*
+construct-table	reflect.lisp	120	*library*
+emit-subterm-node	reflect.lisp	231	*none*
+fresh-reflected-name	reflect.lisp	493	*kernel*
+reflect-library-entries	reflect.lisp	793	*kernel* *library*
+reflect-scope-vectors	reflect.lisp	834	*grammar* *kernel* *library*
+store-policy-multipliers	reflect.lisp	868	*targetless-route-prior*
+reflect-policy	reflect.lisp	883	*route-names*
+clear-reflection	reflect.lisp	922	*kernel* *library*
+install-guard	reflect.lisp	938	*guard-word-names* *vocabulary*
+quotient-guard-observations	reflect.lisp	946	*guard-feature-names*
+synthesize-guard-for-entry	reflect.lisp	965	*guard-feature-names*
+supported-input-guard	reflect.lisp	986	*guard-feature-names*
+marginal-utilities	reflect.lisp	1016	*library*
+install-reflected-state	reflect.lisp	1050	*kernel*
+provisional-scope	reflect.lisp	1059	*library*
+reorient-new-entries	reflect.lisp	1109	*law-solvers* *library* *solvers*
+maybe-rebuild-curriculum-vocab	reflect.lisp	1128	*library* *vocabulary*
+consolidate-curriculum-pass	reflect.lisp	1144	*kernel* *library* *vocabulary*
+alternative-representatives	abstraction.lisp	16	*prices*
+check-abstract-call	abstraction.lisp	54	*names-in-scope*
+site-at-width	abstraction.lisp	145	*names-in-scope*
+reduces-support-work-p	abstraction.lisp	343	*library*
+ground-arguments	abstraction.lisp	375	*constants* *grammar*
+installed-options	schemes.lisp	225	*kernel*
+retained-ground	schemes.lisp	243	*kernel*
+install-transfer-scope	schemes.lisp	279	*kernel*
+function-operators	function-space.lisp	10	*kernel*
+probe-closures	function-space.lisp	34	*constants* *grammar*
+discover-function-laws	function-space.lisp	129	*grammar*
+direct-equations	function-space.lisp	162	*function-laws* *max-size* *search*
+function-law-route	function-space.lisp	177	*function-laws* *max-size* *search*
+archive-entry	agenda.lisp	92	*kernel*
+dictionary-minus	agenda.lisp	103	*kernel* *library-interface*
+register-proposal	agenda.lisp	120	*kernel*
+load-agenda-policy	agenda.lisp	171	*kernel*
+attempt-case	agenda.lisp	267	*call-contexts* *function-laws* *law-solvers* *library* *solvers* *use-clique-cuts* *use-dual-charts* *use-laws* *use-scope-guards* *vocabulary*
+learn-case	agenda.lisp	299	*record*
+acquisition-options	agenda.lisp	331	*acquisition-modes*
+choose-acquisition	agenda.lisp	348	*acquisition-policy*
+share-view-prices-p	agenda.lisp	425	*price-by-names* *share-validation-prices* *validation-uses*
+candidate-trials	agenda.lisp	440	*use-validation-witnesses* *validation-uses*
+module-baseline	agenda.lisp	487	*fixed-module-panel* *share-validation-prices* *use-validation-witnesses* *validation-uses*
+price-groups	agenda.lisp	532	*nominate-solutions*
+unseen-placements	agenda.lisp	551	*placement-order*
+start-placements	agenda.lisp	567	*placement-order* *probe-unseen-placements*
+price-cohort	agenda.lisp	592	*use-nomination-support*
+start-campaign	agenda.lisp	607	*composition-only* *joint-dictionary* *nominate-solutions* *placement-order*
+reset-active-model	agenda.lisp	634	*function-laws* *law-solvers* *solvers*
+finish-campaign	agenda.lisp	652	*fixed-module-panel* *grammar* *learn-productions* *share-validation-prices* *use-validation-witnesses*
+campaign-vote	agenda.lisp	702	*validation-uses*
+recall-factors	agenda.lisp	800	*library*
+learn-abstractions	agenda.lisp	818	*infer-callbacks* *library* *section-pricing*
+probe-equations	agenda.lisp	948	*grammar* *library*
+ground-question-types	agenda.lisp	968	*kernel*
+probe-inverses	agenda.lisp	978	*grammar* *library*
+inspect-operation	agenda.lisp	1010	*grammar* *library*
+model-prefix-column	agenda.lisp	1023	*fixed-module-panel* *use-laws* *use-validation-witnesses*
+price-model	agenda.lisp	1038	*confirm-model* *law-solvers* *vocabulary*
+guidance-improves-p	agenda.lisp	1060	*confirm-model*
+model-comparison	agenda.lisp	1081	*confirm-model*
+inspect-orientations	agenda.lisp	1136	*library*
+with-orientations	agenda.lisp	1153	*dual-charts* *quotient-solvers* *use-clique-cuts* *use-dual-charts*
+propose-inverse	agenda.lisp	1173	*law-solvers* *solvers*
+propose-equations	agenda.lisp	1185	*function-laws*
+derive-policy	agenda.lisp	1205	*library* *record*
+propose-vocabulary	agenda.lisp	1232	*library*
+guard-price-columns	agenda.lisp	1245	*library*
+omission-trials	agenda.lisp	1265	*library*
+propose-guards	agenda.lisp	1273	*library*
+compare-guards	agenda.lisp	1292	*kernel* *library*
+initial-discovery	agenda.lisp	1314	*grammar*
+retry-regime	agenda.lisp	1329	*acquisition-policy*
+prepare-frontier	agenda.lisp	1347	*acquisition-policy* *learn-productions*
+restore-workshop	agenda.lisp	1413	*kernel* *library*
+with-workshop-model	agenda.lisp	1434	*function-laws* *law-solvers* *library* *position-table* *record* *scope-policy* *solvers* *use-laws* *use-problem-memo* *use-wake* *vocabulary*
+discovery-step	agenda.lisp	1494	*kernel* *rank-retries*
+closure-panels	agenda.lisp	1542	*grammar* *library*
+specialize-lifted-laws	agenda.lisp	1613	*nominate-contexts*
+probe-lifted-operation	agenda.lisp	1631	*library*
+known-sections	sections.lisp	44	*library*
+section-support	sections.lisp	79	*library*
+prepare-transfer	transfer.lisp	9	*kernel*
+workshop-transfer	transfer.lisp	23	*library*
+specialize-transfer	transfer.lisp	47	*kernel*
+with-transfer-view	transfer.lisp	61	*function-laws* *kernel* *law-solvers* *library* *local-witness-size* *record* *scope-policy* *solvers* *use-laws* *use-linear-pullbacks* *use-packed-witnesses* *use-problem-memo* *use-scope-guards* *use-wake* *vocabulary* *witness-sites*
+scope-key	transfer.lisp	80	*guard-feature-names*
+choice-columns	transfer.lisp	87	*guard-feature-names*
+choose-scope-p	transfer.lisp	103	*guard-feature-names* *spent*
+checked-body	observations.lisp	15	*kernel* *response-primitives*
+response-application	observations.lisp	103	*fuel* *response-primitives* *spent*
+affine-site-for	observations.lisp	238	*kernel*
+affine-apply	observations.lisp	262	*spent*
+body-inquiry	observations.lisp	342	*constants* *grammar* *max-size* *reserved-inputs* *search*
+observation-place	observations.lisp	430	*use-linear-pullbacks*
+pair-plans	observations.lisp	545	*grammar*
+call-subproblem	observations.lisp	582	*search*
+observation-route	observations.lisp	660	*library* *linear-meter* *search* *witness-ops*
+observed-primitive	obligations.lisp	7	*response-primitives*
+forced-steps	obligations.lisp	30	*response-primitives*
+check-steps	obligations.lisp	65	*observe-steps* *step-meter* +demand-fuel+
+refutes-obligation-p	obligations.lisp	117	*spent* *step-meter* +demand-fuel+
+observable-definition-p	demand.lisp	34	*uniform-primitives*
+callback-proof-p	demand.lisp	68	*kernel* *response-primitives*
+demand-context-p	demand.lisp	88	*response-primitives* *uniform-primitives*
+selected-inputs	demand.lisp	115	*uniform-primitives*
+demand-call	demand.lisp	196	+demand-fuel+
+demand-split	demand.lisp	261	*partition-meter*
+refine-demands	demand.lisp	300	*open-calls*
+refutation-charge	demand.lisp	350	*refutation-meter*
+advance-refutations	demand.lisp	421	*refutation-meter*
+resume-refutation	demand.lisp	443	*cell-fuel* *forest-limit* *prices* *refutation-meter*
+reopen-failures	demand.lisp	469	*cell-fuel* *prices*
+demand-level	demand.lisp	487	*refutation-meter*
+prepare-demands	demand.lisp	501	*refutation-book*
+demand-leaves	demand.lisp	587	*constants* *search*
+demand-operators	demand.lisp	607	*refine-requirements*
+demand-start	demand.lisp	640	*demand-meter* *refine-requirements*
+separate-derivations	demand.lisp	726	*alternates-kept*
+trace-rivals	demand.lisp	747	*demand-meter* *search*
+visit-other-traces	demand.lisp	766	*alternates-kept*
+other-requirement-traces	demand.lisp	775	*demand-meter* *search*
+compare-survivors	demand.lisp	798	*demand-meter*
+demand-route	demand.lisp	810	*alternates-kept* *confirm-ratio* *demand-meter* *max-size* *search*
+call-placements	demand.lisp	855	*kernel* *library*
+call-contexts	demand.lisp	869	*call-contexts* *function-laws*
+eligible-call-contexts	demand.lisp	892	*call-contexts* *open-calls* *use-hof-routes*
+fixed-fragment	demand.lisp	956	*cell-fuel*
+call-conflict-p	demand.lisp	1005	*response-primitives*
+placement-refuted-p	demand.lisp	1026	*callback-meter*
+open-call-plan	demand.lisp	1033	*alternates-kept* *max-size* *observe-steps* *required-answers* *search*
+distinct-traces	demand.lisp	1082	*callback-meter*
+call-rivals	demand.lisp	1110	*callback-meter* *open-calls*
+offer-call	demand.lisp	1125	*observe-call-offer* *search*
+try-call-plan	demand.lisp	1140	*max-size*
+callback-plans	demand.lisp	1148	*call-contexts* *callback-meter* *open-calls*
+callback-baseline	demand.lisp	1158	*callback-meter*
+account-call-step	demand.lisp	1172	*callback-meter* *search*
+callback-route	demand.lisp	1187	*search*
+answer-definition	required.lisp	107	*kernel* *response-primitives*
+answer-eval	required.lisp	120	*response-primitives*
+advance-request	required.lisp	310	*answer-meter* *dependent-meter*
+infer-answers	required.lisp	336	*dependent-meter* +demand-fuel+
+check-call-observations	required.lisp	372	*answer-meter* *dependent-meter* *required-answers*
+lift-savings	bindings.lisp	117	*names-in-scope*
+verified-lifted-sites	bindings.lisp	133	*library*
+production-visible-p	productions.lisp	43	*response-primitives*
+prepare-grammar	productions.lisp	159	*kernel* *scope-policy* *witness-ops*
+still-visible-p	productions.lisp	188	*forest-limit* *kernel*
+grammar-at	productions.lisp	200	*production-meter*
+continue-witness	productions.lisp	288	*production-meter* *production-reserve* *refine-witnesses* *scope-policy* *search* *use-packed-witnesses*
+propose-productions	productions.lisp	333	*learn-productions*

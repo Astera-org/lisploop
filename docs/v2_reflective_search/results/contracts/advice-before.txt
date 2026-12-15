@@ -1,0 +1,12 @@
+ABSENT cost while holding large fit 28
+  1504 SOLVED (SUCC (SUCC (SUCC (SUCC (SUCC (SUCC X)))))) cells 1504 witness (FIT 1249)
+  1505 SOLVED (SUCC (SUCC (SUCC (SUCC (SUCC (SUCC X)))))) cells 1504 witness (FIT 1249)
+  3008 SOLVED (SUCC (SUCC (SUCC (SUCC (SUCC (SUCC X)))))) cells 1504 witness (FIT 1249)
+IRRELEVANT cost while holding large fit 7
+  1504 UNSOLVED NIL cells 1162 witness (CUTOFF 1128)
+  1505 UNSOLVED NIL cells 1162 witness (CUTOFF 1128)
+  3008 SOLVED (SUCC (SUCC (SUCC (SUCC (SUCC (SUCC X)))))) cells 1504 witness (FIT 1249)
+ACTIVE cost while holding large fit 7
+  1504 UNSOLVED NIL cells 1162 witness (CUTOFF 1128)
+  1505 UNSOLVED NIL cells 1162 witness (CUTOFF 1128)
+  3008 SOLVED (SUCC (SUCC (SUCC (SUCC (SUCC (SUCC X)))))) cells 1504 witness (FIT 1249)

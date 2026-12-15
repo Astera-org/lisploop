@@ -1,0 +1,26 @@
+Gains and losses measured against the active deployment and packed archive exploration.
+order arm checked bad_wide failed_admission unique +active -active +archive -archive search oracle attempt paid setup judge cpu wall successes_by_route
+b1901 active 104 1 0 0 0 0 10 43 1532893881 537045 1540620755 1542275879 0 5774708 62.595 62.628 {'hof': 6, 'leaf': 73, 'tabulate': 12, 'fold': 4, 'scan': 4, 'aligned': 2, 'project': 1, 'witness': 1, 'aggregate': 1}
+b1901 activepacked 104 1 0 0 0 0 10 43 1533216387 537045 1540943261 1542598385 0 5774708 45.591 45.616 {'hof': 6, 'leaf': 73, 'tabulate': 12, 'fold': 4, 'scan': 4, 'aligned': 2, 'project': 1, 'witness': 1, 'aggregate': 1}
+b1901 archive 137 2 0 3 43 10 0 0 1382374082 622757 1388336227 1390290762 0 6679655 71.776 71.772 {'witness': 67, 'leaf': 42, 'fold': 3, 'tabulate': 7, 'hof': 13, 'project': 4, 'aggregate': 1}
+b1901 used 187 1 0 12 90 7 55 5 1114507553 672105 1118961400 1121039593 2110 5456232 65.782 65.8 {'witness': 149, 'leaf': 22, 'fold': 2, 'tabulate': 4, 'hof': 7, 'project': 2, 'aggregate': 1}
+b1901 roots 184 2 0 13 90 10 59 12 1145887084 630427 1150479462 1152429051 973 5159629 66.881 66.932 {'witness': 140, 'leaf': 24, 'fold': 3, 'tabulate': 5, 'hof': 9, 'project': 2, 'aggregate': 1}
+b1901 plain 33 1 0 0 14 85 8 112 1773217224 43860 1774077371 1774213479 0 285531 70.838 70.796 {'tabulate': 20, 'scan': 6, 'aligned': 2, 'leaf': 5}
+b2919 active 82 1 0 0 0 0 15 38 1576404866 327744 1579003309 1580005683 0 2777068 61.216 61.256 {'witness': 58, 'leaf': 7, 'scan': 2, 'aligned': 1, 'hof': 2, 'tabulate': 10, 'fold': 2}
+b2919 activepacked 92 1 0 2 10 0 22 35 1526204165 387749 1529124259 1530303258 0 3197835 65.315 65.332 {'witness': 69, 'leaf': 6, 'scan': 2, 'aligned': 1, 'hof': 2, 'tabulate': 10, 'fold': 2}
+b2919 archive 105 2 0 1 38 15 0 0 1456630723 406927 1459511784 1460773661 0 3458982 79.611 79.616 {'witness': 74, 'equation': 1, 'leaf': 7, 'tabulate': 7, 'hof': 14, 'fold': 2}
+b2919 used 154 2 0 12 82 10 52 3 1207469536 565804 1211026782 1212778666 2301 4344808 64.069 64.068 {'witness': 130, 'equation': 1, 'leaf': 6, 'hof': 8, 'fold': 2, 'tabulate': 6, 'scan': 1}
+b2919 roots 155 2 1 19 83 10 66 16 1204063735 500793 1207252681 1208793723 1058 3846915 63.626 63.8 {'witness': 131, 'equation': 1, 'leaf': 6, 'hof': 9, 'fold': 2, 'tabulate': 6}
+b2919 plain 33 1 0 3 15 64 11 83 1773217224 43860 1774077371 1774213479 0 285531 72.192 72.272 {'tabulate': 20, 'scan': 6, 'aligned': 2, 'leaf': 5}
+t1901 active 55 2 0 0 0 0 5 76 1703081898 180317 1705115375 1705667216 0 1408224 156.802 156.835 {'leaf': 12, 'witness': 26, 'tabulate': 9, 'scan': 3, 'aligned': 3, 'aggregate': 1, 'project': 1}
+t1901 activepacked 60 2 0 2 5 0 9 75 1676850286 205478 1679024903 1679649493 0 1570924 141.146 141.271 {'witness': 32, 'leaf': 11, 'tabulate': 9, 'scan': 3, 'aligned': 3, 'aggregate': 1, 'project': 1}
+t1901 archive 126 1 0 6 76 5 0 0 1396067800 1076749 1405865459 1409082839 0 20924794 73.585 73.588 {'witness': 77, 'leaf': 11, 'fold': 1, 'degree': 1, 'tabulate': 8, 'hof': 23, 'aligned': 1, 'project': 3, 'scan': 1}
+t1901 used 151 1 0 12 101 5 35 10 1276621977 1605144 1291242975 1296075292 2176 34711701 70.858 70.88 {'witness': 112, 'leaf': 13, 'tabulate': 7, 'hof': 14, 'aligned': 1, 'project': 3, 'scan': 1}
+t1901 roots 162 2 0 25 109 2 50 14 1202260868 1674688 1216078556 1220985041 1115 33870888 73.861 73.924 {'witness': 127, 'leaf': 10, 'fold': 1, 'tabulate': 5, 'hof': 14, 'aligned': 1, 'project': 3, 'scan': 1}
+t1901 plain 35 1 0 2 10 30 5 96 1771016762 58315 1771984507 1772166906 0 519165 63.697 63.7 {'degree': 2, 'tabulate': 20, 'scan': 6, 'aligned': 2, 'leaf': 5}
+t2919 active 82 0 0 0 0 0 18 55 1598393387 265223 1600378004 1601185444 0 2141052 73.552 73.616 {'tabulate': 13, 'leaf': 17, 'witness': 46, 'scan': 4, 'project': 2}
+t2919 activepacked 92 1 0 3 10 0 23 50 1545047028 314986 1547299889 1548256893 0 2472035 79.516 79.512 {'tabulate': 13, 'leaf': 16, 'witness': 57, 'scan': 4, 'project': 2}
+t2919 archive 119 2 1 5 55 18 0 0 1437646691 988336 1446316320 1449198381 0 17571039 73.569 73.6 {'tabulate': 7, 'leaf': 13, 'witness': 78, 'hof': 18, 'scan': 1, 'project': 2}
+t2919 used 149 2 0 10 80 13 41 11 1281663361 1949317 1298471963 1304191408 2111 42491580 73.033 73.048 {'tabulate': 7, 'leaf': 11, 'witness': 112, 'hof': 15, 'scan': 2, 'project': 2}
+t2919 roots 143 2 1 10 80 19 40 16 1302612707 1556121 1316264722 1320875809 1094 31713407 58.932 58.936 {'tabulate': 7, 'witness': 110, 'leaf': 9, 'hof': 15, 'scan': 1, 'project': 1}
+t2919 plain 35 1 0 8 13 60 13 97 1771016762 58315 1771984507 1772166906 0 519165 69.137 69.088 {'degree': 2, 'tabulate': 20, 'scan': 6, 'aligned': 2, 'leaf': 5}

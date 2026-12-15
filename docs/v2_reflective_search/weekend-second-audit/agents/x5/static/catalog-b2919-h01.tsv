@@ -1,0 +1,481 @@
+task	verdict	status	winner	search	verification	used	program
+transfer-00000	checked	solved	leaf	214480	13202	disc00046,disc00016	(disc00046 (disc00016 ys))
+transfer-00001	checked	solved	leaf	3956752	978735	disc00049,disc00020,disc00016,disc00009	(tabulate (length (disc00020 (disc00049 xs))) (lambda (v0) (+ (at (disc00020 (disc00049 xs)) v0) (at (disc00009 (disc00016 xs)) v0))))
+transfer-00002	miss	unsolved	nil	5000000	0		nil
+transfer-00003	miss	unsolved	nil	5000000	0		nil
+transfer-00004	miss	unsolved	nil	5000000	0		nil
+transfer-00005	miss	unsolved	nil	5000000	0		nil
+transfer-00006	miss	unsolved	nil	5000000	0		nil
+transfer-00007	miss	unsolved	nil	5000000	0		nil
+transfer-00008	checked	solved	leaf	905093	58483	disc00041,disc00019	(disc00019 xs (disc00041 ys))
+transfer-00009	miss	unsolved	nil	5000000	0		nil
+transfer-00010	miss	unsolved	nil	5000000	0		nil
+transfer-00011	miss	unsolved	nil	5000000	0		nil
+transfer-00012	checked	solved	leaf	273403	14178	disc00025,disc00009	(disc00009 (disc00025 xs))
+transfer-00013	checked	solved	leaf	3325054	63368	disc00024,disc00021,disc00011	(disc00024 (disc00021 (disc00011 xs)))
+transfer-00014	miss	unsolved	nil	5000000	0		nil
+transfer-00015	miss	unsolved	nil	5000000	0		nil
+transfer-00016	checked	solved	leaf	3322833	68968	disc00085	(disc00085 (disc00085 xs))
+transfer-00017	checked	solved	leaf	2417860	20327	disc00045,disc00038,disc00008	(disc00045 (disc00038 (disc00008 ys)))
+transfer-00018	miss	unsolved	nil	5000000	0		nil
+transfer-00019	miss	unsolved	nil	5000000	0		nil
+transfer-00020	checked	solved	leaf	318504	18116	disc00039	(disc00039 (disc00039 xs))
+transfer-00021	miss	unsolved	nil	5000000	0		nil
+transfer-00022	miss	unsolved	nil	5000000	0		nil
+transfer-00023	miss	unsolved	nil	5000000	0		nil
+transfer-00024	checked	solved	leaf	135242	7241	disc00028,disc00026	(disc00028 (disc00026 ys))
+transfer-00025	miss	unsolved	nil	5000000	0		nil
+transfer-00026	miss	unsolved	nil	5000000	0		nil
+transfer-00027	miss	unsolved	nil	5000000	0		nil
+transfer-00028	checked	solved	leaf	1317077	57267	disc00029,disc00021	(disc00029 xs (disc00021 ys))
+transfer-00029	miss	unsolved	nil	5000000	0		nil
+transfer-00030	miss	unsolved	nil	5000000	0		nil
+transfer-00031	checked	solved	tabulate	2800339	237507	disc00085,disc00022,disc00017,disc00006,disc00002	(tabulate (if (< 1 (disc00006 (disc00017 ys))) 1 0) (lambda (v0) (disc00002 (disc00022 (disc00085 ys)))))
+transfer-00032	checked	solved	leaf	140800	12469	disc00049,disc00002	(disc00002 (disc00049 ys))
+transfer-00033	checked	solved	project	134553	18740	disc00083,disc00018,disc00015	(disc00018 (disc00015 (disc00083 xs)))
+transfer-00034	checked	solved	project	265716	21220	disc00028,disc00002	(* (disc00002 xs) (disc00028 (disc00002 xs)))
+transfer-00035	miss	unsolved	nil	5000000	0		nil
+transfer-00036	checked	solved	leaf	261880	20415	disc00084,disc00025	(disc00084 (disc00025 xs))
+transfer-00037	miss	unsolved	nil	5000000	0		nil
+transfer-00038	miss	unsolved	nil	5000000	0		nil
+transfer-00039	miss	unsolved	nil	5000000	0		nil
+transfer-00040	checked	solved	leaf	1594747	33550	disc00043,disc00023	(disc00023 (disc00043 xs))
+transfer-00041	miss	unsolved	nil	5000000	0		nil
+transfer-00042	miss	unsolved	nil	5000000	0		nil
+transfer-00043	miss	unsolved	nil	5000000	0		nil
+transfer-00044	miss	unsolved	nil	5000000	0		nil
+transfer-00045	miss	unsolved	nil	5000000	0		nil
+transfer-00046	miss	unsolved	nil	5000000	0		nil
+transfer-00047	miss	unsolved	nil	5000000	0		nil
+transfer-00048	checked	solved	leaf	237399	17249	disc00003	(disc00003 (length xs) xs)
+transfer-00049	wrong	solved	leaf	489245	10887	disc00081,disc00007	(disc00007 (disc00081 xs) xs)
+transfer-00050	miss	unsolved	nil	5000000	0		nil
+transfer-00051	miss	unsolved	nil	5000000	0		nil
+transfer-00052	checked	solved	leaf	266086	46400	disc00050,disc00043	(disc00043 (disc00050 ys))
+transfer-00053	checked	solved	project	119223	3460	disc00028,disc00002	(disc00028 (disc00002 ys))
+transfer-00054	miss	unsolved	nil	5000000	0		nil
+transfer-00055	miss	unsolved	nil	5000000	0		nil
+transfer-00056	checked	solved	leaf	1394323	24227	disc00007	(disc00007 (length xs) ys)
+transfer-00057	miss	unsolved	nil	5000000	0		nil
+transfer-00058	miss	unsolved	nil	5000000	0		nil
+transfer-00059	miss	unsolved	nil	5000000	0		nil
+transfer-00060	checked	solved	fold	147325	254186	disc00083,disc00014	(fold 0 (lambda (v0 v1) (disc00014 v1 (disc00083 xs))) xs)
+transfer-00061	checked	solved	leaf	2040038	24834	disc00045,disc00030,disc00024	(disc00024 (disc00045 (disc00030 xs)))
+transfer-00062	miss	unsolved	nil	5000000	0		nil
+transfer-00063	miss	unsolved	nil	5000000	0		nil
+transfer-00064	miss	unsolved	nil	5000000	0		nil
+transfer-00065	miss	unsolved	nil	5000000	0		nil
+transfer-00066	miss	unsolved	nil	5000000	0		nil
+transfer-00067	miss	underdetermined	nil	5000000	16985	disc00041,disc00039	(disc00039 (disc00039 (disc00041 xs)))
+transfer-00068	checked	solved	fold	4381	7017	disc00015	(fold 0 (lambda (v0 v1) (disc00015 v1)) xs)
+transfer-00069	miss	unsolved	nil	5000000	0		nil
+transfer-00070	miss	unsolved	nil	5000000	0		nil
+transfer-00071	miss	unsolved	nil	5000000	0		nil
+transfer-00072	checked	solved	leaf	1131719	37850	disc00036,disc00026	(* (disc00026 xs) (disc00036 xs))
+transfer-00073	checked	solved	hof	5000000	82058	disc00051,disc00035,disc00014,disc00006	(disc00051 (lambda (v0 v1) (disc00014 v0 (disc00006 (disc00035 v1)))) xs ys)
+transfer-00074	miss	unsolved	nil	5000000	0		nil
+transfer-00075	miss	unsolved	nil	5000000	0		nil
+transfer-00076	miss	unsolved	nil	5000000	0		nil
+transfer-00077	miss	unsolved	nil	5000000	0		nil
+transfer-00078	miss	unsolved	nil	5000000	0		nil
+transfer-00079	miss	unsolved	nil	5000000	0		nil
+transfer-00080	checked	solved	leaf	234456	33866	disc00020,disc00008	(disc00008 (disc00020 ys))
+transfer-00081	checked	solved	leaf	3539051	23910	disc00045,disc00033,disc00025	(disc00025 (disc00045 (disc00033 xs)))
+transfer-00082	miss	unsolved	nil	5000000	0		nil
+transfer-00083	checked	solved	aggregate	250156	59624	disc00081,disc00026	(disc00026 (tabulate (length ys) (lambda (v0) (disc00081 xs))))
+transfer-00084	checked	solved	leaf	2613816	600587	disc00047,disc00036,disc00009,disc00006	(tabulate (length (disc00009 (disc00047 ys))) (lambda (v0) (+ (at (disc00009 (disc00047 ys)) v0) (disc00006 (disc00036 ys)))))
+transfer-00085	miss	unsolved	nil	5000000	0		nil
+transfer-00086	miss	unsolved	nil	5000000	0		nil
+transfer-00087	miss	unsolved	nil	5000000	0		nil
+transfer-00088	miss	unsolved	nil	5000000	0		nil
+transfer-00089	miss	unsolved	nil	5000000	0		nil
+transfer-00090	miss	unsolved	nil	5000000	0		nil
+transfer-00091	miss	unsolved	nil	5000000	0		nil
+transfer-00092	checked	solved	leaf	2250191	27580	disc00021,disc00004	(disc00021 (disc00004 xs))
+transfer-00093	checked	solved	leaf	913230	74366	disc00084,disc00036,disc00028	(disc00028 (disc00036 (disc00084 xs)))
+transfer-00094	miss	unsolved	nil	5000000	0		nil
+transfer-00095	miss	unsolved	nil	5000000	0		nil
+transfer-00096	checked	solved	aggregate	126550	13089	disc00036	(disc00036 (tabulate (length xs) (lambda (v0) v0)))
+transfer-00097	miss	unsolved	nil	5000000	0		nil
+transfer-00098	miss	unsolved	nil	5000000	0		nil
+transfer-00099	miss	unsolved	nil	5000000	0		nil
+transfer-00100	miss	unsolved	nil	5000000	0		nil
+transfer-00101	miss	unsolved	nil	5000000	0		nil
+transfer-00102	miss	unsolved	nil	5000000	0		nil
+transfer-00103	miss	unsolved	nil	5000000	0		nil
+transfer-00104	checked	solved	leaf	1291321	62769	disc00083,disc00081,disc00005	(disc00005 (disc00081 xs) (disc00083 xs))
+transfer-00105	checked	solved	leaf	4911543	37596	disc00084,disc00050,disc00004	(disc00084 (disc00004 (disc00050 xs)))
+transfer-00106	miss	unsolved	nil	5000000	0		nil
+transfer-00107	miss	unsolved	nil	5000000	0		nil
+transfer-00108	checked	solved	leaf	201987	16158	disc00081,disc00016	(disc00081 (disc00016 xs))
+transfer-00109	miss	unsolved	nil	5000000	0		nil
+transfer-00110	miss	unsolved	nil	5000000	0		nil
+transfer-00111	miss	unsolved	nil	5000000	0		nil
+transfer-00112	checked	solved	leaf	179675	82462	disc00041,disc00036	(tabulate (length (disc00041 xs)) (lambda (v0) (+ (at (disc00041 xs) v0) (disc00036 xs))))
+transfer-00113	miss	unsolved	nil	5000000	0		nil
+transfer-00114	miss	unsolved	nil	5000000	0		nil
+transfer-00115	miss	unsolved	nil	5000000	0		nil
+transfer-00116	checked	solved	leaf	215605	18970	disc00080,disc00008	(disc00080 (disc00008 xs))
+transfer-00117	miss	unsolved	nil	5000000	0		nil
+transfer-00118	miss	unsolved	nil	5000000	0		nil
+transfer-00119	miss	unsolved	nil	5000000	0		nil
+transfer-00120	checked	solved	leaf	552448	16630	disc00033,disc00022	(disc00022 (disc00033 xs))
+transfer-00121	checked	solved	leaf	3530359	66019	disc00038,disc00033,disc00025	(disc00025 (disc00033 (disc00038 xs)))
+transfer-00122	checked	solved	project	105847	13264	disc00081,disc00028	(disc00028 (disc00081 xs))
+transfer-00123	miss	unsolved	nil	5000000	0		nil
+transfer-00124	checked	solved	scan	24333	4176	disc00002	(scan (disc00002 xs) (lambda (v0 v1) v0) xs)
+transfer-00125	checked	solved	leaf	3239501	50693	disc00046,disc00039,disc00022	(disc00022 (disc00039 (disc00046 xs)))
+transfer-00126	miss	unsolved	nil	5000000	0		nil
+transfer-00127	miss	unsolved	nil	5000000	0		nil
+transfer-00128	checked	solved	leaf	403490	33985	disc00032,disc00012	(disc00032 xs (disc00012 xs))
+transfer-00129	checked	solved	leaf	3034426	49284	disc00050,disc00039,disc00030	(disc00030 (disc00039 (disc00050 xs)))
+transfer-00130	miss	unsolved	nil	5000000	0		nil
+transfer-00131	miss	unsolved	nil	5000000	0		nil
+transfer-00132	checked	solved	leaf	1070649	41786	disc00083,disc00005,disc00002	(disc00005 (disc00002 ys) (disc00083 ys))
+transfer-00133	checked	solved	leaf	947674	23247	disc00081,disc00044,disc00028	(disc00028 (disc00081 (disc00044 xs)))
+transfer-00134	miss	unsolved	nil	5000000	0		nil
+transfer-00135	miss	unsolved	nil	5000000	0		nil
+transfer-00136	checked	solved	leaf	154001	14227	disc00079,disc00015	(disc00015 (disc00079 xs))
+transfer-00137	miss	unsolved	nil	5000000	0		nil
+transfer-00138	miss	unsolved	nil	5000000	0		nil
+transfer-00139	miss	unsolved	nil	5000000	0		nil
+transfer-00140	miss	unsolved	nil	5000000	0		nil
+transfer-00141	miss	unsolved	nil	5000000	0		nil
+transfer-00142	miss	unsolved	nil	5000000	0		nil
+transfer-00143	miss	unsolved	nil	5000000	0		nil
+transfer-00144	checked	solved	leaf	134507	12908	disc00080,disc00025	(disc00080 (disc00025 ys))
+transfer-00145	miss	unsolved	nil	5000000	0		nil
+transfer-00146	miss	unsolved	nil	5000000	0		nil
+transfer-00147	miss	unsolved	nil	5000000	0		nil
+transfer-00148	checked	solved	aligned	341569	173718	disc00080	(gather xs (where (length xs) (lambda (v0) (< v0 (disc00080 xs)))))
+transfer-00149	miss	unsolved	nil	5000000	0		nil
+transfer-00150	miss	unsolved	nil	5000000	0		nil
+transfer-00151	checked	solved	tabulate	2010733	82425	disc00018,disc00015,disc00002	(tabulate (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< v0 (disc00018 (disc00015 1)))))) (lambda (v0) (disc00002 xs)))
+transfer-00152	checked	solved	leaf	712732	6826	disc00031,disc00002	(disc00031 (disc00002 ys) xs)
+transfer-00153	checked	solved	leaf	921701	91161	disc00011,disc00002	(tabulate (length (disc00011 xs)) (lambda (v0) (+ (at (disc00011 xs) v0) (disc00002 ys))))
+transfer-00154	miss	unsolved	nil	5000000	0		nil
+transfer-00155	miss	unsolved	nil	5000000	0		nil
+transfer-00156	checked	solved	leaf	5605	1299		(+ (length ys) 1)
+transfer-00157	checked	solved	project	95675	7995	disc00036	(- 1 (disc00036 xs))
+transfer-00158	miss	unsolved	nil	5000000	0		nil
+transfer-00159	miss	unsolved	nil	5000000	0		nil
+transfer-00160	checked	solved	leaf	3086015	75402	disc00083,disc00014	(disc00014 (disc00083 xs) (disc00083 ys))
+transfer-00161	miss	unsolved	nil	5000000	0		nil
+transfer-00162	miss	unsolved	nil	5000000	0		nil
+transfer-00163	miss	unsolved	nil	5000000	0		nil
+transfer-00164	checked	solved	scan	101267	13515	disc00080	(scan (disc00080 ys) (lambda (v0 v1) v0) ys)
+transfer-00165	checked	solved	leaf	2412948	63178	disc00043,disc00008,disc00004	(disc00004 (disc00008 (disc00043 ys)))
+transfer-00166	miss	unsolved	nil	5000000	0		nil
+transfer-00167	miss	unsolved	nil	5000000	0		nil
+transfer-00168	checked	solved	leaf	727405	94361	disc00084,disc00010	(disc00010 xs (disc00084 xs))
+transfer-00169	miss	unsolved	nil	5000000	0		nil
+transfer-00170	miss	unsolved	nil	5000000	0		nil
+transfer-00171	miss	unsolved	nil	5000000	0		nil
+transfer-00172	checked	solved	leaf	3355733	35572	disc00079,disc00041,disc00007	(disc00007 (disc00079 xs) (disc00041 xs))
+transfer-00173	checked	solved	project	125720	15246	disc00079,disc00018,disc00006	(disc00018 (disc00006 (disc00079 ys)))
+transfer-00174	miss	unsolved	nil	5000000	0		nil
+transfer-00175	miss	unsolved	nil	5000000	0		nil
+transfer-00176	checked	solved	leaf	230940	15699	disc00049,disc00043	(disc00049 (disc00043 xs))
+transfer-00177	miss	unsolved	nil	5000000	0		nil
+transfer-00178	miss	unsolved	nil	5000000	0		nil
+transfer-00179	miss	unsolved	nil	5000000	0		nil
+transfer-00180	checked	solved	leaf	2069286	14160	disc00036	(- (disc00036 ys) (disc00036 xs))
+transfer-00181	checked	solved	leaf	2044732	23328	disc00043,disc00033,disc00008	(disc00033 (disc00043 (disc00008 xs)))
+transfer-00182	miss	unsolved	nil	5000000	0		nil
+transfer-00183	miss	unsolved	nil	5000000	0		nil
+transfer-00184	checked	solved	leaf	142464	108837	disc00009	(tabulate (length (disc00009 ys)) (lambda (v0) (+ (at (disc00009 ys) v0) 1)))
+transfer-00185	checked	solved	leaf	1887077	22995	disc00038,disc00023,disc00012	(disc00023 (disc00038 (disc00012 ys)))
+transfer-00186	miss	unsolved	nil	5000000	0		nil
+transfer-00187	miss	unsolved	nil	5000000	0		nil
+transfer-00188	checked	solved	leaf	2555714	53283	disc00081,disc00019	(disc00081 (disc00019 xs ys))
+transfer-00189	miss	unsolved	nil	5000000	0		nil
+transfer-00190	checked	solved	leaf	5000000	686326	disc00080,disc00045,disc00009,disc00006	(tabulate (length (disc00009 (disc00045 xs))) (lambda (v0) (+ (at (disc00009 (disc00045 xs)) v0) (disc00006 (disc00080 xs)))))
+transfer-00191	miss	unsolved	nil	5000000	0		nil
+transfer-00192	checked	solved	leaf	551529	20467	disc00049,disc00004	(disc00004 (disc00049 xs))
+transfer-00193	miss	unsolved	nil	5000000	0		nil
+transfer-00194	miss	unsolved	nil	5000000	0		nil
+transfer-00195	miss	unsolved	nil	5000000	0		nil
+transfer-00196	checked	solved	project	78370	3692	disc00018	(disc00018 (length xs))
+transfer-00197	miss	unsolved	nil	5000000	0		nil
+transfer-00198	miss	unsolved	nil	5000000	0		nil
+transfer-00199	miss	unsolved	nil	5000000	0		nil
+transfer-00200	checked	solved	leaf	140877	21154	disc00081,disc00050	(disc00081 (disc00050 xs))
+transfer-00201	checked	solved	leaf	833750	19913	disc00079,disc00023,disc00006	(disc00006 (disc00079 (disc00023 xs)))
+transfer-00202	miss	unsolved	nil	5000000	0		nil
+transfer-00203	miss	unsolved	nil	5000000	0		nil
+transfer-00204	checked	solved	fold	7157	10741	disc00028	(fold 0 (lambda (v0 v1) (disc00028 v1)) xs)
+transfer-00205	miss	unsolved	nil	5000000	0		nil
+transfer-00206	miss	unsolved	nil	5000000	0		nil
+transfer-00207	miss	unsolved	nil	5000000	0		nil
+transfer-00208	checked	solved	leaf	127785	25609	disc00025	(tabulate (length (disc00025 xs)) (lambda (v0) (+ (at (disc00025 xs) v0) 1)))
+transfer-00209	miss	unsolved	nil	5000000	0		nil
+transfer-00210	miss	unsolved	nil	5000000	0		nil
+transfer-00211	miss	unsolved	nil	5000000	0		nil
+transfer-00212	miss	unsolved	nil	5000000	0		nil
+transfer-00213	miss	unsolved	nil	5000000	0		nil
+transfer-00214	miss	unsolved	nil	5000000	0		nil
+transfer-00215	miss	unsolved	nil	5000000	0		nil
+transfer-00216	checked	solved	leaf	205309	13053	disc00038,disc00023	(disc00038 (disc00023 xs))
+transfer-00217	miss	unsolved	nil	5000000	0		nil
+transfer-00218	miss	unsolved	nil	5000000	0		nil
+transfer-00219	miss	unsolved	nil	5000000	0		nil
+transfer-00220	miss	unsolved	nil	5000000	0		nil
+transfer-00221	checked	solved	leaf	1858127	55361	disc00024,disc00022,disc00004	(disc00004 (disc00024 (disc00022 xs)))
+transfer-00222	miss	unsolved	nil	5000000	0		nil
+transfer-00223	miss	unsolved	nil	5000000	0		nil
+transfer-00224	checked	solved	leaf	160927	15077	disc00049,disc00026	(disc00026 (disc00049 xs))
+transfer-00225	miss	unsolved	nil	5000000	0		nil
+transfer-00226	miss	unsolved	nil	5000000	0		nil
+transfer-00227	miss	unsolved	nil	5000000	0		nil
+transfer-00228	checked	solved	fold	105747	18775	disc00014	(fold 0 (lambda (v0 v1) (disc00014 v0 v1)) xs)
+transfer-00229	checked	solved	leaf	1053603	15850	disc00036,disc00005	(disc00005 (length xs) (disc00036 xs))
+transfer-00230	miss	unsolved	nil	5000000	0		nil
+transfer-00231	miss	unsolved	nil	5000000	0		nil
+transfer-00232	checked	solved	project	120223	12592	disc00080,disc00018	(disc00018 (disc00080 ys))
+transfer-00233	miss	unsolved	nil	5000000	0		nil
+transfer-00234	miss	unsolved	nil	5000000	0		nil
+transfer-00235	miss	unsolved	nil	5000000	0		nil
+transfer-00236	checked	solved	leaf	383594	46756	disc00010,disc00001	(disc00010 xs (disc00001 xs))
+transfer-00237	checked	solved	leaf	1108420	35421	disc00080,disc00026	(- (disc00026 xs) (disc00080 xs))
+transfer-00238	miss	unsolved	nil	5000000	0		nil
+transfer-00239	miss	unsolved	nil	5000000	0		nil
+shift-00000	checked	solved	leaf	595257	27353	disc00046,disc00016	(disc00046 (disc00016 ys))
+shift-00001	checked	solved	leaf	5000000	3836896	disc00049,disc00020,disc00016,disc00009	(tabulate (length (disc00020 (disc00049 xs))) (lambda (v0) (+ (at (disc00020 (disc00049 xs)) v0) (at (disc00009 (disc00016 xs)) v0))))
+shift-00002	miss	unsolved	nil	5000000	0		nil
+shift-00003	miss	unsolved	nil	5000000	0		nil
+shift-00004	miss	unsolved	nil	5000000	0		nil
+shift-00005	miss	unsolved	nil	5000000	0		nil
+shift-00006	miss	unsolved	nil	5000000	0		nil
+shift-00007	miss	unsolved	nil	5000000	0		nil
+shift-00008	checked	solved	leaf	2114079	126186	disc00041,disc00019	(disc00019 xs (disc00041 ys))
+shift-00009	miss	unsolved	nil	5000000	0		nil
+shift-00010	miss	unsolved	nil	5000000	0		nil
+shift-00011	miss	unsolved	nil	5000000	0		nil
+shift-00012	checked	solved	leaf	570319	29655	disc00025,disc00009	(disc00009 (disc00025 xs))
+shift-00013	checked	solved	leaf	4407770	138820	disc00024,disc00021,disc00011	(disc00024 (disc00021 (disc00011 xs)))
+shift-00014	miss	unsolved	nil	5000000	0		nil
+shift-00015	miss	unsolved	nil	5000000	0		nil
+shift-00016	miss	unsolved	nil	5000000	0		nil
+shift-00017	miss	unsolved	leaf	5000000	0		nil
+shift-00018	miss	unsolved	nil	5000000	0		nil
+shift-00019	miss	solved-with-residual	leaf	5000000	27520	disc00081,disc00041,disc00018	(disc00018 (disc00081 (disc00041 xs)))
+shift-00020	checked	solved	leaf	502136	45764	disc00039	(disc00039 (disc00039 xs))
+shift-00021	miss	unsolved	nil	5000000	0		nil
+shift-00022	miss	unsolved	nil	5000000	0		nil
+shift-00023	miss	unsolved	nil	5000000	0		nil
+shift-00024	checked	solved	leaf	407471	12679	disc00028,disc00026	(disc00028 (disc00026 ys))
+shift-00025	miss	unsolved	nil	5000000	0		nil
+shift-00026	miss	unsolved	nil	5000000	0		nil
+shift-00027	miss	unsolved	nil	5000000	0		nil
+shift-00028	checked	solved	leaf	2028653	121698	disc00029,disc00021	(disc00029 xs (disc00021 ys))
+shift-00029	miss	unsolved	nil	5000000	0		nil
+shift-00030	miss	unsolved	nil	5000000	0		nil
+shift-00031	checked	solved	leaf	3421572	81265	disc00085,disc00043,disc00022	(disc00022 (disc00085 (disc00043 ys)))
+shift-00032	checked	solved	leaf	400936	26374	disc00049,disc00002	(disc00002 (disc00049 ys))
+shift-00033	checked	solved	project	217937	37490	disc00083,disc00018,disc00015	(disc00018 (disc00015 (disc00083 xs)))
+shift-00034	miss	unsolved	nil	5000000	0		nil
+shift-00035	miss	unsolved	nil	5000000	0		nil
+shift-00036	checked	solved	leaf	568549	44081	disc00084,disc00025	(disc00084 (disc00025 xs))
+shift-00037	miss	unsolved	nil	5000000	0		nil
+shift-00038	miss	unsolved	nil	5000000	0		nil
+shift-00039	miss	unsolved	nil	5000000	0		nil
+shift-00040	miss	unsolved	nil	5000000	0		nil
+shift-00041	miss	unsolved	nil	5000000	0		nil
+shift-00042	miss	unsolved	nil	5000000	0		nil
+shift-00043	miss	unsolved	nil	5000000	0		nil
+shift-00044	miss	unsolved	nil	5000000	0		nil
+shift-00045	miss	unsolved	nil	5000000	0		nil
+shift-00046	miss	unsolved	nil	5000000	0		nil
+shift-00047	miss	unsolved	nil	5000000	0		nil
+shift-00048	checked	solved	leaf	611982	34514	disc00003	(disc00003 (length xs) xs)
+shift-00049	checked	solved	leaf	6541	12435	disc00007	(disc00007 0 xs)
+shift-00050	miss	unsolved	nil	5000000	0		nil
+shift-00051	miss	unsolved	nil	5000000	0		nil
+shift-00052	checked	solved	leaf	423686	84738	disc00050,disc00043	(disc00043 (disc00050 ys))
+shift-00053	checked	solved	leaf	395961	30998	disc00030,disc00002	(disc00002 (disc00030 ys))
+shift-00054	miss	unsolved	nil	5000000	0		nil
+shift-00055	miss	unsolved	nil	5000000	0		nil
+shift-00056	checked	solved	aligned	1116698	104569	disc00017	(gather ys (where (length ys) (lambda (v0) (< v0 (disc00017 xs)))))
+shift-00057	miss	unsolved	nil	5000000	0		nil
+shift-00058	miss	unsolved	nil	5000000	0		nil
+shift-00059	miss	unsolved	nil	5000000	0		nil
+shift-00060	checked	solved	leaf	2258983	87732	disc00083,disc00036,disc00014	(disc00014 (disc00036 xs) (disc00083 xs))
+shift-00061	miss	unsolved	leaf	5000000	0		nil
+shift-00062	miss	unsolved	nil	5000000	0		nil
+shift-00063	miss	unsolved	nil	5000000	0		nil
+shift-00064	miss	unsolved	nil	5000000	0		nil
+shift-00065	miss	unsolved	nil	5000000	0		nil
+shift-00066	miss	unsolved	nil	5000000	0		nil
+shift-00067	miss	unsolved	nil	5000000	0		nil
+shift-00068	checked	solved	leaf	216885	22929	disc00036,disc00015	(disc00015 (disc00036 xs))
+shift-00069	miss	unsolved	nil	5000000	0		nil
+shift-00070	miss	unsolved	nil	5000000	0		nil
+shift-00071	miss	unsolved	nil	5000000	0		nil
+shift-00072	checked	solved	leaf	2130703	71954	disc00036,disc00026	(* (disc00026 xs) (disc00036 xs))
+shift-00073	miss	unsolved	nil	5000000	0		nil
+shift-00074	miss	unsolved	nil	5000000	0		nil
+shift-00075	miss	unsolved	nil	5000000	0		nil
+shift-00076	miss	unsolved	nil	5000000	0		nil
+shift-00077	miss	unsolved	nil	5000000	0		nil
+shift-00078	miss	unsolved	nil	5000000	0		nil
+shift-00079	miss	unsolved	nil	5000000	0		nil
+shift-00080	checked	solved	leaf	1433930	70193	disc00020,disc00008	(disc00008 (disc00020 ys))
+shift-00081	checked	solved	leaf	4606952	57531	disc00045,disc00033,disc00025	(disc00025 (disc00045 (disc00033 xs)))
+shift-00082	miss	unsolved	nil	5000000	0		nil
+shift-00083	checked	solved	aggregate	595256	272512	disc00081,disc00026	(disc00026 (tabulate (length ys) (lambda (v0) (disc00081 xs))))
+shift-00084	checked	solved	leaf	5000000	2436231	disc00047,disc00036,disc00009,disc00006	(tabulate (length (disc00009 (disc00047 ys))) (lambda (v0) (+ (at (disc00009 (disc00047 ys)) v0) (disc00006 (disc00036 ys)))))
+shift-00085	miss	unsolved	nil	5000000	0		nil
+shift-00086	miss	unsolved	nil	5000000	0		nil
+shift-00087	miss	unsolved	nil	5000000	0		nil
+shift-00088	miss	unsolved	nil	5000000	0		nil
+shift-00089	miss	unsolved	nil	5000000	0		nil
+shift-00090	checked	solved	leaf	3853	22604	disc00080	(disc00080 ys)
+shift-00091	miss	unsolved	nil	5000000	0		nil
+shift-00092	miss	unsolved	nil	5000000	0		nil
+shift-00093	checked	solved	leaf	2019932	165220	disc00084,disc00036,disc00028	(disc00028 (disc00036 (disc00084 xs)))
+shift-00094	miss	unsolved	nil	5000000	0		nil
+shift-00095	miss	unsolved	nil	5000000	0		nil
+shift-00096	checked	solved	leaf	181351	2827		(+ (length xs) -1)
+shift-00097	miss	unsolved	nil	5000000	0		nil
+shift-00098	miss	unsolved	nil	5000000	0		nil
+shift-00099	miss	unsolved	nil	5000000	0		nil
+shift-00100	miss	unsolved	nil	5000000	0		nil
+shift-00101	miss	unsolved	nil	5000000	0		nil
+shift-00102	miss	unsolved	nil	5000000	0		nil
+shift-00103	miss	unsolved	nil	5000000	0		nil
+shift-00104	checked	solved	leaf	5794	35789	disc00083	(disc00083 xs)
+shift-00105	miss	unsolved	nil	5000000	0		nil
+shift-00106	miss	unsolved	nil	5000000	0		nil
+shift-00107	miss	unsolved	nil	5000000	0		nil
+shift-00108	checked	solved	leaf	385234	32396	disc00081,disc00016	(disc00081 (disc00016 xs))
+shift-00109	miss	unsolved	nil	5000000	0		nil
+shift-00110	miss	unsolved	nil	5000000	0		nil
+shift-00111	miss	unsolved	nil	5000000	0		nil
+shift-00112	checked	solved	leaf	289590	284118	disc00041,disc00036	(tabulate (length (disc00041 xs)) (lambda (v0) (+ (at (disc00041 xs) v0) (disc00036 xs))))
+shift-00113	miss	unsolved	nil	5000000	0		nil
+shift-00114	miss	unsolved	nil	5000000	0		nil
+shift-00115	miss	unsolved	nil	5000000	0		nil
+shift-00116	checked	solved	leaf	3898607	37320	disc00080,disc00008	(disc00080 (disc00008 xs))
+shift-00117	miss	unsolved	nil	5000000	0		nil
+shift-00118	miss	unsolved	nil	5000000	0		nil
+shift-00119	miss	unsolved	nil	5000000	0		nil
+shift-00120	checked	solved	leaf	623558	39238	disc00033,disc00022	(disc00022 (disc00033 xs))
+shift-00121	checked	solved	leaf	4438753	140457	disc00038,disc00033,disc00025	(disc00025 (disc00033 (disc00038 xs)))
+shift-00122	checked	solved	leaf	215472	80786	disc00081,disc00028	(disc00028 (disc00081 xs))
+shift-00123	miss	unsolved	nil	5000000	0		nil
+shift-00124	checked	solved	scan	51628	6979	disc00002	(scan (disc00002 xs) (lambda (v0 v1) v0) xs)
+shift-00125	checked	solved	leaf	4953683	113256	disc00046,disc00039,disc00022	(disc00022 (disc00039 (disc00046 xs)))
+shift-00126	miss	unsolved	nil	5000000	0		nil
+shift-00127	miss	unsolved	nil	5000000	0		nil
+shift-00128	checked	solved	leaf	975669	76784	disc00032,disc00012	(disc00032 xs (disc00012 xs))
+shift-00129	checked	solved	leaf	4087754	104182	disc00050,disc00039,disc00030	(disc00030 (disc00039 (disc00050 xs)))
+shift-00130	miss	unsolved	nil	5000000	0		nil
+shift-00131	miss	unsolved	nil	5000000	0		nil
+shift-00132	checked	solved	leaf	2172075	78442	disc00083,disc00005,disc00002	(disc00005 (disc00002 ys) (disc00083 ys))
+shift-00133	checked	solved	leaf	2017234	36607	disc00081,disc00044,disc00028	(disc00028 (disc00081 (disc00044 xs)))
+shift-00134	miss	unsolved	nil	5000000	0		nil
+shift-00135	miss	unsolved	nil	5000000	0		nil
+shift-00136	checked	solved	leaf	226116	26932	disc00079,disc00015	(disc00015 (disc00079 xs))
+shift-00137	miss	unsolved	nil	5000000	0		nil
+shift-00138	miss	unsolved	nil	5000000	0		nil
+shift-00139	miss	unsolved	nil	5000000	0		nil
+shift-00140	miss	unsolved	nil	5000000	0		nil
+shift-00141	miss	unsolved	nil	5000000	0		nil
+shift-00142	miss	unsolved	nil	5000000	0		nil
+shift-00143	miss	unsolved	nil	5000000	0		nil
+shift-00144	checked	solved	leaf	3998685	24256	disc00080,disc00025	(disc00080 (disc00025 ys))
+shift-00145	miss	unsolved	nil	5000000	0		nil
+shift-00146	miss	unsolved	nil	5000000	0		nil
+shift-00147	miss	unsolved	nil	5000000	0		nil
+shift-00148	checked	solved	leaf	811659	50924	disc00080,disc00007	(disc00007 (disc00080 xs) xs)
+shift-00149	miss	unsolved	nil	5000000	0		nil
+shift-00150	miss	unsolved	nil	5000000	0		nil
+shift-00151	checked	solved	tabulate	290929	12731	disc00002	(tabulate (+ 0 3) (lambda (v0) (disc00002 xs)))
+shift-00152	checked	solved	leaf	1775084	12418	disc00031,disc00002	(disc00031 (disc00002 ys) xs)
+shift-00153	checked	solved	leaf	2980595	336793	disc00011,disc00002	(tabulate (length (disc00011 xs)) (lambda (v0) (+ (at (disc00011 xs) v0) (disc00002 ys))))
+shift-00154	miss	unsolved	nil	5000000	0		nil
+shift-00155	miss	unsolved	nil	5000000	0		nil
+shift-00156	checked	solved	leaf	201691	2827		(+ (length ys) 1)
+shift-00157	checked	solved	leaf	397219	13750	disc00036	(- 1 (disc00036 xs))
+shift-00158	miss	unsolved	nil	5000000	0		nil
+shift-00159	miss	unsolved	nil	5000000	0		nil
+shift-00160	miss	unsolved	nil	5000000	0		nil
+shift-00161	miss	unsolved	nil	5000000	0		nil
+shift-00162	miss	unsolved	nil	5000000	0		nil
+shift-00163	miss	unsolved	nil	5000000	0		nil
+shift-00164	checked	solved	scan	203978	28034	disc00080	(scan (disc00080 ys) (lambda (v0 v1) v0) ys)
+shift-00165	miss	unsolved	nil	5000000	0		nil
+shift-00166	miss	unsolved	nil	5000000	0		nil
+shift-00167	miss	unsolved	nil	5000000	0		nil
+shift-00168	checked	solved	leaf	740293	211907	disc00084,disc00010	(disc00010 xs (disc00084 xs))
+shift-00169	miss	unsolved	nil	5000000	0		nil
+shift-00170	miss	unsolved	nil	5000000	0		nil
+shift-00171	miss	unsolved	nil	5000000	0		nil
+shift-00172	miss	unsolved	leaf	5000000	0		nil
+shift-00173	checked	solved	project	217368	27591	disc00079,disc00018,disc00006	(disc00018 (disc00006 (disc00079 ys)))
+shift-00174	miss	unsolved	nil	5000000	0		nil
+shift-00175	miss	unsolved	nil	5000000	0		nil
+shift-00176	checked	solved	leaf	603289	25066	disc00049,disc00043	(disc00049 (disc00043 xs))
+shift-00177	miss	unsolved	nil	5000000	0		nil
+shift-00178	miss	unsolved	nil	5000000	0		nil
+shift-00179	miss	unsolved	nil	5000000	0		nil
+shift-00180	checked	solved	leaf	4893648	25622	disc00036	(- (disc00036 ys) (disc00036 xs))
+shift-00181	checked	solved	leaf	3271767	41978	disc00043,disc00033,disc00008	(disc00033 (disc00043 (disc00008 xs)))
+shift-00182	miss	unsolved	nil	5000000	0		nil
+shift-00183	miss	unsolved	nil	5000000	0		nil
+shift-00184	checked	solved	leaf	282972	428627	disc00009	(tabulate (length (disc00009 ys)) (lambda (v0) (+ (at (disc00009 ys) v0) 1)))
+shift-00185	miss	unsolved	nil	5000000	0		nil
+shift-00186	miss	unsolved	nil	5000000	0		nil
+shift-00187	miss	unsolved	nil	5000000	0		nil
+shift-00188	checked	solved	leaf	4588427	128307	disc00081,disc00019	(disc00081 (disc00019 xs ys))
+shift-00189	miss	unsolved	nil	5000000	0		nil
+shift-00190	checked	solved	leaf	5000000	2973421	disc00080,disc00045,disc00009,disc00006	(tabulate (length (disc00009 (disc00045 xs))) (lambda (v0) (+ (at (disc00009 (disc00045 xs)) v0) (disc00006 (disc00080 xs)))))
+shift-00191	miss	unsolved	nil	5000000	0		nil
+shift-00192	checked	solved	leaf	585784	48097	disc00049,disc00004	(disc00004 (disc00049 xs))
+shift-00193	miss	unsolved	nil	5000000	0		nil
+shift-00194	miss	unsolved	leaf	5000000	0		nil
+shift-00195	miss	unsolved	nil	5000000	0		nil
+shift-00196	checked	solved	aggregate	197979	79792	disc00026,disc00017	(disc00026 (tabulate (length xs) (lambda (v0) (disc00017 xs))))
+shift-00197	miss	unsolved	nil	5000000	0		nil
+shift-00198	miss	unsolved	nil	5000000	0		nil
+shift-00199	miss	unsolved	nil	5000000	0		nil
+shift-00200	checked	solved	leaf	3658481	43555	disc00081,disc00050	(disc00081 (disc00050 xs))
+shift-00201	checked	solved	leaf	2174501	37457	disc00079,disc00023,disc00006	(disc00006 (disc00079 (disc00023 xs)))
+shift-00202	miss	unsolved	nil	5000000	0		nil
+shift-00203	miss	unsolved	nil	5000000	0		nil
+shift-00204	checked	solved	leaf	335707	25235	disc00036,disc00028	(disc00028 (disc00036 xs))
+shift-00205	miss	unsolved	nil	5000000	0		nil
+shift-00206	miss	unsolved	nil	5000000	0		nil
+shift-00207	miss	unsolved	nil	5000000	0		nil
+shift-00208	checked	solved	leaf	274168	83917	disc00025	(tabulate (length (disc00025 xs)) (lambda (v0) (+ (at (disc00025 xs) v0) 1)))
+shift-00209	miss	unsolved	nil	5000000	0		nil
+shift-00210	miss	solved-with-residual	leaf	5000000	3458	disc00036	(disc00036 xs)
+shift-00211	miss	unsolved	nil	5000000	0		nil
+shift-00212	miss	unsolved	nil	5000000	0		nil
+shift-00213	miss	unsolved	nil	5000000	0		nil
+shift-00214	miss	unsolved	nil	5000000	0		nil
+shift-00215	miss	unsolved	nil	5000000	0		nil
+shift-00216	checked	solved	leaf	507402	27128	disc00038,disc00023	(disc00038 (disc00023 xs))
+shift-00217	miss	unsolved	nil	5000000	0		nil
+shift-00218	miss	unsolved	nil	5000000	0		nil
+shift-00219	miss	unsolved	nil	5000000	0		nil
+shift-00220	miss	unsolved	nil	5000000	0		nil
+shift-00221	checked	solved	leaf	5000000	118261	disc00024,disc00022,disc00004	(disc00004 (disc00024 (disc00022 xs)))
+shift-00222	miss	unsolved	nil	5000000	0		nil
+shift-00223	miss	unsolved	nil	5000000	0		nil
+shift-00224	checked	solved	leaf	395262	34704	disc00049,disc00026	(disc00026 (disc00049 xs))
+shift-00225	miss	unsolved	nil	5000000	0		nil
+shift-00226	miss	unsolved	nil	5000000	0		nil
+shift-00227	miss	unsolved	nil	5000000	0		nil
+shift-00228	checked	solved	leaf	3988	22912	disc00081	(disc00081 xs)
+shift-00229	checked	solved	leaf	2173290	24465	disc00036,disc00005	(disc00005 (length xs) (disc00036 xs))
+shift-00230	miss	unsolved	nil	5000000	0		nil
+shift-00231	miss	unsolved	nil	5000000	0		nil
+shift-00232	checked	solved	project	210620	23844	disc00080,disc00018	(disc00018 (disc00080 ys))
+shift-00233	miss	unsolved	nil	5000000	0		nil
+shift-00234	miss	unsolved	nil	5000000	0		nil
+shift-00235	checked	solved	leaf	1732882	55387	disc00039,disc00002	(+ (disc00002 (disc00039 xs)) -1)
+shift-00236	checked	solved	leaf	1348658	94097	disc00010,disc00001	(disc00010 xs (disc00001 xs))
+shift-00237	checked	solved	leaf	1952493	69381	disc00080,disc00026	(- (disc00026 xs) (disc00080 xs))
+shift-00238	miss	unsolved	nil	5000000	0		nil
+shift-00239	miss	unsolved	nil	5000000	0		nil

@@ -1,0 +1,21 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: 1darc-xfer | Arms: cold-p4, unrestricted | Workers: 8
+
+====================================================================================================
+SUITE 1DARC-XFER: Unseeded Stage-1 boundary synthesis -> 1D-ARC transfer + sibling-family check
+Tasks: 900 total (900 scored across 6 non-circular folds) | Library: 0 ops | Budget: 20,000,000 cells
+====================================================================================================
+Stage-1 unseeded boundary synthesis: 37/40 sound (18,937,749 search cells)
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd  fam>=90
+cold-p4             176    27     33    664 13,931,245,417           0 13,931,245,417     0.0%    1.00x     155
+unrestricted        328    22      8    542 11,852,720,258     251,947 11,852,972,205   -14.9%    1.40x     316
+Elapsed: 208.3 s
+
+GATE X7 (selected suites)
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: untested
+  held-out sound tasks preserved (full >= cold-p4): untested
+  held-out suites with measured work reduction over cold-p4: 0
+  total elapsed: 208.3 s
+  incomplete (missing controls or held-out full arm)

@@ -1,0 +1,472 @@
+run	before	after	task	old_verdict	verdict	old_winner	winner	old_paid	paid	old_program	program	extra	fit	offered	limited	memory	fuel
+n31981	off	early	transfer-00005	checked	checked	hof	witness	81792	57115	(disc01108 (lambda (v0 v1 v2) 0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	18121	1	1	0	0	0
+n31981	off	early	transfer-00006	wrong	wrong	hof	witness	32328	68081	(disc01108 (lambda (v0 v1 v2) v0) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	51953	1	1	0	0	0
+n31981	off	early	transfer-00008	checked	checked	fold	witness	67758	44242	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	3559	1	1	0	0	0
+n31981	off	early	transfer-00022	checked	checked	hof	witness	227243	208779	(disc01071 (lambda (v0 v1 v2) (+ v1 v2)) xs)	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	143502	1	1	0	0	0
+n31981	off	early	transfer-00027	checked	checked	hof	witness	110793	102742	(disc01301 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	20094	1	1	0	0	0
+n31981	off	early	transfer-00029	checked	checked	hof	witness	34969	64694	(disc01108 (lambda (v0 v1 v2) v0) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	46313	1	1	0	0	0
+n31981	off	early	transfer-00034	checked	checked	hof	witness	99630	81915	(disc01108 (lambda (v0 v1 v2) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	25862	1	1	0	0	0
+n31981	off	early	transfer-00048	checked	checked	leaf	witness	63987	111806	(+ (disc00122 xs) (length xs))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (if (< 0 v0) (= (at xs v1) 1) false)))) 1))))	15032	1	1	0	0	0
+n31981	off	early	transfer-00051	checked	checked	hof	witness	101096	92405	(disc01301 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	21084	1	1	0	0	0
+n31981	off	early	transfer-00068	checked	checked	fold	witness	1139155	351207	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	4043	1	1	0	0	0
+n31981	off	early	transfer-00076	miss	checked	nil	witness	5000000	51635	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	22500	1	1	0	0	0
+n31981	off	early	transfer-00084	checked	checked	fold	witness	174045	203710	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)	(disc00004 (- 1 (at xs (- (length xs) 1))))	65668	1	1	0	0	0
+n31981	off	early	transfer-00088	wrong	wrong	fold	witness	84387	80699	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	3652	1	1	0	0	0
+n31981	off	early	transfer-00100	wrong	wrong	fold	witness	18202	14392	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	3707	1	1	0	0	0
+n31981	off	early	transfer-00101	checked	checked	scan	witness	76267	68162	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	20571	1	1	0	0	0
+n31981	off	early	shift-00005	checked	checked	hof	witness	330882	251945	(disc01108 (lambda (v0 v1 v2) 0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	37948	1	1	0	0	0
+n31981	off	early	shift-00008	checked	checked	fold	witness	416550	360104	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	6571	1	1	0	0	0
+n31981	off	early	shift-00024	wrong	wrong	leaf	witness	440158	293968	(+ (at xs (- (length xs) 1)) (- 0 (length xs)))	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	5530	1	1	0	0	0
+n31981	off	early	shift-00027	checked	checked	hof	witness	317602	330794	(disc01301 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	72872	1	1	0	0	0
+n31981	off	early	shift-00029	checked	checked	hof	witness	291458	406853	(disc01108 (lambda (v0 v1 v2) v0) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	150045	1	1	0	0	0
+n31981	off	early	shift-00034	checked	checked	hof	witness	210639	197580	(disc01108 (lambda (v0 v1 v2) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	105316	1	1	0	0	0
+n31981	off	early	shift-00048	checked	wrong	leaf	witness	334440	420132	(+ (disc00122 xs) (length xs))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (< 1 (at xs v1)))))))))	52337	1	1	0	0	0
+n31981	off	early	shift-00051	checked	checked	hof	witness	242526	228169	(disc01301 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	37665	1	1	0	0	0
+n31981	off	early	shift-00068	miss	checked	nil	witness	5000000	216721	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	6952	1	1	0	0	0
+n31981	off	early	shift-00076	miss	checked	nil	witness	5000000	838723	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	78198	1	1	0	0	0
+n31981	off	early	shift-00088	wrong	wrong	fold	witness	328871	325412	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	4745	1	1	0	0	0
+n31981	off	early	shift-00101	checked	checked	scan	witness	296110	239068	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	38334	1	1	0	0	0
+n31981	off	early	shift-00103	checked	wrong	hof	witness	211507	298319	(disc01301 (lambda (v0 v1) (< 1 v0)) xs)	(where (length xs) (lambda (v0) (< (disc00030 xs) (* (at xs v0) (disc00004 (disc00030 xs))))))	100622	1	1	0	0	0
+n31981	off	types	transfer-00005	checked	checked	hof	witness	81792	70942	(disc01108 (lambda (v0 v1 v2) 0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	31948	1	1	0	0	0
+n31981	off	types	transfer-00006	wrong	wrong	hof	witness	32328	133256	(disc01108 (lambda (v0 v1 v2) v0) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	117128	1	1	0	0	0
+n31981	off	types	transfer-00008	checked	checked	fold	witness	67758	46574	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	5891	1	1	0	0	0
+n31981	off	types	transfer-00027	checked	checked	hof	witness	110793	118403	(disc01301 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	35755	1	1	0	0	0
+n31981	off	types	transfer-00029	checked	checked	hof	witness	34969	122451	(disc01108 (lambda (v0 v1 v2) v0) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	104070	1	1	0	0	0
+n31981	off	types	transfer-00034	checked	checked	hof	witness	99630	111084	(disc01108 (lambda (v0 v1 v2) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	55031	1	1	0	0	0
+n31981	off	types	transfer-00048	checked	checked	leaf	witness	63987	122700	(+ (disc00122 xs) (length xs))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (if (< 0 v0) (= (at xs v1) 1) false)))) 1))))	25926	1	1	0	0	0
+n31981	off	types	transfer-00051	checked	checked	hof	witness	101096	108829	(disc01301 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	37508	1	1	0	0	0
+n31981	off	types	transfer-00068	checked	checked	fold	witness	1139155	353836	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	6672	1	1	0	0	0
+n31981	off	types	transfer-00076	miss	checked	nil	witness	5000000	69706	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	40571	1	1	0	0	0
+n31981	off	types	transfer-00084	checked	checked	fold	witness	174045	256370	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)	(disc00004 (- 1 (at xs (- (length xs) 1))))	118328	1	1	0	0	0
+n31981	off	types	transfer-00088	wrong	wrong	fold	witness	84387	82994	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5947	1	1	0	0	0
+n31981	off	types	transfer-00100	wrong	wrong	fold	witness	18202	16834	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	6149	1	1	0	0	0
+n31981	off	types	transfer-00101	checked	checked	scan	witness	76267	84004	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	36413	1	1	0	0	0
+n31981	off	types	shift-00005	checked	checked	hof	witness	330882	271112	(disc01108 (lambda (v0 v1 v2) 0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	57115	1	1	0	0	0
+n31981	off	types	shift-00008	checked	checked	fold	witness	416550	364704	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	11171	1	1	0	0	0
+n31981	off	types	shift-00024	wrong	wrong	leaf	witness	440158	296914	(+ (at xs (- (length xs) 1)) (- 0 (length xs)))	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	8476	1	1	0	0	0
+n31981	off	types	shift-00027	checked	checked	hof	witness	317602	356011	(disc01301 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	98089	1	1	0	0	0
+n31981	off	types	shift-00048	checked	wrong	leaf	witness	334440	461417	(+ (disc00122 xs) (length xs))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (< 1 (at xs v1)))))))))	93622	1	1	0	0	0
+n31981	off	types	shift-00051	checked	checked	hof	witness	242526	247312	(disc01301 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	56808	1	1	0	0	0
+n31981	off	types	shift-00068	miss	checked	nil	witness	5000000	220795	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	11026	1	1	0	0	0
+n31981	off	types	shift-00076	miss	checked	nil	witness	5000000	894477	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	133952	1	1	0	0	0
+n31981	off	types	shift-00088	wrong	wrong	fold	witness	328871	328362	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7695	1	1	0	0	0
+n31981	off	types	shift-00101	checked	checked	scan	witness	296110	258241	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	57507	1	1	0	0	0
+n31981	off	types	shift-00103	checked	wrong	hof	witness	211507	334399	(disc01301 (lambda (v0 v1) (< 1 v0)) xs)	(where (length xs) (lambda (v0) (< (disc00030 xs) (* (at xs v0) (disc00004 (disc00030 xs))))))	136702	1	1	0	0	0
+n31981	early	types	transfer-00005	checked	checked	witness	witness	57115	70942	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	31948	1	1	0	0	0
+n31981	early	types	transfer-00006	wrong	wrong	witness	witness	68081	133256	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	117128	1	1	0	0	0
+n31981	early	types	transfer-00008	checked	checked	witness	witness	44242	46574	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	5891	1	1	0	0	0
+n31981	early	types	transfer-00022	checked	checked	witness	hof	208779	383493	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	(disc01071 (lambda (v0 v1 v2) (+ v1 v2)) xs)	156250	0	0	1	0	0
+n31981	early	types	transfer-00027	checked	checked	witness	witness	102742	118403	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	35755	1	1	0	0	0
+n31981	early	types	transfer-00029	checked	checked	witness	witness	64694	122451	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	104070	1	1	0	0	0
+n31981	early	types	transfer-00034	checked	checked	witness	witness	81915	111084	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	55031	1	1	0	0	0
+n31981	early	types	transfer-00048	checked	checked	witness	witness	111806	122700	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (if (< 0 v0) (= (at xs v1) 1) false)))) 1))))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (if (< 0 v0) (= (at xs v1) 1) false)))) 1))))	25926	1	1	0	0	0
+n31981	early	types	transfer-00051	checked	checked	witness	witness	92405	108829	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	37508	1	1	0	0	0
+n31981	early	types	transfer-00068	checked	checked	witness	witness	351207	353836	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	6672	1	1	0	0	0
+n31981	early	types	transfer-00076	checked	checked	witness	witness	51635	69706	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	40571	1	1	0	0	0
+n31981	early	types	transfer-00084	checked	checked	witness	witness	203710	256370	(disc00004 (- 1 (at xs (- (length xs) 1))))	(disc00004 (- 1 (at xs (- (length xs) 1))))	118328	1	1	0	0	0
+n31981	early	types	transfer-00088	wrong	wrong	witness	witness	80699	82994	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5947	1	1	0	0	0
+n31981	early	types	transfer-00100	wrong	wrong	witness	witness	14392	16834	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	6149	1	1	0	0	0
+n31981	early	types	transfer-00101	checked	checked	witness	witness	68162	84004	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	36413	1	1	0	0	0
+n31981	early	types	shift-00005	checked	checked	witness	witness	251945	271112	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	57115	1	1	0	0	0
+n31981	early	types	shift-00008	checked	checked	witness	witness	360104	364704	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	11171	1	1	0	0	0
+n31981	early	types	shift-00024	wrong	wrong	witness	witness	293968	296914	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	8476	1	1	0	0	0
+n31981	early	types	shift-00027	checked	checked	witness	witness	330794	356011	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	98089	1	1	0	0	0
+n31981	early	types	shift-00029	checked	checked	witness	hof	406853	447708	(scan (disc00047 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(disc01108 (lambda (v0 v1 v2) v0) xs)	156250	0	0	1	0	0
+n31981	early	types	shift-00034	checked	checked	witness	hof	197580	366889	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	(disc01108 (lambda (v0 v1 v2) 1) xs)	156250	0	0	1	0	0
+n31981	early	types	shift-00048	wrong	wrong	witness	witness	420132	461417	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (< 1 (at xs v1)))))))))	(fold (length xs) (lambda (v0 v1) (+ v0 (- (disc00047 xs) v1))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (< 1 (at xs v1)))))))))	93622	1	1	0	0	0
+n31981	early	types	shift-00051	checked	checked	witness	witness	228169	247312	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	56808	1	1	0	0	0
+n31981	early	types	shift-00068	checked	checked	witness	witness	216721	220795	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	11026	1	1	0	0	0
+n31981	early	types	shift-00076	checked	checked	witness	witness	838723	894477	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	133952	1	1	0	0	0
+n31981	early	types	shift-00088	wrong	wrong	witness	witness	325412	328362	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7695	1	1	0	0	0
+n31981	early	types	shift-00101	checked	checked	witness	witness	239068	258241	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00047 xs))) xs)	57507	1	1	0	0	0
+n31981	early	types	shift-00103	wrong	wrong	witness	witness	298319	334399	(where (length xs) (lambda (v0) (< (disc00030 xs) (* (at xs v0) (disc00004 (disc00030 xs))))))	(where (length xs) (lambda (v0) (< (disc00030 xs) (* (at xs v0) (disc00004 (disc00030 xs))))))	136702	1	1	0	0	0
+o31981	off	early	transfer-00005	checked	checked	project	witness	78806	61781	(tabulate (disc00030 xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	17859	1	1	0	0	0
+o31981	off	early	transfer-00006	wrong	wrong	scan	witness	20503	79914	(scan (disc00122 xs) (lambda (v0 v1) v0) xs)	(scan (disc00122 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	60121	1	1	0	0	0
+o31981	off	early	transfer-00008	checked	checked	fold	witness	91145	82931	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	10129	1	1	0	0	0
+o31981	off	early	transfer-00027	checked	checked	callback	witness	103385	75352	(disc00201 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	19420	1	1	0	0	0
+o31981	off	early	transfer-00029	checked	checked	scan	witness	98692	168938	(scan (disc00122 xs) (lambda (v0 v1) v0) xs)	(scan (disc00122 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	71002	1	1	0	0	0
+o31981	off	early	transfer-00048	checked	checked	leaf	witness	115600	114970	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	8464	1	1	0	0	0
+o31981	off	early	transfer-00051	checked	checked	callback	witness	100318	70477	(disc00201 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	20217	1	1	0	0	0
+o31981	off	early	transfer-00055	checked	checked	callback	witness	72819	73425	(disc00160 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	19273	1	1	0	0	0
+o31981	off	early	transfer-00072	checked	checked	fold	witness	3401228	295747	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)	(fold (disc00122 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	86740	1	1	0	0	0
+o31981	off	early	transfer-00076	miss	checked	nil	witness	5000000	153634	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	95334	1	1	0	0	0
+o31981	off	early	transfer-00086	checked	checked	tabulate	witness	125756	189429	(tabulate (length xs) (lambda (v0) v0))	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	135205	1	1	0	0	0
+o31981	off	early	transfer-00088	wrong	wrong	fold	witness	24949	22830	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	4817	1	1	0	0	0
+o31981	off	early	transfer-00100	wrong	wrong	fold	witness	92637	91323	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5769	1	1	0	0	0
+o31981	off	early	transfer-00101	checked	checked	scan	witness	75505	66166	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	19844	1	1	0	0	0
+o31981	off	early	transfer-00113	miss	wrong	tabulate	witness	146289	32479	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	20572	1	1	0	0	0
+o31981	off	early	transfer-00124	checked	checked	fold	witness	2221368	111095	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	50726	1	1	0	0	0
+o31981	off	early	shift-00005	checked	checked	tabulate	witness	315119	246874	(tabulate (length xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	39472	1	1	0	0	0
+o31981	off	early	shift-00008	checked	checked	fold	witness	278747	269258	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	35749	1	1	0	0	0
+o31981	off	early	shift-00027	checked	checked	hof	witness	247158	222324	(disc00201 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	71955	1	1	0	0	0
+o31981	off	early	shift-00048	checked	checked	leaf	witness	425824	435123	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	19479	1	1	0	0	0
+o31981	off	early	shift-00051	checked	checked	callback	witness	258228	209345	(disc00201 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	39230	1	1	0	0	0
+o31981	off	early	shift-00055	checked	checked	callback	witness	109168	127125	(disc00160 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	55076	1	1	0	0	0
+o31981	off	early	shift-00082	checked	miss	tabulate	nil	3809779	5000000	(tabulate (length xs) (lambda (v0) (* (+ v0 1) (at xs v0))))	nil	156250	0	0	1	0	0
+o31981	off	early	shift-00088	wrong	wrong	fold	witness	424945	424424	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7276	1	1	0	0	0
+o31981	off	early	shift-00101	checked	checked	scan	witness	219521	186224	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	39532	1	1	0	0	0
+o31981	off	types	transfer-00005	checked	checked	project	witness	78806	97376	(tabulate (disc00030 xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	53454	1	1	0	0	0
+o31981	off	types	transfer-00008	checked	checked	fold	witness	91145	89668	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	16866	1	1	0	0	0
+o31981	off	types	transfer-00027	checked	checked	callback	witness	103385	111763	(disc00201 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	55831	1	1	0	0	0
+o31981	off	types	transfer-00048	checked	checked	leaf	witness	115600	125132	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	18626	1	1	0	0	0
+o31981	off	types	transfer-00051	checked	checked	callback	witness	100318	113972	(disc00201 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	63712	1	1	0	0	0
+o31981	off	types	transfer-00055	checked	checked	callback	witness	72819	112256	(disc00160 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	58104	1	1	0	0	0
+o31981	off	types	transfer-00068	checked	checked	fold	witness	1019291	277464	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	10162	1	1	0	0	0
+o31981	off	types	transfer-00072	checked	checked	fold	witness	3401228	358210	(fold 0 (lambda (v0 v1) (if (= v0 v1) (disc00122 xs) v0)) xs)	(fold (disc00122 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	149203	1	1	0	0	0
+o31981	off	types	transfer-00088	wrong	wrong	fold	witness	24949	27468	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	9455	1	1	0	0	0
+o31981	off	types	transfer-00100	wrong	wrong	fold	witness	92637	95651	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	10097	1	1	0	0	0
+o31981	off	types	transfer-00101	checked	checked	scan	witness	75505	108361	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	62039	1	1	0	0	0
+o31981	off	types	transfer-00113	miss	wrong	tabulate	witness	146289	76928	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	65021	1	1	0	0	0
+o31981	off	types	transfer-00121	checked	checked	scan	witness	225308	137254	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	(scan 1 (lambda (v0 v1) (+ v0 (+ 1 (- v0 v1)))) (disc00024 xs))	96590	1	1	0	0	0
+o31981	off	types	transfer-00124	checked	checked	fold	witness	2221368	144584	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	84215	1	1	0	0	0
+o31981	off	types	shift-00005	checked	checked	tabulate	witness	315119	301137	(tabulate (length xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	93735	1	1	0	0	0
+o31981	off	types	shift-00008	checked	checked	fold	witness	278747	289407	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	55898	1	1	0	0	0
+o31981	off	types	shift-00027	checked	checked	hof	witness	247158	290234	(disc00201 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	139865	1	1	0	0	0
+o31981	off	types	shift-00048	checked	checked	leaf	witness	425824	449542	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	33898	1	1	0	0	0
+o31981	off	types	shift-00051	checked	checked	callback	witness	258228	263616	(disc00201 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	93501	1	1	0	0	0
+o31981	off	types	shift-00055	checked	checked	callback	witness	109168	191597	(disc00160 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	119548	1	1	0	0	0
+o31981	off	types	shift-00068	miss	checked	nil	witness	5000000	183511	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	18158	1	1	0	0	0
+o31981	off	types	shift-00082	checked	miss	tabulate	nil	3809779	5000000	(tabulate (length xs) (lambda (v0) (* (+ v0 1) (at xs v0))))	nil	156250	0	0	1	0	0
+o31981	off	types	shift-00088	wrong	wrong	fold	witness	424945	429423	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	12275	1	1	0	0	0
+o31981	off	types	shift-00101	checked	checked	scan	witness	219521	240632	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	93940	1	1	0	0	0
+o31981	early	types	transfer-00005	checked	checked	witness	witness	61781	97376	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	53454	1	1	0	0	0
+o31981	early	types	transfer-00006	wrong	wrong	witness	scan	79914	176753	(scan (disc00122 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(scan (disc00122 xs) (lambda (v0 v1) v0) xs)	156250	0	0	1	0	0
+o31981	early	types	transfer-00008	checked	checked	witness	witness	82931	89668	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	16866	1	1	0	0	0
+o31981	early	types	transfer-00027	checked	checked	witness	witness	75352	111763	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	55831	1	1	0	0	0
+o31981	early	types	transfer-00029	checked	checked	witness	scan	168938	254942	(scan (disc00122 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(scan (disc00122 xs) (lambda (v0 v1) v0) xs)	156250	0	0	1	0	0
+o31981	early	types	transfer-00048	checked	checked	witness	witness	114970	125132	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	18626	1	1	0	0	0
+o31981	early	types	transfer-00051	checked	checked	witness	witness	70477	113972	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	63712	1	1	0	0	0
+o31981	early	types	transfer-00055	checked	checked	witness	witness	73425	112256	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	58104	1	1	0	0	0
+o31981	early	types	transfer-00068	checked	checked	fold	witness	1175541	277464	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	10162	1	1	0	0	0
+o31981	early	types	transfer-00072	checked	checked	witness	witness	295747	358210	(fold (disc00122 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	(fold (disc00122 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	149203	1	1	0	0	0
+o31981	early	types	transfer-00076	checked	miss	witness	nil	153634	5000000	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	nil	156250	0	0	1	0	0
+o31981	early	types	transfer-00086	checked	checked	witness	tabulate	189429	282006	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	(tabulate (length xs) (lambda (v0) v0))	156250	0	0	1	0	0
+o31981	early	types	transfer-00088	wrong	wrong	witness	witness	22830	27468	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	9455	1	1	0	0	0
+o31981	early	types	transfer-00100	wrong	wrong	witness	witness	91323	95651	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	10097	1	1	0	0	0
+o31981	early	types	transfer-00101	checked	checked	witness	witness	66166	108361	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	62039	1	1	0	0	0
+o31981	early	types	transfer-00113	wrong	wrong	witness	witness	32479	76928	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00122 xs) 0) 0 1)))	65021	1	1	0	0	0
+o31981	early	types	transfer-00121	checked	checked	scan	witness	381558	137254	(scan 1 (lambda (v0 v1) (+ v0 (- v0 v1))) xs)	(scan 1 (lambda (v0 v1) (+ v0 (+ 1 (- v0 v1)))) (disc00024 xs))	96590	1	1	0	0	0
+o31981	early	types	transfer-00124	checked	checked	witness	witness	111095	144584	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	84215	1	1	0	0	0
+o31981	early	types	shift-00005	checked	checked	witness	witness	246874	301137	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	93735	1	1	0	0	0
+o31981	early	types	shift-00008	checked	checked	witness	witness	269258	289407	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	(fold 1 (lambda (v0 v1) (- v1 (disc00041 v0))) (disc00024 xs))	55898	1	1	0	0	0
+o31981	early	types	shift-00027	checked	checked	witness	witness	222324	290234	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	139865	1	1	0	0	0
+o31981	early	types	shift-00048	checked	checked	witness	witness	435123	449542	(+ (length xs) (disc00122 xs))	(+ (length xs) (disc00122 xs))	33898	1	1	0	0	0
+o31981	early	types	shift-00051	checked	checked	witness	witness	209345	263616	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	93501	1	1	0	0	0
+o31981	early	types	shift-00055	checked	checked	witness	witness	127125	191597	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	119548	1	1	0	0	0
+o31981	early	types	shift-00068	miss	checked	nil	witness	5000000	183511	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	18158	1	1	0	0	0
+o31981	early	types	shift-00088	wrong	wrong	witness	witness	424424	429423	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	12275	1	1	0	0	0
+o31981	early	types	shift-00101	checked	checked	witness	witness	186224	240632	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00122 xs))) xs)	93940	1	1	0	0	0
+l31981	off	early	transfer-00005	checked	checked	hof	witness	27357	37373	(disc01146 (lambda (v0 v1) v0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	11907	1	1	0	0	0
+l31981	off	early	transfer-00006	wrong	wrong	hof	witness	35883	41918	(disc01142 (lambda (v0 v1 v2) v0) xs)	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	21305	1	1	0	0	0
+l31981	off	early	transfer-00022	checked	checked	hof	witness	53826	107191	(disc01300 (lambda (v0 v1 v2) (+ v2 v1)) xs)	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	74576	1	1	0	0	0
+l31981	off	early	transfer-00027	checked	checked	hof	witness	69935	57761	(disc01139 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	12353	1	1	0	0	0
+l31981	off	early	transfer-00029	checked	checked	hof	witness	40995	42173	(disc01142 (lambda (v0 v1 v2) v0) xs)	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	16795	1	1	0	0	0
+l31981	off	early	transfer-00034	checked	checked	hof	witness	65018	40856	(disc01146 (lambda (v0 v1) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	13142	1	1	0	0	0
+l31981	off	early	transfer-00048	checked	checked	leaf	witness	42924	82948	(+ (length xs) (disc00124 xs))	(try (+ (length xs) (disc00124 xs)) 0)	39970	1	1	0	0	0
+l31981	off	early	transfer-00051	checked	checked	hof	witness	68826	55888	(disc01139 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	13214	1	1	0	0	0
+l31981	off	early	transfer-00055	checked	checked	hof	witness	181981	36484	(disc01139 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	12282	1	1	0	0	0
+l31981	off	early	transfer-00076	miss	checked	nil	witness	5000000	70476	nil	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	40540	1	1	0	0	0
+l31981	off	early	transfer-00079	checked	miss	hof	nil	3815623	5000000	(disc01104 (lambda (v0 v1 v2) (= v2 (* v2 (+ v0 v1)))) xs)	nil	156250	0	0	1	0	0
+l31981	off	early	transfer-00086	checked	checked	hof	witness	47305	77062	(disc01300 (lambda (v0 v1 v2) v2) xs)	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	49739	1	1	0	0	0
+l31981	off	early	transfer-00088	wrong	wrong	fold	witness	48033	46652	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5004	1	1	0	0	0
+l31981	off	early	transfer-00100	wrong	wrong	fold	witness	29450	28228	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5317	1	1	0	0	0
+l31981	off	early	transfer-00113	miss	wrong	tabulate	witness	105535	26067	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	13443	1	1	0	0	0
+l31981	off	early	shift-00005	checked	checked	hof	witness	63319	88551	(disc01146 (lambda (v0 v1) v0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	27315	1	1	0	0	0
+l31981	off	early	shift-00027	checked	checked	hof	witness	128556	133257	(disc01139 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	56186	1	1	0	0	0
+l31981	off	early	shift-00029	checked	checked	hof	witness	115202	166991	(disc01142 (lambda (v0 v1 v2) v0) xs)	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	83422	1	1	0	0	0
+l31981	off	early	shift-00034	checked	checked	hof	witness	157075	104761	(disc01146 (lambda (v0 v1) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	51992	1	1	0	0	0
+l31981	off	early	shift-00048	checked	checked	leaf	witness	72127	174402	(+ (length xs) (disc00124 xs))	(try (+ (length xs) (disc00124 xs)) 0)	102157	1	1	0	0	0
+l31981	off	early	shift-00051	checked	checked	hof	witness	107604	88787	(disc01139 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	27080	1	1	0	0	0
+l31981	off	early	shift-00055	checked	checked	hof	witness	554888	85876	(disc01139 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	40707	1	1	0	0	0
+l31981	off	early	shift-00076	miss	checked	nil	witness	5000000	204956	nil	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	97768	1	1	0	0	0
+l31981	off	early	shift-00088	wrong	wrong	fold	witness	73944	73421	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	6683	1	1	0	0	0
+l31981	off	types	transfer-00005	checked	checked	hof	witness	27357	64054	(disc01146 (lambda (v0 v1) v0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	38588	1	1	0	0	0
+l31981	off	types	transfer-00027	checked	checked	hof	witness	69935	86057	(disc01139 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	40649	1	1	0	0	0
+l31981	off	types	transfer-00029	checked	checked	hof	witness	40995	149418	(disc01142 (lambda (v0 v1 v2) v0) xs)	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	124040	1	1	0	0	0
+l31981	off	types	transfer-00034	checked	checked	hof	witness	65018	95970	(disc01146 (lambda (v0 v1) 1) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	68256	1	1	0	0	0
+l31981	off	types	transfer-00048	checked	checked	leaf	witness	42924	58454	(+ (length xs) (disc00124 xs))	(+ (length xs) (disc00124 xs))	17103	1	1	0	0	0
+l31981	off	types	transfer-00051	checked	checked	hof	witness	68826	88825	(disc01139 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	46151	1	1	0	0	0
+l31981	off	types	transfer-00055	checked	checked	hof	witness	181981	66199	(disc01139 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	41997	1	1	0	0	0
+l31981	off	types	transfer-00076	miss	checked	nil	witness	5000000	110014	nil	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	80078	1	1	0	0	0
+l31981	off	types	transfer-00079	checked	miss	hof	nil	3815623	5000000	(disc01104 (lambda (v0 v1 v2) (= v2 (* v2 (+ v0 v1)))) xs)	nil	156250	0	0	1	0	0
+l31981	off	types	transfer-00088	wrong	wrong	fold	witness	48033	50575	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	8927	1	1	0	0	0
+l31981	off	types	transfer-00100	wrong	wrong	fold	witness	29450	32321	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	9410	1	1	0	0	0
+l31981	off	types	transfer-00113	miss	wrong	tabulate	witness	105535	59009	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	46385	1	1	0	0	0
+l31981	off	types	transfer-00124	checked	checked	fold	witness	2060421	113449	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	85415	1	1	0	0	0
+l31981	off	types	shift-00005	checked	checked	hof	witness	63319	129307	(disc01146 (lambda (v0 v1) v0) xs)	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	68071	1	1	0	0	0
+l31981	off	types	shift-00027	checked	checked	hof	witness	128556	185093	(disc01139 (lambda (v0 v1) (< v0 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	108022	1	1	0	0	0
+l31981	off	types	shift-00029	checked	checked	hof	hof	115202	255905	(disc01142 (lambda (v0 v1 v2) v0) xs)	(disc01142 (lambda (v0 v1 v2) v0) xs)	78981	1	1	0	0	0
+l31981	off	types	shift-00039	checked	checked	where	where	685304	792015	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	75994	1	1	0	0	0
+l31981	off	types	shift-00048	checked	checked	leaf	witness	72127	100204	(+ (length xs) (disc00124 xs))	(+ (length xs) (disc00124 xs))	29586	1	1	0	0	0
+l31981	off	types	shift-00051	checked	checked	hof	witness	107604	129632	(disc01139 (lambda (v0 v1) (< 0 v0)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	67925	1	1	0	0	0
+l31981	off	types	shift-00055	checked	checked	hof	witness	554888	134264	(disc01139 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	89095	1	1	0	0	0
+l31981	off	types	shift-00088	wrong	wrong	fold	witness	73944	78274	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	11536	1	1	0	0	0
+l31981	off	types	shift-00123	checked	checked	hof	hof	199376	344129	(disc01139 (lambda (v0 v1) (= v0 0)) xs)	(disc01139 (lambda (v0 v1) (= v0 0)) xs)	119173	1	1	0	0	0
+l31981	early	types	transfer-00005	checked	checked	witness	witness	37373	64054	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	38588	1	1	0	0	0
+l31981	early	types	transfer-00006	wrong	wrong	witness	hof	41918	192133	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(disc01142 (lambda (v0 v1 v2) v0) xs)	156250	0	0	1	0	0
+l31981	early	types	transfer-00022	checked	checked	witness	hof	107191	210076	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	(disc01300 (lambda (v0 v1 v2) (+ v2 v1)) xs)	156250	0	0	1	0	0
+l31981	early	types	transfer-00027	checked	checked	witness	witness	57761	86057	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	40649	1	1	0	0	0
+l31981	early	types	transfer-00029	checked	checked	witness	witness	42173	149418	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	124040	1	1	0	0	0
+l31981	early	types	transfer-00034	checked	checked	witness	witness	40856	95970	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	68256	1	1	0	0	0
+l31981	early	types	transfer-00048	checked	checked	witness	witness	82948	58454	(try (+ (length xs) (disc00124 xs)) 0)	(+ (length xs) (disc00124 xs))	17103	1	1	0	0	0
+l31981	early	types	transfer-00051	checked	checked	witness	witness	55888	88825	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	46151	1	1	0	0	0
+l31981	early	types	transfer-00055	checked	checked	witness	witness	36484	66199	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	41997	1	1	0	0	0
+l31981	early	types	transfer-00076	checked	checked	witness	witness	70476	110014	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	80078	1	1	0	0	0
+l31981	early	types	transfer-00086	checked	checked	witness	hof	77062	203555	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	(disc01300 (lambda (v0 v1 v2) v2) xs)	156250	0	0	1	0	0
+l31981	early	types	transfer-00088	wrong	wrong	witness	witness	46652	50575	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	8927	1	1	0	0	0
+l31981	early	types	transfer-00100	wrong	wrong	witness	witness	28228	32321	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	9410	1	1	0	0	0
+l31981	early	types	transfer-00113	wrong	wrong	witness	witness	26067	59009	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00124 xs) 0) 0 1)))	46385	1	1	0	0	0
+l31981	early	types	transfer-00124	checked	checked	fold	witness	2216671	113449	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	85415	1	1	0	0	0
+l31981	early	types	shift-00005	checked	checked	witness	witness	88551	129307	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	68071	1	1	0	0	0
+l31981	early	types	shift-00027	checked	checked	witness	witness	133257	185093	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	108022	1	1	0	0	0
+l31981	early	types	shift-00029	checked	checked	witness	hof	166991	255905	(scan (disc00124 xs) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(disc01142 (lambda (v0 v1 v2) v0) xs)	78981	1	1	0	0	0
+l31981	early	types	shift-00034	checked	checked	witness	hof	104761	313325	(scan 1 (lambda (v0 v1) (if (= v0 1) v0 v1)) xs)	(disc01146 (lambda (v0 v1) 1) xs)	156250	0	0	1	0	0
+l31981	early	types	shift-00039	checked	checked	where	where	841554	792015	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	75994	1	1	0	0	0
+l31981	early	types	shift-00048	checked	checked	witness	witness	174402	100204	(try (+ (length xs) (disc00124 xs)) 0)	(+ (length xs) (disc00124 xs))	29586	1	1	0	0	0
+l31981	early	types	shift-00051	checked	checked	witness	witness	88787	129632	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	67925	1	1	0	0	0
+l31981	early	types	shift-00055	checked	checked	witness	witness	85876	134264	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	89095	1	1	0	0	0
+l31981	early	types	shift-00076	checked	miss	witness	nil	204956	5000000	(fold (length xs) (lambda (v0 v1) (+ v0 (- v0 v1))) (tabulate 1 (lambda (v0) (disc00043 xs))))	nil	156250	0	0	1	0	0
+l31981	early	types	shift-00088	wrong	wrong	witness	witness	73421	78274	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	11536	1	1	0	0	0
+l31981	early	types	shift-00123	checked	checked	hof	hof	355626	344129	(disc01139 (lambda (v0 v1) (= v0 0)) xs)	(disc01139 (lambda (v0 v1) (= v0 0)) xs)	119173	1	1	0	0	0
+f31981	off	early	transfer-00005	checked	checked	project	witness	50502	33995	(tabulate (disc00030 xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	12891	1	1	0	0	0
+f31981	off	early	transfer-00006	wrong	wrong	tabulate	witness	21568	86488	(tabulate (length xs) (lambda (v0) (at xs 0)))	(scan (at xs 0) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	71118	1	1	0	0	0
+f31981	off	early	transfer-00022	checked	checked	tabulate	witness	204116	126601	(tabulate (length xs) (lambda (v0) (+ v0 (disc00030 xs))))	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	107142	1	1	0	0	0
+f31981	off	early	transfer-00027	checked	checked	callback	witness	38719	31301	(disc00205 (lambda (v0 v1 v2) (< v1 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	13554	1	1	0	0	0
+f31981	off	early	transfer-00029	checked	checked	tabulate	witness	61285	171151	(tabulate (length xs) (lambda (v0) (at xs 0)))	(scan (at xs 0) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	116264	1	1	0	0	0
+f31981	off	early	transfer-00037	checked	checked	scan	witness	178699	60284	(scan (at xs 0) (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	(scan (at xs 0) (lambda (v0 v1) (- (- v0 1) v1)) xs)	47653	1	1	0	0	0
+f31981	off	early	transfer-00048	checked	checked	callback	witness	47488	45001	(disc00335 (lambda (v0 v1) (+ v0 1)) xs)	(try (+ (length xs) (at xs 0)) 0)	24937	1	1	0	0	0
+f31981	off	early	transfer-00051	checked	checked	callback	witness	40324	32469	(disc00205 (lambda (v0 v1 v2) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	14564	1	1	0	0	0
+f31981	off	early	transfer-00055	checked	checked	callback	witness	46171	36414	(disc00205 (lambda (v0 v1 v2) (< 0 v2)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	12021	1	1	0	0	0
+f31981	off	early	transfer-00072	wrong	checked	leaf	witness	3767494	86456	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold (at xs 0) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	39219	1	1	0	0	0
+f31981	off	early	transfer-00076	miss	checked	nil	witness	5000000	49756	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	27531	1	1	0	0	0
+f31981	off	early	transfer-00084	checked	checked	leaf	witness	21647	156795	(* (disc00040 xs) -1)	(try (- 0 (at xs (- (length xs) 1))) 0)	140357	1	1	0	0	0
+f31981	off	early	transfer-00086	checked	checked	project	witness	59039	75397	(tabulate (disc00030 xs) (lambda (v0) v0))	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	63048	1	1	0	0	0
+f31981	off	early	transfer-00088	wrong	wrong	leaf	witness	10445	9773	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	3138	1	1	0	0	0
+f31981	off	early	transfer-00100	wrong	wrong	leaf	witness	24000	23982	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	3488	1	1	0	0	0
+f31981	off	early	transfer-00101	checked	checked	scan	witness	156460	27111	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	14027	1	1	0	0	0
+f31981	off	early	transfer-00104	wrong	wrong	leaf	witness	33801	157531	(+ (length xs) (disc00040 xs))	(try (+ (length xs) (at xs (- (length xs) 1))) 0)	140166	1	1	0	0	0
+f31981	off	early	shift-00005	checked	checked	tabulate	witness	125892	66485	(tabulate (length xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	29203	1	1	0	0	0
+f31981	off	early	shift-00027	checked	checked	callback	witness	75624	63999	(disc00205 (lambda (v0 v1 v2) (< v1 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	33143	1	1	0	0	0
+f31981	off	early	shift-00048	checked	checked	callback	witness	105751	100665	(disc00335 (lambda (v0 v1) (+ v0 1)) xs)	(try (+ (length xs) (at xs 0)) 0)	63354	1	1	0	0	0
+f31981	off	early	shift-00051	checked	checked	callback	witness	65078	60328	(disc00205 (lambda (v0 v1 v2) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	28988	1	1	0	0	0
+f31981	off	early	shift-00055	checked	checked	callback	witness	52286	50061	(disc00205 (lambda (v0 v1 v2) (< 0 v2)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	28661	1	1	0	0	0
+f31981	off	early	shift-00064	wrong	wrong	leaf	witness	21360	24379	(at xs 0)	(try (at xs 0) 0)	9148	1	1	0	0	0
+f31981	off	early	shift-00076	miss	checked	nil	witness	5000000	98891	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	78368	1	1	0	0	0
+f31981	off	early	shift-00088	wrong	wrong	leaf	witness	59224	56352	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	4586	1	1	0	0	0
+f31981	off	early	shift-00101	checked	checked	scan	witness	393473	62935	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	28941	1	1	0	0	0
+f31981	off	types	transfer-00005	checked	checked	project	witness	50502	63331	(tabulate (disc00030 xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	42227	1	1	0	0	0
+f31981	off	types	transfer-00027	checked	checked	callback	witness	38719	60883	(disc00205 (lambda (v0 v1 v2) (< v1 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	43136	1	1	0	0	0
+f31981	off	types	transfer-00048	checked	checked	callback	witness	47488	76540	(disc00335 (lambda (v0 v1) (+ v0 1)) xs)	(try (+ (length xs) (at xs 0)) 0)	56476	1	1	0	0	0
+f31981	off	types	transfer-00051	checked	checked	callback	witness	40324	68008	(disc00205 (lambda (v0 v1 v2) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	50103	1	1	0	0	0
+f31981	off	types	transfer-00055	checked	checked	callback	witness	46171	66759	(disc00205 (lambda (v0 v1 v2) (< 0 v2)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	42366	1	1	0	0	0
+f31981	off	types	transfer-00072	wrong	checked	leaf	witness	3767494	85445	(if (= 0 (try (at xs (+ 1 1)) 1)) (at xs 0) (try (/ 0 (at xs 1)) (at xs 0)))	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (at xs 0))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (= (at xs v1) 0))))))))	31895	1	1	0	0	0
+f31981	off	types	transfer-00076	miss	checked	nil	witness	5000000	93899	nil	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	71674	1	1	0	0	0
+f31981	off	types	transfer-00088	wrong	wrong	leaf	witness	10445	12538	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	5903	1	1	0	0	0
+f31981	off	types	transfer-00100	wrong	wrong	leaf	witness	24000	27315	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	6821	1	1	0	0	0
+f31981	off	types	transfer-00101	checked	checked	scan	witness	156460	61606	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	48522	1	1	0	0	0
+f31981	off	types	transfer-00124	checked	checked	fold	witness	3547015	58112	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	44947	1	1	0	0	0
+f31981	off	types	shift-00005	checked	checked	tabulate	witness	125892	109868	(tabulate (length xs) (lambda (v0) 0))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	72586	1	1	0	0	0
+f31981	off	types	shift-00027	checked	checked	callback	witness	75624	110444	(disc00205 (lambda (v0 v1 v2) (< v1 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	79588	1	1	0	0	0
+f31981	off	types	shift-00029	checked	checked	tabulate	tabulate	66874	201552	(tabulate (length xs) (lambda (v0) (at xs 0)))	(tabulate (length xs) (lambda (v0) (at xs 0)))	82929	1	1	0	0	0
+f31981	off	types	shift-00051	checked	checked	callback	witness	65078	103596	(disc00205 (lambda (v0 v1 v2) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	72256	1	1	0	0	0
+f31981	off	types	shift-00055	checked	checked	callback	witness	52286	93196	(disc00205 (lambda (v0 v1 v2) (< 0 v2)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	71796	1	1	0	0	0
+f31981	off	types	shift-00064	wrong	wrong	leaf	leaf	21360	77271	(at xs 0)	(at xs 0)	29210	1	1	0	0	0
+f31981	off	types	shift-00072	miss	checked	nil	witness	5000000	165741	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (at xs 0))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (= (at xs v1) 0))))))))	54199	1	1	0	0	0
+f31981	off	types	shift-00088	wrong	wrong	leaf	witness	59224	60331	(disc00040 xs)	(fold 0 (lambda (v0 v1) v1) xs)	8565	1	1	0	0	0
+f31981	off	types	shift-00101	checked	checked	scan	witness	393473	106377	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	72383	1	1	0	0	0
+f31981	off	types	shift-00123	checked	checked	callback	callback	95921	246314	(disc00205 (lambda (v0 v1 v2) (= v1 0)) xs)	(disc00205 (lambda (v0 v1 v2) (= v1 0)) xs)	124813	1	1	0	0	0
+f31981	early	types	transfer-00005	checked	checked	witness	witness	33995	63331	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	42227	1	1	0	0	0
+f31981	early	types	transfer-00006	wrong	wrong	witness	tabulate	86488	177818	(scan (at xs 0) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(tabulate (length xs) (lambda (v0) (at xs 0)))	156250	0	0	1	0	0
+f31981	early	types	transfer-00022	checked	checked	witness	tabulate	126601	360366	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	(tabulate (length xs) (lambda (v0) (+ v0 (disc00030 xs))))	156250	0	0	1	0	0
+f31981	early	types	transfer-00027	checked	checked	witness	witness	31301	60883	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	43136	1	1	0	0	0
+f31981	early	types	transfer-00029	checked	checked	witness	tabulate	171151	217535	(scan (at xs 0) (lambda (v0 v1) (if (= v1 1) (at xs 0) v0)) xs)	(tabulate (length xs) (lambda (v0) (at xs 0)))	156250	0	0	1	0	0
+f31981	early	types	transfer-00037	checked	checked	witness	scan	60284	334949	(scan (at xs 0) (lambda (v0 v1) (- (- v0 1) v1)) xs)	(scan (at xs 0) (lambda (v0 v1) (+ (- v0 v1) -1)) xs)	156250	0	0	1	0	0
+f31981	early	types	transfer-00048	checked	checked	witness	witness	45001	76540	(try (+ (length xs) (at xs 0)) 0)	(try (+ (length xs) (at xs 0)) 0)	56476	1	1	0	0	0
+f31981	early	types	transfer-00051	checked	checked	witness	witness	32469	68008	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	50103	1	1	0	0	0
+f31981	early	types	transfer-00055	checked	checked	witness	witness	36414	66759	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	42366	1	1	0	0	0
+f31981	early	types	transfer-00072	checked	checked	witness	witness	86456	85445	(fold (at xs 0) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (at xs 0))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (= (at xs v1) 0))))))))	31895	1	1	0	0	0
+f31981	early	types	transfer-00076	checked	checked	witness	witness	49756	93899	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	71674	1	1	0	0	0
+f31981	early	types	transfer-00084	checked	checked	witness	leaf	156795	177897	(try (- 0 (at xs (- (length xs) 1))) 0)	(* (disc00040 xs) -1)	156250	0	0	1	0	0
+f31981	early	types	transfer-00086	checked	checked	witness	project	75397	215289	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	(tabulate (disc00030 xs) (lambda (v0) v0))	156250	0	0	1	0	0
+f31981	early	types	transfer-00088	wrong	wrong	witness	witness	9773	12538	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	5903	1	1	0	0	0
+f31981	early	types	transfer-00100	wrong	wrong	witness	witness	23982	27315	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	6821	1	1	0	0	0
+f31981	early	types	transfer-00101	checked	checked	witness	witness	27111	61606	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	48522	1	1	0	0	0
+f31981	early	types	transfer-00104	wrong	wrong	witness	leaf	157531	190051	(try (+ (length xs) (at xs (- (length xs) 1))) 0)	(+ (length xs) (disc00040 xs))	156250	0	0	1	0	0
+f31981	early	types	transfer-00124	checked	checked	fold	witness	3630023	58112	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	44947	1	1	0	0	0
+f31981	early	types	shift-00005	checked	checked	witness	witness	66485	109868	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	(tabulate (length xs) (lambda (v0) (- (at xs v0) (at xs v0))))	72586	1	1	0	0	0
+f31981	early	types	shift-00027	checked	checked	witness	witness	63999	110444	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	79588	1	1	0	0	0
+f31981	early	types	shift-00029	checked	checked	tabulate	tabulate	223124	201552	(tabulate (length xs) (lambda (v0) (at xs 0)))	(tabulate (length xs) (lambda (v0) (at xs 0)))	82929	1	1	0	0	0
+f31981	early	types	shift-00048	checked	checked	witness	callback	100665	262001	(try (+ (length xs) (at xs 0)) 0)	(disc00335 (lambda (v0 v1) (+ v0 1)) xs)	156250	0	0	1	0	0
+f31981	early	types	shift-00051	checked	checked	witness	witness	60328	103596	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	72256	1	1	0	0	0
+f31981	early	types	shift-00055	checked	checked	witness	witness	50061	93196	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	71796	1	1	0	0	0
+f31981	early	types	shift-00064	wrong	wrong	witness	leaf	24379	77271	(try (at xs 0) 0)	(at xs 0)	29210	1	1	0	0	0
+f31981	early	types	shift-00072	miss	checked	nil	witness	5000000	165741	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) 0 (at xs 0))) (where 1 (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (= (at xs v1) 0))))))))	54199	1	1	0	0	0
+f31981	early	types	shift-00076	checked	miss	witness	nil	98891	5000000	(fold (+ (length xs) (length xs)) (lambda (v0 v1) (- v0 v1)) xs)	nil	156250	0	0	1	0	0
+f31981	early	types	shift-00088	wrong	wrong	witness	witness	56352	60331	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	8565	1	1	0	0	0
+f31981	early	types	shift-00101	checked	checked	witness	witness	62935	106377	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	(scan 0 (lambda (v0 v1) (- v0 (at xs 0))) xs)	72383	1	1	0	0	0
+f31981	early	types	shift-00123	checked	checked	callback	callback	252171	246314	(disc00205 (lambda (v0 v1 v2) (= v1 0)) xs)	(disc00205 (lambda (v0 v1 v2) (= v1 0)) xs)	124813	1	1	0	0	0
+o36913	off	early	transfer-00001	checked	checked	scan	witness	645905	30279	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	19427	1	1	0	0	0
+o36913	off	early	transfer-00005	checked	checked	tabulate	witness	10082	32433	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	17761	1	1	0	0	0
+o36913	off	early	transfer-00006	wrong	wrong	scan	witness	12506	48909	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	29982	1	1	0	0	0
+o36913	off	early	transfer-00008	checked	checked	fold	witness	128860	7939	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	3279	1	1	0	0	0
+o36913	off	early	transfer-00022	checked	checked	tabulate	witness	23981	106734	(tabulate (length xs) (lambda (v0) (+ v0 (length xs))))	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	96042	1	1	0	0	0
+o36913	off	early	transfer-00027	checked	checked	callback	witness	82340	17129	(disc00157 (lambda (v0 v1) (< (at v0 v1) 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	10186	1	1	0	0	0
+o36913	off	early	transfer-00029	checked	checked	scan	witness	12608	50040	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	31205	1	1	0	0	0
+o36913	off	early	transfer-00034	checked	checked	project	witness	42739	26466	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	17791	1	1	0	0	0
+o36913	off	early	transfer-00048	checked	checked	leaf	witness	15268	16580	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	8825	1	1	0	0	0
+o36913	off	early	transfer-00051	checked	checked	callback	witness	84190	17980	(disc00157 (lambda (v0 v1) (< 0 (at v0 v1))) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	10534	1	1	0	0	0
+o36913	off	early	transfer-00055	checked	checked	callback	witness	22768	13490	(disc00157 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	8829	1	1	0	0	0
+o36913	off	early	transfer-00072	wrong	checked	leaf	witness	3761957	35494	(if (= 0 (try (at xs (+ 1 1)) 1)) (disc00043 xs) (try (/ 0 (at xs 1)) (disc00043 xs)))	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	19223	1	1	0	0	0
+o36913	off	early	transfer-00086	checked	checked	tabulate	witness	41788	82663	(tabulate (length xs) (lambda (v0) v0))	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	76376	1	1	0	0	0
+o36913	off	early	transfer-00088	wrong	wrong	callback	witness	11671	6185	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	3036	1	1	0	0	0
+o36913	off	early	transfer-00100	wrong	wrong	callback	witness	10332	6066	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	3390	1	1	0	0	0
+o36913	off	early	transfer-00101	checked	checked	scan	witness	35334	21799	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	11539	1	1	0	0	0
+o36913	off	early	transfer-00104	wrong	wrong	callback	witness	52628	9336	(disc00538 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	3581	1	1	0	0	0
+o36913	off	early	transfer-00113	miss	wrong	tabulate	witness	84703	25135	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	15041	1	1	0	0	0
+o36913	off	early	shift-00001	miss	checked	scan	witness	1375401	118204	(scan (length xs) (lambda (v0 v1) (if (< 0 (disc00043 xs)) v1 v0)) xs)	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	95187	1	1	0	0	0
+o36913	off	early	shift-00005	checked	checked	tabulate	witness	18126	78044	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	48061	1	1	0	0	0
+o36913	off	early	shift-00008	checked	checked	fold	witness	124759	15025	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	4917	1	1	0	0	0
+o36913	off	early	shift-00024	wrong	wrong	callback	witness	115281	113584	(disc00538 (lambda (v0 v1) (- v1 (length xs))) xs)	(try (- (at xs (- (length xs) 1)) (length xs)) 0)	106387	1	1	0	0	0
+o36913	off	early	shift-00027	checked	checked	callback	witness	187876	46468	(disc00157 (lambda (v0 v1) (< (at v0 v1) 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	27114	1	1	0	0	0
+o36913	off	early	shift-00034	checked	checked	tabulate	witness	112409	94337	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	77913	1	1	0	0	0
+o36913	off	early	shift-00048	checked	checked	leaf	witness	14021	31532	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	25594	1	1	0	0	0
+o36913	off	early	shift-00051	checked	checked	callback	witness	174986	37605	(disc00157 (lambda (v0 v1) (< 0 (at v0 v1))) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	23552	1	1	0	0	0
+o36913	off	early	shift-00055	checked	checked	callback	witness	41806	32623	(disc00157 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	23208	1	1	0	0	0
+o36913	off	early	shift-00072	miss	checked	nil	witness	5000000	84676	nil	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	53372	1	1	0	0	0
+o36913	off	early	shift-00088	wrong	wrong	callback	witness	24599	11226	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	4406	1	1	0	0	0
+o36913	off	early	shift-00101	checked	checked	scan	witness	78224	48953	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	29211	1	1	0	0	0
+o36913	off	early	shift-00104	wrong	wrong	callback	witness	141692	18637	(disc00538 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	5205	1	1	0	0	0
+o36913	off	types	transfer-00001	checked	checked	scan	witness	645905	106091	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	95239	1	1	0	0	0
+o36913	off	types	transfer-00005	checked	checked	tabulate	witness	10082	94136	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	79464	1	1	0	0	0
+o36913	off	types	transfer-00008	checked	checked	fold	witness	128860	12043	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	7383	1	1	0	0	0
+o36913	off	types	transfer-00027	checked	checked	callback	witness	82340	36880	(disc00157 (lambda (v0 v1) (< (at v0 v1) 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	29937	1	1	0	0	0
+o36913	off	types	transfer-00034	checked	checked	project	witness	42739	134123	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	125448	1	1	0	0	0
+o36913	off	types	transfer-00048	checked	checked	leaf	witness	15268	35376	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	27621	1	1	0	0	0
+o36913	off	types	transfer-00051	checked	checked	callback	witness	84190	40696	(disc00157 (lambda (v0 v1) (< 0 (at v0 v1))) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	33250	1	1	0	0	0
+o36913	off	types	transfer-00055	checked	checked	callback	witness	22768	33834	(disc00157 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	29173	1	1	0	0	0
+o36913	off	types	transfer-00068	checked	checked	fold	witness	2883402	23139	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	8429	1	1	0	0	0
+o36913	off	types	transfer-00072	wrong	checked	leaf	witness	3761957	78253	(if (= 0 (try (at xs (+ 1 1)) 1)) (disc00043 xs) (try (/ 0 (at xs 1)) (disc00043 xs)))	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	61982	1	1	0	0	0
+o36913	off	types	transfer-00088	wrong	wrong	callback	witness	11671	10750	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7601	1	1	0	0	0
+o36913	off	types	transfer-00100	wrong	wrong	callback	witness	10332	10626	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7950	1	1	0	0	0
+o36913	off	types	transfer-00101	checked	checked	scan	witness	35334	58624	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	48364	1	1	0	0	0
+o36913	off	types	transfer-00104	wrong	wrong	callback	witness	52628	13332	(disc00538 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	7577	1	1	0	0	0
+o36913	off	types	transfer-00113	miss	wrong	tabulate	witness	84703	96138	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	86044	1	1	0	0	0
+o36913	off	types	transfer-00124	miss	checked	nil	witness	5000000	43154	nil	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	36658	1	1	0	0	0
+o36913	off	types	shift-00005	checked	checked	tabulate	witness	18126	186168	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	156185	1	1	0	0	0
+o36913	off	types	shift-00008	checked	checked	fold	witness	124759	21208	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	11100	1	1	0	0	0
+o36913	off	types	shift-00027	checked	checked	callback	witness	187876	74955	(disc00157 (lambda (v0 v1) (< (at v0 v1) 0)) xs)	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	55601	1	1	0	0	0
+o36913	off	types	shift-00048	checked	checked	leaf	witness	14021	88537	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	82599	1	1	0	0	0
+o36913	off	types	shift-00051	checked	checked	callback	witness	174986	63762	(disc00157 (lambda (v0 v1) (< 0 (at v0 v1))) xs)	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	49709	1	1	0	0	0
+o36913	off	types	shift-00055	checked	checked	callback	witness	41806	58852	(disc00157 (lambda (v0 v1) (< 0 v1)) xs)	(where (length xs) (lambda (v0) (< 0 v0)))	49437	1	1	0	0	0
+o36913	off	types	shift-00068	miss	checked	nil	witness	5000000	31954	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	14755	1	1	0	0	0
+o36913	off	types	shift-00088	wrong	wrong	callback	witness	24599	16839	(disc00538 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	10019	1	1	0	0	0
+o36913	off	types	shift-00101	checked	checked	scan	witness	78224	113464	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	93722	1	1	0	0	0
+o36913	off	types	shift-00104	wrong	wrong	callback	witness	141692	24222	(disc00538 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	10790	1	1	0	0	0
+o36913	early	types	transfer-00001	checked	checked	witness	witness	30279	106091	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	95239	1	1	0	0	0
+o36913	early	types	transfer-00005	checked	checked	witness	witness	32433	94136	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	79464	1	1	0	0	0
+o36913	early	types	transfer-00006	wrong	wrong	witness	scan	48909	168743	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	156237	0	0	1	0	0
+o36913	early	types	transfer-00008	checked	checked	witness	witness	7939	12043	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	7383	1	1	0	0	0
+o36913	early	types	transfer-00022	checked	checked	witness	tabulate	106734	180218	(scan (fold 0 (lambda (v0 v1) (- (length xs) 1)) xs) (lambda (v0 v1) (+ v0 1)) xs)	(tabulate (length xs) (lambda (v0) (+ v0 (length xs))))	156237	0	0	1	0	0
+o36913	early	types	transfer-00027	checked	checked	witness	witness	17129	36880	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	29937	1	1	0	0	0
+o36913	early	types	transfer-00029	checked	checked	witness	scan	50040	168845	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	156237	0	0	1	0	0
+o36913	early	types	transfer-00034	checked	checked	witness	witness	26466	134123	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	125448	1	1	0	0	0
+o36913	early	types	transfer-00048	checked	checked	witness	witness	16580	35376	(try (+ (length xs) (disc00043 xs)) 0)	(try (+ (length xs) (disc00043 xs)) 0)	27621	1	1	0	0	0
+o36913	early	types	transfer-00051	checked	checked	witness	witness	17980	40696	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	33250	1	1	0	0	0
+o36913	early	types	transfer-00055	checked	checked	witness	witness	13490	33834	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	29173	1	1	0	0	0
+o36913	early	types	transfer-00068	checked	checked	fold	witness	3010355	23139	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	8429	1	1	0	0	0
+o36913	early	types	transfer-00072	checked	checked	witness	witness	35494	78253	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	61982	1	1	0	0	0
+o36913	early	types	transfer-00086	checked	checked	witness	tabulate	82663	198025	(scan (- 0 1) (lambda (v0 v1) (+ v0 1)) xs)	(tabulate (length xs) (lambda (v0) v0))	156237	0	0	1	0	0
+o36913	early	types	transfer-00088	wrong	wrong	witness	witness	6185	10750	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7601	1	1	0	0	0
+o36913	early	types	transfer-00100	wrong	wrong	witness	witness	6066	10626	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7950	1	1	0	0	0
+o36913	early	types	transfer-00101	checked	checked	witness	witness	21799	58624	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	48364	1	1	0	0	0
+o36913	early	types	transfer-00104	wrong	wrong	witness	witness	9336	13332	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	7577	1	1	0	0	0
+o36913	early	types	transfer-00113	wrong	wrong	witness	witness	25135	96138	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	86044	1	1	0	0	0
+o36913	early	types	transfer-00124	miss	checked	nil	witness	5000000	43154	nil	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	36658	1	1	0	0	0
+o36913	early	types	shift-00001	checked	miss	witness	scan	118204	1531638	(scan (length xs) (lambda (v0 v1) (if (< (disc00043 xs) 0) v0 v1)) xs)	(scan (length xs) (lambda (v0 v1) (if (< 0 (disc00043 xs)) v1 v0)) xs)	156237	0	0	1	0	0
+o36913	early	types	shift-00005	checked	checked	witness	witness	78044	186168	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	(scan 0 (lambda (v0 v1) (if (< v1 (disc00043 xs)) 0 v0)) xs)	156185	1	1	0	0	0
+o36913	early	types	shift-00008	checked	checked	witness	witness	15025	21208	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	11100	1	1	0	0	0
+o36913	early	types	shift-00024	wrong	wrong	witness	callback	113584	271531	(try (- (at xs (- (length xs) 1)) (length xs)) 0)	(disc00538 (lambda (v0 v1) (- v1 (length xs))) xs)	156250	0	0	2	0	0
+o36913	early	types	shift-00027	checked	checked	witness	witness	46468	74955	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	55601	1	1	0	0	0
+o36913	early	types	shift-00034	checked	checked	witness	tabulate	94337	268646	(scan 1 (lambda (v0 v1) (if (= v0 0) v1 v0)) xs)	(tabulate (length xs) (lambda (v0) 1))	156237	0	0	1	0	0
+o36913	early	types	shift-00048	checked	checked	witness	witness	31532	88537	(try (+ (length xs) (disc00043 xs)) 0)	(try (+ (length xs) (disc00043 xs)) 0)	82599	1	1	0	0	0
+o36913	early	types	shift-00051	checked	checked	witness	witness	37605	63762	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	49709	1	1	0	0	0
+o36913	early	types	shift-00055	checked	checked	witness	witness	32623	58852	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	49437	1	1	0	0	0
+o36913	early	types	shift-00068	miss	checked	nil	witness	5000000	31954	nil	(fold 0 (lambda (v0 v1) (+ v1 (- (length xs) v0))) xs)	14755	1	1	0	0	0
+o36913	early	types	shift-00072	checked	miss	witness	nil	84676	5000000	(fold (disc00043 xs) (lambda (v0 v1) v1) (where 1 (lambda (v0) (< (length (where (length xs) (lambda (v1) (= (at xs v1) 0)))) 1))))	nil	156250	0	0	2	0	0
+o36913	early	types	shift-00088	wrong	wrong	witness	witness	11226	16839	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	10019	1	1	0	0	0
+o36913	early	types	shift-00101	checked	checked	witness	witness	48953	113464	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	(scan 0 (lambda (v0 v1) (- v0 (disc00043 xs))) xs)	93722	1	1	0	0	0
+o36913	early	types	shift-00104	wrong	wrong	witness	witness	18637	24222	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	10790	1	1	0	0	0
+f36913	off	early	transfer-00005	checked	checked	tabulate	witness	20851	35885	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	22543	1	1	0	0	0
+f36913	off	early	transfer-00006	wrong	wrong	scan	witness	17381	79678	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	58021	1	1	0	0	0
+f36913	off	early	transfer-00008	checked	checked	fold	witness	70055	44324	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	4497	1	1	0	0	0
+f36913	off	early	transfer-00027	checked	checked	where	witness	69671	22328	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	12313	1	1	0	0	0
+f36913	off	early	transfer-00029	checked	checked	scan	witness	18334	65502	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	44594	1	1	0	0	0
+f36913	off	early	transfer-00034	checked	checked	project	witness	56198	44454	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	23608	1	1	0	0	0
+f36913	off	early	transfer-00048	checked	checked	leaf	witness	72415	71125	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	15339	1	1	0	0	0
+f36913	off	early	transfer-00051	checked	checked	where	witness	67089	23147	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	12446	1	1	0	0	0
+f36913	off	early	transfer-00055	checked	checked	where	witness	201080	17268	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	10545	1	1	0	0	0
+f36913	off	early	transfer-00088	wrong	wrong	index	witness	19058	16539	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	4091	1	1	0	0	0
+f36913	off	early	transfer-00100	wrong	wrong	index	witness	35708	33683	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	4638	1	1	0	0	0
+f36913	off	early	transfer-00104	wrong	wrong	fold	witness	68301	20242	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	4773	1	1	0	0	0
+f36913	off	early	transfer-00113	miss	wrong	tabulate	witness	81883	31086	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	19189	1	1	0	0	0
+f36913	off	early	transfer-00124	checked	checked	fold	witness	1096612	56241	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	32267	1	1	0	0	0
+f36913	off	early	shift-00005	checked	checked	tabulate	witness	51028	84418	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	57617	1	1	0	0	0
+f36913	off	early	shift-00008	checked	checked	fold	witness	107585	48686	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	6951	1	1	0	0	0
+f36913	off	early	shift-00024	wrong	wrong	fold	witness	253219	60765	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	6301	1	1	0	0	0
+f36913	off	early	shift-00027	checked	checked	where	witness	159632	54950	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	30475	1	1	0	0	0
+f36913	off	early	shift-00034	checked	checked	tabulate	witness	134688	106606	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	66456	1	1	0	0	0
+f36913	off	early	shift-00048	checked	checked	leaf	witness	174610	175629	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	48423	1	1	0	0	0
+f36913	off	early	shift-00051	checked	checked	where	witness	130178	46981	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	26648	1	1	0	0	0
+f36913	off	early	shift-00055	checked	checked	where	witness	650843	40829	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	26317	1	1	0	0	0
+f36913	off	early	shift-00088	wrong	wrong	index	witness	131645	127544	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	6196	1	1	0	0	0
+f36913	off	early	shift-00104	wrong	wrong	fold	witness	385568	146387	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	6990	1	1	0	0	0
+f36913	off	types	transfer-00005	checked	checked	tabulate	witness	20851	94082	(tabulate (length xs) (lambda (v0) 0))	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	80740	1	1	0	0	0
+f36913	off	types	transfer-00008	checked	checked	fold	witness	70055	47998	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	8171	1	1	0	0	0
+f36913	off	types	transfer-00027	checked	checked	where	witness	69671	48774	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	38759	1	1	0	0	0
+f36913	off	types	transfer-00034	checked	checked	project	witness	56198	128252	(tabulate (length xs) (lambda (v0) 1))	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	107406	1	1	0	0	0
+f36913	off	types	transfer-00048	checked	checked	leaf	witness	72415	91317	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	35531	1	1	0	0	0
+f36913	off	types	transfer-00051	checked	checked	where	witness	67089	49299	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	38598	1	1	0	0	0
+f36913	off	types	transfer-00055	checked	checked	where	witness	201080	41117	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	34394	1	1	0	0	0
+f36913	off	types	transfer-00088	wrong	wrong	index	witness	19058	19928	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	7480	1	1	0	0	0
+f36913	off	types	transfer-00100	wrong	wrong	index	witness	35708	37845	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	8800	1	1	0	0	0
+f36913	off	types	transfer-00104	wrong	wrong	fold	witness	68301	23764	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	8295	1	1	0	0	0
+f36913	off	types	transfer-00113	miss	wrong	tabulate	witness	81883	99722	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	87825	1	1	0	0	0
+f36913	off	types	transfer-00124	checked	checked	fold	witness	1096612	80042	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (length xs)))) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	56068	1	1	0	0	0
+f36913	off	types	shift-00008	checked	checked	fold	witness	107585	54413	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12678	1	1	0	0	0
+f36913	off	types	shift-00024	wrong	wrong	fold	witness	253219	64209	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	9745	1	1	0	0	0
+f36913	off	types	shift-00027	checked	checked	where	witness	159632	90694	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	66219	1	1	0	0	0
+f36913	off	types	shift-00039	checked	checked	where	where	706893	575792	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	65633	1	1	0	0	0
+f36913	off	types	shift-00048	checked	checked	leaf	witness	174610	237056	(+ (length xs) (disc00043 xs))	(try (+ (length xs) (disc00043 xs)) 0)	109850	1	1	0	0	0
+f36913	off	types	shift-00051	checked	checked	where	witness	130178	75782	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	55449	1	1	0	0	0
+f36913	off	types	shift-00055	checked	checked	where	witness	650843	69701	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	55189	1	1	0	0	0
+f36913	off	types	shift-00088	wrong	wrong	index	witness	131645	132702	(at xs (+ (length xs) -1))	(fold 0 (lambda (v0 v1) v1) xs)	11354	1	1	0	0	0
+f36913	off	types	shift-00091	miss	wrong	nil	witness	5000000	88325	nil	(where (length xs) (lambda (v0) (< 0 (* (at xs 0) (- 1 (at xs v0))))))	56360	1	1	0	0	0
+f36913	off	types	shift-00104	wrong	wrong	fold	witness	385568	151520	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	12123	1	1	0	0	0
+f36913	off	types	shift-00123	checked	checked	where	where	376314	330898	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	96458	1	1	0	0	0
+f36913	early	types	transfer-00005	checked	checked	witness	witness	35885	94082	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	80740	1	1	0	0	0
+f36913	early	types	transfer-00006	wrong	wrong	witness	scan	79678	173631	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	156250	0	0	2	0	0
+f36913	early	types	transfer-00008	checked	checked	witness	witness	44324	47998	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	8171	1	1	0	0	0
+f36913	early	types	transfer-00027	checked	checked	witness	witness	22328	48774	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	38759	1	1	0	0	0
+f36913	early	types	transfer-00029	checked	checked	witness	scan	65502	174584	(scan (disc00043 xs) (lambda (v0 v1) (if (< v1 v0) v0 (disc00043 xs))) xs)	(scan (disc00043 xs) (lambda (v0 v1) v0) xs)	156250	0	0	2	0	0
+f36913	early	types	transfer-00034	checked	checked	witness	witness	44454	128252	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	107406	1	1	0	0	0
+f36913	early	types	transfer-00048	checked	checked	witness	witness	71125	91317	(try (+ (length xs) (disc00043 xs)) 0)	(try (+ (length xs) (disc00043 xs)) 0)	35531	1	1	0	0	0
+f36913	early	types	transfer-00051	checked	checked	witness	witness	23147	49299	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	38598	1	1	0	0	0
+f36913	early	types	transfer-00055	checked	checked	witness	witness	17268	41117	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	34394	1	1	0	0	0
+f36913	early	types	transfer-00088	wrong	wrong	witness	witness	16539	19928	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	7480	1	1	0	0	0
+f36913	early	types	transfer-00100	wrong	wrong	witness	witness	33683	37845	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	8800	1	1	0	0	0
+f36913	early	types	transfer-00104	wrong	wrong	witness	witness	20242	23764	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	8295	1	1	0	0	0
+f36913	early	types	transfer-00113	wrong	wrong	witness	witness	31086	99722	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	(tabulate (length xs) (lambda (v0) (if (< (disc00043 xs) 0) 0 1)))	87825	1	1	0	0	0
+f36913	early	types	transfer-00124	checked	checked	witness	witness	56241	80042	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	(fold (* (length xs) (length xs)) (lambda (v0 v1) (+ v0 v1)) xs)	56068	1	1	0	0	0
+f36913	early	types	shift-00005	checked	checked	witness	tabulate	84418	207278	(scan 0 (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	(tabulate (length xs) (lambda (v0) 0))	156250	0	0	2	0	0
+f36913	early	types	shift-00008	checked	checked	witness	witness	48686	54413	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	(fold 1 (lambda (v0 v1) (- v1 v0)) xs)	12678	1	1	0	0	0
+f36913	early	types	shift-00024	wrong	wrong	witness	witness	60765	64209	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (- v1 (length xs))) xs)	9745	1	1	0	0	0
+f36913	early	types	shift-00027	checked	checked	witness	witness	54950	90694	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	(where (length xs) (lambda (v0) (< (at xs v0) 0)))	66219	1	1	0	0	0
+f36913	early	types	shift-00034	checked	checked	witness	tabulate	106606	290938	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v1 1) v0)) xs)	(tabulate (length xs) (lambda (v0) 1))	156250	0	0	2	0	0
+f36913	early	types	shift-00039	checked	checked	where	where	863143	575792	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	(where (length xs) (lambda (v0) (= (length xs) (at xs v0))))	65633	1	1	0	0	0
+f36913	early	types	shift-00048	checked	checked	witness	witness	175629	237056	(try (+ (length xs) (disc00043 xs)) 0)	(try (+ (length xs) (disc00043 xs)) 0)	109850	1	1	0	0	0
+f36913	early	types	shift-00051	checked	checked	witness	witness	46981	75782	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	(where (length xs) (lambda (v0) (< 0 (at xs v0))))	55449	1	1	0	0	0
+f36913	early	types	shift-00055	checked	checked	witness	witness	40829	69701	(where (length xs) (lambda (v0) (< 0 v0)))	(where (length xs) (lambda (v0) (< 0 v0)))	55189	1	1	0	0	0
+f36913	early	types	shift-00088	wrong	wrong	witness	witness	127544	132702	(fold 0 (lambda (v0 v1) v1) xs)	(fold 0 (lambda (v0 v1) v1) xs)	11354	1	1	0	0	0
+f36913	early	types	shift-00091	miss	wrong	nil	witness	5000000	88325	nil	(where (length xs) (lambda (v0) (< 0 (* (at xs 0) (- 1 (at xs v0))))))	56360	1	1	0	0	0
+f36913	early	types	shift-00104	wrong	wrong	witness	witness	146387	151520	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	(fold 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	12123	1	1	0	0	0
+f36913	early	types	shift-00123	checked	checked	where	where	532564	330898	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	(where (length xs) (lambda (v0) (= (at xs v0) 0)))	96458	1	1	0	0	0

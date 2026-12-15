@@ -1,0 +1,116 @@
+;;; Guarded supports at increasing depth. Run from v2.
+(load "load.lisp")
+(in-package #:lisploop2)
+
+(defun tree-names (prefix n &optional (type :int))
+  (loop for i below n collect (list (intern (format nil "~a~d" prefix i)) type)))
+
+(defun leaf-value (key code)
+  (ecase code
+    (0 (+ (* key key) key))
+    (1 (* key (1+ (* key key))))
+    (2 (- (* key key) key))
+    (3 (* key (+ key key)))))
+
+(defun tree-table (seed depth encoding test)
+  ;; Use the same uninformative names and permutation on new rows.
+  ;; Three independently drawn permutations hide the bit order, the
+  ;; positions of the relevant fields and their assignment to leaves.
+  (let* ((state (sb-ext:seed-random-state (+ 73019 seed (* 211 depth))))
+         (width (ash 1 depth)) (decoys (+ 2 (mod seed 3)))
+         (given (eq :given encoding)) (terms (+ width decoys))
+         (fields (append (tree-names 'z terms)
+                         (if given (tree-names 'a (+ depth 2) :bool)
+                             (append (tree-names 'a depth) (tree-names 'b depth)))))
+         (arity (length fields)) (order (agenda-permutation arity state))
+         (places (agenda-permutation depth state))
+         (controls (agenda-permutation width state))
+         (code (loop repeat width collect (random 4 state)))
+         (rows nil))
+    (when test (setf state (sb-ext:seed-random-state (+ 320071 seed (* 167 depth)))))
+    (dotimes (j (if test 257 (* 48 width)))
+      (let* ((bits (if test (random width state) (mod j width)))
+             (flags (loop for i in places collect (logbitp i bits)))
+             (key (nth bits controls))
+             (keys (loop repeat terms collect (- (random (if test 41 8) state) (if test 20 3))))
+             (low (loop repeat depth collect (- (random 127 state) 63)))
+             (signs (if given
+                        (append flags (loop repeat 2 collect (zerop (random 2 state))))
+                        (append low (loop for v in low for on in flags
+                                          collect (+ v (* (if on 1 -1) (1+ (random 13 state))))))))
+             (x (if test (nth key keys) (- (mod (floor j width) 8) 3))))
+        (setf (nth key keys) x)
+        (let ((values (append keys signs)))
+          (push (list (loop for i in order collect (nth i values)) (leaf-value x (nth key code))) rows))))
+    (read-task 'anonymous (mapcar (lambda (i) (nth i fields)) order) :int
+               (let ((v (coerce rows 'simple-vector)))
+                 (loop for i in (agenda-permutation (length v) state) collect (svref v i))))))
+
+(defun conditional-depth (tm)
+  (if (or (null tm) (not (eq :app (term-kind tm)))) 0
+      (+ (if (eq 'if (op-name (term-head tm))) 1 0)
+         (reduce #'max (term-args tm) :initial-value 0 :key #'conditional-depth))))
+
+(defun tree-row (&rest fields)
+  (let ((*print-pretty* nil))
+    (loop for (v . tail) on fields do (princ v) (when tail (write-char #\Tab)))
+    (terpri) (finish-output)))
+
+(defvar *partition-score* nil)
+(defvar *project-guards* nil)
+(defvar *index-support* nil)
+(defvar *count-viable* nil)
+(defvar *transpose-support* nil)
+(defvar *leaf-bound* nil)
+(defvar *compile-support* t)
+
+(defvar *tree-generator* #'tree-table)
+(defvar *tree-allowance* nil)
+
+(defun tree-trial (seed depth encoding arm)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*record* (make-record))
+         (*guarded-projections* (case arm (:none nil) (:one t) (otherwise 3)))
+         (*reuse-supports* (not (member arm '(:fresh :balanced-fresh :limited-fresh :transpose-fresh))))
+         (*leaf-bound* (case arm ((:unit :unit-sides) 0) ((:weighted :weighted-sides :weighted-wide) 24)))
+         (*index-support* (not (eq arm :unindexed)))
+         (*project-guards* (or *leaf-bound* (member arm '(:early-balance :early-purity :early-hybrid :early-bank :early-key
+                                         :limited :unindexed :index-only :limited-fresh :wide :more :both :viable :extended :raw-viable :transpose :narrow :many :transpose-fresh))))
+         (*partition-score* (if *leaf-bound* :limited (case arm ((:side :side-small :side-medium :naive-medium :side-loose-medium :loose-medium) arm)
+                              ((:limited :unindexed :limited-fresh :wide :more :both :viable :extended :raw-viable :transpose :narrow :many :transpose-fresh) :limited)
+                              ((:key :early-key :index-only) :key) ((:purity :early-purity) :purity) ((:bank :early-bank) :bank)
+                             ((:hybrid :early-hybrid) :hybrid) (t :balance))))
+         (*transpose-support* (member arm '(:transpose :narrow :many :transpose-fresh :unit-sides :weighted-sides)))
+         (*count-viable* (member arm '(:viable :extended :raw-viable)))
+         (*compile-support* (not (eq arm :raw-viable)))
+         (*separator-budget* (or *tree-allowance*
+                                 (case arm ((:wide :both :extended :many :weighted-wide) 1024)
+                                           (:narrow 64) (t 256))))
+         (budget (if (member arm '(:more :both)) 20000000 5000000))
+         (task (funcall *tree-generator* seed depth encoding nil))
+         (other (funcall *tree-generator* seed depth encoding t))
+         (bill (make-ledger)) (start (get-internal-run-time))
+         (out (solve-task task :account bill :budget budget))
+         (cpu (round (* 1000000 (- (get-internal-run-time) start)) internal-time-units-per-second))
+         (ledger (kernel-last-ledger *kernel*))
+         (tm (and (eq (outcome-status out) :solved) (outcome-program out)))
+         (check (make-ledger))
+         (verdict (cond ((null tm) :miss)
+                        ((check-sample tm other (task-rows other) check) :wrong) (t :checked))))
+    (assert (and (not (eq (outcome-status out) :unverified)) (<= (outcome-work out) budget)))
+    (tree-row seed depth encoding arm (length (task-rows task)) (length (task-params task))
+              (outcome-status out) verdict (outcome-winner out) (outcome-work out) (ledger-total bill)
+              (ledger-total check) cpu (ledger-count ledger :dependency) (ledger-count ledger :cut)
+              (ledger-count ledger :support) (ledger-count ledger :support-hit)
+              (ledger-count ledger :support-index) (length (record-conflicts *record*))
+              (if tm (term-size tm) 0) (conditional-depth tm) (and tm (term->sexp tm))
+              (ledger-count ledger :guard-bank) (ledger-count ledger :priority) (ledger-count ledger :branch) (ledger-count ledger :tested-guards) (ledger-count ledger :packing))))
+
+(defun run-trees ()
+ (destructuring-bind (code d arm &optional (start "0") (count "8")) (rest sb-ext:*posix-argv*)
+  (tree-row 'seed 'depth 'encoding 'arm 'rows 'columns 'status 'verdict 'winner 'work 'paid 'judge
+            'cpu_us 'dependency 'cut 'support 'repeated 'index 'conflicts 'size 'path 'program 'guard_bank 'priority 'branches 'tested 'packing)
+  (loop for seed from (parse-integer start) repeat (parse-integer count) do
+    (tree-trial seed (parse-integer d) (intern (string-upcase code) :keyword)
+                (intern (string-upcase arm) :keyword)))))
+(defvar cl-user::*tree-functions-only* nil)
+(unless cl-user::*tree-functions-only* (run-trees))

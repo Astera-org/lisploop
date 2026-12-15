@@ -1,0 +1,2882 @@
+[
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_mul(ys, sort_desc(ys))",
+  "id": 0,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 0,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "head(zip_sub(xs, odds_idx(ys)))",
+  "id": 1,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 1,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "dedup_adj(concat(xs, xs))",
+  "id": 2,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 7,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_min(sq_all(xs), ys)",
+  "id": 3,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 8,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "filter_even(zip_min(sq_all(map_adj_min(xs)), xs))",
+  "id": 4,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 10,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "add_k(len(xs), dec_all(running_min(xs)))",
+  "id": 5,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 11,
+  "overlap": 4
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "take2(add_k(count_distinct(xs), neg_all(xs)))",
+  "id": 6,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 13,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "running_min(init(zip_mul(drop2(xs), concat(xs, xs))))",
+  "id": 7,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 14,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "filter_even(map_adj_max(xs))",
+  "id": 8,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 16,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "cons(head(xs), map_adj_sub(xs))",
+  "id": 9,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 19,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dedup_adj(concat(running_max(xs), ys))",
+  "id": 10,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 24,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "map_adj_sub(abs_all(dbl_all(xs)))",
+  "id": 11,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 25,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sort_desc(zip_add(sort_desc(odds_idx(ys)), abs_all(xs)))",
+  "id": 12,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 28,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "concat(half_all(xs), ys)",
+  "id": 13,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 30,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dbl_all(filter_pos(map_adj_sub(map_adj_sub(xs))))",
+  "id": 14,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 32,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "map_adj_add(inc_all(dedup_adj(xs)))",
+  "id": 15,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 37,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "drop2(filter_even(running_min(xs)))",
+  "id": 16,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 39,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "mul(count_even(xs), count_even(filter_neg(map_adj_sub(ys))))",
+  "id": 17,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 40,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "zip_add(mul_k(max_el(xs), xs), map_adj_add(ys))",
+  "id": 18,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 41,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "drop2(filter_even(xs))",
+  "id": 19,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 42,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_min(filter_odd(xs), shift1(xs))",
+  "id": 20,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 43,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_add(filter_odd(xs), zip_add(xs, xs))",
+  "id": 21,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 44,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "sub(last(xs), count_pos(ys))",
+  "id": 22,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 46,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "sub(count_even(ys), max_el(xs))",
+  "id": 23,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 47,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dedup_adj(sq_all(map_adj_add(xs)))",
+  "id": 24,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 50,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "map_adj_add(concat(xs, xs))",
+  "id": 25,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 52,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "filter_pos(sort_desc(running_max(take2(ys))))",
+  "id": 26,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 54,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "add_k(count_even(xs), ys)",
+  "id": 27,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 56,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "filter_pos(inc_all(xs))",
+  "id": 28,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 59,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "drop2(mul_k(last(xs), xs))",
+  "id": 29,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 61,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "inc_all(filter_pos(ys))",
+  "id": 30,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 64,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "filter_odd(take2(xs))",
+  "id": 31,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 65,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "concat(zip_max(ys, xs), xs)",
+  "id": 32,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 69,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "map_adj_mul(dbl_all(xs))",
+  "id": 33,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 70,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "running_min(map_adj_add(xs))",
+  "id": 34,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 71,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "last(dec_all(dedup_adj(abs_all(xs))))",
+  "id": 35,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 72,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl(sq(sum(xs)))",
+  "id": 36,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 73,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "reverse(zip_max(zip_add(xs, xs), xs))",
+  "id": 37,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 78,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "min(neg(min_el(map_adj_sub(xs))), head(ys))",
+  "id": 38,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 79,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "zip_max(ys, odds_idx(reverse(xs)))",
+  "id": 39,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 80,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dedup_adj(half_all(reverse(ys)))",
+  "id": 40,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 81,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "drop2(half_all(map_adj_max(ys)))",
+  "id": 41,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 82,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_even(odds_idx(map_adj_mul(xs)))",
+  "id": 42,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 83,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "take2(inc_all(running_sum(ys)))",
+  "id": 43,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 84,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl(neg(max_el(xs)))",
+  "id": 44,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 85,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "mul(len(ys), head(ys))",
+  "id": 45,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 88,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "dec_all(concat(ys, xs))",
+  "id": 46,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 90,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "add(count_distinct(ys), abs(max_el(ys)))",
+  "id": 47,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 91,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(half_all(xs), xs)",
+  "id": 48,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 92,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "count_pos(sort_desc(half_all(concat(xs, xs))))",
+  "id": 49,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 93,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "map_adj_min(tail(inc_all(filter_pos(xs))))",
+  "id": 50,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 94,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "cons(last(xs), init(xs))",
+  "id": 51,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 95,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "half_all(running_sum(take2(dec_all(xs))))",
+  "id": 52,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 98,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "running_sum(filter_even(map_adj_mul(ys)))",
+  "id": 53,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 100,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "last(odds_idx(mul_k(last(xs), zip_add(xs, xs))))",
+  "id": 54,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 103,
+  "overlap": 4
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "count_even(take_n(head(xs), xs))",
+  "id": 55,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 105,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "zip_add(ys, zip_add(xs, filter_even(xs)))",
+  "id": 56,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 106,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(running_max(xs), take3(xs))",
+  "id": 57,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 107,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "concat(map_adj_max(half_all(map_adj_min(ys))), xs)",
+  "id": 58,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 108,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "add_k(dbl(head(ys)), xs)",
+  "id": 59,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 110,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_mul(map_adj_add(xs), map_adj_mul(xs))",
+  "id": 60,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 111,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(zip_max(xs, ys), xs)",
+  "id": 61,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 112,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "running_max(filter_odd(xs))",
+  "id": 62,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 113,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "map_adj_min(zip_add(take3(xs), zip_add(xs, xs)))",
+  "id": 63,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 114,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sort(filter_neg(neg_all(init(xs))))",
+  "id": 64,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 117,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dedup_adj(add_k(len(ys), add_k(sum(ys), xs)))",
+  "id": 65,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 120,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl_all(reverse(neg_all(xs)))",
+  "id": 66,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 122,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(map_adj_add(ys), inc_all(xs))",
+  "id": 67,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 123,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_neg(init(filter_even(ys)))",
+  "id": 68,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 129,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dec_all(zip_sub(zip_mul(init(xs), ys), ys))",
+  "id": 69,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 130,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(tail(xs), zip_add(xs, xs))",
+  "id": 70,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 132,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_min(init(xs), ys)",
+  "id": 71,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 134,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "mul(max_el(xs), head(map_adj_min(neg_all(xs))))",
+  "id": 72,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 135,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "mul_k(min_el(filter_even(xs)), zip_min(ys, xs))",
+  "id": 73,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 137,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "take_n(count_even(ys), dec_all(dec_all(xs)))",
+  "id": 74,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 138,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(dedup_adj(xs), zip_mul(xs, ys))",
+  "id": 75,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 139,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "inc(mul(neg(len(xs)), count_distinct(xs)))",
+  "id": 76,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 140,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "sq_all(concat(zip_add(xs, xs), xs))",
+  "id": 77,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 141,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "last(running_min(zip_max(odds_idx(xs), neg_all(xs))))",
+  "id": 78,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 142,
+  "overlap": 4
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "inc_all(map_adj_min(odds_idx(init(xs))))",
+  "id": 79,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 145,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "neg_all(abs_all(running_min(running_sum(ys))))",
+  "id": 80,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 146,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "filter_even(take3(map_adj_mul(tail(xs))))",
+  "id": 81,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 147,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "concat(xs, running_min(xs))",
+  "id": 82,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 151,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "half_all(take_n(count_even(xs), xs))",
+  "id": 83,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 153,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "evens_idx(neg_all(sort_desc(map_adj_mul(xs))))",
+  "id": 84,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 154,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "neg_all(sort_desc(filter_pos(take2(xs))))",
+  "id": 85,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 158,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "map_adj_mul(map_adj_min(abs_all(zip_mul(ys, xs))))",
+  "id": 86,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 167,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_add(xs, evens_idx(evens_idx(drop2(xs))))",
+  "id": 87,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 171,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_pos(mul_k(head(xs), sort_desc(xs)))",
+  "id": 88,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 173,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "filter_odd(take_n(count_distinct(half_all(xs)), filter_neg(inc_all(ys))))",
+  "id": 89,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 174,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dedup_adj(drop2(map_adj_add(xs)))",
+  "id": 90,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 175,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "abs(head(sort_desc(map_adj_mul(xs))))",
+  "id": 91,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 177,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "init(reverse(map_adj_min(ys)))",
+  "id": 92,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 178,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "inc(sub(max_el(ys), neg(count_distinct(ys))))",
+  "id": 93,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 184,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "evens_idx(take_n(count_even(ys), running_min(ys)))",
+  "id": 94,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 185,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "head(drop2(concat(evens_idx(xs), zip_add(xs, xs))))",
+  "id": 95,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 186,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "cons(min_el(concat(xs, evens_idx(xs))), shift1(xs))",
+  "id": 96,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 187,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "add(min_el(xs), count_distinct(ys))",
+  "id": 97,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 191,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "mul(head(ys), max_el(inc_all(xs)))",
+  "id": 98,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 197,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "mul(len(xs), last(ys))",
+  "id": 99,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 198,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "reverse(half_all(sort(dec_all(xs))))",
+  "id": 100,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 199,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "head(shift1(filter_pos(zip_add(xs, xs))))",
+  "id": 101,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 202,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "take3(dedup_adj(ys))",
+  "id": 102,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 203,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "take2(zip_mul(map_adj_sub(ys), xs))",
+  "id": 103,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 204,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "take_n(sum(xs), dbl_all(xs))",
+  "id": 104,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 205,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "mul_k(sq(min_el(xs)), filter_pos(ys))",
+  "id": 105,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 206,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "take_n(sum(xs), xs)",
+  "id": 106,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 207,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "map_adj_add(sort_desc(inc_all(map_adj_min(xs))))",
+  "id": 107,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 208,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "mul(count_pos(xs), count_pos(abs_all(ys)))",
+  "id": 108,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 209,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "take3(dec_all(running_sum(inc_all(ys))))",
+  "id": 109,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 211,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "evens_idx(mul_k(sum(xs), xs))",
+  "id": 110,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 212,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sq(inc(inc(head(xs))))",
+  "id": 111,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 214,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dbl(inc(min_el(running_max(ys))))",
+  "id": 112,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 215,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "take_n(count_even(xs), filter_even(ys))",
+  "id": 113,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 216,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_add(zip_max(xs, ys), ys)",
+  "id": 114,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 217,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dec_all(add_k(sum(map_adj_max(xs)), take3(filter_even(ys))))",
+  "id": 115,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 220,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl_all(reverse(shift1(xs)))",
+  "id": 116,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 221,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(xs, take3(ys))",
+  "id": 117,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 222,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "filter_neg(running_sum(add_k(sum(xs), xs)))",
+  "id": 118,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 223,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "sq_all(concat(ys, drop2(xs)))",
+  "id": 119,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 224,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "shift1(dedup_adj(map_adj_add(xs)))",
+  "id": 120,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 225,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "mul_k(count_even(xs), map_adj_min(xs))",
+  "id": 121,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 226,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "count_pos(running_min(shift1(sq_all(ys))))",
+  "id": 122,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 227,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl(head(inc_all(xs)))",
+  "id": 123,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 230,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "map_adj_sub(cons(sum(ys), xs))",
+  "id": 124,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 232,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "neg_all(sq_all(sort(xs)))",
+  "id": 125,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 233,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "concat(ys, reverse(xs))",
+  "id": 126,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 234,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(zip_min(xs, ys), half_all(ys))",
+  "id": 127,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 235,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "tail(shift1(xs))",
+  "id": 128,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 237,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "add_k(len(evens_idx(xs)), zip_add(ys, xs))",
+  "id": 129,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 238,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "count_even(map_adj_add(sort_desc(filter_neg(xs))))",
+  "id": 130,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 240,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "half_all(evens_idx(running_max(xs)))",
+  "id": 131,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 242,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "abs_all(concat(xs, xs))",
+  "id": 132,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 243,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "concat(filter_pos(zip_min(zip_max(ys, xs), ys)), running_min(ys))",
+  "id": 133,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 245,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "mul_k(add(sq(sum(xs)), count_pos(ys)), ys)",
+  "id": 134,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 246,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "tail(init(filter_neg(xs)))",
+  "id": 135,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 249,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "sq(min(count_even(xs), sum(xs)))",
+  "id": 136,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 257,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "abs_all(zip_mul(half_all(take3(xs)), abs_all(sort_desc(xs))))",
+  "id": 137,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 258,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_odd(take_n(count_even(xs), ys))",
+  "id": 138,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 260,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "concat(map_adj_max(ys), filter_even(cons(count_distinct(xs), xs)))",
+  "id": 139,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 268,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "inc(min_el(take2(xs)))",
+  "id": 140,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 270,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "map_adj_mul(zip_sub(half_all(xs), tail(filter_odd(xs))))",
+  "id": 141,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 272,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "zip_mul(xs, map_adj_add(running_max(xs)))",
+  "id": 142,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 273,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_sub(running_sum(sq_all(init(xs))), concat(xs, xs))",
+  "id": 143,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 274,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "tail(concat(xs, filter_even(half_all(xs))))",
+  "id": 144,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 276,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sq(sub(count_pos(evens_idx(xs)), min_el(ys)))",
+  "id": 145,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 277,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "add(head(map_adj_mul(xs)), head(abs_all(running_min(ys))))",
+  "id": 146,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 278,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "count_distinct(zip_add(filter_neg(ys), xs))",
+  "id": 147,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 280,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "concat(xs, running_sum(xs))",
+  "id": 148,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 284,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "cons(head(xs), map_adj_max(xs))",
+  "id": 149,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 286,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_min(drop2(xs), xs)",
+  "id": 150,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 288,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(zip_mul(ys, xs), reverse(xs))",
+  "id": 151,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 291,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "cons(max_el(add_k(max_el(xs), xs)), xs)",
+  "id": 152,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 292,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "max(min_el(xs), len(ys))",
+  "id": 153,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 299,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_odd(map_adj_mul(reverse(ys)))",
+  "id": 154,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 302,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sq_all(mul_k(count_distinct(filter_even(ys)), xs))",
+  "id": 155,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 303,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(sort(xs), xs)",
+  "id": 156,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 306,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "map_adj_sub(map_adj_min(filter_odd(ys)))",
+  "id": 157,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 310,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "min(last(neg_all(xs)), count_pos(ys))",
+  "id": 158,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 312,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "add_k(max(count_pos(map_adj_mul(xs)), max_el(ys)), xs)",
+  "id": 159,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 314,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_min(xs, map_adj_min(map_adj_min(drop2(xs))))",
+  "id": 160,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 315,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "sq_all(map_adj_add(xs))",
+  "id": 161,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 316,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "dbl_all(zip_add(half_all(xs), init(ys)))",
+  "id": 162,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 317,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "tail(running_sum(odds_idx(xs)))",
+  "id": 163,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 321,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "max_el(take3(take_n(count_even(xs), ys)))",
+  "id": 164,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 323,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "sq(sq(abs(last(xs))))",
+  "id": 165,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 324,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "count_distinct(filter_pos(take_n(head(xs), xs)))",
+  "id": 166,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 327,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "zip_add(xs, init(sq_all(xs)))",
+  "id": 167,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 330,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "running_max(zip_add(dec_all(xs), xs))",
+  "id": 168,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 331,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_max(zip_add(xs, ys), sq_all(ys))",
+  "id": 169,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 333,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "sub(max_el(ys), min_el(ys))",
+  "id": 170,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 335,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_add(concat(xs, xs), shift1(xs))",
+  "id": 171,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 336,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "sq_all(map_adj_min(xs))",
+  "id": 172,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 338,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "add(len(zip_add(xs, map_adj_mul(xs))), min_el(xs))",
+  "id": 173,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 339,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_min(zip_min(ys, xs), map_adj_min(xs))",
+  "id": 174,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 344,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_add(take3(xs), evens_idx(map_adj_add(dedup_adj(xs))))",
+  "id": 175,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 348,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "dec(sum(take_n(count_pos(xs), xs)))",
+  "id": 176,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 349,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "neg(inc(count_distinct(xs)))",
+  "id": 177,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 350,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_even(init(map_adj_add(ys)))",
+  "id": 178,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 355,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "max(max_el(xs), sum(ys))",
+  "id": 179,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 356,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "filter_even(take3(reverse(xs)))",
+  "id": 180,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 360,
+  "overlap": 2
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_max(map_adj_mul(xs), half_all(odds_idx(take2(xs))))",
+  "id": 181,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 362,
+  "overlap": 3
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(drop2(xs), ys)",
+  "id": 182,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 363,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "init(map_adj_add(shift1(zip_add(xs, xs))))",
+  "id": 183,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 365,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_sub(xs, tail(ys))",
+  "id": 184,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 367,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "head(concat(ys, xs))",
+  "id": 185,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 368,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "max_el(zip_min(ys, xs))",
+  "id": 186,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 369,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "zip_add(sort(xs), ys)",
+  "id": 187,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 377,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 2,
+  "recipe": "mul(head(ys), count_distinct(xs))",
+  "id": 188,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 379,
+  "overlap": 0
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "running_max(inc_all(reverse(neg_all(ys))))",
+  "id": 189,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 380,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 3,
+  "recipe": "sum(map_adj_max(filter_odd(xs)))",
+  "id": 190,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 381,
+  "overlap": 1
+ },
+ {
+  "group": "earlier",
+  "kind": 4,
+  "recipe": "zip_min(xs, dbl_all(reverse(inc_all(xs))))",
+  "id": 191,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 382,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_mul(concat(sort(xs), map_adj_sub(xs)))",
+  "id": 192,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 5,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "filter_even(zip_min(ys, concat(xs, zip_mul(filter_neg(ys), running_sum(xs)))))",
+  "id": 193,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 8,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "odds_idx(take_n(count_distinct(shift1(map_adj_min(xs))), map_adj_min(xs)))",
+  "id": 194,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 9,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "init(zip_min(dedup_adj(take2(map_adj_sub(ys))), zip_sub(xs, sq_all(xs))))",
+  "id": 195,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 15,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "abs_all(odds_idx(reverse(xs)))",
+  "id": 196,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 16,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dbl(head(tail(filter_neg(xs))))",
+  "id": 197,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 19,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "drop2(reverse(zip_add(concat(ys, ys), sort_desc(ys))))",
+  "id": 198,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 25,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "reverse(zip_sub(xs, sort_desc(filter_neg(xs))))",
+  "id": 199,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 29,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "odds_idx(dbl_all(filter_even(odds_idx(running_sum(xs)))))",
+  "id": 200,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 31,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "shift1(map_adj_mul(inc_all(tail(running_min(xs)))))",
+  "id": 201,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 33,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "sort_desc(evens_idx(map_adj_max(init(ys))))",
+  "id": 202,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 35,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "max(len(map_adj_sub(running_min(filter_pos(xs)))), head(xs))",
+  "id": 203,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 39,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "take3(zip_min(filter_pos(xs), xs))",
+  "id": 204,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 41,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "sort(tail(map_adj_mul(half_all(shift1(ys)))))",
+  "id": 205,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 45,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "sub(count_pos(ys), dec(head(concat(zip_add(xs, xs), sort(ys)))))",
+  "id": 206,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 46,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "half_all(zip_sub(cons(abs(sum(xs)), xs), dbl_all(ys)))",
+  "id": 207,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 50,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "filter_neg(map_adj_min(odds_idx(sort(xs))))",
+  "id": 208,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 54,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "odds_idx(drop2(mul_k(neg(count_distinct(ys)), xs)))",
+  "id": 209,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 55,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "concat(sq_all(sort_desc(xs)), filter_neg(xs))",
+  "id": 210,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 61,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dec_all(sort(zip_max(zip_sub(ys, xs), ys)))",
+  "id": 211,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 62,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "min_el(inc_all(zip_add(take2(xs), init(ys))))",
+  "id": 212,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 67,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "evens_idx(map_adj_mul(cons(len(ys), xs)))",
+  "id": 213,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 70,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_sub(zip_max(filter_odd(xs), filter_neg(xs)))",
+  "id": 214,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 82,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dbl(sq(len(neg_all(xs))))",
+  "id": 215,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 88,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "take2(take_n(sum(map_adj_min(xs)), xs))",
+  "id": 216,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 89,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "odds_idx(filter_odd(dec_all(take2(sort(xs)))))",
+  "id": 217,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 92,
+  "overlap": 4
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "filter_odd(take_n(neg(sum(ys)), xs))",
+  "id": 218,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 95,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "min_el(filter_neg(zip_mul(ys, xs)))",
+  "id": 219,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 98,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_min(ys, dedup_adj(evens_idx(xs)))",
+  "id": 220,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 100,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "inc_all(zip_mul(zip_add(xs, dbl_all(running_sum(xs))), xs))",
+  "id": 221,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 107,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "max(min_el(sort_desc(abs_all(xs))), count_even(running_max(xs)))",
+  "id": 222,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 108,
+  "overlap": 3
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "running_sum(neg_all(zip_sub(abs_all(xs), odds_idx(xs))))",
+  "id": 223,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 110,
+  "overlap": 5
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "sum(dedup_adj(filter_neg(xs)))",
+  "id": 224,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 113,
+  "overlap": 3
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "dec(sum(take3(xs)))",
+  "id": 225,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 115,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "reverse(drop2(map_adj_min(abs_all(zip_mul(xs, ys)))))",
+  "id": 226,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 116,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "sq(max_el(filter_even(ys)))",
+  "id": 227,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 117,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "dedup_adj(half_all(tail(filter_even(zip_mul(ys, ys)))))",
+  "id": 228,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 118,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "mul(min_el(xs), max_el(zip_mul(ys, xs)))",
+  "id": 229,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 119,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "take3(inc_all(filter_pos(xs)))",
+  "id": 230,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 120,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_max(dbl_all(map_adj_sub(xs)), xs)",
+  "id": 231,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 125,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "min(inc(min(len(xs), last(ys))), min_el(xs))",
+  "id": 232,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 130,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "sum(running_sum(init(init(xs))))",
+  "id": 233,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 135,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "drop2(zip_add(mul_k(inc(min_el(xs)), zip_add(xs, xs)), xs))",
+  "id": 234,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 148,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "abs(dbl(min_el(xs)))",
+  "id": 235,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 149,
+  "overlap": 3
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "min(max_el(neg_all(map_adj_add(tail(ys)))), neg(head(ys)))",
+  "id": 236,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 154,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "neg(min_el(concat(ys, tail(xs))))",
+  "id": 237,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 161,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "filter_even(zip_max(map_adj_mul(init(ys)), half_all(map_adj_sub(filter_even(xs)))))",
+  "id": 238,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 164,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "half_all(running_min(map_adj_max(ys)))",
+  "id": 239,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 168,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "concat(dbl_all(ys), sort_desc(odds_idx(dbl_all(xs))))",
+  "id": 240,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 176,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dec_all(filter_pos(evens_idx(map_adj_min(xs))))",
+  "id": 241,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 185,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "count_pos(take3(zip_min(ys, init(xs))))",
+  "id": 242,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 187,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "shift1(zip_sub(xs, shift1(xs)))",
+  "id": 243,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 189,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_min(zip_max(odds_idx(xs), xs))",
+  "id": 244,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 191,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "last(zip_max(ys, running_min(xs)))",
+  "id": 245,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 195,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "mul_k(sum(abs_all(map_adj_min(ys))), xs)",
+  "id": 246,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 198,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_min(reverse(zip_add(xs, xs)), filter_pos(ys))",
+  "id": 247,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 200,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "dec_all(sort(evens_idx(take3(map_adj_max(xs)))))",
+  "id": 248,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 201,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "inc_all(take2(running_max(xs)))",
+  "id": 249,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 204,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "zip_mul(xs, filter_pos(zip_add(filter_odd(xs), map_adj_add(xs))))",
+  "id": 250,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 206,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_add(reverse(take3(xs)))",
+  "id": 251,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 212,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "init(running_max(evens_idx(xs)))",
+  "id": 252,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 213,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "mul_k(inc(count_pos(xs)), odds_idx(shift1(take_n(sum(xs), xs))))",
+  "id": 253,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 215,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "zip_sub(init(ys), shift1(running_min(dbl_all(xs))))",
+  "id": 254,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 217,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "zip_max(shift1(shift1(zip_mul(sort(xs), drop2(xs)))), running_min(ys))",
+  "id": 255,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 226,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "filter_pos(sq_all(shift1(filter_even(init(xs)))))",
+  "id": 256,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 229,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "count_pos(dedup_adj(filter_even(xs)))",
+  "id": 257,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 239,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "dec_all(half_all(tail(odds_idx(evens_idx(xs)))))",
+  "id": 258,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 246,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dec_all(map_adj_add(tail(take3(xs))))",
+  "id": 259,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 249,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "inc_all(abs_all(zip_add(xs, xs)))",
+  "id": 260,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 251,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "map_adj_max(running_min(cons(count_even(ys), xs)))",
+  "id": 261,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 253,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "zip_add(add_k(neg(count_even(xs)), neg_all(tail(filter_neg(xs)))), ys)",
+  "id": 262,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 254,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "take2(cons(max_el(map_adj_add(ys)), xs))",
+  "id": 263,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 277,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "map_adj_add(dec_all(running_max(neg_all(dedup_adj(ys)))))",
+  "id": 264,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 279,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "neg(sum(dedup_adj(map_adj_max(dedup_adj(xs)))))",
+  "id": 265,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 286,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "count_pos(inc_all(concat(ys, concat(xs, dbl_all(xs)))))",
+  "id": 266,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 290,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_add(evens_idx(concat(xs, xs)))",
+  "id": 267,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 294,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "dedup_adj(sort_desc(map_adj_add(ys)))",
+  "id": 268,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 299,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "map_adj_max(mul_k(add(sum(ys), min_el(ys)), ys))",
+  "id": 269,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 301,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_mul(ys, zip_sub(zip_mul(ys, ys), filter_pos(xs)))",
+  "id": 270,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 302,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dedup_adj(sq_all(map_adj_add(filter_even(xs))))",
+  "id": 271,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 303,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "filter_pos(mul_k(last(xs), concat(dbl_all(filter_pos(xs)), xs)))",
+  "id": 272,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 306,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "count_pos(dec_all(odds_idx(mul_k(last(xs), dedup_adj(xs)))))",
+  "id": 273,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 307,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "mul(count_even(reverse(take_n(last(xs), xs))), last(neg_all(ys)))",
+  "id": 274,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 317,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "zip_min(inc_all(xs), map_adj_add(zip_max(xs, running_sum(xs))))",
+  "id": 275,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 318,
+  "overlap": 3
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "last(running_max(sq_all(half_all(dedup_adj(xs)))))",
+  "id": 276,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 319,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "init(filter_odd(concat(sq_all(xs), xs)))",
+  "id": 277,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 322,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "sort_desc(filter_odd(take2(sort(xs))))",
+  "id": 278,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 325,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "odds_idx(map_adj_mul(running_sum(dedup_adj(dbl_all(ys)))))",
+  "id": 279,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 326,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_add(zip_add(map_adj_max(xs), xs), xs)",
+  "id": 280,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 335,
+  "overlap": 2
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "take3(tail(zip_min(xs, ys)))",
+  "id": 281,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 346,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "zip_sub(xs, sort_desc(zip_min(xs, ys)))",
+  "id": 282,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 352,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "running_min(map_adj_sub(half_all(drop2(xs))))",
+  "id": 283,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 368,
+  "overlap": 1
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "max(count_pos(xs), dbl(sum(ys)))",
+  "id": 284,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int",
+  "prior": 379,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 4,
+  "recipe": "dec_all(running_min(sq_all(zip_sub(ys, xs))))",
+  "id": 285,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 380,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 5,
+  "recipe": "filter_even(concat(running_sum(neg_all(xs)), abs_all(zip_mul(abs_all(xs), ys))))",
+  "id": 286,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 381,
+  "overlap": 0
+ },
+ {
+  "group": "fresh",
+  "kind": 3,
+  "recipe": "map_adj_min(take2(odds_idx(xs)))",
+  "id": 287,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)",
+  "prior": 382,
+  "overlap": 0
+ }
+]

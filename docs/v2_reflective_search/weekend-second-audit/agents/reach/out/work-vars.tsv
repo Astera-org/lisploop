@@ -1,0 +1,164 @@
+name	file	line	kind	init_form	load_value	doc_or_comment
+*work-limit-ledger*	ledger.lisp	11	defvar	nil	nil	
+*work-limit*	ledger.lisp	12	defvar	nil	nil	
+*work-limit-tag*	ledger.lisp	13	defvar	nil	nil	
+*none*	values.lisp	36	defvar	(make-none)	#<none>	The one cell that holds nothing.
+*fuel-out*	values.lisp	37	defvar	(make-fuel-out)	#S(fuel-out)	The one out-of-fuel cell.
++hash-mask+	values.lisp	105	defconstant	68719476735	68719476735	Hashes are kept to 36 bits, so they stay fixnums.
++hash-seed+	values.lisp	134	defconstant	2166136261	2166136261	
+*kernel*	kernel.lisp	72	defvar	(%make-kernel)	#S(kernel :opdefs #<hash-table :TEST eq :COUNT 23 {1201115713}> :ops #<hash-table :TEST equal :COUNT 4 {120103D833}> :op...	The kernel in force.
+*spent*	ops.lisp	18	defvar	0	0	Work spent inside cell functions beyond the one unit per application that the caller charges:
+*fuel*	ops.lisp	23	defvar	most-positive-fixnum	4611686018427387903	The value of *SPENT* past which an evaluation is cut off and yields the out-of-fuel cell.
+*cell-fuel*	ops.lisp	27	defvar	100000	100000	The fuel for one cell when a bank evaluates a candidate by column. A cell that would cost more
+*library*	ops.lisp	63	defvar	(quote nil)	nil	Names of the library functions in scope, oldest first.
+*use-replay*	ops.lisp	64	defvar	t	t	When true, 1-task whole-solution (:ORIGIN :REPLAY) entries in *LIBRARY* remain in scope; binding NIL
+*library-interface*	ops.lisp	119	defvar	nil	nil	
+*prices*	ops.lisp	204	defvar	(quote nil)	nil	The price of an operator in nodes, by name: an alist. Not listed: one.
+*guard-word-names*	ops.lisp	435	defparameter	(loop for j below 6 append (loop for prop in (quote (same nonzero conserved)) collect (intern (format nil "W~D-~A" j pro...	(w0-same w0-nonzero w0-conserved w1-same w1-nonzero w1-conserved w2-same w2-nonzero w2-conserved w3-same w3-nonzero w3-c...	self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+*guard-feature-names*	ops.lisp	440	defparameter	(append (quote (ret_int ret_bool ret_seq has_seq two_seqs has_int same_len nonneg_seq has_zero m_defined m_nonconst m_in...	(ret_int ret_bool ret_seq has_seq two_seqs has_int same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds w0-same...	
+*constants*	terms.lisp	56	defvar	(quote ((:int 0 1)))	((:int 0 1))	The constants in scope: an alist from type to entries.
+*energy*	eval.lisp	38	defvar	nil	nil	When a cons, the energy of what is evaluated is added to its car.
+*verification-ledger*	eval.lisp	103	defvar	nil	nil	Optional enclosing experiment account, active during the post-search checks.
+*kw-next-level-fn*	store.lisp	602	defvar	nil	#<function kw-sleeping-next-level>	
+*kw-next-candidate-fn*	store.lisp	603	defvar	nil	#<function kw-next-candidate>	
+*kw-enumerate-fn*	store.lisp	604	defvar	nil	#<function kw-enumerate>	
++last-rank+	store.lisp	779	defconstant	255	255	The highest rank a candidate can be given: a rank is kept in one byte, and a higher one counts
+*names-in-scope*	codec.lisp	39	defvar	nil	nil	When set: the operator names that a term may use, in the order of their codes. The price of a
+*dual-charts*	reorient.lisp	286	defvar	:auto	:auto	When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.
+*quotient-solvers*	reorient.lisp	288	defvar	:auto	:auto	With :AUTO, use the scope audit. A learned model supplies its vetted subset.
+*boundary-integers*	probe.lisp	23	defparameter	(quote (0 1 -1 2 -2 3 10 -10 100 -100))	(0 1 -1 2 -2 3 10 -10 100 -100)	Integers that a probe space always includes when it is free to: where arithmetic changes
++other+	vocab.lisp	65	defconstant	15	15	The label of a value that the probes never showed.
+*use-wake*	vocab.lisp	66	defvar	nil	nil	
+*use-replay-words*	vocab.lisp	67	defvar	t	t	When true, admit 1-pass scalar *LIBRARY* summaries into CANDIDATE-WORDS and select word tuples
+*word-constants*	vocab.lisp	136	defparameter	(quote ((:int 0 1 2)))	((:int 0 1 2))	
+*grammar*	vocab.lisp	347	defvar	<unbound>	(+ - * / mod < = try at length tabulate fold scan where call left right)	
+*vocabulary*	vocab.lisp	348	defvar	nil	nil	The vocabulary that a search may read, or nil.
+*label-mode*	vocab.lisp	349	defvar	nil	nil	
++any-label+	vocab.lisp	500	defconstant	65535	65535	
+*grammar*	synth.lisp	69	defvar	(quote (+ - * / mod < = try at length tabulate fold scan where call left right))	(+ - * / mod < = try at length tabulate fold scan where call left right)	Operators for ordinary enumeration. IF comes from the split and,
+*solvers*	synth.lisp	72	defvar	(quote nil)	nil	Solvers found by reorientation, for the inverse row.
+*max-size*	synth.lisp	73	defvar	12	12	The largest term a bank enumerates.
+*confirm-ratio*	synth.lisp	74	defvar	1	1	A held term that is not a conditional is accepted once the work spent since it was found
+*max-classes*	synth.lisp	77	defvar	6000000	6000000	The most classes that the banks of one task may store. Memory, not time, is what a deep search
+*use-inverses*	synth.lisp	80	defvar	t	t	
+*use-laws*	synth.lisp	81	defvar	nil	nil	When true, a problem with a target has the law route (law.lisp).
+*function-laws*	synth.lisp	84	defvar	nil	nil	Tested higher-order equations used as proposals only, never for elimination.
+*use-decode*	synth.lisp	87	defvar	t	t	
+*use-index*	synth.lisp	88	defvar	t	t	
+*use-scan*	synth.lisp	89	defvar	t	t	
+*use-order-transport*	synth.lisp	90	defvar	nil	nil	Experimentally lift a multiset-preserving target to a relation on pairs of positions.
+*use-degree-transport*	synth.lisp	92	defvar	nil	nil	Look for a selection or count factored through the degree of a learned binary relation.
+*coordinate-mode*	synth.lisp	94	defvar	nil	nil	Rectangular reindexing. :PULLBACK applies inverse-image cuts. :FACTOR
+*use-linear-pullbacks*	synth.lisp	101	defvar	nil	nil	Try relations on integer calls in learned programs at the root.
+*scope-policy*	synth.lisp	109	defvar	nil	nil	
+*refinement-fits*	synth.lisp	110	defvar	nil	nil	
+*stage-witnesses*	synth.lisp	112	defvar	nil	nil	Price the witness grammar and ordinary search separately. A failed
+*witness-ops*	synth.lisp	115	defvar	nil	nil	
+*witness-sites*	synth.lisp	116	defvar	:root	:root	Where the separate composition grammar competes. :PROJECTED uses it
+*local-witness-size*	synth.lisp	119	defvar	nil	nil	Optional smaller size bound for a composition bank. The general
+*witness-basis*	synth.lisp	122	defvar	nil	nil	Optional subset of the current primitive grammar for witness search.
+*use-packed-witnesses*	synth.lisp	123	defvar	nil	nil	Keep alternatives between refutations within a witness bank.
+*pace-witnesses*	synth.lisp	124	defvar	nil	nil	Let the scheduler reconsider a packed witness after each price level.
+*choose-witness-row*	synth.lisp	125	defvar	nil	nil	Start with an inexpensive row refuting direct copies where possible.
+*forest-limit*	synth.lisp	126	defvar	400000	400000	Maximum stored alternatives per witness search, including refinements.
+*refine-witnesses*	synth.lisp	127	defvar	t	t	When NIL, use the same witness search space on every row from the start.
+*witness-events*	synth.lisp	128	defvar	nil	nil	Small, chronological summaries returned with a task outcome.
+*use-lookahead*	synth.lisp	130	defvar	t	t	
+*use-evidence*	synth.lisp	131	defvar	t	t	
+*size-measure*	synth.lisp	132	defvar	:tree	:tree	How the size-order rule sizes a conditional that was found ahead of its size, when it asks
+*use-alignment*	synth.lisp	140	defvar	t	t	When true, the selection row first aligns the output to the input, which gives the predicate
+*use-determined*	synth.lisp	143	defvar	t	t	When true, the index row and the aligned selection give their hole a wanted column on the rows
+*use-early-comparison*	synth.lisp	148	defvar	t	t	When true, before a level of a bank is enumerated, each candidate of that level whose type is
+*defer-mode*	synth.lisp	161	defvar	nil	nil	When set, and the early comparison is on, the leaf route enumerates each level in passes, in
+*trace-steps*	synth.lisp	174	defvar	nil	nil	When true, each step of a search is printed: the problem, the route, what the route said the
+*use-size-order*	synth.lisp	177	defvar	nil	nil	When nil, the default, a term that was found ahead of its size is held and accepted like any
+*strict-conditionals-only*	synth.lisp	183	defvar	t	t	When true and *USE-SIZE-ORDER* is nil, hold top-level (if g a b) splits on <16-row problems
+*min-determined-rows*	synth.lisp	186	defvar	3	3	Least determined rows required before posing a proper determined subspace.
+*min-determined-share*	synth.lisp	188	defvar	1/4	1/4	Least share of determined rows required before posing a proper determined subspace.
+*residual-mdl*	synth.lisp	190	defvar	t	t	When true, root problems with at least *MIN-RESIDUAL-ROWS* rows track bounded-exception fits by Kraft MDL.
+*min-residual-rows*	synth.lisp	192	defvar	16	16	Least rows required before bounded-exception noisy-channel MDL activates.
+*max-chart-size*	synth.lisp	196	defvar	2	2	Largest single-column scalar bottleneck size tested passively by CHART-ROUTE (2 when nil).
+*use-endomaps*	synth.lisp	198	defvar	t	t	When true, TABULATE-ROUTE tests cross-space AT pullbacks and well-founded (:row positions) endomaps.
+*use-clique-cuts*	synth.lisp	200	defvar	nil	nil	When true, 2-parameter sequence problems join isolated 1-parameter clique banks across quotient solvers.
+*use-dual-charts*	synth.lisp	202	defvar	nil	nil	When true, root matching-length sequence problems test invertible non-local dual charts (Phi, Psi).
+*targetless-route-prior*	synth.lisp	204	defvar	4	4	Unreflected prior cost multiplier for target-less routes (:FOLD without prefix rows, :AGGREGATE,
+*use-prefix-fold*	synth.lisp	207	defvar	t	t	Use partial prefix links to propose a step. The full fold search remains available
+*refine-requirements*	synth.lisp	211	defvar	nil	nil	Try a trace of actual calls before sampled enumeration when the
+*use-problem-memo*	synth.lisp	220	defvar	nil	nil	Controls canonical sub-problem memoization across branches and tasks (docs/plan_v2c.md §7.4 #1,
+*use-scope-order*	synth.lisp	224	defvar	t	t	When true, LEAF-ROUTE ranks empirically active (:OPS . PATH) operators ahead of unused training
+*use-route-policy*	synth.lisp	227	defvar	t	t	When true, POLICY-ROUTE-MULTIPLIER applies store-derived count multipliers from
+*open-calls*	synth.lisp	230	defvar	nil	nil	Try all missing function arguments of a library call together.
+*required-answers*	synth.lisp	235	defvar	nil	nil	Interpret the output constraint before searching missing arguments.
+*call-contexts*	synth.lisp	242	defvar	nil	nil	With :BRANCH open calls, fill the function parameters of typed
+*observe-steps*	synth.lisp	247	defvar	:predicate	:predicate	Only on the joint call route. NIL executes the whole row.
+*use-hof-routes*	synth.lisp	253	defvar	t	t	When true, root problems pull target fibers backward through higher-order (:FN ...) *LIBRARY*
+*use-scope-guards*	synth.lisp	256	defvar	t	t	When true, compiled Boolean scope guards synthesized on :PROBLEMS via self-referential SOLVE-TASK
+*max-problem-memo-entries*	synth.lisp	259	defvar	32768	32768	Maximum canonical sub-problem entries retained in a problem memo table.
+*task-problem-memo*	synth.lisp	261	defvar	nil	nil	Per-SOLVE-TASK canonical problem memo table when *USE-PROBLEM-MEMO* is :TASK.
+*use-projection*	synth.lisp	264	defvar	t	t	Whether a problem has the route that solves it on a few cheap columns which determine its
+*use-conflict-cuts*	synth.lisp	273	defvar	t	t	Keep row pairs with unlike targets as necessary conditions for subsequent charts.
+*separator-budget*	synth.lisp	276	defvar	64	64	Maximum extensions tried in witness-guided chart search. Zero retains the ordinary chart route.
+*guarded-projections*	synth.lisp	278	defvar	t	t	Search the supports separately when a guard exposes smaller sufficient coordinates.
+*search*	synth.lisp	311	defvar	nil	nil	The state of the search in hand: a SEARCH-STATE.
+*alternates-kept*	synth.lisp	317	defvar	2	2	How many alternates are kept for each class.
+*finish-the-level*	synth.lisp	318	defvar	t	t	When true, the early comparison does not stop at the first candidate of a level that fits. It
+*compare-own-level*	synth.lisp	325	defvar	:with-laws	:with-laws	Says when a term held under the size-order rule has the level of its own size compared for
+*record*	synth.lisp	336	defvar	nil	nil	When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
+*stepping*	synth.lisp	340	defvar	nil	nil	The problem whose step is in progress.
+*step-start*	synth.lisp	341	defvar	0	0	Ledger at the start of the current problem's step.
+*price-by-names*	synth.lisp	870	defvar	nil	nil	How the description of a fit is measured. When nil: by its place in the order of search, one
+*name-counts*	synth.lisp	878	defvar	(quote nil)	nil	For the measure :USE: an alist from an operator's name to the number of times that accepted
+*name-prices*	synth.lisp	884	defvar	nil	nil	For the measure :USE, while a task is solved: a hash table from each name in scope to its
+*min-macro-conditional-evidence*	synth.lisp	1082	defvar	16	16	Minimum evidence margin in bits (Bayes factor >= 2^16 under a 1-bit 2-mode Kraft code,
+*stop-on-search-defect*	synth.lisp	1126	defvar	nil	nil	Stop at an invalid intermediate offer or failed verification, even
+*reserved-inputs*	synth.lisp	1962	defvar	nil	nil	
+*law-solvers*	synth.lisp	3386	defvar	<unbound>	nil	
+*index-counts*	coordinates.lisp	138	defvar	nil	nil	Optional diagnostics local to a measurement.
+*use-wake*	wake.lisp	15	defvar	nil	nil	When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
+*wake-banks*	wake.lisp	18	defvar	nil	nil	Count actual attachments across passes of one SOLVE-TASK.
+*wake-extensions*	wake.lisp	19	defvar	nil	nil	Private to a task. A checkpoint need never recreate warm cache history.
++kw-wild+	wake.lisp	21	defconstant	65535	65535	
++kw-uncomputed+	wake.lisp	22	defconstant	65534	65534	
++kw-max-bucket+	wake.lisp	23	defconstant	17	17	
+*kw-atom-eval-cache*	wake.lisp	113	defvar	nil	nil	
+*law-solvers*	law.lisp	32	defvar	(quote nil)	nil	The solvers that the law route may undo an operator with: SOLVER structures (reorient.lisp).
+*law-size*	law.lisp	37	defvar	:law	:law	How the size-order rule sizes a term that the law route found, when it asks whether every
+*route-names*	record.lisp	49	defparameter	(quote (:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :...	(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay ...	The names of the routes, in the order of their numbers in the record of a search. A new route
+*reason-names*	record.lisp	54	defparameter	(quote (:solved :empty-fiber :word-refuted :underdetermined :cutoff))	(:solved :empty-fiber :word-refuted :underdetermined :cutoff)	Why a problem in :PROBLEMS closed or ended, in the order of its numbers in REASON.
+*production-reserve*	task.lisp	124	defvar	nil	nil	names. They share one allowance for learned productions.
+*observe-variants*	task.lisp	260	defvar	nil	nil	An optional observer of equal or cheaper fits at review. No access to test labels.
+*require-defined*	task.lisp	272	defvar	nil	nil	NIL reports undefined probes without requiring a total function. T
+*position-table*	forest.lisp	18	defvar	nil	nil	Optional actions on positions, shared across packed witness searches.
+*partition-meter*	forest.lisp	144	defvar	nil	nil	
+*uniform-primitives*	uniform.lisp	13	defparameter	(loop for name in (quote (+ - * / mod < = if try length at tabulate where fold scan gather tuple left right both either ...	(#S(opdef :name + :args (?n ?n) :res ?n :maker #<function (lambda (bindings) :in numeric-maker) {12013683FB}> :strict t ...	flow and VM fuel are preserved. Trust only these original overloads.
+*validation-uses*	validation.lisp	27	defvar	nil	nil	Collect operators in independently checked answers. A table records
+*validation-prices*	validation.lisp	58	defvar	nil	nil	A vector per independent view, in immutable panel order. Reuse
+*use-validation-witnesses*	validation.lisp	115	defvar	t	t	Early refutation for changes which must strictly dominate an incumbent.
+*refutation-book*	validation.lisp	197	defvar	nil	nil	
+*refutation-meter*	validation.lisp	198	defvar	nil	nil	
+*rank-retries*	retries.lisp	7	defvar	nil	nil	
+*learn-productions*	agenda.lisp	10	defvar	nil	nil	Offer the syntax of earlier solutions as a paid policy on composition.
+*acquisition-policy*	agenda.lisp	248	defvar	:standard	:standard	
+*acquisition-modes*	agenda.lisp	329	defparameter	(quote (:roots :used :explore :active :plain))	(:roots :used :explore :active :plain)	the ordinary admission check. No transfer outcome enters the state.
+*use-nomination-support*	agenda.lisp	377	defvar	nil	nil	Shortlist additions by realized reuse before pricing removals. This
+*joint-dictionary*	agenda.lisp	381	defvar	nil	nil	Price each addition and removal simultaneously in both searches.
+*nominate-solutions*	agenda.lisp	385	defvar	nil	nil	When enabled, offer the calls made together by each checked solution
+*composition-only*	agenda.lisp	390	defvar	nil	nil	Restrict dictionary growth to the compositional proposal grammar.
+*placement-order*	agenda.lisp	393	defvar	nil	nil	Offer additions to the two search spaces separately, then test each
+*share-validation-prices*	agenda.lisp	409	defvar	t	t	
+*fixed-module-panel*	agenda.lisp	411	defvar	nil	nil	Only for a run whose identity binds the code, settings and immutable
+*probe-unseen-placements*	agenda.lisp	547	defvar	nil	nil	Give an uncalled proposal eligible for only one view an isolated
+*section-pricing*	agenda.lisp	809	defvar	nil	nil	Also propose repeated strict subcomputations. :NET prices the
+*infer-callbacks*	agenda.lisp	812	defvar	nil	nil	Nominate compatible higher-order definitions during an abstraction
+*confirm-model*	agenda.lisp	1019	defvar	nil	nil	Require each change of guidance to improve on the full model block
+*nominate-contexts*	agenda.lisp	1569	defvar	nil	nil	Offer a general expression from a function experiment for admission
+*response-primitives*	observations.lisp	12	defparameter	(append (gethash (quote call) (kernel-opdefs *kernel*)) *uniform-primitives*)	(#S(opdef :name call :args ((:fn (?a) ?r) ?a) :res ?r :maker #<function (lambda (bindings) :in "/tmp/claude-1000/s/05914...	
+*linear-meter*	observations.lisp	658	defvar	nil	nil	Optional list of local work, typed sites and parent replays.
++demand-fuel+	obligations.lisp	3	defconstant	100000	100000	
+*step-meter*	obligations.lisp	27	defvar	nil	nil	v2_reflective_search protocol.
+*demand-meter*	demand.lisp	600	defvar	nil	nil	Optional counters for the open-requirement comparison.
+*callback-meter*	demand.lisp	845	defvar	nil	nil	to its data parameters. Every function body starts unknown.
+*observe-call-offer*	demand.lisp	846	defvar	nil	nil	Optional read-only observer of a held solution, problem and source context.
+*answer-meter*	demand.lisp	1031	defvar	nil	nil	
+*dependent-meter*	required.lisp	246	defvar	nil	nil	topological ordering, even when two calls share an input.
+*production-meter*	productions.lisp	152	defvar	nil	nil	

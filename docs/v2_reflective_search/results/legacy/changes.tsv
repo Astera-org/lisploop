@@ -1,0 +1,29 @@
+state	hour	guards	task	prior	current	old_route	new_route	old_cells	current_cells	original	now
+b2919	10	unchanged	transfer-00020	checked	checked	witness	witness	405209	41462	(disc00011 (disc00011 (disc00011 (disc00011 xs))))	(disc00039 (disc00039 xs))
+b2919	10	unchanged	transfer-00027	checked	checked	leaf	leaf	3750000	1921617	(* (disc00072 (disc00049 (disc00049 xs)) ys) 2)	(* (disc00072 (disc00039 xs) ys) 2)
+b2919	10	unchanged	transfer-00032	checked	checked	leaf	witness	1199314	146614	(try (at (disc00049 ys) 0) 0)	(disc00026 (disc00049 (disc00043 ys)))
+b2919	10	unchanged	transfer-00040	miss	checked	nil	witness	5000000	957026	nil	(disc00020 (disc00043 (disc00046 (disc00020 xs))))
+b2919	10	unchanged	transfer-00058	miss	checked	nil	witness	5000000	837908	nil	(disc00016 (disc00020 (disc00038 (disc00039 ys))))
+b2919	10	unchanged	transfer-00067	miss	wrong	nil	witness	5000000	1026200	nil	(disc00001 (disc00011 (disc00039 (disc00041 xs))))
+b2919	10	unchanged	transfer-00073	miss	checked	nil	witness	5000000	875437	nil	(disc00019 xs (disc00020 (disc00047 ys)))
+b2919	10	unchanged	transfer-00074	checked	checked	witness	leaf	630113	1564999	(disc00018 (disc00017 (disc00008 (disc00011 xs))))	(disc00018 (length (disc00008 (disc00049 (disc00016 xs)))))
+b2919	10	unchanged	transfer-00108	checked	miss	witness	nil	605017	5000000	(disc00035 (disc00080 (disc00016 (disc00020 xs))))	nil
+b2919	10	unchanged	transfer-00125	checked	checked	witness	witness	261416	138255	(disc00011 (disc00011 (disc00022 (disc00046 xs))))	(disc00022 (disc00039 (disc00046 xs)))
+b2919	10	unchanged	transfer-00184	checked	checked	tabulate	witness	2030923	332255	(tabulate (length (disc00049 ys)) (lambda (v0) (+ (at ys v0) 1)))	(disc00013 (disc00011 (disc00013 (disc00047 ys))))
+b2919	10	unchanged	transfer-00228	checked	miss	witness	nil	567237	5000000	(disc00035 (disc00080 (disc00020 (disc00008 xs))))	nil
+b2919	10	unchanged	shift-00012	checked	miss	tabulate	nil	3750000	5000000	(tabulate (disc00006 (/ (length xs) (+ 1 1))) (lambda (v0) (at xs (+ (+ v0 v0) 1))))	nil
+b2919	10	unchanged	shift-00016	checked	miss	witness	nil	603550	5000000	(disc00020 (disc00084 (disc00084 (disc00020 xs))))	nil
+b2919	10	unchanged	shift-00020	checked	checked	witness	witness	409714	69754	(disc00011 (disc00011 (disc00011 (disc00011 xs))))	(disc00039 (disc00039 xs))
+b2919	10	unchanged	shift-00027	checked	checked	leaf	leaf	3750000	3553276	(* (disc00072 ys (disc00049 (disc00049 xs))) 2)	(* (disc00072 ys (disc00039 xs)) 2)
+b2919	10	unchanged	shift-00048	checked	checked	scan	scan	3489298	4920143	(scan 0 (lambda (v0 v1) (+ (length xs) v1)) xs)	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)
+b2919	10	unchanged	shift-00068	checked	checked	witness	witness	981137	49973	(disc00035 (disc00006 (disc00035 (disc00036 xs))))	(disc00036 (disc00047 xs))
+b2919	10	unchanged	shift-00074	checked	checked	witness	leaf	720441	2313086	(disc00018 (disc00017 (disc00008 (disc00011 xs))))	(disc00018 (length (disc00008 (disc00049 (disc00016 xs)))))
+b2919	10	unchanged	shift-00125	checked	checked	witness	witness	320459	142641	(disc00011 (disc00011 (disc00022 (disc00046 xs))))	(disc00022 (disc00039 (disc00046 xs)))
+b2919	10	unchanged	shift-00176	checked	checked	witness	tabulate	68325	96063	(disc00049 (disc00043 xs))	(tabulate 1 (lambda (v0) (at (disc00049 xs) v0)))
+b2919	10	unchanged	shift-00184	checked	checked	tabulate	witness	2249359	622817	(tabulate (length (disc00049 ys)) (lambda (v0) (+ (at ys v0) 1)))	(disc00013 (disc00011 (disc00013 (disc00047 ys))))
+b2919	10	unchanged	shift-00235	checked	checked	leaf	witness	1127344	734868	(at (disc00039 (disc00024 xs)) 0)	(disc00006 (disc00036 (disc00013 (disc00039 xs))))
+t2919	10	unchanged	transfer-00053	miss	checked	nil	leaf	5000000	5000000	nil	(if (< (disc00042 (disc00017 ys)) 0) (- 0 (at ys 0)) (disc00042 (disc00017 ys)))
+t2919	10	unchanged	transfer-00196	checked	checked	project	witness	61706	35418	(* (length xs) (length xs))	(disc00023 (disc00021 xs))
+t2919	10	unchanged	shift-00049	checked	checked	where	leaf	30932	28583	(where (length xs) (lambda (v0) (< 1 1)))	(disc00002 (disc00011 xs))
+t2919	10	unchanged	shift-00104	checked	checked	witness	witness	269688	54870	(disc00021 (disc00047 (disc00053 xs)))	(disc00021 (disc00026 xs))
+t2919	10	unchanged	shift-00196	checked	checked	aggregate	witness	76888	43403	(disc00031 (tabulate (length xs) (lambda (v0) (length xs))))	(disc00023 (disc00021 xs))

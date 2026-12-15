@@ -1,0 +1,6 @@
+draw	name	key	cap	id	before	after	was	now	previous	next	old_calls	calls
+dev	p45247	c10000000000	1000000	138	prefix	predicate	miss	checked	1000000	823054		disc00156
+dev	p45247	c10000000000	5000000	161	prefix	predicate	miss	checked	5000000	2046138		disc00001,disc00156
+dev	p45247	c4000000000	1000000	138	prefix	predicate	miss	checked	1000000	475874		disc00124
+dev	p50417	c10000000000	1000000	138	prefix	predicate	miss	checked	1000000	924055		disc00076
+dev	p50417	c4000000000	1000000	138	prefix	predicate	miss	checked	1000000	923934		disc00076

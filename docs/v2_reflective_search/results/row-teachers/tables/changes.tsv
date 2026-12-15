@@ -1,0 +1,49 @@
+draw	before	after	name	id	previous	now	old_status	new_status	paid	cost	old_labels	new_labels	old_program	new_program	old_rival	new_rival
+20270526	late	plain	g45247	36	miss	checked	unsolved	consistent	5000000	4275812	nil	nil	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 (+ v1 v1))))) xs)	nil	nil
+20270526	late	plain	g50417	138	miss	miss	unsolved	unsolved	5000000	5000000	nil	(40)	nil	nil	nil	nil
+20270526	late	plain	p45247	50	checked	miss	consistent	budget	4164163	5000000	nil	nil	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) (* v0 (length xs)) (at xs v0))))	nil	nil	nil
+20270526	late	plain	p45247	154	miss	checked	unsolved	consistent	5000000	4674333	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ (* v0 v1) (- 1 (+ (length xs) (length xs))))) xs)	nil	nil
+20270526	late	plain	p50417	107	miss	miss	budget	budget	5000000	5000000	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+20270526	late	test	g45247	36	miss	checked	unsolved	consistent	5000000	4215211	nil	nil	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 (+ v1 v1))))) xs)	nil	nil
+20270526	late	test	p45247	154	miss	checked	unsolved	consistent	5000000	4676475	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ (* v0 v1) (- 1 (+ (length xs) (length xs))))) xs)	nil	nil
+20270526	late	test	p50417	107	miss	checked	budget	consistent	5000000	4998838	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+20270526	late	ask	g45247	36	miss	checked	unsolved	consistent	5000000	4215211	nil	nil	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 (+ v1 v1))))) xs)	nil	nil
+20270526	late	ask	g50417	13	checked	miss	consistent	unsolved	4827742	5000000	(4 6)	(4)	(scan 0 (lambda (v0 v1) (if (= v0 (disc00037 xs)) (* v1 (length xs)) v0)) xs)	nil	nil	nil
+20270526	late	ask	p45247	13	miss	miss	budget	unsolved	5000000	5000000	(4 6)	(4)	nil	nil	nil	nil
+20270526	late	ask	p45247	154	miss	checked	unsolved	consistent	5000000	4678065	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ (* v0 v1) (- 1 (+ (length xs) (length xs))))) xs)	nil	nil
+20270526	late	ask	p50417	28	checked	miss	consistent	budget	4183038	5000000	nil	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (disc00037 xs)) v0 v1)) xs)	nil	nil	nil
+20270526	late	ask	p50417	107	miss	checked	budget	consistent	5000000	4998918	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+20270526	plain	test	g50417	138	miss	miss	unsolved	unsolved	5000000	5000000	(40)	nil	nil	nil	nil	nil
+20270526	plain	test	p45247	50	miss	checked	budget	consistent	5000000	4125317	nil	nil	nil	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) (* v0 (length xs)) (at xs v0))))	nil	nil
+20270526	plain	test	p50417	107	miss	checked	budget	consistent	5000000	4998838	nil	nil	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+20270526	plain	ask	g50417	13	checked	miss	consistent	unsolved	4818046	5000000	(4 6)	(4)	(scan 0 (lambda (v0 v1) (if (= v0 (disc00037 xs)) (* v1 (length xs)) v0)) xs)	nil	nil	nil
+20270526	plain	ask	g50417	138	miss	miss	unsolved	unsolved	5000000	5000000	(40)	nil	nil	nil	nil	nil
+20270526	plain	ask	p45247	13	miss	miss	budget	unsolved	5000000	5000000	(4 6)	(4)	nil	nil	nil	nil
+20270526	plain	ask	p45247	50	miss	checked	budget	consistent	5000000	4125317	nil	nil	nil	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) (* v0 (length xs)) (at xs v0))))	nil	nil
+20270526	plain	ask	p50417	28	checked	miss	consistent	budget	4171462	5000000	nil	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (disc00037 xs)) v0 v1)) xs)	nil	nil	nil
+20270526	plain	ask	p50417	107	miss	checked	budget	consistent	5000000	4998918	nil	nil	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	(disc00160 (lambda (v0 v1 v2) (< (disc00037 v0) (* v1 (+ v1 (disc00037 v0))))) xs)	nil	nil
+20270526	test	ask	g50417	13	checked	miss	consistent	unsolved	4822893	5000000	(4 6)	(4)	(scan 0 (lambda (v0 v1) (if (= v0 (disc00037 xs)) (* v1 (length xs)) v0)) xs)	nil	nil	nil
+20270526	test	ask	p45247	13	miss	miss	budget	unsolved	5000000	5000000	(4 6)	(4)	nil	nil	nil	nil
+20270526	test	ask	p50417	28	checked	miss	consistent	budget	4180278	5000000	nil	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 (disc00037 xs)) v0 v1)) xs)	nil	nil	nil
+20270616	late	plain	p45247	42	miss	checked	unsolved	consistent	5000000	4478712	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v0 (* (disc00001 xs) (+ v1 (+ 1 (length xs)))))) xs)	nil	nil
+20270616	late	plain	p45247	146	miss	checked	unsolved	consistent	5000000	4073479	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v1 (* (+ v0 v1) (* (disc00001 xs) (length xs))))) xs)	nil	nil
+20270616	late	plain	p50417	127	miss	checked	budget	consistent	5000000	4985080	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< v1 (* (+ v1 (disc00037 v0)) (length v0)))) xs)	nil	nil
+20270616	late	plain	p50417	131	miss	checked	budget	consistent	5000000	4474168	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (= 1 (+ (* v1 (+ v1 v2)) v2))) xs)	nil	nil
+20270616	late	plain	p50417	134	checked	checked	consistent	consistent	2774275	3324232	nil	nil	(disc00076 (lambda (v0 v1) (if (< (at v0 v1) 0) (+ v1 (at v0 v1)) v1)) xs)	(disc00076 (lambda (v0 v1) (+ v1 (if (< (at v0 v1) 0) (at v0 v1) 0))) xs)	nil	nil
+20270616	late	plain	p50417	157	checked	miss	consistent	budget	4592964	5000000	nil	nil	(scan (disc00037 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 v0)) xs)	nil	nil	nil
+20270616	late	test	g45247	148	miss	miss	budget	unsolved	5000000	5000000	(6)	(6 35)	nil	nil	nil	nil
+20270616	late	test	p45247	42	miss	checked	unsolved	consistent	5000000	4480580	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v0 (* (disc00001 xs) (+ v1 (+ 1 (length xs)))))) xs)	nil	nil
+20270616	late	test	p45247	146	miss	checked	unsolved	consistent	5000000	4075571	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v1 (* (+ v0 v1) (* (disc00001 xs) (length xs))))) xs)	nil	nil
+20270616	late	test	p50417	127	miss	checked	budget	consistent	5000000	4989746	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< v1 (* (+ v1 (disc00037 v0)) (length v0)))) xs)	nil	nil
+20270616	late	test	p50417	131	miss	checked	budget	consistent	5000000	4478669	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (= 1 (+ (* v1 (+ v1 v2)) v2))) xs)	nil	nil
+20270616	late	test	p50417	134	checked	checked	consistent	consistent	2774275	3308162	nil	nil	(disc00076 (lambda (v0 v1) (if (< (at v0 v1) 0) (+ v1 (at v0 v1)) v1)) xs)	(disc00076 (lambda (v0 v1) (+ v1 (if (< (at v0 v1) 0) (at v0 v1) 0))) xs)	nil	nil
+20270616	late	test	p50417	157	checked	miss	consistent	budget	4592964	5000000	nil	nil	(scan (disc00037 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 v0)) xs)	nil	nil	nil
+20270616	late	ask	p45247	42	miss	checked	unsolved	consistent	5000000	4480525	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v0 (* (disc00001 xs) (+ v1 (+ 1 (length xs)))))) xs)	nil	nil
+20270616	late	ask	p45247	146	miss	checked	unsolved	consistent	5000000	4078606	nil	nil	nil	(disc00156 (lambda (v0 v1) (+ v1 (* (+ v0 v1) (* (disc00001 xs) (length xs))))) xs)	nil	nil
+20270616	late	ask	p50417	127	miss	checked	budget	consistent	5000000	4998573	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (< v1 (* (+ v1 (disc00037 v0)) (length v0)))) xs)	nil	nil
+20270616	late	ask	p50417	131	miss	checked	budget	consistent	5000000	4480340	nil	nil	nil	(disc00160 (lambda (v0 v1 v2) (= 1 (+ (* v1 (+ v1 v2)) v2))) xs)	nil	nil
+20270616	late	ask	p50417	134	checked	checked	consistent	consistent	2774275	3308489	nil	nil	(disc00076 (lambda (v0 v1) (if (< (at v0 v1) 0) (+ v1 (at v0 v1)) v1)) xs)	(disc00076 (lambda (v0 v1) (+ v1 (if (< (at v0 v1) 0) (at v0 v1) 0))) xs)	nil	nil
+20270616	plain	test	g45247	148	miss	miss	budget	unsolved	5000000	5000000	(6)	(6 35)	nil	nil	nil	nil
+20270616	plain	ask	p50417	157	miss	checked	budget	consistent	5000000	4972447	nil	nil	nil	(scan (disc00037 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 v0)) xs)	nil	nil
+20270616	test	ask	g45247	148	miss	miss	unsolved	budget	5000000	5000000	(6 35)	(6)	nil	nil	nil	nil
+20270616	test	ask	p50417	157	miss	checked	budget	consistent	5000000	4972447	nil	nil	nil	(scan (disc00037 xs) (lambda (v0 v1) (if (< (length xs) v1) v1 v0)) xs)	nil	nil

@@ -1,0 +1,76 @@
+name	method	cap	mode	status	search	rounds	extra	work	questions	hits	held	held-ok	pool	pool-ok	new	new-ok	signed	signed-ok	judge	program
+ec111	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	5	0	584	0	2401	0	1776	0	0	nil
+ec111	guarded	3000000	normal	solved	solved	1	0	2398783	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	guarded	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	joint	3000000	normal	solved	solved	1	0	2523313	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	joint	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	joint	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	select	3000000	normal	solved	solved	1	0	588071	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	select	3000000	counterexample	consistent	solved	1	0	594839	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	select	20000000	counterexample	consistent	solved	1	0	594839	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	off	20000000	counterexample	unsolved	unsolved	1	0	6835348	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	strict	20000000	counterexample	unsolved	unsolved	1	0	7198114	0	0	5	0	581	0	2400	0	1776	0	0	nil
+ec123	guarded	3000000	normal	solved	solved	1	0	1292182	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	guarded	20000000	counterexample	unsolved	unsolved	2	1	9771863	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	joint	3000000	normal	solved	solved	1	0	2461445	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	joint	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	joint	20000000	counterexample	unsolved	unsolved	2	1	11704683	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	select	3000000	normal	solved	solved	1	0	565822	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	select	3000000	counterexample	consistent	solved	1	0	572566	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	select	20000000	counterexample	consistent	solved	1	0	572566	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+x7-sum_abs	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	guarded	3000000	normal	solved	solved	1	0	1241910	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	3000000	counterexample	consistent	solved	1	0	1251289	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	20000000	counterexample	consistent	solved	1	0	1251289	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	joint	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	joint	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	572	0	2400	0	1776	0	0	nil
+x7-sum_abs	joint	20000000	counterexample	consistent	solved	1	0	2500776	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	select	3000000	normal	solved	solved	1	0	1241915	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	select	3000000	counterexample	consistent	solved	1	0	1251294	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	select	20000000	counterexample	consistent	solved	1	0	1251294	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-min_dec	off	3000000	normal	unsolved	unsolved	1	0	2565158	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	off	3000000	counterexample	unsolved	unsolved	1	0	2565158	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	off	20000000	counterexample	unsolved	unsolved	1	0	2565158	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	strict	20000000	counterexample	unsolved	unsolved	1	0	3036731	0	0	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	guarded	3000000	normal	solved	solved	1	0	1234715	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	guarded	20000000	counterexample	unsolved	unsolved	3	2	9790478	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	joint	3000000	normal	solved	solved	1	0	1390587	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	joint	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	joint	20000000	counterexample	unsolved	unsolved	3	2	8380209	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	select	3000000	normal	solved	solved	1	0	1234722	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	select	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	select	20000000	counterexample	unsolved	unsolved	3	2	9790499	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-sb_inc_sum_fpos	off	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	off	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	off	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	strict	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	strict	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	strict	20000000	counterexample	unsolved	unsolved	1	0	20000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	guarded	3000000	normal	solved	solved	1	0	1963710	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	3000000	counterexample	consistent	solved	1	0	1971440	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	20000000	counterexample	consistent	solved	1	0	1971440	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	joint	3000000	normal	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	joint	3000000	counterexample	unsolved	unsolved	1	0	3000000	0	0	100	0	573	0	2399	0	1774	0	0	nil
+x7-sb_inc_sum_fpos	joint	20000000	counterexample	consistent	solved	1	0	4242068	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	select	3000000	normal	solved	solved	1	0	1963717	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	select	3000000	counterexample	consistent	solved	1	0	1971447	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	select	20000000	counterexample	consistent	solved	1	0	1971447	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)

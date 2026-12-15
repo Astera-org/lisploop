@@ -1,0 +1,5 @@
+version	arm	split	n	right	wrong	ambiguous	withheld_matches	gained	lost	new_errors	fixed_errors	other_terms	common_ref	common_arm	search	charged	judge	route	cpu_ms
+coupled1	factor	develop	200	15	5	6	3	0	0	0	0	0	13243390	13243390	3414330499	3415178462	16770	20736565	242008
+coupled1	factor-rect	develop	200	16	5	5	2	1	0	0	0	0	13243390	13243390	3414330499	3415042908	16770	20736565	256837
+coupled1	factor-coupled	develop	200	16	5	8	5	2	1	0	0	4	8699178	9309342	3351001623	3352041810	21076	91722552	245028
+coupled1	factor-coupled-rect	develop	200	18	5	6	3	4	1	0	0	4	8699178	9309342	3351001623	3352050977	21076	91722552	242804

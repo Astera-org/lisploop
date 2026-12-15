@@ -1,0 +1,2 @@
+6 200016 800088 6200664 (hof_19 (lambda (v1) (+ v1 (+ 1 1))) (scan v0 (lambda (v1 v2) (+ v1 v2)) xs))
+46 200016 800088 7000752 (hof_19 (lambda (v1) (try (/ v1 (/ 1 v1)) v1)) (scan v0 (lambda (v1 v2) (+ v1 v2)) xs))

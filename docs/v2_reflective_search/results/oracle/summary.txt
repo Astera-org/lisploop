@@ -1,0 +1,26 @@
+Each task is scored on two samples. Gains and losses require both samples to agree.
+suite n arm both wrong held wide gain_direct loss_direct gain_sequential loss_sequential attempts rows_added work solve oracle verify judge cpu_sec elapsed_sec statuses
+catalog 3 direct 31 18 31 31 0 0 0 12 61 0 12043925 11764770 0 279155 281638 2.285 2.288 {':solved': 49, ':unsolved': 1, ':underdetermined': 11}
+catalog 3 single 31 0 31 31 0 0 0 12 61 0 12085158 11764770 41233 279155 280623 1.905 1.884 {':consistent': 31, ':unsolved': 1, ':underdetermined': 8, ':refuted': 21}
+catalog 3 sequential 43 0 43 43 12 0 0 0 116 55 52367652 51623198 69394 675060 429132 10.901 10.904 {':consistent': 43, ':unsolved': 8, ':underdetermined': 9, ':refuted': 1}
+catalog 3 counterexample 44 0 44 44 13 0 1 0 95 34 49834674 49293184 65076 476414 434806 8.454 8.464 {':consistent': 44, ':unsolved': 8, ':underdetermined': 9}
+catalog 5 direct 38 11 38 38 0 0 0 9 61 0 41198966 40823114 0 375852 373680 8.537 8.548 {':solved': 49, ':unsolved': 4, ':underdetermined': 8}
+catalog 5 single 38 0 38 38 0 0 0 9 61 0 41252501 40823114 53535 375852 373174 5.358 5.392 {':consistent': 38, ':unsolved': 4, ':refuted': 16, ':underdetermined': 3}
+catalog 5 sequential 47 0 47 47 9 0 0 0 94 33 73606006 72942280 76581 587145 482270 12.84 12.884 {':consistent': 47, ':unsolved': 9, ':budget': 1, ':underdetermined': 4}
+catalog 5 counterexample 48 0 48 48 10 0 1 0 81 20 69264438 68638282 72001 554155 497350 11.423 11.412 {':consistent': 48, ':unsolved': 8, ':underdetermined': 5}
+catalog 10 direct 49 0 49 49 0 0 0 1 61 0 84827204 84329898 0 497306 525153 10.715 10.72 {':solved': 49, ':unsolved': 10, ':budget': 1, ':underdetermined': 1}
+catalog 10 single 49 0 49 49 0 0 0 1 61 0 84900345 84329898 73141 497306 525153 9.463 9.48 {':consistent': 49, ':unsolved': 10, ':budget': 1, ':refuted': 1}
+catalog 10 sequential 50 0 50 50 1 0 0 0 62 1 84951725 84374015 75160 502550 540267 10.828 10.84 {':consistent': 50, ':unsolved': 10, ':budget': 1}
+catalog 10 counterexample 50 0 50 50 1 0 0 0 62 1 84951725 84374015 75160 502550 540267 9.528 9.58 {':consistent': 50, ':unsolved': 10, ':budget': 1}
+stream 3 direct 5 57 5 17 0 0 0 5 192 0 345718336 345089760 0 628576 140413 63.479 63.492 {':underdetermined': 70, ':solved': 62, ':unsolved': 60}
+stream 3 single 5 1 5 6 0 0 0 5 192 0 345727627 345089760 9291 628576 82673 56.382 56.36 {':refuted': 66, ':underdetermined': 60, ':unsolved': 60, ':consistent': 6}
+stream 3 sequential 10 1 10 11 5 0 0 0 380 188 543542625 541691402 24349 1826874 117011 81.808 81.944 {':unsolved': 100, ':underdetermined': 69, ':consistent': 11, ':refuted': 8, ':budget': 4}
+stream 3 counterexample 15 1 15 16 10 0 5 0 309 117 533575441 532094672 23765 1457004 191450 86.883 86.94 {':unsolved': 102, ':underdetermined': 72, ':consistent': 16, ':budget': 2}
+stream 5 direct 8 41 8 19 0 0 0 5 192 0 602294150 601642515 0 651635 185468 87.351 87.356 {':unsolved': 114, ':underdetermined': 29, ':solved': 49}
+stream 5 single 8 1 8 9 0 0 0 5 192 0 602308816 601642515 14666 651635 139007 91.405 91.488 {':unsolved': 114, ':underdetermined': 25, ':refuted': 44, ':consistent': 9}
+stream 5 sequential 13 1 13 14 5 0 0 0 313 121 738915053 737225912 24972 1664169 182675 84.341 84.316 {':unsolved': 139, ':underdetermined': 27, ':consistent': 14, ':refuted': 5, ':budget': 7}
+stream 5 counterexample 14 1 14 15 6 0 1 0 255 63 742588088 741517652 20851 1049585 184275 88.789 88.8 {':unsolved': 141, ':underdetermined': 29, ':consistent': 15, ':budget': 7}
+stream 10 direct 10 21 10 20 0 0 0 6 192 0 809611814 808927728 0 684086 237708 78.607 78.592 {':unsolved': 155, ':solved': 31, ':underdetermined': 4, ':budget': 2}
+stream 10 single 10 1 10 11 0 0 0 6 192 0 809631029 808927728 19215 684086 179622 72.858 72.852 {':unsolved': 155, ':refuted': 21, ':consistent': 11, ':underdetermined': 3, ':budget': 2}
+stream 10 sequential 16 1 16 17 6 0 0 0 265 73 870031711 867516478 34585 2480648 247574 88.086 88.068 {':unsolved': 165, ':consistent': 17, ':underdetermined': 3, ':budget': 5, ':refuted': 2}
+stream 10 counterexample 16 1 16 17 6 0 0 0 216 24 876424842 875597814 24691 802337 234239 68.525 68.548 {':unsolved': 168, ':consistent': 17, ':underdetermined': 3, ':budget': 4}

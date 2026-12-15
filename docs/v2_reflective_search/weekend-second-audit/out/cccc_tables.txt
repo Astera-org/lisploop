@@ -1,0 +1,62 @@
+HEAD  files  22  functions  1289  cyclomatic  4759  cognitive  3967  mean_sum  4363  max 25
+tree  files  44  functions  2323  cyclomatic  9082  cognitive  8088  mean_sum  8585  max 25
+
+By file (points; functions as top-level forms that cccc counts)
+file               HEAD   tree  delta  fn HEAD  fn tree
+agenda                0    607   +607        0      131
+demand                0    555   +555        0       81
+observations          0    297   +297        0       56
+separators            0    297   +297        0       41
+coordinates           0    286   +286        0       41
+required              0    200   +200        0       23
+synth              1688   1884   +196      248      278
+validation            0    166   +166        0       26
+abstraction           0    138   +138        0       32
+positions             0    136   +136        0       20
+forest                0    136   +136        0       18
+task                122    256   +133       25       43
+schemes               0    128   +128        0       21
+productions           0    123   +123        0       17
+transport             0    105   +105        0       18
+function-space        0     90    +90        0       13
+bindings              0     66    +66        0       13
+context               0     60    +60        0       10
+ops                  78    136    +58       17       27
+obligations           0     54    +54        0        7
+uniform               0     50    +50        0        7
+sections              0     50    +50        0       10
+witness               0     42    +42        0       12
+laws                102    135    +34       17       24
+probe                48     80    +32        7       10
+terms               138    166    +29       33       38
+vocab               226    255    +28       39       42
+retries               0     28    +28        0        8
+transfer              0     24    +24        0        9
+reorient            172    193    +22       32       35
+wake                580    594    +14       99      100
+store               356    368    +12       66       68
+codec                85     94     +9       16       19
+reflect             411    420     +9       73       74
+library              17     24     +7        6        9
+evidence             12     18     +6        5        8
+record               63     66     +4       16       17
+values              104    107     +3       24       24
+eval                 56     57     +2       13       13
+kernel                6      6     +0        5        5
+ledger               14     14     +0        5        5
+load                  1      1     +0        0        0
+package               0      0     +0        0        0
+law                 106    100     -6        8        8
+new files 3636.0   growth in files that existed 589.5   total 4225.5
+
+By cluster (new files)
+Open-call search        1407.0   demand required observations obligations forest witness productions
+X5 agenda                859.5   agenda validation retries context
+Grids and partitions     824.0   separators coordinates positions transport
+X6                       545.5   abstraction schemes function-space bindings uniform sections transfer
+new files in no cluster: none
+
+Functions near the limit of 25 (larger of the two figures, nested forms included)
+HEAD  forms  1289   at 20 or more  10   at 22 or more   4   at exactly 25   1   above 25   0
+tree  forms  2323   at 20 or more  34   at 22 or more  20   at exactly 25   4   above 25   0
+at exactly 25 in the tree: specialize-lifted-laws (agenda), resolve-request (required), solve-once (task), validation-attempt (validation)

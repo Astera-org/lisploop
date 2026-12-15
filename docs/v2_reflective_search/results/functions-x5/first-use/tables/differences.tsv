@@ -1,0 +1,7 @@
+run	hour	name	task	direct	route	affected	was	now	before	after	omitted_program	full_program
+l31981	h02	disc01146	shift-00005	1	direct	disc01146	checked	checked	130351	121607	(disc01142 (lambda (v0 v1 v2) 0) xs)	(disc01146 (lambda (v0 v1) v0) xs)
+l31981	h02	disc01146	shift-00034	1	direct	disc01146	checked	checked	126869	117857	(disc01142 (lambda (v0 v1 v2) 1) xs)	(disc01146 (lambda (v0 v1) 1) xs)
+l31981	h02	disc01146	shift-00098	1	direct	disc01146	checked	checked	70765	57356	(disc01142 (lambda (v0 v1 v2) (- 1 v2)) xs)	(disc01146 (lambda (v0 v1) (- 1 v1)) xs)
+l31981	h02	disc01146	transfer-00005	1	direct	disc01146	checked	checked	50821	46578	(disc01142 (lambda (v0 v1 v2) 0) xs)	(disc01146 (lambda (v0 v1) v0) xs)
+l31981	h02	disc01146	transfer-00034	1	direct	disc01146	checked	checked	51218	47033	(disc01142 (lambda (v0 v1 v2) 1) xs)	(disc01146 (lambda (v0 v1) 1) xs)
+l31981	h02	disc01146	transfer-00098	1	direct	disc01146	checked	checked	28900	27278	(disc01142 (lambda (v0 v1 v2) (- 1 v2)) xs)	(disc01146 (lambda (v0 v1) (- 1 v1)) xs)

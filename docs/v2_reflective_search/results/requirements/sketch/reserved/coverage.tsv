@@ -1,0 +1,1185 @@
+panel	suite	id	signature	tested	given	known	charged
+recurrences	last	1	(int (seq int))	223	1	1	6577
+recurrences	trace	1	((seq int) (seq int))	412	1	1	13118
+recurrences	last	2	(int (seq int))	223	1	1	6713
+recurrences	trace	2	((seq int) (seq int))	412	2	1	13774
+recurrences	last	3	(int (seq int))	223	1	1	7850
+recurrences	trace	3	((seq int) (seq int))	412	1	1	14311
+recurrences	last	4	(int (seq int))	223	1	1	6736
+recurrences	trace	4	((seq int) (seq int))	412	1	1	13041
+recurrences	last	5	(int (seq int))	223	1	1	5685
+recurrences	trace	5	((seq int) (seq int))	412	2	1	11116
+recurrences	last	6	(int (seq int))	223	1	1	6749
+recurrences	trace	6	((seq int) (seq int))	412	1	1	13041
+recurrences	last	7	(int (seq int))	223	1	1	6577
+recurrences	trace	7	((seq int) (seq int))	412	1	1	13041
+recurrences	last	8	(int (seq int))	223	1	1	7853
+recurrences	trace	8	((seq int) (seq int))	412	1	1	14311
+recurrences	last	9	(int (seq int))	223	1	1	7853
+recurrences	trace	9	((seq int) (seq int))	412	1	1	14311
+recurrences	last	10	(int (seq int))	223	1	1	6580
+recurrences	trace	10	((seq int) (seq int))	412	1	1	13054
+recurrences	last	11	(int (seq int))	223	1	1	7983
+recurrences	trace	11	((seq int) (seq int))	412	1	1	14311
+recurrences	last	12	(int (seq int))	223	1	1	7839
+recurrences	trace	12	((seq int) (seq int))	412	1	1	14311
+recurrences	last	13	(int (seq int))	223	1	1	7983
+recurrences	trace	13	((seq int) (seq int))	412	1	1	14311
+recurrences	last	14	(int (seq int))	223	1	1	7867
+recurrences	trace	14	((seq int) (seq int))	412	1	1	14328
+recurrences	last	15	(int (seq int))	223	1	1	8019
+recurrences	trace	15	((seq int) (seq int))	412	1	1	14311
+recurrences	last	16	(int (seq int))	223	2	2	12205
+recurrences	trace	16	((seq int) (seq int))	412	1	1	14311
+recurrences	last	17	(int (seq int))	223	0	0	3914
+recurrences	trace	17	((seq int) (seq int))	412	1	1	13106
+recurrences	last	18	(int (seq int))	223	1	1	7970
+recurrences	trace	18	((seq int) (seq int))	412	1	1	14311
+recurrences	last	19	(int (seq int))	223	1	1	7983
+recurrences	trace	19	((seq int) (seq int))	412	1	1	14311
+recurrences	last	20	(int (seq int))	223	1	1	7839
+recurrences	trace	20	((seq int) (seq int))	412	1	1	14311
+recurrences	last	21	(int (seq int))	223	1	1	8078
+recurrences	trace	21	((seq int) (seq int))	412	1	1	14325
+recurrences	last	22	(int (seq int))	223	1	1	6831
+recurrences	trace	22	((seq int) (seq int))	412	1	1	13041
+recurrences	last	23	(int (seq int))	223	1	1	8019
+recurrences	trace	23	((seq int) (seq int))	412	1	1	14311
+recurrences	last	24	(int (seq int))	223	1	1	7861
+recurrences	trace	24	((seq int) (seq int))	412	1	1	14311
+recurrences	last	25	(int (seq int))	223	1	1	7847
+recurrences	trace	25	((seq int) (seq int))	412	1	1	14311
+recurrences	last	26	(int (seq int))	223	1	1	7861
+recurrences	trace	26	((seq int) (seq int))	412	1	1	14311
+recurrences	last	27	(int (seq int))	223	1	1	7983
+recurrences	trace	27	((seq int) (seq int))	412	1	1	14311
+recurrences	last	28	(int (seq int))	223	1	1	7997
+recurrences	trace	28	((seq int) (seq int))	412	1	1	14311
+recurrences	last	29	(int (seq int))	223	0	0	3783
+recurrences	trace	29	((seq int) (seq int))	412	0	0	10089
+recurrences	last	30	(int (seq int))	223	0	0	3664
+recurrences	trace	30	((seq int) (seq int))	412	0	0	10089
+recurrences	last	31	(int (seq int))	223	1	1	7983
+recurrences	trace	31	((seq int) (seq int))	412	1	1	14311
+recurrences	last	32	(int (seq int))	223	1	1	7839
+recurrences	trace	32	((seq int) (seq int))	412	1	1	14311
+recurrences	last	33	(int (seq int))	223	1	1	9548
+recurrences	trace	33	((seq int) (seq int))	412	1	1	15673
+recurrences	last	34	(int (seq int))	223	1	1	9264
+recurrences	trace	34	((seq int) (seq int))	412	1	1	15581
+recurrences	last	35	(int (seq int))	223	1	1	9120
+recurrences	trace	35	((seq int) (seq int))	412	1	1	15581
+recurrences	last	36	(int (seq int))	223	1	1	7997
+recurrences	trace	36	((seq int) (seq int))	412	0	0	10089
+recurrences	last	37	(int (seq int))	223	0	0	4070
+recurrences	trace	37	((seq int) (seq int))	412	0	0	10202
+recurrences	last	38	(int (seq int))	223	0	0	3656
+recurrences	trace	38	((seq int) (seq int))	412	0	0	10089
+recurrences	last	39	(int (seq int))	223	1	1	9253
+recurrences	trace	39	((seq int) (seq int))	412	1	1	15581
+recurrences	last	40	(int (seq int))	223	1	1	9237
+recurrences	trace	40	((seq int) (seq int))	412	1	1	15647
+recurrences	last	41	(int (seq int))	223	1	1	9123
+recurrences	trace	41	((seq int) (seq int))	412	1	1	15581
+recurrences	last	42	(int (seq int))	223	0	0	3786
+recurrences	trace	42	((seq int) (seq int))	412	0	0	10089
+recurrences	last	43	(int (seq int))	223	0	0	3841
+recurrences	trace	43	((seq int) (seq int))	412	0	0	10113
+recurrences	last	44	(int (seq int))	223	1	1	9123
+recurrences	trace	44	((seq int) (seq int))	412	1	1	15581
+recurrences	last	45	(int (seq int))	223	1	1	9268
+recurrences	trace	45	((seq int) (seq int))	412	1	1	15632
+recurrences	last	46	(int (seq int))	223	1	1	9109
+recurrences	trace	46	((seq int) (seq int))	412	1	1	15581
+recurrences	last	47	(int (seq int))	223	1	1	9120
+recurrences	trace	47	((seq int) (seq int))	412	1	1	15581
+recurrences	last	48	(int (seq int))	223	1	1	9253
+recurrences	trace	48	((seq int) (seq int))	412	1	1	15581
+recurrences	last	49	(int (seq int))	223	0	0	3775
+recurrences	trace	49	((seq int) (seq int))	412	0	0	10089
+recurrences	last	50	(int (seq int))	223	0	0	3761
+recurrences	trace	50	((seq int) (seq int))	412	0	0	10089
+recurrences	last	51	(int (seq int))	223	0	0	4027
+recurrences	trace	51	((seq int) (seq int))	412	0	0	10324
+recurrences	last	52	(int (seq int))	223	1	1	9253
+recurrences	trace	52	((seq int) (seq int))	412	1	1	15581
+recurrences	last	53	(int (seq int))	223	0	0	3617
+recurrences	trace	53	((seq int) (seq int))	412	0	0	10089
+recurrences	last	54	(int (seq int))	223	1	1	9405
+recurrences	trace	54	((seq int) (seq int))	412	1	1	15581
+recurrences	last	55	(int (seq int))	223	0	0	3989
+recurrences	trace	55	((seq int) (seq int))	412	0	0	10151
+recurrences	last	56	(int (seq int))	223	1	1	9622
+recurrences	trace	56	((seq int) (seq int))	412	1	1	15673
+recurrences	last	57	(int (seq int))	223	1	1	9109
+recurrences	trace	57	((seq int) (seq int))	412	1	1	15581
+recurrences	last	58	(int (seq int))	223	1	1	9237
+recurrences	trace	58	((seq int) (seq int))	412	1	1	15581
+recurrences	last	59	(int (seq int))	223	1	1	9304
+recurrences	trace	59	((seq int) (seq int))	412	1	1	15581
+recurrences	last	60	(int (seq int))	223	1	1	9270
+recurrences	trace	60	((seq int) (seq int))	412	1	1	15581
+recurrences	last	61	(int (seq int))	223	1	1	9142
+recurrences	trace	61	((seq int) (seq int))	412	1	1	15581
+recurrences	last	62	(int (seq int))	223	0	0	3628
+recurrences	trace	62	((seq int) (seq int))	412	0	0	10089
+recurrences	last	63	(int (seq int))	223	0	0	4292
+recurrences	trace	63	((seq int) (seq int))	412	0	0	10291
+recurrences	last	64	(int (seq int))	223	1	1	7850
+recurrences	trace	64	((seq int) (seq int))	412	1	1	14311
+recurrences	last	65	(int (seq int))	223	1	1	9109
+recurrences	trace	65	((seq int) (seq int))	412	1	1	15581
+recurrences	last	66	(int (seq int))	223	0	0	3827
+recurrences	trace	66	((seq int) (seq int))	412	0	0	10106
+recurrences	last	67	(int (seq int))	223	1	1	9280
+recurrences	trace	67	((seq int) (seq int))	412	1	1	15673
+recurrences	last	68	(int (seq int))	223	1	1	9237
+recurrences	trace	68	((seq int) (seq int))	412	1	1	15581
+recurrences	last	69	(int (seq int))	223	0	0	3927
+recurrences	trace	69	((seq int) (seq int))	412	0	0	10287
+recurrences	last	70	(int (seq int))	223	0	0	3811
+recurrences	trace	70	((seq int) (seq int))	412	0	0	10169
+recurrences	last	71	(int (seq int))	223	0	0	3617
+recurrences	trace	71	((seq int) (seq int))	412	0	0	10089
+recurrences	last	72	(int (seq int))	223	1	1	9253
+recurrences	trace	72	((seq int) (seq int))	412	1	1	15581
+recurrences	last	73	(int (seq int))	223	0	0	3639
+recurrences	trace	73	((seq int) (seq int))	412	0	0	10089
+recurrences	last	74	(int (seq int))	223	0	0	3670
+recurrences	trace	74	((seq int) (seq int))	412	0	0	10103
+recurrences	last	75	(int (seq int))	223	1	1	9576
+recurrences	trace	75	((seq int) (seq int))	412	1	1	15849
+recurrences	last	76	(int (seq int))	223	1	1	9395
+recurrences	trace	76	((seq int) (seq int))	412	1	1	15581
+recurrences	last	77	(int (seq int))	223	0	0	4059
+recurrences	trace	77	((seq int) (seq int))	412	0	0	10324
+recurrences	last	78	(int (seq int))	223	0	0	3832
+recurrences	trace	78	((seq int) (seq int))	412	0	0	10151
+recurrences	last	79	(int (seq int))	223	0	0	4092
+recurrences	trace	79	((seq int) (seq int))	412	0	0	10371
+recurrences	last	80	(int (seq int))	223	1	1	9674
+recurrences	trace	80	((seq int) (seq int))	412	1	1	15673
+recurrences	last	81	(int (seq int))	223	0	0	3808
+recurrences	trace	81	((seq int) (seq int))	412	0	0	10089
+recurrences	last	82	(int (seq int))	223	0	0	3971
+recurrences	trace	82	((seq int) (seq int))	412	0	0	10102
+recurrences	last	83	(int (seq int))	223	1	1	9253
+recurrences	trace	83	((seq int) (seq int))	412	1	1	15581
+recurrences	last	84	(int (seq int))	223	0	0	4173
+recurrences	trace	84	((seq int) (seq int))	412	0	0	10371
+recurrences	last	85	(int (seq int))	223	1	1	9416
+recurrences	trace	85	((seq int) (seq int))	412	1	1	15581
+recurrences	last	86	(int (seq int))	223	0	0	3628
+recurrences	trace	86	((seq int) (seq int))	412	0	0	10089
+recurrences	last	87	(int (seq int))	223	0	0	3630
+recurrences	trace	87	((seq int) (seq int))	412	0	0	10089
+recurrences	last	88	(int (seq int))	223	0	0	3786
+recurrences	trace	88	((seq int) (seq int))	412	0	0	10089
+recurrences	last	89	(int (seq int))	223	0	0	3617
+recurrences	trace	89	((seq int) (seq int))	412	0	0	10139
+recurrences	last	90	(int (seq int))	223	1	1	8281
+recurrences	trace	90	((seq int) (seq int))	412	1	1	14362
+recurrences	last	91	(int (seq int))	223	0	0	3631
+recurrences	trace	91	((seq int) (seq int))	412	0	0	10089
+recurrences	last	92	(int (seq int))	223	0	0	3617
+recurrences	trace	92	((seq int) (seq int))	412	0	0	10089
+recurrences	last	93	(int (seq int))	223	0	0	3664
+recurrences	trace	93	((seq int) (seq int))	412	0	0	10103
+recurrences	last	94	(int (seq int))	223	0	0	3761
+recurrences	trace	94	((seq int) (seq int))	412	0	0	10089
+recurrences	last	95	(int (seq int))	223	0	0	3805
+recurrences	trace	95	((seq int) (seq int))	412	0	0	10223
+recurrences	last	96	(int (seq int))	223	0	0	3816
+recurrences	trace	96	((seq int) (seq int))	412	0	0	10089
+recurrences	last	97	(int (seq int))	223	0	0	3617
+recurrences	trace	97	((seq int) (seq int))	412	0	0	10089
+recurrences	last	98	(int (seq int))	223	0	0	3761
+recurrences	trace	98	((seq int) (seq int))	412	0	0	10089
+recurrences	last	99	(int (seq int))	223	0	0	3617
+recurrences	trace	99	((seq int) (seq int))	412	0	0	10089
+recurrences	last	100	(int (seq int))	223	1	1	7983
+recurrences	trace	100	((seq int) (seq int))	412	1	1	14311
+recurrences	last	101	(int (seq int))	223	0	0	3792
+recurrences	trace	101	((seq int) (seq int))	412	0	0	10089
+recurrences	last	102	(int (seq int))	223	0	0	3816
+recurrences	trace	102	((seq int) (seq int))	412	0	0	10111
+recurrences	last	103	(int (seq int))	223	0	0	3849
+recurrences	trace	103	((seq int) (seq int))	412	1	1	13259
+recurrences	last	104	(int (seq int))	223	1	1	9610
+recurrences	trace	104	((seq int) (seq int))	412	1	1	15581
+recurrences	last	105	(int (seq int))	223	0	0	3901
+recurrences	trace	105	((seq int) (seq int))	412	0	0	10162
+recurrences	last	106	(int (seq int))	223	0	0	3901
+recurrences	trace	106	((seq int) (seq int))	412	0	0	10089
+recurrences	last	107	(int (seq int))	223	0	0	3761
+recurrences	trace	107	((seq int) (seq int))	412	0	0	10089
+recurrences	last	108	(int (seq int))	223	0	0	3761
+recurrences	trace	108	((seq int) (seq int))	412	0	0	10089
+recurrences	last	109	(int (seq int))	223	0	0	3772
+recurrences	trace	109	((seq int) (seq int))	412	0	0	10089
+recurrences	last	110	(int (seq int))	223	0	0	3664
+recurrences	trace	110	((seq int) (seq int))	412	0	0	10089
+recurrences	last	111	(int (seq int))	223	0	0	3631
+recurrences	trace	111	((seq int) (seq int))	412	0	0	10089
+recurrences	last	112	(int (seq int))	223	0	0	3807
+recurrences	trace	112	((seq int) (seq int))	412	0	0	10089
+recurrences	last	113	(int (seq int))	223	0	0	3670
+recurrences	trace	113	((seq int) (seq int))	412	1	1	16862
+recurrences	last	114	(int (seq int))	223	0	0	3617
+recurrences	trace	114	((seq int) (seq int))	412	1	1	16851
+recurrences	last	115	(int (seq int))	223	1	1	9286
+recurrences	trace	115	((seq int) (seq int))	412	1	1	15581
+recurrences	last	116	(int (seq int))	223	0	0	3927
+recurrences	trace	116	((seq int) (seq int))	412	0	0	10089
+recurrences	last	117	(int (seq int))	223	0	0	3761
+recurrences	trace	117	((seq int) (seq int))	412	0	0	10089
+recurrences	last	118	(int (seq int))	223	0	0	3905
+recurrences	trace	118	((seq int) (seq int))	412	0	0	10089
+recurrences	last	119	(int (seq int))	223	0	0	3630
+recurrences	trace	119	((seq int) (seq int))	412	0	0	10102
+recurrences	last	120	(int (seq int))	223	0	0	4090
+recurrences	trace	120	((seq int) (seq int))	412	0	0	10129
+recurrences	last	121	(int (seq int))	223	0	0	3664
+recurrences	trace	121	((seq int) (seq int))	412	0	0	10117
+recurrences	last	122	(int (seq int))	223	0	0	3631
+recurrences	trace	122	((seq int) (seq int))	412	0	0	10089
+recurrences	last	123	(int (seq int))	223	0	0	4164
+recurrences	trace	123	((seq int) (seq int))	412	0	0	10371
+recurrences	last	124	(int (seq int))	223	1	1	9264
+recurrences	trace	124	((seq int) (seq int))	412	1	1	15581
+recurrences	last	125	(int (seq int))	223	0	0	3632
+recurrences	trace	125	((seq int) (seq int))	412	0	0	10106
+recurrences	last	126	(int (seq int))	223	0	0	3822
+recurrences	trace	126	((seq int) (seq int))	412	0	0	10089
+recurrences	last	127	(int (seq int))	223	1	0	3992
+recurrences	trace	127	((seq int) (seq int))	412	0	0	10195
+recurrences	last	128	(int (seq int))	223	0	0	3631
+recurrences	trace	128	((seq int) (seq int))	412	0	0	10089
+extra	last	1	(int (seq int))	223	0	0	4495
+extra	trace	1	((seq int) (seq int))	412	0	0	12971
+extra	last	2	(int (seq int))	223	1	1	6410
+extra	trace	2	((seq int) (seq int))	412	1	1	14480
+extra	last	3	(int (seq int))	223	0	0	4495
+extra	trace	3	((seq int) (seq int))	412	0	0	12975
+extra	last	4	(int (seq int))	223	0	0	4186
+extra	trace	4	((seq int) (seq int))	412	0	0	13145
+extra	last	5	(int (seq int))	223	0	0	4408
+extra	trace	5	((seq int) (seq int))	412	0	0	13068
+extra	last	6	(int (seq int))	223	0	0	4736
+extra	trace	6	((seq int) (seq int))	412	0	0	13006
+extra	last	7	(int (seq int))	223	1	0	5089
+extra	trace	7	((seq int) (seq int))	412	1	1	17894
+extra	last	8	(int (seq int))	223	0	0	4327
+extra	trace	8	((seq int) (seq int))	412	0	0	12955
+extra	last	9	(int (seq int))	223	0	0	4395
+extra	trace	9	((seq int) (seq int))	412	0	0	12946
+extra	last	10	(int (seq int))	223	0	0	4246
+extra	trace	10	((seq int) (seq int))	412	0	0	12946
+extra	last	11	(int (seq int))	223	0	0	4495
+extra	trace	11	((seq int) (seq int))	412	0	0	12975
+extra	last	12	(int (seq int))	223	0	0	4552
+extra	trace	12	((seq int) (seq int))	412	0	0	12946
+extra	last	13	(int (seq int))	223	1	0	4781
+extra	trace	13	((seq int) (seq int))	412	1	1	17978
+extra	last	14	(int (seq int))	223	1	1	7535
+extra	trace	14	((seq int) (seq int))	412	1	1	16369
+extra	last	15	(int (seq int))	223	0	0	4327
+extra	trace	15	((seq int) (seq int))	412	0	0	12974
+extra	last	16	(int (seq int))	223	0	0	4196
+extra	trace	16	((seq int) (seq int))	412	0	0	13028
+extra	last	17	(int (seq int))	223	0	0	4473
+extra	trace	17	((seq int) (seq int))	412	0	0	12946
+extra	last	18	(int (seq int))	223	0	0	4536
+extra	trace	18	((seq int) (seq int))	412	0	0	13110
+extra	last	19	(int (seq int))	223	1	1	9093
+extra	trace	19	((seq int) (seq int))	412	1	1	17711
+extra	last	20	(int (seq int))	223	0	0	4332
+extra	trace	20	((seq int) (seq int))	412	0	0	13114
+extra	last	21	(int (seq int))	223	0	0	4468
+extra	trace	21	((seq int) (seq int))	412	0	0	12946
+extra	last	22	(int (seq int))	223	0	0	4437
+extra	trace	22	((seq int) (seq int))	412	1	1	18265
+extra	last	23	(int (seq int))	223	0	0	4427
+extra	trace	23	((seq int) (seq int))	412	0	0	12946
+extra	last	24	(int (seq int))	223	0	0	4241
+extra	trace	24	((seq int) (seq int))	412	0	0	12946
+extra	last	25	(int (seq int))	223	0	0	4413
+extra	trace	25	((seq int) (seq int))	412	0	0	12964
+extra	last	26	(int (seq int))	223	0	0	4998
+extra	trace	26	((seq int) (seq int))	412	0	0	14301
+extra	last	27	(int (seq int))	223	0	0	4395
+extra	trace	27	((seq int) (seq int))	412	0	0	12946
+extra	last	28	(int (seq int))	223	0	0	4256
+extra	trace	28	((seq int) (seq int))	412	0	0	13234
+extra	last	29	(int (seq int))	223	0	0	4408
+extra	trace	29	((seq int) (seq int))	412	0	0	12946
+extra	last	30	(int (seq int))	223	0	0	4188
+extra	trace	30	((seq int) (seq int))	412	0	0	12946
+extra	last	31	(int (seq int))	223	0	0	4343
+extra	trace	31	((seq int) (seq int))	412	0	0	13024
+extra	last	32	(int (seq int))	223	0	0	4395
+extra	trace	32	((seq int) (seq int))	412	1	1	18008
+extra	last	33	(int (seq int))	223	0	0	4217
+extra	trace	33	((seq int) (seq int))	412	0	0	12977
+extra	last	34	(int (seq int))	223	0	0	4437
+extra	trace	34	((seq int) (seq int))	412	0	0	13036
+extra	last	35	(int (seq int))	223	0	0	4395
+extra	trace	35	((seq int) (seq int))	412	0	0	12946
+extra	last	36	(int (seq int))	223	0	0	4328
+extra	trace	36	((seq int) (seq int))	412	0	0	12946
+extra	last	37	(int (seq int))	223	0	0	4500
+extra	trace	37	((seq int) (seq int))	412	0	0	12974
+extra	last	38	(int (seq int))	223	0	0	4638
+extra	trace	38	((seq int) (seq int))	412	0	0	12974
+extra	last	39	(int (seq int))	223	0	0	4312
+extra	trace	39	((seq int) (seq int))	412	0	0	13152
+extra	last	40	(int (seq int))	223	0	0	4495
+extra	trace	40	((seq int) (seq int))	412	1	1	18198
+extra	last	41	(int (seq int))	223	0	0	4638
+extra	trace	41	((seq int) (seq int))	412	0	0	13000
+extra	last	42	(int (seq int))	223	0	0	4499
+extra	trace	42	((seq int) (seq int))	412	0	0	13329
+extra	last	43	(int (seq int))	223	0	0	4310
+extra	trace	43	((seq int) (seq int))	412	0	0	13024
+extra	last	44	(int (seq int))	223	0	0	4312
+extra	trace	44	((seq int) (seq int))	412	0	0	13152
+extra	last	45	(int (seq int))	223	0	0	4274
+extra	trace	45	((seq int) (seq int))	412	0	0	13094
+extra	last	46	(int (seq int))	223	0	0	4473
+extra	trace	46	((seq int) (seq int))	412	0	0	12946
+extra	last	47	(int (seq int))	223	0	0	4395
+extra	trace	47	((seq int) (seq int))	412	0	0	12946
+extra	last	48	(int (seq int))	223	0	0	4395
+extra	trace	48	((seq int) (seq int))	412	0	0	12946
+extra	last	49	(int (seq int))	223	0	0	4250
+extra	trace	49	((seq int) (seq int))	412	0	0	12964
+extra	last	50	(int (seq int))	223	0	0	4327
+extra	trace	50	((seq int) (seq int))	412	0	0	13101
+extra	last	51	(int (seq int))	223	0	0	4395
+extra	trace	51	((seq int) (seq int))	412	0	0	12946
+extra	last	52	(int (seq int))	223	0	0	4310
+extra	trace	52	((seq int) (seq int))	412	0	0	13024
+extra	last	53	(int (seq int))	223	0	0	4395
+extra	trace	53	((seq int) (seq int))	412	0	0	12987
+extra	last	54	(int (seq int))	223	0	0	4736
+extra	trace	54	((seq int) (seq int))	412	0	0	12946
+extra	last	55	(int (seq int))	223	0	0	4473
+extra	trace	55	((seq int) (seq int))	412	1	1	18980
+extra	last	56	(int (seq int))	223	0	0	4312
+extra	trace	56	((seq int) (seq int))	412	0	0	13094
+extra	last	57	(int (seq int))	223	0	0	4395
+extra	trace	57	((seq int) (seq int))	412	0	0	12946
+extra	last	58	(int (seq int))	223	0	0	4445
+extra	trace	58	((seq int) (seq int))	412	0	0	12964
+extra	last	59	(int (seq int))	223	1	0	4974
+extra	trace	59	((seq int) (seq int))	412	1	1	19721
+extra	last	60	(int (seq int))	223	0	0	4517
+extra	trace	60	((seq int) (seq int))	412	0	0	12946
+extra	last	61	(int (seq int))	223	0	0	4990
+extra	trace	61	((seq int) (seq int))	412	1	1	18754
+extra	last	62	(int (seq int))	223	0	0	4433
+extra	trace	62	((seq int) (seq int))	412	0	0	13061
+extra	last	63	(int (seq int))	223	0	0	4413
+extra	trace	63	((seq int) (seq int))	412	0	0	12946
+extra	last	64	(int (seq int))	223	0	0	4656
+extra	trace	64	((seq int) (seq int))	412	0	0	12946
+extra	last	65	(int (seq int))	223	0	0	4535
+extra	trace	65	((seq int) (seq int))	412	0	0	12946
+extra	last	66	(int (seq int))	223	1	1	10467
+extra	trace	66	((seq int) (seq int))	412	1	1	18096
+extra	last	67	(int (seq int))	223	0	0	4238
+extra	trace	67	((seq int) (seq int))	412	0	0	12946
+extra	last	68	(int (seq int))	223	0	0	4638
+extra	trace	68	((seq int) (seq int))	412	0	0	12998
+extra	last	69	(int (seq int))	223	1	1	8834
+extra	trace	69	((seq int) (seq int))	412	1	1	17518
+extra	last	70	(int (seq int))	223	0	0	4294
+extra	trace	70	((seq int) (seq int))	412	1	1	18096
+extra	last	71	(int (seq int))	223	0	0	4706
+extra	trace	71	((seq int) (seq int))	412	0	0	12946
+extra	last	72	(int (seq int))	223	1	1	9062
+extra	trace	72	((seq int) (seq int))	412	1	1	18679
+extra	last	73	(int (seq int))	223	0	0	4266
+extra	trace	73	((seq int) (seq int))	412	1	1	17907
+extra	last	74	(int (seq int))	223	1	1	7318
+extra	trace	74	((seq int) (seq int))	412	1	1	16296
+extra	last	75	(int (seq int))	223	0	0	4184
+extra	trace	75	((seq int) (seq int))	412	0	0	12946
+extra	last	76	(int (seq int))	223	0	0	4425
+extra	trace	76	((seq int) (seq int))	412	0	0	12963
+extra	last	77	(int (seq int))	223	0	0	4495
+extra	trace	77	((seq int) (seq int))	412	0	0	13011
+extra	last	78	(int (seq int))	223	0	0	4395
+extra	trace	78	((seq int) (seq int))	412	0	0	12946
+extra	last	79	(int (seq int))	223	0	0	4682
+extra	trace	79	((seq int) (seq int))	412	0	0	14283
+extra	last	80	(int (seq int))	223	1	1	9117
+extra	trace	80	((seq int) (seq int))	412	1	1	17894
+extra	last	81	(int (seq int))	223	0	0	4573
+extra	trace	81	((seq int) (seq int))	412	0	0	13166
+extra	last	82	(int (seq int))	223	0	0	4423
+extra	trace	82	((seq int) (seq int))	412	0	0	12946
+extra	last	83	(int (seq int))	223	1	1	9119
+extra	trace	83	((seq int) (seq int))	412	1	1	17508
+extra	last	84	(int (seq int))	223	0	0	4395
+extra	trace	84	((seq int) (seq int))	412	0	0	12946
+extra	last	85	(int (seq int))	223	0	0	4495
+extra	trace	85	((seq int) (seq int))	412	0	0	12971
+extra	last	86	(int (seq int))	223	1	1	8916
+extra	trace	86	((seq int) (seq int))	412	0	0	13110
+extra	last	87	(int (seq int))	223	0	0	4395
+extra	trace	87	((seq int) (seq int))	412	0	0	12946
+extra	last	88	(int (seq int))	223	0	0	4544
+extra	trace	88	((seq int) (seq int))	412	0	0	13812
+extra	last	89	(int (seq int))	223	1	1	7561
+extra	trace	89	((seq int) (seq int))	412	1	1	16391
+extra	last	90	(int (seq int))	223	0	0	4437
+extra	trace	90	((seq int) (seq int))	412	0	0	13000
+extra	last	91	(int (seq int))	223	0	0	4296
+extra	trace	91	((seq int) (seq int))	412	0	0	12946
+extra	last	92	(int (seq int))	223	0	0	4765
+extra	trace	92	((seq int) (seq int))	412	0	0	13812
+extra	last	93	(int (seq int))	223	0	0	4312
+extra	trace	93	((seq int) (seq int))	412	0	0	12974
+extra	last	94	(int (seq int))	223	0	0	4395
+extra	trace	94	((seq int) (seq int))	412	1	1	18848
+extra	last	95	(int (seq int))	223	0	0	4496
+extra	trace	95	((seq int) (seq int))	412	0	0	12946
+extra	last	96	(int (seq int))	223	0	0	4677
+extra	trace	96	((seq int) (seq int))	412	0	0	12946
+extra	last	97	(int (seq int))	223	0	0	4251
+extra	trace	97	((seq int) (seq int))	412	0	0	12952
+extra	last	98	(int (seq int))	223	0	0	4395
+extra	trace	98	((seq int) (seq int))	412	0	0	12946
+extra	last	99	(int (seq int))	223	0	0	4496
+extra	trace	99	((seq int) (seq int))	412	0	0	12946
+extra	last	100	(int (seq int))	223	0	0	4178
+extra	trace	100	((seq int) (seq int))	412	0	0	12946
+extra	last	101	(int (seq int))	223	0	0	4178
+extra	trace	101	((seq int) (seq int))	412	0	0	12946
+extra	last	102	(int (seq int))	223	0	0	4423
+extra	trace	102	((seq int) (seq int))	412	0	0	12964
+extra	last	103	(int (seq int))	223	0	0	4266
+extra	trace	103	((seq int) (seq int))	412	0	0	12954
+extra	last	104	(int (seq int))	223	0	0	4638
+extra	trace	104	((seq int) (seq int))	412	0	0	12946
+extra	last	105	(int (seq int))	223	0	0	4408
+extra	trace	105	((seq int) (seq int))	412	0	0	12946
+extra	last	106	(int (seq int))	223	0	0	4178
+extra	trace	106	((seq int) (seq int))	412	0	0	12987
+extra	last	107	(int (seq int))	223	0	0	4178
+extra	trace	107	((seq int) (seq int))	412	0	0	12987
+extra	last	108	(int (seq int))	223	0	0	4437
+extra	trace	108	((seq int) (seq int))	412	0	0	13085
+extra	last	109	(int (seq int))	223	1	1	9015
+extra	trace	109	((seq int) (seq int))	412	0	0	12946
+extra	last	110	(int (seq int))	223	0	0	4230
+extra	trace	110	((seq int) (seq int))	412	0	0	12946
+extra	last	111	(int (seq int))	223	0	0	4266
+extra	trace	111	((seq int) (seq int))	412	0	0	12946
+extra	last	112	(int (seq int))	223	0	0	4395
+extra	trace	112	((seq int) (seq int))	412	0	0	12946
+extra	last	113	(int (seq int))	223	0	0	4706
+extra	trace	113	((seq int) (seq int))	412	0	0	12946
+extra	last	114	(int (seq int))	223	0	0	4682
+extra	trace	114	((seq int) (seq int))	412	0	0	14283
+extra	last	115	(int (seq int))	223	0	0	4269
+extra	trace	115	((seq int) (seq int))	412	0	0	13037
+extra	last	116	(int (seq int))	223	0	0	4220
+extra	trace	116	((seq int) (seq int))	412	0	0	12946
+extra	last	117	(int (seq int))	223	0	0	4395
+extra	trace	117	((seq int) (seq int))	412	0	0	12946
+extra	last	118	(int (seq int))	223	1	1	8834
+extra	trace	118	((seq int) (seq int))	412	1	1	17450
+extra	last	119	(int (seq int))	223	0	0	4178
+extra	trace	119	((seq int) (seq int))	412	0	0	12974
+extra	last	120	(int (seq int))	223	0	0	4178
+extra	trace	120	((seq int) (seq int))	412	0	0	12946
+extra	last	121	(int (seq int))	223	0	0	4544
+extra	trace	121	((seq int) (seq int))	412	1	1	18337
+extra	last	122	(int (seq int))	223	0	0	4395
+extra	trace	122	((seq int) (seq int))	412	0	0	12946
+extra	last	123	(int (seq int))	223	0	0	4437
+extra	trace	123	((seq int) (seq int))	412	0	0	12946
+extra	last	124	(int (seq int))	223	0	0	4573
+extra	trace	124	((seq int) (seq int))	412	0	0	12946
+extra	last	125	(int (seq int))	223	0	0	4408
+extra	trace	125	((seq int) (seq int))	412	0	0	13094
+extra	last	126	(int (seq int))	223	0	0	4395
+extra	trace	126	((seq int) (seq int))	412	0	0	12946
+extra	last	127	(int (seq int))	223	0	0	4251
+extra	trace	127	((seq int) (seq int))	412	0	0	12946
+extra	last	128	(int (seq int))	223	0	0	4736
+extra	trace	128	((seq int) (seq int))	412	0	0	12946
+extra	last	129	(int (seq int))	223	1	1	9213
+extra	trace	129	((seq int) (seq int))	412	1	1	17615
+extra	last	130	(int (seq int))	223	1	0	4855
+extra	trace	130	((seq int) (seq int))	412	0	0	12978
+extra	last	131	(int (seq int))	223	0	0	4484
+extra	trace	131	((seq int) (seq int))	412	0	0	13028
+extra	last	132	(int (seq int))	223	1	1	10353
+extra	trace	132	((seq int) (seq int))	412	1	1	18814
+extra	last	133	(int (seq int))	223	1	1	8963
+extra	trace	133	((seq int) (seq int))	412	1	1	17507
+extra	last	134	(int (seq int))	223	0	0	4370
+extra	trace	134	((seq int) (seq int))	412	0	0	12946
+extra	last	135	(int (seq int))	223	0	0	4312
+extra	trace	135	((seq int) (seq int))	412	0	0	13094
+extra	last	136	(int (seq int))	223	0	0	4198
+extra	trace	136	((seq int) (seq int))	412	0	0	12946
+extra	last	137	(int (seq int))	223	0	0	4484
+extra	trace	137	((seq int) (seq int))	412	0	0	13028
+extra	last	138	(int (seq int))	223	0	0	4681
+extra	trace	138	((seq int) (seq int))	412	0	0	12946
+extra	last	139	(int (seq int))	223	0	0	4395
+extra	trace	139	((seq int) (seq int))	412	0	0	12946
+extra	last	140	(int (seq int))	223	0	0	4213
+extra	trace	140	((seq int) (seq int))	412	0	0	12972
+extra	last	141	(int (seq int))	223	1	0	4774
+extra	trace	141	((seq int) (seq int))	412	0	0	13152
+extra	last	142	(int (seq int))	223	0	0	4198
+extra	trace	142	((seq int) (seq int))	412	0	0	12946
+extra	last	143	(int (seq int))	223	0	0	4511
+extra	trace	143	((seq int) (seq int))	412	0	0	13142
+extra	last	144	(int (seq int))	223	0	0	4573
+extra	trace	144	((seq int) (seq int))	412	0	0	12946
+extra	last	145	(int (seq int))	223	0	0	4519
+extra	trace	145	((seq int) (seq int))	412	0	0	13028
+extra	last	146	(int (seq int))	223	1	0	4532
+extra	trace	146	((seq int) (seq int))	412	0	0	13107
+extra	last	147	(int (seq int))	223	1	1	8790
+extra	trace	147	((seq int) (seq int))	412	1	1	17450
+extra	last	148	(int (seq int))	223	0	0	4319
+extra	trace	148	((seq int) (seq int))	412	0	0	12946
+extra	last	149	(int (seq int))	223	0	0	4327
+extra	trace	149	((seq int) (seq int))	412	0	0	13257
+extra	last	150	(int (seq int))	223	0	0	4312
+extra	trace	150	((seq int) (seq int))	412	0	0	13094
+extra	last	151	(int (seq int))	223	0	0	4246
+extra	trace	151	((seq int) (seq int))	412	0	0	12984
+extra	last	152	(int (seq int))	223	0	0	4515
+extra	trace	152	((seq int) (seq int))	412	0	0	13020
+extra	last	153	(int (seq int))	223	1	1	9714
+extra	trace	153	((seq int) (seq int))	412	1	1	18096
+extra	last	154	(int (seq int))	223	1	1	8709
+extra	trace	154	((seq int) (seq int))	412	1	1	17507
+extra	last	155	(int (seq int))	223	1	1	10164
+extra	trace	155	((seq int) (seq int))	412	1	1	18988
+extra	last	156	(int (seq int))	223	0	0	4247
+extra	trace	156	((seq int) (seq int))	412	0	0	12946
+extra	last	157	(int (seq int))	223	0	0	4468
+extra	trace	157	((seq int) (seq int))	412	0	0	12946
+extra	last	158	(int (seq int))	223	0	0	4319
+extra	trace	158	((seq int) (seq int))	412	0	0	12979
+extra	last	159	(int (seq int))	223	0	0	4495
+extra	trace	159	((seq int) (seq int))	412	0	0	13222
+extra	last	160	(int (seq int))	223	0	0	4355
+extra	trace	160	((seq int) (seq int))	412	0	0	12971
+extra	last	161	(int (seq int))	223	0	0	4468
+extra	trace	161	((seq int) (seq int))	412	0	0	12946
+extra	last	162	(int (seq int))	223	0	0	4246
+extra	trace	162	((seq int) (seq int))	412	0	0	12946
+extra	last	163	(int (seq int))	223	0	0	4178
+extra	trace	163	((seq int) (seq int))	412	0	0	12946
+extra	last	164	(int (seq int))	223	0	0	4435
+extra	trace	164	((seq int) (seq int))	412	0	0	12946
+extra	last	165	(int (seq int))	223	1	1	8751
+extra	trace	165	((seq int) (seq int))	412	1	1	17450
+extra	last	166	(int (seq int))	223	0	0	4767
+extra	trace	166	((seq int) (seq int))	412	0	0	13136
+extra	last	167	(int (seq int))	223	0	0	4246
+extra	trace	167	((seq int) (seq int))	412	0	0	12946
+extra	last	168	(int (seq int))	223	0	0	4312
+extra	trace	168	((seq int) (seq int))	412	0	0	13094
+extra	last	169	(int (seq int))	223	0	0	4495
+extra	trace	169	((seq int) (seq int))	412	0	0	13093
+extra	last	170	(int (seq int))	223	0	0	4328
+extra	trace	170	((seq int) (seq int))	412	0	0	12946
+extra	last	171	(int (seq int))	223	0	0	4246
+extra	trace	171	((seq int) (seq int))	412	0	0	12946
+extra	last	172	(int (seq int))	223	0	0	4736
+extra	trace	172	((seq int) (seq int))	412	0	0	13006
+extra	last	173	(int (seq int))	223	0	0	4590
+extra	trace	173	((seq int) (seq int))	412	0	0	12946
+extra	last	174	(int (seq int))	223	0	0	4312
+extra	trace	174	((seq int) (seq int))	412	0	0	13094
+extra	last	175	(int (seq int))	223	0	0	4573
+extra	trace	175	((seq int) (seq int))	412	1	1	18099
+extra	last	176	(int (seq int))	223	0	0	4224
+extra	trace	176	((seq int) (seq int))	412	0	0	12946
+extra	last	177	(int (seq int))	223	0	0	4651
+extra	trace	177	((seq int) (seq int))	412	0	0	12971
+extra	last	178	(int (seq int))	223	1	1	9187
+extra	trace	178	((seq int) (seq int))	412	1	1	17615
+extra	last	179	(int (seq int))	223	1	0	4969
+extra	trace	179	((seq int) (seq int))	412	0	0	13136
+extra	last	180	(int (seq int))	223	0	0	4750
+extra	trace	180	((seq int) (seq int))	412	0	0	13136
+extra	last	181	(int (seq int))	223	0	0	4708
+extra	trace	181	((seq int) (seq int))	412	0	0	12975
+extra	last	182	(int (seq int))	223	1	1	10104
+extra	trace	182	((seq int) (seq int))	412	1	1	18846
+extra	last	183	(int (seq int))	223	0	0	4519
+extra	trace	183	((seq int) (seq int))	412	0	0	13028
+extra	last	184	(int (seq int))	223	0	0	4312
+extra	trace	184	((seq int) (seq int))	412	0	0	13094
+extra	last	185	(int (seq int))	223	0	0	4312
+extra	trace	185	((seq int) (seq int))	412	0	0	12946
+extra	last	186	(int (seq int))	223	1	0	4732
+extra	trace	186	((seq int) (seq int))	412	0	0	13020
+extra	last	187	(int (seq int))	223	1	1	9127
+extra	trace	187	((seq int) (seq int))	412	1	1	17450
+extra	last	188	(int (seq int))	223	0	0	4288
+extra	trace	188	((seq int) (seq int))	412	0	0	12978
+extra	last	189	(int (seq int))	223	0	0	4178
+extra	trace	189	((seq int) (seq int))	412	0	0	12946
+extra	last	190	(int (seq int))	223	1	0	4702
+extra	trace	190	((seq int) (seq int))	412	2	1	19036
+extra	last	191	(int (seq int))	223	0	0	4495
+extra	trace	191	((seq int) (seq int))	412	0	0	13093
+extra	last	192	(int (seq int))	223	1	1	10309
+extra	trace	192	((seq int) (seq int))	412	1	1	18814
+pairs	call	1	(int (seq int) int)	65	1	1	1343
+pairs	fold	1	(int (seq int))	223	0	0	4964
+pairs	each	1	((seq int) (seq int))	412	1	1	14086
+pairs	call	2	(int (seq int) int)	65	0	0	715
+pairs	fold	2	(int (seq int))	223	0	0	5584
+pairs	each	2	((seq int) (seq int))	412	0	0	9751
+pairs	call	3	(int (seq int) int)	65	1	1	1326
+pairs	fold	3	(int (seq int))	223	0	0	5875
+pairs	each	3	((seq int) (seq int))	412	1	1	14086
+pairs	call	4	(int (seq int) int)	65	1	1	1324
+pairs	fold	4	(int (seq int))	223	1	1	9332
+pairs	each	4	((seq int) (seq int))	412	1	1	14058
+pairs	call	5	(int (seq int) int)	65	1	1	1327
+pairs	fold	5	(int (seq int))	223	0	0	5202
+pairs	each	5	((seq int) (seq int))	412	1	1	14513
+pairs	call	6	(int (seq int) int)	65	1	1	1327
+pairs	fold	6	(int (seq int))	223	0	0	5202
+pairs	each	6	((seq int) (seq int))	412	1	1	14513
+pairs	call	7	(int (seq int) int)	65	1	1	1548
+pairs	fold	7	(int (seq int))	223	0	0	4964
+pairs	each	7	((seq int) (seq int))	412	1	1	15414
+pairs	call	8	(int (seq int) int)	65	1	1	1523
+pairs	fold	8	(int (seq int))	223	2	2	13730
+pairs	each	8	((seq int) (seq int))	412	1	1	15392
+pairs	call	9	(int (seq int) int)	65	1	1	1317
+pairs	fold	9	(int (seq int))	223	0	0	5759
+pairs	each	9	((seq int) (seq int))	412	1	1	14136
+pairs	call	10	(int (seq int) int)	65	1	1	1312
+pairs	fold	10	(int (seq int))	223	0	0	5027
+pairs	each	10	((seq int) (seq int))	412	1	1	14086
+pairs	call	11	(int (seq int) int)	65	1	1	1309
+pairs	fold	11	(int (seq int))	223	1	1	9797
+pairs	each	11	((seq int) (seq int))	412	1	1	14080
+pairs	call	12	(int (seq int) int)	65	0	0	714
+pairs	fold	12	(int (seq int))	223	0	0	4930
+pairs	each	12	((seq int) (seq int))	412	0	0	9656
+pairs	call	13	(int (seq int) int)	65	1	1	1531
+pairs	fold	13	(int (seq int))	223	1	1	10161
+pairs	each	13	((seq int) (seq int))	412	1	1	15414
+pairs	call	14	(int (seq int) int)	65	1	1	1516
+pairs	fold	14	(int (seq int))	223	0	0	4966
+pairs	each	14	((seq int) (seq int))	412	1	1	15392
+pairs	call	15	(int (seq int) int)	65	0	0	711
+pairs	fold	15	(int (seq int))	223	0	0	4880
+pairs	each	15	((seq int) (seq int))	412	0	0	9642
+pairs	call	16	(int (seq int) int)	65	1	1	1545
+pairs	fold	16	(int (seq int))	223	1	1	9368
+pairs	each	16	((seq int) (seq int))	412	1	1	15392
+pairs	call	17	(int (seq int) int)	65	1	1	1534
+pairs	fold	17	(int (seq int))	223	0	0	5019
+pairs	each	17	((seq int) (seq int))	412	1	1	15392
+pairs	call	18	(int (seq int) int)	65	1	1	1940
+pairs	fold	18	(int (seq int))	223	0	0	4862
+pairs	each	18	((seq int) (seq int))	412	0	0	9642
+pairs	call	19	(int (seq int) int)	65	1	1	1317
+pairs	fold	19	(int (seq int))	223	0	0	5202
+pairs	each	19	((seq int) (seq int))	412	1	1	14086
+pairs	call	20	(int (seq int) int)	65	1	1	1725
+pairs	fold	20	(int (seq int))	223	1	1	10626
+pairs	each	20	((seq int) (seq int))	412	1	1	16726
+pairs	call	21	(int (seq int) int)	65	1	1	1735
+pairs	fold	21	(int (seq int))	223	0	0	5629
+pairs	each	21	((seq int) (seq int))	412	1	1	16804
+pairs	call	22	(int (seq int) int)	65	1	1	1517
+pairs	fold	22	(int (seq int))	223	0	0	5027
+pairs	each	22	((seq int) (seq int))	412	1	1	15414
+pairs	call	23	(int (seq int) int)	65	1	1	1522
+pairs	fold	23	(int (seq int))	223	0	0	5202
+pairs	each	23	((seq int) (seq int))	412	1	1	15414
+pairs	call	24	(int (seq int) int)	65	1	1	1312
+pairs	fold	24	(int (seq int))	223	1	1	9421
+pairs	each	24	((seq int) (seq int))	412	1	1	14086
+pairs	call	25	(int (seq int) int)	65	1	1	1324
+pairs	fold	25	(int (seq int))	223	0	0	4940
+pairs	each	25	((seq int) (seq int))	412	1	1	14058
+pairs	call	26	(int (seq int) int)	65	1	1	1327
+pairs	fold	26	(int (seq int))	223	0	0	5202
+pairs	each	26	((seq int) (seq int))	412	1	1	14513
+pairs	call	27	(int (seq int) int)	65	1	1	1523
+pairs	fold	27	(int (seq int))	223	1	1	9318
+pairs	each	27	((seq int) (seq int))	412	1	1	15392
+pairs	call	28	(int (seq int) int)	65	0	0	706
+pairs	fold	28	(int (seq int))	223	0	0	5019
+pairs	each	28	((seq int) (seq int))	412	0	0	9660
+pairs	call	29	(int (seq int) int)	65	0	0	683
+pairs	fold	29	(int (seq int))	223	1	1	10658
+pairs	each	29	((seq int) (seq int))	412	0	0	9642
+pairs	call	30	(int (seq int) int)	65	1	1	1523
+pairs	fold	30	(int (seq int))	223	0	0	5395
+pairs	each	30	((seq int) (seq int))	412	1	1	15514
+pairs	call	31	(int (seq int) int)	65	1	1	1531
+pairs	fold	31	(int (seq int))	223	0	0	5808
+pairs	each	31	((seq int) (seq int))	412	1	1	15414
+pairs	call	32	(int (seq int) int)	65	0	0	687
+pairs	fold	32	(int (seq int))	223	0	0	4940
+pairs	each	32	((seq int) (seq int))	412	0	0	9642
+pairs	call	33	(int (seq int) int)	65	1	1	1725
+pairs	fold	33	(int (seq int))	223	0	0	4848
+pairs	each	33	((seq int) (seq int))	412	1	1	16726
+pairs	call	34	(int (seq int) int)	65	1	1	1182
+pairs	fold	34	(int (seq int))	223	2	1	7294
+pairs	each	34	((seq int) (seq int))	412	1	1	13682
+pairs	call	35	(int (seq int) int)	65	1	1	949
+pairs	fold	35	(int (seq int))	223	5	3	11361
+pairs	each	35	((seq int) (seq int))	412	1	1	10491
+pairs	call	36	(int (seq int) int)	65	1	1	1718
+pairs	fold	36	(int (seq int))	223	0	0	4848
+pairs	each	36	((seq int) (seq int))	412	1	1	16726
+pairs	call	37	(int (seq int) int)	65	1	1	1729
+pairs	fold	37	(int (seq int))	223	0	0	4862
+pairs	each	37	((seq int) (seq int))	412	0	0	9734
+pairs	call	38	(int (seq int) int)	65	1	1	1220
+pairs	fold	38	(int (seq int))	223	1	1	5386
+pairs	each	38	((seq int) (seq int))	412	1	1	13013
+pairs	call	39	(int (seq int) int)	65	0	0	695
+pairs	fold	39	(int (seq int))	223	0	0	4930
+pairs	each	39	((seq int) (seq int))	412	0	0	9642
+pairs	call	40	(int (seq int) int)	65	0	0	711
+pairs	fold	40	(int (seq int))	223	0	0	4876
+pairs	each	40	((seq int) (seq int))	412	0	0	9642
+pairs	call	41	(int (seq int) int)	65	1	1	1528
+pairs	fold	41	(int (seq int))	223	0	0	5395
+pairs	each	41	((seq int) (seq int))	412	1	1	15445
+pairs	call	42	(int (seq int) int)	65	0	0	709
+pairs	fold	42	(int (seq int))	223	0	0	4966
+pairs	each	42	((seq int) (seq int))	412	0	0	9664
+pairs	call	43	(int (seq int) int)	65	1	1	1523
+pairs	fold	43	(int (seq int))	223	0	0	4930
+pairs	each	43	((seq int) (seq int))	412	1	1	15514
+pairs	call	44	(int (seq int) int)	65	1	1	1343
+pairs	fold	44	(int (seq int))	223	0	0	4964
+pairs	each	44	((seq int) (seq int))	412	1	1	14086
+pairs	call	45	(int (seq int) int)	65	1	1	1111
+pairs	fold	45	(int (seq int))	223	2	2	9359
+pairs	each	45	((seq int) (seq int))	412	1	1	12806
+pairs	call	46	(int (seq int) int)	65	1	1	1517
+pairs	fold	46	(int (seq int))	223	1	1	9366
+pairs	each	46	((seq int) (seq int))	412	1	1	15392
+pairs	call	47	(int (seq int) int)	65	0	0	706
+pairs	fold	47	(int (seq int))	223	0	0	5202
+pairs	each	47	((seq int) (seq int))	412	0	0	9754
+pairs	call	48	(int (seq int) int)	65	1	1	1718
+pairs	fold	48	(int (seq int))	223	0	0	4848
+pairs	each	48	((seq int) (seq int))	412	1	1	16726
+pairs	call	49	(int (seq int) int)	65	0	0	687
+pairs	fold	49	(int (seq int))	223	0	0	5767
+pairs	each	49	((seq int) (seq int))	412	0	0	9642
+pairs	call	50	(int (seq int) int)	65	1	1	1929
+pairs	fold	50	(int (seq int))	223	0	0	4848
+pairs	each	50	((seq int) (seq int))	412	0	0	9642
+pairs	call	51	(int (seq int) int)	65	0	0	709
+pairs	fold	51	(int (seq int))	223	0	0	4894
+pairs	each	51	((seq int) (seq int))	412	0	0	10111
+pairs	call	52	(int (seq int) int)	65	1	1	1517
+pairs	fold	52	(int (seq int))	223	1	1	10658
+pairs	each	52	((seq int) (seq int))	412	1	1	15392
+pairs	call	53	(int (seq int) int)	65	0	0	699
+pairs	fold	53	(int (seq int))	223	0	0	5019
+pairs	each	53	((seq int) (seq int))	412	0	0	9642
+pairs	call	54	(int (seq int) int)	65	1	1	1111
+pairs	fold	54	(int (seq int))	223	2	1	6457
+pairs	each	54	((seq int) (seq int))	412	2	1	14051
+pairs	call	55	(int (seq int) int)	65	1	1	1925
+pairs	fold	55	(int (seq int))	223	0	0	4876
+pairs	each	55	((seq int) (seq int))	412	0	0	9642
+pairs	call	56	(int (seq int) int)	65	1	1	1531
+pairs	fold	56	(int (seq int))	223	0	0	5759
+pairs	each	56	((seq int) (seq int))	412	1	1	15414
+pairs	call	57	(int (seq int) int)	65	0	0	699
+pairs	fold	57	(int (seq int))	223	0	0	5841
+pairs	each	57	((seq int) (seq int))	412	0	0	9734
+pairs	call	58	(int (seq int) int)	65	0	0	691
+pairs	fold	58	(int (seq int))	223	0	0	4884
+pairs	each	58	((seq int) (seq int))	412	0	0	9642
+pairs	call	59	(int (seq int) int)	65	0	0	693
+pairs	fold	59	(int (seq int))	223	0	0	5584
+pairs	each	59	((seq int) (seq int))	412	0	0	9642
+pairs	call	60	(int (seq int) int)	65	0	0	702
+pairs	fold	60	(int (seq int))	223	0	0	4848
+pairs	each	60	((seq int) (seq int))	412	0	0	9660
+pairs	call	61	(int (seq int) int)	65	1	1	1523
+pairs	fold	61	(int (seq int))	223	1	1	10626
+pairs	each	61	((seq int) (seq int))	412	1	1	15392
+pairs	call	62	(int (seq int) int)	65	1	1	1736
+pairs	fold	62	(int (seq int))	223	0	0	5019
+pairs	each	62	((seq int) (seq int))	412	0	0	9660
+pairs	call	63	(int (seq int) int)	65	0	0	701
+pairs	fold	63	(int (seq int))	223	0	0	5405
+pairs	each	63	((seq int) (seq int))	412	0	0	10107
+pairs	call	64	(int (seq int) int)	65	0	0	683
+pairs	fold	64	(int (seq int))	223	0	0	4848
+pairs	each	64	((seq int) (seq int))	412	0	0	9642
+pairs	call	65	(int (seq int) int)	65	0	0	733
+pairs	fold	65	(int (seq int))	223	0	0	6156
+pairs	each	65	((seq int) (seq int))	412	0	0	10119
+pairs	call	66	(int (seq int) int)	65	0	0	743
+pairs	fold	66	(int (seq int))	223	0	0	5514
+pairs	each	66	((seq int) (seq int))	412	0	0	9943
+pairs	call	67	(int (seq int) int)	65	1	0	785
+pairs	fold	67	(int (seq int))	223	0	0	6777
+pairs	each	67	((seq int) (seq int))	412	0	0	10237
+pairs	call	68	(int (seq int) int)	65	0	0	713
+pairs	fold	68	(int (seq int))	223	0	0	5401
+pairs	each	68	((seq int) (seq int))	412	0	0	10023
+pairs	call	69	(int (seq int) int)	65	0	0	695
+pairs	fold	69	(int (seq int))	223	0	0	5202
+pairs	each	69	((seq int) (seq int))	412	0	0	9642
+pairs	call	70	(int (seq int) int)	65	1	1	949
+pairs	fold	70	(int (seq int))	223	0	0	5731
+pairs	each	70	((seq int) (seq int))	412	1	1	10491
+pairs	call	71	(int (seq int) int)	65	0	0	836
+pairs	fold	71	(int (seq int))	223	0	0	4974
+pairs	each	71	((seq int) (seq int))	412	0	0	9713
+pairs	call	72	(int (seq int) int)	65	0	0	709
+pairs	fold	72	(int (seq int))	223	0	0	6006
+pairs	each	72	((seq int) (seq int))	412	0	0	10111
+pairs	call	73	(int (seq int) int)	65	1	1	1422
+pairs	fold	73	(int (seq int))	223	0	0	5959
+pairs	each	73	((seq int) (seq int))	412	1	1	14698
+pairs	call	74	(int (seq int) int)	65	0	0	826
+pairs	fold	74	(int (seq int))	223	0	0	4976
+pairs	each	74	((seq int) (seq int))	412	0	0	9742
+pairs	call	75	(int (seq int) int)	65	0	0	850
+pairs	fold	75	(int (seq int))	223	0	0	5276
+pairs	each	75	((seq int) (seq int))	412	0	0	9642
+pairs	call	76	(int (seq int) int)	65	0	0	737
+pairs	fold	76	(int (seq int))	223	3	2	15680
+pairs	each	76	((seq int) (seq int))	412	0	0	10297
+pairs	call	77	(int (seq int) int)	65	0	0	714
+pairs	fold	77	(int (seq int))	223	0	0	5276
+pairs	each	77	((seq int) (seq int))	412	0	0	9657
+pairs	call	78	(int (seq int) int)	65	0	0	695
+pairs	fold	78	(int (seq int))	223	0	0	4930
+pairs	each	78	((seq int) (seq int))	412	0	0	9642
+pairs	call	79	(int (seq int) int)	65	0	0	750
+pairs	fold	79	(int (seq int))	223	0	0	5959
+pairs	each	79	((seq int) (seq int))	412	0	0	10313
+pairs	call	80	(int (seq int) int)	65	0	0	804
+pairs	fold	80	(int (seq int))	223	0	0	4974
+pairs	each	80	((seq int) (seq int))	412	0	0	9713
+pairs	call	81	(int (seq int) int)	65	0	0	757
+pairs	fold	81	(int (seq int))	223	2	2	14641
+pairs	each	81	((seq int) (seq int))	412	0	0	10235
+pairs	call	82	(int (seq int) int)	65	1	1	1539
+pairs	fold	82	(int (seq int))	223	1	1	10799
+pairs	each	82	((seq int) (seq int))	412	1	1	15996
+pairs	call	83	(int (seq int) int)	65	0	0	701
+pairs	fold	83	(int (seq int))	223	0	0	5470
+pairs	each	83	((seq int) (seq int))	412	0	0	10107
+pairs	call	84	(int (seq int) int)	65	0	0	757
+pairs	fold	84	(int (seq int))	223	0	0	6777
+pairs	each	84	((seq int) (seq int))	412	1	1	15851
+pairs	call	85	(int (seq int) int)	65	0	0	713
+pairs	fold	85	(int (seq int))	223	0	0	5673
+pairs	each	85	((seq int) (seq int))	412	0	0	10161
+pairs	call	86	(int (seq int) int)	65	1	1	949
+pairs	fold	86	(int (seq int))	223	1	1	9678
+pairs	each	86	((seq int) (seq int))	412	1	1	10491
+pairs	call	87	(int (seq int) int)	65	1	1	1559
+pairs	fold	87	(int (seq int))	223	0	0	5202
+pairs	each	87	((seq int) (seq int))	412	1	1	15329
+pairs	call	88	(int (seq int) int)	65	0	0	804
+pairs	fold	88	(int (seq int))	223	0	0	5758
+pairs	each	88	((seq int) (seq int))	412	0	0	9642
+pairs	call	89	(int (seq int) int)	65	0	0	733
+pairs	fold	89	(int (seq int))	223	0	0	5736
+pairs	each	89	((seq int) (seq int))	412	0	0	10274
+pairs	call	90	(int (seq int) int)	65	0	0	804
+pairs	fold	90	(int (seq int))	223	0	0	5612
+pairs	each	90	((seq int) (seq int))	412	1	1	14786
+pairs	call	91	(int (seq int) int)	65	1	1	1460
+pairs	fold	91	(int (seq int))	223	0	0	5690
+pairs	each	91	((seq int) (seq int))	412	1	1	14709
+pairs	call	92	(int (seq int) int)	65	0	0	705
+pairs	fold	92	(int (seq int))	223	0	0	5514
+pairs	each	92	((seq int) (seq int))	412	0	0	10023
+pairs	call	93	(int (seq int) int)	65	0	0	750
+pairs	fold	93	(int (seq int))	223	2	2	14641
+pairs	each	93	((seq int) (seq int))	412	0	0	10111
+pairs	call	94	(int (seq int) int)	65	0	0	737
+pairs	fold	94	(int (seq int))	223	3	2	15680
+pairs	each	94	((seq int) (seq int))	412	0	0	10338
+pairs	call	95	(int (seq int) int)	65	0	0	733
+pairs	fold	95	(int (seq int))	223	0	0	6818
+pairs	each	95	((seq int) (seq int))	412	0	0	9952
+pairs	call	96	(int (seq int) int)	65	0	0	708
+pairs	fold	96	(int (seq int))	223	0	0	5758
+pairs	each	96	((seq int) (seq int))	412	0	0	9642
+selectors	last	1	(int (seq int))	223	0	0	7391
+selectors	trace	1	((seq int) (seq int))	412	1	1	19413
+selectors	last	2	(int (seq int))	223	0	0	7391
+selectors	trace	2	((seq int) (seq int))	412	1	0	15195
+selectors	last	3	(int (seq int))	223	1	0	7760
+selectors	trace	3	((seq int) (seq int))	412	0	0	14559
+selectors	last	4	(int (seq int))	223	0	0	7328
+selectors	trace	4	((seq int) (seq int))	412	0	0	14272
+selectors	last	5	(int (seq int))	223	0	0	7475
+selectors	trace	5	((seq int) (seq int))	412	0	0	14254
+selectors	last	6	(int (seq int))	223	0	0	8050
+selectors	trace	6	((seq int) (seq int))	412	0	0	15038
+selectors	last	7	(int (seq int))	223	1	0	8754
+selectors	trace	7	((seq int) (seq int))	412	1	0	14530
+selectors	last	8	(int (seq int))	223	1	1	13445
+selectors	trace	8	((seq int) (seq int))	412	1	1	20392
+selectors	last	9	(int (seq int))	223	0	0	10031
+selectors	trace	9	((seq int) (seq int))	412	0	0	14759
+selectors	last	10	(int (seq int))	223	0	0	7418
+selectors	trace	10	((seq int) (seq int))	412	0	0	14548
+selectors	last	11	(int (seq int))	223	0	0	7418
+selectors	trace	11	((seq int) (seq int))	412	0	0	14548
+selectors	last	12	(int (seq int))	223	2	2	17618
+selectors	trace	12	((seq int) (seq int))	412	1	1	18841
+selectors	last	13	(int (seq int))	223	0	0	7439
+selectors	trace	13	((seq int) (seq int))	412	1	1	19152
+selectors	last	14	(int (seq int))	223	0	0	7475
+selectors	trace	14	((seq int) (seq int))	412	0	0	14272
+selectors	last	15	(int (seq int))	223	1	1	14789
+selectors	trace	15	((seq int) (seq int))	412	0	0	14335
+selectors	last	16	(int (seq int))	223	0	0	8753
+selectors	trace	16	((seq int) (seq int))	412	0	0	14452
+selectors	last	17	(int (seq int))	223	1	1	15376
+selectors	trace	17	((seq int) (seq int))	412	0	0	14437
+selectors	last	18	(int (seq int))	223	0	0	9443
+selectors	trace	18	((seq int) (seq int))	412	0	0	14599
+selectors	last	19	(int (seq int))	223	5	0	11396
+selectors	trace	19	((seq int) (seq int))	412	0	0	14837
+selectors	last	20	(int (seq int))	223	1	1	13824
+selectors	trace	20	((seq int) (seq int))	412	1	1	20902
+selectors	last	21	(int (seq int))	223	0	0	8446
+selectors	trace	21	((seq int) (seq int))	412	0	0	14565
+selectors	last	22	(int (seq int))	223	2	1	12383
+selectors	trace	22	((seq int) (seq int))	412	2	1	19544
+selectors	last	23	(int (seq int))	223	0	0	7351
+selectors	trace	23	((seq int) (seq int))	412	1	1	18964
+selectors	last	24	(int (seq int))	223	1	1	13062
+selectors	trace	24	((seq int) (seq int))	412	1	1	18964
+selectors	last	25	(int (seq int))	223	1	1	15065
+selectors	trace	25	((seq int) (seq int))	412	0	0	14804
+selectors	last	26	(int (seq int))	223	1	1	14612
+selectors	trace	26	((seq int) (seq int))	412	1	1	19331
+selectors	last	27	(int (seq int))	223	0	0	7475
+selectors	trace	27	((seq int) (seq int))	412	0	0	14254
+selectors	last	28	(int (seq int))	223	0	0	7676
+selectors	trace	28	((seq int) (seq int))	412	1	1	20366
+selectors	last	29	(int (seq int))	223	0	0	7998
+selectors	trace	29	((seq int) (seq int))	412	0	0	15079
+selectors	last	30	(int (seq int))	223	0	0	9883
+selectors	trace	30	((seq int) (seq int))	412	0	0	14254
+selectors	last	31	(int (seq int))	223	1	0	9642
+selectors	trace	31	((seq int) (seq int))	412	0	0	14804
+selectors	last	32	(int (seq int))	223	1	1	13914
+selectors	trace	32	((seq int) (seq int))	412	0	0	15038
+selectors	last	33	(int (seq int))	223	5	0	10680
+selectors	trace	33	((seq int) (seq int))	412	0	0	14690
+selectors	last	34	(int (seq int))	223	0	0	7351
+selectors	trace	34	((seq int) (seq int))	412	1	1	18987
+selectors	last	35	(int (seq int))	223	0	0	7511
+selectors	trace	35	((seq int) (seq int))	412	0	0	14445
+selectors	last	36	(int (seq int))	223	1	1	13336
+selectors	trace	36	((seq int) (seq int))	412	1	1	20327
+selectors	last	37	(int (seq int))	223	0	0	10031
+selectors	trace	37	((seq int) (seq int))	412	0	0	14738
+selectors	last	38	(int (seq int))	223	0	0	7351
+selectors	trace	38	((seq int) (seq int))	412	0	0	14254
+selectors	last	39	(int (seq int))	223	5	0	11293
+selectors	trace	39	((seq int) (seq int))	412	0	0	14837
+selectors	last	40	(int (seq int))	223	0	0	8929
+selectors	trace	40	((seq int) (seq int))	412	0	0	14254
+selectors	last	41	(int (seq int))	223	0	0	8683
+selectors	trace	41	((seq int) (seq int))	412	0	0	14410
+selectors	last	42	(int (seq int))	223	0	0	7466
+selectors	trace	42	((seq int) (seq int))	412	0	0	14400
+selectors	last	43	(int (seq int))	223	1	1	14158
+selectors	trace	43	((seq int) (seq int))	412	1	1	20385
+selectors	last	44	(int (seq int))	223	0	0	7387
+selectors	trace	44	((seq int) (seq int))	412	0	0	14356
+selectors	last	45	(int (seq int))	223	0	0	7391
+selectors	trace	45	((seq int) (seq int))	412	0	0	14548
+selectors	last	46	(int (seq int))	223	2	1	16398
+selectors	trace	46	((seq int) (seq int))	412	0	0	14399
+selectors	last	47	(int (seq int))	223	2	1	12236
+selectors	trace	47	((seq int) (seq int))	412	1	0	14561
+selectors	last	48	(int (seq int))	223	0	0	8472
+selectors	trace	48	((seq int) (seq int))	412	0	0	14353
+selectors	last	49	(int (seq int))	223	0	0	8415
+selectors	trace	49	((seq int) (seq int))	412	0	0	14410
+selectors	last	50	(int (seq int))	223	0	0	8480
+selectors	trace	50	((seq int) (seq int))	412	0	0	14431
+selectors	last	51	(int (seq int))	223	2	0	7802
+selectors	trace	51	((seq int) (seq int))	412	1	0	14561
+selectors	last	52	(int (seq int))	223	0	0	7321
+selectors	trace	52	((seq int) (seq int))	412	0	0	14331
+selectors	last	53	(int (seq int))	223	0	0	8397
+selectors	trace	53	((seq int) (seq int))	412	0	0	14254
+selectors	last	54	(int (seq int))	223	1	1	14560
+selectors	trace	54	((seq int) (seq int))	412	1	1	21746
+selectors	last	55	(int (seq int))	223	1	1	13062
+selectors	trace	55	((seq int) (seq int))	412	1	1	18964
+selectors	last	56	(int (seq int))	223	0	0	7795
+selectors	trace	56	((seq int) (seq int))	412	0	0	14359
+selectors	last	57	(int (seq int))	223	0	0	8929
+selectors	trace	57	((seq int) (seq int))	412	0	0	14276
+selectors	last	58	(int (seq int))	223	1	1	13478
+selectors	trace	58	((seq int) (seq int))	412	1	1	20412
+selectors	last	59	(int (seq int))	223	1	0	9530
+selectors	trace	59	((seq int) (seq int))	412	1	1	19112
+selectors	last	60	(int (seq int))	223	1	0	9349
+selectors	trace	60	((seq int) (seq int))	412	0	0	14488
+selectors	last	61	(int (seq int))	223	0	0	10306
+selectors	trace	61	((seq int) (seq int))	412	0	0	14359
+selectors	last	62	(int (seq int))	223	0	0	7321
+selectors	trace	62	((seq int) (seq int))	412	0	0	14331
+selectors	last	63	(int (seq int))	223	2	0	7838
+selectors	trace	63	((seq int) (seq int))	412	1	0	14763
+selectors	last	64	(int (seq int))	223	1	1	15761
+selectors	trace	64	((seq int) (seq int))	412	1	1	21836
+selectors	last	65	(int (seq int))	223	0	0	7815
+selectors	trace	65	((seq int) (seq int))	412	0	0	14866
+selectors	last	66	(int (seq int))	223	0	0	8800
+selectors	trace	66	((seq int) (seq int))	412	0	0	14685
+selectors	last	67	(int (seq int))	223	1	0	8493
+selectors	trace	67	((seq int) (seq int))	412	1	0	15571
+selectors	last	68	(int (seq int))	223	0	0	10170
+selectors	trace	68	((seq int) (seq int))	412	0	0	14768
+selectors	last	69	(int (seq int))	223	0	0	7368
+selectors	trace	69	((seq int) (seq int))	412	0	0	14316
+selectors	last	70	(int (seq int))	223	1	1	12065
+selectors	trace	70	((seq int) (seq int))	412	1	1	19152
+selectors	last	71	(int (seq int))	223	0	0	8423
+selectors	trace	71	((seq int) (seq int))	412	0	0	14708
+selectors	last	72	(int (seq int))	223	0	0	7545
+selectors	trace	72	((seq int) (seq int))	412	0	0	14682
+selectors	last	73	(int (seq int))	223	5	0	11438
+selectors	trace	73	((seq int) (seq int))	412	0	0	14830
+selectors	last	74	(int (seq int))	223	1	0	7592
+selectors	trace	74	((seq int) (seq int))	412	0	0	14744
+selectors	last	75	(int (seq int))	223	5	0	11604
+selectors	trace	75	((seq int) (seq int))	412	0	0	14565
+selectors	last	76	(int (seq int))	223	0	0	7490
+selectors	trace	76	((seq int) (seq int))	412	0	0	14373
+selectors	last	77	(int (seq int))	223	0	0	7351
+selectors	trace	77	((seq int) (seq int))	412	0	0	14326
+selectors	last	78	(int (seq int))	223	0	0	8046
+selectors	trace	78	((seq int) (seq int))	412	0	0	15154
+selectors	last	79	(int (seq int))	223	1	1	15233
+selectors	trace	79	((seq int) (seq int))	412	0	0	15009
+selectors	last	80	(int (seq int))	223	0	0	8143
+selectors	trace	80	((seq int) (seq int))	412	0	0	14290
+selectors	last	81	(int (seq int))	223	2	0	8174
+selectors	trace	81	((seq int) (seq int))	412	2	0	15501
+selectors	last	82	(int (seq int))	223	1	0	9579
+selectors	trace	82	((seq int) (seq int))	412	1	0	14930
+selectors	last	83	(int (seq int))	223	0	0	8800
+selectors	trace	83	((seq int) (seq int))	412	0	0	14685
+selectors	last	84	(int (seq int))	223	1	0	9349
+selectors	trace	84	((seq int) (seq int))	412	0	0	14569
+selectors	last	85	(int (seq int))	223	0	0	8929
+selectors	trace	85	((seq int) (seq int))	412	0	0	14280
+selectors	last	86	(int (seq int))	223	0	0	9883
+selectors	trace	86	((seq int) (seq int))	412	0	0	14254
+selectors	last	87	(int (seq int))	223	5	0	11482
+selectors	trace	87	((seq int) (seq int))	412	1	0	14843
+selectors	last	88	(int (seq int))	223	0	0	8065
+selectors	trace	88	((seq int) (seq int))	412	1	0	15961
+selectors	last	89	(int (seq int))	223	0	0	7387
+selectors	trace	89	((seq int) (seq int))	412	0	0	14316
+selectors	last	90	(int (seq int))	223	0	0	7351
+selectors	trace	90	((seq int) (seq int))	412	0	0	14356
+selectors	last	91	(int (seq int))	223	0	0	9231
+selectors	trace	91	((seq int) (seq int))	412	0	0	14804
+selectors	last	92	(int (seq int))	223	5	0	10402
+selectors	trace	92	((seq int) (seq int))	412	0	0	14837
+selectors	last	93	(int (seq int))	223	0	0	8929
+selectors	trace	93	((seq int) (seq int))	412	0	0	14738
+selectors	last	94	(int (seq int))	223	0	0	8415
+selectors	trace	94	((seq int) (seq int))	412	0	0	14386
+selectors	last	95	(int (seq int))	223	0	0	7963
+selectors	trace	95	((seq int) (seq int))	412	0	0	15024
+selectors	last	96	(int (seq int))	223	0	0	8929
+selectors	trace	96	((seq int) (seq int))	412	0	0	14302
+selectors	last	97	(int (seq int))	223	0	0	5549
+selectors	trace	97	((seq int) (seq int))	412	1	1	16025
+selectors	last	98	(int (seq int))	223	0	0	5718
+selectors	trace	98	((seq int) (seq int))	412	0	0	9808
+selectors	last	99	(int (seq int))	223	0	0	5562
+selectors	trace	99	((seq int) (seq int))	412	1	1	14942
+selectors	last	100	(int (seq int))	223	0	0	5549
+selectors	trace	100	((seq int) (seq int))	412	1	1	14870
+selectors	last	101	(int (seq int))	223	0	0	6312
+selectors	trace	101	((seq int) (seq int))	412	2	1	14911
+selectors	last	102	(int (seq int))	223	0	0	6050
+selectors	trace	102	((seq int) (seq int))	412	1	1	16084
+selectors	last	103	(int (seq int))	223	1	1	10674
+selectors	trace	103	((seq int) (seq int))	412	1	1	14832
+selectors	last	104	(int (seq int))	223	1	1	10691
+selectors	trace	104	((seq int) (seq int))	412	1	1	14558
+selectors	last	105	(int (seq int))	223	0	0	6050
+selectors	trace	105	((seq int) (seq int))	412	0	0	10300
+selectors	last	106	(int (seq int))	223	1	1	10719
+selectors	trace	106	((seq int) (seq int))	412	1	1	14832
+selectors	last	107	(int (seq int))	223	1	0	6496
+selectors	trace	107	((seq int) (seq int))	412	1	0	10654
+selectors	last	108	(int (seq int))	223	0	0	5718
+selectors	trace	108	((seq int) (seq int))	412	0	0	9808
+selectors	last	109	(int (seq int))	223	0	0	6050
+selectors	trace	109	((seq int) (seq int))	412	0	0	10300
+selectors	last	110	(int (seq int))	223	1	0	6426
+selectors	trace	110	((seq int) (seq int))	412	0	0	10007
+selectors	last	111	(int (seq int))	223	1	0	6426
+selectors	trace	111	((seq int) (seq int))	412	1	1	15860
+selectors	last	112	(int (seq int))	223	0	0	5562
+selectors	trace	112	((seq int) (seq int))	412	1	1	16255
+selectors	last	113	(int (seq int))	223	0	0	5562
+selectors	trace	113	((seq int) (seq int))	412	0	0	10652
+selectors	last	114	(int (seq int))	223	0	0	5549
+selectors	trace	114	((seq int) (seq int))	412	1	1	17191
+selectors	last	115	(int (seq int))	223	0	0	6186
+selectors	trace	115	((seq int) (seq int))	412	0	0	10315
+selectors	last	116	(int (seq int))	223	1	0	6426
+selectors	trace	116	((seq int) (seq int))	412	1	0	10326
+selectors	last	117	(int (seq int))	223	0	0	6312
+selectors	trace	117	((seq int) (seq int))	412	2	0	10646
+selectors	last	118	(int (seq int))	223	0	0	5562
+selectors	trace	118	((seq int) (seq int))	412	0	0	10467
+selectors	last	119	(int (seq int))	223	0	0	6050
+selectors	trace	119	((seq int) (seq int))	412	0	0	10300
+selectors	last	120	(int (seq int))	223	0	0	5718
+selectors	trace	120	((seq int) (seq int))	412	0	0	9808
+selectors	last	121	(int (seq int))	223	0	0	5549
+selectors	trace	121	((seq int) (seq int))	412	1	0	10721
+selectors	last	122	(int (seq int))	223	0	0	6133
+selectors	trace	122	((seq int) (seq int))	412	0	0	10213
+selectors	last	123	(int (seq int))	223	0	0	6050
+selectors	trace	123	((seq int) (seq int))	412	0	0	10300
+selectors	last	124	(int (seq int))	223	0	0	6186
+selectors	trace	124	((seq int) (seq int))	412	0	0	9801
+selectors	last	125	(int (seq int))	223	0	0	6186
+selectors	trace	125	((seq int) (seq int))	412	1	1	15999
+selectors	last	126	(int (seq int))	223	0	0	6050
+selectors	trace	126	((seq int) (seq int))	412	0	0	10300
+selectors	last	127	(int (seq int))	223	0	0	6055
+selectors	trace	127	((seq int) (seq int))	412	0	0	10213
+selectors	last	128	(int (seq int))	223	0	0	6357
+selectors	trace	128	((seq int) (seq int))	412	1	1	15669

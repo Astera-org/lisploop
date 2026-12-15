@@ -1,0 +1,2 @@
+passive cold (:CHECKED . 2625) saved (:CHECKED . 2625) fresh trial on warm table (:CHECKED . 2503) new table (:CHECKED . 2625) absent (:CHECKED . 2578)
+service SOLVED 2601 SOLVED 2479

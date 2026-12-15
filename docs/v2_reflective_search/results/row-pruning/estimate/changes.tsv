@@ -1,0 +1,3 @@
+draw	suite	id	late	early	old	new	old_status	new_status	old_errors	new_errors	prior	now	first	second
+20270703	each	85	test	test	checked	checked	solved	solved	0	0	809921	808328	(scan 1 (lambda (v0 v1) (if (= 0 (at xs 1)) v0 v1)) xs)	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))
+20270703	each	85	ask	ask	checked	checked	solved	solved	0	0	809921	808328	(scan 1 (lambda (v0 v1) (if (= 0 (at xs 1)) v0 v1)) xs)	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))

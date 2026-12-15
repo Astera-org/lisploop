@@ -1,0 +1,6 @@
+task	arm	cells	status	winner	problems	steps	partitions	own	won	cuts	bank	answer
+ec044	flat	642299	solved	scan	8	422	0	0	0	34	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+ec044	one	642299	solved	scan	8	424	1	0	0	34	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+ec044	nested	270135	solved	scan	10	420	29	7313	1	342	1131	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+ec044	wide	642299	solved	scan	8	424	1	0	0	34	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+ec044	deep	270135	solved	scan	10	420	29	7313	1	342	1131	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)

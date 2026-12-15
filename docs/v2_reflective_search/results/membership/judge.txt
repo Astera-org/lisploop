@@ -1,0 +1,7 @@
+All policy attempts exclude 30 distinct vectors
+dev 256 tasks 49152 fresh, 512 excluded probes 3122 repeated 0 undefined, 3264683 reference cells
+dev 288 tasks 55296 fresh, 288 excluded probes 1189 repeated 0 undefined, 3339258 reference cells
+20270814 256 tasks 49152 fresh, 0 excluded probes 2596 repeated 0 undefined, 3217499 reference cells
+20270814 288 tasks 55296 fresh, 0 excluded probes 1507 repeated 0 undefined, 3289899 reference cells
+20270828 256 tasks 49152 fresh, 256 excluded probes 2388 repeated 0 undefined, 3211116 reference cells
+20270828 288 tasks 55296 fresh, 0 excluded probes 1473 repeated 0 undefined, 3349422 reference cells

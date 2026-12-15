@@ -1,0 +1,217 @@
+(in-package #:lisploop2)
+
+;;; Active scope and direct exposure are two different questions.
+;;; See "Which definitions should the solver be allowed to call directly?"
+;;; in docs/v2_reflective_search/protocol.md.
+(deftest test-private-implementation
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (bill (make-ledger))
+         (*grammar* nil) (*use-replay* t)
+         (child (make-entry :name 'step-q :params '((x :int)) :returns :int :program '(+ x 1))))
+    (define-entry child)
+    (define-entry (make-entry :name 'twice-q :params '((x :int)) :returns :int :program '(step-q (step-q x))))
+    (define-entry (make-entry :name 'four-q :params '((x :int)) :returns :int :program '(twice-q (twice-q x))))
+    (let* ((a (var 'x :int)) (public (app 'four-q a)) (hidden (app 'step-q a))
+           (mixed (app 'four-q hidden))
+           (voc (make-vocabulary :reads (term-definitions hidden))))
+      (check (live-vocabulary voc))
+      (call-with-private-definitions
+       '(step-q twice-q) bill
+       (lambda ()
+         (check-equal '(four-q) *library*)
+         (check-equal '(four-q) (active-library))
+         (check-equal '(four-q) (policy-scope '(twice-q four-q step-q)))
+         (check (null (op-instances '(step-q twice-q) '(:int))))
+         (check (term-in-scope-p public))
+         (check (not (term-in-scope-p mixed)))
+         (check (not (term-in-scope-p hidden)))
+         (check (null (live-vocabulary voc)))
+         (check (instantiate-by-leaves '(four-q %m0) (list a) :int))
+         (check (null (instantiate-by-leaves '(step-q %m0) (list a) :int)))
+         (check (null (instantiate-by-leaves '(four-q (twice-q %m0)) (list a) :int)))
+         (check (null (dictionary-minus *library* 'four-q)))
+         (check (null (dictionary-minus *library* 'step-q)))
+         (check (null (dictionary-minus *library* 'twice-q)))
+         (let ((*library* '(step-q twice-q four-q)))
+           (check-equal '(four-q) (active-library))
+           (check (not (term-in-scope-p mixed))))
+         (let ((*kernel* (fresh-kernel)))
+           (check (null (active-library))))
+         (unwind-protect
+              (let ((*use-replay* nil))
+                (setf (entry-origin child) :replay)
+                (check (null (active-library))))
+           (setf (entry-origin child) :found))
+         (check-equal '(four-q) (active-library))))
+      (check (plusp (ledger-total bill)))
+      (check-equal '(step-q twice-q four-q) (active-library))
+      (check (null (dictionary-minus *library* 'step-q)))
+      (let ((*library* '(twice-q four-q)))
+        (check (handler-case (call-with-private-definitions '(step-q) bill (constantly nil))
+                 (error () t))))
+      (call-with-private-definitions
+       '(step-q) bill
+       (lambda ()
+         (check-equal '(twice-q four-q) (active-library))
+         (let ((*library* '(four-q))) (check (null (active-library))))
+         (call-with-private-definitions
+          '(twice-q) bill
+          (lambda ()
+            (check-equal '(four-q) (active-library))
+            (define-entry (make-entry :name 'step-q :params '((x :int)) :returns :int :program '(- x 1)))
+            (check (not (term-in-scope-p public)))
+            (check (not (member 'four-q (active-library)))))))))))
+
+(deftest test-synthesis-with-private-definitions
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (bill (make-ledger))
+         (*grammar* nil) (*constants* nil) (*use-problem-memo* t)
+         (*use-evidence* nil) (*use-decode* nil) (*use-projection* nil) (*max-size* 5)
+         (*use-scope-guards* t)
+         (twice (make-entry :name 'sum2-q :params '((x :int)) :returns :int :program '(sum1-q (sum1-q x)))))
+    (define-entry (make-entry :name 'sum1-q :params '((x :int)) :returns :int :program '(+ x 1)))
+    (define-entry twice)
+    (flet ((probe (n)
+             (solve-task (read-task 'probe '((x :int)) :int
+                                    (loop for x from -7 to 7 collect (list (list x) (+ n x))))
+                         :budget 5000)))
+      (check-equal :solved (outcome-status (probe 1)))
+      (check-equal :memo (outcome-winner (probe 1)))
+      (call-with-private-definitions
+       '(sum1-q) bill
+       (lambda ()
+         (check-equal :unsolved (outcome-status (probe 1)))
+         (check-equal '(sum2-q x) (term->sexp (outcome-program (probe 2))))
+         (check-equal :memo (outcome-winner (probe 2)))
+         (setf (entry-guard twice) 'false (entry-guard-fn twice) (compile-entry-guard-sexp 'false))
+         (check-equal :unsolved (outcome-status (probe 1)))
+         (let ((r (probe 2)))
+           (check-equal '(sum2-q x) (term->sexp (outcome-program r)))
+           (check (some (lambda (s) (search "plain reserve" s)) (outcome-notes r))))))
+      (check-equal :solved (outcome-status (probe 1))))))
+
+(deftest test-private-cached-productions
+  ;; Precompile in the larger dictionary, then change the interface.
+  ;; Both the direct use inside the lambda and an equation reading
+  ;; that same name are sensitive to this change.
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (entry (make-entry :name 'helper-q :params '((i :int)) :returns :int :program '(- i 1)))
+         (caller (make-entry :name 'owner-q :params '((i :int)) :returns :int
+                             :program '(helper-q (helper-q i))))
+         (*library* (list (define-entry entry) (define-entry caller))) (*max-size* 6)
+         (*scope-policy* (make-scope-policy :witnesses *library*))
+         (body (parse-term '(fold a (lambda (v w) (+ v (helper-q w))) s)
+                           '((a . :int) (s . (:seq :int))) :int))
+         (params (list (var 'start :int) (var 'data '(:seq :int))))
+         (bill (make-ledger))
+         (model (prepare-grammar (program-grammar (list body)) bill))
+         (var (var 'i :int)) (opaque (app 'owner-q var))
+         (explicit (app 'helper-q (app 'helper-q var)))
+         (equality (make-law opaque explicit :tested)))
+    (setf (law-certificate equality) (attest :tested :function-rows opaque explicit))
+    (flet ((minimum ()
+             (let ((graph (make-forest :ledger bill)))
+               (derivations-cost (grammar-at model params :int (active-library) graph 6)))))
+      (check (tested-templates equality))
+      (check-equal 4 (minimum))
+      (call-with-private-definitions
+       '(helper-q) bill
+       (lambda ()
+         (check (null (tested-templates equality)))
+         (check (term-in-scope-p opaque))
+         (check (null (term-in-scope-p body)))
+         (check (> (minimum) 6))))
+      (check (tested-templates equality))
+      (check-equal 4 (minimum)))))
+(deftest test-private-pricing-and-banks
+  ;; Neither a different prefix nor another witness bank can reuse a
+  ;; receipt from before an interface change, in either direction.
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (bill (make-ledger))
+         (*grammar* nil) (*constants* nil) (*use-problem-memo* t)
+         (*use-evidence* nil) (*use-decode* nil) (*use-projection* nil) (*max-size* 4)
+         (a (define-entry (make-entry :name 'add1-q :params '((x :int)) :returns :int :program '(+ x 1))))
+         (b (define-entry (make-entry :name 'add2-q :params '((x :int)) :returns :int
+                                      :program '(add1-q (add1-q x)))))
+         (prices (make-array 1 :initial-element nil))
+         (*validation-prices* (list (cons :witness prices)))
+         (task (read-task 'probe '((x :int)) :int
+                          (loop for x from -7 to 7 collect (list (list x) (1+ x)))))
+         (case (make-validation :task task :checks (list (cons '(100) 101)))))
+    (flet ((verdict () (car (validation-attempt case 5000 :witness bill 0))))
+      (check-equal :checked (verdict))
+      (let ((original (aref prices 0)))
+        (check original)
+        (call-with-private-definitions
+         (list a) bill
+         (lambda ()
+           (check-equal :miss (verdict))
+           (let ((*scope-policy* (make-scope-policy :general (list a) :witnesses (list a b)
+                                                    :basis nil)) (*stage-witnesses* t))
+             (check-equal :miss (car (validation-trial case 20000 bill 0)))
+             (check-equal :unsolved (outcome-status (solve-task task :budget 20000))))))
+        (check (eq original (aref prices 0)))
+        (check-equal :checked (verdict))))))
+
+;;; An application and a literal naming the same operator must observe
+;;; the same definition. See "When a constant can call code".
+(deftest test-named-function-scope
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (*grammar* '(call)) (*max-size* 4)
+         (*use-problem-memo* t) (*use-evidence* nil) (*use-decode* nil)
+         (*use-projection* nil) (*names-in-scope* nil)
+         (key (define-entry (make-entry :name 'fn-q :params '((x :int)) :returns :int
+                                        :program '(+ x 1))))
+         (tp '(:fn (:int) :int)) (f (primitive-fnval key :int)) (tm (const f tp))
+         (env (list (var 'x :int))) (via (app 'call tm (first env)))
+         (owner (make-entry :name 'named-q :params '((x :int)) :returns :int
+                            :program (term->sexp via)))
+         (nested (const (list (vector f)) (list :tuple (seq-of tp))))
+         (proof (attest :certified :reflexive via via))
+         (*constants* (list (list tp f)))
+         (tk (read-task 'probe '((x :int)) :int
+                        (loop for x from -7 to 7 collect (list (list x) (1+ x))))))
+    (define-entry owner)
+    (let* ((bits (encode-term tm nil))
+           (inner (app 'named-q (first env))))
+      (check-equal '(call (:fn fn-q (:fn (:int) :int)) x) (term->sexp via))
+      (check-equal '(fn-q) (entry-deps owner))
+      (check-equal 12 (run-term (parse-term (term->sexp via) '((x . :int))) '((x . 11))))
+      (check (cell= (term-head (decode-term bits tp nil)) f))
+      (check (eq tm (decode-term bits tp nil)))
+      (check (eq via (parse-term (term->sexp via) '((x . :int)))))
+      (check (not (value-of-type-p f '(:fn (:int) :bool))))
+      (check (not (value-of-type-p f '(:fn (:bool) :int))))
+      (check (null (add-constant (make-bank (make-space 1) '(call)) f tp)))
+      (let ((source (gethash key (kernel-library-entries *kernel*))))
+        (unwind-protect
+             (let ((*use-replay* t))
+               (setf (entry-origin source) :replay)
+               (check (null (add-constant (make-bank (make-space 1) (list key)) f tp))))
+          (setf (entry-origin source) :found)))
+      (check (add-constant (make-bank (make-space 1) (list key)) f tp))
+      (check (term-in-scope-p nested))
+      (check (licenses-elimination-p proof))
+      (check (null (ignore-errors (encode-term (const (make-fnval key 1 #'1+) tp) nil))))
+      (check (null (ignore-errors (encode-term (const f '(:fn (:int) :bool)) nil))))
+      (call-with-private-definitions
+       (list key) (make-ledger)
+       (lambda ()
+         (check-equal '(named-q) (active-library))
+         (check (term-in-scope-p inner))
+         (check (not (term-in-scope-p via)))
+         (check (not (term-in-scope-p nested)))
+         (check (null (ignore-errors (encode-term nested nil))))
+         (check (null (ignore-errors (encode-term via env))))
+         (check (null (ignore-errors (decode-term bits tp nil))))
+         (let ((out (solve-task tk :budget 30000)))
+           (check-equal :solved (outcome-status out))
+           (check-equal '(named-q x) (term->sexp (outcome-program out))))))
+      (let ((*library* '(named-q)))
+        (check (null (active-library)))
+        (check-equal :unsolved (outcome-status (solve-task tk :budget 30000))))
+      (define-entry (make-entry :name key :params '((x :int)) :returns :int :program '(- x 1)))
+      (check (not (term-in-scope-p via)))
+      (check (not (term-in-scope-p inner)))
+      (check (not (licenses-elimination-p proof)))
+      (check (not (cell= (primitive-fnval key :int) f)))
+      (check (null (ignore-errors (encode-term tm nil))))
+      (check-equal :unsolved (outcome-status (solve-task tk :budget 30000))))))
+

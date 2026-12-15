@@ -1,0 +1,3 @@
+PRESENT defs=(+ HIDDEN-F) enc=T dec=8 old=8 status=SOLVED answer=(HIDDEN-F X)
+ABSENT defs=(+ HIDDEN-F) enc=NIL dec=NIL old=8 status=UNSOLVED answer=NIL
+REPLACED defs=(+ HIDDEN-F) enc=NIL dec=6 old=8 status=UNSOLVED answer=NIL

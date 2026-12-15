@@ -1,0 +1,22 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: lf250 | Arms: cold-p4, full, unrestricted | Workers: 3
+
+====================================================================================================
+SUITE LF250: List Function 250 (250 distinct functions, 5-fold holdout)
+Tasks: 250 total (250 scored across 5 non-circular folds) | Library: 0 ops | Budget: 50,000,000 cells
+====================================================================================================
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd 
+cold-p4             126     7      4    113  6,344,411,300           0  6,344,411,300     0.0%    1.00x
+full                127     5      6    112  6,256,677,145   2,675,869  6,259,353,014    -1.3%    0.94x
+unrestricted        105     2      6    137  7,142,871,157   2,675,869  7,145,547,026    12.6%    1.23x
+Elapsed: 273.9 s
+
+GATE X7 (selected suites)
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: untested
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 1
+  total elapsed: 273.9 s
+  incomplete (missing controls or held-out full arm)
+exit 2 seconds 277

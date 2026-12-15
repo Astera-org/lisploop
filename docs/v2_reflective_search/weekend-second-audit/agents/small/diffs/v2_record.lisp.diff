@@ -1,0 +1,106 @@
+diff --git a/v2/record.lisp b/v2/record.lisp
+index f418380..0843187 100644
+--- a/v2/record.lisp
++++ b/v2/record.lisp
+@@ -47,7 +47,7 @@
+ ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
+ 
+ (defparameter *route-names*
+-  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay :memo :hof)
++  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay :memo :hof :partition :equation :order :join :dual :witness :degree :coordinate :reconsider :observation :demand :prefix-fold :callback)
+   "The names of the routes, in the order of their numbers in the record of a search. A new route
+ is added at the end, so that the others keep their numbers.")
+ 
+@@ -62,9 +62,22 @@ and STEPS, after which the record no longer holds a problem or its banks."
+   (live '()) (fresh '())
+   (problems (make-array 0 :adjustable t :fill-pointer 0))
+   (steps (make-array 0 :adjustable t :fill-pointer 0))
++  ;; (problem-row left right wanted-left wanted-right failed-keys reuses).
++  ;; Keep the explanation without retaining the bank or treating local row
++  ;; numbers as transferable between tasks.
++  (conflicts (make-array 0 :adjustable t :fill-pointer 0))
+   (paths (make-array 1 :adjustable t :fill-pointer 1 :initial-element '()))
+   (path-ids (let ((table (make-hash-table :test 'equal))) (setf (gethash '() table) 0) table))
+   (roots (make-hash-table :test 'eql))
++  ;; Root row -> final program, or NIL after a failed or ambiguous search.
++  ;; A local fit may be overturned by the evaluator or a rival after SETTLE.
++  (accepted (make-hash-table :test 'eql))
++  ;; Constraints on probes belong to a root, not to a shape or task
++  ;; label. The record never retains the caller's task or test cases.
++  (contracts (make-hash-table :test 'eql))
++  ;; Whole search allowance actually consumed, including cap interrupts
++  ;; that never completed a step and primary passes discarded on restart.
++  (root-work (make-hash-table :test 'eql))
+   (work 0))
+ 
+ (defun record-problem (p) (push p (record-live *record*)))
+@@ -116,26 +129,34 @@ and STEPS, after which the record no longer holds a problem or its banks."
+ (defun primary-vocab-leaf (p type)
+   (find-if (lambda (l)
+              (and (values-only-p (cdr l))
+-                  (member (term-type (car l)) (list type (seq-of :int)) :test #'equal)))
++                  (equal (term-type (car l)) type)))
+            (problem-leaves p)))
+ 
+-(defun metered-col-sig (col type record)
++(defun metered-col-sig (col type account)
+   (multiple-value-bind (sig work) (column-signature *vocabulary* col type)
+-    (cond (record (incf (record-work record) work))
+-          (*search* (charge (search-ledger *search*) :label work)))
++    (if (record-p account) (incf (record-work account) work)
++        (charge (or account (ledger-in-hand)) :label work))
+     sig))
+ 
+-(defun vocab-signature-bits (p target type n record)
+-  (if (not (and *vocabulary* (plusp n) (member type (list :int (seq-of :int)) :test #'equal)))
++(defun vocab-signature-bits (p target type n account)
++  ;; The learned dictionary decides which types have words. A bit
++  ;; about conservation requires a shared partition. Numeric labels
++  ;; from two different input types can coincide by accident.
++  (if (not (and *vocabulary* (plusp n)
++                (some (lambda (w) (word-entry-for-type w type)) (vocabulary-words *vocabulary*))))
+       0
+-      (let* ((tsig (metered-col-sig target type record))
++      (let* ((tsig (metered-col-sig target type account))
+              (leaf (primary-vocab-leaf p type))
+-             (lsig (and leaf (metered-col-sig (cdr leaf) (term-type (car leaf)) record)))
++             (lsig (and leaf (metered-col-sig (cdr leaf) type account)))
+              (bits 0))
+         (dotimes (j (min 6 (length (vocabulary-words *vocabulary*))) bits)
+           (setf bits (logior bits (word-invariant-bits tsig lsig n j)))))))
+ 
+-(defun problem-signature (p &optional record)
++(defun type-profile (type seqs has-int)
++  "The six type and arity bits common to problems and scope choices."
++  (pack-flags (list (eq type :int) (eq type :bool) (seq-type-p type) seqs (rest seqs) has-int)))
++
++(defun problem-signature (p &optional account)
+   "Universal type/arity and *VOCABULARY* word-invariant bitmask of (leaves, target); hand-picked
+ structural IO relation flags are omitted (claim_c_audit.md section 9.5)."
+   (let* ((type (problem-type p)) (target (problem-target p))
+@@ -143,11 +164,10 @@ structural IO relation flags are omitted (claim_c_audit.md section 9.5)."
+          (seqs (mapcar #'cdr (sequence-leaves p)))
+          (has-int (some (lambda (l) (eq :int (term-type (car l))))
+                         (remove-if-not (lambda (l) (values-only-p (cdr l))) (problem-leaves p))))
+-         (base (pack-flags (list has-target (eq type :int) (eq type :bool) (seq-type-p type)
+-                                 seqs (rest seqs) has-int))))
++         (base (logior (if has-target 1 0) (ash (type-profile type seqs has-int) 1))))
+     (if (not has-target)
+         base
+-        (logior base (vocab-signature-bits p target type (problem-n p) record)))))
++        (logior base (vocab-signature-bits p target type (problem-n p) account)))))
+ 
+ (defun problem-cells (p &optional (record *record*))
+   "The row of the problem P: its cells, in the order of the columns of the problems, without the
+@@ -203,6 +223,11 @@ earlier search wrote and this one stepped again has its row written again."
+                             (record-steps record))))
+     (dolist (p (record-live record))
+       (setf (aref rows (problem-row p)) (problem-cells p record))
++      (dolist (pair (reverse (problem-conflicts p)))
++        (let ((i (conflict-left pair)) (j (conflict-right pair)) (target (problem-target p)))
++          (vector-push-extend (vector (problem-row p) i j (svref target i) (svref target j)
++                                      (conflict-keys pair) (conflict-uses pair))
++                              (record-conflicts record))))
+       (when (null (problem-parent p))
+         (setf (gethash (problem-row p) (record-roots record))
+               (%make-problem :space (problem-space p) :leaves (problem-leaves p)

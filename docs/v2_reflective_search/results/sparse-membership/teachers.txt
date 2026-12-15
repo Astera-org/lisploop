@@ -1,0 +1,8 @@
+recurrences	256	8192	40	0	1453d2ba20eeaf25e452c3a0117d6cfe5fae9a02286c265d117a13e163ba3185
+checked 61440 rows with 1759980 verification cells
+pairs	288	9216	50	0	cf45f36afb21e2ccb2e370ce994d57ed5b99dc8b6d3b0e12904a7157fd8f34df
+checked 69120 rows with 1844406 verification cells
+recurrences	256	8192	51	0	f73fcf1a79356a34ac24652b97db147a7ca55e455842fa1d21354604769bc6b0
+checked 61440 rows with 1766471 verification cells
+pairs	288	9216	59	0	696dfb3a9538ecd0254b88f7f5508978f6097316993435b8df99b740dedd59ec
+checked 69120 rows with 1838093 verification cells

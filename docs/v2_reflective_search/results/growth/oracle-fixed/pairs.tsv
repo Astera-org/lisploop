@@ -1,0 +1,865 @@
+suite	id	method	verdict	status	winner	paid	judge	errors	labels	rounds	oracle	reconsider	graphs	different	added	program	rival
+call	1	base	checked	consistent	fold	18007	3588	0	0	1	426	0	0	0	nil	(fold y (lambda (v0 v1) (+ y v1)) xs)	nil
+call	1	spent	checked	consistent	fold	19360	3588	0	0	1	426	0	0	0	nil	(fold y (lambda (v0 v1) (+ y v1)) xs)	nil
+call	1	review	checked	consistent	fold	19360	3588	0	0	1	426	0	0	0	nil	(fold y (lambda (v0 v1) (+ y v1)) xs)	nil
+fold	1	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	1	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	1	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	1	base	checked	consistent	tabulate	665259	40461	0	0	1	4424	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	nil
+each	1	spent	checked	consistent	tabulate	821699	40461	0	0	1	4424	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	nil
+each	1	review	checked	consistent	tabulate	821699	40461	0	0	1	4424	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v2 (at xs v0))) xs)))	nil
+call	2	base	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+call	2	spent	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+call	2	review	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+fold	2	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	2	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	2	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	2	base	checked	consistent	scan	86731	6736	0	0	1	828	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	2	spent	checked	consistent	scan	86731	6736	0	0	1	828	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	2	review	checked	consistent	scan	86731	6736	0	0	1	828	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	3	base	checked	consistent	leaf	6964	720	0	0	1	96	0	0	0	nil	(+ y (at xs 0))	nil
+call	3	spent	checked	consistent	leaf	6964	720	0	0	1	96	0	0	0	nil	(+ y (at xs 0))	nil
+call	3	review	checked	consistent	leaf	6964	720	0	0	1	96	0	0	0	nil	(+ y (at xs 0))	nil
+fold	3	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	3	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	3	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	3	base	checked	consistent	scan	59033	5106	0	0	1	571	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+each	3	spent	checked	consistent	scan	59033	5106	0	0	1	571	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+each	3	review	checked	consistent	scan	59033	5106	0	0	1	571	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)	nil
+call	4	base	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+call	4	spent	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+call	4	review	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+fold	4	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	4	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	4	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	4	base	checked	consistent	scan	10462	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	4	spent	checked	consistent	scan	10462	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	4	review	checked	consistent	scan	10462	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	5	base	checked	consistent	leaf	48469	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 0) y) 1)	nil
+call	5	spent	checked	consistent	leaf	48469	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 0) y) 1)	nil
+call	5	review	checked	consistent	leaf	48469	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 0) y) 1)	nil
+fold	5	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	5	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	5	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	5	base	checked	consistent	scan	1729709	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) 1)) xs)	nil
+each	5	spent	checked	consistent	scan	1729709	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) 1)) xs)	nil
+each	5	review	checked	consistent	scan	1729709	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 0) v1) 1)) xs)	nil
+call	6	base	checked	consistent	leaf	1710	720	0	0	1	96	0	0	0	nil	(- (length xs) y)	nil
+call	6	spent	checked	consistent	leaf	1710	720	0	0	1	96	0	0	0	nil	(- (length xs) y)	nil
+call	6	review	checked	consistent	leaf	1710	720	0	0	1	96	0	0	0	nil	(- (length xs) y)	nil
+fold	6	base	checked	consistent	fold	136610	5187	0	0	1	652	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	6	spent	checked	consistent	fold	147112	5187	0	0	1	652	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	6	review	checked	consistent	fold	147112	5187	0	0	1	652	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	6	base	checked	consistent	scan	10707	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+each	6	spent	checked	consistent	scan	10707	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+each	6	review	checked	consistent	scan	10707	5148	0	0	1	613	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) v1)) xs)	nil
+call	7	base	checked	consistent	leaf	139626	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (at xs 1)))	nil
+call	7	spent	checked	consistent	leaf	139626	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (at xs 1)))	nil
+call	7	review	checked	consistent	leaf	139626	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (at xs 1)))	nil
+fold	7	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	7	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	7	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	7	base	checked	consistent	scan	2189004	8340	0	0	1	1059	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	7	spent	checked	consistent	scan	2189004	8340	0	0	1	1059	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+each	7	review	checked	consistent	scan	2189004	8340	0	0	1	1059	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (at xs 1)))) xs)	nil
+call	8	base	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+call	8	spent	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+call	8	review	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+fold	8	base	checked	consistent	fold	157283	5211	0	0	1	676	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	8	spent	checked	consistent	fold	168415	5211	0	0	1	676	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+fold	8	review	checked	consistent	fold	168415	5211	0	0	1	676	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- 1 v1))) xs)	nil
+each	8	base	checked	consistent	scan	90393	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	8	spent	checked	consistent	scan	90393	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	8	review	checked	consistent	scan	90393	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	9	base	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	9	spent	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	9	review	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+fold	9	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	9	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	9	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	9	base	checked	consistent	scan	114914	6704	0	0	1	796	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	9	spent	checked	consistent	scan	114914	6704	0	0	1	796	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	9	review	checked	consistent	scan	114914	6704	0	0	1	796	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	10	base	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	10	spent	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	10	review	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+fold	10	base	checked	consistent	fold	122497	5100	0	0	1	565	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+fold	10	spent	checked	consistent	fold	127344	5100	0	0	1	565	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+fold	10	review	checked	consistent	fold	127344	5100	0	0	1	565	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)	nil
+each	10	base	checked	consistent	scan	15062	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	10	spent	checked	consistent	scan	15062	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	10	review	checked	consistent	scan	15062	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	11	base	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+call	11	spent	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+call	11	review	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+fold	11	base	checked	consistent	fold	141618	5208	0	0	1	673	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+fold	11	spent	checked	consistent	fold	165923	5208	0	0	1	673	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+fold	11	review	checked	consistent	fold	165923	5208	0	0	1	673	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 v1))) xs)	nil
+each	11	base	checked	consistent	scan	100452	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	11	spent	checked	consistent	scan	100452	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	11	review	checked	consistent	scan	100452	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+call	12	base	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+call	12	spent	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+call	12	review	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+fold	12	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	12	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	12	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	12	base	checked	consistent	scan	54278	5181	0	0	1	646	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	12	spent	checked	consistent	scan	54278	5181	0	0	1	646	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	12	review	checked	consistent	scan	54278	5181	0	0	1	646	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+call	13	base	checked	consistent	leaf	9621	960	0	0	1	128	0	0	0	nil	(* (+ y (length xs)) -1)	nil
+call	13	spent	checked	consistent	leaf	9621	960	0	0	1	128	0	0	0	nil	(* (+ y (length xs)) -1)	nil
+call	13	review	checked	consistent	leaf	9621	960	0	0	1	128	0	0	0	nil	(* (+ y (length xs)) -1)	nil
+fold	13	base	checked	consistent	fold	116658	5217	0	0	1	682	0	0	0	nil	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+fold	13	spent	checked	consistent	fold	124749	5217	0	0	1	682	0	0	0	nil	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+fold	13	review	checked	consistent	fold	124749	5217	0	0	1	682	0	0	0	nil	(fold 0 (lambda (v0 v1) (- v0 (+ v1 1))) xs)	nil
+each	13	base	checked	consistent	scan	102225	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	13	spent	checked	consistent	scan	102225	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+each	13	review	checked	consistent	scan	102225	6708	0	0	1	800	0	0	0	nil	(scan 0 (lambda (v0 v1) (* (+ v1 (length xs)) -1)) xs)	nil
+call	14	base	checked	consistent	leaf	6289	720	0	0	1	96	0	0	0	nil	(+ y (at xs 1))	nil
+call	14	spent	checked	consistent	leaf	6289	720	0	0	1	96	0	0	0	nil	(+ y (at xs 1))	nil
+call	14	review	checked	consistent	leaf	6289	720	0	0	1	96	0	0	0	nil	(+ y (at xs 1))	nil
+fold	14	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	14	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	14	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	14	base	checked	consistent	scan	56217	5184	0	0	1	649	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+each	14	spent	checked	consistent	scan	56217	5184	0	0	1	649	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+each	14	review	checked	consistent	scan	56217	5184	0	0	1	649	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (at xs 1))) xs)	nil
+call	15	base	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+call	15	spent	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+call	15	review	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+fold	15	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	15	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	15	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	15	base	checked	consistent	scan	57885	5205	0	0	1	670	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	15	spent	checked	consistent	scan	57885	5205	0	0	1	670	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	15	review	checked	consistent	scan	57885	5205	0	0	1	670	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+call	16	base	checked	consistent	leaf	5315	720	0	0	1	96	0	0	0	nil	(- (at xs 1) y)	nil
+call	16	spent	checked	consistent	leaf	5315	720	0	0	1	96	0	0	0	nil	(- (at xs 1) y)	nil
+call	16	review	checked	consistent	leaf	5315	720	0	0	1	96	0	0	0	nil	(- (at xs 1) y)	nil
+fold	16	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	16	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	16	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	16	base	checked	consistent	scan	53298	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+each	16	spent	checked	consistent	scan	53298	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+each	16	review	checked	consistent	scan	53298	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 1) v1)) xs)	nil
+call	17	base	checked	consistent	leaf	10617	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) -1)	nil
+call	17	spent	checked	consistent	leaf	10617	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) -1)	nil
+call	17	review	checked	consistent	leaf	10617	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) -1)	nil
+fold	17	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	17	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	17	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	17	base	checked	consistent	scan	106959	6616	0	0	1	708	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	nil
+each	17	spent	checked	consistent	scan	106959	6616	0	0	1	708	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	nil
+each	17	review	checked	consistent	scan	106959	6616	0	0	1	708	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) -1)) xs)	nil
+call	18	base	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	18	spent	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	18	review	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+fold	18	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	18	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	18	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	18	base	checked	consistent	scan	15047	5187	0	0	1	652	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	18	spent	checked	consistent	scan	15047	5187	0	0	1	652	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	18	review	checked	consistent	scan	15047	5187	0	0	1	652	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	19	base	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+call	19	spent	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+call	19	review	checked	consistent	leaf	1673	720	0	0	1	96	0	0	0	nil	(- y (length xs))	nil
+fold	19	base	checked	consistent	fold	134020	5160	0	0	1	625	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	19	spent	checked	consistent	fold	145680	5160	0	0	1	625	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	19	review	checked	consistent	fold	145680	5160	0	0	1	625	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	19	base	checked	consistent	scan	10546	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	19	spent	checked	consistent	scan	10546	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+each	19	review	checked	consistent	scan	10546	5232	0	0	1	697	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)	nil
+call	20	base	checked	consistent	leaf	67172	1200	0	0	1	160	0	0	0	nil	(- y (+ (length xs) (length xs)))	nil
+call	20	spent	checked	consistent	leaf	67172	1200	0	0	1	160	0	0	0	nil	(- y (+ (length xs) (length xs)))	nil
+call	20	review	checked	consistent	leaf	67172	1200	0	0	1	160	0	0	0	nil	(- y (+ (length xs) (length xs)))	nil
+fold	20	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	20	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	20	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	20	base	checked	consistent	scan	1417543	8270	0	0	1	989	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+each	20	spent	checked	consistent	scan	1417543	8270	0	0	1	989	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+each	20	review	checked	consistent	scan	1417543	8270	0	0	1	989	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (+ (length xs) (length xs)))) xs)	nil
+call	21	base	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+call	21	spent	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+call	21	review	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+fold	21	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	21	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	21	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	21	base	checked	consistent	scan	2181808	8360	0	0	1	1079	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+each	21	spent	checked	consistent	scan	2181808	8360	0	0	1	1079	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+each	21	review	checked	consistent	scan	2181808	8360	0	0	1	1079	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+call	22	base	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+call	22	spent	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+call	22	review	checked	consistent	leaf	135172	1200	0	0	1	160	0	0	0	nil	(+ y (- (length xs) (at xs 0)))	nil
+fold	22	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	22	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	22	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	22	base	checked	consistent	scan	2181913	8465	0	0	1	1184	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+each	22	spent	checked	consistent	scan	2181913	8465	0	0	1	1184	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+each	22	review	checked	consistent	scan	2181913	8465	0	0	1	1184	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- (length xs) (at xs 0)))) xs)	nil
+call	23	base	checked	consistent	leaf	5652	720	0	0	1	96	0	0	0	nil	(- (at xs 0) y)	nil
+call	23	spent	checked	consistent	leaf	5652	720	0	0	1	96	0	0	0	nil	(- (at xs 0) y)	nil
+call	23	review	checked	consistent	leaf	5652	720	0	0	1	96	0	0	0	nil	(- (at xs 0) y)	nil
+fold	23	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	23	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	23	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	23	base	checked	consistent	scan	58348	5124	0	0	1	589	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+each	23	spent	checked	consistent	scan	58348	5124	0	0	1	589	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+each	23	review	checked	consistent	scan	58348	5124	0	0	1	589	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)	nil
+call	24	base	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+call	24	spent	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+call	24	review	checked	consistent	leaf	8765	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) -1)	nil
+fold	24	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	24	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	24	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	24	base	checked	consistent	scan	86671	6676	0	0	1	768	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	24	spent	checked	consistent	scan	86671	6676	0	0	1	768	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+each	24	review	checked	consistent	scan	86671	6676	0	0	1	768	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)	nil
+call	25	base	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	25	spent	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	25	review	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+fold	25	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	25	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	25	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	25	base	checked	consistent	scan	114974	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	25	spent	checked	consistent	scan	114974	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	25	review	checked	consistent	scan	114974	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	26	base	checked	consistent	leaf	13819	960	0	0	1	128	0	0	0	nil	(- 1 (+ y (length xs)))	nil
+call	26	spent	checked	consistent	leaf	13819	960	0	0	1	128	0	0	0	nil	(- 1 (+ y (length xs)))	nil
+call	26	review	checked	consistent	leaf	13819	960	0	0	1	128	0	0	0	nil	(- 1 (+ y (length xs)))	nil
+fold	26	base	checked	consistent	fold	145349	5181	0	0	1	646	0	0	0	nil	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+fold	26	spent	checked	consistent	fold	180862	5181	0	0	1	646	0	0	0	nil	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+fold	26	review	checked	consistent	fold	180862	5181	0	0	1	646	0	0	0	nil	(fold 1 (lambda (v0 v1) (- v0 (+ 1 v1))) xs)	nil
+each	26	base	checked	consistent	scan	126989	6776	0	0	1	868	0	0	0	nil	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)	nil
+each	26	spent	checked	consistent	scan	126989	6776	0	0	1	868	0	0	0	nil	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)	nil
+each	26	review	checked	consistent	scan	126989	6776	0	0	1	868	0	0	0	nil	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)	nil
+call	27	base	checked	consistent	leaf	32688	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) 1)	nil
+call	27	spent	checked	consistent	leaf	32688	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) 1)	nil
+call	27	review	checked	consistent	leaf	32688	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) 1)	nil
+fold	27	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	27	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	27	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	27	base	checked	consistent	scan	1669423	6688	0	0	1	780	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)	nil
+each	27	spent	checked	consistent	scan	1669423	6688	0	0	1	780	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)	nil
+each	27	review	checked	consistent	scan	1669423	6688	0	0	1	780	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) 1)) xs)	nil
+call	28	base	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+call	28	spent	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+call	28	review	checked	consistent	leaf	5626	720	0	0	1	96	0	0	0	nil	(- y (at xs 1))	nil
+fold	28	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	28	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	28	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	28	base	checked	consistent	scan	54299	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	28	spent	checked	consistent	scan	54299	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+each	28	review	checked	consistent	scan	54299	5202	0	0	1	667	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)	nil
+call	29	base	checked	consistent	leaf	41707	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -2)	nil
+call	29	spent	checked	consistent	leaf	41707	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -2)	nil
+call	29	review	checked	consistent	leaf	41707	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -2)	nil
+fold	29	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	29	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	29	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	29	base	checked	consistent	scan	1598925	6692	0	0	1	784	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -2)) xs)	nil
+each	29	spent	checked	consistent	scan	1598925	6692	0	0	1	784	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -2)) xs)	nil
+each	29	review	checked	consistent	scan	1598925	6692	0	0	1	784	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -2)) xs)	nil
+call	30	base	checked	consistent	fold	14955	3674	0	0	1	512	0	0	0	nil	(fold y (lambda (v0 v1) (- v1 y)) xs)	nil
+call	30	spent	checked	consistent	fold	15788	3674	0	0	1	512	0	0	0	nil	(fold y (lambda (v0 v1) (- v1 y)) xs)	nil
+call	30	review	checked	consistent	fold	15788	3674	0	0	1	512	0	0	0	nil	(fold y (lambda (v0 v1) (- v1 y)) xs)	nil
+fold	30	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	30	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	30	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	30	base	checked	consistent	tabulate	586971	41087	0	0	1	5050	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (- v2 (at xs v0))) xs)))	nil
+each	30	spent	checked	consistent	tabulate	650548	41087	0	0	1	5050	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (- v2 (at xs v0))) xs)))	nil
+each	30	review	checked	consistent	tabulate	650548	41087	0	0	1	5050	0	0	0	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (- v2 (at xs v0))) xs)))	nil
+call	31	base	checked	consistent	leaf	358556	1440	0	0	1	192	0	0	0	nil	(+ (+ y (+ (length xs) (length xs))) 1)	nil
+call	31	spent	checked	consistent	leaf	358556	1440	0	0	1	192	0	0	0	nil	(+ (+ y (+ (length xs) (length xs))) 1)	nil
+call	31	review	checked	consistent	leaf	358556	1440	0	0	1	192	0	0	0	nil	(+ (+ y (+ (length xs) (length xs))) 1)	nil
+fold	31	base	checked	consistent	fold	1384745	6712	0	0	1	804	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+fold	31	spent	checked	consistent	fold	1533046	6712	0	0	1	804	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+fold	31	review	checked	consistent	fold	1533046	6712	0	0	1	804	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+each	31	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	31	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	31	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	32	base	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+call	32	spent	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+call	32	review	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+fold	32	base	checked	consistent	fold	153186	5115	0	0	1	580	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	32	spent	checked	consistent	fold	185537	5115	0	0	1	580	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+fold	32	review	checked	consistent	fold	185537	5115	0	0	1	580	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (- v1 1))) xs)	nil
+each	32	base	checked	consistent	scan	92977	6672	0	0	1	764	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	32	spent	checked	consistent	scan	92977	6672	0	0	1	764	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	32	review	checked	consistent	scan	92977	6672	0	0	1	764	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	33	base	checked	consistent	leaf	876	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+call	33	spent	checked	consistent	leaf	876	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+call	33	review	checked	consistent	leaf	876	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+fold	33	base	checked	consistent	leaf	841	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+fold	33	spent	checked	consistent	leaf	841	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+fold	33	review	checked	consistent	leaf	841	480	0	0	1	64	0	0	0	nil	(length xs)	nil
+each	33	base	checked	consistent	scan	4161	2295	0	0	1	298	0	0	0	nil	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+each	33	spent	checked	consistent	scan	4161	2295	0	0	1	298	0	0	0	nil	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+each	33	review	checked	consistent	scan	4161	2295	0	0	1	298	0	0	0	nil	(scan (length xs) (lambda (v0 v1) v0) xs)	nil
+call	34	base	checked	consistent	leaf	763466	1200	0	0	1	160	0	0	0	nil	(+ (at xs 1) (- (at xs 1) y))	nil
+call	34	spent	checked	consistent	leaf	763466	1200	0	0	1	160	0	0	0	nil	(+ (at xs 1) (- (at xs 1) y))	nil
+call	34	review	checked	consistent	leaf	763466	1200	0	0	1	160	0	0	0	nil	(+ (at xs 1) (- (at xs 1) y))	nil
+fold	34	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	34	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	34	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	34	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	34	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	34	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	35	base	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+call	35	spent	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+call	35	review	checked	consistent	leaf	5268	720	0	0	1	96	0	0	0	nil	(- y (at xs 0))	nil
+fold	35	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	35	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	35	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	35	base	checked	consistent	scan	57942	5262	0	0	1	727	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	35	spent	checked	consistent	scan	57942	5262	0	0	1	727	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+each	35	review	checked	consistent	scan	57942	5262	0	0	1	727	0	0	0	nil	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)	nil
+call	36	base	checked	consistent	leaf	44385	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 1) y) 1)	nil
+call	36	spent	checked	consistent	leaf	44385	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 1) y) 1)	nil
+call	36	review	checked	consistent	leaf	44385	960	0	0	1	128	0	0	0	nil	(+ (- (at xs 1) y) 1)	nil
+fold	36	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	36	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	36	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	36	base	checked	consistent	scan	1669010	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 1) v1) 1)) xs)	nil
+each	36	spent	checked	consistent	scan	1669010	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 1) v1) 1)) xs)	nil
+each	36	review	checked	consistent	scan	1669010	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (at xs 1) v1) 1)) xs)	nil
+call	37	base	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+call	37	spent	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+call	37	review	checked	consistent	leaf	8609	960	0	0	1	128	0	0	0	nil	(+ (- (length xs) y) 1)	nil
+fold	37	base	checked	consistent	fold	1193439	6672	0	0	1	764	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	37	spent	checked	consistent	fold	1247469	6672	0	0	1	764	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	37	review	checked	consistent	fold	1247469	6672	0	0	1	764	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+each	37	base	checked	consistent	scan	90437	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	37	spent	checked	consistent	scan	90437	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+each	37	review	checked	consistent	scan	90437	6752	0	0	1	844	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- (length xs) v1) 1)) xs)	nil
+call	38	base	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+call	38	spent	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+call	38	review	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+fold	38	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	38	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	38	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	38	base	checked	consistent	scan	1228332	8250	0	0	1	969	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	38	spent	checked	consistent	scan	1228332	8250	0	0	1	969	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	38	review	checked	consistent	scan	1228332	8250	0	0	1	969	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+call	39	base	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+call	39	spent	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+call	39	review	checked	consistent	leaf	8993	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 1)	nil
+fold	39	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	39	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	39	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	39	base	checked	consistent	scan	93069	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	39	spent	checked	consistent	scan	93069	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+each	39	review	checked	consistent	scan	93069	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)	nil
+call	40	base	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	40	spent	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+call	40	review	checked	consistent	leaf	9963	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -1)	nil
+fold	40	base	checked	consistent	fold	22584	3620	0	0	1	458	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	40	spent	checked	consistent	fold	22584	3620	0	0	1	458	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	40	review	checked	consistent	fold	22584	3620	0	0	1	458	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+each	40	base	checked	consistent	scan	114954	6744	0	0	1	836	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	40	spent	checked	consistent	scan	114954	6744	0	0	1	836	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+each	40	review	checked	consistent	scan	114954	6744	0	0	1	836	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)	nil
+call	41	base	checked	consistent	index	986	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+call	41	spent	checked	consistent	index	986	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+call	41	review	checked	consistent	index	986	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+fold	41	base	checked	consistent	index	926	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+fold	41	spent	checked	consistent	index	926	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+fold	41	review	checked	consistent	index	926	480	0	0	1	64	0	0	0	nil	(at xs 0)	nil
+each	41	base	checked	consistent	tabulate	6947	3860	0	0	1	490	0	0	0	nil	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+each	41	spent	checked	consistent	tabulate	6947	3860	0	0	1	490	0	0	0	nil	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+each	41	review	checked	consistent	tabulate	6947	3860	0	0	1	490	0	0	0	nil	(tabulate (length xs) (lambda (v0) (at xs 0)))	nil
+call	42	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	42	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	42	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	42	base	checked	consistent	index	3242	960	0	0	1	128	0	0	0	nil	(at xs (+ (length xs) -1))	nil
+fold	42	spent	checked	consistent	index	3242	960	0	0	1	128	0	0	0	nil	(at xs (+ (length xs) -1))	nil
+fold	42	review	checked	consistent	index	3242	960	0	0	1	128	0	0	0	nil	(at xs (+ (length xs) -1))	nil
+each	42	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	42	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	42	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	43	base	checked	consistent	leaf	4888	720	0	0	1	96	0	0	0	nil	(* (at xs 1) -1)	nil
+call	43	spent	checked	consistent	leaf	4888	720	0	0	1	96	0	0	0	nil	(* (at xs 1) -1)	nil
+call	43	review	checked	consistent	leaf	4888	720	0	0	1	96	0	0	0	nil	(* (at xs 1) -1)	nil
+fold	43	base	checked	consistent	leaf	186392	1798	0	0	1	245	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+fold	43	spent	checked	consistent	leaf	186392	1798	0	0	1	245	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+fold	43	review	checked	consistent	leaf	186392	1798	0	0	1	245	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 1) (- 0 (at xs 1)))	nil
+each	43	base	checked	consistent	tabulate	33634	5454	0	0	1	711	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+each	43	spent	checked	consistent	tabulate	33634	5454	0	0	1	711	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+each	43	review	checked	consistent	tabulate	33634	5454	0	0	1	711	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (at xs 1) -1)))	nil
+call	44	base	checked	consistent	leaf	864	480	0	0	1	64	0	0	0	nil	(* y -1)	nil
+call	44	spent	checked	consistent	leaf	864	480	0	0	1	64	0	0	0	nil	(* y -1)	nil
+call	44	review	checked	consistent	leaf	864	480	0	0	1	64	0	0	0	nil	(* y -1)	nil
+fold	44	base	checked	consistent	fold	13659	3596	0	0	1	434	0	0	0	nil	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)	nil
+fold	44	spent	checked	consistent	fold	14246	3596	0	0	1	434	0	0	0	nil	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)	nil
+fold	44	review	checked	consistent	fold	14246	3596	0	0	1	434	0	0	0	nil	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)	nil
+each	44	base	checked	consistent	scan	7159	3612	0	0	1	450	0	0	0	nil	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+each	44	spent	checked	consistent	scan	7159	3612	0	0	1	450	0	0	0	nil	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+each	44	review	checked	consistent	scan	7159	3612	0	0	1	450	0	0	0	nil	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)	nil
+call	45	base	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+call	45	spent	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+call	45	review	checked	consistent	leaf	68481	1200	0	0	1	160	0	0	0	nil	(+ (length xs) (- (length xs) y))	nil
+fold	45	base	checked	consistent	fold	1193507	6740	0	0	1	832	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	45	spent	checked	consistent	fold	1247537	6740	0	0	1	832	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+fold	45	review	checked	consistent	fold	1247537	6740	0	0	1	832	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (- 1 v1)))) xs)	nil
+each	45	base	checked	consistent	scan	1228552	8470	0	0	1	1189	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	45	spent	checked	consistent	scan	1228552	8470	0	0	1	1189	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+each	45	review	checked	consistent	scan	1228552	8470	0	0	1	1189	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (- (length xs) v1))) xs)	nil
+call	46	base	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+call	46	spent	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+call	46	review	checked	consistent	leaf	9604	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 1)	nil
+fold	46	base	checked	consistent	fold	1105504	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+fold	46	spent	checked	consistent	fold	1250620	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+fold	46	review	checked	consistent	fold	1250620	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) 1))) xs)	nil
+each	46	base	checked	consistent	scan	100404	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	46	spent	checked	consistent	scan	100404	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+each	46	review	checked	consistent	scan	100404	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)	nil
+call	47	base	checked	consistent	leaf	39843	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) -1)	nil
+call	47	spent	checked	consistent	leaf	39843	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) -1)	nil
+call	47	review	checked	consistent	leaf	39843	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 1)) -1)	nil
+fold	47	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	47	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	47	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	47	base	checked	consistent	scan	1521638	6612	0	0	1	704	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+each	47	spent	checked	consistent	scan	1521638	6612	0	0	1	704	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+each	47	review	checked	consistent	scan	1521638	6612	0	0	1	704	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)	nil
+call	48	base	checked	consistent	leaf	981213	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 0) (at xs 0)))	nil
+call	48	spent	checked	consistent	leaf	981213	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 0) (at xs 0)))	nil
+call	48	review	checked	consistent	leaf	981213	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 0) (at xs 0)))	nil
+fold	48	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	48	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	48	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	48	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	48	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	48	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	49	base	checked	consistent	leaf	10941	960	0	0	1	128	0	0	0	nil	(+ (length xs) (* y y))	nil
+call	49	spent	checked	consistent	leaf	10941	960	0	0	1	128	0	0	0	nil	(+ (length xs) (* y y))	nil
+call	49	review	checked	consistent	leaf	10941	960	0	0	1	128	0	0	0	nil	(+ (length xs) (* y y))	nil
+fold	49	base	checked	consistent	fold	1114833	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+fold	49	spent	checked	consistent	fold	1169303	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+fold	49	review	checked	consistent	fold	1169303	6732	0	0	1	824	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) xs)	nil
+each	49	base	checked	consistent	scan	87551	6772	0	0	1	864	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+each	49	spent	checked	consistent	scan	87551	6772	0	0	1	864	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+each	49	review	checked	consistent	scan	87551	6772	0	0	1	864	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (length xs) (* v1 v1))) xs)	nil
+call	50	base	checked	consistent	leaf	44510	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -1)	nil
+call	50	spent	checked	consistent	leaf	44510	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -1)	nil
+call	50	review	checked	consistent	leaf	44510	960	0	0	1	128	0	0	0	nil	(+ (+ y (at xs 0)) -1)	nil
+fold	50	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	50	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	50	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	50	base	checked	consistent	scan	1622437	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	50	spent	checked	consistent	scan	1622437	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+each	50	review	checked	consistent	scan	1622437	6760	0	0	1	852	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 0)) -1)) xs)	nil
+call	51	base	checked	consistent	leaf	747609	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 1) (at xs 1)))	nil
+call	51	spent	checked	consistent	leaf	747609	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 1) (at xs 1)))	nil
+call	51	review	checked	consistent	leaf	747609	1200	0	0	1	160	0	0	0	nil	(+ y (+ (at xs 1) (at xs 1)))	nil
+fold	51	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	51	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	51	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	51	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	51	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	51	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	52	base	checked	consistent	leaf	78916	960	0	0	1	128	0	0	0	nil	(+ (* y y) (at xs 0))	nil
+call	52	spent	checked	consistent	leaf	78916	960	0	0	1	128	0	0	0	nil	(+ (* y y) (at xs 0))	nil
+call	52	review	checked	consistent	leaf	78916	960	0	0	1	128	0	0	0	nil	(+ (* y y) (at xs 0))	nil
+fold	52	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	52	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	52	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	52	base	checked	consistent	scan	1691724	6796	0	0	1	888	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+each	52	spent	checked	consistent	scan	1691724	6796	0	0	1	888	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+each	52	review	checked	consistent	scan	1691724	6796	0	0	1	888	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+call	53	base	checked	consistent	leaf	13677	960	0	0	1	128	0	0	0	nil	(+ y (- y (length xs)))	nil
+call	53	spent	checked	consistent	leaf	13677	960	0	0	1	128	0	0	0	nil	(+ y (- y (length xs)))	nil
+call	53	review	checked	consistent	leaf	13677	960	0	0	1	128	0	0	0	nil	(+ y (- y (length xs)))	nil
+fold	53	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	53	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	53	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	53	base	checked	consistent	scan	111566	6788	0	0	1	880	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (length xs)))) xs)	nil
+each	53	spent	checked	consistent	scan	111566	6788	0	0	1	880	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (length xs)))) xs)	nil
+each	53	review	checked	consistent	scan	111566	6788	0	0	1	880	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (- v1 (length xs)))) xs)	nil
+call	54	base	checked	consistent	leaf	56040	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) -1)	nil
+call	54	spent	checked	consistent	leaf	56040	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) -1)	nil
+call	54	review	checked	consistent	leaf	56040	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) -1)	nil
+fold	54	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	54	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	54	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	54	base	checked	consistent	scan	1690683	6724	0	0	1	816	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+each	54	spent	checked	consistent	scan	1690683	6724	0	0	1	816	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+each	54	review	checked	consistent	scan	1690683	6724	0	0	1	816	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) -1)) xs)	nil
+call	55	base	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+call	55	spent	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+call	55	review	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+fold	55	base	checked	consistent	leaf	179528	1789	0	0	1	236	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+fold	55	spent	checked	consistent	leaf	179528	1789	0	0	1	236	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+fold	55	review	checked	consistent	leaf	179528	1789	0	0	1	236	0	0	0	nil	(if (< (mod (length xs) (+ 1 1)) 1) (length xs) (- 0 (length xs)))	nil
+each	55	base	checked	consistent	tabulate	9000	5394	0	0	1	651	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	55	spent	checked	consistent	tabulate	9000	5394	0	0	1	651	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	55	review	checked	consistent	tabulate	9000	5394	0	0	1	651	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+call	56	base	checked	consistent	leaf	41199	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) 1)	nil
+call	56	spent	checked	consistent	leaf	41199	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) 1)	nil
+call	56	review	checked	consistent	leaf	41199	960	0	0	1	128	0	0	0	nil	(+ (- y (at xs 0)) 1)	nil
+fold	56	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	56	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	56	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	56	base	checked	consistent	scan	1746718	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	56	spent	checked	consistent	scan	1746718	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+each	56	review	checked	consistent	scan	1746718	6764	0	0	1	856	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)	nil
+call	57	base	checked	consistent	leaf	12840	960	0	0	1	128	0	0	0	nil	(- (length xs) (+ y y))	nil
+call	57	spent	checked	consistent	leaf	12840	960	0	0	1	128	0	0	0	nil	(- (length xs) (+ y y))	nil
+call	57	review	checked	consistent	leaf	12840	960	0	0	1	128	0	0	0	nil	(- (length xs) (+ y y))	nil
+fold	57	base	checked	consistent	fold	1321701	6712	0	0	1	804	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)	nil
+fold	57	spent	checked	consistent	fold	1369668	6712	0	0	1	804	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)	nil
+fold	57	review	checked	consistent	fold	1369668	6712	0	0	1	804	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (- 1 (+ v1 v1)))) xs)	nil
+each	57	base	checked	consistent	scan	101775	6780	0	0	1	872	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)	nil
+each	57	spent	checked	consistent	scan	101775	6780	0	0	1	872	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)	nil
+each	57	review	checked	consistent	scan	101775	6780	0	0	1	872	0	0	0	nil	(scan 0 (lambda (v0 v1) (- (length xs) (+ v1 v1))) xs)	nil
+call	58	base	checked	consistent	leaf	12086	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 2)	nil
+call	58	spent	checked	consistent	leaf	12086	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 2)	nil
+call	58	review	checked	consistent	leaf	12086	960	0	0	1	128	0	0	0	nil	(+ (- y (length xs)) 2)	nil
+fold	58	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	58	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	58	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	58	base	checked	consistent	scan	149599	6732	0	0	1	824	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+each	58	spent	checked	consistent	scan	149599	6732	0	0	1	824	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+each	58	review	checked	consistent	scan	149599	6732	0	0	1	824	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 2)) xs)	nil
+call	59	base	checked	consistent	leaf	68672	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (length xs)))	nil
+call	59	spent	checked	consistent	leaf	68672	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (length xs)))	nil
+call	59	review	checked	consistent	leaf	68672	1200	0	0	1	160	0	0	0	nil	(+ y (+ (length xs) (length xs)))	nil
+fold	59	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	59	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	59	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	59	base	checked	consistent	scan	1273750	8235	0	0	1	954	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+each	59	spent	checked	consistent	scan	1273750	8235	0	0	1	954	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+each	59	review	checked	consistent	scan	1273750	8235	0	0	1	954	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)	nil
+call	60	base	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	60	spent	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	60	review	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+fold	60	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	60	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	60	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	60	base	checked	consistent	scan	15017	5157	0	0	1	622	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	60	spent	checked	consistent	scan	15017	5157	0	0	1	622	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	60	review	checked	consistent	scan	15017	5157	0	0	1	622	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	61	base	checked	consistent	leaf	14446	960	0	0	1	128	0	0	0	nil	(+ y (+ y (length xs)))	nil
+call	61	spent	checked	consistent	leaf	14446	960	0	0	1	128	0	0	0	nil	(+ y (+ y (length xs)))	nil
+call	61	review	checked	consistent	leaf	14446	960	0	0	1	128	0	0	0	nil	(+ y (+ y (length xs)))	nil
+fold	61	base	checked	consistent	fold	1105257	6776	0	0	1	868	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+fold	61	spent	checked	consistent	fold	1352885	6776	0	0	1	868	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+fold	61	review	checked	consistent	fold	1352885	6776	0	0	1	868	0	0	0	nil	(fold 0 (lambda (v0 v1) (+ v0 (+ (+ v1 1) v1))) xs)	nil
+each	61	base	checked	consistent	scan	131247	6784	0	0	1	876	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+each	61	spent	checked	consistent	scan	131247	6784	0	0	1	876	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+each	61	review	checked	consistent	scan	131247	6784	0	0	1	876	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (length xs)))) xs)	nil
+call	62	base	checked	consistent	leaf	11612	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -2)	nil
+call	62	spent	checked	consistent	leaf	11612	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -2)	nil
+call	62	review	checked	consistent	leaf	11612	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) -2)	nil
+fold	62	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	62	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	62	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	62	base	checked	consistent	scan	163279	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -2)) xs)	nil
+each	62	spent	checked	consistent	scan	163279	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -2)) xs)	nil
+each	62	review	checked	consistent	scan	163279	6712	0	0	1	804	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -2)) xs)	nil
+call	63	base	checked	consistent	leaf	10958	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 2)	nil
+call	63	spent	checked	consistent	leaf	10958	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 2)	nil
+call	63	review	checked	consistent	leaf	10958	960	0	0	1	128	0	0	0	nil	(+ (+ y (length xs)) 2)	nil
+fold	63	base	checked	consistent	fold	1384817	6784	0	0	1	876	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+fold	63	spent	checked	consistent	fold	1533118	6784	0	0	1	876	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+fold	63	review	checked	consistent	fold	1533118	6784	0	0	1	876	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 (+ 1 (+ 1 v1)))) xs)	nil
+each	63	base	checked	consistent	scan	145509	6728	0	0	1	820	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+each	63	spent	checked	consistent	scan	145509	6728	0	0	1	820	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+each	63	review	checked	consistent	scan	145509	6728	0	0	1	820	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 2)) xs)	nil
+call	64	base	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	64	spent	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+call	64	review	checked	consistent	leaf	2505	720	0	0	1	96	0	0	0	nil	(+ y (length xs))	nil
+fold	64	base	checked	consistent	fold	25542	3622	0	0	1	460	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	64	spent	checked	consistent	fold	28044	3622	0	0	1	460	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+fold	64	review	checked	consistent	fold	28044	3622	0	0	1	460	0	0	0	nil	(fold 1 (lambda (v0 v1) (+ v0 v1)) xs)	nil
+each	64	base	checked	consistent	scan	15050	5190	0	0	1	655	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	64	spent	checked	consistent	scan	15050	5190	0	0	1	655	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+each	64	review	checked	consistent	scan	15050	5190	0	0	1	655	0	0	0	nil	(scan 0 (lambda (v0 v1) (+ v1 (length xs))) xs)	nil
+call	65	base	checked	consistent	leaf	10448	812	0	0	1	107	0	0	0	nil	(if (< 1 y) (length xs) y)	nil
+call	65	spent	checked	consistent	leaf	10448	812	0	0	1	107	0	0	0	nil	(if (< 1 y) (length xs) y)	nil
+call	65	review	checked	consistent	leaf	10448	812	0	0	1	107	0	0	0	nil	(if (< 1 y) (length xs) y)	nil
+fold	65	base	miss	unsolved	nil	5000000	0	0	3	4	512	0	3	0	(0 21 3)	nil	nil
+fold	65	spent	miss	unsolved	nil	5000000	0	0	3	4	512	0	3	1	(0 21 3)	nil	nil
+fold	65	review	miss	unsolved	nil	5000000	0	0	3	4	512	0	3	1	(0 21 3)	nil	nil
+each	65	base	checked	consistent	tabulate	1719989	8535	0	0	1	1046	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (length xs) (at xs v0))))	nil
+each	65	spent	checked	consistent	tabulate	1719989	8535	0	0	1	1046	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (length xs) (at xs v0))))	nil
+each	65	review	checked	consistent	tabulate	1719989	8535	0	0	1	1046	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (length xs) (at xs v0))))	nil
+call	66	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	66	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	66	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	66	base	checked	consistent	fold	751305	5370	0	0	1	627	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	66	spent	checked	consistent	fold	789091	5370	0	0	1	627	0	0	1	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	66	review	checked	consistent	fold	793455	5370	0	0	1	627	0	0	1	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+each	66	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	66	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	66	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	67	base	checked	consistent	leaf	13315	943	0	0	1	126	0	0	0	nil	(if (= y 1) 0 (length xs))	nil
+call	67	spent	checked	consistent	leaf	13315	943	0	0	1	126	0	0	0	nil	(if (= y 1) 0 (length xs))	nil
+call	67	review	checked	consistent	leaf	13315	943	0	0	1	126	0	0	0	nil	(if (= y 1) 0 (length xs))	nil
+fold	67	base	miss	unsolved	nil	5000000	0	0	1	2	5	0	1	0	(0)	nil	nil
+fold	67	spent	miss	unsolved	nil	5000000	0	0	1	2	5	0	1	0	(0)	nil	nil
+fold	67	review	miss	unsolved	nil	5000000	0	0	1	2	5	0	1	0	(0)	nil	nil
+each	67	base	checked	consistent	scan	1247295	6692	0	1	2	985	0	1	0	(2)	(scan 0 (lambda (v0 v1) (if (= v1 1) 0 (length xs))) xs)	nil
+each	67	spent	checked	consistent	scan	1247295	6692	0	1	2	985	0	1	0	(2)	(scan 0 (lambda (v0 v1) (if (= v1 1) 0 (length xs))) xs)	nil
+each	67	review	checked	consistent	scan	1247295	6692	0	1	2	985	0	1	0	(2)	(scan 0 (lambda (v0 v1) (if (= v1 1) 0 (length xs))) xs)	nil
+call	68	base	checked	consistent	leaf	2575998	1266	0	0	1	185	0	0	0	nil	(if (< 1 (at xs 0)) (* y (mod 1 (at xs 0))) 1)	nil
+call	68	spent	checked	consistent	leaf	2575998	1266	0	0	1	185	0	0	0	nil	(if (< 1 (at xs 0)) (* y (mod 1 (at xs 0))) 1)	nil
+call	68	review	checked	consistent	leaf	2575998	1266	0	0	1	185	0	0	0	nil	(if (< 1 (at xs 0)) (* y (mod 1 (at xs 0))) 1)	nil
+fold	68	base	miss	unsolved	leaf	5000000	0	0	2	3	54	0	2	0	(3 5)	nil	nil
+fold	68	spent	miss	unsolved	leaf	5000000	0	0	2	3	54	0	2	0	(3 5)	nil	nil
+fold	68	review	miss	unsolved	leaf	5000000	0	0	2	3	54	0	2	0	(3 5)	nil	nil
+each	68	base	checked	consistent	tabulate	424790	7643	0	0	1	971	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs 0)) (at xs v0) 1)))	nil
+each	68	spent	checked	consistent	tabulate	424790	7643	0	0	1	971	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs 0)) (at xs v0) 1)))	nil
+each	68	review	checked	consistent	tabulate	424790	7643	0	0	1	971	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs 0)) (at xs v0) 1)))	nil
+call	69	base	checked	consistent	leaf	1043841	1200	0	1	2	345	5	1	0	(4)	(if (< 0 (+ y (length xs))) y 1)	nil
+call	69	spent	checked	consistent	leaf	1043841	1200	0	1	2	345	5	1	0	(4)	(if (< 0 (+ y (length xs))) y 1)	nil
+call	69	review	checked	consistent	leaf	1043841	1200	0	1	2	345	5	1	0	(4)	(if (< 0 (+ y (length xs))) y 1)	nil
+fold	69	base	checked	consistent	fold	1219869	5235	0	0	1	700	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fold	69	spent	checked	consistent	fold	1226126	5235	0	0	1	700	0	0	2	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fold	69	review	checked	consistent	fold	1363463	5235	0	2	3	3104	7	2	3	(20 21)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+each	69	base	checked	consistent	scan	3968914	8310	0	0	1	1029	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 (+ v1 (length xs))) v1 1)) xs)	nil
+each	69	spent	checked	consistent	scan	3968914	8310	0	0	1	1029	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 (+ v1 (length xs))) v1 1)) xs)	nil
+each	69	review	checked	consistent	scan	3968914	8310	0	0	1	1029	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 (+ v1 (length xs))) v1 1)) xs)	nil
+call	70	base	checked	consistent	leaf	14077	853	0	0	1	117	0	0	0	nil	(if (< 0 y) 0 (length xs))	nil
+call	70	spent	checked	consistent	leaf	14077	853	0	0	1	117	0	0	0	nil	(if (< 0 y) 0 (length xs))	nil
+call	70	review	checked	consistent	leaf	14077	853	0	0	1	117	0	0	0	nil	(if (< 0 y) 0 (length xs))	nil
+fold	70	base	miss	unsolved	nil	5000000	0	0	2	3	19	0	2	0	(0 1)	nil	nil
+fold	70	spent	miss	unsolved	nil	5000000	0	0	2	3	19	0	2	0	(0 1)	nil	nil
+fold	70	review	miss	unsolved	nil	5000000	0	0	2	3	19	0	2	0	(0 1)	nil	nil
+each	70	base	checked	consistent	scan	110483	6131	0	0	1	855	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (length xs))) xs)	nil
+each	70	spent	checked	consistent	scan	110483	6131	0	0	1	855	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (length xs))) xs)	nil
+each	70	review	checked	consistent	scan	110483	6131	0	0	1	855	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (length xs))) xs)	nil
+call	71	base	checked	consistent	leaf	160419	960	0	1	2	135	0	0	0	(6)	(if (= 0 (at xs 0)) 0 y)	nil
+call	71	spent	checked	consistent	leaf	160419	960	0	1	2	135	0	0	0	(6)	(if (= 0 (at xs 0)) 0 y)	nil
+call	71	review	checked	consistent	leaf	160419	960	0	1	2	135	0	0	0	(6)	(if (= 0 (at xs 0)) 0 y)	nil
+fold	71	base	checked	consistent	fold	751290	5355	0	0	1	612	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	71	spent	checked	consistent	fold	789076	5355	0	0	1	612	0	0	1	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+fold	71	review	checked	consistent	fold	793440	5355	0	0	1	612	0	0	1	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v0 0) v0 v1)) xs)	nil
+each	71	base	checked	consistent	scan	2781869	6624	0	1	2	726	0	0	0	(9)	(scan 0 (lambda (v0 v1) (if (= 0 (at xs 0)) v0 v1)) xs)	nil
+each	71	spent	checked	consistent	scan	2781869	6624	0	1	2	726	0	0	0	(9)	(scan 0 (lambda (v0 v1) (if (= 0 (at xs 0)) v0 v1)) xs)	nil
+each	71	review	checked	consistent	scan	2781869	6624	0	1	2	726	0	0	0	(9)	(scan 0 (lambda (v0 v1) (if (= 0 (at xs 0)) v0 v1)) xs)	nil
+call	72	base	checked	consistent	leaf	8797	868	0	0	1	117	0	0	0	nil	(if (< 1 y) 0 (at xs 1))	nil
+call	72	spent	checked	consistent	leaf	8797	868	0	0	1	117	0	0	0	nil	(if (< 1 y) 0 (at xs 1))	nil
+call	72	review	checked	consistent	leaf	8797	868	0	0	1	117	0	0	0	nil	(if (< 1 y) 0 (at xs 1))	nil
+fold	72	base	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	72	spent	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	72	review	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	72	base	checked	consistent	tabulate	1209951	9248	0	0	1	1200	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (/ 0 (at xs v0)) (at xs 1))))	nil
+each	72	spent	checked	consistent	tabulate	1209951	9248	0	0	1	1200	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (/ 0 (at xs v0)) (at xs 1))))	nil
+each	72	review	checked	consistent	tabulate	1209951	9248	0	0	1	1200	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (/ 0 (at xs v0)) (at xs 1))))	nil
+call	73	base	checked	consistent	reconsider	96221	1089	0	1	2	353	4	0	0	(12)	(if (< (at xs 0) y) 0 (at xs 0))	nil
+call	73	spent	checked	consistent	reconsider	96221	1089	0	1	2	353	4	0	0	(12)	(if (< (at xs 0) y) 0 (at xs 0))	nil
+call	73	review	checked	consistent	reconsider	96221	1089	0	1	2	353	4	0	0	(12)	(if (< (at xs 0) y) 0 (at xs 0))	nil
+fold	73	base	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	73	spent	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	73	review	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	73	base	checked	consistent	scan	2115185	7626	0	0	1	885	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (at xs 0) v1) 0 (at xs 0))) xs)	nil
+each	73	spent	checked	consistent	scan	2115185	7626	0	0	1	885	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (at xs 0) v1) 0 (at xs 0))) xs)	nil
+each	73	review	checked	consistent	scan	2115185	7626	0	0	1	885	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (at xs 0) v1) 0 (at xs 0))) xs)	nil
+call	74	base	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+call	74	spent	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+call	74	review	checked	consistent	leaf	1547	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+fold	74	base	checked	consistent	leaf	1295	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+fold	74	spent	checked	consistent	leaf	1295	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+fold	74	review	checked	consistent	leaf	1295	720	0	0	1	96	0	0	0	nil	(* (length xs) -1)	nil
+each	74	base	checked	consistent	tabulate	9009	5403	0	0	1	660	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	74	spent	checked	consistent	tabulate	9009	5403	0	0	1	660	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+each	74	review	checked	consistent	tabulate	9009	5403	0	0	1	660	0	0	0	nil	(tabulate (length xs) (lambda (v0) (* (length xs) -1)))	nil
+call	75	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	75	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	75	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	75	base	checked	consistent	fold	1030674	5151	0	0	1	616	0	0	0	nil	(fold 1 (lambda (v0 v1) (if (< v0 1) 1 v1)) xs)	nil
+fold	75	spent	checked	consistent	fold	1089055	5151	0	0	1	616	0	0	0	nil	(fold 1 (lambda (v0 v1) (if (< v0 1) 1 v1)) xs)	nil
+fold	75	review	checked	consistent	fold	1089055	5151	0	0	1	616	0	0	0	nil	(fold 1 (lambda (v0 v1) (if (< v0 1) 1 v1)) xs)	nil
+each	75	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	75	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	75	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	76	base	checked	consistent	leaf	9461	938	0	0	1	126	0	0	0	nil	(if (= y 0) y (at xs 0))	nil
+call	76	spent	checked	consistent	leaf	9461	938	0	0	1	126	0	0	0	nil	(if (= y 0) y (at xs 0))	nil
+call	76	review	checked	consistent	leaf	9461	938	0	0	1	126	0	0	0	nil	(if (= y 0) y (at xs 0))	nil
+fold	76	base	checked	consistent	fold	675936	5439	0	0	1	696	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)	nil
+fold	76	spent	checked	consistent	fold	691685	5439	0	0	1	696	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)	nil
+fold	76	review	checked	consistent	fold	691685	5439	0	0	1	696	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (= v1 0) v1 v0)) xs)	nil
+each	76	base	checked	consistent	scan	346327	6662	0	0	1	837	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 0) 0 (at xs 0))) xs)	nil
+each	76	spent	checked	consistent	scan	346327	6662	0	0	1	837	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 0) 0 (at xs 0))) xs)	nil
+each	76	review	checked	consistent	scan	346327	6662	0	0	1	837	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 0) 0 (at xs 0))) xs)	nil
+call	77	base	checked	consistent	leaf	17597	976	0	0	1	128	0	0	0	nil	(if (< 0 y) y (- 0 (length xs)))	nil
+call	77	spent	checked	consistent	leaf	17597	976	0	0	1	128	0	0	0	nil	(if (< 0 y) y (- 0 (length xs)))	nil
+call	77	review	checked	consistent	leaf	17597	976	0	0	1	128	0	0	0	nil	(if (< 0 y) y (- 0 (length xs)))	nil
+fold	77	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	77	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	77	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	77	base	checked	consistent	scan	246257	6899	0	0	1	882	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (- 0 (length xs)) v1)) xs)	nil
+each	77	spent	checked	consistent	scan	246257	6899	0	0	1	882	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (- 0 (length xs)) v1)) xs)	nil
+each	77	review	checked	consistent	scan	246257	6899	0	0	1	882	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (- 0 (length xs)) v1)) xs)	nil
+call	78	base	checked	consistent	leaf	9557	846	0	0	1	110	0	0	0	nil	(if (< 0 y) y (at xs 0))	nil
+call	78	spent	checked	consistent	leaf	9557	846	0	0	1	110	0	0	0	nil	(if (< 0 y) y (at xs 0))	nil
+call	78	review	checked	consistent	leaf	9557	846	0	0	1	110	0	0	0	nil	(if (< 0 y) y (at xs 0))	nil
+fold	78	base	checked	consistent	reconsider	792814	5385	0	1	2	1680	3	0	0	(16)	(fold (at xs 0) (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)	nil
+fold	78	spent	checked	consistent	reconsider	802376	5385	0	1	2	1680	3	0	0	(16)	(fold (at xs 0) (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)	nil
+fold	78	review	checked	consistent	reconsider	802376	5385	0	1	2	1680	3	0	0	(16)	(fold (at xs 0) (lambda (v0 v1) (if (< 0 v1) v1 v0)) xs)	nil
+each	78	base	checked	consistent	scan	324978	6129	0	0	1	853	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 0) v1)) xs)	nil
+each	78	spent	checked	consistent	scan	324978	6129	0	0	1	853	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 0) v1)) xs)	nil
+each	78	review	checked	consistent	scan	324978	6129	0	0	1	853	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) (at xs 0) v1)) xs)	nil
+call	79	base	checked	consistent	leaf	21052	960	0	0	1	128	0	0	0	nil	(if (< (length xs) y) y 1)	nil
+call	79	spent	checked	consistent	leaf	21052	960	0	0	1	128	0	0	0	nil	(if (< (length xs) y) y 1)	nil
+call	79	review	checked	consistent	leaf	21052	960	0	0	1	128	0	0	0	nil	(if (< (length xs) y) y 1)	nil
+fold	79	base	checked	consistent	fold	1219812	5178	0	0	1	643	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fold	79	spent	checked	consistent	fold	1226069	5178	0	0	1	643	0	0	2	nil	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+fold	79	review	miss	underdetermined	fold	1297549	0	0	1	2	2001	4	1	3	(2)	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+each	79	base	checked	consistent	scan	242354	6696	0	0	1	788	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+each	79	spent	checked	consistent	scan	242354	6696	0	0	1	788	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+each	79	review	checked	consistent	scan	242354	6696	0	0	1	788	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< (length xs) v1) v1 1)) xs)	nil
+call	80	base	checked	consistent	leaf	25470	1183	0	0	1	157	0	0	0	nil	(if (= y (length xs)) 1 (length xs))	nil
+call	80	spent	checked	consistent	leaf	25470	1183	0	0	1	157	0	0	0	nil	(if (= y (length xs)) 1 (length xs))	nil
+call	80	review	checked	consistent	leaf	25470	1183	0	0	1	157	0	0	0	nil	(if (= y (length xs)) 1 (length xs))	nil
+fold	80	base	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	80	spent	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	80	review	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	80	base	wrong	consistent	scan	118644	6994	1	0	1	934	0	0	0	nil	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 1 (length xs))) xs)	nil
+each	80	spent	wrong	consistent	scan	118644	6994	1	0	1	934	0	0	0	nil	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 1 (length xs))) xs)	nil
+each	80	review	wrong	consistent	scan	118644	6994	1	0	1	934	0	0	0	nil	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) 1 (length xs))) xs)	nil
+call	81	base	checked	consistent	leaf	11682	848	0	0	1	112	0	0	0	nil	(if (< 0 y) y (length xs))	nil
+call	81	spent	checked	consistent	leaf	11682	848	0	0	1	112	0	0	0	nil	(if (< 0 y) y (length xs))	nil
+call	81	review	checked	consistent	leaf	11682	848	0	0	1	112	0	0	0	nil	(if (< 0 y) y (length xs))	nil
+fold	81	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	81	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	81	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	81	base	checked	consistent	scan	99593	6020	0	0	1	744	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+each	81	spent	checked	consistent	scan	99593	6020	0	0	1	744	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+each	81	review	checked	consistent	scan	99593	6020	0	0	1	744	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)	nil
+call	82	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	82	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	82	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	82	base	miss	underdetermined	nil	2627899	0	0	2	3	66	0	1	0	(13 9)	nil	nil
+fold	82	spent	miss	underdetermined	nil	2716701	0	0	2	3	66	0	1	2	(13 9)	nil	nil
+fold	82	review	miss	underdetermined	nil	2716701	0	0	2	3	66	0	1	2	(13 9)	nil	nil
+each	82	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	82	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	82	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	83	base	checked	consistent	leaf	16938	851	0	0	1	111	0	0	0	nil	(if (< y 0) 1 (length xs))	nil
+call	83	spent	checked	consistent	leaf	16938	851	0	0	1	111	0	0	0	nil	(if (< y 0) 1 (length xs))	nil
+call	83	review	checked	consistent	leaf	16938	851	0	0	1	111	0	0	0	nil	(if (< y 0) 1 (length xs))	nil
+fold	83	base	miss	unsolved	leaf	5000000	0	0	1	2	18	0	1	0	(2)	nil	nil
+fold	83	spent	miss	unsolved	leaf	5000000	0	0	1	2	18	0	1	0	(2)	nil	nil
+fold	83	review	miss	unsolved	leaf	5000000	0	0	1	2	18	0	1	0	(2)	nil	nil
+each	83	base	checked	consistent	scan	116961	5975	0	0	1	725	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 0) 1 (length xs))) xs)	nil
+each	83	spent	checked	consistent	scan	116961	5975	0	0	1	725	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 0) 1 (length xs))) xs)	nil
+each	83	review	checked	consistent	scan	116961	5975	0	0	1	725	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< v1 0) 1 (length xs))) xs)	nil
+call	84	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	84	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	84	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	84	base	checked	consistent	fold	898655	5424	0	0	1	681	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	nil
+fold	84	spent	checked	consistent	fold	928552	5424	0	0	1	681	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	nil
+fold	84	review	checked	consistent	fold	928552	5424	0	0	1	681	0	0	0	nil	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)	nil
+each	84	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	84	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	84	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	85	base	checked	consistent	leaf	256675	1200	0	0	1	160	0	0	0	nil	(if (= y (- (length xs) 1)) 0 y)	nil
+call	85	spent	checked	consistent	leaf	256675	1200	0	0	1	160	0	0	0	nil	(if (= y (- (length xs) 1)) 0 y)	nil
+call	85	review	checked	consistent	leaf	256675	1200	0	0	1	160	0	0	0	nil	(if (= y (- (length xs) 1)) 0 y)	nil
+fold	85	base	checked	consistent	fold	398543	5091	0	0	1	556	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)	nil
+fold	85	spent	checked	consistent	fold	442752	5091	0	0	1	556	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)	nil
+fold	85	review	checked	consistent	fold	442752	5091	0	0	1	556	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)	nil
+each	85	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	85	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	85	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	86	base	checked	consistent	leaf	24448	960	0	0	1	128	0	0	0	nil	(if (= y (length xs)) 1 y)	nil
+call	86	spent	checked	consistent	leaf	24448	960	0	0	1	128	0	0	0	nil	(if (= y (length xs)) 1 y)	nil
+call	86	review	checked	consistent	leaf	24448	960	0	0	1	128	0	0	0	nil	(if (= y (length xs)) 1 y)	nil
+fold	86	base	checked	consistent	fold	402388	5241	0	0	1	706	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+fold	86	spent	checked	consistent	fold	444621	5241	0	0	1	706	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+fold	86	review	checked	consistent	fold	444621	5241	0	0	1	706	0	0	0	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+each	86	base	checked	consistent	scan	256479	6832	0	0	1	924	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 1 v1)) xs)	nil
+each	86	spent	checked	consistent	scan	256479	6832	0	0	1	924	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 1 v1)) xs)	nil
+each	86	review	checked	consistent	scan	256479	6832	0	0	1	924	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (= v1 (length xs)) 1 v1)) xs)	nil
+call	87	base	checked	consistent	leaf	8617	826	0	0	1	106	0	0	0	nil	(if (< 0 y) (length xs) y)	nil
+call	87	spent	checked	consistent	leaf	8617	826	0	0	1	106	0	0	0	nil	(if (< 0 y) (length xs) y)	nil
+call	87	review	checked	consistent	leaf	8617	826	0	0	1	106	0	0	0	nil	(if (< 0 y) (length xs) y)	nil
+fold	87	base	miss	unsolved	nil	5000000	0	0	3	4	84	0	3	0	(0 4 1)	nil	nil
+fold	87	spent	miss	unsolved	nil	5000000	0	0	3	4	84	0	3	0	(0 4 1)	nil	nil
+fold	87	review	miss	unsolved	nil	5000000	0	0	3	4	84	0	3	0	(0 4 1)	nil	nil
+each	87	base	checked	consistent	scan	119064	5924	0	0	1	757	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) (length xs) v1)) xs)	nil
+each	87	spent	checked	consistent	scan	119064	5924	0	0	1	757	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) (length xs) v1)) xs)	nil
+each	87	review	checked	consistent	scan	119064	5924	0	0	1	757	0	0	0	nil	(scan 0 (lambda (v0 v1) (if (< 0 v1) (length xs) v1)) xs)	nil
+call	88	base	checked	consistent	leaf	14227	865	0	0	1	114	0	0	0	nil	(if (< 1 y) 1 (length xs))	nil
+call	88	spent	checked	consistent	leaf	14227	865	0	0	1	114	0	0	0	nil	(if (< 1 y) 1 (length xs))	nil
+call	88	review	checked	consistent	leaf	14227	865	0	0	1	114	0	0	0	nil	(if (< 1 y) 1 (length xs))	nil
+fold	88	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	88	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	88	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	88	base	checked	consistent	tabulate	1134615	7893	0	0	1	963	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) 1 (length xs))))	nil
+each	88	spent	checked	consistent	tabulate	1134615	7893	0	0	1	963	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) 1 (length xs))))	nil
+each	88	review	checked	consistent	tabulate	1134615	7893	0	0	1	963	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) 1 (length xs))))	nil
+call	89	base	checked	consistent	leaf	8377	864	0	0	1	113	0	0	0	nil	(if (< 1 y) 1 (at xs 0))	nil
+call	89	spent	checked	consistent	leaf	8377	864	0	0	1	113	0	0	0	nil	(if (< 1 y) 1 (at xs 0))	nil
+call	89	review	checked	consistent	leaf	8377	864	0	0	1	113	0	0	0	nil	(if (< 1 y) 1 (at xs 0))	nil
+fold	89	base	miss	unsolved	nil	5000000	0	0	3	4	297	0	3	0	(11 1 20)	nil	nil
+fold	89	spent	miss	unsolved	nil	5000000	0	0	3	4	297	0	3	0	(11 1 20)	nil	nil
+fold	89	review	miss	unsolved	nil	5000000	0	0	3	4	297	0	3	0	(11 1 20)	nil	nil
+each	89	base	checked	consistent	scan	414268	5951	0	1	2	615	0	1	0	(0)	(scan 0 (lambda (v0 v1) (if (< 1 v1) 1 (at xs 0))) xs)	nil
+each	89	spent	checked	consistent	scan	414268	5951	0	1	2	615	0	1	0	(0)	(scan 0 (lambda (v0 v1) (if (< 1 v1) 1 (at xs 0))) xs)	nil
+each	89	review	checked	consistent	scan	414268	5951	0	1	2	615	0	1	0	(0)	(scan 0 (lambda (v0 v1) (if (< 1 v1) 1 (at xs 0))) xs)	nil
+call	90	base	checked	consistent	leaf	9756	943	0	0	1	126	0	0	0	nil	(if (= y 1) y (at xs 0))	nil
+call	90	spent	checked	consistent	leaf	9756	943	0	0	1	126	0	0	0	nil	(if (= y 1) y (at xs 0))	nil
+call	90	review	checked	consistent	leaf	9756	943	0	0	1	126	0	0	0	nil	(if (= y 1) y (at xs 0))	nil
+fold	90	base	checked	consistent	fold	690714	5379	0	2	3	711	0	2	0	(0 14)	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+fold	90	spent	checked	consistent	fold	710766	5379	0	2	3	711	0	2	0	(0 14)	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+fold	90	review	checked	consistent	fold	710766	5379	0	2	3	711	0	2	0	(0 14)	(fold (at xs 0) (lambda (v0 v1) (if (= v1 1) v1 v0)) xs)	nil
+each	90	base	checked	consistent	scan	1579719	6706	0	2	3	1412	0	2	0	(3 6)	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+each	90	spent	checked	consistent	scan	1579719	6706	0	2	3	1412	0	2	0	(3 6)	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+each	90	review	checked	consistent	scan	1579719	6706	0	2	3	1412	0	2	0	(3 6)	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (at xs 0))) xs)	nil
+call	91	base	checked	consistent	leaf	351174	960	0	1	2	148	0	1	0	(4)	(if (< y (at xs 0)) y 0)	nil
+call	91	spent	checked	consistent	leaf	351174	960	0	1	2	148	0	1	0	(4)	(if (< y (at xs 0)) y 0)	nil
+call	91	review	checked	consistent	leaf	351174	960	0	1	2	148	0	1	0	(4)	(if (< y (at xs 0)) y 0)	nil
+fold	91	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	91	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	91	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	91	base	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	91	spent	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	91	review	miss	unsolved	nil	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+call	92	base	checked	consistent	leaf	150023	960	0	0	1	128	0	0	0	nil	(if (= 0 (at xs 1)) 1 y)	nil
+call	92	spent	checked	consistent	leaf	150023	960	0	0	1	128	0	0	0	nil	(if (= 0 (at xs 1)) 1 y)	nil
+call	92	review	checked	consistent	leaf	150023	960	0	0	1	128	0	0	0	nil	(if (= 0 (at xs 1)) 1 y)	nil
+fold	92	base	wrong	consistent	fold	755337	5157	1	1	2	631	0	1	0	(0)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+fold	92	spent	wrong	consistent	fold	785656	5157	1	1	2	631	0	1	0	(0)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+fold	92	review	wrong	consistent	fold	785656	5157	1	1	2	631	0	1	0	(0)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+each	92	base	checked	consistent	tabulate	804681	8468	0	0	1	1080	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))	nil
+each	92	spent	checked	consistent	tabulate	804681	8468	0	0	1	1080	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))	nil
+each	92	review	checked	consistent	tabulate	804681	8468	0	0	1	1080	0	0	0	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs 1)) 1 (at xs v0))))	nil
+call	93	base	miss	unsolved	leaf	5000000	0	0	1	2	114	0	1	0	(23)	nil	nil
+call	93	spent	miss	unsolved	leaf	5000000	0	0	1	2	114	0	1	0	(23)	nil	nil
+call	93	review	miss	unsolved	leaf	5000000	0	0	1	2	114	0	1	0	(23)	nil	nil
+fold	93	base	wrong	consistent	fold	759198	5217	3	1	2	790	0	1	0	(17)	(fold 0 (lambda (v0 v1) (if (< 0 v0) 1 v1)) xs)	nil
+fold	93	spent	wrong	consistent	fold	806820	5217	3	1	2	790	0	1	0	(17)	(fold 0 (lambda (v0 v1) (if (< 0 v0) 1 v1)) xs)	nil
+fold	93	review	wrong	consistent	fold	806820	5217	3	1	2	790	0	1	0	(17)	(fold 0 (lambda (v0 v1) (if (< 0 v0) 1 v1)) xs)	nil
+each	93	base	checked	consistent	scan	732681	6852	0	0	1	944	0	0	0	nil	(scan 1 (lambda (v0 v1) (if (< (at xs 1) 1) v1 v0)) xs)	nil
+each	93	spent	checked	consistent	scan	732681	6852	0	0	1	944	0	0	0	nil	(scan 1 (lambda (v0 v1) (if (< (at xs 1) 1) v1 v0)) xs)	nil
+each	93	review	checked	consistent	scan	732681	6852	0	0	1	944	0	0	0	nil	(scan 1 (lambda (v0 v1) (if (< (at xs 1) 1) v1 v0)) xs)	nil
+call	94	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	94	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	94	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	94	base	wrong	consistent	index	76072	5892	7	1	2	929	0	2	0	(7)	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))	nil
+fold	94	spent	wrong	consistent	index	76072	5892	7	1	2	929	0	2	0	(7)	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))	nil
+fold	94	review	wrong	consistent	index	76072	5892	7	1	2	929	0	2	0	(7)	(at xs (at (where (length xs) (lambda (v0) (< (at xs v0) 1))) 0))	nil
+each	94	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	94	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	94	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+call	95	base	checked	consistent	leaf	22160	1166	0	0	1	153	0	0	0	nil	(if (< y (length xs)) (length xs) 1)	nil
+call	95	spent	checked	consistent	leaf	22160	1166	0	0	1	153	0	0	0	nil	(if (< y (length xs)) (length xs) 1)	nil
+call	95	review	checked	consistent	leaf	22160	1166	0	0	1	153	0	0	0	nil	(if (< y (length xs)) (length xs) 1)	nil
+fold	95	base	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	95	spent	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+fold	95	review	miss	unsolved	leaf	5000000	0	0	0	1	0	0	0	0	nil	nil	nil
+each	95	base	checked	consistent	scan	496808	8064	0	1	2	1069	0	1	0	(5)	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) (length xs) 1)) xs)	nil
+each	95	spent	checked	consistent	scan	496808	8064	0	1	2	1069	0	1	0	(5)	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) (length xs) 1)) xs)	nil
+each	95	review	checked	consistent	scan	496808	8064	0	1	2	1069	0	1	0	(5)	(scan 0 (lambda (v0 v1) (if (< v1 (length xs)) (length xs) 1)) xs)	nil
+call	96	base	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	96	spent	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+call	96	review	checked	consistent	leaf	580	240	0	0	1	32	0	0	0	nil	y	nil
+fold	96	base	wrong	consistent	fold	754816	5202	2	1	2	703	0	1	0	(3)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+fold	96	spent	wrong	consistent	fold	785243	5202	2	1	2	703	0	1	0	(3)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+fold	96	review	wrong	consistent	fold	785243	5202	2	1	2	703	0	1	0	(3)	(fold 0 (lambda (v0 v1) (if (= v0 0) 1 v1)) xs)	nil
+each	96	base	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	96	spent	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil
+each	96	review	checked	consistent	leaf	497	240	0	0	1	32	0	0	0	nil	xs	nil

@@ -1,0 +1,3 @@
+sources 762  groups 2288  offers 329  learning 72886166  ((:inference . 8696) (:scope . 7047) (:restore . 144780) (:code . 1884556) (:support . 616724) (:grammar . 1408025) (:align . 621959) (:normalize . 7995) (:instance . 68186384))
+selected 12  eligible 12  saving 5266  selection 974226  cap 1000000  total 73860392
+before 38504  references 31727  definitions 1511  saved 5266  rewritten 567  gross 6777  check 5365546

@@ -1,0 +1,97 @@
+id	rank	verdict	short	long	judge	method	status	winner	search	paid	positions	arms	sites	gate	residue	cover	size	program	rival
+0	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000215	342888	0	0	0	0	0	0	nil	nil
+1	2	checked	0	0	1417	factor-coupled	solved	select	3861746	3881211	17189	0	0	0	0	0	13.5d0	(gather x (where (length x) (lambda (v0) (< -25 (at (at x v0) 0)))))	nil
+2	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000049	103550	0	0	0	0	0	0	nil	nil
+3	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000144	266933	0	0	0	0	0	0	nil	nil
+4	1	checked	0	0	2227	factor-coupled	solved	coordinate	99442	119338	47352	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+5	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000297	1249634	0	0	0	0	0	0	nil	nil
+6	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000047	96792	0	0	0	0	0	0	nil	nil
+7	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000047	145937	0	0	0	0	0	0	nil	nil
+8	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000375	1249568	0	0	0	0	0	0	nil	nil
+9	2	checked	0	0	9051	factor-coupled	solved	coordinate	113308	247041	49446	0	0	0	0	0	18.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x (- (length x) (+ v0 1))) v1)))))	nil
+10	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000298	1249647	0	0	0	0	0	0	nil	nil
+11	1	wrong	1	11	2545	factor-coupled	solved	coordinate	202303	227113	98374	0	0	0	0	0	21.0d0	(tabulate (length x) (lambda (v0) (if (< 6 (at x v0)) (at x (mod (+ v0 1) (length x))) (at x v0))))	nil
+12	1	wrong	0	11	3110	factor-coupled	solved	aligned	2062499	2110623	7308	0	0	0	0	0	20.25d0	(gather x (where (length x) (lambda (v0) (if (< -13 (at x v0)) (= 0 (at x v0)) (< 0 1)))))	nil
+13	1	checked	0	0	1683	factor-coupled	solved	aligned	387946	402798	7227	0	0	0	0	0	11.5d0	(gather x (where (length x) (lambda (v0) (= -19 (at x v0)))))	nil
+14	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000044	79718	0	0	0	0	0	0	nil	nil
+15	1	miss	1	9	4027	factor-coupled	underdetermined	aligned	674927	727484	5584	0	0	0	0	0	20.0d0	(gather x (where (length x) (lambda (v0) (if (< (at x v0) (length x)) (< (at x v0) 0) (< 0 1)))))	(gather x (where (length x) (lambda (v0) (if (< (at x v0) (length x)) (< (at x v0) 1) (< 0 1)))))
+16	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000049	59938	0	0	0	0	0	0	nil	nil
+17	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000182	1249686	0	0	0	0	0	0	nil	nil
+18	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000053	84765	0	0	0	0	0	0	nil	nil
+19	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000044	96160	0	0	0	0	0	0	nil	nil
+20	2	checked	0	0	10576	factor-coupled	solved	coordinate	383773	580444	189582	0	0	0	0	0	20.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x v0) (- (length (at x 0)) (+ v1 1)))))))	nil
+21	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000254	1249508	0	0	0	0	0	0	nil	nil
+22	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000046	41266	0	0	0	0	0	0	nil	nil
+23	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000150	294596	0	0	0	0	0	0	nil	nil
+24	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000196	23157	0	0	0	0	0	0	nil	nil
+25	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000185	281022	0	0	0	0	0	0	nil	nil
+26	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000134	252064	0	0	0	0	0	0	nil	nil
+27	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000049	78491	0	0	0	0	0	0	nil	nil
+28	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000304	1249575	0	0	0	0	0	0	nil	nil
+29	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000045	96185	0	0	0	0	0	0	nil	nil
+30	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000174	305679	0	0	0	0	0	0	nil	nil
+31	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000163	333459	0	0	0	0	0	0	nil	nil
+32	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000222	386858	0	0	0	0	0	0	nil	nil
+33	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000299	1249601	0	0	0	0	0	0	nil	nil
+34	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000169	321639	0	0	0	0	0	0	nil	nil
+35	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000045	141055	0	0	0	0	0	0	nil	nil
+36	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000180	316323	0	0	0	0	0	0	nil	nil
+37	1	wrong	1	0	29	factor-coupled	solved	leaf	15	2338	0	0	0	0	0	0	1.0d0	x	nil
+38	3	checked	0	0	772	factor-coupled	solved	tabulate	494342	522972	352862	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+39	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000348	1249622	0	0	0	0	0	0	nil	nil
+40	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000300	1249660	0	0	0	0	0	0	nil	nil
+41	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000226	393329	0	0	0	0	0	0	nil	nil
+42	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000163	347829	0	0	0	0	0	0	nil	nil
+43	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000196	375273	0	0	0	0	0	0	nil	nil
+44	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000051	298696	0	0	0	0	0	0	nil	nil
+45	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000232	1249620	0	0	0	0	0	0	nil	nil
+46	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000219	336565	0	0	0	0	0	0	nil	nil
+47	1	checked	0	0	472	factor-coupled	solved	scan	1797	5693	235	0	0	0	0	0	5.25d0	(scan 14 (lambda (v0 v1) v0) x)	nil
+48	1	wrong	3	2	473	factor-coupled	solved	scan	1473	5447	194	0	0	0	0	0	5.5d0	(scan -18 (lambda (v0 v1) v0) x)	nil
+49	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000219	388687	0	0	0	0	0	0	nil	nil
+50	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000293	1249653	0	0	0	0	0	0	nil	nil
+51	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000262	1249684	0	0	0	0	0	0	nil	nil
+52	3	checked	0	0	727	factor-coupled	solved	tabulate	308462	338523	185136	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+53	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000048	140843	0	0	0	0	0	0	nil	nil
+54	3	checked	0	0	682	factor-coupled	solved	tabulate	245025	270490	151007	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (+ (- (length x) v0) -1))))	nil
+55	3	checked	0	0	26159	factor-coupled	solved	coordinate	791123	1536789	394109	0	0	0	0	0	29.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (tabulate (length (at (at x 0) 0)) (lambda (v2) (at (at (at x v0) (- (length (at x 0)) (+ v1 1))) v2)))))))	nil
+56	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000165	252476	0	0	0	0	0	0	nil	nil
+57	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000201	1249679	0	0	0	0	0	0	nil	nil
+58	1	wrong	1	0	484	factor-coupled	solved	tabulate	603	4812	0	0	0	0	0	0	4.0d0	(tabulate (length x) (lambda (v0) 1))	nil
+59	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000273	1249633	0	0	0	0	0	0	nil	nil
+60	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000150	258431	0	0	0	0	0	0	nil	nil
+61	3	wrong	0	6	1118	factor-coupled	solved	select	4833548	4865117	29242	0	0	0	0	0	14.0d0	(gather x (where (length x) (lambda (v0) (< v0 (at (at (at x v0) 0) 0)))))	nil
+62	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000203	386233	0	0	0	0	0	0	nil	nil
+63	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000343	1249587	0	0	0	0	0	0	nil	nil
+64	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000054	110530	0	0	0	0	0	0	nil	nil
+65	2	checked	0	0	11481	factor-coupled	solved	coordinate	142703	275892	69176	0	0	0	0	0	20.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x v0) (- (length (at x 0)) (+ v1 1)))))))	nil
+66	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000141	272362	0	0	0	0	0	0	nil	nil
+67	1	checked	0	0	2122	factor-coupled	solved	coordinate	95836	115685	46099	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+68	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000284	408381	0	0	0	0	0	0	nil	nil
+69	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000112	16702	0	0	0	0	0	0	nil	nil
+70	1	checked	0	0	1764	factor-coupled	solved	aligned	350389	365424	7227	0	0	0	0	0	11.5d0	(gather x (where (length x) (lambda (v0) (= 21 (at x v0)))))	nil
+71	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000268	1249657	0	0	0	0	0	0	nil	nil
+72	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000201	16920	0	0	0	0	0	0	nil	nil
+73	2	checked	0	0	8837	factor-coupled	solved	coordinate	112516	247267	50509	0	0	0	0	0	18.0d0	(tabulate (length x) (lambda (v0) (tabulate (length (at x 0)) (lambda (v1) (at (at x (- (length x) (+ v0 1))) v1)))))	nil
+74	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000047	99147	0	0	0	0	0	0	nil	nil
+75	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000170	263506	0	0	0	0	0	0	nil	nil
+76	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000168	18015	0	0	0	0	0	0	nil	nil
+77	1	checked	0	0	2142	factor-coupled	solved	coordinate	71541	91463	34062	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+78	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000154	331174	0	0	0	0	0	0	nil	nil
+79	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000299	1249652	0	0	0	0	0	0	nil	nil
+80	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000146	293898	0	0	0	0	0	0	nil	nil
+81	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000046	136659	0	0	0	0	0	0	nil	nil
+82	1	checked	0	0	2202	factor-coupled	solved	coordinate	76016	95531	35377	0	0	0	0	0	11.0d0	(tabulate (length x) (lambda (v0) (at x (- (length x) (+ v0 1)))))	nil
+83	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000304	1249940	0	0	0	0	0	0	nil	nil
+84	2	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000243	406306	0	0	0	0	0	0	nil	nil
+85	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000336	1249545	0	0	0	0	0	0	nil	nil
+86	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000349	1249577	0	0	0	0	0	0	nil	nil
+87	1	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000047	104501	0	0	0	0	0	0	nil	nil
+88	1	wrong	5	1	29	factor-coupled	solved	leaf	15	2357	0	0	0	0	0	0	1.0d0	x	nil
+89	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000185	1249586	0	0	0	0	0	0	nil	nil
+90	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000295	29692	0	0	0	0	0	0	nil	nil
+91	1	wrong	1	0	461	factor-coupled	solved	scan	1741	5879	229	0	0	0	0	0	5.25d0	(scan 13 (lambda (v0 v1) v0) x)	nil
+92	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000343	1249543	0	0	0	0	0	0	nil	nil
+93	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000242	1249626	0	0	0	0	0	0	nil	nil
+94	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000390	1249501	0	0	0	0	0	0	nil	nil
+95	3	miss	-1	-1	0	factor-coupled	unsolved	nil	5000000	5000271	1249697	0	0	0	0	0	0	nil	nil

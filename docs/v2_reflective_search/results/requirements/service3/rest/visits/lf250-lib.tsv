@@ -1,0 +1,421 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+public/lf250	lib	41	c041	sound	30957	32816	0	0	0	0	0	0	0	0	0	0	off	project	5994	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (+ v0 9)))
+public/lf250	lib	41	c041	sound	30957	32816	0	0	0	0	0	0	0	0	0	0	feedback	project	5994	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (+ v0 9)))
+public/lf250	lib	42	c042	sound	523252	532899	6782	0	0	0	184	184	4248	30	90	2534	off	tabulate	208122	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (inc 1) (lambda (v0) (inc (sq (dec (dec v0))))))
+public/lf250	lib	42	c042	sound	202781	212428	4392	0	0	0	184	184	4248	5	15	90	feedback	tabulate	153444	0	1	1464	9	0	0	1	0	0	0	0	0	0	(tabulate (inc 1) (lambda (v0) (inc (sq (dec (dec v0))))))
+public/lf250	lib	43	c043	unsolved	3000000	3000000	7467	0	0	0	192	192	4659	31	93	2808	off	nil	1944763	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	43	c043	unsolved	3000000	3000000	28160	0	0	0	192	192	4659	5	15	90	feedback	nil	1391995	0	1	360796	433	0	0	4	0	1	0	0	0	0	none
+public/lf250	lib	44	c044	unsolved	3000000	3000000	5988	188	188	1256	192	192	4732	0	0	0	off	nil	2234358	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	44	c044	unsolved	3000000	3000000	5988	188	188	1256	192	192	4732	0	0	0	feedback	nil	2234358	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	45	c045	sound	24	432	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	lib	45	c045	sound	24	432	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	lib	46	c046	unsolved	3000000	3000000	10508	0	0	0	336	336	7910	31	93	2598	off	nil	2129644	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	46	c046	unsolved	3000000	3000000	44505	0	0	0	336	336	7910	5	15	90	feedback	nil	1875113	0	1	625035	616	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	47	c047	unsolved	3000000	3000000	9498	187	187	1172	336	336	8326	0	0	0	off	nil	2014270	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	47	c047	unsolved	3000000	3000000	9498	187	187	1172	336	336	8326	0	0	0	feedback	nil	2014270	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	48	c048	sound	2592	7153	0	0	0	0	0	0	0	0	0	0	off	leaf	1005	0	0	0	0	0	0	0	0	0	0	0	0	0	(take_n 1 x0)
+public/lf250	lib	48	c048	sound	2592	7153	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1005	0	0	0	0	0	0	0	0	0	0	0	0	0	(take_n 1 x0)
+public/lf250	lib	49	c049	sound	3200	10648	0	0	0	0	0	0	0	0	0	0	off	leaf	1275	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail x0)
+public/lf250	lib	49	c049	sound	3200	10648	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1275	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail x0)
+public/lf250	lib	50	c050	sound	1999494	2007983	22546	0	0	0	528	528	15268	62	186	7278	off	leaf	1926256	0	0	0	0	0	0	0	0	0	0	0	0	0	(cons (head x0) x0)
+public/lf250	lib	50	c050	sound	386670	395159	15694	0	0	0	528	528	15268	10	30	252	feedback	leaf	316934	0	2	3524	20	0	0	2	0	0	0	0	0	0	(cons (head x0) x0)
+public/lf250	lib	51	c051	unsolved	3000000	3000000	29315	0	0	0	528	528	18045	62	186	11270	off	nil	2576620	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	51	c051	unsolved	3000000	3000000	96483	0	0	0	528	528	18045	10	30	418	feedback	nil	1548039	0	2	899145	1909	0	0	7	0	1	0	0	0	0	none
+public/lf250	lib	52	c052	sound	47750	65833	0	0	0	0	0	0	0	0	0	0	off	tabulate	14896	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (head x0)))
+public/lf250	lib	52	c052	sound	47750	65833	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	14896	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (head x0)))
+public/lf250	lib	53	c053	unsolved	3000000	3000000	28478	0	0	0	528	528	18746	87	236	9732	off	nil	2527091	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	53	c053	unsolved	3000000	3000000	69607	0	0	0	528	528	18746	37	107	2932	feedback	nil	1735709	0	3	588551	816	0	0	9	0	1	0	0	0	0	none
+public/lf250	lib	54	c054	unsolved	3000000	3000000	8601	163	163	384	192	192	4809	31	93	3408	off	nil	2514297	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	54	c054	sound	2730513	2804603	23961	163	163	384	408	408	8169	31	93	3408	feedback	tabulate	2060362	0	1	190354	252	0	0	3	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (if (< 1 v0) (at x0 v0) (head (drop2 x0)))))
+public/lf250	lib	55	c055	unsolved	3000000	3000000	15050	0	0	0	384	384	9398	62	186	5652	off	nil	2387000	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	55	c055	unsolved	3000000	3000000	36939	0	0	0	384	384	9398	10	30	180	feedback	nil	1586601	0	2	803631	636	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	56	c056	unsolved	3000000	3000000	22308	0	0	0	439	439	13748	62	186	8560	off	nil	2326774	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	56	c056	unsolved	3000000	3000000	79972	0	0	0	445	445	13856	10	30	383	feedback	nil	1706642	0	2	616080	770	0	0	6	0	1	0	0	0	0	none
+public/lf250	lib	57	c057	unsolved	3000000	3000000	32004	0	0	0	336	336	15195	31	93	16809	off	nil	2226254	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	57	c057	unsolved	3000000	3000000	102439	0	0	0	336	336	15195	5	15	297	feedback	nil	1633080	0	1	614166	563	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	58	c058	sound	154892	160952	10216	0	0	0	156	156	6498	12	24	3718	off	tabulate	69003	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -7) (lambda (v0) (at x0 (+ v0 7))))
+public/lf250	lib	58	c058	sound	280985	287045	6674	0	0	0	156	156	6498	4	8	102	feedback	tabulate	184064	0	1	1733	6	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) -7) (lambda (v0) (at x0 (+ v0 7))))
+public/lf250	lib	59	c059	unsolved	3000000	3000000	20385	0	0	0	384	384	19941	6	18	444	off	nil	2901227	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	59	c059	unsolved	3000000	3000000	95920	0	0	0	384	384	19941	10	30	540	feedback	nil	1605802	0	2	597836	461	0	0	5	0	0	1	0	0	0	none
+public/lf250	lib	60	c060	unsolved	3000000	3000000	18588	0	0	0	184	184	10432	30	90	8156	off	nil	2242888	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	60	c060	unsolved	3000000	3000000	66270	0	0	0	184	184	10432	5	15	253	feedback	nil	1658170	0	1	597445	335	0	0	3	0	0	0	0	0	0	none
+public/lf250	lib	61	c061	sound	37927	40295	0	0	0	0	0	0	0	0	0	0	off	tabulate	11107	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last x0)))
+public/lf250	lib	61	c061	sound	37927	40295	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	11107	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last x0)))
+public/lf250	lib	62	c062	sound	2871	10703	0	0	0	0	0	0	0	0	0	0	off	leaf	1237	0	0	0	0	0	0	0	0	0	0	0	0	0	(init x0)
+public/lf250	lib	62	c062	sound	2871	10703	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1237	0	0	0	0	0	0	0	0	0	0	0	0	0	(init x0)
+public/lf250	lib	63	c063	sound	236583	258503	5210	0	0	0	144	144	3509	25	50	1701	off	aligned	147296	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (head x0) v0))))
+public/lf250	lib	63	c063	sound	195331	217251	5000	0	0	0	144	144	3509	4	8	63	feedback	aligned	89485	0	1	18853	51	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (head x0) v0))))
+public/lf250	lib	64	c064	sound	97658	128745	6193	0	0	0	132	132	4615	12	24	1578	off	leaf	39799	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail (init x0))
+public/lf250	lib	64	c064	sound	103098	134185	4693	0	0	0	132	132	4615	4	8	48	feedback	leaf	37480	0	1	962	6	0	0	0	0	1	0	0	0	0	(tail (init x0))
+public/lf250	lib	65	c065	unsolved	3000000	3000000	9148	191	191	1172	336	336	7976	0	0	0	off	nil	2070263	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	65	c065	unsolved	3000000	3000000	9148	191	191	1172	336	336	7976	0	0	0	feedback	nil	2070263	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	66	c066	sound	3209	11842	0	0	0	0	0	0	0	0	0	0	off	leaf	1309	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 x0)
+public/lf250	lib	66	c066	sound	3209	11842	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1309	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 x0)
+public/lf250	lib	67	c067	unsolved	3000000	3000000	15224	0	0	0	384	384	9456	62	186	5768	off	nil	2624176	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	67	c067	unsolved	3000000	3000000	59512	0	0	0	384	384	9456	10	30	246	feedback	nil	1740567	0	2	740574	902	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	68	c068	unsolved	3000000	3000000	8995	0	0	0	336	336	8119	11	22	876	off	nil	1749997	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	68	c068	unsolved	3000000	3000000	8167	0	0	0	336	336	8119	4	8	48	feedback	nil	1749997	0	1	156	0	0	0	0	0	1	0	0	0	0	none
+public/lf250	lib	69	c069	unsolved	3000000	3000000	7781	0	0	0	336	336	7781	0	0	0	off	nil	2155501	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	69	c069	unsolved	3000000	3000000	7781	0	0	0	336	336	7781	0	0	0	feedback	nil	2155501	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	70	c070	sound	3000000	3020777	20617	0	0	0	523	523	14273	62	186	6344	off	tabulate	2455281	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/lf250	lib	70	c070	sound	1554898	1575675	19358	0	0	0	523	523	14273	10	30	300	feedback	tabulate	1054225	0	2	82000	185	0	0	4	0	1	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/lf250	lib	71	c071	sound	422	10085	0	0	0	0	0	0	0	0	0	0	off	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/lf250	lib	71	c071	sound	422	10085	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/lf250	lib	72	c072	unsolved	3000000	3000000	22014	0	0	0	523	523	15010	62	186	7004	off	nil	2455250	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	72	c072	sound	2736404	2770671	26568	0	0	0	523	523	15010	10	30	300	feedback	tabulate	1966172	0	2	223420	366	0	0	5	0	1	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (inc 1)))))
+public/lf250	lib	73	c073	sound	2636226	2779693	7217	0	0	0	192	192	4491	31	93	2726	off	leaf	2119002	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (zip_sub x0 (running_sum x0))) (lambda (v0) (+ (at (zip_sub x0 (running_sum x0)) v0) (at (running_sum (inc_all x0)) v0))))
+public/lf250	lib	73	c073	sound	3000000	3143467	44286	0	0	0	340	340	6191	5	15	90	feedback	leaf	2038162	0	1	445550	637	0	0	4	0	1	0	0	0	0	(tabulate (length (zip_sub x0 (running_sum x0))) (lambda (v0) (+ (at (zip_sub x0 (running_sum x0)) v0) (at (running_sum (inc_all x0)) v0))))
+public/lf250	lib	74	c074	unsolved	3000000	3000000	50869	0	0	0	1358	1358	46949	25	50	3920	off	nil	2402003	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	74	c074	unsolved	3000000	3000000	99769	0	0	0	1358	1358	46949	25	50	3920	feedback	nil	1816591	0	1	605036	274	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	75	c075	sound	2954	13104	0	0	0	0	0	0	0	0	0	0	off	leaf	1193	0	0	0	0	0	0	0	0	0	0	0	0	0	(evens_idx x0)
+public/lf250	lib	75	c075	sound	2954	13104	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1193	0	0	0	0	0	0	0	0	0	0	0	0	0	(evens_idx x0)
+public/lf250	lib	76	c076	unsolved	3000000	3000000	10911	0	0	0	416	416	8055	31	93	2856	off	nil	2464015	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	76	c076	unsolved	3000000	3000000	45739	0	0	0	192	192	4569	31	93	2856	feedback	nil	1857693	0	1	657480	570	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	77	c077	sound	30635	32908	0	0	0	0	0	0	0	0	0	0	off	tabulate	5352	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	lib	77	c077	sound	30635	32908	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	5352	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	lib	78	c078	sound	44310	52719	0	0	0	0	0	0	0	0	0	0	off	tabulate	19492	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (max_el x0)))
+public/lf250	lib	78	c078	sound	44310	52719	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	19492	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (max_el x0)))
+public/lf250	lib	79	c079	sound	31132	33857	0	0	0	0	0	0	0	0	0	0	off	tabulate	5169	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum x0)))
+public/lf250	lib	79	c079	sound	31132	33857	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	5169	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum x0)))
+public/lf250	lib	80	c080	sound	3513	12176	0	0	0	0	0	0	0	0	0	0	off	leaf	1435	0	0	0	0	0	0	0	0	0	0	0	0	0	(reverse x0)
+public/lf250	lib	80	c080	sound	3513	12176	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1435	0	0	0	0	0	0	0	0	0	0	0	0	0	(reverse x0)
+public/lf250	lib	81	c081	sound	79778	93008	3488	0	0	0	136	136	3488	0	0	0	off	leaf	37967	0	0	0	0	0	0	0	0	0	0	0	0	0	(drop2 (take3 x0))
+public/lf250	lib	81	c081	sound	79778	93008	3488	0	0	0	136	136	3488	0	0	0	feedback	leaf	37967	0	0	0	0	0	0	0	0	0	0	0	0	0	(drop2 (take3 x0))
+public/lf250	lib	82	c082	sound	116243	128581	4777	0	0	0	136	136	3392	24	48	1385	off	leaf	54202	0	0	0	0	0	0	0	0	0	0	0	0	0	(drop2 (take3 x0))
+public/lf250	lib	82	c082	sound	104319	116657	3738	0	0	0	136	136	3392	4	8	63	feedback	leaf	40516	0	1	3084	22	0	0	2	0	0	0	0	0	0	(drop2 (take3 x0))
+public/lf250	lib	83	c083	sound	12080	14364	286	0	0	0	11	11	286	0	0	0	off	tabulate	9565	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	lib	83	c083	sound	12080	14364	286	0	0	0	11	11	286	0	0	0	feedback	tabulate	9565	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	lib	84	c084	underdetermined-with-a-fit	795846	827758	19936	123	123	254	288	288	11118	50	100	8564	off	leaf	346956	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail (odds_idx (evens_idx x0)))
+public/lf250	lib	84	c084	underdetermined-with-a-fit	943164	975076	52859	123	123	254	288	288	11118	8	16	205	feedback	leaf	311112	0	2	191521	250	0	0	5	0	0	0	0	0	0	(tail (odds_idx (evens_idx x0)))
+public/lf250	lib	85	c085	sound	153011	153082	3786	0	0	0	144	144	3786	0	0	0	off	tabulate	91062	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (head x0))))
+public/lf250	lib	85	c085	sound	153011	153082	3786	0	0	0	144	144	3786	0	0	0	feedback	tabulate	91062	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (head x0))))
+public/lf250	lib	86	c086	unsolved	3000000	3000000	15454	0	0	0	384	384	9334	62	186	6120	off	nil	2573616	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	86	c086	unsolved	3000000	3000000	43140	0	0	0	384	384	9334	10	30	198	feedback	nil	2166832	0	2	307334	597	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	87	c087	unsolved	3000000	3000000	15377	0	0	0	384	384	9647	62	186	5730	off	nil	2453379	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	87	c087	unsolved	3000000	3000000	47952	0	0	0	384	384	9647	10	30	180	feedback	nil	1631864	0	2	810849	705	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	88	c088	unsolved	3000000	3000000	14621	0	0	0	384	384	9179	62	186	5442	off	nil	2762808	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	88	c088	unsolved	3000000	3000000	42231	0	0	0	384	384	9179	10	30	198	feedback	nil	1748783	0	2	745152	760	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	89	c089	unsolved	3000000	3000000	10414	0	0	0	384	384	10246	6	18	168	off	nil	2798325	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	89	c089	unsolved	3000000	3000000	48225	0	0	0	384	384	10246	10	30	228	feedback	nil	1725797	0	2	759259	719	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	90	c090	unsolved	3000000	3000000	6957	0	0	0	192	192	4431	31	93	2526	off	nil	1965157	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	90	c090	unsolved	3000000	3000000	76810	0	0	0	192	192	4431	5	15	90	feedback	nil	1269656	0	1	615308	1015	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	91	c091	unsolved	3000000	3000000	4607	184	184	908	192	192	3699	0	0	0	off	nil	1953832	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	91	c091	unsolved	3000000	3000000	4607	184	184	908	192	192	3699	0	0	0	feedback	nil	1953832	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	92	c092	unsolved	3000000	3000000	9399	172	172	1016	320	320	7467	11	22	916	off	nil	1766503	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	92	c092	unsolved	3000000	3000000	8531	172	172	1016	320	320	7467	4	8	48	feedback	nil	1766503	0	1	170	0	0	0	0	0	1	0	0	0	0	none
+public/lf250	lib	93	c093	sound	53212	71295	0	0	0	0	0	0	0	0	0	0	off	tabulate	19883	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (head x0)))
+public/lf250	lib	93	c093	sound	53212	71295	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	19883	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (head x0)))
+public/lf250	lib	94	c094	unsolved	3000000	3000000	16852	0	0	0	384	384	10002	62	186	6850	off	nil	2553912	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	94	c094	unsolved	3000000	3000000	83142	0	0	0	384	384	10002	10	30	282	feedback	nil	1578880	0	2	866026	1081	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	95	c095	sound	117483	149350	10002	0	0	0	324	324	8842	12	24	1160	off	leaf	54338	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail (init x0))
+public/lf250	lib	95	c095	sound	117444	149311	8896	0	0	0	324	324	8842	4	8	48	feedback	leaf	53263	0	1	546	1	0	0	0	0	1	0	0	0	0	(tail (init x0))
+public/lf250	lib	96	c096	unsolved	3000000	3000000	10520	188	188	2584	336	336	7936	0	0	0	off	nil	1995460	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	96	c096	unsolved	3000000	3000000	10520	188	188	2584	336	336	7936	0	0	0	feedback	nil	1995460	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	97	c097	unsolved	3000000	3000000	7433	0	0	0	320	320	7433	0	0	0	off	nil	2231240	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	97	c097	unsolved	3000000	3000000	7433	0	0	0	320	320	7433	0	0	0	feedback	nil	2231240	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	98	c098	sound	3000000	3196497	7161	0	0	0	192	192	4491	31	93	2670	off	leaf	2408686	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (zip_sub x0 (running_sum x0))) (lambda (v0) (+ (at (zip_sub x0 (running_sum x0)) v0) (at (running_sum (inc_all x0)) v0))))
+public/lf250	lib	98	c098	unsolved	3000000	3000000	20700	0	0	0	192	192	4491	5	15	90	feedback	leaf	2058810	0	1	354256	325	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	99	c099	unsolved	3000000	3000000	36999	0	0	0	1326	1326	34435	25	50	2564	off	nil	2480005	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	99	c099	unsolved	3000000	3000000	75259	0	0	0	1326	1326	34435	25	50	2564	feedback	nil	1924178	0	1	566659	312	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	100	c100	sound	3078	11806	0	0	0	0	0	0	0	0	0	0	off	leaf	1265	0	0	0	0	0	0	0	0	0	0	0	0	0	(reverse x0)
+public/lf250	lib	100	c100	sound	3078	11806	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1265	0	0	0	0	0	0	0	0	0	0	0	0	0	(reverse x0)
+public/lf250	lib	101	c101	unsolved	3000000	3000000	8049	0	0	0	184	184	4968	30	90	3081	off	nil	1869243	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	101	c101	unsolved	3000000	3000000	34878	0	0	0	184	184	4968	5	15	105	feedback	nil	1429319	0	1	447940	325	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	102	c102	sound	24	432	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	lib	102	c102	sound	24	432	0	0	0	0	0	0	0	0	0	0	feedback	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	lib	103	c103	sound	31508	43571	0	0	0	0	0	0	0	0	0	0	off	tabulate	7693	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	lib	103	c103	sound	31508	43571	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	7693	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	lib	104	c104	sound	62427	70936	0	0	0	0	0	0	0	0	0	0	off	tabulate	17090	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (max_el x0)))
+public/lf250	lib	104	c104	sound	62427	70936	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	17090	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (max_el x0)))
+public/lf250	lib	105	c105	unsolved	3000000	3000000	22318	0	0	0	500	500	15709	60	180	6609	off	nil	1461616	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	105	c105	unsolved	3000000	3000000	77481	0	0	0	500	500	15709	10	30	350	feedback	nil	1002254	0	2	509829	749	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	106	c106	unsolved	3000000	3000000	19130	0	0	0	384	384	10934	62	186	8196	off	nil	1944622	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	106	c106	unsolved	3000000	3000000	71301	0	0	0	384	384	10934	10	30	210	feedback	nil	1419013	0	2	545203	666	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	107	c107	unsolved	3000000	3000000	42656	0	0	0	1302	1302	39822	25	50	2834	off	nil	2385716	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	107	c107	unsolved	3000000	3000000	79503	0	0	0	1302	1302	39822	25	50	2834	feedback	nil	1835699	0	1	557025	331	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	108	c108	sound	34515	37930	0	0	0	0	0	0	0	0	0	0	off	tabulate	6923	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum x0)))
+public/lf250	lib	108	c108	sound	34515	37930	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	6923	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum x0)))
+public/lf250	lib	109	c109	unsolved	3000000	3000000	34771	0	0	0	1240	1240	33055	24	48	1716	off	nil	2504121	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	109	c109	sound	366210	369408	8104	0	0	0	136	136	3667	4	8	56	feedback	tabulate	182941	277	1	52190	88	1	1	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+public/lf250	lib	110	c110	unsolved	3000000	3000000	16429	0	0	0	368	368	10162	60	180	6267	off	nil	2391609	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	110	c110	unsolved	3000000	3000000	62134	0	0	0	368	368	10162	10	30	210	feedback	nil	1358515	0	2	1054575	679	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	111	c111	sound	197046	293547	12123	0	0	0	316	316	12123	0	0	0	off	tabulate	126010	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (min_el x0) (lambda (v0) (max_el x0)))
+public/lf250	lib	111	c111	sound	197046	293547	12123	0	0	0	316	316	12123	0	0	0	feedback	tabulate	126010	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (min_el x0) (lambda (v0) (max_el x0)))
+public/lf250	lib	112	c112	sound	74294	106056	0	0	0	0	0	0	0	0	0	0	off	tabulate	25588	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (last x0) (lambda (v0) (inc v0)))
+public/lf250	lib	112	c112	sound	74294	106056	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	25588	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (last x0) (lambda (v0) (inc v0)))
+public/lf250	lib	113	c113	unsolved	3000000	3000000	59290	0	0	0	1238	1238	54090	24	48	5200	off	nil	2283846	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	113	c113	unsolved	3000000	3000000	121903	0	0	0	1238	1238	54090	24	48	5200	feedback	nil	1704339	0	1	585563	226	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	114	c114	sound	306497	315866	22736	0	0	0	528	528	14651	62	186	8085	off	leaf	235692	0	0	0	0	0	0	0	0	0	0	0	0	0	(cons (last x0) x0)
+public/lf250	lib	114	c114	sound	116415	125784	15029	0	0	0	528	528	14651	10	30	231	feedback	leaf	49867	0	2	3597	18	0	0	2	0	0	0	0	0	0	(cons (last x0) x0)
+public/lf250	lib	115	c115	unsolved	3000000	3000000	33823	0	0	0	1184	1184	32051	24	48	1772	off	nil	2522699	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	115	c115	unsolved	3000000	3000000	71951	0	0	0	1184	1184	32051	24	48	1772	feedback	nil	1841003	0	1	697339	423	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	116	c116	unsolved	3000000	3000000	46992	0	0	0	1545	1545	41895	49	123	5097	off	nil	1769922	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	116	c116	unsolved	3000000	3000000	58274	0	0	0	1177	1177	31558	24	48	1866	feedback	nil	1619204	0	1	684833	352	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	117	c117	sound	1101090	1128492	18993	0	0	0	384	384	10764	62	186	8229	off	leaf	627213	0	0	0	0	0	0	0	0	0	0	0	0	0	(shift1 (shift1 (shift1 x0)))
+public/lf250	lib	117	c117	sound	1255595	1282997	75787	0	0	0	384	384	10764	10	30	210	feedback	leaf	316024	0	2	473713	684	0	0	6	0	0	0	0	0	0	(shift1 (shift1 (shift1 x0)))
+public/lf250	lib	118	c118	unsolved	3000000	3000000	21076	0	0	0	384	384	11296	62	186	9780	off	nil	1902714	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	118	c118	unsolved	3000000	3000000	62964	0	0	0	384	384	11296	10	30	252	feedback	nil	1453192	0	2	469074	624	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	119	c119	unsolved	3000000	3000000	38361	0	0	0	1360	1360	36566	25	50	1795	off	nil	1559578	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	119	c119	unsolved	3000000	3000000	66767	0	0	0	1360	1360	36566	25	50	1795	feedback	nil	1557845	0	1	729543	349	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	120	c120	sound	3580	8765	0	0	0	0	0	0	0	0	0	0	off	leaf	1449	0	0	0	0	0	0	0	0	0	0	0	0	0	(take_n 1 x0)
+public/lf250	lib	120	c120	sound	3580	8765	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1449	0	0	0	0	0	0	0	0	0	0	0	0	0	(take_n 1 x0)
+public/lf250	lib	121	c121	sound	64290	67157	0	0	0	0	0	0	0	0	0	0	off	tabulate	18304	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last x0)))
+public/lf250	lib	121	c121	sound	64290	67157	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	18304	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last x0)))
+public/lf250	lib	122	c122	sound	227432	237947	13097	0	0	0	276	276	8665	37	74	4432	off	tabulate	145312	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last (init x0))))
+public/lf250	lib	122	c122	sound	248996	259511	8861	0	0	0	276	276	8665	8	16	112	feedback	tabulate	147980	0	2	2596	12	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (last (init x0))))
+public/lf250	lib	123	c123	sound	874857	884468	12620	0	0	0	288	288	8307	42	83	4313	off	tabulate	399231	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (last (dec_all x0)))))
+public/lf250	lib	123	c123	sound	364212	373823	8503	0	0	0	288	288	8307	8	16	112	feedback	tabulate	245480	0	2	2596	12	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (last (dec_all x0)))))
+public/lf250	lib	124	c124	unsolved	3000000	3000000	79392	0	0	0	2678	2678	74380	50	100	5012	off	nil	2035783	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	124	c124	unsolved	3000000	3000000	131581	0	0	0	2678	2678	74380	50	100	5012	feedback	nil	1353797	0	2	902257	578	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	125	c125	unsolved	3000000	3000000	62710	0	0	0	1342	1342	55000	25	50	7710	off	nil	2229081	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	125	c125	unsolved	3000000	3000000	120477	0	0	0	1342	1342	55000	25	50	7710	feedback	nil	1656988	0	1	577909	229	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	126	c126	sound	3627	12325	0	0	0	0	0	0	0	0	0	0	off	leaf	1490	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail x0)
+public/lf250	lib	126	c126	sound	3627	12325	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1490	0	0	0	0	0	0	0	0	0	0	0	0	0	(tail x0)
+public/lf250	lib	127	c127	sound	3537	11289	0	0	0	0	0	0	0	0	0	0	off	leaf	1531	0	0	0	0	0	0	0	0	0	0	0	0	0	(init x0)
+public/lf250	lib	127	c127	sound	3537	11289	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1531	0	0	0	0	0	0	0	0	0	0	0	0	0	(init x0)
+public/lf250	lib	128	c128	unsolved	3000000	3000000	31870	0	0	0	528	528	17594	74	210	14276	off	nil	2160739	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	128	c128	unsolved	3000000	3000000	97998	0	0	0	528	528	17594	14	38	352	feedback	nil	1117629	0	3	1060803	678	0	0	7	0	2	0	0	0	0	none
+public/lf250	lib	129	c129	unsolved	3000000	3000000	30956	0	0	0	528	528	17156	87	236	13800	off	nil	2338810	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	129	c129	unsolved	3000000	3000000	130414	0	0	0	528	528	17156	14	38	304	feedback	nil	1448912	0	3	768866	773	0	0	9	0	0	0	0	0	0	none
+public/lf250	lib	130	c130	sound	310862	311118	8665	0	0	0	192	192	8665	0	0	0	off	tabulate	219063	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (head x0) (lambda (v0) (at x0 (inc v0))))
+public/lf250	lib	130	c130	sound	310862	311118	8665	0	0	0	192	192	8665	0	0	0	feedback	tabulate	219063	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (head x0) (lambda (v0) (at x0 (inc v0))))
+public/lf250	lib	131	c131	unsolved	3000000	3000000	39693	0	0	0	1350	1350	37185	25	50	2508	off	nil	2433424	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	131	c131	unsolved	3000000	3000000	63052	0	0	0	1350	1350	37185	25	50	2508	feedback	nil	1855961	0	1	589511	301	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	132	c132	sound	1052326	1115983	21258	0	0	0	445	445	13231	62	186	8027	off	aligned	673512	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (abs (dec (dec v0)))))))
+public/lf250	lib	132	c132	sound	620732	684389	19646	0	0	0	445	445	13231	10	30	294	feedback	aligned	318659	0	2	88969	158	0	0	4	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (abs (dec (dec v0)))))))
+public/lf250	lib	133	c133	unsolved	3000000	3000000	30824	0	0	0	534	534	18402	74	210	12422	off	nil	2087651	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	133	c133	unsolved	3000000	3000000	100089	0	0	0	534	534	18402	40	116	5796	feedback	nil	1372729	0	3	731087	691	0	0	7	0	1	0	0	0	0	none
+public/lf250	lib	134	c134	unsolved	3000000	3000000	42131	0	0	0	1294	1294	38345	25	50	3786	off	nil	2422840	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	134	c134	unsolved	3000000	3000000	77142	0	0	0	1294	1294	38345	25	50	3786	feedback	nil	1834880	0	1	599096	219	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	135	c135	unsolved	3000000	3000000	17984	0	0	0	439	439	11617	62	186	6367	off	nil	2805053	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	135	c135	unsolved	3000000	3000000	55352	0	0	0	439	439	11617	10	30	238	feedback	nil	1824110	0	2	589689	583	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	136	c136	unsolved	3000000	3000000	19409	0	0	0	439	439	11837	62	186	7572	off	nil	2867832	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	136	c136	unsolved	3000000	3000000	51401	0	0	0	439	439	11837	10	30	210	feedback	nil	1932530	0	2	519286	564	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	137	c137	unsolved	3000000	3000000	39949	0	0	0	1326	1326	37693	25	50	2256	off	nil	2436108	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	137	c137	unsolved	3000000	3000000	79112	0	0	0	1326	1326	37693	25	50	2256	feedback	nil	1871902	0	1	575134	280	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	138	c138	unsolved	3000000	3000000	39079	0	0	0	1294	1294	36909	25	50	2170	off	nil	2427961	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	138	c138	unsolved	3000000	3000000	74614	0	0	0	1294	1294	36909	25	50	2170	feedback	nil	1849462	0	1	591371	326	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	139	c139	unsolved	3000000	3000000	37282	0	0	0	1286	1286	35032	25	50	2250	off	nil	2434622	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	139	c139	unsolved	3000000	3000000	86259	0	0	0	1286	1286	35032	25	50	2250	feedback	nil	1878377	0	1	567485	399	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	140	c140	unsolved	3000000	3000000	8964	0	0	0	192	192	5277	31	93	3687	off	nil	2314610	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	140	c140	unsolved	3000000	3000000	37172	0	0	0	192	192	5277	5	15	105	feedback	nil	1914336	0	1	406219	342	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	141	c141	unsolved	3000000	3000000	22206	0	0	0	516	516	18979	18	42	3227	off	nil	2959558	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	141	c141	unsolved	3000000	3000000	107422	0	0	0	516	516	18979	14	38	342	feedback	nil	1704025	0	3	733984	614	0	0	7	0	0	0	0	0	0	none
+public/lf250	lib	142	c142	unsolved	3000000	3000000	12874	0	0	0	315	315	8685	41	112	4189	off	nil	1991622	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	142	c142	unsolved	3000000	3000000	41090	0	0	0	315	315	8685	9	23	161	feedback	nil	1783961	0	2	706851	428	0	0	3	0	2	0	0	0	0	none
+public/lf250	lib	143	c143	unsolved	3000000	3000000	20091	0	0	0	384	384	12193	62	186	7898	off	nil	2076664	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	143	c143	unsolved	3000000	3000000	56999	0	0	0	384	384	12193	10	30	294	feedback	nil	1671138	0	2	404565	676	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	144	c144	unsolved	3000000	3000000	9333	0	0	0	232	232	6327	30	90	3006	off	nil	2354038	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	144	c144	unsolved	3000000	3000000	35673	0	0	0	184	184	5049	5	15	105	feedback	nil	1828745	0	1	573449	360	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	145	c145	sound	22022	24705	94	5	5	94	0	0	0	0	0	0	off	scan	9208	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (head x0) (lambda (v0 v1) v0) x0)
+public/lf250	lib	145	c145	sound	22022	24705	94	5	5	94	0	0	0	0	0	0	feedback	scan	9208	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (head x0) (lambda (v0 v1) v0) x0)
+public/lf250	lib	146	c146	sound	241359	261010	9561	0	0	0	247	247	6075	31	93	3486	off	leaf	190690	0	0	0	0	0	0	0	0	0	0	0	0	0	(abs_all (map_adj_sub x0))
+public/lf250	lib	146	c146	sound	94737	114388	6243	0	0	0	247	247	6075	5	15	105	feedback	leaf	45739	0	1	1710	9	0	0	1	0	0	0	0	0	0	(abs_all (map_adj_sub x0))
+public/lf250	lib	147	c147	unsolved	3000000	3000000	13474	0	0	0	331	331	9241	40	111	4233	off	nil	2066526	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	147	c147	unsolved	3000000	3000000	44342	0	0	0	331	331	9241	9	23	161	feedback	nil	1727357	0	2	705565	406	0	0	3	0	2	0	0	0	0	none
+public/lf250	lib	148	c148	unsolved	3000000	3000000	7904	192	192	1573	216	216	6331	0	0	0	off	nil	1508806	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	148	c148	unsolved	3000000	3000000	7904	192	192	1573	216	216	6331	0	0	0	feedback	nil	1508806	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	149	c149	sound	796655	807345	9600	0	0	0	247	247	6069	31	93	3531	off	leaf	299315	0	0	0	0	0	0	0	0	0	0	0	0	0	(mul_k (head x0) (tail x0))
+public/lf250	lib	149	c149	sound	932526	943216	28560	0	0	0	247	247	6069	5	15	105	feedback	leaf	244421	0	1	194191	264	0	0	3	0	0	0	0	0	0	(mul_k (head x0) (tail x0))
+public/lf250	lib	150	c150	unsolved	3000000	3000000	37897	0	0	0	1328	1328	35727	25	50	2170	off	nil	2102174	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	150	c150	unsolved	3000000	3000000	66246	0	0	0	1328	1328	35727	25	50	2170	feedback	nil	1770367	0	1	709522	357	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	151	c151	unsolved	3000000	3000000	24044	0	0	0	384	384	13733	62	186	10311	off	nil	2265409	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	151	c151	unsolved	3000000	3000000	57103	0	0	0	384	384	13733	34	102	4332	feedback	nil	1482177	0	2	818123	661	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	152	c152	unsolved	3000000	3000000	7953	0	0	0	184	184	4968	30	90	2985	off	nil	2404853	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	152	c152	unsolved	3000000	3000000	38220	0	0	0	184	184	4968	5	15	105	feedback	nil	1853871	0	1	560806	382	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	153	c153	unsolved	3000000	3000000	39701	0	0	0	1320	1320	37591	25	50	2110	off	nil	2333823	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	153	c153	unsolved	3000000	3000000	118932	0	0	0	1320	1320	37591	25	50	2110	feedback	nil	1810189	0	1	633348	586	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	154	c154	unsolved	3000000	3000000	10960	0	0	0	192	192	6232	31	93	4728	off	nil	2217882	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	154	c154	unsolved	3000000	3000000	45160	0	0	0	192	192	6232	5	15	120	feedback	nil	1878947	0	1	351431	321	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	155	c155	unsolved	3000000	3000000	11241	0	0	0	192	192	6261	31	93	4980	off	nil	2397902	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	155	c155	unsolved	3000000	3000000	39300	0	0	0	192	192	6261	5	15	144	feedback	nil	1757886	0	1	652700	384	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	156	c156	unsolved	3000000	3000000	10851	0	0	0	192	192	6141	31	93	4710	off	nil	2258896	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	156	c156	unsolved	3000000	3000000	49279	0	0	0	192	192	6141	5	15	120	feedback	nil	1942396	0	1	323690	330	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	157	c157	unsolved	3000000	3000000	13952	0	0	0	315	315	10040	30	90	3912	off	nil	2416127	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	157	c157	unsolved	3000000	3000000	52294	0	0	0	315	315	10040	5	15	120	feedback	nil	2118712	0	1	301263	321	0	0	3	0	0	0	0	0	0	none
+public/lf250	lib	158	c158	unsolved	3000000	3000000	12599	0	0	0	192	192	6477	31	93	6122	off	nil	2402917	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	158	c158	unsolved	3000000	3000000	45508	0	0	0	192	192	6477	5	15	152	feedback	nil	1726129	0	1	689054	421	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	159	c159	unsolved	3000000	3000000	18751	10	10	26	184	184	11767	30	90	6958	off	nil	2328750	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	159	c159	unsolved	3000000	3000000	71053	10	10	26	184	184	11767	5	15	350	feedback	nil	1657743	0	1	684175	449	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	160	c160	sound	104648	159610	5934	0	0	0	192	192	5934	0	0	0	off	leaf	58339	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (neg_all x0)) (lambda (v0) (+ (at (neg_all x0) v0) 99)))
+public/lf250	lib	160	c160	sound	104648	159610	5934	0	0	0	192	192	5934	0	0	0	feedback	leaf	58339	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (neg_all x0)) (lambda (v0) (+ (at (neg_all x0) v0) 99)))
+public/lf250	lib	161	c161	unsolved	3000000	3000000	10530	0	0	0	192	192	5934	31	93	4596	off	nil	2274973	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	161	c161	unsolved	3000000	3000000	50706	0	0	0	192	192	5934	5	15	120	feedback	nil	1900804	0	1	383461	345	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	162	c162	sound	2708848	2768832	10440	0	0	0	192	192	5898	31	93	4542	off	tabulate	2019223	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 v0) (dbl (at x0 v0))) 7)))
+public/lf250	lib	162	c162	sound	1177770	1237754	10778	0	0	0	192	192	5898	5	15	120	feedback	tabulate	648116	0	1	47538	83	0	0	2	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 v0) (dbl (at x0 v0))) 7)))
+public/lf250	lib	163	c163	sound	46172	71578	5117	0	0	0	184	184	5117	0	0	0	off	leaf	25305	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (dbl_all x0)) (lambda (v0) (+ (at (dbl_all x0) v0) -10)))
+public/lf250	lib	163	c163	sound	46172	71578	5117	0	0	0	184	184	5117	0	0	0	feedback	leaf	25305	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (dbl_all x0)) (lambda (v0) (+ (at (dbl_all x0) v0) -10)))
+public/lf250	lib	164	c164	unsolved	3000000	3000000	10695	0	0	0	192	192	5991	31	93	4704	off	nil	2285565	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	164	c164	unsolved	3000000	3000000	44553	0	0	0	192	192	5991	5	15	120	feedback	nil	1910257	0	1	383948	318	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	165	c165	sound	519362	570244	33722	0	0	0	384	384	16232	62	186	17490	off	leaf	372874	0	0	0	0	0	0	0	0	0	0	0	0	0	(filter_even (reverse x0))
+public/lf250	lib	165	c165	sound	273714	324596	26560	0	0	0	384	384	16232	10	30	330	feedback	leaf	85134	0	2	59252	112	0	0	4	0	0	0	0	0	0	(filter_even (reverse x0))
+public/lf250	lib	166	c166	unsolved	3000000	3000000	40260	0	0	0	1208	1208	37956	24	48	2304	off	nil	2446971	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	166	c166	unsolved	3000000	3000000	69894	0	0	0	1208	1208	37956	24	48	2304	feedback	nil	1797776	0	1	660083	282	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	167	c167	unsolved	3000000	3000000	48866	0	0	0	1326	1326	45150	25	50	3716	off	nil	2358545	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	167	c167	unsolved	3000000	3000000	90890	0	0	0	1326	1326	45150	25	50	3716	feedback	nil	1745844	0	1	620093	278	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	168	c168	unsolved	3000000	3000000	9539	0	0	0	192	192	5692	31	93	3847	off	nil	2431824	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	168	c168	unsolved	3000000	3000000	40262	0	0	0	192	192	5692	5	15	133	feedback	nil	1743335	0	1	699147	438	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	169	c169	unsolved	3000000	3000000	15417	0	0	0	294	294	9505	50	100	5912	off	nil	2019520	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	169	c169	unsolved	3000000	3000000	72083	0	0	0	294	294	9505	50	100	5912	feedback	nil	1246062	0	2	880810	444	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	170	c170	sound	721885	752199	22667	0	0	0	368	368	12885	60	180	9782	off	leaf	374770	0	0	0	0	0	0	0	0	0	0	0	0	0	(take2 (reverse (shift1 x0)))
+public/lf250	lib	170	c170	sound	1245511	1275825	93296	0	0	0	368	368	12885	10	30	304	feedback	leaf	270081	0	2	637793	703	0	0	6	0	0	0	0	0	0	(take2 (reverse (shift1 x0)))
+public/lf250	lib	171	c171	sound	4015	8800	0	0	0	0	0	0	0	0	0	0	off	leaf	1745	0	0	0	0	0	0	0	0	0	0	0	0	0	(running_sum x0)
+public/lf250	lib	171	c171	sound	4015	8800	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1745	0	0	0	0	0	0	0	0	0	0	0	0	0	(running_sum x0)
+public/lf250	lib	172	c172	sound	50457	64924	6074	2	2	94	184	184	5980	0	0	0	off	scan	21748	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/lf250	lib	172	c172	sound	50457	64924	6074	2	2	94	184	184	5980	0	0	0	feedback	scan	21748	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/lf250	lib	173	c173	sound	4095	11390	0	0	0	0	0	0	0	0	0	0	off	leaf	1704	0	0	0	0	0	0	0	0	0	0	0	0	0	(running_max x0)
+public/lf250	lib	173	c173	sound	4095	11390	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1704	0	0	0	0	0	0	0	0	0	0	0	0	0	(running_max x0)
+public/lf250	lib	174	c174	unsolved	3000000	3000000	45654	0	0	0	1334	1334	42642	25	50	3012	off	nil	2377152	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	174	c174	unsolved	3000000	3000000	86816	0	0	0	1334	1334	42642	25	50	3012	feedback	nil	1788421	0	1	595579	281	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	175	c175	unsolved	3000000	3000000	48950	0	0	0	1342	1342	45362	25	50	3588	off	nil	2354138	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	175	c175	unsolved	3000000	3000000	95012	0	0	0	1342	1342	45362	25	50	3588	feedback	nil	1746876	0	1	614590	285	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	176	c176	sound	3986	19867	0	0	0	0	0	0	0	0	0	0	off	leaf	1728	0	0	0	0	0	0	0	0	0	0	0	0	0	(map_adj_add x0)
+public/lf250	lib	176	c176	sound	3986	19867	0	0	0	0	0	0	0	0	0	0	feedback	leaf	1728	0	0	0	0	0	0	0	0	0	0	0	0	0	(map_adj_add x0)
+public/lf250	lib	177	c177	unsolved	3000000	3000000	23064	0	0	0	499	499	15148	71	202	7916	off	nil	2001210	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	177	c177	unsolved	3000000	3000000	81159	0	0	0	499	499	15148	14	38	322	feedback	nil	1702647	0	3	544217	724	0	0	6	0	3	0	0	0	0	none
+public/lf250	lib	178	c178	unsolved	3000000	3000000	38824	0	0	0	534	534	23131	87	236	15693	off	nil	2146609	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	178	c178	unsolved	3000000	3000000	106868	0	0	0	534	534	23131	14	38	897	feedback	nil	1628540	0	3	538041	595	0	0	6	0	0	1	0	0	0	none
+public/lf250	lib	179	c179	unsolved	3000000	3000000	21553	0	0	0	384	384	11977	62	186	9576	off	nil	2034732	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	179	c179	unsolved	3000000	3000000	103603	0	0	0	384	384	11977	10	30	240	feedback	nil	1537026	0	2	628016	702	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	180	c180	unsolved	3000000	3000000	19666	0	0	0	368	368	11698	60	180	7968	off	nil	2283487	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	180	c180	unsolved	3000000	3000000	89662	0	0	0	368	368	11698	10	30	264	feedback	nil	1786973	0	2	590057	633	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	181	c181	unsolved	3000000	3000000	23338	0	0	0	384	384	13544	62	186	9794	off	nil	1627933	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	181	c181	unsolved	3000000	3000000	96485	0	0	0	384	384	13544	10	30	304	feedback	nil	1008728	0	2	628695	679	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	182	c182	sound	3000000	3027108	35597	0	0	0	390	390	16664	62	186	18933	off	tabulate	2188252	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 (dbl (inc v0))))))
+public/lf250	lib	182	c182	sound	2004091	2031199	26186	0	0	0	390	390	16664	10	30	330	feedback	tabulate	1232190	0	2	89274	89	0	0	3	0	1	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 (dbl (inc v0))))))
+public/lf250	lib	183	c183	unsolved	3000000	3000000	52988	0	0	0	1176	1176	47600	24	48	5388	off	nil	2300526	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	183	c183	unsolved	3000000	3000000	119933	0	0	0	1176	1176	47600	24	48	5388	feedback	nil	1693006	0	1	613704	218	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	184	c184	sound	174447	187521	10188	0	0	0	144	144	6036	25	50	4152	off	leaf	76850	0	0	0	0	0	0	0	0	0	0	0	0	0	(filter_odd (odds_idx x0))
+public/lf250	lib	184	c184	sound	144616	157690	6148	0	0	0	144	144	6036	4	8	64	feedback	leaf	49737	0	1	1370	6	0	0	1	0	0	0	0	0	0	(filter_odd (odds_idx x0))
+public/lf250	lib	185	c185	unsolved	3000000	3000000	10609	0	0	0	192	192	5989	31	93	4620	off	nil	2434029	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	185	c185	unsolved	3000000	3000000	44591	0	0	0	192	192	5989	5	15	120	feedback	nil	1723437	0	1	726356	363	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	186	c186	unsolved	3000000	3000000	46689	0	0	0	528	528	23249	87	236	23440	off	nil	2753959	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	186	c186	unsolved	3000000	3000000	176421	0	0	0	534	534	23417	14	38	462	feedback	nil	1218345	0	3	1096165	668	0	0	7	0	2	0	0	0	0	none
+public/lf250	lib	187	c187	unsolved	3000000	3000000	13416	0	0	0	320	320	8709	54	138	4707	off	nil	1293600	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	187	c187	unsolved	3000000	3000000	46316	0	0	0	320	320	8709	9	23	161	feedback	nil	1200048	274	2	553653	448	1	1	5	0	1	0	0	0	0	none
+public/lf250	lib	188	c188	unsolved	3000000	3000000	8533	0	0	0	184	184	5363	30	90	3170	off	nil	2404993	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	188	c188	unsolved	3000000	3000000	30485	0	0	0	184	184	5363	5	15	161	feedback	nil	1925280	0	1	489910	353	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	189	c189	unsolved	3000000	3000000	40253	0	0	0	1376	1376	38023	25	50	2230	off	nil	2123105	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	189	c189	unsolved	3000000	3000000	69725	0	0	0	1376	1376	38023	25	50	2230	feedback	nil	1771966	0	1	695309	377	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	190	c190	unsolved	3000000	3000000	38686	0	0	0	1352	1352	36456	25	50	2230	off	nil	2440372	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	190	c190	unsolved	3000000	3000000	69681	0	0	0	1352	1352	36456	25	50	2230	feedback	nil	1790233	0	1	695532	379	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	191	c191	unsolved	3000000	3000000	45819	0	0	0	1424	1424	43604	25	50	2215	off	nil	2024524	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	191	c191	unsolved	3000000	3000000	74011	0	0	0	1424	1424	43604	25	50	2215	feedback	nil	1762167	0	1	703462	405	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	192	c192	unsolved	3000000	3000000	9447	0	0	0	184	184	5385	30	90	4062	off	nil	2379593	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	192	c192	unsolved	3000000	3000000	30726	0	0	0	184	184	5385	5	15	105	feedback	nil	1904435	0	1	488419	338	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	193	c193	unsolved	3000000	3000000	45162	0	0	0	516	516	22926	74	210	22236	off	nil	1962862	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	193	c193	unsolved	3000000	3000000	161862	0	0	0	516	516	22926	14	38	418	feedback	nil	965107	0	3	1011351	578	0	0	5	0	2	0	0	0	0	none
+public/lf250	lib	194	c194	unsolved	3000000	3000000	15327	0	0	0	336	336	10678	39	109	4649	off	nil	2256963	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	194	c194	unsolved	3000000	3000000	45051	0	0	0	336	336	10678	9	23	161	feedback	nil	1740952	0	2	697734	420	0	0	3	0	2	0	0	0	0	none
+public/lf250	lib	195	c195	unsolved	3000000	3000000	9767	0	0	0	192	192	5581	31	93	4186	off	nil	2476822	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	195	c195	unsolved	3000000	3000000	41237	0	0	0	192	192	5581	5	15	133	feedback	nil	1805608	0	1	685523	515	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	196	c196	unsolved	3000000	3000000	12705	0	0	0	336	336	9129	31	93	3576	off	nil	1398780	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	196	c196	unsolved	3000000	3000000	35032	0	0	0	336	336	9129	5	15	105	feedback	nil	1307009	0	1	445223	321	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	197	c197	unsolved	3000000	3000000	9104	0	0	0	192	192	5516	31	93	3588	off	nil	2057798	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	197	c197	unsolved	3000000	3000000	32494	0	0	0	192	192	5516	5	15	105	feedback	nil	1846161	0	1	215273	315	0	0	3	0	0	0	0	0	0	none
+public/lf250	lib	198	c198	unsolved	3000000	3000000	55498	0	0	0	1312	1312	50934	25	50	4564	off	nil	2275004	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	198	c198	unsolved	3000000	3000000	112324	0	0	0	1312	1312	50934	25	50	4564	feedback	nil	1595100	0	1	688088	259	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	199	c199	unsolved	3000000	3000000	13323	0	0	0	331	331	9361	38	107	3962	off	nil	2232525	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	199	c199	unsolved	3000000	3000000	45077	0	0	0	331	331	9361	9	23	189	feedback	nil	1714291	0	2	709913	433	0	0	3	0	2	0	0	0	0	none
+public/lf250	lib	200	c200	unsolved	3000000	3000000	11161	0	0	0	192	192	6798	31	93	4363	off	nil	2322184	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	200	c200	unsolved	3000000	3000000	33283	0	0	0	192	192	6798	5	15	161	feedback	nil	1839433	0	1	494065	380	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	201	c201	unsolved	3000000	3000000	19679	0	0	0	439	439	11624	62	186	8055	off	nil	2265288	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	201	c201	unsolved	3000000	3000000	62200	0	0	0	439	439	11624	10	30	210	feedback	nil	1235969	0	2	1052900	677	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	202	c202	unsolved	3000000	3000000	8998	0	0	0	192	192	5371	31	93	3627	off	nil	2470036	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	202	c202	unsolved	3000000	3000000	43267	0	0	0	192	192	5371	5	15	105	feedback	nil	1763307	0	1	716515	439	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	203	c203	sound	734215	1021241	12009	1	1	1840	184	184	5794	30	90	4375	off	scan	383471	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (min_el x0))) x0)
+public/lf250	lib	203	c203	sound	419584	706610	7893	1	1	1840	184	184	5794	5	15	154	feedback	scan	228328	0	1	2047	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (min_el x0))) x0)
+public/lf250	lib	204	c204	unsolved	3000000	3000000	23206	0	0	0	510	510	14733	84	228	8473	off	nil	2310898	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	204	c204	unsolved	3000000	3000000	105096	0	0	0	510	510	14733	14	38	306	feedback	nil	1599252	0	3	719813	841	0	0	9	0	2	0	0	0	0	none
+public/lf250	lib	205	c205	unsolved	3000000	3000000	49452	0	0	0	1328	1328	45796	25	50	3656	off	nil	2034454	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	205	c205	unsolved	3000000	3000000	84361	0	0	0	1328	1328	45796	25	50	3656	feedback	nil	1358058	0	1	683716	271	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	206	c206	unsolved	3000000	3000000	48514	0	0	0	1342	1342	45022	25	50	3492	off	nil	2357338	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	206	c206	unsolved	3000000	3000000	88786	0	0	0	1342	1342	45022	25	50	3492	feedback	nil	1754446	0	1	609748	279	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	207	c207	sound	59125	115724	5166	0	0	0	192	192	5166	0	0	0	off	leaf	23462	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (reverse x0)) (lambda (v0) (+ (at (reverse x0) v0) (at x0 v0))))
+public/lf250	lib	207	c207	sound	59125	115724	5166	0	0	0	192	192	5166	0	0	0	feedback	leaf	23462	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length (reverse x0)) (lambda (v0) (+ (at (reverse x0) v0) (at x0 v0))))
+public/lf250	lib	208	c208	unsolved	3000000	3000000	30061	0	0	0	390	390	15517	62	186	14544	off	nil	2031428	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	208	c208	unsolved	3000000	3000000	131701	0	0	0	390	390	15517	10	30	330	feedback	nil	1150025	0	2	905793	597	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	209	c209	unsolved	3000000	3000000	12496	0	0	0	320	320	8989	30	90	3507	off	nil	1901347	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	209	c209	unsolved	3000000	3000000	43112	0	0	0	320	320	8989	5	15	105	feedback	nil	1783031	0	1	727059	454	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	210	c210	unsolved	3000000	3000000	45312	0	0	0	1328	1328	42364	25	50	2948	off	nil	2414285	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	210	c210	unsolved	3000000	3000000	87773	0	0	0	1328	1328	42364	25	50	2948	feedback	nil	1742458	0	1	682819	356	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	211	c211	unsolved	3000000	3000000	28817	0	0	0	528	528	16679	74	210	12138	off	nil	1615184	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	211	c211	unsolved	3000000	3000000	86425	0	0	0	528	528	16679	14	38	328	feedback	nil	1069766	0	3	557336	621	0	0	7	0	0	0	0	0	0	none
+public/lf250	lib	212	c212	unsolved	3000000	3000000	17344	0	0	0	336	336	10927	43	117	6417	off	nil	2424704	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	212	c212	unsolved	3000000	3000000	38011	0	0	0	336	336	10927	9	23	161	feedback	nil	1763139	0	2	670099	368	0	0	3	0	2	0	0	0	0	none
+public/lf250	lib	213	c213	unsolved	3000000	3000000	20506	0	0	0	384	384	12383	62	186	8123	off	nil	2333992	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	213	c213	unsolved	3000000	3000000	77171	0	0	0	384	384	12383	10	30	294	feedback	nil	1519811	0	2	835114	768	0	0	6	0	1	0	0	0	0	none
+public/lf250	lib	214	c214	unsolved	3000000	3000000	29612	0	0	0	492	492	17998	71	202	11614	off	nil	2874316	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	214	c214	sound	1372297	1510601	58514	0	0	0	492	492	17998	14	38	414	feedback	aligned	934156	0	3	297961	405	0	0	5	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (= (= v0 (head x0)) (< v0 1)))))
+public/lf250	lib	215	c215	unsolved	3000000	3000000	9994	0	0	0	247	247	6127	31	93	3867	off	nil	2456638	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	215	c215	unsolved	3000000	3000000	34623	0	0	0	247	247	6127	5	15	105	feedback	nil	1826913	0	1	639871	402	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	216	c216	unsolved	3000000	3000000	16488	0	0	0	368	368	10182	60	180	6306	off	nil	2045813	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	216	c216	unsolved	3000000	3000000	68318	0	0	0	368	368	10182	10	30	210	feedback	nil	1386669	0	2	672609	642	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	217	c217	unsolved	3000000	3000000	18328	0	0	0	384	384	10648	62	186	7680	off	nil	1976182	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	217	c217	unsolved	3000000	3000000	69864	0	0	0	384	384	10648	10	30	210	feedback	nil	1333619	0	2	663353	660	0	0	6	0	2	0	0	0	0	none
+public/lf250	lib	218	c218	unsolved	3000000	3000000	58959	0	0	0	1358	1358	53295	25	50	5664	off	nil	2235638	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	218	c218	unsolved	3000000	3000000	103326	0	0	0	1358	1358	53295	25	50	5664	feedback	nil	1666420	0	1	575114	236	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	219	c219	sound	1065580	1096682	37120	0	0	0	511	511	20297	74	210	16823	off	leaf	650413	0	0	0	0	0	0	0	0	0	0	0	0	0	(reverse (evens_idx (reverse x0)))
+public/lf250	lib	219	c219	sound	1393866	1424968	69407	0	0	0	511	511	20297	14	38	414	feedback	leaf	481085	0	3	397120	397	0	0	6	0	0	0	0	0	0	(reverse (evens_idx (reverse x0)))
+public/lf250	lib	220	c220	unsolved	3000000	3000000	8682	0	0	0	192	192	5151	31	93	3531	off	nil	2332864	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	220	c220	unsolved	3000000	3000000	32557	0	0	0	192	192	5151	5	15	105	feedback	nil	1845531	0	1	501191	368	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	221	c221	sound	231944	250302	8609	0	0	0	144	144	4995	25	50	3614	off	tabulate	164324	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum (filter_even x0))))
+public/lf250	lib	221	c221	sound	170508	188866	5121	0	0	0	144	144	4995	4	8	72	feedback	tabulate	109786	0	1	1644	6	0	0	1	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (sum (filter_even x0))))
+public/lf250	lib	222	c222	sound	9103	13538	64	3	3	64	0	0	0	0	0	0	off	scan	5478	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (length x0) (lambda (v0 v1) v0) x0)
+public/lf250	lib	222	c222	sound	9103	13538	64	3	3	64	0	0	0	0	0	0	feedback	scan	5478	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (length x0) (lambda (v0 v1) v0) x0)
+public/lf250	lib	223	c223	unsolved	3000000	3000000	8652	0	0	0	192	192	5166	31	93	3486	off	nil	2349401	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	223	c223	unsolved	3000000	3000000	32247	0	0	0	192	192	5166	5	15	105	feedback	nil	1942942	0	1	412952	315	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	224	c224	unsolved	3000000	3000000	17966	0	0	0	384	384	10667	62	186	7299	off	nil	2117734	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	224	c224	unsolved	3000000	3000000	65239	0	0	0	384	384	10667	10	30	231	feedback	nil	1686878	0	2	443021	633	0	0	6	0	0	0	0	0	0	none
+public/lf250	lib	225	c225	sound	177787	185938	6165	0	0	0	156	156	4357	12	24	1808	off	tabulate	99989	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	lib	225	c225	sound	177633	185784	4481	0	0	0	156	156	4357	4	8	86	feedback	tabulate	97469	0	1	1041	4	0	0	0	0	1	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	lib	226	c226	unsolved	3000000	3000000	49168	0	0	0	1326	1326	45638	25	50	3530	off	nil	2322686	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	226	c226	unsolved	3000000	3000000	102278	0	0	0	1326	1326	45638	25	50	3530	feedback	nil	1722524	0	1	607562	413	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	227	c227	unsolved	3000000	3000000	50077	0	0	0	1328	1328	46421	25	50	3656	off	nil	2345480	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	227	c227	unsolved	3000000	3000000	90998	0	0	0	1328	1328	46421	25	50	3656	feedback	nil	1679942	0	1	673842	281	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	228	c228	unsolved	3000000	3000000	8623	0	0	0	184	184	5363	30	90	3260	off	nil	1924978	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	228	c228	unsolved	3000000	3000000	78336	0	0	0	184	184	5363	5	15	161	feedback	nil	1833016	0	1	678812	711	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	229	c229	sound	2960247	2983956	25389	0	0	0	384	384	13581	62	186	11808	off	leaf	2415179	0	0	0	0	0	0	0	0	0	0	0	0	0	(take_n (head x0) (reverse x0))
+public/lf250	lib	229	c229	sound	1135414	1137667	14067	0	0	0	384	384	13581	10	30	297	feedback	tabulate	689828	0	2	4689	18	0	0	2	0	0	0	0	0	0	(tabulate (head x0) (lambda (v0) (at (reverse x0) v0)))
+public/lf250	lib	230	c230	unsolved	3000000	3000000	39757	0	0	0	1360	1360	37494	25	50	2263	off	nil	1409076	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	230	c230	unsolved	3000000	3000000	67943	0	0	0	1360	1360	37494	25	50	2263	feedback	nil	1409076	0	1	682345	347	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	231	c231	unsolved	3000000	3000000	49838	0	0	0	1296	1296	46056	25	50	3782	off	nil	2339752	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	231	c231	unsolved	3000000	3000000	97070	0	0	0	1296	1296	46056	25	50	3782	feedback	nil	1697212	0	1	650460	280	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	232	c232	sound	736528	744485	6118	0	0	0	144	144	3918	25	50	2200	off	tabulate	273145	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (/ (sum x0) (len x0))))
+public/lf250	lib	232	c232	sound	1003508	1011465	23355	0	0	0	144	144	3918	4	8	56	feedback	tabulate	331926	0	1	150351	221	0	0	3	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (/ (sum x0) (len x0))))
+public/lf250	lib	233	c233	unsolved	3000000	3000000	45594	0	0	0	1208	1208	42614	24	48	2980	off	nil	2394733	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	233	c233	unsolved	3000000	3000000	92907	0	0	0	1208	1208	42614	24	48	2980	feedback	nil	1738703	0	1	664494	295	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	234	c234	unsolved	3000000	3000000	55733	0	0	0	1310	1310	51169	25	50	4564	off	nil	2201686	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	234	c234	unsolved	3000000	3000000	108780	0	0	0	1310	1310	51169	25	50	4564	feedback	nil	1619829	0	1	590153	234	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	235	c235	unsolved	3000000	3000000	48536	0	0	0	1584	1584	42747	56	143	5789	off	nil	1822492	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	235	c235	unsolved	3000000	3000000	62858	0	0	0	1392	1392	37450	25	50	2192	feedback	nil	1514908	0	1	676294	326	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	236	c236	unsolved	3000000	3000000	12770	0	0	0	192	192	6734	31	93	6036	off	nil	2356851	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	236	c236	unsolved	3000000	3000000	62690	0	0	0	192	192	6734	5	15	162	feedback	nil	1967384	0	1	398285	339	0	0	3	0	0	0	0	0	0	none
+public/lf250	lib	237	c237	unsolved	3000000	3000000	48689	0	0	0	1368	1368	45747	25	50	2942	off	nil	2372112	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	237	c237	unsolved	3000000	3000000	98005	0	0	0	1368	1368	45747	25	50	2942	feedback	nil	1727841	0	1	655983	287	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	238	c238	unsolved	3000000	3000000	48109	0	0	0	1366	1366	43713	25	50	4396	off	nil	2377330	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	238	c238	unsolved	3000000	3000000	81403	0	0	0	1366	1366	43713	25	50	4396	feedback	nil	1800980	0	1	584870	283	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	239	c239	unsolved	3000000	3000000	56456	0	0	0	1336	1336	51844	25	50	4612	off	nil	1933459	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	239	c239	unsolved	3000000	3000000	111381	0	0	0	1336	1336	51844	25	50	4612	feedback	nil	1462680	0	1	608491	241	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	240	c240	unsolved	3000000	3000000	49493	0	0	0	1312	1312	45963	25	50	3530	off	nil	2017805	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	240	c240	unsolved	3000000	3000000	86977	0	0	0	1312	1312	45963	25	50	3530	feedback	nil	1466002	0	1	640040	277	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	241	c241	sound	44475	60429	0	0	0	0	0	0	0	0	0	0	off	tabulate	12468	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (count_even x0)))
+public/lf250	lib	241	c241	sound	44475	60429	0	0	0	0	0	0	0	0	0	0	feedback	tabulate	12468	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (count_even x0)))
+public/lf250	lib	242	c242	unsolved	3000000	3000000	54775	0	0	0	1296	1296	50355	25	50	4420	off	nil	2278128	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	242	c242	unsolved	3000000	3000000	108252	0	0	0	1296	1296	50355	25	50	4420	feedback	nil	1660107	0	1	625933	280	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	243	c243	sound	302122	399377	9188	0	0	0	144	144	5274	25	50	3914	off	tabulate	207487	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length (filter_odd x0))))
+public/lf250	lib	243	c243	sound	242272	339527	5460	0	0	0	144	144	5274	4	8	108	feedback	tabulate	152703	0	1	1956	6	0	0	1	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length (filter_odd x0))))
+public/lf250	lib	244	c244	unsolved	3000000	3000000	9394	0	0	0	176	176	6296	29	58	3098	off	nil	2268047	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	244	c244	unsolved	3000000	3000000	54582	0	0	0	176	176	6296	29	58	3098	feedback	nil	1685207	0	1	650376	349	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	245	c245	unsolved	3000000	3000000	51574	0	0	0	1288	1288	46930	25	50	4644	off	nil	2012578	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	245	c245	unsolved	3000000	3000000	96795	0	0	0	1288	1288	46930	25	50	4644	feedback	nil	1506921	0	1	616769	244	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	246	c246	unsolved	3000000	3000000	49772	0	0	0	1296	1296	46158	25	50	3614	off	nil	2361937	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	246	c246	unsolved	3000000	3000000	85418	0	0	0	1296	1296	46158	25	50	3614	feedback	nil	1745575	0	1	627738	246	0	0	3	0	1	0	0	0	0	none
+public/lf250	lib	247	c247	sound	451226	478128	12113	0	0	0	136	136	6075	24	48	6038	off	tabulate	316146	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (count_pos (running_min x0)) (lambda (v0) (at x0 v0)))
+public/lf250	lib	247	c247	sound	381474	408376	6229	0	0	0	136	136	6075	4	8	88	feedback	tabulate	261662	0	1	1808	6	0	0	1	0	0	0	0	0	0	(tabulate (count_pos (running_min x0)) (lambda (v0) (at x0 v0)))
+public/lf250	lib	248	c248	unsolved	3000000	3000000	42206	0	0	0	504	504	21890	84	228	20316	off	nil	2065235	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	248	c248	unsolved	3000000	3000000	212665	0	0	0	504	504	21890	14	38	418	feedback	nil	1134013	0	3	1185218	745	0	0	7	0	2	0	0	0	0	none
+public/lf250	lib	249	c249	unsolved	3000000	3000000	38615	0	0	0	368	368	19409	60	180	19206	off	nil	2129245	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	249	c249	unsolved	3000000	3000000	158605	0	0	0	368	368	19409	10	30	474	feedback	nil	1311261	0	2	836716	644	0	0	5	0	1	0	0	0	0	none
+public/lf250	lib	250	c250	unsolved	3000000	3000000	34055	0	0	0	368	368	16987	57	171	17068	off	nil	2935681	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	lib	250	c250	unsolved	3000000	3000000	168675	0	0	0	368	368	16987	10	30	426	feedback	nil	1485002	0	2	874636	650	0	0	5	0	1	0	0	0	0	none

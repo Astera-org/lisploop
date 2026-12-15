@@ -1,0 +1,61 @@
+;;; Run in a clean v2/ tree. No training data from this diagnostic
+;;; are presented to any subsequent solve.
+(load "gates/common.lisp")
+(in-package #:lisploop2)
+(load "gates/ladder.lisp")
+
+(defvar *work-by-reader*)
+(defvar *case-report* nil)
+(defvar *only-requirement-functions* nil)
+(defun reader-offset (p)
+  (let ((read (problem-reader p)))
+    (cond ((eq read #'cell-of-class) 0)
+          ((eq read #'reader-by-term) 6)
+          (t 3))))
+
+(defun install-check-meter ()
+  (let ((check (symbol-function 'meets-requirement-p)))
+    (setf (symbol-function 'meets-requirement-p)
+          (lambda (p c)
+            (let* ((pos (reader-offset p)) (before (problem-tries p))
+                   (bill (ledger-in-hand)) (start (ledger-count bill :check)))
+              (incf (svref *work-by-reader* pos))
+              (unwind-protect
+                   (funcall check p c)
+                (incf (svref *work-by-reader* (+ pos 1)) (- (problem-tries p) before))
+                (incf (svref *work-by-reader* (+ pos 2)) (- (ledger-count bill :check) start))))))))
+
+(defun put-row (&rest fields)
+  (loop for (field . rest) on fields do
+    (princ field) (when rest (write-char #\Tab)))
+  (terpri))
+
+(defun requirement-case (file i form role budget)
+  (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)))
+         (types (mapcar #'term-type (task-params task)))
+         (*work-by-reader* (make-array 9 :initial-element 0))
+         (paid (make-ledger))
+         (out (solve-task task :budget budget :account paid))
+         (bill (kernel-last-ledger *kernel*))
+         (held (loop for (xs y) in (getf form :held-out)
+                     collect (cons (mapcar #'read-value xs types) (read-value y (task-returns task)))))
+         (term (outcome-program out))
+         (score (and term (count-if (lambda (r) (cell= (cdr r) (program-value term task r))) held))))
+    (assert held)
+    (apply #'put-row file role i (getf form :name) (verdict out score (length held)) (outcome-work out)
+           (ledger-total paid) (ledger-count bill :check)
+           (append (coerce *work-by-reader* 'list)
+                   (when *case-report* (funcall *case-report* task out bill))))))
+
+(defun requirement-sample (file role)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*use-problem-memo* :task)
+         (*library* (when (equal role "lib") (mapcar #'entry-name (load-library (library-path)))))
+         (forms (read-forms (format nil "gates/results/tasks/~a.sexp" file))))
+    (assert (member role '("lib" "cold") :test #'equal))
+    (assert (>= (length forms) 40))
+    (put-row 'suite 'dictionary 'i 'name 'verdict 'work 'paid 'checks
+             'plain 'plain-attempts 'plain-work 'block 'block-attempts 'block-work 'step 'step-attempts 'step-work)
+    (loop repeat 40 for f in forms for i from 1 do (requirement-case file i f role 3000000))))
+
+(install-check-meter)
+(unless *only-requirement-functions* (apply #'requirement-sample (cdr sb-ext:*posix-argv*)))

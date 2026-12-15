@@ -1,0 +1,501 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	d-selected	program
+public/lf250	cold	1	c001	sound	11719	12976	247	4	4	30	6	6	149	5	10	68	off	tabulate	8347	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	1	c001	sound	11794	13051	227	4	4	30	6	6	149	4	8	48	select	tabulate	8180	0	2	256	0	0	0	0	0	1	0	0	1	0	0	0	0	0	1	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	2	c002	impostor	9788	11639	80	0	0	0	0	0	0	5	10	80	off	tabulate	5252	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	2	c002	sound	23626	50016	215	0	0	0	6	6	119	5	10	80	select	aligned	15020	0	3	510	1	0	0	0	0	1	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+public/lf250	cold	3	c003	sound	1646	3930	8	3	3	8	0	0	0	0	0	0	off	tabulate	157	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	3	c003	sound	1656	3940	8	3	3	8	0	0	0	0	0	0	select	tabulate	157	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	4	c004	sound	1004153	1017249	9969	599	599	1274	60	60	1031	270	540	7664	off	tabulate	853352	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	4	c004	sound	1129098	1142194	12983	599	599	1274	60	60	1031	235	470	6984	select	tabulate	863787	0	5	78056	193	0	0	11	0	2	0	0	3	0	0	0	0	0	1	(tabulate (try (mod 1 (- (length x0) (+ 1 1))) 0) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	5	c005	sound	2955	3315	0	0	0	0	0	0	0	0	0	0	off	tabulate	863	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	5	c005	sound	2965	3325	0	0	0	0	0	0	0	0	0	0	select	tabulate	863	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	6	c006	sound	955	2621	0	0	0	0	0	0	0	0	0	0	off	tabulate	143	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	6	c006	sound	963	2629	0	0	0	0	0	0	0	0	0	0	select	tabulate	143	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	7	c007	sound	17392	43225	316	0	0	0	0	0	0	17	34	316	off	aligned	8670	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+public/lf250	cold	7	c007	sound	18477	44310	342	0	0	0	0	0	0	13	26	236	select	aligned	8075	0	2	1752	13	0	0	2	0	1	0	0	1	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (+ 1 1)))))
+public/lf250	cold	8	c008	sound	2571	9015	0	0	0	0	0	0	0	0	0	0	off	tabulate	677	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 6) (lambda (v0) (at x0 v0)))
+public/lf250	cold	8	c008	sound	2627	9071	0	0	0	0	0	0	0	0	0	0	select	tabulate	677	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 6) (lambda (v0) (at x0 v0)))
+public/lf250	cold	9	c009	impostor	3000000	3000553	20741	1	1	60	720	720	8983	509	1018	11698	off	tabulate	2502045	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (- (length x0) (try (mod (at x0 0) (at x0 1)) 0)) (lambda (v0) (at x0 v0)))
+public/lf250	cold	9	c009	impostor	2734397	2734950	25633	1	1	60	550	550	7120	477	954	11117	select	tabulate	2085402	0	4	153513	353	0	0	6	0	1	0	0	3	0	0	0	0	0	0	(tabulate (- (length x0) (try (mod (at x0 0) (at x0 1)) 0)) (lambda (v0) (at x0 v0)))
+public/lf250	cold	10	c010	sound	4314	10281	0	0	0	0	0	0	0	0	0	0	off	tabulate	2248	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	10	c010	sound	4332	10299	0	0	0	0	0	0	0	0	0	0	select	tabulate	2257	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	11	c011	sound	4095	12011	0	0	0	0	0	0	0	0	0	0	off	tabulate	2143	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	11	c011	sound	4208	12124	0	0	0	0	0	0	0	0	0	0	select	tabulate	2167	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	12	c012	sound	2214934	2265732	4571	0	0	0	271	271	3241	61	122	1330	off	aligned	1694417	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (< v0 1) (< 0 v0)))))
+public/lf250	cold	12	c012	sound	2359501	2410299	23951	0	0	0	271	271	3241	61	122	1330	select	aligned	1467940	0	4	411308	1109	0	0	6	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (< 1 (- v0 (+ 1 1))) (< v0 1) (< 0 v0)))))
+public/lf250	cold	13	c013	sound	16983	24713	183	0	0	0	0	0	0	6	18	183	off	tabulate	11895	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	13	c013	sound	16876	24606	135	0	0	0	0	0	0	5	15	135	select	tabulate	10964	0	2	496	0	0	0	0	0	1	0	0	1	0	0	0	0	0	1	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	14	c014	unsolved	3000000	3000000	5289	0	0	0	359	359	4029	61	122	1260	off	nil	2188756	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	14	c014	unsolved	3000000	3000000	19980	0	0	0	251	251	3097	61	122	1260	select	nil	1894086	0	4	345650	966	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	15	c015	sound	1665017	1672663	6621	0	0	0	49	49	845	112	310	5776	off	tabulate	1397381	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	15	c015	sound	1819620	1827266	10541	0	0	0	49	49	845	110	299	5512	select	tabulate	1422517	0	10	73213	192	0	0	26	0	5	0	0	3	0	0	0	0	0	5	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	16	c016	unsolved	3000000	3000000	144	0	0	0	0	0	0	6	18	144	off	nil	1749510	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	16	c016	unsolved	3000000	3000000	18418	0	0	0	0	0	0	5	15	114	select	nil	1747623	0	1	373118	1064	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	17	c017	unsolved	3000000	3000000	2802	0	0	0	0	0	0	95	285	2802	off	nil	1975154	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	17	c017	unsolved	3000000	3000000	15386	0	0	0	0	0	0	95	285	2802	select	nil	1791280	0	1	248481	829	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	18	c018	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	2344075	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	18	c018	unsolved	3000000	3000000	14416	0	0	0	0	0	0	5	15	120	select	nil	2124322	0	1	270120	691	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	19	c019	unsolved	3000000	3000000	201	0	0	0	0	0	0	6	18	201	off	nil	1830724	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	19	c019	unsolved	3000000	3000000	36737	0	0	0	0	0	0	6	18	201	select	nil	1645279	0	1	460748	953	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	20	c020	sound	424374	431812	28786	5294	5294	28528	0	0	0	12	36	258	off	tabulate	359738	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (< 0 v0) v0 (- (length x0) 1)))))
+public/lf250	cold	20	c020	sound	438283	445721	30443	5294	5294	28528	0	0	0	11	33	228	select	tabulate	342617	1178	2	32885	39	1	1	9	0	1	0	0	0	0	1	12845	0	1	1	(tabulate (length x0) (lambda (v0) (at x0 (if (< 0 v0) v0 (- (length x0) 1)))))
+public/lf250	cold	21	c021	unsolved	3000000	3000000	144	0	0	0	0	0	0	6	18	144	off	nil	1892948	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	21	c021	unsolved	3000000	3000000	26215	0	0	0	0	0	0	6	18	144	select	nil	1860382	0	1	506025	1452	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	22	c022	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	1872021	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	22	c022	unsolved	3000000	3000000	18046	0	0	0	0	0	0	5	15	90	select	nil	1870209	0	1	369937	1109	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	23	c023	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	2045523	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	23	c023	unsolved	3000000	3000000	17135	0	0	0	0	0	0	5	15	90	select	nil	1977862	0	1	346694	1064	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	24	c024	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	1871271	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	24	c024	unsolved	3000000	3000000	21532	0	0	0	0	0	0	5	15	90	select	nil	1869136	0	1	424915	1333	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	25	c025	sound	68144	137102	368	0	0	0	6	6	104	12	36	264	off	aligned	52217	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/lf250	cold	25	c025	sound	67073	136031	362	0	0	0	6	6	104	10	30	204	select	aligned	49448	0	3	1744	9	0	0	2	0	0	0	0	1	0	0	0	0	0	1	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/lf250	cold	26	c026	sound	607653	622265	1081	0	0	0	58	58	763	12	36	318	off	tabulate	539955	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/lf250	cold	26	c026	sound	587487	602099	2052	0	0	0	58	58	763	12	36	318	select	tabulate	519332	0	3	21035	71	0	0	8	0	2	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/lf250	cold	27	c027	unsolved	3000000	3000000	1061	0	0	0	55	55	755	12	36	306	off	nil	2007324	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	27	c027	unsolved	3000000	3000000	19762	0	0	0	55	55	755	10	30	246	select	nil	1730413	0	3	376790	915	0	0	16	0	0	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	28	c028	unsolved	3000000	3000000	4004	0	0	0	350	350	3668	12	36	336	off	nil	2125474	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	28	c028	unsolved	3000000	3000000	41828	0	0	0	56	56	764	10	30	276	select	nil	1507047	0	3	750767	2069	0	0	14	0	0	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	29	c029	sound	2767	10606	0	0	0	0	0	0	0	0	0	0	off	aligned	242	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/lf250	cold	29	c029	sound	2775	10614	0	0	0	0	0	0	0	0	0	0	select	aligned	242	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/lf250	cold	30	c030	sound	3910	7176	0	0	0	0	0	0	0	0	0	0	off	tabulate	2577	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0)))
+public/lf250	cold	30	c030	sound	3926	7192	0	0	0	0	0	0	0	0	0	0	select	tabulate	2585	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 v0)))
+public/lf250	cold	31	c031	sound	3000000	3031966	1034	0	0	0	59	59	794	12	36	240	off	tabulate	2274762	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (if (= (at x0 0) (at x0 1)) (+ v0 (+ 1 1)) v0))))
+public/lf250	cold	31	c031	sound	3000000	3031966	12465	0	0	0	59	59	794	10	30	180	select	tabulate	1862432	0	3	454700	630	0	0	16	0	0	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (if (= (at x0 0) (at x0 1)) (+ v0 (+ 1 1)) v0))))
+public/lf250	cold	32	c032	unsolved	3000000	3000000	12444	3999	3999	8540	290	290	3508	12	36	396	off	nil	2132546	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	32	c032	unsolved	3000000	3000000	29411	3739	3739	7982	290	290	3508	11	33	366	select	nil	2024934	0	3	263268	431	0	0	12	0	1	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	33	c033	unsolved	3000000	3000000	393	0	0	0	0	0	0	12	36	393	off	nil	1819969	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	33	c033	unsolved	3000000	3000000	18706	0	0	0	0	0	0	12	36	393	select	nil	1690902	0	2	468552	804	0	0	13	0	1	1	0	0	0	0	0	0	0	1	none
+public/lf250	cold	34	c034	unsolved	3000000	3000000	312	0	0	0	0	0	0	12	36	312	off	nil	2075529	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	34	c034	unsolved	3000000	3000000	28268	0	0	0	0	0	0	10	30	252	select	nil	1574640	0	2	570684	1636	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	35	c035	unsolved	3000000	3000000	12046	4165	4165	11818	0	0	0	6	18	228	off	nil	1699778	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	35	c035	unsolved	3000000	3000000	18290	4165	4165	11818	0	0	0	5	15	198	select	nil	1665479	0	1	367811	199	0	0	10	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	36	c036	unsolved	3000000	3000000	258	0	0	0	0	0	0	12	36	258	off	nil	1926402	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	36	c036	unsolved	3000000	3000000	17597	0	0	0	0	0	0	11	33	228	select	nil	1724863	0	2	409603	699	0	0	15	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	37	c037	sound	312362	329823	120	0	0	0	0	0	0	6	18	120	off	tabulate	212055	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/lf250	cold	37	c037	sound	280640	298101	2121	0	0	0	0	0	0	6	18	120	select	tabulate	190504	0	1	30146	140	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/lf250	cold	38	c038	sound	286348	301239	330	0	0	0	0	0	0	12	36	330	off	tabulate	210790	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 9)))
+public/lf250	cold	38	c038	sound	286211	301102	2360	0	0	0	0	0	0	11	33	270	select	tabulate	189820	0	2	27677	168	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 9)))
+public/lf250	cold	39	c039	unsolved	2027246	2027246	1137	0	0	0	0	0	0	59	118	1137	off	nil	1399944	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	39	c039	unsolved	2708199	2708199	28631	0	0	0	0	0	0	59	118	1137	select	nil	1399944	0	1	680951	1797	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	40	c040	unsolved	3000000	3000000	808	0	0	0	0	0	0	32	86	808	off	nil	1667841	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	40	c040	unsolved	3000000	3000000	34406	0	0	0	0	0	0	39	98	898	select	nil	1529529	0	5	608598	1836	0	0	27	0	1	0	0	0	0	0	0	0	0	2	none
+public/lf250	cold	41	c041	sound	332	2191	0	0	0	0	0	0	0	0	0	0	off	tabulate	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (+ v0 9)))
+public/lf250	cold	41	c041	sound	336	2195	0	0	0	0	0	0	0	0	0	0	select	tabulate	24	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (+ v0 9)))
+public/lf250	cold	42	c042	sound	472564	482343	720	0	0	0	0	0	0	36	108	720	off	tabulate	311796	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (if (< 0 v0) (+ 1 1) (+ v0 5))))
+public/lf250	cold	42	c042	sound	662824	672603	6597	0	0	0	0	0	0	33	99	630	select	tabulate	344420	0	6	110768	548	0	0	19	0	3	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (if (< 0 v0) (+ 1 1) (+ v0 5))))
+public/lf250	cold	43	c043	unsolved	3000000	3000000	840	0	0	0	0	0	0	42	126	840	off	nil	2059333	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	43	c043	unsolved	3000000	3000000	15842	0	0	0	0	0	0	39	117	750	select	nil	1786548	0	7	334093	1016	0	0	24	0	4	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	44	c044	unsolved	3000000	3000000	1008	0	0	0	0	0	0	42	126	1008	off	nil	2089754	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	44	c044	unsolved	3000000	3000000	19988	0	0	0	0	0	0	39	117	918	select	nil	1858206	0	7	322259	1279	0	0	19	0	5	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	45	c045	sound	24	432	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	cold	45	c045	sound	25	433	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	cold	46	c046	sound	338187	345413	120	0	0	0	0	0	0	6	18	120	off	tabulate	231030	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 7)))
+public/lf250	cold	46	c046	sound	305944	313170	1746	0	0	0	0	0	0	6	18	120	select	tabulate	211436	0	1	31752	141	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 7)))
+public/lf250	cold	47	c047	unsolved	3000000	3000000	414	0	0	0	0	0	0	18	54	414	off	nil	2199601	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	47	c047	unsolved	3000000	3000000	22767	0	0	0	0	0	0	15	45	324	select	nil	1933118	0	3	491348	1416	0	0	12	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	48	c048	sound	746	1782	0	0	0	0	0	0	0	0	0	0	off	tabulate	46	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/lf250	cold	48	c048	sound	754	1790	0	0	0	0	0	0	0	0	0	0	select	tabulate	46	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/lf250	cold	49	c049	sound	2809	10076	0	0	0	0	0	0	0	0	0	0	off	aligned	228	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/lf250	cold	49	c049	sound	2817	10084	0	0	0	0	0	0	0	0	0	0	select	aligned	228	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/lf250	cold	50	c050	sound	308241	316259	600	0	0	0	0	0	0	24	72	600	off	tabulate	251715	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/lf250	cold	50	c050	sound	347218	355236	2599	0	0	0	0	0	0	24	72	600	select	tabulate	247876	0	4	38709	131	0	0	16	0	4	0	0	0	0	0	0	0	0	2	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/lf250	cold	51	c051	sound	637492	658884	466	0	0	0	0	0	0	12	36	466	off	tabulate	418066	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (at x0 0))))
+public/lf250	cold	51	c051	sound	660599	681991	5355	0	0	0	0	0	0	10	30	418	select	tabulate	413708	0	2	42220	152	0	0	10	0	0	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (at x0 0))))
+public/lf250	cold	52	c052	sound	1724	11500	0	0	0	0	0	0	0	0	0	0	off	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+public/lf250	cold	52	c052	sound	1776	11552	0	0	0	0	0	0	0	0	0	0	select	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+public/lf250	cold	53	c053	sound	85501	107623	526	0	0	0	0	0	0	19	50	526	off	tabulate	60845	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) (/ 1 (length x0))) (lambda (v0) (at x0 (if (= v0 1) 0 v0))))
+public/lf250	cold	53	c053	sound	241770	263892	1416	0	0	0	0	0	0	19	50	526	select	tabulate	186536	0	3	24497	67	0	0	9	0	3	0	0	0	0	0	0	0	0	1	(tabulate (+ (length x0) (/ 1 (length x0))) (lambda (v0) (at x0 (if (= v0 1) 0 v0))))
+public/lf250	cold	54	c054	unsolved	3000000	3000000	8616	4113	4113	8496	0	0	0	6	18	120	off	tabulate	1824929	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	54	c054	sound	1037708	1067911	4648	1204	1204	2482	0	0	0	5	15	90	select	tabulate	797538	2196	1	63950	48	1	1	9	0	0	0	0	0	0	1	3897	0	0	1	(tabulate (length x0) (lambda (v0) (fold (at x0 (if (< 1 v0) v0 (+ 1 1))) (lambda (v1 v2) v1) x0)))
+public/lf250	cold	55	c055	unsolved	3000000	3000000	2848	0	0	0	0	0	0	99	297	2848	off	nil	1935218	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	55	c055	unsolved	3000000	3000000	13456	0	0	0	0	0	0	10	30	180	select	nil	1672723	0	2	337719	748	0	0	15	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	56	c056	unsolved	3000000	3000000	1331	0	0	0	56	56	876	12	36	455	off	nil	2114583	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	56	c056	unsolved	3000000	3000000	40452	0	0	0	56	56	876	11	33	419	select	nil	1649411	0	3	745053	1627	0	0	13	0	1	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	57	c057	unsolved	3000000	3000000	345	0	0	0	0	0	0	6	18	345	off	nil	2265596	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	57	c057	unsolved	3000000	3000000	32503	0	0	0	0	0	0	6	18	345	select	nil	1939563	0	1	423675	787	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	58	c058	sound	2389	5349	0	0	0	0	0	0	0	0	0	0	off	tabulate	391	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -7) (lambda (v0) (at x0 (+ v0 7))))
+public/lf250	cold	58	c058	sound	2409	5369	0	0	0	0	0	0	0	0	0	0	select	tabulate	401	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -7) (lambda (v0) (at x0 (+ v0 7))))
+public/lf250	cold	59	c059	unsolved	3000000	3000000	702	0	0	0	0	0	0	12	36	702	off	nil	1687044	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	59	c059	unsolved	3000000	3000000	21341	0	0	0	0	0	0	11	33	594	select	nil	1312041	0	2	404115	639	0	0	12	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	60	c060	unsolved	3000000	3000000	538	0	0	0	0	0	0	12	36	538	off	nil	2010072	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	60	c060	unsolved	3000000	3000000	33705	0	0	0	0	0	0	11	33	478	select	nil	1530864	0	2	655223	1209	0	0	7	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	61	c061	sound	3288	5451	57	0	0	0	0	0	0	2	3	57	off	tabulate	1065	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) v2) x0)))
+public/lf250	cold	61	c061	sound	3299	5462	57	0	0	0	0	0	0	2	3	57	select	tabulate	1065	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) v2) x0)))
+public/lf250	cold	62	c062	sound	2243	5766	0	0	0	0	0	0	0	0	0	0	off	tabulate	638	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	62	c062	sound	2251	5774	0	0	0	0	0	0	0	0	0	0	select	tabulate	638	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	63	c063	sound	33092	40919	630	0	0	0	6	6	117	22	56	513	off	aligned	19085	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) v0))))
+public/lf250	cold	63	c063	sound	22090	29917	376	0	0	0	6	6	117	9	18	163	select	aligned	13881	0	3	1650	11	0	0	2	0	1	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) v0))))
+public/lf250	cold	64	c064	sound	5147	13955	0	0	0	0	0	0	0	0	0	0	off	tabulate	2660	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	64	c064	sound	5164	13972	0	0	0	0	0	0	0	0	0	0	select	tabulate	2636	0	1	33	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	65	c065	sound	691748	711446	360	0	0	0	0	0	0	18	54	360	off	tabulate	474761	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 2) (lambda (v0) (try (at x0 (- v0 1)) (+ (/ 1 (- 1 (+ v0 v0))) 8))))
+public/lf250	cold	65	c065	unsolved	3000000	3000000	21510	0	0	0	0	0	0	18	54	360	select	nil	1896219	0	3	419379	1344	0	0	14	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	66	c066	sound	41709	58654	264	0	0	0	0	0	0	12	36	264	off	tabulate	19031	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+public/lf250	cold	66	c066	sound	214541	231486	1240	0	0	0	0	0	0	11	33	234	select	tabulate	145349	0	2	19284	71	0	0	9	0	1	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (mod (+ v0 1) (length x0)))))
+public/lf250	cold	67	c067	sound	2952182	2986430	306	0	0	0	0	0	0	12	36	306	off	tabulate	2381389	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (< v0 1) (- (length x0) 1) (mod v0 (- (length x0) 1))))))
+public/lf250	cold	67	c067	sound	3000000	3034248	12840	0	0	0	0	0	0	12	36	306	select	tabulate	2034374	0	2	401091	582	0	0	13	0	2	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (if (< v0 1) (- (length x0) 1) (mod v0 (- (length x0) 1))))))
+public/lf250	cold	68	c068	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	2154994	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	68	c068	unsolved	3000000	3000000	18517	0	0	0	0	0	0	6	18	120	select	nil	1882387	0	1	351516	927	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	69	c069	unsolved	3000000	3000000	120	0	0	0	0	0	0	6	18	120	off	nil	2190419	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	69	c069	unsolved	3000000	3000000	27277	0	0	0	0	0	0	6	18	120	select	nil	1883201	0	1	558801	1607	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	70	c070	sound	15184	24491	120	0	0	0	0	0	0	6	18	120	off	tabulate	9594	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/lf250	cold	70	c070	sound	15205	24512	156	0	0	0	0	0	0	5	15	90	select	tabulate	7849	0	1	1714	5	0	0	2	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/lf250	cold	71	c071	sound	616	5362	0	0	0	0	0	0	0	0	0	0	off	leaf	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/lf250	cold	71	c071	sound	620	5366	0	0	0	0	0	0	0	0	0	0	select	leaf	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/lf250	cold	72	c072	sound	43758	53137	360	0	0	0	0	0	0	12	36	360	off	tabulate	23361	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/lf250	cold	72	c072	sound	45687	55066	693	0	0	0	0	0	0	10	30	300	select	tabulate	19070	0	2	7424	35	0	0	5	0	1	0	0	0	0	0	0	0	0	1	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/lf250	cold	73	c073	sound	130525	142772	120	0	0	0	0	0	0	6	18	120	off	tabulate	100970	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ v0 (at x0 v0)) 1)))
+public/lf250	cold	73	c073	sound	242449	254696	4924	0	0	0	0	0	0	15	45	430	select	tabulate	133387	0	1	79193	319	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ v0 (at x0 v0)) 1)))
+public/lf250	cold	74	c074	unsolved	3000000	3000000	9623	0	0	0	655	655	8046	61	122	1577	off	nil	2196060	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	74	c074	unsolved	3000000	3000000	38939	0	0	0	655	655	8046	61	122	1577	select	nil	1844089	0	4	510047	1049	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	75	c075	sound	66340	74240	513	0	0	0	6	6	93	22	44	420	off	tabulate	55678	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (+ 1 (length x0)) (+ 1 1)) (lambda (v0) (at x0 (* v0 2))))
+public/lf250	cold	75	c075	sound	53806	61706	571	0	0	0	6	6	93	17	34	320	select	tabulate	40782	0	3	2997	18	0	0	2	0	1	0	0	2	0	0	0	0	0	0	(tabulate (/ (+ 1 (length x0)) (+ 1 1)) (lambda (v0) (at x0 (* v0 2))))
+public/lf250	cold	76	c076	unsolved	3000000	3000000	1140	0	0	0	0	0	0	41	123	1140	off	nil	1829219	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	76	c076	unsolved	3000000	3000000	18082	0	0	0	0	0	0	5	15	90	select	nil	1742712	0	1	385294	1139	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	77	c077	sound	241	1274	0	0	0	0	0	0	0	0	0	0	off	tabulate	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	cold	77	c077	sound	245	1278	0	0	0	0	0	0	0	0	0	0	select	tabulate	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	cold	78	c078	unsolved	3000000	3000000	3752	0	0	0	51	51	650	118	236	3102	off	nil	2287531	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	78	c078	sound	1950118	1961608	12290	0	0	0	328	328	3686	8	16	156	select	tabulate	1377373	1262	3	190515	494	1	1	12	0	0	0	0	1	0	1	5320	0	0	1	(tabulate 1 (lambda (v0) (fold (at x0 v0) (lambda (v1 v2) (if (< v2 v1) v1 v2)) x0)))
+public/lf250	cold	79	c079	sound	95917	98453	152	0	0	0	0	0	0	7	13	152	off	tabulate	58852	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+public/lf250	cold	79	c079	sound	42942	45478	168	0	0	0	0	0	0	4	8	48	select	tabulate	34408	69	1	3308	9	1	1	2	0	0	0	0	0	0	1	1176	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+public/lf250	cold	80	c080	sound	39991	48520	342	0	0	0	0	0	0	12	36	342	off	tabulate	17228	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ (- (length x0) v0) -1))))
+public/lf250	cold	80	c080	sound	205566	222559	1422	0	0	0	0	0	0	12	36	342	select	tabulate	143864	0	2	26853	57	0	0	9	0	2	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/lf250	cold	81	c081	sound	1675	2924	0	0	0	0	0	0	0	0	0	0	off	tabulate	396	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	81	c081	sound	1684	2933	0	0	0	0	0	0	0	0	0	0	select	tabulate	396	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/lf250	cold	82	c082	sound	35119	60897	704	0	0	0	6	6	125	26	52	579	off	aligned	24033	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+public/lf250	cold	82	c082	sound	31352	57130	902	0	0	0	8	8	157	23	46	505	select	aligned	18143	0	4	2909	18	0	0	2	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (= v0 (+ 1 1)))))
+public/lf250	cold	83	c083	sound	2645	4929	0	0	0	0	0	0	0	0	0	0	off	tabulate	921	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	83	c083	sound	2662	4946	0	0	0	0	0	0	0	0	0	0	select	tabulate	921	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 6))))
+public/lf250	cold	84	c084	underdetermined-with-a-fit	1747378	1761604	16470	496	496	1010	50	50	928	432	864	14532	off	tabulate	1300582	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (/ (length x0) (* (+ 1 1) (+ 1 (+ 1 1)))) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	84	c084	underdetermined-with-a-fit	2953556	2967782	31942	496	496	1010	580	580	8047	426	852	14202	select	tabulate	2145411	0	5	205738	427	0	0	12	0	2	0	0	3	0	0	0	0	0	1	(tabulate (/ (length x0) (* (+ 1 1) (+ 1 (+ 1 1)))) (lambda (v0) (at x0 (* (+ 1 1) (+ 1 (+ 1 1))))))
+public/lf250	cold	85	c085	sound	2323	2377	0	0	0	0	0	0	0	0	0	0	off	tabulate	870	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	85	c085	sound	2333	2387	0	0	0	0	0	0	0	0	0	0	select	tabulate	870	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (at x0 v0))))
+public/lf250	cold	86	c086	unsolved	3000000	3000000	258	0	0	0	0	0	0	12	36	258	off	nil	1749690	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	86	c086	unsolved	3000000	3000000	12495	0	0	0	0	0	0	11	33	228	select	nil	1693207	0	2	400391	730	0	0	14	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	87	c087	sound	2865594	2947641	240	0	0	0	0	0	0	12	36	240	off	tabulate	2220120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (= v0 (+ 1 1)) 1 (+ v0 (try (/ 1 v0) v0))))))
+public/lf250	cold	87	c087	unsolved	3000000	3000000	11440	0	0	0	0	0	0	11	33	210	select	nil	1762656	0	2	457957	700	0	0	15	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	88	c088	sound	2988849	3099375	516	0	0	0	0	0	0	24	72	516	off	tabulate	2174342	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (if (< 1 (- v0 (+ 1 1))) v0 (+ 1 (+ 1 (- 1 v0)))))))
+public/lf250	cold	88	c088	unsolved	3000000	3000000	17490	0	0	0	0	0	0	21	63	426	select	nil	1652065	0	4	499088	872	0	0	25	0	1	0	0	0	0	0	0	0	0	2	none
+public/lf250	cold	89	c089	unsolved	3000000	3000000	864	0	0	0	0	0	0	36	108	864	off	nil	1800151	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	89	c089	unsolved	3000000	3000000	22112	0	0	0	0	0	0	31	93	714	select	nil	1452215	0	6	494592	1399	0	0	33	0	1	0	0	0	0	0	0	0	0	3	none
+public/lf250	cold	90	c090	unsolved	3000000	3000000	360	0	0	0	0	0	0	18	54	360	off	nil	2161106	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	90	c090	unsolved	3000000	3000000	16926	0	0	0	0	0	0	18	54	360	select	nil	1875179	0	3	314421	1196	0	0	13	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	91	c091	unsolved	3000000	3000000	495	0	0	0	0	0	0	30	90	495	off	nil	2270397	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	91	c091	unsolved	3000000	3000000	19170	0	0	0	0	0	0	29	87	471	select	nil	1998261	0	5	371986	1631	0	0	19	0	4	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	92	c092	unsolved	3000000	3000000	360	0	0	0	0	0	0	18	54	360	off	nil	2396626	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	92	c092	unsolved	3000000	3000000	19894	0	0	0	0	0	0	18	54	360	select	nil	1893058	0	3	510918	1329	0	0	12	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	93	c093	sound	1740	11516	0	0	0	0	0	0	0	0	0	0	off	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+public/lf250	cold	93	c093	sound	1744	11520	0	0	0	0	0	0	0	0	0	0	select	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 10) (lambda (v0) (at x0 0)))
+public/lf250	cold	94	c094	unsolved	3000000	3000000	342	0	0	0	0	0	0	12	36	342	off	nil	1954945	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	94	c094	unsolved	3000000	3000000	21937	0	0	0	0	0	0	10	30	282	select	nil	1612557	0	2	523957	1345	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	95	c095	sound	11426	20468	120	0	0	0	0	0	0	6	18	120	off	tabulate	7486	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	95	c095	sound	11361	20403	90	0	0	0	0	0	0	5	15	90	select	tabulate	6823	0	2	372	0	0	0	0	0	1	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -2) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	96	c096	unsolved	3000000	3000000	360	0	0	0	0	0	0	18	54	360	off	nil	2486246	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	96	c096	unsolved	3000000	3000000	19686	0	0	0	0	0	0	18	54	360	select	nil	2070419	0	3	479227	1345	0	0	13	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	97	c097	unsolved	3000000	3000000	240	0	0	0	0	0	0	12	36	240	off	nil	2287685	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	97	c097	unsolved	3000000	3000000	20883	0	0	0	0	0	0	11	33	210	select	nil	1871380	0	2	438551	1382	0	0	10	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	98	c098	sound	325803	340850	120	0	0	0	0	0	0	6	18	120	off	tabulate	240736	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ v0 (at x0 v0)) 1)))
+public/lf250	cold	98	c098	sound	346054	361101	1304	0	0	0	0	0	0	5	15	90	select	tabulate	238624	0	1	22386	112	0	0	4	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ v0 (at x0 v0)) 1)))
+public/lf250	cold	99	c099	unsolved	3000000	3000000	7547	0	0	0	559	559	6295	59	118	1252	off	nil	2398645	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	99	c099	unsolved	3000000	3000000	27564	0	0	0	259	259	2939	59	118	1252	select	nil	1844420	0	4	557573	1304	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	100	c100	sound	106834	115428	258	0	0	0	0	0	0	12	36	258	off	tabulate	53526	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ (- (length x0) v0) -1))))
+public/lf250	cold	100	c100	sound	726876	761037	1082	0	0	0	0	0	0	12	36	258	select	tabulate	365308	0	2	18829	68	0	0	8	0	2	0	0	0	0	0	0	0	0	1	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/lf250	cold	101	c101	unsolved	3000000	3000000	564	0	0	0	0	0	0	24	72	564	off	nil	2169443	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	101	c101	unsolved	3000000	3000000	17985	0	0	0	0	0	0	28	84	633	select	nil	1881899	0	5	387620	1075	0	0	15	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	102	c102	sound	24	432	0	0	0	0	0	0	0	0	0	0	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	cold	102	c102	sound	25	433	0	0	0	0	0	0	0	0	0	0	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/lf250	cold	103	c103	sound	241	1274	0	0	0	0	0	0	0	0	0	0	off	tabulate	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	cold	103	c103	sound	245	1278	0	0	0	0	0	0	0	0	0	0	select	tabulate	8	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (length x0)))
+public/lf250	cold	104	c104	unsolved	3000000	3000000	8758	0	0	0	490	490	5823	114	228	2935	off	nil	2298955	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	104	c104	sound	1206810	1218464	8248	0	0	0	177	177	2090	61	122	1590	select	tabulate	826688	1221	3	123126	280	1	1	11	0	1	0	0	1	0	1	4638	0	0	1	(tabulate 1 (lambda (v0) (fold (at x0 v0) (lambda (v1 v2) (if (< v2 v1) v1 v2)) x0)))
+public/lf250	cold	105	c105	unsolved	3000000	3000000	2082	0	0	0	0	0	0	60	180	2082	off	nil	1635074	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	105	c105	unsolved	3000000	3000000	33223	0	0	0	0	0	0	56	168	1938	select	nil	1336503	0	10	761648	1653	0	0	45	0	6	0	0	0	0	0	0	0	0	5	none
+public/lf250	cold	106	c106	unsolved	3000000	3000000	846	0	0	0	0	0	0	36	108	846	off	nil	1495138	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	106	c106	unsolved	3000000	3000000	23531	0	0	0	0	0	0	35	105	810	select	nil	1290480	0	6	576911	1191	0	0	34	0	5	0	0	0	0	0	0	0	0	3	none
+public/lf250	cold	107	c107	unsolved	3000000	3000000	4066	0	0	0	186	186	2344	59	118	1722	off	nil	2380195	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	107	c107	unsolved	3000000	3000000	18948	0	0	0	42	42	644	59	118	1722	select	nil	2029947	0	4	351940	735	0	0	6	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	108	c108	sound	192334	195562	190	0	0	0	0	0	0	7	13	190	off	tabulate	130549	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+public/lf250	cold	108	c108	sound	79309	82537	208	0	0	0	0	0	0	4	8	56	select	tabulate	70168	69	1	4777	9	1	1	2	0	0	0	0	0	0	1	1838	0	0	0	(tabulate 1 (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 v2)) x0)))
+public/lf250	cold	109	c109	sound	295497	298695	552	0	0	0	0	0	0	22	44	552	off	tabulate	193818	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+public/lf250	cold	109	c109	sound	52417	55615	424	0	0	0	0	0	0	4	8	56	select	tabulate	40144	69	1	6501	29	1	1	2	0	0	0	0	0	0	1	1263	0	0	0	(tabulate 1 (lambda (v0) (fold 1 (lambda (v1 v2) (* v1 v2)) x0)))
+public/lf250	cold	110	c110	unsolved	3000000	3000000	2239	0	0	0	0	0	0	99	287	2239	off	nil	1848194	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	110	c110	unsolved	3000000	3000000	25323	0	0	0	0	0	0	98	284	2128	select	nil	1392527	0	18	534209	1396	0	0	73	0	12	0	0	0	0	0	0	0	0	8	none
+public/lf250	cold	111	c111	unsolved	3000000	3000000	3253	0	0	0	0	0	0	120	240	3253	off	nil	2198126	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	111	c111	sound	3000000	3065489	14452	0	0	0	0	0	0	74	159	2076	select	tabulate	2224931	2338	6	252461	575	2	2	22	0	2	0	0	2	0	2	13741	0	0	2	(tabulate (fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0) (lambda (v0) (fold (at x0 0) (lambda (v1 v2) (if (< v2 v1) v1 v2)) x0)))
+public/lf250	cold	112	c112	sound	2217	22955	0	0	0	0	0	0	0	0	0	0	off	tabulate	1216	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 (+ (length x0) -1)) (lambda (v0) (+ v0 1)))
+public/lf250	cold	112	c112	sound	2222	22960	0	0	0	0	0	0	0	0	0	0	select	tabulate	1216	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 (+ (length x0) -1)) (lambda (v0) (+ v0 1)))
+public/lf250	cold	113	c113	unsolved	3000000	3000000	9242	0	0	0	472	472	7012	57	114	2230	off	nil	2471032	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	113	c113	unsolved	3000000	3000000	21201	0	0	0	226	226	3347	57	114	2230	select	nil	2123507	0	4	351182	581	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	114	c114	sound	1044702	1052909	1032	0	0	0	0	0	0	38	112	1032	off	tabulate	670990	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ (length x0) -1)))))
+public/lf250	cold	114	c114	sound	1045280	1053487	2217	0	0	0	0	0	0	36	106	960	select	tabulate	668701	0	6	38401	107	0	0	20	0	4	0	0	0	0	0	0	0	0	3	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ (length x0) -1)))))
+public/lf250	cold	115	c115	unsolved	3000000	3000000	32339	0	0	0	0	0	0	1018	2036	32339	off	nil	2444322	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	115	c115	unsolved	3000000	3000000	44437	0	0	0	0	0	0	380	760	10441	select	nil	1649696	0	1	816522	1638	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	116	c116	sound	1106462	1222664	1731	0	0	0	0	0	0	71	190	1731	off	tabulate	819364	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) (try (mod (- 0 1) (length x0)) 0)) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) (try (mod (- 0 1) (length x0)) 0))))) (at x0 (+ (- (length x0) v0) -1)))))
+public/lf250	cold	116	c116	sound	1134591	1250793	5126	0	0	0	0	0	0	77	200	1785	select	tabulate	789878	0	9	83288	245	0	0	34	0	7	0	0	0	0	0	0	0	0	4	(tabulate (+ (length x0) (try (mod (- 0 1) (length x0)) 0)) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) (try (mod (- 0 1) (length x0)) 0))))) (at x0 (+ (- (length x0) v0) -1)))))
+public/lf250	cold	117	c117	unsolved	3000000	3000000	564	0	0	0	0	0	0	24	72	564	off	nil	1529694	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	117	c117	unsolved	3000000	3000000	17964	0	0	0	0	0	0	22	66	492	select	nil	1278679	0	4	491710	933	0	0	26	0	2	0	0	0	0	0	0	0	0	2	none
+public/lf250	cold	118	c118	unsolved	3000000	3000000	324	0	0	0	0	0	0	12	36	324	off	nil	1504851	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	118	c118	unsolved	3000000	3000000	18477	0	0	0	0	0	0	11	33	288	select	nil	1230517	0	2	443873	898	0	0	14	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	119	c119	unsolved	3000000	3000000	1973	0	0	0	0	0	0	81	162	1973	off	nil	1822256	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	119	c119	unsolved	3000000	3000000	13496	0	0	0	0	0	0	81	162	1973	select	nil	1545341	0	1	284689	641	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	120	c120	sound	1641	2677	0	0	0	0	0	0	0	0	0	0	off	tabulate	64	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/lf250	cold	120	c120	sound	1649	2685	0	0	0	0	0	0	0	0	0	0	select	tabulate	64	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/lf250	cold	121	c121	sound	3263	4726	0	0	0	0	0	0	0	0	0	0	off	tabulate	1013	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ (length x0) -1))))
+public/lf250	cold	121	c121	sound	3281	4744	0	0	0	0	0	0	0	0	0	0	select	tabulate	1020	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ (length x0) -1))))
+public/lf250	cold	122	c122	sound	152807	154270	848	0	0	0	44	44	616	13	26	232	off	tabulate	124076	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ (length x0) -2))))
+public/lf250	cold	122	c122	sound	152582	154045	784	0	0	0	44	44	616	10	20	160	select	tabulate	123063	0	3	846	1	0	0	2	0	2	0	0	1	0	0	0	0	0	1	(tabulate 1 (lambda (v0) (at x0 (+ (length x0) -2))))
+public/lf250	cold	123	c123	sound	186272	186398	878	0	0	0	44	44	598	15	30	280	off	tabulate	146268	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (length x0) 1)) -1))))
+public/lf250	cold	123	c123	sound	194221	194347	1147	0	0	0	44	44	598	14	28	256	select	tabulate	143993	0	3	10466	28	0	0	8	0	2	0	0	1	0	0	0	0	0	1	(tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (length x0) 1)) -1))))
+public/lf250	cold	124	c124	sound	673535	673678	5145	0	0	0	294	294	3311	83	166	1834	off	tabulate	589344	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (at x0 v0) 1)) -1))))
+public/lf250	cold	124	c124	sound	814029	814172	7979	0	0	0	294	294	3311	101	202	2365	select	tabulate	676851	0	3	52442	149	0	0	10	0	2	0	0	1	0	0	0	0	0	1	(tabulate 1 (lambda (v0) (at x0 (+ (at x0 (- (at x0 v0) 1)) -1))))
+public/lf250	cold	125	c125	unsolved	3000000	3000000	6449	0	0	0	271	271	4229	59	118	2220	off	nil	2367706	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	125	c125	unsolved	3000000	3000000	17845	0	0	0	271	271	4229	59	118	2220	select	nil	2091494	0	4	276204	438	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	126	c126	sound	3765	12275	0	0	0	0	0	0	0	0	0	0	off	aligned	244	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/lf250	cold	126	c126	sound	3773	12283	0	0	0	0	0	0	0	0	0	0	select	aligned	244	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/lf250	cold	127	c127	sound	2745	6239	0	0	0	0	0	0	0	0	0	0	off	tabulate	612	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	127	c127	sound	2753	6247	0	0	0	0	0	0	0	0	0	0	select	tabulate	612	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/lf250	cold	128	c128	unsolved	3000000	3000000	372	0	0	0	0	0	0	12	36	372	off	nil	1559344	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	128	c128	unsolved	3000000	3000000	19900	0	0	0	0	0	0	10	30	288	select	nil	1555350	0	2	489410	883	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	129	c129	sound	2571812	2576718	4528	0	0	0	48	48	734	113	312	3794	off	tabulate	2151792	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	129	c129	sound	3000000	3004906	14556	0	0	0	48	48	734	96	257	2996	select	tabulate	2324181	0	10	254903	634	0	0	35	0	6	0	0	3	0	0	0	0	0	3	(tabulate (+ (- (at x0 1) (at x0 0)) 1) (lambda (v0) (at x0 (+ (+ v0 (at x0 0)) 1))))
+public/lf250	cold	130	c130	sound	14031	26996	393	0	0	0	6	6	138	6	18	255	off	tabulate	10451	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	130	c130	sound	14057	27022	345	0	0	0	6	6	138	5	15	207	select	tabulate	9812	0	1	434	0	0	0	0	0	1	0	0	0	0	0	0	0	0	1	(tabulate (at x0 0) (lambda (v0) (at x0 (+ v0 1))))
+public/lf250	cold	131	c131	unsolved	3000000	3000000	8252	0	0	0	579	579	6803	59	118	1449	off	nil	2339445	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	131	c131	unsolved	3000000	3000000	23511	0	0	0	579	579	6803	4	8	56	select	nil	1993322	0	4	375980	871	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	132	c132	sound	542346	558741	1131	0	0	0	54	54	765	12	36	366	off	tabulate	486919	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/lf250	cold	132	c132	sound	284198	385983	2199	0	0	0	54	54	765	12	36	366	select	aligned	212118	0	3	27171	78	0	0	8	0	2	0	0	1	0	0	0	0	0	1	(gather x0 (where (length x0) (lambda (v0) (if (= v0 (+ 1 1)) (< v0 v0) (< 0 1)))))
+public/lf250	cold	133	c133	unsolved	3000000	3000000	1702	0	0	0	49	49	764	30	90	938	off	nil	2000900	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	133	c133	unsolved	3000000	3000000	29601	0	0	0	49	49	764	26	78	770	select	nil	1639811	0	6	678682	1209	0	0	23	0	2	0	0	1	0	0	0	0	0	3	none
+public/lf250	cold	134	c134	unsolved	3000000	3000000	7489	0	0	0	50	50	694	233	478	6795	off	nil	1852242	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	134	c134	unsolved	3000000	3000000	48214	0	0	0	50	50	694	309	629	9093	select	nil	1587354	0	6	784463	1969	0	0	18	0	2	0	0	3	0	0	0	0	0	1	none
+public/lf250	cold	135	c135	unsolved	3000000	3000000	2309	0	0	0	88	88	1253	42	126	1056	off	nil	2004941	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	135	c135	unsolved	3000000	3000000	22275	0	0	0	88	88	1253	30	90	714	select	nil	1740669	0	7	444763	1140	0	0	34	0	0	0	0	1	0	0	0	0	0	3	none
+public/lf250	cold	136	c136	unsolved	3000000	3000000	933	0	0	0	45	45	651	12	36	282	off	nil	2108098	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	136	c136	unsolved	3000000	3000000	15007	0	0	0	45	45	651	10	30	210	select	nil	1882759	0	3	436774	725	0	0	15	0	0	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	137	c137	unsolved	3000000	3000000	8973	0	0	0	620	620	7326	59	118	1647	off	nil	2323802	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	137	c137	unsolved	3000000	3000000	26530	0	0	0	620	620	7326	4	8	56	select	nil	1997840	0	4	359661	929	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	138	c138	sound	3000000	3063343	37956	0	0	0	399	399	4691	1039	2078	33265	off	aligned	2612425	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< v0 v0) (< 0 v0)))))
+public/lf250	cold	138	c138	sound	3000000	3063343	38632	0	0	0	399	399	4691	493	986	12941	select	aligned	2172181	0	4	460560	1022	0	0	6	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= (at x0 v0) (at x0 0)) (< v0 v0) (< 0 v0)))))
+public/lf250	cold	139	c139	unsolved	3000000	3000000	8195	0	0	0	557	557	6648	59	118	1547	off	nil	2407792	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	139	c139	unsolved	3000000	3000000	19525	0	0	0	257	257	3136	4	8	74	select	nil	2097954	0	4	314815	842	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	140	c140	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	1946461	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	140	c140	unsolved	3000000	3000000	9484	0	0	0	0	0	0	5	15	105	select	nil	1747569	0	1	198921	560	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	141	c141	unsolved	3000000	3000000	366	0	0	0	0	0	0	12	36	366	off	nil	2117509	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	141	c141	unsolved	3000000	3000000	28462	0	0	0	0	0	0	10	30	270	select	nil	1653769	0	2	547628	1189	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	142	c142	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	2391773	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	142	c142	unsolved	3000000	3000000	16113	0	0	0	0	0	0	6	18	141	select	nil	2051776	0	1	433685	884	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	143	c143	unsolved	3000000	3000000	366	0	0	0	0	0	0	12	36	366	off	nil	1436687	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	143	c143	unsolved	3000000	3000000	29213	0	0	0	0	0	0	11	33	330	select	nil	1288006	0	2	640743	1393	0	0	13	0	1	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	144	c144	unsolved	3000000	3000000	423	0	0	0	0	0	0	18	54	423	off	nil	2027794	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	144	c144	unsolved	3000000	3000000	17577	0	0	0	0	0	0	17	51	387	select	nil	1781123	0	3	357936	1020	0	0	13	0	2	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	145	c145	sound	2148	5865	101	6	6	101	0	0	0	0	0	0	off	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/lf250	cold	145	c145	sound	2157	5874	101	6	6	101	0	0	0	0	0	0	select	tabulate	560	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/lf250	cold	146	c146	unsolved	3000000	3000000	423	0	0	0	0	0	0	18	54	423	off	nil	2201308	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	146	c146	unsolved	3000000	3000000	15269	0	0	0	0	0	0	17	51	387	select	nil	1866358	0	3	338310	983	0	0	13	0	2	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	147	c147	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	2366174	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	147	c147	unsolved	3000000	3000000	13728	0	0	0	0	0	0	6	18	141	select	nil	2104319	0	1	342275	756	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	148	c148	unsolved	3000000	3000000	397	0	0	0	0	0	0	15	36	397	off	nil	1782032	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	148	c148	unsolved	3000000	3000000	18826	0	0	0	0	0	0	9	23	210	select	nil	1642789	67	2	308047	947	1	1	7	0	0	0	0	0	0	1	1292	0	0	0	none
+public/lf250	cold	149	c149	sound	1865021	1884420	12683	0	0	0	0	0	0	338	1002	12683	off	tabulate	1425432	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 0) (at x0 (+ v0 1)))))
+public/lf250	cold	149	c149	sound	2564980	2584379	29236	0	0	0	0	0	0	365	1085	13631	select	tabulate	1812871	0	3	347517	917	0	0	11	0	3	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 0) (at x0 (+ v0 1)))))
+public/lf250	cold	150	c150	unsolved	3000000	3000000	78767	0	0	0	0	0	0	2403	4806	78767	off	nil	2487294	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	150	c150	unsolved	3000000	3000000	59762	0	0	0	0	0	0	1073	2146	33125	select	nil	1872766	0	1	660168	1346	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	151	c151	unsolved	3000000	3000000	2570	0	0	0	0	0	0	51	145	2570	off	nil	1923064	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	151	c151	unsolved	3000000	3000000	60023	0	0	0	0	0	0	15	41	428	select	nil	1317693	71	3	982421	2363	1	1	15	0	1	0	0	0	0	1	1268	0	0	1	none
+public/lf250	cold	152	c152	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	2159576	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	152	c152	unsolved	3000000	3000000	13541	0	0	0	0	0	0	6	18	141	select	nil	1834720	0	1	324849	778	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	153	c153	unsolved	3000000	3000000	26724	0	0	0	0	0	0	838	1676	26724	off	nil	2343551	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	153	c153	unsolved	3000000	3000000	32026	0	0	0	0	0	0	59	118	1560	select	nil	1718802	0	3	682759	1424	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	154	c154	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	1935534	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	154	c154	unsolved	3000000	3000000	12457	0	0	0	0	0	0	5	15	120	select	nil	1932952	0	1	256463	645	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	155	c155	sound	405541	431984	942	0	0	0	0	0	0	21	63	942	off	tabulate	355662	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (* (+ v0 1) (at x0 v0))))
+public/lf250	cold	155	c155	sound	345729	372172	3602	0	0	0	0	0	0	15	45	606	select	tabulate	238719	0	1	57471	164	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (* (+ v0 1) (at x0 v0))))
+public/lf250	cold	156	c156	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	2293789	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	156	c156	unsolved	3000000	3000000	10808	0	0	0	0	0	0	5	15	120	select	nil	2096753	0	1	240289	569	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	157	c157	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	2254600	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	157	c157	unsolved	3000000	3000000	11450	0	0	0	0	0	0	5	15	120	select	nil	2057878	0	1	246795	592	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	158	c158	unsolved	3000000	3000000	194	0	0	0	0	0	0	6	18	194	off	nil	2424879	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	158	c158	unsolved	3000000	3000000	18810	0	0	0	0	0	0	5	15	152	select	nil	2162560	0	1	340258	816	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	159	c159	unsolved	2003231	2003231	50138	18494	18494	47914	0	0	0	57	114	2224	off	nil	1367676	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	159	c159	unsolved	3000000	3000000	36978	1002	1002	2636	0	0	0	9	23	430	select	nil	1768034	1215	4	486603	943	1	1	12	0	0	0	0	2	0	1	3423	0	0	1	none
+public/lf250	cold	160	c160	sound	71785	78388	364	1	1	202	0	0	0	6	18	162	off	scan	50201	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- 0 v1) 99)) x0)
+public/lf250	cold	160	c160	sound	69349	75952	788	1	1	202	0	0	0	6	18	162	select	scan	40104	0	1	9204	36	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- 0 v1) 99)) x0)
+public/lf250	cold	161	c161	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	2344031	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	161	c161	unsolved	3000000	3000000	10025	0	0	0	0	0	0	5	15	120	select	nil	2154547	0	1	232294	545	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	162	c162	sound	1240811	1257634	422	1	1	260	0	0	0	6	18	162	off	scan	899896	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (+ v1 v1)) 7)) x0)
+public/lf250	cold	162	c162	sound	1488781	1505604	8853	1	1	260	0	0	0	5	15	120	select	scan	897215	0	1	177504	475	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (+ v1 v1)) 7)) x0)
+public/lf250	cold	163	c163	sound	31891	36233	256	1	1	115	0	0	0	6	18	141	off	scan	19080	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -10)) x0)
+public/lf250	cold	163	c163	sound	33153	37495	481	1	1	115	0	0	0	6	18	141	select	scan	16119	0	1	4711	23	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -10)) x0)
+public/lf250	cold	164	c164	unsolved	3000000	3000000	162	0	0	0	0	0	0	6	18	162	off	nil	1937254	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	164	c164	unsolved	3000000	3000000	9850	0	0	0	0	0	0	5	15	120	select	nil	1918504	0	1	217074	534	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	165	c165	unsolved	3000000	3000000	51256	0	0	0	0	0	0	1045	2090	51256	off	nil	2541907	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	165	c165	unsolved	3000000	3000000	47305	0	0	0	0	0	0	635	1270	28034	select	nil	1996834	0	3	568289	638	0	0	5	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	166	c166	unsolved	3000000	3000000	59307	0	0	0	0	0	0	1609	3218	59307	off	nil	2567739	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	166	c166	unsolved	3000000	3000000	53530	0	0	0	0	0	0	653	1306	21132	select	nil	1848676	0	3	757267	1417	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	167	c167	unsolved	3000000	3000000	8772	0	0	0	546	546	7094	59	118	1678	off	nil	2463666	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	167	c167	unsolved	3000000	3000000	24187	0	0	0	232	232	3064	4	8	64	select	nil	1997115	0	4	472187	912	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	168	c168	sound	1776708	1866582	169	0	0	0	0	0	0	6	18	169	off	tabulate	1576329	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 9) (lambda (v0) (if (< v0 (- (length x0) 1)) (+ v0 1) (+ v0 (+ 1 1)))))
+public/lf250	cold	168	c168	sound	1918440	2008314	4735	0	0	0	0	0	0	6	18	169	select	tabulate	1620848	0	1	102465	280	0	0	4	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 9) (lambda (v0) (if (< v0 (- (length x0) 1)) (+ v0 1) (+ v0 (+ 1 1)))))
+public/lf250	cold	169	c169	unsolved	3000000	3000000	5942	0	0	0	198	198	2578	118	236	3364	off	nil	2378272	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	169	c169	unsolved	3000000	3000000	16770	0	0	0	198	198	2578	8	16	128	select	nil	1988962	0	3	433172	632	0	0	15	0	0	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	170	c170	sound	258796	279182	1122	0	0	0	48	48	734	12	36	388	off	tabulate	201757	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (- (* v0 (length x0)) v0))))
+public/lf250	cold	170	c170	sound	281554	301940	1610	0	0	0	48	48	734	11	33	346	select	tabulate	208778	0	3	11252	41	0	0	7	0	1	0	0	1	0	0	0	0	0	1	(tabulate (+ 1 1) (lambda (v0) (at x0 (- (* v0 (length x0)) v0))))
+public/lf250	cold	171	c171	sound	3573	12742	140	1	1	140	0	0	0	0	0	0	off	scan	622	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/lf250	cold	171	c171	sound	3580	12749	140	1	1	140	0	0	0	0	0	0	select	scan	622	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/lf250	cold	172	c172	sound	1919	7960	94	2	2	94	0	0	0	0	0	0	off	scan	50	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/lf250	cold	172	c172	sound	1926	7967	94	2	2	94	0	0	0	0	0	0	select	scan	50	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/lf250	cold	173	c173	sound	103053	109740	680	1	1	196	0	0	0	12	36	484	off	scan	53973	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/lf250	cold	173	c173	sound	114738	121425	1356	1	1	196	0	0	0	11	33	442	select	scan	51888	0	2	12502	41	0	0	5	0	1	0	0	0	0	0	0	0	0	1	(scan 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/lf250	cold	174	c174	unsolved	3000000	3000000	2604	0	0	0	50	50	776	59	118	1828	off	nil	2433583	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	174	c174	unsolved	3000000	3000000	21626	0	0	0	50	50	776	4	8	64	select	nil	2026277	0	4	430491	892	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	175	c175	unsolved	3000000	3000000	5268	0	0	0	273	273	3588	59	118	1680	off	nil	2365700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	175	c175	unsolved	3000000	3000000	21530	0	0	0	273	273	3588	4	8	64	select	nil	1917517	0	4	449825	798	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	176	c176	sound	2244061	2274020	3792	0	0	0	0	0	0	99	297	3792	off	tabulate	1842519	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (+ (at x0 v0) (at x0 (+ v0 1)))))
+public/lf250	cold	176	c176	unsolved	3000000	3000000	21228	0	0	0	0	0	0	68	204	2230	select	nil	2194185	0	2	449318	990	0	0	9	0	2	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	177	c177	unsolved	3000000	3000000	2527	0	0	0	0	0	0	89	267	2527	off	nil	1637515	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	177	c177	unsolved	3000000	3000000	30772	0	0	0	0	0	0	86	258	2344	select	nil	1508266	0	16	690708	1625	0	0	58	0	9	0	0	0	0	0	0	0	0	7	none
+public/lf250	cold	178	c178	unsolved	3000000	3000000	8682	0	0	0	500	500	6684	59	118	1998	off	nil	2335867	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	178	c178	unsolved	3000000	3000000	22070	0	0	0	352	352	4949	59	118	1998	select	nil	2116522	0	4	365692	672	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	179	c179	unsolved	3000000	3000000	324	0	0	0	0	0	0	12	36	324	off	nil	1670376	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	179	c179	unsolved	3000000	3000000	17417	0	0	0	0	0	0	10	30	240	select	nil	1225516	0	2	518543	772	0	0	15	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	180	c180	unsolved	3000000	3000000	348	0	0	0	0	0	0	12	36	348	off	nil	1617817	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	180	c180	unsolved	3000000	3000000	14570	0	0	0	0	0	0	10	30	264	select	nil	1267049	0	2	405667	694	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	181	c181	unsolved	3000000	3000000	776	0	0	0	0	0	0	24	72	776	off	nil	1592048	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	181	c181	unsolved	3000000	3000000	29400	0	0	0	0	0	0	21	63	650	select	nil	1230059	0	4	643420	1254	0	0	23	0	1	0	0	0	0	0	0	0	0	2	none
+public/lf250	cold	182	c182	sound	2189703	2201411	4746	0	0	0	228	228	3846	24	72	900	off	tabulate	1751669	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ (+ v0 (+ v0 v0)) 2))))
+public/lf250	cold	182	c182	sound	2217097	2228805	5699	0	0	0	228	228	3846	27	77	928	select	tabulate	1758461	0	6	27975	59	0	0	13	0	4	0	0	1	0	0	0	0	0	2	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ (+ v0 (+ v0 v0)) 2))))
+public/lf250	cold	183	c183	unsolved	3000000	3000000	2188	0	0	0	0	0	0	57	114	2188	off	nil	2391128	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	183	c183	unsolved	3000000	3000000	17081	0	0	0	0	0	0	57	114	2188	select	nil	2108802	0	4	282318	553	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	184	c184	unsolved	3000000	3000000	7935	0	0	0	517	517	6365	59	118	1570	off	aligned	2498883	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	184	c184	unsolved	3000000	3000000	22885	0	0	0	375	375	4764	4	8	64	select	nil	2097600	0	4	405008	833	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	185	c185	unsolved	3000000	3000000	1713	0	0	0	0	0	0	49	147	1713	off	nil	2325445	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	185	c185	unsolved	3000000	3000000	24994	0	0	0	0	0	0	46	138	1554	select	nil	1942545	0	8	497633	1360	0	0	26	0	6	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	186	c186	sound	695368	708721	2821	0	0	0	26	26	584	59	118	2237	off	aligned	491739	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+public/lf250	cold	186	c186	sound	765419	778772	8631	0	0	0	26	26	584	59	118	2237	select	aligned	437865	0	4	131093	252	0	0	4	0	1	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+public/lf250	cold	187	c187	sound	1052318	1064882	772	0	0	0	0	0	0	32	88	772	off	tabulate	754669	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (+ (length x0) (length x0)) 1) (lambda (v0) (try (at x0 (mod v0 (+ (length x0) 1))) 0)))
+public/lf250	cold	187	c187	sound	1057500	1070064	6391	0	0	0	0	0	0	31	84	724	select	tabulate	673754	0	5	98994	417	0	0	12	0	3	0	0	0	0	0	0	0	0	0	(tabulate (+ (+ (length x0) (length x0)) 1) (lambda (v0) (try (at x0 (mod v0 (+ (length x0) 1))) 0)))
+public/lf250	cold	188	c188	unsolved	3000000	3000000	197	0	0	0	0	0	0	6	18	197	off	nil	1939153	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	188	c188	unsolved	3000000	3000000	15022	0	0	0	0	0	0	5	15	161	select	nil	1634721	0	1	304461	799	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	189	c189	unsolved	2389801	2389801	15483	0	0	0	0	0	0	576	1152	15483	off	nil	1800612	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	189	c189	unsolved	3000000	3000000	45486	0	0	0	0	0	0	696	1392	20553	select	nil	1864913	0	1	540826	1248	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	190	c190	unsolved	3000000	3000000	56166	0	0	0	0	0	0	1724	3448	56166	off	nil	2417647	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	190	c190	unsolved	3000000	3000000	43663	0	0	0	0	0	0	730	1460	21179	select	nil	1868449	0	1	584183	1151	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	191	c191	unsolved	3000000	3000000	11428	0	0	0	0	0	0	509	1018	11428	off	nil	2226988	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	191	c191	unsolved	3000000	3000000	33424	0	0	0	0	0	0	61	122	1455	select	nil	1767487	0	1	712664	1600	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	192	c192	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	1963700	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	192	c192	unsolved	3000000	3000000	11378	0	0	0	0	0	0	6	18	141	select	nil	1703044	0	1	260649	673	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	193	c193	unsolved	3000000	3000000	1350	0	0	0	0	0	0	36	108	1350	off	nil	1833367	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	193	c193	unsolved	3000000	3000000	29219	0	0	0	0	0	0	30	90	990	select	nil	1357913	0	6	649496	1089	0	0	34	0	0	0	0	0	0	0	0	0	0	3	none
+public/lf250	cold	194	c194	sound	1056195	1066994	354	0	0	0	0	0	0	12	36	354	off	tabulate	696764	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 2) (lambda (v0) (try (at x0 (- (length x0) v0)) (length x0))))
+public/lf250	cold	194	c194	sound	1055688	1066487	2850	0	0	0	0	0	0	11	33	282	select	tabulate	645004	0	2	57480	170	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 2) (lambda (v0) (try (at x0 (- (length x0) v0)) (length x0))))
+public/lf250	cold	195	c195	unsolved	3000000	3000000	338	0	0	0	0	0	0	12	36	338	off	nil	2429095	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	195	c195	unsolved	3000000	3000000	19184	0	0	0	0	0	0	11	33	302	select	nil	2109438	0	2	346159	1045	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	196	c196	unsolved	3000000	3000000	846	0	0	0	0	0	0	36	108	846	off	nil	2286466	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	196	c196	unsolved	3000000	3000000	25313	0	0	0	0	0	0	35	105	810	select	nil	1731623	0	6	592531	1505	0	0	20	0	5	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	197	c197	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	2013548	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	197	c197	unsolved	3000000	3000000	16080	0	0	0	0	0	0	6	18	141	select	nil	1960769	0	1	419205	852	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	198	c198	unsolved	3000000	3000000	47039	0	0	0	0	0	0	1031	2062	47039	off	nil	2534425	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	198	c198	unsolved	3000000	3000000	47050	0	0	0	0	0	0	628	1256	25303	select	nil	2035077	0	3	521078	770	0	0	5	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	199	c199	unsolved	3000000	3000000	169	0	0	0	0	0	0	6	18	169	off	nil	2379500	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	199	c199	unsolved	3000000	3000000	12998	0	0	0	0	0	0	6	18	169	select	nil	2143224	0	1	309976	755	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	200	c200	unsolved	3000000	3000000	197	0	0	0	0	0	0	6	18	197	off	nil	1886096	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	200	c200	unsolved	3000000	3000000	15540	0	0	0	0	0	0	5	15	161	select	nil	1590166	0	1	295959	829	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	201	c201	unsolved	3000000	3000000	1842	0	0	0	0	0	0	86	220	1842	off	nil	1896753	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	201	c201	unsolved	3000000	3000000	20885	0	0	0	0	0	0	52	146	1072	select	nil	1561987	0	10	525198	1175	0	0	54	0	4	0	0	0	0	0	0	0	0	5	none
+public/lf250	cold	202	c202	unsolved	2113012	2113012	14701	0	0	0	0	0	0	561	1122	14701	off	nil	1683010	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	202	c202	unsolved	2139969	2139969	25070	0	0	0	0	0	0	4	8	56	select	nil	1071186	0	3	653420	1241	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	203	c203	unsolved	3000000	3000000	380	0	0	0	0	0	0	12	36	380	off	nil	1913636	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	203	c203	unsolved	3000000	3000000	25821	0	0	0	0	0	0	11	33	344	select	nil	1718542	0	2	426222	1232	0	0	9	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	204	c204	sound	2555032	2629139	6398	0	0	0	564	564	6318	5	10	80	off	aligned	2360006	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (try (at x0 (+ v0 1)) v0) 1))))
+public/lf250	cold	204	c204	sound	2573340	2647447	7574	0	0	0	564	564	6318	4	8	56	select	aligned	2359740	0	4	18590	83	0	0	4	0	0	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (try (at x0 (+ v0 1)) v0) 1))))
+public/lf250	cold	205	c205	unsolved	3000000	3000000	16616	0	0	0	0	0	0	504	1008	16616	off	nil	2572100	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	205	c205	unsolved	3000000	3000000	22527	0	0	0	0	0	0	276	552	10260	select	nil	2291048	0	1	287404	570	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	206	c206	unsolved	3000000	3000000	5653	0	0	0	292	292	3939	59	118	1714	off	nil	2299995	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	206	c206	unsolved	3000000	3000000	24879	0	0	0	292	292	3939	59	118	1714	select	nil	2014285	0	4	451424	843	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	207	c207	unsolved	3000000	3000000	564	0	0	0	0	0	0	24	72	564	off	nil	1993195	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	207	c207	unsolved	3000000	3000000	17547	0	0	0	0	0	0	23	69	528	select	nil	1801400	0	4	382126	1124	0	0	17	0	3	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	208	c208	unsolved	3000000	3000000	1497	0	0	0	54	54	1059	12	36	438	off	nil	1605886	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	208	c208	unsolved	3000000	3000000	34030	0	0	0	54	54	1059	10	30	330	select	nil	1533744	0	3	663738	1200	0	0	14	0	0	0	0	1	0	0	0	0	0	1	none
+public/lf250	cold	209	c209	unsolved	3000000	3000000	423	0	0	0	0	0	0	18	54	423	off	nil	2352351	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	209	c209	unsolved	3000000	3000000	16733	0	0	0	0	0	0	17	51	387	select	nil	2137949	0	3	340873	1003	0	0	13	0	2	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	210	c210	unsolved	2355669	2355669	17674	0	0	0	0	0	0	574	1148	17674	off	nil	1875314	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	210	c210	unsolved	3000000	3000000	48918	0	0	0	0	0	0	512	1024	15779	select	nil	1846932	0	1	674606	1400	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	211	c211	unsolved	3000000	3000000	348	0	0	0	0	0	0	12	36	348	off	nil	1949028	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	211	c211	unsolved	3000000	3000000	17443	0	0	0	0	0	0	10	30	264	select	nil	1545770	0	2	449650	845	0	0	14	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	212	c212	unsolved	3000000	3000000	177	0	0	0	0	0	0	6	18	177	off	nil	2360995	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	212	c212	unsolved	3000000	3000000	16318	0	0	0	0	0	0	6	18	177	select	nil	2096169	0	1	349761	801	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	213	c213	unsolved	3000000	3000000	3274	0	0	0	0	0	0	107	321	3274	off	nil	1654908	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	213	c213	unsolved	3000000	3000000	36746	0	0	0	0	0	0	99	297	2986	select	nil	1344121	0	18	791966	1770	0	0	60	0	12	0	0	0	0	0	0	0	0	9	none
+public/lf250	cold	214	c214	sound	418587	485764	535	0	0	0	6	6	123	12	36	412	off	aligned	324405	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 (at x0 0)) (< v0 1) (< 0 v0)))))
+public/lf250	cold	214	c214	sound	426239	493416	4136	0	0	0	6	6	123	10	30	328	select	aligned	299463	0	3	47246	146	0	0	10	0	0	0	0	1	0	0	0	0	0	1	(gather x0 (where (length x0) (lambda (v0) (if (= v0 (at x0 0)) (< v0 1) (< 0 v0)))))
+public/lf250	cold	215	c215	sound	2535578	2584753	141	0	0	0	0	0	0	6	18	141	off	tabulate	2069543	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (if (= v0 (- (at x0 0) 1)) (length x0) (at x0 (+ v0 1)))))
+public/lf250	cold	215	c215	sound	2912120	2961295	19503	0	0	0	0	0	0	6	18	141	select	tabulate	2025161	0	1	421442	1063	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (if (= v0 (- (at x0 0) 1)) (length x0) (at x0 (+ v0 1)))))
+public/lf250	cold	216	c216	unsolved	3000000	3000000	282	0	0	0	0	0	0	12	36	282	off	nil	1844613	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	216	c216	unsolved	3000000	3000000	14578	0	0	0	0	0	0	10	30	210	select	nil	1512629	0	2	419132	774	0	0	15	0	0	0	0	0	0	0	0	0	0	1	none
+public/lf250	cold	217	c217	unsolved	3000000	3000000	846	0	0	0	0	0	0	36	108	846	off	nil	1558376	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	217	c217	unsolved	3000000	3000000	23964	0	0	0	0	0	0	34	102	774	select	nil	1293811	0	6	600649	1206	0	0	37	0	4	0	0	0	0	0	0	0	0	3	none
+public/lf250	cold	218	c218	unsolved	3000000	3000000	6486	0	0	0	278	278	4298	59	118	2188	off	nil	2346353	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	218	c218	unsolved	3000000	3000000	24330	0	0	0	278	278	4298	59	118	2188	select	nil	2011290	0	4	470151	640	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	219	c219	unsolved	3000000	3000000	3343	0	0	0	51	51	889	70	200	2454	off	nil	1853333	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	219	c219	unsolved	3000000	3000000	41055	0	0	0	51	51	889	67	191	2310	select	nil	1280389	0	12	899796	1665	0	0	47	0	8	0	0	1	0	0	0	0	0	5	none
+public/lf250	cold	220	c220	unsolved	3000000	3000000	423	0	0	0	0	0	0	18	54	423	off	nil	2063520	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	220	c220	unsolved	3000000	3000000	16754	0	0	0	0	0	0	17	51	387	select	nil	1912040	0	3	342024	1093	0	0	13	0	2	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	221	c221	unsolved	3000000	3000000	22609	0	0	0	0	0	0	638	1276	22609	off	nil	2608842	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	221	c221	unsolved	3000000	3000000	32229	0	0	0	0	0	0	476	952	16032	select	nil	2241243	0	1	374172	691	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	222	c222	sound	931	3045	64	3	3	64	0	0	0	0	0	0	off	scan	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (length x0) (lambda (v0 v1) v0) x0)
+public/lf250	cold	222	c222	sound	938	3052	64	3	3	64	0	0	0	0	0	0	select	scan	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (length x0) (lambda (v0 v1) v0) x0)
+public/lf250	cold	223	c223	unsolved	3000000	3000000	141	0	0	0	0	0	0	6	18	141	off	nil	2093977	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	223	c223	unsolved	3000000	3000000	9009	0	0	0	0	0	0	5	15	105	select	nil	1901999	0	1	192007	588	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	224	c224	unsolved	3000000	3000000	1515	0	0	0	0	0	0	60	180	1515	off	nil	1622611	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	224	c224	unsolved	3000000	3000000	18675	0	0	0	0	0	0	51	153	1191	select	nil	1241513	0	10	514921	1160	0	0	54	0	1	0	0	0	0	0	0	0	0	5	none
+public/lf250	cold	225	c225	sound	12178	16176	249	0	0	0	6	6	108	6	18	141	off	tabulate	7701	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	225	c225	sound	12745	16743	213	0	0	0	6	6	108	5	15	105	select	tabulate	7388	0	2	405	0	0	0	0	0	1	0	0	1	0	0	0	0	0	1	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 2))))
+public/lf250	cold	226	c226	unsolved	3000000	3000000	2826	0	0	0	52	52	905	59	118	1921	off	nil	2350036	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	226	c226	unsolved	3000000	3000000	21321	0	0	0	52	52	905	4	8	72	select	nil	2020969	0	4	330908	798	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	227	c227	unsolved	3000000	3000000	74624	0	0	0	0	0	0	1949	3898	74624	off	nil	2624058	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	227	c227	unsolved	3000000	3000000	65729	0	0	0	0	0	0	807	1614	29049	select	nil	1826544	0	3	843119	1445	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	228	c228	unsolved	3000000	3000000	3312	0	0	0	0	0	0	89	267	3312	off	nil	2210375	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	228	c228	unsolved	3000000	3000000	21218	0	0	0	0	0	0	89	267	3312	select	nil	1874726	0	1	375085	933	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	229	c229	sound	48216	48564	393	0	0	0	0	0	0	12	36	393	off	tabulate	28405	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 (+ (- (length x0) v0) -1))))
+public/lf250	cold	229	c229	sound	1110628	1110976	3949	0	0	0	0	0	0	46	138	1476	select	tabulate	684407	0	8	64948	154	0	0	30	0	6	0	0	0	0	0	0	0	0	4	(tabulate (at x0 0) (lambda (v0) (at x0 (+ (- (length x0) v0) -1))))
+public/lf250	cold	230	c230	unsolved	3000000	3000000	118310	0	0	0	0	0	0	3562	7124	118310	off	nil	2479504	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	230	c230	unsolved	3000000	3000000	109459	0	0	0	0	0	0	2376	4752	79793	select	nil	1856497	0	1	661522	1455	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	231	c231	unsolved	3000000	3000000	51410	0	0	0	0	0	0	1233	2466	51410	off	nil	2542348	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	231	c231	unsolved	3000000	3000000	48456	0	0	0	0	0	0	502	1004	17087	select	nil	1816472	0	3	760193	1200	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	232	c232	unsolved	3000000	3000000	69828	0	0	0	0	0	0	2140	4280	69828	off	nil	2605221	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	232	c232	unsolved	3000000	3000000	41596	0	0	0	0	0	0	758	1516	22760	select	nil	2111648	0	1	540637	986	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	233	c233	unsolved	3000000	3000000	49043	0	0	0	0	0	0	1153	2306	49043	off	nil	2516703	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	233	c233	unsolved	3000000	3000000	47101	0	0	0	0	0	0	450	900	15343	select	nil	1811441	0	3	738956	1190	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	234	c234	unsolved	3000000	3000000	2924	0	0	0	53	53	1000	59	118	1924	off	nil	1973879	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	234	c234	unsolved	3000000	3000000	21397	0	0	0	53	53	1000	59	118	1924	select	nil	1844676	0	4	442197	656	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	235	c235	unsolved	3000000	3000000	81725	0	0	0	0	0	0	2505	5010	81725	off	nil	2397387	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	235	c235	unsolved	3000000	3000000	61672	0	0	0	0	0	0	1201	2402	37816	select	nil	1879077	0	1	562217	1205	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	236	c236	unsolved	3000000	3000000	51879	0	0	0	0	0	0	1211	2422	51879	off	nil	2533710	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	236	c236	unsolved	3000000	3000000	51897	0	0	0	0	0	0	768	1536	30563	select	nil	2039904	0	3	515116	816	0	0	5	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	237	c237	unsolved	2506219	2506219	1724	0	0	0	0	0	0	59	118	1724	off	nil	1750398	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	237	c237	unsolved	2880930	2880930	20901	0	0	0	0	0	0	4	8	64	select	nil	1689562	0	3	437201	902	0	0	6	0	0	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	238	c238	unsolved	3000000	3000000	9502	0	0	0	667	667	7816	59	118	1686	off	nil	2272830	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	238	c238	unsolved	3000000	3000000	25464	0	0	0	667	667	7816	4	8	64	select	nil	1981191	0	4	386219	758	0	0	6	0	0	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	239	c239	unsolved	3000000	3000000	2066	0	0	0	0	0	0	57	114	2066	off	nil	2595033	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	239	c239	unsolved	3000000	3000000	10566	0	0	0	0	0	0	4	8	80	select	nil	2320582	0	2	276431	432	0	0	5	0	1	0	0	1	0	0	0	0	0	0	none
+public/lf250	cold	240	c240	unsolved	3000000	3000000	1907	0	0	0	0	0	0	59	118	1907	off	nil	2589609	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	240	c240	unsolved	3000000	3000000	20688	0	0	0	0	0	0	4	8	72	select	nil	2168434	0	2	449012	801	0	0	6	0	0	0	0	1	0	0	0	0	0	0	none
+public/lf250	cold	241	c241	unsolved	3000000	3000000	7381	0	0	0	0	0	0	199	398	7381	off	nil	2477386	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	241	c241	unsolved	3000000	3000000	24064	0	0	0	0	0	0	4	8	72	select	nil	2083407	0	1	574832	911	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	242	c242	unsolved	3000000	3000000	48378	0	0	0	0	0	0	1052	2104	48378	off	nil	2534413	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	242	c242	unsolved	3000000	3000000	57047	0	0	0	0	0	0	501	1002	18927	select	nil	1846419	0	3	717439	1239	0	0	6	0	1	0	0	2	0	0	0	0	0	0	none
+public/lf250	cold	243	c243	unsolved	3000000	3000000	2109	0	0	0	0	0	0	57	114	2109	off	nil	2555035	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	243	c243	unsolved	3000000	3000000	10002	0	0	0	0	0	0	4	8	108	select	nil	2355924	0	2	219274	441	0	0	5	0	0	0	0	1	0	0	0	0	0	0	none
+public/lf250	cold	244	c244	unsolved	3000000	3000000	2817	0	0	0	0	0	0	86	172	2817	off	nil	2276826	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	244	c244	unsolved	3000000	3000000	7785	0	0	0	0	0	0	4	8	72	select	nil	2162554	0	1	121837	372	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	245	c245	unsolved	3000000	3000000	2099	0	0	0	0	0	0	59	118	2099	off	nil	2556734	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	245	c245	unsolved	3000000	3000000	25679	0	0	0	0	0	0	4	8	94	select	nil	2180818	0	2	410651	891	0	0	6	0	0	0	0	1	0	0	0	0	0	0	none
+public/lf250	cold	246	c246	unsolved	3000000	3000000	15663	0	0	0	0	0	0	465	930	15663	off	nil	2595420	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	246	c246	unsolved	3000000	3000000	21092	0	0	0	0	0	0	278	556	10166	select	nil	2327354	0	1	273559	487	0	0	5	0	1	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	247	c247	underdetermined-with-a-fit	87889	89258	296	0	0	0	6	6	168	5	10	128	off	tabulate	67716	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at (where (length x0) (lambda (v0) (< (at x0 v0) v0))) 0) (lambda (v0) (at x0 v0)))
+public/lf250	cold	247	c247	underdetermined-with-a-fit	77024	78393	482	0	0	0	6	6	168	5	10	128	select	tabulate	58578	0	3	4714	13	0	0	2	0	1	0	0	2	0	0	0	0	0	0	(tabulate (at (where (length x0) (lambda (v0) (< (at x0 v0) v0))) 0) (lambda (v0) (at x0 v0)))
+public/lf250	cold	248	c248	unsolved	3000000	3000000	3278	0	0	0	54	54	1159	59	118	2119	off	nil	2306692	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	248	c248	unsolved	3000000	3000000	21535	0	0	0	54	54	1159	59	118	2119	select	nil	2020806	0	4	454841	582	0	0	5	0	1	0	0	3	0	0	0	0	0	0	none
+public/lf250	cold	249	c249	unsolved	3000000	3000000	4601	0	0	0	57	57	1175	84	252	3426	off	nil	1893549	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	249	c249	unsolved	3000000	3000000	45499	0	0	0	57	57	1175	83	249	3366	select	nil	1440983	0	15	721118	1427	0	0	61	0	13	0	0	1	0	0	0	0	0	7	none
+public/lf250	cold	250	c250	unsolved	3000000	3000000	10600	0	0	0	0	0	0	284	580	10600	off	nil	2145121	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/lf250	cold	250	c250	unsolved	3000000	3000000	42053	0	0	0	0	0	0	325	650	11664	select	nil	1722281	0	2	675723	938	0	0	6	0	1	0	0	1	0	0	0	0	0	0	none

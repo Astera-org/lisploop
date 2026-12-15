@@ -1,0 +1,10 @@
+given ((((-5 -5 -5 2)) 0) (((-5 0 -2 2)) 1) (((-5 4 2 -2)) -1) (((-2 -5 4 2)) 2) (((-2 2 -5 0)) -1) (((-2 7 -2 2)) 2) (((0 -2 2 0)) 0) (((0 2 4 0)) 1) (((2 -5 -5 2)) 0) (((2 0 -2 2)) 1) (((2 4 2 -2)) -1) (((4 -5 4 0)) 1) (((4 2 -5 0)) -1) (((4 7 -2 2)) 2) (((7 -2 2 0)) 0) (((7 2 4 0)) 1))
+probes (-1 0 1 2)
+aliases x and (+ x (/ (+ s 1) (length xs)))
+spellings 21535 grid 256
+complete solutions 8 colliding 8 first (0 (+ (/ (+ 1 s) (length xs)) x) 8.0d0) VM through first 585515
+grid solution nil exhausted t tries 2614 work #S(ledger :total 1031921 :counts ((:enumerate . 986880) (:check . 45041)))
+retain nil #S(demand-trial :program (+ (/ (+ s 1) (length xs)) x) :witness 0 :cost 8.0d0 :status :fit :tested 771 :rows 951 :observed 3605 :new 1306 :closed 770 :revisits 701 :skipped 605 :work 211006 :level 8) (:links 36620 :traversals 36715 :splits 1306 :calls 25610)
+#S(ledger :total 211006 :counts ((:verify . 352) (:split . 25610) (:traverse . 36715) (:lookup . 41674) (:branch . 8858) (:index . 7836) (:support . 11527) (:check . 13956) (:observe . 21630) (:decode . 4124) (:refine . 2077) (:production . 16) (:pack . 36620) (:grammar . 11)))
+retain t #S(demand-trial :program (+ (/ (+ s 1) (length xs)) x) :witness 0 :cost 8.0d0 :status :fit :tested 427 :rows 528 :observed 1999 :new 638 :closed 426 :revisits 999 :skipped 651 :work 174631 :level 8) (:links 32899 :traversals 32913 :splits 1306 :calls 23983)
+#S(ledger :total 174631 :counts ((:verify . 352) (:split . 23983) (:lookup . 37960) (:traverse . 32913) (:branch . 10514) (:index . 3828) (:support . 6730) (:check . 8673) (:observe . 11994) (:decode . 2681) (:refine . 2077) (:production . 16) (:pack . 32899) (:grammar . 11)))

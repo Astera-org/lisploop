@@ -1,0 +1,13 @@
+extension minimum -, matched/same/skipped/graph (1 1 3 1)
+label minimum 1, matched/same/skipped/graph (0 0 0 0)
+prefix minimum -, matched/same/skipped/graph (0 0 0 0)
+order minimum -, matched/same/skipped/graph (0 0 0 0)
+environment minimum -, matched/same/skipped/graph (0 0 0 0)
+context minimum 1, matched/same/skipped/graph (0 0 0 0)
+leaves minimum -, matched/same/skipped/graph (0 0 0 0)
+operator minimum -, matched/same/skipped/graph (1 0 0 0)
+production minimum 3, matched/same/skipped/graph (1 0 0 0)
+price minimum 3, matched/same/skipped/graph (1 0 0 0)
+fuel minimum -, matched/same/skipped/graph (1 0 0 0)
+links minimum -, matched/same/skipped/graph (1 1 3 0)
+checked all 250 cutoffs, 234 matched, 391 completed levels retained

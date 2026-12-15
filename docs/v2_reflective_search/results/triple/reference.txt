@@ -1,0 +1,2 @@
+213 tasks 5112 rows matched at cost 11386800
+213 tasks 42600 rows matched at cost 744445183

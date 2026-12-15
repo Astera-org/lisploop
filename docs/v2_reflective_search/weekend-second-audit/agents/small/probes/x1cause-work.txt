@@ -1,0 +1,20 @@
+as shipped
+bound 9: evaluated 1476 skipped 4386 cells 39852 laws 195 rules 377 loose 1 methods ((:exhaustive-with-faults . 185) (:exhaustive . 10))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 x1))) = x1
+   certified, not fault-closed, has a rule: (* x1 (+ x0 (+ x0 x0))) = (+ x0 (+ x0 x0))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 (+ x1 x1)))) = (+ x1 x1)
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 (+ x1 x2)))) = (+ x1 x2)
+bound 11: evaluated 7073 skipped 25129 cells 190971 laws 1081 rules 2109 loose 1 methods ((:exhaustive-with-faults . 1031) (:exhaustive . 50))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 x1))) = x1
+   certified, not fault-closed, has a rule: (* x1 (+ x0 (+ x0 x0))) = (+ x0 (+ x0 x0))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 (+ x1 x1)))) = (+ x1 x1)
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 (+ x1 x2)))) = (+ x1 x2)
+overlay: every certified law may be instantiated by any term (HEAD's reading)
+bound 9: evaluated 1466 skipped 4396 cells 39582 laws 185 rules 364 loose 1 methods ((:exhaustive-with-faults . 182) (:exhaustive . 3))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 x1))) = x1
+   certified, not fault-closed, has a rule: (* x1 (+ x0 (+ x0 x0))) = (+ x0 (+ x0 x0))
+bound 11: evaluated 7030 skipped 25172 cells 189810 laws 1038 rules 2052 loose 1 methods ((:exhaustive-with-faults . 1017) (:exhaustive . 21))
+   certified, not fault-closed, has a rule: (+ x0 (+ x0 (+ x0 x1))) = x1
+   certified, not fault-closed, has a rule: (* x1 (+ x0 (+ x0 x0))) = (+ x0 (+ x0 x0))
+   certified, not fault-closed, has a rule: (+ (* x0 x1) (* (+ x0 x0) (+ x0 x1))) = (* x0 (+ x0 x0))
+   certified, not fault-closed, has a rule: (+ (* x0 x1) (* (+ x0 x0) (+ x1 x2))) = (* x0 (+ x2 x2))

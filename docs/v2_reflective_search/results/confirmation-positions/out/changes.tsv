@@ -1,0 +1,231 @@
+draw	id	root	name	cap	before	after	was	now	old_calls	calls	saved
+20270412	17	scan	o31981	1000000	quotientCalls	boundedMaps	checked	miss	disc00122		0
+20270412	17	scan	o31981	1000000	quotientCalls	padBase	checked	miss	disc00122		0
+20270412	17	scan	o31981	1000000	quotientCalls	padMaps	checked	miss	disc00122		0
+20270412	17	scan	o31981	1000000	padMaps	probes	miss	checked		disc00122	0
+20270412	17	scan	o31981	1000000	boundedMaps	probes	miss	checked		disc00122	0
+20270412	17	scan	o36913	1000000	quotientCalls	boundedMaps	checked	miss	disc00043		0
+20270412	17	scan	o36913	1000000	quotientCalls	padBase	checked	miss	disc00043		0
+20270412	17	scan	o36913	1000000	quotientCalls	padMaps	checked	miss	disc00043		0
+20270412	17	scan	o36913	1000000	padMaps	probes	miss	checked		disc00043	0
+20270412	17	scan	o36913	1000000	boundedMaps	probes	miss	checked		disc00043	0
+20270412	62	tabulate	f31981	1000000	quotientCalls	padMaps	miss	checked			90500
+20270412	62	tabulate	f31981	1000000	quotientCalls	probes	miss	checked			302310
+20270412	62	tabulate	f31981	1000000	padBase	padMaps	miss	checked			90500
+20270412	62	tabulate	f31981	1000000	boundedMaps	probes	miss	checked			302310
+20270412	62	tabulate	f31981	5000000	quotientCalls	boundedMaps	checked	checked	disc00030		1213520
+20270412	62	tabulate	f31981	5000000	quotientCalls	padBase	checked	checked	disc00030		1211520
+20270412	62	tabulate	f31981	5000000	quotientCalls	padMaps	checked	checked	disc00030		1246972
+20270412	62	tabulate	f31981	5000000	quotientCalls	probes	checked	checked	disc00030		1454809
+20270412	66	tabulate	f36913	5000000	quotientCalls	boundedMaps	checked	miss	disc00043		0
+20270412	66	tabulate	f36913	5000000	quotientCalls	padBase	checked	miss	disc00043		0
+20270412	66	tabulate	f36913	5000000	quotientCalls	padMaps	checked	miss	disc00043		0
+20270412	66	tabulate	f36913	5000000	quotientCalls	probes	checked	miss	disc00043		0
+20270412	66	tabulate	o31981	5000000	quotientCalls	probes	miss	checked		disc00030,disc00122	0
+20270412	66	tabulate	o31981	5000000	padMaps	probes	miss	checked		disc00030,disc00122	0
+20270412	66	tabulate	o31981	5000000	boundedMaps	probes	miss	checked		disc00030,disc00122	0
+20270412	66	tabulate	o36913	5000000	quotientCalls	probes	miss	checked		disc00019,disc00043	0
+20270412	66	tabulate	o36913	5000000	padMaps	probes	miss	checked		disc00019,disc00043	0
+20270412	66	tabulate	o36913	5000000	boundedMaps	probes	miss	checked		disc00019,disc00043	0
+20270412	81	scan	f31981	1000000	quotientCalls	probes	checked	checked		disc00030	78171
+20270412	81	scan	f31981	1000000	padMaps	probes	checked	checked		disc00030	78171
+20270412	81	scan	f31981	1000000	boundedMaps	probes	checked	checked		disc00030	78171
+20270412	81	scan	f31981	5000000	quotientCalls	probes	checked	checked		disc00030	78171
+20270412	81	scan	f31981	5000000	padMaps	probes	checked	checked		disc00030	78171
+20270412	81	scan	f31981	5000000	boundedMaps	probes	checked	checked		disc00030	78171
+20270412	81	scan	o31981	1000000	quotientCalls	probes	checked	checked		disc00030	36610
+20270412	81	scan	o31981	1000000	padMaps	probes	checked	checked		disc00030	36610
+20270412	81	scan	o31981	1000000	boundedMaps	probes	checked	checked		disc00030	36610
+20270412	81	scan	o31981	5000000	quotientCalls	probes	checked	checked		disc00030	36610
+20270412	81	scan	o31981	5000000	padMaps	probes	checked	checked		disc00030	36610
+20270412	81	scan	o31981	5000000	boundedMaps	probes	checked	checked		disc00030	36610
+20270412	81	scan	o36913	1000000	quotientCalls	probes	checked	checked		disc00019	36709
+20270412	81	scan	o36913	1000000	padMaps	probes	checked	checked		disc00019	36709
+20270412	81	scan	o36913	1000000	boundedMaps	probes	checked	checked		disc00019	36709
+20270412	81	scan	o36913	5000000	quotientCalls	probes	checked	checked		disc00019	36709
+20270412	81	scan	o36913	5000000	padMaps	probes	checked	checked		disc00019	36709
+20270412	81	scan	o36913	5000000	boundedMaps	probes	checked	checked		disc00019	36709
+20270412	83	where	f36913	5000000	quotientCalls	boundedMaps	miss	wrong			0
+20270412	83	where	f36913	5000000	quotientCalls	padBase	miss	wrong			0
+20270412	83	where	f36913	5000000	quotientCalls	padMaps	miss	wrong			0
+20270412	83	where	f36913	5000000	quotientCalls	probes	miss	wrong			0
+20270412	83	where	l31981	5000000	quotientCalls	boundedMaps	miss	wrong			0
+20270412	83	where	l31981	5000000	quotientCalls	padBase	miss	wrong			0
+20270412	83	where	l31981	5000000	quotientCalls	padMaps	miss	wrong			0
+20270412	83	where	l31981	5000000	quotientCalls	probes	miss	wrong			0
+20270412	83	where	n31981	5000000	quotientCalls	boundedMaps	miss	wrong			0
+20270412	83	where	n31981	5000000	quotientCalls	padBase	miss	wrong			0
+20270412	83	where	n31981	5000000	quotientCalls	padMaps	miss	wrong			0
+20270412	83	where	n31981	5000000	quotientCalls	probes	miss	wrong			0
+20270412	97	scan	f31981	5000000	quotientCalls	boundedMaps	miss	wrong			2256613
+20270412	97	scan	f31981	5000000	quotientCalls	padBase	miss	wrong			2256010
+20270412	97	scan	f31981	5000000	quotientCalls	padMaps	miss	wrong			2210349
+20270412	97	scan	f31981	5000000	quotientCalls	probes	miss	wrong			2562760
+20270412	97	scan	f36913	5000000	quotientCalls	boundedMaps	miss	wrong			2589665
+20270412	97	scan	f36913	5000000	quotientCalls	padBase	miss	wrong			2589292
+20270412	97	scan	f36913	5000000	quotientCalls	padMaps	miss	wrong			2593310
+20270412	97	scan	f36913	5000000	quotientCalls	probes	miss	wrong			2593310
+20270412	97	scan	l31981	5000000	quotientCalls	boundedMaps	miss	wrong			2761834
+20270412	97	scan	l31981	5000000	quotientCalls	padBase	miss	wrong			2760674
+20270412	97	scan	l31981	5000000	quotientCalls	padMaps	miss	wrong			2777494
+20270412	97	scan	l31981	5000000	quotientCalls	probes	miss	wrong			2777494
+20270412	97	scan	n31981	5000000	quotientCalls	boundedMaps	miss	wrong			2761471
+20270412	97	scan	n31981	5000000	quotientCalls	padBase	miss	wrong			2760311
+20270412	97	scan	n31981	5000000	quotientCalls	padMaps	miss	wrong			2777131
+20270412	97	scan	n31981	5000000	quotientCalls	probes	miss	wrong			2777131
+20270412	97	scan	o31981	5000000	quotientCalls	boundedMaps	miss	wrong			2418141
+20270412	97	scan	o31981	5000000	quotientCalls	padBase	miss	wrong			2416981
+20270412	97	scan	o31981	5000000	quotientCalls	padMaps	miss	wrong			2433813
+20270412	97	scan	o31981	5000000	quotientCalls	probes	miss	wrong			2549882
+20270412	97	scan	o36913	5000000	quotientCalls	boundedMaps	miss	wrong			2520252
+20270412	97	scan	o36913	5000000	quotientCalls	padBase	miss	wrong			2519092
+20270412	97	scan	o36913	5000000	quotientCalls	padMaps	miss	wrong			2535924
+20270412	97	scan	o36913	5000000	quotientCalls	probes	miss	wrong			2653752
+20270412	129	scan	f31981	5000000	quotientCalls	probes	miss	checked			0
+20270412	129	scan	f31981	5000000	padMaps	probes	miss	checked			0
+20270412	129	scan	f31981	5000000	boundedMaps	probes	miss	checked			0
+20270412	137	scan	f31981	5000000	quotientCalls	probes	miss	checked			0
+20270412	137	scan	f31981	5000000	padMaps	probes	miss	checked			0
+20270412	137	scan	f31981	5000000	boundedMaps	probes	miss	checked			0
+20270412	137	scan	o31981	5000000	quotientCalls	probes	miss	checked			0
+20270412	137	scan	o31981	5000000	padMaps	probes	miss	checked			0
+20270412	137	scan	o31981	5000000	boundedMaps	probes	miss	checked			0
+20270412	137	scan	o36913	5000000	quotientCalls	probes	miss	checked			0
+20270412	137	scan	o36913	5000000	padMaps	probes	miss	checked			0
+20270412	137	scan	o36913	5000000	boundedMaps	probes	miss	checked			0
+20270412	146	tabulate	f36913	1000000	quotientCalls	boundedMaps	checked	miss			0
+20270412	146	tabulate	f36913	1000000	quotientCalls	padBase	checked	miss			0
+20270412	146	tabulate	f36913	1000000	quotientCalls	padMaps	checked	miss			0
+20270412	146	tabulate	f36913	1000000	quotientCalls	probes	checked	miss			0
+20270412	153	scan	f31981	5000000	quotientCalls	boundedMaps	checked	miss			0
+20270412	153	scan	f31981	5000000	quotientCalls	padBase	checked	miss			0
+20270412	153	scan	f31981	5000000	quotientCalls	padMaps	checked	miss			0
+20270412	153	scan	f31981	5000000	padMaps	probes	miss	checked			0
+20270412	153	scan	f31981	5000000	boundedMaps	probes	miss	checked			0
+20270412	158	tabulate	f31981	5000000	quotientCalls	probes	miss	checked		disc00030	0
+20270412	158	tabulate	f31981	5000000	padMaps	probes	miss	checked		disc00030	0
+20270412	158	tabulate	f31981	5000000	boundedMaps	probes	miss	checked		disc00030	0
+20270412	158	tabulate	o31981	5000000	quotientCalls	probes	miss	checked		disc00030	0
+20270412	158	tabulate	o31981	5000000	padMaps	probes	miss	checked		disc00030	0
+20270412	158	tabulate	o31981	5000000	boundedMaps	probes	miss	checked		disc00030	0
+20270412	158	tabulate	o36913	5000000	quotientCalls	probes	miss	checked		disc00019	0
+20270412	158	tabulate	o36913	5000000	padMaps	probes	miss	checked		disc00019	0
+20270412	158	tabulate	o36913	5000000	boundedMaps	probes	miss	checked		disc00019	0
+20270412	165	scan	f31981	1000000	quotientCalls	boundedMaps	checked	miss			0
+20270412	165	scan	f31981	1000000	quotientCalls	padBase	checked	miss			0
+20270412	165	scan	f31981	1000000	quotientCalls	padMaps	checked	miss			0
+20270412	165	scan	f31981	1000000	padMaps	probes	miss	checked			0
+20270412	165	scan	f31981	1000000	boundedMaps	probes	miss	checked			0
+20270412	173	scan	f31981	1000000	quotientCalls	boundedMaps	checked	miss			0
+20270412	173	scan	f31981	1000000	quotientCalls	padBase	checked	miss			0
+20270412	173	scan	f31981	1000000	quotientCalls	padMaps	checked	miss			0
+20270412	173	scan	f31981	1000000	padMaps	probes	miss	checked			0
+20270412	173	scan	f31981	1000000	boundedMaps	probes	miss	checked			0
+20270419	9	scan	f31981	1000000	quotientCalls	padBase	miss	checked			335739
+20270419	9	scan	f31981	1000000	quotientCalls	padMaps	miss	checked			336658
+20270419	9	scan	f31981	1000000	quotientCalls	probes	miss	checked			612673
+20270419	9	scan	f31981	1000000	boundedMaps	padBase	miss	checked			335739
+20270419	9	scan	f31981	1000000	boundedMaps	probes	miss	checked			612673
+20270419	9	scan	l36913	1000000	quotientCalls	padBase	miss	checked			425342
+20270419	9	scan	l36913	1000000	quotientCalls	padMaps	miss	checked			425466
+20270419	9	scan	l36913	1000000	quotientCalls	probes	miss	checked			425466
+20270419	9	scan	l36913	1000000	boundedMaps	padBase	miss	checked			425342
+20270419	9	scan	l36913	1000000	boundedMaps	probes	miss	checked			425466
+20270419	9	scan	n36913	1000000	quotientCalls	padBase	miss	checked			425342
+20270419	9	scan	n36913	1000000	quotientCalls	padMaps	miss	checked			425466
+20270419	9	scan	n36913	1000000	quotientCalls	probes	miss	checked			425466
+20270419	9	scan	n36913	1000000	boundedMaps	padBase	miss	checked			425342
+20270419	9	scan	n36913	1000000	boundedMaps	probes	miss	checked			425466
+20270419	13	scan	f31981	1000000	quotientCalls	boundedMaps	checked	miss			0
+20270419	13	scan	f31981	1000000	quotientCalls	padBase	checked	miss			0
+20270419	13	scan	f31981	1000000	quotientCalls	padMaps	checked	miss			0
+20270419	13	scan	f31981	1000000	padMaps	probes	miss	checked			0
+20270419	13	scan	f31981	1000000	boundedMaps	probes	miss	checked			0
+20270419	26	tabulate	f36913	1000000	quotientCalls	boundedMaps	checked	miss			-63507
+20270419	26	tabulate	f36913	1000000	quotientCalls	padBase	checked	miss			-63507
+20270419	26	tabulate	f36913	1000000	quotientCalls	padMaps	checked	miss			-63507
+20270419	26	tabulate	f36913	1000000	quotientCalls	probes	checked	miss			-63507
+20270419	37	scan	o31981	5000000	quotientCalls	probes	miss	checked		disc00122	0
+20270419	37	scan	o31981	5000000	padMaps	probes	miss	checked		disc00122	0
+20270419	37	scan	o31981	5000000	boundedMaps	probes	miss	checked		disc00122	0
+20270419	37	scan	o36913	5000000	quotientCalls	boundedMaps	checked	miss	disc00043		0
+20270419	37	scan	o36913	5000000	quotientCalls	padBase	checked	miss	disc00043		0
+20270419	37	scan	o36913	5000000	quotientCalls	padMaps	checked	miss	disc00043		0
+20270419	37	scan	o36913	5000000	padMaps	probes	miss	checked		disc00043	0
+20270419	37	scan	o36913	5000000	boundedMaps	probes	miss	checked		disc00043	0
+20270419	113	scan	f31981	5000000	quotientCalls	boundedMaps	miss	checked			3837578
+20270419	113	scan	f31981	5000000	quotientCalls	padBase	miss	checked			3837557
+20270419	113	scan	f31981	5000000	quotientCalls	padMaps	miss	checked			3837489
+20270419	113	scan	f31981	5000000	quotientCalls	probes	miss	checked			3920265
+20270419	113	scan	f36913	1000000	quotientCalls	boundedMaps	miss	checked		disc00043	182476
+20270419	113	scan	f36913	1000000	quotientCalls	padBase	miss	checked		disc00043	181189
+20270419	113	scan	f36913	1000000	quotientCalls	padMaps	miss	checked		disc00043	201425
+20270419	113	scan	f36913	1000000	quotientCalls	probes	miss	checked		disc00043	201425
+20270419	113	scan	f36913	5000000	quotientCalls	boundedMaps	miss	checked		disc00043	3845378
+20270419	113	scan	f36913	5000000	quotientCalls	padBase	miss	checked		disc00043	3845367
+20270419	113	scan	f36913	5000000	quotientCalls	padMaps	miss	checked		disc00043	3845167
+20270419	113	scan	f36913	5000000	quotientCalls	probes	miss	checked		disc00043	3845167
+20270419	113	scan	l31981	1000000	quotientCalls	boundedMaps	miss	checked		disc00124	253615
+20270419	113	scan	l31981	1000000	quotientCalls	padBase	miss	checked		disc00124	252311
+20270419	113	scan	l31981	1000000	quotientCalls	padMaps	miss	checked		disc00124	272643
+20270419	113	scan	l31981	1000000	quotientCalls	probes	miss	checked		disc00124	272643
+20270419	113	scan	l31981	5000000	quotientCalls	boundedMaps	miss	checked		disc00124	3889270
+20270419	113	scan	l31981	5000000	quotientCalls	padBase	miss	checked		disc00124	3889257
+20270419	113	scan	l31981	5000000	quotientCalls	padMaps	miss	checked		disc00124	3889515
+20270419	113	scan	l31981	5000000	quotientCalls	probes	miss	checked		disc00124	3889515
+20270419	113	scan	n31981	1000000	quotientCalls	boundedMaps	miss	checked		disc00122	252835
+20270419	113	scan	n31981	1000000	quotientCalls	padBase	miss	checked		disc00122	251531
+20270419	113	scan	n31981	1000000	quotientCalls	padMaps	miss	checked		disc00122	271891
+20270419	113	scan	n31981	1000000	quotientCalls	probes	miss	checked		disc00122	271891
+20270419	113	scan	n31981	5000000	quotientCalls	boundedMaps	miss	checked		disc00122	3888100
+20270419	113	scan	n31981	5000000	quotientCalls	padBase	miss	checked		disc00122	3888087
+20270419	113	scan	n31981	5000000	quotientCalls	padMaps	miss	checked		disc00122	3888345
+20270419	113	scan	n31981	5000000	quotientCalls	probes	miss	checked		disc00122	3888345
+20270419	113	scan	o31981	1000000	quotientCalls	probes	miss	checked		disc00122	237482
+20270419	113	scan	o31981	1000000	padMaps	probes	miss	checked		disc00122	237482
+20270419	113	scan	o31981	1000000	boundedMaps	probes	miss	checked		disc00122	237482
+20270419	113	scan	o31981	5000000	quotientCalls	boundedMaps	miss	checked		disc00122	3722032
+20270419	113	scan	o31981	5000000	quotientCalls	padBase	miss	checked		disc00122	3722022
+20270419	113	scan	o31981	5000000	quotientCalls	padMaps	miss	checked		disc00122	3721773
+20270419	113	scan	o31981	5000000	quotientCalls	probes	miss	checked		disc00122	3851507
+20270419	113	scan	o36913	1000000	quotientCalls	padMaps	miss	checked		disc00043	41121
+20270419	113	scan	o36913	1000000	quotientCalls	probes	miss	checked		disc00043	268556
+20270419	113	scan	o36913	1000000	padBase	padMaps	miss	checked		disc00043	41121
+20270419	113	scan	o36913	1000000	boundedMaps	probes	miss	checked		disc00043	268556
+20270419	113	scan	o36913	5000000	quotientCalls	boundedMaps	miss	checked		disc00043	3754148
+20270419	113	scan	o36913	5000000	quotientCalls	padBase	miss	checked		disc00043	3754138
+20270419	113	scan	o36913	5000000	quotientCalls	padMaps	miss	checked		disc00043	3753784
+20270419	113	scan	o36913	5000000	quotientCalls	probes	miss	checked		disc00043	3883898
+20270419	153	scan	o31981	5000000	quotientCalls	boundedMaps	checked	miss			0
+20270419	153	scan	o31981	5000000	quotientCalls	padBase	checked	miss			0
+20270419	153	scan	o31981	5000000	quotientCalls	padMaps	checked	miss			0
+20270419	153	scan	o31981	5000000	padMaps	probes	miss	checked			0
+20270419	153	scan	o31981	5000000	boundedMaps	probes	miss	checked			0
+20270419	153	scan	o36913	5000000	quotientCalls	boundedMaps	checked	miss			0
+20270419	153	scan	o36913	5000000	quotientCalls	padBase	checked	miss			0
+20270419	153	scan	o36913	5000000	quotientCalls	padMaps	checked	miss			0
+20270419	153	scan	o36913	5000000	padMaps	probes	miss	checked			0
+20270419	153	scan	o36913	5000000	boundedMaps	probes	miss	checked			0
+20270419	154	tabulate	f31981	1000000	quotientCalls	probes	checked	checked		disc00030	52345
+20270419	154	tabulate	f31981	1000000	padMaps	probes	checked	checked		disc00030	52345
+20270419	154	tabulate	f31981	1000000	boundedMaps	probes	checked	checked		disc00030	52345
+20270419	154	tabulate	f31981	5000000	quotientCalls	probes	checked	checked		disc00030	52345
+20270419	154	tabulate	f31981	5000000	padMaps	probes	checked	checked		disc00030	52345
+20270419	154	tabulate	f31981	5000000	boundedMaps	probes	checked	checked		disc00030	52345
+20270419	166	tabulate	f31981	5000000	quotientCalls	probes	miss	checked		disc00030	781738
+20270419	166	tabulate	f31981	5000000	padMaps	probes	miss	checked		disc00030	781738
+20270419	166	tabulate	f31981	5000000	boundedMaps	probes	miss	checked		disc00030	781738
+20270419	169	scan	f36913	1000000	quotientCalls	boundedMaps	checked	miss	disc00043		0
+20270419	169	scan	f36913	1000000	quotientCalls	padBase	checked	miss	disc00043		0
+20270419	169	scan	f36913	1000000	quotientCalls	padMaps	checked	miss	disc00043		0
+20270419	169	scan	f36913	1000000	quotientCalls	probes	checked	miss	disc00043		0
+20270419	182	tabulate	o31981	5000000	quotientCalls	boundedMaps	checked	checked		disc00030	-167152
+20270419	182	tabulate	o31981	5000000	quotientCalls	padBase	checked	checked		disc00030	-167152
+20270419	182	tabulate	o31981	5000000	quotientCalls	padMaps	checked	checked		disc00030	-167152
+20270419	182	tabulate	o31981	5000000	padMaps	probes	checked	checked	disc00030		1204551
+20270419	182	tabulate	o31981	5000000	boundedMaps	probes	checked	checked	disc00030		1204551
+20270419	182	tabulate	o36913	5000000	quotientCalls	boundedMaps	checked	checked		disc00019	-179331
+20270419	182	tabulate	o36913	5000000	quotientCalls	padBase	checked	checked		disc00019	-179331
+20270419	182	tabulate	o36913	5000000	quotientCalls	padMaps	checked	checked		disc00019	-179331
+20270419	182	tabulate	o36913	5000000	padMaps	probes	checked	checked	disc00019		1221316
+20270419	182	tabulate	o36913	5000000	boundedMaps	probes	checked	checked	disc00019		1221316

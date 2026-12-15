@@ -1,0 +1,15 @@
+Experiment X4. 679 tasks of the battery have every operator in scope; 679 are run, 339 of them held out.
+In scope: the 51 functions the kernel found. Budget 50,000,000 cells for each task.
+
+The vocabulary, built once: 2.1 s, 13,545,806 cells
+   34,560 probe observations; 8,599 sequence values and 168 integers; 66 candidate words on sequences and 72 on integers
+   12-bank Knuth replay chooser (loss 0, cost 0.461): (/ (length w) 2), (/ 2 (length w)), (< (at w 0) 0), (mod (at w 0) 2), (= 0 (at w 0))
+
+arm wake: 66.7 s in all
+work on the held-out tasks, by kind: branch 12; support 276; decode 8,142,869; inverse 15,904,925; dependency 9,640,097; label 204,516,535; enumerate 450,937,441; compare 185,309,956; check 14,080,444; split 5,195,442; chart 333,217; cut 17,905,930; verify 382,657
+tasks                        count  sound  impostors  underdet. unsolved  cells            seconds   median s
+held out                        339    307          3        24         5      912,349,801      59.6    0.028
+  made with 2 operators         130    127          0         3         0       21,807,785       2.4    0.016
+  made with 3 operators         122    108          1        13         0      120,400,868       7.8    0.032
+  made with 4 operators          87     72          2         8         5      770,141,148      49.3    0.112
+for counts                        0      0          0         0         0                0       0.0    0.000

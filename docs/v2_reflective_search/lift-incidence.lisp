@@ -1,0 +1,56 @@
+(load (merge-pathnames "lift-history.lisp" *load-truename*))
+(in-package #:lisploop2)
+
+(defun incidence-in (names laws)
+  (let* ((*library* names)
+         (terms (loop for law in laws for sides = (tested-templates law) when sides collect (first sides)))
+         (unique (remove-duplicates terms :key #'term->sexp :test #'equal))
+         (on-xs (loop for tm in unique for free = (term-variables tm)
+                      for data = (remove-if #'fn-type-p free :key #'term-type)
+                      when (and (< (length data) (length free))
+                                (place-types-fit-p (mapcar #'term-type data)
+                                                   (list (var 'xs (seq-of :int))))
+                                (member (term-type tm) '(:int (:seq :int)) :test #'equal))
+                        collect tm)))
+    (let* ((all (mapcar (lambda (law)
+                          (let* ((a (law-lhs law)) (b (law-rhs law)))
+                            (if (term< a b) a b))) laws))
+           (visible (remove-if-not
+                     (lambda (tm) (and (subsetp (term-operators tm) (scope-names))
+                                      (every #'in-scope-p (term-definitions tm))))
+                     (remove-duplicates all :key #'term->sexp :test #'equal))))
+      (list (length terms) (length unique) (length on-xs)
+            (length visible) (length names)
+            (count-if (lambda (nm) (find-if #'fn-type-p (entry-params (archive-entry nm))
+                                            :key #'second)) names)))))
+
+(defun measure-incidence (dir key stamp out)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil)
+         (a (first (read-forms (merge-pathnames (concatenate 'string stamp ".sexp") dir)))))
+    (dolist (e (agenda-entries a)) (define-entry (form-entry e)))
+    (multiple-value-bind (items tallies) (retained-general dir (agenda-steps a))
+      (let* ((laws (mapcar #'restore-equation items))
+             (actual (mapcar #'restore-equation (agenda-equations a)))
+             (fields (list (length laws) (length (agenda-lifted a)) (length actual)
+                           (count-if (lambda (law) (find-if #'fn-type-p (term-variables (law-lhs law))
+                                                         :key #'term-type)) actual))))
+        (apply #'x5-row out key stamp (agenda-steps a)
+               (append tallies fields
+                       (incidence-in (archive-names a) laws)
+                       (incidence-in (deployed-names a) laws)
+                       (incidence-in (agenda-active a) laws)
+                       (incidence-in (dictionary-scope a (append (agenda-active a) (agenda-pending a)
+                                                                (mapcar #'car (agenda-factors a)))) laws)))))))
+
+(destructuring-bind (folder dest times &rest keys) (rest sb-ext:*posix-argv*)
+  (with-open-file (out dest :direction :output :if-exists :error)
+    (apply #'x5-row out '(run time step attempts sampled productive pairs unique specialized deployed
+                          higher archive distinct compatible half names hof
+                          any any-distinct any-compatible any-half any-names any-hof
+                          general general-distinct general-compatible general-half general-names general-hof
+                          acquisition acq-distinct acq-compatible acq-half acq-names acq-hof))
+    (dolist (key keys)
+      (let ((dir (merge-pathnames (concatenate 'string key "/") folder)))
+        (loop for hour from 1 to (parse-integer times) do
+          (measure-incidence dir key (format nil "h~2,'0d" hour) out)
+          (finish-output out))))))

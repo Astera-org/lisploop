@@ -1,0 +1,648 @@
+setting	id	original	paired	box	cells
+calls-base	1	nil	nil	nil	4597
+calls-base	3	nil	nil	nil	6161
+calls-base	4	nil	nil	nil	4597
+calls-base	11	nil	nil	nil	6161
+calls-base	12	nil	nil	nil	4831
+calls-base	13	nil	nil	nil	13420
+calls-base	14	nil	nil	nil	5379
+calls-base	16	nil	nil	nil	4597
+calls-base	21	nil	nil	nil	11714
+calls-base	22	nil	nil	nil	12725
+calls-base	23	nil	nil	nil	5379
+calls-base	25	nil	nil	nil	11714
+calls-base	30	nil	nil	nil	5132
+calls-base	31	nil	nil	nil	11714
+calls-base	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+calls-base	33	nil	nil	nil	6161
+calls-base	34	nil	nil	nil	11714
+calls-base	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+calls-base	38	nil	nil	nil	7282
+calls-base	40	nil	nil	nil	4597
+calls-base	42	nil	nil	nil	6161
+calls-base	43	nil	nil	nil	9212
+calls-base	44	nil	nil	nil	9212
+calls-base	45	nil	nil	nil	4597
+calls-base	47	nil	nil	nil	5467
+calls-base	48	nil	nil	nil	5728
+calls-base	50	nil	nil	nil	4597
+calls-base	54	nil	nil	nil	5379
+calls-base	55	nil	nil	nil	5638
+calls-base	56	nil	nil	nil	5379
+calls-base	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+calls-base	62	nil	nil	nil	12567
+calls-base	65	nil	nil	nil	6161
+calls-base	67	nil	nil	nil	4933
+calls-base	68	nil	nil	nil	5379
+calls-base	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+calls-base	70	((13 #(5 23 6 -23 -20 -11)) 1 -7)	nil	((-2 #()) 1 -2)	155
+calls-base	71	nil	nil	nil	4597
+calls-base	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+calls-base	74	nil	nil	nil	11714
+calls-base	75	nil	nil	nil	12384
+calls-base	79	nil	nil	nil	6161
+calls-base	82	nil	nil	nil	9212
+calls-base	84	nil	nil	nil	5379
+calls-base	85	nil	nil	nil	7725
+calls-base	89	nil	nil	nil	5379
+calls-base	90	nil	nil	nil	6161
+calls-base	91	nil	nil	nil	6710
+calls-base	93	nil	nil	nil	5379
+calls-base	94	nil	nil	nil	6603
+calls-base	95	nil	nil	nil	6710
+calls-reject	1	nil	nil	nil	4597
+calls-reject	3	nil	nil	nil	6161
+calls-reject	4	nil	nil	nil	4597
+calls-reject	10	nil	nil	nil	7224
+calls-reject	11	nil	nil	nil	6161
+calls-reject	12	nil	nil	nil	4831
+calls-reject	13	nil	nil	nil	13420
+calls-reject	14	nil	nil	nil	5379
+calls-reject	16	nil	nil	nil	4597
+calls-reject	21	nil	nil	nil	11714
+calls-reject	22	nil	nil	nil	12725
+calls-reject	23	nil	nil	nil	5379
+calls-reject	25	nil	nil	nil	11714
+calls-reject	30	nil	nil	nil	5132
+calls-reject	31	nil	nil	nil	11714
+calls-reject	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+calls-reject	33	nil	nil	nil	6161
+calls-reject	34	nil	nil	nil	11714
+calls-reject	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+calls-reject	38	nil	nil	nil	7282
+calls-reject	40	nil	nil	nil	4597
+calls-reject	42	nil	nil	nil	6161
+calls-reject	43	nil	nil	nil	9212
+calls-reject	44	nil	nil	nil	9212
+calls-reject	45	nil	nil	nil	4597
+calls-reject	47	nil	nil	nil	6161
+calls-reject	48	nil	nil	nil	5728
+calls-reject	50	nil	nil	nil	4597
+calls-reject	54	nil	nil	nil	5379
+calls-reject	55	nil	nil	nil	5638
+calls-reject	56	nil	nil	nil	5379
+calls-reject	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+calls-reject	62	nil	nil	nil	12567
+calls-reject	65	nil	nil	nil	6161
+calls-reject	67	nil	nil	nil	4933
+calls-reject	68	nil	nil	nil	5379
+calls-reject	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+calls-reject	70	((13 #(5 23 6 -23 -20 -11)) 1 -7)	nil	((-2 #()) 1 -2)	155
+calls-reject	71	nil	nil	nil	4597
+calls-reject	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+calls-reject	74	nil	nil	nil	11714
+calls-reject	75	nil	nil	nil	12384
+calls-reject	79	nil	nil	nil	6494
+calls-reject	82	nil	nil	nil	9212
+calls-reject	84	nil	nil	nil	5379
+calls-reject	85	nil	nil	nil	6943
+calls-reject	89	nil	nil	nil	5379
+calls-reject	90	nil	nil	nil	6161
+calls-reject	91	nil	nil	nil	6710
+calls-reject	93	nil	nil	nil	5379
+calls-reject	94	nil	nil	nil	6603
+calls-reject	95	nil	nil	nil	6710
+calls-first	1	nil	nil	nil	4597
+calls-first	3	nil	nil	nil	6161
+calls-first	4	nil	nil	nil	4597
+calls-first	10	nil	nil	nil	7224
+calls-first	11	nil	nil	nil	6161
+calls-first	12	nil	nil	nil	4831
+calls-first	13	nil	nil	nil	13420
+calls-first	14	nil	nil	nil	5379
+calls-first	16	nil	nil	nil	4597
+calls-first	21	nil	nil	nil	11714
+calls-first	22	nil	nil	nil	12725
+calls-first	23	nil	nil	nil	5379
+calls-first	25	nil	nil	nil	11714
+calls-first	30	nil	nil	nil	5132
+calls-first	31	nil	nil	nil	11714
+calls-first	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+calls-first	33	nil	nil	nil	6161
+calls-first	34	nil	nil	nil	11714
+calls-first	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+calls-first	38	nil	nil	nil	7282
+calls-first	40	nil	nil	nil	4597
+calls-first	42	nil	nil	nil	6161
+calls-first	43	nil	nil	nil	9212
+calls-first	44	nil	nil	nil	9212
+calls-first	45	nil	nil	nil	4597
+calls-first	47	nil	nil	nil	6161
+calls-first	48	nil	nil	nil	5728
+calls-first	50	nil	nil	nil	4597
+calls-first	54	nil	nil	nil	5379
+calls-first	55	nil	nil	nil	5638
+calls-first	56	nil	nil	nil	5379
+calls-first	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+calls-first	62	nil	nil	nil	12567
+calls-first	65	nil	nil	nil	6161
+calls-first	67	nil	nil	nil	4933
+calls-first	68	nil	nil	nil	5379
+calls-first	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+calls-first	70	((13 #(5 23 6 -23 -20 -11)) 1 -7)	nil	((-2 #()) 1 -2)	155
+calls-first	71	nil	nil	nil	4597
+calls-first	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+calls-first	74	nil	nil	nil	11714
+calls-first	75	nil	nil	nil	12384
+calls-first	79	nil	nil	nil	6494
+calls-first	82	nil	nil	nil	9212
+calls-first	84	nil	nil	nil	5379
+calls-first	85	nil	nil	nil	6943
+calls-first	89	nil	nil	nil	5379
+calls-first	90	nil	nil	nil	6161
+calls-first	91	nil	nil	nil	6710
+calls-first	93	nil	nil	nil	5379
+calls-first	94	nil	nil	nil	6603
+calls-first	95	nil	nil	nil	6710
+calls-all	1	nil	nil	nil	4597
+calls-all	3	nil	nil	nil	6161
+calls-all	4	nil	nil	nil	4597
+calls-all	10	nil	nil	nil	7224
+calls-all	11	nil	nil	nil	6161
+calls-all	12	nil	nil	nil	4831
+calls-all	13	nil	nil	nil	13420
+calls-all	14	nil	nil	nil	5379
+calls-all	16	nil	nil	nil	4597
+calls-all	21	nil	nil	nil	11714
+calls-all	22	nil	nil	nil	12725
+calls-all	23	nil	nil	nil	5379
+calls-all	25	nil	nil	nil	11714
+calls-all	30	nil	nil	nil	5132
+calls-all	31	nil	nil	nil	11714
+calls-all	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+calls-all	33	nil	nil	nil	6161
+calls-all	34	nil	nil	nil	11714
+calls-all	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+calls-all	38	nil	nil	nil	7282
+calls-all	40	nil	nil	nil	4597
+calls-all	42	nil	nil	nil	6161
+calls-all	43	nil	nil	nil	9212
+calls-all	44	nil	nil	nil	9212
+calls-all	45	nil	nil	nil	4597
+calls-all	47	nil	nil	nil	6161
+calls-all	48	nil	nil	nil	5728
+calls-all	50	nil	nil	nil	4597
+calls-all	54	nil	nil	nil	5379
+calls-all	55	nil	nil	nil	5638
+calls-all	56	nil	nil	nil	5379
+calls-all	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+calls-all	62	nil	nil	nil	12567
+calls-all	65	nil	nil	nil	6161
+calls-all	67	nil	nil	nil	4933
+calls-all	68	nil	nil	nil	5379
+calls-all	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+calls-all	70	((13 #(5 23 6 -23 -20 -11)) 1 -7)	nil	((-2 #()) 1 -2)	155
+calls-all	71	nil	nil	nil	4597
+calls-all	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+calls-all	74	nil	nil	nil	11714
+calls-all	75	nil	nil	nil	12384
+calls-all	79	nil	nil	nil	6494
+calls-all	82	nil	nil	nil	9212
+calls-all	84	nil	nil	nil	5379
+calls-all	85	nil	nil	nil	6943
+calls-all	89	nil	nil	nil	5379
+calls-all	90	nil	nil	nil	6161
+calls-all	91	nil	nil	nil	6710
+calls-all	93	nil	nil	nil	5379
+calls-all	94	nil	nil	nil	6603
+calls-all	95	nil	nil	nil	6710
+short-base	1	nil	nil	nil	4597
+short-base	3	nil	nil	nil	6161
+short-base	4	nil	nil	nil	4597
+short-base	11	nil	nil	nil	6161
+short-base	12	nil	nil	nil	4831
+short-base	13	nil	nil	nil	13420
+short-base	14	nil	nil	nil	5379
+short-base	16	nil	nil	nil	4597
+short-base	21	nil	nil	nil	11714
+short-base	22	nil	nil	nil	12725
+short-base	23	nil	nil	nil	5379
+short-base	25	nil	nil	nil	11714
+short-base	27	nil	nil	nil	10122
+short-base	30	nil	nil	nil	5132
+short-base	31	nil	nil	nil	11714
+short-base	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+short-base	33	nil	nil	nil	6161
+short-base	34	nil	nil	nil	11714
+short-base	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+short-base	38	nil	nil	nil	7282
+short-base	40	nil	nil	nil	4597
+short-base	42	nil	nil	nil	6161
+short-base	43	nil	nil	nil	9212
+short-base	44	nil	nil	nil	9212
+short-base	45	nil	nil	nil	4597
+short-base	47	nil	nil	nil	5467
+short-base	48	nil	nil	nil	5728
+short-base	50	nil	nil	nil	4597
+short-base	52	nil	nil	nil	9269
+short-base	54	nil	nil	nil	5379
+short-base	55	nil	nil	nil	5638
+short-base	56	nil	nil	nil	5379
+short-base	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+short-base	62	nil	nil	nil	12567
+short-base	65	nil	nil	nil	6161
+short-base	67	nil	nil	nil	4933
+short-base	68	nil	nil	nil	5379
+short-base	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+short-base	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+short-base	71	nil	nil	nil	4597
+short-base	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+short-base	74	nil	nil	nil	11714
+short-base	75	nil	nil	nil	12384
+short-base	79	nil	nil	nil	6161
+short-base	82	nil	nil	nil	9212
+short-base	83	nil	nil	nil	9269
+short-base	84	nil	nil	nil	5379
+short-base	85	nil	nil	nil	6161
+short-base	86	nil	nil	nil	9269
+short-base	89	nil	nil	nil	5379
+short-base	90	nil	nil	nil	6161
+short-base	91	nil	nil	nil	6710
+short-base	93	nil	nil	nil	5379
+short-base	94	nil	nil	nil	6603
+short-base	95	nil	nil	nil	6710
+short-reject	1	nil	nil	nil	4597
+short-reject	3	nil	nil	nil	6161
+short-reject	4	nil	nil	nil	4597
+short-reject	11	nil	nil	nil	6161
+short-reject	12	nil	nil	nil	4831
+short-reject	13	nil	nil	nil	13420
+short-reject	14	nil	nil	nil	5379
+short-reject	16	nil	nil	nil	4597
+short-reject	21	nil	nil	nil	11714
+short-reject	22	nil	nil	nil	12725
+short-reject	23	nil	nil	nil	5379
+short-reject	25	nil	nil	nil	11714
+short-reject	27	nil	nil	nil	10122
+short-reject	30	nil	nil	nil	5132
+short-reject	31	nil	nil	nil	11714
+short-reject	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+short-reject	33	nil	nil	nil	6161
+short-reject	34	nil	nil	nil	11714
+short-reject	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+short-reject	38	nil	nil	nil	7282
+short-reject	40	nil	nil	nil	4597
+short-reject	42	nil	nil	nil	6161
+short-reject	43	nil	nil	nil	9212
+short-reject	44	nil	nil	nil	9212
+short-reject	45	nil	nil	nil	4597
+short-reject	47	nil	nil	nil	5467
+short-reject	48	nil	nil	nil	5728
+short-reject	50	nil	nil	nil	4597
+short-reject	52	nil	nil	nil	9269
+short-reject	54	nil	nil	nil	5379
+short-reject	55	nil	nil	nil	5638
+short-reject	56	nil	nil	nil	5379
+short-reject	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+short-reject	62	nil	nil	nil	12567
+short-reject	65	nil	nil	nil	6161
+short-reject	67	nil	nil	nil	4933
+short-reject	68	nil	nil	nil	5379
+short-reject	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+short-reject	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+short-reject	71	nil	nil	nil	4597
+short-reject	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+short-reject	74	nil	nil	nil	11714
+short-reject	75	nil	nil	nil	12384
+short-reject	79	nil	nil	nil	6161
+short-reject	82	nil	nil	nil	9212
+short-reject	83	nil	nil	nil	9269
+short-reject	84	nil	nil	nil	5379
+short-reject	85	nil	nil	nil	6161
+short-reject	86	nil	nil	nil	9269
+short-reject	89	nil	nil	nil	5379
+short-reject	90	nil	nil	nil	6161
+short-reject	91	nil	nil	nil	6710
+short-reject	93	nil	nil	nil	5379
+short-reject	94	nil	nil	nil	6603
+short-reject	95	nil	nil	nil	6710
+short-first	1	nil	nil	nil	4597
+short-first	3	nil	nil	nil	6161
+short-first	4	nil	nil	nil	4597
+short-first	11	nil	nil	nil	6161
+short-first	12	nil	nil	nil	4831
+short-first	13	nil	nil	nil	13420
+short-first	14	nil	nil	nil	5379
+short-first	16	nil	nil	nil	4597
+short-first	21	nil	nil	nil	11714
+short-first	22	nil	nil	nil	12725
+short-first	23	nil	nil	nil	5379
+short-first	25	nil	nil	nil	11714
+short-first	27	nil	nil	nil	10122
+short-first	30	nil	nil	nil	5132
+short-first	31	nil	nil	nil	11714
+short-first	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+short-first	33	nil	nil	nil	6161
+short-first	34	nil	nil	nil	11714
+short-first	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+short-first	38	nil	nil	nil	7282
+short-first	40	nil	nil	nil	4597
+short-first	42	nil	nil	nil	6161
+short-first	43	nil	nil	nil	9212
+short-first	44	nil	nil	nil	9212
+short-first	45	nil	nil	nil	4597
+short-first	47	nil	nil	nil	5467
+short-first	48	nil	nil	nil	5728
+short-first	50	nil	nil	nil	4597
+short-first	52	nil	nil	nil	9269
+short-first	54	nil	nil	nil	5379
+short-first	55	nil	nil	nil	5638
+short-first	56	nil	nil	nil	5379
+short-first	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+short-first	62	nil	nil	nil	12567
+short-first	65	nil	nil	nil	6161
+short-first	67	nil	nil	nil	4933
+short-first	68	nil	nil	nil	5379
+short-first	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+short-first	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+short-first	71	nil	nil	nil	4597
+short-first	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+short-first	74	nil	nil	nil	11714
+short-first	75	nil	nil	nil	12384
+short-first	79	nil	nil	nil	6161
+short-first	82	nil	nil	nil	9212
+short-first	83	nil	nil	nil	9269
+short-first	84	nil	nil	nil	5379
+short-first	85	nil	nil	nil	6161
+short-first	86	nil	nil	nil	9269
+short-first	89	nil	nil	nil	5379
+short-first	90	nil	nil	nil	6161
+short-first	91	nil	nil	nil	6710
+short-first	93	nil	nil	nil	5379
+short-first	94	nil	nil	nil	6603
+short-first	95	nil	nil	nil	6710
+short-all	1	nil	nil	nil	4597
+short-all	3	nil	nil	nil	6161
+short-all	4	nil	nil	nil	4597
+short-all	11	nil	nil	nil	6161
+short-all	12	nil	nil	nil	4831
+short-all	13	nil	nil	nil	13420
+short-all	14	nil	nil	nil	5379
+short-all	16	nil	nil	nil	4597
+short-all	21	nil	nil	nil	11714
+short-all	22	nil	nil	nil	12725
+short-all	23	nil	nil	nil	5379
+short-all	25	nil	nil	nil	11714
+short-all	27	nil	nil	nil	10122
+short-all	30	nil	nil	nil	5132
+short-all	31	nil	nil	nil	11714
+short-all	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+short-all	33	nil	nil	nil	6161
+short-all	34	nil	nil	nil	11714
+short-all	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+short-all	38	nil	nil	nil	7282
+short-all	40	nil	nil	nil	4597
+short-all	42	nil	nil	nil	6161
+short-all	43	nil	nil	nil	9212
+short-all	44	nil	nil	nil	9212
+short-all	45	nil	nil	nil	4597
+short-all	47	nil	nil	nil	5467
+short-all	48	nil	nil	nil	5728
+short-all	50	nil	nil	nil	4597
+short-all	52	nil	nil	nil	9269
+short-all	54	nil	nil	nil	5379
+short-all	55	nil	nil	nil	5638
+short-all	56	nil	nil	nil	5379
+short-all	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+short-all	62	nil	nil	nil	12567
+short-all	65	nil	nil	nil	6161
+short-all	67	nil	nil	nil	4933
+short-all	68	nil	nil	nil	5379
+short-all	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+short-all	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+short-all	71	nil	nil	nil	4597
+short-all	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+short-all	74	nil	nil	nil	11714
+short-all	75	nil	nil	nil	12384
+short-all	79	nil	nil	nil	6161
+short-all	82	nil	nil	nil	9212
+short-all	83	nil	nil	nil	9269
+short-all	84	nil	nil	nil	5379
+short-all	85	nil	nil	nil	6161
+short-all	86	nil	nil	nil	9269
+short-all	89	nil	nil	nil	5379
+short-all	90	nil	nil	nil	6161
+short-all	91	nil	nil	nil	6710
+short-all	93	nil	nil	nil	5379
+short-all	94	nil	nil	nil	6603
+short-all	95	nil	nil	nil	6710
+both-base	1	nil	nil	nil	4597
+both-base	3	nil	nil	nil	6161
+both-base	4	nil	nil	nil	4597
+both-base	11	nil	nil	nil	6161
+both-base	12	nil	nil	nil	4831
+both-base	13	nil	nil	nil	13420
+both-base	14	nil	nil	nil	5379
+both-base	16	nil	nil	nil	4597
+both-base	21	nil	nil	nil	11714
+both-base	22	nil	nil	nil	12725
+both-base	23	nil	nil	nil	5379
+both-base	25	nil	nil	nil	11714
+both-base	27	nil	nil	nil	10122
+both-base	30	nil	nil	nil	5132
+both-base	31	nil	nil	nil	11714
+both-base	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+both-base	33	nil	nil	nil	6161
+both-base	34	nil	nil	nil	11714
+both-base	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+both-base	38	nil	nil	nil	7282
+both-base	40	nil	nil	nil	4597
+both-base	42	nil	nil	nil	6161
+both-base	43	nil	nil	nil	9212
+both-base	44	nil	nil	nil	9212
+both-base	45	nil	nil	nil	4597
+both-base	47	nil	nil	nil	5467
+both-base	48	nil	nil	nil	5728
+both-base	50	nil	nil	nil	4597
+both-base	52	nil	nil	nil	9269
+both-base	54	nil	nil	nil	5379
+both-base	55	nil	nil	nil	5638
+both-base	56	nil	nil	nil	5379
+both-base	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+both-base	62	nil	nil	nil	12567
+both-base	65	nil	nil	nil	6161
+both-base	67	nil	nil	nil	4933
+both-base	68	nil	nil	nil	5379
+both-base	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+both-base	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+both-base	71	nil	nil	nil	4597
+both-base	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+both-base	74	nil	nil	nil	11714
+both-base	75	nil	nil	nil	12384
+both-base	79	nil	nil	nil	6161
+both-base	82	nil	nil	nil	9212
+both-base	83	nil	nil	nil	9269
+both-base	84	nil	nil	nil	5379
+both-base	85	nil	nil	nil	6161
+both-base	86	nil	nil	nil	9269
+both-base	89	nil	nil	nil	5379
+both-base	90	nil	nil	nil	6161
+both-base	91	nil	nil	nil	6710
+both-base	93	nil	nil	nil	5379
+both-base	94	nil	nil	nil	6603
+both-base	95	nil	nil	nil	6710
+both-reject	1	nil	nil	nil	4597
+both-reject	3	nil	nil	nil	6161
+both-reject	4	nil	nil	nil	4597
+both-reject	11	nil	nil	nil	6161
+both-reject	12	nil	nil	nil	4831
+both-reject	13	nil	nil	nil	13420
+both-reject	14	nil	nil	nil	5379
+both-reject	16	nil	nil	nil	4597
+both-reject	21	nil	nil	nil	11714
+both-reject	22	nil	nil	nil	12725
+both-reject	23	nil	nil	nil	5379
+both-reject	25	nil	nil	nil	11714
+both-reject	27	nil	nil	nil	10122
+both-reject	30	nil	nil	nil	5132
+both-reject	31	nil	nil	nil	11714
+both-reject	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+both-reject	33	nil	nil	nil	6161
+both-reject	34	nil	nil	nil	11714
+both-reject	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+both-reject	38	nil	nil	nil	7282
+both-reject	40	nil	nil	nil	4597
+both-reject	42	nil	nil	nil	6161
+both-reject	43	nil	nil	nil	9212
+both-reject	44	nil	nil	nil	9212
+both-reject	45	nil	nil	nil	4597
+both-reject	47	nil	nil	nil	5467
+both-reject	48	nil	nil	nil	5728
+both-reject	50	nil	nil	nil	4597
+both-reject	52	nil	nil	nil	9269
+both-reject	54	nil	nil	nil	5379
+both-reject	55	nil	nil	nil	5638
+both-reject	56	nil	nil	nil	5379
+both-reject	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+both-reject	62	nil	nil	nil	12567
+both-reject	65	nil	nil	nil	6161
+both-reject	67	nil	nil	nil	4933
+both-reject	68	nil	nil	nil	5379
+both-reject	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+both-reject	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+both-reject	71	nil	nil	nil	4597
+both-reject	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+both-reject	74	nil	nil	nil	11714
+both-reject	75	nil	nil	nil	12384
+both-reject	79	nil	nil	nil	6161
+both-reject	82	nil	nil	nil	9212
+both-reject	83	nil	nil	nil	9269
+both-reject	84	nil	nil	nil	5379
+both-reject	85	nil	nil	nil	6161
+both-reject	86	nil	nil	nil	9269
+both-reject	89	nil	nil	nil	5379
+both-reject	90	nil	nil	nil	6161
+both-reject	91	nil	nil	nil	6710
+both-reject	93	nil	nil	nil	5379
+both-reject	94	nil	nil	nil	6603
+both-reject	95	nil	nil	nil	6710
+both-first	1	nil	nil	nil	4597
+both-first	3	nil	nil	nil	6161
+both-first	4	nil	nil	nil	4597
+both-first	11	nil	nil	nil	6161
+both-first	12	nil	nil	nil	4831
+both-first	13	nil	nil	nil	13420
+both-first	14	nil	nil	nil	5379
+both-first	16	nil	nil	nil	4597
+both-first	21	nil	nil	nil	11714
+both-first	22	nil	nil	nil	12725
+both-first	23	nil	nil	nil	5379
+both-first	25	nil	nil	nil	11714
+both-first	27	nil	nil	nil	10122
+both-first	30	nil	nil	nil	5132
+both-first	31	nil	nil	nil	11714
+both-first	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+both-first	33	nil	nil	nil	6161
+both-first	34	nil	nil	nil	11714
+both-first	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+both-first	38	nil	nil	nil	7282
+both-first	40	nil	nil	nil	4597
+both-first	42	nil	nil	nil	6161
+both-first	43	nil	nil	nil	9212
+both-first	44	nil	nil	nil	9212
+both-first	45	nil	nil	nil	4597
+both-first	47	nil	nil	nil	5467
+both-first	48	nil	nil	nil	5728
+both-first	50	nil	nil	nil	4597
+both-first	52	nil	nil	nil	9269
+both-first	54	nil	nil	nil	5379
+both-first	55	nil	nil	nil	5638
+both-first	56	nil	nil	nil	5379
+both-first	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+both-first	62	nil	nil	nil	12567
+both-first	65	nil	nil	nil	6161
+both-first	67	nil	nil	nil	4933
+both-first	68	nil	nil	nil	5379
+both-first	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+both-first	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+both-first	71	nil	nil	nil	4597
+both-first	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+both-first	74	nil	nil	nil	11714
+both-first	75	nil	nil	nil	12384
+both-first	79	nil	nil	nil	6161
+both-first	82	nil	nil	nil	9212
+both-first	83	nil	nil	nil	9269
+both-first	84	nil	nil	nil	5379
+both-first	85	nil	nil	nil	6161
+both-first	86	nil	nil	nil	9269
+both-first	89	nil	nil	nil	5379
+both-first	90	nil	nil	nil	6161
+both-first	91	nil	nil	nil	6710
+both-first	93	nil	nil	nil	5379
+both-first	94	nil	nil	nil	6603
+both-first	95	nil	nil	nil	6710
+both-all	1	nil	nil	nil	4597
+both-all	3	nil	nil	nil	6161
+both-all	4	nil	nil	nil	4597
+both-all	11	nil	nil	nil	6161
+both-all	12	nil	nil	nil	4831
+both-all	13	nil	nil	nil	13420
+both-all	14	nil	nil	nil	5379
+both-all	16	nil	nil	nil	4597
+both-all	21	nil	nil	nil	11714
+both-all	22	nil	nil	nil	12725
+both-all	23	nil	nil	nil	5379
+both-all	25	nil	nil	nil	11714
+both-all	27	nil	nil	nil	10122
+both-all	30	nil	nil	nil	5132
+both-all	31	nil	nil	nil	11714
+both-all	32	((-5 #(24 22 -12 -6 12 6)) #(0 0 0 0 0 0) #(1 1 0 0 0 0))	nil	((-1 #(-2)) #(0) #(1))	298
+both-all	33	nil	nil	nil	6161
+both-all	34	nil	nil	nil	11714
+both-all	35	((6 #(10 10 -10 -23)) #(6 6 6 6) #(-10 -10 6 6))	nil	((1 #(-2)) #(1) #(-2))	457
+both-all	38	nil	nil	nil	7282
+both-all	40	nil	nil	nil	4597
+both-all	42	nil	nil	nil	6161
+both-all	43	nil	nil	nil	9212
+both-all	44	nil	nil	nil	9212
+both-all	45	nil	nil	nil	4597
+both-all	47	nil	nil	nil	5467
+both-all	48	nil	nil	nil	5728
+both-all	50	nil	nil	nil	4597
+both-all	52	nil	nil	nil	9269
+both-all	54	nil	nil	nil	5379
+both-all	55	nil	nil	nil	5638
+both-all	56	nil	nil	nil	5379
+both-all	60	((1 #(6 13 16 -17 -20 -1 -25 14 -22)) 24 0)	nil	((0 #()) -1 fault)	78
+both-all	62	nil	nil	nil	12567
+both-all	65	nil	nil	nil	6161
+both-all	67	nil	nil	nil	4933
+both-all	68	nil	nil	nil	5379
+both-all	69	((25 #(25 15)) 1 15)	nil	((2 #()) 1 2)	357
+both-all	70	((-2 #()) 1 2)	nil	((-2 #()) 1 2)	320
+both-all	71	nil	nil	nil	4597
+both-all	73	((-2 #(-10 9 13 -14 -17 -14)) #(-2 27 39 39 39 39) #(-2 27 27 27 27 27))	nil	((-2 #(-1)) #(-2) #(-3))	238
+both-all	74	nil	nil	nil	11714
+both-all	75	nil	nil	nil	12384
+both-all	79	nil	nil	nil	6161
+both-all	82	nil	nil	nil	9212
+both-all	83	nil	nil	nil	9269
+both-all	84	nil	nil	nil	5379
+both-all	85	nil	nil	nil	6161
+both-all	86	nil	nil	nil	9269
+both-all	89	nil	nil	nil	5379
+both-all	90	nil	nil	nil	6161
+both-all	91	nil	nil	nil	6710
+both-all	93	nil	nil	nil	5379
+both-all	94	nil	nil	nil	6603
+both-all	95	nil	nil	nil	6710

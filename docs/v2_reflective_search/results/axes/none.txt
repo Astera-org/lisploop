@@ -1,0 +1,197 @@
+group arm n sound wrong ambiguous gains losses bettered_wrong new_wrong mutual cold_mutual arm_mutual search charged judge route complete cuts eliminated blocked rounds added oracle cpu
+all cold 228 43 0 20 0 0 0 0 43 24249593 24249593 372468981 377672053 325364 0 0 0 0 0 228 0 0 27.366
+all product 228 27 0 124 0 16 0 0 27 10891437 15187039 221683556 229233767 149054 69411971 454390 0 0 0 228 0 0 24.034
+all prefix 228 27 0 124 0 16 0 0 27 10891437 15146100 220807087 228199972 149054 68969904 631 3235 938395 0 228 0 0 24.058
+all pullback 228 17 0 188 0 26 0 0 17 2787527 851912 91046990 100474477 6298 33793697 214 446 2832 572 228 0 0 17.998
+rank1 cold 12 12 0 0 0 0 0 0 12 2279226 2279226 2279226 2425880 5068 0 0 0 0 0 12 0 0 0.43
+rank1 product 12 12 0 0 0 0 0 0 12 2279226 582282 582282 692524 4764 265876 182 0 0 0 12 0 0 0.131
+rank1 prefix 12 12 0 0 0 0 0 0 12 2279226 582923 582923 693165 4764 266317 62 52 197 0 12 0 0 0.137
+rank1 pullback 12 12 0 0 0 0 0 0 12 2279226 572941 572941 683183 4764 260228 10 0 0 0 12 0 0 0.157
+rank2 cold 144 30 0 20 0 0 0 0 30 21388892 21388892 227608280 232501249 314612 0 0 0 0 0 144 0 0 17.267
+rank2 product 144 14 0 124 0 16 0 0 14 8030736 13193494 77690011 84966531 138606 33159473 186076 0 0 0 144 0 0 9.494
+rank2 prefix 144 14 0 124 0 16 0 0 14 8030736 13151914 76812901 83932095 138606 32716965 545 1273 729516 0 144 0 0 9.54
+rank2 pullback 144 5 0 139 0 25 0 0 5 508301 278971 20853138 24620818 1534 10267564 142 0 0 284 144 0 0 4.581
+rank3 cold 72 1 0 0 0 0 0 0 1 581475 581475 142581475 142744924 5684 0 0 0 0 0 72 0 0 9.67
+rank3 product 72 1 0 0 0 0 0 0 1 581475 1411263 143411263 143574712 5684 35986622 268132 0 0 0 72 0 0 14.409
+rank3 prefix 72 1 0 0 0 0 0 0 1 581475 1411263 143411263 143574712 5684 35986622 24 1910 208682 0 72 0 0 14.381
+rank3 pullback 72 0 0 49 0 1 0 0 0 0 0 69620911 75170476 0 23265905 62 446 2832 288 72 0 0 13.259
+unique cold 114 21 0 14 0 0 0 0 21 9887521 9887521 181896031 184677240 148992 0 0 0 0 0 114 0 0 12.678
+unique product 114 16 0 60 0 5 0 0 16 6427467 8444313 110250867 114230401 78216 34697957 227195 0 0 0 114 0 0 10.798
+unique prefix 114 16 0 60 0 5 0 0 16 6427467 8407844 109789093 113718031 78216 34483571 279 759 486773 0 114 0 0 10.836
+unique pullback 114 10 0 104 0 11 0 0 10 2001471 605659 23905425 31046771 3908 11811565 112 0 0 358 114 0 0 8.75
+repeated cold 114 22 0 6 0 0 0 0 22 14362072 14362072 190572950 192994813 176372 0 0 0 0 0 114 0 0 14.688
+repeated product 114 11 0 64 0 11 0 0 11 4463970 6742726 111432689 115003366 70838 34714014 227195 0 0 0 114 0 0 13.236
+repeated prefix 114 11 0 64 0 11 0 0 11 4463970 6738256 111017994 114481941 70838 34486333 352 2476 451622 0 114 0 0 13.222
+repeated pullback 114 7 0 84 0 15 0 0 7 786056 246253 67141565 69427706 2390 21982132 102 446 2832 214 114 0 0 9.248
+product vs pullback program differences 66
+product vs pullback verdict differences 64
+prefix vs pullback program differences 66
+prefix vs pullback verdict differences 64
+(2, 7, 0) unsolved underdetermined coordinate
+(2, 7, 1) unsolved underdetermined coordinate
+(2, 8, 0) unsolved underdetermined coordinate
+(2, 8, 1) unsolved underdetermined coordinate
+(2, 9, 0) unsolved underdetermined coordinate
+(2, 9, 1) unsolved underdetermined coordinate
+(2, 10, 1) unsolved underdetermined coordinate
+(2, 11, 1) unsolved underdetermined coordinate
+(2, 12, 0) sound underdetermined coordinate
+(2, 12, 1) sound underdetermined coordinate
+(2, 13, 0) unsolved underdetermined coordinate
+(2, 13, 1) unsolved underdetermined coordinate
+(2, 14, 0) unsolved underdetermined coordinate
+(2, 14, 1) unsolved underdetermined coordinate
+(2, 15, 0) unsolved underdetermined coordinate
+(2, 15, 1) unsolved underdetermined coordinate
+(2, 16, 0) unsolved underdetermined coordinate
+(2, 16, 1) unsolved underdetermined coordinate
+(2, 17, 0) unsolved underdetermined coordinate
+(2, 17, 1) unsolved underdetermined coordinate
+(2, 18, 0) sound underdetermined coordinate
+(2, 18, 1) sound underdetermined coordinate
+(2, 19, 0) unsolved underdetermined coordinate
+(2, 19, 1) unsolved underdetermined coordinate
+(2, 20, 0) unsolved underdetermined coordinate
+(2, 20, 1) unsolved underdetermined coordinate
+(2, 21, 0) unsolved underdetermined coordinate
+(2, 21, 1) unsolved underdetermined coordinate
+(2, 22, 0) unsolved underdetermined coordinate
+(2, 22, 1) unsolved underdetermined coordinate
+(2, 23, 0) unsolved underdetermined coordinate
+(2, 23, 1) unsolved underdetermined coordinate
+(2, 24, 1) sound underdetermined coordinate
+(2, 25, 0) sound underdetermined coordinate
+(2, 25, 1) sound underdetermined coordinate
+(2, 26, 0) unsolved underdetermined coordinate
+(2, 26, 1) sound underdetermined coordinate
+(2, 27, 0) sound underdetermined coordinate
+(2, 27, 1) sound underdetermined coordinate
+(2, 28, 0) sound underdetermined coordinate
+(2, 28, 1) sound underdetermined coordinate
+(2, 29, 0) sound underdetermined coordinate
+(2, 29, 1) sound underdetermined coordinate
+(2, 30, 1) sound underdetermined coordinate
+(2, 31, 0) sound underdetermined coordinate
+(2, 31, 1) sound underdetermined coordinate
+(2, 32, 0) unsolved underdetermined coordinate
+(2, 32, 1) sound underdetermined coordinate
+(2, 33, 0) sound underdetermined coordinate
+(2, 33, 1) sound underdetermined coordinate
+(2, 34, 0) sound underdetermined coordinate
+(2, 34, 1) sound underdetermined coordinate
+(2, 35, 0) sound underdetermined coordinate
+(2, 35, 1) sound underdetermined coordinate
+(2, 36, 1) sound underdetermined coordinate
+(2, 37, 0) unsolved underdetermined coordinate
+(2, 37, 1) unsolved underdetermined coordinate
+(2, 38, 0) unsolved underdetermined coordinate
+(2, 38, 1) unsolved underdetermined coordinate
+(2, 39, 0) unsolved underdetermined coordinate
+(2, 39, 1) unsolved underdetermined coordinate
+(2, 40, 1) unsolved underdetermined coordinate
+(2, 41, 1) unsolved underdetermined coordinate
+(2, 43, 0) unsolved underdetermined coordinate
+(2, 43, 1) unsolved underdetermined coordinate
+(2, 44, 0) unsolved underdetermined coordinate
+(2, 44, 1) unsolved underdetermined coordinate
+(2, 46, 0) unsolved underdetermined coordinate
+(2, 46, 1) unsolved underdetermined coordinate
+(2, 47, 1) unsolved underdetermined coordinate
+(2, 49, 0) unsolved underdetermined coordinate
+(2, 49, 1) unsolved underdetermined coordinate
+(2, 50, 0) unsolved underdetermined coordinate
+(2, 50, 1) unsolved underdetermined coordinate
+(2, 51, 0) unsolved underdetermined coordinate
+(2, 51, 1) unsolved underdetermined coordinate
+(2, 52, 0) unsolved underdetermined coordinate
+(2, 52, 1) unsolved underdetermined coordinate
+(2, 53, 0) unsolved underdetermined coordinate
+(2, 53, 1) unsolved underdetermined coordinate
+(2, 54, 1) unsolved underdetermined coordinate
+(2, 55, 0) unsolved underdetermined coordinate
+(2, 55, 1) unsolved underdetermined coordinate
+(2, 56, 0) unsolved underdetermined coordinate
+(2, 56, 1) unsolved underdetermined coordinate
+(2, 57, 0) unsolved underdetermined coordinate
+(2, 57, 1) unsolved underdetermined coordinate
+(2, 58, 0) unsolved underdetermined coordinate
+(2, 58, 1) unsolved underdetermined coordinate
+(2, 59, 0) unsolved underdetermined coordinate
+(2, 59, 1) unsolved underdetermined coordinate
+(2, 61, 0) unsolved underdetermined coordinate
+(2, 61, 1) unsolved underdetermined coordinate
+(2, 62, 0) unsolved underdetermined coordinate
+(2, 62, 1) unsolved underdetermined coordinate
+(2, 63, 0) unsolved underdetermined coordinate
+(2, 63, 1) unsolved underdetermined coordinate
+(2, 64, 0) unsolved underdetermined coordinate
+(2, 64, 1) unsolved underdetermined coordinate
+(2, 65, 0) unsolved underdetermined coordinate
+(2, 65, 1) unsolved underdetermined coordinate
+(2, 67, 0) unsolved underdetermined coordinate
+(2, 67, 1) unsolved underdetermined coordinate
+(2, 68, 0) unsolved underdetermined coordinate
+(2, 68, 1) unsolved underdetermined coordinate
+(2, 69, 0) unsolved underdetermined coordinate
+(2, 69, 1) unsolved underdetermined coordinate
+(2, 70, 0) unsolved underdetermined coordinate
+(2, 70, 1) unsolved underdetermined coordinate
+(2, 71, 0) unsolved underdetermined coordinate
+(2, 71, 1) unsolved underdetermined coordinate
+(2, 73, 0) unsolved underdetermined coordinate
+(2, 73, 1) unsolved underdetermined coordinate
+(2, 74, 0) unsolved underdetermined coordinate
+(2, 74, 1) unsolved underdetermined coordinate
+(2, 75, 1) unsolved underdetermined coordinate
+(2, 76, 0) unsolved underdetermined coordinate
+(2, 76, 1) unsolved underdetermined coordinate
+(2, 77, 1) unsolved underdetermined coordinate
+(3, 78, 0) unsolved underdetermined coordinate
+(3, 78, 1) unsolved underdetermined coordinate
+(3, 79, 0) unsolved underdetermined coordinate
+(3, 80, 0) unsolved underdetermined coordinate
+(3, 81, 0) unsolved underdetermined coordinate
+(3, 82, 0) sound underdetermined coordinate
+(3, 83, 0) unsolved underdetermined coordinate
+(3, 83, 1) unsolved underdetermined coordinate
+(3, 84, 0) unsolved underdetermined coordinate
+(3, 84, 1) unsolved underdetermined coordinate
+(3, 85, 0) unsolved underdetermined coordinate
+(3, 86, 0) unsolved underdetermined coordinate
+(3, 87, 0) unsolved underdetermined coordinate
+(3, 88, 0) unsolved underdetermined coordinate
+(3, 89, 0) unsolved underdetermined coordinate
+(3, 89, 1) unsolved underdetermined coordinate
+(3, 90, 0) unsolved underdetermined coordinate
+(3, 90, 1) unsolved underdetermined coordinate
+(3, 91, 0) unsolved underdetermined coordinate
+(3, 92, 0) unsolved underdetermined coordinate
+(3, 93, 0) unsolved underdetermined coordinate
+(3, 94, 0) unsolved underdetermined coordinate
+(3, 95, 0) unsolved underdetermined coordinate
+(3, 95, 1) unsolved underdetermined coordinate
+(3, 96, 0) unsolved underdetermined coordinate
+(3, 96, 1) unsolved underdetermined coordinate
+(3, 97, 0) unsolved underdetermined coordinate
+(3, 98, 0) unsolved underdetermined coordinate
+(3, 99, 0) unsolved underdetermined coordinate
+(3, 100, 0) unsolved underdetermined coordinate
+(3, 101, 0) unsolved underdetermined coordinate
+(3, 101, 1) unsolved underdetermined coordinate
+(3, 102, 0) unsolved underdetermined coordinate
+(3, 102, 1) unsolved underdetermined coordinate
+(3, 103, 0) unsolved underdetermined coordinate
+(3, 104, 0) unsolved underdetermined coordinate
+(3, 105, 0) unsolved underdetermined coordinate
+(3, 106, 0) unsolved underdetermined coordinate
+(3, 107, 0) unsolved underdetermined coordinate
+(3, 107, 1) unsolved underdetermined coordinate
+(3, 108, 0) unsolved underdetermined coordinate
+(3, 108, 1) unsolved underdetermined coordinate
+(3, 109, 0) unsolved underdetermined coordinate
+(3, 110, 0) unsolved underdetermined coordinate
+(3, 111, 0) unsolved underdetermined coordinate
+(3, 112, 0) unsolved underdetermined coordinate
+(3, 112, 1) unsolved underdetermined coordinate
+(3, 113, 0) unsolved underdetermined coordinate
+(3, 113, 1) unsolved underdetermined coordinate

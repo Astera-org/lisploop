@@ -1,0 +1,2 @@
+Exhaustive triples 40824
+Generated panels 10000  widths 17990  profitable 11161

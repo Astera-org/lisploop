@@ -1,0 +1,117 @@
+diff --git a/v2/codec.lisp b/v2/codec.lisp
+index 004392b..25becae 100644
+--- a/v2/codec.lisp
++++ b/v2/codec.lisp
+@@ -80,10 +80,13 @@ rows; the type of a row has no code, since a code does not name a space."
+           (loop for item across value do (emit-value item (second type) emit scope)))
+     (:term (emit-term value (second type) scope emit))
+     (:row (funcall emit (index-width (space-n (second type))) value))
+-    (:fn (let ((names (operator-names)))
++    (:fn (let ((op (literal-operator value type)) (names (operator-names)))
++           (unless (and (in-scope-p (op-def op))
++                        (eq op (find-op (op-name op) (op-args op) nil)))
++             (error "Function constant ~a is unavailable" (op-name op)))
+            (funcall emit (index-width (length names))
+-                    (or (position (fnval-name value) names)
+-                        (error "Only a named operator can be written as a function constant")))))))
++                    (or (position (op-name op) names)
++                        (error "Function ~a is outside this dictionary" (op-name op))))))))
+ 
+ (defun type-variables (patterns)
+   "The type variables of PATTERNS, each once, in order of first appearance."
+@@ -112,7 +115,11 @@ rows; the type of a row has no code, since a code does not name a space."
+                  (bindings (match-type (opdef-args def) (op-args op) nil))
+                  (fixed (match-type (opdef-res def) type nil)))
+             (funcall emit 2 2)
+-            (funcall emit (index-width (length names)) (position (op-name op) names))
++            ;; TERM-BITS must reject an unavailable name, even when a
++            ;; zero-width field could hide it from ENCODE-TERM.
++            (funcall emit (index-width (length names))
++                     (or (position (op-name op) names)
++                         (error "The name ~a is outside this dictionary" (op-name op))))
+             (funcall emit (index-width (length overloads))
+                      (or (position def overloads)
+                          (error "The definition of ~a that ~a uses is not in scope" (op-name op) term)))
+@@ -139,20 +146,42 @@ rows; the type of a row has no code, since a code does not name a space."
+ 
+ (defun bound-name (depth) (intern (format nil "V~d" depth) '#:lisploop2))
+ 
+-(defun canonical-term (term &optional (depth 0))
+-  "TERM with the parameters of its lambdas renamed V0, V1, ... by depth of binding."
++(defun fresh-binders (types depth reserved)
++  "Choose readable binder names that do not capture a free input named V0, etc."
++  (loop for tp in types collect
++    (loop for nm = (bound-name depth) do (incf depth)
++          unless (member nm reserved) return (var nm tp))))
++
++(defun rename-variables (term depth reserved bindings)
++  "Rename binders and free variables together. BINDINGS maps variables
++to variables of the same type. RESERVED includes the names of every
++free variable after renaming. Inner binders shadow earlier bindings."
+   (labels ((walk (term depth renaming)
+-             (ecase (term-kind term)
+-               (:var (let ((hit (assoc term renaming))) (if hit (cdr hit) term)))
+-               ((:const :hole) term)
+-               (:app (app-op (term-head term)
+-                             (mapcar (lambda (a) (walk a depth renaming)) (term-args term))))
+-               (:lam (let* ((params (term-head term))
+-                            (fresh (loop for p in params for k from depth
+-                                         collect (var (bound-name k) (term-type p)))))
+-                       (lam fresh (walk (term-body term) (+ depth (length params))
+-                                        (append (mapcar #'cons params fresh) renaming))))))))
+-    (walk term depth nil)))
++           (ecase (term-kind term)
++             (:var (let ((hit (assoc term renaming))) (if hit (cdr hit) term)))
++             ((:const :hole) term)
++             (:app (app-op (term-head term)
++                           (mapcar (lambda (a) (walk a depth renaming)) (term-args term))))
++             (:lam (let* ((params (term-head term))
++                          (fresh (fresh-binders (mapcar #'term-type params) depth
++                                                (append reserved (mapcar (lambda (a) (term-head (cdr a)))
++                                                                        renaming)))))
++                     (lam fresh (walk (term-body term) (+ depth (length params))
++                                      (append (mapcar #'cons params fresh) renaming))))))))
++    (walk term depth bindings)))
++
++(defun canonical-term (term &optional (depth 0) avoid)
++  "Alpha-rename the lambda parameters, leaving free variables alone."
++  (rename-variables term depth (append avoid (mapcar #'term-head (term-variables term))) nil))
++
++(defun substitute-free (term bindings)
++  "Simultaneous, capture-avoiding substitution for free variables. Filling
++holes under an intended binder remains the separate SUBSTITUTE-TERM operation."
++  (if (or (null bindings) (binder-free-p term))
++      (substitute-term term bindings)
++      (let ((avoid (loop for (key . value) in bindings
++                         append (cons (term-head key) (mapcar #'term-head (term-variables value))))))
++        (substitute-term (canonical-term term 0 avoid) bindings))))
+ 
+ (defun decode-term (bits type scope)
+   "The term of TYPE that BITS encodes, given SCOPE. Rejects a truncated code, trailing bits, an
+@@ -193,7 +222,7 @@ unused code, and any code that is not the one the encoder writes for the decoded
+                  (:fn (let* ((names (operator-names)) (k (take (index-width (length names)))))
+                         (assert (< k (length names)) () "Unused operator code")
+                         (let ((op (find-op (nth k names) (second type) nil)))
+-                          (assert (and op (equal (op-res op) (third type))) ()
++                          (assert (and op (in-scope-p (op-def op)) (equal (op-res op) (third type))) ()
+                                   "A function of the wrong type")
+                           (apply #'primitive-fnval (nth k names) (second type)))))))
+              (read-term (type scope depth)
+@@ -216,12 +245,12 @@ unused code, and any code that is not the one the encoder writes for the decoded
+                               (setf bindings (match-type v (read-type) bindings))
+                               (assert (not (eq bindings :fail)) () "Type outside the operator's domain")))
+                           (let ((arg-types (substitute-type (opdef-args def) bindings)))
+-                            (app-op (find-op (opdef-name def) arg-types)
+-                                    (mapcar (lambda (arg-type) (read-term arg-type scope depth))
+-                                            arg-types)))))))
++                            (let ((op (find-op (opdef-name def) arg-types)))
++                              (assert (eq def (op-def op)) () "Shadowed overload")
++                              (app-op op (mapcar (lambda (arg-type) (read-term arg-type scope depth))
++                                                 arg-types))))))))
+                  (3 (assert (fn-type-p type) () "A lambda where no function is expected")
+-                    (let ((params (loop for p in (second type) for k from depth
+-                                        collect (var (bound-name k) p))))
++                    (let ((params (fresh-binders (second type) depth (mapcar #'term-head scope))))
+                       (lam params (read-term (third type) (append (reverse params) scope)
+                                              (+ depth (length params)))))))))
+       (let ((term (read-term type scope 0)))

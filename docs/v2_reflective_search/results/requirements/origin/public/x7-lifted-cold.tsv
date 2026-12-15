@@ -1,0 +1,601 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+x7-lifted	cold	1	x7-sq_plus1	sound	14184	17306	245	1	1	113	0	0	0	5	15	45	guarded	scan	6762	0	1	1494	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14187	17309	245	1	1	113	0	0	0	5	15	45	source-full	scan	6762	0	1	1497	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14190	17312	245	1	1	113	0	0	0	5	15	45	root	scan	6762	0	1	1500	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14209	17331	245	1	1	113	0	0	0	5	15	45	independent	scan	6762	0	1	1494	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	1	x7-sq_plus1	sound	14215	17337	245	1	1	113	0	0	0	5	15	45	direct	scan	6762	0	1	1500	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) 1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18616	22046	276	1	1	119	0	0	0	5	15	109	guarded	scan	10072	0	1	868	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18630	22060	276	1	1	119	0	0	0	5	15	109	source-full	scan	10072	0	1	882	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18622	22052	276	1	1	119	0	0	0	5	15	109	root	scan	10072	0	1	874	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18644	22074	276	1	1	119	0	0	0	5	15	109	independent	scan	10072	0	1	868	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	2	x7-sq_minus1	sound	18650	22080	276	1	1	119	0	0	0	5	15	109	direct	scan	10072	0	1	874	8	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (* v1 v1) -1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14278	17688	245	1	1	113	0	0	0	5	15	45	guarded	scan	6762	0	1	1494	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14281	17691	245	1	1	113	0	0	0	5	15	45	source-full	scan	6762	0	1	1497	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14284	17694	245	1	1	113	0	0	0	5	15	45	root	scan	6762	0	1	1500	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14303	17713	245	1	1	113	0	0	0	5	15	45	independent	scan	6762	0	1	1494	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	3	x7-dbl_plus1	sound	14309	17719	245	1	1	113	0	0	0	5	15	45	direct	scan	6762	0	1	1500	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) 1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18438	21659	230	1	1	122	0	0	0	5	15	45	guarded	scan	10252	0	1	1329	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18441	21662	230	1	1	122	0	0	0	5	15	45	source-full	scan	10252	0	1	1332	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18444	21665	230	1	1	122	0	0	0	5	15	45	root	scan	10252	0	1	1335	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18472	21693	230	1	1	122	0	0	0	5	15	45	independent	scan	10252	0	1	1329	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	4	x7-dbl_minus1	sound	18478	21699	230	1	1	122	0	0	0	5	15	45	direct	scan	10252	0	1	1335	18	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	guarded	scan	9784	0	1	1083	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	source-full	scan	9782	0	1	1085	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17945	21253	233	1	1	125	0	0	0	5	15	45	root	scan	9779	0	1	1088	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17981	21289	233	1	1	125	0	0	0	5	15	45	independent	scan	9790	0	1	1085	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	5	x7-neg_sq	sound	17981	21289	233	1	1	125	0	0	0	5	15	45	direct	scan	9785	0	1	1090	18	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (* v1 v1) -1)) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47931	56638	443	1	1	140	0	0	0	5	15	45	guarded	scan	30150	0	1	3200	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47934	56641	443	1	1	140	0	0	0	5	15	45	source-full	scan	30150	0	1	3203	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47937	56644	443	1	1	140	0	0	0	5	15	45	root	scan	30150	0	1	3206	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47958	56665	443	1	1	140	0	0	0	5	15	45	independent	scan	30150	0	1	3200	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	6	x7-abs_plus1	sound	47964	56671	443	1	1	140	0	0	0	5	15	45	direct	scan	30150	0	1	3206	24	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (+ v1 1) (- 1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445289	454815	2220	1	1	137	0	0	0	6	18	57	guarded	scan	248092	0	1	38287	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445295	454821	2220	1	1	137	0	0	0	6	18	57	source-full	scan	248094	0	1	38291	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445301	454827	2220	1	1	137	0	0	0	6	18	57	root	scan	248097	0	1	38294	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445341	454867	2220	1	1	137	0	0	0	6	18	57	independent	scan	248112	0	1	38293	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	7	x7-abs_dbl	sound	445353	454879	2220	1	1	137	0	0	0	6	18	57	direct	scan	248116	0	1	38301	113	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- 0 (+ v1 v1)) (+ v1 v1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317453	325308	1186	1	1	132	0	0	0	6	18	91	guarded	scan	166924	0	1	22195	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317457	325312	1186	1	1	132	0	0	0	6	18	91	source-full	scan	166924	0	1	22199	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317461	325316	1186	1	1	132	0	0	0	6	18	91	root	scan	166924	0	1	22203	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317493	325348	1186	1	1	132	0	0	0	6	18	91	independent	scan	166934	0	1	22201	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	8	x7-inc_sq	sound	317501	325356	1186	1	1	132	0	0	0	6	18	91	direct	scan	166934	0	1	22209	132	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (+ v1 1) (+ v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293905	302498	612	1	1	120	0	0	0	6	18	57	guarded	scan	166840	0	1	10301	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293911	302504	612	1	1	120	0	0	0	6	18	57	source-full	scan	166843	0	1	10304	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293917	302510	612	1	1	120	0	0	0	6	18	57	root	scan	166845	0	1	10308	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293972	302565	612	1	1	120	0	0	0	6	18	57	independent	scan	166852	0	1	10305	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	9	x7-dec_sq	sound	293981	302574	612	1	1	120	0	0	0	6	18	57	direct	scan	166854	0	1	10312	96	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (* (- v1 1) (- v1 1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28191	41886	326	1	1	146	0	0	0	5	15	45	guarded	scan	12781	0	1	1860	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28194	41889	326	1	1	146	0	0	0	5	15	45	source-full	scan	12781	0	1	1863	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28197	41892	326	1	1	146	0	0	0	5	15	45	root	scan	12781	0	1	1866	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28226	41921	326	1	1	146	0	0	0	5	15	45	independent	scan	12781	0	1	1860	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	10	x7-quad_x	sound	28232	41927	326	1	1	146	0	0	0	5	15	45	direct	scan	12781	0	1	1866	36	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (* v1 v1))) x0)
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	30718	0	0	0	0	0	0	32	74	452	guarded	nil	1619798	0	3	440247	1846	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	28724	0	0	0	0	0	0	32	74	452	source-full	nil	1578942	0	3	481346	1492	0	0	16	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	30294	0	0	0	0	0	0	32	74	452	root	nil	1503601	0	3	561560	1578	0	0	17	0	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	31231	0	0	0	0	0	0	32	74	452	independent	nil	1330758	0	4	961219	1881	0	0	24	1	1	0	0	0	0	none
+x7-lifted	cold	11	x7-adj_max	unsolved	3000000	3000000	30808	0	0	0	0	0	0	32	74	452	direct	nil	1330761	0	4	1082532	1613	0	0	28	1	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	31860	0	0	0	0	0	0	102	302	2090	guarded	nil	1537228	82	3	550671	1682	1	1	14	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	30752	0	0	0	0	0	0	102	302	2090	source-full	nil	1533269	82	3	554630	1357	1	1	16	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	32103	0	0	0	0	0	0	102	302	2090	root	nil	1559532	82	3	528367	1399	1	1	17	0	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	30468	0	0	0	0	0	0	102	302	2090	independent	nil	1409738	82	4	678049	1652	1	1	25	1	1	0	0	0	0	none
+x7-lifted	cold	12	x7-adj_min	unsolved	3000000	3000000	29465	0	0	0	0	0	0	102	302	2090	direct	nil	1432042	82	4	655745	1390	1	1	28	1	1	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	28715	0	0	0	0	0	0	116	325	3156	guarded	nil	1931364	0	2	534862	1315	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	28715	0	0	0	0	0	0	116	325	3156	source-full	nil	1931359	0	2	534867	1315	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	28716	0	0	0	0	0	0	116	325	3156	root	nil	1931354	0	2	534872	1315	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	28717	0	0	0	0	0	0	116	325	3156	independent	nil	1931345	0	2	534855	1315	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	13	x7-adj_sum_inc	unsolved	3000000	3000000	28717	0	0	0	0	0	0	116	325	3156	direct	nil	1931335	0	2	534865	1315	0	0	9	0	2	0	0	0	0	none
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31332	0	0	0	0	0	0	289	844	11837	guarded	tabulate	2374265	0	2	394307	968	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31332	0	0	0	0	0	0	289	844	11837	source-full	tabulate	2374253	0	2	394319	968	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31332	0	0	0	0	0	0	289	844	11837	root	tabulate	2374246	0	2	394326	968	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31332	0	0	0	0	0	0	289	844	11837	independent	tabulate	2374223	0	2	394315	968	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	14	x7-adj_diff_prev	sound	3000000	3010644	31332	0	0	0	0	0	0	289	844	11837	direct	tabulate	2374205	0	2	394333	968	0	0	8	0	2	0	0	0	0	(tabulate (try (mod (- 0 1) (length x0)) 0) (lambda (v0) (- (at x0 v0) (at x0 (+ v0 1)))))
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22420	0	0	0	0	0	0	38	94	686	guarded	nil	1779528	0	4	465825	1238	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22420	0	0	0	0	0	0	38	94	686	source-full	nil	1779509	0	4	465844	1238	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22421	0	0	0	0	0	0	38	94	686	root	nil	1779500	0	4	465853	1238	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22422	0	0	0	0	0	0	38	94	686	independent	nil	1779491	0	4	465813	1238	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	15	x7-adj_dbl_left	unsolved	3000000	3000000	22423	0	0	0	0	0	0	38	94	686	direct	nil	1779464	0	4	465840	1238	0	0	16	0	4	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30226	0	0	0	0	0	0	121	359	3772	guarded	nil	1722086	82	6	546631	1620	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30226	0	0	0	0	0	0	121	359	3772	source-full	nil	1722061	82	6	546656	1620	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30226	0	0	0	0	0	0	121	359	3772	root	nil	1722048	82	6	546669	1620	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30226	0	0	0	0	0	0	121	359	3772	independent	nil	1722039	82	6	546612	1620	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	16	x7-adj_dbl_right	unsolved	3000000	3000000	30226	0	0	0	0	0	0	121	359	3772	direct	nil	1722007	82	6	546656	1620	1	1	23	0	5	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	21911	0	0	0	0	0	0	40	97	713	guarded	nil	1963088	0	4	398718	1303	0	0	16	0	3	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	21911	0	0	0	0	0	0	40	97	713	source-full	nil	1963069	0	4	398737	1303	0	0	16	0	3	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	21911	0	0	0	0	0	0	40	97	713	root	nil	1963057	0	4	398749	1303	0	0	16	0	3	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	21911	0	0	0	0	0	0	40	97	713	independent	nil	1963044	0	4	398716	1303	0	0	16	0	3	0	0	0	0	none
+x7-lifted	cold	17	x7-adj_sq_sum	unsolved	3000000	3000000	21911	0	0	0	0	0	0	40	97	713	direct	nil	1963015	0	4	398745	1303	0	0	16	0	3	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23020	0	0	0	0	0	0	115	323	3982	guarded	nil	2085197	0	2	359032	935	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23020	0	0	0	0	0	0	115	323	3982	source-full	nil	2085184	0	2	359045	935	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23020	0	0	0	0	0	0	115	323	3982	root	nil	2085180	0	2	359049	935	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23020	0	0	0	0	0	0	115	323	3982	independent	nil	2085170	0	2	359024	935	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	18	x7-adj_sum_sq	unsolved	3000000	3000000	23020	0	0	0	0	0	0	115	323	3982	direct	nil	2085153	0	2	359041	934	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23280	0	0	0	0	0	0	111	313	4064	guarded	nil	2014561	0	2	379188	923	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23280	0	0	0	0	0	0	111	313	4064	source-full	nil	2014554	0	2	379195	923	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23280	0	0	0	0	0	0	111	313	4064	root	nil	2014550	0	2	379199	923	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23280	0	0	0	0	0	0	111	313	4064	independent	nil	2014541	0	2	379181	923	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	19	x7-adj_abs_sum	unsolved	3000000	3000000	23280	0	0	0	0	0	0	111	313	4064	direct	nil	2014530	0	2	379192	923	0	0	8	0	2	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	25170	0	0	0	0	0	0	83	245	1448	guarded	nil	1858282	82	2	583554	1794	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	25170	0	0	0	0	0	0	83	245	1448	source-full	nil	1858279	82	2	583557	1794	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	25170	0	0	0	0	0	0	83	245	1448	root	nil	1858274	82	2	583562	1794	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	25170	0	0	0	0	0	0	83	245	1448	independent	nil	1858265	82	2	583548	1794	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	20	x7-adj_prod_inc	unsolved	3000000	3000000	25170	0	0	0	0	0	0	83	245	1448	direct	nil	1858257	82	2	583556	1794	1	1	10	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	guarded	nil	1780336	0	2	467443	1158	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	source-full	nil	1780331	0	2	467448	1158	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	root	nil	1780326	0	2	467453	1158	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	independent	nil	1780303	0	2	467447	1158	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	21	x7-pair_sum	unsolved	3000000	3000000	26022	0	0	0	0	0	0	10	25	114	direct	nil	1780293	0	2	467457	1158	0	0	9	0	1	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	23734	0	0	0	0	0	0	193	564	6847	guarded	nil	1992232	0	7	341218	954	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	23732	0	0	0	0	0	0	193	564	6847	source-full	nil	1992210	0	7	341258	955	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	23732	0	0	0	0	0	0	193	564	6847	root	nil	1992203	0	7	341272	955	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	23732	0	0	0	0	0	0	193	564	6847	independent	nil	1992179	0	7	341202	955	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	22	x7-pair_diff	unsolved	3000000	3000000	23732	0	0	0	0	0	0	193	564	6847	direct	nil	1992147	0	7	341256	955	0	0	19	0	7	0	0	0	0	none
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031899	1033738	562	0	0	0	0	0	0	20	45	355	guarded	tabulate	716741	0	3	3827	26	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031904	1033743	562	0	0	0	0	0	0	20	45	355	source-full	tabulate	716747	0	3	3843	26	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031908	1033747	562	0	0	0	0	0	0	20	45	355	root	tabulate	716749	0	3	3852	26	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031923	1033762	562	0	0	0	0	0	0	20	45	355	independent	tabulate	716749	0	3	3833	26	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	23	x7-pair_rsub	underdetermined-with-a-fit	1031932	1033771	562	0	0	0	0	0	0	20	45	355	direct	tabulate	716756	0	3	3859	26	0	0	5	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (if (< 0 v0) (+ (- (/ (- (at x0 1) (at x0 0)) (+ 1 (+ 1 (- 1 (- (at x0 1) (at x0 0)))))) (- (at x0 1) (at x0 0))) 6) (- (at x0 1) (at x0 v0)))))
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	40083	0	0	0	0	0	0	162	481	5717	guarded	nil	1753687	0	12	647277	1796	0	0	26	0	11	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	40083	0	0	0	0	0	0	162	481	5717	source-full	nil	1753597	0	12	647401	1796	0	0	26	0	11	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	40073	0	0	0	0	0	0	162	481	5717	root	nil	1753380	0	12	647372	1796	0	0	26	0	11	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	40083	0	0	0	0	0	0	162	481	5717	independent	nil	1753512	0	12	647211	1796	0	0	26	0	11	0	0	0	0	none
+x7-lifted	cold	24	x7-pair_prod	unsolved	3000000	3000000	40060	0	0	0	0	0	0	162	481	5717	direct	nil	1753203	0	12	647309	1795	0	0	26	0	11	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	19440	0	0	0	62	62	1185	105	302	1940	guarded	nil	1703256	0	5	319579	1316	0	0	19	0	2	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	20525	0	0	0	62	62	1185	106	304	1952	source-full	nil	1664192	0	5	359406	930	0	0	23	0	3	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	17240	0	0	0	62	62	1185	24	58	320	root	nil	1662248	0	5	358516	925	0	0	26	0	2	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	18285	0	0	0	62	62	1185	105	302	1940	independent	nil	1617046	0	7	429535	1276	0	0	38	1	3	0	0	0	0	none
+x7-lifted	cold	25	x7-pair_max	unsolved	3000000	3000000	18375	0	0	0	62	62	1185	106	304	1952	direct	nil	1582604	0	7	469833	926	0	0	44	1	4	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	46317	1460	1460	3898	63	63	1222	172	511	6196	guarded	nil	1398386	0	14	578296	2398	0	0	36	0	12	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	38498	0	0	0	63	63	1222	139	412	3992	source-full	nil	1374918	0	16	603584	1594	0	0	53	0	9	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	33760	807	807	2152	63	63	1222	166	493	6256	root	nil	1477788	0	10	456339	1334	0	0	40	0	7	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	30663	0	0	0	63	63	1222	30	85	558	independent	nil	1168688	945	9	882355	1949	1	1	53	1	2	0	0	0	0	none
+x7-lifted	cold	26	x7-pair_min	unsolved	3000000	3000000	25554	0	0	0	63	63	1222	31	88	588	direct	nil	1162250	945	9	843027	1362	1	1	63	1	3	0	0	0	0	none
+x7-lifted	cold	27	x7-odd_inc	sound	2550252	2563671	16095	0	0	0	0	0	0	281	834	7492	guarded	tabulate	1782158	0	3	145112	725	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2550260	2563679	16095	0	0	0	0	0	0	281	834	7492	source-full	tabulate	1782162	0	3	145118	725	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2550267	2563686	16095	0	0	0	0	0	0	281	834	7492	root	tabulate	1782164	0	3	145125	725	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2550282	2563701	16095	0	0	0	0	0	0	281	834	7492	independent	tabulate	1782164	0	3	145120	725	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	27	x7-odd_inc	sound	2550298	2563717	16095	0	0	0	0	0	0	281	834	7492	direct	tabulate	1782170	0	3	145133	725	0	0	7	0	3	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (+ (at x0 (+ v0 (+ v0 1))) 1)))
+x7-lifted	cold	28	x7-odd_dbl	sound	488559	499819	2979	0	0	0	0	0	0	11	28	216	guarded	tabulate	406080	0	2	45138	192	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	488595	499855	2979	0	0	0	0	0	0	11	28	216	source-full	tabulate	406098	0	2	45146	192	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	488617	499877	2979	0	0	0	0	0	0	11	28	216	root	tabulate	406109	0	2	45157	192	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	488663	499923	2979	0	0	0	0	0	0	11	28	216	independent	tabulate	406132	0	2	45145	192	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	28	x7-odd_dbl	sound	488721	499981	2979	0	0	0	0	0	0	11	28	216	direct	tabulate	406171	0	2	45164	192	0	0	6	0	2	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) 2)))
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39031	0	0	0	0	0	0	155	460	4509	guarded	nil	1703584	0	12	647870	2242	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39031	0	0	0	0	0	0	155	460	4509	source-full	nil	1703560	0	12	647905	2242	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39031	0	0	0	0	0	0	155	460	4509	root	nil	1703552	0	12	647925	2242	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39031	0	0	0	0	0	0	155	460	4509	independent	nil	1703526	0	12	647845	2242	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	29	x7-odd_sq	unsolved	3000000	3000000	39031	0	0	0	0	0	0	155	460	4509	direct	nil	1703495	0	12	647900	2242	0	0	28	0	12	0	0	0	0	none
+x7-lifted	cold	30	x7-odd_neg	sound	1032484	1045944	5152	0	0	0	0	0	0	86	249	2331	guarded	tabulate	484791	0	5	52076	248	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032488	1045948	5152	0	0	0	0	0	0	86	249	2331	source-full	tabulate	484785	0	5	52093	248	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032492	1045952	5152	0	0	0	0	0	0	86	249	2331	root	tabulate	484782	0	5	52104	248	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032507	1045967	5152	0	0	0	0	0	0	86	249	2331	independent	tabulate	484767	0	5	52078	248	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	30	x7-odd_neg	sound	1032515	1045975	5152	0	0	0	0	0	0	86	249	2331	direct	tabulate	484759	0	5	52105	248	0	0	10	0	4	0	0	0	0	(tabulate (/ (length x0) (+ 1 1)) (lambda (v0) (* (at x0 (+ v0 (+ v0 1))) -1)))
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	52791	0	0	0	0	0	0	258	774	4871	guarded	nil	1525934	0	2	795067	1635	0	0	12	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	47804	0	0	0	0	0	0	258	774	4871	source-full	nil	1526221	0	2	794584	1251	0	0	14	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	36858	0	0	0	0	0	0	258	774	4871	root	nil	1499583	0	2	833878	1341	0	0	16	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	29022	0	0	0	0	0	0	69	207	995	independent	nil	1078994	0	3	1288373	1185	0	0	22	0	2	0	0	0	0	none
+x7-lifted	cold	31	x7-z_max	unsolved	3000000	3000000	20526	0	0	0	0	0	0	44	132	675	direct	nil	1010635	0	3	1357052	1036	0	0	26	0	2	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	45108	0	0	0	0	0	0	134	402	2878	guarded	nil	1440173	0	2	864828	2328	0	0	13	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	sound	3000000	3017908	20271	0	0	0	0	0	0	258	774	5318	source-full	tabulate	1727827	0	2	644810	560	0	0	18	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (if (< (at x0 v0) (at x1 v0)) (at x0 v0) (at x1 v0))))
+x7-lifted	cold	32	x7-z_min	unsolved	3000000	3000000	25073	0	0	0	0	0	0	134	402	2878	root	nil	1518579	0	2	757918	685	0	0	21	0	1	0	0	0	0	none
+x7-lifted	cold	32	x7-z_min	sound	730259	748201	3651	0	0	0	0	0	0	12	36	220	independent	tabulate	543101	1721	3	90146	266	1	1	19	0	1	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (at (if (< (at x0 v0) (at x1 v0)) x0 x1) v0)))
+x7-lifted	cold	32	x7-z_min	sound	756801	774743	2029	0	0	0	0	0	0	14	42	334	direct	tabulate	560290	1721	3	88726	115	1	1	27	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (at (if (< (at x0 v0) (at x1 v0)) x0 x1) v0)))
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44877	0	0	0	0	0	0	306	918	3882	guarded	nil	1515676	0	10	827118	2360	0	0	62	0	7	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44877	0	0	0	0	0	0	306	918	3882	source-full	nil	1515645	0	10	827149	2360	0	0	62	0	7	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44877	0	0	0	0	0	0	306	918	3882	root	nil	1515611	0	10	827198	2360	0	0	62	0	7	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44877	0	0	0	0	0	0	306	918	3882	independent	nil	1515607	0	10	827065	2360	0	0	62	0	7	0	0	0	0	none
+x7-lifted	cold	33	x7-z_2a_b	unsolved	3000000	3000000	44877	0	0	0	0	0	0	306	918	3882	direct	nil	1515551	0	10	827152	2360	0	0	62	0	7	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	guarded	nil	1548827	0	2	890967	1723	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	source-full	nil	1548817	0	2	890977	1723	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	root	nil	1548801	0	2	890993	1723	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	independent	nil	1548742	0	2	890967	1723	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	34	x7-z_a_2b	unsolved	3000000	3000000	40114	0	0	0	0	0	0	10	30	90	direct	nil	1548716	0	2	890993	1723	0	0	18	0	0	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37419	0	0	0	0	0	0	182	546	1884	guarded	nil	1257821	0	20	1015245	2891	0	0	84	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37416	0	0	0	0	0	0	182	546	1884	source-full	nil	1257770	0	20	1015296	2891	0	0	84	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37415	0	0	0	0	0	0	182	546	1884	root	nil	1257702	0	20	1015381	2891	0	0	84	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37412	0	0	0	0	0	0	182	546	1884	independent	nil	1257712	0	20	1015152	2891	0	0	84	0	17	0	0	0	0	none
+x7-lifted	cold	35	x7-z_2a_sub_b	unsolved	3000000	3000000	37405	0	0	0	0	0	0	182	546	1884	direct	nil	1257602	0	20	1015296	2891	0	0	84	0	17	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	34989	0	0	0	0	0	0	166	498	2070	guarded	nil	1361105	0	6	962273	2117	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	34989	0	0	0	0	0	0	166	498	2070	source-full	nil	1361103	0	6	962293	2117	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	34989	0	0	0	0	0	0	166	498	2070	root	nil	1361087	0	6	962328	2117	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	34989	0	0	0	0	0	0	166	498	2070	independent	nil	1361068	0	6	962236	2117	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	36	x7-z_sqa_b	unsolved	3000000	3000000	34989	0	0	0	0	0	0	166	498	2070	direct	nil	1361028	0	6	962276	2117	0	0	41	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	49944	0	0	0	0	0	0	61	183	1214	guarded	nil	1284952	0	8	892747	2986	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	49944	0	0	0	0	0	0	61	183	1214	source-full	nil	1284880	0	8	892819	2986	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	49944	0	0	0	0	0	0	61	183	1214	root	nil	1284883	0	8	892816	2986	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	49944	0	0	0	0	0	0	61	183	1214	independent	nil	1284876	0	8	892712	2986	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	37	x7-z_a_sqb	unsolved	3000000	3000000	49944	0	0	0	0	0	0	61	183	1214	direct	nil	1284808	0	8	892780	2986	0	0	34	0	6	0	0	0	0	none
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	guarded	tabulate	2059112	1444	2	478203	889	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	source-full	tabulate	2059102	1444	2	478213	889	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	root	tabulate	2059086	1444	2	478229	889	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	independent	tabulate	2059040	1444	2	478203	889	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	38	x7-z_sum_inc	sound	3000000	3024761	18872	0	0	0	0	0	0	10	30	90	direct	tabulate	2059014	1444	2	478229	889	2	2	16	0	0	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (+ (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18627	0	0	0	0	0	0	24	72	228	guarded	tabulate	2115053	1444	4	467616	1093	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18627	0	0	0	0	0	0	24	72	228	source-full	tabulate	2115037	1444	4	467632	1093	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18627	0	0	0	0	0	0	24	72	228	root	tabulate	2115012	1444	4	467657	1093	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18627	0	0	0	0	0	0	24	72	228	independent	tabulate	2114960	1444	4	467611	1093	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	39	x7-z_prod_inc	sound	3000000	3024702	18627	0	0	0	0	0	0	24	72	228	direct	tabulate	2114920	1444	4	467651	1093	2	2	30	0	2	0	0	0	0	(tabulate (fold (length x0) (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (= v0 (length x1))))) (lambda (v0) (+ (* (at x0 v0) (at x1 v0)) 1)))
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	41055	0	0	0	0	0	0	272	816	3690	guarded	nil	1564604	0	4	772735	1509	0	0	25	0	4	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	41055	0	0	0	0	0	0	272	816	3690	source-full	nil	1564593	0	4	772746	1509	0	0	25	0	4	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	41055	0	0	0	0	0	0	272	816	3690	root	nil	1564575	0	4	772764	1509	0	0	25	0	4	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	41055	0	0	0	0	0	0	272	816	3690	independent	nil	1564548	0	4	772693	1509	0	0	25	0	4	0	0	0	0	none
+x7-lifted	cold	40	x7-z_abs_sum	unsolved	3000000	3000000	41055	0	0	0	0	0	0	272	816	3690	direct	nil	1564522	0	4	772719	1509	0	0	25	0	4	0	0	0	0	none
+x7-lifted	cold	41	x7-sum_sq	sound	11892	15346	244	0	0	0	0	0	0	4	8	28	guarded	fold	4330	144	1	3274	12	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	41	x7-sum_sq	sound	11893	15347	244	0	0	0	0	0	0	4	8	28	source-full	fold	4330	144	1	3275	12	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	41	x7-sum_sq	sound	11896	15350	244	0	0	0	0	0	0	4	8	28	root	fold	4330	144	1	3278	12	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	41	x7-sum_sq	sound	11896	15350	244	0	0	0	0	0	0	4	8	28	independent	fold	4330	144	1	3274	12	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	41	x7-sum_sq	sound	11900	15354	244	0	0	0	0	0	0	4	8	28	direct	fold	4330	144	1	3278	12	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1232428	1237760	13444	0	0	0	0	0	0	4	8	33	guarded	fold	380620	706	1	397733	590	1	1	8	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1232429	1237761	13444	0	0	0	0	0	0	4	8	33	source-full	fold	380620	706	1	397734	590	1	1	8	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1232432	1237764	13444	0	0	0	0	0	0	4	8	33	root	fold	380620	706	1	397737	590	1	1	8	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1232432	1237764	13444	0	0	0	0	0	0	4	8	33	independent	fold	380620	706	1	397733	590	1	1	8	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	42	x7-sum_abs	sound	1232436	1237768	13444	0	0	0	0	0	0	4	8	33	direct	fold	380620	706	1	397737	590	1	1	8	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	13245	16466	257	0	0	0	0	0	0	4	8	28	guarded	fold	4330	144	1	4094	17	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	13246	16467	257	0	0	0	0	0	0	4	8	28	source-full	fold	4330	144	1	4095	17	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	13249	16470	257	0	0	0	0	0	0	4	8	28	root	fold	4330	144	1	4098	17	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	13249	16470	257	0	0	0	0	0	0	4	8	28	independent	fold	4330	144	1	4094	17	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	43	x7-sum_inc	sound	13253	16474	257	0	0	0	0	0	0	4	8	28	direct	fold	4330	144	1	4098	17	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	13633	17071	358	0	0	0	0	0	0	4	8	28	guarded	fold	4330	144	1	4531	16	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	13634	17072	358	0	0	0	0	0	0	4	8	28	source-full	fold	4330	144	1	4532	16	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	13637	17075	358	0	0	0	0	0	0	4	8	28	root	fold	4330	144	1	4535	16	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	13637	17075	358	0	0	0	0	0	0	4	8	28	independent	fold	4330	144	1	4531	16	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	44	x7-sum_dec	sound	13641	17079	358	0	0	0	0	0	0	4	8	28	direct	fold	4330	144	1	4535	16	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v1 1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	15396	18851	322	0	0	0	0	0	0	4	8	28	guarded	fold	5050	144	1	3334	11	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	15397	18852	322	0	0	0	0	0	0	4	8	28	source-full	fold	5050	144	1	3335	11	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	15400	18855	322	0	0	0	0	0	0	4	8	28	root	fold	5050	144	1	3338	11	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	15400	18855	322	0	0	0	0	0	0	4	8	28	independent	fold	5050	144	1	3334	11	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	45	x7-sum_dbl	sound	15404	18859	322	0	0	0	0	0	0	4	8	28	direct	fold	5050	144	1	3338	11	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	45202	49590	457	0	0	0	0	0	0	4	8	28	guarded	fold	15578	351	1	11035	21	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	45204	49592	457	0	0	0	0	0	0	4	8	28	source-full	fold	15579	351	1	11036	21	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	45210	49598	457	0	0	0	0	0	0	4	8	28	root	fold	15582	351	1	11039	21	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	45210	49598	457	0	0	0	0	0	0	4	8	28	independent	fold	15582	351	1	11035	21	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	46	x7-sum_quad	sound	45218	49606	457	0	0	0	0	0	0	4	8	28	direct	fold	15586	351	1	11039	21	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	171683	176068	4360	0	0	0	0	0	0	4	8	28	guarded	fold	40590	351	1	80974	139	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	171684	176069	4360	0	0	0	0	0	0	4	8	28	source-full	fold	40590	351	1	80975	139	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	171687	176072	4360	0	0	0	0	0	0	4	8	28	root	fold	40590	351	1	80978	139	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	171687	176072	4360	0	0	0	0	0	0	4	8	28	independent	fold	40590	351	1	80974	139	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	47	x7-sum_sq_p1	sound	171691	176076	4360	0	0	0	0	0	0	4	8	28	direct	fold	40590	351	1	80978	139	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ 1 (* v1 v1)))) x0)
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	guarded	nil	1978361	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	source-full	nil	1978361	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	root	nil	1978361	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	independent	nil	1978350	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	48	x7-sum_pos_part	unsolved	3000000	3000000	88738	32975	32975	88738	0	0	0	0	0	0	direct	nil	1978350	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	31386	0	0	0	0	0	0	1144	2288	13352	guarded	nil	1530187	0	1	736853	1127	0	0	8	0	1	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	31386	0	0	0	0	0	0	1144	2288	13352	source-full	nil	1530187	0	1	736853	1127	0	0	8	0	1	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	31386	0	0	0	0	0	0	1144	2288	13352	root	nil	1530184	0	1	736856	1127	0	0	8	0	1	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	31386	0	0	0	0	0	0	1144	2288	13352	independent	nil	1530184	0	1	736852	1127	0	0	8	0	1	0	0	0	0	none
+x7-lifted	cold	49	x7-sum_idx_wt	unsolved	3000000	3000000	31386	0	0	0	0	0	0	1144	2288	13352	direct	nil	1530181	0	1	736855	1127	0	0	8	0	1	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	38484	0	0	0	0	0	0	1156	2312	12537	guarded	nil	1756445	0	1	490187	832	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	38484	0	0	0	0	0	0	1156	2312	12537	source-full	nil	1756444	0	1	490188	832	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	38484	0	0	0	0	0	0	1156	2312	12537	root	nil	1756442	0	1	490190	832	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	38484	0	0	0	0	0	0	1156	2312	12537	independent	nil	1756442	0	1	490186	832	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	50	x7-sum_idx_add	unsolved	3000000	3000000	38484	0	0	0	0	0	0	1156	2312	12537	direct	nil	1756439	0	1	490189	832	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34569	0	0	0	0	0	0	59	118	1216	guarded	nil	1654986	0	1	641488	2016	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34569	0	0	0	0	0	0	59	118	1216	source-full	nil	1654982	0	1	641492	2016	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34569	0	0	0	0	0	0	59	118	1216	root	nil	1654980	0	1	641494	2016	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34569	0	0	0	0	0	0	59	118	1216	independent	nil	1654980	0	1	641486	2016	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	51	x7-max_sq	unsolved	3000000	3000000	34569	0	0	0	0	0	0	59	118	1216	direct	nil	1654980	0	1	641492	2016	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	guarded	nil	1783452	0	1	611737	1403	0	0	8	0	0	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	source-full	nil	1783449	0	1	611740	1403	0	0	8	0	0	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	root	nil	1783446	0	1	611743	1403	0	0	8	0	0	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	independent	nil	1783446	0	1	611737	1403	0	0	8	0	0	0	0	0	0	none
+x7-lifted	cold	52	x7-min_sq	unsolved	3000000	3000000	20289	0	0	0	0	0	0	4	8	32	direct	nil	1783440	0	1	611743	1403	0	0	8	0	0	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32737	0	0	0	0	0	0	59	118	1376	guarded	leaf	1666650	0	1	616388	1805	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32737	0	0	0	0	0	0	59	118	1376	source-full	leaf	1666646	0	1	616392	1805	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32737	0	0	0	0	0	0	59	118	1376	root	leaf	1666644	0	1	616394	1805	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32737	0	0	0	0	0	0	59	118	1376	independent	leaf	1666644	0	1	616386	1805	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	53	x7-max_abs	unsolved	3000000	3000000	32737	0	0	0	0	0	0	59	118	1376	direct	leaf	1666640	0	1	616392	1805	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	85192	0	0	0	0	0	0	1158	2316	44634	guarded	nil	1584984	0	1	770405	1685	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	85190	0	0	0	0	0	0	1158	2316	44634	source-full	nil	1584972	0	1	770417	1685	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	85190	0	0	0	0	0	0	1158	2316	44634	root	nil	1584968	0	1	770421	1685	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	85190	0	0	0	0	0	0	1158	2316	44634	independent	nil	1584968	0	1	770400	1685	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	54	x7-min_abs	unsolved	3000000	3000000	85190	0	0	0	0	0	0	1158	2316	44634	direct	nil	1584952	0	1	770416	1685	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	guarded	nil	1795130	0	1	636859	1740	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	source-full	nil	1795126	0	1	636863	1740	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	root	nil	1795124	0	1	636865	1740	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	independent	nil	1795124	0	1	636857	1740	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	55	x7-max_dbl_p1	unsolved	3000000	3000000	30603	0	0	0	0	0	0	59	118	1144	direct	nil	1795118	0	1	636863	1740	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	19655	0	0	0	0	0	0	59	118	750	guarded	nil	1681328	0	1	663823	1811	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	19655	0	0	0	0	0	0	59	118	750	source-full	nil	1681325	0	1	663826	1811	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	19655	0	0	0	0	0	0	59	118	750	root	nil	1681323	0	1	663828	1811	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	19655	0	0	0	0	0	0	59	118	750	independent	nil	1681323	0	1	663822	1811	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	56	x7-min_dbl_m1	unsolved	3000000	3000000	19655	0	0	0	0	0	0	59	118	750	direct	nil	1681319	0	1	663826	1811	0	0	7	0	1	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	guarded	leaf	1779645	0	1	534857	2306	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	source-full	leaf	1779638	0	1	534864	2306	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	root	leaf	1779634	0	1	534868	2306	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	independent	leaf	1779634	0	1	534857	2306	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	57	x7-max_neg	unsolved	3000000	3000000	28276	0	0	0	0	0	0	4	8	42	direct	leaf	1779623	0	1	534868	2306	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36335	0	0	0	0	0	0	57	114	1226	guarded	leaf	1729197	0	1	648384	1907	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36335	0	0	0	0	0	0	57	114	1226	source-full	leaf	1729194	0	1	648387	1907	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36335	0	0	0	0	0	0	57	114	1226	root	leaf	1729191	0	1	648390	1907	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36335	0	0	0	0	0	0	57	114	1226	independent	leaf	1729191	0	1	648382	1907	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	58	x7-min_neg	unsolved	3000000	3000000	36335	0	0	0	0	0	0	57	114	1226	direct	leaf	1729185	0	1	648388	1907	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38921	0	0	0	0	0	0	59	118	1688	guarded	nil	1565315	0	1	714324	1621	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38921	0	0	0	0	0	0	59	118	1688	source-full	nil	1565310	0	1	714329	1621	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38921	0	0	0	0	0	0	59	118	1688	root	nil	1565310	0	1	714331	1621	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38921	0	0	0	0	0	0	59	118	1688	independent	nil	1565310	0	1	714321	1621	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	59	x7-max_inc	unsolved	3000000	3000000	38921	0	0	0	0	0	0	59	118	1688	direct	nil	1565310	0	1	714329	1621	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	60	x7-min_dec	impostor	1229931	1234255	14185	0	0	0	0	0	0	4	8	32	guarded	fold	583340	508	1	280480	961	1	1	7	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	60	x7-min_dec	impostor	1229934	1234258	14185	0	0	0	0	0	0	4	8	32	source-full	fold	583340	508	1	280483	961	1	1	7	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	60	x7-min_dec	impostor	1229937	1234261	14185	0	0	0	0	0	0	4	8	32	root	fold	583340	508	1	280486	961	1	1	7	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	60	x7-min_dec	impostor	1229937	1234261	14185	0	0	0	0	0	0	4	8	32	independent	fold	583340	508	1	280480	961	1	1	7	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	60	x7-min_dec	impostor	1229943	1234267	14185	0	0	0	0	0	0	4	8	32	direct	fold	583340	508	1	280486	961	1	1	7	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-lifted	cold	61	x7-keep_gt1	sound	61414	67535	557	0	0	0	6	6	91	4	8	58	guarded	aligned	31677	0	1	5929	52	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	61	x7-keep_gt1	sound	61422	67543	557	0	0	0	6	6	91	4	8	58	source-full	aligned	31681	0	1	5933	52	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	61	x7-keep_gt1	sound	61436	67557	557	0	0	0	6	6	91	4	8	58	root	aligned	31682	0	1	5936	52	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	61	x7-keep_gt1	sound	61484	67605	557	0	0	0	6	6	91	4	8	58	independent	aligned	31692	0	1	5929	52	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	61	x7-keep_gt1	sound	61498	67619	557	0	0	0	6	6	91	4	8	58	direct	aligned	31699	0	1	5936	52	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (at x0 v0)))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	526040	534949	3727	0	0	0	53	53	686	4	8	44	guarded	aligned	322708	0	1	46704	337	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	526046	534955	3727	0	0	0	53	53	686	4	8	44	source-full	aligned	322711	0	1	46707	337	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	526052	534961	3727	0	0	0	53	53	686	4	8	44	root	aligned	322714	0	1	46710	337	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	526102	535011	3727	0	0	0	53	53	686	4	8	44	independent	aligned	322739	0	1	46704	337	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	62	x7-keep_lt_m1	underdetermined-with-a-fit	526114	535023	3727	0	0	0	53	53	686	4	8	44	direct	aligned	322745	0	1	46710	337	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (- 1 (at x0 v0))))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	536010	597563	7530	0	0	0	65	65	1028	59	118	1704	guarded	aligned	292022	0	1	88467	278	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	536058	597611	7530	0	0	0	65	65	1028	59	118	1704	source-full	aligned	292030	0	1	88497	278	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	536072	597625	7530	0	0	0	65	65	1028	59	118	1704	root	aligned	292035	0	1	88506	278	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	536124	597677	7530	0	0	0	65	65	1028	59	118	1704	independent	aligned	292055	0	1	88482	278	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	63	x7-keep_nonzero	sound	536186	597739	7530	0	0	0	65	65	1028	59	118	1704	direct	aligned	292069	0	1	88520	278	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= 0 (at x0 v0)) (< v0 v0) (< 0 1)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	460770	468209	5808	0	0	0	33	33	513	58	116	1387	guarded	aligned	227544	0	1	74482	267	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	460780	468219	5808	0	0	0	33	33	513	58	116	1387	source-full	aligned	227547	0	1	74489	267	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	460786	468225	5808	0	0	0	33	33	513	58	116	1387	root	aligned	227549	0	1	74493	267	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	460854	468293	5808	0	0	0	33	33	513	58	116	1387	independent	aligned	227575	0	1	74492	267	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	64	x7-keep_gt_head	sound	460872	468311	5808	0	0	0	33	33	513	58	116	1387	direct	aligned	227581	0	1	74504	267	0	0	4	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	565917	573042	6285	128	128	1052	64	64	1016	4	8	50	guarded	aligned	305484	0	1	60868	288	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	565923	573048	6285	128	128	1052	64	64	1016	4	8	50	source-full	aligned	305487	0	1	60871	288	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	565929	573054	6285	128	128	1052	64	64	1016	4	8	50	root	aligned	305490	0	1	60874	288	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	566025	573150	6285	128	128	1052	64	64	1016	4	8	50	independent	aligned	305509	0	1	60868	288	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	65	x7-keep_lt_head	sound	566035	573160	6285	128	128	1052	64	64	1016	4	8	50	direct	aligned	305513	0	1	60874	288	0	0	5	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) (at x0 0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	77673	83881	655	0	0	0	6	6	113	4	8	48	guarded	aligned	40023	0	1	6843	53	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	77683	83891	655	0	0	0	6	6	113	4	8	48	source-full	aligned	40028	0	1	6848	53	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	77689	83897	655	0	0	0	6	6	113	4	8	48	root	aligned	40031	0	1	6851	53	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	77751	83959	655	0	0	0	6	6	113	4	8	48	independent	aligned	40062	0	1	6843	53	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	66	x7-keep_gt_len	sound	77767	83975	655	0	0	0	6	6	113	4	8	48	direct	aligned	40070	0	1	6851	53	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (length x0) (at x0 v0)))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2442387	2452176	27267	0	0	0	331	331	4504	59	118	1513	guarded	aligned	1343120	0	1	434937	1089	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2442399	2452188	27267	0	0	0	331	331	4504	59	118	1513	source-full	aligned	1343125	0	1	434944	1089	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2442405	2452194	27267	0	0	0	331	331	4504	59	118	1513	root	aligned	1343127	0	1	434948	1089	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2442437	2452226	27267	0	0	0	331	331	4504	59	118	1513	independent	aligned	1343129	0	1	434943	1089	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	67	x7-keep_sq_gt4	sound	2442455	2452244	27267	0	0	0	331	331	4504	59	118	1513	direct	aligned	1343136	0	1	434954	1089	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (* (at x0 v0) (at x0 v0))))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2151	7870	0	0	0	0	0	0	0	0	0	0	guarded	aligned	251	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2151	7870	0	0	0	0	0	0	0	0	0	0	source-full	aligned	251	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2151	7870	0	0	0	0	0	0	0	0	0	0	root	aligned	251	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2742	8461	92	0	0	0	0	0	0	5	15	90	independent	aligned	246	0	2	361	1	0	0	2	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	68	x7-keep_idx_gt1	sound	2742	8461	92	0	0	0	0	0	0	5	15	90	direct	aligned	246	0	2	361	1	0	0	2	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	53900	59593	712	0	0	0	6	6	108	5	10	80	guarded	aligned	25137	0	1	7871	47	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	53912	59605	713	0	0	0	6	6	108	5	10	80	source-full	aligned	25142	0	1	7878	47	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	53918	59611	714	0	0	0	6	6	108	5	10	80	root	aligned	25144	0	1	7882	47	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	53986	59679	720	0	0	0	6	6	108	5	10	80	independent	aligned	25169	0	1	7882	47	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	69	x7-keep_gt_idx	sound	54004	59697	720	0	0	0	6	6	108	5	10	80	direct	aligned	25176	0	1	7893	47	0	0	2	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< v0 (at x0 v0)))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	49584	56910	583	0	0	0	6	6	95	4	8	68	guarded	aligned	22719	0	1	5016	55	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	49590	56916	583	0	0	0	6	6	95	4	8	68	source-full	aligned	22722	0	1	5019	55	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	49596	56922	583	0	0	0	6	6	95	4	8	68	root	aligned	22725	0	1	5022	55	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	49646	56972	583	0	0	0	6	6	95	4	8	68	independent	aligned	22750	0	1	5016	55	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	70	x7-keep_lt_idx	underdetermined-with-a-fit	49658	56984	583	0	0	0	6	6	95	4	8	68	direct	aligned	22756	0	1	5022	55	0	0	3	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (at x0 v0) v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	76542	80981	592	0	0	0	0	0	0	4	8	90	guarded	where	37120	0	1	7474	52	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	76547	80986	592	0	0	0	0	0	0	4	8	90	source-full	where	37120	0	1	7479	52	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	76550	80989	592	0	0	0	0	0	0	4	8	90	root	where	37120	0	1	7482	52	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	76581	81020	592	0	0	0	0	0	0	4	8	90	independent	where	37120	0	1	7474	52	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	71	x7-idx_pos	sound	76589	81028	592	0	0	0	0	0	0	4	8	90	direct	where	37120	0	1	7482	52	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	72	x7-idx_neg	sound	34110	38322	550	0	0	0	0	0	0	5	10	92	guarded	where	13493	0	1	8150	34	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	72	x7-idx_neg	sound	34119	38331	550	0	0	0	0	0	0	5	10	92	source-full	where	13493	0	1	8159	34	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	72	x7-idx_neg	sound	34122	38334	550	0	0	0	0	0	0	5	10	92	root	where	13493	0	1	8162	34	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	72	x7-idx_neg	sound	34169	38381	550	0	0	0	0	0	0	5	10	92	independent	where	13493	0	1	8162	34	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	72	x7-idx_neg	sound	34181	38393	550	0	0	0	0	0	0	5	10	92	direct	where	13493	0	1	8174	34	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 v0) 0)))
+x7-lifted	cold	73	x7-idx_zero	sound	63938	72380	761	0	0	0	0	0	0	4	8	131	guarded	where	26794	0	1	6938	51	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	73	x7-idx_zero	sound	63944	72386	761	0	0	0	0	0	0	4	8	131	source-full	where	26797	0	1	6941	51	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	73	x7-idx_zero	sound	63950	72392	761	0	0	0	0	0	0	4	8	131	root	where	26800	0	1	6944	51	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	73	x7-idx_zero	sound	64000	72442	761	0	0	0	0	0	0	4	8	131	independent	where	26825	0	1	6938	51	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	73	x7-idx_zero	sound	64012	72454	761	0	0	0	0	0	0	4	8	131	direct	where	26831	0	1	6944	51	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33295	37660	587	0	0	0	0	0	0	5	10	101	guarded	where	13487	0	1	7900	41	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33303	37668	587	0	0	0	0	0	0	5	10	101	source-full	where	13487	0	1	7908	41	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33307	37672	587	0	0	0	0	0	0	5	10	101	root	where	13487	0	1	7912	41	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33349	37714	587	0	0	0	0	0	0	5	10	101	independent	where	13487	0	1	7911	41	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	74	x7-idx_gt1	underdetermined-with-a-fit	33360	37725	587	0	0	0	0	0	0	5	10	101	direct	where	13487	0	1	7922	41	0	0	2	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (at x0 v0))))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	22263	0	0	0	0	0	0	59	118	862	guarded	where	1669972	0	1	559683	1554	0	0	7	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	22263	0	0	0	0	0	0	59	118	862	source-full	where	1669970	0	1	559685	1554	0	0	7	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	22263	0	0	0	0	0	0	59	118	862	root	where	1669967	0	1	559688	1554	0	0	7	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	22263	0	0	0	0	0	0	59	118	862	independent	where	1669945	0	1	559679	1554	0	0	7	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	75	x7-idx_even_val	sound	3000000	3019431	22263	0	0	0	0	0	0	59	118	862	direct	where	1669941	0	1	559683	1554	0	0	7	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1)))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1823910	1843251	38512	0	0	0	0	0	0	716	1432	23234	guarded	where	1063916	0	1	277990	784	0	0	5	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1823922	1843263	38512	0	0	0	0	0	0	716	1432	23234	source-full	where	1063921	0	1	277997	784	0	0	5	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1823928	1843269	38512	0	0	0	0	0	0	716	1432	23234	root	where	1063923	0	1	278001	784	0	0	5	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1823962	1843303	38512	0	0	0	0	0	0	716	1432	23234	independent	where	1063921	0	1	277994	784	0	0	5	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	76	x7-idx_odd_val	sound	1823980	1843321	38512	0	0	0	0	0	0	716	1432	23234	direct	where	1063927	0	1	278006	784	0	0	5	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1)))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	497842	508549	5718	0	0	0	0	0	0	59	118	1398	guarded	where	251380	0	1	79227	294	0	0	4	0	1	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	497848	508555	5719	0	0	0	0	0	0	59	118	1398	source-full	where	251380	0	1	79233	294	0	0	4	0	1	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	497852	508559	5720	0	0	0	0	0	0	59	118	1398	root	where	251380	0	1	79237	294	0	0	4	0	1	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	497890	508597	5723	0	0	0	0	0	0	59	118	1398	independent	where	251380	0	1	79236	294	0	0	4	0	1	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	77	x7-idx_eq_head	sound	497900	508607	5723	0	0	0	0	0	0	59	118	1398	direct	where	251380	0	1	79246	294	0	0	4	0	1	0	0	0	0	(where (length x0) (lambda (v0) (= (at x0 v0) (at x0 0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	527525	532846	4338	0	0	0	0	0	0	4	8	47	guarded	where	294495	0	1	59203	425	0	0	5	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	527528	532849	4338	0	0	0	0	0	0	4	8	47	source-full	where	294495	0	1	59206	425	0	0	5	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	527532	532853	4338	0	0	0	0	0	0	4	8	47	root	where	294496	0	1	59209	425	0	0	5	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	527582	532903	4338	0	0	0	0	0	0	4	8	47	independent	where	294511	0	1	59203	425	0	0	5	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	78	x7-idx_gt_head	sound	527594	532915	4338	0	0	0	0	0	0	4	8	47	direct	where	294517	0	1	59209	425	0	0	5	0	0	0	0	0	0	(where (length x0) (lambda (v0) (< (at x0 0) (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	47040	51220	436	0	0	0	0	0	0	5	10	56	guarded	where	20668	0	1	6249	59	0	0	3	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	47044	51224	436	0	0	0	0	0	0	5	10	56	source-full	where	20668	0	1	6253	59	0	0	3	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	47048	51228	436	0	0	0	0	0	0	5	10	56	root	where	20668	0	1	6257	59	0	0	3	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	47079	51259	436	0	0	0	0	0	0	5	10	56	independent	where	20668	0	1	6257	59	0	0	3	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	79	x7-idx_gt_i	sound	47087	51267	436	0	0	0	0	0	0	5	10	56	direct	where	20668	0	1	6265	59	0	0	3	0	1	0	0	0	0	(where (length x0) (lambda (v0) (< v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	70796	79202	441	0	0	0	6	6	84	4	8	47	guarded	where	37699	0	1	4028	48	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	70802	79208	441	0	0	0	6	6	84	4	8	47	source-full	where	37702	0	1	4031	48	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	70808	79214	441	0	0	0	6	6	84	4	8	47	root	where	37705	0	1	4034	48	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	70872	79278	441	0	0	0	6	6	84	4	8	47	independent	where	37737	0	1	4028	48	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	80	x7-idx_eq_i	sound	70884	79290	441	0	0	0	6	6	84	4	8	47	direct	where	37743	0	1	4034	48	0	0	3	0	0	0	0	0	0	(where (length x0) (lambda (v0) (= v0 (at x0 v0))))
+x7-lifted	cold	81	x7-scan_sq	sound	25384	33419	422	1	1	152	0	0	0	5	15	156	guarded	scan	12082	0	1	1422	10	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	81	x7-scan_sq	sound	25391	33426	422	1	1	152	0	0	0	5	15	156	source-full	scan	12082	0	1	1429	10	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	81	x7-scan_sq	sound	25397	33432	422	1	1	152	0	0	0	5	15	156	root	scan	12082	0	1	1435	10	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	81	x7-scan_sq	sound	25419	33454	422	1	1	152	0	0	0	5	15	156	independent	scan	12082	0	1	1422	10	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	81	x7-scan_sq	sound	25432	33467	422	1	1	152	0	0	0	5	15	156	direct	scan	12082	0	1	1435	10	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	31994	40474	911	1	1	167	0	0	0	5	15	90	guarded	scan	11860	0	1	8969	72	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	32004	40484	911	1	1	167	0	0	0	5	15	90	source-full	scan	11860	0	1	8979	72	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	32008	40488	911	1	1	167	0	0	0	5	15	90	root	scan	11860	0	1	8983	72	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	32040	40520	911	1	1	167	0	0	0	5	15	90	independent	scan	11860	0	1	8969	72	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	82	x7-scan_inc	sound	32054	40534	911	1	1	167	0	0	0	5	15	90	direct	scan	11860	0	1	8983	72	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18313	25677	290	1	1	122	0	0	0	5	15	105	guarded	scan	9160	0	1	1193	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18320	25684	290	1	1	122	0	0	0	5	15	105	source-full	scan	9160	0	1	1200	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18323	25687	290	1	1	122	0	0	0	5	15	105	root	scan	9160	0	1	1203	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18350	25714	290	1	1	122	0	0	0	5	15	105	independent	scan	9160	0	1	1193	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	83	x7-scan_dec	sound	18360	25724	290	1	1	122	0	0	0	5	15	105	direct	scan	9160	0	1	1203	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v0 v1) -1)) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22683	38660	281	1	1	137	0	0	0	5	15	90	guarded	scan	11017	0	1	1040	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22689	38666	281	1	1	137	0	0	0	5	15	90	source-full	scan	11017	0	1	1046	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22692	38669	281	1	1	137	0	0	0	5	15	90	root	scan	11017	0	1	1049	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22714	38691	281	1	1	137	0	0	0	5	15	90	independent	scan	11017	0	1	1040	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	84	x7-scan_dbl	sound	22723	38700	281	1	1	137	0	0	0	5	15	90	direct	scan	11017	0	1	1049	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2105	4978	94	1	1	94	0	0	0	0	0	0	guarded	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2105	4978	94	1	1	94	0	0	0	0	0	0	source-full	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2105	4978	94	1	1	94	0	0	0	0	0	0	root	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2145	5018	94	1	1	94	0	0	0	0	0	0	independent	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	85	x7-scan_sub	sound	2145	5018	94	1	1	94	0	0	0	0	0	0	direct	scan	57	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v0 v1)) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	70702	81135	702	1	1	216	0	0	0	6	18	162	guarded	scan	39296	0	1	6305	27	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	70718	81151	702	1	1	216	0	0	0	6	18	162	source-full	scan	39302	0	1	6315	27	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	70724	81157	702	1	1	216	0	0	0	6	18	162	root	scan	39304	0	1	6319	27	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	70822	81255	702	1	1	216	0	0	0	6	18	162	independent	scan	39341	0	1	6320	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	86	x7-scan_abs	sound	70844	81277	702	1	1	216	0	0	0	6	18	162	direct	scan	39349	0	1	6334	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (- v0 v1) (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27225	47260	341	1	1	149	0	0	0	5	15	120	guarded	scan	11869	0	1	1506	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27236	47271	341	1	1	149	0	0	0	5	15	120	source-full	scan	11869	0	1	1517	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27240	47275	341	1	1	149	0	0	0	5	15	120	root	scan	11869	0	1	1521	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27272	47307	341	1	1	149	0	0	0	5	15	120	independent	scan	11869	0	1	1506	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	87	x7-scan_horner2	sound	27287	47322	341	1	1	149	0	0	0	5	15	120	direct	scan	11869	0	1	1521	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1953	4814	84	1	1	84	0	0	0	0	0	0	guarded	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1953	4814	84	1	1	84	0	0	0	0	0	0	source-full	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1953	4814	84	1	1	84	0	0	0	0	0	0	root	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1985	4846	84	1	1	84	0	0	0	0	0	0	independent	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	88	x7-scan_alt	sound	1985	4846	84	1	1	84	0	0	0	0	0	0	direct	scan	52	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53306	62309	694	1	1	137	0	0	0	6	18	119	guarded	scan	26040	0	1	5885	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53322	62325	694	1	1	137	0	0	0	6	18	119	source-full	scan	26046	0	1	5895	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53330	62333	694	1	1	137	0	0	0	6	18	119	root	scan	26049	0	1	5900	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53370	62373	694	1	1	137	0	0	0	6	18	119	independent	scan	26064	0	1	5893	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	89	x7-scan_pos	sound	53394	62397	694	1	1	137	0	0	0	6	18	119	direct	scan	26073	0	1	5908	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 v1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	70890	80453	1051	1	1	182	0	0	0	6	18	225	guarded	scan	33575	0	1	8955	39	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	70900	80463	1051	1	1	182	0	0	0	6	18	225	source-full	scan	33575	0	1	8965	39	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	70902	80465	1051	1	1	182	0	0	0	6	18	225	root	scan	33575	0	1	8967	39	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	70936	80499	1051	1	1	182	0	0	0	6	18	225	independent	scan	33579	0	1	8963	39	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	90	x7-scan_cnt_pos	sound	70956	80519	1051	1	1	182	0	0	0	6	18	225	direct	scan	33586	0	1	8976	39	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (+ v0 1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15091	29480	102	1	1	102	0	0	0	0	0	0	guarded	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15091	29480	102	1	1	102	0	0	0	0	0	0	source-full	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15091	29480	102	1	1	102	0	0	0	0	0	0	root	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15108	29497	102	1	1	102	0	0	0	0	0	0	independent	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	91	x7-pfold_horner2	sound	15108	29497	102	1	1	102	0	0	0	0	0	0	direct	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16020	27540	102	1	1	102	0	0	0	0	0	0	guarded	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16020	27540	102	1	1	102	0	0	0	0	0	0	source-full	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16020	27540	102	1	1	102	0	0	0	0	0	0	root	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16031	27551	102	1	1	102	0	0	0	0	0	0	independent	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	92	x7-pfold_horner2_sub	sound	16031	27551	102	1	1	102	0	0	0	0	0	0	direct	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (- v0 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15351	21123	102	1	1	102	0	0	0	0	0	0	guarded	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15351	21123	102	1	1	102	0	0	0	0	0	0	source-full	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15351	21123	102	1	1	102	0	0	0	0	0	0	root	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15362	21134	102	1	1	102	0	0	0	0	0	0	independent	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	93	x7-pfold_sq	sound	15362	21134	102	1	1	102	0	0	0	0	0	0	direct	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571203	2579440	169	1	1	169	0	0	0	0	0	0	guarded	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571203	2579440	169	1	1	169	0	0	0	0	0	0	source-full	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571203	2579440	169	1	1	169	0	0	0	0	0	0	root	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571214	2579451	169	1	1	169	0	0	0	0	0	0	independent	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	94	x7-pfold_abs	sound	2571214	2579451	169	1	1	169	0	0	0	0	0	0	direct	fold	1203606	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1743	3809	76	1	1	76	0	0	0	0	0	0	guarded	fold	462	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1743	3809	76	1	1	76	0	0	0	0	0	0	source-full	fold	462	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1743	3809	76	1	1	76	0	0	0	0	0	0	root	fold	462	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1778	3844	76	1	1	76	0	0	0	0	0	0	independent	fold	468	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	95	x7-pfold_alt	sound	1778	3844	76	1	1	76	0	0	0	0	0	0	direct	fold	468	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v1 v0)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10787	16354	102	1	1	102	0	0	0	0	0	0	guarded	fold	5059	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10787	16354	102	1	1	102	0	0	0	0	0	0	source-full	fold	5059	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10787	16354	102	1	1	102	0	0	0	0	0	0	root	fold	5059	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10809	16376	102	1	1	102	0	0	0	0	0	0	independent	fold	5070	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	96	x7-pfold_inc	sound	10809	16376	102	1	1	102	0	0	0	0	0	0	direct	fold	5070	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ (+ v0 v1) 1)) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15350	26432	102	1	1	102	0	0	0	0	0	0	guarded	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15350	26432	102	1	1	102	0	0	0	0	0	0	source-full	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15350	26432	102	1	1	102	0	0	0	0	0	0	root	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15361	26443	102	1	1	102	0	0	0	0	0	0	independent	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	97	x7-pfold_dbl	sound	15361	26443	102	1	1	102	0	0	0	0	0	0	direct	fold	6273	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (+ v1 v1))) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19284	22073	111	1	1	111	0	0	0	0	0	0	guarded	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19284	22073	111	1	1	111	0	0	0	0	0	0	source-full	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19284	22073	111	1	1	111	0	0	0	0	0	0	root	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19306	22095	111	1	1	111	0	0	0	0	0	0	independent	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	98	x7-pfold_max0	sound	19306	22095	111	1	1	111	0	0	0	0	0	0	direct	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 v0)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20948	23846	102	1	1	102	0	0	0	0	0	0	guarded	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20948	23846	102	1	1	102	0	0	0	0	0	0	source-full	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20948	23846	102	1	1	102	0	0	0	0	0	0	root	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20971	23869	102	1	1	102	0	0	0	0	0	0	independent	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	99	x7-pfold_min0	underdetermined-with-a-fit	20971	23869	102	1	1	102	0	0	0	0	0	0	direct	fold	7220	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305884	315672	125	1	1	125	0	0	0	0	0	0	guarded	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305884	315672	125	1	1	125	0	0	0	0	0	0	source-full	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305884	315672	125	1	1	125	0	0	0	0	0	0	root	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305907	315695	125	1	1	125	0	0	0	0	0	0	independent	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	100	x7-pfold_pos_sum	sound	305907	315695	125	1	1	125	0	0	0	0	0	0	direct	fold	146092	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 0) v0 (+ v0 v1))) x0)
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158238	184690	1668	0	0	0	0	0	0	6	18	90	guarded	tabulate	100666	0	1	27133	183	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158254	184706	1668	0	0	0	0	0	0	6	18	90	source-full	tabulate	100666	0	1	27143	183	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158262	184714	1668	0	0	0	0	0	0	6	18	90	root	tabulate	100666	0	1	27148	183	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158286	184738	1668	0	0	0	0	0	0	6	18	90	independent	tabulate	100666	0	1	27139	183	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	101	x7-sa_rev_inc_dbl	sound	158310	184762	1668	0	0	0	0	0	0	6	18	90	direct	tabulate	100666	0	1	27154	183	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237450	244115	820	0	0	0	0	0	0	5	15	90	guarded	tabulate	161799	0	1	10359	75	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237456	244121	820	0	0	0	0	0	0	5	15	90	source-full	tabulate	161799	0	1	10365	75	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237459	244124	820	0	0	0	0	0	0	5	15	90	root	tabulate	161799	0	1	10368	75	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237471	244136	820	0	0	0	0	0	0	5	15	90	independent	tabulate	161797	0	1	10359	75	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	102	x7-sa_dbl_rev_tail	sound	237480	244145	820	0	0	0	0	0	0	5	15	90	direct	tabulate	161797	0	1	10368	75	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) v0)) 2)))
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	29722	0	0	0	0	0	0	59	118	1179	guarded	nil	1676914	0	1	541928	1832	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	29722	0	0	0	0	0	0	59	118	1179	source-full	nil	1676911	0	1	541931	1832	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	29722	0	0	0	0	0	0	59	118	1179	root	nil	1676909	0	1	541933	1832	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	29722	0	0	0	0	0	0	59	118	1179	independent	nil	1676890	0	1	541925	1832	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	103	x7-sa_inc_fpos_rev	unsolved	3000000	3000000	29722	0	0	0	0	0	0	59	118	1179	direct	nil	1676885	0	1	541930	1832	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21327	29314	293	1	1	125	0	0	0	5	15	105	guarded	scan	10165	0	1	1341	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21334	29321	293	1	1	125	0	0	0	5	15	105	source-full	scan	10165	0	1	1348	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21337	29324	293	1	1	125	0	0	0	5	15	105	root	scan	10165	0	1	1351	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21361	29348	293	1	1	125	0	0	0	5	15	105	independent	scan	10165	0	1	1341	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	104	x7-sa_rsum_sq	sound	21371	29358	293	1	1	125	0	0	0	5	15	105	direct	scan	10165	0	1	1351	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	18844	22807	272	1	1	128	0	0	0	5	15	90	guarded	scan	9520	0	1	1029	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	18850	22813	272	1	1	128	0	0	0	5	15	90	source-full	scan	9520	0	1	1035	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	18853	22816	272	1	1	128	0	0	0	5	15	90	root	scan	9520	0	1	1038	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	18876	22839	272	1	1	128	0	0	0	5	15	90	independent	scan	9520	0	1	1029	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	105	x7-sa_neg_rsum_inc	sound	18885	22848	272	1	1	128	0	0	0	5	15	90	direct	scan	9520	0	1	1038	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v0 v1) -1)) x0)
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33686	0	0	0	0	0	0	59	118	1216	guarded	nil	1663053	0	1	655520	1934	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33686	0	0	0	0	0	0	59	118	1216	source-full	nil	1663049	0	1	655524	1934	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33686	0	0	0	0	0	0	59	118	1216	root	nil	1663047	0	1	655526	1934	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33686	0	0	0	0	0	0	59	118	1216	independent	nil	1663047	0	1	655518	1934	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	106	x7-sa_sum_fpos_inc	unsolved	3000000	3000000	33686	0	0	0	0	0	0	59	118	1216	direct	nil	1663041	0	1	655524	1934	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	39321	0	0	0	0	0	0	59	118	1455	guarded	nil	1712012	0	1	768616	1905	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	39321	0	0	0	0	0	0	59	118	1455	source-full	nil	1712007	0	1	768621	1905	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	39321	0	0	0	0	0	0	59	118	1455	root	nil	1712005	0	1	768623	1905	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	39321	0	0	0	0	0	0	59	118	1455	independent	nil	1712005	0	1	768614	1905	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	107	x7-sa_sum_sq_tail	unsolved	3000000	3000000	39321	0	0	0	0	0	0	59	118	1455	direct	nil	1711998	0	1	768621	1905	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	guarded	nil	1595927	0	1	714048	2768	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	source-full	nil	1595924	0	1	714051	2768	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	root	nil	1595921	0	1	714054	2768	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	independent	nil	1595921	0	1	714048	2768	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	108	x7-sa_dbl_sum_fpos	unsolved	3000000	3000000	34452	0	0	0	0	0	0	4	8	47	direct	nil	1595915	0	1	714054	2768	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	142928	146956	5116	0	0	0	0	0	0	4	8	48	guarded	fold	27000	144	1	85333	378	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	142933	146961	5116	0	0	0	0	0	0	4	8	48	source-full	fold	27000	144	1	85338	378	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	142936	146964	5116	0	0	0	0	0	0	4	8	48	root	fold	27000	144	1	85341	378	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	142936	146964	5116	0	0	0	0	0	0	4	8	48	independent	fold	27000	144	1	85333	378	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	109	x7-sa_inc_sum_sq	sound	142944	146972	5116	0	0	0	0	0	0	4	8	48	direct	fold	27000	144	1	85341	378	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (* v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	113070	116801	3087	0	0	0	0	0	0	4	8	48	guarded	fold	27490	144	1	51953	229	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	113076	116807	3087	0	0	0	0	0	0	4	8	48	source-full	fold	27490	144	1	51959	229	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	113080	116811	3087	0	0	0	0	0	0	4	8	48	root	fold	27490	144	1	51963	229	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	113080	116811	3087	0	0	0	0	0	0	4	8	48	independent	fold	27490	144	1	51953	229	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	110	x7-sa_neg_sum_dbl	sound	113090	116821	3087	0	0	0	0	0	0	4	8	48	direct	fold	27490	144	1	51963	229	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- v0 (+ v1 v1))) x0)
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	186484	239738	810	0	0	0	0	0	0	5	15	90	guarded	tabulate	126245	0	1	11132	79	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	186496	239750	810	0	0	0	0	0	0	5	15	90	source-full	tabulate	126251	0	1	11138	79	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	186502	239756	810	0	0	0	0	0	0	5	15	90	root	tabulate	126254	0	1	11141	79	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	186530	239784	810	0	0	0	0	0	0	5	15	90	independent	tabulate	126268	0	1	11132	79	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	111	x7-sb_inc_rev_dbl	sound	186548	239802	810	0	0	0	0	0	0	5	15	90	direct	tabulate	126277	0	1	11141	79	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (+ (at x0 (- (length x0) (+ v0 1))) (at x0 (- (length x0) (+ v0 1)))) 1)))
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38402	0	0	0	0	0	0	59	118	1284	guarded	nil	1549846	0	1	727204	1926	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38402	0	0	0	0	0	0	59	118	1284	source-full	nil	1549842	0	1	727208	1926	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38402	0	0	0	0	0	0	59	118	1284	root	nil	1549840	0	1	727210	1926	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38402	0	0	0	0	0	0	59	118	1284	independent	nil	1549819	0	1	727201	1926	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	112	x7-sb_rev_fpos_inc	unsolved	3000000	3000000	38402	0	0	0	0	0	0	59	118	1284	direct	nil	1549813	0	1	727207	1926	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162107	186134	855	0	0	0	0	0	0	5	15	139	guarded	tabulate	110672	0	1	10398	86	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162123	186150	855	0	0	0	0	0	0	5	15	139	source-full	tabulate	110672	0	1	10406	86	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162133	186160	855	0	0	0	0	0	0	5	15	139	root	tabulate	110672	0	1	10411	86	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162163	186190	855	0	0	0	0	0	0	5	15	139	independent	tabulate	110674	0	1	10398	86	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	113	x7-sb_sq_tail_rev	sound	162190	186217	855	0	0	0	0	0	0	5	15	139	direct	tabulate	110674	0	1	10411	86	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (* (at x0 (- (+ (length x0) -1) (+ v0 1))) (at x0 (- (+ (length x0) -1) (+ v0 1))))))
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	25422	0	0	0	0	0	0	93	279	2194	guarded	nil	1976663	0	1	501862	1727	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	25422	0	0	0	0	0	0	93	279	2194	source-full	nil	1976659	0	1	501866	1727	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	25422	0	0	0	0	0	0	93	279	2194	root	nil	1976657	0	1	501868	1727	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	25422	0	0	0	0	0	0	93	279	2194	independent	nil	1976649	0	1	501857	1727	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	114	x7-sb_rsum_dbl_tail	unsolved	3000000	3000000	25422	0	0	0	0	0	0	93	279	2194	direct	nil	1976643	0	1	501863	1727	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70366	0	0	0	0	0	0	1154	2308	36983	guarded	nil	1680910	0	1	651299	1622	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70366	0	0	0	0	0	0	1154	2308	36983	source-full	nil	1680905	0	1	651304	1622	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70366	0	0	0	0	0	0	1154	2308	36983	root	nil	1680903	0	1	651306	1622	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70366	0	0	0	0	0	0	1154	2308	36983	independent	nil	1680880	0	1	651296	1622	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	115	x7-sb_dbl_fpos_neg	unsolved	3000000	3000000	70366	0	0	0	0	0	0	1154	2308	36983	direct	nil	1680873	0	1	651303	1622	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	38133	0	0	0	0	0	0	59	118	1688	guarded	nil	1531791	0	1	770805	1583	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	38131	0	0	0	0	0	0	59	118	1688	source-full	nil	1531786	0	1	770810	1583	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	38131	0	0	0	0	0	0	59	118	1688	root	nil	1531783	0	1	770813	1583	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	38131	0	0	0	0	0	0	59	118	1688	independent	nil	1531783	0	1	770803	1583	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	116	x7-sb_sum_fpos_dbl	unsolved	3000000	3000000	38128	0	0	0	0	0	0	59	118	1688	direct	nil	1531780	0	1	770810	1583	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	guarded	nil	1692105	0	1	722982	2099	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	source-full	nil	1692101	0	1	722986	2099	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	root	nil	1692098	0	1	722989	2099	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	independent	nil	1692098	0	1	722982	2099	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	117	x7-sb_sum_inc_tail	unsolved	3000000	3000000	28632	0	0	0	0	0	0	4	8	40	direct	nil	1692091	0	1	722989	2099	0	0	7	0	0	0	0	0	0	none
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1949279	1954408	24614	0	0	0	0	0	0	4	8	32	guarded	fold	770790	508	1	680479	1912	1	1	7	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1949282	1954411	24614	0	0	0	0	0	0	4	8	32	source-full	fold	770790	508	1	680482	1912	1	1	7	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1949285	1954414	24614	0	0	0	0	0	0	4	8	32	root	fold	770790	508	1	680485	1912	1	1	7	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1949285	1954414	24614	0	0	0	0	0	0	4	8	32	independent	fold	770790	508	1	680479	1912	1	1	7	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	118	x7-sb_inc_sum_fpos	sound	1949291	1954420	24614	0	0	0	0	0	0	4	8	32	direct	fold	770790	508	1	680485	1912	1	1	7	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1013286	1018446	20130	0	0	0	0	0	0	4	8	40	guarded	fold	244030	351	1	487845	1529	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1013290	1018450	20130	0	0	0	0	0	0	4	8	40	source-full	fold	244030	351	1	487849	1529	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1013293	1018453	20130	0	0	0	0	0	0	4	8	40	root	fold	244030	351	1	487852	1529	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1013293	1018453	20130	0	0	0	0	0	0	4	8	40	independent	fold	244030	351	1	487845	1529	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	119	x7-sb_dbl_sum_sq	sound	1013300	1018460	20130	0	0	0	0	0	0	4	8	40	direct	fold	244030	351	1	487852	1529	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (* v1 (+ v1 v1)))) x0)
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	39073	0	0	0	0	0	0	59	118	1157	guarded	nil	1554655	0	1	761919	2326	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	39072	0	0	0	0	0	0	59	118	1157	source-full	nil	1554652	0	1	761922	2326	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	39071	0	0	0	0	0	0	59	118	1157	root	nil	1554650	0	1	761924	2326	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	39071	0	0	0	0	0	0	59	118	1157	independent	nil	1554650	0	1	761917	2326	0	0	6	0	1	0	0	0	0	none
+x7-lifted	cold	120	x7-sb_neg_sum_fpos	unsolved	3000000	3000000	39069	0	0	0	0	0	0	59	118	1157	direct	nil	1554650	0	1	761922	2326	0	0	6	0	1	0	0	0	0	none

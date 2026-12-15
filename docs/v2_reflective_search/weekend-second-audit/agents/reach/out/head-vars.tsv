@@ -1,0 +1,94 @@
+name	file	line	kind	init_form	load_value	doc_or_comment
+*work-limit-ledger*	ledger.lisp	11	defvar	nil	nil	
+*work-limit*	ledger.lisp	12	defvar	nil	nil	
+*work-limit-tag*	ledger.lisp	13	defvar	nil	nil	
+*none*	values.lisp	36	defvar	(make-none)	#<none>	The one cell that holds nothing.
+*fuel-out*	values.lisp	37	defvar	(make-fuel-out)	#S(fuel-out)	The one out-of-fuel cell.
++hash-mask+	values.lisp	104	defconstant	68719476735	68719476735	Hashes are kept to 36 bits, so they stay fixnums.
++hash-seed+	values.lisp	133	defconstant	2166136261	2166136261	
+*kernel*	kernel.lisp	70	defvar	(%make-kernel)	#S(kernel :opdefs #<hash-table :TEST eq :COUNT 23 {12011AD093}> :ops #<hash-table :TEST equal :COUNT 3 {12011AD113}> :op...	The kernel in force.
+*spent*	ops.lisp	18	defvar	0	0	Work spent inside cell functions beyond the one unit per application that the caller charges:
+*fuel*	ops.lisp	23	defvar	most-positive-fixnum	4611686018427387903	The value of *SPENT* past which an evaluation is cut off and yields the out-of-fuel cell.
+*cell-fuel*	ops.lisp	27	defvar	100000	100000	The fuel for one cell when a bank evaluates a candidate by column. A cell that would cost more
+*library*	ops.lisp	61	defvar	(quote nil)	nil	Names of the library functions in scope, oldest first.
+*use-replay*	ops.lisp	62	defvar	t	t	When true, 1-task whole-solution (:ORIGIN :REPLAY) entries in *LIBRARY* remain in scope; binding NIL
+*prices*	ops.lisp	111	defvar	(quote nil)	nil	The price of an operator in nodes, by name: an alist. Not listed: one.
+*guard-feature-names*	ops.lisp	308	defparameter	(quote (ret_int ret_bool ret_seq has_seq two_seqs has_int same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds)...	(ret_int ret_bool ret_seq has_seq two_seqs has_int same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds)	self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+*constants*	terms.lisp	56	defvar	(quote ((:int 0 1)))	((:int 0 1))	The constants in scope: an alist from type to entries.
+*energy*	eval.lisp	38	defvar	nil	nil	When a cons, the energy of what is evaluated is added to its car.
+*kw-next-level-fn*	store.lisp	575	defvar	nil	#<function kw-sleeping-next-level>	
+*kw-next-candidate-fn*	store.lisp	576	defvar	nil	#<function kw-next-candidate>	
+*kw-enumerate-fn*	store.lisp	577	defvar	nil	#<function kw-enumerate>	
++last-rank+	store.lisp	752	defconstant	255	255	The highest rank a candidate can be given: a rank is kept in one byte, and a higher one counts
+*names-in-scope*	codec.lisp	39	defvar	nil	nil	When set: the operator names that a term may use, in the order of their codes. The price of a
+*dual-charts*	reorient.lisp	248	defvar	:auto	:auto	When :AUTO, dual charts (Phi, Psi) are audited from *LIBRARY* probe tables; otherwise a list of DUAL-CHARTs.
+*kernel-reorient-cache*	reorient.lisp	250	defvar	(make-hash-table :test (quote eq) :weakness :key)	#<sb-impl::general-hash-table :TEST eq :COUNT 0 :WEAKNESS :key {12011ACD63}>	
+*boundary-integers*	probe.lisp	23	defparameter	(quote (0 1 -1 2 -2 3 10 -10 100 -100))	(0 1 -1 2 -2 3 10 -10 100 -100)	Integers that a probe space always includes when it is free to: where arithmetic changes
++other+	vocab.lisp	29	defconstant	15	15	The label of a value that the probes never showed.
+*use-wake*	vocab.lisp	30	defvar	nil	nil	
+*use-replay-words*	vocab.lisp	31	defvar	t	t	When true, admit 1-pass scalar *LIBRARY* summaries into CANDIDATE-WORDS and select word tuples
+*word-constants*	vocab.lisp	100	defparameter	(quote ((:int 0 1 2)))	((:int 0 1 2))	
+*grammar*	vocab.lisp	310	defvar	<unbound>	(+ - * / mod < = try at length tabulate fold scan where call left right)	
+*vocabulary*	vocab.lisp	311	defvar	nil	nil	The vocabulary that a search may read, or nil.
+*label-mode*	vocab.lisp	312	defvar	nil	nil	
++any-label+	vocab.lisp	456	defconstant	65535	65535	
+*grammar*	synth.lisp	69	defvar	(quote (+ - * / mod < = try at length tabulate fold scan where call left right))	(+ - * / mod < = try at length tabulate fold scan where call left right)	The operators a search may use. IF is not enumerated: conditionals come from the split.
+*solvers*	synth.lisp	71	defvar	(quote nil)	nil	Solvers found by reorientation, for the inverse row.
+*max-size*	synth.lisp	72	defvar	12	12	The largest term a bank enumerates.
+*confirm-ratio*	synth.lisp	73	defvar	1	1	A held term that is not a conditional is accepted once the work spent since it was found
+*max-classes*	synth.lisp	76	defvar	6000000	6000000	The most classes that the banks of one task may store. Memory, not time, is what a deep search
+*use-inverses*	synth.lisp	79	defvar	t	t	
+*use-laws*	synth.lisp	80	defvar	nil	nil	When true, a problem with a target has the law route (law.lisp).
+*use-decode*	synth.lisp	83	defvar	t	t	
+*use-index*	synth.lisp	84	defvar	t	t	
+*use-scan*	synth.lisp	85	defvar	t	t	
+*use-lookahead*	synth.lisp	86	defvar	t	t	
+*use-evidence*	synth.lisp	87	defvar	t	t	
+*size-measure*	synth.lisp	88	defvar	:tree	:tree	How the size-order rule sizes a conditional that was found ahead of its size, when it asks
+*use-alignment*	synth.lisp	96	defvar	t	t	When true, the selection row first aligns the output to the input, which gives the predicate
+*use-determined*	synth.lisp	99	defvar	t	t	When true, the index row and the aligned selection give their hole a wanted column on the rows
+*use-early-comparison*	synth.lisp	104	defvar	t	t	When true, before a level of a bank is enumerated, each candidate of that level whose type is
+*defer-mode*	synth.lisp	117	defvar	nil	nil	When set, and the early comparison is on, the leaf route enumerates each level in passes, in
+*trace-steps*	synth.lisp	130	defvar	nil	nil	When true, each step of a search is printed: the problem, the route, what the route said the
+*use-size-order*	synth.lisp	133	defvar	nil	nil	When nil, the default, a term that was found ahead of its size is held and accepted like any
+*strict-conditionals-only*	synth.lisp	139	defvar	t	t	When true and *USE-SIZE-ORDER* is nil, hold top-level (if g a b) splits on <16-row problems
+*min-determined-rows*	synth.lisp	142	defvar	3	3	Least determined rows required before posing a proper determined subspace.
+*min-determined-share*	synth.lisp	144	defvar	1/4	1/4	Least share of determined rows required before posing a proper determined subspace.
+*residual-mdl*	synth.lisp	146	defvar	t	t	When true, root problems with at least *MIN-RESIDUAL-ROWS* rows track bounded-exception fits by Kraft MDL.
+*min-residual-rows*	synth.lisp	148	defvar	16	16	Least rows required before bounded-exception noisy-channel MDL activates.
+*max-chart-size*	synth.lisp	152	defvar	2	2	Largest single-column scalar bottleneck size tested passively by CHART-ROUTE (2 when nil).
+*use-endomaps*	synth.lisp	154	defvar	t	t	When true, TABULATE-ROUTE tests cross-space AT pullbacks and well-founded (:row positions) endomaps.
+*use-clique-cuts*	synth.lisp	156	defvar	nil	nil	When true, 2-parameter sequence problems join isolated 1-parameter clique banks across quotient solvers.
+*use-dual-charts*	synth.lisp	158	defvar	nil	nil	When true, root matching-length sequence problems test invertible non-local dual charts (Phi, Psi).
+*targetless-route-prior*	synth.lisp	160	defvar	4	4	Unreflected prior cost multiplier for target-less routes (:FOLD without prefix rows, :AGGREGATE,
+*use-prefix-fold*	synth.lisp	163	defvar	t	t	When true, FOLD-ROUTE detects prefix-row partial endomaps (:ROW SPACE) via GROUP-ROWS so ?STEP gets
+*use-problem-memo*	synth.lisp	168	defvar	nil	nil	Controls canonical sub-problem memoization across branches and tasks (docs/plan_v2c.md §7.4 #1,
+*use-scope-order*	synth.lisp	172	defvar	t	t	When true, LEAF-ROUTE ranks empirically active (:OPS . PATH) operators ahead of unused training
+*use-route-policy*	synth.lisp	175	defvar	t	t	When true, POLICY-ROUTE-MULTIPLIER applies store-derived count multipliers from
+*use-hof-routes*	synth.lisp	178	defvar	t	t	When true, root problems pull target fibers backward through higher-order (:FN ...) *LIBRARY*
+*use-scope-guards*	synth.lisp	181	defvar	t	t	When true, compiled Boolean scope guards synthesized on :PROBLEMS via self-referential SOLVE-TASK
+*max-problem-memo-entries*	synth.lisp	184	defvar	32768	32768	Maximum canonical sub-problem entries retained in a problem memo table.
+*task-problem-memo*	synth.lisp	186	defvar	nil	nil	Per-SOLVE-TASK canonical problem memo table when *USE-PROBLEM-MEMO* is :TASK.
+*use-projection*	synth.lisp	189	defvar	t	t	Whether a problem has the route that solves it on a few cheap columns which determine its
+*search*	synth.lisp	224	defvar	nil	nil	The state of the search in hand: a SEARCH-STATE.
+*alternates-kept*	synth.lisp	230	defvar	2	2	How many alternates are kept for each class.
+*finish-the-level*	synth.lisp	231	defvar	t	t	When true, the early comparison does not stop at the first candidate of a level that fits. It
+*compare-own-level*	synth.lisp	238	defvar	:with-laws	:with-laws	Says when a term held under the size-order rule has the level of its own size compared for
+*record*	synth.lisp	249	defvar	nil	nil	When a RECORD (record.lisp), the searches made are written to it: each problem as it is posed,
+*stepping*	synth.lisp	253	defvar	nil	nil	The problem whose step is in progress.
+*price-by-names*	synth.lisp	741	defvar	nil	nil	How the description of a fit is measured. When nil: by its place in the order of search, one
+*name-counts*	synth.lisp	749	defvar	(quote nil)	nil	For the measure :USE: an alist from an operator's name to the number of times that accepted
+*name-prices*	synth.lisp	755	defvar	nil	nil	For the measure :USE, while a task is solved: a hash table from each name in scope to its
+*min-macro-conditional-evidence*	synth.lisp	945	defvar	16	16	Minimum evidence margin in bits (Bayes factor >= 2^16 under a 1-bit 2-mode Kraft code,
+*law-solvers*	synth.lisp	3109	defvar	<unbound>	nil	
+*use-wake*	wake.lisp	15	defvar	nil	nil	When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
++kw-wild+	wake.lisp	19	defconstant	65535	65535	
++kw-uncomputed+	wake.lisp	20	defconstant	65534	65534	
++kw-max-bucket+	wake.lisp	21	defconstant	17	17	
+*kw-atom-eval-cache*	wake.lisp	99	defvar	nil	nil	
+*law-solvers*	law.lisp	32	defvar	(quote nil)	nil	The solvers that the law route may undo an operator with: SOLVER structures (reorient.lisp).
+*law-size*	law.lisp	37	defvar	:law	:law	How the size-order rule sizes a term that the law route found, when it asks whether every
+*route-names*	record.lisp	49	defparameter	(quote (:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :...	(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :replay ...	The names of the routes, in the order of their numbers in the record of a search. A new route
+*reason-names*	record.lisp	54	defparameter	(quote (:solved :empty-fiber :word-refuted :underdetermined :cutoff))	(:solved :empty-fiber :word-refuted :underdetermined :cutoff)	Why a problem in :PROBLEMS closed or ended, in the order of its numbers in REASON.
+*require-defined*	task.lisp	193	defvar	nil	nil	When true, a program is returned as an answer only if it has a value on every made-up row.
+*guard-probe-specs*	reflect.lisp	908	defparameter	(quote ((%gp-sp0 ((x0 (:seq :int))) (:seq :int) ((((0 0 3 3 0)) (0 0 3 3 0)) (((0 5 5 0 0)) (0 5 5 0 0)) (((2 2 0 0)) (2...	((%gp-sp0 ((x0 (:seq :int))) (:seq :int) ((((0 0 3 3 0)) (0 0 3 3 0)) (((0 5 5 0 0)) (0 5 5 0 0)) (((2 2 0 0)) (2 2 0 0)...	Domain-agnostic boundary probe specifications for Stage 3 scope-guard synthesis (§4.4.2).

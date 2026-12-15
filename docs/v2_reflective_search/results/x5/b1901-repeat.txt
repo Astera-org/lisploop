@@ -1,0 +1,13 @@
+Bill, paid rows, paid search, already priced rows, already priced search, miss search
+(:general :joint :new) 38208 31756902354 24 8305550 27650532572
+(:witness :joint :new) 62848 50804931149 0 0 44544000000
+(:witness :single :new) 27840 20965718404 5521 4030549978 16814000000
+:guard 13312 11676758858 256 229283113 10918000000
+(:general :joint :old) 12227 7000373245 2305 1180102679 4468636210
+(:witness :final :new) 320 258514055 0 0 222000000
+(:witness :joint :old) 5015 3894496899 62 24414639 3343000000
+(:general :single :new) 10374 7186412605 303 196691987 5186000000
+(:general :final :old) 467 276837385 0 0 167000000
+(:general :final :new) 0 0 0 0 0
+(:witness :final :old) 169 72266180 54 22535545 17000000
+Checked 247949 observations, disagreements 0. Paid 133893211134, repeat rows 8525, repeat search 5691883491.

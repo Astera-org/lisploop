@@ -1,0 +1,73 @@
+name	file	line	kind	category	init_form	load_value	r0_value	x5_default_value	r1_forms_alone	r1_lines_alone	bound_in_kernel	bound_in_gates	bound_in_tests	docs_scripts	doc_or_comment
+*library-interface*	ops.lisp	119	defvar	state	nil	nil	nil	unknown	1	7	agenda.lisp ops.lisp			0	
+*guard-word-names*	ops.lisp	435	defparameter	table	(loop for j below 6 append (loop for prop in (quote (same nonzero conserved)) collect (intern (format nil "W~D-~A" j pro...	(w0-same w0-nonzero w0-conserved w1-same w1-nonzero w1-conserved w2-same w2-nonzero w2-conserved w3-same w3-nonzero w3-c...	truthy	truthy	0	0				0	self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+*verification-ledger*	eval.lisp	103	defvar	meter	nil	nil	unknown	unknown	0	0	abstraction.lisp agenda.lisp task.lisp	arc1.lisp x6.lisp	discovery.lisp	3	Optional enclosing experiment account, active during the post-search checks.
+*quotient-solvers*	reorient.lisp	288	defvar	data	:auto	:auto	:auto	unknown	0	0	agenda.lisp			0	With :AUTO, use the scope audit. A learned model supplies its vetted subset.
+*function-laws*	synth.lisp	84	defvar	data	nil	nil	nil	unknown	7	97	agenda.lisp observations.lisp reflect.lisp task.lisp transfer.lisp	x5-score.lisp x6-depth.lisp x6.lisp	discovery.lisp required.lisp	12	Tested higher-order equations used as proposals only, never for elimination.
+*use-order-transport*	synth.lisp	90	defvar	switch	nil	nil	nil	nil	5	98		x5-score.lisp x5.lisp	discovery.lisp	35	Experimentally lift a multiset-preserving target to a relation on pairs of positions.
+*use-degree-transport*	synth.lisp	92	defvar	switch	nil	nil	nil	nil	13	149		x5-score.lisp x5.lisp	discovery.lisp	34	Look for a selection or count factored through the degree of a learned binary relation.
+*coordinate-mode*	synth.lisp	94	defvar	switch	nil	nil	nil	nil	70	997	coordinates.lisp	arc1.lisp	discovery.lisp observations.lisp	5	Rectangular reindexing. :PULLBACK applies inverse-image cuts. :FACTOR
+*use-linear-pullbacks*	synth.lisp	101	defvar	switch	nil	nil	nil	nil	69	711	observations.lisp transfer.lisp	x5-score.lisp x5.lisp	discovery.lisp observations.lisp	13	Try relations on integer calls in learned programs at the root.
+*scope-policy*	synth.lisp	109	defvar	data	nil	nil	nil	unknown	1	4	agenda.lisp observations.lisp productions.lisp task.lisp transfer.lisp	x5-score.lisp x6-depth.lisp x7.lisp	discovery.lisp interface.lisp kernel.lisp observations.lisp productions.lisp	36	
+*refinement-fits*	synth.lisp	110	defvar	state	nil	nil	nil	unknown	2	32	observations.lisp validation.lisp		observations.lisp	0	
+*stage-witnesses*	synth.lisp	112	defvar	switch	nil	nil	nil	nil	0	0	task.lisp	x5-score.lisp x5.lisp	discovery.lisp interface.lisp observations.lisp productions.lisp	33	Price the witness grammar and ordinary search separately. A failed
+*witness-ops*	synth.lisp	115	defvar	state	nil	nil	nil	unknown	22	182	observations.lisp productions.lisp task.lisp		discovery.lisp productions.lisp	3	
+*witness-sites*	synth.lisp	116	defvar	switch	:root	:root	:root	:root	0	0	task.lisp transfer.lisp		discovery.lisp observations.lisp productions.lisp	3	Where the separate composition grammar competes. :PROJECTED uses it
+*local-witness-size*	synth.lisp	119	defvar	cap	nil	nil	nil	nil	0	0	transfer.lisp		discovery.lisp	3	Optional smaller size bound for a composition bank. The general
+*witness-basis*	synth.lisp	122	defvar	data	nil	nil	nil	unknown	22	182	observations.lisp productions.lisp task.lisp			3	Optional subset of the current primitive grammar for witness search.
+*use-packed-witnesses*	synth.lisp	123	defvar	switch	nil	nil	nil	nil	0	0	transfer.lisp	x5-score.lisp x5.lisp x6-depth.lisp	discovery.lisp observations.lisp productions.lisp	55	Keep alternatives between refutations within a witness bank.
+*pace-witnesses*	synth.lisp	124	defvar	switch	nil	nil	nil	nil	0	0			discovery.lisp productions.lisp	2	Let the scheduler reconsider a packed witness after each price level.
+*choose-witness-row*	synth.lisp	125	defvar	switch	nil	nil	nil	nil	0	0			discovery.lisp	3	Start with an inexpensive row refuting direct copies where possible.
+*forest-limit*	synth.lisp	126	defvar	cap	400000	400000	400000	400000	0	0			demand.lisp discovery.lisp	2	Maximum stored alternatives per witness search, including refinements.
+*refine-witnesses*	synth.lisp	127	defvar	switch	t	t	t	t	0	0		x5-score.lisp x6-depth.lisp	productions.lisp	6	When NIL, use the same witness search space on every row from the start.
+*witness-events*	synth.lisp	128	defvar	state	nil	nil	nil	unknown	0	0	task.lisp			0	Small, chronological summaries returned with a task outcome.
+*refine-requirements*	synth.lisp	211	defvar	switch	nil	nil	nil	nil	77	937		x5-score.lisp x5.lisp	bindings.lisp demand.lisp observations.lisp	39	Try a trace of actual calls before sampled enumeration when the
+*open-calls*	synth.lisp	230	defvar	switch	nil	nil	nil	nil	95	1176		x5-score.lisp x5.lisp	bindings.lisp required.lisp	30	Try all missing function arguments of a library call together.
+*required-answers*	synth.lisp	235	defvar	switch	nil	nil	nil	nil	0	0		x5-score.lisp x5.lisp	required.lisp	5	Interpret the output constraint before searching missing arguments.
+*call-contexts*	synth.lisp	242	defvar	switch	nil	nil	nil	nil	1	12	agenda.lisp task.lisp		required.lisp	3	With :BRANCH open calls, fill the function parameters of typed
+*observe-steps*	synth.lisp	247	defvar	switch	:predicate	:predicate	:predicate	:predicate	0	0			bindings.lisp	4	Only on the joint call route. NIL executes the whole row.
+*use-conflict-cuts*	synth.lisp	273	defvar	switch	t	t	t	t	3	54	coordinates.lisp	x5-score.lisp	discovery.lisp phase2.lisp	6	Keep row pairs with unlike targets as necessary conditions for subsequent charts.
+*separator-budget*	synth.lisp	276	defvar	cap	64	64	64	64	0	0			phase2.lisp	2	Maximum extensions tried in witness-guided chart search. Zero retains the ordinary chart route.
+*guarded-projections*	synth.lisp	278	defvar	switch	t	t	t	t	0	0			phase2.lisp	3	Search the supports separately when a guard exposes smaller sufficient coordinates.
+*step-start*	synth.lisp	341	defvar	state	0	0	unknown	unknown	0	0	synth.lisp		discovery.lisp	0	Ledger at the start of the current problem's step.
+*stop-on-search-defect*	synth.lisp	1126	defvar	switch	nil	nil	unknown	t	0	0		common.lisp	demand.lisp discovery.lisp	0	Stop at an invalid intermediate offer or failed verification, even
+*reserved-inputs*	synth.lisp	1962	defvar	state	nil	nil	unknown	unknown	0	0	task.lisp		bindings.lisp discovery.lisp observations.lisp required.lisp	5	
+*index-counts*	coordinates.lisp	138	defvar	meter	nil	nil	nil	nil	0	0		arc1.lisp	discovery.lisp observations.lisp	4	Optional diagnostics local to a measurement.
+*wake-banks*	wake.lisp	18	defvar	state	nil	nil	unknown	unknown	0	0	task.lisp			0	Count actual attachments across passes of one SOLVE-TASK.
+*wake-extensions*	wake.lisp	19	defvar	state	nil	nil	nil	unknown	0	0	task.lisp			0	Private to a task. A checkpoint need never recreate warm cache history.
+*production-reserve*	task.lisp	124	defvar	state	nil	nil	nil	unknown	0	0	task.lisp			0	names. They share one allowance for learned productions.
+*observe-variants*	task.lisp	260	defvar	meter	nil	nil	nil	unknown	0	0	validation.lisp			1	An optional observer of equal or cheaper fits at review. No access to test labels.
+*position-table*	forest.lisp	18	defvar	state	nil	nil	nil	unknown	0	0	agenda.lisp validation.lisp		discovery.lisp	3	Optional actions on positions, shared across packed witness searches.
+*partition-meter*	forest.lisp	144	defvar	meter	nil	nil	nil	nil	0	0	forest.lisp		demand.lisp	2	
+*uniform-primitives*	uniform.lisp	13	defparameter	table	(loop for name in (quote (+ - * / mod < = if try length at tabulate where fold scan gather tuple left right both either ...	(#S(opdef :name + :args (?n ?n) :res ?n :maker #<function (lambda (bindings) :in numeric-maker) {12013683FB}> :strict t ...	truthy	truthy	0	0	observations.lisp			2	flow and VM fuel are preserved. Trust only these original overloads.
+*validation-uses*	validation.lisp	27	defvar	state	nil	nil	nil	unknown	0	0	agenda.lisp		discovery.lisp	3	Collect operators in independently checked answers. A table records
+*validation-prices*	validation.lisp	58	defvar	state	nil	nil	nil	nil	0	0	agenda.lisp		discovery.lisp interface.lisp	4	A vector per independent view, in immutable panel order. Reuse
+*use-validation-witnesses*	validation.lisp	115	defvar	switch	t	t	t	t	0	0			discovery.lisp observations.lisp	4	Early refutation for changes which must strictly dominate an incumbent.
+*refutation-book*	validation.lisp	197	defvar	state	nil	nil	nil	unknown	0	0	validation.lisp		demand.lisp required.lisp	2	
+*refutation-meter*	validation.lisp	198	defvar	meter	nil	nil	nil	nil	0	0			demand.lisp required.lisp	6	
+*rank-retries*	retries.lisp	7	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	discovery.lisp	1	
+*learn-productions*	agenda.lisp	10	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	productions.lisp	0	Offer the syntax of earlier solutions as a paid policy on composition.
+*acquisition-policy*	agenda.lisp	248	defvar	switch	:standard	:standard	:standard	:standard	0	0		x5.lisp	discovery.lisp	7	
+*acquisition-modes*	agenda.lisp	329	defparameter	table	(quote (:roots :used :explore :active :plain))	(:roots :used :explore :active :plain)	truthy	truthy	0	0				0	the ordinary admission check. No transfer outcome enters the state.
+*use-nomination-support*	agenda.lisp	377	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	discovery.lisp	2	Shortlist additions by realized reuse before pricing removals. This
+*joint-dictionary*	agenda.lisp	381	defvar	switch	nil	nil	nil	nil	0	0	agenda.lisp	x5.lisp		9	Price each addition and removal simultaneously in both searches.
+*nominate-solutions*	agenda.lisp	385	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	discovery.lisp	6	When enabled, offer the calls made together by each checked solution
+*composition-only*	agenda.lisp	390	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	discovery.lisp	5	Restrict dictionary growth to the compositional proposal grammar.
+*placement-order*	agenda.lisp	393	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	bindings.lisp	10	Offer additions to the two search spaces separately, then test each
+*share-validation-prices*	agenda.lisp	409	defvar	switch	t	t	t	t	0	0			discovery.lisp observations.lisp	4	
+*fixed-module-panel*	agenda.lisp	411	defvar	switch	nil	nil	nil	t	0	0		x5.lisp	discovery.lisp productions.lisp	5	Only for a run whose identity binds the code, settings and immutable
+*probe-unseen-placements*	agenda.lisp	547	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	bindings.lisp	0	Give an uncalled proposal eligible for only one view an isolated
+*section-pricing*	agenda.lisp	809	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp		1	Also propose repeated strict subcomputations. :NET prices the
+*infer-callbacks*	agenda.lisp	812	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	bindings.lisp	4	Nominate compatible higher-order definitions during an abstraction
+*confirm-model*	agenda.lisp	1019	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp	discovery.lisp productions.lisp	3	Require each change of guidance to improve on the full model block
+*nominate-contexts*	agenda.lisp	1569	defvar	switch	nil	nil	nil	nil	0	0		x5.lisp		0	Offer a general expression from a function experiment for admission
+*response-primitives*	observations.lisp	12	defparameter	table	(append (gethash (quote call) (kernel-opdefs *kernel*)) *uniform-primitives*)	(#S(opdef :name call :args ((:fn (?a) ?r) ?a) :res ?r :maker #<function (lambda (bindings) :in "/tmp/claude-1000/s/05914...	truthy	truthy	0	0	demand.lisp required.lisp			0	
+*linear-meter*	observations.lisp	658	defvar	meter	nil	nil	nil	nil	0	0		x5-score.lisp	observations.lisp	4	Optional list of local work, typed sites and parent replays.
++demand-fuel+	obligations.lisp	3	defconstant	constant	100000	100000	100000	100000	0	0				0	
+*step-meter*	obligations.lisp	27	defvar	meter	nil	nil	nil	nil	0	0			bindings.lisp	5	v2_reflective_search protocol.
+*demand-meter*	demand.lisp	600	defvar	meter	nil	nil	nil	unknown	0	0		x5-score.lisp x5.lisp	demand.lisp	21	Optional counters for the open-requirement comparison.
+*callback-meter*	demand.lisp	845	defvar	meter	nil	nil	nil	unknown	0	0		x5-score.lisp x5.lisp	bindings.lisp	17	to its data parameters. Every function body starts unknown.
+*observe-call-offer*	demand.lisp	846	defvar	meter	nil	nil	nil	nil	0	0				3	Optional read-only observer of a held solution, problem and source context.
+*answer-meter*	demand.lisp	1031	defvar	meter	nil	nil	nil	unknown	0	0		x5-score.lisp x5.lisp	required.lisp	3	
+*dependent-meter*	required.lisp	246	defvar	meter	nil	nil	nil	nil	0	0			required.lisp	3	topological ordering, even when two calls share an input.
+*production-meter*	productions.lisp	152	defvar	meter	nil	nil	nil	unknown	0	0		x5-score.lisp x5.lisp	productions.lisp	2	

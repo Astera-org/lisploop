@@ -1,0 +1,6 @@
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s0-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s0-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s0-noguard.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s1-work.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s1-off.sh
+/tmp/claude-1000/s/059147338321/scratchpad/agents/grids/jobs-full/lf250s1-noguard.sh

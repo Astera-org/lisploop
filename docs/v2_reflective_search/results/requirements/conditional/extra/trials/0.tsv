@@ -1,0 +1,641 @@
+suite	dictionary	i	name	verdict	work	paid	checks	size	near	far	judge	length	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+last	cold	1	example	impostor	3366	4913	105	8	81	93	1504	4	off	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	1	example	impostor	3366	4913	105	8	81	93	1504	4	feedback	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	1	example	impostor	3366	4913	105	8	81	93	1504	4	strict	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	1	example	impostor	3366	4913	105	8	81	93	1504	4	eager	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	1	example	impostor	3366	4913	105	8	81	93	1504	4	guarded	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+trace	cold	1	example	sound	140176	146947	782	8	96	96	4128	9	off	scan	73131	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	1	example	sound	157640	164411	2184	8	96	96	4128	9	feedback	scan	72393	0	2	17589	85	0	0	3	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	1	example	sound	157640	164411	2184	8	96	96	4128	9	strict	scan	72393	0	2	17589	85	0	0	3	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	1	example	sound	157784	164555	2124	8	96	96	4128	9	eager	scan	72423	0	2	17703	80	0	0	3	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+trace	cold	1	example	sound	157784	164555	2160	8	96	96	4128	9	guarded	scan	72423	0	2	17703	84	0	0	3	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) v0 v1)) xs)
+last	cold	4	example	unsolved	5000000	5000000	26776	8	0	0	0	0	off	nil	3521210	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	4	example	unsolved	5000000	5000000	65708	8	0	0	0	0	feedback	nil	2570627	0	1	1052573	2318	0	0	6	0	1	0	0	0	0	none
+last	cold	4	example	unsolved	5000000	5000000	66076	8	0	0	0	0	strict	nil	2570799	0	1	1052401	2334	0	0	6	0	1	0	0	0	0	none
+last	cold	4	example	unsolved	5000000	5000000	61593	8	0	0	0	0	eager	nil	2541256	0	1	1081944	2082	0	0	6	0	1	0	0	0	0	none
+last	cold	4	example	unsolved	5000000	5000000	68962	8	0	0	0	0	guarded	nil	2558187	0	1	1065013	2375	0	0	6	0	1	0	0	0	0	none
+trace	cold	4	example	sound	97095	104759	471	8	96	96	4762	11	off	scan	56524	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (+ v0 v1) v1)) xs)
+trace	cold	4	example	sound	96881	104545	1172	8	96	96	4762	11	feedback	scan	48171	0	1	9759	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (+ v0 v1) v1)) xs)
+trace	cold	4	example	sound	96881	104545	1172	8	96	96	4762	11	strict	scan	48171	0	1	9759	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (+ v0 v1) v1)) xs)
+trace	cold	4	example	sound	96971	104635	1136	8	96	96	4762	11	eager	scan	48196	0	1	9824	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (+ v0 v1) v1)) xs)
+trace	cold	4	example	sound	96971	104635	1160	8	96	96	4762	11	guarded	scan	48196	0	1	9824	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (+ v0 v1) v1)) xs)
+last	cold	7	example	unsolved	5000000	5000000	23656	8	0	0	0	0	off	nil	3590632	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	7	example	unsolved	5000000	5000000	59334	8	0	0	0	0	feedback	nil	2646407	0	1	1044175	2051	0	0	7	0	1	0	0	0	0	none
+last	cold	7	example	unsolved	5000000	5000000	59376	8	0	0	0	0	strict	nil	2647282	0	1	1043258	2051	0	0	7	0	1	0	0	0	0	none
+last	cold	7	example	unsolved	5000000	5000000	56373	8	0	0	0	0	eager	nil	2641293	0	1	1049394	2010	0	0	6	0	1	0	0	0	0	none
+last	cold	7	example	unsolved	5000000	5000000	67463	8	0	0	0	0	guarded	nil	2541597	0	1	1149090	2413	0	0	7	0	1	0	0	0	0	none
+trace	cold	7	example	sound	96147	100102	443	8	96	96	4833	11	off	scan	56502	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (- v1 v0))) xs)
+trace	cold	7	example	sound	96807	100762	1115	8	96	96	4833	11	feedback	scan	48424	0	1	10358	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (- v1 v0))) xs)
+trace	cold	7	example	sound	96807	100762	1115	8	96	96	4833	11	strict	scan	48424	0	1	10358	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (- v1 v0))) xs)
+trace	cold	7	example	sound	96897	100852	1067	8	96	96	4833	11	eager	scan	48449	0	1	10423	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (- v1 v0))) xs)
+trace	cold	7	example	sound	96897	100852	1103	8	96	96	4833	11	guarded	scan	48449	0	1	10423	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 1 (- v1 v0))) xs)
+last	cold	10	example	unsolved	5000000	5000000	28704	8	0	0	0	0	off	nil	3404469	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	10	example	unsolved	5000000	5000000	65306	8	0	0	0	0	feedback	nil	2467031	0	1	1040712	2219	0	0	6	0	1	0	0	0	0	none
+last	cold	10	example	unsolved	5000000	5000000	65688	8	0	0	0	0	strict	nil	2467244	0	1	1040499	2236	0	0	6	0	1	0	0	0	0	none
+last	cold	10	example	unsolved	5000000	5000000	63764	8	0	0	0	0	eager	nil	2431233	0	1	1076510	2024	0	0	6	0	1	0	0	0	0	none
+last	cold	10	example	unsolved	5000000	5000000	72303	8	0	0	0	0	guarded	nil	2448813	0	1	1058930	2338	0	0	6	0	1	0	0	0	0	none
+trace	cold	10	example	sound	100555	104408	466	8	96	96	4735	11	off	scan	58663	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) v0 (- 1 v1))) xs)
+trace	cold	10	example	sound	100349	104202	1221	8	96	96	4735	11	feedback	scan	49437	0	1	10340	53	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) v0 (- 1 v1))) xs)
+trace	cold	10	example	sound	100349	104202	1221	8	96	96	4735	11	strict	scan	49437	0	1	10340	53	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) v0 (- 1 v1))) xs)
+trace	cold	10	example	sound	100487	104340	1185	8	96	96	4735	11	eager	scan	49449	0	1	10406	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) v0 (- 1 v1))) xs)
+trace	cold	10	example	sound	100487	104340	1209	8	96	96	4735	11	guarded	scan	49449	0	1	10406	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) v0 (- 1 v1))) xs)
+last	cold	13	example	unsolved	5000000	5000000	26515	8	0	0	0	0	off	nil	3585651	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	65360	8	0	0	0	0	feedback	nil	2626742	0	1	1060710	2338	0	0	6	0	1	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	65546	8	0	0	0	0	strict	nil	2626856	0	1	1060596	2345	0	0	6	0	1	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	61058	8	0	0	0	0	eager	nil	2590946	0	1	1096548	2065	0	0	6	0	1	0	0	0	0	none
+last	cold	13	example	unsolved	5000000	5000000	69084	8	0	0	0	0	guarded	nil	2609165	0	1	1078329	2393	0	0	6	0	1	0	0	0	0	none
+trace	cold	13	example	sound	94269	98244	562	8	96	96	4833	11	off	scan	56184	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- v1 v0) 0)) xs)
+trace	cold	13	example	sound	95477	99452	1302	8	96	96	4833	11	feedback	scan	48366	0	1	10646	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- v1 v0) 0)) xs)
+trace	cold	13	example	sound	95477	99452	1302	8	96	96	4833	11	strict	scan	48366	0	1	10646	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- v1 v0) 0)) xs)
+trace	cold	13	example	sound	95567	99542	1302	8	96	96	4833	11	eager	scan	48391	0	1	10711	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- v1 v0) 0)) xs)
+trace	cold	13	example	sound	95567	99542	1302	8	96	96	4833	11	guarded	scan	48391	0	1	10711	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- v1 v0) 0)) xs)
+last	cold	16	example	unsolved	5000000	5000000	23593	8	0	0	0	0	off	nil	3597151	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	16	example	unsolved	5000000	5000000	57989	8	0	0	0	0	feedback	nil	2665300	0	1	1031733	2053	0	0	7	0	1	0	0	0	0	none
+last	cold	16	example	unsolved	5000000	5000000	58045	8	0	0	0	0	strict	nil	2666004	0	1	1031002	2054	0	0	7	0	1	0	0	0	0	none
+last	cold	16	example	unsolved	5000000	5000000	55372	8	0	0	0	0	eager	nil	2648562	0	1	1048591	2029	0	0	6	0	1	0	0	0	0	none
+last	cold	16	example	unsolved	5000000	5000000	64572	8	0	0	0	0	guarded	nil	2565045	0	1	1132108	2371	0	0	7	0	1	0	0	0	0	none
+trace	cold	16	example	sound	91063	94916	400	8	96	96	4735	11	off	scan	55590	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (- v0 v1))) xs)
+trace	cold	16	example	sound	91000	94853	984	8	96	96	4735	11	feedback	scan	47695	0	1	9692	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (- v0 v1))) xs)
+trace	cold	16	example	sound	91000	94853	984	8	96	96	4735	11	strict	scan	47695	0	1	9692	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (- v0 v1))) xs)
+trace	cold	16	example	sound	91089	94942	948	8	96	96	4735	11	eager	scan	47719	0	1	9757	45	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (- v0 v1))) xs)
+trace	cold	16	example	sound	91089	94942	982	8	96	96	4735	11	guarded	scan	47719	0	1	9757	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v0 (- v0 v1))) xs)
+last	cold	19	example	impostor	2269404	2278481	1161	8	78	74	2112	31	off	leaf	1401248	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< (try (at xs (- (length xs) 1)) 0) 1) (- 1 (try (at xs (- (length xs) 1)) 0)) (- 1 (at xs (- (length xs) (+ 1 1)))))
+last	cold	19	example	impostor	2540335	2549412	24550	8	78	74	2112	31	feedback	leaf	1253759	0	1	442932	1026	0	0	6	0	1	0	0	0	0	(if (< (try (at xs (- (length xs) 1)) 0) 1) (- 1 (try (at xs (- (length xs) 1)) 0)) (- 1 (at xs (- (length xs) (+ 1 1)))))
+last	cold	19	example	impostor	2539979	2549056	24550	8	78	74	2112	31	strict	leaf	1253642	0	1	442709	1026	0	0	6	0	1	0	0	0	0	(if (< (try (at xs (- (length xs) 1)) 0) 1) (- 1 (try (at xs (- (length xs) 1)) 0)) (- 1 (at xs (- (length xs) (+ 1 1)))))
+last	cold	19	example	impostor	2613077	2622154	24552	8	78	74	2112	31	eager	leaf	1275757	0	1	488396	1027	0	0	6	0	1	0	0	0	0	(if (< (try (at xs (- (length xs) 1)) 0) 1) (- 1 (try (at xs (- (length xs) 1)) 0)) (- 1 (at xs (- (length xs) (+ 1 1)))))
+last	cold	19	example	impostor	2568111	2577188	24932	8	78	74	2112	31	guarded	leaf	1261840	0	1	460291	1043	0	0	6	0	1	0	0	0	0	(if (< (try (at xs (- (length xs) 1)) 0) 1) (- 1 (try (at xs (- (length xs) 1)) 0)) (- 1 (at xs (- (length xs) (+ 1 1)))))
+trace	cold	19	example	sound	93313	97259	464	8	96	96	4833	11	off	scan	55918	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- 1 v1) v0)) xs)
+trace	cold	19	example	sound	93979	97925	1124	8	96	96	4833	11	feedback	scan	48051	0	1	10213	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- 1 v1) v0)) xs)
+trace	cold	19	example	sound	93979	97925	1124	8	96	96	4833	11	strict	scan	48051	0	1	10213	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- 1 v1) v0)) xs)
+trace	cold	19	example	sound	94069	98015	1076	8	96	96	4833	11	eager	scan	48075	0	1	10279	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- 1 v1) v0)) xs)
+trace	cold	19	example	sound	94069	98015	1112	8	96	96	4833	11	guarded	scan	48075	0	1	10279	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (- 1 v1) v0)) xs)
+last	cold	22	example	unsolved	5000000	5000000	28724	8	0	0	0	0	off	nil	3624879	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	22	example	unsolved	5000000	5000000	66458	8	0	0	0	0	feedback	nil	2667620	0	1	1060553	2267	0	0	6	0	1	0	0	0	0	none
+last	cold	22	example	unsolved	5000000	5000000	66837	8	0	0	0	0	strict	nil	2667833	0	1	1060340	2284	0	0	6	0	1	0	0	0	0	none
+last	cold	22	example	unsolved	5000000	5000000	64073	8	0	0	0	0	eager	nil	2631822	0	1	1096351	2038	0	0	6	0	1	0	0	0	0	none
+last	cold	22	example	unsolved	5000000	5000000	73746	8	0	0	0	0	guarded	nil	2649402	0	1	1078771	2385	0	0	6	0	1	0	0	0	0	none
+trace	cold	22	example	sound	96195	104673	429	8	96	96	5365	11	off	scan	56730	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) v0 (- v1 v0))) xs)
+trace	cold	22	example	sound	95837	104315	1032	8	96	96	5365	11	feedback	scan	48218	0	1	9774	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) v0 (- v1 v0))) xs)
+trace	cold	22	example	sound	95837	104315	1032	8	96	96	5365	11	strict	scan	48218	0	1	9774	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) v0 (- v1 v0))) xs)
+trace	cold	22	example	sound	95927	104405	1004	8	96	96	5365	11	eager	scan	48243	0	1	9839	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) v0 (- v1 v0))) xs)
+trace	cold	22	example	sound	95927	104405	1032	8	96	96	5365	11	guarded	scan	48243	0	1	9839	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) v0 (- v1 v0))) xs)
+last	cold	25	example	unsolved	5000000	5000000	26550	8	0	0	0	0	off	nil	3597699	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	25	example	unsolved	5000000	5000000	65762	8	0	0	0	0	feedback	nil	2638308	0	1	1060748	2328	0	0	6	0	1	0	0	0	0	none
+last	cold	25	example	unsolved	5000000	5000000	66156	8	0	0	0	0	strict	nil	2638398	0	1	1060634	2343	0	0	6	0	1	0	0	0	0	none
+last	cold	25	example	unsolved	5000000	5000000	61603	8	0	0	0	0	eager	nil	2602883	0	1	1096677	2063	0	0	6	0	1	0	0	0	0	none
+last	cold	25	example	unsolved	5000000	5000000	69705	8	0	0	0	0	guarded	nil	2621115	0	1	1078445	2396	0	0	6	0	1	0	0	0	0	none
+trace	cold	25	example	sound	96777	104441	471	8	96	96	4762	11	off	scan	56600	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (* v0 v1) v1)) xs)
+trace	cold	25	example	sound	96447	104111	1172	8	96	96	4762	11	feedback	scan	48141	0	1	9749	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (* v0 v1) v1)) xs)
+trace	cold	25	example	sound	96447	104111	1172	8	96	96	4762	11	strict	scan	48141	0	1	9749	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (* v0 v1) v1)) xs)
+trace	cold	25	example	sound	96537	104201	1136	8	96	96	4762	11	eager	scan	48166	0	1	9814	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (* v0 v1) v1)) xs)
+trace	cold	25	example	sound	96537	104201	1160	8	96	96	4762	11	guarded	scan	48166	0	1	9814	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) (* v0 v1) v1)) xs)
+last	cold	28	example	impostor	2302123	2307747	1092	8	85	91	1903	26	off	leaf	1411911	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (mod 1 (at xs (+ 1 1))) (try (at xs (- (length xs) 1)) 1))
+last	cold	28	example	impostor	2584395	2590019	27633	8	85	91	1903	26	feedback	leaf	1266331	0	1	452316	1132	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (mod 1 (at xs (+ 1 1))) (try (at xs (- (length xs) 1)) 1))
+last	cold	28	example	impostor	2584041	2589665	27633	8	85	91	1903	26	strict	leaf	1266230	0	1	452095	1132	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (mod 1 (at xs (+ 1 1))) (try (at xs (- (length xs) 1)) 1))
+last	cold	28	example	impostor	2676913	2682537	30192	8	85	91	1903	26	eager	leaf	1295521	0	1	510140	1030	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (mod 1 (at xs (+ 1 1))) (try (at xs (- (length xs) 1)) 1))
+last	cold	28	example	impostor	2631719	2637343	33177	8	85	91	1903	26	guarded	leaf	1280992	0	1	481891	1144	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (- (length xs) 1)) 0)) (mod 1 (at xs (+ 1 1))) (try (at xs (- (length xs) 1)) 1))
+trace	cold	28	example	sound	97501	107929	401	8	96	96	4203	11	off	scan	57301	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) (+ v0 v1) v1)) xs)
+trace	cold	28	example	sound	97169	107597	1126	8	96	96	4203	11	feedback	scan	48606	0	1	9923	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) (+ v0 v1) v1)) xs)
+trace	cold	28	example	sound	97169	107597	1126	8	96	96	4203	11	strict	scan	48606	0	1	9923	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) (+ v0 v1) v1)) xs)
+trace	cold	28	example	sound	97301	107729	1090	8	96	96	4203	11	eager	scan	48612	0	1	9989	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) (+ v0 v1) v1)) xs)
+trace	cold	28	example	sound	97301	107729	1114	8	96	96	4203	11	guarded	scan	48612	0	1	9989	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 1) (+ v0 v1) v1)) xs)
+last	cold	31	example	impostor	2325373	2328768	1047	8	55	56	1920	28	off	leaf	1410417	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs (+ 1 1))) 1) (try (at xs (- (length xs) 1)) 0))
+last	cold	31	example	impostor	4289178	4292573	46943	8	55	56	1920	28	feedback	leaf	1985232	0	1	901816	1928	0	0	7	0	0	0	0	0	0	(if (< 0 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs (+ 1 1))) 1) (try (at xs (- (length xs) 1)) 0))
+last	cold	31	example	impostor	4287844	4291239	46942	8	55	56	1920	28	strict	leaf	1985232	0	1	900482	1928	0	0	7	0	0	0	0	0	0	(if (< 0 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs (+ 1 1))) 1) (try (at xs (- (length xs) 1)) 0))
+last	cold	31	example	impostor	2620047	2623442	27427	8	55	56	1920	28	eager	leaf	1269502	0	1	459253	857	0	0	6	0	1	0	0	0	0	(if (< 0 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs (+ 1 1))) 1) (try (at xs (- (length xs) 1)) 0))
+last	cold	31	example	impostor	2577128	2580523	29614	8	55	56	1920	28	guarded	leaf	1256304	0	1	432428	937	0	0	6	0	1	0	0	0	0	(if (< 0 (try (at xs (- (length xs) 1)) 0)) (try (mod 1 (at xs (+ 1 1))) 1) (try (at xs (- (length xs) 1)) 0))
+trace	cold	31	example	sound	98299	105933	379	8	96	96	4735	11	off	scan	57520	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ v0 v1))) xs)
+trace	cold	31	example	sound	97963	105597	1038	8	96	96	4735	11	feedback	scan	48692	0	1	9992	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ v0 v1))) xs)
+trace	cold	31	example	sound	97963	105597	1038	8	96	96	4735	11	strict	scan	48692	0	1	9992	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ v0 v1))) xs)
+trace	cold	31	example	sound	98053	105687	994	8	96	96	4735	11	eager	scan	48717	0	1	10057	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ v0 v1))) xs)
+trace	cold	31	example	sound	98053	105687	1026	8	96	96	4735	11	guarded	scan	48717	0	1	10057	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) v1 (+ v0 v1))) xs)
+last	cold	34	example	unsolved	5000000	5000000	26044	10	0	0	0	0	off	nil	3611144	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	34	example	unsolved	5000000	5000000	66310	10	0	0	0	0	feedback	nil	2652413	0	1	1059284	2406	0	0	6	0	1	0	0	0	0	none
+last	cold	34	example	unsolved	5000000	5000000	66521	10	0	0	0	0	strict	nil	2652502	0	1	1059174	2414	0	0	6	0	1	0	0	0	0	none
+last	cold	34	example	unsolved	5000000	5000000	59070	10	0	0	0	0	eager	nil	2626513	0	1	1086066	2126	0	0	6	0	1	0	0	0	0	none
+last	cold	34	example	unsolved	5000000	5000000	67417	10	0	0	0	0	guarded	nil	2642638	0	1	1069605	2466	0	0	6	0	1	0	0	0	0	none
+trace	cold	34	example	sound	94934	98970	525	10	96	96	4908	11	off	scan	56186	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 0 (- v1 v0))) xs)
+trace	cold	34	example	sound	96154	100190	1265	10	96	96	4908	11	feedback	scan	48377	0	1	10649	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 0 (- v1 v0))) xs)
+trace	cold	34	example	sound	96154	100190	1265	10	96	96	4908	11	strict	scan	48377	0	1	10649	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 0 (- v1 v0))) xs)
+trace	cold	34	example	sound	96244	100280	1265	10	96	96	4908	11	eager	scan	48402	0	1	10714	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 0 (- v1 v0))) xs)
+trace	cold	34	example	sound	96244	100280	1265	10	96	96	4908	11	guarded	scan	48402	0	1	10714	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 0 (- v1 v0))) xs)
+last	cold	37	example	unsolved	5000000	5000000	28138	10	0	0	0	0	off	nil	3556588	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	37	example	unsolved	5000000	5000000	64418	10	0	0	0	0	feedback	nil	2539761	0	1	1119834	2205	0	0	7	0	1	0	0	0	0	none
+last	cold	37	example	unsolved	5000000	5000000	64476	10	0	0	0	0	strict	nil	2541358	0	1	1118237	2207	0	0	7	0	1	0	0	0	0	none
+last	cold	37	example	unsolved	5000000	5000000	60549	10	0	0	0	0	eager	nil	2598013	0	1	1061582	1990	0	0	6	0	1	0	0	0	0	none
+last	cold	37	example	unsolved	5000000	5000000	71496	10	0	0	0	0	guarded	nil	2615671	0	1	1043924	2437	0	0	6	0	1	0	0	0	0	none
+trace	cold	37	example	unsolved	5000000	5000000	3427	10	0	0	0	0	off	nil	3383113	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	37	example	unsolved	5000000	5000000	35292	10	0	0	0	0	feedback	nil	2742185	0	1	640928	1641	0	0	6	0	1	0	0	0	0	none
+trace	cold	37	example	unsolved	5000000	5000000	35372	10	0	0	0	0	strict	nil	2742398	0	1	640715	1644	0	0	6	0	1	0	0	0	0	none
+trace	cold	37	example	unsolved	5000000	5000000	26749	10	0	0	0	0	eager	nil	2788663	0	1	597772	1414	0	0	6	0	0	0	0	0	0	none
+trace	cold	37	example	unsolved	5000000	5000000	26749	10	0	0	0	0	guarded	nil	2852886	0	1	533549	1414	0	0	6	0	0	0	0	0	0	none
+last	cold	40	example	unsolved	5000000	5000000	26515	10	0	0	0	0	off	nil	3581711	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	40	example	unsolved	5000000	5000000	65206	10	0	0	0	0	feedback	nil	2623488	0	1	1060066	2333	0	0	6	0	1	0	0	0	0	none
+last	cold	40	example	unsolved	5000000	5000000	65504	10	0	0	0	0	strict	nil	2623601	0	1	1059953	2345	0	0	6	0	1	0	0	0	0	none
+last	cold	40	example	unsolved	5000000	5000000	61056	10	0	0	0	0	eager	nil	2587650	0	1	1095904	2064	0	0	6	0	1	0	0	0	0	none
+last	cold	40	example	unsolved	5000000	5000000	69084	10	0	0	0	0	guarded	nil	2605868	0	1	1077686	2393	0	0	6	0	1	0	0	0	0	none
+trace	cold	40	example	sound	92483	100332	562	10	96	96	4833	11	off	scan	55783	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (+ v0 v1) 0)) xs)
+trace	cold	40	example	sound	93704	101553	1302	10	96	96	4833	11	feedback	scan	48089	0	1	10535	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (+ v0 v1) 0)) xs)
+trace	cold	40	example	sound	93704	101553	1302	10	96	96	4833	11	strict	scan	48089	0	1	10535	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (+ v0 v1) 0)) xs)
+trace	cold	40	example	sound	93769	101618	1302	10	96	96	4833	11	eager	scan	48089	0	1	10600	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (+ v0 v1) 0)) xs)
+trace	cold	40	example	sound	93769	101618	1302	10	96	96	4833	11	guarded	scan	48089	0	1	10600	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) (+ v0 v1) 0)) xs)
+last	cold	43	example	impostor	162251	164720	484	10	83	93	2816	6	off	fold	77748	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	43	example	impostor	7841	10310	487	10	83	93	2816	6	feedback	fold	1120	39	1	4641	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	43	example	impostor	7841	10310	487	10	83	93	2816	6	strict	fold	1120	39	1	4641	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	43	example	impostor	8135	10604	487	10	83	93	2816	6	eager	fold	1120	49	1	4935	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	43	example	impostor	7967	10436	487	10	83	93	2816	6	guarded	fold	1120	49	1	4767	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+trace	cold	43	example	sound	99671	108368	413	10	96	96	5440	13	off	scan	62971	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (* v0 v0) (* v1 v1))) xs)
+trace	cold	43	example	sound	99261	107958	652	10	96	96	5440	13	feedback	scan	59473	0	1	4468	24	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (* v0 v0) (* v1 v1))) xs)
+trace	cold	43	example	sound	99261	107958	652	10	96	96	5440	13	strict	scan	59473	0	1	4468	24	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (* v0 v0) (* v1 v1))) xs)
+trace	cold	43	example	sound	99351	108048	628	10	96	96	5440	13	eager	scan	59497	0	1	4534	23	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (* v0 v0) (* v1 v1))) xs)
+trace	cold	43	example	sound	99351	108048	640	10	96	96	5440	13	guarded	scan	59497	0	1	4534	24	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) (* v0 v0) (* v1 v1))) xs)
+last	cold	46	example	unsolved	5000000	5000000	36023	10	0	0	0	0	off	leaf	3243163	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	46	example	unsolved	5000000	5000000	67789	10	0	0	0	0	feedback	leaf	2292588	0	1	1055751	2399	0	0	6	0	1	0	0	0	0	none
+last	cold	46	example	unsolved	5000000	5000000	68058	10	0	0	0	0	strict	leaf	2292875	0	1	1055464	2410	0	0	6	0	1	0	0	0	0	none
+last	cold	46	example	unsolved	5000000	5000000	70554	10	0	0	0	0	eager	leaf	2254860	0	1	1094643	2133	0	0	6	0	1	0	0	0	0	none
+last	cold	46	example	unsolved	5000000	5000000	78877	10	0	0	0	0	guarded	leaf	2274719	0	1	1073835	2442	0	0	6	0	1	0	0	0	0	none
+trace	cold	46	example	sound	92079	99878	406	10	96	96	4806	11	off	scan	55485	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) 1 (+ v0 v1))) xs)
+trace	cold	46	example	sound	91923	99722	985	10	96	96	4806	11	feedback	scan	47637	0	1	9492	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) 1 (+ v0 v1))) xs)
+trace	cold	46	example	sound	91923	99722	985	10	96	96	4806	11	strict	scan	47637	0	1	9492	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) 1 (+ v0 v1))) xs)
+trace	cold	46	example	sound	91988	99787	969	10	96	96	4806	11	eager	scan	47637	0	1	9557	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) 1 (+ v0 v1))) xs)
+trace	cold	46	example	sound	91988	99787	985	10	96	96	4806	11	guarded	scan	47637	0	1	9557	52	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 0) 1 (+ v0 v1))) xs)
+last	cold	49	example	unsolved	5000000	5000000	24375	10	0	0	0	0	off	nil	3511640	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	60854	10	0	0	0	0	feedback	nil	2545837	0	1	1066425	2072	0	0	7	0	1	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	60997	10	0	0	0	0	strict	nil	2546910	0	1	1065352	2076	0	0	7	0	1	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	59401	10	0	0	0	0	eager	nil	2561658	0	1	1050604	2008	0	0	6	0	1	0	0	0	0	none
+last	cold	49	example	unsolved	5000000	5000000	66503	10	0	0	0	0	guarded	nil	2577886	0	1	1034376	2310	0	0	6	0	1	0	0	0	0	none
+trace	cold	49	example	sound	94921	103419	429	10	96	96	5369	11	off	scan	56276	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- v0 v1))) xs)
+trace	cold	49	example	sound	94941	103439	1037	10	96	96	5369	11	feedback	scan	48077	0	1	9899	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- v0 v1))) xs)
+trace	cold	49	example	sound	94941	103439	1037	10	96	96	5369	11	strict	scan	48077	0	1	9899	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- v0 v1))) xs)
+trace	cold	49	example	sound	95031	103529	989	10	96	96	5369	11	eager	scan	48102	0	1	9964	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- v0 v1))) xs)
+trace	cold	49	example	sound	95031	103529	1025	10	96	96	5369	11	guarded	scan	48102	0	1	9964	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) v1 (- v0 v1))) xs)
+last	cold	52	example	unsolved	5000000	5000000	23360	10	0	0	0	0	off	nil	3619890	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	52	example	unsolved	5000000	5000000	58020	10	0	0	0	0	feedback	nil	2679057	0	1	1040741	2063	0	0	7	0	1	0	0	0	0	none
+last	cold	52	example	unsolved	5000000	5000000	58062	10	0	0	0	0	strict	nil	2679668	0	1	1040088	2063	0	0	7	0	1	0	0	0	0	none
+last	cold	52	example	unsolved	5000000	5000000	55528	10	0	0	0	0	eager	nil	2667294	0	1	1052504	2034	0	0	6	0	1	0	0	0	0	none
+last	cold	52	example	unsolved	5000000	5000000	64927	10	0	0	0	0	guarded	nil	2576976	0	1	1142822	2381	0	0	7	0	1	0	0	0	0	none
+trace	cold	52	example	sound	1484193	1497912	435	10	96	96	5688	13	off	scan	938885	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 (+ 1 1)))) xs)
+trace	cold	52	example	sound	1862355	1876074	14740	10	96	96	5688	13	feedback	scan	973697	0	1	241525	774	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 (+ 1 1)))) xs)
+trace	cold	52	example	sound	1862087	1875806	14740	10	96	96	5688	13	strict	scan	973656	0	1	241358	774	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 (+ 1 1)))) xs)
+trace	cold	52	example	sound	1936827	1950546	15167	10	96	96	5688	13	eager	scan	1023393	0	1	260817	788	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 (+ 1 1)))) xs)
+trace	cold	52	example	sound	1890979	1904698	15167	10	96	96	5688	13	guarded	scan	1000469	0	1	237893	788	0	0	5	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 (+ 1 1)))) xs)
+last	cold	55	example	unsolved	5000000	5000000	24819	10	0	0	0	0	off	nil	3497489	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	55	example	unsolved	5000000	5000000	62046	10	0	0	0	0	feedback	nil	2542935	0	1	1055439	2072	0	0	7	0	1	0	0	0	0	none
+last	cold	55	example	unsolved	5000000	5000000	62135	10	0	0	0	0	strict	nil	2544420	0	1	1053954	2076	0	0	7	0	1	0	0	0	0	none
+last	cold	55	example	unsolved	5000000	5000000	62158	10	0	0	0	0	eager	nil	2556374	0	1	1042000	2018	0	0	6	0	1	0	0	0	0	none
+last	cold	55	example	unsolved	5000000	5000000	69673	10	0	0	0	0	guarded	nil	2572471	0	1	1025903	2333	0	0	6	0	1	0	0	0	0	none
+trace	cold	55	example	sound	97055	105037	394	10	96	96	4908	11	off	scan	56517	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 v1))) xs)
+trace	cold	55	example	sound	96815	104797	1095	10	96	96	4908	11	feedback	scan	48147	0	1	9750	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 v1))) xs)
+trace	cold	55	example	sound	96815	104797	1095	10	96	96	4908	11	strict	scan	48147	0	1	9750	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 v1))) xs)
+trace	cold	55	example	sound	96905	104887	1059	10	96	96	4908	11	eager	scan	48171	0	1	9816	46	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 v1))) xs)
+trace	cold	55	example	sound	96905	104887	1083	10	96	96	4908	11	guarded	scan	48171	0	1	9816	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) v1 (+ v0 v1))) xs)
+last	cold	58	example	unsolved	5000000	5000000	1076	10	0	0	0	0	off	nil	3409141	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	58	example	unsolved	5000000	5000000	43940	10	0	0	0	0	feedback	nil	2666337	0	1	852204	1828	0	0	7	0	0	0	0	0	0	none
+last	cold	58	example	unsolved	5000000	5000000	43940	10	0	0	0	0	strict	nil	2667812	0	1	850729	1828	0	0	7	0	0	0	0	0	0	none
+last	cold	58	example	unsolved	5000000	5000000	29435	10	0	0	0	0	eager	nil	2868758	0	1	620767	1187	0	0	6	0	1	0	0	0	0	none
+last	cold	58	example	unsolved	5000000	5000000	44300	10	0	0	0	0	guarded	nil	2742928	0	1	769829	1769	0	0	6	0	1	0	0	0	0	none
+trace	cold	58	example	sound	95503	103167	466	10	96	96	4762	11	off	scan	55886	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 1) v0)) xs)
+trace	cold	58	example	sound	96875	104539	1206	10	96	96	4762	11	feedback	scan	48266	0	1	10612	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 1) v0)) xs)
+trace	cold	58	example	sound	96875	104539	1206	10	96	96	4762	11	strict	scan	48266	0	1	10612	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 1) v0)) xs)
+trace	cold	58	example	sound	96965	104629	1206	10	96	96	4762	11	eager	scan	48291	0	1	10677	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 1) v0)) xs)
+trace	cold	58	example	sound	96965	104629	1206	10	96	96	4762	11	guarded	scan	48291	0	1	10677	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (+ v0 1) v0)) xs)
+last	cold	61	example	unsolved	5000000	5000000	26055	10	0	0	0	0	off	nil	3614427	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	66297	10	0	0	0	0	feedback	nil	2657350	0	1	1057527	2390	0	0	6	0	1	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	66505	10	0	0	0	0	strict	nil	2657470	0	1	1057407	2399	0	0	6	0	1	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	59789	10	0	0	0	0	eager	nil	2631018	0	1	1084975	2136	0	0	6	0	1	0	0	0	0	none
+last	cold	61	example	unsolved	5000000	5000000	68113	10	0	0	0	0	guarded	nil	2647261	0	1	1068123	2461	0	0	6	0	1	0	0	0	0	none
+trace	cold	61	example	sound	95609	99645	497	10	96	96	4908	11	off	scan	56403	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 1 (- v0 v1))) xs)
+trace	cold	61	example	sound	96273	100309	1169	10	96	96	4908	11	feedback	scan	48353	0	1	10334	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 1 (- v0 v1))) xs)
+trace	cold	61	example	sound	96273	100309	1169	10	96	96	4908	11	strict	scan	48353	0	1	10334	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 1 (- v0 v1))) xs)
+trace	cold	61	example	sound	96363	100399	1121	10	96	96	4908	11	eager	scan	48378	0	1	10399	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 1 (- v0 v1))) xs)
+trace	cold	61	example	sound	96363	100399	1157	10	96	96	4908	11	guarded	scan	48378	0	1	10399	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< 1 v1) 1 (- v0 v1))) xs)
+last	cold	64	example	unsolved	5000000	5000000	33931	10	0	0	0	0	off	leaf	3102974	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	64	example	unsolved	5000000	5000000	59318	10	0	0	0	0	feedback	leaf	2125713	0	1	1006702	2061	0	0	6	0	1	0	0	0	0	none
+last	cold	64	example	unsolved	5000000	5000000	59592	10	0	0	0	0	strict	leaf	2125993	0	1	1006422	2070	0	0	6	0	1	0	0	0	0	none
+last	cold	64	example	unsolved	5000000	5000000	63418	10	0	0	0	0	eager	leaf	2084267	0	1	1049634	1799	0	0	6	0	1	0	0	0	0	none
+last	cold	64	example	unsolved	5000000	5000000	72308	10	0	0	0	0	guarded	leaf	2102583	0	1	1031255	2088	0	0	6	0	1	0	0	0	0	none
+trace	cold	64	example	sound	1669452	1686387	430	10	96	96	5342	13	off	scan	953348	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) 0 (- 0 (+ v0 v1)))) xs)
+trace	cold	64	example	sound	1970423	1987358	11142	10	96	96	5342	13	feedback	scan	967850	0	1	197819	666	0	0	5	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) 0 (- 0 (+ v0 v1)))) xs)
+trace	cold	64	example	sound	1970199	1987134	11142	10	96	96	5342	13	strict	scan	967766	0	1	197679	666	0	0	5	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) 0 (- 0 (+ v0 v1)))) xs)
+trace	cold	64	example	sound	2032443	2049378	11967	10	96	96	5342	13	eager	scan	984147	0	1	236582	711	0	0	5	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) 0 (- 0 (+ v0 v1)))) xs)
+trace	cold	64	example	sound	1991860	2008795	11784	10	96	96	5342	13	guarded	scan	975548	0	1	211198	702	0	0	5	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 1) 0 (- 0 (+ v0 v1)))) xs)
+last	cold	67	example	unsolved	5000000	5000000	26625	8	0	0	0	0	off	nil	3596621	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	67	example	unsolved	5000000	5000000	65406	8	0	0	0	0	feedback	nil	2636647	0	1	1061927	2342	0	0	6	0	1	0	0	0	0	none
+last	cold	67	example	unsolved	5000000	5000000	65603	8	0	0	0	0	strict	nil	2636760	0	1	1061814	2350	0	0	6	0	1	0	0	0	0	none
+last	cold	67	example	unsolved	5000000	5000000	61246	8	0	0	0	0	eager	nil	2600809	0	1	1097765	2070	0	0	6	0	1	0	0	0	0	none
+last	cold	67	example	unsolved	5000000	5000000	69106	8	0	0	0	0	guarded	nil	2619027	0	1	1079547	2393	0	0	6	0	1	0	0	0	0	none
+trace	cold	67	example	sound	95429	103545	415	8	96	96	5168	11	off	scan	56129	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 (- v0 1))) xs)
+trace	cold	67	example	sound	95138	103254	1038	8	96	96	5168	11	feedback	scan	47883	0	1	9635	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 (- v0 1))) xs)
+trace	cold	67	example	sound	95138	103254	1038	8	96	96	5168	11	strict	scan	47883	0	1	9635	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 (- v0 1))) xs)
+trace	cold	67	example	sound	95205	103321	990	8	96	96	5168	11	eager	scan	47885	0	1	9700	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 (- v0 1))) xs)
+trace	cold	67	example	sound	95205	103321	1026	8	96	96	5168	11	guarded	scan	47885	0	1	9700	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 (- v0 1))) xs)
+last	cold	70	example	solved-with-residual	5000000	5000851	27122	8	88	94	384	5	off	leaf	3504430	0	0	0	0	0	0	0	0	0	0	0	0	0	(try (at xs 0) 1)
+last	cold	70	example	solved-with-residual	5000000	5000851	78190	8	88	94	384	5	feedback	leaf	2610785	0	1	1059895	2284	0	0	6	0	1	0	0	0	0	(try (at xs 0) 1)
+last	cold	70	example	solved-with-residual	5000000	5000851	78305	8	88	94	384	5	strict	leaf	2610909	0	1	1059771	2289	0	0	6	0	1	0	0	0	0	(try (at xs 0) 1)
+last	cold	70	example	sound	589436	592827	6650	8	96	96	4128	9	eager	fold	217968	231	1	115065	324	1	1	5	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+last	cold	70	example	sound	577888	581279	6650	8	96	96	4128	9	guarded	fold	217968	231	1	103517	324	1	1	5	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+trace	cold	70	example	sound	58787	65549	746	8	96	96	4128	9	off	scan	26062	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+trace	cold	70	example	sound	70470	77232	1742	8	96	96	4128	9	feedback	scan	26062	0	1	11010	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+trace	cold	70	example	sound	70470	77232	1742	8	96	96	4128	9	strict	scan	26062	0	1	11010	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+trace	cold	70	example	sound	70536	77298	1700	8	96	96	4128	9	eager	scan	26062	0	1	11076	44	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+trace	cold	70	example	sound	70536	77298	1736	8	96	96	4128	9	guarded	scan	26062	0	1	11076	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) v1 v0)) xs)
+last	cold	73	example	impostor	2391163	2401497	1115	8	84	81	1824	27	off	leaf	1431999	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (try (at xs (* (length xs) (at xs 1))) 0) (try (at xs (- (length xs) 1)) 1))
+last	cold	73	example	impostor	2672891	2683225	25447	8	84	81	1824	27	feedback	leaf	1282247	0	1	456648	1023	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (try (at xs (* (length xs) (at xs 1))) 0) (try (at xs (- (length xs) 1)) 1))
+last	cold	73	example	impostor	2672323	2682657	25447	8	84	81	1824	27	strict	leaf	1282098	0	1	456293	1023	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (try (at xs (* (length xs) (at xs 1))) 0) (try (at xs (- (length xs) 1)) 1))
+last	cold	73	example	sound	102037	105478	2223	8	96	96	4128	8	eager	fold	26304	144	1	38703	105	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+last	cold	73	example	sound	97945	101386	2223	8	96	96	4128	8	guarded	fold	26304	144	1	34611	105	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+trace	cold	73	example	sound	38870	49039	428	8	96	96	4128	8	off	scan	20109	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+trace	cold	73	example	sound	39201	49370	504	8	96	96	4128	8	feedback	scan	18835	0	1	1641	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+trace	cold	73	example	sound	39201	49370	504	8	96	96	4128	8	strict	scan	18835	0	1	1641	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+trace	cold	73	example	sound	39246	49415	504	8	96	96	4128	8	eager	scan	18835	0	1	1686	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+trace	cold	73	example	sound	39246	49415	504	8	96	96	4128	8	guarded	scan	18835	0	1	1686	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ 0 v0) v1)) xs)
+last	cold	76	example	impostor	2372467	2377391	1115	8	89	92	1780	20	off	leaf	1425580	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= 1 (try (at xs (at xs 0)) (length xs))) 0 (try (at xs (- (length xs) 1)) 1))
+last	cold	76	example	impostor	2652469	2657393	25164	8	89	92	1780	20	feedback	leaf	1276976	0	1	454366	1010	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (at xs 0)) (length xs))) 0 (try (at xs (- (length xs) 1)) 1))
+last	cold	76	example	impostor	2651890	2656814	25262	8	89	92	1780	20	strict	leaf	1276800	0	1	454011	1013	0	0	6	0	1	0	0	0	0	(if (= 1 (try (at xs (at xs 0)) (length xs))) 0 (try (at xs (- (length xs) 1)) 1))
+last	cold	76	example	sound	633061	636469	8178	8	96	96	4128	9	eager	fold	217968	231	1	141986	358	1	1	5	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+last	cold	76	example	sound	618880	622288	8178	8	96	96	4128	9	guarded	fold	217968	231	1	127805	358	1	1	5	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+trace	cold	76	example	sound	57443	64214	428	8	96	96	4128	9	off	scan	25288	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+trace	cold	76	example	sound	69113	75884	1184	8	96	96	4128	9	feedback	scan	25288	0	1	10876	53	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+trace	cold	76	example	sound	69113	75884	1184	8	96	96	4128	9	strict	scan	25288	0	1	10876	53	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+trace	cold	76	example	sound	69178	75949	1152	8	96	96	4128	9	eager	scan	25288	0	1	10941	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+trace	cold	76	example	sound	69178	75949	1176	8	96	96	4128	9	guarded	scan	25288	0	1	10941	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 1) 0 v1)) xs)
+last	cold	79	example	unsolved	5000000	5000000	25849	8	0	0	0	0	off	nil	3595247	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	79	example	unsolved	5000000	5000000	65179	8	0	0	0	0	feedback	nil	2643337	0	1	1053224	2427	0	0	6	0	1	0	0	0	0	none
+last	cold	79	example	unsolved	5000000	5000000	65397	8	0	0	0	0	strict	nil	2643457	0	1	1053104	2435	0	0	6	0	1	0	0	0	0	none
+last	cold	79	example	unsolved	5000000	5000000	58720	8	0	0	0	0	eager	nil	2616759	0	1	1079802	2149	0	0	6	0	1	0	0	0	0	none
+last	cold	79	example	unsolved	5000000	5000000	66423	8	0	0	0	0	guarded	nil	2633086	0	1	1063475	2480	0	0	6	0	1	0	0	0	0	none
+trace	cold	79	example	sound	102699	110345	411	8	96	96	4560	11	off	scan	60641	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 0) v0 (* v0 v1))) xs)
+trace	cold	79	example	sound	102297	109943	1098	8	96	96	4560	11	feedback	scan	50473	0	1	10786	55	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 0) v0 (* v0 v1))) xs)
+trace	cold	79	example	sound	102297	109943	1098	8	96	96	4560	11	strict	scan	50473	0	1	10786	55	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 0) v0 (* v0 v1))) xs)
+trace	cold	79	example	sound	102387	110033	1086	8	96	96	4560	11	eager	scan	50498	0	1	10851	54	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 0) v0 (* v0 v1))) xs)
+trace	cold	79	example	sound	102387	110033	1086	8	96	96	4560	11	guarded	scan	50498	0	1	10851	54	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 0) v0 (* v0 v1))) xs)
+last	cold	82	example	impostor	3366	4913	105	8	88	92	1504	4	off	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	82	example	impostor	3366	4913	105	8	88	92	1504	4	feedback	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	82	example	impostor	3366	4913	105	8	88	92	1504	4	strict	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	82	example	impostor	3366	4913	105	8	88	92	1504	4	eager	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+last	cold	82	example	impostor	3366	4913	105	8	88	92	1504	4	guarded	fold	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) v1) xs)
+trace	cold	82	example	sound	94839	101771	399	8	96	96	4209	11	off	scan	55661	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+trace	cold	82	example	sound	94538	101470	1010	8	96	96	4209	11	feedback	scan	47702	0	1	9518	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+trace	cold	82	example	sound	94538	101470	1010	8	96	96	4209	11	strict	scan	47702	0	1	9518	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+trace	cold	82	example	sound	94617	101549	962	8	96	96	4209	11	eager	scan	47715	0	1	9584	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+trace	cold	82	example	sound	94617	101549	998	8	96	96	4209	11	guarded	scan	47715	0	1	9584	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 v1) (- 1 v0) v1)) xs)
+last	cold	85	example	unsolved	5000000	5000000	24044	8	0	0	0	0	off	nil	3554362	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	59938	8	0	0	0	0	feedback	nil	2578582	0	1	1076177	2073	0	0	7	0	1	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	60023	8	0	0	0	0	strict	nil	2579308	0	1	1075451	2075	0	0	7	0	1	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	57709	8	0	0	0	0	eager	nil	2594700	0	1	1060059	1946	0	0	6	0	1	0	0	0	0	none
+last	cold	85	example	unsolved	5000000	5000000	66222	8	0	0	0	0	guarded	nil	2612367	0	1	1042392	2294	0	0	6	0	1	0	0	0	0	none
+trace	cold	85	example	sound	89111	97607	408	8	96	96	5377	11	off	scan	55616	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) v0 (- v0 1))) xs)
+trace	cold	85	example	sound	88703	97199	1019	8	96	96	5377	11	feedback	scan	47660	0	1	9468	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) v0 (- v0 1))) xs)
+trace	cold	85	example	sound	88703	97199	1019	8	96	96	5377	11	strict	scan	47660	0	1	9468	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) v0 (- v0 1))) xs)
+trace	cold	85	example	sound	88793	97289	971	8	96	96	5377	11	eager	scan	47685	0	1	9533	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) v0 (- v0 1))) xs)
+trace	cold	85	example	sound	88793	97289	1007	8	96	96	5377	11	guarded	scan	47685	0	1	9533	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) v0 (- v0 1))) xs)
+last	cold	88	example	unsolved	5000000	5000000	27067	8	0	0	0	0	off	nil	3541034	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	88	example	unsolved	5000000	5000000	66145	8	0	0	0	0	feedback	nil	2586968	0	1	1056410	2348	0	0	6	0	1	0	0	0	0	none
+last	cold	88	example	unsolved	5000000	5000000	66299	8	0	0	0	0	strict	nil	2587079	0	1	1056299	2354	0	0	6	0	1	0	0	0	0	none
+last	cold	88	example	unsolved	5000000	5000000	66818	8	0	0	0	0	eager	nil	2554514	0	1	1088864	2129	0	0	6	0	1	0	0	0	0	none
+last	cold	88	example	unsolved	5000000	5000000	74188	8	0	0	0	0	guarded	nil	2571247	0	1	1072131	2431	0	0	6	0	1	0	0	0	0	none
+trace	cold	88	example	sound	98807	102536	390	8	96	96	4544	11	off	scan	57496	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) (+ 1 1) v1)) xs)
+trace	cold	88	example	sound	98569	102298	1115	8	96	96	4544	11	feedback	scan	48690	0	1	10008	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) (+ 1 1) v1)) xs)
+trace	cold	88	example	sound	98569	102298	1115	8	96	96	4544	11	strict	scan	48690	0	1	10008	50	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) (+ 1 1) v1)) xs)
+trace	cold	88	example	sound	98649	102378	1079	8	96	96	4544	11	eager	scan	48705	0	1	10073	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) (+ 1 1) v1)) xs)
+trace	cold	88	example	sound	98649	102378	1115	8	96	96	4544	11	guarded	scan	48705	0	1	10073	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) (+ 1 1) v1)) xs)
+last	cold	91	example	unsolved	5000000	5000000	24539	8	0	0	0	0	off	nil	3355190	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	91	example	unsolved	5000000	5000000	59283	8	0	0	0	0	feedback	nil	2437895	0	1	1006848	2009	0	0	7	0	1	0	0	0	0	none
+last	cold	91	example	unsolved	5000000	5000000	59283	8	0	0	0	0	strict	nil	2438918	0	1	1005825	2009	0	0	7	0	1	0	0	0	0	none
+last	cold	91	example	sound	582677	586068	4935	8	96	96	4128	9	eager	fold	217968	231	1	92834	239	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)
+last	cold	91	example	sound	571851	575242	4935	8	96	96	4128	9	guarded	fold	217968	231	1	82008	239	1	1	5	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v0 v1)) xs)
+trace	cold	91	example	sound	149845	153392	903	8	96	96	4128	9	off	scan	72741	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+trace	cold	91	example	sound	170486	174033	3151	8	96	96	4128	9	feedback	scan	72705	0	2	20013	74	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+trace	cold	91	example	sound	170486	174033	3151	8	96	96	4128	9	strict	scan	72705	0	2	20013	74	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+trace	cold	91	example	sound	170630	174177	3037	8	96	96	4128	9	eager	scan	72735	0	2	20127	73	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+trace	cold	91	example	sound	170630	174177	3139	8	96	96	4128	9	guarded	scan	72735	0	2	20127	73	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) v1 v0)) xs)
+last	cold	94	example	unsolved	5000000	5000000	26263	8	0	0	0	0	off	nil	3598195	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	94	example	unsolved	5000000	5000000	66809	8	0	0	0	0	feedback	nil	2643261	0	1	1056156	2381	0	0	6	0	1	0	0	0	0	none
+last	cold	94	example	unsolved	5000000	5000000	66963	8	0	0	0	0	strict	nil	2643400	0	1	1056017	2387	0	0	6	0	1	0	0	0	0	none
+last	cold	94	example	unsolved	5000000	5000000	60650	8	0	0	0	0	eager	nil	2616425	0	1	1083391	2104	0	0	6	0	1	0	0	0	0	none
+last	cold	94	example	unsolved	5000000	5000000	68994	8	0	0	0	0	guarded	nil	2633285	0	1	1066531	2455	0	0	6	0	1	0	0	0	0	none
+trace	cold	94	example	sound	90449	94296	524	8	96	96	4672	11	off	scan	54969	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (- v1 v0) 1)) xs)
+trace	cold	94	example	sound	91147	94994	1160	8	96	96	4672	11	feedback	scan	47528	0	1	9939	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (- v1 v0) 1)) xs)
+trace	cold	94	example	sound	91147	94994	1160	8	96	96	4672	11	strict	scan	47528	0	1	9939	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (- v1 v0) 1)) xs)
+trace	cold	94	example	sound	91237	95084	1112	8	96	96	4672	11	eager	scan	47553	0	1	10004	45	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (- v1 v0) 1)) xs)
+trace	cold	94	example	sound	91237	95084	1148	8	96	96	4672	11	guarded	scan	47553	0	1	10004	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (- v1 v0) 1)) xs)
+last	cold	97	example	unsolved	5000000	5000000	25500	10	0	0	0	0	off	leaf	3308696	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	97	example	unsolved	5000000	5000000	63608	10	0	0	0	0	feedback	leaf	2360487	0	1	1048164	2108	0	0	7	0	1	0	0	0	0	none
+last	cold	97	example	unsolved	5000000	5000000	63617	10	0	0	0	0	strict	leaf	2361694	0	1	1046948	2108	0	0	7	0	1	0	0	0	0	none
+last	cold	97	example	unsolved	5000000	5000000	62058	10	0	0	0	0	eager	leaf	2373020	0	1	1035427	1940	0	0	6	0	1	0	0	0	0	none
+last	cold	97	example	unsolved	5000000	5000000	71696	10	0	0	0	0	guarded	leaf	2388984	0	1	1019463	2275	0	0	6	0	1	0	0	0	0	none
+trace	cold	97	example	sound	97949	101888	380	10	96	96	4522	11	off	scan	57417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (- v1 1) 1)) xs)
+trace	cold	97	example	sound	97853	101792	983	10	96	96	4522	11	feedback	scan	48675	0	1	10026	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (- v1 1) 1)) xs)
+trace	cold	97	example	sound	97853	101792	983	10	96	96	4522	11	strict	scan	48675	0	1	10026	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (- v1 1) 1)) xs)
+trace	cold	97	example	sound	97941	101880	979	10	96	96	4522	11	eager	scan	48698	0	1	10091	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (- v1 1) 1)) xs)
+trace	cold	97	example	sound	97941	101880	983	10	96	96	4522	11	guarded	scan	48698	0	1	10091	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (- v1 1) 1)) xs)
+last	cold	100	example	unsolved	5000000	5000000	26818	10	0	0	0	0	off	nil	3535315	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	100	example	unsolved	5000000	5000000	66142	10	0	0	0	0	feedback	nil	2582399	0	1	1054926	2333	0	0	6	0	1	0	0	0	0	none
+last	cold	100	example	unsolved	5000000	5000000	66398	10	0	0	0	0	strict	nil	2582571	0	1	1054754	2344	0	0	6	0	1	0	0	0	0	none
+last	cold	100	example	unsolved	5000000	5000000	61835	10	0	0	0	0	eager	nil	2552934	0	1	1084391	2083	0	0	6	0	1	0	0	0	0	none
+last	cold	100	example	unsolved	5000000	5000000	69466	10	0	0	0	0	guarded	nil	2569908	0	1	1067417	2387	0	0	6	0	1	0	0	0	0	none
+trace	cold	100	example	sound	91681	99117	454	10	96	96	4512	11	off	scan	55873	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+trace	cold	100	example	sound	92373	99809	1114	10	96	96	4512	11	feedback	scan	48036	0	1	10209	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+trace	cold	100	example	sound	92373	99809	1114	10	96	96	4512	11	strict	scan	48036	0	1	10209	51	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+trace	cold	100	example	sound	92463	99899	1066	10	96	96	4512	11	eager	scan	48061	0	1	10274	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+trace	cold	100	example	sound	92463	99899	1102	10	96	96	4512	11	guarded	scan	48061	0	1	10274	49	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v1 v0) (+ v1 1) v0)) xs)
+last	cold	103	example	unsolved	5000000	5000000	24064	10	0	0	0	0	off	nil	3581859	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	103	example	unsolved	5000000	5000000	60300	10	0	0	0	0	feedback	nil	2599069	0	1	1083207	2081	0	0	7	0	1	0	0	0	0	none
+last	cold	103	example	unsolved	5000000	5000000	60387	10	0	0	0	0	strict	nil	2599795	0	1	1082481	2084	0	0	7	0	1	0	0	0	0	none
+last	cold	103	example	unsolved	5000000	5000000	57819	10	0	0	0	0	eager	nil	2620434	0	1	1061842	1946	0	0	6	0	1	0	0	0	0	none
+last	cold	103	example	unsolved	5000000	5000000	66583	10	0	0	0	0	guarded	nil	2637954	0	1	1044175	2299	0	0	6	0	1	0	0	0	0	none
+trace	cold	103	example	sound	1639329	1651062	393	10	96	96	4618	13	off	scan	953445	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (+ v1 v1)) v1)) xs)
+trace	cold	103	example	sound	1958805	1970538	11248	10	96	96	4618	13	feedback	scan	981416	0	1	198752	679	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (+ v1 v1)) v1)) xs)
+trace	cold	103	example	sound	1958547	1970280	11248	10	96	96	4618	13	strict	scan	981380	0	1	198590	679	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (+ v1 v1)) v1)) xs)
+trace	cold	103	example	sound	2019309	2031042	11877	10	96	96	4618	13	eager	scan	996065	0	1	236567	716	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (+ v1 v1)) v1)) xs)
+trace	cold	103	example	sound	1979897	1991630	11782	10	96	96	4618	13	guarded	scan	985606	0	1	211934	712	0	0	5	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (+ v1 v1)) v1)) xs)
+last	cold	106	example	unsolved	5000000	5000000	30644	10	0	0	0	0	off	nil	3259458	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	106	example	unsolved	5000000	5000000	69252	10	0	0	0	0	feedback	nil	2332879	0	1	1024313	2316	0	0	6	0	1	0	0	0	0	none
+last	cold	106	example	unsolved	5000000	5000000	69532	10	0	0	0	0	strict	nil	2333093	0	1	1024099	2326	0	0	6	0	1	0	0	0	0	none
+last	cold	106	example	unsolved	5000000	5000000	67138	10	0	0	0	0	eager	nil	2303220	0	1	1055111	2111	0	0	6	0	1	0	0	0	0	none
+last	cold	106	example	unsolved	5000000	5000000	76201	10	0	0	0	0	guarded	nil	2318187	0	1	1039358	2392	0	0	6	0	1	0	0	0	0	none
+trace	cold	106	example	unsolved	5000000	5000000	104868	10	0	0	0	0	off	nil	3301254	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	106	example	unsolved	5000000	5000000	124152	10	0	0	0	0	feedback	nil	2703629	0	2	620473	1638	0	0	10	0	1	0	0	0	0	none
+trace	cold	106	example	unsolved	5000000	5000000	124152	10	0	0	0	0	strict	nil	2703949	0	2	620153	1638	0	0	10	0	1	0	0	0	0	none
+trace	cold	106	example	unsolved	5000000	5000000	100564	10	0	0	0	0	eager	nil	2826418	0	2	513919	1309	0	0	9	0	2	0	0	0	0	none
+trace	cold	106	example	unsolved	5000000	5000000	125900	10	0	0	0	0	guarded	nil	2652661	0	2	671923	1744	0	0	10	0	1	0	0	0	0	none
+last	cold	109	example	underdetermined-with-a-fit	2299197	2305172	1122	10	73	77	1886	26	off	leaf	1400768	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< (try (+ 1 (at xs 1)) 0) (length xs)) (- 1 (at xs (- (length xs) 1))) (try (/ 1 (at xs 1)) 0))
+last	cold	109	example	impostor	5000000	5014749	59094	10	84	85	1864	21	feedback	leaf	2596597	0	1	1032313	2041	0	0	7	0	1	0	0	0	0	(if (= 0 (try (+ 1 (+ 1 (at xs 0))) 0)) 0 (- 1 (at xs (- (length xs) 1))))
+last	cold	109	example	impostor	5000000	5014749	59123	10	84	85	1864	21	strict	leaf	2597437	0	1	1031473	2042	0	0	7	0	1	0	0	0	0	(if (= 0 (try (+ 1 (+ 1 (at xs 0))) 0)) 0 (- 1 (at xs (- (length xs) 1))))
+last	cold	109	example	underdetermined-with-a-fit	2560585	2566560	21646	10	73	77	1886	26	eager	leaf	1251759	0	1	435437	898	0	0	6	0	1	0	0	0	0	(if (< (try (+ 1 (at xs 1)) 0) (length xs)) (- 1 (at xs (- (length xs) 1))) (try (/ 1 (at xs 1)) 0))
+last	cold	109	example	underdetermined-with-a-fit	2518891	2524866	23460	10	73	77	1886	26	guarded	leaf	1240364	0	1	409378	968	0	0	6	0	1	0	0	0	0	(if (< (try (+ 1 (at xs 1)) 0) (length xs)) (- 1 (at xs (- (length xs) 1))) (try (/ 1 (at xs 1)) 0))
+trace	cold	109	example	sound	96581	105082	402	10	96	96	5371	11	off	scan	56878	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (- 1 v1))) xs)
+trace	cold	109	example	sound	96345	104846	1076	10	96	96	5371	11	feedback	scan	48420	0	1	9842	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (- 1 v1))) xs)
+trace	cold	109	example	sound	96345	104846	1076	10	96	96	5371	11	strict	scan	48420	0	1	9842	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (- 1 v1))) xs)
+trace	cold	109	example	sound	96435	104936	1037	10	96	96	5371	11	eager	scan	48445	0	1	9907	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (- 1 v1))) xs)
+trace	cold	109	example	sound	96435	104936	1073	10	96	96	5371	11	guarded	scan	48445	0	1	9907	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (- 1 v1))) xs)
+last	cold	112	example	unsolved	5000000	5000000	25073	10	0	0	0	0	off	leaf	3278813	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	112	example	unsolved	5000000	5000000	61969	10	0	0	0	0	feedback	leaf	2354789	0	1	1022353	2069	0	0	7	0	1	0	0	0	0	none
+last	cold	112	example	unsolved	5000000	5000000	61969	10	0	0	0	0	strict	leaf	2356141	0	1	1021001	2069	0	0	7	0	1	0	0	0	0	none
+last	cold	112	example	unsolved	5000000	5000000	62699	10	0	0	0	0	eager	leaf	2348154	0	1	1029063	2000	0	0	6	0	1	0	0	0	0	none
+last	cold	112	example	unsolved	5000000	5000000	70482	10	0	0	0	0	guarded	leaf	2362399	0	1	1014641	2283	0	0	6	0	1	0	0	0	0	none
+trace	cold	112	example	sound	2567274	2592357	656	10	96	96	6752	17	off	scan	1669780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod 1 (+ v0 v0)) (- 0 (+ v0 v1)))) xs)
+trace	cold	112	example	sound	2825770	2850853	16935	10	96	96	6752	17	feedback	scan	1615839	0	2	288035	963	0	0	9	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod 1 (+ v0 v0)) (- 0 (+ v0 v1)))) xs)
+trace	cold	112	example	sound	2825584	2850667	16935	10	96	96	6752	17	strict	scan	1615839	0	2	287942	964	0	0	9	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod 1 (+ v0 v0)) (- 0 (+ v0 v1)))) xs)
+trace	cold	112	example	sound	2915452	2940535	17802	10	96	96	6752	17	eager	scan	1614396	0	2	334631	982	0	0	9	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod 1 (+ v0 v0)) (- 0 (+ v0 v1)))) xs)
+trace	cold	112	example	sound	2861226	2886309	18327	10	96	96	6752	17	guarded	scan	1615437	0	2	306282	1001	0	0	9	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v0) (mod 1 (+ v0 v0)) (- 0 (+ v0 v1)))) xs)
+last	cold	115	example	unsolved	5000000	5000000	25137	10	0	0	0	0	off	nil	3384703	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	115	example	unsolved	5000000	5000000	64059	10	0	0	0	0	feedback	nil	2450724	0	1	1035198	2101	0	0	7	0	1	0	0	0	0	none
+last	cold	115	example	unsolved	5000000	5000000	64059	10	0	0	0	0	strict	nil	2451755	0	1	1034167	2101	0	0	7	0	1	0	0	0	0	none
+last	cold	115	example	unsolved	5000000	5000000	62874	10	0	0	0	0	eager	nil	2453351	0	1	1032571	1977	0	0	6	0	1	0	0	0	0	none
+last	cold	115	example	unsolved	5000000	5000000	71097	10	0	0	0	0	guarded	nil	2470243	0	1	1015679	2289	0	0	6	0	1	0	0	0	0	none
+trace	cold	115	example	sound	94250	105710	410	10	96	96	4749	11	off	scan	54983	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 1) (+ v0 v1) 1)) xs)
+trace	cold	115	example	sound	94473	105933	1028	10	96	96	4749	11	feedback	scan	47456	0	1	9610	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 1) (+ v0 v1) 1)) xs)
+trace	cold	115	example	sound	94473	105933	1028	10	96	96	4749	11	strict	scan	47456	0	1	9610	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 1) (+ v0 v1) 1)) xs)
+trace	cold	115	example	sound	94563	106023	982	10	96	96	4749	11	eager	scan	47481	0	1	9675	45	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 1) (+ v0 v1) 1)) xs)
+trace	cold	115	example	sound	94563	106023	1018	10	96	96	4749	11	guarded	scan	47481	0	1	9675	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 1) (+ v0 v1) 1)) xs)
+last	cold	118	example	unsolved	5000000	5000000	31208	10	0	0	0	0	off	nil	3388669	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	118	example	unsolved	5000000	5000000	64964	10	0	0	0	0	feedback	nil	2466942	0	1	1026892	2191	0	0	6	0	1	0	0	0	0	none
+last	cold	118	example	unsolved	5000000	5000000	64992	10	0	0	0	0	strict	nil	2467075	0	1	1026759	2193	0	0	6	0	1	0	0	0	0	none
+last	cold	118	example	unsolved	5000000	5000000	62066	10	0	0	0	0	eager	nil	2432503	0	1	1061331	1926	0	0	6	0	1	0	0	0	0	none
+last	cold	118	example	unsolved	5000000	5000000	72124	10	0	0	0	0	guarded	nil	2451369	0	1	1042465	2308	0	0	6	0	1	0	0	0	0	none
+trace	cold	118	example	sound	97420	105062	377	10	96	96	4917	11	off	scan	57214	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v0 1) v1)) xs)
+trace	cold	118	example	sound	97197	104839	1102	10	96	96	4917	11	feedback	scan	48566	0	1	9925	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v0 1) v1)) xs)
+trace	cold	118	example	sound	97197	104839	1102	10	96	96	4917	11	strict	scan	48566	0	1	9925	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v0 1) v1)) xs)
+trace	cold	118	example	sound	97270	104912	1066	10	96	96	4917	11	eager	scan	48574	0	1	9990	46	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v0 1) v1)) xs)
+trace	cold	118	example	sound	97270	104912	1090	10	96	96	4917	11	guarded	scan	48574	0	1	9990	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v0 1) v1)) xs)
+last	cold	121	example	impostor	2351963	2368876	1104	10	66	7	1993	30	off	leaf	1399396	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 1 (- (/ (length xs) (+ 1 1)) 1)) (+ 1 (- (at xs 1) (at xs 0))) (try (+ 1 (at xs (- (length xs) 1))) 0))
+last	cold	121	example	impostor	5000000	5005758	61261	10	79	78	1967	23	feedback	leaf	2497986	0	1	1059091	2065	0	0	7	0	1	0	0	0	0	(if (< 0 (try (at xs (- 1 (at xs 0))) 1)) (try (+ 1 (at xs (- (length xs) 1))) 0) 0)
+last	cold	121	example	impostor	5000000	5005758	61318	10	79	78	1967	23	strict	leaf	2499135	0	1	1057942	2067	0	0	7	0	1	0	0	0	0	(if (< 0 (try (at xs (- 1 (at xs 0))) 1)) (try (+ 1 (at xs (- (length xs) 1))) 0) 0)
+last	cold	121	example	impostor	2637375	2654288	24018	10	66	7	1993	30	eager	leaf	1257593	0	1	449967	891	0	0	6	0	1	0	0	0	0	(if (< 1 (- (/ (length xs) (+ 1 1)) 1)) (+ 1 (- (at xs 1) (at xs 0))) (try (+ 1 (at xs (- (length xs) 1))) 0))
+last	cold	121	example	impostor	2593859	2610772	26009	10	66	7	1993	30	guarded	leaf	1245018	0	1	422770	971	0	0	6	0	1	0	0	0	0	(if (< 1 (- (/ (length xs) (+ 1 1)) 1)) (+ 1 (- (at xs 1) (at xs 0))) (try (+ 1 (at xs (- (length xs) 1))) 0))
+trace	cold	121	example	sound	96361	109127	409	10	96	96	5377	11	off	scan	56542	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (+ v1 1))) xs)
+trace	cold	121	example	sound	96085	108851	1012	10	96	96	5377	11	feedback	scan	48138	0	1	9748	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (+ v1 1))) xs)
+trace	cold	121	example	sound	96085	108851	1012	10	96	96	5377	11	strict	scan	48138	0	1	9748	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (+ v1 1))) xs)
+trace	cold	121	example	sound	96175	108941	1008	10	96	96	5377	11	eager	scan	48163	0	1	9813	51	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (+ v1 1))) xs)
+trace	cold	121	example	sound	96175	108941	1012	10	96	96	5377	11	guarded	scan	48163	0	1	9813	52	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 v1) 0 (+ v1 1))) xs)
+last	cold	124	example	unsolved	5000000	5000000	31128	10	0	0	0	0	off	nil	3338956	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	124	example	unsolved	5000000	5000000	68868	10	0	0	0	0	feedback	nil	2411977	0	1	1031494	2218	0	0	6	0	1	0	0	0	0	none
+last	cold	124	example	unsolved	5000000	5000000	69112	10	0	0	0	0	strict	nil	2412239	0	1	1031232	2228	0	0	6	0	1	0	0	0	0	none
+last	cold	124	example	unsolved	5000000	5000000	70675	10	0	0	0	0	eager	nil	2377182	0	1	1066440	2020	0	0	6	0	1	0	0	0	0	none
+last	cold	124	example	unsolved	5000000	5000000	78450	10	0	0	0	0	guarded	nil	2393960	0	1	1049511	2304	0	0	6	0	1	0	0	0	0	none
+trace	cold	124	example	sound	103076	107040	401	10	96	96	4625	11	off	scan	60428	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) 0 (- v0 v1))) xs)
+trace	cold	124	example	sound	102906	106870	1088	10	96	96	4625	11	feedback	scan	50487	0	1	10791	57	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) 0 (- v0 v1))) xs)
+trace	cold	124	example	sound	102906	106870	1088	10	96	96	4625	11	strict	scan	50487	0	1	10791	57	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) 0 (- v0 v1))) xs)
+trace	cold	124	example	sound	102996	106960	1052	10	96	96	4625	11	eager	scan	50512	0	1	10856	54	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) 0 (- v0 v1))) xs)
+trace	cold	124	example	sound	102996	106960	1076	10	96	96	4625	11	guarded	scan	50512	0	1	10856	56	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (< v0 1) 0 (- v0 v1))) xs)
+last	cold	127	example	impostor	162251	164720	484	10	79	83	2816	6	off	fold	77748	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	127	example	impostor	7841	10310	487	10	79	83	2816	6	feedback	fold	1120	39	1	4641	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	127	example	impostor	7841	10310	487	10	79	83	2816	6	strict	fold	1120	39	1	4641	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	127	example	impostor	8135	10604	487	10	79	83	2816	6	eager	fold	1120	49	1	4935	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+last	cold	127	example	impostor	7967	10436	487	10	79	83	2816	6	guarded	fold	1120	49	1	4767	24	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 v1)) xs)
+trace	cold	127	example	sound	97023	101115	397	10	96	96	5152	11	off	scan	57421	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) (* v1 v1) v1)) xs)
+trace	cold	127	example	sound	96673	100765	1122	10	96	96	5152	11	feedback	scan	48622	0	1	9949	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) (* v1 v1) v1)) xs)
+trace	cold	127	example	sound	96673	100765	1122	10	96	96	5152	11	strict	scan	48622	0	1	9949	50	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) (* v1 v1) v1)) xs)
+trace	cold	127	example	sound	96763	100855	1074	10	96	96	5152	11	eager	scan	48647	0	1	10014	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) (* v1 v1) v1)) xs)
+trace	cold	127	example	sound	96763	100855	1098	10	96	96	5152	11	guarded	scan	48647	0	1	10014	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 v0) (* v1 v1) v1)) xs)
+last	cold	130	example	unsolved	5000000	5000000	1223	7	0	0	0	0	off	nil	3389109	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	130	example	unsolved	5000000	5000000	37865	7	0	0	0	0	feedback	nil	2768595	0	1	693122	1555	0	0	6	0	1	0	0	0	0	none
+last	cold	130	example	unsolved	5000000	5000000	37931	7	0	0	0	0	strict	nil	2768796	0	1	692921	1557	0	0	6	0	1	0	0	0	0	none
+last	cold	130	example	unsolved	5000000	5000000	27238	7	0	0	0	0	eager	nil	2924586	0	1	512795	1033	0	0	6	0	1	0	0	0	0	none
+last	cold	130	example	sound	3558784	3563280	35936	7	96	96	5440	10	guarded	fold	1691871	351	1	642374	1382	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+trace	cold	130	example	sound	1431772	1440472	521	7	96	96	5440	10	off	scan	820142	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+trace	cold	130	example	sound	1213863	1222563	12970	7	96	96	5440	10	feedback	scan	697356	0	1	194793	599	0	0	4	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+trace	cold	130	example	sound	1213863	1222563	12970	7	96	96	5440	10	strict	scan	697356	0	1	194793	599	0	0	4	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+trace	cold	130	example	sound	1216699	1225399	11507	7	96	96	5440	10	eager	scan	696788	0	1	198197	530	0	0	4	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+trace	cold	130	example	sound	1214621	1223321	12674	7	96	96	5440	10	guarded	scan	697278	0	1	195629	586	0	0	4	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v1 v0) v1) v1)) xs)
+last	cold	133	example	unsolved	5000000	5000000	30100	7	0	0	0	0	off	nil	3387129	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	133	example	unsolved	5000000	5000000	67609	7	0	0	0	0	feedback	nil	2448903	0	1	1042643	2215	0	0	6	0	1	0	0	0	0	none
+last	cold	133	example	unsolved	5000000	5000000	68064	7	0	0	0	0	strict	nil	2449122	0	1	1042424	2232	0	0	6	0	1	0	0	0	0	none
+last	cold	133	example	sound	2278111	2281941	40606	7	96	96	4490	10	eager	fold	629760	351	1	831406	1441	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod 1 v0) (- v0 v1))) xs)
+last	cold	133	example	sound	2152631	2156461	40606	7	96	96	4490	10	guarded	fold	629760	351	1	705926	1441	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod 1 v0) (- v0 v1))) xs)
+trace	cold	133	example	sound	111835	120525	493	7	96	96	5440	13	off	scan	66319	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (mod 1 v0))) xs)
+trace	cold	133	example	sound	112489	121179	939	7	96	96	5440	13	feedback	scan	61960	0	1	6153	29	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (mod 1 v0))) xs)
+trace	cold	133	example	sound	112489	121179	939	7	96	96	5440	13	strict	scan	61960	0	1	6153	29	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (mod 1 v0))) xs)
+trace	cold	133	example	sound	112579	121269	909	7	96	96	5440	13	eager	scan	61984	0	1	6219	27	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (mod 1 v0))) xs)
+trace	cold	133	example	sound	112579	121269	933	7	96	96	5440	13	guarded	scan	61984	0	1	6219	28	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (mod 1 v0))) xs)
+last	cold	136	example	unsolved	5000000	5000000	23388	7	0	0	0	0	off	nil	3491025	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	136	example	unsolved	5000000	5000000	57017	7	0	0	0	0	feedback	nil	2585055	0	1	1005321	2007	0	0	7	0	1	0	0	0	0	none
+last	cold	136	example	unsolved	5000000	5000000	57138	7	0	0	0	0	strict	nil	2585765	0	1	1004569	2010	0	0	7	0	1	0	0	0	0	none
+last	cold	136	example	sound	2326943	2331371	42450	7	96	96	5440	10	eager	fold	629760	351	1	933696	1844	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 (try (/ 0 v0) v1))) xs)
+last	cold	136	example	sound	1260153	1264581	42450	7	96	96	5440	10	guarded	fold	217968	351	1	776442	1844	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (* v1 (try (/ 0 v0) v1))) xs)
+trace	cold	136	example	sound	100555	112317	389	7	96	96	4845	11	off	scan	59695	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) 0)) xs)
+trace	cold	136	example	sound	100331	112093	1036	7	96	96	4845	11	feedback	scan	49957	0	1	10594	59	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) 0)) xs)
+trace	cold	136	example	sound	100331	112093	1036	7	96	96	4845	11	strict	scan	49957	0	1	10594	59	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) 0)) xs)
+trace	cold	136	example	sound	100421	112183	1000	7	96	96	4845	11	eager	scan	49982	0	1	10659	55	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) 0)) xs)
+trace	cold	136	example	sound	100421	112183	1024	7	96	96	4845	11	guarded	scan	49982	0	1	10659	57	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) 0)) xs)
+last	cold	139	example	sound	4028493	4031918	9403	7	96	96	4128	8	off	fold	2593362	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+last	cold	139	example	unsolved	5000000	5000000	57611	7	0	0	0	0	feedback	nil	2531659	0	1	1033760	1982	0	0	7	0	1	0	0	0	0	none
+last	cold	139	example	unsolved	5000000	5000000	57611	7	0	0	0	0	strict	nil	2532831	0	1	1032588	1982	0	0	7	0	1	0	0	0	0	none
+last	cold	139	example	sound	90988	94413	1720	7	96	96	4128	8	eager	fold	26304	144	1	29417	81	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+last	cold	139	example	sound	87659	91084	1720	7	96	96	4128	8	guarded	fold	26304	144	1	26088	81	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+trace	cold	139	example	sound	39865	43290	353	7	96	96	4128	8	off	scan	20135	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+trace	cold	139	example	sound	39767	43192	380	7	96	96	4128	8	feedback	scan	18835	0	1	1238	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+trace	cold	139	example	sound	39767	43192	380	7	96	96	4128	8	strict	scan	18835	0	1	1238	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+trace	cold	139	example	sound	39812	43237	380	7	96	96	4128	8	eager	scan	18835	0	1	1283	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+trace	cold	139	example	sound	39812	43237	380	7	96	96	4128	8	guarded	scan	18835	0	1	1283	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) v1)) xs)
+last	cold	142	example	unsolved	5000000	5000000	25126	7	0	0	0	0	off	leaf	3245551	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	142	example	unsolved	5000000	5000000	61825	7	0	0	0	0	feedback	leaf	2340855	0	1	1002167	1975	0	0	7	0	1	0	0	0	0	none
+last	cold	142	example	unsolved	5000000	5000000	61882	7	0	0	0	0	strict	leaf	2342292	0	1	1000709	1976	0	0	7	0	1	0	0	0	0	none
+last	cold	142	example	sound	1703399	1707883	11848	7	96	96	5440	10	eager	fold	629760	351	1	241665	488	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) 0)) xs)
+last	cold	142	example	sound	1673984	1678459	11848	7	96	96	5440	10	guarded	fold	629760	351	1	212250	488	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+trace	cold	142	example	sound	1474237	1487221	497	7	96	96	5440	10	off	scan	825992	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+trace	cold	142	example	sound	1331405	1344389	14774	7	96	96	5440	10	feedback	scan	765146	0	1	214208	659	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+trace	cold	142	example	sound	1331405	1344389	14774	7	96	96	5440	10	strict	scan	765146	0	1	214208	659	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+trace	cold	142	example	sound	1337753	1350737	13769	7	96	96	5440	10	eager	scan	767526	0	1	218176	606	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+trace	cold	142	example	sound	1332997	1345981	14787	7	96	96	5440	10	guarded	scan	765743	0	1	215203	649	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ (+ v0 1) v1) v1)) xs)
+last	cold	145	example	unsolved	5000000	5000000	30740	7	0	0	0	0	off	nil	3281884	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	145	example	unsolved	5000000	5000000	69825	7	0	0	0	0	feedback	nil	2359242	0	1	1023862	2310	0	0	6	0	1	0	0	0	0	none
+last	cold	145	example	unsolved	5000000	5000000	70130	7	0	0	0	0	strict	nil	2359457	0	1	1023647	2321	0	0	6	0	1	0	0	0	0	none
+last	cold	145	example	unsolved	5000000	5000000	69700	7	0	0	0	0	eager	nil	2328491	0	1	1055291	2118	0	0	6	0	1	0	0	0	0	none
+last	cold	145	example	unsolved	5000000	5000000	77359	7	0	0	0	0	guarded	nil	2343882	0	1	1039460	2379	0	0	6	0	1	0	0	0	0	none
+trace	cold	145	example	sound	1532584	1541276	437	7	96	96	5440	10	off	scan	831914	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v0 v1) v0) v0)) xs)
+trace	cold	145	example	sound	1740418	1749110	12474	7	96	96	5440	10	feedback	scan	830646	0	1	209138	699	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v0 v1) v0) v0)) xs)
+trace	cold	145	example	sound	1740318	1749010	12474	7	96	96	5440	10	strict	scan	830646	0	1	209038	699	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v0 v1) v0) v0)) xs)
+trace	cold	145	example	sound	1804676	1813368	12950	7	96	96	5440	10	eager	scan	830646	0	1	241587	727	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v0 v1) v0) v0)) xs)
+trace	cold	145	example	sound	1761702	1770394	12950	7	96	96	5440	10	guarded	scan	830646	0	1	220100	727	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- v0 v1) v0) v0)) xs)
+last	cold	148	example	sound	4198638	4202079	10379	7	96	96	4128	8	off	fold	2562824	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+last	cold	148	example	unsolved	5000000	5000000	62555	7	0	0	0	0	feedback	nil	2326934	0	1	1038743	2241	0	0	6	0	1	0	0	0	0	none
+last	cold	148	example	unsolved	5000000	5000000	62579	7	0	0	0	0	strict	nil	2327058	0	1	1038619	2242	0	0	6	0	1	0	0	0	0	none
+last	cold	148	example	sound	93282	96723	1985	7	96	96	4128	8	eager	fold	26304	144	1	31288	95	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+last	cold	148	example	sound	90233	93674	1985	7	96	96	4128	8	guarded	fold	26304	144	1	28239	95	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+trace	cold	148	example	sound	42089	48901	372	7	96	96	4128	8	off	scan	20106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+trace	cold	148	example	sound	42020	48832	399	7	96	96	4128	8	feedback	scan	18835	0	1	1238	9	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+trace	cold	148	example	sound	42020	48832	399	7	96	96	4128	8	strict	scan	18835	0	1	1238	9	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+trace	cold	148	example	sound	42065	48877	399	7	96	96	4128	8	eager	scan	18835	0	1	1283	9	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+trace	cold	148	example	sound	42065	48877	399	7	96	96	4128	8	guarded	scan	18835	0	1	1283	9	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ v1 v0) v0)) xs)
+last	cold	151	example	sound	4230908	4234347	12032	7	96	96	4128	8	off	fold	2571129	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+last	cold	151	example	unsolved	5000000	5000000	69091	7	0	0	0	0	feedback	leaf	2319337	0	1	1023208	2310	0	0	6	0	1	0	0	0	0	none
+last	cold	151	example	unsolved	5000000	5000000	69408	7	0	0	0	0	strict	leaf	2319539	0	1	1022994	2321	0	0	6	0	1	0	0	0	0	none
+last	cold	151	example	sound	81698	85137	1439	7	96	96	4128	8	eager	fold	26304	144	1	18189	63	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+last	cold	151	example	sound	80673	84112	1439	7	96	96	4128	8	guarded	fold	26304	144	1	17164	63	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+trace	cold	151	example	sound	39560	42999	428	7	96	96	4128	8	off	scan	20074	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+trace	cold	151	example	sound	39969	43408	504	7	96	96	4128	8	feedback	scan	18835	0	1	1684	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+trace	cold	151	example	sound	39969	43408	504	7	96	96	4128	8	strict	scan	18835	0	1	1684	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+trace	cold	151	example	sound	40014	43453	504	7	96	96	4128	8	eager	scan	18835	0	1	1729	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+trace	cold	151	example	sound	40014	43453	504	7	96	96	4128	8	guarded	scan	18835	0	1	1729	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v0)) xs)
+last	cold	154	example	unsolved	5000000	5000000	28002	7	0	0	0	0	off	nil	3308777	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	154	example	unsolved	5000000	5000000	62629	7	0	0	0	0	feedback	nil	2353012	0	1	1059008	2149	0	0	7	0	1	0	0	0	0	none
+last	cold	154	example	unsolved	5000000	5000000	62705	7	0	0	0	0	strict	nil	2354563	0	1	1057410	2150	0	0	7	0	1	0	0	0	0	none
+last	cold	154	example	sound	2231856	2235764	35515	7	96	96	4669	10	eager	fold	629760	351	1	767225	1400	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (mod 1 v0) (* v1 v1))) xs)
+last	cold	154	example	sound	2082293	2086201	35533	7	96	96	4669	10	guarded	fold	629760	351	1	617662	1401	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (mod 1 v0) (* v1 v1))) xs)
+trace	cold	154	example	sound	108451	121405	413	7	96	96	5440	13	off	scan	66338	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) (mod 1 v0))) xs)
+trace	cold	154	example	sound	108288	121242	752	7	96	96	5440	13	feedback	scan	61838	0	1	5597	32	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) (mod 1 v0))) xs)
+trace	cold	154	example	sound	108288	121242	752	7	96	96	5440	13	strict	scan	61838	0	1	5597	32	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) (mod 1 v0))) xs)
+trace	cold	154	example	sound	108377	121331	724	7	96	96	5440	13	eager	scan	61862	0	1	5662	30	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) (mod 1 v0))) xs)
+trace	cold	154	example	sound	108377	121331	748	7	96	96	5440	13	guarded	scan	61862	0	1	5662	31	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v0 1) (* v1 v1) (mod 1 v0))) xs)
+last	cold	157	example	sound	4264787	4268226	12154	7	96	96	4128	8	off	fold	2564316	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+last	cold	157	example	unsolved	5000000	5000000	67954	7	0	0	0	0	feedback	leaf	2282405	0	1	1020683	2309	0	0	6	0	1	0	0	0	0	none
+last	cold	157	example	unsolved	5000000	5000000	68149	7	0	0	0	0	strict	leaf	2282620	0	1	1020468	2316	0	0	6	0	1	0	0	0	0	none
+last	cold	157	example	sound	82284	85723	1559	7	96	96	4128	8	eager	fold	26304	144	1	18652	64	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+last	cold	157	example	sound	81233	84672	1559	7	96	96	4128	8	guarded	fold	26304	144	1	17601	64	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+trace	cold	157	example	sound	39537	46347	428	7	96	96	4128	8	off	scan	20068	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+trace	cold	157	example	sound	39952	46762	504	7	96	96	4128	8	feedback	scan	18835	0	1	1684	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+trace	cold	157	example	sound	39952	46762	504	7	96	96	4128	8	strict	scan	18835	0	1	1684	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+trace	cold	157	example	sound	39997	46807	504	7	96	96	4128	8	eager	scan	18835	0	1	1729	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+trace	cold	157	example	sound	39997	46807	504	7	96	96	4128	8	guarded	scan	18835	0	1	1729	10	0	0	1	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod v0 v1) v1)) xs)
+last	cold	160	example	unsolved	5000000	5000000	24301	7	0	0	0	0	off	nil	3423858	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	160	example	unsolved	5000000	5000000	57511	7	0	0	0	0	feedback	nil	2501242	0	1	1023262	1980	0	0	7	0	1	0	0	0	0	none
+last	cold	160	example	unsolved	5000000	5000000	57511	7	0	0	0	0	strict	nil	2502414	0	1	1022090	1980	0	0	7	0	1	0	0	0	0	none
+last	cold	160	example	sound	2325451	2329225	42560	7	96	96	4440	10	eager	fold	629760	351	1	916818	1689	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ v1 v0) (- v0 1))) xs)
+last	cold	160	example	sound	2165061	2168835	42560	7	96	96	4440	10	guarded	fold	629760	351	1	756428	1689	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ v1 v0) (- v0 1))) xs)
+trace	cold	160	example	sound	56320	59754	463	7	96	96	4128	8	off	scan	32879	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) -1)) xs)
+trace	cold	160	example	sound	57671	61105	562	7	96	96	4128	8	feedback	scan	31620	0	1	2658	17	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) -1)) xs)
+trace	cold	160	example	sound	57671	61105	562	7	96	96	4128	8	strict	scan	31620	0	1	2658	17	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) -1)) xs)
+trace	cold	160	example	sound	57718	61152	562	7	96	96	4128	8	eager	scan	31620	0	1	2705	17	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) -1)) xs)
+trace	cold	160	example	sound	57718	61152	562	7	96	96	4128	8	guarded	scan	31620	0	1	2705	17	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (try (/ v1 v0) -1)) xs)
+last	cold	163	example	unsolved	5000000	5000000	28298	9	0	0	0	0	off	nil	3520394	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	163	example	unsolved	5000000	5000000	66912	9	0	0	0	0	feedback	nil	2552429	0	1	1071044	2444	0	0	6	0	1	0	0	0	0	none
+last	cold	163	example	unsolved	5000000	5000000	67250	9	0	0	0	0	strict	nil	2552622	0	1	1070851	2458	0	0	6	0	1	0	0	0	0	none
+last	cold	163	example	sound	2277238	2281706	41930	9	96	96	5440	10	eager	fold	629760	351	1	900988	1746	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+last	cold	163	example	sound	2129979	2134447	41954	9	96	96	5440	10	guarded	fold	629760	351	1	753729	1747	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+trace	cold	163	example	sound	1527171	1531588	437	9	96	96	5440	10	off	scan	831966	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+trace	cold	163	example	sound	1734953	1739370	12474	9	96	96	5440	10	feedback	scan	830646	0	1	209138	699	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+trace	cold	163	example	sound	1734853	1739270	12474	9	96	96	5440	10	strict	scan	830646	0	1	209038	699	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+trace	cold	163	example	sound	1793903	1798320	12950	9	96	96	5440	10	eager	scan	830646	0	1	241587	727	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+trace	cold	163	example	sound	1750928	1755345	12950	9	96	96	5440	10	guarded	scan	830646	0	1	220100	727	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (/ (- 1 v1) v0) 1)) xs)
+last	cold	166	example	underdetermined-with-a-fit	293333	293665	3744	9	81	93	960	10	off	leaf	200274	0	0	0	0	0	0	0	0	0	0	0	0	0	(/ 1 (try (at xs (- (length xs) 1)) 1))
+last	cold	166	example	underdetermined-with-a-fit	444571	444903	12946	9	81	93	960	10	feedback	leaf	221679	0	1	128885	379	0	0	5	0	1	0	0	0	0	(/ 1 (try (at xs (- (length xs) 1)) 1))
+last	cold	166	example	underdetermined-with-a-fit	444419	444751	12962	9	81	93	960	10	strict	leaf	221622	0	1	128790	380	0	0	5	0	1	0	0	0	0	(/ 1 (try (at xs (- (length xs) 1)) 1))
+last	cold	166	example	impostor	99768	103207	2292	9	83	93	4128	8	eager	fold	26304	144	1	38272	104	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ 1 v1) v0)) xs)
+last	cold	166	example	impostor	95960	99399	2292	9	83	93	4128	8	guarded	fold	26304	144	1	34464	104	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (/ 1 v1) v0)) xs)
+trace	cold	166	example	sound	147150	155858	809	9	96	96	5440	13	off	scan	95365	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (/ 1 v1))) xs)
+trace	cold	166	example	sound	151334	160042	1530	9	96	96	5440	13	feedback	scan	88626	0	1	11703	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (/ 1 v1))) xs)
+trace	cold	166	example	sound	151334	160042	1530	9	96	96	5440	13	strict	scan	88626	0	1	11703	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (/ 1 v1))) xs)
+trace	cold	166	example	sound	151428	160136	1482	9	96	96	5440	13	eager	scan	88649	0	1	11774	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (/ 1 v1))) xs)
+trace	cold	166	example	sound	151428	160136	1530	9	96	96	5440	13	guarded	scan	88649	0	1	11774	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (/ 1 v1))) xs)
+last	cold	169	example	unsolved	5000000	5000000	30940	9	0	0	0	0	off	nil	3258848	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	169	example	unsolved	5000000	5000000	69300	9	0	0	0	0	feedback	nil	2329881	0	1	1023874	2310	0	0	6	0	1	0	0	0	0	none
+last	cold	169	example	unsolved	5000000	5000000	69605	9	0	0	0	0	strict	nil	2330095	0	1	1023660	2321	0	0	6	0	1	0	0	0	0	none
+last	cold	169	example	sound	1791406	1795057	19436	9	96	96	4199	10	eager	fold	629760	351	1	308458	677	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) (+ v0 v0))) xs)
+last	cold	169	example	sound	1757598	1761249	19436	9	96	96	4199	10	guarded	fold	629760	351	1	274650	677	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod v0 v1) (+ v0 v0))) xs)
+trace	cold	169	example	sound	113591	122402	493	9	96	96	5440	13	off	scan	67680	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (mod v0 v1))) xs)
+trace	cold	169	example	sound	114409	123220	913	9	96	96	5440	13	feedback	scan	62969	0	1	6609	33	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (mod v0 v1))) xs)
+trace	cold	169	example	sound	114409	123220	913	9	96	96	5440	13	strict	scan	62969	0	1	6609	33	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (mod v0 v1))) xs)
+trace	cold	169	example	sound	114499	123310	889	9	96	96	5440	13	eager	scan	62994	0	1	6674	32	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (mod v0 v1))) xs)
+trace	cold	169	example	sound	114499	123310	913	9	96	96	5440	13	guarded	scan	62994	0	1	6674	33	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (+ v0 v0) (mod v0 v1))) xs)
+last	cold	172	example	impostor	316179	317719	4191	9	81	93	960	10	off	leaf	220582	0	0	0	0	0	0	0	0	0	0	0	0	0	(try (mod 1 (at xs (- (length xs) 1))) 1)
+last	cold	172	example	impostor	461145	462685	12342	9	81	93	960	10	feedback	leaf	235028	0	1	130172	374	0	0	5	0	1	0	0	0	0	(try (mod 1 (at xs (- (length xs) 1))) 1)
+last	cold	172	example	impostor	460977	462517	12366	9	81	93	960	10	strict	leaf	234965	0	1	130067	375	0	0	5	0	1	0	0	0	0	(try (mod 1 (at xs (- (length xs) 1))) 1)
+last	cold	172	example	impostor	80329	83759	1349	9	84	93	4128	8	eager	fold	26304	144	1	19248	62	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)
+last	cold	172	example	impostor	79082	82512	1349	9	84	93	4128	8	guarded	fold	26304	144	1	18001	62	1	1	4	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod 1 v1) v1)) xs)
+trace	cold	172	example	sound	108655	117411	685	9	96	96	5440	13	off	scan	65879	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (- v0 1) (mod 1 v1))) xs)
+trace	cold	172	example	sound	109411	118167	1057	9	96	96	5440	13	feedback	scan	61768	0	1	6067	30	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (- v0 1) (mod 1 v1))) xs)
+trace	cold	172	example	sound	109411	118167	1057	9	96	96	5440	13	strict	scan	61768	0	1	6067	30	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (- v0 1) (mod 1 v1))) xs)
+trace	cold	172	example	sound	109497	118253	1033	9	96	96	5440	13	eager	scan	61789	0	1	6132	28	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (- v0 1) (mod 1 v1))) xs)
+trace	cold	172	example	sound	109497	118253	1057	9	96	96	5440	13	guarded	scan	61789	0	1	6132	29	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v1 0) (- v0 1) (mod 1 v1))) xs)
+last	cold	175	example	unsolved	5000000	5000000	24857	9	0	0	0	0	off	nil	3245444	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	175	example	unsolved	5000000	5000000	58224	9	0	0	0	0	feedback	nil	2345759	0	1	989490	1963	0	0	7	0	1	0	0	0	0	none
+last	cold	175	example	unsolved	5000000	5000000	58465	9	0	0	0	0	strict	nil	2347206	0	1	988005	1970	0	0	7	0	1	0	0	0	0	none
+last	cold	175	example	unsolved	5000000	5000000	60142	9	0	0	0	0	eager	nil	2315154	0	1	1020921	1972	0	0	6	0	1	0	0	0	0	none
+last	cold	175	example	unsolved	5000000	5000000	68218	9	0	0	0	0	guarded	nil	2330810	0	1	1004864	2288	0	0	6	0	1	0	0	0	0	none
+trace	cold	175	example	unsolved	5000000	5000000	3436	9	0	0	0	0	off	nil	2911528	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+trace	cold	175	example	unsolved	5000000	5000000	27983	9	0	0	0	0	feedback	nil	2369633	0	1	545226	1381	0	0	6	0	0	0	0	0	0	none
+trace	cold	175	example	unsolved	5000000	5000000	27983	9	0	0	0	0	strict	nil	2369923	0	1	544936	1381	0	0	6	0	0	0	0	0	0	none
+trace	cold	175	example	unsolved	5000000	5000000	29722	9	0	0	0	0	eager	nil	2290230	0	1	660186	1480	0	0	6	0	0	0	0	0	0	none
+trace	cold	175	example	unsolved	5000000	5000000	29722	9	0	0	0	0	guarded	nil	2323259	0	1	591600	1480	0	0	6	0	0	0	0	0	0	none
+last	cold	178	example	unsolved	5000000	5000000	27168	9	0	0	0	0	off	nil	3218728	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	178	example	unsolved	5000000	5000000	62974	9	0	0	0	0	feedback	nil	2252938	0	1	1032371	2340	0	0	6	0	1	0	0	0	0	none
+last	cold	178	example	unsolved	5000000	5000000	63057	9	0	0	0	0	strict	nil	2253079	0	1	1032221	2344	0	0	6	0	1	0	0	0	0	none
+last	cold	178	example	sound	2176506	2180931	36146	9	96	96	5440	10	eager	fold	629760	351	1	710134	1398	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+last	cold	178	example	sound	2068529	2072954	36146	9	96	96	5440	10	guarded	fold	629760	351	1	602157	1398	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+trace	cold	178	example	sound	1522585	1527010	493	9	96	96	5440	10	off	scan	831868	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+trace	cold	178	example	sound	1987722	1992147	22349	9	96	96	5440	10	feedback	scan	844527	0	1	340601	1075	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+trace	cold	178	example	sound	1987218	1991643	22349	9	96	96	5440	10	strict	scan	844275	0	1	340349	1075	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+trace	cold	178	example	sound	2084468	2088893	23114	9	96	96	5440	10	eager	scan	879580	0	1	388974	1106	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+trace	cold	178	example	sound	2019330	2023755	23114	9	96	96	5440	10	guarded	scan	857151	0	1	356405	1106	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (- v0 1) v1) 1)) xs)
+last	cold	181	example	unsolved	5000000	5000000	27142	9	0	0	0	0	off	nil	3405256	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	181	example	unsolved	5000000	5000000	65085	9	0	0	0	0	feedback	nil	2464903	0	1	1042627	2288	0	0	6	0	1	0	0	0	0	none
+last	cold	181	example	unsolved	5000000	5000000	65421	9	0	0	0	0	strict	nil	2465063	0	1	1042467	2303	0	0	6	0	1	0	0	0	0	none
+last	cold	181	example	sound	2234414	2238903	40904	9	96	96	5440	10	eager	fold	629760	351	1	828361	1595	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+last	cold	181	example	sound	2104804	2109293	40904	9	96	96	5440	10	guarded	fold	629760	351	1	698751	1595	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+trace	cold	181	example	sound	1493980	1506964	437	9	96	96	5440	10	off	scan	831867	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+trace	cold	181	example	sound	1692422	1705406	11727	9	96	96	5440	10	feedback	scan	830646	0	1	199699	675	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+trace	cold	181	example	sound	1692320	1705304	11727	9	96	96	5440	10	strict	scan	830646	0	1	199597	675	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+trace	cold	181	example	sound	1723816	1736800	12203	9	96	96	5440	10	eager	scan	830646	0	1	231093	703	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+trace	cold	181	example	sound	1703180	1716164	12203	9	96	96	5440	10	guarded	scan	830646	0	1	210457	703	0	0	5	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (try (mod (+ v0 1) v1) v1)) xs)
+last	cold	184	example	impostor	5000000	5013833	25270	9	67	71	1500	25	off	leaf	3343371	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 1 (+ (length xs) (try (at xs 0) 0))) (- 0 1) (- 0 (try (at xs (try (at xs 1) 0)) 0)))
+last	cold	184	example	impostor	5000000	5013833	63882	9	67	71	1500	25	feedback	leaf	2417044	0	1	1027682	2028	0	0	7	0	1	0	0	0	0	(if (< 1 (+ (length xs) (try (at xs 0) 0))) (- 0 1) (- 0 (try (at xs (try (at xs 1) 0)) 0)))
+last	cold	184	example	impostor	5000000	5013833	64029	9	67	71	1500	25	strict	leaf	2418502	0	1	1026224	2034	0	0	7	0	1	0	0	0	0	(if (< 1 (+ (length xs) (try (at xs 0) 0))) (- 0 1) (- 0 (try (at xs (try (at xs 1) 0)) 0)))
+last	cold	184	example	sound	2322042	2325819	47920	9	96	96	4431	10	eager	fold	629760	351	1	894863	1735	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ 1 v0) (- v0 v1))) xs)
+last	cold	184	example	sound	2172831	2176608	47829	9	96	96	4431	10	guarded	fold	629760	351	1	745652	1734	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (try (/ 1 v0) (- v0 v1))) xs)
+trace	cold	184	example	sound	148883	157572	516	9	96	96	5440	13	off	scan	97620	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (/ 1 v0))) xs)
+trace	cold	184	example	sound	151316	160005	1064	9	96	96	5440	13	feedback	scan	89579	0	1	11074	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (/ 1 v0))) xs)
+trace	cold	184	example	sound	151316	160005	1064	9	96	96	5440	13	strict	scan	89579	0	1	11074	49	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (/ 1 v0))) xs)
+trace	cold	184	example	sound	151387	160076	1040	9	96	96	5440	13	eager	scan	89579	0	1	11145	47	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (/ 1 v0))) xs)
+trace	cold	184	example	sound	151387	160076	1052	9	96	96	5440	13	guarded	scan	89579	0	1	11145	48	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v0 0) (- v0 v1) (/ 1 v0))) xs)
+last	cold	187	example	unsolved	5000000	5000000	29007	9	0	0	0	0	off	nil	3402081	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+last	cold	187	example	unsolved	5000000	5000000	66367	9	0	0	0	0	feedback	nil	2470510	0	1	1035048	2217	0	0	6	0	1	0	0	0	0	none
+last	cold	187	example	unsolved	5000000	5000000	66537	9	0	0	0	0	strict	nil	2470723	0	1	1034835	2224	0	0	6	0	1	0	0	0	0	none
+last	cold	187	example	sound	2082648	2087104	30824	9	96	96	5440	10	eager	fold	629760	351	1	644619	1193	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- 0 (try (/ 0 v0) v1))) xs)
+last	cold	187	example	sound	1978550	1983006	30874	9	96	96	5440	10	guarded	fold	629760	351	1	540521	1194	1	1	6	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (- 0 (try (/ 0 v0) v1))) xs)
+trace	cold	187	example	sound	95583	103250	460	9	96	96	4749	11	off	scan	55516	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) 0)) xs)
+trace	cold	187	example	sound	96305	103972	1156	9	96	96	4749	11	feedback	scan	47783	0	1	10075	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) 0)) xs)
+trace	cold	187	example	sound	96305	103972	1156	9	96	96	4749	11	strict	scan	47783	0	1	10075	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) 0)) xs)
+trace	cold	187	example	sound	96370	104037	1120	9	96	96	4749	11	eager	scan	47783	0	1	10140	44	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) 0)) xs)
+trace	cold	187	example	sound	96370	104037	1144	9	96	96	4749	11	guarded	scan	47783	0	1	10140	46	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (- v0 v1) 0)) xs)
+last	cold	190	example	impostor	2422051	2441557	1176	9	88	78	1824	27	off	leaf	1420882	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (/ 0 (mod (length xs) (+ 1 1))) (+ 1 (try (at xs (- (length xs) 1)) 0)))
+last	cold	190	example	impostor	2704328	2723834	27784	9	88	78	1824	27	feedback	leaf	1275184	0	1	452999	1072	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (/ 0 (mod (length xs) (+ 1 1))) (+ 1 (try (at xs (- (length xs) 1)) 0)))
+last	cold	190	example	impostor	2703741	2723247	27808	9	88	78	1824	27	strict	leaf	1275019	0	1	452641	1073	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (/ 0 (mod (length xs) (+ 1 1))) (+ 1 (try (at xs (- (length xs) 1)) 0)))
+last	cold	190	example	impostor	2788353	2807859	30055	9	88	78	1824	27	eager	leaf	1303516	0	1	505524	1080	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (/ 0 (mod (length xs) (+ 1 1))) (+ 1 (try (at xs (- (length xs) 1)) 0)))
+last	cold	190	example	impostor	2746137	2765643	32424	9	88	78	1824	27	guarded	leaf	1287685	0	1	479139	1164	0	0	6	0	1	0	0	0	0	(if (< 0 (mod (length xs) (+ 1 1))) (/ 0 (mod (length xs) (+ 1 1))) (+ 1 (try (at xs (- (length xs) 1)) 0)))
+trace	cold	190	example	sound	94921	106351	458	9	96	96	4754	11	off	scan	55637	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) 0)) xs)
+trace	cold	190	example	sound	95631	107061	1154	9	96	96	4754	11	feedback	scan	47902	0	1	10125	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) 0)) xs)
+trace	cold	190	example	sound	95631	107061	1154	9	96	96	4754	11	strict	scan	47902	0	1	10125	48	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) 0)) xs)
+trace	cold	190	example	sound	95721	107151	1118	9	96	96	4754	11	eager	scan	47927	0	1	10190	45	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) 0)) xs)
+trace	cold	190	example	sound	95721	107151	1142	9	96	96	4754	11	guarded	scan	47927	0	1	10190	47	0	0	2	0	1	0	0	0	0	(scan 1 (lambda (v0 v1) (if (= v0 0) (+ v1 1) 0)) xs)

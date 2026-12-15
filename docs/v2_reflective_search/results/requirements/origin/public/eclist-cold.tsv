@@ -1,0 +1,1086 @@
+suite	dictionary	i	name	verdict	work	paid	checks	plain	plain-attempts	plain-work	block	block-attempts	block-work	step	step-attempts	step-work	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	program
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	1	ec000	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	419	4358	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	432	4371	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	2	ec001	sound	432	4371	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 1)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	410	4334	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	422	4346	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	3	ec002	sound	422	4346	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 2)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	390	4429	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	400	4439	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	4	ec003	sound	400	4439	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 3)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	410	4346	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	424	4360	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	5	ec004	sound	424	4360	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 4)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	372	4029	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	383	4040	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	6	ec005	sound	383	4040	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) 5)))
+public/eclist	cold	7	ec006	sound	17368	23989	195	0	0	0	0	0	0	5	15	115	guarded	tabulate	10154	0	1	1146	10	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17368	23989	202	0	0	0	0	0	0	5	15	115	source-full	tabulate	9435	0	1	1967	7	0	0	2	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	17367	23988	177	0	0	0	0	0	0	5	15	115	root	tabulate	9009	0	1	2443	7	0	0	4	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	19038	25659	221	0	0	0	0	0	0	5	15	115	independent	tabulate	10203	0	2	2378	17	0	0	6	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	7	ec006	sound	19022	25643	203	0	0	0	0	0	0	5	15	115	direct	tabulate	9030	0	2	3688	14	0	0	9	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	8	ec007	sound	401538	411335	2222	0	0	0	0	0	0	11	33	300	guarded	tabulate	285008	0	2	32388	157	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	383851	393648	2246	0	0	0	0	0	0	12	36	330	source-full	tabulate	281076	0	2	46016	105	0	0	8	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	399537	409334	1902	0	0	0	0	0	0	12	36	330	root	tabulate	287457	0	2	24301	74	0	0	8	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 1))))
+public/eclist	cold	8	ec007	sound	43577	50117	888	0	0	0	0	0	0	10	30	270	independent	tabulate	17664	302	3	11678	44	1	1	9	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) (at x0 1))))
+public/eclist	cold	8	ec007	sound	43576	50116	851	0	0	0	0	0	0	10	30	270	direct	tabulate	17473	302	3	11868	35	1	1	11	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) (at x0 1))))
+public/eclist	cold	9	ec008	sound	868581	879758	4341	0	0	0	0	0	0	17	51	669	guarded	tabulate	746683	0	3	57974	241	0	0	6	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	868073	879250	4270	0	0	0	0	0	0	17	51	669	source-full	tabulate	748541	0	3	55558	143	0	0	8	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	900751	911928	2839	0	0	0	0	0	0	16	48	639	root	tabulate	767108	0	3	31716	103	0	0	9	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< v0 (length x0)) v0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	491573	499030	4804	0	0	0	0	0	0	17	51	669	independent	tabulate	333272	675	5	94260	269	1	1	18	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) (at x0 (+ 1 1)))))
+public/eclist	cold	9	ec008	sound	473296	480753	3316	0	0	0	0	0	0	16	48	639	direct	tabulate	338096	675	5	71189	132	1	1	21	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) (at x0 (+ 1 1)))))
+public/eclist	cold	10	ec009	sound	474141	523127	6382	0	0	0	0	0	0	15	45	1119	guarded	tabulate	311869	0	3	73669	205	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	482925	531911	6710	0	0	0	0	0	0	15	45	1119	source-full	tabulate	318540	0	3	73182	182	0	0	8	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	476142	511440	9028	0	0	0	0	0	0	16	48	1179	root	tabulate	285725	0	3	103454	240	0	0	9	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	504808	540106	7041	0	0	0	0	0	0	15	45	1119	independent	tabulate	263462	0	5	153727	281	0	0	19	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	10	ec009	sound	506818	542116	9287	0	0	0	0	0	0	16	48	1179	direct	tabulate	256826	0	5	172491	300	0	0	22	0	4	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 0 3)))))
+public/eclist	cold	11	ec010	sound	662207	687651	7630	0	0	0	0	0	0	15	45	1042	guarded	tabulate	421465	0	3	89879	214	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	660360	685804	8128	0	0	0	0	0	0	15	45	1042	source-full	tabulate	421465	0	3	87492	178	0	0	8	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	653055	678499	10440	0	0	0	0	0	0	15	45	1042	root	tabulate	402502	0	3	114792	220	0	0	10	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	752693	778137	8331	0	0	0	0	0	0	15	45	1042	independent	tabulate	421465	0	5	179458	283	0	0	19	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	11	ec010	sound	743934	769378	11141	0	0	0	0	0	0	15	45	1042	direct	tabulate	407755	0	5	198727	289	0	0	23	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ v0 (length x0)))) (at x0 (+ 1 3)))))
+public/eclist	cold	12	ec011	sound	148994	153755	331	0	0	0	0	0	0	10	30	191	guarded	tabulate	128839	0	2	1762	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	149048	153809	331	0	0	0	0	0	0	10	30	191	source-full	tabulate	128839	0	2	1816	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	149040	153801	331	0	0	0	0	0	0	10	30	191	root	tabulate	128839	0	2	1808	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	149050	153811	331	0	0	0	0	0	0	10	30	191	independent	tabulate	128835	0	2	1762	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	12	ec011	sound	149096	153857	331	0	0	0	0	0	0	10	30	191	direct	tabulate	128835	0	2	1808	22	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 0)))
+public/eclist	cold	13	ec012	sound	179709	184533	386	19	19	143	0	0	0	5	15	135	guarded	tabulate	156557	0	1	2052	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179741	184565	386	19	19	143	0	0	0	5	15	135	source-full	tabulate	156557	0	1	2084	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179753	184577	386	19	19	143	0	0	0	5	15	135	root	tabulate	156557	0	1	2096	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179781	184605	386	19	19	143	0	0	0	5	15	135	independent	tabulate	156553	0	1	2052	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	13	ec012	sound	179825	184649	386	19	19	143	0	0	0	5	15	135	direct	tabulate	156553	0	1	2096	12	0	0	1	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 v0) 1)))
+public/eclist	cold	14	ec013	sound	333577	345296	84	0	0	0	0	0	0	12	36	72	guarded	tabulate	308751	0	2	444	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333593	345312	84	0	0	0	0	0	0	12	36	72	source-full	tabulate	308763	0	2	448	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333617	345336	84	0	0	0	0	0	0	12	36	72	root	tabulate	308781	0	2	454	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333633	345352	84	0	0	0	0	0	0	12	36	72	independent	tabulate	308785	0	2	444	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	14	ec013	sound	333739	345458	84	0	0	0	0	0	0	12	36	72	direct	tabulate	308847	0	2	454	6	0	0	22	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (if (= v0 (length x0)) (+ 1 1) (at x0 v0))))
+public/eclist	cold	15	ec014	sound	307175	321864	1958	0	0	0	0	0	0	11	33	189	guarded	tabulate	210451	0	2	28076	211	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	307319	322008	1958	0	0	0	0	0	0	11	33	189	source-full	tabulate	210428	0	2	28192	211	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	307221	321910	1958	0	0	0	0	0	0	11	33	189	root	tabulate	210447	0	2	28112	211	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	307243	321932	1958	0	0	0	0	0	0	11	33	189	independent	tabulate	210451	0	2	28078	211	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	15	ec014	sound	307289	321978	1958	0	0	0	0	0	0	11	33	189	direct	tabulate	210447	0	2	28114	211	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 3)))
+public/eclist	cold	16	ec015	sound	327709	342212	2553	34	34	228	0	0	0	6	18	57	guarded	tabulate	212878	0	1	37610	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327711	342214	2553	34	34	228	0	0	0	6	18	57	source-full	tabulate	212878	0	1	37612	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	327714	342217	2553	34	34	228	0	0	0	6	18	57	root	tabulate	212878	0	1	37615	156	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	328036	342539	2553	34	34	228	0	0	0	6	18	57	independent	tabulate	212874	0	2	37877	156	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	16	ec015	sound	328040	342543	2553	34	34	228	0	0	0	6	18	57	direct	tabulate	212874	0	2	37881	156	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 4)))
+public/eclist	cold	17	ec016	sound	295699	310169	1855	19	19	145	0	0	0	6	18	69	guarded	tabulate	199475	0	1	32905	190	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295699	310169	1855	19	19	145	0	0	0	6	18	69	source-full	tabulate	199470	0	1	32910	190	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295699	310169	1855	19	19	145	0	0	0	6	18	69	root	tabulate	199467	0	1	32913	190	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295758	310228	1855	19	19	145	0	0	0	6	18	69	independent	tabulate	199463	0	1	32902	190	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	17	ec016	sound	295758	310228	1855	19	19	145	0	0	0	6	18	69	direct	tabulate	199455	0	1	32910	190	0	0	5	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (+ v0 (/ 1 (+ (length x0) 1)))) 5)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1316	15816	0	0	0	0	0	0	0	0	0	0	root	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1343	15843	0	0	0	0	0	0	0	0	0	0	independent	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	18	ec017	impostor	1343	15843	0	0	0	0	0	0	0	0	0	0	direct	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	guarded	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	source-full	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3302	5884	78	1	1	78	0	0	0	0	0	0	root	scan	1901	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3352	5934	78	1	1	78	0	0	0	0	0	0	independent	scan	1926	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	19	ec018	sound	3352	5934	78	1	1	78	0	0	0	0	0	0	direct	scan	1926	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 0 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	guarded	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	source-full	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3660	6538	102	1	1	102	0	0	0	0	0	0	root	scan	2092	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3752	6630	102	1	1	102	0	0	0	0	0	0	independent	scan	2138	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	20	ec019	sound	3752	6630	102	1	1	102	0	0	0	0	0	0	direct	scan	2138	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 v1)) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	guarded	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	source-full	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11474	20009	134	1	1	134	0	0	0	0	0	0	root	scan	6977	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11536	20071	134	1	1	134	0	0	0	0	0	0	independent	scan	7008	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	21	ec020	sound	11536	20071	134	1	1	134	0	0	0	0	0	0	direct	scan	7008	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 1))) x0)
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	guarded	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	source-full	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629312	659069	3739	128	128	3739	0	0	0	0	0	0	root	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629339	659096	3739	128	128	3739	0	0	0	0	0	0	independent	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	22	ec021	sound	629339	659096	3739	128	128	3739	0	0	0	0	0	0	direct	tabulate	546630	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 1 (- (at x0 v0) (+ 1 1)))))
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	guarded	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	source-full	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58335	82819	140	1	1	140	0	0	0	0	0	0	root	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58384	82868	140	1	1	140	0	0	0	0	0	0	independent	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	23	ec022	impostor	58384	82868	140	1	1	140	0	0	0	0	0	0	direct	scan	43700	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< 1 (- v1 (+ 1 1)))) x0)
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	994	15484	0	0	0	0	0	0	0	0	0	0	root	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	1027	15517	0	0	0	0	0	0	0	0	0	0	independent	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	24	ec023	sound	1027	15517	0	0	0	0	0	0	0	0	0	0	direct	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (< 0 1)))
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	guarded	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	source-full	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37387	51058	268	10	10	268	0	0	0	0	0	0	root	scan	15711	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37495	51166	268	10	10	268	0	0	0	0	0	0	independent	scan	15765	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	25	ec024	sound	37495	51166	268	10	10	268	0	0	0	0	0	0	direct	scan	15765	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 2) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	guarded	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	source-full	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773404	795014	165	1	1	165	0	0	0	0	0	0	root	scan	584482	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773490	795100	165	1	1	165	0	0	0	0	0	0	independent	scan	584525	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	26	ec025	sound	773490	795100	165	1	1	165	0	0	0	0	0	0	direct	scan	584525	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< (mod v1 (+ 1 (+ 1 1))) 1)) x0)
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	guarded	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	source-full	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	root	nil	2539439	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	independent	nil	2539416	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	27	ec026	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	direct	nil	2539416	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	guarded	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	source-full	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	root	nil	2478690	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	independent	nil	2478655	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	28	ec027	unsolved	3000000	3000000	0	0	0	0	0	0	0	0	0	0	direct	nil	2478655	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	guarded	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	source-full	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	root	nil	2607384	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	independent	nil	2607351	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	29	ec028	unsolved	3000000	3000000	2631	597	597	2631	0	0	0	0	0	0	direct	nil	2607351	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	guarded	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	source-full	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2354	8378	58	1	1	58	0	0	0	0	0	0	root	scan	1417	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2416	8440	58	1	1	58	0	0	0	0	0	0	independent	scan	1448	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	30	ec029	sound	2416	8440	58	1	1	58	0	0	0	0	0	0	direct	scan	1448	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (< v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	guarded	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	source-full	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3354	8542	90	1	1	90	0	0	0	0	0	0	root	scan	1933	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3424	8612	90	1	1	90	0	0	0	0	0	0	independent	scan	1968	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	31	ec030	sound	3424	8612	90	1	1	90	0	0	0	0	0	0	direct	scan	1968	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 1)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	guarded	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	source-full	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5655	11819	106	1	1	106	0	0	0	0	0	0	root	scan	3130	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5725	11889	106	1	1	106	0	0	0	0	0	0	independent	scan	3165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	32	ec031	sound	5725	11889	106	1	1	106	0	0	0	0	0	0	direct	scan	3165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 2)) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	guarded	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	source-full	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80914	115703	160	1	1	160	0	0	0	0	0	0	root	scan	58347	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80984	115773	160	1	1	160	0	0	0	0	0	0	independent	scan	58382	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	33	ec032	sound	80984	115773	160	1	1	160	0	0	0	0	0	0	direct	scan	58382	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	guarded	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	source-full	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	4972	10728	102	1	1	102	0	0	0	0	0	0	root	scan	2780	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	5050	10806	102	1	1	102	0	0	0	0	0	0	independent	scan	2819	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	34	ec033	sound	5050	10806	102	1	1	102	0	0	0	0	0	0	direct	scan	2819	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan (< 0 0) (lambda (v0 v1) (= v1 4)) x0)
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	guarded	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	source-full	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	root	nil	2766654	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	independent	nil	2766630	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	35	ec034	unsolved	3000000	3000000	1275	256	256	1275	0	0	0	0	0	0	direct	nil	2766630	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	36	ec035	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	37	ec036	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	38	ec037	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	39	ec038	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	40	ec039	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	41	ec040	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	42	ec041	sound	5511	8220	98	1	1	98	0	0	0	0	0	0	guarded	scan	833	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	42	ec041	sound	5511	8220	98	1	1	98	0	0	0	0	0	0	source-full	scan	833	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	42	ec041	sound	5511	8220	98	1	1	98	0	0	0	0	0	0	root	scan	833	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	42	ec041	sound	10271	12980	139	1	1	98	0	0	0	0	0	0	independent	scan	833	0	2	4326	5	0	0	11	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	42	ec041	sound	10271	12980	139	1	1	98	0	0	0	0	0	0	direct	scan	833	0	2	4326	5	0	0	11	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	43	ec042	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	guarded	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	43	ec042	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	source-full	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	43	ec042	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	root	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	43	ec042	sound	16005	24596	274	17	17	274	0	0	0	0	0	0	independent	scan	9811	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	43	ec042	sound	16005	24596	274	17	17	274	0	0	0	0	0	0	direct	scan	9811	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200325	216931	1279	1	1	161	0	0	0	6	18	125	guarded	scan	138983	0	1	14664	72	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200331	216937	1279	1	1	161	0	0	0	6	18	125	source-full	scan	138985	0	1	14668	72	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200337	216943	1279	1	1	161	0	0	0	6	18	125	root	scan	138987	0	1	14672	72	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200370	216976	1279	1	1	161	0	0	0	6	18	125	independent	scan	138990	0	1	14667	72	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	44	ec043	sound	200382	216988	1279	1	1	161	0	0	0	6	18	125	direct	scan	138995	0	1	14674	72	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	527009	549297	1846	1	1	194	0	0	0	7	21	250	guarded	scan	365021	0	1	18741	79	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	527073	549361	1846	1	1	194	0	0	0	7	21	250	source-full	scan	365045	0	1	18781	79	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	527031	549319	1846	1	1	194	0	0	0	7	21	250	root	scan	365029	0	1	18755	79	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	527173	549461	1846	1	1	194	0	0	0	7	21	250	independent	scan	365072	0	1	18745	79	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	45	ec044	sound	527195	549483	1846	1	1	194	0	0	0	7	21	250	direct	scan	365081	0	1	18758	79	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 2)) 0 (+ v1 1))) x0)
+public/eclist	cold	46	ec045	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	46	ec045	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	46	ec045	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	46	ec045	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	46	ec045	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	47	ec046	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	48	ec047	sound	32596	45532	283	20	20	283	0	0	0	0	0	0	guarded	scan	21040	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	48	ec047	sound	32596	45532	283	20	20	283	0	0	0	0	0	0	source-full	scan	21040	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	48	ec047	sound	32596	45532	283	20	20	283	0	0	0	0	0	0	root	scan	21040	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	48	ec047	sound	32725	45661	283	20	20	283	0	0	0	0	0	0	independent	scan	21072	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	48	ec047	sound	32725	45661	283	20	20	283	0	0	0	0	0	0	direct	scan	21072	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	49	ec048	sound	57770	67338	270	1	1	136	0	0	0	5	15	45	guarded	scan	42470	0	1	1409	15	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	49	ec048	sound	57774	67342	269	1	1	136	0	0	0	5	15	45	source-full	scan	42472	0	1	1411	15	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	49	ec048	sound	57778	67346	268	1	1	136	0	0	0	5	15	45	root	scan	42474	0	1	1413	15	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	49	ec048	sound	57842	67410	272	1	1	136	0	0	0	5	15	45	independent	scan	42506	0	1	1411	15	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	49	ec048	sound	57852	67420	271	1	1	136	0	0	0	5	15	45	direct	scan	42511	0	1	1416	15	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 2) (+ v1 2))) x0)
+public/eclist	cold	50	ec049	sound	1100252	1150463	4261	1	1	248	0	0	0	6	18	218	guarded	scan	755765	0	1	63429	186	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	50	ec049	sound	1100284	1150495	4261	1	1	248	0	0	0	6	18	218	source-full	scan	755777	0	1	63449	186	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	50	ec049	sound	1100292	1150503	4261	1	1	248	0	0	0	6	18	218	root	scan	755780	0	1	63454	186	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	50	ec049	sound	1100396	1150607	4261	1	1	248	0	0	0	6	18	218	independent	scan	755831	0	1	63435	186	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	50	ec049	sound	1100436	1150647	4261	1	1	248	0	0	0	6	18	218	direct	scan	755846	0	1	63460	186	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) (- v1 (+ 1 (+ 1 1))) (+ v1 (+ 1 1)))) x0)
+public/eclist	cold	51	ec050	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	51	ec050	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	51	ec050	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	51	ec050	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	51	ec050	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	52	ec051	sound	3239	5948	106	6	6	106	0	0	0	0	0	0	guarded	scan	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	52	ec051	sound	3239	5948	106	6	6	106	0	0	0	0	0	0	source-full	scan	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	52	ec051	sound	3239	5948	106	6	6	106	0	0	0	0	0	0	root	scan	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	52	ec051	sound	4695	7404	106	6	6	106	0	0	0	0	0	0	independent	scan	772	0	1	418	0	0	0	2	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	52	ec051	sound	4695	7404	106	6	6	106	0	0	0	0	0	0	direct	scan	772	0	1	418	0	0	0	2	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	53	ec052	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	53	ec052	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	53	ec052	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	53	ec052	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	53	ec052	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	54	ec053	sound	83655	93735	300	1	1	176	0	0	0	5	15	76	guarded	scan	55778	0	1	740	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	54	ec053	sound	83659	93739	300	1	1	176	0	0	0	5	15	76	source-full	scan	55778	0	1	744	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	54	ec053	sound	83662	93742	300	1	1	176	0	0	0	5	15	76	root	scan	55778	0	1	747	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	54	ec053	sound	83730	93810	300	1	1	176	0	0	0	5	15	76	independent	scan	55785	0	1	740	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	54	ec053	sound	83737	93817	300	1	1	176	0	0	0	5	15	76	direct	scan	55785	0	1	747	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 1)))) x0)
+public/eclist	cold	55	ec054	sound	480302	508306	1928	1	1	156	0	0	0	6	18	194	guarded	scan	205593	0	1	22354	97	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	55	ec054	sound	480368	508372	1928	1	1	156	0	0	0	6	18	194	source-full	scan	205618	0	1	22395	97	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	55	ec054	sound	480394	508398	1928	1	1	156	0	0	0	6	18	194	root	scan	205627	0	1	22412	97	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	55	ec054	sound	480634	508638	1928	1	1	156	0	0	0	6	18	194	independent	scan	205716	0	1	22395	97	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	55	ec054	sound	480726	508730	1928	1	1	156	0	0	0	6	18	194	direct	scan	205750	0	1	22453	97	0	0	3	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (- v1 (+ 1 1)) (+ v1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	56	ec055	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	56	ec055	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	56	ec055	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	56	ec055	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	56	ec055	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	57	ec056	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	58	ec057	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	guarded	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	58	ec057	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	source-full	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	58	ec057	sound	15911	24502	274	17	17	274	0	0	0	0	0	0	root	scan	9770	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	58	ec057	sound	16005	24596	274	17	17	274	0	0	0	0	0	0	independent	scan	9811	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	58	ec057	sound	16005	24596	274	17	17	274	0	0	0	0	0	0	direct	scan	9811	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) 0 (+ v1 1))) x0)
+public/eclist	cold	59	ec058	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	59	ec058	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	59	ec058	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	59	ec058	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	59	ec058	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	60	ec059	sound	1133179	1153972	3348	1	1	176	0	0	0	6	18	162	guarded	scan	794559	0	1	51386	163	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	60	ec059	sound	1133249	1154042	3348	1	1	176	0	0	0	6	18	162	source-full	scan	794585	0	1	51430	163	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	60	ec059	sound	1133265	1154058	3348	1	1	176	0	0	0	6	18	162	root	scan	794591	0	1	51440	163	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	60	ec059	sound	1133399	1154192	3348	1	1	176	0	0	0	6	18	162	independent	scan	794657	0	1	51398	163	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	60	ec059	sound	1133485	1154278	3351	1	1	176	0	0	0	6	18	162	direct	scan	794653	0	1	51452	163	0	0	4	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) (- v1 1) (+ 1 (+ 1 (+ 1 1))))) x0)
+public/eclist	cold	61	ec060	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	61	ec060	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	61	ec060	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	61	ec060	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	61	ec060	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	62	ec061	sound	2442	5143	139	5	5	139	0	0	0	0	0	0	guarded	scan	55	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	62	ec061	sound	2442	5143	139	5	5	139	0	0	0	0	0	0	source-full	scan	55	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	62	ec061	sound	2442	5143	139	5	5	139	0	0	0	0	0	0	root	scan	55	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	62	ec061	sound	3809	6510	139	5	5	139	0	0	0	0	0	0	independent	scan	735	0	1	388	0	0	0	2	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	62	ec061	sound	3809	6510	139	5	5	139	0	0	0	0	0	0	direct	scan	735	0	1	388	0	0	0	2	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 v1)) x0)
+public/eclist	cold	63	ec062	sound	30018	44687	454	1	1	162	0	0	0	5	15	198	guarded	scan	20001	0	1	988	6	0	0	0	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	63	ec062	sound	30018	44687	448	1	1	162	0	0	0	5	15	198	source-full	scan	20001	0	1	988	6	0	0	0	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	63	ec062	sound	30018	44687	442	1	1	162	0	0	0	5	15	198	root	scan	20001	0	1	988	6	0	0	0	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	63	ec062	sound	30331	45000	454	1	1	162	0	0	0	5	15	198	independent	scan	20133	0	1	1007	6	0	0	0	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	63	ec062	sound	30331	45000	442	1	1	162	0	0	0	5	15	198	direct	scan	20133	0	1	1007	6	0	0	0	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 1) 2 (- v1 1))) x0)
+public/eclist	cold	64	ec063	sound	82458	99186	838	1	1	197	0	0	0	6	18	197	guarded	scan	41720	0	1	5661	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	64	ec063	sound	82482	99210	838	1	1	197	0	0	0	6	18	197	source-full	scan	41729	0	1	5676	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	64	ec063	sound	82478	99206	838	1	1	197	0	0	0	6	18	197	root	scan	41727	0	1	5674	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	64	ec063	sound	82607	99335	838	1	1	197	0	0	0	6	18	197	independent	scan	41759	0	1	5679	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	64	ec063	sound	82626	99354	838	1	1	197	0	0	0	6	18	197	direct	scan	41765	0	1	5692	28	0	0	2	0	1	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 (- v1 1)) 0 (+ v1 1))) x0)
+public/eclist	cold	65	ec064	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	65	ec064	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	65	ec064	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	65	ec064	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	65	ec064	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	66	ec065	impostor	606132	607625	18932	0	0	0	0	0	0	492	984	10956	guarded	leaf	374390	0	1	119835	474	0	0	5	0	1	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	66	ec065	impostor	606144	607637	18933	0	0	0	0	0	0	492	984	10956	source-full	leaf	374394	0	1	119843	474	0	0	5	0	1	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	66	ec065	impostor	606152	607645	18933	0	0	0	0	0	0	492	984	10956	root	leaf	374397	0	1	119848	474	0	0	5	0	1	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	66	ec065	impostor	606184	607677	18933	0	0	0	0	0	0	492	984	10956	independent	leaf	374409	0	1	119842	474	0	0	5	0	1	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	66	ec065	impostor	606204	607697	18933	0	0	0	0	0	0	492	984	10956	direct	leaf	374417	0	1	119854	474	0	0	5	0	1	0	0	0	0	(+ (try (at x0 (at x0 (+ 1 1))) 1) -1)
+public/eclist	cold	67	ec066	sound	1001799	1004856	4522	0	0	0	0	0	0	4	8	56	guarded	fold	553011	351	1	124826	328	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	67	ec066	sound	1001803	1004860	4522	0	0	0	0	0	0	4	8	56	source-full	fold	553011	351	1	124830	328	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	67	ec066	sound	1001806	1004863	4522	0	0	0	0	0	0	4	8	56	root	fold	553011	351	1	124833	328	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	67	ec066	sound	1001822	1004879	4522	0	0	0	0	0	0	4	8	56	independent	fold	553011	351	1	124826	328	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	67	ec066	sound	1001829	1004886	4522	0	0	0	0	0	0	4	8	56	direct	fold	553011	351	1	124833	328	1	1	6	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 (+ v1 1)))) x0)
+public/eclist	cold	68	ec067	sound	241773	245082	1780	0	0	0	0	0	0	4	8	69	guarded	fold	120556	144	1	32004	121	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	68	ec067	sound	241781	245090	1780	0	0	0	0	0	0	4	8	69	source-full	fold	120556	144	1	32012	121	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	68	ec067	sound	241785	245094	1780	0	0	0	0	0	0	4	8	69	root	fold	120556	144	1	32016	121	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	68	ec067	sound	241803	245112	1780	0	0	0	0	0	0	4	8	69	independent	fold	120556	144	1	32004	121	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	68	ec067	sound	241815	245124	1780	0	0	0	0	0	0	4	8	69	direct	fold	120556	144	1	32016	121	1	1	4	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 (/ 1 v1))) x0)
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13257	0	0	0	0	0	0	87	174	2093	guarded	leaf	1757429	0	1	232853	670	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13257	0	0	0	0	0	0	87	174	2093	source-full	leaf	1757429	0	1	232856	670	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13257	0	0	0	0	0	0	87	174	2093	root	leaf	1757429	0	1	232859	670	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13257	0	0	0	0	0	0	87	174	2093	independent	leaf	1757429	0	1	232846	670	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	69	ec068	unsolved	3000000	3000000	13257	0	0	0	0	0	0	87	174	2093	direct	leaf	1757429	0	1	232852	670	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	17772	0	0	0	0	0	0	61	122	1208	guarded	nil	1891039	0	1	322486	1179	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	17772	0	0	0	0	0	0	61	122	1208	source-full	nil	1891037	0	1	322488	1179	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	17772	0	0	0	0	0	0	61	122	1208	root	nil	1891035	0	1	322490	1179	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	17772	0	0	0	0	0	0	61	122	1208	independent	nil	1891024	0	1	322481	1179	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	70	ec069	unsolved	3000000	3000000	17772	0	0	0	0	0	0	61	122	1208	direct	nil	1891024	0	1	322485	1179	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	guarded	nil	1693065	0	1	306232	839	0	0	6	0	0	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	source-full	nil	1693059	0	1	306238	839	0	0	6	0	0	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	root	nil	1693056	0	1	306241	839	0	0	6	0	0	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	independent	nil	1693036	0	1	306232	839	0	0	6	0	0	0	0	0	0	none
+public/eclist	cold	71	ec070	unsolved	3000000	3000000	16128	0	0	0	0	0	0	4	8	56	direct	nil	1693027	0	1	306241	839	0	0	6	0	0	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	11899	0	0	0	0	0	0	61	122	786	guarded	nil	1839156	0	1	379394	837	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	11899	0	0	0	0	0	0	61	122	786	source-full	nil	1839155	0	1	379395	837	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	11899	0	0	0	0	0	0	61	122	786	root	nil	1839152	0	1	379398	837	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	11899	0	0	0	0	0	0	61	122	786	independent	nil	1839138	0	1	379388	837	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	72	ec071	unsolved	3000000	3000000	11899	0	0	0	0	0	0	61	122	786	direct	nil	1839134	0	1	379392	837	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	73	ec072	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	73	ec072	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	73	ec072	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	73	ec072	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	73	ec072	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	74	ec073	sound	3394	11196	0	0	0	0	0	0	0	0	0	0	guarded	aligned	272	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	74	ec073	sound	3394	11196	0	0	0	0	0	0	0	0	0	0	source-full	aligned	272	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	74	ec073	sound	3394	11196	0	0	0	0	0	0	0	0	0	0	root	aligned	272	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	74	ec073	sound	3921	11723	0	0	0	0	0	0	0	0	0	0	independent	aligned	272	0	1	404	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	74	ec073	sound	3921	11723	0	0	0	0	0	0	0	0	0	0	direct	aligned	272	0	1	404	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	75	ec074	sound	3798	11628	0	0	0	0	0	0	0	0	0	0	guarded	aligned	302	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	75	ec074	sound	3798	11628	0	0	0	0	0	0	0	0	0	0	source-full	aligned	302	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	75	ec074	sound	3798	11628	0	0	0	0	0	0	0	0	0	0	root	aligned	302	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	75	ec074	sound	4525	12355	0	0	0	0	0	0	0	0	0	0	independent	aligned	302	0	1	399	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	75	ec074	sound	4525	12355	0	0	0	0	0	0	0	0	0	0	direct	aligned	302	0	1	399	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 v0))))
+public/eclist	cold	76	ec075	sound	25641	48778	435	0	0	0	6	6	183	5	15	228	guarded	aligned	17677	0	1	787	3	0	0	0	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	76	ec075	sound	25641	48778	411	0	0	0	6	6	183	5	15	228	source-full	aligned	17677	0	1	787	0	0	0	0	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	76	ec075	sound	25641	48778	411	0	0	0	6	6	183	5	15	228	root	aligned	17677	0	1	787	0	0	0	0	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	76	ec075	sound	27808	50945	475	0	0	0	6	6	183	5	15	228	independent	aligned	18088	0	2	1827	8	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	76	ec075	sound	27808	50945	427	0	0	0	6	6	183	5	15	228	direct	aligned	18088	0	2	1827	5	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 1 (- v0 1)))))
+public/eclist	cold	77	ec076	sound	3940	7689	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	77	ec076	sound	3940	7689	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	77	ec076	sound	3940	7689	0	0	0	0	0	0	0	0	0	0	root	tabulate	1250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	77	ec076	sound	7754	11503	127	0	0	0	0	0	0	5	15	120	independent	tabulate	2523	0	2	601	3	0	0	4	0	2	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	77	ec076	sound	7754	11503	127	0	0	0	0	0	0	5	15	120	direct	tabulate	2523	0	2	601	3	0	0	4	0	2	0	0	0	0	(tabulate (+ (length x0) -4) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	78	ec077	sound	5477	9984	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1701	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	78	ec077	sound	5477	9984	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1701	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	78	ec077	sound	5477	9984	0	0	0	0	0	0	0	0	0	0	root	tabulate	1701	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	78	ec077	sound	12806	17313	220	0	0	0	0	0	0	5	15	210	independent	tabulate	7404	0	2	841	4	0	0	4	0	2	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	78	ec077	sound	12806	17313	220	0	0	0	0	0	0	5	15	210	direct	tabulate	7404	0	2	841	4	0	0	4	0	2	0	0	0	0	(tabulate (+ (length x0) -5) (lambda (v0) (at x0 (+ v0 5))))
+public/eclist	cold	79	ec078	sound	45255	53602	474	0	0	0	0	0	0	10	30	266	guarded	tabulate	22493	0	2	2276	22	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	79	ec078	sound	45165	53512	403	0	0	0	0	0	0	10	30	266	source-full	tabulate	22405	0	2	2274	13	0	0	3	0	1	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	79	ec078	sound	48356	56703	501	0	0	0	0	0	0	11	33	278	root	tabulate	23266	0	2	4214	21	0	0	6	0	1	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	79	ec078	sound	36511	44858	731	0	0	0	0	0	0	10	30	266	independent	tabulate	19836	302	3	6619	32	1	1	8	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	79	ec078	sound	36510	44857	750	0	0	0	0	0	0	10	30	266	direct	tabulate	18411	302	3	8169	32	1	1	12	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (/ v0 (+ 1 1)))))
+public/eclist	cold	80	ec079	sound	192	2682	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	80	ec079	sound	192	2682	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	80	ec079	sound	192	2682	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	80	ec079	sound	199	2689	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	80	ec079	sound	199	2689	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) 1)
+public/eclist	cold	81	ec080	sound	2908082	2934094	36697	0	0	0	297	297	3250	584	1168	10738	guarded	aligned	1679771	0	1	532982	1272	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	81	ec080	sound	2908090	2934102	36697	0	0	0	297	297	3250	584	1168	10738	source-full	aligned	1679774	0	1	532987	1272	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	81	ec080	sound	2908096	2934108	36697	0	0	0	297	297	3250	584	1168	10738	root	aligned	1679776	0	1	532991	1272	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	81	ec080	sound	2908138	2934150	36697	0	0	0	297	297	3250	584	1168	10738	independent	aligned	1679776	0	1	532989	1272	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	81	ec080	sound	2908176	2934188	36725	0	0	0	297	297	3250	585	1170	10766	direct	aligned	1679777	0	1	532998	1272	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	82	ec081	unsolved	742410	742410	0	0	0	0	0	0	0	0	0	0	guarded	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	82	ec081	unsolved	742410	742410	0	0	0	0	0	0	0	0	0	0	source-full	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	82	ec081	unsolved	742410	742410	0	0	0	0	0	0	0	0	0	0	root	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	82	ec081	unsolved	742414	742414	0	0	0	0	0	0	0	0	0	0	independent	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	82	ec081	unsolved	742414	742414	0	0	0	0	0	0	0	0	0	0	direct	nil	606160	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16410	16410	0	0	0	0	0	0	0	0	0	0	guarded	nil	10800	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16410	16410	0	0	0	0	0	0	0	0	0	0	source-full	nil	10800	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16410	16410	0	0	0	0	0	0	0	0	0	0	root	nil	10800	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16417	16417	0	0	0	0	0	0	0	0	0	0	independent	nil	10800	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	83	ec082	underdetermined	16417	16417	0	0	0	0	0	0	0	0	0	0	direct	nil	10800	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6523	6523	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6523	6523	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6523	6523	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6531	6531	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	84	ec083	underdetermined	6531	6531	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7130	7130	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7130	7130	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7130	7130	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7138	7138	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	85	ec084	underdetermined	7138	7138	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7200	7200	0	0	0	0	0	0	0	0	0	0	guarded	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7200	7200	0	0	0	0	0	0	0	0	0	0	source-full	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7200	7200	0	0	0	0	0	0	0	0	0	0	root	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7216	7216	0	0	0	0	0	0	0	0	0	0	independent	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	86	ec085	underdetermined	7216	7216	0	0	0	0	0	0	0	0	0	0	direct	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7386	7386	456	20	20	456	0	0	0	0	0	0	guarded	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7386	7386	456	20	20	456	0	0	0	0	0	0	source-full	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7386	7386	456	20	20	456	0	0	0	0	0	0	root	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7401	7401	456	20	20	456	0	0	0	0	0	0	independent	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	87	ec086	underdetermined	7401	7401	456	20	20	456	0	0	0	0	0	0	direct	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7177	7177	0	0	0	0	0	0	0	0	0	0	guarded	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7177	7177	0	0	0	0	0	0	0	0	0	0	source-full	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7177	7177	0	0	0	0	0	0	0	0	0	0	root	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7193	7193	0	0	0	0	0	0	0	0	0	0	independent	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	88	ec087	underdetermined	7193	7193	0	0	0	0	0	0	0	0	0	0	direct	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7123	7123	0	0	0	0	0	0	0	0	0	0	guarded	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7123	7123	0	0	0	0	0	0	0	0	0	0	source-full	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7123	7123	0	0	0	0	0	0	0	0	0	0	root	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7130	7130	0	0	0	0	0	0	0	0	0	0	independent	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	89	ec088	underdetermined	7130	7130	0	0	0	0	0	0	0	0	0	0	direct	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	90	ec089	sound	149	770	0	0	0	0	0	0	0	0	0	0	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	90	ec089	sound	149	770	0	0	0	0	0	0	0	0	0	0	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	90	ec089	sound	149	770	0	0	0	0	0	0	0	0	0	0	root	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	90	ec089	sound	444	1065	0	0	0	0	0	0	0	0	0	0	independent	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	90	ec089	sound	444	1065	0	0	0	0	0	0	0	0	0	0	direct	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	91	ec090	sound	876	914	0	0	0	0	0	0	0	0	0	0	guarded	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	91	ec090	sound	876	914	0	0	0	0	0	0	0	0	0	0	source-full	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	91	ec090	sound	876	914	0	0	0	0	0	0	0	0	0	0	root	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	91	ec090	sound	2361	2399	108	0	0	0	0	0	0	4	8	55	independent	select	280	97	3	1384	6	1	1	6	0	1	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	91	ec090	sound	2361	2399	98	0	0	0	0	0	0	4	8	55	direct	select	280	97	3	1384	4	1	1	6	0	1	0	0	0	0	(at x0 (at x0 0))
+public/eclist	cold	92	ec091	sound	149	770	0	0	0	0	0	0	0	0	0	0	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	92	ec091	sound	149	770	0	0	0	0	0	0	0	0	0	0	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	92	ec091	sound	149	770	0	0	0	0	0	0	0	0	0	0	root	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	92	ec091	sound	457	1078	0	0	0	0	0	0	0	0	0	0	independent	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	92	ec091	sound	457	1078	0	0	0	0	0	0	0	0	0	0	direct	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 0)
+public/eclist	cold	93	ec092	sound	157	778	0	0	0	0	0	0	0	0	0	0	guarded	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	93	ec092	sound	157	778	0	0	0	0	0	0	0	0	0	0	source-full	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	93	ec092	sound	157	778	0	0	0	0	0	0	0	0	0	0	root	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	93	ec092	sound	464	1085	0	0	0	0	0	0	0	0	0	0	independent	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	93	ec092	sound	464	1085	0	0	0	0	0	0	0	0	0	0	direct	index	0	0	1	256	0	0	0	2	0	0	0	0	0	0	(at x0 1)
+public/eclist	cold	94	ec093	sound	834	1668	0	0	0	0	0	0	0	0	0	0	guarded	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	94	ec093	sound	834	1668	0	0	0	0	0	0	0	0	0	0	source-full	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	94	ec093	sound	834	1668	0	0	0	0	0	0	0	0	0	0	root	index	280	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	94	ec093	sound	1413	2247	103	0	0	0	0	0	0	4	8	96	independent	index	280	0	2	417	3	0	0	4	0	1	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	94	ec093	sound	1413	2247	103	0	0	0	0	0	0	4	8	96	direct	index	280	0	2	417	3	0	0	4	0	1	0	0	0	0	(at x0 (+ 1 1))
+public/eclist	cold	95	ec094	sound	380	1834	0	0	0	0	0	0	0	0	0	0	guarded	index	25	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	95	ec094	sound	380	1834	0	0	0	0	0	0	0	0	0	0	source-full	index	25	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	95	ec094	sound	380	1834	0	0	0	0	0	0	0	0	0	0	root	index	25	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	95	ec094	sound	992	2446	6	0	0	0	0	0	0	0	0	0	independent	index	224	0	1	334	2	0	0	2	0	1	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	95	ec094	sound	992	2446	6	0	0	0	0	0	0	0	0	0	direct	index	224	0	1	334	2	0	0	2	0	1	0	0	0	0	(at x0 (+ 0 3))
+public/eclist	cold	96	ec095	sound	918	1754	0	0	0	0	0	0	0	0	0	0	guarded	index	305	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	96	ec095	sound	918	1754	0	0	0	0	0	0	0	0	0	0	source-full	index	305	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	96	ec095	sound	918	1754	0	0	0	0	0	0	0	0	0	0	root	index	305	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	96	ec095	sound	1107	1943	7	0	0	0	0	0	0	0	0	0	independent	index	161	0	1	434	3	0	0	4	0	1	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	96	ec095	sound	1107	1943	7	0	0	0	0	0	0	0	0	0	direct	index	161	0	1	434	3	0	0	4	0	1	0	0	0	0	(at x0 (+ 1 3))
+public/eclist	cold	97	ec096	underdetermined	6285	6285	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	97	ec096	underdetermined	6285	6285	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	97	ec096	underdetermined	6285	6285	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	97	ec096	underdetermined	6292	6292	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	97	ec096	underdetermined	6292	6292	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	98	ec097	sound	105	2585	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	98	ec097	sound	105	2585	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	98	ec097	sound	105	2585	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	98	ec097	sound	116	2596	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	98	ec097	sound	116	2596	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(< 0 1)
+public/eclist	cold	99	ec098	underdetermined	6861	6861	0	0	0	0	0	0	0	0	0	0	guarded	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	99	ec098	underdetermined	6861	6861	0	0	0	0	0	0	0	0	0	0	source-full	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	99	ec098	underdetermined	6861	6861	0	0	0	0	0	0	0	0	0	0	root	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	99	ec098	underdetermined	6872	6872	0	0	0	0	0	0	0	0	0	0	independent	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	99	ec098	underdetermined	6872	6872	0	0	0	0	0	0	0	0	0	0	direct	nil	5050	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6372	6372	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6372	6372	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6372	6372	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6379	6379	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	100	ec099	underdetermined	6379	6379	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6305	6305	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6305	6305	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6305	6305	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6310	6310	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	101	ec100	underdetermined	6310	6310	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6820	6820	0	0	0	0	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6820	6820	0	0	0	0	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6820	6820	0	0	0	0	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6827	6827	0	0	0	0	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	102	ec101	underdetermined	6827	6827	0	0	0	0	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	103	ec102	impostor	1209	2258	0	0	0	0	0	0	0	0	0	0	guarded	leaf	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	103	ec102	impostor	1209	2258	0	0	0	0	0	0	0	0	0	0	source-full	leaf	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	103	ec102	impostor	1209	2258	0	0	0	0	0	0	0	0	0	0	root	leaf	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	103	ec102	impostor	1216	2265	0	0	0	0	0	0	0	0	0	0	independent	leaf	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	103	ec102	impostor	1216	2265	0	0	0	0	0	0	0	0	0	0	direct	leaf	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(< (length x0) (at x0 0))
+public/eclist	cold	104	ec103	underdetermined	6254	6254	38	11	11	38	0	0	0	0	0	0	guarded	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	104	ec103	underdetermined	6254	6254	38	11	11	38	0	0	0	0	0	0	source-full	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	104	ec103	underdetermined	6254	6254	38	11	11	38	0	0	0	0	0	0	root	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	104	ec103	underdetermined	6267	6267	38	11	11	38	0	0	0	0	0	0	independent	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	104	ec103	underdetermined	6267	6267	38	11	11	38	0	0	0	0	0	0	direct	nil	4720	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7093	7093	0	0	0	0	0	0	0	0	0	0	guarded	nil	5054	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7093	7093	0	0	0	0	0	0	0	0	0	0	source-full	nil	5054	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7093	7093	0	0	0	0	0	0	0	0	0	0	root	nil	5054	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7105	7105	0	0	0	0	0	0	0	0	0	0	independent	nil	5054	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	105	ec104	underdetermined	7105	7105	0	0	0	0	0	0	0	0	0	0	direct	nil	5054	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15772	0	0	0	60	60	1182	59	118	2274	guarded	nil	1878460	0	1	260033	492	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15772	0	0	0	60	60	1182	59	118	2274	source-full	nil	1878453	0	1	260040	492	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15772	0	0	0	60	60	1182	59	118	2274	root	nil	1878448	0	1	260045	492	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15772	0	0	0	60	60	1182	59	118	2274	independent	nil	1878409	0	1	260025	492	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	106	ec105	unsolved	3000000	3000000	15772	0	0	0	60	60	1182	59	118	2274	direct	nil	1878397	0	1	260037	492	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	107	ec106	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	107	ec106	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	107	ec106	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	107	ec106	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	107	ec106	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	108	ec107	sound	2685399	2710223	22993	0	0	0	360	360	3744	59	118	1309	guarded	aligned	1640316	0	1	385496	902	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	108	ec107	sound	2685407	2710231	22993	0	0	0	360	360	3744	59	118	1309	source-full	aligned	1640317	0	1	385503	902	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	108	ec107	sound	2685413	2710237	22993	0	0	0	360	360	3744	59	118	1309	root	aligned	1640319	0	1	385507	902	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	108	ec107	sound	2685447	2710271	22993	0	0	0	360	360	3744	59	118	1309	independent	aligned	1640306	0	1	385501	902	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	108	ec107	sound	2685459	2710283	22993	0	0	0	360	360	3744	59	118	1309	direct	aligned	1640306	0	1	385513	902	0	0	6	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< (mod (at x0 v0) (+ 1 1)) 1))))
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	35010	0	0	0	511	511	5414	620	1240	13520	guarded	nil	1964374	0	1	348294	1103	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	35010	0	0	0	511	511	5414	620	1240	13520	source-full	nil	1964371	0	1	348297	1103	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	35010	0	0	0	511	511	5414	620	1240	13520	root	nil	1964369	0	1	348299	1103	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	35010	0	0	0	511	511	5414	620	1240	13520	independent	nil	1964344	0	1	348289	1103	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	109	ec108	unsolved	3000000	3000000	35010	0	0	0	511	511	5414	620	1240	13520	direct	nil	1964339	0	1	348294	1103	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105291	17026	17026	98548	478	478	6743	0	0	0	guarded	nil	2026657	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105291	17026	17026	98548	478	478	6743	0	0	0	source-full	nil	2026657	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105291	17026	17026	98548	478	478	6743	0	0	0	root	nil	2026657	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105285	17025	17025	98542	478	478	6743	0	0	0	independent	nil	2026627	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	110	ec109	unsolved	3000000	3000000	105285	17025	17025	98542	478	478	6743	0	0	0	direct	nil	2026627	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32913	0	0	0	600	600	5767	61	122	995	guarded	nil	1724820	0	1	539259	1888	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32913	0	0	0	600	600	5767	61	122	995	source-full	nil	1724820	0	1	539262	1888	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32913	0	0	0	600	600	5767	61	122	995	root	nil	1724820	0	1	539265	1888	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32913	0	0	0	600	600	5767	61	122	995	independent	nil	1724804	0	1	539255	1888	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	111	ec110	unsolved	3000000	3000000	32913	0	0	0	600	600	5767	61	122	995	direct	nil	1724804	0	1	539260	1888	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	112	ec111	sound	2390980	2395798	28312	0	0	0	0	0	0	43	86	1342	guarded	fold	857991	231	2	603414	1138	1	1	10	0	1	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	112	ec111	sound	569938	579768	6475	0	0	0	0	0	0	63	126	2267	source-full	fold	266242	1048	2	89662	202	1	1	11	0	1	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	112	ec111	sound	569968	579798	6475	0	0	0	0	0	0	63	126	2267	root	fold	266254	1048	2	89680	202	1	1	11	0	1	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	112	ec111	sound	2437635	2442453	28525	0	0	0	0	0	0	43	86	1342	independent	fold	857967	231	3	650010	1162	1	1	21	1	1	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	112	ec111	sound	694443	704273	7478	0	0	0	0	0	0	63	126	2267	direct	fold	299740	1048	3	167386	259	1	1	22	1	1	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	34064	0	0	0	0	0	0	118	236	2060	guarded	leaf	1565066	0	2	726353	2021	0	0	12	0	2	0	0	0	0	none
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	26233	0	0	0	0	0	0	63	126	1117	source-full	leaf	1647454	0	2	633666	1386	0	0	16	0	1	0	0	0	0	none
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	26233	0	0	0	0	0	0	63	126	1117	root	leaf	1647443	0	2	633677	1386	0	0	16	0	1	0	0	0	0	none
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	33964	0	0	0	0	0	0	118	236	2060	independent	leaf	1547352	0	3	743999	2020	0	0	23	1	2	0	0	0	0	none
+public/eclist	cold	113	ec112	unsolved	3000000	3000000	25789	0	0	0	0	0	0	63	126	1117	direct	leaf	1623830	0	3	657222	1367	0	0	27	1	1	0	0	0	0	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	33057	0	0	0	0	0	0	63	126	1573	guarded	nil	1627154	0	2	669834	1632	0	0	11	0	1	0	0	0	0	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	26655	0	0	0	0	0	0	63	126	1573	source-full	nil	1694274	0	2	602492	1130	0	0	15	0	1	0	0	0	0	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	26655	0	0	0	0	0	0	63	126	1573	root	nil	1694263	0	2	602503	1130	0	0	15	0	1	0	0	0	0	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	32896	0	0	0	0	0	0	63	126	1573	independent	nil	1601912	0	3	694973	1633	0	0	22	1	1	0	0	0	0	none
+public/eclist	cold	114	ec113	unsolved	3000000	3000000	26508	0	0	0	0	0	0	63	126	1573	direct	nil	1669242	0	3	627643	1132	0	0	26	1	1	0	0	0	0	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	37626	0	0	0	0	0	0	88	176	2369	guarded	nil	1519977	0	2	757233	1752	0	0	11	0	2	0	0	0	0	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	34207	0	0	0	0	0	0	91	182	2433	source-full	nil	1522187	0	2	754959	1258	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	34207	0	0	0	0	0	0	91	182	2433	root	nil	1522179	0	2	754967	1258	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	36495	0	0	0	0	0	0	63	126	1803	independent	nil	1499878	0	3	787895	1732	0	0	22	1	1	0	0	0	0	none
+public/eclist	cold	115	ec114	unsolved	3000000	3000000	33056	0	0	0	0	0	0	63	126	1803	direct	nil	1499878	0	3	784875	1240	0	0	26	1	1	0	0	0	0	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	37902	9631	9631	23582	0	0	0	16	32	432	guarded	nil	2018586	0	2	273907	490	0	0	7	0	1	0	0	0	0	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	41344	9631	9631	23582	0	0	0	16	32	432	source-full	nil	1970578	0	2	321915	446	0	0	11	0	1	0	0	0	0	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	41344	9631	9631	23582	0	0	0	16	32	432	root	nil	1970561	0	2	321932	446	0	0	11	0	1	0	0	0	0	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	38280	9631	9631	23582	0	0	0	16	32	432	independent	nil	1884007	0	3	408372	536	0	0	18	1	1	0	0	0	0	none
+public/eclist	cold	116	ec115	unsolved	3000000	3000000	41722	9631	9631	23582	0	0	0	16	32	432	direct	nil	1835981	0	3	456398	492	0	0	22	1	1	0	0	0	0	none
+public/eclist	cold	117	ec116	impostor	878335	880042	35280	0	0	0	0	0	0	1101	2202	30884	guarded	leaf	581379	0	2	82964	279	0	0	7	0	1	0	0	0	0	(/ (at x0 (/ (length x0) (+ 1 1))) (length x0))
+public/eclist	cold	117	ec116	sound	319290	323531	1477	0	0	0	0	0	0	8	16	190	source-full	fold	149384	1048	2	30469	92	1	1	10	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+public/eclist	cold	117	ec116	sound	319313	323554	1477	0	0	0	0	0	0	8	16	190	root	fold	149384	1048	2	30485	92	1	1	10	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+public/eclist	cold	117	ec116	impostor	548162	574729	6412	0	0	0	0	0	0	65	130	1665	independent	index	189464	0	3	211499	313	0	0	18	0	2	0	0	0	0	(at x0 (fold 0 (lambda (v0 v1) v1) (where (length x0) (lambda (v0) (if (< (at x0 v0) v0) (< 0 v0) (< v0 1))))))
+public/eclist	cold	117	ec116	sound	411528	415769	1963	0	0	0	0	0	0	8	16	190	direct	fold	149384	1048	3	122602	134	1	1	21	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v1 v0)) x0)
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	31170	0	0	0	0	0	0	63	126	1082	guarded	leaf	1631690	0	2	625958	1997	0	0	12	0	1	0	0	0	0	none
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	23102	0	0	0	0	0	0	118	236	2423	source-full	leaf	1557296	0	2	702385	1245	0	0	16	0	2	0	0	0	0	none
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	23102	0	0	0	0	0	0	118	236	2423	root	leaf	1557288	0	2	702393	1245	0	0	16	0	2	0	0	0	0	none
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	30623	0	0	0	0	0	0	63	126	1082	independent	leaf	1555676	0	3	701907	1965	0	0	23	1	1	0	0	0	0	none
+public/eclist	cold	118	ec117	unsolved	3000000	3000000	21409	0	0	0	0	0	0	118	236	2423	direct	leaf	1506847	0	3	759342	1165	0	0	27	1	2	0	0	0	0	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	29503	0	0	0	0	0	0	116	232	3394	guarded	nil	1692246	0	2	551048	1344	0	0	11	0	2	0	0	0	0	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	29855	0	0	0	0	0	0	116	232	3394	source-full	nil	1677548	0	2	566256	1200	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	29855	0	0	0	0	0	0	116	232	3394	root	nil	1677537	0	2	566267	1200	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	25939	0	0	0	0	0	0	26	52	773	independent	nil	1590138	0	3	656194	1360	0	0	22	1	1	0	0	0	0	none
+public/eclist	cold	119	ec118	unsolved	3000000	3000000	27084	0	0	0	0	0	0	8	16	197	direct	nil	1577905	0	3	678981	1250	0	0	26	1	0	0	0	0	0	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	41656	0	0	0	0	0	0	118	236	4132	guarded	nil	1226156	0	2	812252	1494	0	0	10	0	2	0	0	0	0	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	41229	0	0	0	0	0	0	118	236	4132	source-full	nil	1128226	0	2	946927	1353	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	41228	0	0	0	0	0	0	118	236	4132	root	nil	1128226	0	2	946935	1353	0	0	15	0	2	0	0	0	0	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	39803	0	0	0	0	0	0	118	236	4132	independent	nil	1183969	0	3	872080	1449	0	0	21	1	2	0	0	0	0	none
+public/eclist	cold	120	ec119	unsolved	3000000	3000000	35280	0	0	0	0	0	0	118	236	4132	direct	nil	1196180	0	3	859549	1216	0	0	25	1	2	0	0	0	0	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	26704	0	0	0	0	0	0	63	126	2557	guarded	nil	1688588	0	2	506958	938	0	0	10	0	1	0	0	0	0	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	27466	0	0	0	0	0	0	58	116	2312	source-full	nil	1684806	0	2	510985	847	0	0	14	0	1	0	0	0	0	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	27466	0	0	0	0	0	0	58	116	2312	root	nil	1684795	0	2	510996	847	0	0	14	0	1	0	0	0	0	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	24901	0	0	0	0	0	0	39	78	1302	independent	nil	1652320	0	3	544380	936	0	0	21	1	1	0	0	0	0	none
+public/eclist	cold	121	ec120	unsolved	3000000	3000000	26580	0	0	0	0	0	0	37	74	1252	direct	nil	1648332	0	3	548418	864	0	0	25	1	1	0	0	0	0	none
+public/eclist	cold	122	ec121	sound	1552	2600	0	0	0	0	0	0	0	0	0	0	guarded	index	441	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	122	ec121	sound	1552	2600	0	0	0	0	0	0	0	0	0	0	source-full	index	441	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	122	ec121	sound	1552	2600	0	0	0	0	0	0	0	0	0	0	root	index	441	0	0	0	0	0	0	0	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	122	ec121	sound	2244	3292	13	0	0	0	0	0	0	0	0	0	independent	index	468	0	1	568	4	0	0	5	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	122	ec121	sound	2244	3292	13	0	0	0	0	0	0	0	0	0	direct	index	468	0	1	568	4	0	0	5	0	0	0	0	0	0	(at x0 (+ (length x0) -1))
+public/eclist	cold	123	ec122	sound	90	710	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	123	ec122	sound	90	710	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	123	ec122	sound	90	710	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	123	ec122	sound	100	720	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	123	ec122	sound	100	720	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length x0)
+public/eclist	cold	124	ec123	sound	1283951	1287954	16144	0	0	0	0	0	0	43	86	666	guarded	fold	548607	231	2	306072	1104	1	1	11	0	1	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	124	ec123	sound	459472	467673	4013	0	0	0	0	0	0	8	16	98	source-full	fold	213336	1048	2	60931	325	1	1	12	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	124	ec123	sound	459509	467710	4013	0	0	0	0	0	0	8	16	98	root	fold	213345	1048	2	60949	325	1	1	12	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	124	ec123	sound	1343125	1347128	17333	0	0	0	0	0	0	43	86	666	independent	fold	548591	231	3	365183	1166	1	1	22	1	1	0	0	0	0	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	124	ec123	sound	557026	565227	4228	0	0	0	0	0	0	8	16	98	direct	fold	244525	1048	3	108225	337	1	1	23	1	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+public/eclist	cold	125	ec124	unsolved	3000000	3000000	30902	0	0	0	0	0	0	65	130	1360	guarded	nil	1540930	0	2	575237	1817	0	0	12	0	1	0	0	0	0	none
+public/eclist	cold	125	ec124	sound	670821	675036	5087	0	0	0	0	0	0	8	16	116	source-full	fold	353620	1048	2	94193	424	1	1	12	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+public/eclist	cold	125	ec124	sound	670851	675066	5087	0	0	0	0	0	0	8	16	116	root	fold	353635	1048	2	94208	424	1	1	12	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+public/eclist	cold	125	ec124	unsolved	3000000	3000000	28867	0	0	0	0	0	0	65	130	1360	independent	nil	1480477	0	3	711646	1696	0	0	23	1	1	0	0	0	0	none
+public/eclist	cold	125	ec124	sound	834154	838369	5294	0	0	0	0	0	0	8	16	116	direct	fold	355758	1048	3	175794	445	1	1	23	0	0	0	0	0	0	(fold (at x0 0) (lambda (v0 v1) (if (< v0 v1) v0 v1)) x0)
+public/eclist	cold	126	ec125	sound	724	2585	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	126	ec125	sound	724	2585	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	126	ec125	sound	724	2585	0	0	0	0	0	0	0	0	0	0	root	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	126	ec125	sound	745	2606	0	0	0	0	0	0	0	0	0	0	independent	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	126	ec125	sound	745	2606	0	0	0	0	0	0	0	0	0	0	direct	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	127	ec126	sound	22096	25826	336	1	1	119	0	0	0	5	15	133	guarded	scan	10399	0	1	1445	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	127	ec126	sound	22103	25833	336	1	1	119	0	0	0	5	15	133	source-full	scan	10399	0	1	1452	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	127	ec126	sound	22106	25836	336	1	1	119	0	0	0	5	15	133	root	scan	10399	0	1	1455	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	127	ec126	sound	22136	25866	336	1	1	119	0	0	0	5	15	133	independent	scan	10399	0	1	1445	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	127	ec126	sound	22146	25876	336	1	1	119	0	0	0	5	15	133	direct	scan	10399	0	1	1455	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (mod v1 (+ 1 1))) x0)
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	342329	374057	1412	0	0	0	0	0	0	5	15	138	guarded	tabulate	212193	0	1	17035	104	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	342343	374071	1412	0	0	0	0	0	0	5	15	138	source-full	tabulate	212200	0	1	17042	104	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	342347	374075	1412	0	0	0	0	0	0	5	15	138	root	tabulate	212202	0	1	17044	104	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	342395	374123	1412	0	0	0	0	0	0	5	15	138	independent	tabulate	212224	0	1	17035	104	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	128	ec127	underdetermined-with-a-fit	342413	374141	1412	0	0	0	0	0	0	5	15	138	direct	tabulate	212233	0	1	17044	104	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 0) (+ 1 (+ 1 1)))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	751512	808039	910	0	0	0	0	0	0	5	15	124	guarded	tabulate	474390	0	1	10927	94	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	751517	808044	910	0	0	0	0	0	0	5	15	124	source-full	tabulate	474390	0	1	10932	94	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	751519	808046	910	0	0	0	0	0	0	5	15	124	root	tabulate	474390	0	1	10934	94	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	751539	808066	910	0	0	0	0	0	0	5	15	124	independent	tabulate	474390	0	1	10927	94	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	129	ec128	underdetermined-with-a-fit	751546	808073	910	0	0	0	0	0	0	5	15	124	direct	tabulate	474390	0	1	10934	94	0	0	3	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (mod (try (at x0 (+ v0 (/ 1 (length x0)))) 2) (+ 1 (+ 1 (+ 1 1))))))
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	guarded	nil	1510040	0	1	200218	689	0	0	5	0	0	0	0	0	0	none
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	source-full	nil	1510040	0	1	200233	689	0	0	5	0	0	0	0	0	0	none
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	root	nil	1510040	0	1	200224	689	0	0	5	0	0	0	0	0	0	none
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	independent	nil	1510040	0	1	200218	689	0	0	5	0	0	0	0	0	0	none
+public/eclist	cold	130	ec129	unsolved	3000000	3000000	14789	0	0	0	0	0	0	5	15	189	direct	nil	1510040	0	1	200224	689	0	0	5	0	0	0	0	0	0	none
+public/eclist	cold	131	ec130	sound	596	2545	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	131	ec130	sound	596	2545	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	131	ec130	sound	596	2545	0	0	0	0	0	0	0	0	0	0	root	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	131	ec130	sound	621	2570	0	0	0	0	0	0	0	0	0	0	independent	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	131	ec130	sound	621	2570	0	0	0	0	0	0	0	0	0	0	direct	tabulate	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) 0))
+public/eclist	cold	132	ec131	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	132	ec131	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	132	ec131	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	132	ec131	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	132	ec131	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	133	ec132	sound	458	5471	0	0	0	0	0	0	0	0	0	0	guarded	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	133	ec132	sound	458	5471	0	0	0	0	0	0	0	0	0	0	source-full	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	133	ec132	sound	458	5471	0	0	0	0	0	0	0	0	0	0	root	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	133	ec132	sound	471	5484	0	0	0	0	0	0	0	0	0	0	independent	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	133	ec132	sound	471	5484	0	0	0	0	0	0	0	0	0	0	direct	leaf	10	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (+ (at x0 v0) (at x0 v0))))
+public/eclist	cold	134	ec133	sound	3174	6069	116	1	1	116	0	0	0	0	0	0	guarded	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	134	ec133	sound	3174	6069	116	1	1	116	0	0	0	0	0	0	source-full	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	134	ec133	sound	3174	6069	116	1	1	116	0	0	0	0	0	0	root	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	134	ec133	sound	3205	6100	116	1	1	116	0	0	0	0	0	0	independent	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	134	ec133	sound	3205	6100	116	1	1	116	0	0	0	0	0	0	direct	scan	106	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 3)) x0)
+public/eclist	cold	135	ec134	sound	2193	4694	84	1	1	84	0	0	0	0	0	0	guarded	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	135	ec134	sound	2193	4694	84	1	1	84	0	0	0	0	0	0	source-full	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	135	ec134	sound	2193	4694	84	1	1	84	0	0	0	0	0	0	root	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	135	ec134	sound	2227	4728	84	1	1	84	0	0	0	0	0	0	independent	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	135	ec134	sound	2227	4728	84	1	1	84	0	0	0	0	0	0	direct	scan	165	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 4)) x0)
+public/eclist	cold	136	ec135	sound	3097	5780	104	1	1	104	0	0	0	0	0	0	guarded	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	136	ec135	sound	3097	5780	104	1	1	104	0	0	0	0	0	0	source-full	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	136	ec135	sound	3097	5780	104	1	1	104	0	0	0	0	0	0	root	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	136	ec135	sound	3128	5811	104	1	1	104	0	0	0	0	0	0	independent	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	136	ec135	sound	3128	5811	104	1	1	104	0	0	0	0	0	0	direct	scan	185	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 5)) x0)
+public/eclist	cold	137	ec136	sound	2156930	2184995	35434	0	0	0	702	702	8428	4	8	60	guarded	aligned	1211008	351	1	484238	1155	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	137	ec136	sound	2156941	2185006	35434	0	0	0	702	702	8428	4	8	60	source-full	aligned	1211008	351	1	484249	1155	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	137	ec136	sound	2156946	2185011	35434	0	0	0	702	702	8428	4	8	60	root	aligned	1211008	351	1	484254	1155	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	137	ec136	sound	2157737	2185802	35434	0	0	0	702	702	8428	4	8	60	independent	aligned	1211001	351	2	484537	1155	1	1	8	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	137	ec136	sound	2157753	2185818	35434	0	0	0	702	702	8428	4	8	60	direct	aligned	1211001	351	2	484553	1155	1	1	8	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	138	ec137	sound	2392	5090	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	737	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	138	ec137	sound	2392	5090	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	737	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	138	ec137	sound	2392	5090	0	0	0	0	0	0	0	0	0	0	root	tabulate	737	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	138	ec137	sound	2935	5633	0	0	0	0	0	0	0	0	0	0	independent	tabulate	737	0	1	359	0	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	138	ec137	sound	2935	5633	0	0	0	0	0	0	0	0	0	0	direct	tabulate	737	0	1	359	0	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	139	ec138	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	139	ec138	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	139	ec138	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	139	ec138	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	139	ec138	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	140	ec139	sound	1688	4368	70	1	1	70	0	0	0	0	0	0	guarded	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	140	ec139	sound	1688	4368	70	1	1	70	0	0	0	0	0	0	source-full	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	140	ec139	sound	1688	4368	70	1	1	70	0	0	0	0	0	0	root	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	140	ec139	sound	1728	4408	70	1	1	70	0	0	0	0	0	0	independent	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	140	ec139	sound	1728	4408	70	1	1	70	0	0	0	0	0	0	direct	scan	45	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 v1)) x0)
+public/eclist	cold	141	ec140	sound	23872	30661	332	1	1	140	0	0	0	5	15	120	guarded	scan	12160	0	1	1494	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	141	ec140	sound	23880	30669	332	1	1	140	0	0	0	5	15	120	source-full	scan	12160	0	1	1502	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	141	ec140	sound	23883	30672	332	1	1	140	0	0	0	5	15	120	root	scan	12160	0	1	1505	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	141	ec140	sound	23909	30698	332	1	1	140	0	0	0	5	15	120	independent	scan	12160	0	1	1494	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	141	ec140	sound	23920	30709	332	1	1	140	0	0	0	5	15	120	direct	scan	12160	0	1	1505	9	0	0	1	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 v1))) x0)
+public/eclist	cold	142	ec141	sound	236279	253276	1665	1	1	116	0	0	0	5	15	182	guarded	scan	141870	0	1	16908	81	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	142	ec141	sound	236295	253292	1665	1	1	116	0	0	0	5	15	182	source-full	scan	141870	0	1	16916	81	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	142	ec141	sound	236308	253305	1665	1	1	116	0	0	0	5	15	182	root	scan	141870	0	1	16922	81	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	142	ec141	sound	236355	253352	1665	1	1	116	0	0	0	5	15	182	independent	scan	141870	0	1	16908	81	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	142	ec141	sound	236384	253381	1665	1	1	116	0	0	0	5	15	182	direct	scan	141870	0	1	16922	81	0	0	3	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 (* v1 (* v1 v1)))) x0)
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	14210	0	0	0	0	0	0	6	18	120	guarded	nil	1922419	0	1	283637	947	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	14209	0	0	0	0	0	0	6	18	120	source-full	nil	1922414	0	1	283642	947	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	14208	0	0	0	0	0	0	6	18	120	root	nil	1922412	0	1	283644	947	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	14202	0	0	0	0	0	0	6	18	120	independent	nil	1922404	0	1	283629	947	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	143	ec142	unsolved	3000000	3000000	14200	0	0	0	0	0	0	6	18	120	direct	nil	1922404	0	1	283636	947	0	0	5	0	1	0	0	0	0	none
+public/eclist	cold	144	ec143	sound	404774	412736	3104	0	0	0	0	0	0	23	69	472	guarded	tabulate	287638	0	4	45078	267	0	0	11	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	144	ec143	sound	384700	392662	2222	0	0	0	0	0	0	23	69	472	source-full	tabulate	275414	280	4	39053	111	1	1	14	0	3	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	144	ec143	sound	389003	396965	2216	0	0	0	0	0	0	24	72	496	root	tabulate	285294	0	4	36810	122	0	0	16	0	4	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	144	ec143	sound	446567	454529	3912	0	0	0	0	0	0	29	87	591	independent	tabulate	299105	1139	9	78828	305	2	2	29	0	6	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	144	ec143	sound	460885	468847	3019	0	0	0	0	0	0	29	87	591	direct	tabulate	299386	1139	9	70946	183	2	2	35	0	6	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 v0))))
+public/eclist	cold	145	ec144	sound	426511	434899	2954	0	0	0	0	0	0	28	84	992	guarded	tabulate	298374	0	5	40377	126	0	0	9	0	4	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	145	ec144	sound	412199	420587	3153	0	0	0	0	0	0	29	87	1046	source-full	tabulate	297430	0	5	49741	103	0	0	13	0	5	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	145	ec144	sound	403596	411984	2892	0	0	0	0	0	0	29	87	1046	root	tabulate	290855	0	5	47233	100	0	0	16	0	5	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	145	ec144	sound	105395	113783	914	0	0	0	0	0	0	10	30	340	independent	tabulate	67533	675	3	17861	36	1	1	9	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	145	ec144	sound	105434	113822	879	0	0	0	0	0	0	10	30	340	direct	tabulate	67553	675	3	17880	31	1	1	12	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 1))))
+public/eclist	cold	146	ec145	sound	111528	121721	496	0	0	0	0	0	0	10	30	296	guarded	tabulate	75604	0	2	3579	19	0	0	2	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	146	ec145	sound	116454	126647	566	0	0	0	0	0	0	10	30	296	source-full	tabulate	78056	0	2	6051	24	0	0	4	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	146	ec145	sound	119759	129952	645	0	0	0	0	0	0	10	30	296	root	tabulate	79709	0	2	7703	27	0	0	6	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	146	ec145	sound	188359	198552	925	0	0	0	0	0	0	11	33	338	independent	tabulate	127264	0	3	25910	49	0	0	13	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	146	ec145	sound	188380	198573	844	0	0	0	0	0	0	11	33	338	direct	tabulate	124919	0	3	29047	42	0	0	17	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (at x0 (if (< 0 v0) (- v0 1) (+ 1 1)))))
+public/eclist	cold	147	ec146	sound	544866	566510	5724	0	0	0	0	0	0	22	66	845	guarded	tabulate	339921	0	4	84525	248	0	0	10	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	147	ec146	sound	549066	570710	4884	0	0	0	0	0	0	22	66	845	source-full	tabulate	342105	0	4	79441	185	0	0	15	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	147	ec146	sound	549701	571345	4762	0	0	0	0	0	0	22	66	845	root	tabulate	342105	0	4	73950	177	0	0	18	0	2	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	147	ec146	sound	589544	611188	5494	0	0	0	0	0	0	23	69	905	independent	tabulate	330693	0	7	146111	254	0	0	35	0	6	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	147	ec146	sound	594463	616107	4746	0	0	0	0	0	0	22	66	845	direct	tabulate	330227	0	7	139428	193	0	0	44	1	4	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ v0 3)))))
+public/eclist	cold	148	ec147	sound	577269	588519	4528	0	0	0	0	0	0	20	60	540	guarded	tabulate	369463	0	4	74400	284	0	0	12	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	148	ec147	sound	580125	591375	3615	0	0	0	0	0	0	20	60	540	source-full	tabulate	374114	0	4	68115	213	0	0	17	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	148	ec147	sound	595910	607160	3570	0	0	0	0	0	0	20	60	540	root	tabulate	392175	0	4	65314	210	0	0	20	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	148	ec147	sound	607534	618784	4909	0	0	0	0	0	0	20	60	540	independent	tabulate	350550	0	7	131764	320	0	0	39	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	148	ec147	sound	628390	639640	3951	0	0	0	0	0	0	20	60	540	direct	tabulate	379507	0	7	122678	246	0	0	47	2	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) (at x0 (+ 1 3)))))
+public/eclist	cold	149	ec148	sound	316246	322341	2721	0	0	0	0	0	0	21	63	845	guarded	tabulate	226660	0	1	32142	129	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	149	ec148	sound	314898	320993	2346	0	0	0	0	0	0	17	51	677	source-full	tabulate	219258	0	1	38364	86	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	149	ec148	sound	316332	322427	2721	0	0	0	0	0	0	21	63	845	root	tabulate	226692	0	1	32196	129	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	149	ec148	sound	316358	322453	2721	0	0	0	0	0	0	21	63	845	independent	tabulate	226696	0	1	32156	129	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	149	ec148	sound	316444	322539	2721	0	0	0	0	0	0	21	63	845	direct	tabulate	226728	0	1	32210	129	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 0)))
+public/eclist	cold	150	ec149	sound	370116	376255	2669	0	0	0	0	0	0	18	54	697	guarded	tabulate	274206	0	1	35263	131	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	150	ec149	sound	370130	376269	2669	0	0	0	0	0	0	18	54	697	source-full	tabulate	274211	0	1	35272	131	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	150	ec149	sound	370136	376275	2669	0	0	0	0	0	0	18	54	697	root	tabulate	274213	0	1	35276	131	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	150	ec149	sound	370056	376195	2669	0	0	0	0	0	0	18	54	697	independent	tabulate	274177	0	1	35256	131	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	150	ec149	sound	370076	376215	2669	0	0	0	0	0	0	18	54	697	direct	tabulate	274185	0	1	35268	131	0	0	3	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 1)))
+public/eclist	cold	151	ec150	sound	214960	220255	864	0	0	0	0	0	0	5	15	105	guarded	tabulate	149780	0	1	12903	68	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	151	ec150	sound	214967	220262	864	0	0	0	0	0	0	5	15	105	source-full	tabulate	149780	0	1	12910	68	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	151	ec150	sound	214970	220265	864	0	0	0	0	0	0	5	15	105	root	tabulate	149780	0	1	12913	68	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	151	ec150	sound	214981	220276	864	0	0	0	0	0	0	5	15	105	independent	tabulate	149774	0	1	12903	68	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	151	ec150	sound	214991	220286	864	0	0	0	0	0	0	5	15	105	direct	tabulate	149774	0	1	12913	68	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 2)))
+public/eclist	cold	152	ec151	sound	318149	323837	996	0	0	0	0	0	0	5	15	120	guarded	tabulate	216676	0	1	16506	71	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	152	ec151	sound	318157	323845	996	0	0	0	0	0	0	5	15	120	source-full	tabulate	216676	0	1	16514	71	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	152	ec151	sound	318160	323848	996	0	0	0	0	0	0	5	15	120	root	tabulate	216676	0	1	16517	71	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	152	ec151	sound	318114	323802	996	0	0	0	0	0	0	5	15	120	independent	tabulate	216670	0	1	16506	71	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	152	ec151	sound	318125	323813	996	0	0	0	0	0	0	5	15	120	direct	tabulate	216670	0	1	16517	71	0	0	3	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 3)))
+public/eclist	cold	153	ec152	sound	306858	313111	2637	0	0	0	0	0	0	11	33	174	guarded	tabulate	207366	0	2	46200	261	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	153	ec152	sound	306863	313116	2637	0	0	0	0	0	0	11	33	174	source-full	tabulate	207362	0	2	46209	261	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	153	ec152	sound	306866	313119	2637	0	0	0	0	0	0	11	33	174	root	tabulate	207360	0	2	46214	261	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	153	ec152	sound	306877	313130	2637	0	0	0	0	0	0	11	33	174	independent	tabulate	207356	0	2	46198	261	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	153	ec152	sound	306885	313138	2637	0	0	0	0	0	0	11	33	174	direct	tabulate	207350	0	2	46212	261	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 4)))
+public/eclist	cold	154	ec153	sound	318469	324553	782	391	391	782	0	0	0	0	0	0	guarded	tabulate	231110	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	154	ec153	sound	318469	324553	782	391	391	782	0	0	0	0	0	0	source-full	tabulate	231110	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	154	ec153	sound	318469	324553	782	391	391	782	0	0	0	0	0	0	root	tabulate	231110	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	154	ec153	sound	318490	324574	782	391	391	782	0	0	0	0	0	0	independent	tabulate	231104	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	154	ec153	sound	318490	324574	782	391	391	782	0	0	0	0	0	0	direct	tabulate	231104	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ (length x0) 1) (lambda (v0) (try (at x0 (- v0 1)) 5)))
+public/eclist	cold	155	ec154	sound	8129	10992	338	0	0	0	0	0	0	4	8	40	guarded	fold	2100	49	1	3504	26	1	1	2	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	155	ec154	sound	8133	10996	338	0	0	0	0	0	0	4	8	40	source-full	fold	2100	49	1	3508	26	1	1	2	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	155	ec154	sound	8136	10999	338	0	0	0	0	0	0	4	8	40	root	fold	2100	49	1	3511	26	1	1	2	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	155	ec154	sound	8136	10999	338	0	0	0	0	0	0	4	8	40	independent	fold	2100	49	1	3504	26	1	1	2	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	155	ec154	sound	8143	11006	338	0	0	0	0	0	0	4	8	40	direct	fold	2100	49	1	3511	26	1	1	2	0	0	0	0	0	0	(fold 1 (lambda (v0 v1) (* v0 v1)) x0)
+public/eclist	cold	156	ec155	sound	45010	46325	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	156	ec155	sound	45010	46325	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	156	ec155	sound	45010	46325	0	0	0	0	0	0	0	0	0	0	root	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	156	ec155	sound	45091	46406	0	0	0	0	0	0	0	0	0	0	independent	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	156	ec155	sound	45091	46406	0	0	0	0	0	0	0	0	0	0	direct	tabulate	38752	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate x0 (lambda (v0) v0))
+public/eclist	cold	157	ec156	sound	4159	11090	0	0	0	0	0	0	0	0	0	0	guarded	aligned	790	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	157	ec156	sound	4159	11090	0	0	0	0	0	0	0	0	0	0	source-full	aligned	790	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	157	ec156	sound	4159	11090	0	0	0	0	0	0	0	0	0	0	root	aligned	790	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	157	ec156	sound	5364	12295	126	0	0	0	0	0	0	5	15	120	independent	aligned	830	0	2	635	3	0	0	3	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	157	ec156	sound	5364	12295	126	0	0	0	0	0	0	5	15	120	direct	aligned	830	0	2	635	3	0	0	3	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	158	ec157	sound	48498	109522	556	0	0	0	6	6	80	10	30	280	guarded	aligned	35974	0	2	2874	19	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	158	ec157	sound	48760	109784	528	0	0	0	6	6	80	10	30	280	source-full	aligned	36105	0	2	3005	12	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	158	ec157	sound	48488	109512	520	0	0	0	6	6	80	10	30	280	root	aligned	35969	0	2	2869	10	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	158	ec157	sound	57763	118787	681	0	0	0	6	6	80	10	30	280	independent	aligned	40614	0	3	7314	39	0	0	9	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	158	ec157	sound	57753	118777	645	0	0	0	6	6	80	10	30	280	direct	aligned	40609	0	3	7309	30	0	0	9	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 1) (< v0 v0) (< 0 1)))))
+public/eclist	cold	159	ec158	sound	739469	755708	2586	0	0	0	54	54	698	11	33	346	guarded	tabulate	645771	0	2	24477	136	0	0	6	0	1	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/eclist	cold	159	ec158	sound	686773	703012	2304	0	0	0	54	54	698	11	33	346	source-full	tabulate	615008	0	2	20078	72	0	0	7	0	1	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/eclist	cold	159	ec158	sound	704706	720945	2433	0	0	0	54	54	698	12	36	370	root	tabulate	623094	0	2	29901	88	0	0	8	0	2	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 v0) (+ v0 1) v0))))
+public/eclist	cold	159	ec158	sound	393458	494177	2877	0	0	0	54	54	698	11	33	346	independent	aligned	278829	0	3	62362	180	0	0	14	0	2	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 (+ 1 1)) (< v0 v0) (< 0 1)))))
+public/eclist	cold	159	ec158	sound	377799	478518	2635	0	0	0	54	54	698	12	36	370	direct	aligned	264234	0	3	61724	122	0	0	16	0	3	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (if (= v0 (+ 1 1)) (< v0 v0) (< 0 1)))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	13724	0	0	0	308	308	3322	12	36	432	guarded	tabulate	2162175	0	2	178266	582	0	0	8	0	2	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	14839	0	0	0	308	308	3322	12	36	432	source-full	tabulate	2155914	0	2	181389	407	0	0	10	0	2	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	20403	0	0	0	308	308	3322	12	36	432	root	tabulate	2217009	0	2	356558	624	0	0	12	0	2	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	12561	0	0	0	120	120	1435	12	36	432	independent	tabulate	2009151	0	3	340957	653	0	0	17	0	3	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	160	ec159	sound	3000000	3030572	21809	0	0	0	55	55	721	12	36	432	direct	tabulate	1876332	0	3	582502	785	0	0	21	0	3	0	0	0	0	(tabulate (+ (length x0) -1) (lambda (v0) (at x0 (if (< 1 (- v0 1)) (+ v0 1) v0))))
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	46836	0	0	0	52	52	905	11	33	354	guarded	nil	1664252	0	2	765400	1884	0	0	9	0	1	0	0	0	0	none
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	45797	0	0	0	52	52	905	11	33	354	source-full	nil	1703254	0	2	711031	1565	0	0	11	0	1	0	0	0	0	none
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	53236	0	0	0	52	52	905	12	36	402	root	nil	1541591	0	2	943787	1800	0	0	12	0	2	0	0	0	0	none
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	41291	0	0	0	52	52	905	11	33	354	independent	nil	1348600	0	3	1300409	1737	0	0	20	0	2	0	0	0	0	none
+public/eclist	cold	161	ec160	unsolved	3000000	3000000	42708	0	0	0	52	52	905	12	36	402	direct	nil	1293209	0	3	1366306	1555	0	0	23	0	3	0	0	0	0	none
+public/eclist	cold	162	ec161	sound	3000000	3004915	28280	0	0	0	314	314	4942	59	118	2282	guarded	aligned	1864110	0	1	473532	759	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	162	ec161	sound	3000000	3004915	28280	0	0	0	314	314	4942	59	118	2282	source-full	aligned	1864101	0	1	473541	759	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	162	ec161	sound	3000000	3004915	28280	0	0	0	314	314	4942	59	118	2282	root	aligned	1864098	0	1	473544	759	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	162	ec161	sound	3000000	3004915	28280	0	0	0	314	314	4942	59	118	2282	independent	aligned	1864060	0	1	473523	758	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	162	ec161	sound	3000000	3004915	28280	0	0	0	314	314	4942	59	118	2282	direct	aligned	1864048	0	1	473535	758	0	0	5	0	1	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (at x0 0))))))
+public/eclist	cold	163	ec162	sound	2975021	3001156	28787	0	0	0	609	609	7801	4	8	83	guarded	aligned	1800663	351	1	461036	971	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	163	ec162	sound	2975033	3001168	28787	0	0	0	609	609	7801	4	8	83	source-full	aligned	1800669	351	1	461042	971	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	163	ec162	sound	2975039	3001174	28787	0	0	0	609	609	7801	4	8	83	root	aligned	1800672	351	1	461045	971	1	1	6	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	163	ec162	sound	2975063	3001198	28611	0	0	0	599	599	7625	4	8	83	independent	aligned	1798835	351	2	461375	971	1	1	8	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	163	ec162	sound	2975081	3001216	28611	0	0	0	599	599	7625	4	8	83	direct	aligned	1798844	351	2	461384	971	1	1	8	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 (mod (at x0 v0) (+ 1 1))))))
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	guarded	nil	2114158	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	source-full	nil	2114158	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	root	nil	2114158	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	independent	nil	2114124	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	164	ec163	unsolved	3000000	3000000	64657	15089	15089	58099	494	494	6558	0	0	0	direct	nil	2114124	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	guarded	nil	1943078	0	1	325549	893	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	source-full	nil	1943074	0	1	325553	893	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	root	nil	1943072	0	1	325555	893	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	independent	nil	1943038	0	1	325542	893	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	165	ec164	unsolved	3000000	3000000	28714	0	0	0	535	535	6467	329	658	8096	direct	nil	1943032	0	1	325548	893	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24617	0	0	0	506	506	5854	61	122	1476	guarded	nil	1854224	0	1	436126	994	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24617	0	0	0	506	506	5854	61	122	1476	source-full	nil	1854220	0	1	436130	994	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24617	0	0	0	506	506	5854	61	122	1476	root	nil	1854218	0	1	436132	994	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24617	0	0	0	506	506	5854	61	122	1476	independent	nil	1854190	0	1	436121	994	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	166	ec165	unsolved	3000000	3000000	24617	0	0	0	506	506	5854	61	122	1476	direct	nil	1854184	0	1	436127	994	0	0	6	0	1	0	0	0	0	none
+public/eclist	cold	167	ec166	sound	1714	5329	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	167	ec166	sound	1714	5329	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	167	ec166	sound	1714	5329	0	0	0	0	0	0	0	0	0	0	root	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	167	ec166	sound	3602	7217	0	0	0	0	0	0	0	0	0	0	independent	tabulate	1770	0	2	615	0	0	0	4	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	167	ec166	sound	3602	7217	0	0	0	0	0	0	0	0	0	0	direct	tabulate	1770	0	2	615	0	0	0	4	0	0	0	0	0	0	(tabulate (at x0 0) (lambda (v0) (at x0 1)))
+public/eclist	cold	168	ec167	sound	30	440	0	0	0	0	0	0	0	0	0	0	guarded	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	168	ec167	sound	30	440	0	0	0	0	0	0	0	0	0	0	source-full	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	168	ec167	sound	30	440	0	0	0	0	0	0	0	0	0	0	root	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	168	ec167	sound	52	462	0	0	0	0	0	0	0	0	0	0	independent	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	168	ec167	sound	52	462	0	0	0	0	0	0	0	0	0	0	direct	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	x0
+public/eclist	cold	169	ec168	sound	18100	25863	608	20	20	608	0	0	0	0	0	0	guarded	tabulate	11534	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	169	ec168	sound	18100	25863	608	20	20	608	0	0	0	0	0	0	source-full	tabulate	11534	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	169	ec168	sound	18100	25863	608	20	20	608	0	0	0	0	0	0	root	tabulate	11534	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	169	ec168	sound	20934	28697	97	4	4	72	0	0	0	0	0	0	independent	tabulate	10682	0	2	1486	6	0	0	7	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	169	ec168	sound	20934	28697	97	4	4	72	0	0	0	0	0	0	direct	tabulate	10682	0	2	1486	6	0	0	7	0	0	0	0	0	0	(tabulate (* (length x0) 2) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	17896	30123	208	0	0	0	0	0	0	6	18	78	guarded	tabulate	9424	0	1	2019	22	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	17896	30123	168	0	0	0	0	0	0	6	18	78	source-full	tabulate	9424	0	1	2019	12	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	17895	30122	151	0	0	0	0	0	0	6	18	78	root	tabulate	9130	0	1	2456	9	0	0	4	0	1	0	0	0	0	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	19805	32032	233	0	0	0	0	0	0	6	18	78	independent	tabulate	9636	0	2	3340	28	0	0	7	0	1	0	0	0	0	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	170	ec169	sound	19804	32031	169	0	0	0	0	0	0	6	18	78	direct	tabulate	9270	0	2	3777	15	0	0	9	0	1	0	0	0	0	(tabulate (* (length x0) 3) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	34026	52189	325	0	0	0	0	0	0	5	15	108	guarded	tabulate	19965	0	1	3488	19	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	34026	52189	283	0	0	0	0	0	0	5	15	108	source-full	tabulate	20069	0	1	3244	12	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	34025	52188	264	0	0	0	0	0	0	5	15	108	root	tabulate	19549	0	1	3903	10	0	0	4	0	1	0	0	0	0	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	37375	55538	365	0	0	0	0	0	0	5	15	108	independent	tabulate	20398	0	2	5381	25	0	0	7	0	1	0	0	0	0	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	171	ec170	sound	37346	55509	324	0	0	0	0	0	0	5	15	108	direct	tabulate	20094	0	2	5796	17	0	0	9	0	1	0	0	0	0	(tabulate (* (length x0) 4) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	41706	64263	394	0	0	0	0	0	0	5	15	105	guarded	tabulate	22086	0	1	4497	23	0	0	2	0	1	0	0	0	0	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	41706	64263	434	0	0	0	0	0	0	5	15	105	source-full	tabulate	19990	0	1	6793	20	0	0	4	0	1	0	0	0	0	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	41705	64262	380	0	0	0	0	0	0	5	15	105	root	tabulate	21556	0	1	5226	12	0	0	4	0	1	0	0	0	0	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	46391	68948	445	0	0	0	0	0	0	5	15	105	independent	tabulate	22945	0	2	6853	31	0	0	7	0	1	0	0	0	0	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	172	ec171	sound	46279	68836	600	0	0	0	0	0	0	5	15	105	direct	tabulate	20834	0	2	9452	24	0	0	10	0	1	0	0	0	0	(tabulate (* (length x0) 5) (lambda (v0) (at x0 (mod v0 (length x0)))))
+public/eclist	cold	173	ec172	sound	760271	1736296	8206	0	0	0	0	0	0	40	110	816	guarded	tabulate	391333	0	7	94062	625	0	0	20	0	1	0	0	0	0	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	173	ec172	sound	751913	1727938	6198	0	0	0	0	0	0	40	110	816	source-full	tabulate	397191	0	7	81172	418	0	0	27	0	1	0	0	0	0	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	173	ec172	sound	740961	1716986	7215	0	0	0	0	0	0	40	110	816	root	tabulate	382248	0	7	94707	465	0	0	32	0	1	0	0	0	0	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	173	ec172	sound	779170	1755195	9448	0	0	0	0	0	0	45	125	930	independent	tabulate	354945	1656	12	192960	685	1	1	50	0	5	0	0	0	0	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	173	ec172	sound	759503	1735528	8139	0	0	0	0	0	0	45	125	930	direct	tabulate	347630	945	12	188722	524	1	1	62	0	5	0	0	0	0	(tabulate (* (at x0 0) (- (length x0) 1)) (lambda (v0) (fold (at x0 (+ (mod v0 (- (length x0) 1)) 1)) (lambda (v1 v2) v1) (tabulate (/ v0 (- (length x0) 1)) (lambda (v2) v2)))))
+public/eclist	cold	174	ec173	sound	2287	5461	76	6	6	76	0	0	0	0	0	0	guarded	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	174	ec173	sound	2287	5461	76	6	6	76	0	0	0	0	0	0	source-full	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	174	ec173	sound	2287	5461	76	6	6	76	0	0	0	0	0	0	root	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	174	ec173	sound	3056	6230	76	6	6	76	0	0	0	0	0	0	independent	tabulate	700	0	1	429	0	0	0	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	174	ec173	sound	3056	6230	76	6	6	76	0	0	0	0	0	0	direct	tabulate	700	0	1	429	0	0	0	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 0)))
+public/eclist	cold	175	ec174	sound	2667	6300	128	7	7	128	0	0	0	0	0	0	guarded	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	175	ec174	sound	2667	6300	128	7	7	128	0	0	0	0	0	0	source-full	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	175	ec174	sound	2667	6300	128	7	7	128	0	0	0	0	0	0	root	tabulate	700	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	175	ec174	sound	5125	8758	128	7	7	128	0	0	0	0	0	0	independent	tabulate	2100	0	1	494	0	0	0	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	175	ec174	sound	5125	8758	128	7	7	128	0	0	0	0	0	0	direct	tabulate	2100	0	1	494	0	0	0	2	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 1)))
+public/eclist	cold	176	ec175	sound	11948	18012	484	26	26	313	0	0	0	5	15	135	guarded	tabulate	5879	0	1	810	4	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	176	ec175	sound	11948	18012	448	26	26	313	0	0	0	5	15	135	source-full	tabulate	5879	0	1	810	1	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	176	ec175	sound	11948	18012	448	26	26	313	0	0	0	5	15	135	root	tabulate	5879	0	1	810	0	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	176	ec175	sound	14442	20506	500	26	26	313	0	0	0	5	15	135	independent	tabulate	6412	0	2	1727	8	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	176	ec175	sound	14442	20506	455	26	26	313	0	0	0	5	15	135	direct	tabulate	6493	0	2	1578	3	0	0	5	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	177	ec176	sound	23834	34755	1946	137	137	1712	0	0	0	5	15	195	guarded	tabulate	14774	0	1	1056	4	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	177	ec176	sound	23834	34755	1907	137	137	1712	0	0	0	5	15	195	source-full	tabulate	14774	0	1	1056	1	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	177	ec176	sound	23834	34755	1907	137	137	1712	0	0	0	5	15	195	root	tabulate	14774	0	1	1056	0	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	177	ec176	sound	27020	37941	1969	137	137	1712	0	0	0	5	15	195	independent	tabulate	15342	0	2	2243	8	0	0	5	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	177	ec176	sound	27019	37940	1959	137	137	1712	0	0	0	5	15	195	direct	tabulate	14754	0	2	3002	7	0	0	7	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 0 3))))
+public/eclist	cold	178	ec177	sound	23094	30462	1133	136	136	965	0	0	0	5	15	120	guarded	tabulate	14390	0	1	1145	7	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	178	ec177	sound	23094	30462	1093	136	136	965	0	0	0	5	15	120	source-full	tabulate	14390	0	1	1145	1	0	0	0	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	178	ec177	sound	23143	30511	1145	136	136	965	0	0	0	5	15	120	root	tabulate	13067	0	1	2766	7	0	0	4	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	178	ec177	sound	26330	33698	1159	136	136	965	0	0	0	5	15	120	independent	tabulate	14977	0	2	2322	12	0	0	5	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	178	ec177	sound	26329	33697	1155	136	136	965	0	0	0	5	15	120	direct	tabulate	13603	0	2	3944	11	0	0	9	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	179	ec178	sound	621016	646487	1014	0	0	0	0	0	0	12	36	213	guarded	tabulate	288633	0	2	11572	99	0	0	4	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	179	ec178	sound	620938	646409	1011	0	0	0	0	0	0	12	36	213	source-full	tabulate	283104	0	2	17635	75	0	0	7	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	179	ec178	sound	627727	653198	991	0	0	0	0	0	0	12	36	213	root	tabulate	290382	0	2	16534	72	0	0	8	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	179	ec178	sound	56194	68965	526	0	0	0	0	0	0	10	30	165	independent	tabulate	13253	464	4	15714	29	1	1	16	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	179	ec178	sound	56140	68911	521	0	0	0	0	0	0	10	30	165	direct	tabulate	13253	464	4	15716	28	1	1	16	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (- (length x0) (+ v0 1)))))
+public/eclist	cold	180	ec179	sound	401713	413741	3302	0	0	0	0	0	0	11	33	582	guarded	tabulate	229929	0	2	50947	109	0	0	5	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	180	ec179	sound	341648	353676	2759	0	0	0	0	0	0	12	36	660	source-full	tabulate	213124	0	2	57344	79	0	0	7	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	180	ec179	sound	346859	358887	2836	0	0	0	0	0	0	12	36	660	root	tabulate	224011	0	2	50033	77	0	0	8	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	180	ec179	sound	52576	64604	1301	0	0	0	0	0	0	10	30	504	independent	tabulate	14872	464	3	10222	20	1	1	8	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	180	ec179	sound	52576	64604	1287	0	0	0	0	0	0	10	30	504	direct	tabulate	14848	464	3	10246	19	1	1	8	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 1) (length x0)))))
+public/eclist	cold	181	ec180	sound	704603	749232	6896	0	0	0	0	0	0	22	66	1028	guarded	tabulate	379647	0	4	104882	245	0	0	10	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) (at x0 (+ (+ v0 (length x0)) -2)))))
+public/eclist	cold	181	ec180	sound	696437	741066	6061	0	0	0	0	0	0	22	66	1028	source-full	tabulate	375282	0	4	101341	203	0	0	13	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) (at x0 (+ (+ v0 (length x0)) -2)))))
+public/eclist	cold	181	ec180	sound	705872	750501	6594	0	0	0	0	0	0	22	66	1028	root	tabulate	379961	0	4	106783	216	0	0	18	0	2	0	0	0	0	(tabulate (length x0) (lambda (v0) (try (at x0 (- v0 (+ 1 1))) (at x0 (+ (+ v0 (length x0)) -2)))))
+public/eclist	cold	181	ec180	sound	242938	274102	1929	0	0	0	0	0	0	10	30	560	independent	tabulate	88728	945	4	60075	63	1	1	20	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 (+ 1 1)) (length x0)))))
+public/eclist	cold	181	ec180	sound	242541	273705	1839	0	0	0	0	0	0	10	30	560	direct	tabulate	88660	945	4	59826	58	1	1	22	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 (+ 1 1)) (length x0)))))
+public/eclist	cold	182	ec181	unsolved	3000000	3000000	22752	0	0	0	0	0	0	11	33	246	guarded	nil	1777937	0	2	496002	1316	0	0	10	0	1	0	0	0	0	none
+public/eclist	cold	182	ec181	unsolved	3000000	3000000	23057	0	0	0	0	0	0	11	33	246	source-full	nil	1658177	0	2	646780	1024	0	0	13	0	1	0	0	0	0	none
+public/eclist	cold	182	ec181	unsolved	3000000	3000000	19118	0	0	0	0	0	0	10	30	210	root	nil	1786617	0	2	478510	918	0	0	15	0	0	0	0	0	0	none
+public/eclist	cold	182	ec181	sound	652436	691676	2870	0	0	0	0	0	0	10	30	210	independent	tabulate	420162	1702	3	98402	163	1	1	17	0	1	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 (+ 1 (+ 1 1))) (length x0)))))
+public/eclist	cold	182	ec181	sound	653569	692809	2989	0	0	0	0	0	0	10	30	210	direct	tabulate	417187	1702	3	111502	144	1	1	22	0	0	0	0	0	0	(tabulate (length x0) (lambda (v0) (at x0 (mod (- v0 (+ 1 (+ 1 1))) (length x0)))))
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	45453	0	0	0	0	0	0	12	36	702	guarded	nil	1495194	0	2	998595	1162	0	0	8	0	2	0	0	0	0	none
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	38517	0	0	0	0	0	0	11	33	606	source-full	nil	1529249	0	2	783501	952	0	0	11	0	1	0	0	0	0	none
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	49206	0	0	0	0	0	0	12	36	702	root	nil	1495194	0	2	1002658	1167	0	0	12	0	2	0	0	0	0	none
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	45099	0	0	0	0	0	0	12	36	702	independent	nil	1495194	0	3	1012096	1169	0	0	19	1	2	0	0	0	0	none
+public/eclist	cold	183	ec182	unsolved	3000000	3000000	48725	0	0	0	0	0	0	12	36	702	direct	nil	1495194	0	3	1016160	1169	0	0	23	1	2	0	0	0	0	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	45368	0	0	0	0	0	0	10	30	363	guarded	nil	1478422	0	2	855550	1564	0	0	10	0	0	0	0	0	0	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	45284	0	0	0	0	0	0	10	30	363	source-full	nil	1476190	0	2	862944	1324	0	0	13	0	0	0	0	0	0	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	44845	0	0	0	0	0	0	10	30	363	root	nil	1557322	0	2	756305	1287	0	0	14	0	0	0	0	0	0	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	45473	0	0	0	0	0	0	11	33	423	independent	nil	1480462	0	3	918272	1563	0	0	20	1	1	0	0	0	0	none
+public/eclist	cold	184	ec183	unsolved	3000000	3000000	46115	0	0	0	0	0	0	10	30	363	direct	nil	1487226	0	3	838646	1333	0	0	25	1	0	0	0	0	0	none
+public/eclist	cold	185	ec184	sound	1166	2210	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	84	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	185	ec184	sound	1166	2210	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	84	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	185	ec184	sound	1166	2210	0	0	0	0	0	0	0	0	0	0	root	tabulate	84	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	185	ec184	sound	2183	3227	0	0	0	0	0	0	0	0	0	0	independent	tabulate	254	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	185	ec184	sound	2183	3227	0	0	0	0	0	0	0	0	0	0	direct	tabulate	254	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	2198	3878	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	2198	3878	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	2198	3878	0	0	0	0	0	0	0	0	0	0	root	tabulate	250	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	4657	6337	0	0	0	0	0	0	0	0	0	0	independent	tabulate	1632	0	1	324	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	186	ec185	sound	4657	6337	0	0	0	0	0	0	0	0	0	0	direct	tabulate	1632	0	1	324	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	3033	7012	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	865	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	3033	7012	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	865	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	3033	7012	0	0	0	0	0	0	0	0	0	0	root	tabulate	865	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	5755	9734	0	0	0	0	0	0	0	0	0	0	independent	tabulate	1729	0	1	374	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	187	ec186	sound	5755	9734	0	0	0	0	0	0	0	0	0	0	direct	tabulate	1729	0	1	374	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	3481	6011	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	903	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	3481	6011	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	903	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	3481	6011	0	0	0	0	0	0	0	0	0	0	root	tabulate	903	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	6125	8655	0	0	0	0	0	0	0	0	0	0	independent	tabulate	1839	0	1	424	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	188	ec187	sound	6125	8655	0	0	0	0	0	0	0	0	0	0	direct	tabulate	1839	0	1	424	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	3737	9398	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	883	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	3737	9398	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	883	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	3737	9398	0	0	0	0	0	0	0	0	0	0	root	tabulate	883	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	5980	11641	0	0	0	0	0	0	0	0	0	0	independent	tabulate	2283	0	1	474	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	189	ec188	sound	5980	11641	0	0	0	0	0	0	0	0	0	0	direct	tabulate	2283	0	1	474	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	190	ec189	sound	1066	2110	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	190	ec189	sound	1066	2110	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	190	ec189	sound	1066	2110	0	0	0	0	0	0	0	0	0	0	root	tabulate	92	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	190	ec189	sound	2581	3625	0	0	0	0	0	0	0	0	0	0	independent	tabulate	772	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	190	ec189	sound	2581	3625	0	0	0	0	0	0	0	0	0	0	direct	tabulate	772	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 1)))
+public/eclist	cold	191	ec190	sound	3570	5692	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	950	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	191	ec190	sound	3570	5692	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	950	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	191	ec190	sound	3570	5692	0	0	0	0	0	0	0	0	0	0	root	tabulate	950	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	191	ec190	sound	7154	11366	111	0	0	0	0	0	0	5	15	105	independent	tabulate	3753	0	2	466	2	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	191	ec190	sound	7154	11366	111	0	0	0	0	0	0	5	15	105	direct	tabulate	3753	0	2	466	2	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	4798	12784	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1307	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	4798	12784	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1307	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	4798	12784	0	0	0	0	0	0	0	0	0	0	root	tabulate	1307	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	9588	17574	282	0	0	0	0	0	0	5	15	276	independent	tabulate	3464	0	2	512	2	0	0	2	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	192	ec191	sound	9588	17574	282	0	0	0	0	0	0	5	15	276	direct	tabulate	3464	0	2	512	2	0	0	2	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	5764	12521	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1559	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	5764	12521	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1559	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	5764	12521	0	0	0	0	0	0	0	0	0	0	root	tabulate	1559	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	12178	18935	204	0	0	0	0	0	0	5	15	195	independent	tabulate	6019	0	2	666	3	0	0	4	0	1	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	193	ec192	sound	12178	18935	204	0	0	0	0	0	0	5	15	195	direct	tabulate	6019	0	2	666	3	0	0	4	0	1	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	6619	14419	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1920	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	6619	14419	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1920	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	6619	14419	0	0	0	0	0	0	0	0	0	0	root	tabulate	1920	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	14073	25853	249	0	0	0	0	0	0	5	15	240	independent	tabulate	7975	0	2	722	3	0	0	4	0	1	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	194	ec193	sound	14073	25853	249	0	0	0	0	0	0	5	15	240	direct	tabulate	7975	0	2	722	3	0	0	4	0	1	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 1))))
+public/eclist	cold	195	ec194	sound	3273	4532	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1124	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	195	ec194	sound	3273	4532	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1124	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	195	ec194	sound	3273	4532	0	0	0	0	0	0	0	0	0	0	root	tabulate	1124	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	195	ec194	sound	3917	5176	87	0	0	0	0	0	0	4	8	80	independent	tabulate	1124	0	2	449	3	0	0	4	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	195	ec194	sound	3917	5176	87	0	0	0	0	0	0	4	8	80	direct	tabulate	1124	0	2	449	3	0	0	4	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 1))))
+public/eclist	cold	196	ec195	sound	3755	5877	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	932	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	196	ec195	sound	3755	5877	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	932	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	196	ec195	sound	3755	5877	0	0	0	0	0	0	0	0	0	0	root	tabulate	932	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	196	ec195	sound	7864	9986	232	0	0	0	0	0	0	5	15	225	independent	tabulate	2221	0	2	544	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	196	ec195	sound	7864	9986	232	0	0	0	0	0	0	5	15	225	direct	tabulate	2221	0	2	544	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	4819	10085	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1353	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	4819	10085	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1353	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	4819	10085	0	0	0	0	0	0	0	0	0	0	root	tabulate	1353	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	11012	16278	142	0	0	0	0	0	0	5	15	135	independent	tabulate	6427	0	2	652	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	197	ec196	sound	11012	16278	142	0	0	0	0	0	0	5	15	135	direct	tabulate	6427	0	2	652	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	6460	9867	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1881	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	6460	9867	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1881	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	6460	9867	0	0	0	0	0	0	0	0	0	0	root	tabulate	1881	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	11893	15300	327	0	0	0	0	0	0	5	15	323	independent	tabulate	6158	0	2	583	2	0	0	3	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	198	ec197	sound	11893	15300	327	0	0	0	0	0	0	5	15	323	direct	tabulate	6158	0	2	583	2	0	0	3	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	6908	14708	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	2071	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	6908	14708	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	2071	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	6908	14708	0	0	0	0	0	0	0	0	0	0	root	tabulate	2071	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	14540	22340	187	0	0	0	0	0	0	5	15	180	independent	tabulate	8288	0	2	789	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	199	ec198	sound	14540	22340	187	0	0	0	0	0	0	5	15	180	direct	tabulate	8288	0	2	789	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 2))))
+public/eclist	cold	200	ec199	sound	2328	4630	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	229	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	200	ec199	sound	2328	4630	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	229	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	200	ec199	sound	2328	4630	0	0	0	0	0	0	0	0	0	0	root	tabulate	229	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	200	ec199	sound	3235	5537	7	0	0	0	0	0	0	0	0	0	independent	tabulate	455	0	1	461	3	0	0	4	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	200	ec199	sound	3235	5537	7	0	0	0	0	0	0	0	0	0	direct	tabulate	455	0	1	461	3	0	0	4	0	1	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	4209	6331	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1126	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	4209	6331	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1126	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	4209	6331	0	0	0	0	0	0	0	0	0	0	root	tabulate	1126	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	8083	10205	173	0	0	0	0	0	0	5	15	171	independent	tabulate	3011	0	2	408	1	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	201	ec200	sound	8083	10205	173	0	0	0	0	0	0	5	15	171	direct	tabulate	3011	0	2	408	1	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	5191	10457	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1484	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	5191	10457	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1484	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	5191	10457	0	0	0	0	0	0	0	0	0	0	root	tabulate	1484	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	11663	16929	155	0	0	0	0	0	0	5	15	150	independent	tabulate	5560	0	2	636	2	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	202	ec201	sound	11663	16929	155	0	0	0	0	0	0	5	15	150	direct	tabulate	5560	0	2	636	2	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	5820	9227	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1734	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	5820	9227	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1734	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	5820	9227	0	0	0	0	0	0	0	0	0	0	root	tabulate	1734	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	12844	16251	262	0	0	0	0	0	0	5	15	255	independent	tabulate	6001	0	2	772	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	203	ec202	sound	12844	16251	262	0	0	0	0	0	0	5	15	255	direct	tabulate	6001	0	2	772	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	6870	14670	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	2069	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	6870	14670	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	2069	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	6870	14670	0	0	0	0	0	0	0	0	0	0	root	tabulate	2069	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	14310	22110	247	0	0	0	0	0	0	5	15	240	independent	tabulate	8121	0	2	717	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	204	ec203	sound	14310	22110	247	0	0	0	0	0	0	5	15	240	direct	tabulate	8121	0	2	717	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 3))))
+public/eclist	cold	205	ec204	sound	3776	5039	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1199	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	205	ec204	sound	3776	5039	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1199	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	205	ec204	sound	3776	5039	0	0	0	0	0	0	0	0	0	0	root	tabulate	1199	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	205	ec204	sound	4448	5711	10	0	0	0	0	0	0	0	0	0	independent	tabulate	1223	0	1	560	4	0	0	5	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	205	ec204	sound	4448	5711	10	0	0	0	0	0	0	0	0	0	direct	tabulate	1223	0	1	560	4	0	0	5	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 (+ 1 3))))
+public/eclist	cold	206	ec205	sound	4163	6285	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	892	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	206	ec205	sound	4163	6285	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	892	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	206	ec205	sound	4163	6285	0	0	0	0	0	0	0	0	0	0	root	tabulate	892	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	206	ec205	sound	8713	10835	212	0	0	0	0	0	0	5	15	210	independent	tabulate	4529	0	2	417	1	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	206	ec205	sound	8713	10835	212	0	0	0	0	0	0	5	15	210	direct	tabulate	4529	0	2	417	1	0	0	2	0	2	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	4876	10142	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1157	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	4876	10142	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1157	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	4876	10142	0	0	0	0	0	0	0	0	0	0	root	tabulate	1157	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	11836	17102	277	0	0	0	0	0	0	5	15	270	independent	tabulate	4701	0	2	609	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	207	ec206	sound	11836	17102	277	0	0	0	0	0	0	5	15	270	direct	tabulate	4701	0	2	609	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	6142	9549	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1652	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	6142	9549	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1652	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	6142	9549	0	0	0	0	0	0	0	0	0	0	root	tabulate	1652	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	13802	17209	292	0	0	0	0	0	0	5	15	285	independent	tabulate	6344	0	2	711	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	208	ec207	sound	13802	17209	292	0	0	0	0	0	0	5	15	285	direct	tabulate	6344	0	2	711	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	6961	14761	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	1924	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	6961	14761	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	1924	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	6961	14761	0	0	0	0	0	0	0	0	0	0	root	tabulate	1924	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	15598	23398	202	0	0	0	0	0	0	5	15	195	independent	tabulate	8855	0	2	855	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	209	ec208	sound	15598	23398	202	0	0	0	0	0	0	5	15	195	direct	tabulate	8855	0	2	855	3	0	0	4	0	2	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 (+ v0 4))))
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	16659	0	0	0	0	0	0	10	30	210	guarded	nil	1518075	0	2	289953	1334	0	0	10	0	0	0	0	0	0	none
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	13719	0	0	0	0	0	0	10	30	210	source-full	nil	1492866	0	2	323618	927	0	0	13	0	0	0	0	0	0	none
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	13052	0	0	0	0	0	0	11	33	234	root	nil	1524048	0	2	280484	871	0	0	14	0	1	0	0	0	0	none
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	17364	0	0	0	0	0	0	10	30	210	independent	nil	1298795	0	4	872542	1389	0	0	32	1	0	0	0	0	0	none
+public/eclist	cold	210	ec209	unsolved	3000000	3000000	12472	0	0	0	0	0	0	10	30	210	direct	nil	1345222	0	4	819242	897	0	0	36	1	0	0	0	0	0	none
+public/eclist	cold	211	ec210	sound	6609	9252	192	0	0	0	0	0	0	4	8	40	guarded	fold	2100	49	1	1994	13	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	211	ec210	sound	6613	9256	192	0	0	0	0	0	0	4	8	40	source-full	fold	2100	49	1	1998	13	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	211	ec210	sound	6616	9259	192	0	0	0	0	0	0	4	8	40	root	fold	2100	49	1	2001	13	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	211	ec210	sound	6616	9259	192	0	0	0	0	0	0	4	8	40	independent	fold	2100	49	1	1994	13	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	211	ec210	sound	6623	9266	192	0	0	0	0	0	0	4	8	40	direct	fold	2100	49	1	2001	13	1	1	2	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (+ v0 v1)) x0)
+public/eclist	cold	212	ec211	sound	2890	9302	0	0	0	0	0	0	0	0	0	0	guarded	aligned	260	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	212	ec211	sound	2890	9302	0	0	0	0	0	0	0	0	0	0	source-full	aligned	260	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	212	ec211	sound	2890	9302	0	0	0	0	0	0	0	0	0	0	root	aligned	260	0	0	0	0	0	0	0	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	212	ec211	sound	3395	9807	0	0	0	0	0	0	0	0	0	0	independent	aligned	260	0	1	374	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	212	ec211	sound	3395	9807	0	0	0	0	0	0	0	0	0	0	direct	aligned	260	0	1	374	0	0	0	2	0	0	0	0	0	0	(gather x0 (where (length x0) (lambda (v0) (< 0 v0))))
+public/eclist	cold	213	ec212	sound	839	1883	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	59	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	213	ec212	sound	839	1883	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	59	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	213	ec212	sound	839	1883	0	0	0	0	0	0	0	0	0	0	root	tabulate	59	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	213	ec212	sound	1734	2778	0	0	0	0	0	0	0	0	0	0	independent	tabulate	229	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	213	ec212	sound	1734	2778	0	0	0	0	0	0	0	0	0	0	direct	tabulate	229	0	1	274	0	0	0	2	0	0	0	0	0	0	(tabulate 1 (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	2560	4240	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	808	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	2560	4240	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	808	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	2560	4240	0	0	0	0	0	0	0	0	0	0	root	tabulate	808	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	4173	5853	0	0	0	0	0	0	0	0	0	0	independent	tabulate	1456	0	1	324	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	214	ec213	sound	4173	5853	0	0	0	0	0	0	0	0	0	0	direct	tabulate	1456	0	1	324	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 1) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	2798	6777	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	810	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	2798	6777	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	810	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	2798	6777	0	0	0	0	0	0	0	0	0	0	root	tabulate	810	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	3371	7350	0	0	0	0	0	0	0	0	0	0	independent	tabulate	810	0	1	374	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	215	ec214	sound	3371	7350	0	0	0	0	0	0	0	0	0	0	direct	tabulate	810	0	1	374	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3135	5665	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	823	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3135	5665	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	823	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3135	5665	0	0	0	0	0	0	0	0	0	0	root	tabulate	823	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3831	6361	0	0	0	0	0	0	0	0	0	0	independent	tabulate	823	0	1	424	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	216	ec215	sound	3831	6361	0	0	0	0	0	0	0	0	0	0	direct	tabulate	823	0	1	424	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 1 3) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	3779	9440	0	0	0	0	0	0	0	0	0	0	guarded	tabulate	885	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	3779	9440	0	0	0	0	0	0	0	0	0	0	source-full	tabulate	885	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	3779	9440	0	0	0	0	0	0	0	0	0	0	root	tabulate	885	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	5992	11653	0	0	0	0	0	0	0	0	0	0	independent	tabulate	2285	0	1	474	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))
+public/eclist	cold	217	ec216	sound	5992	11653	0	0	0	0	0	0	0	0	0	0	direct	tabulate	2285	0	1	474	0	0	0	2	0	0	0	0	0	0	(tabulate (+ 0 5) (lambda (v0) (at x0 v0)))

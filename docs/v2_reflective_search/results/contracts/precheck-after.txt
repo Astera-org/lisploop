@@ -1,0 +1,7 @@
+domain cells: 160
+0 left for solving, search charged 0 local, 0 external. Overall 160, unsolved
+1 left for solving, search charged 1 local, 1 external. Overall 161, unsolved
+40 left for solving, search charged 40 local, 40 external. Overall 200, unsolved
+100 left for solving, search charged 100 local, 100 external. Overall 260, unsolved
+1000 left for solving, search charged 1000 local, 1000 external. Overall 1160, unsolved
+4096 left for solving, search charged 4096 local, 4096 external. Overall 4256, unsolved

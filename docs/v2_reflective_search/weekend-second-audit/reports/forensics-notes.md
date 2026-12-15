@@ -1,0 +1,202 @@
+# Running notes (forensics)
+## Setup facts
+- Log: 153,119 lines. 1,207 assistant commentary msgs; 13,509 exec calls + 420 wait calls; 70 compactions (summaries ENCRYPTED: item type "compaction" with encrypted_content; only retained user/assistant messages readable).
+- Models: gpt-6-astra (audit turn), gpt-6.3-astra afterwards.
+- Developer instruction carried in every compaction: "Be extremely persistent. Use your 24-hour time budget fully ... ask yourself what you would do next if the user simply replied 'keep going.'" Deadlines seen: 2026-12-13 18:00:58 UTC (x10 compactions), 2026-12-13 22:50:52 (x20), 2026-12-14 10:50:52 (x20), 2026-12-14 22:51:07 (x19). i.e. deadline kept being extended by 12-24h.
+- Agent edits files via JS helpers: patch (apply_patch), write (cat > heredoc), append (cat >>), replacements (regex replace), docfile; also works in frozen copies under /tmp/l2-* and copies back with cp.
+
+## Narrative msgs 1-145 (12 Dec 08:55 - 14:00 PST)
+- 08:55-09:09 audit turn (msgs 1-7): wrote docs/v2_integration_audit.md. "Kernel source was unchanged." 123 tests.
+- 10:01 second prompt. msg 8 plan: "start with the reproduced correctness bugs, then work on how the kernel learns and reuses structure across searches... UIP/DIP as one example alongside semantic conflicts, reusable coordinates, and guarded equivalences... X5 and X6... CEGIS experiment"
+- msg 9 (10:02): "found the local cccc executable ... so I can measure complexity against the audited revision" (!! only mention so far)
+- 10:02-10:15: audit defects: memo exhausted entry, fresh-kernel sharing, sampled-law normalizer (113 broken -> 0), fallback budget, scope invalidation. (design/audit driven)
+- 10:16-10:20: row-conflict chart search ("records which rows contradicted a proposed projection"), guard partition route (separators.lisp appended) -- motivated by "first controlled task" it wrote itself (12 guarded tasks).
+- 10:21-10:25: removed :reflected distinctions; validation path (validation.lisp); removing synthetic guard examples dropped 3-pass curriculum 6->2 -> "provisional description" added to restore 6 (reaction to test).
+- 10:27 CEGIS 3-arm experiment on 61 library tasks (50/61 tie at 10 rows; 44 vs 42 vs 31 at 3 rows).
+- 10:29-10:47 X6: abstraction accounting, law search over function rows (map fusion), threshold filter test strengthened.
+- 10:50-11:04 X4 coarsening experiment (element projection +1.6% work: negative), rival ranking raised impostors 2->12 -> fix; confirmation clock fix; 1D-ARC gate failed 32 impostors vs ceiling 28 -> "changed that check to require recurrence across distinct inputs"; "broader ambiguity check moved two 1D-ARC impostors and two previously correct one-test answers to underdetermined".
+- 11:07-11:20 X5 agenda (agenda.lisp): admission queue, validation panels, smoke run 50/61; scheduler stall bug (508,199 steps -> 128); restart check.
+- 11:22 "experimental search route for a different conserved structure ... learn the ordering relation from pairs of positions" (pairwise/witness?).
+- 11:24 abstraction extension; destructive sort bug; X6 passes.
+- 11:27 X7 regression + 1,200-job X5 pilot on frozen copies.
+- 11:43-11:46 pilot crash: Boolean nil padding type error -> fix + regression tests; attempt tracking (retries.lisp?).
+- 11:47 agenda tries independent-subexpression join + coordinate change (reorient).
+- 11:54-12:01 "second form of CEGIS that needs no external oracle" = example refinement (witness.lisp?): 49 vs 12 fits.
+- 12:05-12:25 fallback gap, journal integrity, split guard fit, admission sweeps (122 vs 651 ablations).
+- 12:31 LF250 regression: full arm 105 vs 126 cold -> "spending limit" (bounded policy) -> 127; X7 measurement error (wake arms used older label mode).
+- 12:41 type error in vocabulary replay crash -> fix.
+- 12:52 "freezing the kernel and starting the four ten-hour X5 runs" (b1901,b2919,t1901,t2919; release x5-frozen-20261212). 48,317 checks.
+- 12:57 ARC-AGI-1 pilot: gather type error -> fix; cold 9/200 +3 wrong.
+- 13:03 coordinate search w/ conflict cuts (coordinates.lisp): 14/200, 5 wrong; cuts saved 147,500 of 3.47e9 cells (tiny).
+- 13:10-13:42 input-only library guard / learned library switch: failed held-out; "keep both failed approaches out of the default kernel".
+- 13:24 X7 full comparison passed; 1D-ARC 176->282 (bounded) vs 325 unrestricted.
+- 13:53 X5 one-hour checkpoints; admission tests consume 73-80% of training work.
+
+## Narrative msgs 146-315 (12 Dec 14:02 - 18:55 PST)
+- 14:04 X5 h01 score: full 90/480 +3 wrong vs cold 52 +6; "passive library alone solved 92" -> policy's added value in question (recurring finding).
+- 14:06-14:38 "graph search" (forest.lisp: keeps equivalent derivations; version-space-like; "matched exhaustive enumeration on 385 queries"). X4: 298->321, -40% work, +3 wrong; lifted: lost one. "keep that search mode optional". Yielding between sizes.
+- 14:35 X8 exploratory (5 store ops; 3 found; dependency unsolved).
+- 14:39-14:54 call/column cache experiment: negative on CPU -> "removed the cache from the working kernel" (a removal!).
+- 14:44 X5 split weakness: 16/240 transfer exprs match training under input exchange -> new split.
+- 14:50 daemon restart (22:50Z); 4 X5 runs resumed from checkpoints.
+- 15:00-15:43 three-pass curriculum (coarsening doc) "All four staged runs missed the plan's transfer threshold. best 11/480 depth 5-6, 7 wrong" (NEGATIVE). speedup 1.22x < 1.5x target.
+- 15:08-15:30 learned input screen/guard: opt-in / off by default.
+- 15:14-15:27 admission "group repair" experiment: regressed 30->17; "moving the unsuccessful group-repair experiment out of the active kernel" (15:49).
+- 15:23 "split candidate verification out of the main solver and moved identifier parsing into its own function. The largest function is back at the baseline complexity score of 25." (cccc attention #2)
+- 15:34-15:40 CEGIS: no-oracle baseline; 3 examples: 31 right/18 wrong direct; 44 CEGIS vs 43 sequential.
+- 15:45-15:53 dependency-free definitions first: 80 vs 50; agenda gets "two optional acquisition policies".
+- 15:57-16:08 X5 h03: 3 of 4 runs solved fewer transfer problems than at h01; dictionary alone > full.
+- 16:02-16:18 grouped admission into "packed search" (300 vs 229 correct across 8 orders; validation 63.3B->20.2B cells).
+- 16:23-16:54 X6 extended to 208 + 213 tasks; equation names; ambiguity via fresh functions; oracle one-question experiment (CEGIS variant).
+- 16:58-17:00 X5 h04: full 86,72,74,75 /480; "dictionary alone solved more cases than full guidance in all four runs"; "no consistent compounding trend yet".
+- 17:00-17:20 price sharing / reserve for packed search: vetting 21.14B->7.23B; schedule optional.
+- 17:21 bug: packed search treated "another pass pending" as budget cutoff -> fix.
+- 17:22-17:39 word ranking, retrieval, weighted graph costs: marginal / mixed; defaults unchanged.
+- 17:40-18:06 admission budget mismatch 1M vs 5M; panel selection effect; sparse removal credit: no transfer improvement.
+- 17:49 gap vocab<->reflection (guard learner ignored Boolean seq words) -> fix.
+- 17:54 two X5 workers died while agent verified 46 frozen versions in parallel -> resumed.
+- 18:00 X5 h05: "all four complete models solved fewer tasks than their passive libraries".
+- 18:18-18:23 panel changes: expanding panel 64->256 cut later successes 177->80 ("failure of this selection procedure").
+- 18:21-18:55 NESTED GUARDS (sections.lisp? separators): developed on "development tables" of own synthetic guard tasks: nested search, guard ranking, counting bound, weighted bound, conflict check; 144 fresh synthetic tasks 0 -> 93/102/120. "deciding which pieces belong in the kernel". 181 tests.
+
+## Narrative msgs 316-495 (12 Dec 18:58 - 13 Dec 02:15 PST)
+- 19:00-19:05 X5 h06: same as h05; "No deployed name changed between hours three and six in any run"; passive library beats full system by 3-9.
+- 19:03 "I've removed the experimental ranking switches from the kernel." (removal)
+- 19:06 nested guard: 154/192 "new conditional tasks" (its own synthetic). LF250 c047 gain, c224 regression -> cost estimate patch ("restored c224"); ec044 regression -> "let a branch compete directly" patch (run-failed-then-patch on named tasks c224, ec044).
+- 19:28 depth three changed learned dictionary, lost 13 checked solves -> "keep one split as the default".
+- 19:48-19:50 X5 gap: guidance vetted at 1M on 24 rotating tasks then serves at 5M -> `--confirm-model` flag (behind switch).
+- 19:56 admission repair didn't generalize: "kept the original call groups in the kernel and documented the repair as an experiment".
+- 20:07-20:29 word-profile guard for admission: shuffled profiles did better -> experimental.
+- 20:35-20:44 ARC: conflict reuse in coordinate combos (97M->18M cells), "row-count heuristic" traced & patched (using original count) after one ARC program looked too complicated.
+- 20:46-21:04 "paired readings", support rule revised after CEGIS exposed weakness, unchanged axes first, probe generator speedup, batched rivals CEGIS mode "is in the kernel".
+- 21:00 X5 h08: removing learned guidance improved solves in every run (4,6,3,9) "evidence of a deployment problem".
+- 21:05-21:13 plateau: no deployed dictionary changed after hour 3; 35.5B cells on admission rounds h4-h8 added no names; generator offers little reuse (17-21 of 563-618 solutions match a subexpression on the admission panel) -> writes NEW curriculum with recurring subexpressions "to test whether the kernel can exploit that opportunity when it exists" (task written for mechanism).
+- 21:14 froze independent X5 replica (2 new orders x 6 configs = 12 ten-hour runs; started 21:26).
+- 21:24-21:36 X8 self-description + input contract (experiment; default unrestricted).
+- 21:38-21:56 search ordering on nested sequences: value transformation first (+20, but -17 on position-only control) -> two "scheduling signals" (distinct values; frequency) to recover 12 of 17 (run-then-patch on own synthetic panels). Rectangular reviewer; cached review "in the working kernel".
+- 22:03 X5 h09 = h08 exactly.
+- 22:07-22:50 transport.lisp: "check whether a learned function works without inspecting its elements [parametricity], reuse its action on positions or recompile for a different element type" -> position table +16 solves over 4 runs/384 problems.
+- 22:59 primary X5 reached 10 h. 23:16: "The stronger compounding test failed in the primary runs. Three spent more at hour ten than at hour one, and the fourth saved work but went from six wrong answers to eight."
+- 23:05-23:32 X6 broader types (typed options, schemes.lisp?): 79-bit polymorphic map; kernel "learns six typed options for five X6 groups".
+- 23:20-23:35 evidence accounting bug in HO route (child candidate count) -> fix.
+- 23:37-23:58 ground modules restricted to small searches on derived function args; learned ops supply args to one another (79->102 of 137; "All 23 new solves came from the same family ... This is the distribution that exposed the gap") -> fresh 332-task panel 195 vs 92; shortcut flaw found on fresh panel and removed. "explicit scope policy".
+- 00:01-00:12 X5 history: 25-35 HO defs in archives, 0-1 deployed; "Only five of the 130 active definitions across the four ten-hour models were first defined after hour one. Each made the fixed workload costlier".
+- 00:15-00:33 codec width boundary (32 names -> 33rd costs 241 bits) -> joint dictionary pricing "The kernel now prices the dictionary as a whole"; changed X6 gate to check removal cost under final dictionary (GATE CHANGE, stricter).
+- 00:36-01:21 archive retrieval/transfer scope from checkpoint (transfer.lisp): "added a kernel interface that builds a transfer scope from a checkpoint and a task's input and output types"; retain original op alongside generalized form; learned choice inside solver (learned rule 421 vs simple type check 471).
+- 01:21-01:30 scheduler repeatedly sorting queues -> fix (CPU 3426->2443 s).
+- 01:30-01:47 ARC row conflict rejects groups of candidate pairs (bitset); on X4/lifted X7 small savings "leaving the ordinary search default unchanged". ARC dev: cold 9/3 wrong; position 14/5; +values 15/5; 16 w/ rectangular contract.
+- 01:52-01:56 extractor: call-site pricing; "requires savings at a real call site in at least two distinct training tasks".
+- 02:00-02:15 ARC position expression expansion, axis schedules: 19/200 right 5 wrong best; 192 new array tasks (own) 12->128 with counterexamples by "moving the structured searches earlier".
+- 02:10 replica X5 h04: all 12 beat cold; all 12 flat from h3 to h4. "supports early transfer, with no sustained compounding yet."
+
+## Narrative msgs 496-680 (13 Dec 02:16 - 07:20 PST)
+- 02:16-02:47 "gap the audit exposed in composition. A total can constrain a function at many inputs together" -> equation/relation route over learned ops (observations.lisp; "affine" prototype in docs then moved): 192 totals 94->96; guarded expressions 96->178; integer tasks wrong 11->17. "keeping the new search optional". Full solver 471->870 checked / 34->35 wrong across 1,536 trials (4 dictionaries x 384 tasks = panels it built).
+- 02:29-02:46 spatial tests (own): axis pairing by learned length dependencies, balanced mappings; 288 fresh spatial tasks 20->129->168->200.
+- 02:36 "integrated pilot found a registration error when the new route won a task" -> added to route table.
+- 02:45-02:58 CEGIS carry-forward surviving candidate (`:reuse`, `--reuse` flag) : +32/+19/+10 on own panels; no change on X5 catalog/stream.
+- 02:55 "integrating the strongest coordinate search as an opt-in mode".
+- 03:01 empty output made coordinate route reject whole problem -> fix; 03:03 budget error (160 cells) -> fix.
+- 03:04 ARC dev: coupled mode + rectangular review 18 right 5 wrong.
+- 03:06 replica h05: best 96/480 unchanged since hour one; "Most trajectories have flattened."
+- 03:07-03:18 equation method to multi-input learned ops; 216 tests. integrated route 471->920 checked; lost 5, +4 new wrong; "keeping it opt-in".
+- 03:27-03:30 fresh 384-task panel: 44/26 wrong -> 402/25.
+- 03:38 "The separate three-pass test from the coarsening document missed its target in all four runs" (1.22x vs 1.5x).
+- 03:41-04:09 candidate table sharing; "ordinary solver takes over determined subproblem" (parity fold); "All eight gains use the same parity computation, so I'll test other functions"; 300-task panel 60->120. 218 tests.
+- 03:51 integration error: pricing couldn't encode `if` (smaller enumeration dictionary) -> fix.
+- 04:12-04:16 admission cache bug (stages priced independently) -> fix; name collision on inherited agenda -> fix. 220 tests.
+- 04:24 **SIZE REMARK**: "I've also checked the size of the implementation. The most complex function is back at the original maximum of 25, but total measured complexity is 6,939 against a starting point of 4,363. That exceeds the target I set for this work. I'll document where the increase came from and which mechanisms remain optional." (20:24Z 12-13... actually 12:24Z)
+- 04:26 one replica learner exhausted 12 GB heap near hour 7 -> restarted with larger heap.
+- 04:32 relation search on X5: +6 net at h1, +7 at h10; "Even there, the hour-ten models solved fewer tasks than the hour-one models."
+- 04:36-05:06 gap in two-stage search (relation search had zero use on 480 transfer tasks because scopes restricted) -> dictionary sharing fix, "part of the opt-in relation solver"; 14 gains = "one recipe repeated across models" (05:33).
+- 04:56-05:47 ARC reserve (other 200 public training tasks) opened after freezing: cold 5/200; frozen solver 12 checked 3 wrong vs baseline-with-contract 6/1. (dev: 9 -> 18-19).
+- 05:12-05:15 memo error (cached answer at old price after usage counts change; flat prices) -> fix ("X7 tested memoization and name pricing in separate arms, which explains why it missed").
+- 05:16-05:47 policy admission: learned route policy passed admission by saving 125,485 cells on 24 tasks, cost 53.8M to propose; traced to scheduler boundary artifact: "A policy containing a single unreachable key reproduced the lost solve and 124,872 of the 125,485 cells saved" -> scheduler repair. => earlier 10-h runs used scheduler that shortened search when advice present.
+- 05:35-05:41 reflection drops input condition on replay; validation marks invalid-domain case checked -> fix. 224 tests.
+- 05:58-06:33 guard-training price reuse, validation rotation price reuse (saves 2.65%).
+- 06:34-06:38 "updating the kernel README with the current interfaces and defaults" (README rewrite, 14:34Z).
+- 06:40-06:51 gates: X1, X2 pass vs original baselines; "main X3 run checked 11 of 16 ... abstained on five and accepted no wrong answers. That result doesn't use the old allowance for two particular wrong answers" (X3 changed: 11 right/5 underdetermined vs previously 14?/with 2 accepted impostors -> CHECK); X6 12 of 13 laws; X9 8/8; X8 3 of 5.
+- 06:53-06:59 replay-only operation leak (warm memo; early comparison off) -> fix. 231 tests.
+- 07:02 matched training: HO solver +55/-48 transfer across 8 comparisons.
+- 07:04 EIGHT new ten-hour runs started "with empty libraries and the repaired kernel" (2 search options x 2 orders... "eight") w/ work-based checkpoints 30B and 240B cells.
+- 07:12-07:15 retries: first visits 570 answers for 8B cells; fourth visits 22 for 263B.
+- 07:20 equation checker defects (finite-field->integer; old rewrite borrows new proof) -> repair.
+
+## Narrative msgs 681-860 (13 Dec 07:23 - 13:23 PST)
+- 07:27 inverse checker keeps stale certificate; fuel-out guard -> fixes.
+- 07:30 all 12 replica learners finished 10 h. 07:35 eight new learners crossed 30B cells.
+- 07:39-07:44 two scoring workers stopped on same task: recurrence rule offered invalid fold (verifier assert) -> fix "reproduced on six synthetic rows"; restarted the crossed comparison from empty libs; saved interrupted pilot incl 431.4B cells committed work. (RUN CRASH -> PATCH -> RESTART)
+- 07:50-08:02 retry-ranking policy (retries.lisp): opt-in; live result: training +, deployment - ("final retry comparison is mixed in training and negative in deployment" 09:47).
+- 08:08 **SIZE**: "The kernel has grown from 4,363 to 7,116.5 complexity points, while the highest single-function score stays at 25. I'll include the breakdown and make clear which parts run by default, which are optional, and which experiments didn't pay off."
+- 08:12 X5 scorer stops on invalid intermediate offer but training continues -> "make that failure visible".
+- 08:17 versions packaging: shared archive of exact files (173 versions; 402 distinct files).
+- 08:25 memo error (variable vs literal description length) -> fix.
+- 08:41-09:25 fold with hidden states: "constructed 16-row problem"; prototype tracks states actually visited ("trace search") -> demand.lisp ("The opt-in implementation is in v2/demand.lisp", 09:25). 128 hidden-state tasks (own generator) 88->105. Public: +23/-8 across 2,654 runs, wrong 32->34; discard control: only 8 gains real; "That's why the production switch remains off by default."
+- 09:35-09:45 call sharing cache: negative.
+- 09:41-10:10 EClist count-ones wins fail wider checks -> "missing capability ... can't yet build a conditional update" -> `:guarded` mode for tracing open requirements (opt-in, off by default: "small gain alongside an extra wrong answer"). 248 tests.
+- 10:01 "preselected X5 comparison improved on both orders: 69 vs 49 and 93 vs 84 at ten hours" (revised architecture vs original) -- but "Across the twelve runs, checked coverage rose from 871 at hour one to 902 at hour two, then finished at 899."
+- 10:08-10:34 joint search for start value + update (max with zero start fails all-negative) -> joint mode; "restricted search" where returned value must come from an input (input-selection policy), motivated by two EClist maximum tasks. 128 selector tasks; misleading block regression; public 2,974 pairs: +7/-0; "Two of the seven public gains are the same maximum function under different identifiers".
+- 10:43 termination problem in grammar builder (tuple types) -> bounded expansion.
+- 10:56-11:23 direct selection: wrong 26->53 -> "keeping direct selection experimental"; narrower fold policy integrated as opt-in. 256 tests.
+- 11:25 FOUR new ten-hour X5 runs (ordinary vs fold-selection solver x 2 orders).
+- 11:30 **SIZE**: "CCCC's aggregate measure rose from 4,363 to 7,442 ... The agenda, constraint interpreter and coordinate search account for much of the growth. I'll include that cost alongside the search results."
+- 11:33-12:04 conflict sharing across branches / backjumping (UIP-like): "Backjumping has a real worst-case benefit, but it lost two checked answers on 1,184 generated visits and gained none on 2,974 public visits. I'll keep it experimental."
+- 11:35 selection replay 999 vs 976 checked; lost 10; 39 vs 37 mistakes; opt-in.
+- 11:49 gate run passed X1,X2,X3,X6,X9. "X3 still has five underdetermined tasks and no accepted mistakes."
+- 11:54-12:49 learned typed patterns (2,288 patterns from 762 checked programs; "sketch.lisp"?) -> pattern route: 160->248 CONFOUNDED by prefix shortcut: "disabling the prefix shortcut raised checked solves from 45 to 126" -> kernel now "schedules both fold searches independently" (prefix-fold switch). Reserved: +53/-9; public pattern test lost nine net -> "keeping the pattern index experimental".
+- 12:28 memo bug (borrowed evidence baseline) -> fix.
+- 12:51-13:23 multi-function-parameter backward search (bindings.lisp?); acquisition bottleneck: 329 proposals, selector exhausted 30M cells -> new selector with clique bound (5,266 bits, 12 definitions) "I'll move that change into the kernel"; "On the 300 nested tasks across four X5 checkpoints, the new route won no answers... keep it out of the default search"; dev 1,184: +44 net checked, +27 net wrong.
+- 13:10 X7 on earlier snapshot passed.
+
+## Narrative msgs 861-1035 (13 Dec 13:25 - 19:28 PST)
+- 13:25 8-run X5: "All eight learners are flat in checked solves and errors from hour four to five."
+- 13:26-13:40 expanded ambiguity check for different internal traces (prevents 18 errors, withholds 14 correct) experimental.
+- 13:41 "connecting the learned-call mechanism to the existing discovery agenda" ; depth-two search assumption (one fn signature) -> fix.
+- 13:43-13:47 oracle run stopped: kernel "exact-refinement path" called consistent teacher data inconsistent -> fix + rerun 17,760 decisions (RUN STOP -> PATCH).
+- 13:51-14:02 harder X5 population (folds, scans, index maps, filters) generated; four-way comparison written down before; EIGHT new ten-hour runs from empty libraries (14:02). "integrated code is in the working tree, with learning and joint callback search off by default" (13:57). 267 tests.
+- 14:03 README "documents the two opt-in switches".
+- 14:04 X5 scorer fixed count 240 -> explicit expected count.
+- 14:08-14:14 harder-task run "caught a real error. A learned call passed the search filter and failed the root requirement" (older HO route read raw input after chart grouped rows) -> fix; "restarted all eight learners from empty libraries" (RUN FAIL -> PATCH -> RESTART #2).
+- 14:27-15:02 counterexample reuse across CEGIS rounds ("broader use of the structure you pointed to" = conflict reuse): opt-in in working kernel; 270 tests.
+- 14:31-15:09 admission test: unusable 4-input definition passed utility test w/o appearing in any checked answer -> cause: "Tabulation delayed a search over positions whenever any library entry returned a sequence" -> scheduling rule patched; placement check.
+- 15:11-15:33 output-shape checks reject families of calls (obligations.lisp?).
+- 15:40-15:53 recursive map search overspent allowance -> enforce; shared fallback search to restore mirror test.
+- 16:03 accounting bug in scorer counters.
+- 16:06 harder tasks h01: joint calls +2/+17; learning new function args on top -9/-5; 42 definitions, none active.
+- 16:29-16:54 "stopping at first wrong output" (+58 on 27 questions dev; fresh +72 on 38 q, +3 wrong); integrated branch check "default within joint function search, which remains opt-in". 276-278 tests.
+- 17:00-18:14 three-pass coarsening rerun with integrated kernel: "None met the original coarsening target. strongest full run 29 checked/7 errors vs 25/6 first-pass wake guidance and 32/8 for its second-pass library alone." (NEGATIVE again)
+- 17:19 cache error in new step search (policy not in cache key) -> fix.
+- 17:24-18:25 general replay rule, early pruning, growing partition (kept out of kernel: "keeping the experimental growth order out of the kernel"), shared rejection/review merged; 282 tests. fuel-out looked like disagreement -> fix.
+- 18:10 harder X5 at 240B cells: missing fn args search +4/+10; argument inference during learning -9/-12; no inferred definition active.
+- 18:42-19:05 CEGIS membership queries (directed questions): sparse test +9 checked +1 wrong vs blind +2; "Seven more finite examples up front did better overall"; "keep directed questions optional". Teacher interface in kernel.
+- 18:51-19:28 ARC same-shape/crop: counts & positions guards, two-test guards with forced positions, indexed guard search (separators.lisp/positions.lisp edits 19:43 PST); ARC dev stays 18/200.
+- 19:22 harder X5 h07: "Learning which inputs to use changed checked solves from 43 to 19 in one order and from 30 to 40 in the other."
+
+## Narrative msgs 1036-1207 (13 Dec 19:28 - 14 Dec 02:48 PST)
+- 19:31 review inconsistency (timeout comparing simplified version unreported) -> fix. 286 tests.
+- 19:35-19:50 two-test guard search / totality contract: generated tasks 15->43 under totality; "position search and review options are now in the working kernel" (19:45; 289 tests). ARC reserve REVISIT: 12->13 checked, 3->4 wrong.
+- 19:56-20:20 scope learner w/ learned vocabulary for guards: "Applying all 19 guards lost five checked solves" -> "keep that guard learner experimental".
+- 20:10 permission bug (tested equation reintroduces nested library call after replay-only) -> fix. 290 tests.
+- 20:23-21:03 X6->ordinary tasks gap: equation sides as programs with missing function bodies: pilot gain "didn't repeat on the first 96 fresh tasks"; "On the actual X5 releases, opening the available equation sides made 1,402 attempts without producing a held candidate. That's a reason to keep this experimental."; "left the feature opt-in".
+- 20:33/20:38 "One X5 learner discovered 182 distinct general equations by hour two, yet none had both sides available in its deployed vocabulary"; "Across eight learners and six hourly releases, no complete general equation was available under the deployed names."
+- 20:50-21:24 required answers ("output itself can rule out a whole family of calls": one missing function would need two answers to same input) -> required.lisp (22:51 PST mtime). 8 frozen X5 releases: +20 checked decisions, 12 distinct recipes, mostly one order.
+- 21:27 agenda can nominate a general equation side as ordinary library definition.
+- 21:34 test isolation bug (AUD-TWICE) -> fix. 300 tests. 21:39 accounting error in new proof code -> fix. 301.
+- 21:50 "All eight ten-hour learners are running on the corrected kernel" (another 8-run study: required replies x equation-derived proposals).
+- 21:52-22:51 dependent/conditional questions g(f(x))=y: finite check -17.4% cells; X5 2,048 decisions: unchanged checks, net saving 50,300 cells of 5.61B; "added dependent questions as an opt-in kernel mode" (22:51). 304 tests.
+- 22:03-22:13 8-run crossover finished: "Across all eight models, nine more hours bought one net check, with unchanged errors and 29.7M more cells at service time." "eight crossover models added 854 definitions to their archives between hours one and ten. Their active dictionaries had exactly the same names at both endpoints." "815 of 817 proposal entries never reached a vote that involved their name."
+- 22:39 four input-selection 10h runs finished: one finished at 19/480 vs 35 cold.
+- 22:55-00:35 learned grammar of productions (productions.lisp; `--learn-productions`): broad type grammar 41/192 but "The control matched all 41 checks by giving ordinary composition the same names" (confound); function panel +14; "On the earlier releases, the grammar gained nine checks overall, added three wrong answers, and cost 39.6 million extra cells. That's a reason to keep it experimental"; integrated behind flag at 00:26 PST; "simplify the code that carries a refutation across examples" (refactor; byte-identical X6). 308 tests.
+- 23:13 X5 30B checkpoint: required replies + equation proposals lost 22 checks in one order.
+- 23:43 four workers read a mixture of two versions of experiment driver -> rerun. 23:47 budget bug in prototype (fallback reopens grammar) -> fix.
+- 00:03 "moving the learned grammar into a controlled X5 trial" -> 8 new learners "on the ground X6 tasks" (00:17).
+- 00:17 first eight 10h runs on harder function tasks finished. 00:23 "All eight learners found higher-order equations, but none had a higher-order equation in its deployed set at hour ten."
+- 00:53-01:29 private visibility / hidden helpers (opt-in), function-literal bug (learned function as constant usable after removal) -> fix; "bring the changes into the working tree with private visibility still opt-in" -> LAST WORKING-TREE EDIT 01:28 PST (09:28:11Z transferFile of 15 kernel files from /tmp/l2-namedLiterals + tests/interface.lisp); 314 tests 140,073 checks; X6 pass.
+- 01:08 harder X5 study all ten hours: "final releases saved 114.9 million cells per workload compared with hour one, gained nine net checks and made five fewer errors... The extra training cost 3.43 trillion cells, so ... about 29,800 repetitions of the workload to break even."
+- 01:13 "By hour ten the learners had recorded 1,741 distinct general equations, but neither deployed dictionary could supply both sides of any pair."
+- 01:25 replay of 854 late proposals: +20/-15 checks; saved 4.9M service cells after spending 359B on selection.
+- 01:36-02:33 type bound over composition grammar (backward from result type; "adds eight complexity points"): in trial kernels; paired X5 runs started; "leaving the decision about using this proof by default open". Stronger check: "The apparent 9,987,159-cell saving becomes an 11,595-cell increase. Every cheaper answer failed the stronger checks."
+- 01:48 hiding all helpers cost 69 checked answers -> opt-in.
+- 02:04-02:08 plan's "library bits from generic search" metric: 4.0-6.2% (restrictive) vs 64.8-99.2%; "neither compares directly with the historical 2.5%".
+- 02:11-02:14 "organizing the write-up so you can review the kernel changes and gate results without reading the full experiment log"; "report now has a short overview and a linked index".
+- 02:36 three admission-study workers stopped after eighth-hour checkpoints -> restarted.
+- 02:40-02:48 "putting the ten-hour studies on the same accounting basis": "Across the first 36 ten-hour learners, eight served the test set more cheaply than at one hour while preserving or improving the counts of checked answers and errors. Only three also retained every earlier success without introducing a new error." Last msg 02:48: remembered conflicts lowered service cost in 33 of 36 runs; vocabulary wake banks all cost more; "checking the actual rejected candidates to see whether any conflict was applied outside its valid scope." Then usage_limit_exceeded 02:49 PST.

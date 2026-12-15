@@ -1,0 +1,11 @@
+panel	suite	id	method	paid	callback	demands
+pairs	each	59	full-fresh	-104	-52	0
+pairs	each	59	branch-fresh	-104	-52	0
+pairs	each	44	full-fresh	-65	-13	0
+pairs	each	44	branch-fresh	-65	-13	0
+pairs	fold	54	full-fresh	-80	-30	-10
+pairs	fold	54	branch-fresh	-80	-30	-10
+pairs	each	54	full-fresh	-104	-52	0
+pairs	each	54	branch-fresh	-104	-52	0
+pairs	fold	74	full-fresh	0	0	-5
+pairs	fold	74	branch-fresh	0	0	-5

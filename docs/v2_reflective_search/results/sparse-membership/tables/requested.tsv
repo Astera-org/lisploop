@@ -1,0 +1,56 @@
+draw	suite	id	method	old	verdict	status	winner	paid	rounds	labels	asks	answered	overlap	teacher	membership	oracle	reconsider	graphs	different	old_errors	errors	rival_errors	judge	program	rival
+20271002	call	95	finite	miss	miss	underdetermined	leaf	757992	3	2	0	0	0	0	0	82	4	2	2	0	0	13	2622	(if (< 0 (at xs 0)) y (at xs 0))	(if (< 1 (at xs 0)) y (at xs 0))
+20271002	call	95	decline	miss	miss	underdetermined	leaf	758015	3	2	1	0	0	0	23	82	4	2	2	0	0	13	2622	(if (< 0 (at xs 0)) y (at xs 0))	(if (< 1 (at xs 0)) y (at xs 0))
+20271002	call	95	blind	miss	miss	underdetermined	leaf	2741422	8	7	5	5	0	30	266	272	4	7	5	0	0	13	2622	(if (< 0 (at xs 0)) y (at xs 0))	(if (< 1 (at xs 0)) y (at xs 0))
+20271002	call	95	separate	checked	checked	consistent	leaf	1082868	4	3	1	1	0	6	29	101	7	3	2	0	0	-1	1790	(if (< 0 (at xs 0)) y (at xs 0))	nil
+20271002	call	95	larger	miss	miss	underdetermined	leaf	758088	3	2	0	0	0	0	0	178	4	2	2	0	0	13	2622	(if (< 0 (at xs 0)) y (at xs 0))	(if (< 1 (at xs 0)) y (at xs 0))
+20271002	fold	75	finite	miss	miss	underdetermined	fold	567244	2	1	0	0	0	0	0	160	0	0	1	0	0	6	12942	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+20271002	fold	75	decline	miss	miss	underdetermined	fold	567326	2	1	1	0	0	0	82	160	0	0	1	0	0	6	12942	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+20271002	fold	75	blind	checked	checked	consistent	fold	663744	4	3	2	2	0	57	200	391	3	2	2	0	0	-1	8884	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+20271002	fold	75	separate	checked	checked	consistent	fold	617437	3	2	1	1	0	36	118	237	3	1	1	0	0	-1	8864	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	nil
+20271002	fold	75	larger	miss	miss	underdetermined	fold	567566	2	1	0	0	0	0	0	482	0	0	1	0	0	6	12942	(fold 0 (lambda (v0 v1) (if (< v0 v1) v1 1)) xs)	(fold 0 (lambda (v0 v1) (if (< v1 v0) 1 v1)) xs)
+20271002	fold	86	finite	miss	miss	underdetermined	leaf	166702	2	1	0	0	0	0	0	57	0	1	0	28	30	44	3238	(try (at xs (mod 1 (at xs 0))) (at xs 0))	(try (at xs (+ 1 (/ 1 (at xs 0)))) 0)
+20271002	fold	86	decline	miss	miss	underdetermined	leaf	166725	2	1	1	0	0	0	23	57	0	1	0	28	30	44	3238	(try (at xs (mod 1 (at xs 0))) (at xs 0))	(try (at xs (+ 1 (/ 1 (at xs 0)))) 0)
+20271002	fold	86	blind	wrong	wrong	consistent	fold	203586	3	2	1	1	0	21	45	117	0	3	0	17	20	-1	9204	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	nil
+20271002	fold	86	separate	wrong	wrong	consistent	index	209781	3	2	1	1	0	9	32	77	4	3	0	28	30	-1	1970	(at xs (if (< 1 (at xs 0)) 1 0))	nil
+20271002	fold	86	larger	checked	checked	consistent	fold	313745	4	3	0	0	0	0	0	470	0	5	0	0	0	-1	9372	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)	nil
+20271002	fold	95	finite	miss	miss	underdetermined	fold	167541	2	1	0	0	0	0	0	209	0	1	0	0	0	20	13518	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)
+20271002	fold	95	decline	miss	miss	underdetermined	fold	167601	2	1	1	0	0	0	60	209	0	1	0	0	0	20	13518	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)
+20271002	fold	95	blind	miss	miss	underdetermined	fold	885776	8	7	6	6	0	123	574	1433	0	12	0	0	0	20	13518	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v0) v1 v0)) xs)
+20271002	fold	95	separate	checked	checked	consistent	fold	209159	3	2	1	1	0	24	84	311	3	2	0	0	0	-1	9261	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	nil
+20271002	fold	95	larger	checked	checked	consistent	fold	214381	3	2	0	0	0	0	0	668	3	2	0	0	0	-1	9432	(fold (at xs 0) (lambda (v0 v1) (if (< v0 1) v0 v1)) xs)	nil
+20271002	fold	96	finite	miss	miss	underdetermined	fold	3013860	3	2	0	0	0	0	0	237	0	2	1	12	10	0	13828	(fold (at xs 0) (lambda (v0 v1) (if (= v0 v1) (at xs 0) v1)) xs)	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+20271002	fold	96	decline	miss	miss	underdetermined	fold	3013916	3	2	1	0	0	0	56	237	0	2	1	12	10	0	13828	(fold (at xs 0) (lambda (v0 v1) (if (= v0 v1) (at xs 0) v1)) xs)	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+20271002	fold	96	blind	miss	miss	budget	nil	5000000	7	6	4	4	0	112	448	726	0	10	1	-1	-1	-1	0	nil	nil
+20271002	fold	96	separate	checked	checked	consistent	fold	4063883	4	3	1	1	0	22	78	314	0	2	1	0	0	-1	8878	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)	nil
+20271002	fold	96	larger	miss	miss	underdetermined	fold	3014212	3	2	0	0	0	0	0	589	0	2	1	12	10	0	13828	(fold (at xs 0) (lambda (v0 v1) (if (= v0 v1) (at xs 0) v1)) xs)	(fold 0 (lambda (v0 v1) (if (= v0 v1) 0 v1)) xs)
+20271002	last	73	finite	miss	miss	underdetermined	fold	261636	4	3	0	0	0	0	0	429	4	3	2	0	0	38	16708	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	(fold 0 (lambda (v0 v1) (/ (- v1 1) (length xs))) xs)
+20271002	last	73	decline	miss	miss	underdetermined	fold	261686	4	3	1	0	0	0	50	429	4	3	2	0	0	38	16708	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	(fold 0 (lambda (v0 v1) (/ (- v1 1) (length xs))) xs)
+20271002	last	73	blind	checked	checked	consistent	fold	288539	5	4	1	1	0	18	68	545	4	4	2	0	0	-1	11384	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+20271002	last	73	separate	checked	checked	consistent	fold	289116	5	4	1	1	0	18	68	545	7	4	2	0	0	-1	11384	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+20271002	last	73	larger	checked	checked	consistent	fold	289876	5	4	0	0	0	0	0	1129	7	4	2	0	0	-1	11578	(fold 0 (lambda (v0 v1) (/ (+ v0 v1) (length xs))) xs)	nil
+20271002	last	93	finite	miss	miss	underdetermined	leaf	330872	2	1	0	0	0	0	0	70	0	1	0	41	41	59	3456	(try (- (/ 0 (+ 1 (at xs 0))) 1) 1)	(try (- (/ 0 (at xs (+ 1 1))) 1) 1)
+20271002	last	93	decline	miss	miss	underdetermined	leaf	330896	2	1	1	0	0	0	24	70	0	1	0	41	41	59	3456	(try (- (/ 0 (+ 1 (at xs 0))) 1) 1)	(try (- (/ 0 (at xs (+ 1 1))) 1) 1)
+20271002	last	93	blind	miss	miss	unsolved	leaf	5000000	5	4	2	2	0	29	86	132	0	4	0	-1	-1	-1	0	nil	nil
+20271002	last	93	separate	miss	miss	unsolved	leaf	2617122	3	2	1	1	0	7	31	70	0	2	0	-1	-1	-1	0	nil	nil
+20271002	last	93	larger	miss	miss	unsolved	leaf	2492294	3	2	0	0	0	0	0	52	0	2	0	-1	-1	-1	0	nil	nil
+20271016	call	69	finite	miss	miss	underdetermined	leaf	22302	2	1	0	0	0	0	0	30	0	0	0	0	0	18	2052	(if (< 0 y) y (at xs 0))	(if (< 1 y) y (at xs 0))
+20271016	call	69	decline	miss	miss	underdetermined	leaf	22322	2	1	1	0	0	0	20	30	0	0	0	0	0	18	2052	(if (< 0 y) y (at xs 0))	(if (< 1 y) y (at xs 0))
+20271016	call	69	blind	miss	miss	underdetermined	leaf	287768	8	7	6	6	0	36	326	198	0	6	0	0	0	18	2052	(if (< 0 y) y (at xs 0))	(if (< 1 y) y (at xs 0))
+20271016	call	69	separate	checked	checked	consistent	leaf	52610	3	2	1	1	0	6	26	44	3	1	0	0	0	-1	1392	(if (< 0 y) y (at xs 0))	nil
+20271016	call	69	larger	checked	checked	consistent	leaf	52707	3	2	0	0	0	0	0	112	3	1	0	0	0	-1	1415	(if (< 0 y) y (at xs 0))	nil
+20271016	call	83	finite	miss	miss	underdetermined	leaf	9672	2	1	0	0	0	0	0	34	0	0	0	10	18	0	2053	(if (< 0 y) 1 (length xs))	(if (< 1 y) 1 (length xs))
+20271016	call	83	decline	miss	miss	underdetermined	leaf	9692	2	1	1	0	0	0	20	34	0	0	0	10	18	0	2053	(if (< 0 y) 1 (length xs))	(if (< 1 y) 1 (length xs))
+20271016	call	83	blind	miss	miss	underdetermined	leaf	1818411	8	7	6	6	0	36	328	214	0	6	0	10	18	0	2053	(if (< 0 y) 1 (length xs))	(if (< 1 y) 1 (length xs))
+20271016	call	83	separate	checked	checked	consistent	leaf	35858	3	2	1	1	0	6	26	49	0	1	0	0	0	-1	1423	(if (< 1 y) 1 (length xs))	nil
+20271016	call	83	larger	miss	miss	underdetermined	leaf	9720	2	1	0	0	0	0	0	82	0	0	0	10	18	0	2053	(if (< 0 y) 1 (length xs))	(if (< 1 y) 1 (length xs))
+20271016	each	76	finite	miss	miss	underdetermined	tabulate	893774	1	0	0	0	0	0	0	206	0	0	0	63	56	20	19764	(tabulate (length xs) (lambda (v0) (if (< (at xs 1) v0) (at xs v0) 0)))	(tabulate (length xs) (lambda (v0) (if (< (at xs 1) 0) (at xs v0) 0)))
+20271016	each	76	decline	miss	miss	underdetermined	tabulate	893842	1	0	1	0	0	0	68	206	0	0	0	63	56	20	19764	(tabulate (length xs) (lambda (v0) (if (< (at xs 1) v0) (at xs v0) 0)))	(tabulate (length xs) (lambda (v0) (if (< (at xs 1) 0) (at xs v0) 0)))
+20271016	each	76	blind	miss	miss	unsolved	scan	5000000	5	4	4	4	0	145	424	820	0	4	0	-1	-1	-1	0	nil	nil
+20271016	each	76	separate	checked	checked	consistent	scan	4242881	3	2	2	2	0	90	222	513	0	2	0	0	0	-1	12620	(scan 0 (lambda (v0 v1) (if (< 1 (at xs 1)) (+ v0 v0) v1)) xs)	nil
+20271016	each	76	larger	checked	checked	consistent	scan	1636415	2	1	0	0	0	0	0	450	0	1	0	0	0	-1	11620	(scan 0 (lambda (v0 v1) (if (< 1 (at xs 1)) v0 v1)) xs)	nil
+20271016	each	90	finite	miss	miss	underdetermined	tabulate	477290	1	0	0	0	0	0	0	212	0	0	0	111	110	0	20462	(tabulate (length xs) (lambda (v0) (if (< v0 (at xs 0)) 1 (length xs))))	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) 1 (length xs))))
+20271016	each	90	decline	miss	miss	underdetermined	tabulate	477325	1	0	1	0	0	0	35	212	0	0	0	111	110	0	20462	(tabulate (length xs) (lambda (v0) (if (< v0 (at xs 0)) 1 (length xs))))	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) 1 (length xs))))
+20271016	each	90	blind	miss	miss	unsolved	nil	5000000	4	3	2	2	0	62	182	740	0	6	0	-1	-1	-1	0	nil	nil
+20271016	each	90	separate	checked	checked	consistent	tabulate	1149346	2	1	1	1	0	17	52	318	0	1	0	0	0	-1	14301	(tabulate (length xs) (lambda (v0) (if (= 1 (at xs v0)) 1 (length xs))))	nil
+20271016	each	90	larger	checked	checked	consistent	scan	948540	2	1	0	0	0	0	0	437	0	1	0	0	0	-1	11467	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)	nil

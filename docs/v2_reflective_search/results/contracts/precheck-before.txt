@@ -1,0 +1,7 @@
+domain cells: 160
+0 left for solving, search charged 160 local, 0 external. Overall 160, cutoff
+1 left for solving, search charged 161 local, 1 external. Overall 161, cutoff
+40 left for solving, search charged 200 local, 40 external. Overall 200, cutoff
+100 left for solving, search charged 260 local, 100 external. Overall 260, cutoff
+1000 left for solving, search charged 1160 local, 1000 external. Overall 1160, cutoff
+4096 left for solving, search charged 4256 local, 4096 external. Overall 4256, cutoff

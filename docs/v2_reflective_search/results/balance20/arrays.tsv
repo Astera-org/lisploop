@@ -1,0 +1,5 @@
+task	mode	view	sound	wrong	underdetermined	unsolved	budget	search	charged	judge	route	rounds	added	oracle	gained	lost	changed_verdict	changed_program	changed_winner
+shifted	batch	factor-dependency	168	0	66	54	0	1477549486	1477549486	18386630	293559113	488	296	7063105	0	0	0	0	0
+shifted	batch	factor-free	184	0	66	38	0	1215982131	1215982131	18495743	348191519	504	312	7148534	16	0	16	16	16
+shifted	batch	factor-balanced	200	0	74	14	0	797304495	797304495	19337527	255244133	520	344	7594641	32	0	40	40	40
+shifted	batch	factor-ranked	200	0	74	14	0	782189346	782189346	19337527	247718902	520	344	7594641	32	0	40	40	40

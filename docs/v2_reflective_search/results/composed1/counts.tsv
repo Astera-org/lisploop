@@ -1,0 +1,11 @@
+mode	control	ground	proposed	opened	evaluations	hits	indirect	direct
+cold	plain	solo	0	0	0	0	0	0
+wider	plain	solo	0	0	0	0	0	102
+wider	base	1901	0	0	0	0	0	102
+wider	base	2919	0	0	0	0	0	102
+wider	direct	1901	20254	20254	0	0	465	102
+wider	direct	2919	20868	20868	0	0	479	102
+wider	columns	1901	20254	20254	4756	15498	465	102
+wider	columns	2919	20868	20868	4872	15996	479	102
+wider	defer	1901	20254	18596	4756	13840	304	102
+wider	defer	2919	20868	19172	4872	14300	318	102

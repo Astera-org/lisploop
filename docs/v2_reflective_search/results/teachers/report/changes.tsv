@@ -1,0 +1,91 @@
+draw	name	id	start	end	was	now	before	after	used	new	old_winner	winner
+primary	g45247	56	veto	target	miss	checked	3625	79399	nil	(15)	leaf	leaf
+primary	g45247	56	sequential	target	miss	checked	29504	79399	(0 1 2 3 4 5 6)	(15)	leaf	leaf
+primary	g45247	56	agreed	variants	checked	checked	79401	79407	(15)	(15)	leaf	leaf
+primary	g45247	56	veto	variants	miss	checked	3625	79407	nil	(15)	leaf	leaf
+primary	g45247	69	veto	target	miss	checked	1330844	1633695	nil	(47)	tabulate	scan
+primary	g45247	69	sequential	target	miss	checked	5000000	1633695	(0 1 2 3)	(47)	nil	scan
+primary	g45247	69	agreed	variants	checked	checked	1747401	1747436	(47)	(47)	scan	scan
+primary	g45247	69	veto	variants	miss	checked	1330844	1747436	nil	(47)	tabulate	scan
+primary	g45247	109	veto	target	miss	checked	1532740	4892619	nil	(4)	tabulate	scan
+primary	g45247	109	sequential	target	miss	checked	5000000	4892619	(0 1 2)	(4)	nil	scan
+primary	g45247	109	agreed	variants	checked	checked	4823759	4823629	(4)	(4)	scan	scan
+primary	g45247	109	veto	variants	miss	checked	1532740	4823629	nil	(4)	tabulate	scan
+primary	g45247	111	target	graph	miss	checked	5000000	4504529	(38)	(38)	nil	callback
+primary	g45247	111	target	variants	miss	checked	5000000	4164119	(38)	(38)	nil	reconsider
+primary	g45247	111	veto	variants	miss	checked	4133993	4164119	nil	(38)	callback	reconsider
+primary	g50417	13	veto	target	miss	checked	10632	4490964	nil	(4 6)	tabulate	scan
+primary	g50417	13	sequential	target	miss	checked	5000000	4490964	(0 1 2 3 4)	(4 6)	nil	scan
+primary	g50417	13	agreed	variants	checked	checked	4827742	4827768	(4 6)	(4 6)	scan	scan
+primary	g50417	13	veto	variants	miss	checked	10632	4827768	nil	(4 6)	tabulate	scan
+primary	g50417	56	veto	target	miss	checked	1287	100567	nil	(15)	witness	leaf
+primary	g50417	56	sequential	target	miss	checked	10604	100567	(0 1 2 3 4 5 6)	(15)	witness	leaf
+primary	g50417	56	veto	variants	miss	checked	1287	100569	nil	(15)	witness	leaf
+primary	g50417	69	veto	target	miss	checked	1126626	1384723	nil	(47)	tabulate	scan
+primary	g50417	69	sequential	target	miss	checked	5000000	1384723	(0 1 2 3 4)	(47)	nil	scan
+primary	g50417	69	agreed	variants	checked	checked	1391563	1391582	(47)	(47)	scan	scan
+primary	g50417	69	veto	variants	miss	checked	1126626	1391582	nil	(47)	tabulate	scan
+primary	g50417	109	veto	target	miss	checked	1145352	3935228	nil	(4)	tabulate	scan
+primary	g50417	109	sequential	target	miss	checked	5000000	3935228	(0 1 2 3 4)	(4)	nil	scan
+primary	g50417	109	agreed	variants	checked	checked	3894225	3894242	(4)	(4)	scan	scan
+primary	g50417	109	veto	variants	miss	checked	1145352	3894242	nil	(4)	tabulate	scan
+primary	p45247	13	veto	target	miss	checked	11159	4959564	nil	(4 6)	callback	scan
+primary	p45247	13	sequential	target	miss	checked	5000000	4959564	(0 1 2 3 4)	(4 6)	nil	scan
+primary	p45247	13	target	graph	checked	miss	4959564	5000000	(4 6)	(4 6)	scan	nil
+primary	p45247	13	target	variants	checked	miss	4959564	5000000	(4 6)	(4 6)	scan	nil
+primary	p45247	56	veto	target	miss	checked	4852	73198	nil	(15)	leaf	leaf
+primary	p45247	56	sequential	target	miss	checked	39320	73198	(0 1 2 3 4 5 6)	(15)	leaf	leaf
+primary	p45247	56	agreed	variants	checked	checked	73200	73206	(15)	(15)	leaf	leaf
+primary	p45247	56	veto	variants	miss	checked	4852	73206	nil	(15)	leaf	leaf
+primary	p45247	69	veto	target	miss	checked	1282259	1669631	nil	(47)	tabulate	scan
+primary	p45247	69	sequential	target	miss	checked	5000000	1669631	(0 1 2 3)	(47)	nil	scan
+primary	p45247	69	agreed	variants	checked	checked	1629039	1629078	(47)	(47)	scan	scan
+primary	p45247	69	veto	variants	miss	checked	1282259	1629078	nil	(47)	tabulate	scan
+primary	p45247	109	veto	sequential	miss	checked	275087	4849147	nil	(0 1 2 3 4)	callback	scan
+primary	p45247	109	veto	target	miss	checked	275087	3701629	nil	(4)	callback	scan
+primary	p45247	109	agreed	variants	checked	checked	3580925	3580966	(4)	(4)	scan	scan
+primary	p45247	109	veto	variants	miss	checked	275087	3580966	nil	(4)	callback	scan
+primary	p45247	111	veto	target	miss	checked	2039683	3614373	nil	(38)	callback	callback
+primary	p45247	111	sequential	target	miss	checked	5000000	3614373	(0 1 2)	(38)	nil	callback
+primary	p45247	111	veto	variants	miss	checked	2039683	2091104	nil	(38)	callback	reconsider
+primary	p45247	123	target	graph	miss	checked	5000000	4788174	(7)	(7)	nil	callback
+primary	p45247	123	agreed	variants	checked	checked	4788174	4511840	(7)	(7)	callback	reconsider
+primary	p45247	123	target	variants	miss	checked	5000000	4511840	(7)	(7)	nil	reconsider
+primary	p45247	123	veto	variants	miss	checked	4480186	4511840	nil	(7)	callback	reconsider
+primary	p50417	56	veto	target	miss	checked	11189	73971	nil	(15)	leaf	leaf
+primary	p50417	56	sequential	target	miss	checked	89876	73971	(0 1 2 3 4 5 6)	(15)	leaf	leaf
+primary	p50417	56	veto	variants	miss	checked	11189	73971	nil	(15)	leaf	leaf
+primary	p50417	69	veto	target	miss	checked	1332815	1785756	nil	(47)	tabulate	scan
+primary	p50417	69	sequential	target	miss	checked	5000000	1785756	(0 1 2)	(47)	nil	scan
+primary	p50417	69	agreed	variants	checked	checked	2114984	2115003	(47)	(47)	scan	scan
+primary	p50417	69	veto	variants	miss	checked	1332815	2115003	nil	(47)	tabulate	scan
+primary	p50417	109	veto	sequential	miss	checked	244018	4712466	nil	(0 1 2 3 4)	callback	scan
+primary	p50417	109	veto	target	miss	checked	244018	3599332	nil	(4)	callback	scan
+primary	p50417	109	agreed	variants	checked	checked	3555958	3556000	(4)	(4)	scan	scan
+primary	p50417	109	veto	variants	miss	checked	244018	3556000	nil	(4)	callback	scan
+primary	p50417	111	veto	target	miss	checked	373873	753377	nil	(38)	callback	callback
+primary	p50417	111	sequential	target	miss	checked	3185021	753377	(0 1 2 3 4 5 6)	(38)	callback	callback
+primary	p50417	111	veto	variants	miss	checked	373873	418297	nil	(38)	callback	reconsider
+primary	p50417	123	veto	target	miss	checked	1241939	2332495	nil	(7)	callback	callback
+primary	p50417	123	sequential	target	miss	checked	5000000	2332495	(0 1 2 3 4)	(7)	nil	callback
+primary	p50417	123	veto	variants	miss	checked	1241939	1280170	nil	(7)	callback	reconsider
+next	g45247	76	veto	target	miss	checked	213545	1727837	nil	(13)	index	fold
+next	g45247	76	sequential	target	miss	checked	1824130	1727837	(0 1 2 3 4 5 6)	(13)	index	fold
+next	g45247	76	agreed	variants	checked	checked	792995	793012	(13)	(13)	fold	fold
+next	g45247	76	veto	variants	miss	checked	213545	793012	nil	(13)	index	fold
+next	g45247	109	veto	target	miss	checked	1407027	1871439	nil	(8)	tabulate	scan
+next	g45247	109	sequential	target	miss	checked	5000000	1871439	(0 1 2)	(8)	nil	scan
+next	g45247	109	agreed	variants	checked	checked	2051002	2051030	(8)	(8)	scan	scan
+next	g45247	109	veto	variants	miss	checked	1407027	2051030	nil	(8)	tabulate	scan
+next	g50417	76	veto	target	miss	checked	197703	1573540	nil	(13)	index	fold
+next	g50417	76	sequential	target	miss	checked	1648090	1573540	(0 1 2 3 4 5 6)	(13)	index	fold
+next	g50417	76	agreed	variants	checked	checked	1540147	1540158	(13)	(13)	fold	fold
+next	g50417	76	veto	variants	miss	checked	197703	1540158	nil	(13)	index	fold
+next	p45247	76	veto	target	miss	checked	179292	1556505	nil	(13)	index	fold
+next	p45247	76	sequential	target	miss	checked	1535294	1556505	(0 1 2 3 4 5 6)	(13)	index	fold
+next	p45247	76	agreed	variants	checked	checked	1521729	1521750	(13)	(13)	fold	fold
+next	p45247	76	veto	variants	miss	checked	179292	1521750	nil	(13)	index	fold
+next	p50417	76	veto	target	miss	checked	174378	2924694	nil	(13)	index	fold
+next	p50417	76	sequential	target	miss	checked	1412955	2924694	(0 1 2 3 4 5 6)	(13)	index	fold
+next	p50417	76	agreed	variants	checked	checked	2914075	2914086	(13)	(13)	fold	fold
+next	p50417	76	veto	variants	miss	checked	174378	2914086	nil	(13)	index	fold

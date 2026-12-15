@@ -1,0 +1,144 @@
+group arm n sound wrong ambiguous gains losses bettered_wrong new_wrong mutual cold_mutual arm_mutual search charged judge route complete cuts eliminated blocked rounds added oracle cpu
+all cold 228 45 0 2 0 0 0 0 45 28531875 28531875 394090548 394090548 328376 0 0 0 0 0 265 37 79943 21.902
+all product 228 57 0 0 24 12 0 0 33 15079956 15734333 370617802 370617802 290466 114260834 639466 0 0 0 514 286 452333 21.909
+all prefix 228 57 0 0 24 12 0 0 33 15079956 15678912 370535499 370535499 290466 113886772 1417 5108 1590964 0 514 286 452333 32.289
+all pullback 228 146 0 0 108 7 0 0 38 21420243 18541625 286665243 286665243 1296264 102685361 839 496 2832 2349 896 668 1934704 37.364
+rank1 cold 12 12 0 0 0 0 0 0 12 2426942 2426942 2426942 2426942 5068 0 0 0 0 0 12 0 1062 0.23
+rank1 product 12 12 0 0 0 0 0 0 12 2426942 693534 693534 693534 4764 265876 182 0 0 0 12 0 1010 0.084
+rank1 prefix 12 12 0 0 0 0 0 0 12 2426942 694175 694175 694175 4764 266317 62 52 197 0 12 0 1010 0.152
+rank1 pullback 12 12 0 0 0 0 0 0 12 2426942 684193 684193 684193 4764 260228 10 0 0 0 12 0 1010 0.086
+rank2 cold 144 32 0 2 0 0 0 0 32 25358947 25358947 248917620 248917620 317624 0 0 0 0 0 181 37 77819 14.105
+rank2 product 144 44 0 0 24 12 0 0 20 11907028 13465025 226348494 226348494 280018 78008336 371152 0 0 0 430 286 450261 14.576
+rank2 prefix 144 44 0 0 24 12 0 0 20 11907028 13408963 226265550 226265550 280018 77633833 1331 3146 1382085 0 430 286 450261 21.093
+rank2 pullback 144 128 0 0 102 6 0 0 26 18993301 17857432 143999808 143999808 886094 57698988 676 0 0 1370 687 543 1091747 13.803
+rank3 cold 72 1 0 0 0 0 0 0 1 745986 745986 142745986 142745986 5684 0 0 0 0 0 72 0 1062 7.567
+rank3 product 72 1 0 0 0 0 0 0 1 745986 1575774 143575774 143575774 5684 35986622 268132 0 0 0 72 0 1062 7.249
+rank3 prefix 72 1 0 0 0 0 0 0 1 745986 1575774 143575774 143575774 5684 35986622 24 1910 208682 0 72 0 1062 11.044
+rank3 pullback 72 6 0 0 6 1 0 0 0 0 0 141981242 141981242 405406 44726145 153 496 2832 979 197 125 841947 23.475
+unique cold 114 22 0 2 0 0 0 0 22 11658962 11658962 195217635 195217635 150498 0 0 0 0 0 137 23 46291 10.313
+unique product 114 31 0 0 12 3 0 0 19 9125823 10763551 183223171 183223171 178098 56384316 317011 0 0 0 251 137 223459 9.654
+unique prefix 114 31 0 0 12 3 0 0 19 9125823 10727544 183177035 183177035 178098 56214027 600 1503 811729 0 251 137 223459 14.314
+unique pullback 114 75 0 0 57 4 0 0 18 8041783 7769180 143441881 143441881 835580 53021138 460 0 0 1555 492 378 1329836 24.35
+repeated cold 114 23 0 0 0 0 0 0 23 16872913 16872913 198872913 198872913 177878 0 0 0 0 0 128 14 33652 11.589
+repeated product 114 26 0 0 12 9 0 0 14 5954133 4970782 187394631 187394631 112368 57876518 322455 0 0 0 263 149 228874 12.255
+repeated prefix 114 26 0 0 12 9 0 0 14 5954133 4951368 187358464 187358464 112368 57672745 817 3605 779235 0 263 149 228874 17.975
+repeated pullback 114 71 0 0 51 3 0 0 20 13378460 10772445 143223362 143223362 460684 49664223 379 496 2832 794 404 290 604868 13.014
+product vs pullback program differences 100
+product vs pullback verdict differences 100
+prefix vs pullback program differences 100
+prefix vs pullback verdict differences 100
+(2, 7, 0) unsolved sound coordinate
+(2, 7, 1) unsolved sound coordinate
+(2, 8, 0) unsolved sound coordinate
+(2, 8, 1) unsolved sound coordinate
+(2, 9, 0) unsolved sound coordinate
+(2, 9, 1) unsolved sound coordinate
+(2, 10, 0) budget sound coordinate
+(2, 10, 1) unsolved sound coordinate
+(2, 11, 0) unsolved sound coordinate
+(2, 11, 1) unsolved sound coordinate
+(2, 13, 0) unsolved sound coordinate
+(2, 13, 1) unsolved sound coordinate
+(2, 14, 0) unsolved sound coordinate
+(2, 14, 1) unsolved sound coordinate
+(2, 15, 0) unsolved sound coordinate
+(2, 15, 1) unsolved sound coordinate
+(2, 16, 0) unsolved sound coordinate
+(2, 16, 1) unsolved sound coordinate
+(2, 17, 0) unsolved sound coordinate
+(2, 17, 1) unsolved sound coordinate
+(2, 19, 0) unsolved sound coordinate
+(2, 19, 1) unsolved sound coordinate
+(2, 20, 0) unsolved sound coordinate
+(2, 20, 1) unsolved sound coordinate
+(2, 21, 0) unsolved sound coordinate
+(2, 21, 1) unsolved sound coordinate
+(2, 22, 0) unsolved sound coordinate
+(2, 22, 1) unsolved sound coordinate
+(2, 23, 0) unsolved sound coordinate
+(2, 23, 1) unsolved sound coordinate
+(2, 26, 0) unsolved sound coordinate
+(2, 28, 0) sound unsolved nil
+(2, 28, 1) sound unsolved nil
+(2, 32, 0) unsolved sound coordinate
+(2, 33, 0) sound unsolved nil
+(2, 33, 1) sound unsolved nil
+(2, 34, 0) sound unsolved nil
+(2, 34, 1) sound unsolved nil
+(2, 37, 0) unsolved sound coordinate
+(2, 37, 1) unsolved sound coordinate
+(2, 38, 0) unsolved sound coordinate
+(2, 38, 1) unsolved sound coordinate
+(2, 39, 0) unsolved sound coordinate
+(2, 39, 1) unsolved sound coordinate
+(2, 40, 0) underdetermined sound coordinate
+(2, 40, 1) unsolved sound coordinate
+(2, 41, 0) underdetermined sound coordinate
+(2, 41, 1) unsolved sound coordinate
+(2, 43, 0) unsolved sound coordinate
+(2, 43, 1) unsolved sound coordinate
+(2, 44, 0) unsolved sound coordinate
+(2, 44, 1) unsolved sound coordinate
+(2, 45, 0) unsolved sound coordinate
+(2, 45, 1) unsolved sound coordinate
+(2, 46, 0) unsolved sound coordinate
+(2, 46, 1) unsolved sound coordinate
+(2, 47, 0) unsolved sound coordinate
+(2, 47, 1) unsolved sound coordinate
+(2, 48, 0) unsolved sound coordinate
+(2, 48, 1) budget sound coordinate
+(2, 49, 0) unsolved sound coordinate
+(2, 49, 1) unsolved sound coordinate
+(2, 50, 0) unsolved sound coordinate
+(2, 50, 1) unsolved sound coordinate
+(2, 51, 0) unsolved sound coordinate
+(2, 51, 1) unsolved sound coordinate
+(2, 52, 0) unsolved sound coordinate
+(2, 52, 1) unsolved sound coordinate
+(2, 53, 0) unsolved sound coordinate
+(2, 53, 1) unsolved sound coordinate
+(2, 54, 0) unsolved sound coordinate
+(2, 54, 1) unsolved sound coordinate
+(2, 55, 0) unsolved sound coordinate
+(2, 55, 1) unsolved sound coordinate
+(2, 56, 0) unsolved sound coordinate
+(2, 56, 1) unsolved sound coordinate
+(2, 57, 0) unsolved sound coordinate
+(2, 57, 1) unsolved sound coordinate
+(2, 58, 0) unsolved sound coordinate
+(2, 58, 1) unsolved sound coordinate
+(2, 59, 0) unsolved sound coordinate
+(2, 59, 1) unsolved sound coordinate
+(2, 60, 0) unsolved sound coordinate
+(2, 60, 1) unsolved sound coordinate
+(2, 61, 0) unsolved sound coordinate
+(2, 61, 1) unsolved sound coordinate
+(2, 62, 0) unsolved sound coordinate
+(2, 62, 1) unsolved sound coordinate
+(2, 63, 0) unsolved sound coordinate
+(2, 63, 1) unsolved sound coordinate
+(2, 65, 0) unsolved sound coordinate
+(2, 65, 1) unsolved sound coordinate
+(2, 66, 0) unsolved sound coordinate
+(2, 66, 1) unsolved sound coordinate
+(2, 67, 1) unsolved sound coordinate
+(2, 68, 1) unsolved sound coordinate
+(2, 72, 0) budget sound coordinate
+(2, 72, 1) unsolved sound coordinate
+(2, 73, 0) unsolved sound coordinate
+(2, 73, 1) unsolved sound coordinate
+(2, 74, 0) unsolved sound coordinate
+(2, 74, 1) unsolved sound coordinate
+(2, 75, 0) unsolved sound coordinate
+(2, 75, 1) unsolved sound coordinate
+(2, 76, 0) unsolved sound coordinate
+(2, 76, 1) unsolved sound coordinate
+(2, 77, 0) unsolved sound coordinate
+(2, 77, 1) unsolved sound coordinate
+(3, 78, 0) unsolved sound coordinate
+(3, 82, 0) sound unsolved nil
+(3, 83, 0) unsolved sound coordinate
+(3, 84, 0) unsolved sound coordinate
+(3, 89, 0) unsolved sound coordinate
+(3, 96, 0) unsolved sound coordinate
+(3, 108, 0) unsolved sound coordinate

@@ -1,0 +1,1153 @@
+name	id	method	verdict	paid	status	rounds	labels	oracle	reconsider	published	matched	skipped	graphs	overhead	excluded	judge	winner	added	program	rival
+g45247	0	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	0	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	0	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	0	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	0	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	0	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	1	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	1	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	1	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	1	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	1	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	1	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	2	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	2	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	2	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	2	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	2	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	2	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	3	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	3	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	3	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	3	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	3	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	3	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	4	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	4	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	4	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	4	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	4	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	4	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	5	veto	checked	425378	consistent	1	0	1101	0	0	0	0	0	0	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	5	sequential	checked	425378	consistent	1	0	1101	0	0	0	0	0	0	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	5	target	checked	425378	consistent	1	0	1101	0	0	0	0	0	0	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	5	graph	checked	425381	consistent	1	0	1101	0	0	0	0	0	3	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	5	agreed	checked	425381	consistent	1	0	1101	0	0	0	0	0	3	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	5	variants	checked	425381	consistent	1	0	1101	0	0	0	0	0	3	0	4950	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 v0) v0 1)) xs)	nil
+g45247	6	veto	checked	3927529	consistent	1	0	2070	0	0	0	0	0	0	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	6	sequential	checked	3927529	consistent	1	0	2070	0	0	0	0	0	0	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	6	target	checked	3927529	consistent	1	0	2070	0	0	0	0	0	0	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	6	graph	checked	3927531	consistent	1	0	2070	0	0	0	0	0	3	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	6	agreed	checked	3927531	consistent	1	0	2070	0	0	0	0	0	3	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	6	variants	checked	3927531	consistent	1	0	2070	0	0	0	0	0	3	0	8886	tabulate	nil	(tabulate (length xs) (lambda (v0) (+ (disc00034 xs) (- (at xs v0) v0))))	nil
+g45247	7	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	7	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	7	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	7	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	7	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	7	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	8	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	8	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	8	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	8	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	8	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	8	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	9	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	9	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	9	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	9	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	9	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	9	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	10	veto	checked	377593	consistent	1	0	1174	0	0	0	0	0	0	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	10	sequential	checked	377593	consistent	1	0	1174	0	0	0	0	0	0	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	10	target	checked	377593	consistent	1	0	1174	0	0	0	0	0	0	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	10	graph	checked	377599	consistent	1	0	1174	0	0	0	0	0	3	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	10	agreed	checked	377599	consistent	1	0	1174	0	0	0	0	0	3	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	10	variants	checked	377599	consistent	1	0	1174	0	0	0	0	0	3	0	5374	scan	nil	(scan 0 (lambda (v0 v1) (if (< v1 1) 1 (at xs 0))) xs)	nil
+g45247	11	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	11	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	11	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	11	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	11	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	11	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	12	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	12	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	12	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	12	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	12	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	12	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	13	veto	miss	39660	refuted	1	0	39	0	0	0	0	0	0	0	0	project	nil	(tabulate (disc00034 xs) (lambda (v0) 0))	nil
+g45247	13	sequential	miss	5000000	budget	6	5	190	0	0	0	0	0	0	0	0	nil	(0 1 2 3 4)	nil	nil
+g45247	13	target	miss	5000000	budget	2	1	39	0	0	0	0	0	0	0	0	nil	(4)	nil	nil
+g45247	13	graph	miss	5000000	budget	2	1	39	0	2	2	2	2	730	0	0	nil	(4)	nil	nil
+g45247	13	agreed	miss	5000000	budget	2	1	39	0	2	2	2	2	730	0	0	nil	(4)	nil	nil
+g45247	13	variants	miss	5000000	budget	2	1	39	0	2	2	2	2	730	0	0	nil	(4)	nil	nil
+g45247	14	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	14	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	14	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	14	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	14	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	14	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	15	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	15	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	15	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	15	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	15	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	15	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	16	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	16	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	16	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	16	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	16	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	16	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	17	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	17	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	17	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	17	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	17	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	17	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	18	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	18	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	18	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	18	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	18	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	18	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	19	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	19	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	19	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	19	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	19	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	19	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	20	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	20	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	20	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	20	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	20	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	20	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	21	veto	checked	294658	consistent	1	0	1083	0	0	0	0	0	0	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	21	sequential	checked	294658	consistent	1	0	1083	0	0	0	0	0	0	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	21	target	checked	294658	consistent	1	0	1083	0	0	0	0	0	0	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	21	graph	checked	294664	consistent	1	0	1083	0	0	0	0	0	3	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	21	agreed	checked	294664	consistent	1	0	1083	0	0	0	0	0	3	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	21	variants	checked	294664	consistent	1	0	1083	0	0	0	0	0	3	0	5052	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v1 1) 0 v0)) xs)	nil
+g45247	22	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	22	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	22	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	22	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	22	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	22	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	23	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	23	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	23	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	23	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	23	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	23	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	24	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	24	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	24	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	24	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	24	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	24	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	25	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	25	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	25	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	25	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	25	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	25	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	26	veto	checked	455627	consistent	1	0	1934	0	0	0	0	0	0	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	26	sequential	checked	455627	consistent	1	0	1934	0	0	0	0	0	0	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	26	target	checked	455627	consistent	1	0	1934	0	0	0	0	0	0	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	26	graph	checked	455633	consistent	1	0	1934	0	0	0	0	0	3	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	26	agreed	checked	455633	consistent	1	0	1934	0	0	0	0	0	3	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	26	variants	checked	455633	consistent	1	0	1934	0	0	0	0	0	3	0	9406	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< (at xs v0) (disc00034 xs)) 1 (disc00034 xs))))	nil
+g45247	27	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	27	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	27	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	27	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	27	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	27	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	28	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	28	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	28	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	28	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	28	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	28	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	29	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	29	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	29	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	29	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	29	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	29	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	30	veto	checked	4109611	consistent	1	0	1240	0	0	0	0	0	0	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	30	sequential	checked	4109611	consistent	1	0	1240	0	0	0	0	0	0	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	30	target	checked	4109611	consistent	1	0	1240	0	0	0	0	0	0	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	30	graph	checked	4109617	consistent	1	0	1240	0	0	0	0	0	3	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	30	agreed	checked	4109617	consistent	1	0	1240	0	0	0	0	0	3	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	30	variants	checked	4109617	consistent	1	0	1240	0	0	0	0	0	3	0	5900	scan	nil	(scan 0 (lambda (v0 v1) (+ (* v1 v1) (at xs 0))) xs)	nil
+g45247	31	veto	checked	2180238	consistent	1	0	1948	0	0	0	0	0	0	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	31	sequential	checked	2180238	consistent	1	0	1948	0	0	0	0	0	0	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	31	target	checked	2180238	consistent	1	0	1948	0	0	0	0	0	0	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	31	graph	checked	2180242	consistent	1	0	1948	0	0	0	0	0	4	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	31	agreed	checked	2180242	consistent	1	0	1948	0	0	0	0	0	4	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	31	variants	checked	2180242	consistent	1	0	1948	0	0	0	0	0	4	2	9266	callback	nil	(disc00187 (lambda (v0) (< 1 (- v0 (at xs 0)))) xs)	nil
+g45247	32	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	32	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	32	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	32	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	32	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	32	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	33	veto	checked	285060	consistent	1	0	1065	0	0	0	0	0	0	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	33	sequential	checked	285060	consistent	1	0	1065	0	0	0	0	0	0	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	33	target	checked	285060	consistent	1	0	1065	0	0	0	0	0	0	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	33	graph	checked	285064	consistent	1	0	1065	0	0	0	0	0	3	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	33	agreed	checked	285064	consistent	1	0	1065	0	0	0	0	0	3	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	33	variants	checked	285064	consistent	1	0	1065	0	0	0	0	0	3	0	4836	scan	nil	(scan (length xs) (lambda (v0 v1) (+ v0 (+ v0 v1))) xs)	nil
+g45247	34	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	34	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	34	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	34	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	34	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	34	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	35	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	35	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	35	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	35	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	35	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	35	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	36	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	36	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	36	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	36	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	36	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	36	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	37	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	37	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	37	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	37	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	37	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	37	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	38	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	38	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	38	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	38	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	38	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	38	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	39	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	39	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	39	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	39	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	39	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	39	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	40	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	40	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	40	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	40	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	40	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	40	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	41	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	41	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	41	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	41	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	41	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	41	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	42	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	42	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	42	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	42	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	42	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	42	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	43	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	43	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	43	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	43	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	43	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	43	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	44	veto	miss	3990389	refuted	1	0	19	0	0	0	0	0	0	0	0	leaf	nil	(if (= 0 (at xs (- (length xs) (+ 1 1)))) (- 0 (length xs)) (at xs (- (length xs) 1)))	(if (= 0 (at xs (/ (length xs) (+ 1 1)))) (- 0 (length xs)) (at xs (- (length xs) 1)))
+g45247	44	sequential	miss	5000000	unsolved	2	1	19	0	0	0	0	0	0	0	0	nil	(0)	nil	nil
+g45247	44	target	miss	5000000	unsolved	2	1	19	0	0	0	0	0	0	0	0	nil	(1)	nil	nil
+g45247	44	graph	miss	5000000	unsolved	2	1	19	0	1	1	6	1	269	0	0	nil	(1)	nil	nil
+g45247	44	agreed	miss	5000000	unsolved	2	1	19	0	1	1	6	1	269	0	0	nil	(1)	nil	nil
+g45247	44	variants	miss	5000000	unsolved	2	1	19	44	1	1	6	1	269	0	0	nil	(1)	nil	nil
+g45247	45	veto	checked	263803	consistent	1	0	1083	0	0	0	0	0	0	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	45	sequential	checked	263803	consistent	1	0	1083	0	0	0	0	0	0	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	45	target	checked	263803	consistent	1	0	1083	0	0	0	0	0	0	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	45	graph	checked	263809	consistent	1	0	1083	0	0	0	0	0	3	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	45	agreed	checked	263809	consistent	1	0	1083	0	0	0	0	0	3	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	45	variants	checked	263809	consistent	1	0	1083	0	0	0	0	0	3	0	4800	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (= v0 v1) v0 0)) xs)	nil
+g45247	46	veto	checked	3256043	consistent	1	0	1697	0	0	0	0	0	0	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	46	sequential	checked	3256043	consistent	1	0	1697	0	0	0	0	0	0	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	46	target	checked	3256043	consistent	1	0	1697	0	0	0	0	0	0	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	46	graph	checked	3256045	consistent	1	0	1697	0	0	0	0	0	3	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	46	agreed	checked	3256045	consistent	1	0	1697	0	0	0	0	0	3	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	46	variants	checked	3256045	consistent	1	0	1697	0	0	0	0	0	3	0	7923	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 (at xs v0)) (- 1 (disc00034 xs)) v0)))	nil
+g45247	47	veto	checked	3909979	consistent	1	0	2930	0	0	0	0	0	0	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	47	sequential	checked	3909979	consistent	1	0	2930	0	0	0	0	0	0	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	47	target	checked	3909979	consistent	1	0	2930	0	0	0	0	0	0	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	47	graph	checked	3909984	consistent	1	0	2930	0	0	0	0	0	4	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	47	agreed	checked	3909984	consistent	1	0	2930	0	0	0	0	0	4	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	47	variants	checked	3909984	consistent	1	0	2930	0	0	0	0	0	4	2	13378	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (/ v1 (+ v2 1)))) xs)	nil
+g45247	48	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	48	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	48	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	48	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	48	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	48	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	49	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	49	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	49	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	49	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	49	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	49	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	50	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	50	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	50	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	50	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	50	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	50	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	51	veto	checked	168864	consistent	1	0	576	0	0	0	0	0	0	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	51	sequential	checked	168864	consistent	1	0	576	0	0	0	0	0	0	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	51	target	checked	168864	consistent	1	0	576	0	0	0	0	0	0	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	51	graph	checked	168874	consistent	1	0	576	0	0	0	0	0	4	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	51	agreed	checked	168874	consistent	1	0	576	0	0	0	0	0	4	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	51	variants	checked	168874	consistent	1	0	576	0	0	0	0	0	4	0	2732	tabulate	nil	(tabulate (if (< (at xs 0) 0) (- (length xs) 1) 0) (lambda (v0) (+ v0 1)))	nil
+g45247	52	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	52	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	52	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	52	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	52	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	52	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	53	veto	checked	2027382	consistent	1	0	1098	0	0	0	0	0	0	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	53	sequential	checked	2027382	consistent	1	0	1098	0	0	0	0	0	0	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	53	target	checked	2027382	consistent	1	0	1098	0	0	0	0	0	0	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	53	graph	checked	2027386	consistent	1	0	1098	0	0	0	0	0	6	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	53	agreed	checked	2027386	consistent	1	0	1098	0	0	0	0	0	6	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	53	variants	checked	2027386	consistent	1	0	1098	0	0	0	0	0	6	0	4782	scan	nil	(scan (length xs) (lambda (v0 v1) (+ (+ v0 v0) 1)) xs)	nil
+g45247	54	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	54	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	54	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	54	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	54	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	54	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	55	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	55	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	55	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	55	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	55	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	55	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	56	veto	miss	3625	refuted	1	0	32	0	0	0	0	0	0	0	0	leaf	nil	(length xs)	nil
+g45247	56	sequential	miss	29504	refuted	8	7	256	0	0	0	0	0	0	0	0	leaf	(0 1 2 3 4 5 6)	(length xs)	nil
+g45247	56	target	checked	79399	consistent	2	1	415	0	0	0	0	0	0	0	1762	leaf	(15)	(if (= (length xs) (at xs 0)) 0 (length xs))	nil
+g45247	56	graph	checked	79401	consistent	2	1	415	0	0	0	0	0	1	0	1762	leaf	(15)	(if (= (length xs) (at xs 0)) 0 (length xs))	nil
+g45247	56	agreed	checked	79401	consistent	2	1	415	0	0	0	0	0	1	0	1762	leaf	(15)	(if (= (length xs) (at xs 0)) 0 (length xs))	nil
+g45247	56	variants	checked	79407	consistent	2	1	415	6	0	0	0	0	1	0	1762	leaf	(15)	(if (= (length xs) (at xs 0)) 0 (length xs))	nil
+g45247	57	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	57	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	57	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	57	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	57	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	57	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	58	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	58	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	58	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	58	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	58	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	58	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	59	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	59	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	59	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	6	0	nil	nil	nil	nil
+g45247	59	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	59	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	59	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	6	0	nil	nil	nil	nil
+g45247	60	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	60	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	60	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	60	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	60	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	60	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	61	veto	checked	336659	consistent	1	0	1083	0	0	0	0	0	0	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	61	sequential	checked	336659	consistent	1	0	1083	0	0	0	0	0	0	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	61	target	checked	336659	consistent	1	0	1083	0	0	0	0	0	0	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	61	graph	checked	336665	consistent	1	0	1083	0	0	0	0	0	3	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	61	agreed	checked	336665	consistent	1	0	1083	0	0	0	0	0	3	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	61	variants	checked	336665	consistent	1	0	1083	0	0	0	0	0	3	0	4893	scan	nil	(scan (at xs 0) (lambda (v0 v1) (if (< v1 v0) 0 v1)) xs)	nil
+g45247	62	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	62	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	62	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	62	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	62	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	62	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	63	veto	checked	14459	consistent	1	0	320	0	0	0	0	0	0	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	63	sequential	checked	14459	consistent	1	0	320	0	0	0	0	0	0	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	63	target	checked	14459	consistent	1	0	320	0	0	0	0	0	0	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	63	graph	checked	14461	consistent	1	0	320	0	0	0	0	0	2	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	63	agreed	checked	14461	consistent	1	0	320	0	0	0	0	0	2	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	63	variants	checked	14461	consistent	1	0	320	0	0	0	0	0	2	0	1480	project	nil	(tabulate 1 (lambda (v0) (+ (length xs) -1)))	nil
+g45247	64	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	64	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	64	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	64	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	64	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	64	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	2	0	0	nil	nil	nil	nil
+g45247	65	veto	checked	436726	consistent	1	0	1376	0	0	0	0	0	0	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	65	sequential	checked	436726	consistent	1	0	1376	0	0	0	0	0	0	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	65	target	checked	436726	consistent	1	0	1376	0	0	0	0	0	0	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	65	graph	checked	436732	consistent	1	0	1376	0	0	0	0	0	3	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	65	agreed	checked	436732	consistent	1	0	1376	0	0	0	0	0	3	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	65	variants	checked	436732	consistent	1	0	1376	0	0	0	0	0	3	0	6093	scan	nil	(scan (length xs) (lambda (v0 v1) (if (< v0 v1) v1 (- 0 v1))) xs)	nil
+g45247	66	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	66	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	66	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	66	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	66	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	66	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	67	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	67	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	67	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	67	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	5	8	0	nil	nil	nil	nil
+g45247	67	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	5	8	0	nil	nil	nil	nil
+g45247	67	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	5	8	0	nil	nil	nil	nil
+g45247	68	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	68	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	68	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	68	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	68	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	68	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	69	veto	miss	1330844	refuted	1	0	1024	0	0	0	0	0	0	0	0	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (if (= (length xs) (at xs v0)) (length xs) 1))))	nil
+g45247	69	sequential	miss	5000000	unsolved	5	4	4096	0	0	0	0	0	0	0	0	nil	(0 1 2 3)	nil	nil
+g45247	69	target	checked	1633695	consistent	2	1	2122	0	0	0	0	0	0	0	4929	scan	(47)	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) v1 1)) xs)	nil
+g45247	69	graph	checked	1747401	consistent	2	1	2122	0	11	3	16	3	1514	0	4929	scan	(47)	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) v1 1)) xs)	nil
+g45247	69	agreed	checked	1747401	consistent	2	1	2122	0	11	3	16	3	1514	0	4929	scan	(47)	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) v1 1)) xs)	nil
+g45247	69	variants	checked	1747436	consistent	2	1	2122	35	11	3	16	3	1514	0	4929	scan	(47)	(scan (length xs) (lambda (v0 v1) (if (= v0 v1) v1 1)) xs)	nil
+g45247	70	veto	checked	4054622	consistent	1	0	2016	0	0	0	0	0	0	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	70	sequential	checked	4054622	consistent	1	0	2016	0	0	0	0	0	0	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	70	target	checked	4054622	consistent	1	0	2016	0	0	0	0	0	0	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	70	graph	checked	4054630	consistent	1	0	2016	0	0	0	0	0	3	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	70	agreed	checked	4054630	consistent	1	0	2016	0	0	0	0	0	3	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	70	variants	checked	4054630	consistent	1	0	2016	0	0	0	0	0	3	0	8964	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (= 0 (at xs v0)) (disc00034 xs) (+ v0 (at xs v0)))))	nil
+g45247	71	veto	checked	4376595	consistent	1	0	3011	0	0	0	0	0	0	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	71	sequential	checked	4376595	consistent	1	0	3011	0	0	0	0	0	0	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	71	target	checked	4376595	consistent	1	0	3011	0	0	0	0	0	0	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	71	graph	checked	4376597	consistent	1	0	3011	0	0	0	0	0	4	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	71	agreed	checked	4376597	consistent	1	0	3011	0	0	0	0	0	4	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	71	variants	checked	4376597	consistent	1	0	3011	0	0	0	0	0	4	2	13711	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v1 (+ v2 v2)) v1)) xs)	nil
+g45247	72	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	72	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	72	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	72	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	72	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	72	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	73	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	73	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	73	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	73	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	73	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	73	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	74	veto	checked	367424	consistent	1	0	2536	0	0	0	0	0	0	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	74	sequential	checked	367424	consistent	1	0	2536	0	0	0	0	0	0	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	74	target	checked	367424	consistent	1	0	2536	0	0	0	0	0	0	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	74	graph	checked	367432	consistent	1	0	2536	0	0	0	0	0	3	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	74	agreed	checked	367432	consistent	1	0	2536	0	0	0	0	0	3	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	74	variants	checked	367432	consistent	1	0	2536	0	0	0	0	0	3	0	11928	tabulate	nil	(tabulate (length xs) (lambda (v0) (- (* (disc00034 xs) (disc00034 xs)) (at xs v0))))	nil
+g45247	75	veto	checked	4655199	consistent	1	0	3190	0	0	0	0	0	0	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	75	sequential	checked	4655199	consistent	1	0	3190	0	0	0	0	0	0	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	75	target	checked	4655199	consistent	1	0	3190	0	0	0	0	0	0	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	75	graph	checked	4655204	consistent	1	0	3190	0	0	0	0	0	4	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	75	agreed	checked	4655204	consistent	1	0	3190	0	0	0	0	0	4	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	75	variants	checked	4655204	consistent	1	0	3190	0	0	0	0	0	4	3	14630	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (/ (- 1 v2) (length v0)) v1)) xs)	nil
+g45247	76	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	76	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	76	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	76	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	76	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	76	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	77	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	77	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	77	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	77	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	77	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	77	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	78	veto	checked	258560	consistent	1	0	1592	0	0	0	0	0	0	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	78	sequential	checked	258560	consistent	1	0	1592	0	0	0	0	0	0	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	78	target	checked	258560	consistent	1	0	1592	0	0	0	0	0	0	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	78	graph	checked	258568	consistent	1	0	1592	0	0	0	0	0	4	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	78	agreed	checked	258568	consistent	1	0	1592	0	0	0	0	0	4	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	78	variants	checked	258568	consistent	1	0	1592	0	0	0	0	0	4	0	7733	tabulate	nil	(tabulate (length xs) (lambda (v0) (at xs (if (< 1 (- v0 1)) v0 0))))	nil
+g45247	79	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	79	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	79	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	79	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	79	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	79	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	80	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	80	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	80	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	80	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	80	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	80	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	81	veto	checked	296831	consistent	1	0	1046	0	0	0	0	0	0	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	81	sequential	checked	296831	consistent	1	0	1046	0	0	0	0	0	0	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	81	target	checked	296831	consistent	1	0	1046	0	0	0	0	0	0	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	81	graph	checked	296836	consistent	1	0	1046	0	0	0	0	0	3	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	81	agreed	checked	296836	consistent	1	0	1046	0	0	0	0	0	3	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	81	variants	checked	296836	consistent	1	0	1046	0	0	0	0	0	3	0	4732	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) 1 v1)) xs)	nil
+g45247	82	veto	checked	2788780	consistent	1	0	6938	0	0	0	0	0	0	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	82	sequential	checked	2788780	consistent	1	0	6938	0	0	0	0	0	0	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	82	target	checked	2788780	consistent	1	0	6938	0	0	0	0	0	0	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	82	graph	checked	2788788	consistent	1	0	6938	0	0	0	0	0	3	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	82	agreed	checked	2788788	consistent	1	0	6938	0	0	0	0	0	3	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	82	variants	checked	2788788	consistent	1	0	6938	0	0	0	0	0	3	0	30792	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold v0 (lambda (v1 v2) (+ v1 (- (at xs v0) v0))) xs)))	nil
+g45247	83	veto	miss	1721577	refuted	1	0	3686	0	0	0	0	0	0	3	0	callback	nil	(disc00212 (lambda (v0 v1) (= v0 (* (at xs 0) v1))) xs)	nil
+g45247	83	sequential	miss	5000000	budget	3	2	7372	0	0	0	0	0	0	9	0	nil	(0 1)	nil	nil
+g45247	83	target	miss	5000000	unsolved	3	2	3726	0	0	0	0	0	0	7	0	nil	(63 3)	nil	nil
+g45247	83	graph	miss	5000000	budget	2	1	3686	0	4	4	17	4	1018	3	0	nil	(63)	nil	nil
+g45247	83	agreed	miss	5000000	budget	2	1	3686	0	4	4	17	4	1018	3	0	nil	(63)	nil	nil
+g45247	83	variants	miss	5000000	budget	2	1	3686	0	4	4	17	4	1018	3	0	nil	(63)	nil	nil
+g45247	84	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	84	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	84	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	84	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	84	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	84	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	85	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	85	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	85	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	85	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	85	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	85	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	86	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	86	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	86	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	86	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	86	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	86	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	87	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	87	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	87	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	87	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	87	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	87	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	88	veto	miss	568520	refuted	1	0	220	0	0	0	0	0	0	0	0	leaf	nil	(if (< 1 (- (at xs 0) (length xs))) (- 0 (+ (length xs) (at xs 0))) (at xs 0))	nil
+g45247	88	sequential	miss	4884738	refuted	8	7	1760	0	0	0	0	0	0	0	0	leaf	(0 1 2 3 4 5 6)	(if (< 1 (- (at xs 0) (length xs))) (- 0 (+ (length xs) (at xs 0))) (at xs 0))	nil
+g45247	88	target	miss	5000000	unsolved	3	2	512	0	0	0	0	0	0	0	0	nil	(30 39)	nil	nil
+g45247	88	graph	miss	5000000	unsolved	3	2	512	0	2	2	11	2	539	0	0	nil	(30 39)	nil	nil
+g45247	88	agreed	miss	5000000	unsolved	3	2	512	0	2	2	11	2	539	0	0	nil	(30 39)	nil	nil
+g45247	88	variants	miss	5000000	unsolved	3	2	512	110	2	2	11	2	539	0	0	nil	(30 39)	nil	nil
+g45247	89	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	89	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	89	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	89	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	89	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	89	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	90	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	90	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	90	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	90	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	90	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	90	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	91	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	91	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	91	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	91	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	91	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	91	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	92	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	92	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	92	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	92	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	92	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	92	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	93	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	93	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	93	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	93	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	93	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	93	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	94	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	94	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	94	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	94	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	94	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	94	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	95	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	95	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	95	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	95	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	95	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	95	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	96	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	96	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	96	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	96	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	96	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	96	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	97	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	97	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	97	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	97	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	97	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	97	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	98	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	98	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	98	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	98	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	98	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	98	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	99	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	99	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	99	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	99	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	99	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	99	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	100	veto	checked	398288	consistent	1	0	535	0	0	0	0	0	0	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	100	sequential	checked	398288	consistent	1	0	535	0	0	0	0	0	0	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	100	target	checked	398288	consistent	1	0	535	0	0	0	0	0	0	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	100	graph	checked	398290	consistent	1	0	535	0	0	0	0	0	1	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	100	agreed	checked	398290	consistent	1	0	535	0	0	0	0	0	1	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	100	variants	checked	398290	consistent	1	0	535	0	0	0	0	0	1	0	2528	leaf	nil	(if (< (mod (length xs) (+ 1 1)) 1) (at xs 0) (- 0 (+ (length xs) (at xs 0))))	nil
+g45247	101	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	101	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	101	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	101	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	101	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	101	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	102	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	102	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	102	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	102	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	102	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	102	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	103	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	103	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	103	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	103	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	103	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	103	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	104	veto	checked	941539	consistent	1	0	9756	0	0	0	0	0	0	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	104	sequential	checked	941539	consistent	1	0	9756	0	0	0	0	0	0	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	104	target	checked	941539	consistent	1	0	9756	0	0	0	0	0	0	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	104	graph	checked	941541	consistent	1	0	9756	0	0	0	0	0	1	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	104	agreed	checked	941541	consistent	1	0	9756	0	0	0	0	0	1	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	104	variants	checked	941541	consistent	1	0	9756	0	0	0	0	0	1	0	44434	degree	nil	(length (where (length xs) (lambda (v0) (< 0 (length (where (length xs) (lambda (v1) (if (= (at xs v0) (at xs v1)) false true))))))))	nil
+g45247	105	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	105	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	105	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	105	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	105	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	105	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	106	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	106	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	106	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	106	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	106	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	106	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	107	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	107	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	107	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	5	0	nil	nil	nil	nil
+g45247	107	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	107	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	107	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	5	0	nil	nil	nil	nil
+g45247	108	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	108	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	108	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	108	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	108	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	108	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	109	veto	miss	1532740	refuted	1	0	84	0	0	0	0	0	0	0	0	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 0 v0) 1 (+ (length xs) (at xs v0)))))	nil
+g45247	109	sequential	miss	5000000	unsolved	4	3	252	0	0	0	0	0	0	0	0	nil	(0 1 2)	nil	nil
+g45247	109	target	checked	4892619	consistent	2	1	1237	0	0	0	0	0	0	0	5266	scan	(4)	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (length xs)) 1)) xs)	nil
+g45247	109	graph	checked	4823759	consistent	2	1	1237	0	11	9	24	9	4526	0	5266	scan	(4)	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (length xs)) 1)) xs)	nil
+g45247	109	agreed	checked	4823759	consistent	2	1	1237	0	11	9	24	9	4526	0	5266	scan	(4)	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (length xs)) 1)) xs)	nil
+g45247	109	variants	checked	4823629	consistent	2	1	1237	30	11	9	24	9	4526	0	5266	scan	(4)	(scan 0 (lambda (v0 v1) (if (= v0 0) (+ v1 (length xs)) 1)) xs)	nil
+g45247	110	veto	checked	153968	consistent	1	0	1074	0	0	0	0	0	0	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	110	sequential	checked	153968	consistent	1	0	1074	0	0	0	0	0	0	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	110	target	checked	153968	consistent	1	0	1074	0	0	0	0	0	0	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	110	graph	checked	153970	consistent	1	0	1074	0	0	0	0	0	3	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	110	agreed	checked	153970	consistent	1	0	1074	0	0	0	0	0	3	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	110	variants	checked	153970	consistent	1	0	1074	0	0	0	0	0	3	0	4866	tabulate	nil	(tabulate (length xs) (lambda (v0) (mod 1 (+ v0 1))))	nil
+g45247	111	veto	miss	4133993	refuted	1	0	4880	0	0	0	0	0	0	3	0	callback	nil	(disc00219 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	(disc00219 (lambda (v0 v1 v2) (< 1 (* (- v1 v2) v2))) xs)
+g45247	111	sequential	miss	5000000	unsolved	2	1	4880	0	0	0	0	0	0	6	0	nil	(0)	nil	nil
+g45247	111	target	miss	5000000	unsolved	2	1	4880	0	0	0	0	0	0	6	0	nil	(38)	nil	nil
+g45247	111	graph	checked	4504529	consistent	2	1	7864	0	4	4	19	4	1020	3	13279	callback	(38)	(disc00219 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	nil
+g45247	111	agreed	checked	4164119	consistent	2	1	7864	3	4	1	1	1	294	3	13279	reconsider	(38)	(disc00219 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	nil
+g45247	111	variants	checked	4164119	consistent	2	1	7864	3	4	1	1	1	294	3	13279	reconsider	(38)	(disc00219 (lambda (v0 v1 v2) (< (* v2 v2) (* v1 v2))) xs)	nil
+g45247	112	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	112	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	112	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	112	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	112	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	112	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	113	veto	checked	168413	consistent	1	0	935	0	0	0	0	0	0	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	113	sequential	checked	168413	consistent	1	0	935	0	0	0	0	0	0	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	113	target	checked	168413	consistent	1	0	935	0	0	0	0	0	0	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	113	graph	checked	168417	consistent	1	0	935	0	0	0	0	0	3	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	113	agreed	checked	168417	consistent	1	0	935	0	0	0	0	0	3	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	113	variants	checked	168417	consistent	1	0	935	0	0	0	0	0	3	0	4480	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (at xs 0))) xs)	nil
+g45247	114	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	114	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	114	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	114	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	114	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	114	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	115	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	115	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	115	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	115	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	115	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	115	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	116	veto	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	116	sequential	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	116	target	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	116	graph	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	116	agreed	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	116	variants	checked	17465	consistent	1	0	640	0	0	0	0	0	0	0	2960	project	nil	(+ (+ (disc00034 xs) 1) (* (disc00034 xs) (disc00034 xs)))	nil
+g45247	117	veto	checked	4532354	consistent	1	0	1320	0	0	0	0	0	0	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	117	sequential	checked	4532354	consistent	1	0	1320	0	0	0	0	0	0	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	117	target	checked	4532354	consistent	1	0	1320	0	0	0	0	0	0	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	117	graph	checked	4532360	consistent	1	0	1320	0	0	0	0	0	3	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	117	agreed	checked	4532360	consistent	1	0	1320	0	0	0	0	0	3	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	117	variants	checked	4532360	consistent	1	0	1320	0	0	0	0	0	3	0	5912	scan	nil	(scan 1 (lambda (v0 v1) (+ v0 (- v1 (* v1 v1)))) xs)	nil
+g45247	118	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	118	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	118	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	118	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	118	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	118	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	119	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	119	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	119	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	119	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	119	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	119	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	120	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	120	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	120	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	120	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	120	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	120	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	121	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	121	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	121	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	121	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	121	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	121	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	122	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	122	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	122	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	122	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	122	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	122	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	123	veto	checked	4002506	consistent	1	0	1603	0	0	0	0	0	0	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	123	sequential	checked	4002506	consistent	1	0	1603	0	0	0	0	0	0	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	123	target	checked	4002506	consistent	1	0	1603	0	0	0	0	0	0	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	123	graph	checked	4002528	consistent	1	0	1603	0	0	0	0	0	8	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	123	agreed	checked	4002528	consistent	1	0	1603	0	0	0	0	0	8	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	123	variants	checked	4002528	consistent	1	0	1603	0	0	0	0	0	8	1	7266	tabulate	nil	(tabulate (if (< (at xs 1) 1) (- (length xs) 1) (- (length xs) (+ 1 1))) (lambda (v0) (if (< (at xs 1) 1) (+ v0 1) (+ v0 (+ 1 1)))))	nil
+g45247	124	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	124	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	124	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	124	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	124	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	124	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	125	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	125	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	125	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	125	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	10	0	0	nil	nil	nil	nil
+g45247	125	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	10	0	0	nil	nil	nil	nil
+g45247	125	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	10	0	0	nil	nil	nil	nil
+g45247	126	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	126	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	126	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	126	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	126	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	126	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	127	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	127	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	127	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	127	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	127	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	127	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	128	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	128	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	128	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	128	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	128	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	128	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	129	veto	miss	1781115	refuted	1	0	770	0	0	0	0	0	0	0	0	scan	nil	(scan 0 (lambda (v0 v1) (if (= v1 0) (at xs v1) v1)) xs)	nil
+g45247	129	sequential	miss	5000000	budget	3	2	1540	0	0	0	0	0	0	0	0	nil	(0 1)	nil	nil
+g45247	129	target	miss	5000000	unsolved	2	1	770	0	0	0	0	0	0	0	0	nil	(46)	nil	nil
+g45247	129	graph	miss	5000000	unsolved	2	1	770	0	4	4	18	4	1993	0	0	nil	(46)	nil	nil
+g45247	129	agreed	miss	5000000	unsolved	2	1	770	0	4	4	18	4	1993	0	0	nil	(46)	nil	nil
+g45247	129	variants	miss	5000000	unsolved	2	1	770	27	4	4	18	4	1993	0	0	nil	(46)	nil	nil
+g45247	130	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	130	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	130	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	130	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	130	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	130	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	131	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	131	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	131	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	131	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	131	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	131	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	132	veto	checked	280891	consistent	1	0	384	0	0	0	0	0	0	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	132	sequential	checked	280891	consistent	1	0	384	0	0	0	0	0	0	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	132	target	checked	280891	consistent	1	0	384	0	0	0	0	0	0	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	132	graph	checked	280893	consistent	1	0	384	0	0	0	0	0	1	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	132	agreed	checked	280893	consistent	1	0	384	0	0	0	0	0	1	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	132	variants	checked	280893	consistent	1	0	384	0	0	0	0	0	1	0	1776	leaf	nil	(* (length xs) (- (length xs) (at xs 0)))	nil
+g45247	133	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	133	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	133	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	133	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	133	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	133	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	134	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	134	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	134	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	134	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	134	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	134	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	135	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	135	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	135	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	2	0	nil	nil	nil	nil
+g45247	135	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	135	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	135	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	2	0	nil	nil	nil	nil
+g45247	136	veto	checked	2057452	consistent	1	0	956	0	0	0	0	0	0	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	136	sequential	checked	2057452	consistent	1	0	956	0	0	0	0	0	0	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	136	target	checked	2057452	consistent	1	0	956	0	0	0	0	0	0	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	136	graph	checked	2057453	consistent	1	0	956	0	0	0	0	0	1	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	136	agreed	checked	2057453	consistent	1	0	956	0	0	0	0	0	1	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	136	variants	checked	2057453	consistent	1	0	956	0	0	0	0	0	1	0	4525	fold	nil	(fold 0 (lambda (v0 v1) (if (= v0 v1) 1 v1)) xs)	nil
+g45247	137	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	137	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	137	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	137	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	137	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	137	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	138	veto	miss	1647966	refuted	1	0	1989	0	0	0	0	0	0	0	0	tabulate	nil	(tabulate (length xs) (lambda (v0) (if (< 1 v0) (if (< (if (= (length xs) (at xs 0)) (+ (length xs) (at xs 1)) 0) 1) (if (= (length xs) (at xs 0)) (+ (length xs) (at xs 1)) 0) (- (if (= (length xs) (at xs 0)) (+ (length xs) (at xs 1)) 0) 1)) (if (= (length xs) (at xs 0)) (+ (length xs) (at xs v0)) 0))))	(tabulate (length xs) (lambda (v0) (if (< 1 v0) (if (< (if (= (length xs) (at xs 0)) (+ (length xs) 1) 0) 1) (if (= (length xs) (at xs 0)) (+ (length xs) 1) 0) (- (if (= (length xs) (at xs 0)) (+ (length xs) 1) 0) 1)) (if (= (length xs) (at xs 0)) (+ (length xs) (at xs v0)) 0))))
+g45247	138	sequential	miss	5000000	unsolved	3	2	3978	0	0	0	0	0	0	0	0	nil	(0 1)	nil	nil
+g45247	138	target	miss	5000000	unsolved	2	1	1989	0	0	0	0	0	0	0	0	nil	(40)	nil	nil
+g45247	138	graph	miss	5000000	unsolved	2	1	1989	0	9	5	24	5	2864	0	0	nil	(40)	nil	nil
+g45247	138	agreed	miss	5000000	unsolved	2	1	1989	0	9	5	24	5	2864	0	0	nil	(40)	nil	nil
+g45247	138	variants	miss	5000000	unsolved	2	1	1989	322	9	5	24	5	2864	0	0	nil	(40)	nil	nil
+g45247	139	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	139	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	139	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	139	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	139	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	139	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	140	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	140	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	140	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	140	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	140	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	140	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	141	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	141	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	141	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	141	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	141	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	141	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	142	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	142	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	142	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	142	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	142	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	142	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	143	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	143	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	143	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	143	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	143	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	143	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	144	veto	miss	416674	refuted	1	0	16	0	0	0	0	0	0	0	0	leaf	nil	(if (= 0 (at xs 1)) (length xs) (- (at xs (- (length xs) 1)) 1))	nil
+g45247	144	sequential	miss	5000000	unsolved	3	2	32	0	0	0	0	0	0	0	0	nil	(0 1)	nil	nil
+g45247	144	target	miss	5000000	unsolved	2	1	16	0	0	0	0	0	0	0	0	nil	(1)	nil	nil
+g45247	144	graph	miss	5000000	unsolved	2	1	16	0	1	1	4	1	267	0	0	nil	(1)	nil	nil
+g45247	144	agreed	miss	5000000	unsolved	2	1	16	0	1	1	4	1	267	0	0	nil	(1)	nil	nil
+g45247	144	variants	miss	5000000	unsolved	2	1	16	21	1	1	4	1	267	0	0	nil	(1)	nil	nil
+g45247	145	veto	checked	1626754	consistent	1	0	1563	0	0	0	0	0	0	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	145	sequential	checked	1626754	consistent	1	0	1563	0	0	0	0	0	0	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	145	target	checked	1626754	consistent	1	0	1563	0	0	0	0	0	0	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	145	graph	checked	1626758	consistent	1	0	1563	0	0	0	0	0	3	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	145	agreed	checked	1626758	consistent	1	0	1563	0	0	0	0	0	3	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	145	variants	checked	1626758	consistent	1	0	1563	0	0	0	0	0	3	0	7377	scan	nil	(scan 0 (lambda (v0 v1) (* (length xs) (+ v1 (length xs)))) xs)	nil
+g45247	146	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	146	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	146	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	146	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	146	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	146	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	147	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	9	0	nil	nil	nil	nil
+g45247	147	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	9	0	nil	nil	nil	nil
+g45247	147	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	9	0	nil	nil	nil	nil
+g45247	147	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	9	0	nil	nil	nil	nil
+g45247	147	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	9	0	nil	nil	nil	nil
+g45247	147	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	9	0	nil	nil	nil	nil
+g45247	148	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	148	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	148	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	148	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	148	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	148	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	149	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	149	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	149	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	149	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	149	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	149	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	150	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	150	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	150	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	150	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	150	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	150	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	151	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	151	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	151	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	151	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	151	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	151	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	152	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	152	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	152	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	152	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	152	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	152	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	153	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	153	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	153	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	153	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	153	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	153	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	154	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	154	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	154	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	154	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	154	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	154	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	155	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	155	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	155	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	1	0	nil	nil	nil	nil
+g45247	155	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	155	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	155	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	1	0	nil	nil	nil	nil
+g45247	156	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	156	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	156	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	156	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	156	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	156	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	157	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	157	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	157	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	157	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	157	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	157	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	158	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	158	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	158	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	158	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	158	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	158	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	159	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	159	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	159	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	159	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	159	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	159	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	160	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	160	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	160	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	160	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	160	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	160	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	161	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	161	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	161	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	161	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	161	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	161	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	162	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	162	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	162	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	162	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	162	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	162	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	163	veto	checked	4466868	consistent	1	0	3180	0	0	0	0	0	0	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	163	sequential	checked	4466868	consistent	1	0	3180	0	0	0	0	0	0	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	163	target	checked	4466868	consistent	1	0	3180	0	0	0	0	0	0	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	163	graph	checked	4466872	consistent	1	0	3180	0	0	0	0	0	4	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	163	agreed	checked	4466872	consistent	1	0	3180	0	0	0	0	0	4	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	163	variants	checked	4466872	consistent	1	0	3180	0	0	0	0	0	4	2	15140	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v1 (+ v2 (* v2 (length v0))))) xs)	nil
+g45247	164	veto	miss	3874006	refuted	1	0	20	0	0	0	0	0	0	0	0	leaf	nil	(if (= 1 (+ (length xs) (at xs 1))) (at xs (- 0 (at xs 1))) (+ (at xs 0) (at xs (- (length xs) 1))))	nil
+g45247	164	sequential	miss	5000000	unsolved	2	1	20	0	0	0	0	0	0	0	0	nil	(0)	nil	nil
+g45247	164	target	miss	5000000	unsolved	2	1	20	0	0	0	0	0	0	0	0	nil	(1)	nil	nil
+g45247	164	graph	miss	5000000	unsolved	2	1	20	0	1	1	7	1	270	0	0	nil	(1)	nil	nil
+g45247	164	agreed	miss	5000000	unsolved	2	1	20	0	1	1	7	1	270	0	0	nil	(1)	nil	nil
+g45247	164	variants	miss	5000000	unsolved	2	1	20	53	1	1	7	1	270	0	0	nil	(1)	nil	nil
+g45247	165	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	165	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	165	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	165	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	165	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	165	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	166	veto	checked	100192	consistent	1	0	1304	0	0	0	0	0	0	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	166	sequential	checked	100192	consistent	1	0	1304	0	0	0	0	0	0	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	166	target	checked	100192	consistent	1	0	1304	0	0	0	0	0	0	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	166	graph	checked	100194	consistent	1	0	1304	0	0	0	0	0	3	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	166	agreed	checked	100194	consistent	1	0	1304	0	0	0	0	0	3	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	166	variants	checked	100194	consistent	1	0	1304	0	0	0	0	0	3	0	5956	scan	nil	(scan 0 (lambda (v0 v1) (- (- 0 1) (* v1 v1))) xs)	nil
+g45247	167	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	167	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	167	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	8	0	nil	nil	nil	nil
+g45247	167	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	8	0	nil	nil	nil	nil
+g45247	167	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	8	0	nil	nil	nil	nil
+g45247	167	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	8	0	nil	nil	nil	nil
+g45247	168	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	168	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	168	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	168	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	168	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	168	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	169	veto	wrong	1410514	consistent	1	0	3489	0	0	0	0	0	0	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	169	sequential	wrong	1410514	consistent	1	0	3489	0	0	0	0	0	0	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	169	target	wrong	1410514	consistent	1	0	3489	0	0	0	0	0	0	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	169	graph	wrong	1410517	consistent	1	0	3489	0	0	0	0	0	14	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	169	agreed	wrong	1410517	consistent	1	0	3489	0	0	0	0	0	14	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	169	variants	wrong	1410517	consistent	1	0	3489	0	0	0	0	0	14	0	5155	tabulate	nil	(tabulate (length xs) (lambda (v0) (fold (if (= 0 (at xs 0)) (length xs) (at xs 0)) (lambda (v1 v2) v1) (tabulate v0 (lambda (v2) v2)))))	nil
+g45247	170	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	170	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	170	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	170	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	170	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	170	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	171	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	171	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	171	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	171	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	171	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	171	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	172	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	172	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	172	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	172	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	172	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	172	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	173	veto	checked	4469370	consistent	1	0	1360	0	0	0	0	0	0	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	173	sequential	checked	4469370	consistent	1	0	1360	0	0	0	0	0	0	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	173	target	checked	4469370	consistent	1	0	1360	0	0	0	0	0	0	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	173	graph	checked	4469376	consistent	1	0	1360	0	0	0	0	0	3	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	173	agreed	checked	4469376	consistent	1	0	1360	0	0	0	0	0	3	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	173	variants	checked	4469376	consistent	1	0	1360	0	0	0	0	0	3	0	6168	scan	nil	(scan (at xs 0) (lambda (v0 v1) (- (* v1 (at xs 0)) v0)) xs)	nil
+g45247	174	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	174	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	174	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	174	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	174	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	174	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	175	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	175	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	175	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	4	0	nil	nil	nil	nil
+g45247	175	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	175	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	175	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	4	0	nil	nil	nil	nil
+g45247	176	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	176	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	176	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	176	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	176	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	176	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	177	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	177	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	177	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	177	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	177	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	177	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	178	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	178	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	178	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	178	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	178	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	178	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	179	veto	checked	141839	consistent	1	0	3300	0	0	0	0	0	0	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	179	sequential	checked	141839	consistent	1	0	3300	0	0	0	0	0	0	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	179	target	checked	141839	consistent	1	0	3300	0	0	0	0	0	0	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	179	graph	checked	141844	consistent	1	0	3300	0	0	0	0	0	4	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	179	agreed	checked	141844	consistent	1	0	3300	0	0	0	0	0	4	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	179	variants	checked	141844	consistent	1	0	3300	0	0	0	0	0	4	0	15220	callback	nil	(disc00212 (lambda (v0 v1) (< v1 (- v0 1))) xs)	nil
+g45247	180	veto	checked	433596	consistent	1	0	502	0	0	0	0	0	0	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	180	sequential	checked	433596	consistent	1	0	502	0	0	0	0	0	0	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	180	target	checked	433596	consistent	1	0	502	0	0	0	0	0	0	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	180	graph	checked	433597	consistent	1	0	502	0	0	0	0	0	1	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	180	agreed	checked	433597	consistent	1	0	502	0	0	0	0	0	1	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	180	variants	checked	433597	consistent	1	0	502	0	0	0	0	0	1	0	2320	leaf	nil	(if (= 0 (at xs (- (length xs) 1))) 0 (- 0 (length xs)))	nil
+g45247	181	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	181	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	181	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	181	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	181	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	181	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	182	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	182	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	182	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	182	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	182	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	182	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	0	0	nil	nil	nil	nil
+g45247	183	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	183	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	183	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	183	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	183	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	183	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	184	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	184	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	184	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	184	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	184	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	184	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	185	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	185	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	185	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	185	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	185	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	185	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	186	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	186	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	186	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	186	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	6	0	0	nil	nil	nil	nil
+g45247	186	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	6	0	0	nil	nil	nil	nil
+g45247	186	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	6	0	0	nil	nil	nil	nil
+g45247	187	veto	miss	4897552	refuted	1	0	655	0	0	0	0	0	0	2	0	callback	nil	(disc00219 (lambda (v0 v1 v2) (< v2 (- (* v1 (length v0)) v2))) xs)	nil
+g45247	187	sequential	miss	5000000	unsolved	2	1	655	0	0	0	0	0	0	2	0	nil	(0)	nil	nil
+g45247	187	target	miss	5000000	unsolved	2	1	655	0	0	0	0	0	0	2	0	nil	(12)	nil	nil
+g45247	187	graph	miss	5000000	unsolved	2	1	655	0	4	4	23	4	1024	2	0	nil	(12)	nil	nil
+g45247	187	agreed	miss	5000000	unsolved	2	1	655	0	4	4	23	4	1024	2	0	nil	(12)	nil	nil
+g45247	187	variants	miss	5000000	unsolved	2	1	655	48	4	4	23	4	1024	2	0	nil	(12)	nil	nil
+g45247	188	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	188	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	188	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	188	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	188	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	188	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	1	0	0	nil	nil	nil	nil
+g45247	189	veto	checked	385592	consistent	1	0	1336	0	0	0	0	0	0	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	189	sequential	checked	385592	consistent	1	0	1336	0	0	0	0	0	0	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	189	target	checked	385592	consistent	1	0	1336	0	0	0	0	0	0	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	189	graph	checked	385595	consistent	1	0	1336	0	0	0	0	0	3	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	189	agreed	checked	385595	consistent	1	0	1336	0	0	0	0	0	3	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	189	variants	checked	385595	consistent	1	0	1336	0	0	0	0	0	3	0	6040	scan	nil	(scan 0 (lambda (v0 v1) (if (< v0 0) (+ v1 1) (- 0 v1))) xs)	nil
+g45247	190	veto	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	190	sequential	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	190	target	miss	5000000	unsolved	1	0	0	0	0	0	0	0	0	0	0	nil	nil	nil	nil
+g45247	190	graph	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	190	agreed	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	190	variants	miss	5000000	unsolved	1	0	0	0	0	0	0	0	3	0	0	nil	nil	nil	nil
+g45247	191	veto	miss	5000000	budget	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	191	sequential	miss	5000000	budget	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	191	target	miss	5000000	budget	1	0	0	0	0	0	0	0	0	3	0	nil	nil	nil	nil
+g45247	191	graph	miss	5000000	budget	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	191	agreed	miss	5000000	budget	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil
+g45247	191	variants	miss	5000000	budget	1	0	0	0	0	0	0	0	4	3	0	nil	nil	nil	nil

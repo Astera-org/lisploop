@@ -1,0 +1,161 @@
+special	load_value	r0_value	x5_default_value	decides_a_test
+*acquisition-modes*	(:roots :used :explore :active :plain)	truthy	truthy	0
+*acquisition-policy*	:standard	:standard	:standard	1
+*alternates-kept*	2	2	2	1
+*answer-meter*	nil	nil	unknown	1
+*boundary-integers*	(0 1 -1 2 -2 3 10 -10 100 -100)	truthy	truthy	0
+*call-contexts*	nil	nil	nil	1
+*callback-meter*	nil	nil	unknown	1
+*cell-fuel*	100000	100000	100000	1
+*choose-witness-row*	nil	nil	nil	1
+*compare-own-level*	:with-laws	:with-laws	:with-laws	1
+*composition-only*	nil	nil	nil	1
+*confirm-model*	nil	nil	nil	1
+*confirm-ratio*	1	1	1	0
+*constants*	((:int 0 1))	truthy	truthy	1
+*coordinate-mode*	nil	nil	nil	1
+*defer-mode*	nil	nil	nil	1
+*demand-meter*	nil	nil	unknown	1
+*dependent-meter*	nil	nil	nil	1
+*dual-charts*	:auto	:auto	unknown	1
+*energy*	nil	nil	nil	1
+*finish-the-level*	t	t	t	0
+*fixed-module-panel*	nil	nil	t	1
+*forest-limit*	400000	400000	400000	1
+*fuel*	4611686018427387903	unknown	unknown	0
+*fuel-out*	#S(fuel-out)	truthy	truthy	1
+*function-laws*	nil	nil	unknown	1
+*grammar*	(+ - * / mod < = try at length tabulate fold scan where call...	truthy	truthy	1
+*guard-feature-names*	(ret_int ret_bool ret_seq has_seq two_seqs has_int same_len ...	truthy	truthy	0
+*guard-word-names*	(w0-same w0-nonzero w0-conserved w1-same w1-nonzero w1-conse...	truthy	truthy	0
+*guarded-projections*	t	t	t	1
+*index-counts*	nil	nil	nil	1
+*infer-callbacks*	nil	nil	nil	1
+*joint-dictionary*	nil	nil	nil	1
+*kernel*	#S(kernel :opdefs #<hash-table :TEST eq :COUNT 23 {12012CCDD...	truthy	unknown	1
+*kw-atom-eval-cache*	nil	nil	unknown	1
+*kw-enumerate-fn*	#<function kw-enumerate>	truthy	truthy	1
+*kw-next-candidate-fn*	#<function kw-next-candidate>	truthy	truthy	0
+*kw-next-level-fn*	#<function kw-sleeping-next-level>	truthy	truthy	0
+*label-mode*	nil	nil	nil	1
+*law-size*	:law	:law	:law	0
+*law-solvers*	nil	nil	unknown	1
+*learn-productions*	nil	nil	nil	1
+*library*	nil	unknown	unknown	0
+*library-interface*	nil	nil	unknown	1
+*linear-meter*	nil	nil	nil	1
+*local-witness-size*	nil	nil	nil	0
+*max-chart-size*	2	2	2	1
+*max-classes*	6000000	6000000	6000000	0
+*max-problem-memo-entries*	32768	32768	32768	1
+*max-size*	12	12	12	1
+*min-determined-rows*	3	3	3	0
+*min-determined-share*	1/4	1/4	1/4	0
+*min-macro-conditional-evidence*	16	16	16	0
+*min-residual-rows*	16	16	16	0
+*name-counts*	nil	nil	nil	1
+*name-prices*	nil	nil	nil	1
+*names-in-scope*	nil	unknown	unknown	0
+*nominate-contexts*	nil	nil	nil	1
+*nominate-solutions*	nil	nil	nil	1
+*none*	#<none>	truthy	truthy	1
+*observe-call-offer*	nil	nil	nil	1
+*observe-steps*	:predicate	:predicate	:predicate	1
+*observe-variants*	nil	nil	unknown	1
+*open-calls*	nil	nil	nil	1
+*pace-witnesses*	nil	nil	nil	1
+*partition-meter*	nil	nil	nil	1
+*placement-order*	nil	nil	nil	1
+*position-table*	nil	nil	unknown	1
+*price-by-names*	nil	nil	nil	1
+*prices*	nil	nil	unknown	1
+*probe-unseen-placements*	nil	nil	nil	1
+*production-meter*	nil	nil	unknown	1
+*production-reserve*	nil	nil	unknown	1
+*quotient-solvers*	:auto	:auto	unknown	1
+*rank-retries*	nil	nil	nil	1
+*reason-names*	(:solved :empty-fiber :word-refuted :underdetermined :cutoff...	truthy	truthy	0
+*record*	nil	nil	unknown	1
+*refine-requirements*	nil	nil	nil	1
+*refine-witnesses*	t	t	t	1
+*refinement-fits*	nil	nil	unknown	1
+*refutation-book*	nil	nil	unknown	1
+*refutation-meter*	nil	nil	nil	1
+*require-defined*	nil	unknown	unknown	0
+*required-answers*	nil	nil	nil	1
+*reserved-inputs*	nil	unknown	unknown	0
+*residual-mdl*	t	t	unknown	1
+*response-primitives*	(#S(opdef :name call :args ((:fn (?a) ?r) ?a) :res ?r :maker...	truthy	truthy	0
+*route-names*	(:leaf :tabulate :scan :fold :aggregate :aligned :select :wh...	truthy	truthy	1
+*scope-policy*	nil	nil	unknown	1
+*search*	nil	unknown	unknown	0
+*section-pricing*	nil	nil	nil	1
+*separator-budget*	64	64	64	0
+*share-validation-prices*	t	t	t	1
+*size-measure*	:tree	:tree	:tree	1
+*solvers*	nil	unknown	unknown	0
+*spent*	0	unknown	unknown	0
+*stage-witnesses*	nil	nil	nil	1
+*step-meter*	nil	nil	nil	1
+*step-start*	0	unknown	unknown	0
+*stepping*	nil	unknown	unknown	0
+*stop-on-search-defect*	nil	unknown	t	0
+*strict-conditionals-only*	t	t	t	0
+*targetless-route-prior*	4	4	4	0
+*task-problem-memo*	nil	nil	unknown	1
+*trace-steps*	nil	nil	nil	1
+*uniform-primitives*	(#S(opdef :name + :args (?n ?n) :res ?n :maker #<function (l...	truthy	truthy	0
+*use-alignment*	t	t	t	0
+*use-clique-cuts*	nil	nil	unknown	1
+*use-conflict-cuts*	t	t	t	1
+*use-decode*	t	t	t	1
+*use-degree-transport*	nil	nil	nil	1
+*use-determined*	t	t	t	0
+*use-dual-charts*	nil	nil	unknown	1
+*use-early-comparison*	t	t	t	1
+*use-endomaps*	t	t	t	0
+*use-evidence*	t	t	t	1
+*use-hof-routes*	t	t	unknown	1
+*use-index*	t	t	t	0
+*use-inverses*	t	t	t	1
+*use-laws*	nil	nil	unknown	1
+*use-linear-pullbacks*	nil	nil	nil	1
+*use-lookahead*	t	t	t	0
+*use-nomination-support*	nil	nil	nil	1
+*use-order-transport*	nil	nil	nil	1
+*use-packed-witnesses*	nil	nil	nil	1
+*use-prefix-fold*	t	t	t	0
+*use-problem-memo*	nil	nil	unknown	1
+*use-projection*	t	t	t	1
+*use-replay*	t	unknown	unknown	0
+*use-replay-words*	t	t	unknown	1
+*use-route-policy*	t	unknown	unknown	0
+*use-scan*	t	t	t	0
+*use-scope-guards*	t	unknown	unknown	0
+*use-scope-order*	t	unknown	unknown	0
+*use-size-order*	nil	nil	nil	1
+*use-validation-witnesses*	t	t	t	1
+*use-wake*	nil	nil	unknown	1
+*validation-prices*	nil	nil	nil	1
+*validation-uses*	nil	nil	unknown	1
+*verification-ledger*	nil	unknown	unknown	0
+*vocabulary*	nil	nil	unknown	1
+*wake-banks*	nil	unknown	unknown	0
+*wake-extensions*	nil	nil	unknown	1
+*witness-basis*	nil	nil	unknown	1
+*witness-events*	nil	nil	unknown	1
+*witness-ops*	nil	nil	unknown	1
+*witness-sites*	:root	:root	:root	1
+*word-constants*	((:int 0 1 2))	truthy	truthy	1
+*work-limit*	nil	unknown	unknown	0
+*work-limit-ledger*	nil	unknown	unknown	0
+*work-limit-tag*	nil	unknown	unknown	0
++any-label+	65535	65535	65535	0
++demand-fuel+	100000	100000	100000	0
++hash-mask+	68719476735	68719476735	68719476735	1
++hash-seed+	2166136261	2166136261	2166136261	1
++kw-max-bucket+	17	17	17	1
++kw-uncomputed+	65534	65534	65534	1
++kw-wild+	65535	65535	65535	1
++last-rank+	255	255	255	0
++other+	15	15	15	1

@@ -1,0 +1,7 @@
+task	mode	view	cpu
+shifted	batch	factor-coupled	25.212585
+shifted	batch	factor-coupled-carry	22.388542
+value	batch	factor-coupled	10.090785
+value	batch	factor-coupled-carry	7.775081
+moving	batch	factor-coupled	13.644829
+moving	batch	factor-coupled-carry	10.806227

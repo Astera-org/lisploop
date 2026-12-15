@@ -1,0 +1,16 @@
+task	arm	cells	status	winner	problems	steps	partitions	own	won	cuts	bank	answer
+c002	flat	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	one	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	nested	12307	solved	tabulate	12	146	1	1572	0	69	491	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	wide	12307	solved	tabulate	12	144	0	0	0	69	0	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c002	deep	12307	solved	tabulate	12	146	1	1572	0	69	491	(tabulate (mod 1 (- (length x0) 1)) (lambda (v0) (at x0 (+ 1 1))))
+c047	flat	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	one	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	nested	772105	solved	tabulate	17	239	41	15423	2	979	1973	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (if (< 1 v0) (* (+ v0 1) (+ 1 (mod v0 (+ 1 1)))) (* (+ 1 (+ 1 (- 1 v0))) 3)))))
+c047	wide	50000000	unsolved	nil	13	206	0	0	0	15	0	nil
+c047	deep	772105	solved	tabulate	17	239	41	15423	2	979	1973	(tabulate (+ (length x0) 5) (lambda (v0) (try (at x0 (+ v0 (- (length x0) (+ (length x0) 5)))) (if (< 1 v0) (* (+ v0 1) (+ 1 (mod v0 (+ 1 1)))) (* (+ 1 (+ 1 (- 1 v0))) 3)))))
+c224	flat	1060907	solved	tabulate	34	585	0	0	0	1248	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	one	1063939	solved	tabulate	34	596	7	31079	0	13000	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	nested	1077626	solved	tabulate	34	553	20	371289	0	24290	19599	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	wide	1063939	solved	tabulate	34	596	7	31079	0	13000	0	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))
+c224	deep	1077512	solved	tabulate	34	534	20	402890	0	26609	19599	(tabulate (length x0) (lambda (v0) (try (at x0 (+ v0 (- v0 (length x0)))) (at x0 (- (- (length x0) v0) (+ v0 1))))))

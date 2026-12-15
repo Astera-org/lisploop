@@ -1,0 +1,66 @@
+;;; Test a learned syntax proposal under the ordinary policy comparator.
+;;; Neither holdout file is opened. Use normal workshop budgets, panels,
+;;; guards, prices and evidence even though we deliberately finish both
+;;; comparisons for diagnostics.
+(load "gates/common.lisp")
+(load "gates/discovery.lisp")
+(load "gates/x5-data.lisp")
+(load "gates/x5-account.lisp")
+(in-package #:lisploop2)
+(setf *read-eval* nil *print-pretty* nil *print-case* :downcase)
+
+(defun with-prepared-view (shop history fn)
+  (let* ((ledger (make-ledger))
+         (fresh (and history (prepare-grammar (agenda-grammar history ledger) ledger)))
+         (*scope-policy* (deployed-policy (workshop-state shop))))
+    (setf (scope-policy-productions *scope-policy*) fresh)
+    (funcall fn ledger)))
+
+(defun production-trials (stream tag cases cap ledger base)
+  (let ((trials (agenda-price-cases cases cap ledger nil)))
+    (assert (and (complete-trials-p trials) (= (length trials) (length cases))))
+    (loop for c in cases for (v . cost) in trials
+          do (assert (<= cost cap))
+             (x5-row stream tag cap (task-name (validation-task c)) v cost))
+    (when base
+      (x5-row stream tag cap 'keep (if (acceptable-trials-p trials base) 'yes 'no)
+              (ledger-total ledger)))
+    trials))
+
+(defun compare-syntax (shop early out)
+  (let* ((a (workshop-state shop))
+         (sample (workshop-panel shop :model)) (deployment (workshop-panel shop :deployment))
+         (seen nil) (full nil))
+    (assert (and (= (length sample) 24) (= (length deployment) 64)
+                 (subsetp sample deployment)
+                 (equal (agenda-identity a) (agenda-identity early))
+                 (subsetp (agenda-solutions early) (agenda-solutions a) :test #'equal)))
+    (with-open-file (stream out :direction :output :if-exists :error)
+      (x5-row stream 'arm 'cap 'case 'answer 'cells)
+      (dolist (arm '(off prefix prepared))
+        (compact-terms)
+        (with-prepared-view
+         shop (ecase arm (off nil) (prefix early) (prepared a))
+         (lambda (ledger)
+           (x5-row stream arm 0 'cost 'setup (ledger-total ledger))
+           (let ((prices (production-trials stream arm sample (workshop-trial-budget shop) ledger seen)))
+             (x5-row stream arm 0 'cost 'screen (ledger-total ledger))
+             (let ((check (production-trials stream arm deployment (workshop-case-budget shop) ledger full)))
+               (x5-row stream arm 0 'cost 'total (ledger-total ledger))
+               (when (eq arm 'off) (setf seen prices full check))))))))))
+
+(destructuring-bind (state identity calls dest) (rest sb-ext:*posix-argv*)
+  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*vocabulary* nil) (*record* nil)
+         (*use-order-transport* t) (*use-degree-transport* t)
+         (*use-packed-witnesses* t) (*refine-witnesses* t) (*stage-witnesses* t)
+         (*refine-requirements* :select) (*open-calls* (when (equal calls "1") :branch))
+         (*required-answers* nil)
+         (*use-route-policy* t) (*use-scope-order* t) (*use-scope-guards* t)
+         (*use-early-comparison* t) (*use-linear-pullbacks* nil) (*use-conflict-cuts* t)
+         (a (first (read-forms state))) (early (first (read-forms (merge-pathnames "h01.sexp" state))))
+         (shop (make-workshop :state a :validation (x5-validation))))
+    (assert (equal identity (agenda-identity a)))
+    (restore-workshop shop)
+    (with-workshop-model (shop)
+      (compare-syntax shop early dest))))
+

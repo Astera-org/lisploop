@@ -1,0 +1,6 @@
+task	mode	view	cpu
+shifted	batch	factor	321.284703
+shifted	batch	factor-fixed	279.270069
+shifted	batch	factor-local	140.036829
+shifted	batch	factor-union	140.667116
+shifted	batch	factor-dependency	101.470392

@@ -1,0 +1,16 @@
+version	arm	split	checked	wrong	unresolved	withheld_passing	coordinate	search	charged	judge
+timedReview	factor-coupled	develop	18	5	5	3	91722552	3351251474	3352300828	21076
+fibreMap	position-single	develop	18	5	6	4	151713987	3331503566	3332713267	22276
+fibreMap	position-direct	develop	18	5	6	4	163417941	3332129038	3333338739	22276
+fibreMap	position	develop	18	5	6	4	158289420	3331892148	3333101849	22276
+earlySites	position-single	develop	18	5	6	4	91996461	3331272840	3332482541	22276
+earlySites	position-direct	develop	18	5	8	6	116706388	3296401967	3299758662	78110
+earlySites	position	develop	18	5	8	6	111456294	3294043590	3297400285	78110
+wholeDomain	factor-coupled	develop	18	5	5	3	91722552	3351251474	3352300828	21076
+wholeDomain	factor-coupled	reserve	12	3	3	3	94054318	3527422719	3528671575	33598
+wholeDomain	position-single	develop	18	5	6	4	91996461	3331272840	3332482541	22276
+wholeDomain	position-single	reserve	12	4	5	5	99854365	3468765484	3476305798	480698
+wholeDomain	position-direct	develop	18	5	8	6	116706388	3296401967	3299758662	78110
+wholeDomain	position-direct	reserve	12	4	5	5	144155735	3468765484	3476305798	480698
+wholeDomain	position	develop	18	5	8	6	111456294	3294043590	3297400285	78110
+wholeDomain	position	reserve	13	4	5	5	131252453	3451905502	3462115464	582530

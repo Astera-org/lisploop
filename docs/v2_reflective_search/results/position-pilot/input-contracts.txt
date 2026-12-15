@@ -1,0 +1,7 @@
+mode nil fault as disagreement t
+mode nil two defined values tested nil
+mode t fault as disagreement t
+mode t two defined values tested nil
+mode :total fault as disagreement nil
+mode :total two defined values tested t
+Verified definedness and interruption checks

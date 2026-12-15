@@ -1,0 +1,1 @@
+Verified 10000 catalogs, 3665 positive. Compared 3856101 ordered subsets to 28452 search nodes.

@@ -1,0 +1,6 @@
+hour	regime	attempts	distinct	work	learned	refutations	oracle	status_consistent	status_unsolved	status_budget	status_failed-check	status_inconsistent
+1	plain	65	61	330574698	50	1	75160	50	14	1	0	0
+1	explore	158	158	11283819594	14	3	69999	14	140	2	2	0
+1	active	4	4	80000000	0	0	0	0	4	0	0	0
+1	roots	2000	2000	7549174001	527	23	1768274	527	1461	9	3	0
+1	used	1473	1473	26341241659	176	9	790870	176	1272	17	7	1

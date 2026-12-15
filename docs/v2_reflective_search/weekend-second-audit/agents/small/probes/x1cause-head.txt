@@ -1,0 +1,3 @@
+as shipped
+bound 9: evaluated 1466 skipped 4396 cells 39582 laws 185 rules 364 loose 1 methods ((nil . 185))
+bound 11: evaluated 7030 skipped 25172 cells 189810 laws 1038 rules 2052 loose 1 methods ((nil . 1038))

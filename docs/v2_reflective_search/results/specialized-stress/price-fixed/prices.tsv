@@ -1,0 +1,2 @@
+contrast	hour	arm	tests	checked_before	checked	wrong_before	wrong	lost_before	lost_after	gains	losses	new_wrong	fixed	mutual	prior_common	saved	cheaper	dearer	prior_shared	shared	disallowed	lost_before_recipes	lost_after_recipes	gains_recipes	losses_recipes	new_wrong_recipes	cheaper_recipes	dearer_recipes	saved_low	saved_high	shared_low	shared_high
+frozen	h01	full	2304	581	581	18	18	10	10	0	0	0	0	581	591	19985999	16	191	9987159	-11595	9998754	3	3	0	0	0	1	27	-15344	59984531	-16315	-7245

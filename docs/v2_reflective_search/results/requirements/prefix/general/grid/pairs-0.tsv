@@ -1,0 +1,193 @@
+suite	dictionary	i	name	verdict	work	paid	checks	size	near	far	judge	length	method	winner	enumeration	counting	d-opened	d-paid	d-tested	d-hit	d-fit	d-next	d-miss	d-cutoff	d-fuel	d-unverified	d-unsupported	d-memory	d-reviewed	d-rival-cost	d-retained	d-stopped	d-selected	program
+call	cold	1	example	sound	4338	5191	162	6	96	96	384	5	off	leaf	1657	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+call	cold	1	example	sound	5659	6512	216	6	96	96	384	5	select	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(- y (at xs 0))
+fold	cold	1	example	unsolved	5000000	5000000	1772	6	0	0	0	0	off	nil	3587731	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	1	example	unsolved	5000000	5000000	76581	6	0	0	0	0	select	nil	2462425	0	1	1287865	3000	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	1	example	sound	50802	55116	518	6	96	96	4074	8	off	scan	22415	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+each	cold	1	example	sound	51131	55445	636	6	96	96	4074	8	select	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 0))) xs)
+call	cold	4	example	sound	715	1566	0	5	96	96	384	4	off	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+call	cold	4	example	sound	719	1570	0	5	96	96	384	4	select	leaf	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (length xs))
+fold	cold	4	example	unsolved	5000000	5000000	1932	5	0	0	0	0	off	nil	3564771	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	4	example	unsolved	5000000	5000000	50670	5	0	0	0	0	select	nil	2707526	0	1	943532	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	4	example	sound	6091	10391	260	5	96	96	4074	7	off	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+each	cold	4	example	sound	6123	10423	260	5	96	96	4074	7	select	scan	312	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (length xs))) xs)
+call	cold	7	example	sound	4515	5370	162	6	96	96	384	5	off	leaf	1636	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+call	cold	7	example	sound	5857	6712	216	6	96	96	384	5	select	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(- y (at xs 1))
+fold	cold	7	example	unsolved	5000000	5000000	1772	6	0	0	0	0	off	nil	3588498	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	7	example	unsolved	5000000	5000000	76576	6	0	0	0	0	select	nil	2462830	0	1	1287795	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	7	example	sound	50432	54760	518	6	96	96	4074	8	off	scan	22419	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+each	cold	7	example	sound	50757	55085	636	6	96	96	4074	8	select	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- v1 (at xs 1))) xs)
+call	cold	10	example	sound	6219	8357	162	7	96	96	576	6	off	leaf	2256	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+call	cold	10	example	sound	9677	11815	342	7	96	96	576	6	select	leaf	2256	0	1	3454	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) 1)
+fold	cold	10	example	unsolved	5000000	5000000	1812	7	0	0	0	0	off	nil	3558526	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	10	example	sound	227477	231813	7359	7	96	96	4074	8	select	fold	42400	266	1	122143	374	1	1	4	0	0	0	0	0	0	1	12418	0	0	0	(fold 1 (lambda (v0 v1) (+ v0 (+ v1 1))) xs)
+each	cold	10	example	sound	70852	81907	498	7	96	96	5368	9	off	scan	29200	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+each	cold	10	example	sound	117292	128347	1874	7	96	96	5368	9	select	scan	52775	0	1	22275	96	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) 1)) xs)
+call	cold	13	example	sound	126119	135094	2318	9	96	96	768	8	off	leaf	76991	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+call	cold	13	example	sound	176519	185494	5042	9	96	96	768	8	select	leaf	82437	0	1	44842	177	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ y (- (at xs 0) (length xs)))
+fold	cold	13	example	unsolved	5000000	5000000	1744	9	0	0	0	0	off	nil	3603711	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	13	example	unsolved	5000000	5000000	75372	9	0	0	0	0	select	nil	2472971	0	1	1289427	2999	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	13	example	sound	2418083	2465133	574	9	96	96	6662	11	off	scan	1326188	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+each	cold	13	example	sound	2807345	2854395	16819	9	96	96	6662	11	select	scan	1401353	0	1	280777	785	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (- (at xs 0) (length xs)))) xs)
+call	cold	16	example	sound	4259	5960	162	8	96	96	384	5	off	leaf	1658	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+call	cold	16	example	sound	5579	7280	216	8	96	96	384	5	select	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(+ y (at xs 0))
+fold	cold	16	example	unsolved	5000000	5000000	1734	8	0	0	0	0	off	nil	3600777	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	16	example	unsolved	5000000	5000000	54679	8	0	0	0	0	select	nil	2747781	0	1	939283	2115	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	16	example	sound	51067	59658	422	8	96	96	4074	8	off	scan	22487	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+each	cold	16	example	sound	84168	92759	1360	8	96	96	4074	8	select	scan	41569	0	1	14029	72	0	0	3	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (at xs 0))) xs)
+call	cold	19	example	sound	4398	5251	204	6	96	96	384	5	off	leaf	1665	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+call	cold	19	example	sound	5669	6522	216	6	96	96	384	5	select	leaf	1248	0	1	1768	12	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(- (at xs 0) y)
+fold	cold	19	example	unsolved	5000000	5000000	1758	6	0	0	0	0	off	nil	3583698	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	19	example	unsolved	5000000	5000000	76540	6	0	0	0	0	select	nil	2461088	0	1	1285107	3014	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	19	example	sound	49941	54255	518	6	96	96	4074	8	off	scan	22423	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+each	cold	19	example	sound	50262	54576	636	6	96	96	4074	8	select	scan	20524	0	1	2230	11	0	0	1	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- (at xs 0) v1)) xs)
+call	cold	22	example	sound	8980	10054	162	9	96	96	576	6	off	leaf	4605	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+call	cold	22	example	sound	11584	12658	342	9	96	96	576	6	select	leaf	3976	0	1	3501	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -2)
+fold	cold	22	example	unsolved	5000000	5000000	1732	9	0	0	0	0	off	nil	3596489	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	22	example	unsolved	5000000	5000000	77209	9	0	0	0	0	select	nil	2470962	0	1	1284646	2977	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	22	example	sound	128736	134299	498	9	96	96	5368	9	off	scan	84190	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+each	cold	22	example	sound	151588	157151	1994	9	96	96	5368	9	select	scan	84265	0	1	23657	102	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -2)) xs)
+call	cold	25	example	sound	6339	8477	194	7	96	96	576	6	off	leaf	2257	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+call	cold	25	example	sound	10128	12266	402	7	96	96	576	6	select	leaf	2257	0	1	3785	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(+ (+ y (length xs)) -1)
+fold	cold	25	example	unsolved	5000000	5000000	1704	7	0	0	0	0	off	nil	3602674	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	25	example	unsolved	5000000	5000000	76239	7	0	0	0	0	select	nil	2475587	0	1	1284126	3041	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	25	example	sound	96239	107294	582	7	96	96	5368	9	off	scan	50197	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+each	cold	25	example	sound	124722	135777	2124	7	96	96	5368	9	select	scan	54278	0	1	23712	96	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (length xs)) -1)) xs)
+call	cold	28	example	sound	7516	11782	194	7	96	96	576	6	off	leaf	2442	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+call	cold	28	example	sound	12112	16378	452	7	96	96	576	6	select	leaf	2442	0	1	4592	22	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(- 1 (+ y (length xs)))
+fold	cold	28	example	unsolved	5000000	5000000	1780	7	0	0	0	0	off	nil	3593592	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	28	example	sound	229758	234094	8342	7	96	96	4074	8	select	fold	42400	212	1	128555	400	1	1	4	0	0	0	0	0	0	1	8664	0	0	0	(fold 1 (lambda (v0 v1) (- v0 (+ v1 1))) xs)
+each	cold	28	example	sound	98234	120273	498	7	96	96	5368	9	off	scan	51939	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+each	cold	28	example	sound	128192	150231	2182	7	96	96	5368	9	select	scan	56230	0	1	25030	99	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (- 1 (+ v1 (length xs)))) xs)
+call	cold	31	example	sound	24444	25525	194	10	96	96	576	7	off	leaf	11395	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+call	cold	31	example	sound	77988	79069	3338	10	96	96	576	7	select	leaf	28808	0	1	35147	154	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 1)) 1)
+fold	cold	31	example	unsolved	5000000	5000000	1746	10	0	0	0	0	off	nil	3575157	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	31	example	unsolved	5000000	5000000	75525	10	0	0	0	0	select	nil	2453509	0	1	1285279	2949	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	31	example	sound	1708053	1713665	562	10	96	96	5368	10	off	scan	915544	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+each	cold	31	example	sound	2016681	2022293	21583	10	96	96	5368	10	select	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 1)) 1)) xs)
+call	cold	34	example	sound	244506	249012	162	10	96	96	960	9	off	leaf	131424	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+call	cold	34	example	sound	1134972	1139478	51288	10	96	96	960	9	select	leaf	419866	0	1	587683	1880	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(* (+ y (+ (length xs) (length xs))) -1)
+fold	cold	34	example	unsolved	5000000	5000000	1704	10	0	0	0	0	off	nil	3614211	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	34	example	unsolved	5000000	5000000	76470	10	0	0	0	0	select	nil	2482538	0	1	1285960	3050	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	2072	10	0	0	0	0	off	nil	3596026	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+each	cold	34	example	unsolved	5000000	5000000	31351	10	0	0	0	0	select	nil	3065572	0	1	532422	1409	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+call	cold	37	example	sound	49518	54646	974	7	96	96	768	7	off	leaf	31747	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+call	cold	37	example	sound	99770	104898	3768	7	96	96	768	7	select	leaf	45020	0	1	36429	159	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ y (+ (length xs) (length xs)))
+fold	cold	37	example	unsolved	5000000	5000000	1704	7	0	0	0	0	off	nil	3621277	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	37	example	unsolved	5000000	5000000	76642	7	0	0	0	0	select	nil	2488288	0	1	1286494	3064	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	37	example	sound	1577485	1604368	574	7	96	96	6662	10	off	scan	1085037	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+each	cold	37	example	sound	1777690	1804573	11573	7	96	96	6662	10	select	scan	1082952	0	1	180461	599	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ (length xs) (length xs)))) xs)
+call	cold	40	example	sound	5991	7065	162	7	96	96	576	6	off	leaf	2257	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+call	cold	40	example	sound	9502	10576	342	7	96	96	576	6	select	leaf	2257	0	1	3507	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) 1)
+fold	cold	40	example	unsolved	5000000	5000000	1932	7	0	0	0	0	off	nil	3561753	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	40	example	unsolved	5000000	5000000	50670	7	0	0	0	0	select	nil	2705263	0	1	942777	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	40	example	sound	94364	99927	498	7	96	96	5368	9	off	scan	49871	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+each	cold	40	example	sound	122905	128468	2023	7	96	96	5368	9	select	scan	54009	0	1	23811	98	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) 1)) xs)
+call	cold	43	example	sound	130	764	0	7	96	96	192	3	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+call	cold	43	example	sound	134	768	0	7	96	96	192	3	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(* y -1)
+fold	cold	43	example	sound	23627	26706	584	7	96	96	2780	6	off	fold	16189	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(fold 0 (lambda (v0 v1) (- 0 v1)) xs)
+fold	cold	43	example	sound	24693	25989	526	7	96	96	768	8	select	leaf	13832	0	1	3902	20	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(* (at xs (- (length xs) 1)) -1)
+each	cold	43	example	sound	4182	7261	184	7	96	96	2780	6	off	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+each	cold	43	example	sound	4215	7294	184	7	96	96	2780	6	select	scan	119	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (* v1 -1)) xs)
+call	cold	46	example	sound	23701	24779	194	8	96	96	576	7	off	leaf	11414	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	46	example	sound	77610	78688	3338	8	96	96	576	7	select	leaf	29096	0	1	35243	154	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+fold	cold	46	example	unsolved	5000000	5000000	1772	8	0	0	0	0	off	nil	3591711	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	46	example	unsolved	5000000	5000000	76654	8	0	0	0	0	select	nil	2464820	0	1	1288442	3002	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	46	example	sound	1690507	1696099	562	8	96	96	5368	10	off	scan	915536	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	46	example	sound	1999143	2004735	21583	8	96	96	5368	10	select	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	cold	49	example	sound	51658	56987	1100	8	96	96	576	7	off	leaf	32649	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+call	cold	49	example	sound	102754	108083	3816	8	96	96	576	7	select	leaf	46115	0	1	37206	162	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ y (+ y (at xs 0)))
+fold	cold	49	example	unsolved	5000000	5000000	1704	8	0	0	0	0	off	nil	3610682	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	49	example	unsolved	5000000	5000000	76725	8	0	0	0	0	select	nil	2480492	0	1	1285597	3045	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	49	example	sound	1845487	1873010	498	8	96	96	5368	10	off	scan	1100545	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+each	cold	49	example	sound	2125172	2152695	14043	8	96	96	5368	10	select	scan	1098552	0	1	215742	672	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ v1 (+ v1 (at xs 0)))) xs)
+call	cold	52	example	sound	23316	25461	194	10	96	96	576	7	off	leaf	11416	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+call	cold	52	example	sound	73814	75959	3116	10	96	96	576	7	select	leaf	26721	0	1	34391	152	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ (+ y (at xs 1)) -1)
+fold	cold	52	example	unsolved	5000000	5000000	1746	10	0	0	0	0	off	nil	3604875	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	52	example	unsolved	5000000	5000000	75667	10	0	0	0	0	select	nil	2473303	0	1	1288691	2952	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	52	example	sound	1714747	1725851	562	10	96	96	5368	10	off	scan	915605	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+each	cold	52	example	sound	2023314	2034418	21583	10	96	96	5368	10	select	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (+ v1 (at xs 1)) -1)) xs)
+call	cold	55	example	sound	222	855	0	8	96	96	192	3	off	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+call	cold	55	example	sound	230	863	0	8	96	96	192	3	select	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	170	803	0	8	96	96	192	3	off	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+fold	cold	55	example	sound	172	805	0	8	96	96	192	3	select	index	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs 0)
+each	cold	55	example	sound	3333	6621	156	8	96	96	2972	6	off	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+each	cold	55	example	sound	3365	6653	156	8	96	96	2972	6	select	tabulate	1120	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(tabulate (length xs) (lambda (v0) (at xs 0)))
+call	cold	58	example	sound	6005	7079	162	7	96	96	576	6	off	leaf	2268	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+call	cold	58	example	sound	9517	10591	342	7	96	96	576	6	select	leaf	2268	0	1	3508	18	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (length xs)) -1)
+fold	cold	58	example	unsolved	5000000	5000000	1932	7	0	0	0	0	off	nil	3562898	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	58	example	unsolved	5000000	5000000	50670	7	0	0	0	0	select	nil	2706121	0	1	943064	1891	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	58	example	sound	67041	72604	498	7	96	96	5368	9	off	scan	29248	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+each	cold	58	example	sound	114760	120323	2082	7	96	96	5368	9	select	scan	52492	0	1	23838	95	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (length xs)) -1)) xs)
+call	cold	61	example	sound	625602	630733	12555	10	96	96	768	9	off	leaf	392370	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+call	cold	61	example	sound	1597900	1603031	65466	10	96	96	768	9	select	leaf	684748	0	1	667716	2031	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(- y (+ (at xs 0) (at xs 0)))
+fold	cold	61	example	unsolved	5000000	5000000	1704	10	0	0	0	0	off	nil	3620365	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	61	example	unsolved	5000000	5000000	76406	10	0	0	0	0	select	nil	2487094	0	1	1286822	3052	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	162	10	0	0	0	0	off	nil	2793448	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+each	cold	61	example	unsolved	5000000	5000000	40037	10	0	0	0	0	select	nil	2341720	0	1	629906	1511	0	0	6	0	0	0	0	0	0	0	0	0	0	0	none
+call	cold	64	example	sound	23701	24779	194	10	96	96	576	7	off	leaf	11414	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+call	cold	64	example	sound	77610	78688	3338	10	96	96	576	7	select	leaf	29096	0	1	35243	154	0	0	3	0	1	0	0	0	0	0	0	0	0	0	(+ (- y (at xs 0)) 1)
+fold	cold	64	example	unsolved	5000000	5000000	1800	10	0	0	0	0	off	nil	3599557	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	64	example	unsolved	5000000	5000000	73612	10	0	0	0	0	select	nil	2466280	0	1	1294636	2902	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	64	example	sound	1690507	1696099	562	10	96	96	5368	10	off	scan	915536	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+each	cold	64	example	sound	1999143	2004735	21583	10	96	96	5368	10	select	scan	913640	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (+ (- v1 (at xs 0)) 1)) xs)
+call	cold	67	example	impostor	6755	7696	194	8	90	94	467	7	off	leaf	2229	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+call	cold	67	example	impostor	9849	10790	328	8	90	94	467	7	select	leaf	2394	0	1	2209	13	0	0	1	0	1	0	0	0	0	0	0	0	0	0	(if (< y 1) y (length xs))
+fold	cold	67	example	impostor	524354	538621	636	8	93	95	6721	15	off	index	259467	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< (at xs v0) (+ 1 1))))))
+fold	cold	67	example	underdetermined-with-a-fit	434299	441482	2887	8	93	95	4266	11	select	fold	211859	1228	4	43341	112	1	1	11	0	1	0	0	2	0	1	3090	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< 1 v1) v0 v1)) xs)
+each	cold	67	example	sound	116431	121153	514	8	96	96	4591	10	off	scan	66970	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+each	cold	67	example	sound	116517	121239	1510	8	96	96	4591	10	select	scan	54364	0	1	13958	61	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 1 v1) (length xs) v1)) xs)
+call	cold	70	example	impostor	144	776	0	8	90	94	192	2	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+call	cold	70	example	impostor	148	780	0	8	90	94	192	2	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(length xs)
+fold	cold	70	example	underdetermined-with-a-fit	2250234	2255199	1950	8	54	60	1764	22	off	leaf	1434293	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+fold	cold	70	example	underdetermined-with-a-fit	2383390	2388355	23181	8	54	60	1764	22	select	leaf	1189242	0	3	378202	934	0	0	5	0	1	0	0	2	0	0	0	0	0	0	(if (< 1 (try (at xs (at xs 1)) 0)) (length xs) (try (at xs (/ 1 (at xs 1))) (length xs)))
+each	cold	70	example	sound	110437	121224	557	8	96	96	5307	10	off	scan	66893	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+each	cold	70	example	sound	110303	121090	1510	8	96	96	5307	10	select	scan	54285	0	1	13810	62	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 1) v1 (length xs))) xs)
+call	cold	73	example	sound	12931	15413	162	10	96	96	744	9	off	leaf	6550	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+call	cold	73	example	sound	15570	18052	356	10	96	96	744	9	select	leaf	5313	0	1	4032	19	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(if (= y 0) 1 (- 0 (length xs)))
+fold	cold	73	example	impostor	1633937	1649189	1800	10	69	70	1874	27	off	leaf	934074	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+fold	cold	73	example	impostor	1742917	1758169	18880	10	69	70	1874	27	select	leaf	787107	0	1	288362	787	0	0	5	0	1	0	0	0	0	0	0	0	0	0	(if (< (mod (at xs 1) (length xs)) 1) (+ 1 (mod (at xs 1) (length xs))) (try (- (/ 0 (at xs 0)) (length xs)) 1))
+each	cold	73	example	sound	262593	275602	558	10	96	96	6526	12	off	scan	186609	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+each	cold	73	example	sound	275342	288351	3280	10	96	96	6526	12	select	scan	187913	0	1	33986	122	0	0	4	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (= v1 0) 1 (- 0 (length xs)))) xs)
+call	cold	76	example	sound	96	512	0	10	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	76	example	sound	100	516	0	10	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	76	example	impostor	27441	29525	280	10	80	83	1281	14	off	leaf	16619	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+fold	cold	76	example	impostor	30641	32725	748	10	80	83	1281	14	select	leaf	14369	0	1	5641	23	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(if (< (length xs) (at xs 0)) 0 (at xs (- (length xs) 1)))
+each	cold	76	example	sound	48	464	0	10	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	76	example	sound	49	465	0	10	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	cold	79	example	sound	149053	150123	2334	9	96	96	576	8	off	leaf	85102	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+call	cold	79	example	sound	206197	207267	5284	9	96	96	576	8	select	leaf	95569	0	3	46495	184	0	0	3	0	1	0	0	2	0	0	0	0	0	0	(if (< 0 (at xs 0)) y 1)
+fold	cold	79	example	unsolved	5000000	5000000	1830	9	0	0	0	0	off	nil	3495044	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	79	example	sound	1160391	1164749	12178	9	96	96	4074	9	select	fold	389680	317	1	187091	523	1	1	5	0	0	0	0	0	0	1	6080	0	0	0	(fold 0 (lambda (v0 v1) (if (< 0 v0) v1 1)) xs)
+each	cold	79	example	unsolved	5000000	5000000	226	9	0	0	0	0	off	nil	2710330	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+each	cold	79	example	unsolved	5000000	5000000	21247	9	0	0	0	0	select	nil	2399796	0	1	310542	888	0	0	5	0	0	0	0	0	0	0	0	0	0	0	none
+call	cold	82	example	sound	6743	7699	204	8	96	96	481	7	off	leaf	2230	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+call	cold	82	example	sound	9341	10297	310	8	96	96	481	7	select	leaf	2278	0	1	1957	13	0	0	1	0	1	0	0	0	0	0	0	0	0	0	(if (< y 0) (length xs) y)
+fold	cold	82	example	impostor	494282	521710	184	8	86	96	6590	15	off	index	235475	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(at xs (fold 0 (lambda (v0 v1) v1) (where (length xs) (lambda (v0) (< 0 (+ 1 (at xs v0)))))))
+fold	cold	82	example	underdetermined-with-a-fit	126048	130981	1359	8	86	96	4266	11	select	fold	60741	1084	4	19923	69	1	1	10	0	0	0	0	2	0	1	281	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v1 0) v0 v1)) xs)
+each	cold	82	example	sound	115701	120557	521	8	96	96	4722	10	off	scan	67698	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+each	cold	82	example	sound	115727	120583	1475	8	96	96	4722	10	select	scan	55209	0	1	13857	62	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< v1 0) (length xs) v1)) xs)
+call	cold	85	example	underdetermined-with-a-fit	13243	15541	162	10	96	96	602	9	off	leaf	6539	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+call	cold	85	example	underdetermined-with-a-fit	15893	18191	356	10	96	96	602	9	select	leaf	5309	0	1	4036	19	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(if (< 0 y) 0 (+ 1 (length xs)))
+fold	cold	85	example	unsolved	5000000	5000000	1932	10	0	0	0	0	off	leaf	2992437	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	85	example	unsolved	5000000	5000000	42283	10	0	0	0	0	select	leaf	2361743	0	1	800277	1618	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	85	example	sound	267454	278820	604	10	96	96	5506	12	off	scan	187982	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+each	cold	85	example	sound	251978	263344	2220	10	96	96	5506	12	select	scan	176185	0	1	21225	93	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) 0 (+ 1 (length xs)))) xs)
+call	cold	88	example	sound	96	512	0	10	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	88	example	sound	100	516	0	10	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	88	example	unsolved	5000000	5000000	3524	10	0	0	0	0	off	nil	3004026	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	88	example	sound	323474	332264	1623	10	96	96	4266	11	select	fold	161645	1084	4	23539	78	1	1	10	0	0	0	0	2	0	1	281	0	0	1	(fold (at xs 0) (lambda (v0 v1) (if (< v0 0) v0 v1)) xs)
+each	cold	88	example	sound	48	464	0	10	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	88	example	sound	49	465	0	10	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+call	cold	91	example	underdetermined-with-a-fit	6675	7731	204	8	96	96	493	7	off	leaf	2245	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+call	cold	91	example	underdetermined-with-a-fit	9254	10310	300	8	96	96	493	7	select	leaf	2277	0	1	1947	13	0	0	1	0	1	0	0	0	0	0	0	0	0	0	(if (< 0 y) y (length xs))
+fold	cold	91	example	unsolved	5000000	5000000	1758	8	0	0	0	0	off	nil	3494614	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	none
+fold	cold	91	example	unsolved	5000000	5000000	75681	8	0	0	0	0	select	nil	2386212	0	1	1277985	2970	0	0	6	0	1	0	0	0	0	0	0	0	0	0	none
+each	cold	91	example	sound	111065	116048	529	8	96	96	4790	10	off	scan	66441	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+each	cold	91	example	sound	111025	116008	1455	8	96	96	4790	10	select	scan	54484	0	1	13563	61	0	0	2	0	1	0	0	0	0	0	0	0	0	0	(scan 0 (lambda (v0 v1) (if (< 0 v1) v1 (length xs))) xs)
+call	cold	94	example	sound	96	512	0	8	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+call	cold	94	example	sound	100	516	0	8	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	y
+fold	cold	94	example	impostor	5000000	5005794	1776	8	52	42	1986	28	off	leaf	3510542	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	(if (= 0 (try (mod (+ 1 1) (at xs 1)) 0)) (at xs (- (length xs) 1)) (try (mod 1 (/ (at xs 1) (length xs))) 0))
+fold	cold	94	example	sound	1132828	1137159	10640	8	96	96	4074	9	select	fold	389680	251	1	164686	495	1	1	5	0	0	0	0	0	0	1	20	0	0	0	(fold 0 (lambda (v0 v1) (if (< v0 0) 0 v1)) xs)
+each	cold	94	example	sound	48	464	0	8	96	96	192	1	off	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs
+each	cold	94	example	sound	49	465	0	8	96	96	192	1	select	leaf	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	xs

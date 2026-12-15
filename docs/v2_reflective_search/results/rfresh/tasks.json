@@ -1,0 +1,3074 @@
+[
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-absolute-gap",
+  "id": 0,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-direction",
+  "id": 1,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-positive-shift",
+  "id": 2,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-agree",
+  "id": 3,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-weighted",
+  "id": 4,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_mul(concat(sort(xs), map_adj_sub(xs)))",
+  "id": 5,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-sign",
+  "id": 6,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-direction",
+  "id": 7,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "filter_even(zip_min(ys, concat(xs, zip_mul(filter_neg(ys), running_sum(xs)))))",
+  "id": 8,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "odds_idx(take_n(count_distinct(shift1(map_adj_min(xs))), map_adj_min(xs)))",
+  "id": 9,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-inside",
+  "id": 10,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-compare",
+  "id": 11,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-sign",
+  "id": 12,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-slope",
+  "id": 13,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-compare",
+  "id": 14,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "init(zip_min(dedup_adj(take2(map_adj_sub(ys))), zip_sub(xs, sq_all(xs))))",
+  "id": 15,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "abs_all(odds_idx(reverse(xs)))",
+  "id": 16,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-slope",
+  "id": 17,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-shift",
+  "id": 18,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dbl(head(tail(filter_neg(xs))))",
+  "id": 19,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-product-gap",
+  "id": 20,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-clip",
+  "id": 21,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-absolute-gap",
+  "id": 22,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-combine",
+  "id": 23,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-slope",
+  "id": 24,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "drop2(reverse(zip_add(concat(ys, ys), sort_desc(ys))))",
+  "id": 25,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-parity",
+  "id": 26,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-positive-shift",
+  "id": 27,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-positive-shift",
+  "id": 28,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "reverse(zip_sub(xs, sort_desc(filter_neg(xs))))",
+  "id": 29,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-positive-shift",
+  "id": 30,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "odds_idx(dbl_all(filter_even(odds_idx(running_sum(xs)))))",
+  "id": 31,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-combine",
+  "id": 32,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "shift1(map_adj_mul(inc_all(tail(running_min(xs)))))",
+  "id": 33,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-direction",
+  "id": 34,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "sort_desc(evens_idx(map_adj_max(init(ys))))",
+  "id": 35,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-compare",
+  "id": 36,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-weighted",
+  "id": 37,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-inside",
+  "id": 38,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "max(len(map_adj_sub(running_min(filter_pos(xs)))), head(xs))",
+  "id": 39,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-weighted",
+  "id": 40,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "take3(zip_min(filter_pos(xs), xs))",
+  "id": 41,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-shift",
+  "id": 42,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-absolute-gap",
+  "id": 43,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-compare",
+  "id": 44,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "sort(tail(map_adj_mul(half_all(shift1(ys)))))",
+  "id": 45,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "sub(count_pos(ys), dec(head(concat(zip_add(xs, xs), sort(ys)))))",
+  "id": 46,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-agree",
+  "id": 47,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-absolute-gap",
+  "id": 48,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-sign",
+  "id": 49,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "half_all(zip_sub(cons(abs(sum(xs)), xs), dbl_all(ys)))",
+  "id": 50,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-clip",
+  "id": 51,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-agree",
+  "id": 52,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-direction",
+  "id": 53,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "filter_neg(map_adj_min(odds_idx(sort(xs))))",
+  "id": 54,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "odds_idx(drop2(mul_k(neg(count_distinct(ys)), xs)))",
+  "id": 55,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-parity",
+  "id": 56,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-compare",
+  "id": 57,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-absolute-gap",
+  "id": 58,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-inside",
+  "id": 59,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-compare",
+  "id": 60,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "concat(sq_all(sort_desc(xs)), filter_neg(xs))",
+  "id": 61,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dec_all(sort(zip_max(zip_sub(ys, xs), ys)))",
+  "id": 62,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-parity",
+  "id": 63,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-compare",
+  "id": 64,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-combine",
+  "id": 65,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-product-gap",
+  "id": 66,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "min_el(inc_all(zip_add(take2(xs), init(ys))))",
+  "id": 67,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-product-gap",
+  "id": 68,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-positive-shift",
+  "id": 69,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "evens_idx(map_adj_mul(cons(len(ys), xs)))",
+  "id": 70,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-positive-shift",
+  "id": 71,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-direction",
+  "id": 72,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-clip",
+  "id": 73,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-clip",
+  "id": 74,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-absolute-gap",
+  "id": 75,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-compare",
+  "id": 76,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-inside",
+  "id": 77,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-shift",
+  "id": 78,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-absolute-gap",
+  "id": 79,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-product-gap",
+  "id": 80,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-slope",
+  "id": 81,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_sub(zip_max(filter_odd(xs), filter_neg(xs)))",
+  "id": 82,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-sign",
+  "id": 83,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-direction",
+  "id": 84,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-inside",
+  "id": 85,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-agree",
+  "id": 86,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-slope",
+  "id": 87,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dbl(sq(len(neg_all(xs))))",
+  "id": 88,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "take2(take_n(sum(map_adj_min(xs)), xs))",
+  "id": 89,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-compare",
+  "id": 90,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-agree",
+  "id": 91,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "odds_idx(filter_odd(dec_all(take2(sort(xs)))))",
+  "id": 92,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-compare",
+  "id": 93,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-weighted",
+  "id": 94,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "filter_odd(take_n(neg(sum(ys)), xs))",
+  "id": 95,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-sign",
+  "id": 96,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-combine",
+  "id": 97,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "min_el(filter_neg(zip_mul(ys, xs)))",
+  "id": 98,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-parity",
+  "id": 99,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_min(ys, dedup_adj(evens_idx(xs)))",
+  "id": 100,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-slope",
+  "id": 101,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-combine",
+  "id": 102,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-sign",
+  "id": 103,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-positive-shift",
+  "id": 104,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-clip",
+  "id": 105,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-parity",
+  "id": 106,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "inc_all(zip_mul(zip_add(xs, dbl_all(running_sum(xs))), xs))",
+  "id": 107,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "max(min_el(sort_desc(abs_all(xs))), count_even(running_max(xs)))",
+  "id": 108,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-parity",
+  "id": 109,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "running_sum(neg_all(zip_sub(abs_all(xs), odds_idx(xs))))",
+  "id": 110,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-direction",
+  "id": 111,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-parity",
+  "id": 112,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "sum(dedup_adj(filter_neg(xs)))",
+  "id": 113,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-weighted",
+  "id": 114,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "dec(sum(take3(xs)))",
+  "id": 115,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "reverse(drop2(map_adj_min(abs_all(zip_mul(xs, ys)))))",
+  "id": 116,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "sq(max_el(filter_even(ys)))",
+  "id": 117,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "dedup_adj(half_all(tail(filter_even(zip_mul(ys, ys)))))",
+  "id": 118,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "mul(min_el(xs), max_el(zip_mul(ys, xs)))",
+  "id": 119,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "take3(inc_all(filter_pos(xs)))",
+  "id": 120,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-parity",
+  "id": 121,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-compare",
+  "id": 122,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-positive-shift",
+  "id": 123,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-inside",
+  "id": 124,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_max(dbl_all(map_adj_sub(xs)), xs)",
+  "id": 125,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-compare",
+  "id": 126,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-agree",
+  "id": 127,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-product-gap",
+  "id": 128,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-slope",
+  "id": 129,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "min(inc(min(len(xs), last(ys))), min_el(xs))",
+  "id": 130,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-absolute-gap",
+  "id": 131,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-direction",
+  "id": 132,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-positive-shift",
+  "id": 133,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-slope",
+  "id": 134,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "sum(running_sum(init(init(xs))))",
+  "id": 135,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-compare",
+  "id": 136,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-agree",
+  "id": 137,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-positive-shift",
+  "id": 138,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-inside",
+  "id": 139,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-product-gap",
+  "id": 140,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-agree",
+  "id": 141,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-positive-shift",
+  "id": 142,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-shift",
+  "id": 143,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-compare",
+  "id": 144,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-compare",
+  "id": 145,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-combine",
+  "id": 146,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-clip",
+  "id": 147,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "drop2(zip_add(mul_k(inc(min_el(xs)), zip_add(xs, xs)), xs))",
+  "id": 148,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "abs(dbl(min_el(xs)))",
+  "id": 149,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-sign",
+  "id": 150,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-sign",
+  "id": 151,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-product-gap",
+  "id": 152,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-positive-shift",
+  "id": 153,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "min(max_el(neg_all(map_adj_add(tail(ys)))), neg(head(ys)))",
+  "id": 154,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-shift",
+  "id": 155,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-absolute-gap",
+  "id": 156,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-weighted",
+  "id": 157,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-combine",
+  "id": 158,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-compare",
+  "id": 159,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-absolute-gap",
+  "id": 160,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "neg(min_el(concat(ys, tail(xs))))",
+  "id": 161,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-absolute-gap",
+  "id": 162,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-sign",
+  "id": 163,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "filter_even(zip_max(map_adj_mul(init(ys)), half_all(map_adj_sub(filter_even(xs)))))",
+  "id": 164,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-absolute-gap",
+  "id": 165,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-absolute-gap",
+  "id": 166,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-clip",
+  "id": 167,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "half_all(running_min(map_adj_max(ys)))",
+  "id": 168,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-agree",
+  "id": 169,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-weighted",
+  "id": 170,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-clip",
+  "id": 171,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-absolute-gap",
+  "id": 172,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-clip",
+  "id": 173,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-absolute-gap",
+  "id": 174,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-product-gap",
+  "id": 175,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "concat(dbl_all(ys), sort_desc(odds_idx(dbl_all(xs))))",
+  "id": 176,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-absolute-gap",
+  "id": 177,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-compare",
+  "id": 178,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-parity",
+  "id": 179,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-positive-shift",
+  "id": 180,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-agree",
+  "id": 181,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-combine",
+  "id": 182,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-shift",
+  "id": 183,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-slope",
+  "id": 184,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dec_all(filter_pos(evens_idx(map_adj_min(xs))))",
+  "id": 185,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-clip",
+  "id": 186,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "count_pos(take3(zip_min(ys, init(xs))))",
+  "id": 187,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-absolute-gap",
+  "id": 188,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "shift1(zip_sub(xs, shift1(xs)))",
+  "id": 189,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-compare",
+  "id": 190,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_min(zip_max(odds_idx(xs), xs))",
+  "id": 191,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-compare",
+  "id": 192,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-clip",
+  "id": 193,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-direction",
+  "id": 194,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "last(zip_max(ys, running_min(xs)))",
+  "id": 195,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-compare",
+  "id": 196,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-combine",
+  "id": 197,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "mul_k(sum(abs_all(map_adj_min(ys))), xs)",
+  "id": 198,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-compare",
+  "id": 199,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_min(reverse(zip_add(xs, xs)), filter_pos(ys))",
+  "id": 200,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "dec_all(sort(evens_idx(take3(map_adj_max(xs)))))",
+  "id": 201,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-slope",
+  "id": 202,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-parity",
+  "id": 203,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "inc_all(take2(running_max(xs)))",
+  "id": 204,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-positive-shift",
+  "id": 205,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "zip_mul(xs, filter_pos(zip_add(filter_odd(xs), map_adj_add(xs))))",
+  "id": 206,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-compare",
+  "id": 207,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-absolute-gap",
+  "id": 208,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-product-gap",
+  "id": 209,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-weighted",
+  "id": 210,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-direction",
+  "id": 211,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_add(reverse(take3(xs)))",
+  "id": 212,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "init(running_max(evens_idx(xs)))",
+  "id": 213,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-compare",
+  "id": 214,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "mul_k(inc(count_pos(xs)), odds_idx(shift1(take_n(sum(xs), xs))))",
+  "id": 215,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-compare",
+  "id": 216,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "zip_sub(init(ys), shift1(running_min(dbl_all(xs))))",
+  "id": 217,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-combine",
+  "id": 218,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-parity",
+  "id": 219,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-parity",
+  "id": 220,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-positive-shift",
+  "id": 221,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-shift",
+  "id": 222,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-product-gap",
+  "id": 223,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-sign",
+  "id": 224,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-product-gap",
+  "id": 225,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "zip_max(shift1(shift1(zip_mul(sort(xs), drop2(xs)))), running_min(ys))",
+  "id": 226,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-agree",
+  "id": 227,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-inside",
+  "id": 228,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "filter_pos(sq_all(shift1(filter_even(init(xs)))))",
+  "id": 229,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-weighted",
+  "id": 230,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-inside",
+  "id": 231,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-direction",
+  "id": 232,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-direction",
+  "id": 233,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-clip",
+  "id": 234,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-weighted",
+  "id": 235,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-shift",
+  "id": 236,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-agree",
+  "id": 237,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-weighted",
+  "id": 238,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "count_pos(dedup_adj(filter_even(xs)))",
+  "id": 239,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-shift",
+  "id": 240,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-absolute-gap",
+  "id": 241,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-sign",
+  "id": 242,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-parity",
+  "id": 243,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "tail-slope",
+  "id": 244,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-sign",
+  "id": 245,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "dec_all(half_all(tail(odds_idx(evens_idx(xs)))))",
+  "id": 246,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-absolute-gap",
+  "id": 247,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-weighted",
+  "id": 248,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dec_all(map_adj_add(tail(take3(xs))))",
+  "id": 249,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-agree",
+  "id": 250,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "inc_all(abs_all(zip_add(xs, xs)))",
+  "id": 251,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-product-gap",
+  "id": 252,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "map_adj_max(running_min(cons(count_even(ys), xs)))",
+  "id": 253,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "zip_add(add_k(neg(count_even(xs)), neg_all(tail(filter_neg(xs)))), ys)",
+  "id": 254,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "stride-slope",
+  "id": 255,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-positive-shift",
+  "id": 256,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-weighted",
+  "id": 257,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-agree",
+  "id": 258,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-absolute-gap",
+  "id": 259,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-sign",
+  "id": 260,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-direction",
+  "id": 261,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-absolute-gap",
+  "id": 262,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-slope",
+  "id": 263,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-product-gap",
+  "id": 264,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-compare",
+  "id": 265,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-absolute-gap",
+  "id": 266,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-inside",
+  "id": 267,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "tail-absolute-gap",
+  "id": 268,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-sign",
+  "id": 269,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-compare",
+  "id": 270,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-direction",
+  "id": 271,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-clip",
+  "id": 272,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-clip",
+  "id": 273,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-shift",
+  "id": 274,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-slope",
+  "id": 275,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-compare",
+  "id": 276,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "take2(cons(max_el(map_adj_add(ys)), xs))",
+  "id": 277,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-weighted",
+  "id": 278,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "map_adj_add(dec_all(running_max(neg_all(dedup_adj(ys)))))",
+  "id": 279,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-shift",
+  "id": 280,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-inside",
+  "id": 281,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-inside",
+  "id": 282,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-product-gap",
+  "id": 283,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-compare",
+  "id": 284,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-agree",
+  "id": 285,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "neg(sum(dedup_adj(map_adj_max(dedup_adj(xs)))))",
+  "id": 286,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-absolute-gap",
+  "id": 287,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-parity",
+  "id": 288,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-sign",
+  "id": 289,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "count_pos(inc_all(concat(ys, concat(xs, dbl_all(xs)))))",
+  "id": 290,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-shift",
+  "id": 291,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-weighted",
+  "id": 292,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-combine",
+  "id": 293,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_add(evens_idx(concat(xs, xs)))",
+  "id": 294,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-sign",
+  "id": 295,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-inside",
+  "id": 296,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-agree",
+  "id": 297,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "same-slope",
+  "id": 298,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "dedup_adj(sort_desc(map_adj_add(ys)))",
+  "id": 299,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-compare",
+  "id": 300,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "map_adj_max(mul_k(add(sum(ys), min_el(ys)), ys))",
+  "id": 301,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_mul(ys, zip_sub(zip_mul(ys, ys), filter_pos(xs)))",
+  "id": 302,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dedup_adj(sq_all(map_adj_add(filter_even(xs))))",
+  "id": 303,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-inside",
+  "id": 304,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-product-gap",
+  "id": 305,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "filter_pos(mul_k(last(xs), concat(dbl_all(filter_pos(xs)), xs)))",
+  "id": 306,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "count_pos(dec_all(odds_idx(mul_k(last(xs), dedup_adj(xs)))))",
+  "id": 307,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-clip",
+  "id": 308,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-parity",
+  "id": 309,
+  "signature": "(:fn ((:seq (:seq :bool))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "stride-clip",
+  "id": 310,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-slope",
+  "id": 311,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "same-agree",
+  "id": 312,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-absolute-gap",
+  "id": 313,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-sign",
+  "id": 314,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-sign",
+  "id": 315,
+  "signature": "(:fn ((:seq :bool) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "stride-positive-shift",
+  "id": 316,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "mul(count_even(reverse(take_n(last(xs), xs))), last(neg_all(ys)))",
+  "id": 317,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "zip_min(inc_all(xs), map_adj_add(zip_max(xs, running_sum(xs))))",
+  "id": 318,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "last(running_max(sq_all(half_all(dedup_adj(xs)))))",
+  "id": 319,
+  "signature": "(:fn ((:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-product-gap",
+  "id": 320,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-compare",
+  "id": 321,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "init(filter_odd(concat(sq_all(xs), xs)))",
+  "id": 322,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "tail-slope",
+  "id": 323,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-combine",
+  "id": 324,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "sort_desc(filter_odd(take2(sort(xs))))",
+  "id": 325,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "odds_idx(map_adj_mul(running_sum(dedup_adj(dbl_all(ys)))))",
+  "id": 326,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-clip",
+  "id": 327,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-absolute-gap",
+  "id": 328,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-inside",
+  "id": 329,
+  "signature": "(:fn ((:seq (:seq :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "stride-combine",
+  "id": 330,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "same-slope",
+  "id": 331,
+  "signature": "(:fn ((:seq (:tuple :int (:seq :int)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "tail-inside",
+  "id": 332,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-absolute-gap",
+  "id": 333,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-product-gap",
+  "id": 334,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_add(zip_add(map_adj_max(xs), xs), xs)",
+  "id": 335,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "same-compare",
+  "id": 336,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "stride-absolute-gap",
+  "id": 337,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-direction",
+  "id": 338,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-shift",
+  "id": 339,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-shift",
+  "id": 340,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-weighted",
+  "id": 341,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-inside",
+  "id": 342,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-shift",
+  "id": 343,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-combine",
+  "id": 344,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-combine",
+  "id": 345,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "take3(tail(zip_min(xs, ys)))",
+  "id": 346,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "changes",
+  "recipe": "same-compare",
+  "id": 347,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-direction",
+  "id": 348,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "stride-positive-shift",
+  "id": 349,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "same-product-gap",
+  "id": 350,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-weighted",
+  "id": 351,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "zip_sub(xs, sort_desc(zip_min(xs, ys)))",
+  "id": 352,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "tail-absolute-gap",
+  "id": 353,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "same-absolute-gap",
+  "id": 354,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-absolute-gap",
+  "id": 355,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "sum",
+  "recipe": "tail-absolute-gap",
+  "id": 356,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "same-combine",
+  "id": 357,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "running",
+  "recipe": "stride-combine",
+  "id": 358,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "span",
+  "recipe": "same-inside",
+  "id": 359,
+  "signature": "(:fn ((:seq (:seq :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "tail-weighted",
+  "id": 360,
+  "signature": "(:fn ((:seq (:tuple :int :int))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "tail-direction",
+  "id": 361,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "stride-direction",
+  "id": 362,
+  "signature": "(:fn ((:seq (:seq :bool)) (:seq :bool)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-agree",
+  "id": 363,
+  "signature": "(:fn ((:seq :bool) (:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "stride-combine",
+  "id": 364,
+  "signature": "(:fn ((:seq (:tuple :int :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-compare",
+  "id": 365,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "tail-shift",
+  "id": 366,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "changes",
+  "recipe": "stride-shift",
+  "id": 367,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "running_min(map_adj_sub(half_all(drop2(xs))))",
+  "id": 368,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-absolute-gap",
+  "id": 369,
+  "signature": "(:fn ((:seq (:tuple :int :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "two",
+  "kind": "alternating",
+  "recipe": "same-shift",
+  "id": 370,
+  "signature": "(:fn ((:seq (:seq :int)) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "two",
+  "recipe": "tail-absolute-gap",
+  "id": 371,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "sum",
+  "recipe": "same-parity",
+  "id": 372,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "running",
+  "recipe": "stride-clip",
+  "id": 373,
+  "signature": "(:fn ((:seq (:tuple :bool :int))) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "stride-compare",
+  "id": 374,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-compare",
+  "id": 375,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "one",
+  "kind": "alternating",
+  "recipe": "tail-parity",
+  "id": 376,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "two",
+  "kind": "span",
+  "recipe": "tail-absolute-gap",
+  "id": 377,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-compare",
+  "id": 378,
+  "signature": "(:fn ((:seq (:tuple (:seq :int) (:seq :bool)))) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "max(count_pos(xs), dbl(sum(ys)))",
+  "id": 379,
+  "signature": "(:fn ((:seq :int) (:seq :int)) :int)",
+  "returns": ":int"
+ },
+ {
+  "group": "integer",
+  "kind": 4,
+  "recipe": "dec_all(running_min(sq_all(zip_sub(ys, xs))))",
+  "id": 380,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 5,
+  "recipe": "filter_even(concat(running_sum(neg_all(xs)), abs_all(zip_mul(abs_all(xs), ys))))",
+  "id": 381,
+  "signature": "(:fn ((:seq :int) (:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "integer",
+  "kind": 3,
+  "recipe": "map_adj_min(take2(odds_idx(xs)))",
+  "id": 382,
+  "signature": "(:fn ((:seq :int)) (:seq :int))",
+  "returns": "(:seq :int)"
+ },
+ {
+  "group": "shuffled",
+  "kind": "one",
+  "recipe": "same-parity",
+  "id": 383,
+  "signature": "(:fn ((:seq (:seq :bool))) :int)",
+  "returns": ":int"
+ }
+]

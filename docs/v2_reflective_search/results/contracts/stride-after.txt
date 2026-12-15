@@ -1,0 +1,8 @@
+6	solved	582427	0	nil
+7	solved	693141	0	nil
+8	solved	742875	0	nil
+9	solved	883423	0	nil
+10	solved	939799	0	nil
+12	solved	1217477	0	nil
+16	solved	762958	0	nil
+32	solved	821733	0	nil

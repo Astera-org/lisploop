@@ -1,0 +1,5 @@
+then 0, skipped then required.
+else 0, skipped then required.
+guard #<fault / 1 0>, skipped then required.
+catch 1, skipped then required.
+strict #<fault / 1 0>, skipped then required.

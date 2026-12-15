@@ -1,0 +1,314 @@
+core	TEST-CELLS	14	0	values:7
+core	TEST-TYPES	8	0	values:6
+core	TEST-TERMS	18	0	ops:5	terms:24	values:10
+core	TEST-EVALUATOR	21	0	eval:6	ops:3	terms:14	values:11
+core	TEST-FIELDS	4	0	eval:4	ops:4	terms:12	values:10
+core	TEST-METERING	13	0	eval:9	ops:5	store:1	terms:15	values:10
+core	TEST-LEDGER	8	0	ledger:4
+core	TEST-DIVISION-ROUNDS-DOWN-AS-MOD-DOES	94	0	eval:4	ops:1	terms:11	values:4
+core	TEST-SPACES	8	0	store:6	values:3
+core	TEST-DEPENDENCY	6	0	store:2	values:2
+core	TEST-ENUMERATION	38291	0	ledger:3	ops:9	store:32	terms:9	values:10	wake:1
+core	TEST-ENUMERATION-IN-PASSES	144	0	ledger:3	ops:9	store:36	terms:9	values:10	wake:1
+core	TEST-A-CURSOR-WITH-A-WINDOW	13	0	ledger:3	ops:9	store:36	terms:9	values:10	wake:1
+core	TEST-THE-COST-OF-A-TERM-IS-NO-PART-OF-WHAT-IT-IS	6	0	ops:3	terms:16	values:6
+core	TEST-ENUMERATION-BY-COST	19	0	ledger:3	ops:9	store:32	terms:17	values:10	wake:1
+core	TEST-EVALUATORS-AGREE	9	0	eval:4	ledger:3	ops:10	store:33	terms:17	values:13	wake:1
+codec	TEST-CODEC-ROUND-TRIP	39	0	codec:18	ops:4	terms:15	values:8
+codec	TEST-CODEC-CANONICAL	10	0	codec:17	ops:4	terms:15	values:9
+codec	TEST-VARIABLE-AND-LITERAL-ROUND-TRIP	10	0	eval:4	ops:2	terms:17	values:8
+codec	TEST-CODE-LENGTH-NEEDS-AVAILABLE-NAME	3	0	codec:8	ops:4	terms:4	values:3
+algebra	TEST-EXHAUSTIVE-SPACE	4	0	laws:2	store:1	terms:3	values:2
+algebra	TEST-CERTIFICATION	6	0	laws:6	ops:4	store:3	synth:1	terms:14	values:11
+algebra	TEST-LAWS-FROM-COLLISIONS	11	0	evidence:8	laws:24	ledger:3	ops:9	store:33	synth:1	terms:20	values:14	wake:1
+algebra	TEST-CERTIFICATES-LAPSE	10	0	eval:8	evidence:6	laws:8	ledger:3	ops:14	reorient:12	store:37	synth:1	terms:22	values:15	wake:1
+algebra	TEST-REWRITE-SCOPE-AND-DEFINEDNESS	10	0	eval:4	evidence:8	kernel:5	laws:22	ledger:3	ops:13	store:33	synth:1	terms:22	values:15	wake:1
+algebra	TEST-EQUATION-CONTEXT-AND-RECERTIFICATION	24	0	evidence:8	function-space:4	kernel:5	laws:17	ledger:2	ops:5	probe:2	store:4	synth:1	terms:14	values:12
+algebra	TEST-INVERSE-EVIDENCE-AND-INTERRUPTION	23	0	agenda:2	eval:4	evidence:5	kernel:5	laws:3	ops:6	probe:3	reorient:8	task:1	terms:24	values:10
+algebra	TEST-FUZZING	16	0	eval:4	evidence:5	laws:3	ops:3	probe:7	terms:16	values:8
+algebra	TEST-FUZZING-SOLVERS	23	0	eval:4	evidence:6	laws:1	ledger:3	ops:10	probe:4	reorient:9	store:37	terms:18	values:12	wake:1
+algebra	TEST-TERM-ORDER	70	0	laws:2	ops:3	terms:17	values:8
+algebra	TEST-THE-LAWS-KEPT-DO-NOT-DEPEND-ON-WHICH-TERM-WAS-MADE-FIRST	2	0	evidence:8	kernel:5	laws:22	ledger:3	ops:9	store:33	synth:1	terms:15	values:14	wake:1
+algebra	TEST-REORIENTATION-ON-A-FIELD	32	0	eval:4	evidence:3	laws:3	ledger:3	ops:10	reorient:12	store:37	terms:17	values:13	wake:1
+algebra	TEST-REORIENTATION-ON-INTEGERS	15	0	eval:4	laws:1	ledger:3	ops:9	reorient:10	store:37	terms:17	values:12	wake:1
+algebra	TEST-REORIENTATION-OF-TERMS	6	0	eval:4	laws:1	ledger:3	ops:9	reorient:9	store:37	terms:25	values:12	wake:1
+algebra	TEST-REORIENTATION-FINDS-A-READING	16	0	eval:4	ledger:3	ops:12	reorient:7	store:37	terms:24	values:14	wake:1
+synth	TEST-LEAF-AND-TABULATE	4	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:1	separators:8	store:41	synth:125	task:35	terms:18	values:16	wake:3
+synth	TEST-SELECT-AND-WHERE	5	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:1	separators:21	store:46	synth:152	task:35	terms:18	values:19	wake:3
+synth	TEST-FOLD-AND-AGGREGATE	4	0	codec:5	eval:5	kernel:1	ledger:3	ops:15	probe:4	record:1	separators:8	store:44	synth:135	task:36	terms:20	values:19	wake:3
+synth	TEST-SIZE-ORDER-RULE	8	0	codec:4	eval:4	kernel:1	ledger:3	ops:10	probe:4	record:1	separators:5	store:41	synth:108	task:36	terms:17	values:14	wake:3
+synth	TEST-ROWS-THAT-DO-NOT-DETERMINE-AN-ANSWER	7	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	probe:4	record:1	separators:8	store:44	synth:130	task:36	terms:19	values:18	wake:3
+synth	TEST-A-RIVAL-OF-THE-LEVEL-THAT-THE-EARLY-COMPARISON-ANSWERED	5	0	codec:4	eval:4	kernel:1	ledger:3	ops:10	probe:4	record:1	separators:1	store:28	synth:80	task:35	terms:16	values:14	wake:3
+synth	TEST-A-PROBLEM-COUNTS-ITS-OWN-CANDIDATES	8	0	codec:3	ledger:1	ops:1	store:1	synth:18	terms:8	values:2
+synth	TEST-A-SLOT-WITHOUT-AN-ANSWER-ENDS-THE-TUPLE-ROUTE-ONLY	8	0	codec:4	eval:4	kernel:1	ledger:3	ops:11	separators:5	store:42	synth:111	task:25	terms:13	values:15	wake:3
+synth	TEST-PROJECTION-OF-A-REQUIREMENT	11	0	codec:5	eval:5	kernel:1	ledger:3	ops:15	probe:4	record:1	separators:7	store:47	synth:154	task:36	terms:28	values:19	wake:3
+synth	TEST-THE-PROJECTION-ROUTE-IS-ONE-ROUTE-AMONG-THE-OTHERS	7	0	codec:5	eval:5	ledger:3	ops:10	separators:7	store:47	synth:148	task:6	terms:19	values:18	wake:2
+synth	TEST-A-PROBLEM-UNDER-A-PROJECTION-BINDS-THE-INPUTS	8	0	codec:5	eval:5	ledger:3	ops:10	separators:5	store:44	synth:127	task:6	terms:18	values:16	wake:2
+synth	TEST-DECODE-ROW	18	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	probe:4	record:1	separators:8	store:47	synth:147	task:35	terms:20	values:18	wake:3
+synth	TEST-INDEX-AND-SCAN-ROWS	7	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	probe:4	record:1	separators:19	store:47	synth:169	task:35	terms:20	values:18	wake:3
+synth	TEST-THE-POSITIONS-THAT-AN-OUTPUT-DETERMINES	2007	0	store:4	synth:6	values:1
+synth	TEST-A-PROBLEM-ON-THE-ROWS-THAT-DETERMINE-ITS-HOLE	6	0	codec:3	kernel:1	ledger:1	ops:1	store:3	synth:9	terms:5	values:1
+synth	TEST-THE-INDEX-IS-ASKED-FOR-WHERE-IT-IS-DETERMINED	8	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	probe:4	record:1	separators:8	store:46	synth:146	task:36	terms:20	values:18	wake:3
+synth	TEST-SELECTION-IS-ASKED-FOR-WHERE-IT-IS-DETERMINED	9	0	codec:5	eval:5	kernel:1	ledger:3	ops:10	separators:9	store:47	synth:172	task:9	terms:20	values:18	wake:2
+synth	TEST-ONE-BANK-FOR-A-SPACE-AND-ITS-LEAVES	5	0	codec:4	eval:4	kernel:1	ledger:3	ops:10	store:30	synth:88	task:9	terms:13	values:15	wake:2
+synth	TEST-A-LIBRARY-FUNCTION-IS-IN-SCOPE-ONLY-WHILE-THE-LIBRARY-NAMES-IT	3	0	eval:4	kernel:1	ops:12	task:5	terms:12	values:7
+synth	TEST-REQUIREMENTS-ARE-TERMS	11	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	separators:8	store:46	synth:156	task:9	terms:25	values:18	wake:2
+synth	TEST-SYNTHESIS-IS-RESUMABLE	2	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	separators:8	store:47	synth:143	task:9	terms:15	values:18	wake:2
+synth	TEST-A-LEVEL-IN-PASSES	18	0	codec:5	eval:9	kernel:1	ledger:3	ops:17	probe:4	record:1	separators:9	store:54	synth:161	task:35	terms:27	values:19	vocab:40	wake:35
+synth	TEST-THE-EARLY-COMPARISON-RUNS-AHEAD	6	0	codec:5	eval:9	kernel:1	ledger:3	ops:15	probe:4	record:1	separators:9	store:47	synth:148	task:35	terms:24	values:19	wake:3
+synth	TEST-AGGREGATE-ROUTES-SHARE-ONE-BANK	4	0	codec:5	eval:9	ledger:3	ops:14	separators:8	store:45	synth:132	task:9	terms:23	values:19	wake:2
+synth	TEST-THE-INVERSE-ROW-READS-AN-ARGUMENT	10	0	codec:5	eval:9	ledger:3	ops:15	probe:4	record:1	reorient:9	separators:8	store:48	synth:158	task:37	terms:28	values:19	wake:3
+law	TEST-A-LAW-IS-SOLVED-FROM-THE-OUTSIDE-INWARD	6	0	law:1	laws:1	ledger:3	ops:9	reorient:7	store:37	synth:1	terms:24	values:12	wake:1
+law	TEST-A-CONSERVED-CONSTANT-BECOMES-A-PROGRAM	9	0	codec:4	eval:4	kernel:1	law:2	laws:1	ledger:4	ops:11	probe:4	record:1	reorient:2	separators:17	store:42	synth:106	task:37	terms:19	values:15	wake:3
+law	TEST-A-LAW-THROUGH-A-LIBRARY-FUNCTION	3	0	eval:4	law:1	laws:1	ledger:3	ops:13	reorient:7	store:36	synth:1	terms:26	values:15	wake:1
+law	TEST-THE-OWN-LEVEL-OF-A-TERM-FROM-A-LAW-IS-COMPARED	14	0	codec:5	eval:9	law:2	laws:1	ledger:3	ops:15	probe:4	record:1	reorient:9	separators:8	store:47	synth:135	task:36	terms:30	values:19	wake:3
+law	TEST-A-TERM-FROM-A-LAW-IS-SIZED-BY-THE-LAW	3	0	ops:2	synth:3	terms:10	values:3
+audit	TEST-CLASSES-ARE-KEPT-APART-BY-TYPE	8	0	store:9	terms:3	values:6
+audit	TEST-A-SUBSPACE-HOLDS-THE-ROWS-WHERE-THE-MASK-IS-TRUE	2	0	store:2	values:1
+audit	TEST-FUNCTION-CELLS-THAT-HOLD-EQUAL-SEQUENCES-ARE-EQUAL	5	0	eval:1	ops:1	terms:13	values:10
+audit	TEST-AN-OPERATOR-OF-ANY-NUMBER-OF-ARGUMENTS	6	0	eval:4	ledger:3	ops:11	store:29	terms:12	values:10	wake:1
+audit	TEST-A-FUNCTION-VALUE-KEEPS-THE-LAZINESS-OF-ITS-OPERATOR	3	0	eval:1	ops:1	values:3
+audit	TEST-AN-ELEMENT-AT-AN-INDEX-THAT-HAS-NO-VALUE	2	0	store:1	values:1
+audit	TEST-CONSTANT-SEQUENCES-READ-AS-THEY-ARE-WRITTEN	5	0	eval:4	ops:2	terms:14	values:8
+audit	TEST-A-HELD-TERM-IS-CONFIRMED-FOR-AS-LONG-AS-IT-TOOK-TO-FIND	9	0	codec:5	eval:5	kernel:1	ledger:3	ops:11	separators:8	store:44	synth:142	task:6	terms:17	values:18	wake:2
+audit	TEST-THE-LOOK-AHEAD-COUNTS-PRICES-AND-TYPES-STILL-TO-COME	3	0	eval:4	ops:12	store:10	synth:2	terms:13	values:10
+audit	TEST-ENUMERATION-STOPS-AT-ITS-BUDGET-WHATEVER-CHARGES-THE-LEDGER	5	0	ledger:3	ops:8	store:31	terms:4	values:7	wake:1
+audit	TEST-A-SOLVER-IS-CERTIFIED-ONLY-WITH-ITS-UNIQUENESS-CLAIM	6	0	eval:4	evidence:3	laws:3	ops:1	probe:4	reorient:7	terms:20	values:9
+audit	TEST-THE-CODE-OF-A-NAME-COUNTS-ONLY-THE-DEFINITIONS-IN-SCOPE	6	0	codec:10	eval:1	ops:10	terms:11	values:8
+audit	TEST-HELD-BACK-ROWS	4	0	codec:4	eval:4	kernel:1	ledger:3	ops:10	probe:4	record:1	separators:5	store:41	synth:110	task:36	terms:17	values:14	wake:3
+audit	TEST-EVERY-COLLISION-FOLLOWS-FROM-THE-LAWS-KEPT	4	0	evidence:8	laws:23	ledger:3	ops:9	store:30	synth:1	terms:11	values:12	wake:1
+audit	TEST-CERTIFICATION-NEEDS-VALUES-AND-A-FIELD-NEEDS-A-PRIME	3	0	eval:4	laws:6	ops:6	store:4	synth:1	terms:18	values:14
+audit	TEST-STAGED-WORK-IS-PAID-ONCE-UNDER-A-WORK-LIMIT	6	0	ledger:3
+audit	TEST-A-LIBRARY-FILE-IS-DATA-AND-READS-BACK	8	0	eval:7	kernel:5	library:7	ops:5	terms:12	values:4
+audit	TEST-A-COMPUTATION-THAT-WAS-CUT-OFF-NEITHER-AGREES-NOR-REFUTES	6	0	eval:8	laws:6	ops:5	probe:4	store:3	synth:1	terms:18	values:14
+audit	TEST-A-CONDITIONAL-LARGER-THAN-THE-SEARCH-CAN-CONFIRM-IS-NOT-ACCEPTED	3	0	codec:4	eval:4	ledger:3	ops:10	record:1	separators:5	store:41	synth:105	task:27	terms:16	values:14	wake:3
+audit	TEST-A-RIVAL-WITH-A-VARIABLE-OF-ANOTHER-PROBLEM-IS-NOT-A-PROGRAM	2	0	eval:2	ledger:1	ops:3	probe:3	synth:1	task:13	terms:13	values:4
+audit	TEST-A-FACTOR-IS-PROPOSED-ONLY-WHEN-MULTIPLICATION-IS-IN-THE-GRAMMAR	2	0	codec:4	eval:4	ledger:3	ops:10	probe:4	record:1	separators:5	store:41	synth:108	task:35	terms:18	values:14	wake:3
+audit	TEST-THE-DECODE-ROW-WRITES-WITH-THE-OPERATORS-OF-THE-SEARCH	6	0	codec:5	eval:5	ledger:3	ops:12	probe:4	record:1	separators:8	store:45	synth:149	task:36	terms:20	values:18	wake:3
+audit	TEST-A-CONSTANT-THAT-IS-NOT-LISTED-IS-PRICED-BY-ITS-BITS	611	0	codec:3	ops:3	synth:2	terms:12	values:3
+audit	TEST-THE-WORD-GRAMMAR-LISTS-ITS-CONSTANTS	3	0	ledger:3	ops:9	store:32	terms:11	values:14	vocab:6	wake:1
+audit	TEST-NAMES-PRICED-BY-USE	10	0	codec:10	eval:4	ledger:3	ops:11	probe:4	record:1	store:28	synth:86	task:35	terms:16	values:15	wake:3
+record	TEST-A-CELL-HOLDS-A-TERM	21	0	codec:12	eval:2	ops:5	store:10	synth:2	terms:21	values:12
+record	TEST-NONE-IS-NOT-A-FAULT	11	0	eval:4	ops:1	store:5	terms:11	values:11
+record	TEST-A-COLUMN-OF-ROWS-IS-A-MAP	19	0	codec:2	store:7	synth:2	terms:3	values:8
+record	TEST-A-SEARCH-IS-THE-SAME-WITH-A-RECORD	16	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:13	separators:8	store:46	synth:161	task:35	terms:19	values:18	wake:3
+record	TEST-A-SEARCH-WITH-THE-LAW-ROUTE-IS-RECORDED	4	0	codec:4	eval:4	law:2	laws:1	ledger:3	ops:11	probe:4	record:15	reflect:1	reorient:2	separators:17	store:43	synth:107	task:36	terms:17	values:17	wake:3
+record	TEST-THE-RECORD-IS-TWO-SPACES	80	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:15	reflect:1	separators:8	store:48	synth:161	task:35	terms:23	values:20	wake:3
+record	TEST-A-SEARCH-READS-THE-RECORD	2	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:15	reflect:1	separators:9	store:47	synth:161	task:35	terms:19	values:20	wake:3
+record	TEST-A-TALLY-IS-A-TABLE-IN-THE-STORE	11	0	reflect:3	store:4	terms:3	values:2
+record	TEST-THE-READERS-OF-THE-RECORD	19	0	abstraction:2	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:15	reflect:17	separators:8	store:47	synth:163	task:37	terms:20	values:20	wake:3
+kernel	TEST-TRANSITIVE-LIBRARY-SCOPE	9	0	eval:3	evidence:5	kernel:5	library:4	ops:13	synth:2	terms:15	values:7
+kernel	TEST-REPLAY-IS-A-COMPLETE-ANSWER	6	0	codec:3	eval:7	evidence:1	kernel:5	ledger:3	library:3	ops:15	probe:4	record:1	store:32	synth:82	task:36	terms:20	values:15	wake:3
+kernel	TEST-PERMISSIONS-ON-WARM-MEMO	7	0	codec:6	eval:7	evidence:1	kernel:5	ledger:3	library:3	ops:15	probe:4	record:1	store:35	synth:109	task:37	terms:23	values:14	wake:3
+kernel	TEST-TENTATIVE-RESERVE-AND-WORK-ACCOUNTING	5	0	codec:4	eval:7	evidence:1	kernel:5	ledger:3	library:3	ops:16	probe:4	record:15	store:39	synth:98	task:37	terms:24	values:18	wake:3
+kernel	TEST-INDEPENDENT-LIBRARY-STATE	5	0	eval:3	kernel:5	library:4	ops:6	terms:15	values:6
+kernel	TEST-EFFECTIVE-PRICES-IN-MEMO	16	0	codec:13	eval:7	evidence:1	kernel:5	ledger:3	library:3	ops:14	probe:4	record:1	store:36	synth:109	task:36	terms:23	values:13	wake:3
+kernel	TEST-MEMO-LEAF-CODES	4	0	codec:13	eval:4	evidence:1	kernel:5	ledger:3	ops:10	store:34	synth:97	terms:21	values:13	wake:2
+kernel	TEST-MEMO-CONDITIONAL-SUPPORT	10	0	codec:13	eval:4	evidence:1	kernel:5	ledger:3	ops:9	store:36	synth:115	terms:22	values:11	wake:2
+kernel	TEST-MEMO-ACROSS-SEARCH-BOUNDS	6	0	codec:6	eval:4	evidence:1	kernel:5	ledger:4	ops:11	probe:4	record:1	store:26	synth:95	task:36	terms:21	values:11	wake:3
+kernel	TEST-A-KERNEL-OF-ITS-OWN	10	0	eval:8	kernel:5	ops:5	terms:12	values:7
+kernel	TEST-A-SEARCH-INSIDE-A-SEARCH	8	0	codec:4	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:28	synth:82	task:35	terms:16	values:15	wake:3
+kernel	TEST-SEARCHES-IN-THREADS-WITH-A-KERNEL-EACH	6	0	codec:5	eval:5	kernel:5	ledger:3	ops:12	probe:4	record:1	separators:8	store:47	synth:164	task:35	terms:20	values:18	wake:3
+kernel	TEST-GENERATOR-REUSE-PRESERVES-DRAWS	1604	0	probe:4	terms:3	values:1
+phase1	TEST-PHASE1-RECORD-PATH-SIG-AND-REASON	35	0	codec:5	eval:9	kernel:1	ledger:3	ops:17	probe:4	record:18	reflect:8	separators:8	store:49	synth:163	task:36	terms:28	values:21	vocab:32	wake:35
+phase1	TEST-PHASE1-AMORTIZED-FIT-SIZE-AND-SUPPORT-GUARDS	9	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:1	separators:8	store:43	synth:129	task:37	terms:20	values:17	wake:3
+phase1	TEST-PHASE1-KRAFT-TWO-MODE-QUASI-METRIC-AND-NOISY-MDL	14	0	codec:11	eval:9	kernel:1	ledger:3	ops:15	probe:4	record:1	separators:9	store:47	synth:170	task:37	terms:27	values:19	wake:3
+phase2	TEST-PHASE2-CHART-ROUTE-BOTTLENECKS-AND-READINGS	10	0	codec:5	eval:9	evidence:1	kernel:1	ledger:3	library:4	ops:17	probe:4	record:1	separators:10	store:48	synth:180	task:35	terms:28	values:19	wake:3
+phase2	TEST-PHASE2-TABULATE-ENDOMAPS-AND-SHARED-LENGTH	6	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:1	separators:22	store:47	synth:169	task:35	terms:20	values:18	wake:3
+phase2	TEST-PHASE2-ENDOMAP-ROOTS	7	0	codec:9	eval:5	evidence:1	kernel:1	ledger:3	ops:12	probe:4	record:1	separators:9	store:49	synth:191	task:35	terms:30	values:18	wake:3
+phase2	TEST-PHASE2-QUOTIENT-CLIQUES-AND-DUAL-CHARTS	21	0	codec:6	eval:9	kernel:1	law:6	ledger:3	ops:16	probe:4	record:3	reorient:22	separators:21	store:48	synth:177	task:35	terms:28	values:19	wake:3
+phase2	TEST-PERSISTENT-CONFLICT-CUTS	5510	0	ledger:3	separators:5	store:5	synth:5	terms:3	values:2
+phase2	TEST-GUARDED-PROJECTION	5	0	codec:4	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:13	separators:22	store:42	synth:117	task:35	terms:16	values:15	wake:3
+phase2	TEST-EXHAUSTIVE-SUPPORT-PRUNING	80095	0	ledger:3	separators:14	store:5	synth:4	values:2
+phase2	TEST-SUPPORT-DOMAIN	8	0	ledger:2	separators:10	store:5	synth:4	values:3
+phase2	TEST-NESTED-CHART-ROUTE	12	0	codec:4	eval:4	kernel:1	ledger:4	ops:11	probe:4	record:13	separators:28	store:44	synth:119	task:36	terms:18	values:15	wake:3
+phase2	TEST-CHART-EXTENSION	11	0	codec:4	eval:4	kernel:1	ledger:4	ops:10	separators:24	store:38	synth:81	task:6	terms:13	values:14	wake:2
+phase2	TEST-POSITION-MAP-DOMAIN	13	0	codec:5	eval:4	kernel:5	ledger:4	ops:10	separators:4	store:21	synth:73	terms:13	values:13	wake:1
+phase2	TEST-POSITION-MAP-ALLOWANCE	8	0	codec:5	eval:5	kernel:5	ledger:3	ops:11	separators:21	store:46	synth:114	task:6	terms:16	values:17	wake:2
+phase3	TEST-PHASE3-PROBE-CANONICALIZATION-AND-POSITIONAL-TRANSFER	5	0	codec:5	eval:5	kernel:1	ledger:2	ops:4	probe:3	reflect:11	store:5	synth:3	terms:26	values:13
+phase3	TEST-PHASE3-UNSEEDED-STAGE1-TO-STAGE2-LANDMARKS	13	0	abstraction:15	codec:16	eval:8	evidence:1	kernel:1	ledger:3	library:3	ops:18	probe:5	record:15	reflect:55	separators:23	store:50	synth:204	task:36	terms:31	validation:2	values:21	vocab:1	wake:3
+phase3	TEST-PHASE3-TWO-BOUNDARY-SKELETON-AND-AUDIT-GUARD	10	0	abstraction:14	codec:16	eval:8	evidence:1	kernel:4	ledger:3	library:4	ops:19	probe:5	record:15	reflect:58	separators:9	store:49	synth:202	task:35	terms:32	validation:2	values:21	vocab:1	wake:3
+phase3	TEST-PHASE3-POLICY-DEFERRAL-WITH-FULL-FALLBACK	10	0	abstraction:9	codec:6	eval:8	evidence:1	kernel:1	ledger:3	library:3	ops:18	probe:5	record:15	reflect:51	separators:8	store:47	synth:141	task:35	terms:32	validation:2	values:21	wake:3
+phase3	TEST-PHASE3-STEP2-STEP4-LEARNED-LIBRARY-INTERACTION	8	0	abstraction:9	codec:6	eval:9	evidence:1	kernel:1	ledger:3	library:3	ops:17	probe:5	record:15	reflect:51	separators:21	store:52	synth:153	task:37	terms:32	validation:2	values:21	wake:3
+phase3	TEST-STAGE2-AU-AND-COMPOSITIONAL-HOF-PULLBACKS	20	0	abstraction:19	codec:16	eval:8	evidence:1	kernel:5	ledger:3	library:4	ops:19	probe:5	record:15	reflect:60	separators:9	store:49	synth:210	task:37	terms:33	validation:13	values:21	vocab:1	wake:3
+phase4	TEST-PHASE4-WL-REFINE-CANONICAL-INVARIANCE	14	0	kernel:1	ledger:3	store:12	values:2
+phase4	TEST-PHASE4-FIND-SPACE-MAP-ORBITS-AND-RISK11-CAP	14	0	kernel:1	ledger:3	store:17	values:3
+phase4	TEST-PHASE4-OPERATOR-TABLE-ANALOGIES	8	0	eval:8	kernel:1	ledger:4	ops:13	reorient:6	store:34	terms:21	values:16	wake:1
+phase4	TEST-PHASE4-AUDIT-SOUNDNESS-AND-ANTISMUGGLING-FIXES	35	0	codec:12	eval:9	kernel:1	law:1	ledger:3	ops:15	probe:4	record:1	separators:22	store:57	synth:190	task:36	terms:28	values:19	wake:3
+phase4	TEST-PHASE4-MULTISTEP-WAKE-STORE	10	0	codec:5	eval:9	evidence:1	kernel:5	ledger:4	ops:17	probe:4	record:1	separators:8	store:47	synth:165	task:35	terms:28	values:19	vocab:30	wake:97
+phase4	TEST-A-VOCABULARY-IS-BUILT-WITH-NO-LIBRARY	8	0	codec:5	eval:5	kernel:1	ledger:4	ops:13	probe:4	record:1	separators:8	store:49	synth:130	task:35	terms:19	values:16	vocab:19	wake:22
+phase4	TEST-STAGE4A-CROSS-SIGNATURE-AND-DYNAMIC-TYPES	19	0	codec:5	eval:9	evidence:1	kernel:1	ledger:3	library:3	ops:20	probe:5	record:1	separators:8	store:47	synth:152	task:35	terms:28	values:19	vocab:31	wake:85
+phase4	TEST-STAGE4BC-TARGET-MASK-PULLBACK-AND-REPLAY-WORDS	14	0	codec:4	eval:8	evidence:1	kernel:1	ledger:4	ops:16	store:33	synth:33	terms:23	values:17	vocab:29	wake:65
+x7	TEST-X7-STEP1-REPLAY-AND-CHART-DECOUPLING	9	0	abstraction:5	codec:6	eval:9	evidence:1	kernel:1	ledger:3	library:3	ops:18	probe:5	record:15	reflect:43	separators:21	store:49	synth:161	task:35	terms:29	values:21	wake:3
+x7	TEST-X7-PROBLEM-MEMO-ACROSS-BRANCHES-HOLDBACK-AND-TASKS	14	0	codec:8	eval:5	evidence:1	kernel:1	ledger:4	ops:12	probe:4	record:15	reflect:1	separators:8	store:47	synth:157	task:37	terms:29	values:20	wake:3
+x7	TEST-X7-DERIVATION-COUNTS-AND-ABLATION-SWITCHES	12	0	abstraction:5	codec:5	eval:8	kernel:1	ledger:3	library:3	ops:16	probe:5	record:15	reflect:42	separators:8	store:45	synth:115	task:35	terms:26	values:18	wake:3
+x7	TEST-X7-PRINCIPLED-KRAFT-CONDITIONAL-GUARD	1	0	codec:11	eval:8	evidence:1	kernel:1	ledger:3	library:3	ops:17	separators:9	store:47	synth:174	task:25	terms:28	values:19	wake:3
+x7	TEST-STAGE3-SELF-REFERENTIAL-SCOPE-GUARDS-AND-COUNTERFACTUAL-VETTING	24	0	abstraction:15	codec:16	eval:8	evidence:1	kernel:1	ledger:3	library:3	ops:19	probe:5	record:15	reflect:55	separators:10	store:50	synth:197	task:37	terms:32	validation:13	values:21	vocab:1	wake:3
+x7	TEST-STAGE5-CLOSED-LOOP-THREE-PASS-CURRICULUM	41	0	abstraction:16	codec:16	eval:8	evidence:1	kernel:5	law:2	laws:1	ledger:4	library:5	ops:22	probe:5	record:18	reflect:62	reorient:8	separators:23	store:55	synth:231	task:39	terms:35	validation:12	values:21	vocab:34	wake:100
+x7	TEST-SIGNED-UTILITY-AND-GUARD-SCOPE	9	0	codec:4	eval:7	evidence:1	kernel:1	ledger:3	library:3	ops:16	probe:4	record:5	reflect:5	store:20	synth:90	task:33	terms:22	validation:11	values:14	vocab:6	wake:2
+discovery	TEST-SEARCH-CONTRACT-BOUNDARIES	7	0	codec:3	eval:4	kernel:5	ledger:2	ops:1	store:1	synth:16	task:7	terms:11	values:4
+discovery	TEST-BOUNDED-COUNTEREXAMPLES	28	0	codec:4	eval:4	kernel:1	ledger:4	ops:11	probe:4	record:13	store:28	synth:86	task:36	terms:16	validation:7	values:15	wake:3
+discovery	TEST-REFINEMENT-CANNOT-EXCEPT-A-COUNTEREXAMPLE	20	0	codec:7	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:21	synth:85	task:37	terms:14	validation:7	values:13	wake:2
+discovery	TEST-HYGIENIC-ABSTRACTION	5	0	codec:13	eval:5	kernel:1	ops:5	synth:2	terms:11	values:9
+discovery	TEST-MEASURED-FOLD-AND-CHOICE-FIBERS	12	0	codec:8	eval:3	kernel:1	ledger:2	library:4	ops:10	store:9	synth:34	task:6	terms:22	values:12
+discovery	TEST-EQUATION-PLACEMENT-PERMISSIONS	14	0	codec:4	eval:7	evidence:4	function-space:7	kernel:1	laws:4	ledger:3	library:3	ops:17	probe:4	record:1	reflect:2	store:37	synth:97	task:37	terms:26	values:15	wake:3
+discovery	TEST-TESTED-FUNCTION-SCOPE	10	0	codec:4	eval:4	evidence:6	function-space:5	kernel:1	laws:5	ledger:3	ops:13	separators:5	store:42	synth:88	task:25	terms:18	values:17	wake:3
+discovery	TEST-PRICE-TIES-AND-REAL-PROBES	4	0	codec:3	eval:8	kernel:1	ledger:2	library:3	ops:12	store:2	synth:12	task:13	terms:20	values:13
+discovery	TEST-WAIT-FOR-A-RUNNABLE-LEAF-ONLY	4	0	codec:3	kernel:1	ledger:1	ops:2	store:11	synth:29	task:6	terms:10	values:5	wake:1
+discovery	TEST-CONFIRMATION-STARTS-AT-OFFER	2	0	codec:3	ledger:2	ops:1	store:1	synth:9	task:6	terms:5	values:1
+discovery	TEST-INDEPENDENT-SUPPORT-AND-CONTRACTIONS	5	0	eval:4	ledger:1	ops:3	separators:1	synth:1	task:12	terms:13	values:5
+discovery	TEST-DISCOVERY-AGENDA	29	0	abstraction:7	agenda:55	codec:7	eval:7	evidence:3	kernel:5	laws:1	ledger:4	library:7	ops:19	probe:4	record:13	reflect:10	reorient:9	schemes:2	store:43	synth:120	task:36	terms:28	validation:17	values:16	wake:3
+discovery	TEST-RANK-ALL-ELIGIBLE-PROPOSALS	3	0	reflect:1
+discovery	TEST-CUTS-ACROSS-MULTIPLE-BINDERS	9	0	ledger:2	ops:1	reflect:2	synth:1	terms:18	values:8	vocab:1
+discovery	TEST-ORDER-CONSERVATION	14	0	codec:7	eval:5	kernel:1	ledger:4	ops:12	probe:4	record:13	separators:9	store:47	synth:150	task:35	terms:19	transport:5	validation:7	values:18	wake:3
+discovery	TEST-PULLBACK-KEEPS-THE-SOURCE-ELEMENT-TYPE	8	0	synth:2	terms:3	values:4
+discovery	TEST-EXAMPLE-REFINEMENT-REOPENS-COLLISIONS	22	0	agenda:1	codec:4	eval:7	evidence:1	forest:1	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:1	record:13	reflect:2	reorient:1	store:34	synth:94	task:38	terms:23	values:12	wake:3	witness:14
+discovery	TEST-INDEPENDENT-PANEL-ROLES-AND-COVERAGE	93	0	agenda:15	ledger:1	synth:1	validation:4
+discovery	TEST-VALIDATE-ORIENTATIONS	14	0	agenda:4	eval:8	kernel:5	ledger:3	library:3	ops:12	reorient:9	store:5	terms:18	values:13
+discovery	TEST-PERSISTENT-COUNTEREXAMPLES	8	0	agenda:12	ledger:1	synth:1	task:4	terms:2	values:1
+discovery	TEST-TRANSPORT-THROUGH-DEGREES	7	0	codec:6	eval:5	kernel:1	ledger:4	ops:12	probe:4	record:1	separators:8	store:46	synth:156	task:36	terms:21	transport:13	values:18	wake:3
+discovery	TEST-MODEL-CONFIRMATION	16	0	agenda:23	codec:6	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:20	synth:90	task:34	terms:16	validation:12	values:13	wake:2
+discovery	TEST-COUNTEREXAMPLE-TO-DOMINANCE	9	0	agenda:1	codec:4	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:17	synth:71	task:34	terms:12	validation:11	values:13	wake:2
+discovery	TEST-PROVISIONAL-SCOPE-ACCOUNTS-FOR-INTERRUPTED-SEARCH	8	0	codec:4	eval:7	evidence:1	kernel:1	ledger:3	library:3	ops:15	probe:4	record:13	reflect:1	store:17	synth:90	task:37	terms:22	values:13	wake:2
+discovery	TEST-TYPED-WAKE-REPLAY	21	0	codec:5	eval:8	evidence:1	kernel:5	ledger:4	library:3	ops:20	probe:5	record:1	store:41	synth:112	task:35	terms:27	values:19	vocab:31	wake:72
+discovery	TEST-PARAMETRIC-SELECTION	23	0	codec:5	eval:5	kernel:1	ledger:3	ops:13	probe:4	record:1	separators:8	store:45	synth:149	task:35	terms:27	values:19	wake:3
+discovery	TEST-ALL-TWO-AXIS-BOOLEAN-FIBRES	515	0	coordinates:6	ledger:2	store:1	values:2
+discovery	TEST-COORDINATE-SEARCH	24	0	codec:5	coordinates:27	eval:5	kernel:1	ledger:3	ops:13	probe:4	record:13	separators:9	store:48	synth:144	task:35	terms:19	values:19	wake:3
+discovery	TEST-PRIVATE-REQUIREMENT-BINDINGS	16	0	codec:4	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:17	synth:79	task:35	terms:14	values:13	wake:2
+discovery	TEST-MAP-INSIDE-A-RECURRENCE	5	0	codec:5	eval:5	kernel:1	ledger:3	ops:12	separators:22	store:47	synth:162	task:10	terms:20	values:19	wake:2
+discovery	TEST-PROJECTED-AXIS-CONSTRAINTS	4132	0	coordinates:16	kernel:1	ledger:3	ops:10	store:37	synth:2	terms:12	values:12	wake:1
+discovery	TEST-ACTUAL-ENUMERATION-LIMITS	17	0	codec:1	function-space:4	kernel:1	ledger:3	ops:8	store:29	synth:5	terms:6	values:8	wake:1
+discovery	TEST-CHECKED-CALL-NOMINATIONS	14	0	agenda:30	codec:6	eval:7	evidence:1	kernel:5	ledger:4	library:4	ops:16	probe:4	record:1	reflect:2	store:31	synth:107	task:35	terms:24	validation:14	values:16	wake:3
+discovery	TEST-PACKED-REFINEMENT	507	0	codec:4	eval:7	evidence:1	forest:18	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:1	record:1	store:34	synth:82	task:36	terms:23	values:12	wake:3	witness:11
+discovery	TEST-SPLITTING-ALIASED-LEAVES	3	0	codec:3	eval:4	forest:17	kernel:5	ledger:3	ops:8	store:27	synth:8	task:6	terms:7	values:9	witness:2
+discovery	TEST-SELECT-WITNESS-ROW	11	0	codec:3	eval:4	forest:14	kernel:5	ledger:4	ops:8	store:27	synth:8	task:6	terms:6	values:8	witness:3
+discovery	TEST-PAUSED-REFINEMENT	131	0	codec:4	eval:7	evidence:1	forest:20	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:1	record:1	separators:1	store:34	synth:85	task:37	terms:22	values:13	wake:3	witness:11
+discovery	TEST-STAGED-DISCOVERY	13	0	agenda:14	ledger:1	synth:1
+discovery	TEST-CONTRASTIVE-WORD-COUNTS	5	0	context:3	eval:2	ledger:1	store:1	synth:3	task:6	terms:3	values:3	vocab:1
+discovery	TEST-CONTEXTUAL-SCOPE	30	0	codec:5	context:9	eval:7	evidence:1	kernel:1	ledger:3	library:3	ops:17	probe:4	record:1	store:42	synth:107	task:37	terms:25	values:18	vocab:6	wake:3
+discovery	TEST-RETAINED-CAMPAIGN-PRICES	6	0	agenda:16	codec:3	eval:4	kernel:1	ledger:3	ops:11	probe:3	record:1	reflect:1	store:20	synth:81	task:35	terms:16	validation:10	values:12	wake:2
+discovery	TEST-REUSE-AFTER-VOTING-ON-A-DIFFERENT-HALF	17	0	agenda:25	codec:6	eval:4	kernel:5	ledger:4	ops:11	probe:4	record:1	reflect:2	store:20	synth:92	task:36	terms:16	validation:14	values:13	wake:2
+discovery	TEST-ACQUISITION-GRAMMAR	14	0	agenda:19	eval:3	kernel:5	ledger:3	library:4	ops:5	synth:1	terms:13	values:7
+discovery	TEST-BILLED-ACQUISITION	12	0	agenda:26	codec:6	eval:6	kernel:5	ledger:3	library:5	ops:14	probe:4	record:13	store:20	synth:92	task:35	terms:19	validation:6	values:13	wake:2
+discovery	TEST-RETRY-EVIDENCE	33	0	ledger:3	retries:11
+discovery	TEST-RETRY-METER	11	0	agenda:32	codec:6	eval:4	kernel:5	ledger:4	ops:11	probe:4	record:13	retries:3	store:20	synth:92	task:35	terms:16	validation:6	values:13	wake:2
+discovery	TEST-VALIDATION-CALL-GROUPS	11	0	agenda:37	codec:6	eval:7	evidence:1	forest:14	kernel:5	ledger:4	library:4	ops:17	probe:4	productions:1	record:1	reflect:2	separators:5	store:43	synth:128	task:36	terms:24	validation:14	values:16	wake:3	witness:11
+discovery	TEST-PLACEMENT-CLOSURE-AND-REPRICING	12	0	agenda:29	codec:3	eval:7	evidence:1	kernel:5	ledger:3	library:4	ops:16	probe:3	record:1	reflect:1	store:20	synth:83	task:34	terms:24	validation:13	values:14	wake:2	witness:1
+discovery	TEST-FUNCTIONAL-INPUT-WITNESSES	11	0	codec:4	eval:8	evidence:1	forest:19	kernel:5	ledger:3	library:3	ops:17	probe:4	productions:1	record:1	separators:1	store:35	synth:85	task:36	terms:25	validation:2	values:17	wake:3	witness:11
+discovery	TEST-INDEPENDENT-WITNESS-ALLOWANCE	142	0	codec:6	eval:7	evidence:1	forest:14	kernel:5	ledger:3	library:3	ops:16	probe:4	productions:1	record:1	store:34	synth:108	task:37	terms:25	validation:2	values:14	wake:3	witness:10
+discovery	TEST-PRIORITY-WITHOUT-ADVICE	13	0	codec:3	eval:7	evidence:1	forest:20	kernel:5	ledger:3	library:3	ops:15	probe:4	productions:1	record:1	store:30	synth:51	task:37	terms:19	values:11	wake:1	witness:10
+discovery	TEST-PLAIN-TAIL-SWITCHES-BETWEEN-STEPS	3	0	codec:3	kernel:5	ledger:3	ops:1	store:1	synth:18	task:8	terms:6	values:1
+discovery	TEST-SPLIT-ROOT-ACCOUNTING	88	0	codec:6	eval:7	evidence:1	forest:14	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:1	record:13	store:35	synth:113	task:39	terms:25	validation:11	values:14	wake:2	witness:11
+discovery	TEST-INDEPENDENT-PRICE-COLUMNS	23	0	agenda:20	codec:12	eval:7	evidence:1	forest:13	kernel:5	ledger:4	library:4	ops:16	probe:4	productions:1	record:1	reflect:2	store:38	synth:118	task:37	terms:25	validation:14	values:15	wake:3	witness:8
+discovery	TEST-REPLAY-OF-AN-EMPTY-CALL-SET	7	0	codec:4	eval:4	kernel:5	ledger:4	ops:11	probe:4	record:1	reflect:1	store:17	synth:73	task:33	terms:13	validation:10	values:13	wake:2
+discovery	TEST-ROTATED-VIEW-COLUMNS	5	0	agenda:6	ledger:2	synth:1	task:1
+discovery	TEST-INDEPENDENT-GUARD-PRICE-COLUMNS	22	0	agenda:33	codec:6	eval:7	evidence:1	forest:13	kernel:5	ledger:4	library:4	observations:2	ops:18	probe:4	productions:1	record:1	reflect:7	store:41	synth:123	task:37	terms:25	validation:13	values:15	wake:3	witness:8
+discovery	TEST-PRICE-OF-UNCHANGED-MODEL-PREFIX	17	0	agenda:26	codec:5	eval:7	evidence:1	forest:14	kernel:5	ledger:4	library:4	ops:15	probe:4	productions:1	record:1	store:30	synth:64	task:35	terms:21	validation:11	values:10	wake:1	witness:10
+discovery	TEST-TYPED-REFLECTION-FEATURES	19	0	codec:3	eval:3	kernel:1	ledger:2	library:3	ops:10	record:8	reflect:2	store:3	synth:17	task:6	terms:16	values:11	vocab:9	wake:1
+discovery	TEST-BATCHED-RIVAL-REFUTATIONS	26	0	codec:4	eval:4	kernel:1	ledger:4	ops:11	probe:4	record:1	separators:1	store:17	synth:72	task:37	terms:15	validation:8	values:13	wake:2
+discovery	TEST-EXPLICIT-DOMAIN-DURING-REVIEW	27	0	codec:4	eval:4	kernel:1	ledger:4	ops:11	probe:4	record:1	separators:1	store:17	synth:71	task:35	terms:25	validation:5	values:14	wake:2
+discovery	TEST-INPUT-CONTRACT-IN-ABSTRACTION	24	0	abstraction:4	codec:6	coordinates:1	eval:4	kernel:5	ledger:4	ops:11	probe:5	record:13	separators:1	store:17	synth:89	task:35	terms:26	validation:7	values:14	wake:2
+discovery	TEST-INVALID-DOMAIN-IN-VALIDATION	5	0	codec:4	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	store:26	synth:88	task:35	terms:25	validation:7	values:13	wake:3
+discovery	TEST-REVIEW-REUSES-ONLY-ONE-CANDIDATES-VALUES	18	0	eval:4	kernel:1	ledger:3	ops:2	synth:1	task:9	terms:7	values:5
+discovery	TEST-UNIFORM-LIBRARY-TYPES	22	0	agenda:1	eval:7	forest:1	kernel:5	ledger:3	library:3	ops:12	terms:17	uniform:4	values:13
+discovery	TEST-POSITION-TABLE	1340	0	eval:3	forest:1	kernel:5	ledger:4	library:3	ops:11	store:1	synth:1	terms:16	uniform:8	values:14
+discovery	TEST-POSITION-TABLE-IN-FOREST	15	0	agenda:11	codec:3	eval:7	evidence:1	forest:14	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:1	record:1	store:29	synth:44	task:35	terms:22	uniform:7	validation:9	values:14	wake:1	witness:10
+discovery	TEST-EVIDENCE-CROSSES-A-FUNCTION-BOUNDARY	10	0	codec:9	eval:8	evidence:1	kernel:1	ledger:3	library:4	ops:16	store:23	synth:100	task:6	terms:26	values:16	wake:1
+discovery	TEST-ABSTRACTION-TYPE-OPTIONS	23	0	abstraction:2	eval:8	forest:2	kernel:5	ledger:4	library:3	ops:9	reflect:1	schemes:20	terms:17	values:10
+discovery	TEST-SCHEME-CONSTRAINTS	14	0	eval:3	forest:2	kernel:5	ledger:2	library:3	ops:11	schemes:9	terms:18	values:8
+discovery	TEST-MEMO-KEEPS-COUNT-WITHOUT-REBILLING	7	0	codec:6	eval:4	evidence:1	kernel:5	ledger:2	ops:2	store:4	synth:49	task:6	terms:16	values:5
+discovery	TEST-WITNESS-AT-THE-QUOTIENT	17	0	agenda:1	codec:9	eval:8	evidence:1	forest:16	kernel:5	ledger:3	library:4	ops:17	probe:4	productions:1	record:1	separators:8	store:50	synth:184	task:35	terms:27	values:19	wake:3	witness:11
+discovery	TEST-SUPPLIED-ARGUMENTS	24	0	agenda:1	codec:9	eval:8	evidence:1	forest:13	kernel:5	ledger:3	library:4	ops:17	probe:4	productions:1	record:1	separators:9	store:49	synth:186	task:35	terms:27	values:19	wake:3	witness:9
+discovery	TEST-INSTALL-TRANSFER-SCOPE	16	0	agenda:1	eval:3	forest:2	kernel:5	ledger:3	library:3	ops:11	reflect:1	schemes:16	synth:2	terms:17	uniform:4	values:11
+discovery	TEST-JOINT-DEFINITION-COST	186	0	abstraction:25	codec:12	eval:7	kernel:5	ledger:4	library:3	ops:10	synth:2	task:3	terms:17	validation:2	values:7
+discovery	TEST-TRANSPORT-RETAINS-THE-DIRECT-SCOPE	8	0	agenda:1	eval:7	forest:1	kernel:5	ledger:2	library:3	ops:12	reflect:1	schemes:6	synth:1	terms:17	uniform:4	values:13
+discovery	TEST-TRANSFER-VIEWS	13	0	agenda:1	codec:7	eval:7	evidence:1	forest:14	kernel:5	ledger:3	library:3	ops:19	probe:4	productions:1	record:1	reflect:1	schemes:7	separators:5	store:49	synth:153	task:35	terms:27	transfer:4	uniform:4	values:18	wake:3	witness:11
+discovery	TEST-POLICY-ON-CLASSES	9	0	codec:3	eval:6	kernel:5	ledger:4	library:1	ops:11	probe:3	record:3	reflect:6	store:19	synth:67	task:36	terms:16	transfer:5	values:11	wake:2
+discovery	TEST-STEP-CHOICE	7	0	synth:1
+discovery	TEST-INTERSECTING-CONFLICTS	16	0	kernel:1	ledger:3	separators:10	store:4	synth:2	terms:3	values:2
+discovery	TEST-MASK-AND-CONDITIONAL-READINGS	20	0	codec:12	coordinates:24	eval:5	kernel:1	ledger:4	ops:12	probe:4	record:1	separators:22	store:47	synth:164	task:35	terms:20	values:18	wake:3
+discovery	TEST-POSITIVE-PRODUCT-DOMAIN	10	0	coordinates:1	kernel:1	ledger:4	probe:4	task:7	terms:3	validation:2	values:3
+discovery	TEST-REPEATED-SECTIONS	15	0	abstraction:4	agenda:4	codec:11	eval:7	kernel:5	ledger:3	library:5	ops:14	reflect:2	sections:11	synth:4	task:6	terms:23	validation:2	values:9	vocab:1
+discovery	TEST-PROPOSAL-IN-INHERITED-STORE	5	0	agenda:9	eval:3	kernel:5	ledger:1	library:4	ops:5	synth:1	terms:13	values:6
+discovery	TEST-CONFLICT-PACKING	753	0	abstraction:8	codec:1	ledger:2
+observations	TEST-CUTOFF-CANNOT-SUPPLY-A-COUNTEREXAMPLE	9	0	eval:5	kernel:5	ledger:3	ops:4	synth:1	task:13	terms:22	validation:3	values:9
+observations	TEST-REPLAY-AFTER-RIVAL	28	0	codec:4	eval:4	kernel:1	ledger:4	ops:11	probe:4	record:13	separators:1	store:28	synth:86	task:37	terms:16	validation:9	values:15	wake:3
+observations	TEST-RECONSIDER-RESPECTS-DEFINITION-AND-ROOT	8	0	codec:3	eval:7	evidence:1	kernel:1	ledger:3	library:3	ops:11	store:1	synth:21	task:6	terms:19	validation:2	values:8
+observations	TEST-COUPLED-COORDINATES	19	0	codec:12	coordinates:37	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:13	separators:25	store:48	synth:164	task:35	terms:20	values:18	wake:3
+observations	TEST-HIDDEN-OUTPUT-EXTENTS	12	0	codec:5	coordinates:26	eval:5	kernel:1	ledger:3	ops:12	probe:4	record:13	separators:8	store:47	synth:154	task:35	terms:19	values:18	wake:3
+observations	TEST-DOMAIN-SPEND-PRECEDES-SEARCH	19	0	codec:5	coordinates:1	kernel:1	ledger:4	ops:11	separators:5	store:43	synth:104	task:26	terms:11	values:16	wake:3
+observations	TEST-INTEGER-OBSERVATIONS	14	0	ledger:2	observations:16
+observations	TEST-AFFINE-JOINS	3	0	ledger:2	observations:10	store:1
+observations	TEST-LEARNED-OBSERVATION-ROUTE	24	0	agenda:1	codec:14	eval:8	evidence:1	forest:13	kernel:5	ledger:3	library:3	observations:49	ops:19	probe:4	productions:1	record:13	reflect:1	schemes:17	separators:8	store:45	synth:168	task:37	terms:30	transfer:5	uniform:1	values:19	wake:3	witness:9
+observations	TEST-RESTRICTED-OBSERVATION-SEMANTICS	21	0	agenda:1	eval:3	forest:1	kernel:5	ledger:2	library:3	observations:14	ops:12	schemes:1	terms:17	uniform:1	values:10
+observations	TEST-SHARED-CALL-COORDINATES	18	0	codec:6	forest:1	kernel:1	ledger:4	observations:24	ops:10	store:33	synth:58	task:2	terms:11	values:16	wake:2
+observations	TEST-ORDINARY-CALL-PRICING	65	0	codec:13	eval:5	forest:1	kernel:1	ledger:3	observations:13	ops:11	store:43	synth:112	task:1	terms:17	values:18	wake:2
+observations	TEST-PROJECTED-PRICE-COLUMNS	16	0	agenda:20	codec:14	eval:8	evidence:1	forest:13	kernel:5	ledger:3	library:4	observations:49	ops:17	probe:4	productions:1	record:1	reflect:1	schemes:1	separators:8	store:45	synth:160	task:37	terms:30	uniform:1	validation:9	values:19	wake:3	witness:8
+observations	TEST-STAGED-INDIRECT-CONSUMERS	20	0	codec:12	eval:8	evidence:1	forest:13	kernel:5	ledger:3	library:3	observations:49	ops:17	probe:4	productions:1	record:1	schemes:1	separators:9	store:44	synth:154	task:38	terms:29	uniform:1	values:19	wake:3	witness:8
+observations	TEST-MEMO-EVIDENCE-ALLOWANCE	11	0	codec:10	eval:4	evidence:1	kernel:1	ledger:2	ops:3	store:7	synth:55	task:6	terms:17	values:11
+observations	TEST-FOLD-PREFIX-SCOPE	9	0	codec:4	demand:42	eval:5	evidence:1	forest:10	kernel:1	ledger:3	obligations:4	ops:12	probe:3	record:1	reflect:1	store:20	synth:71	task:6	terms:16	values:18	wake:1
+observations	TEST-PROBE-AS-A-QUESTION	44	0	codec:4	demand:1	eval:4	kernel:1	ledger:3	ops:11	probe:4	record:1	separators:1	store:17	synth:70	task:35	terms:15	validation:11	values:13	wake:2
+observations	TEST-CHECKED-QUESTION	10	0	coordinates:1	eval:5	kernel:1	ledger:3	ops:5	task:7	terms:22	validation:2	values:11
+observations	TEST-CONTRACTION-REVIEW-INTERRUPTION	4	0	eval:5	kernel:1	ledger:1	ops:4	synth:1	task:12	terms:22	values:9
+observations	TEST-GATE-COVERS	16	0	eval:3	kernel:1	ledger:2	ops:1	separators:5	store:1	terms:7	values:4
+observations	TEST-SECTION-DECISIONS	13	0	eval:4	kernel:1	ledger:2	ops:3	positions:11	separators:1	synth:1	terms:10	values:4
+observations	TEST-DEFINED-RIVAL-REVIEW	13	0	eval:4	kernel:5	ledger:1	ops:3	probe:1	synth:1	task:14	terms:11	values:6
+demand	TEST-CLOSED-WITHOUT-A-READ	5	0	demand:20	eval:4	forest:5	kernel:5	ledger:3	obligations:2	ops:8	synth:2	terms:12	values:7
+demand	TEST-FAILURE-AS-AN-OBSERVATION	12	0	demand:26	eval:4	forest:10	kernel:5	ledger:3	obligations:4	ops:8	synth:2	terms:14	values:11
+demand	TEST-INTERRUPTED-DEMAND-IS-NOT-A-PROOF	15	0	demand:25	eval:4	forest:10	kernel:5	ledger:3	obligations:4	ops:11	synth:2	terms:9	values:10
+demand	TEST-FOLD-BEYOND-PROBE-GRID	10	0	codec:8	demand:40	eval:5	evidence:1	forest:10	kernel:5	ledger:4	obligations:4	ops:12	probe:4	record:13	separators:5	store:46	synth:154	task:35	terms:21	values:20	wake:3
+demand	TEST-INTERRUPTED-DEMAND-KEEPS-THE-BANK	18	0	codec:3	demand:30	eval:5	evidence:1	forest:10	kernel:5	ledger:4	obligations:3	ops:10	store:35	synth:56	task:6	terms:16	values:15	wake:2
+demand	TEST-BRANCHES-IN-A-REQUIREMENT	16	0	demand:25	eval:4	forest:10	kernel:5	ledger:4	obligations:4	ops:8	synth:2	terms:13	values:11
+demand	TEST-SKIPPING-DOES-NOT-ERASE-A-BRANCH	4	0	demand:1	forest:8	kernel:5	ledger:3	ops:3	terms:10	values:6
+demand	TEST-GUARDED-REQUIREMENT-PRICE	3	0	codec:3	demand:31	eval:5	evidence:1	forest:10	kernel:5	ledger:3	obligations:4	ops:11	store:17	synth:54	task:6	terms:16	values:13	wake:1
+demand	TEST-BOUNDED-TYPE-CONSTRUCTION	9	0	demand:20	eval:4	forest:5	kernel:5	ledger:3	obligations:1	ops:9	synth:2	terms:10	values:7
+demand	TEST-NEW-CHEAPER-TYPE-DERIVATION	1	0	kernel:4	ops:9	values:3
+demand	TEST-JOINT-DEMAND-MINIMUM-AND-SLOT-IDENTITY	8	0	demand:24	eval:4	forest:10	kernel:5	ledger:3	obligations:4	ops:8	synth:2	terms:13	values:10
+demand	TEST-INPUT-ORIGIN-IS-A-GRAMMAR	5	0	demand:27	eval:4	forest:10	kernel:5	ledger:3	obligations:4	ops:8	synth:2	terms:13	values:13
+demand	TEST-SUCCESSFUL-TRACE-RETAINS-RIVALS	12	0	demand:29	eval:4	evidence:1	forest:7	kernel:5	ledger:4	obligations:1	ops:6	probe:3	synth:5	terms:10	values:8
+demand	TEST-ANSWERS-REJECTED-ONLY-AT-THE-ROOT	13	0	demand:1	forest:7	kernel:5	ledger:3	ops:2	terms:3	values:2
+demand	TEST-REPLAY-AT-A-CHANGED-REPLY	10	0	eval:3	kernel:5	ledger:3	obligations:4	ops:1	terms:7	values:5
+demand	TEST-ALTERNATIVES-ON-OTHER-TRACES	21	0	demand:32	eval:4	evidence:1	forest:7	kernel:5	ledger:4	obligations:4	ops:7	synth:5	terms:13	values:9
+demand	TEST-JOINT-START-WITH-NO-UNIT-ALTERNATIVE	13	0	codec:3	demand:34	eval:5	evidence:1	forest:10	kernel:5	ledger:3	obligations:4	ops:10	store:13	synth:46	task:6	terms:14	values:15	wake:1
+demand	TEST-ORIGIN-THROUGH-A-FOLD	7	0	codec:3	demand:46	eval:5	evidence:1	forest:10	kernel:5	ledger:4	obligations:4	ops:11	probe:3	store:17	synth:53	task:9	terms:16	values:16	wake:1
+demand	TEST-MEMO-DISTINGUISHES-INPUT-FROM-POSITION	3	0	kernel:5	ledger:2	synth:3	terms:3
+demand	TEST-COUNTEREXAMPLE-REOPENS-PRIOR-FAILURES	69	0	codec:8	demand:43	eval:5	forest:10	kernel:5	ledger:4	obligations:4	ops:13	probe:4	record:1	separators:21	store:49	synth:185	task:33	terms:21	validation:8	values:20	wake:3
+demand	TEST-REOPEN-ONLY-THE-MATCHING-LANGUAGE	16	0	demand:34	eval:4	forest:10	kernel:5	ledger:4	obligations:4	ops:6	synth:2	terms:13	validation:1	values:7
+demand	TEST-REFUTATION-NEEDS-THE-WHOLE-GRAMMAR	5	0	demand:3	forest:1	kernel:5	ledger:2	ops:1	terms:3
+bindings	TEST-QUOTIENT-IS-THE-CALL-INTERFACE	11	0	agenda:1	codec:7	eval:8	kernel:5	ledger:2	library:4	ops:13	store:8	synth:38	task:6	terms:27	values:10
+bindings	TEST-LEARNING-AND-CALLING-AN-OPEN-OPERATION	34	0	abstraction:21	agenda:1	bindings:14	codec:16	demand:54	eval:8	evidence:1	forest:11	kernel:5	ledger:4	library:4	obligations:10	observations:1	ops:19	probe:4	record:13	reflect:1	schemes:1	separators:22	store:50	synth:213	task:32	terms:31	uniform:1	validation:3	values:21	wake:3
+bindings	TEST-OPEN-OPERATION-SUPPORT	4	0	abstraction:3	bindings:4	codec:16	eval:5	forest:1	kernel:5	ledger:3	ops:7	synth:2	task:3	terms:21	validation:2	values:9
+bindings	TEST-NEW-CALLBACK-IS-A-PROPOSAL	6	0	abstraction:29	agenda:21	bindings:14	codec:16	demand:5	eval:8	evidence:1	forest:2	kernel:5	ledger:3	library:6	observations:1	ops:19	probe:5	record:1	reflect:27	schemes:1	separators:21	store:48	synth:160	task:34	terms:32	uniform:1	validation:2	values:19	vocab:1	wake:3
+bindings	TEST-CALLBACK-ATOMICITY-AND-REFINEMENT	48	0	codec:14	demand:60	eval:8	evidence:1	forest:11	kernel:5	ledger:4	library:3	obligations:10	observations:1	ops:19	probe:4	record:1	schemes:1	separators:9	store:49	synth:182	task:35	terms:31	uniform:1	validation:9	values:21	wake:3
+bindings	TEST-JOINT-POLICY-AND-MEMO	21	0	codec:9	demand:63	eval:8	evidence:1	forest:11	kernel:5	ledger:3	library:3	obligations:10	observations:1	ops:19	probe:4	record:1	schemes:1	separators:9	store:49	synth:183	task:34	terms:31	uniform:1	validation:1	values:21	wake:3
+bindings	TEST-CALLBACK-DEPENDENCY-CLOSURE	7	0	agenda:1	demand:2	eval:3	forest:2	kernel:5	ledger:2	library:3	observations:1	ops:12	schemes:1	terms:17	uniform:1	values:9
+bindings	TEST-MIXED-FUNCTION-COLUMNS	7	0	agenda:3	codec:2	eval:1	function-space:3	kernel:5	ledger:3	ops:10	probe:3	store:32	synth:4	terms:13	values:14	wake:1
+bindings	TEST-DISAGREEMENT-HIDDEN-BY-A-CALL	4	0	codec:9	demand:53	eval:8	evidence:1	forest:9	kernel:5	ledger:4	library:4	obligations:8	observations:1	ops:18	probe:4	record:1	schemes:1	separators:5	store:46	synth:182	task:34	terms:29	uniform:1	validation:1	values:20	wake:3
+bindings	TEST-PLACEABILITY-PRECEDES-HIGHER-ORDER-SEARCH	9	0	demand:2	eval:3	kernel:5	ledger:2	library:3	obligations:1	ops:11	store:1	synth:15	terms:15	values:6
+bindings	TEST-INVARIANTS-OF-A-MISSING-FUNCTION	40	0	codec:3	demand:10	eval:7	kernel:5	ledger:4	library:3	obligations:2	observations:1	ops:12	schemes:1	store:1	synth:14	task:3	terms:26	uniform:1	values:9
+bindings	TEST-REPLIES-ON-A-CHANGED-BRANCH	11	0	codec:5	demand:27	eval:8	forest:5	kernel:5	ledger:4	library:3	obligations:10	observations:1	ops:17	schemes:1	store:13	synth:25	task:3	terms:27	uniform:1	values:16	wake:1
+bindings	TEST-REQUIRED-OUTPUT-WITH-RECOVERY	13	0	codec:5	demand:29	eval:8	forest:5	kernel:5	ledger:3	library:3	obligations:9	observations:1	ops:17	schemes:1	store:13	synth:25	task:3	terms:27	uniform:1	values:16	wake:1
+bindings	TEST-UNSEEN-PLACEMENTS-NEED-REAL-USES	13	0	abstraction:1	agenda:35	codec:9	demand:50	eval:8	evidence:1	forest:12	kernel:5	ledger:3	library:6	obligations:9	observations:1	ops:19	probe:4	productions:1	record:1	reflect:2	reorient:1	schemes:1	separators:22	store:50	synth:210	task:32	terms:31	uniform:1	validation:16	values:21	wake:3	witness:11
+required	TEST-REQUIRED-CALL-VALUES	6	0	demand:3	forest:2	kernel:5	ledger:2	obligations:1	ops:3	required:13	synth:2	terms:9	values:10
+required	TEST-REQUIRED-MEMBERSHIP	6	0	demand:4	forest:2	kernel:5	ledger:2	obligations:1	ops:2	required:17	synth:2	terms:8	values:5
+required	TEST-NO-FREE-REJECTION-ON-AN-IMPOSSIBLE-SUBSEQUENCE	4	0	ledger:4	required:3	values:1
+required	TEST-REQUIRED-OBSERVATIONS-INCLUDE-CAPTURES	5	0	demand:3	forest:2	kernel:5	ledger:2	obligations:1	ops:3	required:12	synth:2	terms:10	values:9
+required	TEST-INTERRUPTING-REQUIRED-ANSWERS	32	0	demand:6	forest:2	kernel:5	ledger:4	obligations:1	ops:2	required:18	synth:2	terms:9	values:6
+required	TEST-REQUIRED-ANSWER-PREFIX-AND-REOPENED-GRAMMAR	84	0	demand:34	eval:5	forest:10	kernel:5	ledger:4	obligations:5	ops:7	required:16	synth:2	terms:15	validation:1	values:9
+required	TEST-CALLING-A-REPEATED-FREE-FUNCTION	7	0	codec:7	demand:9	eval:5	evidence:1	forest:2	kernel:5	ledger:2	obligations:1	ops:11	store:13	synth:19	task:3	terms:21	values:11	wake:1
+required	TEST-PREPARING-AN-OPEN-EQUATION	13	0	codec:4	demand:3	eval:5	evidence:4	forest:2	function-space:6	kernel:5	laws:4	ledger:3	ops:13	probe:4	record:1	store:19	synth:74	task:31	terms:21	values:15	wake:2
+required	TEST-NECESSARY-ANSWER-NEEDS-THE-ACTUAL-IMPLEMENTATION	5	0	demand:3	eval:3	forest:2	kernel:5	ledger:2	library:3	obligations:1	observations:1	ops:12	required:13	schemes:1	synth:2	terms:19	uniform:1	values:9
+required	TEST-NOMINATING-A-LEARNED-CALL-CONTEXT	17	0	abstraction:2	agenda:13	codec:12	eval:8	evidence:4	forest:2	function-space:5	kernel:5	laws:4	ledger:3	library:6	ops:12	store:4	synth:5	task:1	terms:28	values:11
+required	TEST-FUEL-REPORTS-NO-NECESSARY-OBSERVATION	4	0	kernel:5	ledger:2	ops:2	required:5	terms:8	values:5
+required	TEST-FOLLOWING-A-REQUIRED-ANSWER	17	0	demand:5	forest:2	kernel:5	ledger:4	obligations:1	ops:2	required:19	synth:2	terms:9	values:6
+required	TEST-A-CONDITIONAL-QUESTION-MAY-REPEAT	7	0	demand:4	forest:2	kernel:5	ledger:2	obligations:1	ops:3	required:15	synth:2	terms:11	values:9
+required	TEST-CONDITIONAL-ANSWERS-ACROSS-A-NEW-ROW	15	0	demand:33	eval:5	forest:10	kernel:5	ledger:4	obligations:2	ops:7	required:19	synth:2	terms:15	validation:1	values:9
+productions	TEST-PRODUCTION-CHOICES-RESPECT-LEXICAL-BINDING	8	0	codec:3	demand:3	forest:6	kernel:5	ledger:2	ops:3	productions:9	synth:1	terms:15	values:6
+productions	TEST-PRODUCTION-PERMISSION-INSIDE-LAMBDA	9	0	codec:3	demand:4	eval:3	forest:5	kernel:5	ledger:3	library:3	ops:13	productions:13	synth:6	task:2	terms:17	values:8	witness:3
+productions	TEST-PRODUCTION-GUARD-RESERVE	17	0	agenda:1	codec:5	demand:4	eval:7	evidence:1	forest:22	kernel:5	ledger:4	library:3	ops:16	probe:4	productions:18	record:1	separators:5	store:40	synth:112	task:36	terms:26	values:17	wake:3	witness:10
+productions	TEST-PRICING-AND-RESTORING-A-GRAMMAR	20	0	agenda:29	codec:6	demand:2	eval:7	evidence:1	forest:20	kernel:5	ledger:4	library:6	ops:16	probe:4	productions:21	record:1	reflect:1	store:41	synth:125	task:34	terms:26	validation:13	values:17	wake:3	witness:10
+interface	TEST-PRIVATE-IMPLEMENTATION	29	0	agenda:1	codec:1	eval:3	evidence:1	kernel:5	ledger:2	library:3	ops:15	synth:4	task:1	terms:17	values:7	vocab:2	wake:1
+interface	TEST-SYNTHESIS-WITH-PRIVATE-DEFINITIONS	9	0	codec:6	eval:7	evidence:1	kernel:5	ledger:3	library:3	ops:17	probe:4	record:1	store:36	synth:108	task:37	terms:23	values:14	wake:3
+interface	TEST-PRIVATE-CACHED-PRODUCTIONS	8	0	codec:3	demand:4	eval:3	evidence:4	forest:5	function-space:1	kernel:5	laws:2	ledger:2	library:3	ops:15	productions:13	synth:6	task:2	terms:19	values:8	witness:3
+interface	TEST-PRIVATE-PRICING-AND-BANKS	7	0	codec:5	eval:7	evidence:1	forest:1	kernel:5	ledger:3	library:3	ops:17	probe:4	productions:1	record:1	reorient:1	store:36	synth:102	task:38	terms:21	validation:7	values:14	wake:3	witness:10
+interface	TEST-NAMED-FUNCTION-SCOPE	32	0	codec:13	eval:8	evidence:5	kernel:5	ledger:3	library:3	ops:22	probe:4	record:1	store:39	synth:99	task:36	terms:28	values:16	wake:3

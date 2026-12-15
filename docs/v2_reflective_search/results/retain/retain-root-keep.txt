@@ -1,0 +1,30 @@
+Checking graph, streaming nil
+1082 trees, 504 faulty, 102 distinct defined, 203 queries, sizes and misses confirmed.
+2278 trees, 1162 faulty, 81 distinct defined, 182 queries, sizes and misses confirmed.
+Weighted ((mod . 2) (- . 2))
+1810 trees, 778 faulty, 57 distinct defined, 158 queries, sizes and misses confirmed.
+Weighted ((mod . 2) (reverse-sign . 3))
+1374 trees, 478 faulty, 86 distinct defined, 187 queries, sizes and misses confirmed.
+Weighted ((mod . 3) (- . 1) (reverse-sign . 2))
+2002 trees, 282 faulty, 95 distinct defined, 196 queries, sizes and misses confirmed.
+Weighted ((- . 4) (mod . 3) (reverse-sign . 2))
+82 trees, 34 faulty, 17 distinct defined, 118 queries, sizes and misses confirmed.
+Weighted ((+ . 4) (/ . 2) (* . 3) (magnitude . 2))
+840 trees, 544 faulty, 56 distinct defined, 157 queries, sizes and misses confirmed.
+Weighted ((/ . 3) (magnitude . 2) (reverse-sign . 3))
+384 trees, 144 faulty, 83 distinct defined, 184 queries, sizes and misses confirmed.
+Checking graph, streaming t
+1082 trees, 504 faulty, 102 distinct defined, 203 queries, sizes and misses confirmed.
+2278 trees, 1162 faulty, 81 distinct defined, 182 queries, sizes and misses confirmed.
+Weighted ((mod . 2) (- . 2))
+1810 trees, 778 faulty, 57 distinct defined, 158 queries, sizes and misses confirmed.
+Weighted ((mod . 2) (reverse-sign . 3))
+1374 trees, 478 faulty, 86 distinct defined, 187 queries, sizes and misses confirmed.
+Weighted ((mod . 3) (- . 1) (reverse-sign . 2))
+2002 trees, 282 faulty, 95 distinct defined, 196 queries, sizes and misses confirmed.
+Weighted ((- . 4) (mod . 3) (reverse-sign . 2))
+82 trees, 34 faulty, 17 distinct defined, 118 queries, sizes and misses confirmed.
+Weighted ((+ . 4) (/ . 2) (* . 3) (magnitude . 2))
+840 trees, 544 faulty, 56 distinct defined, 157 queries, sizes and misses confirmed.
+Weighted ((/ . 3) (magnitude . 2) (reverse-sign . 3))
+384 trees, 144 faulty, 83 distinct defined, 184 queries, sizes and misses confirmed.

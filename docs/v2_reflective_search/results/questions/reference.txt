@@ -1,0 +1,48 @@
+q-reference-7001.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1470231681
+q-reference-7002.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474406186
+q-reference-7003.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1476773395
+q-reference-7004.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1473827031
+q-reference-7005.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1475244680
+q-reference-7006.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1473912840
+q-reference-7007.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474308267
+q-reference-7008.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474603856
+q-reference-7009.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474246440
+q-reference-7010.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1473199315
+q-reference-7011.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1473239515
+q-reference-7012.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474757099
+q-reference-7013.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1476794641
+q-reference-7014.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474530152
+q-reference-7015.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1474190524
+q-reference-7016.txt
+373 tasks 8952 rows matched at cost 21858312
+373 tasks 74600 rows matched at cost 1475783755

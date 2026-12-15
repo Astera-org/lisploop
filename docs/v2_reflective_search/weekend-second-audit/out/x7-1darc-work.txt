@@ -1,0 +1,24 @@
+Experiment / Gate X7 (plan_v2c.md §7.4, §11.2; coarsening_physics_and_biology.md §4): Reflection under Ablation.
+Suites: 1darc-xfer | Arms: cold-p4, placebo, struct-noreplay, full | Workers: 8
+
+====================================================================================================
+SUITE 1DARC-XFER: Unseeded Stage-1 boundary synthesis -> 1D-ARC transfer + sibling-family check
+Tasks: 900 total (900 scored across 6 non-circular folds) | Library: 0 ops | Budget: 20,000,000 cells
+====================================================================================================
+Stage-1 unseeded boundary synthesis: 37/40 sound (18,937,749 search cells)
+Stage-3 :PROBLEMS scope guards (5 Stage-1 landmarks): 1D-ARC admit 100.0% (reject 0.0%); DreamCoder admit 93.1% (reject 6.9%); LF250 admit 86.0% (reject 14.0%);
+
+arm              sound  imp   undet  unsolv search cells   learn cells total cells    vs p4    mut.spd  fam>=90
+cold-p4             176    27     33    664 13,931,245,417           0 13,931,245,417     0.0%    1.00x     155
+placebo             175    26     23    676 14,067,716,654           0 14,067,716,654     1.0%    0.68x     155
+struct-noreplay     283    15     15    587 12,214,330,569     250,396 12,214,580,965   -12.3%    1.06x     272
+full                283    15     15    587 12,214,651,604     251,947 12,214,903,551   -12.3%    1.06x     272
+Elapsed: 323.6 s
+
+GATE X7 (selected suites)
+  defects across all arms and suites: 0
+  replay & problem-memo positive control reduction: untested
+  held-out sound tasks preserved (full >= cold-p4): yes
+  held-out suites with measured work reduction over cold-p4: 1
+  total elapsed: 323.6 s
+  incomplete (missing controls or held-out full arm)

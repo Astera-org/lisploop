@@ -1,0 +1,11 @@
+task	arm	cells	status	winner	problems	steps	partitions	own	won	cuts	bank	answer
+task-0097	flat	357787	underdetermined	leaf	23	123	0	0	0	22731	0	(tabulate (length (filter_odd (take2 xs))) (lambda (v0) (+ (at (filter_odd (take2 xs)) v0) -1)))
+task-0097	one	357787	underdetermined	leaf	23	123	0	0	0	22731	0	(tabulate (length (filter_odd (take2 xs))) (lambda (v0) (+ (at (filter_odd (take2 xs)) v0) -1)))
+task-0097	nested	392658	underdetermined	leaf	23	133	2	16360	0	24435	3299	(tabulate (length (filter_odd (take2 xs))) (lambda (v0) (+ (at (filter_odd (take2 xs)) v0) -1)))
+task-0097	wide	406249	underdetermined	leaf	23	127	0	0	0	40735	0	(tabulate (length (filter_odd (take2 xs))) (lambda (v0) (+ (at (filter_odd (take2 xs)) v0) -1)))
+task-0097	deep	646833	solved	leaf	23	138	2	16372	0	41084	3299	(dec_all (filter_odd (take2 xs)))
+task-1117	flat	303710	solved	tabulate	23	126	0	0	0	24168	0	(tabulate (count_even (take2 xs)) (lambda (v0) (at (sq_all xs) v0)))
+task-1117	one	303710	solved	tabulate	23	126	0	0	0	24168	0	(tabulate (count_even (take2 xs)) (lambda (v0) (at (sq_all xs) v0)))
+task-1117	nested	314010	solved	leaf	23	129	1	5152	0	24275	1172	(sq_all (filter_even (take2 xs)))
+task-1117	wide	365817	solved	leaf	23	126	0	0	0	37935	0	(sq_all (filter_even (take2 xs)))
+task-1117	deep	376121	solved	leaf	23	129	1	5158	0	38042	1172	(sq_all (filter_even (take2 xs)))

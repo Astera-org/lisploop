@@ -1,0 +1,91 @@
+name	method	cap	mode	status	search	rounds	extra	work	questions	hits	held	held-ok	pool	pool-ok	new	new-ok	signed	signed-ok	judge	program
+ec111	guarded	3000000	normal	solved	solved	1	0	2395798	0	1	5	5	584	570	2401	2401	1776	1760	59945	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	guarded	20000000	counterexample	unsolved	unsolved	2	1	20000000	15	1	5	0	584	0	2401	0	1776	0	0	nil
+ec111	root	3000000	normal	solved	solved	1	0	579798	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	root	3000000	counterexample	consistent	solved	1	0	586566	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	root	20000000	counterexample	consistent	solved	1	0	586566	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	direct	3000000	normal	solved	solved	1	0	704273	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	direct	3000000	counterexample	consistent	solved	1	0	711041	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	direct	20000000	counterexample	consistent	solved	1	0	711041	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	review	3000000	normal	solved	solved	1	0	587914	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	review	3000000	counterexample	consistent	solved	1	0	594682	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	review	20000000	counterexample	consistent	solved	1	0	594682	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	rivals	3000000	normal	solved	solved	1	0	712447	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	rivals	3000000	counterexample	consistent	solved	1	0	719215	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	rivals	20000000	counterexample	consistent	solved	1	0	719215	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	extended	3000000	normal	solved	solved	1	0	712447	0	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	extended	3000000	counterexample	consistent	solved	1	0	719215	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec111	extended	20000000	counterexample	consistent	solved	1	0	719215	6768	1	5	5	584	584	2401	2401	1776	1776	64711	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	guarded	3000000	normal	solved	solved	1	0	1287954	0	1	5	5	581	567	2400	2400	1776	1760	59914	(fold 0 (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	guarded	20000000	counterexample	unsolved	unsolved	2	1	9766806	10	1	5	0	581	0	2400	0	1776	0	0	nil
+ec123	root	3000000	normal	solved	solved	1	0	467710	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	root	3000000	counterexample	consistent	solved	1	0	474454	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	root	20000000	counterexample	consistent	solved	1	0	474454	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	direct	3000000	normal	solved	solved	1	0	565227	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	direct	3000000	counterexample	consistent	solved	1	0	571971	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	direct	20000000	counterexample	consistent	solved	1	0	571971	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	review	3000000	normal	solved	solved	1	0	565684	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	review	3000000	counterexample	consistent	solved	1	0	572428	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	review	20000000	counterexample	consistent	solved	1	0	572428	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	rivals	3000000	normal	solved	solved	1	0	660449	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	rivals	3000000	counterexample	consistent	solved	1	0	667193	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	rivals	20000000	counterexample	consistent	solved	1	0	667193	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	extended	3000000	normal	solved	solved	1	0	660449	0	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	extended	3000000	counterexample	consistent	solved	1	0	667193	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+ec123	extended	20000000	counterexample	consistent	solved	1	0	667193	6744	1	5	5	581	581	2400	2400	1776	1776	64676	(fold (at x0 0) (lambda (v0 v1) (if (< v1 v0) v0 v1)) x0)
+x7-sum_abs	guarded	3000000	normal	solved	solved	1	0	1237760	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	3000000	counterexample	consistent	solved	1	0	1247139	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	guarded	20000000	counterexample	consistent	solved	1	0	1247139	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	root	3000000	normal	solved	solved	1	0	1237764	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	root	3000000	counterexample	consistent	solved	1	0	1247143	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	root	20000000	counterexample	consistent	solved	1	0	1247143	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	direct	3000000	normal	solved	solved	1	0	1237768	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	direct	3000000	counterexample	consistent	solved	1	0	1247147	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	direct	20000000	counterexample	consistent	solved	1	0	1247147	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	review	3000000	normal	solved	solved	1	0	1241914	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	review	3000000	counterexample	consistent	solved	1	0	1251293	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	review	20000000	counterexample	consistent	solved	1	0	1251293	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	rivals	3000000	normal	solved	solved	1	0	1241918	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	rivals	3000000	counterexample	consistent	solved	1	0	1251297	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	rivals	20000000	counterexample	consistent	solved	1	0	1251297	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	extended	3000000	normal	solved	solved	1	0	1241918	0	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	extended	3000000	counterexample	consistent	solved	1	0	1251297	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-sum_abs	extended	20000000	counterexample	consistent	solved	1	0	1251297	9379	1	100	100	572	572	2400	2400	1776	1776	98623	(fold 0 (lambda (v0 v1) (+ v0 (try (/ v1 (/ 1 v1)) v1))) x0)
+x7-min_dec	guarded	3000000	normal	solved	solved	1	0	1234255	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	guarded	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	guarded	20000000	counterexample	unsolved	unsolved	3	2	9785178	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	root	3000000	normal	solved	solved	1	0	1234261	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	root	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	root	20000000	counterexample	unsolved	unsolved	3	2	9785196	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	direct	3000000	normal	solved	solved	1	0	1234267	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	direct	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	direct	20000000	counterexample	unsolved	unsolved	3	2	9785214	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	review	3000000	normal	solved	solved	1	0	1234721	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	review	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	review	20000000	counterexample	unsolved	unsolved	3	2	9790496	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	rivals	3000000	normal	solved	solved	1	0	1234727	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	rivals	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	rivals	20000000	counterexample	unsolved	unsolved	3	2	9790514	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	extended	3000000	normal	solved	solved	1	0	1234727	0	1	100	96	567	486	2401	1776	1775	1775	65057	(fold 0 (lambda (v0 v1) (if (< v0 v1) v0 (- v1 1))) x0)
+x7-min_dec	extended	3000000	counterexample	unsolved	unsolved	2	1	3000000	22	1	100	0	567	0	2401	0	1775	0	0	nil
+x7-min_dec	extended	20000000	counterexample	unsolved	unsolved	3	2	9790514	56	2	100	0	567	0	2401	0	1775	0	0	nil
+x7-sb_inc_sum_fpos	guarded	3000000	normal	solved	solved	1	0	1954408	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	3000000	counterexample	consistent	solved	1	0	1962138	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	guarded	20000000	counterexample	consistent	solved	1	0	1962138	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	root	3000000	normal	solved	solved	1	0	1954414	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	root	3000000	counterexample	consistent	solved	1	0	1962144	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	root	20000000	counterexample	consistent	solved	1	0	1962144	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	direct	3000000	normal	solved	solved	1	0	1954420	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	direct	3000000	counterexample	consistent	solved	1	0	1962150	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	direct	20000000	counterexample	consistent	solved	1	0	1962150	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	review	3000000	normal	solved	solved	1	0	1963716	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	review	3000000	counterexample	consistent	solved	1	0	1971446	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	review	20000000	counterexample	consistent	solved	1	0	1971446	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	rivals	3000000	normal	solved	solved	1	0	1963722	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	rivals	3000000	counterexample	consistent	solved	1	0	1971452	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	rivals	20000000	counterexample	consistent	solved	1	0	1971452	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	extended	3000000	normal	solved	solved	1	0	1963722	0	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	extended	3000000	counterexample	consistent	solved	1	0	1971452	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
+x7-sb_inc_sum_fpos	extended	20000000	counterexample	consistent	solved	1	0	1971452	7730	1	100	100	573	573	2399	2399	1774	1774	79934	(fold 1 (lambda (v0 v1) (+ v0 (if (< v1 1) 0 v1))) x0)
