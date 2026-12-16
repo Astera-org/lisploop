@@ -1,0 +1,696 @@
+;;; Substrate-General Residual Funnels, Multi-Level Subspace Repair, Meta-MDL, and Hora Canalization
+;;; Standalone SBCL overlay over unmodified v2/ (loaded in memory; leaves v2/ untouched).
+
+(in-package #:lisploop2)
+
+(defvar *use-solver-residuals* t
+  "Arm 1: Generalize TRY-ONE-INVERSE across all scalar/sequence substrates & solvers (retiring RESIDUAL-PROPOSALS).")
+(defvar *use-subspace-funnels* nil
+  "Arm 2A: Mode-'10' sparse fault-repair (TRY) and guard-subspace (IF) funnels at any problem level/substrate.")
+(defvar *use-dense-funnels* nil
+  "Arm 2B: Mode-'11' staged dense solver-residual subproblem funnels when M1 + R compresses >= 12 Kraft bits.")
+(defvar *use-meta-residual-mdl* nil
+  "Arm 3: Native weighted Kraft residual MDL in self-referential :PROBLEMS scope-guard synthesis.")
+(defvar *use-hora-canalization* nil
+  "Arm 4: Record unsolved high-compression near-misses across tasks and canalize shared subassemblies into *LIBRARY*.")
+(defvar *use-reflected-root-coords* t
+  "Propagate admitted unary reflected *LIBRARY* calls (scalar & container) once from ROOT into child spaces via REINDEX.")
+
+(defvar *min-dense-funnel-gain* 12d0)
+(defvar *min-hora-gain-bits* 10d0)
+(defvar *problem-funnels* (make-hash-table :test 'eq :weakness :key))
+(defvar *hora-near-misses* (make-hash-table :test 'eq :weakness :key))
+(defvar *record-hora-terms* (make-hash-table :test 'eq :weakness :key))
+
+(pushnew :funnel *route-names*)
+
+;;; --- Arm 1: Substrate-general solver residuals (retiring 92-pt arithmetic RESIDUAL-PROPOSALS) ---
+
+(defun candidate-constant-from-wanted (wanted type)
+  "Extract a candidate scalar constant from the first non-status cell of WANTED, allowing annihilator
+faults (e.g. 0/0 on 0*u=0 rows) as long as all defined cells agree; caller verifies forward equality."
+  (when (and (plusp (length wanted)) (member (type-kind type) '(:int :bool :gf)))
+    (let ((v0 (find-if-not #'status-p wanted)))
+      (and v0
+           (every (lambda (v) (or (status-p v) (cell= v v0))) wanted)
+           v0))))
+
+(defun verify-forward-solver-term-p (term space kvar kcol uvar ucol target ledger)
+  (multiple-value-bind (out work)
+      (term-column term space (list (cons (term-head kvar) kcol) (cons (term-head uvar) ucol)))
+    (charge ledger :inverse work)
+    (col= out target)))
+
+(defun solver-guard-holds-p (solver space leaves memo ledger)
+  (multiple-value-bind (guard gw) (term-column (solver-guard solver) space leaves memo)
+    (charge ledger :inverse gw)
+    (every (lambda (g) (eq g t)) guard)))
+
+(defun flatten-matching-seq-pair (target col)
+  "Flatten two sequence columns of matching per-row lengths into (VALUES FLAT-T FLAT-C LENGTHS)."
+  (let ((n (length target)) (total 0))
+    (dotimes (r n)
+      (let ((y (svref target r)) (h (svref col r)))
+        (unless (and (simple-vector-p y) (simple-vector-p h) (= (length y) (length h))
+                     (notany #'status-p y) (notany #'status-p h))
+          (return-from flatten-matching-seq-pair nil))
+        (incf total (length y))))
+    (when (plusp total)
+      (let ((ft (make-array total)) (fc (make-array total)) (lens (make-array n)) (k 0))
+        (dotimes (r n (values ft fc lens))
+          (let ((y (svref target r)) (h (svref col r)))
+            (setf (svref lens r) (length y))
+            (dotimes (j (length y))
+              (setf (svref ft k) (svref y j) (svref fc k) (svref h j))
+              (incf k))))))))
+
+(defun unflatten-seq-residual (flat lens)
+  (let ((out (make-array (length lens))) (k 0))
+    (dotimes (r (length lens) out)
+      (let* ((len (svref lens r)) (row (make-array len)))
+        (dotimes (j len) (setf (svref row j) (svref flat k)) (incf k))
+        (setf (svref out r) row)))))
+
+(defun row-uniform-scalars (seq-col)
+  (let ((out (make-array (length seq-col) :initial-element *none*)) (any nil))
+    (dotimes (r (length seq-col) (and any out))
+      (let ((s (svref seq-col r)))
+        (when (plusp (length s))
+          (let ((v0 (svref s 0)))
+            (when (or (status-p v0) (some (lambda (e) (not (cell= e v0))) s))
+              (return nil))
+            (setf (svref out r) v0 any t)))))))
+
+(defun build-lifted-solver-term (p model-tm solver known-var unknown-var u-term seq-u-p)
+  (let* ((i (bound-var (problem-depth p) :int))
+         (m-i (app 'at model-tm i))
+         (u-i (if seq-u-p (app 'at u-term i) u-term))
+         (body (substitute-term (solver-term solver)
+                                (list (cons known-var m-i) (cons unknown-var u-i)))))
+    (app 'tabulate (app 'length model-tm) (lam (list i) body))))
+
+(defun try-lifted-seq-inverse (p class solver bank target ledger &optional (nsolvers (length *solvers*)))
+  "Lift scalar SOLVER across (:SEQ E) elementwise for any element type E (:INT, :BOOL, (:GF P))."
+  (let* ((ptype (problem-type p))
+         (etype (and (seq-type-p ptype) (second ptype)))
+         (term (solver-term solver)) (unknown (solver-unknown solver))
+         (knowns (remove unknown (term-variables term))))
+    (unless (and etype (equal ptype (cls-type class)) (= 1 (length knowns))
+                 (equal etype (term-type term)) (equal etype (term-type (first knowns)))
+                 (subsetp '(tabulate length at) *grammar*) (binder-free-p (cls-term class)))
+      (return-from try-lifted-seq-inverse nil))
+    (multiple-value-bind (ft fc lens) (flatten-matching-seq-pair target (cls-col class))
+      (unless ft (return-from try-lifted-seq-inverse nil))
+      (let* ((espace (make-space (length ft) :name :lifted-inv))
+             (leaves (list (cons (term-head (first knowns)) fc)
+                           (cons (term-head (solver-result solver)) ft)))
+             (memo (make-hash-table :test 'eq))
+             (utype (term-type unknown)))
+        (multiple-value-bind (wanted work) (term-column (solver-answer solver) espace leaves memo)
+          (charge ledger :inverse work)
+          (let ((cval (candidate-constant-from-wanted wanted utype))
+                (base-alts (* (1+ (cls-id class)) (max 1 nsolvers))))
+            (when (and cval
+                       (verify-forward-solver-term-p
+                        term espace (first knowns) fc unknown
+                        (make-array (length ft) :initial-element cval) ft ledger))
+              (return-from try-lifted-seq-inverse
+                (cons (build-lifted-solver-term p (cls-term class) solver (first knowns) unknown
+                                                (const cval utype) nil)
+                      (* base-alts (expt 2 (raw-value-bits cval utype))))))
+            (unless (and (values-only-p wanted) (solver-guard-holds-p solver espace leaves memo ledger))
+              (return-from try-lifted-seq-inverse nil))
+            (let* ((unflat (unflatten-seq-residual wanted lens))
+                   (seq-hit (and (equal utype etype) (lookup bank unflat ptype))))
+              (when (and seq-hit (binder-free-p (cls-term seq-hit)))
+                (return-from try-lifted-seq-inverse
+                  (cons (build-lifted-solver-term p (cls-term class) solver (first knowns) unknown
+                                                  (cls-term seq-hit) t)
+                        (* base-alts (1+ (cls-id seq-hit))))))
+              (let* ((per-row (row-uniform-scalars unflat))
+                     (row-hit (and per-row
+                                   (loop for c across (bank-all bank)
+                                         while (<= (cls-size c) 3)
+                                         when (and (equal utype (cls-type c)) (binder-free-p (cls-term c))
+                                                   (every (lambda (w h) (or (none-p w) (cell= w h)))
+                                                          per-row (cls-col c)))
+                                           return c))))
+                (when row-hit
+                  (cons (build-lifted-solver-term p (cls-term class) solver (first knowns) unknown
+                                                  (cls-term row-hit) nil)
+                        (* base-alts (1+ (cls-id row-hit)))))))))))))
+
+(defun solver-in-grammar-p (solver)
+  (every (lambda (nm) (or (member nm *grammar*) (member nm *library*)))
+         (term-operators (solver-term solver))))
+
+(defun try-one-inverse (p class solver bank target space ledger &optional (nsolvers (length *solvers*)))
+  (unless (solver-in-grammar-p solver)
+    (return-from try-one-inverse nil))
+  (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
+         (knowns (remove unknown (term-variables term))))
+    (when (and (= 1 (length knowns))
+               (equal (term-type term) (problem-type p))
+               (equal (term-type (first knowns)) (cls-type class)))
+      (let ((leaves (list (cons (term-head (first knowns)) (cls-col class))
+                          (cons (term-head (solver-result solver)) target)))
+            (memo (make-hash-table :test 'eq))
+            (utype (term-type unknown)))
+        (multiple-value-bind (wanted work) (term-column (solver-answer solver) space leaves memo)
+          (charge ledger :inverse work)
+          (let ((other (if (solver-reading solver)
+                           (read-class p solver wanted leaves ledger)
+                           (let ((exact (lookup bank wanted utype)))
+                             (when (and exact (solver-guard-holds-p solver space leaves memo ledger))
+                               exact)))))
+            (when other
+              (return-from try-one-inverse
+                (cons (substitute-term term (list (cons unknown (cls-term other))
+                                                  (cons (first knowns) (cls-term class))))
+                      (* (1+ (cls-id other)) (1+ (cls-id class)) (max 1 nsolvers)))))
+            (when (and *use-solver-residuals* (null (solver-reading solver)))
+              (let ((cval (candidate-constant-from-wanted wanted utype)))
+                (when (and cval
+                           (verify-forward-solver-term-p
+                            term space (first knowns) (cls-col class) unknown
+                            (make-array (space-n space) :initial-element cval) target ledger))
+                  (return-from try-one-inverse
+                    (cons (substitute-term term (list (cons unknown (const cval utype))
+                                                      (cons (first knowns) (cls-term class))))
+                          (* (1+ (cls-id class)) (expt 2 (raw-value-bits cval utype))
+                             (max 1 nsolvers)))))))))))
+    (when *use-solver-residuals*
+      (try-lifted-seq-inverse p class solver bank target ledger nsolvers))))
+
+;;; --- Arm 2A & 2B: Multi-level, substrate-general Baldwin residual funnels ---
+
+(defstruct funnel-cand
+  kind score key sub build (prior 4))
+
+(defun ensure-funnel-state (p)
+  (or (gethash p *problem-funnels*)
+      (setf (gethash p *problem-funnels*) (list :pending '() :seen (make-hash-table :test 'equal)))))
+
+(defun enqueue-funnel-cand (p kind score key make-sub-fn build-fn &optional (prior 4) (cap 3))
+  (let* ((st (ensure-funnel-state p))
+         (seen (getf st :seen))
+         (pending (getf st :pending)))
+    (when (gethash key seen) (return-from enqueue-funnel-cand nil))
+    (when (or (< (count kind pending :key #'funnel-cand-kind) cap)
+              (some (lambda (fc) (and (eq kind (funnel-cand-kind fc)) (> score (funnel-cand-score fc))))
+                    pending))
+      (setf (gethash key seen) t)
+      (let ((sub (funcall make-sub-fn)))
+        (when sub
+          (setf (problem-baseline sub) (max (or (problem-baseline sub) 0) (or (problem-baseline p) 0)))
+          (push (make-funnel-cand :kind kind :score score :key key :sub sub :build build-fn :prior prior)
+                pending)
+          (setf pending (sort pending #'> :key #'funnel-cand-score))
+          (let ((kept '()) (kcnt 0))
+            (dolist (fc pending)
+              (if (eq kind (funnel-cand-kind fc))
+                  (when (< kcnt cap) (incf kcnt) (push fc kept))
+                  (push fc kept)))
+            (setf (getf st :pending) (nreverse kept))))))))
+
+(defun make-subspace-repair-problem (p mask wanted type label build-fn)
+  (multiple-value-bind (rows back) (subspace (problem-space p) mask :name :residual-sub)
+    (let ((slot (hole '?patch type)))
+      (make-problem :label label
+                    :space rows
+                    :leaves (pulled-leaves back (problem-leaves p))
+                    :bound (pulled-leaves back (problem-bound p))
+                    :type type
+                    :target (reindex back wanted)
+                    :depth (problem-depth p)
+                    :hole slot
+                    :construct (pull-back p (funcall build-fn slot))
+                    :home (and (problem-home p) (reindex back (problem-home p)))))))
+
+(defun try-immediate-subspace-patch (p mask target type bank build-fn alts-base)
+  "0-subproblem fast check: constant scalar or existing bank class matching TARGET on MASK."
+  (let* ((sub-y (loop for m across mask for y across target when m collect y))
+         (sub-vec (coerce sub-y 'simple-vector))
+         (cval (and (values-only-p sub-vec) (candidate-constant-from-wanted sub-vec type))))
+    (when cval
+      (return-from try-immediate-subspace-patch
+        (offer p (funcall build-fn (const cval type))
+               :alternatives (* alts-base (expt 2 (raw-value-bits cval type))) :strict t)))
+    (when bank
+      (loop for c across (bank-all bank)
+            while (<= (cls-size c) 4)
+            when (equal type (cls-type c))
+            when (loop for m across mask for y across target for h across (cls-col c)
+                       always (or (not m) (cell= y h)))
+              do (return-from try-immediate-subspace-patch
+                   (offer p (funcall build-fn (cls-term c))
+                          :alternatives (* alts-base (1+ (cls-id c))) :strict t))))))
+
+(defun has-funnel-ancestor-p (p)
+  (loop for cur = p then (problem-parent cur)
+        while cur
+        thereis (member (problem-label cur) '("fault-sub" "if-sub" "dense-res") :test #'string=)))
+
+(defun inspect-fault-funnel (p class)
+  "Mode-'10' fault-subspace repair: CLASS matches every non-faulting row and faults on 1..N/2 rows."
+  (let* ((target (problem-target p)) (col (cls-col class)) (n (and target (length target)))
+         (type (problem-type p)))
+    (unless (and *use-subspace-funnels* target (>= n 3) (<= (cls-size class) 6)
+                 (member 'try *grammar*) (< (problem-tree-depth p) 2) (not (has-funnel-ancestor-p p)))
+      (return-from inspect-fault-funnel nil))
+    (let ((fmask (make-array n :initial-element nil)) (faults 0) (clean 0))
+      (dotimes (r n)
+        (let ((v (svref col r)) (y (svref target r)))
+          (cond ((fault-p v) (setf (svref fmask r) t) (incf faults))
+                ((status-p v) (return-from inspect-fault-funnel nil))
+                ((cell= v y) (incf clean))
+                (t (return-from inspect-fault-funnel nil)))))
+      (when (and (<= 1 faults (max 1 (floor n 2))) (>= clean (max 2 (ceiling n 2))))
+        (let* ((m1 (cls-term class))
+               (build (lambda (patch) (app 'try m1 patch))))
+          (unless (try-immediate-subspace-patch p fmask target type (problem-bank p) build (1+ (cls-id class)))
+            (enqueue-funnel-cand
+             p :fault (- (* 8d0 clean) (cls-size class) faults)
+             (list :fault fmask m1)
+             (lambda () (make-subspace-repair-problem p fmask target type "fault-sub" build))
+             build 2 2)))))))
+
+(defun scan-guard-subspace-funnels (p)
+  "Scan partial-fit classes M1 (size <= 4, >= 2 clean rows) against bank Boolean guards G (size <= 4)
+that isolate M1's exception rows S\\C, posing top-2 guarded subspace problems."
+  (let* ((target (problem-target p)) (bank (problem-bank p)) (type (problem-type p))
+         (n (and target (length target))))
+    (unless (and *use-subspace-funnels* target bank (>= n 4) (<= n 128)
+                 (member 'if *grammar*) (< (problem-tree-depth p) 2) (not (has-funnel-ancestor-p p)))
+      (return-from scan-guard-subspace-funnels nil))
+    (let ((bools (loop for gc across (bank-all bank)
+                       when (and (eq :bool (cls-type gc)) (<= (cls-size gc) 4)
+                                 (values-only-p (cls-col gc)))
+                         collect gc))
+          (m-checked 0))
+      (unless bools (return-from scan-guard-subspace-funnels nil))
+      (loop for mc across (bank-all bank)
+            when (and (equal type (cls-type mc)) (<= (cls-size mc) 4)) do
+              (when (> (incf m-checked) 48) (return))
+              (let ((col (cls-col mc)) (diff-mask (make-array n :initial-element nil))
+                    (diffs 0) (clean 0))
+                (dotimes (r n)
+                  (if (cell= (svref col r) (svref target r))
+                      (incf clean)
+                      (progn (setf (svref diff-mask r) t) (incf diffs))))
+                (when (and (>= clean 2) (<= 1 diffs (- n 2)))
+                  (let ((cbits (correction-bits target col type)))
+                    (dolist (gc bools)
+                      (let ((gcol (cls-col gc)) (pos-covers t) (neg-covers t) (g-true 0))
+                        (dotimes (r n)
+                          (let ((gv (svref gcol r)))
+                            (if gv (incf g-true))
+                            (when (svref diff-mask r)
+                              (if gv (setf neg-covers nil) (setf pos-covers nil)))))
+                        (when (and pos-covers (<= 1 g-true (- n 2)))
+                          (let* ((gtm (cls-term gc)) (m1 (cls-term mc))
+                                 (build (lambda (patch) (app 'if gtm patch m1))))
+                            (enqueue-funnel-cand
+                             p :if-sub (- (* 6d0 clean) (* 0.25d0 cbits) (cls-size gc) (cls-size mc))
+                             (list :if-pos gcol m1)
+                             (lambda () (make-subspace-repair-problem p gcol target type "if-sub" build))
+                             build 4 2)))
+                        (when (and neg-covers (<= 1 (- n g-true) (- n 2)))
+                          (let* ((nmask (map 'simple-vector #'not gcol))
+                                 (gtm (cls-term gc)) (m1 (cls-term mc))
+                                 (build (lambda (patch) (app 'if gtm m1 patch))))
+                            (enqueue-funnel-cand
+                             p :if-sub (- (* 6d0 clean) (* 0.25d0 cbits) (cls-size gc) (cls-size mc))
+                             (list :if-neg gcol m1)
+                             (lambda () (make-subspace-repair-problem p nmask target type "if-sub" build))
+                             build 4 2))))))))))))
+
+(defun inspect-dense-solver-funnel (p class)
+  "Mode-'11' dense staged solver residual: pose child problem for R = SOLVER-ANSWER(M1, Y) on steep MDL drop."
+  (let* ((target (problem-target p)) (type (problem-type p)) (n (and target (length target)))
+         (ledger (search-ledger *search*)))
+    (unless (and *use-dense-funnels* target (>= n 6) (<= 2 (cls-size class) (min 6 (1- *max-size*)))
+                 (< (problem-tree-depth p) 2) (not (has-funnel-ancestor-p p))
+                 (binder-free-p (cls-term class)) (values-only-p (cls-col class)))
+      (return-from inspect-dense-solver-funnel nil))
+    (let ((y-bits (column-bits target type))
+          (m-bits (name-bits p (cls-term class))))
+      (dolist (solver (active-inverse-solvers))
+        (let* ((term (solver-term solver)) (unknown (solver-unknown solver))
+               (knowns (remove unknown (term-variables term))))
+          (when (and (null (solver-reading solver)) (= 1 (length knowns))
+                     (equal (term-type term) type) (equal (term-type (first knowns)) (cls-type class)))
+            (let ((leaves (list (cons (term-head (first knowns)) (cls-col class))
+                                (cons (term-head (solver-result solver)) target)))
+                  (memo (make-hash-table :test 'eq))
+                  (utype (term-type unknown)))
+              (multiple-value-bind (wanted work) (term-column (solver-answer solver) (problem-space p) leaves memo)
+                (charge ledger :inverse work)
+                (when (and (values-only-p wanted)
+                           (not (candidate-constant-from-wanted wanted utype))
+                           (null (and (problem-bank p) (lookup (problem-bank p) wanted utype)))
+                           (solver-guard-holds-p solver (problem-space p) leaves memo ledger))
+                  (let* ((r-bits (column-bits wanted utype))
+                         (gain (- y-bits (+ m-bits r-bits))))
+                    (when (>= gain *min-dense-funnel-gain*)
+                      (let* ((m1 (cls-term class)) (kvar (first knowns))
+                             (build (lambda (rtm)
+                                      (substitute-term term (list (cons unknown rtm) (cons kvar m1)))))
+                             (slot (hole '?res utype)))
+                        (enqueue-funnel-cand
+                         p :dense gain
+                         (list :dense (op-name (term-head term)) wanted)
+                         (lambda ()
+                           (make-problem :label "dense-res" :space (problem-space p)
+                                         :leaves (problem-leaves p) :bound (problem-bound p)
+                                         :type utype :target wanted :depth (problem-depth p)
+                                         :hole slot :construct (pull-back p (funcall build slot))
+                                         :home (problem-home p)))
+                         build 4 1)))))))))))))
+
+;;; --- Arm 4: Hora near-miss tracking across any row count (N >= 3) ---
+
+(defun lift-approx-to-root (p term)
+  "Lift an interior near-miss TERM upward through single-hole parent constructs to ROOT."
+  (loop with cur = p and tm = term
+        while (problem-parent cur) do
+          (let* ((c (problem-construct cur))
+                 (holes (and c (term-holes c)))
+                 (inner (and c (eq :app (term-kind c)) (first (term-args c)))))
+            (unless (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur)))
+              (return nil))
+            (setf tm (substitute-term inner (list (cons (problem-hole cur) tm)))
+                  cur (problem-parent cur)))
+        finally (return (values cur tm))))
+
+(defun record-hora-candidate (p class cbits)
+  "Zero-allocation during search: keep only the single sharpest local (TERM LOCAL-GAIN) on P;
+settle-record lifts and root-checks at most 1 winning candidate per unsolved problem."
+  (when (and *use-hora-canalization* (problem-target p) (<= (problem-tree-depth p) 1)
+             (>= (problem-n p) 3) (<= 3 (cls-size class) 16)
+             (values-only-p (cls-col class)) (non-constant-col-p (cls-col class)))
+    (let* ((local-ybits (column-bits (problem-target p) (problem-type p)))
+           (local-gain (- local-ybits (+ cbits (* 3d0 (cls-size class)))))
+           (cur (gethash p *hora-near-misses*)))
+      (when (and (>= local-gain (max 8d0 (* 0.22d0 local-ybits)))
+                 (or (null cur) (> local-gain (second cur))))
+        (setf (gethash p *hora-near-misses*)
+              (list (cls-term class) local-gain local-ybits))))))
+
+(defun root-leaf-residual-baseline (root)
+  "Baseline bits at ROOT: min of raw COLUMN-BITS(target) and 2 + CORRECTION-BITS(target, leaf) over same-type leaves.
+Prevents sparse-edit tasks (e.g. 1D-ARC) from harvesting identity copies M1(x0) = x0 as Hora near-misses."
+  (let* ((target (problem-target root)) (type (problem-type root))
+         (best (column-bits target type)))
+    (dolist (lf (problem-leaves root) best)
+      (when (and (equal type (term-type (car lf))) (values-only-p (cdr lf)))
+        (setf best (min best (+ 2d0 (correction-bits target (cdr lf) type))))))))
+
+(defun finalize-root-hora-hit (root live-problems)
+  "At settle-record time (once per unsolved root), pick the sharpest root or lifted child near-miss
+that strictly beats ROOT-LEAF-RESIDUAL-BASELINE (never an identity copy)."
+  (let ((best nil)
+        (base-bits (and (problem-target root) (root-leaf-residual-baseline root)))
+        (leaf-cols (loop for (tm . col) in (problem-leaves root)
+                         when (equal (problem-type root) (term-type tm)) collect col)))
+    (when base-bits
+      (dolist (p live-problems best)
+        (when (eq root (problem-root p))
+          (let ((cand (gethash p *hora-near-misses*)))
+            (when cand
+              (multiple-value-bind (r rtm) (lift-approx-to-root p (first cand))
+                (when (and (eq r root) rtm (problem-target root) (null (term-holes rtm))
+                           (<= 4 (term-size rtm) 22))
+                  (multiple-value-bind (rcol work)
+                      (term-column rtm (problem-space root)
+                                   (loop for (v . col) in (context-variables root) collect (cons (term-head v) col))
+                                   (make-hash-table :test 'eq) t)
+                    (declare (ignore work))
+                    (when (and (values-only-p rcol) (non-constant-col-p rcol)
+                               (notany (lambda (lc) (col= rcol lc)) leaf-cols))
+                      (let* ((rcbits (correction-bits (problem-target root) rcol (problem-type root)))
+                             (mbits (let ((*names-in-scope* (scope-names))) (name-bits root rtm)))
+                             (gain (- base-bits (+ mbits rcbits))))
+                        (when (and (>= gain *min-hora-gain-bits*)
+                                   (>= gain (* 0.15d0 base-bits))
+                                   (or (null best) (> gain (second best))))
+                          (setf best (list rtm gain base-bits)))))))))))))))
+
+;;; --- Hook NOTE-NEAR-MISS, MAKE-ROUTES, SETTLE-RECORD, and REFLECT ---
+
+(defun note-near-miss (p class)
+  (record-residual-candidate p (cls-term class) (cls-col class))
+  (inspect-fault-funnel p class)
+  (let ((cbits (and (or *use-evidence* *use-subspace-funnels* *use-hora-canalization*)
+                    (problem-target p)
+                    (correction-bits (problem-target p) (cls-col class) (problem-type p)))))
+    (when (and *use-evidence* cbits (<= (cls-size class) 3)
+               (not (and (eq :app (term-kind (cls-term class)))
+                         (reflected-name-p (op-name (term-head (cls-term class)))))))
+      (setf (problem-baseline p)
+            (min (problem-baseline p)
+                 (+ (if *price-by-names* (name-bits p (cls-term class)) (log2 (problem-tries p)))
+                    cbits)))
+      (check-determined p))
+    (when cbits
+      (record-hora-candidate p class cbits))
+    (inspect-dense-solver-funnel p class)))
+
+(defun funnel-offer-valid-p (p built)
+  "Allow >*max-size* top-conditionals from subspace funnels only when backed by >=16 bits of Kraft evidence."
+  (or (not (top-conditional-p built))
+      (<= (term-size built) (1+ *max-size*))
+      (macro-conditional-supported-p p built nil)))
+
+(defun residual-funnel-route (p)
+  "Cheapest-step scheduler route driving sparse/fault subspace and dense solver-residual subproblems."
+  (let ((main-bank (ensure-bank p)) (scanned-done -1d0))
+    (labels ((ready-p ()
+               (>= (bank-done main-bank) 3))
+             (peek-cands ()
+               (let ((st (gethash p *problem-funnels*)))
+                 (and st (remove-if (lambda (fc) (closed-p (funnel-cand-sub fc))) (getf st :pending)))))
+             (maybe-scan ()
+               (when (and *use-subspace-funnels* (ready-p) (> (bank-done main-bank) scanned-done)
+                          (<= (bank-done main-bank) 4.5d0))
+                 (setf scanned-done (bank-done main-bank))
+                 (scan-guard-subspace-funnels p)))
+             (live-cands ()
+               (maybe-scan)
+               (let ((st (gethash p *problem-funnels*)))
+                 (when st
+                   (setf (getf st :pending)
+                         (remove-if (lambda (fc) (closed-p (funnel-cand-sub fc))) (getf st :pending))))))
+             (leaf-open-p ()
+               (let ((lr (find :leaf (problem-routes p) :key #'route-name)))
+                 (and lr (not (eq :exhausted (route-status lr)))
+                      (<= (or (next-level main-bank) (1+ *max-size*)) 6))))
+             (cand-cost (fc)
+               (* (funnel-cand-prior fc) (max 1 (problem-next-cost (funnel-cand-sub fc))))))
+      (make-route
+       :name :funnel
+       :cost (lambda ()
+               (let ((cands (and (ready-p) (live-cands))))
+                 (if cands
+                     (reduce #'min cands :key #'cand-cost)
+                     most-positive-fixnum)))
+       :bound (lambda ()
+                (let ((cands (peek-cands)))
+                  (if cands
+                      (+ 2 (reduce #'min cands :key (lambda (fc) (problem-lower-bound (funnel-cand-sub fc)))))
+                      (if (leaf-open-p) (+ 2 (max 1 (bank-done main-bank))) most-positive-fixnum))))
+       :step (lambda (budget)
+               (block step
+                 (let ((before (ledger-total (search-ledger *search*))))
+                   (unless (ready-p)
+                     (charge (search-ledger *search*) :split 1)
+                     (return-from step (if (leaf-open-p) :working :exhausted)))
+                   (let ((cands (live-cands)))
+                     (unless cands
+                       (charge (search-ledger *search*) :split 1)
+                       (return-from step (if (leaf-open-p) :working :exhausted)))
+                     (let* ((pick (first (sort (copy-list cands) #'< :key #'cand-cost)))
+                            (sub (funnel-cand-sub pick)))
+                       (step-problem sub (min budget (max 5000 (floor budget 2))))
+                       (when (= before (ledger-total (search-ledger *search*)))
+                         (charge (search-ledger *search*) :split 1))
+                       (when (and (null (problem-solution sub)) (problem-held sub)
+                                  (not (fit-strict (problem-held sub)))
+                                  (>= (problem-spent sub) (problem-confirm-limit sub)))
+                         (finalize sub))
+                       (when (problem-solution sub)
+                         (let ((built (funcall (funnel-cand-build pick) (problem-solution sub))))
+                           (when (and (satisfies-p p built) (funnel-offer-valid-p p built))
+                             (offer p built :alternatives (max 2 (* 2 (place sub)))
+                                    :strict (<= (term-size built) (1+ *max-size*))))))
+                       (when (or (problem-solution sub) (closed-p sub))
+                         (let ((st (gethash p *problem-funnels*)))
+                           (setf (getf st :pending) (remove pick (getf st :pending) :test #'eq))))
+                       (if (or (live-cands) (leaf-open-p)) :working :exhausted))))))))))
+
+(let ((orig-make-routes (symbol-function 'make-routes)))
+  (defun make-routes (p)
+    (let ((routes (funcall orig-make-routes p)))
+      (if (and (or *use-subspace-funnels* *use-dense-funnels*)
+               (problem-target p) (values-only-p (problem-target p))
+               (< (problem-tree-depth p) 2) (not (has-funnel-ancestor-p p)))
+          (append routes (list (residual-funnel-route p)))
+          routes))))
+
+;;; --- Arm 3: Self-referential :PROBLEMS guard synthesis via weighted Kraft residual MDL ---
+
+(defun synthesize-guard-residual-mdl (entry obs meta-budget ledger)
+  "Synthesize Boolean scope guard on :PROBLEMS by minimizing exact weighted two-part Kraft MDL:
+   J(G) = term-bits(G) + sum_g [ fn_weight * wins_g * (not G_g) + fp_weight * losses_g * G_g ]."
+  (let ((n (length obs)))
+    (when (< n 4) (return-from synthesize-guard-residual-mdl nil))
+    (let ((kcols (loop for nm in *guard-feature-names* for k from 0
+                       collect (cons (var nm :bool)
+                                     (map 'simple-vector (lambda (r) (and (nth k (car r)) t)) obs))))
+          (wcol (map 'simple-vector #'cdr obs)))
+      (multiple-value-bind (table tcols) (tally kcols (list (cons (var 'wins :int) wcol)) n)
+        (charge ledger :reflect (+ n (space-n table)))
+        (let* ((m (space-n table))
+               (ccol (column-named 'count tcols))
+               (wsum (column-named 'wins tcols))
+               (varying (loop for nm in *guard-feature-names*
+                              for col = (column-named nm tcols)
+                              when (and (< 0 (count t col) m))
+                                collect (cons (var nm :bool) col))))
+          (when (or (< m 2) (null varying)) (return-from synthesize-guard-residual-mdl nil))
+          (let* ((*grammar* '(= both either not_b if))
+                 (*constants* '((:bool nil t)))
+                 (*library* '()) (*vocabulary* nil)
+                 (scope (mapcar #'car varying))
+                 (*search* (or *search* (make-search-state :ledger ledger)))
+                 (bank (ensure-bank (%make-problem :space table :type :bool :leaves varying)))
+                 ;; Calibrated Bayes/Kraft tariff: missing a true win forfeits depth collapse (~24 bits),
+                 ;; while admitting 1 extra library op into a bank costs ~0.75 bits of marginal branching tax
+                 ;; (matching the ~32:1 ratio while charging TERM-BITS(G) so 1-win noise buckets don't split).
+                 (fn-cost 24.0d0) (fp-cost 0.75d0)
+                 (always-open-bits (loop for g below m sum (* fp-cost (- (svref ccol g) (svref wsum g)))))
+                 (best-tm nil) (best-j (- always-open-bits 0.5d0)))
+            (loop for lv from 1 to 5
+                  while (< (bank-done bank) lv)
+                  do (enumerate bank lv ledger (floor meta-budget 5)))
+            (labels ((score-col (tm col)
+                       (when (values-only-p col)
+                         (let ((ebits (loop for g below m
+                                            for cnt = (svref ccol g) and w = (svref wsum g)
+                                            for l = (- cnt w) and admit = (svref col g)
+                                            sum (if admit (* fp-cost l) (* fn-cost w)))))
+                           (+ (term-bits tm scope) ebits))))
+                     (consider (tm col)
+                       (let ((j (score-col tm col)))
+                         (when (and j (< j best-j))
+                           (setf best-j j best-tm tm)))))
+              (loop for c across (bank-all bank)
+                    when (eq :bool (cls-type c))
+                      do (consider (cls-term c) (cls-col c)))
+              ;; Also check 2-clause conjunctions/disjunctions over stored bank classes
+              (let ((bclasses (loop for c across (bank-all bank)
+                                    when (and (eq :bool (cls-type c)) (<= (cls-size c) 3)) collect c)))
+                (dolist (a bclasses)
+                  (dolist (b bclasses)
+                    (when (< (cls-id a) (cls-id b))
+                      (charge ledger :reflect (* 2 m))
+                      (consider (app 'both (cls-term a) (cls-term b))
+                                (map 'simple-vector (lambda (x y) (and x y)) (cls-col a) (cls-col b)))
+                      (consider (app 'either (cls-term a) (cls-term b))
+                                (map 'simple-vector (lambda (x y) (or x y)) (cls-col a) (cls-col b)))))))
+              (when best-tm
+                (let ((gsexp (term->sexp best-tm)))
+                  (setf (entry-guard entry) gsexp
+                        (entry-guard-fn entry) (compile-entry-guard-sexp gsexp))
+                  gsexp)))))))))
+
+(let ((orig-synth-guard (symbol-function 'synthesize-guard-for-entry)))
+  (defun synthesize-guard-for-entry (entry obs meta-budget ledger)
+    (if *use-meta-residual-mdl*
+        (synthesize-guard-residual-mdl entry obs meta-budget ledger)
+        (funcall orig-synth-guard entry obs meta-budget ledger))))
+
+;;; --- Arm 4: Hora residual persistence in RECORD and canalization in REFLECT-LIBRARY-ENTRIES ---
+
+(let ((orig-eval-coord (symbol-function 'eval-one-root-coord)))
+  (defun eval-one-root-coord (root fname v col n ledger)
+    (let ((e (gethash fname (kernel-library-entries *kernel*))))
+      (if (not (and *use-reflected-root-coords* e (eq :reflected (entry-note e))
+                    (not (eq :replay (entry-origin e)))))
+          (funcall orig-eval-coord root fname v col n ledger)
+          (when (some #'in-scope-p (gethash fname (kernel-opdefs *kernel*)))
+            (let ((op (find-op fname (list (term-type v)) nil)))
+              (when (and op (member (type-kind (op-res op)) '(:int :bool :gf :seq :tuple))
+                         (or (not *use-scope-guards*) (entry-admitted-on-root-p root fname))
+                         (zerop (path-scope-rank root op)))
+                (let ((buf (make-array n)))
+                  (multiple-value-bind (hash any extra) (apply-op-column op (list col) buf n)
+                    (declare (ignore hash any))
+                    (if ledger (charge ledger :enumerate (+ n extra)))
+                    (if (and (values-only-p buf) (non-constant-col-p buf))
+                        (list (cons (app-op op (list v)) buf))))))))))))
+
+(let ((orig-settle-record (symbol-function 'settle-record)))
+  (defun settle-record (record)
+    (let ((live-snap (and *use-hora-canalization* (copy-list (record-live record)))))
+      (prog1 (funcall orig-settle-record record)
+        (when live-snap
+          (dolist (p live-snap)
+            (when (and (null (problem-parent p)) (null (problem-solution p)) (integerp (problem-row p)))
+              (let ((hit (finalize-root-hora-hit p live-snap)))
+                (when hit
+                  (let ((ht (or (gethash record *record-hora-terms*)
+                                (setf (gethash record *record-hora-terms*) (make-hash-table :test 'eql)))))
+                    (setf (gethash (problem-row p) ht)
+                          (list :term (first hit) :gain (second hit) :ybits (third hit)
+                                :vars (mapcar #'car (context-variables p))))))))))))))
+
+(defun harvest-hora-subterm-items (record)
+  "Extract anonymized compound subterms and AU candidates from unsolved high-compression Hora near-misses."
+  (let ((ht (gethash record *record-hora-terms*))
+        (shared '()) (au-pool '()))
+    (unless ht (return-from harvest-hora-subterm-items (values '() '())))
+    (maphash (lambda (rid info)
+               (let ((root-tm (getf info :term))
+                     (rvars (getf info :vars))
+                     (seen (make-hash-table :test 'eq)))
+                 (labels ((walk (sub)
+                            (unless (gethash sub seen)
+                              (setf (gethash sub seen) t)
+                              (multiple-value-bind (anon places) (anonymize-term sub rvars)
+                                (when (and anon (<= 1 (length places) 2)
+                                           (every #'place-var-p (term-variables anon)))
+                                  (let ((sz (term-size anon)) (min-sz (+ 4d0 (length places))))
+                                    (when (<= min-sz sz 24d0)
+                                      (push (list anon places rid) au-pool)
+                                      (when (compound-place-reading-p anon)
+                                        (push (list anon places rid) shared))))))
+                              (case (term-kind sub)
+                                (:app (mapc #'walk (term-args sub)))
+                                (:lam (walk (term-body sub)))))))
+                   (walk root-tm))))
+             ht)
+    (values (nreverse shared) (nreverse au-pool))))
+
+(let ((orig-reflect-entries (symbol-function 'reflect-library-entries)))
+  (defun reflect-library-entries (record &rest keys &key (min-tasks 2) (au-min-tasks 3)
+                                                     (max-entries 16) (ledger (make-ledger))
+                                                     (probe-cache (make-hash-table :test 'equal))
+                                         &allow-other-keys)
+    (multiple-value-bind (entries out-ledger) (apply orig-reflect-entries record keys)
+      (if (not *use-hora-canalization*)
+          (values entries out-ledger)
+          (multiple-value-bind (h-shared h-au) (harvest-hora-subterm-items record)
+            (if (and (null h-shared) (null h-au))
+                (values entries out-ledger)
+                (let ((seen-sexps (make-hash-table :test 'equal)))
+                  (dolist (e entries) (setf (gethash (entry-program e) seen-sexps) t))
+                  (dolist (nm *library*)
+                    (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                      (if (and e (entry-program e)) (setf (gethash (entry-program e) seen-sexps) t))))
+                  (let* ((combined (append h-shared (extract-au-items h-au (max 2 au-min-tasks))))
+                         (hora-entries (rank-canonical-entries
+                                        (probe-canonicalize combined out-ledger probe-cache)
+                                        (max 2 min-tasks) (max 4 (floor max-entries 2))
+                                        "HORA_" nil seen-sexps)))
+                    (values (append entries hora-entries) out-ledger)))))))))
