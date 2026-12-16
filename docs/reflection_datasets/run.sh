@@ -187,7 +187,11 @@ fi
 
 if [[ "$STAGE" == "all" || "$STAGE" == "omniglot" ]]; then
   echo ">>> Omniglot Rung 1: Unsupervised Background Learning -> Evaluation Compression & 1-Shot"
-  python3 -I "$HERE/omniglot_rung1.py" "$DATA/omniglot" "$OUT/omniglot-rung1.txt" "$OUT/omniglot-samples.sexp"
-  sbcl --noinform --dynamic-space-size 3000 --script "$HERE/omniglot_v2_verify.lisp" \
-    kernel-dir="$K1" samples="$OUT/omniglot-samples.sexp"
+  make -C "$HERE" omniglot \
+    OMNI_DIR="$DATA/omniglot" \
+    BUILD_DIR="${OMNIGLOT_BUILD_DIR:-$WORK/omniglot-build}" \
+    KERNEL_DIR="$K1" \
+    OUT_REPORT="$OUT/omniglot-rung1.txt" \
+    OUT_SAMPLES="$OUT/omniglot-samples.sexp" \
+    OUT_VERIFY="$OUT/omniglot-v2-verify.txt"
 fi

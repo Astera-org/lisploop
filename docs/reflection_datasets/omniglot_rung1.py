@@ -17,11 +17,15 @@ Strict zero-leakage protocol:
       E. Exports sample synthesized glyph programs & radicals to `.sexp` for `v2/` verification.
 
     python3 -I omniglot_rung1.py OMNIGLOT-DATA-DIR OUT-REPORT.txt [SEXP-OUT.sexp]
+    python3 -I omniglot_rung1.py --stage STAGE [STAGE-ARGS...]
 """
+import argparse
 import glob
 import hashlib
+import json
 import math
 import os
+import pickle
 import random
 import struct
 import sys
@@ -29,6 +33,9 @@ import time
 import zlib
 from collections import Counter, defaultdict
 from multiprocessing import Pool
+
+_BIT1_UNPACK = tuple(bytes((b >> (7 - k)) & 1 for k in range(8)) for b in range(256))
+_BIT1_ZERO_COLS = tuple(tuple(k for k in range(8) if not ((b >> (7 - k)) & 1)) for b in range(256))
 
 # ---------------------------------------------------------------------------
 # 1. Pure-stdlib I/O: Omniglot stroke files & 105x105 PNG images
@@ -53,9 +60,10 @@ def read_drawing(path):
     return strokes
 
 
-def read_png_binary(path):
+def read_png_binary(path, need_ink=True):
     """Return (width, height, ink_coords[(r, c), ...], raw_bits_bytes) for an Omniglot PNG."""
-    data = open(path, "rb").read()
+    with open(path, "rb") as f:
+        data = f.read()
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
     pos = 8
     w = h = bit_depth = 0
@@ -77,6 +85,8 @@ def read_png_binary(path):
     idx = 0
     ink = []
     flat = bytearray()
+    bit1_unpack = _BIT1_UNPACK
+    bit1_zero = _BIT1_ZERO_COLS
     for r in range(h):
         ftype = raw[idx]
         idx += 1
@@ -103,17 +113,25 @@ def read_png_binary(path):
                 line[i] = (line[i] + pr) & 0xFF
         prev = line
         if bit_depth == 1:
-            for c in range(w):
-                white = (line[c >> 3] >> (7 - (c & 7))) & 1
-                flat.append(white)
-                if not white:
-                    ink.append((float(r), float(c)))
+            row_unpacked = b"".join(bit1_unpack[b] for b in line)
+            flat.extend(row_unpacked[:w])
+            if need_ink:
+                rf = float(r)
+                base = 0
+                for b in line:
+                    if b != 255:
+                        for k in bit1_zero[b]:
+                            c = base + k
+                            if c < w:
+                                ink.append((rf, float(c)))
+                    base += 8
         else:
+            rf = float(r)
             for c in range(w):
                 white = 1 if line[c] > 128 else 0
                 flat.append(white)
-                if not white:
-                    ink.append((float(r), float(c)))
+                if need_ink and not white:
+                    ink.append((rf, float(c)))
     return w, h, ink, bytes(flat)
 
 
@@ -727,50 +745,93 @@ def drawing_mdl_bits(rep, model, use_radicals=True, extra_rad_index=None, extra_
 def oriented_mhd(loc_a, loc_b, w_tan=0.42):
     """Symmetric Modified Hausdorff on (x, y, w_tan*cos2t, w_tan*sin2t)."""
     wt2 = w_tan * w_tan
+    nb = len(loc_b)
+    min_b = [1e18] * nb
+    sqrt = math.sqrt
     s_ab = 0.0
-    for ax, ay, ac, as_, _ in loc_a:
-        best = 1e18
-        for bx, by, bc, bs, _ in loc_b:
-            d2 = (ax - bx) ** 2 + (ay - by) ** 2 + wt2 * ((ac - bc) ** 2 + (as_ - bs) ** 2)
-            if d2 < best:
-                best = d2
-        s_ab += math.sqrt(best)
-    s_ba = 0.0
-    for bx, by, bc, bs, _ in loc_b:
-        best = 1e18
+    if wt2 == 0.0:
+        bxs = [p[0] for p in loc_b]
+        bys = [p[1] for p in loc_b]
+        for ax, ay, _, _, _ in loc_a:
+            best = 1e18
+            for j in range(nb):
+                dx = ax - bxs[j]
+                dy = ay - bys[j]
+                d2 = dx * dx + dy * dy
+                if d2 < best:
+                    best = d2
+                if d2 < min_b[j]:
+                    min_b[j] = d2
+            s_ab += sqrt(best)
+    else:
+        b_pts = [(p[0], p[1], p[2], p[3]) for p in loc_b]
         for ax, ay, ac, as_, _ in loc_a:
-            d2 = (ax - bx) ** 2 + (ay - by) ** 2 + wt2 * ((ac - bc) ** 2 + (as_ - bs) ** 2)
-            if d2 < best:
-                best = d2
-        s_ba += math.sqrt(best)
-    return max(s_ab / len(loc_a), s_ba / len(loc_b))
+            best = 1e18
+            for j, (bx, by, bc, bs) in enumerate(b_pts):
+                dx = ax - bx
+                dy = ay - by
+                dc = ac - bc
+                ds = as_ - bs
+                d2 = dx * dx + dy * dy + wt2 * (dc * dc + ds * ds)
+                if d2 < best:
+                    best = d2
+                if d2 < min_b[j]:
+                    min_b[j] = d2
+            s_ab += sqrt(best)
+    s_ba = 0.0
+    for mb in min_b:
+        s_ba += sqrt(mb)
+    return max(s_ab / len(loc_a), s_ba / nb)
 
 
-def generative_deformable_mdl_cost(sup_rep, qry_rep, w_tan=0.45, part_reg=0.32, affine_reg=0.14):
-    """Negative log-posterior (MDL residual + deformation prior cost) of Query given Support program:
-      1. Coarse-to-fine global affine alignment (anisotropic scale sx, sy, shear sh, rotation rot, shift tx, ty)
-      2. Part-wise local elastic shift (dx_p, dy_p) for each synthesized arc/part p of Support,
-         shrunk toward 0 by empirical motor prior `part_reg`.
-      3. Bidirectional oriented projective-tangent residual + structural complexity mismatch penalty.
-    """
+def _affine_align_and_nn(sup_rep, qry_rep, w_tan=0.45, affine_reg=0.14):
+    """Run Step 1 (global affine coordinate search + tangent pushforward) and Step 2 nearest
+    neighbors — both independent of part IDs `pid` — so independent-arc and radical-grouped
+    evaluations can share the entire affine search without redundant work."""
     sup = sup_rep["locus"]
     qry = qry_rep["locus"]
     wt2 = w_tan * w_tan
+    ns = len(sup)
+    nq = len(qry)
+    sxs = [p[0] for p in sup]
+    sys_ = [p[1] for p in sup]
+    qxs = [p[0] for p in qry]
+    qys = [p[1] for p in qry]
+    # Precompute constant tangent distance table (ns x nq)
+    tan_d2 = [
+        [wt2 * ((sc - qc) * (sc - qc) + (ss - qs) * (ss - qs)) for _, _, qc, qs, _ in qry]
+        for _, _, sc, ss, _ in sup
+    ]
+    sqrt = math.sqrt
 
     # 1. Coordinate-search global affine warp of support onto query
-    # Warp: x' = a*x + b*y + tx, y' = c*x + d*y + ty (initialized at identity: a=1, b=0, c=0, d=1, tx=0, ty=0)
     best_params = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
     def eval_warp(params):
         a, b, c, d, tx, ty = params
-        # Transform support points & rotate their projective tangents slightly if sheared/rotated
-        warped = []
-        for x, y, c2, s2, pid in sup:
-            wx = a * x + b * y + tx
-            wy = c * x + d * y + ty
-            warped.append((wx, wy, c2, s2, pid))
+        min_b = [1e18] * nq
+        s_ab = 0.0
+        for i in range(ns):
+            sx = sxs[i]
+            sy = sys_[i]
+            wx = a * sx + b * sy + tx
+            wy = c * sx + d * sy + ty
+            trow = tan_d2[i]
+            best = 1e18
+            for j in range(nq):
+                dx = wx - qxs[j]
+                dy = wy - qys[j]
+                d2 = dx * dx + dy * dy + trow[j]
+                if d2 < best:
+                    best = d2
+                if d2 < min_b[j]:
+                    min_b[j] = d2
+            s_ab += sqrt(best)
+        s_ba = 0.0
+        for mb in min_b:
+            s_ba += sqrt(mb)
         prior = affine_reg * ((a - 1.0) ** 2 + (d - 1.0) ** 2 + 1.3 * (b * b + c * c) + 0.8 * (tx * tx + ty * ty))
-        return oriented_mhd(warped, qry, w_tan) + prior
+        return max(s_ab / ns, s_ba / nq) + prior
 
     best_val = eval_warp(best_params)
     for step in (0.14, 0.06):
@@ -796,10 +857,9 @@ def generative_deformable_mdl_cost(sup_rep, qry_rep, w_tan=0.45, part_reg=0.32, 
     # Apply best global affine warp (including exact tangent pushforward under linear map [a b; c d]!)
     a, b, c, d, tx, ty = best_params
     warped_sup = []
-    for x, y, c2, s2, pid in sup:
+    for x, y, c2, s2, _ in sup:
         wx = a * x + b * y + tx
         wy = c * x + d * y + ty
-        # Reconstruct unit undirected tangent (ux, uy) from (c2, s2), push through [a b; c d]
         coh = math.hypot(c2, s2)
         if coh > 1e-4:
             ang = 0.5 * math.atan2(s2, c2)
@@ -815,49 +875,86 @@ def generative_deformable_mdl_cost(sup_rep, qry_rep, w_tan=0.45, part_reg=0.32, 
                 nc2, ns2 = c2, s2
         else:
             nc2, ns2 = c2, s2
-        warped_sup.append((wx, wy, nc2, ns2, pid))
+        warped_sup.append((wx, wy, nc2, ns2))
 
-    # 2. Closed-form MAP part-wise elastic translation (1 EM step per synthesized part p!)
-    part_shifts = defaultdict(lambda: [0.0, 0.0, 0])
-    for wx, wy, nc2, ns2, pid in warped_sup:
+    # Nearest-neighbor displacement for each point in warped_sup (independent of pid)
+    q_pts = [(p[0], p[1], p[2], p[3]) for p in qry]
+    nn_deltas = []
+    for wx, wy, nc2, ns2 in warped_sup:
         best_d2 = 1e18
-        best_q = (wx, wy)
-        for qx, qy, qc2, qs2, _ in qry:
-            d2 = (wx - qx) ** 2 + (wy - qy) ** 2 + wt2 * ((nc2 - qc2) ** 2 + (ns2 - qs2) ** 2)
+        best_qx, best_qy = wx, wy
+        for qx, qy, qc2, qs2 in q_pts:
+            dx = wx - qx
+            dy = wy - qy
+            dc = nc2 - qc2
+            ds = ns2 - qs2
+            d2 = dx * dx + dy * dy + wt2 * (dc * dc + ds * ds)
             if d2 < best_d2:
                 best_d2 = d2
-                best_q = (qx, qy)
-        acc = part_shifts[pid]
-        acc[0] += best_q[0] - wx
-        acc[1] += best_q[1] - wy
-        acc[2] += 1
-
-    elastic_sup = []
-    part_cost = 0.0
-    for pid, (sx_sum, sy_sum, cnt) in part_shifts.items():
-        # MAP shrinkage: shift = sum / (cnt + ridge), clamped to max 0.22 RMS units
-        shrink = cnt / (cnt + 3.5)
-        dx_p = max(-0.22, min(0.22, shrink * (sx_sum / max(1, cnt))))
-        dy_p = max(-0.22, min(0.22, shrink * (sy_sum / max(1, cnt))))
-        part_shifts[pid] = (dx_p, dy_p)
-        part_cost += dx_p * dx_p + dy_p * dy_p
-
-    for wx, wy, nc2, ns2, pid in warped_sup:
-        dx_p, dy_p = part_shifts[pid]
-        elastic_sup.append((wx + dx_p, wy + dy_p, nc2, ns2, pid))
+                best_qx, best_qy = qx, qy
+        nn_deltas.append((best_qx - wx, best_qy - wy))
 
     aff_cost = affine_reg * ((a - 1.0) ** 2 + (d - 1.0) ** 2 + 1.3 * (b * b + c * c) + 0.8 * (tx * tx + ty * ty))
-    p_pen = part_reg * (part_cost / max(1, len(part_shifts)))
 
     # Small topological complexity prior on welded curve count & arc count when available
     topo_pen = 0.0
     if "n_weld" in sup_rep and "n_weld" in qry_rep:
         topo_pen += 0.025 * abs(sup_rep["n_weld"] - qry_rep["n_weld"])
-        # Scale ratio prior
         sr = math.log(max(4.0, sup_rep["frame"][2]) / max(4.0, qry_rep["frame"][2]))
         topo_pen += 0.06 * (sr * sr)
 
+    return warped_sup, nn_deltas, aff_cost, topo_pen
+
+
+def _elastic_cost_from_warped(warped_sup, nn_deltas, pids, qry, w_tan, part_reg, aff_cost, topo_pen):
+    """Step 2-3: MAP part-wise elastic shift and final bidirectional oriented MHD."""
+    part_shifts = defaultdict(lambda: [0.0, 0.0, 0])
+    for (ddx, ddy), pid in zip(nn_deltas, pids):
+        acc = part_shifts[pid]
+        acc[0] += ddx
+        acc[1] += ddy
+        acc[2] += 1
+
+    shifts = {}
+    part_cost = 0.0
+    for pid, (sx_sum, sy_sum, cnt) in part_shifts.items():
+        shrink = cnt / (cnt + 3.5)
+        dx_p = max(-0.22, min(0.22, shrink * (sx_sum / max(1, cnt))))
+        dy_p = max(-0.22, min(0.22, shrink * (sy_sum / max(1, cnt))))
+        shifts[pid] = (dx_p, dy_p)
+        part_cost += dx_p * dx_p + dy_p * dy_p
+
+    elastic_sup = [
+        (wx + shifts[pid][0], wy + shifts[pid][1], nc2, ns2, pid)
+        for (wx, wy, nc2, ns2), pid in zip(warped_sup, pids)
+    ]
+    p_pen = part_reg * (part_cost / max(1, len(shifts)))
     return oriented_mhd(elastic_sup, qry, w_tan) + aff_cost + p_pen + topo_pen
+
+
+def generative_deformable_mdl_cost(sup_rep, qry_rep, w_tan=0.45, part_reg=0.32, affine_reg=0.14):
+    """Negative log-posterior (MDL residual + deformation prior cost) of Query given Support program:
+      1. Coarse-to-fine global affine alignment (anisotropic scale sx, sy, shear sh, rotation rot, shift tx, ty)
+      2. Part-wise local elastic shift (dx_p, dy_p) for each synthesized arc/part p of Support,
+         shrunk toward 0 by empirical motor prior `part_reg`.
+      3. Bidirectional oriented projective-tangent residual + structural complexity mismatch penalty.
+    """
+    warped_sup, nn_deltas, aff_cost, topo_pen = _affine_align_and_nn(sup_rep, qry_rep, w_tan, affine_reg)
+    pids = [p[4] for p in sup_rep["locus"]]
+    return _elastic_cost_from_warped(warped_sup, nn_deltas, pids, qry_rep["locus"], w_tan, part_reg, aff_cost, topo_pen)
+
+
+def generative_deformable_mdl_cost_pair(sup_rep, rad_sup_rep, qry_rep, w_tan=0.45, part_reg=0.32, affine_reg=0.14):
+    """Compute (cost_nolib, cost_rad_only) sharing the identical global affine alignment & NN search."""
+    warped_sup, nn_deltas, aff_cost, topo_pen = _affine_align_and_nn(sup_rep, qry_rep, w_tan, affine_reg)
+    pids_base = [p[4] for p in sup_rep["locus"]]
+    pids_rad = [p[4] for p in rad_sup_rep["locus"]]
+    qry = qry_rep["locus"]
+    c_base = _elastic_cost_from_warped(warped_sup, nn_deltas, pids_base, qry, w_tan, part_reg, aff_cost, topo_pen)
+    if pids_rad == pids_base:
+        return c_base, c_base
+    c_rad = _elastic_cost_from_warped(warped_sup, nn_deltas, pids_rad, qry, w_tan, part_reg, aff_cost, topo_pen)
+    return c_base, c_rad
 
 
 def word_distance(w1, w2, inv_stds):
@@ -903,7 +1000,7 @@ def _png_hash_worker(paths_and_root):
     paths, im_ev_dir = paths_and_root
     res = []
     for p in paths:
-        _, _, _, raw_b = read_png_binary(p)
+        _, _, _, raw_b = read_png_binary(p, need_ink=False)
         rel = os.path.relpath(p, im_ev_dir)
         parts = rel.split(os.sep)
         alp, ch = parts[0], parts[1]
@@ -930,11 +1027,13 @@ def _eval_within_alphabet_run(task):
         d_canon_mhd = [oriented_mhd(t_rep["locus"], q_rep["locus"], w_tan=0.0) for t_rep in train_reps]
         # 3. Canonicalized + Projective Tangent Bundle (cos 2t, sin 2t)
         d_tan = [oriented_mhd(t_rep["locus"], q_rep["locus"], w_tan=0.45) for t_rep in train_reps]
-        # 4. Generative Program + Affine + Part-Elastic MDL (independent arcs, no radical library)
-        d_gen = [generative_deformable_mdl_cost(t_rep, q_rep) for t_rep in train_reps]
-        # 5. + Background Radical Library Coupling (arcs in learned radicals move coherently + ensemble)
-        d_rad = [0.5 * d_gen[k] + 0.5 * generative_deformable_mdl_cost(train_rad_reps[k], q_rep)
-                 for k in range(len(twenty))]
+        # 4 & 5. Generative Program + Affine + Part-Elastic MDL (independent arcs vs radical-coupled)
+        d_gen = []
+        d_rad = []
+        for k in range(len(twenty)):
+            c_gen, c_rad = generative_deformable_mdl_cost_pair(train_reps[k], train_rad_reps[k], q_rep)
+            d_gen.append(c_gen)
+            d_rad.append(0.5 * c_gen + 0.5 * c_rad)
         # 6. Two-stage reflective search: coarse word + tangent screen -> top 5 -> full generative MDL (4x fewer alignments)
         d_coarse = [
             0.008 * word_distance(t_rep["word"], q_rep["word"], inv_stds) + d_tan[k]
@@ -977,11 +1076,13 @@ def _eval_official_run(task):
         d_stan = [oriented_mhd(tr_st_reps[j]["locus"], te_st_reps[i]["locus"], w_tan=0.45) for j in range(n)]
         w_st_tan += min(range(n), key=lambda j: d_stan[j]) != ans_j
 
-        d_snolib = [generative_deformable_mdl_cost(tr_st_reps[j], te_st_reps[i]) for j in range(n)]
+        d_snolib = []
+        d_srad = []
+        for j in range(n):
+            c_nolib, c_rad = generative_deformable_mdl_cost_pair(tr_st_reps[j], tr_rad_reps[j], te_st_reps[i])
+            d_snolib.append(c_nolib)
+            d_srad.append(0.5 * c_nolib + 0.5 * c_rad)
         w_st_nolib += min(range(n), key=lambda j: d_snolib[j]) != ans_j
-
-        d_srad = [0.5 * d_snolib[j] + 0.5 * generative_deformable_mdl_cost(tr_rad_reps[j], te_st_reps[i])
-                  for j in range(n)]
         w_st_rad += min(range(n), key=lambda j: d_srad[j]) != ans_j
 
         d_coarse = [0.008 * word_distance(tr_st_reps[j]["word"], te_st_reps[i]["word"], inv_stds) + d_stan[j]
@@ -1010,14 +1111,576 @@ def cloud_64(strokes):
 
 
 # ---------------------------------------------------------------------------
-# 9. Main Orchestrator
+# 9. Staged Make-Build Helpers & Main Orchestrator
 # ---------------------------------------------------------------------------
 
+def _atomic_write_bytes(path, data):
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp = f"{path}.tmp.{os.getpid()}"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+
+
+def _atomic_write_text(path, text):
+    _atomic_write_bytes(path, text.encode("utf-8"))
+
+
+def _atomic_write_json(path, obj, skip_if_unchanged=False):
+    raw = (json.dumps(obj, indent=2) + "\n").encode("utf-8")
+    if skip_if_unchanged and os.path.exists(path):
+        try:
+            with open(path, "rb") as f:
+                if f.read() == raw:
+                    return
+        except OSError:
+            pass
+    _atomic_write_bytes(path, raw)
+
+
+def _atomic_write_pickle(path, obj):
+    _atomic_write_bytes(path, pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL))
+
+
+def _list_dirs(root):
+    return [d for d in sorted(os.listdir(root)) if os.path.isdir(os.path.join(root, d))]
+
+
+def _parse_alphabet_strokes(root, alphabet, with_cloud=False):
+    """Read and extract glyph representations for a single alphabet directory."""
+    ap = os.path.join(root, alphabet)
+    chars = {}
+    items = []
+    for character in _list_dirs(ap):
+        cp = os.path.join(ap, character)
+        cdict = {}
+        for name in sorted(os.listdir(cp)):
+            if not name.endswith(".txt"):
+                continue
+            drawer = int(name.split("_")[1].split(".")[0])
+            strokes = read_drawing(os.path.join(cp, name))
+            rep = extract_glyph_representation(strokes)
+            if with_cloud:
+                cdict[drawer] = {"rep": rep, "cloud": cloud_64(strokes)}
+            else:
+                items.append(((alphabet, character, drawer), rep))
+        if with_cloud:
+            chars[character] = cdict
+    if with_cloud:
+        return {"alphabet": alphabet, "chars": chars}
+    return {"alphabet": alphabet, "n_chars": len(_list_dirs(ap)), "items": items}
+
+
+def _compute_ev_alphabet_stats(ev_alpha, model):
+    """Compute Section A (topological invariance) and Section C (MDL compression) for one eval alphabet."""
+    chars = ev_alpha["chars"]
+    raw_agree = weld_agree = weld_pm1 = total_pairs = 0
+    sum_raw_s = sum_weld_s = sum_arcs = 0
+    sum_bits_flat = sum_bits_bg_rad = sum_bits_alpha_adapt = 0.0
+    rad_hit_drawings = 0
+    alpha_reps = []
+
+    for c in sorted(chars):
+        drawers = sorted(chars[c])
+        reps = [chars[c][d]["rep"] for d in drawers]
+        for r in reps:
+            alpha_reps.append(r)
+            sum_raw_s += r["n_raw"]
+            sum_weld_s += r["n_weld"]
+            sum_arcs += len(r["arcs"])
+        for i in range(len(reps)):
+            for j in range(i):
+                total_pairs += 1
+                raw_agree += reps[i]["n_raw"] == reps[j]["n_raw"]
+                weld_agree += reps[i]["n_weld"] == reps[j]["n_weld"]
+                weld_pm1 += abs(reps[i]["n_weld"] - reps[j]["n_weld"]) <= 1
+
+    pair_cnt = Counter()
+    parsed_a = []
+    centers = model["centers"]
+    rad_index = model["rad_index"]
+    for r in alpha_reps:
+        sum_bits_flat += drawing_mdl_bits(r, model, use_radicals=False)
+        sum_bits_bg_rad += drawing_mdl_bits(r, model, use_radicals=True)
+        qa = [(quantize_arc(arc, centers)[0], arc) for arc in r["arcs"]]
+        parsed_a.append(qa)
+        hit = False
+        for i in range(len(qa) - 1):
+            cand = (qa[i][0], qa[i + 1][0], relation_bin(qa[i][1], qa[i + 1][1]))
+            pair_cnt[cand] += 1
+            if cand in rad_index:
+                hit = True
+        if hit:
+            rad_hit_drawings += 1
+
+    merged_rads = list(model["radicals"])
+    added = 0
+    for cand, cnt in pair_cnt.most_common(32):
+        if cand not in rad_index and cnt >= 8 and added < 16:
+            merged_rads.append(cand)
+            added += 1
+    m_idx = {rad: i for i, rad in enumerate(merged_rads)}
+    usage = Counter()
+    for qa in parsed_a:
+        i = 0
+        while i < len(qa):
+            if i + 1 < len(qa):
+                cand = (qa[i][0], qa[i + 1][0], relation_bin(qa[i][1], qa[i + 1][1]))
+                if cand in m_idx:
+                    usage[("rad", m_idx[cand])] += 1
+                    i += 2
+                    continue
+            usage[("prim", qa[i][0])] += 1
+            i += 1
+    tot = sum(usage.values()) + 32 + len(merged_rads)
+    m_bits = {("prim", k): -math.log2((usage[("prim", k)] + 1) / tot) for k in range(32)}
+    for k in range(len(merged_rads)):
+        m_bits[("rad", k)] = -math.log2((usage[("rad", k)] + 1) / tot)
+    header_per_drawing = (added * 22.0) / len(alpha_reps)
+    for r in alpha_reps:
+        sum_bits_alpha_adapt += drawing_mdl_bits(r, model, True, m_idx, m_bits) + header_per_drawing
+
+    return {
+        "alphabet": ev_alpha["alphabet"],
+        "n_chars": len(chars),
+        "n_drawings": len(alpha_reps),
+        "raw_agree": raw_agree,
+        "weld_agree": weld_agree,
+        "weld_pm1": weld_pm1,
+        "total_pairs": total_pairs,
+        "sum_raw_s": sum_raw_s,
+        "sum_weld_s": sum_weld_s,
+        "sum_arcs": sum_arcs,
+        "sum_bits_flat": sum_bits_flat,
+        "sum_bits_bg_rad": sum_bits_bg_rad,
+        "sum_bits_alpha_adapt": sum_bits_alpha_adapt,
+        "rad_hit_drawings": rad_hit_drawings,
+    }
+
+
+def _format_samples_sexp(sample_entries, model):
+    """Format the 16 radicals + 16 sample glyph programs into v2 S-expressions."""
+    out = [";;; Sample synthesized Omniglot glyph programs & learned background radicals."]
+    for ridx, (p1, p2, (rkind, rx, ry)) in enumerate(model["radicals"][:16]):
+        out.append(f"(:radical rad_{ridx:02d} :prim1 {p1} :prim2 {p2} :rel :{rkind} :dx {rx} :dy {ry})")
+    for (alp, ch, dr), rep in sample_entries:
+        cx, cy, sc = rep["frame"]
+        arc_forms = []
+        for a in rep["arcs"]:
+            pid, (rdx, rdy, rsx, rsy) = quantize_arc(a, model["centers"])
+            arc_forms.append(
+                f"(arc {pid} {int(round(a[0]*16))} {int(round(a[1]*16))} "
+                f"{int(round(rdx*16))} {int(round(rdy*16))} {int(round(rsx*16))} {int(round(rsy*16))})"
+            )
+        out.append(
+            f"(:glyph \"{alp}/{ch}/d{dr:02d}\" :scale {int(round(sc))} "
+            f":bits-flat {drawing_mdl_bits(rep, model, False):.1f} "
+            f":bits-rad {drawing_mdl_bits(rep, model, True):.1f} "
+            f":program ({' '.join(arc_forms)}))"
+        )
+    return "\n".join(out) + "\n"
+
+
+def _stage_manifest(args):
+    omni_dir = os.path.abspath(args.omni_dir)
+    bg_dir = os.path.join(omni_dir, "strokes_background")
+    ev_dir = os.path.join(omni_dir, "strokes_evaluation")
+    im_ev_dir = os.path.join(omni_dir, "images_evaluation")
+    runs_dir = os.path.join(omni_dir, "all_runs")
+
+    bg_alphabets = _list_dirs(bg_dir)
+    ev_alphabets = _list_dirs(ev_dir)
+    has_official = os.path.isdir(runs_dir) and os.path.isdir(im_ev_dir)
+    im_alphabets = _list_dirs(im_ev_dir) if has_official else []
+
+    # Scan evaluation directory names & file names (without reading file bodies)
+    # to deterministically generate the exact 80 within-alphabet splits and 16 sample keys.
+    ev_structure = {}
+    all_ev_keys = []
+    ev_chars_total = 0
+    for a in ev_alphabets:
+        ap = os.path.join(ev_dir, a)
+        c_map = {}
+        for c in _list_dirs(ap):
+            cp = os.path.join(ap, c)
+            drawers = []
+            for name in sorted(os.listdir(cp)):
+                if name.endswith(".txt"):
+                    dr = int(name.split("_")[1].split(".")[0])
+                    drawers.append(dr)
+                    all_ev_keys.append((a, c, dr))
+            c_map[c] = drawers
+            ev_chars_total += 1
+        ev_structure[a] = c_map
+
+    rng = random.Random(20261206)
+    within_splits = []
+    for ev_idx, a in enumerate(ev_alphabets):
+        chars = sorted(ev_structure[a])
+        for _ in range(4):
+            twenty = rng.sample(chars, min(20, len(chars)))
+            drawers = sorted(set.intersection(*[set(ev_structure[a][c]) for c in twenty]))
+            d_train, d_test = rng.sample(drawers, 2)
+            within_splits.append({
+                "run_idx": len(within_splits),
+                "ev_idx": ev_idx,
+                "alphabet": a,
+                "twenty": twenty,
+                "d_train": d_train,
+                "d_test": d_test,
+            })
+
+    sample_keys = [list(k) for k in sorted(all_ev_keys)[::800][:16]]
+
+    manifest = {
+        "omni_dir": omni_dir,
+        "bg_alphabets": bg_alphabets,
+        "ev_alphabets": ev_alphabets,
+        "ev_chars_total": ev_chars_total,
+        "ev_drawings_total": len(all_ev_keys),
+        "has_official": has_official,
+        "im_alphabets": im_alphabets,
+        "within_splits": within_splits,
+        "sample_keys": sample_keys,
+    }
+    _atomic_write_json(args.out, manifest, skip_if_unchanged=True)
+
+
+def _stage_parse_bg(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    alp = manifest["bg_alphabets"][args.idx]
+    bg_dir = os.path.join(args.omni_dir, "strokes_background")
+    data = _parse_alphabet_strokes(bg_dir, alp, with_cloud=False)
+    _atomic_write_pickle(args.out, data)
+
+
+def _stage_parse_ev(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    alp = manifest["ev_alphabets"][args.idx]
+    ev_dir = os.path.join(args.omni_dir, "strokes_evaluation")
+    data = _parse_alphabet_strokes(ev_dir, alp, with_cloud=True)
+    _atomic_write_pickle(args.out, data)
+
+
+def _stage_train_model(args):
+    t_learn = time.time()
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    bg_reps = []
+    n_chars = 0
+    for idx in range(len(manifest["bg_alphabets"])):
+        p = os.path.join(args.bg_dir, f"bg_{idx:02d}.pkl")
+        with open(p, "rb") as f:
+            alpha_data = pickle.load(f)
+        n_chars += alpha_data["n_chars"]
+        for _, rep in alpha_data["items"]:
+            bg_reps.append(rep)
+    model = learn_background_model(bg_reps)
+    w_dim = len(bg_reps[0]["word"])
+    n_bg = len(bg_reps)
+    w_means = [sum(r["word"][k] for r in bg_reps) / n_bg for k in range(w_dim)]
+    w_stds = [
+        math.sqrt(sum((r["word"][k] - w_means[k]) ** 2 for r in bg_reps) / n_bg + 1e-6)
+        for k in range(w_dim)
+    ]
+    inv_stds = [1.0 / s for s in w_stds]
+    payload = {
+        "model": model,
+        "inv_stds": inv_stds,
+        "n_alphabets": len(manifest["bg_alphabets"]),
+        "n_chars": n_chars,
+        "n_drawings": n_bg,
+        "learn_secs": time.time() - t_learn,
+    }
+    _atomic_write_pickle(args.out, payload)
+
+
+def _stage_ev_stats(args):
+    with open(args.ev_file, "rb") as f:
+        ev_alpha = pickle.load(f)
+    with open(args.model, "rb") as f:
+        model_pkg = pickle.load(f)
+    stats = _compute_ev_alphabet_stats(ev_alpha, model_pkg["model"])
+    _atomic_write_json(args.out, stats)
+
+
+def _stage_within_run(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    split = manifest["within_splits"][args.run_idx]
+    ev_path = os.path.join(args.ev_dir, f"ev_{split['ev_idx']:02d}.pkl")
+    with open(ev_path, "rb") as f:
+        ev_alpha = pickle.load(f)
+    with open(args.model, "rb") as f:
+        model_pkg = pickle.load(f)
+    chars = ev_alpha["chars"]
+    twenty = split["twenty"]
+    d_train = split["d_train"]
+    d_test = split["d_test"]
+    tr_reps = [chars[c][d_train]["rep"] for c in twenty]
+    te_reps = [chars[c][d_test]["rep"] for c in twenty]
+    tr_cl = [chars[c][d_train]["cloud"] for c in twenty]
+    te_cl = [chars[c][d_test]["cloud"] for c in twenty]
+    res = _eval_within_alphabet_run((twenty, tr_reps, te_reps, tr_cl, te_cl, model_pkg["inv_stds"], model_pkg["model"]))
+    _atomic_write_json(args.out, res)
+
+
+def _stage_png_hash(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    alp = manifest["im_alphabets"][args.idx]
+    im_ev_dir = os.path.join(args.omni_dir, "images_evaluation")
+    alp_dir = os.path.join(im_ev_dir, alp)
+    pngs = glob.glob(os.path.join(alp_dir, "**", "*.png"), recursive=True)
+    res = {}
+    for p in pngs:
+        _, _, _, raw_b = read_png_binary(p, need_ink=False)
+        rel = os.path.relpath(p, im_ev_dir)
+        parts = rel.split(os.sep)
+        ch = parts[1]
+        dr = int(os.path.basename(p).split("_")[1].split(".")[0])
+        res[hashlib.md5(raw_b).hexdigest()] = [alp, ch, dr]
+    _atomic_write_json(args.out, res)
+
+
+def _stage_merge_png_hashes(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    merged = {}
+    for idx in range(len(manifest["im_alphabets"])):
+        p = os.path.join(args.in_dir, f"im_{idx:02d}.json")
+        with open(p) as f:
+            merged.update(json.load(f))
+    _atomic_write_json(args.out, merged)
+
+
+def _stage_official_img(args):
+    with open(args.png_hashes) as f:
+        by_pix = json.load(f)
+    runs_dir = os.path.join(args.omni_dir, "all_runs")
+    rname = f"run{args.run_idx:02d}"
+    rfolder = os.path.join(runs_dir, rname)
+    with open(os.path.join(rfolder, "class_labels.txt")) as f:
+        pairs = [ln.split() for ln in f.read().splitlines() if ln.strip()]
+    test_files = sorted(p[0] for p in pairs)
+    train_files = sorted(p[1] for p in pairs)
+    ans_map = {p[0]: p[1] for p in pairs}
+    pairs_idx = [train_files.index(ans_map[tf]) for tf in test_files]
+
+    tr_img_reps, te_img_reps = [], []
+    tr_keys, te_keys = [], []
+    for frel in train_files:
+        fp = os.path.join(runs_dir, frel)
+        _, _, ink, raw_b = read_png_binary(fp, need_ink=True)
+        tr_img_reps.append(extract_image_representation(ink))
+        tr_keys.append(tuple(by_pix[hashlib.md5(raw_b).hexdigest()]))
+    for frel in test_files:
+        fp = os.path.join(runs_dir, frel)
+        _, _, ink, raw_b = read_png_binary(fp, need_ink=True)
+        te_img_reps.append(extract_image_representation(ink))
+        te_keys.append(tuple(by_pix[hashlib.md5(raw_b).hexdigest()]))
+
+    payload = {
+        "run_name": rname,
+        "pairs_idx": pairs_idx,
+        "tr_img_reps": tr_img_reps,
+        "te_img_reps": te_img_reps,
+        "tr_keys": tr_keys,
+        "te_keys": te_keys,
+    }
+    _atomic_write_pickle(args.out, payload)
+
+
+def _stage_official_run(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    with open(args.official_img, "rb") as f:
+        oimg = pickle.load(f)
+    with open(args.model, "rb") as f:
+        model_pkg = pickle.load(f)
+
+    alp_to_idx = {a: i for i, a in enumerate(manifest["ev_alphabets"])}
+    needed_alps = sorted({k[0] for k in oimg["tr_keys"]} | {k[0] for k in oimg["te_keys"]})
+    ev_cache = {}
+    for a in needed_alps:
+        p = os.path.join(args.ev_dir, f"ev_{alp_to_idx[a]:02d}.pkl")
+        with open(p, "rb") as f:
+            ev_cache[a] = pickle.load(f)["chars"]
+
+    tr_st_reps = [ev_cache[a][c][d]["rep"] for (a, c, d) in oimg["tr_keys"]]
+    te_st_reps = [ev_cache[a][c][d]["rep"] for (a, c, d) in oimg["te_keys"]]
+    task = (
+        oimg["run_name"],
+        oimg["pairs_idx"],
+        oimg["tr_img_reps"],
+        oimg["te_img_reps"],
+        tr_st_reps,
+        te_st_reps,
+        model_pkg["inv_stds"],
+        model_pkg["model"],
+    )
+    res = _eval_official_run(task)
+    _atomic_write_json(args.out, res)
+
+
+def _stage_export_samples(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    with open(args.model, "rb") as f:
+        model_pkg = pickle.load(f)
+    alp_to_idx = {a: i for i, a in enumerate(manifest["ev_alphabets"])}
+    sample_keys = [tuple(k) for k in manifest["sample_keys"]]
+    needed_alps = sorted({k[0] for k in sample_keys})
+    ev_cache = {}
+    for a in needed_alps:
+        p = os.path.join(args.ev_dir, f"ev_{alp_to_idx[a]:02d}.pkl")
+        with open(p, "rb") as f:
+            ev_cache[a] = pickle.load(f)["chars"]
+    sample_entries = [(k, ev_cache[k[0]][k[1]][k[2]]["rep"]) for k in sample_keys]
+    _atomic_write_text(args.out, _format_samples_sexp(sample_entries, model_pkg["model"]))
+
+
+def _stage_assemble_report(args):
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+    with open(args.model, "rb") as f:
+        model_pkg = pickle.load(f)
+    model = model_pkg["model"]
+
+    ev_stats = []
+    for idx in range(len(manifest["ev_alphabets"])):
+        with open(os.path.join(args.ev_stats_dir, f"ev_{idx:02d}.json")) as f:
+            ev_stats.append(json.load(f))
+
+    within_res = []
+    for idx in range(len(manifest["within_splits"])):
+        with open(os.path.join(args.within_dir, f"run_{idx:02d}.json")) as f:
+            within_res.append(json.load(f))
+
+    off_res = []
+    if args.official_dir and manifest.get("has_official"):
+        for r_idx in range(1, 21):
+            p = os.path.join(args.official_dir, f"run{r_idx:02d}.json")
+            if os.path.exists(p):
+                with open(p) as f:
+                    off_res.append(json.load(f))
+
+    n_ev = sum(s["n_drawings"] for s in ev_stats)
+    total_pairs = sum(s["total_pairs"] for s in ev_stats)
+    raw_agree = sum(s["raw_agree"] for s in ev_stats)
+    weld_agree = sum(s["weld_agree"] for s in ev_stats)
+    weld_pm1 = sum(s["weld_pm1"] for s in ev_stats)
+    mean_raw_s = sum(s["sum_raw_s"] for s in ev_stats) / n_ev
+    mean_weld_s = sum(s["sum_weld_s"] for s in ev_stats) / n_ev
+    mean_arcs = sum(s["sum_arcs"] for s in ev_stats) / n_ev
+    mean_flat = sum(s["sum_bits_flat"] for s in ev_stats) / n_ev
+    mean_bg_rad = sum(s["sum_bits_bg_rad"] for s in ev_stats) / n_ev
+    mean_alpha_adapt = sum(s["sum_bits_alpha_adapt"] for s in ev_stats) / n_ev
+    rad_hit_drawings = sum(s["rad_hit_drawings"] for s in ev_stats)
+    mean_f = lambda xs: sum(xs) / len(xs)
+
+    lines = []
+    def log(msg=""):
+        lines.append(msg)
+
+    log("=== Omniglot Rung 1: Hybrid Topology-Geometry Program Synthesis & Residual MDL ===")
+    log(f"Loaded strokes_background: {model_pkg['n_alphabets']} alphabets, {model_pkg['n_chars']} chars, {model_pkg['n_drawings']} drawings")
+    log(f"Loaded strokes_evaluation: {len(manifest['ev_alphabets'])} alphabets, {manifest['ev_chars_total']} chars, {n_ev} drawings")
+
+    log(f"\n--- A. Topological Invariance Across Human Drawers ({n_ev:,} held-out drawings) ---")
+    log(f"Mean raw pen strokes/drawing: {mean_raw_s:.2f} -> welded C1 curves: {mean_weld_s:.2f} -> smooth arcs: {mean_arcs:.2f}")
+    log(f"Inter-drawer exact count agreement: raw strokes {100.0 * raw_agree / total_pairs:.1f}% -> welded curves {100.0 * weld_agree / total_pairs:.1f}% (within +/-1: {100.0 * weld_pm1 / total_pairs:.1f}%)")
+
+    log(f"\n--- B. Background Vocabulary & Radical Library Learned (strokes_background ONLY, {model_pkg['learn_secs']:.1f}s) ---")
+    log(f"Learned K={len(model['centers'])} motor arc primitives, M={len(model['radicals'])} 2-part spatial radicals")
+    log(f"Empirical motor residual stds (canonical RMS units): chord={model['sigma_chord']:.3f}, sagitta={model['sigma_sag']:.3f}")
+
+    log(f"\n--- C. Held-Out Glyph MDL Compression ({n_ev:,} evaluation drawings, ~1.5px RMS fidelity) ---")
+    log(f"Raw trajectory points on 105x105 grid (omniglot_probe.py):        2566.0 bits/drawing (1.00x)")
+    log(f"Synthesized arc program (K=32 primitives, no radical library):     {mean_flat:6.1f} bits/drawing ({2566.0 / mean_flat:.2f}x vs raw)")
+    log(f"+ Background-learned 64 spatial radicals ({100.0 * rad_hit_drawings / n_ev:.1f}% drawings hit):  {mean_bg_rad:6.1f} bits/drawing")
+    log(f"+ Within-alphabet reflective radical + prior adaptation:          {mean_alpha_adapt:6.1f} bits/drawing")
+
+    log("\n--- D. Within-Alphabet 20-Way One-Shot Classification (80 runs, exact omniglot_probe.py split) ---")
+    log(f"   0. Discrete RDP compass chain code (omniglot_probe.py)        62.3% error")
+    for key in sorted(within_res[0].keys()):
+        err = 100.0 * mean_f([r[key] for r in within_res])
+        log(f"   {key:<60s} {err:5.2f}% error")
+
+    if off_res:
+        log("\n--- E. Lake et al. (2015) Science Official 20-Run Split (`all_runs`, 400 20-way trials) ---")
+        log("   Published references (from images): BPL 3.3% | Human 4.5% | BPL-no-lib ~13.0% | ConvNet 13.5% | MHD 38.8% (verified 38.75%)")
+        for key in off_res[0].keys():
+            err = 100.0 * mean_f([r[key] for r in off_res])
+            log(f"   {key:<66s} {err:5.2f}% error")
+
+    if args.samples_path:
+        log(f"\nExported sample v2 S-expression glyph programs to {args.samples_path}")
+
+    text = "\n".join(lines) + "\n"
+    _atomic_write_text(args.out, text)
+    if not args.quiet:
+        sys.stdout.write(text)
+        sys.stdout.flush()
+
+
+def _run_stage_cli(argv):
+    parser = argparse.ArgumentParser(prog="omniglot_rung1.py")
+    parser.add_argument("--stage", required=True, choices=[
+        "manifest", "parse-bg", "parse-ev", "train-model", "ev-stats",
+        "within-run", "png-hash", "merge-png-hashes", "official-img",
+        "official-run", "export-samples", "assemble-report",
+    ])
+    parser.add_argument("--omni-dir")
+    parser.add_argument("--manifest")
+    parser.add_argument("--idx", type=int)
+    parser.add_argument("--run-idx", type=int)
+    parser.add_argument("--bg-dir")
+    parser.add_argument("--ev-dir")
+    parser.add_argument("--ev-file")
+    parser.add_argument("--ev-stats-dir")
+    parser.add_argument("--within-dir")
+    parser.add_argument("--official-dir")
+    parser.add_argument("--official-img")
+    parser.add_argument("--in-dir")
+    parser.add_argument("--png-hashes")
+    parser.add_argument("--model")
+    parser.add_argument("--samples-path")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--quiet", action="store_true")
+    args = parser.parse_args(argv)
+
+    dispatch = {
+        "manifest": _stage_manifest,
+        "parse-bg": _stage_parse_bg,
+        "parse-ev": _stage_parse_ev,
+        "train-model": _stage_train_model,
+        "ev-stats": _stage_ev_stats,
+        "within-run": _stage_within_run,
+        "png-hash": _stage_png_hash,
+        "merge-png-hashes": _stage_merge_png_hashes,
+        "official-img": _stage_official_img,
+        "official-run": _stage_official_run,
+        "export-samples": _stage_export_samples,
+        "assemble-report": _stage_assemble_report,
+    }
+    dispatch[args.stage](args)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--stage":
+        _run_stage_cli(sys.argv[1:])
+        return
+
     t0 = time.time()
     omni_dir = sys.argv[1]
     out_report = sys.argv[2]
     sexp_out = sys.argv[3] if len(sys.argv) > 3 else None
+    workers = int(os.environ.get("OMNIGLOT_JOBS", min(os.cpu_count() or 8, 32)))
 
     bg_dir = os.path.join(omni_dir, "strokes_background")
     ev_dir = os.path.join(omni_dir, "strokes_evaluation")
@@ -1038,9 +1701,9 @@ def main():
     log(f"Loaded strokes_background: {len(bg_data)} alphabets, {sum(len(v) for v in bg_data.values())} chars, {len(bg_items)} drawings")
     log(f"Loaded strokes_evaluation: {len(ev_data)} alphabets, {sum(len(v) for v in ev_data.values())} chars, {len(ev_items)} drawings")
 
-    # Parallel feature & arc extraction across 8 workers
-    chunk = 800
-    with Pool(8) as pool:
+    # Parallel feature & arc extraction across available cores
+    chunk = max(1, min(800, len(bg_items) // max(1, workers * 2)))
+    with Pool(workers) as pool:
         bg_batches = pool.map(_extract_batch, [bg_items[i:i + chunk] for i in range(0, len(bg_items), chunk)])
         ev_batches = pool.map(_extract_batch, [ev_items[i:i + chunk] for i in range(0, len(ev_items), chunk)])
 
@@ -1100,7 +1763,6 @@ def main():
 
     for a in sorted(ev_data):
         alpha_reps = [ev_map[(a, c, d)] for c in ev_data[a] for d in ev_data[a][c]]
-        alpha_model = learn_background_model(alpha_reps)
         # Keep model's fixed background centers so only alphabet radical frequencies adapt, plus header cost
         pair_cnt = Counter()
         parsed_a = []
@@ -1158,7 +1820,7 @@ def main():
             te_cl = [cloud_64(ev_data[a][c][d_test]) for c in twenty]
             within_tasks.append((twenty, tr_reps, te_reps, tr_cl, te_cl, inv_stds, model))
 
-    with Pool(8) as pool:
+    with Pool(workers) as pool:
         within_res = pool.map(_eval_within_alphabet_run, within_tasks)
 
     log("\n--- D. Within-Alphabet 20-Way One-Shot Classification (80 runs, exact omniglot_probe.py split) ---")
@@ -1170,8 +1832,8 @@ def main():
     # --- E. Official Lake et al. (2015) Science 20-Run Benchmark (`all_runs`, 400 queries) ---
     if os.path.isdir(runs_dir) and os.path.isdir(im_ev_dir):
         all_pngs = glob.glob(os.path.join(im_ev_dir, "**", "*.png"), recursive=True)
-        pchunk = 1700
-        with Pool(8) as pool:
+        pchunk = max(1, len(all_pngs) // max(1, workers * 2))
+        with Pool(workers) as pool:
             hbatches = pool.map(
                 _png_hash_worker,
                 [(all_pngs[i:i + pchunk], im_ev_dir) for i in range(0, len(all_pngs), pchunk)],
@@ -1204,7 +1866,7 @@ def main():
                 te_st_reps.append(ev_map[key])
             official_tasks.append((rname, pairs_idx, tr_img_reps, te_img_reps, tr_st_reps, te_st_reps, inv_stds, model))
 
-        with Pool(8) as pool:
+        with Pool(workers) as pool:
             off_res = pool.map(_eval_official_run, official_tasks)
 
         log("\n--- E. Lake et al. (2015) Science Official 20-Run Split (`all_runs`, 400 20-way trials) ---")
@@ -1215,32 +1877,13 @@ def main():
 
     # Optional: export 16 sample synthesized glyph S-expressions for `v2/` verification
     if sexp_out:
-        with open(sexp_out, "w") as sf:
-            sf.write(";;; Sample synthesized Omniglot glyph programs & learned background radicals.\n")
-            for ridx, (p1, p2, (rkind, rx, ry)) in enumerate(model["radicals"][:16]):
-                sf.write(f"(:radical rad_{ridx:02d} :prim1 {p1} :prim2 {p2} :rel :{rkind} :dx {rx} :dy {ry})\n")
-            sample_keys = sorted(ev_map.keys())[::800][:16]
-            for (alp, ch, dr) in sample_keys:
-                rep = ev_map[(alp, ch, dr)]
-                cx, cy, sc = rep["frame"]
-                arc_forms = []
-                for a in rep["arcs"]:
-                    pid, (rdx, rdy, rsx, rsy) = quantize_arc(a, model["centers"])
-                    arc_forms.append(
-                        f"(arc {pid} {int(round(a[0]*16))} {int(round(a[1]*16))} "
-                        f"{int(round(rdx*16))} {int(round(rdy*16))} {int(round(rsx*16))} {int(round(rsy*16))})"
-                    )
-                sf.write(
-                    f"(:glyph \"{alp}/{ch}/d{dr:02d}\" :scale {int(round(sc))} "
-                    f":bits-flat {drawing_mdl_bits(rep, model, False):.1f} "
-                    f":bits-rad {drawing_mdl_bits(rep, model, True):.1f} "
-                    f":program ({' '.join(arc_forms)}))\n"
-                )
+        sample_keys = sorted(ev_map.keys())[::800][:16]
+        sample_entries = [(k, ev_map[k]) for k in sample_keys]
+        _atomic_write_text(sexp_out, _format_samples_sexp(sample_entries, model))
         log(f"\nExported sample v2 S-expression glyph programs to {sexp_out}")
 
     log(f"\nTotal Omniglot Rung 1 wall time: {time.time() - t0:.1f}s")
-    with open(out_report, "w") as out:
-        out.write("\n".join(lines) + "\n")
+    _atomic_write_text(out_report, "\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

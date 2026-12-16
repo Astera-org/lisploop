@@ -22,8 +22,9 @@ benchmark harness, and Omniglot Rung 1 synthesis pipeline behind `docs/reflectio
 | `1darc_to_sexp.py` | Converts all 900 tasks (18 families $\times$ 50 tasks) of `khalil-research/1D-ARC` to `v2` task forms (`(:seq :int) -> (:seq :int)`). |
 | `sygus_to_sexp.py` | Converts 109 real PBE-Strings / FlashFill `.sl` benchmarks from `ellisk42/ec/data/sygus` into ASCII `(:seq :int)` tasks with zero string primitives or constant hints. |
 | `learn_guarded_lib.py` | Zero-leakage closed-subterm miner for 2-fold cross-validation (`even` $\leftrightarrow$ `odd`), inferring cheap base-value structural guards (`:scalar`, `:subseq`, `:same-len`, `:any`). |
-| `omniglot_rung1.py` | Pure-stdlib Python Omniglot Rung 1 pipeline: trains $K=32$ motor-arc primitives, topological pen-lift welding, and $M=64$ 2-part spatial radicals strictly on `strokes_background` (19,280 drawings), then evaluates compression and 20-way 1-shot classification on `strokes_evaluation` (13,180 drawings) and Lake et al.'s official `all_runs` (both raw PNG images and strokes). |
+| `omniglot_rung1.py` | Pure-stdlib Python Omniglot Rung 1 pipeline: trains $K=32$ motor-arc primitives, topological pen-lift welding, and $M=64$ 2-part spatial radicals strictly on `strokes_background` (19,280 drawings), then evaluates compression and 20-way 1-shot classification on `strokes_evaluation` (13,180 drawings) and Lake et al.'s official `all_runs` (both raw PNG images and strokes). Supports both standalone execution and `--stage` subcommands driven by `Makefile`. |
 | `omniglot_v2_verify.lisp` | Loads exported Omniglot quadratic-arc and 2-part radical programs directly into `k1/v2`, verifying bit-identical rendering (`16/16`) and `term-bits` compression (`174.3 -> 140.8` bits). |
+| `Makefile` | Out-of-tree parallel Make build (`-j $(nproc)`) for Omniglot Rung 1 & `v2/` verification, caching intermediate parsed strokes, learned background model, PNG hashes, and per-run results under `BUILD_DIR` (default `~/.cache/lisploop/omniglot`) for fast hot-starts. |
 | `run.sh` | End-to-end driver reproducing Waves 1--3 (`symbolic`) and Omniglot Rung 1 (`omniglot`). |
 
 ## How to run
@@ -36,6 +37,11 @@ bash docs/reflection_datasets/rebuild.sh /tmp/rds_work
 bash docs/reflection_datasets/run.sh /tmp/rds_work /path/to/extdata all
 bash docs/reflection_datasets/run.sh /tmp/rds_work /path/to/extdata symbolic
 bash docs/reflection_datasets/run.sh /tmp/rds_work /tmp/rds_work/data omniglot
+
+# 3. Or run Omniglot directly via Make (parallel across nproc, intermediates cached out-of-tree):
+make omniglot                 # full report + samples + v2 verification
+make omniglot-verify          # fast path: model + samples + v2 verification only
+make omniglot-clean           # remove out-of-tree BUILD_DIR (~/.cache/lisploop/omniglot)
 ```
 
 ## Summary of verified runs
