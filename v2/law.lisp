@@ -213,7 +213,7 @@ fibre DEPENDENCY to 1.0."
          (pick (lambda (col) (map 'simple-vector (lambda (r) (svref col r)) reps)))
          (zvars (loop for k below (length in-terms)
                       collect (var (intern (format nil "Z~d" k) '#:lisploop2) :int)))
-         (slib (non-replay-library-names))
+         (slib (first-order-library-names))
          (sub (let ((*library* slib))
                 (make-problem :label "dual-fiber" :space (make-space ngroups :name :dual-groups)
                               :leaves (mapcar (lambda (zv ic) (cons zv (funcall pick ic))) zvars in-elems)

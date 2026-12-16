@@ -364,10 +364,10 @@ determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md sec
           (values :prefix (app 'length cvar) psub
                   (reindex back ucol) (reindex back kcol) (reindex back ccol) (reindex back lc)))))))
 
-(defun non-replay-library-names ()
+(defun first-order-library-names ()
   (remove-if (lambda (nm)
                (let ((e (gethash nm (kernel-library-entries *kernel*))))
-                 (and e (member (entry-origin e) '(:replay :hof)))))
+                 (and e (eq :hof (entry-origin e)))))
              *library*))
 
 (defun synth-qsolver-elem (name pos-sp leaves ue ledger)
@@ -379,7 +379,7 @@ determined on prefixes 0..|c|-1 where |u| >= |c| (:PREFIX) (claim_c_audit.md sec
                                   (and (in-scope-p d) (<= (length (opdef-args d)) 2)
                                        (member (type-kind (opdef-res d)) '(:int :bool))))
                                 (gethash nm (kernel-opdefs *kernel*))))
-                        (non-replay-library-names))))
+                        (first-order-library-names))))
           (and lib-ops
                (synth-one-col pos-sp (append core lib-ops) leaves ue :int 7 ledger
                               (if (op-reflected-p name) 60000 800000)))))))
@@ -807,7 +807,7 @@ f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early
                                                        :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))))))))
 
 (defun build-sym-catalog (ledger)
-  (let* ((lib-names (non-replay-library-names))
+  (let* ((lib-names (first-order-library-names))
          (kr-classes (make-hash-table :test 'eq))
          (base-solvers (ensure-base-int-solvers))
          (lib-solvers (and lib-names (audit-library-law-solvers lib-names kr-classes ledger)))
@@ -827,5 +827,5 @@ f(OP1(a, b)) = OP2(f(a), f(b)) for OP2 in OPS2 via store REINDEX and 1-row early
 
 (defun scope-sym-catalog ()
   (or *active-sym-catalog*
-      (cached-kernel-memo (list :sym-catalog (version-alist *grammar*) (version-alist (non-replay-library-names)))
+      (cached-kernel-memo (list :sym-catalog (version-alist *grammar*) (version-alist (first-order-library-names)))
                           #'build-sym-catalog)))

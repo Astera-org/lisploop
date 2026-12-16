@@ -145,7 +145,7 @@
                                    :returns (getf spec :returns) :program (getf spec :program)
                                    :origin (getf spec :origin) :evidence (getf spec :evidence)
                                    :note (or (getf spec :note) :reflected) :guard (getf spec :guard))))
-       (setf *use-replay* t *use-hof-routes* t *use-scope-guards* t
+       (setf *use-hof-routes* t *use-scope-guards* t
              *use-route-policy* t *use-scope-order* t)))))
 
 (defun arc-run-worker ()
@@ -284,8 +284,7 @@
                           (*kernel* (fresh-kernel))
                           (*library* '()))
                      (multiple-value-bind (entries hofs pol lcells)
-                         (reflect-record merged :min-tasks 2 :replay-min-tasks 1
-                                                :synthesize-guards t :install t :clear t)
+                         (reflect-record merged :min-tasks 2 :synthesize-guards t :install t :clear t)
                        (declare (ignore hofs))
                        (incf tot-lcells lcells)
                        (let ((al '()))

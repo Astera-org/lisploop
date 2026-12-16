@@ -60,16 +60,13 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
 ;;; is marked, and a bank takes it only while its name is in the library. Without the mark, a
 ;;; search saw the functions that an earlier search in the same process had defined.
 (defvar *library* '() "Names of the library functions in scope, oldest first.")
-(defvar *use-replay* t
-  "When true, 1-task whole-solution (:ORIGIN :REPLAY) entries in *LIBRARY* remain in scope; binding NIL
-isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_biology.md §4.1-§4.2).")
 
 (defstruct entry
   name
   params      ; list of (name type)
   returns     ; the result type
   program     ; the defining term, as written
-  origin      ; :found for a function that a search returned (:landmark, :replay for reflected entries)
+  origin      ; :found for a function that a search returned (:landmark, :hof for reflected entries)
   work        ; the cells the search spent
   evidence    ; the bits by which the program beat the best description without it
   note        ; anything the maker of the entry wants kept with it, such as a held-out score
@@ -111,8 +108,8 @@ parsed again on first use in that kernel."
 
 (defun definition-enabled-p (def)
   "True when DEF may be used by itself: it is current, and if it is a library definition its name
-is in *LIBRARY*, it is the definition its entry holds, the library names it closes over are in
-*LIBRARY*, and it is not a replay entry while *USE-REPLAY* is off."
+is in *LIBRARY*, it is the definition its entry holds, and the library names it closes over are in
+*LIBRARY*."
   (let ((name (opdef-name def)))
     (and (current-definition-p def)
          (or (not (opdef-library def))
@@ -120,8 +117,7 @@ is in *LIBRARY*, it is the definition its entry holds, the library names it clos
                   (let ((entry (gethash name (kernel-library-entries *kernel*))))
                     (or (null entry)
                         (and (eq def (entry-definition entry))
-                             (subsetp (entry-deps entry) *library*)
-                             (or *use-replay* (not (eq :replay (entry-origin entry))))))))))))
+                             (subsetp (entry-deps entry) *library*)))))))))
 
 (defun in-scope-p (def)
   "True when DEF may be applied now: it is enabled, and so is every definition it closes over."

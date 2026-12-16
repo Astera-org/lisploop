@@ -2,17 +2,16 @@
 
 ;;; Gate X7 unit and contract tests (docs/plan_v2c.md §7.2 step 1, §7.4, §10 Risk 5, §11.2 X7;
 ;;; docs/claim_c_phase3_4_second_audit.md §§2.2 S5, 4.3, 8.2, 10 D5/D9):
-;;;   1. Explicit Step-1 solution replay (:REPLAY), parameter-name invariance, out-of-scope safety,
-;;;      and decoupling of CHART-ROUTE exact-target shortcuts when *USE-REPLAY* is NIL
+;;;   1. Two-part MDL multi-task *LIBRARY* reflection (:FOUND / :LANDMARK), parameter-name invariance,
+;;;      and transitive out-of-scope dependency safety
 ;;;   2. Canonical row-order-invariant Problem Memo (:MEMO) across branches, permuted spaces,
 ;;;      HOLD-BACK subspace reuse, and tasks, without poisoning on budget-cut partial searches
 ;;;   3. Derivation-space counts (:NAME-COUNTS -> *PRICE-BY-NAMES* :USE, ORDER-LIBRARY-BY-COUNTS,
 ;;;      and orthogonal *USE-SCOPE-ORDER* / *USE-ROUTE-POLICY* ablations)
-;;;   4. Minton per-item utility accounting (SAVED - SPENT) and automatic eviction of negative-ROI
-;;;      readings while retaining positive-ROI items
+;;;   4. Stage 3 self-referential scope guards and counterfactual leave-one-out vetting
 ;;;   5. 2-mode Kraft evidence-margin guard on ahead-of-size macro conditionals (no <8 row cutoff).
 
-(deftest test-x7-step1-replay-and-chart-decoupling
+(deftest test-x7-multi-task-reflection-and-scope-safety
   (with-fresh-library
     (define-function 'x7-inc '(s) (list (seq-of :int))
       '(tabulate (length s) (lambda (i) (+ (at s i) 1))))
@@ -26,48 +25,57 @@
       '(tabulate (length s) (lambda (i) (- 0 (at s i)))))
     (define-function 'x7-sq '(s) (list (seq-of :int))
       '(tabulate (length s) (lambda (i) (* (at s i) (at s i)))))
-    (let* ((lib '(x7-dec x7-neg x7-sq x7-inc x7-rev x7-dbl))
+    (define-function 'x7-hash '(s) (list (seq-of :int))
+      '(fold 0 (lambda (a x) (+ (* a 3) x)) s))
+    (let* ((lib '(x7-dec x7-neg x7-sq x7-hash x7-inc x7-rev x7-dbl))
+           (*grammar* '(+ - *))
+           (*constants* '((:int 0 1 2)))
            (*library* (copy-list lib))
            (*record* (make-record))
            (train-in '((1 2 3) (-2 0 4 5) (7 -1) (0 3 -3 2) (4 1 8) (-5 2 0 1) (2 -4 6) (3 1 -2)))
            (test-in  '((3 0 -4 2) (9 1) (-1 -2 5) (6 4 2 0) (2 -3 7) (0 8 1 -5) (5 -1 2) (-3 4 0)))
-           (fn (lambda (xs) (mapcar #'- (reverse (mapcar (lambda (x) (* 2 (1+ x))) xs)))))
-           (task-a (read-task 'x7-train '((xs (:seq :int))) '(:seq :int)
-                              (loop for s in train-in collect (list (list s) (funcall fn s)))))
-           (task-b (read-task 'x7-test '((arr (:seq :int))) '(:seq :int)
-                              (loop for s in test-in collect (list (list s) (funcall fn s))))))
-      ;; 1. Cold solve on TASK-A records the 4-operator composition in *RECORD*
-      (let ((cold-b (let ((*record* nil)) (solve-task task-b :budget 5000000)))
-            (out-a (solve-task task-a :budget 5000000)))
-        (check-equal :solved (outcome-status out-a))
+           (sub-fn (lambda (xs)
+                     (reduce (lambda (a x) (+ (* a 3) x))
+                             (mapcar (lambda (y) (* y y))
+                                     (reverse (mapcar (lambda (x) (* 2 (1+ x))) xs)))
+                             :initial-value 0)))
+           (task-a1 (read-task 'x7-tr1 '((xs (:seq :int))) :int
+                               (loop for s in train-in collect (list (list s) (funcall sub-fn s)))))
+           (task-a2 (read-task 'x7-tr2 '((ys (:seq :int))) :int
+                               (loop for s in train-in collect (list (list s) (+ (funcall sub-fn s) 1)))))
+           (task-a3 (read-task 'x7-tr3 '((zs (:seq :int))) :int
+                               (loop for s in train-in collect (list (list s) (- (funcall sub-fn s) 1)))))
+           (task-b  (read-task 'x7-test '((arr (:seq :int))) :int
+                               (loop for s in test-in
+                                     collect (list (list s) (let ((v (funcall sub-fn s))) (+ (* v 2) 1)))))))
+      ;; 1. Cold solves on 3 related tasks share the 6-node scalar subterm (support=3, size=6 -> MDL gain +2 > 0)
+      (let ((cold-b (let ((*record* nil) (*use-decode* nil) (*use-inverses* nil))
+                      (solve-task task-b :budget 5000000))))
         (check-equal :solved (outcome-status cold-b))
-        (multiple-value-bind (entries skeletons policy learn-cells)
-            (reflect-record *record*)
-          (declare (ignore skeletons policy))
+        (dolist (tk (list task-a1 task-a2 task-a3))
+          (check-equal :solved (outcome-status (solve-task tk :budget 5000000))))
+        (multiple-value-bind (entries hofs policy learn-cells)
+            (reflect-record *record* :synthesize-guards nil)
+          (declare (ignore hofs policy))
           (check (plusp learn-cells))
-          (check (some (lambda (e) (eq :replay (entry-origin e))) entries)))
-        ;; 2. Replay through compiled *LIBRARY* (Stage 1, §4.2) solves TASK-B at level 2
-        (let* ((rep-rec (make-record))
-               (*record* rep-rec)
-               (*use-replay* t)
+          (check (some (lambda (e) (eq :found (entry-origin e))) entries)))
+        ;; 2. Composable reflected *LIBRARY* entry solves novel (+ (* (REF_0 ARR) 2) 1) >10x faster!
+        (let* ((*record* nil)
+               (*use-decode* nil)
+               (*use-inverses* nil)
                (*use-hof-routes* nil)
                (*use-route-policy* nil)
                (*use-scope-order* nil)
                (warm-b (solve-task task-b :budget 5000000)))
           (check-equal :solved (outcome-status warm-b))
-          (check-equal #(-12 4 -8) (run-on (outcome-program warm-b) task-b #(3 -3 5)))
+          (check-equal (let ((v (funcall sub-fn '(3 -3 5)))) (+ (* v 2) 1))
+                       (run-on (outcome-program warm-b) task-b #(3 -3 5)))
           (check (< (* 10 (outcome-work warm-b)) (outcome-work cold-b))))
-        ;; 3. Out-of-scope safety: removing X7-DBL from *LIBRARY* disables replay entries calling X7-DBL
-        (let* ((rep-names (remove-if-not (lambda (nm)
-                                           (let ((e (gethash nm (kernel-library-entries *kernel*))))
-                                             (and e (eq :replay (entry-origin e)))))
-                                         *library*))
-               (*library* (append '(x7-dec x7-neg x7-sq x7-inc x7-rev) rep-names)))
-          (check (null (op-instances rep-names (list (seq-of :int)))))
-          ;; And *USE-REPLAY* NIL disables :ORIGIN :REPLAY entries even when all dependencies are present
-          (let ((*library* (append '(x7-dec x7-neg x7-sq x7-inc x7-rev x7-dbl) rep-names))
-                (*use-replay* nil))
-            (check (null (op-instances rep-names (list (seq-of :int)))))))))))
+        ;; 3. Out-of-scope safety: removing X7-DBL from *LIBRARY* disables reflected entries calling X7-DBL
+        (let* ((ref-names (remove-if (lambda (nm) (member nm lib :test #'eq)) *library*))
+               (*library* (append '(x7-dec x7-neg x7-sq x7-hash x7-inc x7-rev) ref-names)))
+          (check ref-names)
+          (check (null (op-instances ref-names (list (seq-of :int))))))))))
 
 (deftest test-x7-problem-memo-across-branches-holdback-and-tasks
   (with-fresh-library

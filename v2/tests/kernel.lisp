@@ -114,56 +114,17 @@ the program as it is written, the cells of search, and the notes."
       (check-equal :solved (at-size 5))
       (check (zerop (ledger-count (kernel-last-ledger *kernel*) :enumerate))))))
 
-(deftest test-replay-is-a-complete-answer
-  ;; A replay entry answers a whole task and is never an operator of the grammar. Whether
-  ;; candidates are compared early or after they are stored changes when a term is compared, and
-  ;; must not change which terms may be built (weekend-second-audit.md section 9.2).
-  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*grammar* '(+)) (*constants* nil)
-         (*use-evidence* nil) (*use-decode* nil) (*use-projection* nil) (*max-size* 6)
-         (*use-problem-memo* nil) (*use-replay* t))
-    (define-entry (make-entry :name 'increment-k :params '((x :int)) :returns :int
-                              :origin :replay :program '(+ x 1)))
-    (flet ((attempt (f)
-             (let ((task (read-task 'step '((x :int)) :int
-                                    (loop for x from -8 to 8 collect (list (list x) (funcall f x))))))
-               (solve-task task :budget 100000))))
-      (dolist (*use-early-comparison* '(nil t))
-        (check-equal '(increment-k x) (term->sexp (outcome-program (attempt #'1+))))
-        (dolist (f (list (lambda (x) (1+ (* 2 x))) (lambda (x) (* 2 (1+ x)))))
-          (check-equal :unsolved (outcome-status (attempt f))))))))
-
-(deftest test-no-bank-builds-on-a-replay-entry
-  ;; A replay entry is a production in no bank (weekend-second-audit.md section 9.2 on branch
-  ;; weekend-astra; DIRECT-REPLAY-P in synth.lisp). At 2e896cd the bank's filter left one out only
-  ;; when the bank's problem had a target, so a bank made for a problem without one enumerated
-  ;; terms over replay entries. In the replay arms of gate X7 on 1D-ARC that cost three tasks
-  ;; their rival: the rows did not decide between two programs, cold search said so, and with
-  ;; replay entries in scope the same program was reported as decided (v2/README.md, the
-  ;; paragraph on the repairs of 14 December).
-  (let* ((*kernel* (fresh-kernel)) (*library* nil) (*use-replay* t)
-         (*search* (make-search-state)))
-    (define-entry (make-entry :name 'increment-k :params '((x :int)) :returns :int
-                              :origin :replay :program '(+ x 1)))
-    (let ((op (first (op-instances '(increment-k) '(:int)))))
-      (check op)
-      (dolist (target (list nil #(2 3 4)))
-        ;; The bare constructor, as MAKE-CLIQUE-BANK uses it: a bank for a space and its leaves.
-        (let* ((p (%make-problem :label "probe" :space (make-space 3) :type :int :target target
-                                 :leaves (list (cons (var 'x :int) #(1 2 3)))))
-               (bank (ensure-bank p)))
-          (check (funcall (bank-skip-candidate bank) op '())))))))
-
 (deftest test-transitive-library-scope
   ;; Scope follows the definitions a compiled function closes over, all the way down: TOP-K calls
-  ;; MIDDLE-K, which calls BASE-K. Without BASE-K in the library, or with replay entries off,
-  ;; neither caller is offered. When BASE-K is defined again the callers still compute with the
-  ;; old one, so they are out of scope, they have no AST to read, and a certificate about a term
-  ;; built on them has lapsed (weekend-second-audit.md section 9.2).
+  ;; MIDDLE-K, which calls BASE-K. Without BASE-K in the library, neither caller is offered.
+  ;; When BASE-K is defined again the callers still compute with the old one, so they are out of
+  ;; scope, they have no AST to read, and a certificate about a term built on them has lapsed
+  ;; (weekend-second-audit.md section 9.2).
   (let ((*kernel* (fresh-kernel)) (*library* nil))
     (flet ((install (name program &optional (origin :found))
              (define-entry (make-entry :name name :params '((x :int)) :returns :int
                                        :program program :origin origin))))
-      (install 'base-k '(+ x 1) :replay)
+      (install 'base-k '(+ x 1))
       (install 'middle-k '(+ (base-k x) 1))
       (install 'top-k '(middle-k (middle-k x)))
       (let* ((old (app 'top-k (var 'x :int))) (proof (attest :certified :axiom old)))
@@ -171,9 +132,7 @@ the program as it is written, the cells of search, and the notes."
         (check (licenses-elimination-p proof))
         (let ((*library* '(middle-k top-k)))
           (check (null (active-library)))
-          (check (null (op-instances '(top-k) '(:int)))))
-        (let ((*use-replay* nil))
-          (check (null (active-library)))
+          (check (null (op-instances '(top-k) '(:int))))
           (check (null (instantiate-by-leaves '(top-k %m0) (list (var 'x :int)) :int))))
         (install 'base-k '(- x 1))
         (check-equal '(base-k) (active-library))

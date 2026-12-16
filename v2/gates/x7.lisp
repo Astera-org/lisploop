@@ -11,7 +11,7 @@
 ;;; (leave-family-out) or cross-stage splits, Pass-1 reserve completeness, and zero domain ASTs:
 ;;;
 ;;;   Suites:
-;;;     replay      positive-control cohort (12 train -> 12 fresh-draw/permuted test tasks, 51 ops)
+;;;     replay      positive-control cohort for :memo (12 train -> 12 permuted/fresh test tasks, 51 ops)
 ;;;     lifted      multi-route 51-operator lifted battery (120 tasks, 12 families, 6-fold LFO)
 ;;;     eclist      DreamCoder's 217 list tasks (56 families, 6-fold LFO, *library* = '())
 ;;;     lf250       List Function 250 (250 distinct functions, 5-fold holdout, *library* = '())
@@ -20,18 +20,18 @@
 ;;;   Ablation Arms (including §4.1 4-column discipline: cold-p4, placebo, struct-noreplay, full):
 ;;;     0. Controls:        cold-p1 (prior=1), cold-p4 (cold floor, prior=4),
 ;;;                         placebo (unlearned placeholder ops + shuffled library + random task-hash gate)
-;;;     1. Memo & Replay:   memo, replay, replay+memo
+;;;     1. Problem Memo:    memo
 ;;;     2. Derivation Cnts: op-order, name-price, route-policy, counts-all
-;;;     3. Unified Library: struct-noreplay (Stages 1-3 ex-replay), full-noguard (Stages 1-2 + replay/memo,
-;;;                         guards off), full (Stages 1-3 + replay/memo + policy),
+;;;     3. Unified Library: struct-noreplay (Stages 1-3 ex-memo), full-noguard (Stages 1-2 + memo,
+;;;                         guards off), full (Stages 1-3 + memo + policy),
 ;;;                         wake / full+wake (Stage 4 coarse macrostate fibers)
 ;;;
-;;;   Verdict, on the :FULL arm alone: no defect in any arm; on `replay`, the :REPLAY and :MEMO
-;;;   controls each spend fewer cells than cold-p4; on every other suite selected, :FULL is sound
-;;;   on no fewer tasks than cold-p4; and on at least one of them it spends fewer cells or has a
-;;;   speed-up above 1.05 on the tasks sound both ways. A run that leaves out the `replay` suite,
-;;;   either control, or the :FULL arm of a selected suite has not put the criteria to the test:
-;;;   it prints "incomplete" and exits with code 2. Exit code 0 is "passed", 1 is "FAILED".
+;;;   Verdict, on the :FULL arm alone: no defect in any arm; on `replay`, the :MEMO control spends
+;;;   fewer cells than cold-p4; on every other suite selected, :FULL is sound on no fewer tasks
+;;;   than cold-p4; and on at least one of them it spends fewer cells or has a speed-up above 1.05
+;;;   on the tasks sound both ways. A run that leaves out the `replay` suite, the :MEMO control, or
+;;;   the :FULL arm of a selected suite has not put the criteria to the test: it prints
+;;;   "incomplete" and exits with code 2. Exit code 0 is "passed", 1 is "FAILED".
 
 (defparameter cl-user::*x7-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
@@ -344,37 +344,28 @@ Learning + Search cell accounting charges each ablated mechanism its exact learn
   (let ((*kernel* (fresh-kernel))
         (*library* (copy-list lib-names))
         (ledger (make-ledger))
-        (cache (make-hash-table :test 'equal))
         (empty (make-hash-table :test 'equal)))
     (ecase arm
       ((:memo :wake)
        (values '() empty 0))
       (:placebo
        (values (x7-placebo-entry-specs) empty 0))
-      ((:replay :replay+memo)
-       (let ((reps (reflect-library-entries rec :min-tasks 999999 :max-entries 0 :max-hof 0
-                                                :replay-min-tasks 1 :max-replay 32
-                                                :ledger ledger :probe-cache cache)))
-         (values reps empty (+ (record-work rec) (ledger-total ledger)))))
       ((:op-order :name-price :route-policy :counts-all)
        (let ((pol (reflect-policy rec :ledger ledger)))
          (values '() pol (+ (record-work rec) (ledger-total ledger)))))
       (:struct-noreplay
        (multiple-value-bind (entries hofs pol lcells)
-           (reflect-record rec :min-tasks 2 :replay-min-tasks nil :max-replay 0
-                               :synthesize-guards t :install t :clear t)
+           (reflect-record rec :min-tasks 2 :synthesize-guards t :install t :clear t)
          (declare (ignore hofs))
          (values entries pol lcells)))
       ((:full-noguard :full-nominton)
        (multiple-value-bind (entries hofs pol lcells)
-           (reflect-record rec :min-tasks 2 :replay-min-tasks 1
-                               :synthesize-guards nil :install t :clear t)
+           (reflect-record rec :min-tasks 2 :synthesize-guards nil :install t :clear t)
          (declare (ignore hofs))
          (values entries pol lcells)))
       ((:full :full-nosym :full+wake :full+laws :full+dual :full+clique :full+sym)
        (multiple-value-bind (entries hofs pol lcells)
-           (reflect-record rec :min-tasks 2 :replay-min-tasks 1
-                               :synthesize-guards t :install t :clear t)
+           (reflect-record rec :min-tasks 2 :synthesize-guards t :install t :clear t)
          (declare (ignore hofs))
          (values entries pol lcells))))))
 
@@ -493,8 +484,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
   "Bind the orthogonal ablation switches for ARM and invoke THUNK."
   (let* ((full-p (x7-full-like-arm-p arm))
          (*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
-         (*use-replay*       (or full-p (and (member arm '(:replay :replay+memo :full-noguard :full-nominton)) t)))
-         (*use-problem-memo* (or full-p (and (member arm '(:memo :replay+memo :full-noguard :full-nominton)) t)))
+         (*use-problem-memo* (or full-p (and (member arm '(:memo :full-noguard :full-nominton)) t)))
          (*use-scope-order*  (or full-p (and (member arm '(:op-order :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
          (*price-by-names*   (and (eq arm :name-price) :use))
          (*use-route-policy* (or full-p (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
@@ -571,7 +561,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
         (let* ((*vocabulary* (when (and (member arm '(:wake :full+wake)) *library*)
                                (build-vocabulary *library*)))
                (vcells (if *vocabulary* (vocabulary-cells *vocabulary*) 0))
-               (has-new-ops (some (lambda (e) (not (eq :replay (entry-origin e)))) loaded-entries)))
+               (has-new-ops (not (null loaded-entries))))
           (x7-call-with-arm
            arm
            (lambda ()
@@ -691,7 +681,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
         (*library* '()))
     (multiple-value-bind (lc tm entries) (x7-load-snapshot snap-file)
       (declare (ignore lc tm))
-      (let ((lms (remove-if (lambda (e) (member (entry-origin e) '(:replay :hof))) entries)))
+      (let ((lms (remove :hof entries :key #'entry-origin)))
         (when lms
           (format t "Stage-3 :PROBLEMS scope guards (~d Stage-1 landmarks):" (length lms))
           (dolist (pair (list (cons "1D-ARC" arc-forms)
@@ -713,7 +703,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
 ;;; --- Suite runner & ablation table printer ---
 
 (defparameter *x7-default-arms*
-  '(:cold-p1 :cold-p4 :placebo :memo :replay :replay+memo :op-order :name-price :route-policy
+  '(:cold-p1 :cold-p4 :placebo :memo :op-order :name-price :route-policy
     :counts-all :struct-noreplay :full-noguard :full))
 
 (defun x7-run-cold-pass (suite workdir jobs prior &key capture stage1 quick every)
@@ -834,7 +824,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                      (multiple-value-bind (entries pol lcells)
                          (x7-reflect-for-arm arm merged lib-names)
                        (let* ((use-memo (and (or (x7-full-like-arm-p arm)
-                                                 (member arm '(:memo :replay+memo :full-noguard :full-nominton)))
+                                                 (member arm '(:memo :full-noguard :full-nominton)))
                                              train-memo))
                               (mcells (if use-memo
                                           (let ((ml (make-ledger)))
@@ -935,7 +925,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                       (arms-opt
                        (mapcar (lambda (s) (intern (string-upcase s) :keyword)) (x7-split-csv arms-opt)))
                       (quick-p
-                       '(:cold-p1 :cold-p4 :placebo :memo :replay :counts-all :struct-noreplay :full-noguard :full))
+                       '(:cold-p1 :cold-p4 :placebo :memo :counts-all :struct-noreplay :full-noguard :full))
                       (t *x7-default-arms*)))
           (named-suites (loop for a in (rest sb-ext:*posix-argv*)
                               when (member a '("replay" "lifted" "eclist" "lf250" "1darc-xfer") :test #'string=)
@@ -962,7 +952,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
      ;; arms printed "positive control reduction: yes" and "passed" with the controls not run
      ;; (weekend-second-audit.md sections 4.3 and 9.2 on branch weekend-astra).
      (let ((zero-defects t)
-           (replay-ok t) (controls-tested nil)
+           (memo-ok t) (controls-tested nil)
            (heldout-reductions 0) (heldout-tested 0)
            (no-sound-regression t))
        (dolist (res results)
@@ -973,13 +963,10 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
            (dolist (s sums)
              (when (plusp (getf s :defects)) (setf zero-defects nil)))
            (when (string= suite "replay")
-             (let ((rep-s (find :replay sums :key (lambda (s) (getf s :arm))))
-                   (mem-s (find :memo sums :key (lambda (s) (getf s :arm)))))
-               (setf controls-tested (and rep-s mem-s t))
-               (when (and rep-s (>= (getf rep-s :total-cells) (getf p4 :total-cells)))
-                 (setf replay-ok nil))
+             (let ((mem-s (find :memo sums :key (lambda (s) (getf s :arm)))))
+               (setf controls-tested (not (null mem-s)))
                (when (and mem-s (>= (getf mem-s :total-cells) (getf p4 :total-cells)))
-                 (setf replay-ok nil))))
+                 (setf memo-ok nil))))
            (when (and full (not (string= suite "replay")))
              (incf heldout-tested)
              (when (< (getf full :sound) (getf p4 :sound))
@@ -989,11 +976,11 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                (incf heldout-reductions)))))
        (let* ((complete (and controls-tested (plusp heldout-tested)
                              (= heldout-tested (count "replay" suites :test-not #'string=))))
-              (passed (and zero-defects complete replay-ok no-sound-regression (plusp heldout-reductions))))
+              (passed (and zero-defects complete memo-ok no-sound-regression (plusp heldout-reductions))))
          (format t "~%GATE X7~:[~; (selected suites only, sampled)~]~%" (or quick-p (> every 1)))
          (format t "  defects across all arms and suites: ~:[NON-ZERO~;0~]~%" zero-defects)
-         (format t "  replay & problem-memo positive control reduction: ~a~%"
-                 (cond ((not replay-ok) "no") (controls-tested "yes") (t "untested")))
+         (format t "  problem-memo positive control reduction: ~a~%"
+                 (cond ((not memo-ok) "no") (controls-tested "yes") (t "untested")))
          (format t "  held-out sound tasks preserved (full >= cold-p4): ~a~%"
                  (cond ((zerop heldout-tested) "untested") (no-sound-regression "yes") (t "no")))
          (format t "  held-out suites with measured work reduction over cold-p4: ~d~%" heldout-reductions)

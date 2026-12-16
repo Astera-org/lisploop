@@ -390,7 +390,7 @@ all TID-touching operators (§4.5 Step 4a)."
   "Choose WORDS words for RAW-NAMES and build 1-step verb tables + multi-step VBUNDLE (§4.5)."
   (let* ((names (remove-if (lambda (nm)
                              (let ((e (gethash nm (kernel-library-entries *kernel*))))
-                               (and e (member (entry-origin e) '(:replay :hof)))))
+                               (and e (eq :hof (entry-origin e)))))
                            raw-names))
          (t0 (get-internal-real-time)) (cells 0) (notes '())
          (vtypes (library-vocab-types names types))

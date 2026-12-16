@@ -1275,7 +1275,7 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
       (loop for aim in (kws-aims kws) for p = (kwa-problem aim)
             when (problem-target p) when (>= (kwa-seen aim) level)
             when (equal (op-res op) (kwa-goal-type aim)) when (active-p p)
-            when (comparison-permitted-p p op args) do   ; a replay entry only answers a root (synth.lisp)
+            when (comparison-permitted-p p op args) do
               (count-try p)
               (multiple-value-bind (fits rows extra)
                   (compare-problem-candidate p op args (problem-target p) (problem-n p))

@@ -517,7 +517,7 @@ there: what a term over P's context is evaluated in on that row."
 
 (defun eval-one-root-coord (root fname v col n ledger)
   (let ((e (gethash fname (kernel-library-entries *kernel*))))
-    (when (or (null e) (member (entry-origin e) '(:found :replay))
+    (when (or (null e) (eq :found (entry-origin e))
               (not (some #'in-scope-p (gethash fname (kernel-opdefs *kernel*)))))
       (return-from eval-one-root-coord nil))
     (let ((op (find-op fname (list (term-type v)) nil)))
@@ -532,7 +532,7 @@ there: what a term over P's context is evaluated in on that row."
           (if (non-constant-col-p buf) (list (cons (app-op op (list v)) buf))))))))
 
 (defun eval-root-coords (root)
-  "Evaluate admitted non-replay unary scalar *LIBRARY* functions once on ROOT's N rows, keeping
+  "Evaluate admitted unary scalar *LIBRARY* landmarks once on ROOT's N rows, keeping
 non-constant coordinate columns (docs/coarsening_physics_and_biology.md §4.2 Stage 1)."
   (when (or (null *library*) (problem-projected root)) (return-from eval-root-coords '()))
   (let ((n (problem-n root))
@@ -571,24 +571,6 @@ toward the targets of its present problems is not given to a new one."
       (setf (problem-shared p) (or found (new-shared-bank p terms)))))
   (shared-bank (problem-shared p)))
 
-(defun replay-entry-name-p (name)
-  (let ((e (gethash name (kernel-library-entries *kernel*))))
-    (and e (eq :replay (entry-origin e)))))
-
-;;; The role of a replay entry (docs/coarsening_physics_and_biology.md section 4.1): it is the saved
-;;; answer of a whole task, and it may answer a whole task again. It is not an operator of the
-;;; grammar: no term is built over it or under it. At 2e896cd that held only while
-;;; *USE-EARLY-COMPARISON* was on, because the bank left replay entries out only then; with the
-;;; switch off, (+ x (increment-k x)) was found (weekend-second-audit.md section 9.2 on branch
-;;; weekend-astra). The rule is now stated here and read where a term is published (OFFER, a memo
-;;; hit) and where a candidate is compared outside the bank's own filter.
-
-(defun direct-replay-p (p arguments)
-  "True when a replay entry applied to ARGUMENTS would answer P as a whole task: P is a root
-with a target, and every argument is an input or a constant."
-  (and (null (problem-parent p)) (problem-target p)
-       (every (lambda (a) (member (term-kind a) '(:var :const))) arguments)))
-
 (defun dual-charts-active-p ()
   (or (eq *use-dual-charts* t) (and (eq *use-dual-charts* :auto) *use-symmetry*)))
 
@@ -618,28 +600,16 @@ CLS-ID, prune idempotent (op c c) -> c, and prune constant-diagonal (op c c) -> 
 (defun comparison-permitted-p (p op args)
   "May OP on the classes ARGS be compared with P's target? Look-ahead, catch-up and the search
 for rivals do not pass through the bank's filter, so they ask here."
-  (and (or (not (opdef-library (op-def op))) (not (replay-entry-name-p (op-name op)))
-           (direct-replay-p p (mapcar #'cls-term args)))
-       (not (symmetric-redundant-candidate-p
-             (problem-bank p) (and *use-symmetry* (scope-sym-catalog))
-             op args (search-alternates *search*)))))
-
-(defun replay-in-its-role-p (p term)
-  "True when TERM uses no replay entry, or is one replay entry answering the root P directly."
-  (loop for name in (term-operators term)
-        always (or (not (replay-entry-name-p name))
-                   (and (eq :app (term-kind term))
-                        (eq name (op-name (term-head term)))
-                        (direct-replay-p p (term-args term))))))
+  (not (symmetric-redundant-candidate-p
+        (problem-bank p) (and *use-symmetry* (scope-sym-catalog))
+        op args (search-alternates *search*))))
 
 (defun omit-from-bank-p (p root name)
   (let ((e (gethash name (kernel-library-entries *kernel*))))
     (and e (or (and *use-scope-guards* (not (entry-admitted-on-root-p root name)))
-               (and (problem-parent p)
-                    (or (eq :replay (entry-origin e))
-                        (and (has-exploded-ancestor-p p) (not (seq-type-p (problem-type p)))
-                             (eq :reflected (entry-note e))
-                             (or (seq-type-p (entry-returns e)) (eq :found (entry-origin e))))))))))
+               (and (problem-parent p) (has-exploded-ancestor-p p)
+                    (not (seq-type-p (problem-type p))) (eq :reflected (entry-note e))
+                    (or (seq-type-p (entry-returns e)) (eq :found (entry-origin e))))))))
 
 (defun problem-root-map (p)
   "Composed space map (:ROW ROOT-SPACE) from P's space back to (PROBLEM-ROOT P), or NIL."
@@ -683,18 +653,11 @@ for rivals do not pass through the bank's filter, so they ask here."
          (alts (search-alternates *search*)))
     (setf (bank-costs bank) (search-costs *search*))
     (if rmap (setf (bank-base-map bank) rmap (bank-base-n bank) (problem-n root)))
-    (when (and (null (problem-parent p)) (some #'replay-entry-name-p lib))
-      (setf (bank-skip-op bank)
-            (lambda (op size)
-              (and (replay-entry-name-p (op-name op))
-                   (or (> size (+ (price (op-name op)) (op-arity op)))
-                       (not (equal (op-res op) (problem-type p))))))))
     (let ((pre-terms (seed-shared-bank-leaves bank p root rmap))
           (cat (and *use-symmetry* (scope-sym-catalog))))
       (setf (bank-skip-candidate bank)
             (lambda (op args)
-              (or (replay-entry-name-p (op-name op))   ; never a production: see DIRECT-REPLAY-P
-                  (and pre-terms (= 1 (op-arity op))
+              (or (and pre-terms (= 1 (op-arity op))
                        (member (app-op op (list (cls-term (first args)))) pre-terms :test #'eq))
                   (symmetric-redundant-candidate-p bank cat op args alts)))
             (bank-on-new bank)
@@ -1056,11 +1019,6 @@ problem's baseline (docs/plan_v2c.md section 6.3 rule 4; second audit section 2.
   "Offer TERM, which fits P's requirement, as P's solution. It is held if naming it beats the
 baseline and it is smaller than what is held already. Returns true when TERM is now held."
   (when (blocking-held-p (problem-held p) term strict)
-    (return-from offer nil))
-  ;; A construct may have put a replay entry inside a larger term. This is the one place every
-  ;; published term passes, so the role is checked here.
-  (unless (or (zerop (hash-table-count (kernel-library-entries *kernel*)))
-              (replay-in-its-role-p p term))
     (return-from offer nil))
   (unless (satisfies-p p term)
     (incf (kernel-offers-refused *kernel*))
@@ -1545,16 +1503,15 @@ operators during early comparison, keeping 100% fallback in the same cursor."
                 (length (gethash first (search-alternates *search*))))
         (search-notes *search*)))
 
-(defun make-leaf-compare-cursor (p bank type level part below own terminal-ops split window)
+(defun make-leaf-compare-cursor (p bank type level part below own split window)
   (make-cursor :size level :every own
                :need (and (member part '(:with :passes :rest)) below)
                :without (and (eq part :without) below)
                :window (and (member part '(:passes :rest))
                             (list (car split) (car window) (cdr window)))
                :ops (order-ops-for-problem
-                     p (if (eq part :terminal) terminal-ops
-                           (remove-if-not (lambda (op) (equal type (op-res op)))
-                                          (fix-operators bank))))))
+                     p (remove-if-not (lambda (op) (equal type (op-res op)))
+                                      (fix-operators bank)))))
 
 (defun compare-rival-cand (op args first target n ledger)
   (multiple-value-bind (fits rows extra) (candidate-matches-p op args target n)
@@ -1664,15 +1621,6 @@ for a conditional."
          (step-limit nil)    ; the ledger total at which the step in progress must stop
          (next-cost nil)
          (compared nil)      ; the level whose candidates have all been compared with the target
-         ;; Replay entries are never stored in BANK. Early comparison meets them before storing;
-         ;; without it they need a comparison of their own, at the root only: REPLAYED is the
-         ;; level it was last made at, TERMINAL-OPS the replay operators of the result type.
-         (replayed nil)
-         (terminal-ops
-           (when (and (not *use-early-comparison*) target (null (problem-parent p))
-                      (some #'replay-entry-name-p *library*))
-             (loop for op in (fix-operators bank)
-                   when (and (equal type (op-res op)) (replay-entry-name-p (op-name op))) collect op)))
          (cleared nil)       ; the level up to which every candidate was compared and none fitted
          (comparing nil)     ; the cursor of a comparison in progress
          (in-hand nil)       ; that comparison: (level . which part of it)
@@ -1713,7 +1661,6 @@ for a conditional."
                (when own (finish-own-level-note p level part fitted start first ledger))
                (setf comparing nil pass 1 in-hand nil)
                (case part
-                 (:terminal (setf replayed level))
                  (:without (setf zeroed (cons level below)))
                  (:passes (setf tentative (cons level window-passes)))
                  (t (setf compared level)
@@ -1748,7 +1695,7 @@ for a conditional."
                    (unless (or first (active-p p)) (return :working))
                    (unless comparing
                      (setf comparing (make-leaf-compare-cursor p bank type level part below
-                                                               own terminal-ops split window)))
+                                                               own split window)))
                    (multiple-value-bind (op args) (next-candidate bank comparing)
                      (let ((next-f (step-compare-cand op args level part below mode start first)))
                        (when (eq next-f :done) (return :working))
@@ -1865,9 +1812,6 @@ for a conditional."
                (return-from step (compare-level (first in-hand) start budget (second in-hand) (third in-hand))))
              (when (and *use-early-comparison* target (not (and compared (= compared next))))
                (return-from step (start-early-compare next start budget)))
-             (when (and terminal-ops (not (eql next replayed))
-                        (some (lambda (op) (<= next (+ (price (op-name op)) (op-arity op)))) terminal-ops))
-               (return-from step (compare-level next start budget :terminal)))
              (when (ahead-p next)
                (return-from step (compare-level (level-above bank next) start budget :without next)))
              (let ((pstep (try-between-passes-compare next start budget)))
@@ -4235,10 +4179,10 @@ profiles so symmetric subproblems (f a b) and (f b a) hit one memo entry."
       (unless hit (return-from try-problem-memo nil))
       (let* ((leaf-terms (or (memo-key-lterms key) (mapcar #'car (problem-leaves p))))
              (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
-        (when (and inst (replay-in-its-role-p p inst) (satisfies-p p inst))
+        (when (and inst (satisfies-p p inst))
           (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
                 for rinst = (instantiate-by-leaves rsexp leaf-terms (problem-type p))
-                when (and rinst (replay-in-its-role-p p rinst)) unless (eq rinst inst)
+                when rinst unless (eq rinst inst)
                   do (pushnew rinst (gethash inst (search-alternates *search*)) :test #'eq))
           (setf (problem-solution p) inst
                 (problem-evidence p) (memo-entry-evidence hit)

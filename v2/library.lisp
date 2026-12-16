@@ -134,7 +134,7 @@ types (docs/coarsening_physics_and_biology.md §§4.2, 4.4; docs/information_rou
          (types orig-types) (ret orig-ret))
     (when (and ground-p (null (entry-seed-types entry)))
       (setf (entry-seed-types entry) (cons orig-ret orig-types)))
-    (when (and ground-p (not (eq :replay (entry-origin entry))))
+    (when ground-p
       (let ((base-prog (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
         (multiple-value-setq (types ret)
           (infer-principal-from-term base-prog (mapcar #'var params orig-types) orig-types orig-ret))))

@@ -496,14 +496,13 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
 (docs/coarsening_physics_and_biology.md §3.1 & §4.2-4.3)."
   (- (* support (- size (+ 1d0 arity))) (+ size 4d0)))
 
-(defun rank-canonical-entries (canon-items min-tasks cap prefix replay-p seen-sexps)
+(defun rank-canonical-entries (canon-items min-tasks cap prefix seen-sexps)
   "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs."
   (let ((scored (loop for it in canon-items
                       for sup = (getf it :support) and pl = (getf it :places) and sexp = (getf it :sexp)
                       for sz = (float (term-size (getf it :term)) 1d0)
-                      for gain = (if replay-p (+ (* 1000d0 sup) (- 100d0 sz)) (entry-mdl-gain sup sz (length pl)))
-                      for req-sup = (if replay-p min-tasks (max min-tasks (1+ (length pl))))
-                      when (>= sup req-sup) when (<= 1 (length pl) 2) when (> gain 0d0)
+                      for gain = (entry-mdl-gain sup sz (length pl))
+                      when (>= sup (max min-tasks (1+ (length pl)))) when (<= 1 (length pl) 2) when (> gain 0d0)
                       unless (gethash sexp seen-sexps)
                         collect (cons (- gain (* 1d-4 sz)) it)))
         (ctr 0))
@@ -513,9 +512,7 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
           collect (multiple-value-bind (nm next-c) (fresh-reflected-name prefix ctr)
                     (setf ctr next-c)
                     (make-entry :name nm :params places :returns (getf it :type) :program sexp
-                                :origin (cond (replay-p :replay)
-                                              ((positional-landmark-term-p tm places) :landmark)
-                                              (t :found))
+                                :origin (if (positional-landmark-term-p tm places) :landmark :found)
                                 :work (getf it :roots) :evidence (float (getf it :support) 1d0)
                                 :note :reflected)))))
 
@@ -768,10 +765,10 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
     (values (nreverse (first boxes)) (nreverse (second boxes)) (nreverse (third boxes)))))
 
 (defun reflect-library-entries (record &key (min-tasks 2) (au-min-tasks 3) (max-entries 16)
-                                         (max-hof 12) (replay-min-tasks 1) (max-replay 32)
-                                         (ledger (make-ledger)) (probe-cache (make-hash-table :test 'equal)))
-  "Extract canonicalized multi-task subterms/landmarks, arity-<=2 anti-unified operators, 1-hole
-higher-order (:FN ...) abstractions, and Step-1 replay entries directly as *LIBRARY* ENTRY structs
+                                         (max-hof 12) (ledger (make-ledger))
+                                         (probe-cache (make-hash-table :test 'equal)))
+  "Extract canonicalized multi-task subterms/landmarks, arity-<=2 anti-unified operators, and 1-hole
+higher-order (:FN ...) abstractions directly as *LIBRARY* ENTRY structs
 (docs/coarsening_physics_and_biology.md §4.2 Stage 1 & §4.3 Stage 2)."
   (multiple-value-bind (sub-space sub-cols paths) (unnest-answer-subterms record :ledger ledger)
     (multiple-value-bind (shared au-pool roots) (collect-subterm-pools sub-space sub-cols paths)
@@ -785,14 +782,10 @@ higher-order (:FN ...) abstractions, and Step-1 replay entries directly as *LIBR
                   do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
         (let* ((all-shared (append shared (extract-au-items au-pool (max min-tasks au-min-tasks))))
                (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
-                                              min-tasks max-entries "REF_" nil seen-sexps))
+                                              min-tasks max-entries "REF_" seen-sexps))
                (hofs (if (plusp max-hof)
-                         (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps)))
-               (reps (if (and replay-min-tasks (plusp max-replay))
-                         (rank-canonical-entries
-                          (probe-canonicalize roots ledger probe-cache :require-non-constant nil)
-                          replay-min-tasks max-replay "REP_" t seen-sexps))))
-          (values (append multi hofs reps) ledger))))))
+                         (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps))))
+          (values (append multi hofs) ledger))))))
 
 ;;; --- Store-derived count multipliers & per-path operator scope (docs/coarsening_physics_and_biology.md §4.2) ---
 
@@ -1015,13 +1008,13 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
               (unless use-tasks (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
 
 (defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
-  "Synthesize compiled Stage 3 scope guards on :PROBLEMS for non-replay *LIBRARY* ENTRIES (§4.4)."
+  "Synthesize compiled Stage 3 scope guards on :PROBLEMS for *LIBRARY* ENTRIES (§4.4)."
   (let* ((*search* (make-search-state :ledger ledger))
          (probes (make-synthetic-guard-roots))
          (rec-roots (and record (record-roots record)))
          (task-roots (loop for it in tasks for tk = (if (consp it) (car it) it)
                            collect (list tk (root-problem tk (task-rows tk)) (if (consp it) (cdr it) :ask)))))
-    (dolist (e (remove :replay entries :key #'entry-origin) entries)
+    (dolist (e entries entries)
       (let ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil))))
         (synthesize-guard-for-entry
          e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn probes ledger)
@@ -1039,14 +1032,14 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
 
 (defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
   "Leave-one-out counterfactual validation (retiring COMMIT-MINTON-UTILITY; §4.4.3): keep each
-non-replay candidate E in ENTRIES iff removing E either loses a solved validation task or increases
+candidate E in ENTRIES iff removing E either loses a solved validation task or increases
 total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_WITH)."
   (let* ((cand-names (mapcar #'entry-name entries))
          (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
          (active (copy-list entries)))
     (multiple-value-bind (cur-solved cur-cells)
         (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
-      (dolist (e (remove :replay entries :key #'entry-origin) (values active ledger))
+      (dolist (e entries (values active ledger))
         (let ((without (remove e active :test #'eq)))
           (multiple-value-bind (wo-solved wo-cells)
               (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
@@ -1063,8 +1056,7 @@ total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_W
   (if vtasks (vet-entries-counterfactually entries vtasks :budget vbudget :ledger ledger) entries))
 
 (defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
-                                (max-skeletons 12) (replay-min-tasks 1) (max-replay 32)
-                                (prior-cells 50000) (synthesize-guards t) guard-tasks
+                                (max-skeletons 12) (prior-cells 50000) (synthesize-guards t) guard-tasks
                                 validation-tasks (validation-budget 1000000) (install t) (clear t))
   "Run offline store reflection over RECORD on one unified learning ledger, installing all learned
 first-order and higher-order entries into *LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled
@@ -1075,7 +1067,6 @@ Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
          (policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
          (entries (reflect-library-entries record :min-tasks min-tasks :au-min-tasks au-min-tasks
                                                   :max-entries max-landmarks :max-hof max-skeletons
-                                                  :replay-min-tasks replay-min-tasks :max-replay max-replay
                                                   :ledger ledger :probe-cache probe-cache)))
     (if install
         (setf entries (install-reflected-state entries policy clear synthesize-guards
@@ -1092,7 +1083,7 @@ them in *SOLVERS*, immediately empowering LAW-ROUTE and PULLBACK-AST-FIBER (§4.
   (let* ((state (sb-ext:seed-random-state 20261216))
          (irange '(-12 -9 -7 -5 -4 -3 -2 -1 0 1 2 3 4 5 7 9 12))
          (srange (list* #() #(0) #(1) #(-1) #(2 -2) (loop repeat 27 collect (probe-sequence state)))))
-    (loop for e in (remove-if (lambda (e) (member (entry-origin e) '(:replay :hof))) entries)
+    (loop for e in (remove :hof entries :key #'entry-origin)
           for def = (entry-definition e)
           for atypes = (and def (= 1 (length (opdef-args def)))
                             (concrete-audit-arg-types (entry-name e) def '(:int (:seq :int))))
@@ -1134,7 +1125,6 @@ rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance 
   (let ((ledger (make-ledger)) (admitted '()))
     (multiple-value-bind (ref-entries hofs policy rcells)
         (reflect-record record :min-tasks min-tasks :au-min-tasks au-min-tasks
-                               :max-replay (if solved-entries 0 32)
                                :synthesize-guards synthesize-guards :guard-tasks guard-tasks
                                :validation-tasks validation-tasks :validation-budget validation-budget
                                :clear nil)
