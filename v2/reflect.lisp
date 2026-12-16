@@ -197,11 +197,11 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
   (let* ((fvars (remove-duplicates (mapcan (lambda (tm) (copy-list (term-variables tm))) terms)
                                    :test #'eq :from-end t))
          (rvars (remove-if-not (lambda (v) (member v root-vars :test #'eq)) fvars)))
-    (when (<= (length rvars) max-places)
-      (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
-             (subst (mapcar #'cons rvars places)))
-        (values (if subst (mapcar (lambda (tm) (substitute-free tm subst)) terms) terms)
-                (mapcar (lambda (pv) (list (term-head pv) (term-type pv))) places))))))
+    (when (> (length rvars) max-places) (return-from joint-anonymize-terms nil))
+    (let* ((places (loop for rv in rvars for k from 0 collect (place-var k (term-type rv))))
+           (subst (mapcar #'cons rvars places)))
+      (values (if subst (mapcar (lambda (tm) (substitute-free tm subst)) terms) terms)
+              (mapcar (lambda (pv) (list (term-head pv) (term-type pv))) places)))))
 
 (defun anonymize-term (term root-vars)
   "Anonymize a single candidate TERM against ROOT-VARS into (VALUES ANON-TERM PLACE-SPECS)."
@@ -626,7 +626,7 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
 
 (defun hof-coord-access-p (tm body)
   (and (not (eq tm body)) (eq :app (term-kind tm))
-       (scalar-reading-type-p (term-type tm)) (<= (term-size tm) 10d0)
+       (not (fn-type-p (term-type tm))) (<= (term-size tm) 10d0)
        (some #'place-var-p (term-variables tm))
        (let ((nm (op-name (term-head tm))) (args (term-args tm)))
          (or (member nm '(at length) :test #'eq)
@@ -665,13 +665,15 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
          (dolist (a (term-args sub)) (collect-unary-hof-basis a body basis-box)))))
 
 (defun extract-hof-basis (bvars body)
-  "Extract 1..3 scalar coordinate arguments for (CALL F ...) inside BODY."
-  (unless (and bvars (binder-free-p body) (scalar-reading-type-p (term-type body)))
+  "Extract 1..3 coordinate arguments for (CALL F ...) inside BODY."
+  (unless (and bvars (binder-free-p body) (not (fn-type-p (term-type body))))
     (return-from extract-hof-basis nil))
   (cond ((= 2 (length bvars))
          (let ((all (remove-duplicates (append bvars (term-variables body)) :test #'eq :from-end t)))
            (if (and (<= (length all) 3) (not (member body bvars :test #'eq))
-                    (every (lambda (v) (scalar-reading-type-p (term-type v))) all))
+                    (every (lambda (v) (or (member v bvars :test #'eq)
+                                           (scalar-reading-type-p (term-type v))))
+                           all))
                (values all nil))))
         ((= 1 (length bvars))
          (let* ((box (list '()))
@@ -841,8 +843,7 @@ over :SUBTERMS (claim_c_audit.md section 6 Step 2)."
 
 (defun store-policy-multipliers (path-wins seen-keys wins rspent prior-cells max-mult policy)
   (maphash (lambda (path total-w)
-             (block row
-               (when (< total-w 2) (return-from row))
+             (when (>= total-w 2)
                (let ((cap-m (if (null path) (min 12 max-mult) max-mult)))
                  (loop for rk in (remove-duplicates (append '(:fold :aggregate :select) (gethash path seen-keys))
                                                     :test #'equal)
@@ -988,11 +989,14 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
 
 (defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
   (if use-tasks
-      (loop for (tk rp tag) in task-roots
-            collect (cons rp (if (eq tag :ask)
-                                 (if positive-fn (funcall positive-fn e tk) (member (task-name tk) rids))
-                                 tag)))
-      (loop for rid in (and rec-roots rids) for rp = (gethash rid rec-roots) when rp collect (cons rp t))))
+      (mapcar (lambda (tr)
+                (destructuring-bind (tk rp tag) tr
+                  (cons rp (cond ((not (eq tag :ask)) tag)
+                                 (positive-fn (funcall positive-fn e tk))
+                                 (t (member (task-name tk) rids))))))
+              task-roots)
+      (and rec-roots
+           (mapcan (lambda (rid) (let ((rp (gethash rid rec-roots))) (and rp (list (cons rp t))))) rids))))
 
 (defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn probes ledger)
   (let ((obs '()) (pos-feats '())
@@ -1089,12 +1093,14 @@ them in *SOLVERS*, immediately empowering LAW-ROUTE and PULLBACK-AST-FIBER (§4.
          (irange '(-12 -9 -7 -5 -4 -3 -2 -1 0 1 2 3 4 5 7 9 12))
          (srange (list* #() #(0) #(1) #(-1) #(2 -2) (loop repeat 27 collect (probe-sequence state)))))
     (loop for e in (remove-if (lambda (e) (member (entry-origin e) '(:replay :hof))) entries)
-          for ptypes = (mapcar #'second (entry-params e)) and ret = (entry-returns e)
-          when (equal ptypes (list ret))
-          when (member ret '(:int (:seq :int)) :test #'equal)
+          for def = (entry-definition e)
+          for atypes = (and def (= 1 (length (opdef-args def)))
+                            (concrete-audit-arg-types (entry-name e) def '(:int (:seq :int))))
+          for op = (and atypes (find-op (entry-name e) atypes nil))
+          when (and op (equal atypes (list (op-res op))))
           when (member (entry-name e) *library*)
-            append (let ((s (reorient (entry-name e) ptypes 0
-                                      :ranges (list (if (eq ret :int) irange srange))
+            append (let ((s (reorient (entry-name e) atypes 0
+                                      :ranges (list (if (eq (first atypes) :int) irange srange))
                                       :op-names (append '(+ - * / mod) *library*)
                                       :constants '((:int 0 1)) :max-size 3
                                       :ledger ledger :budget 250000)))

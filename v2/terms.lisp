@@ -76,7 +76,7 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
   (let ((entry (find value (cdr (assoc type *constants* :test #'equal))
                      :key #'constant-entry-value :test #'equalp)))
     (cond (entry (as-cost (constant-entry-size entry)))
-          ((and (eq type :int) (integerp value))
+          ((and (or (eq type :int) (numeric-type-variable-p type)) (integerp value))
            (as-cost (max 1 (/ (integer-code-bits value) (integer-code-bits 1)))))
           (t 1d0))))
 
@@ -187,7 +187,7 @@ that a conditional computes its guard and one of its branches: the one that adds
 (defun app-op-retyped (op args)
   "Apply the operator named as OP is to ARGS. The types of ARGS may differ from OP's after a
 substitution, so the operator is looked up again."
-  (if (every (lambda (a type) (equal (term-type a) type)) args (op-args op))
+  (if (equal (mapcar #'term-type args) (op-args op))
       (app-op op args)
       (apply #'app (op-name op) args)))
 
@@ -195,12 +195,12 @@ substitution, so the operator is looked up again."
   "TERM with each leaf that appears as a key of the alist REPLACEMENTS replaced by its value."
   (labels ((walk (term)
              (let ((hit (assoc term replacements)))
-               (cond (hit (cdr hit))
-                     ((eq :app (term-kind term))
-                      (app-op-retyped (term-head term) (mapcar #'walk (term-args term))))
-                     ((eq :lam (term-kind term))
-                      (lam (term-head term) (walk (term-body term))))
-                     (t term)))))
+               (if hit
+                   (cdr hit)
+                   (case (term-kind term)
+                     (:app (app-op-retyped (term-head term) (mapcar #'walk (term-args term))))
+                     (:lam (lam (term-head term) (walk (term-body term))))
+                     (t term))))))
     (walk term)))
 
 ;;; --- terms as s-expressions ---
@@ -218,20 +218,24 @@ substitution, so the operator is looked up again."
     (:term (list 'quote (term->sexp value)))
     (t value)))
 
+(defun bad-written-value (sexp type)
+  (error "~s is not written as a value of type ~s" sexp type))
+
 (defun sexp->value (sexp type)
   "The value of TYPE that is written SEXP: what VALUE->SEXP writes, read back. A function has no
 written form that can be read."
-  (flet ((bad () (error "~s is not written as a value of type ~s" sexp type)))
-    (case (type-kind type)
-      (:bool (cond ((eq sexp 'true) t) ((eq sexp 'false) nil) (t (bad))))
-      (:seq (unless (and (consp sexp) (eq 'seq (first sexp))) (bad))
-            (map 'simple-vector (lambda (s) (sexp->value s (second type))) (rest sexp)))
-      (:tuple (unless (and (consp sexp) (eq 'tuple (first sexp))
-                           (= (length (rest sexp)) (length (rest type))))
-                (bad))
-              (mapcar #'sexp->value (rest sexp) (rest type)))
-      ((:int :gf) (if (integerp sexp) sexp (bad)))
-      (t (bad)))))
+  (case (if (numeric-type-variable-p type) :int (type-kind type))
+    (:bool (case sexp (true t) (false nil) (t (bad-written-value sexp type))))
+    (:seq (if (and (consp sexp) (eq 'seq (first sexp)))
+              (map 'simple-vector (lambda (s) (sexp->value s (second type))) (rest sexp))
+              (bad-written-value sexp type)))
+    (:tuple (if (and (consp sexp) (eq 'tuple (first sexp)) (= (length (rest sexp)) (length (rest type))))
+                (mapcar #'sexp->value (rest sexp) (rest type))
+                (bad-written-value sexp type)))
+    ((:int :gf) (if (integerp sexp)
+                    (if (gf-type-p type) (mod sexp (second type)) sexp)
+                    (bad-written-value sexp type)))
+    (t (bad-written-value sexp type))))
 
 (defun term->sexp (term)
   (ecase (term-kind term)
@@ -251,78 +255,107 @@ may belong to the integers or to a field, a lambda, whose parameters have no wri
 a constant sequence, whose elements may be of any type."
   (or (integerp sexp) (and (consp sexp) (member (first sexp) '(lambda seq)) t)))
 
-(defun ground-type-p (pattern)
-  (cond ((type-variable-p pattern) nil)
-        ((atom pattern) t)
-        (t (every #'ground-type-p pattern))))
+(defvar *rigid-type-vars* '()
+  "Type variables treated as rigid schematic parameters during PARSE-TERM (Contraindication C).")
+
+(defun known-type-p (pattern)
+  (subsetp (type-variables pattern) *rigid-type-vars*))
 
 (defun partial-substitute (pattern bindings)
   "PATTERN with the type variables that BINDINGS knows replaced, and the others left in place."
-  (cond ((type-variable-p pattern)
-         (let ((bound (assoc pattern bindings))) (if bound (cdr bound) pattern)))
-        ((atom pattern) pattern)
-        (t (mapcar (lambda (p) (partial-substitute p bindings)) pattern))))
+  (substitute-type pattern bindings nil))
+
+(defun freshen-def-types (args res)
+  "When *RIGID-TYPE-VARS* is active, freshen DEF's pattern variables so they cannot alias rigid vars."
+  (if (null *rigid-type-vars*)
+      (values args res)
+      (let ((ren (loop for v in (type-variables (cons res args))
+                       collect (cons v (make-symbol (symbol-name v))))))
+        (values (substitute-type args ren) (substitute-type res ren)))))
+
+(defun numeric-expected-p (tp)
+  (and tp (known-type-p tp) (or (numeric-type-p tp) (numeric-type-variable-p tp))))
+
+(defun parse-lambda-term (sexp env expected)
+  (destructuring-bind (params body) (rest sexp)
+    (unless (and expected (fn-type-p expected) (known-type-p (second expected))
+                 (= (length params) (length (second expected))))
+      (error "The parameter types of ~s are not determined by its context" sexp))
+    (lam (mapcar #'var params (second expected))
+         (parse-term body (append (mapcar #'cons params (second expected)) env) (third expected)))))
 
 (defun parse-term (sexp env &optional expected)
   "The term written as SEXP. ENV is an alist from variable names to types. EXPECTED, when given,
 is the type the term should have, possibly with type variables left in it; it decides the type
 of a numeric literal and the parameter types of a lambda."
-  (cond ((integerp sexp)
-         (const sexp (if (and expected (ground-type-p expected) (numeric-type-p expected))
-                         expected :int)))
-        ((eq sexp 'true) (true))
-        ((eq sexp 'false) (false))
-        ((symbolp sexp)
-         (let ((bound (assoc sexp env)))
-           (cond (bound (var sexp (cdr bound)))
-                 ((type-variable-p sexp)
-                  (hole sexp (if (and expected (ground-type-p expected)) expected
-                                 (error "A hole needs a known type: ~a" sexp))))
-                 (t (error "Unbound variable ~a" sexp)))))
-        ((eq 'seq (first sexp))
-         ;; a constant sequence, at the type its context expects, or of integers when none is known
-         (let ((type (if (and expected (seq-type-p expected) (ground-type-p expected))
-                         expected (seq-of :int))))
-           (const (sexp->value sexp type) type)))
-        ((eq 'lambda (first sexp))
-         (destructuring-bind (params body) (rest sexp)
-           (unless (and expected (fn-type-p expected) (ground-type-p (second expected))
-                        (= (length params) (length (second expected))))
-             (error "The parameter types of ~s are not determined by its context" sexp))
-           (let ((vars (mapcar #'var params (second expected))))
-             (lam vars (parse-term body (append (mapcar #'cons params (second expected)) env)
-                                   (third expected))))))
-        (t (parse-application sexp env expected))))
+  (etypecase sexp
+    (integer (let ((tp (if (numeric-expected-p expected) expected :int)))
+               (const (sexp->value sexp tp) tp)))
+    (symbol (case sexp
+              (true (true))
+              (false (false))
+              (t (let ((bound (assoc sexp env)))
+                   (cond (bound (var sexp (cdr bound)))
+                         ((not (type-variable-p sexp)) (error "Unbound variable ~a" sexp))
+                         ((and expected (known-type-p expected)) (hole sexp expected))
+                         (t (error "A hole needs a known type: ~a" sexp)))))))
+    (cons (case (first sexp)
+            (seq (let ((type (if (and expected (seq-type-p expected) (known-type-p expected))
+                                 expected (seq-of :int))))
+                   (const (sexp->value sexp type) type)))
+            (lambda (parse-lambda-term sexp env expected))
+            (t (parse-application sexp env expected))))))
 
 (defun parse-application (sexp env expected)
   (let* ((name (first sexp)) (written (rest sexp)) (n (length written)) (failures '())
          (defs (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a in ~s" name sexp))))
     (dolist (def (remove n defs :test-not #'= :key (lambda (d) (length (opdef-args d)))))
       (handler-case
-          (let ((bindings (and expected
-                               (let ((b (match-partial (opdef-res def) expected nil)))
-                                 (if (eq b :fail) (error "result type mismatch") b))))
-                (args (make-list n)))
-            ;; arguments whose type can be read off them first, then the deferred ones
-            (dolist (deferred '(nil t))
-              (loop for w in written for pattern in (opdef-args def) for k from 0
-                    when (eq deferred (and (deferred-argument-p w) t))
-                      do (let ((arg (parse-term w env (partial-substitute pattern bindings))))
-                           (setf bindings (match-type pattern (term-type arg) bindings))
-                           (if (eq bindings :fail) (error "argument type mismatch"))
-                           (setf (nth k args) arg))))
-            (return-from parse-application
-              (app-op (find-op name (mapcar #'term-type args)) args)))
+          (multiple-value-bind (d-args d-res) (freshen-def-types (opdef-args def) (opdef-res def))
+            (let ((bindings (and expected
+                                 (let ((b (match-partial d-res expected nil)))
+                                   (if (eq b :fail) (error "result type mismatch") b))))
+                  (args (make-list n)))
+              ;; arguments whose type can be read off them first, then the deferred ones
+              (dolist (deferred '(nil t))
+                (loop for w in written for pattern in d-args for k from 0
+                      when (eq deferred (and (deferred-argument-p w) t))
+                        do (let ((arg (parse-term w env (partial-substitute pattern bindings))))
+                             (setf bindings (match-type pattern (term-type arg) bindings))
+                             (if (eq bindings :fail) (error "argument type mismatch"))
+                             (setf (nth k args) arg))))
+              (return-from parse-application
+                (app-op (find-op name (mapcar #'term-type args)) args))))
         (error (e) (push e failures))))
     (error "Cannot type ~s~@[: ~a~]" sexp (first failures))))
 
 (defun match-partial (pattern type bindings)
-  "Like MATCH-TYPE, but TYPE may itself contain type variables, which match anything."
-  (cond ((eq bindings :fail) :fail)
-        ((type-variable-p type) bindings)
+  "Like MATCH-TYPE, but non-rigid type variables in TYPE act as wildcards."
+  (when (eq bindings :fail) (return-from match-partial :fail))
+  (cond ((and (type-variable-p type) (not (member type *rigid-type-vars*))) bindings)
         ((type-variable-p pattern)
-         (if (ground-type-p type) (match-type pattern type bindings) bindings))
+         (if (known-type-p type) (match-type pattern type bindings) bindings))
         ((atom pattern) (if (eq pattern type) bindings :fail))
         ((or (atom type) (/= (length pattern) (length type))) :fail)
         (t (reduce (lambda (b pq) (match-partial (car pq) (cdr pq) b))
                    (mapcar #'cons pattern type) :initial-value bindings))))
+
+(defun instantiate-const-value (val type)
+  (case (type-kind type)
+    (:gf (mod val (second type)))
+    (:seq (map 'simple-vector (lambda (v) (instantiate-const-value v (second type))) val))
+    (:tuple (mapcar #'instantiate-const-value val (rest type)))
+    (t val)))
+
+(defun instantiate-term-types (term bindings)
+  "Rebuild TERM in the current *KERNEL* with type variables specialized via BINDINGS."
+  (unless bindings (return-from instantiate-term-types term))
+  (ecase (term-kind term)
+    (:var (var (term-head term) (partial-substitute (term-type term) bindings)))
+    (:hole (hole (term-head term) (partial-substitute (term-type term) bindings)))
+    (:const (let ((tp (partial-substitute (term-type term) bindings)))
+              (const (instantiate-const-value (term-head term) tp) tp)))
+    (:lam (lam (mapcar (lambda (v) (instantiate-term-types v bindings)) (term-head term))
+               (instantiate-term-types (term-body term) bindings)))
+    (:app (let ((args (mapcar (lambda (a) (instantiate-term-types a bindings)) (term-args term))))
+            (app-op (find-op (op-name (term-head term)) (mapcar #'term-type args)) args)))))

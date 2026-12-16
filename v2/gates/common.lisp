@@ -105,16 +105,15 @@ reorient.lisp, which a range of integers avoids by being whole."
       (values
        (loop for name in names
              for def = (first (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
-             when (and def (<= 1 (length (opdef-args def)) 2)
-                       (every (lambda (type) (member type '(:int (:seq :int)) :test #'equal))
-                              (cons (opdef-res def) (opdef-args def))))
-               append (loop for position below (length (opdef-args def))
+             for atypes = (and def (concrete-audit-arg-types name def '(:int (:seq :int))))
+             when atypes
+               append (loop for position below (length atypes)
                             for solver = (prog1
-                                             (reorient name (opdef-args def) position
+                                             (reorient name atypes position
                                                        :ranges (mapcar (lambda (type)
                                                                          (values-of type
-                                                                                    (if (rest (opdef-args def)) 12 40)))
-                                                                       (opdef-args def))
+                                                                                    (if (rest atypes) 12 40)))
+                                                                       atypes)
                                                        :op-names (append '(+ - * / mod) names)
                                                        :constants '((:int 0 1)) :max-size max-size
                                                        :ledger ledger :budget budget

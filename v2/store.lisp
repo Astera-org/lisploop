@@ -140,13 +140,14 @@ that holds. The share is 1 exactly when TARGET is determined by KEYS."
 (defun canonical-cell-tag (v)
   ;; Separate SYMBOLP and STRINGP so mixed symbol/string columns satisfy strict weak ordering
   ;; (docs/claim_c_phase3_4_audit.md section 1.1.2, Directive D1.4).
-  (cond ((status-p v) 0)
-        ((typep v 'boolean) 1)
-        ((integerp v) 2)
-        ((symbolp v) 3)
-        ((stringp v) 4)
-        ((simple-vector-p v) 5)
-        (t 6)))
+  (typecase v
+    (status 0)
+    (boolean 1)
+    (integer 2)
+    (symbol 3)
+    (string 4)
+    (simple-vector 5)
+    (t 6)))
 
 (defun canonical-cell< (a b)
   "Deterministic strict total order on non-CELL= store cells for canonical 1-WL colour ranking."
@@ -216,9 +217,10 @@ neighbour colour multiset into a canonical (:seq :int) column."
 
 (defun wl-sexp (x)
   "Convert any vectors in X to lists so canonical 1-WL signatures compare structurally under EQUAL."
-  (cond ((simple-vector-p x) (map 'list #'wl-sexp x))
-        ((consp x) (mapcar #'wl-sexp x))
-        (t x)))
+  (typecase x
+    (simple-vector (map 'list #'wl-sexp x))
+    (cons (mapcar #'wl-sexp x))
+    (t x)))
 
 (defun wl-refine (space init-cols relations &key (ledger (make-ledger)))
   "Refine SPACE under 1-WL from INIT-COLS across RELATIONS until the partition stabilizes.
@@ -291,26 +293,25 @@ or NIL immediately when canonical key palettes or class histograms diverge."
 
 (defun aut-dfs (n ca cb ncol guard-cols rels cap-box ledger)
   (multiple-value-bind (na nb k cnt) (wl-refine-pair n ca cb ncol rels rels ledger)
-    (when na
-      (let ((cls (pick-ambiguous-color cnt)))
-        (if (null cls)
-            (let ((cand (discrete-bijection n k na nb)))
-              (and (verify-space-map n cand guard-cols guard-cols rels rels ledger) cand))
-            (let ((u (position cls na)))
-              (loop for v below n when (= (svref nb v) cls) do
-                (let ((a1 (copy-seq na)) (b1 (copy-seq nb)))
-                  (setf (svref a1 u) k (svref b1 v) k)
-                  (let ((hit (aut-dfs n a1 b1 (1+ k) guard-cols rels cap-box ledger)))
-                    (when (or hit (< (car cap-box) 0)) (return hit)))
-                  (when (< (decf (car cap-box)) 0) (return nil))))))))))
+    (unless na (return-from aut-dfs nil))
+    (let ((cls (pick-ambiguous-color cnt)))
+      (unless cls
+        (let ((cand (discrete-bijection n k na nb)))
+          (return-from aut-dfs (and (verify-space-map n cand guard-cols guard-cols rels rels ledger) cand))))
+      (let ((u (position cls na)))
+        (loop for v below n when (= (svref nb v) cls) do
+          (let ((a1 (copy-seq na)) (b1 (copy-seq nb)))
+            (setf (svref a1 u) k (svref b1 v) k)
+            (let ((hit (aut-dfs n a1 b1 (1+ k) guard-cols rels cap-box ledger)))
+              (when (or hit (< (car cap-box) 0)) (return hit)))
+            (when (< (decf (car cap-box)) 0) (return nil))))))))
 
 (defun mark-aut-cycles (perm nh cls pruned)
-  (dotimes (w (length nh))
-    (when (and (= (svref nh w) cls) (not (svref pruned w)))
-      (loop for z = (svref perm w) then (svref perm z)
-            until (= z w)
-            do (setf (svref pruned (max w z)) t)
-               (if (< z w) (return))))))
+  (loop for w below (length nh)
+        when (= (svref nh w) cls) unless (svref pruned w) do
+          (loop for z = (svref perm w) then (svref perm z) until (= z w)
+                do (setf (svref pruned (max w z)) t)
+                   (if (< z w) (return)))))
 
 (defun try-aut-pair (n nh guard-cols cod-rels k r v ledger)
   (let ((ca (copy-seq nh)) (cb (copy-seq nh)) (cap (list 8)))
@@ -643,11 +644,12 @@ is none. Types are not looked at, so a level may turn out to hold nothing."
   "The operators that could take a class of LEVEL on to a term of TYPE at the level that follows
 it, each with the place of that class among its arguments: a list of (operator . position)."
   (let ((levels (levels-with bank level)) (above (level-above bank level)) (found '()))
-    (dolist (op (and above (fix-operators bank)) (nreverse found))
-      (when (equal type (op-res op))
-        (dolist (split (level-splits levels (- above (price (op-name op))) (op-arity op)))
-          (loop for part in split for k from 0
-                when (= part level) do (pushnew (cons op k) found :test #'equal)))))))
+    (loop for op in (and above (fix-operators bank))
+          when (equal type (op-res op)) do
+            (dolist (split (level-splits levels (- above (price (op-name op))) (op-arity op)))
+              (loop for part in split for k from 0
+                    when (= part level) do (pushnew (cons op k) found :test #'equal))))
+    (nreverse found)))
 
 (defun candidate-matches-p (op args target n)
   "True when OP applied to the classes ARGS gives the column TARGET. It is evaluated one row at a
@@ -678,17 +680,17 @@ only the candidates whose result is of that type are counted: those are the ones
 value is what evaluating the counted candidates on one row is expected to cost, in cells, each
 at the mean cost of its operator so far (CELL-COST)."
   (let ((levels (bank-levels bank)) (count 0) (cells 0))
-    (dolist (op (fix-operators bank) (values count (ceiling cells)))
-      (when (or (null result) (equal result (op-res op)))
-        (let ((mine 0))
-          (dolist (split (level-splits levels (- cost (price (op-name op))) (op-arity op)))
-            (let ((product 1))
-              (loop for type in (op-args op) for size in split
-                    do (setf product (* product (length (classes bank type size))))
-                    while (plusp product))
-              (incf mine product)))
-          (incf count mine)
-          (incf cells (* mine (cell-cost bank op))))))))
+    (loop for op in (fix-operators bank)
+          when (or (null result) (equal result (op-res op))) do
+            (let ((mine (loop for split in (level-splits levels (- cost (price (op-name op))) (op-arity op))
+                              sum (let ((product 1))
+                                    (loop for type in (op-args op) for size in split
+                                          do (setf product (* product (length (classes bank type size))))
+                                          while (plusp product))
+                                    product))))
+              (incf count mine)
+              (incf cells (* mine (cell-cost bank op)))))
+    (values count (ceiling cells))))
 
 (defun level-after (bank cost)
   "The least level of BANK above COST, or nil."

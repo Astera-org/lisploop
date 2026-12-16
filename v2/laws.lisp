@@ -91,16 +91,17 @@ When the programs lack a common finite input context or result type, return :UND
   "Negative, zero or positive as A comes before, with or after B, in an order on names, types
 and plain values: integers by value, then symbols by name, then lists and sequences element by
 element. Anything else is left at zero."
-  (flet ((rank (x) (cond ((integerp x) 0) ((symbolp x) 1) ((typep x 'sequence) 2) (t 3))))
+  (flet ((rank (x) (typecase x (integer 0) (symbol 1) (sequence 2) (t 3))))
     (let ((ra (rank a)) (rb (rank b)))
-      (cond ((/= ra rb) (- ra rb))
-            ((= ra 0) (signum (- a b)))
-            ((= ra 1) (cond ((string< (symbol-name a) (symbol-name b)) -1)
-                            ((string< (symbol-name b) (symbol-name a)) 1)
-                            (t 0)))
-            ((= ra 2) (or (some (lambda (x y) (let ((o (data-order x y))) (and (/= o 0) o))) a b)
-                          (- (length a) (length b))))
-            (t 0)))))
+      (when (/= ra rb) (return-from data-order (- ra rb)))
+      (case ra
+        (0 (signum (- a b)))
+        (1 (cond ((string< (symbol-name a) (symbol-name b)) -1)
+                 ((string< (symbol-name b) (symbol-name a)) 1)
+                 (t 0)))
+        (2 (or (some (lambda (x y) (let ((o (data-order x y))) (and (/= o 0) o))) a b)
+               (- (length a) (length b))))
+        (t 0)))))
 
 (defun term< (a b)
   "A total order on terms: fewer nodes first, then leaves before applications, then by the name
@@ -132,16 +133,17 @@ are ordered by which was made first."
   "One-way matching. A variable of PATTERN matches any term of its type, the same term at each
 of its occurrences. Constants and operators match themselves. Returns the bindings, an alist
 from variable to term, or :FAIL."
-  (cond ((eq bindings :fail) :fail)
-        ((eq :var (term-kind pattern))
-         (let ((bound (assoc pattern bindings)))
-           (cond (bound (if (eq (cdr bound) term) bindings :fail))
-                 ((equal (term-type pattern) (term-type term)) (acons pattern term bindings))
-                 (t :fail))))
-        ((not (eq :app (term-kind pattern))) (if (eq pattern term) bindings :fail))
-        ((not (and (eq :app (term-kind term)) (eq (term-head pattern) (term-head term)))) :fail)
-        (t (reduce (lambda (b pq) (match-pattern (car pq) (cdr pq) b))
-                   (mapcar #'cons (term-args pattern) (term-args term)) :initial-value bindings))))
+  (when (eq bindings :fail) (return-from match-pattern :fail))
+  (case (term-kind pattern)
+    (:var (let ((bound (assoc pattern bindings)))
+            (cond (bound (if (eq (cdr bound) term) bindings :fail))
+                  ((equal (term-type pattern) (term-type term)) (acons pattern term bindings))
+                  (t :fail))))
+    (:app (if (and (eq :app (term-kind term)) (eq (term-head pattern) (term-head term)))
+              (reduce (lambda (b pq) (match-pattern (car pq) (cdr pq) b))
+                      (mapcar #'cons (term-args pattern) (term-args term)) :initial-value bindings)
+              :fail))
+    (t (if (eq pattern term) bindings :fail))))
 
 (defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed))))
   "The equation LHS = RHS, with RHS the earlier side under TERM<."

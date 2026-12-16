@@ -135,7 +135,7 @@ reserve pass with all *LIBRARY* entries enabled (§4.1, §4.4)."
     (:var (or (cdr (assoc (term-head tm) env)) 1))
     (:lam (+ 1 (base-term-size (term-body tm) env)))
     (:app (let* ((nm (op-name (term-head tm)))
-                 (e (if (reflected-name-p nm) (gethash nm (kernel-library-entries *kernel*))))
+                 (e (and (op-reflected-p nm) (gethash nm (kernel-library-entries *kernel*))))
                  (as (mapcar (lambda (a) (base-term-size a env)) (term-args tm))))
             (if e
                 (base-term-size (library-entry-ast nm)
@@ -206,12 +206,10 @@ length, or an index lying inside its sequence. A program that fails only there h
 (defun collect-cell-ints (val out-ht)
   "Count all integer cells in VAL (returning total integer count) and record distinct non-{0,1}
 integers into OUT-HT."
-  (cond ((integerp val)
-         (unless (member val '(0 1)) (incf (gethash val out-ht 0)))
-         1)
-        ((or (simple-vector-p val) (consp val))
-         (reduce #'+ val :key (lambda (x) (collect-cell-ints x out-ht))))
-        (t 0)))
+  (typecase val
+    (integer (unless (member val '(0 1)) (incf (gethash val out-ht 0))) 1)
+    ((or simple-vector cons) (reduce #'+ val :key (lambda (x) (collect-cell-ints x out-ht))))
+    (t 0)))
 
 (defun extract-recurring-int-constants (rows)
   "Select at most one dominant non-{0,1} integer recurring in >= 3/4 of ROWS and accounting for
@@ -264,6 +262,30 @@ integers into OUT-HT."
               (search-notes *search*))
         *require-defined*))))
 
+(defun verify-and-check-rivals (task rows root program probes check-rivals noisy)
+  (multiple-value-bind (program fit-rows rival-extras res-evidence)
+      (adopt-residual-fit rows program root :noisy noisy)
+    (if (and program (some #'op-reflected-p (term-operators program)))
+        (setf program (first (stable-sort (cons program (fitting-program-variants program task fit-rows rival-extras))
+                                          #'< :key #'base-term-size))))
+    (let* ((verified (and program (fits-rows-p program task fit-rows)))
+           (environments (and verified (task-probe-rows task probes)))
+           (rival (and verified check-rivals
+                       (multiple-value-bind (r env)
+                           (find-rival program task environments :rows fit-rows :extras rival-extras)
+                         (when r
+                           (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
+                                         r (mapcar #'cdr env))
+                                 (search-notes *search*))
+                           r)))))
+      (when (and res-evidence verified)
+        (if rival
+            (setf (problem-undetermined root) t (problem-evidence root) nil
+                  (problem-solution root) nil (problem-winner root) nil)
+            (setf (problem-evidence root) res-evidence
+                  (problem-solution root) program (problem-winner root) :leaf)))
+      (values program verified fit-rows environments rival))))
+
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy)
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
@@ -275,12 +297,9 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                                       :extra-constants (extract-recurring-int-constants rows)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
-         ;; no construct of this search binds a variable named like an input (BOUND-VAR)
          (*reserved-inputs* (mapcar #'term-head (task-params task)))
-         ;; extensions of the vocabulary's bundle are made, and paid for, by this task (wake.lisp)
          (*wake-extensions* (and *use-wake* *vocabulary* (make-hash-table :test 'equal)))
          (*active-sym-catalog* (maybe-active-sym-catalog))
-         ;; a solver whose evidence has lapsed, or whose operator is out of scope, is not used
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
          (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*))
          (constant (and (rest rows)
@@ -288,50 +307,29 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                               when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
                                           rows)
                                 collect v))))
-    (multiple-value-bind (program root) (solve-rows task rows budget)
-      (unless program (note-terms-still-held))
+    (multiple-value-bind (raw-program root) (solve-rows task rows budget)
+      (unless raw-program (note-terms-still-held))
       (dolist (v constant)
-        (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it"
-                      v)
+        (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it" v)
               (search-notes *search*)))
       (let ((search-work (ledger-total ledger)))
-        (multiple-value-bind (program fit-rows rival-extras res-evidence)
-            (adopt-residual-fit rows program root :noisy noisy)
-          (if (and program (some #'reflected-name-p (term-operators program)))
-              (setf program (first (stable-sort (cons program (fitting-program-variants program task fit-rows rival-extras))
-                                                #'< :key #'base-term-size))))
-          (let* ((verified (and program (fits-rows-p program task fit-rows)))
-                 ;; fuzzing: rows the kernel makes up, from the domain the task's rows show
-                 (environments (and verified (task-probe-rows task probes)))
-                 (rival (and verified check-rivals
-                             (multiple-value-bind (rival env)
-                                 (find-rival program task environments :rows fit-rows :extras rival-extras)
-                               (when rival
-                                 (push (format nil "the rows do not decide between the program and ~a: both fit every row, and they differ on the made-up input ~a"
-                                               rival (mapcar #'cdr env))
-                                       (search-notes *search*))
-                                 rival)))))
-            (if (and res-evidence verified)
-                (if rival
-                    (setf (problem-undetermined root) t (problem-evidence root) nil
-                          (problem-solution root) nil (problem-winner root) nil)
-                    (setf (problem-evidence root) res-evidence
-                          (problem-solution root) program (problem-winner root) :leaf)))
-            (let* ((undefined (check-fuzz-undefined program verified environments))
-                   (status (classify-task-status program verified constant rival undefined fit-rows rows root))
-                   (notes (reverse (search-notes *search*))))
-              (when (and hold-back (eq status :solved) (>= (length rows) 3))
-                (multiple-value-setq (status notes)
-                  (check-hold-back-rows task rows search-work ledger notes)))
-              (when *record* (settle-record *record*))
-              (make-outcome :status status :program program
-                            :evidence (problem-evidence root)
-                            :work (ledger-total ledger) :search-work search-work
-                            :seconds (/ (- (get-internal-real-time) t0)
-                                        (float internal-time-units-per-second))
-                            :held (if program nil (held-term root))
-                            :rival rival
-                            :notes notes))))))))
+        (multiple-value-bind (program verified fit-rows environments rival)
+            (verify-and-check-rivals task rows root raw-program probes check-rivals noisy)
+          (let* ((undefined (check-fuzz-undefined program verified environments))
+                 (status (classify-task-status program verified constant rival undefined fit-rows rows root))
+                 (notes (reverse (search-notes *search*))))
+            (when (and hold-back (eq status :solved) (>= (length rows) 3))
+              (multiple-value-setq (status notes)
+                (check-hold-back-rows task rows search-work ledger notes)))
+            (when *record* (settle-record *record*))
+            (make-outcome :status status :program program
+                          :evidence (problem-evidence root)
+                          :work (ledger-total ledger) :search-work search-work
+                          :seconds (/ (- (get-internal-real-time) t0)
+                                      (float internal-time-units-per-second))
+                          :held (if program nil (held-term root))
+                          :rival rival
+                          :notes notes)))))))
 
 ;;; --- reading rows written as plain Lisp data ---
 ;;;
@@ -340,12 +338,12 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
 
 (defun read-type (type)
   "The kernel's type for a type written in v1's notation, where a function is (:code ((0 . T0) ...) T)."
-  (cond ((atom type) type)
-        ((eq :code (first type))
-         (fn-type (mapcar (lambda (input) (read-type (cdr input))) (second type))
-                  (read-type (third type))))
-        ((eq :seq (first type)) (seq-of (read-type (second type))))
-        (t (cons (first type) (mapcar #'read-type (rest type))))))
+  (when (atom type) (return-from read-type type))
+  (case (first type)
+    (:code (fn-type (mapcar (lambda (input) (read-type (cdr input))) (second type))
+                    (read-type (third type))))
+    (:seq (seq-of (read-type (second type))))
+    (t (cons (first type) (mapcar #'read-type (rest type))))))
 
 (defun read-value (datum type)
   (case (type-kind type)
@@ -378,15 +376,8 @@ function out of *LIBRARY* also takes out the solver that inverts it."
                            collect (cons (mapcar #'read-value inputs types)
                                          (read-value output returns))))))
 
+(declaim (ftype function define-entry entry-from-task))
+
 (defun define-from-task (task program)
   "Enter PROGRAM in the library as the function named by TASK, so later tasks may call it."
-  (let* ((params (mapcar #'term-head (task-params task)))
-         (types (mapcar #'term-type (task-params task)))
-         (name (task-name task)))
-    (define-op name types (term-type program)
-      (lambda (bindings) (declare (ignore bindings))
-        (lambda (&rest values) (ev program (pairlis params values))))
-      :library t :requires (term-definitions program))
-    (pushnew name *library*)
-    (setf *library* (append (remove name *library*) (list name)))
-    name))
+  (define-entry (entry-from-task task program)))

@@ -106,12 +106,11 @@ and STEPS, after which the record no longer holds a problem or its banks."
 (defun word-invariant-bits (tsig lsig n j)
   "Universal word-homogeneity, non-zero-bucket, and IO-conservation bits for word J across N rows."
   (let* ((start (* j n)) (end (+ start n)))
-    (if (find +other+ tsig :start start :end end)
-        0
-        (pack-flags (list (and (>= n 2) (= n (count (svref tsig start) tsig :start start :end end)))
-                          (not (find 0 tsig :start start :end end))
-                          (and lsig (not (mismatch tsig lsig :start1 start :end1 end :start2 start :end2 end))))
-                    (+ 12 (* 3 j))))))
+    (when (find +other+ tsig :start start :end end) (return-from word-invariant-bits 0))
+    (pack-flags (list (and (>= n 2) (= n (count (svref tsig start) tsig :start start :end end)))
+                      (not (find 0 tsig :start start :end end))
+                      (and lsig (not (mismatch tsig lsig :start1 start :end1 end :start2 start :end2 end))))
+                (+ 12 (* 3 j)))))
 
 (defun primary-vocab-leaf (p type)
   (find-if (lambda (l)
@@ -126,14 +125,14 @@ and STEPS, after which the record no longer holds a problem or its banks."
     sig))
 
 (defun vocab-signature-bits (p target type n record)
-  (if (not (and *vocabulary* (plusp n) (member type (list :int (seq-of :int)) :test #'equal)))
-      0
-      (let* ((tsig (metered-col-sig target type record))
-             (leaf (primary-vocab-leaf p type))
-             (lsig (and leaf (metered-col-sig (cdr leaf) (term-type (car leaf)) record)))
-             (bits 0))
-        (dotimes (j (min 6 (length (vocabulary-words *vocabulary*))) bits)
-          (setf bits (logior bits (word-invariant-bits tsig lsig n j)))))))
+  (unless (and *vocabulary* (plusp n) (member type (list :int (seq-of :int)) :test #'equal))
+    (return-from vocab-signature-bits 0))
+  (let* ((tsig (metered-col-sig target type record))
+         (leaf (primary-vocab-leaf p type))
+         (lsig (and leaf (metered-col-sig (cdr leaf) (term-type (car leaf)) record)))
+         (bits 0))
+    (dotimes (j (min 6 (length (vocabulary-words *vocabulary*))) bits)
+      (setf bits (logior bits (word-invariant-bits tsig lsig n j))))))
 
 (defun problem-signature (p &optional record)
   "Universal type/arity and *VOCABULARY* word-invariant bitmask of (leaves, target); hand-picked
@@ -141,13 +140,11 @@ structural IO relation flags are omitted (claim_c_audit.md section 9.5)."
   (let* ((type (problem-type p)) (target (problem-target p))
          (has-target (and target (values-only-p target)))
          (seqs (mapcar #'cdr (sequence-leaves p)))
-         (has-int (some (lambda (l) (eq :int (term-type (car l))))
-                        (remove-if-not (lambda (l) (values-only-p (cdr l))) (problem-leaves p))))
+         (has-int (some (lambda (l) (and (values-only-p (cdr l)) (eq :int (term-type (car l)))))
+                        (problem-leaves p)))
          (base (pack-flags (list has-target (eq type :int) (eq type :bool) (seq-type-p type)
                                  seqs (rest seqs) has-int))))
-    (if (not has-target)
-        base
-        (logior base (vocab-signature-bits p target type (problem-n p) record)))))
+    (if has-target (logior base (vocab-signature-bits p target type (problem-n p) record)) base)))
 
 (defun problem-cells (p &optional (record *record*))
   "The row of the problem P: its cells, in the order of the columns of the problems, without the

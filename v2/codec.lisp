@@ -85,14 +85,6 @@ rows; the type of a row has no code, since a code does not name a space."
                     (or (position (fnval-name value) names)
                         (error "Only a named operator can be written as a function constant")))))))
 
-(defun type-variables (patterns)
-  "The type variables of PATTERNS, each once, in order of first appearance."
-  (let ((seen '()))
-    (labels ((walk (p) (cond ((type-variable-p p) (pushnew p seen))
-                             ((consp p) (mapc #'walk p)))))
-      (walk patterns))
-    (nreverse seen)))
-
 (defun typed-variables (scope type)
   "The leaves of SCOPE, a list of variable and hole terms, that have TYPE, in order."
   (remove-if-not (lambda (v) (equal type (term-type v))) scope))

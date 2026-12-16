@@ -17,23 +17,27 @@
               :program (term->sexp program)
               :origin origin :work work :evidence evidence :note note))
 
-(defun library-entry-ast (name)
-  "Return the parsed TERM execution graph for library entry NAME in the current *KERNEL*
-(docs/coarsening_physics_and_biology.md section 4.2 Stage 1 & section 4.3 Stage 2)."
-  (let ((entry (gethash name (kernel-library-entries *kernel*))))
-    ;; The program is read under the definitions now in force. If the compiled function closes
-    ;; over an older one, the two would differ, so a stale entry has no AST.
-    (when (and entry (entry-definition entry)
-               (current-definition-p (entry-definition entry))
-               (every #'current-definition-p (opdef-requires (entry-definition entry))))
-      (let ((cached (entry-ast entry)))
-        (if (and cached (eq *kernel* (car cached)))
-            (cdr cached)
-            (let ((tm (parse-term (entry-program entry)
-                                  (loop for (p tp) in (entry-params entry) collect (cons p tp))
-                                  (entry-returns entry))))
-              (setf (entry-ast entry) (cons *kernel* tm))
-              tm))))))
+(defun library-entry-ast (name &optional arg-types)
+  "Return the parsed TERM execution graph for library entry NAME in the current *KERNEL*,
+optionally specialized to concrete ARG-TYPES (§4.2 Stage 1, §4.3 Stage 2, §6.5)."
+  (let* ((entry (gethash name (kernel-library-entries *kernel*)))
+         (def (and entry (entry-definition entry))))
+    (unless (and def (current-definition-p def) (every #'current-definition-p (opdef-requires def)))
+      (return-from library-entry-ast nil))
+    (let* ((ptypes (mapcar #'second (entry-params entry)))
+           (cached (entry-ast entry))
+           (tm (if (and cached (eq *kernel* (car cached)))
+                   (cdr cached)
+                   (let ((*rigid-type-vars* (type-variables (cons (entry-returns entry) ptypes))))
+                     (cdr (setf (entry-ast entry)
+                                (cons *kernel*
+                                      (parse-term (entry-program entry)
+                                                  (mapcar #'cons (mapcar #'first (entry-params entry)) ptypes)
+                                                  (entry-returns entry)))))))))
+      (if (or (null arg-types) (equal arg-types ptypes))
+          tm
+          (let ((b (match-type ptypes arg-types nil)))
+            (unless (eq b :fail) (instantiate-term-types tm b)))))))
 
 (defun compile-entry-guard-sexp (guard-sexp)
   "Parse and compile a Boolean Stage 3 scope guard S-expression over *GUARD-FEATURE-NAMES* (§4.4)."
@@ -50,26 +54,106 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
          when (or (opdef-library def) (and (member name *library*) (not (member name *grammar*))))
            collect name)))
 
+;;; --- Principal rank-1 Hindley-Milner generalization over parsed TERM DAGs (§6.2 P1, §6.5) ---
+
+(defun hm-deref (tp)
+  (if (and (consp tp) (eq :uvar (first tp)) (third tp)) (hm-deref (third tp)) tp))
+
+(defun hm-occurs-p (u tp)
+  (let ((d (hm-deref tp)))
+    (or (eq u d) (and (consp d) (not (eq :uvar (first d))) (some (lambda (p) (hm-occurs-p u p)) d)))))
+
+(defun hm-bind (u b)
+  (and (not (hm-occurs-p u b))
+       (cond ((not (second u)) (setf (third u) b) t)
+             ((and (consp b) (eq :uvar (first b))) (setf (second b) t (third u) b) t)
+             ((numeric-type-p b) (setf (third u) b) t))))
+
+(defun hm-unify (t1 t2)
+  (let ((a (hm-deref t1)) (b (hm-deref t2)))
+    (cond ((eql a b) t)
+          ((and (consp a) (eq :uvar (first a))) (hm-bind a b))
+          ((and (consp b) (eq :uvar (first b))) (hm-bind b a))
+          ((or (atom a) (atom b)) nil)
+          (t (and (= (length a) (length b)) (every #'hm-unify a b))))))
+
+(defun hm-skel (tp &optional const-p)
+  (case (type-kind tp)
+    (:bool (if const-p :bool (list :uvar nil nil)))
+    ((:int :gf) (list :uvar const-p nil))
+    (:row tp)
+    (t (if (atom tp) tp (mapcar (lambda (p) (hm-skel p const-p)) tp)))))
+
+(defun hm-infer-term (tm vtypes ok-box)
+  (ecase (term-kind tm)
+    ((:var :hole) (or (gethash tm vtypes) (setf (gethash tm vtypes) (hm-skel (term-type tm)))))
+    (:const (if (and (seq-type-p (term-type tm)) (zerop (length (term-head tm))))
+                (seq-of (list :uvar nil nil))
+                (hm-skel (term-type tm) t)))
+    (:lam (fn-type (mapcar (lambda (v) (hm-infer-term v vtypes ok-box)) (term-head tm))
+                   (hm-infer-term (term-body tm) vtypes ok-box)))
+    (:app (let* ((def (op-def (term-head tm)))
+                 (ren (mapcar (lambda (v) (cons v (list :uvar (numeric-type-variable-p v) nil)))
+                              (type-variables (cons (opdef-res def) (opdef-args def))))))
+            (mapc (lambda (a pat)
+                    (unless (hm-unify pat (hm-infer-term a vtypes ok-box)) (setf (car ok-box) nil)))
+                  (term-args tm) (substitute-type (opdef-args def) ren))
+            (substitute-type (opdef-res def) ren)))))
+
+(defun hm-reify (tp orig next-fn)
+  (let ((d (hm-deref tp)))
+    (cond ((atom d) d)
+          ((eq :uvar (first d)) (setf (third d) (if next-fn (funcall next-fn (second d)) orig)))
+          (next-fn (mapcar (lambda (p) (hm-reify p nil next-fn)) d))
+          ((and (consp orig) (= (length d) (length orig)))
+           (mapcar (lambda (p o) (hm-reify p o nil)) d orig)))))
+
+(defun infer-principal-from-term (base-prog param-vars orig-types orig-ret)
+  (let* ((vtypes (make-hash-table :test 'eq)) (ok-box (list t)) (na -1) (nn -1)
+         (inf-ret (hm-infer-term base-prog vtypes ok-box))
+         (next-fn (lambda (num-p)
+                    (let ((idx (if num-p (incf nn) (incf na))))
+                      (or (nth idx (if num-p '(?n ?n1 ?n2 ?n3) '(?a ?b ?c ?d ?e ?f)))
+                          (intern (format nil "?~c~d" (if num-p #\N #\A) idx) '#:lisploop2)))))
+         (types (and (car ok-box)
+                     (mapcar (lambda (pv)
+                               (hm-reify (or (gethash pv vtypes) (hm-skel (term-type pv))) nil next-fn))
+                             param-vars)))
+         (ret (and types (plusp (+ na nn 2)) (hm-reify inf-ret orig-ret nil))))
+    (if (or (null ret) (eq :fail (match-type (cons ret types) (cons orig-ret orig-types) nil)))
+        (values orig-types orig-ret)
+        (values types ret))))
+
 (defun define-entry (entry)
-  "Enter ENTRY's function in *LIBRARY* with dual representation (docs/coarsening_physics_and_biology.md
-section 4.2 Stage 1 & section 4.4 Stage 3): native compiled closure forward via COMPILE-TERM-FN,
-retained AST execution graph in KERNEL-LIBRARY-ENTRIES backward, and optional compiled scope guard."
+  "Enter ENTRY's function in *LIBRARY* with dual representation and principal rank-1 polymorphic
+types (docs/coarsening_physics_and_biology.md §§4.2, 4.4; docs/information_routing_and_experimentation.md §6.5)."
   (let* ((params (mapcar #'first (entry-params entry)))
-         (types (mapcar #'second (entry-params entry)))
-         (program (parse-term (entry-program entry) (mapcar #'cons params types) (entry-returns entry)))
-         (fn (compile-term-fn program params))
-         (requires (term-definitions program)))   ; what FN closes over, transitively
-    (setf (entry-returns entry) (term-type program)
-          (entry-ast entry) (cons *kernel* program)
-          (entry-guard-fn entry) (compile-entry-guard-sexp (entry-guard entry))
-          (entry-deps entry) (captured-library-names requires)
-          (entry-definition entry)
-          (define-op (entry-name entry) types (term-type program)
-            (lambda (bindings) (declare (ignore bindings)) fn)
-            :library t :requires requires)
-          (gethash (entry-name entry) (kernel-library-entries *kernel*)) entry)
-    (setf *library* (append (remove (entry-name entry) *library*) (list (entry-name entry))))
-    (entry-name entry)))
+         (orig-types (mapcar #'second (entry-params entry)))
+         (orig-ret (entry-returns entry))
+         (ground-p (and (every #'ground-type-p orig-types) (ground-type-p orig-ret)))
+         (types orig-types) (ret orig-ret))
+    (when (and ground-p (null (entry-seed-types entry)))
+      (setf (entry-seed-types entry) (cons orig-ret orig-types)))
+    (when (and ground-p (not (eq :replay (entry-origin entry))))
+      (let ((base-prog (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
+        (multiple-value-setq (types ret)
+          (infer-principal-from-term base-prog (mapcar #'var params orig-types) orig-types orig-ret))))
+    (multiple-value-bind (program def requires)
+        (handler-case (define-compiled-op (entry-name entry) params types (entry-program entry)
+                                          :expected ret :library t)
+          (error ()
+            (setf types orig-types)
+            (define-compiled-op (entry-name entry) params orig-types (entry-program entry)
+                                :expected orig-ret :library t)))
+      (setf (entry-params entry) (mapcar #'list params types)
+            (entry-returns entry) (term-type program)
+            (entry-ast entry) (cons *kernel* program)
+            (entry-guard-fn entry) (compile-entry-guard-sexp (entry-guard entry))
+            (entry-deps entry) (captured-library-names requires)
+            (entry-definition entry) def
+            (gethash (entry-name entry) (kernel-library-entries *kernel*)) entry
+            *library* (append (remove (entry-name entry) *library*) (list (entry-name entry))))
+      (entry-name entry))))
 
 (defun save-library (path entries)
   "Write ENTRIES to the file at PATH, replacing it."

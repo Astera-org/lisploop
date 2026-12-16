@@ -37,11 +37,6 @@ on >=8-op libraries via the 12-bank Knuth replay judge (§4.5 Step 4c).")
 (defun probe-sequence (state)
   (coerce (loop repeat (random 8 state) collect (- (random 19 state) 9)) 'simple-vector))
 
-(defun default-vocab-type (pattern)
-  (cond ((type-variable-p pattern) :int)
-        ((atom pattern) pattern)
-        (t (mapcar #'default-vocab-type pattern))))
-
 (defun probeable-vocab-type-p (type)
   (case (type-kind type)
     ((:int :bool :gf) t)
@@ -52,8 +47,12 @@ on >=8-op libraries via the 12-bank Knuth replay judge (§4.5 Step 4c).")
   "Ordered concrete non-function data types active across NAMES and EXTRA-TYPES, keeping
 (:SEQ :INT) and :INT first so standard libraries preserve exact probe PRNG streams (§4.5 Step 4a)."
   (let* ((defs (loop for nm in names append (remove-if-not #'in-scope-p (gethash nm (kernel-opdefs *kernel*)))))
+         (seeds (loop for nm in names
+                      for e = (gethash nm (kernel-library-entries *kernel*))
+                      when e append (entry-seed-types e)))
          (arg-tps (mapcar #'default-vocab-type (loop for d in defs append (opdef-args d))))
-         (res-tps (mapcar #'default-vocab-type (append (mapcar #'opdef-res defs) (remove nil extra-types))))
+         (res-tps (mapcar #'default-vocab-type
+                          (append (mapcar #'opdef-res defs) seeds (remove nil extra-types))))
          (raw (append (if include-bool-args arg-tps (remove :bool arg-tps)) (remove :bool res-tps))))
     (remove-duplicates (append (list (seq-of :int) :int) (remove-if #'fn-type-p raw))
                        :test #'equal :from-end t)))
@@ -102,10 +101,10 @@ on >=8-op libraries via the 12-bank Knuth replay judge (§4.5 Step 4c).")
 (defun collect-type-parts (type &optional acc)
   (when (member type acc :test #'equal) (return-from collect-type-parts acc))
   (let ((next (cons type acc)))
-    (cond ((seq-type-p type) (collect-type-parts (second type) next))
-          ((eq :tuple (type-kind type))
-           (dolist (p (rest type) next) (setf next (collect-type-parts p next))))
-          (t next))))
+    (case (type-kind type)
+      (:seq (collect-type-parts (second type) next))
+      (:tuple (reduce (lambda (a p) (collect-type-parts p a)) (rest type) :initial-value next))
+      (t next))))
 
 (defun word-vm-cost-avg (term p96 &optional (mult 2) (base 4) ledger)
   "Meter inner-VM cells of TERM across 96 probe values P96; returns mean VM cells per value when
@@ -173,10 +172,9 @@ within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.
 
 (defun entropy (counts)
   (let ((total (reduce #'+ counts)))
-    (if (zerop total)
-        0d0
-        (- (loop for c across counts when (plusp c)
-                 sum (let ((p (/ c (float total 1d0)))) (* p (log p 2d0))))))))
+    (when (zerop total) (return-from entropy 0d0))
+    (- (loop for c across counts when (plusp c)
+             sum (let ((p (/ c (float total 1d0)))) (* p (log p 2d0)))))))
 
 (defun label-entropies (pairs)
   (let ((by-key (make-hash-table)) (all (make-array 16 :initial-element 0)) (n 0) (cond-h 0d0))
@@ -233,11 +231,13 @@ within SUM_v MAX(BASE, MULT * |v|), or NIL if TERM is multi-pass/expensive (§1.
    (grouping
     (map 'simple-vector
          (lambda (v)
-           (cond ((status-p v) :no-value)
-                 ((eq type :int) (* (signum v) (min 3 (integer-length (abs v)))))
-                 ((eq type :bool) (if v 1 0))
-                 ((seq-type-p type) (min 7 (length v)))
-                 (t (mod (cell-hash v) 8))))
+           (if (status-p v)
+               :no-value
+               (case (type-kind type)
+                 (:int (* (signum v) (min 3 (integer-length (abs v)))))
+                 (:bool (if v 1 0))
+                 (:seq (min 7 (length v)))
+                 (t (mod (cell-hash v) 8)))))
          values))))
 
 (defun score-word-observations (observations gvecs pred &optional (measure #'told-share))
@@ -443,10 +443,11 @@ all TID-touching operators (§4.5 Step 4a)."
 (defun value-label (word value &optional type)
   "The label that WORD gives VALUE (of optional concrete TYPE), or +OTHER+, and VM cells spent."
   (let ((tp (or type
-                (cond ((simple-vector-p value) (seq-of :int))
-                      ((integerp value) :int)
-                      (t (first (find-if (lambda (e) (value-of-type-p value (first e)))
-                                         (word-by-type word))))))))
+                (typecase value
+                  (simple-vector (seq-of :int))
+                  (integer :int)
+                  (t (first (find-if (lambda (e) (value-of-type-p value (first e)))
+                                     (word-by-type word))))))))
     (multiple-value-bind (term cells) (word-entry-for-type word tp)
       (when (null term) (return-from value-label (values +other+ 0)))
       (let ((work 0) (env (list (cons 'w value))))
@@ -510,11 +511,12 @@ all TID-touching operators (§4.5 Step 4a)."
 (defun column-signature (vocabulary column type)
   (let* ((n (length column)) (words (vocabulary-words vocabulary))
          (out (make-array (* n (length words)) :initial-element +other+)) (work 0))
-    (when (some (lambda (w) (nth-value 0 (word-entry-for-type w type))) words)
-      (let ((space (make-space n)) (memo (make-hash-table :test 'eq)) (leaves (list (cons 'w column))))
-        (loop for word in words for j from 0 do
-          (multiple-value-bind (term cells) (word-entry-for-type word type)
-            (if term (incf work (fill-word-signature term cells column out (* j n) space leaves memo)))))))
+    (unless (some (lambda (w) (nth-value 0 (word-entry-for-type w type))) words)
+      (return-from column-signature (values out 0)))
+    (let ((space (make-space n)) (memo (make-hash-table :test 'eq)) (leaves (list (cons 'w column))))
+      (loop for word in words for j from 0 do
+        (multiple-value-bind (term cells) (word-entry-for-type word type)
+          (if term (incf work (fill-word-signature term cells column out (* j n) space leaves memo))))))
     (values out work)))
 
 (defstruct aim types free masks)
@@ -524,11 +526,10 @@ all TID-touching operators (§4.5 Step 4a)."
     (loop for (op) in consumers
           when (= 1 (op-arity op)) when (equal from (first (op-args op))) do
             (let ((tables (fast-tables vocabulary (op-name op) 1)))
-              (dotimes (i places)
-                (let ((want (svref wanted i)) (table (svref tables (floor i n))))
-                  (loop for a below 16 when (or (= want +other+) (logbitp want (svref table a)))
-                        do (setf (svref reach (+ (* i 16) a))
-                                 (logior (svref reach (+ (* i 16) a)) (ash 1 bit)))))))
+              (loop for i below places for want = (svref wanted i) and table = (svref tables (floor i n)) do
+                (loop for a below 16 when (or (= want +other+) (logbitp want (svref table a)))
+                      do (setf (svref reach (+ (* i 16) a))
+                               (logior (svref reach (+ (* i 16) a)) (ash 1 bit))))))
             (incf bit))
     reach))
 

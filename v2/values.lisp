@@ -61,69 +61,55 @@ or a status."
 ;;; as it passes any status. TRY does not replace it, because nothing failed.
 
 (defun cell= (a b)
-  (cond ((eql a b) t)
-        ((integerp a) nil)
-        ((simple-vector-p a)
-         (and (simple-vector-p b) (= (length a) (length b))
-              (dotimes (i (length a) t)
-                (unless (cell= (svref a i) (svref b i)) (return nil)))))
-        ((consp a)
-         (and (consp b) (cell= (car a) (car b)) (cell= (cdr a) (cdr b))))
-        ((none-p a) (none-p b))
-        ((fault-p a) (fault-p b))
-        ((pending-p a) (and (pending-p b) (name= (pending-call a) (pending-call b))))
-        ((fnval-p a) (and (fnval-p b) (name= (fnval-name a) (fnval-name b))))
-        (t nil)))
+  (or (eql a b)
+      (typecase a
+        (simple-vector (and (simple-vector-p b) (= (length a) (length b)) (every #'cell= a b)))
+        (cons (and (consp b) (cell= (car a) (car b)) (cell= (cdr a) (cdr b))))
+        (none (none-p b))
+        (fault (fault-p b))
+        (pending (and (pending-p b) (name= (pending-call a) (pending-call b))))
+        (fnval (and (fnval-p b) (name= (fnval-name a) (fnval-name b)))))))
 
 (defun name= (a b)
   "Equality of what names a function cell or a pending call: a symbol, or a structure of conses
 that holds terms and the values of an environment. A term is one object, so it is compared with
 EQ, and a value is compared as a cell. EQUAL would not do: it compares two sequences, which are
 vectors, by identity, so two closures of one term over equal sequences would differ."
-  (cond ((eq a b) t)
-        ((consp a) (and (consp b) (name= (car a) (car b)) (name= (cdr a) (cdr b))))
-        ((consp b) nil)
-        ((or (integerp a) (simple-vector-p a) (status-p a) (fnval-p a)) (cell= a b))
-        (t (equal a b))))
+  (or (eq a b)
+      (typecase a
+        (cons (and (consp b) (name= (car a) (car b)) (name= (cdr a) (cdr b))))
+        ((or integer simple-vector status fnval) (and (not (consp b)) (cell= a b)))
+        (t (and (not (consp b)) (equal a b))))))
 
 (defun name-hash (name)
   "A hash of a name that is the same for two names that are NAME=."
-  (cond ((consp name)
-         (let ((h 13))
-           (loop for part = name then (cdr part)
-                 while (consp part)
-                 do (setf h (logand (+ (* h 41) (name-hash (car part))) #xFFFFFFF))
-                 finally (when part (setf h (logand (+ (* h 41) (name-hash part)) #xFFFFFFF))))
-           h))
-        ((or (null name) (eq name t) (integerp name) (simple-vector-p name) (status-p name) (fnval-p name))
-         (logand (cell-hash name) #xFFFFFFF))
-        ((symbolp name) (logand (sxhash name) #xFFFFFFF))
-        ;; a term, or anything else that is compared by identity or by EQUAL: one bucket
-        (t 17)))
+  (typecase name
+    (cons (let ((h 13))
+            (loop for part = name then (cdr part) while (consp part)
+                  do (setf h (logand (+ (* h 41) (name-hash (car part))) #xFFFFFFF))
+                  finally (return (if part (logand (+ (* h 41) (name-hash part)) #xFFFFFFF) h)))))
+    ((or boolean integer simple-vector status fnval) (logand (cell-hash name) #xFFFFFFF))
+    (symbol (logand (sxhash name) #xFFFFFFF))
+    ;; a term, or anything else that is compared by identity or by EQUAL: one bucket
+    (t 17)))
 
 (defconstant +hash-mask+ #xFFFFFFFFF "Hashes are kept to 36 bits, so they stay fixnums.")
 
 (defun cell-hash (v)
   (declare (notinline term-p term-id))   ; TERM is defined after this file
-  (cond ((integerp v) (logand v #xFFFFFFF))
-        ((null v) #x10000001)
-        ((eq v t) #x10000002)
-        ((simple-vector-p v)
-         (let ((h 7))
-           (dotimes (i (length v) (+ h #x20000000))
-             (setf h (logand (+ (* h 31) (cell-hash (svref v i))) #xFFFFFFF)))))
-        ((consp v)
-         (let ((h 11))
-           (dolist (e v (+ h #x30000000))
-             (setf h (logand (+ (* h 37) (cell-hash e)) #xFFFFFFF)))))
-        ((fault-p v) #x10000003)
-        ((fuel-out-p v) #x10000004)
-        ((none-p v) #x10000005)
-        ((pending-p v) (logior #x40000000 (name-hash (pending-call v))))
-        ((fnval-p v) (logior #x50000000 (name-hash (fnval-name v))))
-        ;; a term is stored once, so two cells hold the same term exactly when they are EQL
-        ((term-p v) (logior #x60000000 (logand (term-id v) #xFFFFFFF)))
-        (t (error "Not a cell: ~s" v))))
+  (typecase v
+    (integer (logand v #xFFFFFFF))
+    (null #x10000001)
+    ((eql t) #x10000002)
+    (simple-vector (+ #x20000000 (reduce (lambda (h e) (logand (+ (* h 31) (cell-hash e)) #xFFFFFFF)) v :initial-value 7)))
+    (cons (+ #x30000000 (reduce (lambda (h e) (logand (+ (* h 37) (cell-hash e)) #xFFFFFFF)) v :initial-value 11)))
+    (fault #x10000003)
+    (fuel-out #x10000004)
+    (none #x10000005)
+    (pending (logior #x40000000 (name-hash (pending-call v))))
+    (fnval (logior #x50000000 (name-hash (fnval-name v))))
+    ;; a term is stored once, so two cells hold the same term exactly when they are EQL
+    (t (if (term-p v) (logior #x60000000 (logand (term-id v) #xFFFFFFF)) (error "Not a cell: ~s" v)))))
 
 (declaim (inline hash-mix))
 (defun hash-mix (h cell-hash)
@@ -158,26 +144,59 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 (defun type-variable-p (x)
   (and (symbolp x) (plusp (length (symbol-name x))) (char= #\? (char (symbol-name x) 0))))
 
+(defun numeric-type-variable-p (x)
+  "True for ?N, ?N0, ?N1, ...: type variables constrained to numeric types (:INT and (:GF P))."
+  (and (type-variable-p x)
+       (let ((s (symbol-name x)))
+         (and (>= (length s) 2) (char-equal #\N (char s 1))
+              (every #'digit-char-p (subseq s 2))))))
+
+(defun type-variables (patterns)
+  "The type variables of PATTERNS, each once, in order of first appearance."
+  (let ((seen '()))
+    (labels ((walk (p) (cond ((type-variable-p p) (pushnew p seen))
+                             ((consp p) (mapc #'walk p)))))
+      (walk patterns))
+    (nreverse seen)))
+
+(defun ground-type-p (pattern)
+  (null (type-variables pattern)))
+
+(defun default-vocab-type (pattern)
+  (cond ((type-variable-p pattern) :int)
+        ((atom pattern) pattern)
+        (t (mapcar #'default-vocab-type pattern))))
+
+(defun type-depth (type)
+  "Nesting depth of type constructors (:SEQ, :TUPLE, :FN, :TERM) in TYPE; 0 for scalars, (:GF P), and (:ROW S)."
+  (cond ((or (atom type) (member (first type) '(:gf :row))) 0)
+        ((eq :fn (first type)) (1+ (reduce #'max (cons (third type) (second type)) :key #'type-depth)))
+        (t (1+ (reduce #'max (rest type) :key #'type-depth :initial-value 0)))))
+
 (defun match-type (pattern type bindings)
-  "Match the type PATTERN, which may contain type variables such as ?A, against the concrete
-TYPE. Returns the extended bindings, or :FAIL. The variable ?N matches only a numeric type."
-  (cond ((eq bindings :fail) :fail)
-        ((type-variable-p pattern)
+  "Match the type PATTERN, which may contain type variables such as ?A, against TYPE.
+Returns the extended bindings, or :FAIL. ?N, ?N0, ... match only numeric types or numeric type variables."
+  (when (eq bindings :fail) (return-from match-type :fail))
+  (cond ((type-variable-p pattern)
          (let ((bound (assoc pattern bindings)))
            (cond (bound (if (equal (cdr bound) type) bindings :fail))
-                 ((and (eq pattern '?n) (not (numeric-type-p type))) :fail)
+                 ((and (numeric-type-variable-p pattern)
+                       (not (or (numeric-type-p type) (numeric-type-variable-p type))))
+                  :fail)
                  (t (acons pattern type bindings)))))
         ((atom pattern) (if (eq pattern type) bindings :fail))
         ((or (atom type) (/= (length pattern) (length type))) :fail)
         (t (reduce (lambda (b pq) (match-type (car pq) (cdr pq) b))
                    (mapcar #'cons pattern type) :initial-value bindings))))
 
-(defun substitute-type (pattern bindings)
+(defun substitute-type (pattern bindings &optional (errorp t))
   (cond ((type-variable-p pattern)
          (let ((bound (assoc pattern bindings)))
-           (if bound (cdr bound) (error "Unbound type variable ~s" pattern))))
+           (cond (bound (cdr bound))
+                 (errorp (error "Unbound type variable ~s" pattern))
+                 (t pattern))))
         ((atom pattern) pattern)
-        (t (mapcar (lambda (p) (substitute-type p bindings)) pattern))))
+        (t (mapcar (lambda (p) (substitute-type p bindings errorp)) pattern))))
 
 (defun value-of-type-p (value type)
   "True when VALUE is a well-formed value of TYPE. Used at the boundary, where rows come in."

@@ -433,3 +433,304 @@
                         when (and (second a) (second c))
                           do (incf m-act-w (third a)) (incf m-cls-w (third c)))
                   (check (>= (* 2 m-act-w) (* 3 m-cls-w))))))))))))
+
+;;; --- Rank-1 Polymorphic Types, Contraindications A-C, & Cross-Type Transfer (§6.2 P1, §6.5, §9 Stage 1) ---
+
+(deftest test-rank1-polymorphism-generalization-and-compilation
+  (with-fresh-library
+    (let* ((*library* '())
+           (gf5 (gf 5))
+           (tup-ib '(:tuple :int :bool))
+           (rev-tk (read-task 'poly_rev '((xs (:seq :int))) '(:seq :int)
+                              '((((1 2 3)) (3 2 1)) (((4 5)) (5 4)))))
+           (rev-tm (parse-term '(tabulate (length xs) (lambda (v0) (at xs (- (length xs) (+ v0 1)))))
+                               '((xs . (:seq :int))) '(:seq :int))))
+      ;; 1. DEFINE-FROM-TASK & DEFINE-ENTRY infer principal rank-1 schematic types (?a, ?b, ?n)
+      (define-from-task rev-tk rev-tm)
+      (define-entry (make-entry :name 'poly_cons :params '((x :int) (xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (+ (length xs) 1)
+                                            (lambda (v0) (if (= v0 0) x (at xs (- v0 1)))))
+                                :origin :found))
+      (define-entry (make-entry :name 'poly_take :params '((n :int) (xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (if (< n 0) 0 (if (< (length xs) n) (length xs) n))
+                                            (lambda (v0) (at xs v0)))
+                                :origin :found))
+      (define-entry (make-entry :name 'poly_len :params '((xs (:seq :int))) :returns :int
+                                :program '(length xs) :origin :found))
+      (define-entry (make-entry :name 'poly_sum :params '((xs (:seq :int))) :returns :int
+                                :program '(fold 0 (lambda (v0 v1) (+ v0 v1)) xs) :origin :found))
+      (define-entry (make-entry :name 'poly_rsum :params '((xs (:seq :int))) :returns '(:seq :int)
+                                :program '(scan 0 (lambda (v0 v1) (+ v0 v1)) xs) :origin :found))
+      (define-entry (make-entry :name 'poly_zsub :params '((xs (:seq :int)) (ys (:seq :int)))
+                                :returns '(:seq :int)
+                                :program '(tabulate (length xs) (lambda (v0) (- (at xs v0) (at ys v0))))
+                                :origin :found))
+      ;; < constrains elements to :INT so MONO_FPOS must NOT over-generalize to ?n or ?a
+      (define-entry (make-entry :name 'mono_fpos :params '((xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length (where (length xs) (lambda (v0) (< 0 (at xs v0)))))
+                                            (lambda (v0)
+                                              (at xs (at (where (length xs) (lambda (v1) (< 0 (at xs v1)))) v0))))
+                                :origin :found))
+      ;; Contraindication C: calling polymorphic POLY_CONS inside a two-variable polymorphic entry
+      ;; must freshen POLY_CONS's ?a rather than aliasing the outer rigid (?a ?b) variables
+      (define-entry (make-entry :name 'poly_pair_cons
+                                :params '((a :int) (as (:seq :int)) (b :bool) (bs (:seq :bool)))
+                                :returns '(:tuple (:seq :int) (:seq :bool))
+                                :program '(tuple (poly_cons a as) (poly_cons b bs))
+                                :origin :found))
+      (flet ((sig (nm)
+               (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                 (list (mapcar #'second (entry-params e)) (entry-returns e)))))
+        (check-equal '(((:seq ?a)) (:seq ?a)) (sig 'poly_rev))
+        (check-equal '((?a (:seq ?a)) (:seq ?a)) (sig 'poly_cons))
+        (check-equal '((:int (:seq ?a)) (:seq ?a)) (sig 'poly_take))
+        (check-equal '(((:seq ?a)) :int) (sig 'poly_len))
+        (check-equal '(((:seq ?n)) ?n) (sig 'poly_sum))
+        (check-equal '(((:seq ?n)) (:seq ?n)) (sig 'poly_rsum))
+        (check-equal '(((:seq ?n) (:seq ?n)) (:seq ?n)) (sig 'poly_zsub))
+        (check-equal '(((:seq :int)) (:seq :int)) (sig 'mono_fpos))
+        (check-equal '((?a (:seq ?a) ?b (:seq ?b)) (:tuple (:seq ?a) (:seq ?b)))
+                     (sig 'poly_pair_cons)))
+      ;; 2. Per-binding specialization executes natively across :BOOL, (:GF 5), (:TUPLE ...), and 2D grids
+      (check-equal #(nil t t)
+                   (run-term (parse-term '(poly_rev bs) '((bs . (:seq :bool))))
+                             (list (cons 'bs #(t t nil)))))
+      (check-equal #(#(3 4) #(1 2))
+                   (run-term (parse-term '(poly_rev g) '((g . (:seq (:seq :int)))))
+                             (list (cons 'g #(#(1 2) #(3 4))))))
+      (check-equal #((9 nil) (1 t))
+                   (run-term (parse-term '(poly_take 2 ts) (list (cons 'ts (seq-of tup-ib))))
+                             (list (cons 'ts #((9 nil) (1 t) (5 nil))))))
+      (check-equal (list #(4 1 2) #(nil t))
+                   (run-term (parse-term '(poly_pair_cons a as b bs)
+                                         (list (cons 'a gf5) (cons 'as (seq-of gf5))
+                                               '(b . :bool) '(bs . (:seq :bool))))
+                             (list (cons 'a 4) (cons 'as #(1 2)) (cons 'b nil) (cons 'bs #(t)))))
+      ;; Numeric ?n specializes 0 and +/- to (:GF 5) modular arithmetic, not :INT arithmetic
+      (check-equal 4
+                   (run-term (parse-term '(poly_sum xs) (list (cons 'xs (seq-of gf5))))
+                             (list (cons 'xs #(3 4 2)))))
+      (check-equal #(3 2 4)
+                   (run-term (parse-term '(poly_rsum xs) (list (cons 'xs (seq-of gf5))))
+                             (list (cons 'xs #(3 4 2)))))
+      (check-equal #(3 1)
+                   (run-term (parse-term '(poly_zsub xs ys)
+                                         (list (cons 'xs (seq-of gf5)) (cons 'ys (seq-of gf5))))
+                             (list (cons 'xs #(1 0)) (cons 'ys #(3 4)))))
+      ;; 3. Prefix-free codec round-trip on ground calls to polymorphic operators
+      (let* ((scope (list (var 'b :bool) (var 'bs '(:seq :bool)) (var 'gs (seq-of gf5))))
+             (env (mapcar (lambda (v) (cons (term-head v) (term-type v))) scope)))
+        (dolist (sx '((poly_rev (poly_cons b bs)) (poly_sum (poly_rsum gs))))
+          (let* ((tm (parse-term sx env))
+                 (bits (encode-term tm scope)))
+            (check-equal (length bits) (term-bits tm scope))
+            (check (eq tm (decode-term bits (term-type tm) scope))))))
+      ;; 4. FRESH-KERNEL isolation & concrete AST instantiation + SAVE-LIBRARY / LOAD-LIBRARY round-trip
+      (let ((*kernel* (fresh-kernel)))
+        (let ((ast-b (library-entry-ast 'poly_rev '((:seq :bool))))
+              (ast-g (library-entry-ast 'poly_sum (list (seq-of gf5)))))
+          (check-equal '(:seq :bool) (term-type ast-b))
+          (check-equal gf5 (term-type ast-g))
+          (check-equal 2 (run-term ast-g (list (cons 'xs #(4 3)))))))
+      (let ((tmp (format nil "/tmp/lisploop-poly-lib-~d.sexp" (sb-unix:unix-getpid)))
+            (saved (loop for nm in '(poly_rev poly_cons poly_sum)
+                         collect (gethash nm (kernel-library-entries *kernel*)))))
+        (unwind-protect
+             (progn
+               (check-equal 3 (save-library tmp saved))
+               (let ((*kernel* (fresh-kernel)) (*library* '()))
+                 (clrhash (kernel-library-entries *kernel*))
+                 (let ((loaded (load-library tmp)))
+                   (check-equal 3 (length loaded))
+                   (check-equal '(:seq ?a) (entry-returns (first loaded)))
+                   (check-equal '?n (entry-returns (third loaded)))
+                   (check-equal 1 (run-term (parse-term '(poly_sum xs) (list (cons 'xs (seq-of gf5))))
+                                            (list (cons 'xs #(3 3))))))))
+          (when (probe-file tmp) (delete-file tmp)))))))
+
+(deftest test-contraindication-a-bounded-type-constructor-expansion
+  ;; Contraindication A (§6.5): type-wrapping polymorphic entries (?a -> (:seq ?a), ?a -> (:tuple ?a ?a))
+  ;; must remain bounded under OP-INSTANCES and bank construction instead of diverging on infinite tower types.
+  (with-fresh-library
+    (let ((*library* '()))
+      (define-entry (make-entry :name 'poly_singleton :params '((x :int)) :returns '(:seq :int)
+                                :program '(tabulate 1 (lambda (v0) x)) :origin :found))
+      (define-entry (make-entry :name 'poly_pair_self :params '((x :int)) :returns '(:tuple :int :int)
+                                :program '(tuple x x) :origin :found))
+      (check-equal '(:seq ?a) (entry-returns (gethash 'poly_singleton (kernel-library-entries *kernel*))))
+      (check-equal '(:tuple ?a ?a) (entry-returns (gethash 'poly_pair_self (kernel-library-entries *kernel*))))
+      (let ((insts (op-instances '(poly_singleton poly_pair_self) '(:bool (:seq :bool)))))
+        (check (plusp (length insts)))
+        (check (<= (length insts) 48))
+        (check (every (lambda (op) (<= (type-depth (op-res op)) 3)) insts)))
+      (let* ((tk (read-task 'wrap-bool '((b :bool)) '(:seq (:tuple :bool :bool))
+                            '(((t) ((t t))) ((nil) ((nil nil))) ((t) ((t t))) ((nil) ((nil nil))))))
+             (out (solve-task tk :budget 200000)))
+        (check-equal :solved (outcome-status out))
+        (check-equal #((t t)) (run-on (outcome-program out) tk t))
+        (check-equal #((nil nil)) (run-on (outcome-program out) tk nil))))))
+
+(deftest test-cross-type-first-order-and-hof-synthesis-transfer
+  ;; §6.2 P1, §6.5 Contraindication B, & §9 Stage 1: reflect first-order + HOF entries solely from
+  ;; (:SEQ :INT) / 2D (:SEQ (:SEQ :INT)) tasks and transfer them to :BOOL, mixed :INT->:BOOL, (:GF 5), and 2D grids.
+  (with-fresh-library
+    (let* ((*library* '())
+           (*record* (make-record))
+           (gf5 (gf 5))
+           (w-ins '((1 4 2) (7 -3 5) (-1 -3 4 -2) (9 -5 2 6) (6 -8 1) (-6 4 -9 3) (-8 7 -2) (3 7 -2 5)))
+           (k-ins '((-4 3 -1 5 2) (7 -2 0 4) (-6 1 8 -3 5) (2 9 -5 0) (-3 4 -8 1 6) (0 -7 3 5) (4 -2 6 -9) (-1 5 -3 2))))
+      ;; 1. Learn POLY_REV, WINDOW2, and KEEP_WHERE from (:SEQ :INT) tasks alone
+      (define-entry (make-entry :name 'poly_rev :params '((xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length xs) (lambda (v0) (at xs (- (length xs) (+ v0 1)))))
+                                :origin :found))
+      (dolist (sp (list (list 'w_add w-ins (lambda (s) (loop for (a b) on s while b collect (+ a b))))
+                        (list 'w_mul w-ins (lambda (s) (loop for (a b) on s while b collect (* a b))))
+                        (list 'k_pos k-ins (lambda (s) (remove-if-not #'plusp s)))
+                        (list 'k_neg k-ins (lambda (s) (remove-if-not #'minusp s)))))
+        (destructuring-bind (nm ins fn) sp
+          (let* ((tk (read-task nm '((xs (:seq :int))) '(:seq :int)
+                                (loop for s in ins collect (list (list s) (funcall fn s)))))
+                 (out (solve-task tk :budget 9000000)))
+            (check-equal :solved (outcome-status out)))))
+      (reflect-record *record* :min-tasks 2 :au-min-tasks 2)
+      (let ((hofs (loop for nm in *library*
+                        for e = (gethash nm (kernel-library-entries *kernel*))
+                        when (and e (eq :hof (entry-origin e))) collect e)))
+        (check (>= (length hofs) 2))
+        ;; Reflected HOFs carry schematic rank-1 polymorphic function/sequence types
+        (check (every (lambda (e) (not (ground-type-p (cons (entry-returns e) (mapcar #'second (entry-params e))))))
+                      hofs))
+        ;; (a) Transfer (:SEQ :INT)-learned WINDOW2 to (:SEQ :BOOL) -> (:SEQ :BOOL) pairwise equality & XOR
+        (let* ((bins '((t t nil t) (nil nil t) (t nil t nil t) (nil t t nil)
+                       (t t t) (nil nil nil t) (t nil nil) (nil t nil t) (t nil t t) (nil t nil nil)))
+               (btk-eq (read-task 'bool-weq '((bs (:seq :bool))) '(:seq :bool)
+                                  (loop for s in bins
+                                        collect (list (list s)
+                                                      (loop for c on s while (cdr c)
+                                                            collect (eq (first c) (second c)))))))
+               (btk-xor (read-task 'bool-wxor '((bs (:seq :bool))) '(:seq :bool)
+                                   (loop for s in bins
+                                         collect (list (list s)
+                                                       (loop for c on s while (cdr c)
+                                                             collect (not (eq (first c) (second c))))))))
+               (beq-out (let ((*record* nil)) (solve-task btk-eq :budget 500000)))
+               (bxor-out (let ((*record* nil) (*constants* '((:int 0 1) (:bool nil t))))
+                           (solve-task btk-xor :budget 500000))))
+          (check-equal :solved (outcome-status beq-out))
+          (check-equal #(nil t nil) (run-on (outcome-program beq-out) btk-eq #(t nil nil t)))
+          (check-equal :solved (outcome-status bxor-out))
+          (check-equal #(t nil t) (run-on (outcome-program bxor-out) btk-xor #(t nil nil t))))
+        ;; (b) Mixed-carrier transfer (?a = :INT, ?b = :BOOL): (:SEQ :INT) -> (:SEQ :BOOL) strict ascent
+        (let* ((itk (read-task 'int-wasc '((xs (:seq :int))) '(:seq :bool)
+                               (loop for s in w-ins
+                                     collect (list (list s)
+                                                   (loop for (a b) on s while b collect (< a b))))))
+               (iout (let ((*record* nil)) (solve-task itk :budget 500000))))
+          (check-equal :solved (outcome-status iout))
+          (check-equal #(t nil t) (run-on (outcome-program iout) itk #(2 5 1 4))))
+        ;; (c) Transfer (:SEQ :INT)-learned WINDOW2 + KEEP_WHERE to (:SEQ (:GF 5)) -> (:SEQ (:GF 5))
+        (let* ((gins '((1 4 2 3) (0 2 3 1) (4 4 1) (2 0 3 4 1) (3 1 2) (0 4 2 0) (1 3 4 2) (2 2 0 3)))
+               (gtk-w (read-task 'gf5-wsum (list (list 'xs (seq-of gf5))) (seq-of gf5)
+                                 (loop for s in gins
+                                       collect (list (list s)
+                                                     (loop for (a b) on s while b collect (mod (+ a b) 5))))))
+               (gtk-k (read-task 'gf5-knz (list (list 'xs (seq-of gf5))) (seq-of gf5)
+                                 (loop for s in gins
+                                       collect (list (list s) (remove 0 s)))))
+               (gw-out (let ((*record* nil)) (solve-task gtk-w :budget 600000)))
+               (gk-out (let ((*record* nil)) (solve-task gtk-k :budget 600000))))
+          (check-equal :solved (outcome-status gw-out))
+          (check-equal #(0 3 2) (run-on (outcome-program gw-out) gtk-w #(2 3 0 2)))
+          (check-equal :solved (outcome-status gk-out))
+          (check-equal #(4 2 1) (run-on (outcome-program gk-out) gtk-k #(0 4 0 2 1 0)))))
+      ;; 2. Non-scalar 2D grid HOF extraction & cross-type transfer
+      (let* ((rec2d (make-record))
+             (*record* rec2d)
+             (grids '(((1 2 3) (4 5)) ((7) (8 9 0) (2 3)) ((4 1) (6 2 5 8)) ((9 3 1) (0) (5 4))
+                      ((2 8) (1 3) (7 6 5)) ((3 0 4 2) (9 1)))))
+        (dolist (sp (list (cons 'g_lens (lambda (g) (mapcar #'length g)))
+                          (cons 'g_head (lambda (g) (mapcar #'first g)))))
+          (let* ((tk (read-task (car sp) '((g (:seq (:seq :int)))) '(:seq :int)
+                                (loop for g in grids collect (list (list g) (funcall (cdr sp) g)))))
+                 (out (solve-task tk :budget 1500000)))
+            (check-equal :solved (outcome-status out))))
+        (multiple-value-bind (e2d h2d) (reflect-record rec2d :min-tasks 2 :au-min-tasks 2)
+          (declare (ignore e2d))
+          (check (plusp (length h2d)))
+          ;; Transfer 2D-extracted row-map HOF + POLY_REV to reverse every row of a 2D boolean grid!
+          (let* ((bgrids '(((t nil) (nil t t)) ((t t nil) (nil)) ((nil t) (t nil t) (t t))
+                           ((nil nil t) (t nil)) ((t) (nil t nil t)) ((t nil t) (nil t))))
+                 (b2d-tk (read-task 'bgrid-rev-rows '((g (:seq (:seq :bool)))) '(:seq (:seq :bool))
+                                    (loop for g in bgrids
+                                          collect (list (list g) (mapcar #'reverse g)))))
+                 (b2d-out (let ((*record* nil)) (solve-task b2d-tk :budget 600000))))
+            (check-equal :solved (outcome-status b2d-out))
+            (check-equal #(#(nil t) #(t t nil))
+                         (run-on (outcome-program b2d-out) b2d-tk #(#(t nil) #(nil t t)))))))
+      ;; 3. Contraindication B (§6.5): HOF with an unbound intermediate type variable ?b terminates cleanly
+      (define-entry (make-entry :name 'hof_pipe
+                                :params '((f (:fn (?a) ?b)) (g (:fn (?b) ?c)) (xs (:seq ?a)))
+                                :returns '(:seq ?c)
+                                :program '(tabulate (length xs) (lambda (v0) (call g (call f (at xs v0)))))
+                                :origin :hof))
+      (let* ((ptk (read-task 'bool-not-pipe '((bs (:seq :bool))) '(:seq :bool)
+                             '((((t nil t)) (nil t nil)) (((nil nil)) (t t))
+                               (((t t nil nil)) (nil nil t t)) (((nil t)) (t nil)))))
+             (pout (let ((*record* nil)) (solve-task ptk :budget 400000))))
+        (check-equal :solved (outcome-status pout))
+        (check-equal #(nil t) (run-on (outcome-program pout) ptk #(t nil)))))))
+
+(deftest test-substrate-polymorphic-gf-residuals-aggregates-and-laws
+  ;; §2.5 & §6.2: Substrate-polymorphic solver residuals (TRY-ONE-INVERSE & TRY-LIFTED-SEQ-INVERSE),
+  ;; polymorphic (:AGGREGATE POLY_SUM), and conserved-constant LAW-ROUTE over (:GF 7).
+  (with-fresh-library
+    (let* ((gf7 (gf 7))
+           (*library* '()))
+      (define-entry (make-entry :name 'poly_sum :params '((xs (:seq :int))) :returns :int
+                                :program '(fold 0 (lambda (v0 v1) (+ v0 v1)) xs) :origin :found))
+      ;; 1. Out-of-bank scalar offset (+ x 5) mod 7 via TRY-ONE-INVERSE constant residual
+      (let* ((tk-off (read-task 'gf7-off (list (list 'x gf7)) gf7
+                                (loop for x from 0 below 7 collect (list (list x) (mod (+ x 5) 7)))))
+             (out-off (solve-task tk-off :budget 100000)))
+        (check-equal :solved (outcome-status out-off))
+        (check-equal 3 (run-on (outcome-program out-off) tk-off 5)))
+      ;; 2. Annihilator-safe scalar scale (* x 5) mod 7 WITH the x=0 -> 0 zero-divisor/annihilator row
+      (let* ((tk-mul (read-task 'gf7-mul (list (list 'x gf7)) gf7
+                                (loop for x from 0 below 7 collect (list (list x) (mod (* x 5) 7)))))
+             (out-mul (solve-task tk-mul :budget 100000)))
+        (check-equal :solved (outcome-status out-mul))
+        (check-equal 4 (run-on (outcome-program out-mul) tk-mul 5)))
+      ;; 3. Lifted elementwise sequence offset on (:SEQ (:GF 7)) via TRY-LIFTED-SEQ-INVERSE
+      (let* ((sins '((0 1 2) (3 5) (6 4 1 0) (2 2 5) (4 0 6) (1 3 5 2)))
+             (tk-seq (read-task 'gf7-seq-off (list (list 'xs (seq-of gf7))) (seq-of gf7)
+                                (loop for s in sins
+                                      collect (list (list s)
+                                                    (mapcar (lambda (x) (mod (+ x 5) 7)) s)))))
+             (out-seq (solve-task tk-seq :budget 250000)))
+        (check-equal :solved (outcome-status out-seq))
+        (check-equal #(5 6 4) (run-on (outcome-program out-seq) tk-seq #(0 1 6))))
+      ;; 4. Polymorphic (:AGGREGATE POLY_SUM) route on (:SEQ (:GF 7)) -> (:GF 7): sum of squares mod 7
+      (let* ((ains '(() (3) (2 3) (4 2 3) (1 1 5) (0 4) (2 5 6) (3 3 1 2) (6 1) (4 2 5 1)))
+             (tk-agg (read-task 'gf7-sum-sq (list (list 'xs (seq-of gf7))) gf7
+                                (loop for s in ains
+                                      collect (list (list s)
+                                                    (mod (reduce #'+ (mapcar (lambda (x) (* x x)) s)
+                                                                 :initial-value 0)
+                                                         7)))))
+             (*grammar* '(+ * at length tabulate))
+             (out-agg (solve-task tk-agg :budget 500000)))
+        (check-equal :solved (outcome-status out-agg))
+        (check-equal (mod (+ 16 25) 7) (run-on (outcome-program out-agg) tk-agg #(4 5))))
+      ;; 5. Conserved-constant LAW-ROUTE on (:GF 7): wanted + x = 5 (mod 7) with inverses disabled
+      (let* ((*use-laws* t)
+             (*use-inverses* nil)
+             (*use-decode* nil)
+             (*law-solvers* (ensure-decode-solvers gf7))
+             (tk-law (read-task 'gf7-conserved (list (list 'x gf7)) gf7
+                                (loop for x from 0 below 7 collect (list (list x) (mod (- 5 x) 7)))))
+             (before (third (kernel-law-counts *kernel*)))
+             (out-law (solve-task tk-law :budget 100000)))
+        (check-equal :solved (outcome-status out-law))
+        (check (> (third (kernel-law-counts *kernel*)) before))
+        (check-equal 2 (run-on (outcome-program out-law) tk-law 3)))
+      (check-equal 0 (kernel-offers-refused *kernel*)))))

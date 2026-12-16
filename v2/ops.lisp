@@ -77,6 +77,7 @@ isolates structural reflection from Step-1 replay (docs/coarsening_physics_and_b
   ast         ; (kernel . parsed-term) cache for backward AST fiber pullbacks (Stage 2)
   definition  ; the overload DEFINE-ENTRY installed for this entry, itself and not its name
   (deps '())  ; names of the library operators the compiled body closes over, transitively
+  (seed-types '()) ; concrete (returns . param-types) before rank-1 generalization
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
   guard-fn)   ; compiled native scope-guard closure, or nil
 
@@ -89,6 +90,7 @@ parsed again on first use in that kernel."
   (let ((copy (copy-entry entry)))
     (setf (entry-ast copy) nil
           (entry-deps copy) (copy-list (entry-deps entry))
+          (entry-seed-types copy) (copy-tree (entry-seed-types entry))
           (entry-work copy) (copy-tree (entry-work entry))
           (entry-note copy) (copy-tree (entry-note entry))
           (entry-params copy) (copy-tree (entry-params entry))
@@ -137,18 +139,15 @@ is in *LIBRARY*, it is the definition its entry holds, the library names it clos
    *library*))
 
 (defun define-op (name args res maker &key (strict t) library requires)
-  (let ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library
-                         :requires requires)))
+  (let* ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library
+                          :requires requires))
+         (cur (gethash name (kernel-opdefs *kernel*)))
+         (replaced (loop for d in cur when (or (and library (opdef-library d)) (equal (opdef-args d) args))
+                         collect d)))
     (incf (gethash name (kernel-versions *kernel*) 0))
-    ;; A redefinition replaces the overload with the same signature, and drops its instances.
-    ;; The instances of the other overloads of the name stay: a new overload is tried after the
-    ;; ones already there, so it changes nothing that they define, and a term built on one of
-    ;; them before is still the term that is built on it after.
-    (let ((replaced (remove-if-not (lambda (d) (equal (opdef-args d) args)) (gethash name (kernel-opdefs *kernel*)))))
-      (setf (gethash name (kernel-opdefs *kernel*))
-            (append (remove-if (lambda (d) (member d replaced)) (gethash name (kernel-opdefs *kernel*)))
-                    (list def)))
-      (maphash (lambda (key op) (when (member (op-def op) replaced) (remhash key (kernel-ops *kernel*)))) (kernel-ops *kernel*)))
+    (setf (gethash name (kernel-opdefs *kernel*)) (append (set-difference cur replaced) (list def)))
+    (loop for key being the hash-keys of (kernel-ops *kernel*) using (hash-value op)
+          when (member (op-def op) replaced) do (remhash key (kernel-ops *kernel*)))
     def))
 
 ;;; --- prices ---
@@ -171,8 +170,12 @@ is in *LIBRARY*, it is the definition its entry holds, the library names it clos
       (let ((entry (assoc name *prices*)))
         (if entry (as-cost (cdr entry)) 1d0))))
 
+(defun schematic-op-error (&rest args)
+  (declare (ignore args))
+  (error "Cannot evaluate a schematic operator before concrete type instantiation"))
+
 (defun find-op (name arg-types &optional (errorp t))
-  "The operator NAME at the concrete argument types ARG-TYPES."
+  "The operator NAME at the argument types ARG-TYPES (concrete, or schematic during parsing)."
   (or (gethash (cons name arg-types) (kernel-ops *kernel*))
       (dolist (def (gethash name (kernel-opdefs *kernel*)))
         (when (= (length arg-types) (length (opdef-args def)))
@@ -181,33 +184,46 @@ is in *LIBRARY*, it is the definition its entry holds, the library names it clos
               (return (setf (gethash (cons name arg-types) (kernel-ops *kernel*))
                             (%make-op :id (incf (kernel-op-count *kernel*)) :name name :args arg-types
                                       :res (substitute-type (opdef-res def) bindings)
-                                      :fn (funcall (opdef-maker def) bindings)
+                                      :fn (if (every #'ground-type-p arg-types)
+                                              (funcall (opdef-maker def) bindings)
+                                              #'schematic-op-error)
                                       :arity (length arg-types)
                                       :strict (opdef-strict def) :def def)))))))
       (and errorp (error "No operator ~a at argument types ~s" name arg-types))))
 
+(defun collect-def-op-instances (name def patterns bindings chosen max-depth found-box types-box changed-box)
+  (when patterns
+    (dolist (type (car types-box))
+      (let ((b (match-type (first patterns) type bindings)))
+        (unless (eq b :fail)
+          (collect-def-op-instances name def (rest patterns) b (cons type chosen)
+                                    max-depth found-box types-box changed-box))))
+    (return-from collect-def-op-instances nil))
+  (let* ((op (find-op name (reverse chosen))) (res (op-res op)))
+    (unless (member op (car found-box))
+      (push op (car found-box))
+      (setf (car changed-box) t))
+    (when (and (ground-type-p res)
+               (or (ground-type-p (opdef-res def))
+                   (and (<= (type-depth res) max-depth) (< (length (car types-box)) 24)))
+               (not (member res (car types-box) :test #'equal)))
+      (setf (car types-box) (append (car types-box) (list res))
+            (car changed-box) t))))
+
 (defun op-instances (names types)
   "Every operator named in NAMES whose argument types can all be drawn from TYPES, closed under
-the result types that appear. This is how a bank turns a list of names into operators."
-  (let ((types (copy-list types)) (found '()) (changed t))
-    (loop while changed do
-      (setf changed nil)
+the result types that appear up to one constructor depth past TYPES (Contraindication A)."
+  (let ((types-box (list (copy-list types))) (found-box (list '())) (changed-box (list t))
+        (max-depth (1+ (reduce #'max types :key #'type-depth :initial-value 0))))
+    (loop while (car changed-box) do
+      (setf (car changed-box) nil)
       (dolist (name names)
         (dolist (def (remove-if-not #'in-scope-p
                                     (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a" name))))
-          (labels ((fill-args (patterns bindings chosen)
-                     (if (null patterns)
-                         (let ((op (find-op name (reverse chosen))))
-                           (unless (member op found) (push op found) (setf changed t))
-                           (unless (member (op-res op) types :test #'equal)
-                             (setf types (append types (list (op-res op))) changed t)))
-                         (dolist (type types)
-                           (let ((b (match-type (first patterns) type bindings)))
-                             (unless (eq b :fail)
-                               (fill-args (rest patterns) b (cons type chosen))))))))
-            (fill-args (opdef-args def) nil nil)))))
+          (collect-def-op-instances name def (opdef-args def) nil nil
+                                    max-depth found-box types-box changed-box))))
     ;; keep the order of NAMES, then of first appearance, so that enumeration order is stable
-    (stable-sort (reverse found) #'< :key (lambda (op) (position (op-name op) names)))))
+    (stable-sort (reverse (car found-box)) #'< :key (lambda (op) (position (op-name op) names)))))
 
 (defmacro defop (name (&rest args) res (&rest lambda-list) &body body)
   "Define a strict operator whose cell function does not depend on the type bindings."
@@ -233,11 +249,14 @@ not a field, and division by MODULAR-INVERSE would be wrong there."
       (error "~s is not a field: ~s is not a prime" type p))
     p))
 
+(defun numeric-binding-type (bindings)
+  (cdr (find-if #'numeric-type-variable-p bindings :key #'car)))
+
 (defun numeric-maker (field-fn &optional (int-fn field-fn))
   "A maker for a two-argument arithmetic operator: INT-FN on the integers, and FIELD-FN followed
 by reduction modulo p on the field of p elements."
   (lambda (bindings)
-    (let ((type (cdr (assoc '?n bindings))))
+    (let ((type (numeric-binding-type bindings)))
       (if (eq type :int)
           int-fn
           (let ((p (field-modulus type)))
@@ -263,7 +282,7 @@ length, so a search that makes no such product costs what it did."
 ;;; is a fault in both.
 (define-op '/ '(?n ?n) '?n
   (lambda (bindings)
-    (let ((type (cdr (assoc '?n bindings))))
+    (let ((type (numeric-binding-type bindings)))
       (if (eq type :int)
           (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (floor a b))))
           (let ((p (field-modulus type)))

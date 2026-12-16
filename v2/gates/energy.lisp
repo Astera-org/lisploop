@@ -22,6 +22,59 @@
 (defun results-path (name)
   (merge-pathnames (concatenate 'string "results/" name) cl-user::*gates-directory*))
 
+;;; --- RAM logarithmic bit-cost meter (relocated from eval.lisp; Tier III measurement harness) ---
+
+(defvar *energy* nil)
+
+(defun value-bits (value)
+  (cond ((integerp value) (1+ (integer-length (abs value))))
+        ((simple-vector-p value) (let ((sum 0)) (loop for v across value do (incf sum (value-bits v))) sum))
+        ((consp value) (reduce #'+ (mapcar #'value-bits value)))
+        (t 1)))
+
+(defun operation-energy (name args result)
+  (case name
+    ((+ - < =) (reduce #'max (mapcar #'value-bits args)))
+    ((* / mod) (* (value-bits (first args)) (value-bits (second args))))
+    (at (+ (max 1 (integer-length (length (first args)))) (value-bits result)))
+    (length (value-bits result))
+    (t 0)))
+
+(defun ev-energy (term env)
+  (ecase (term-kind term)
+    (:const (incf (car *energy*) (value-bits (term-head term))) (term-head term))
+    (:var (let ((v (cdr (or (assoc (term-head term) env) (error "Unbound ~a" (term-head term))))))
+            (incf (car *energy*) (if (integerp v) (value-bits v) 1)) v))
+    (:lam (let ((ps (mapcar #'term-head (term-head term))) (body (term-body term)))
+            (make-fnval (list term env) (length ps)
+                        (lambda (&rest vals) (ev-energy body (pairlis ps vals env))))))
+    (:app (if (> (incf *spent*) *fuel*)
+              *fuel-out*
+              (let ((op (term-head term)) (args (term-args term)))
+                (case (op-name op)
+                  (if (let ((g (ev-energy (first args) env)))
+                        (incf (car *energy*))
+                        (cond ((status-p g) g) (g (ev-energy (second args) env)) (t (ev-energy (third args) env)))))
+                  (try (let ((v (ev-energy (first args) env)))
+                         (if (fault-p v) (ev-energy (second args) env) v)))
+                  (t (let ((vals '()))
+                       (dolist (a args)
+                         (let ((v (ev-energy a env)))
+                           (when (status-p v) (return-from ev-energy v))
+                           (push v vals)))
+                       (setf vals (nreverse vals))
+                       (let* ((e (gethash (op-name op) (kernel-library-entries *kernel*)))
+                              (ast (and e (library-entry-ast (op-name op) (op-args op)))))
+                         (if ast
+                             (ev-energy ast (pairlis (mapcar #'first (entry-params e)) vals nil))
+                             (let ((res (apply (op-fn op) vals)))
+                               (incf (car *energy*) (operation-energy (op-name op) vals res))
+                               res)))))))))))
+
+(defun term-energy (term env &key (fuel 1000000))
+  (let ((*energy* (list 0)) (*spent* 0) (*fuel* fuel))
+    (values (ev-energy term env) (car *energy*))))
+
 ;;; the task, where the wrong program came from, and the wrong program
 (defparameter *cases*
   '((zip_sub "2 in scope at one node"
