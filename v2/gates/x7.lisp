@@ -552,7 +552,15 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
          (indices-path (x7-opt "indices"))
          (snap-path (x7-opt "snap"))
          (out-path (x7-opt "out"))
-         (test-indices (first (read-forms indices-path))))
+         (fshard-str (x7-opt "fshard" "0/1"))
+         (fslash (position #\/ fshard-str))
+         (fs-idx (parse-integer fshard-str :end fslash))
+         (fs-cnt (parse-integer fshard-str :start (1+ fslash)))
+         (all-test-indices (first (read-forms indices-path)))
+         (test-indices (if (<= fs-cnt 1)
+                           all-test-indices
+                           (loop for idx in all-test-indices for pos from 0
+                                 when (= fs-idx (mod pos fs-cnt)) collect idx))))
     (setf *solvers* (integer-solvers))
     (let ((*library* (copy-list lib-names)))
       (multiple-value-bind (lcells train-memo loaded-entries) (x7-load-snapshot snap-path)
@@ -606,50 +614,98 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
                (with-open-file (out out-path :direction :output :if-exists :supersede)
                  (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
                    (prin1 (list :arm arm
-                                :vocab-cells vcells
+                                ;; Charge one-time fold vocabulary/symmetry cells on sub-shard 0 only.
+                                :vocab-cells (if (zerop fs-idx) vcells 0)
                                 :has-new-ops has-new-ops
                                 :rows (nreverse rows))
                           out)
                    (terpri out)))))))))))
 
-;;; --- Parallel process pool ---
+;;; --- Parallel process pool (participates in GNU Make 4.4+ FIFO jobserver when active) ---
+
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (require :sb-posix))
+
+(defun x7-jobserver-fifo ()
+  (let* ((mf (sb-ext:posix-getenv "MAKEFLAGS"))
+         (key "--jobserver-auth=fifo:")
+         (pos (and mf (search key mf))))
+    (when pos
+      (let* ((start (+ pos (length key)))
+             (end (or (position #\Space mf :start start) (length mf)))
+             (path (subseq mf start end)))
+        (and (plusp (length path)) (probe-file path) path)))))
 
 (defun x7-run-pool (cmd-specs max-jobs)
-  "Run CMD-SPECS = ((LABEL ARGS LOG-PATH) ...) with at most MAX-JOBS concurrent SBCL workers."
-  (let ((pending (copy-list cmd-specs))
-        (running '()))
-    (labels ((launch-next ()
+  "Run CMD-SPECS = ((LABEL ARGS LOG-PATH) ...) with at most MAX-JOBS concurrent SBCL workers.
+When invoked under `make -j` (--jobserver-auth=fifo:PATH), acquires tokens for extra workers from
+Make's jobserver FIFO and releases each token immediately as the queue drains, avoiding cross-suite
+oversubscription while freeing cores for sibling targets instead of stalling on a straggler."
+  (when (null cmd-specs) (return-from x7-run-pool nil))
+  (let* ((pending (copy-list cmd-specs))
+         (running '())
+         (fifo (and (> max-jobs 1) (x7-jobserver-fifo)))
+         (js-rfd (and fifo (ignore-errors (sb-posix:open fifo (logior sb-posix:o-rdonly sb-posix:o-nonblock)))))
+         (js-wfd (and js-rfd (ignore-errors (sb-posix:open fifo sb-posix:o-wronly))))
+         (held-tokens '()))
+    (when (and js-rfd (not js-wfd))
+      (ignore-errors (sb-posix:close js-rfd))
+      (setf js-rfd nil))
+    (labels ((acquire-slot-p ()
+               (cond ((null running) :implicit)
+                     ((not js-rfd) :standalone)
+                     (t (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
+                          (sb-sys:without-gcing
+                            (when (eql 1 (sb-unix:unix-read js-rfd (sb-sys:vector-sap buf) 1))
+                              (push (aref buf 0) held-tokens)
+                              :token))))))
+             (release-token ()
+               (when (and js-wfd held-tokens)
+                 (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
+                   (setf (aref buf 0) (pop held-tokens))
+                   (sb-sys:without-gcing
+                     (loop until (eql 1 (sb-unix:unix-write js-wfd (sb-sys:vector-sap buf) 0 1)))))))
+             (launch-next (slot-kind)
                (destructuring-bind (label args log-path) (pop pending)
                  (ensure-directories-exist log-path)
                  (let ((proc (sb-ext:run-program
                               sb-ext:*runtime-pathname*
                               (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                            "--noinform" "--dynamic-space-size" "13000"
+                                            "--noinform" "--dynamic-space-size" "6000"
                                             "--script" (sb-ext:native-namestring cl-user::*x7-script*))
                                       args)
                               :wait nil :error :output :if-output-exists :supersede
                               :output log-path)))
-                   (push (list proc label log-path) running))))
+                   (push (list proc label log-path (eq slot-kind :token)) running))))
              (reap-finished ()
                (let ((still '()))
                  (dolist (item running)
-                   (destructuring-bind (proc label log-path) item
+                   (destructuring-bind (proc label log-path has-tok) item
                      (if (sb-ext:process-alive-p proc)
                          (push item still)
-                         (unless (eql 0 (sb-ext:process-exit-code proc))
-                           (format t "~&X7 worker ~a failed (exit ~a); log at ~a~%"
-                                   label (sb-ext:process-exit-code proc) log-path)
-                           (when (probe-file log-path)
-                             (with-open-file (in log-path)
-                               (loop repeat 20 for line = (read-line in nil nil) while line
-                                     do (format t "  ~a~%" line))))
-                           (sb-ext:exit :code 2)))))
+                         (progn
+                           (when has-tok (release-token))
+                           (unless (eql 0 (sb-ext:process-exit-code proc))
+                             (format t "~&X7 worker ~a failed (exit ~a); log at ~a~%"
+                                     label (sb-ext:process-exit-code proc) log-path)
+                             (when (probe-file log-path)
+                               (with-open-file (in log-path)
+                                 (loop repeat 20 for line = (read-line in nil nil) while line
+                                       do (format t "  ~a~%" line))))
+                             (loop while held-tokens do (release-token))
+                             (sb-ext:exit :code 2))))))
                  (setf running still))))
-      (loop while (or pending running)
-            do (loop while (and pending (< (length running) max-jobs))
-                     do (launch-next))
-               (reap-finished)
-               (when running (sleep 0.05))))))
+      (unwind-protect
+           (loop while (or pending running)
+                 do (loop while (and pending (< (length running) max-jobs))
+                          for slot = (acquire-slot-p)
+                          while slot
+                          do (launch-next slot))
+                    (reap-finished)
+                    (when running (sleep 0.03)))
+        (loop while held-tokens do (release-token))
+        (when js-rfd (ignore-errors (sb-posix:close js-rfd)))
+        (when js-wfd (ignore-errors (sb-posix:close js-wfd)))))))
 
 ;;; --- 1D-ARC sibling-family generality & cross-domain Stage 3 guard diagnostics ---
 
@@ -715,12 +771,28 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
   '(:cold-p1 :cold-p4 :placebo :memo :op-order :name-price :route-policy
     :counts-all :struct-noreplay :full-noguard :full))
 
-(defun x7-run-cold-pass (suite workdir jobs prior &key capture stage1 quick every)
+(defun x7-reflect-kind (arm)
+  "Equivalence class of X7-REFLECT-FOR-ARM so identical reflections within a fold are computed once."
+  (ecase arm
+    ((:memo :wake) :empty)
+    (:placebo :placebo)
+    ((:op-order :name-price :route-policy :counts-all) :policy)
+    ((:full-noguard :full-nominton) :noguard)
+    ((:struct-noreplay :full :full-nosym :full+wake :full+laws :full+dual :full+clique :full+sym) :guarded)))
+
+(defun x7-arm-uses-memo-p (arm)
+  (or (x7-full-like-arm-p arm)
+      (not (null (member arm '(:memo :full-noguard :full-nominton))))))
+
+(defun x7-prepare-cold-cmds (suite nforms workdir jobs prior &key capture stage1 quick every)
+  "Build fine-grained cold-pass worker command specs (~12 tasks/shard, uncapped at >32 cores)."
   (let* ((tag (format nil "~a-~:[main~;s1~]-p~d" suite stage1 prior))
-         (njobs (max 1 (min jobs 32)))
+         (njobs (max 1 (min nforms (max jobs (ceiling nforms 12)))))
+         (outs '())
          (cmds (loop for i below njobs
                      for out = (format nil "~a/~a.part-~d.sexp" workdir tag i)
                      for log = (format nil "~a/~a.log-~d.txt" workdir tag i)
+                     do (push out outs)
                      collect (list (format nil "~a/~d" tag i)
                                    (append (list "worker=cold"
                                                  (format nil "suite=~a" suite)
@@ -732,13 +804,14 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                                            (and stage1 (list "stage1"))
                                            (and quick (list "quick")))
                                    log))))
-    (x7-run-pool cmds njobs)
-    (let ((rows (loop for i below njobs
-                      for out = (format nil "~a/~a.part-~d.sexp" workdir tag i)
-                      append (prog1 (read-forms out) (ignore-errors (delete-file out))))))
-      (dotimes (i njobs)
-        (ignore-errors (delete-file (format nil "~a/~a.log-~d.txt" workdir tag i))))
-      (sort rows #'< :key (lambda (r) (getf r :idx))))))
+    (values cmds (nreverse outs) tag njobs)))
+
+(defun x7-collect-cold-rows (outs tag njobs workdir)
+  (let ((rows (loop for out in outs
+                    append (prog1 (read-forms out) (ignore-errors (delete-file out))))))
+    (dotimes (i njobs)
+      (ignore-errors (delete-file (format nil "~a/~a.log-~d.txt" workdir tag i))))
+    (sort rows #'< :key (lambda (r) (getf r :idx)))))
 
 (defun x7-summarize-arm (arm rows learn-cells base-map &key family-forms snap-file)
   (let ((sound 0) (imp 0) (undet 0) (unsolved 0) (defect 0)
@@ -769,72 +842,100 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
           :mutual-ratio (if (plusp mutual-arm) (/ (float mutual-base 1d0) mutual-arm) 1d0)
           :family-general (and family-forms (x7-1darc-family-general-count rows family-forms snap-file)))))
 
-(defun x7-run-suite (suite arms jobs quick every workdir)
-  (let* ((t0 (get-internal-real-time))
-         (spec (x7-suite-spec suite quick every))
-         (forms (getf spec :forms))
-         (folds (x7-make-folds suite forms))
-         (test-set (let ((ht (make-hash-table :test 'eql)))
-                     (dolist (f folds ht) (dolist (i (cdr f)) (setf (gethash i ht) t)))))
-         (lib-names (x7-load-library-names (getf spec :lib-mode)))
-         (check-fam-p (getf spec :check-family-p))
-         (all-1darc-forms (and check-fam-p (read-forms (x7-file "results/tasks/public/1darc.sexp")))))
-    (format t "~%====================================================================================================~%")
-    (format t "SUITE ~:@(~a~): ~a~%" suite (getf spec :desc))
-    (format t "Tasks: ~d total (~d scored across ~d non-circular fold~:p) | Library: ~d ops | Budget: ~:d cells~%"
-            (length forms) (hash-table-count test-set) (length folds)
-            (length lib-names) (getf spec :budget))
-    (format t "====================================================================================================~%")
-    (finish-output)
-    ;; 1. Run cold-p4 across all tasks (capturing per-task records for training folds!)
-    (let* ((p4-all (x7-run-cold-pass suite workdir jobs 4 :capture t :quick quick :every every))
-           (p4-by-idx (let ((ht (make-hash-table :test 'eql)))
-                        (dolist (r p4-all ht) (setf (gethash (getf r :idx) ht) r))))
-           (p4-test (loop for r in p4-all when (gethash (getf r :idx) test-set) collect r))
-           ;; Stage-1 unseeded boundary synthesis for 1darc-xfer
-           (s1-forms (getf spec :stage1-forms))
-           (s1-rows (and s1-forms
-                         (x7-run-cold-pass suite workdir jobs 4 :capture t :stage1 t :quick quick :every 1)))
-           (s1-solved (if s1-rows (count :sound s1-rows :key (lambda (r) (getf r :verdict))) 0))
-           (s1-search-cells (if s1-rows (reduce #'+ s1-rows :key (lambda (r) (getf r :cells))) 0))
-           (p1-test (and (member :cold-p1 arms)
-                         (loop for r in (x7-run-cold-pass suite workdir jobs 1 :capture nil :quick quick :every every)
-                               when (gethash (getf r :idx) test-set) collect r)))
-           (active-arms (remove-if (lambda (a) (member a '(:cold-p1 :cold-p4))) arms))
-           (learn-by-arm (make-hash-table :test 'eq))
-           (s1-guard-snap nil)
-           (fold-cmds '())
-           (fold-outs '()))
-      (when s1-rows
-        (format t "Stage-1 unseeded boundary synthesis: ~d/~d sound (~:d search cells)~%"
-                s1-solved (length s1-rows) s1-search-cells))
-      ;; 2. Build per-fold snapshots strictly from training records (or Stage-1 records on 1darc-xfer)
-      (let ((*library* (copy-list lib-names)))
-        (loop for (train-idxs . test-idxs) in folds for f from 0
-              for idx-file = (format nil "~a/~a-f~d-idxs.sexp" workdir suite f)
-              for train-recs = (if s1-rows
-                                   (mapcar (lambda (r) (getf r :record)) s1-rows)
-                                   (mapcar (lambda (i) (getf (gethash i p4-by-idx) :record)) train-idxs))
-              for train-forms = (if s1-rows
-                                    s1-forms
-                                    (mapcar (lambda (i) (nth i forms)) train-idxs))
-              for train-memo = (and (null s1-rows)
-                                    (loop for i in train-idxs
-                                          for r = (gethash i p4-by-idx)
-                                          when (and r (getf r :program))
-                                            collect (cons i (getf r :program))))
-              for merged = (x7-merge-records train-recs train-forms)
-              do (with-open-file (out idx-file :direction :output :if-exists :supersede)
-                   (prin1 test-idxs out) (terpri out))
-                 (dolist (arm active-arms)
-                   (let ((snap-file (format nil "~a/~a-~(~a~)-f~d.snap.sexp" workdir suite arm f))
-                         (out-file  (format nil "~a/~a-~(~a~)-f~d.out.sexp" workdir suite arm f))
-                         (log-file  (format nil "~a/~a-~(~a~)-f~d.log.txt" workdir suite arm f)))
-                     (multiple-value-bind (entries pol lcells)
-                         (x7-reflect-for-arm arm merged lib-names)
-                       (let* ((use-memo (and (or (x7-full-like-arm-p arm)
-                                                 (member arm '(:memo :full-noguard :full-nominton)))
-                                             train-memo))
+(defun x7-run-all-suites (suites arms jobs quick every workdir)
+  "Execute all selected X7 suites without suite-to-suite straggler barriers:
+   1. Pool all cold passes (cold-p4, Stage-1, cold-p1) across all suites at once (heaviest first);
+   2. Deduplicate reflection per (suite, fold, reflect-kind) and prepare fold-arm sub-shards
+      (splitting non-memo arms into ~15-task sub-shards while keeping memo arms fold-ordered);
+   3. Pool all fold-arm workers across all suites at once (heaviest suites & memo folds first);
+   4. Print each suite's ablation table in canonical SUITES order."
+  (let* ((specs (loop for suite in suites collect (cons suite (x7-suite-spec suite quick every))))
+         (heavy-order (stable-sort (copy-list suites) #'>
+                                   :key (lambda (s)
+                                          (let ((sp (cdr (assoc s specs :test #'string=))))
+                                            (* (length (getf sp :forms)) (getf sp :budget))))))
+         (cold-handles (make-hash-table :test 'equal))
+         (all-cold-cmds '()))
+    ;; 1. Queue all cold passes across every suite into one unified pool
+    (dolist (suite heavy-order)
+      (let* ((spec (cdr (assoc suite specs :test #'string=)))
+             (forms (getf spec :forms))
+             (s1-forms (getf spec :stage1-forms)))
+        (multiple-value-bind (c4 o4 t4 n4)
+            (x7-prepare-cold-cmds suite (length forms) workdir jobs 4 :capture t :quick quick :every every)
+          (setf (gethash (list suite :p4) cold-handles) (list o4 t4 n4)
+                all-cold-cmds (nconc all-cold-cmds c4)))
+        (when s1-forms
+          (multiple-value-bind (cs os ts ns)
+              (x7-prepare-cold-cmds suite (length s1-forms) workdir jobs 4 :capture t :stage1 t :quick quick :every 1)
+            (setf (gethash (list suite :s1) cold-handles) (list os ts ns)
+                  all-cold-cmds (nconc all-cold-cmds cs))))
+        (when (member :cold-p1 arms)
+          (multiple-value-bind (c1 o1 t1 n1)
+              (x7-prepare-cold-cmds suite (length forms) workdir jobs 1 :capture nil :quick quick :every every)
+            (setf (gethash (list suite :p1) cold-handles) (list o1 t1 n1)
+                  all-cold-cmds (nconc all-cold-cmds c1))))))
+    (x7-run-pool all-cold-cmds jobs)
+
+    ;; 2. Harvest cold results, run deduplicated reflection, and queue all fold-arm sub-shards
+    (let ((suite-states (make-hash-table :test 'equal))
+          (all-fold-cmds '()))
+      (dolist (suite heavy-order)
+        (let* ((spec (cdr (assoc suite specs :test #'string=)))
+               (forms (getf spec :forms))
+               (folds (x7-make-folds suite forms))
+               (test-set (let ((ht (make-hash-table :test 'eql)))
+                           (dolist (f folds ht) (dolist (i (cdr f)) (setf (gethash i ht) t)))))
+               (lib-names (x7-load-library-names (getf spec :lib-mode)))
+               (p4-all (apply #'x7-collect-cold-rows (append (gethash (list suite :p4) cold-handles) (list workdir))))
+               (p4-by-idx (let ((ht (make-hash-table :test 'eql)))
+                            (dolist (r p4-all ht) (setf (gethash (getf r :idx) ht) r))))
+               (p4-test (loop for r in p4-all when (gethash (getf r :idx) test-set) collect r))
+               (s1-forms (getf spec :stage1-forms))
+               (s1-rows (and s1-forms
+                             (apply #'x7-collect-cold-rows (append (gethash (list suite :s1) cold-handles) (list workdir)))))
+               (p1-test (and (member :cold-p1 arms)
+                             (loop for r in (apply #'x7-collect-cold-rows
+                                                   (append (gethash (list suite :p1) cold-handles) (list workdir)))
+                                   when (gethash (getf r :idx) test-set) collect r)))
+               (active-arms (remove-if (lambda (a) (member a '(:cold-p1 :cold-p4))) arms))
+               (learn-by-arm (make-hash-table :test 'eq))
+               (reflect-cache (make-hash-table :test 'equal))
+               (s1-guard-snap nil)
+               (fold-outs '())
+               (memo-cmds '())
+               (nonmemo-cmds '()))
+          (let ((*library* (copy-list lib-names)))
+            (loop for (train-idxs . test-idxs) in folds for f from 0
+                  for idx-file = (format nil "~a/~a-f~d-idxs.sexp" workdir suite f)
+                  for train-recs = (if s1-rows
+                                       (mapcar (lambda (r) (getf r :record)) s1-rows)
+                                       (mapcar (lambda (i) (getf (gethash i p4-by-idx) :record)) train-idxs))
+                  for train-forms = (if s1-rows
+                                        s1-forms
+                                        (mapcar (lambda (i) (nth i forms)) train-idxs))
+                  for train-memo = (and (null s1-rows)
+                                        (loop for i in train-idxs
+                                              for r = (gethash i p4-by-idx)
+                                              when (and r (getf r :program))
+                                                collect (cons i (getf r :program))))
+                  for merged = (if (and s1-rows (plusp f))
+                                   (gethash :s1-merged reflect-cache)
+                                   (let ((m (x7-merge-records train-recs train-forms)))
+                                     (when s1-rows (setf (gethash :s1-merged reflect-cache) m))
+                                     m))
+                  do (with-open-file (out idx-file :direction :output :if-exists :supersede)
+                       (prin1 test-idxs out) (terpri out))
+                     (dolist (arm active-arms)
+                       (let* ((snap-file (format nil "~a/~a-~(~a~)-f~d.snap.sexp" workdir suite arm f))
+                              (rkey (cons (if s1-rows :s1 f) (x7-reflect-kind arm)))
+                              (cached (or (gethash rkey reflect-cache)
+                                          (setf (gethash rkey reflect-cache)
+                                                (multiple-value-list (x7-reflect-for-arm arm merged lib-names)))))
+                              (entries (first cached))
+                              (pol (second cached))
+                              (lcells (third cached))
+                              (use-memo (and (x7-arm-uses-memo-p arm) train-memo))
                               (mcells (if use-memo
                                           (let ((ml (make-ledger)))
                                             (x7-call-with-arm
@@ -843,80 +944,126 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                                             (clrhash (kernel-problem-memo *kernel*))
                                             (ledger-total ml))
                                           0))
-                              (tot-lcells (+ lcells mcells)))
-                         ;; On 1darc-xfer, Stage-1 reflection is done ONCE across all folds, not K times!
+                              (tot-lcells (+ lcells mcells))
+                              ;; Memo arms preserve sequential within-fold KERNEL-PROBLEM-MEMO order (1 worker/fold);
+                              ;; non-memo arms split large folds into ~15-task sub-shards so no fold holds up the tail.
+                              (fshards (if (x7-arm-uses-memo-p arm)
+                                           1
+                                           (max 1 (ceiling (length test-idxs) 15)))))
                          (when (or (null s1-rows) (zerop f))
                            (incf (gethash arm learn-by-arm 0) tot-lcells))
                          (x7-write-snapshot snap-file entries pol tot-lcells use-memo)
                          (when (and s1-rows (zerop f) (null s1-guard-snap)
                                     (member arm '(:struct-noreplay :full :full+wake)))
-                           (setf s1-guard-snap snap-file))))
-                     (push (list arm f out-file) fold-outs)
-                     (push (list (format nil "~a/~(~a~)/f~d" suite arm f)
-                                 (append (list "worker=fold"
-                                               (format nil "suite=~a" suite)
-                                               (format nil "arm=~(~a~)" arm)
-                                               (format nil "every=~d" every)
-                                               (format nil "indices=~a" idx-file)
-                                               (format nil "snap=~a" snap-file)
-                                               (format nil "out=~a" out-file))
-                                         (and quick (list "quick")))
-                                 log-file)
-                           fold-cmds)))))
-      (when (and s1-guard-snap all-1darc-forms)
-        (x7-report-stage3-cross-domain-guards s1-guard-snap all-1darc-forms)
-        (finish-output))
-      ;; 3. Execute all (fold, arm) jobs in parallel across JOBS workers
-      (x7-run-pool (nreverse fold-cmds) jobs)
-      ;; 4. Collect results & Stage 4 vocabulary build cell accounting
-      (let ((rows-by-arm (make-hash-table :test 'eq))
-            (summaries '()))
-        (dolist (item (nreverse fold-outs))
-          (destructuring-bind (arm f out-file) item
-            (let ((payload (first (read-forms out-file))))
-              (setf (gethash arm rows-by-arm)
-                    (append (gethash arm rows-by-arm) (getf payload :rows)))
-              (when (and (plusp (or (getf payload :vocab-cells) 0))
-                         (or (zerop f) (and (null s1-rows) (getf payload :has-new-ops))))
-                (incf (gethash arm learn-by-arm 0) (getf payload :vocab-cells))))))
-        (when (member :cold-p1 arms)
-          (push (x7-summarize-arm :cold-p1 p1-test 0 p4-by-idx :family-forms all-1darc-forms) summaries))
-        (let ((p4-sum (x7-summarize-arm :cold-p4 p4-test 0 p4-by-idx :family-forms all-1darc-forms)))
-          (when (member :cold-p4 arms) (push p4-sum summaries))
-          (dolist (arm active-arms)
-            (let* ((arows (sort (copy-list (gethash arm rows-by-arm)) #'< :key (lambda (r) (getf r :idx))))
-                   (lcells (gethash arm learn-by-arm 0))
-                   (asnap (and s1-rows (format nil "~a/~a-~(~a~)-f0.snap.sexp" workdir suite arm)))
-                   (asum (x7-summarize-arm arm arows lcells p4-by-idx
-                                           :family-forms all-1darc-forms :snap-file asnap)))
-              (when (x7-flag-p "print-diffs")
-                (dolist (r arows)
-                  (let* ((b (gethash (getf r :idx) p4-by-idx))
-                         (bv (and b (getf b :verdict)))
-                         (av (getf r :verdict)))
-                    (unless (eq bv av)
-                      (format t "  [DIFF ~a/~(~a~)] ~a: ~a (~:d, ~s) -> ~a (~:d, ~s)~%"
-                              suite arm (getf r :name)
-                              bv (and b (getf b :cells)) (and b (getf b :program))
-                              av (getf r :cells) (getf r :program))))))
-              (push asum summaries)))
-          (setf summaries (nreverse summaries))
-          ;; Print clean ablation table
-          (format t "~%~16a ~6a ~5a ~6a ~6a ~14a ~11a ~14a ~8a ~8a~@[ ~7a~]~%"
-                  "arm" "sound" "imp" "undet" "unsolv" "search cells" "learn cells"
-                  "total cells" "vs p4" "mut.spd" (and check-fam-p "fam>=90"))
-          (let ((base-tot (max 1 (getf p4-sum :total-cells))))
-            (dolist (s summaries)
-              (let* ((tot (getf s :total-cells))
-                     (pct (* 100d0 (/ (- tot base-tot) (float base-tot 1d0)))))
-                (format t "~16a ~6d ~5d ~6d ~6d ~14:d ~11:d ~14:d ~+7,1f% ~7,2fx~@[ ~7d~]~%"
-                        (string-downcase (symbol-name (getf s :arm)))
-                        (getf s :sound) (getf s :impostors) (getf s :undetermined) (getf s :unsolved)
-                        (getf s :search-cells) (getf s :learn-cells) tot pct (getf s :mutual-ratio)
-                        (getf s :family-general)))))
-          (format t "Elapsed: ~,1f s~%" (seconds-since t0))
-          (finish-output)
-          (list :suite suite :p4 p4-sum :summaries summaries))))))
+                           (setf s1-guard-snap snap-file))
+                         (dotimes (s fshards)
+                           (let ((out-file (format nil "~a/~a-~(~a~)-f~d-s~d.out.sexp" workdir suite arm f s))
+                                 (log-file (format nil "~a/~a-~(~a~)-f~d-s~d.log.txt" workdir suite arm f s))
+                                 (cmd nil))
+                             (push (list arm f out-file) fold-outs)
+                             (setf cmd (list (format nil "~a/~(~a~)/f~d/~d" suite arm f s)
+                                             (append (list "worker=fold"
+                                                           (format nil "suite=~a" suite)
+                                                           (format nil "arm=~(~a~)" arm)
+                                                           (format nil "every=~d" every)
+                                                           (format nil "fshard=~d/~d" s fshards)
+                                                           (format nil "indices=~a" idx-file)
+                                                           (format nil "snap=~a" snap-file)
+                                                           (format nil "out=~a" out-file))
+                                                     (and quick (list "quick")))
+                                             log-file))
+                             (if (= fshards 1)
+                                 (push cmd memo-cmds)
+                                 (push cmd nonmemo-cmds))))))))
+          ;; Queue unsplit memo fold jobs ahead of fine-grained non-memo sub-shards to avoid end-of-pool tails
+          (setf all-fold-cmds (nconc all-fold-cmds (nreverse memo-cmds) (nreverse nonmemo-cmds)))
+          (setf (gethash suite suite-states)
+                (list :spec spec :forms forms :folds folds :test-set test-set :lib-names lib-names
+                      :p4-by-idx p4-by-idx :p4-test p4-test :s1-rows s1-rows :p1-test p1-test
+                      :active-arms active-arms :learn-by-arm learn-by-arm
+                      :s1-guard-snap s1-guard-snap :fold-outs (nreverse fold-outs)))))
+
+      ;; 3. Execute all fold-arm jobs across all suites in one unified pool
+      (x7-run-pool all-fold-cmds jobs)
+
+      ;; 4. Summarize and print each suite in original SUITES order
+      (loop for suite in suites
+            for st = (gethash suite suite-states)
+            collect
+            (let* ((spec (getf st :spec))
+                   (forms (getf st :forms))
+                   (folds (getf st :folds))
+                   (test-set (getf st :test-set))
+                   (lib-names (getf st :lib-names))
+                   (check-fam-p (getf spec :check-family-p))
+                   (all-1darc-forms (and check-fam-p (read-forms (x7-file "results/tasks/public/1darc.sexp"))))
+                   (p4-by-idx (getf st :p4-by-idx))
+                   (p4-test (getf st :p4-test))
+                   (s1-rows (getf st :s1-rows))
+                   (p1-test (getf st :p1-test))
+                   (active-arms (getf st :active-arms))
+                   (learn-by-arm (getf st :learn-by-arm))
+                   (s1-guard-snap (getf st :s1-guard-snap))
+                   (fold-outs (getf st :fold-outs))
+                   (rows-by-arm (make-hash-table :test 'eq))
+                   (summaries '()))
+              (format t "~%====================================================================================================~%")
+              (format t "SUITE ~:@(~a~): ~a~%" suite (getf spec :desc))
+              (format t "Tasks: ~d total (~d scored across ~d non-circular fold~:p) | Library: ~d ops | Budget: ~:d cells~%"
+                      (length forms) (hash-table-count test-set) (length folds)
+                      (length lib-names) (getf spec :budget))
+              (format t "====================================================================================================~%")
+              (when s1-rows
+                (format t "Stage-1 unseeded boundary synthesis: ~d/~d sound (~:d search cells)~%"
+                        (count :sound s1-rows :key (lambda (r) (getf r :verdict)))
+                        (length s1-rows)
+                        (reduce #'+ s1-rows :key (lambda (r) (getf r :cells)))))
+              (when (and s1-guard-snap all-1darc-forms)
+                (x7-report-stage3-cross-domain-guards s1-guard-snap all-1darc-forms))
+              (dolist (item fold-outs)
+                (destructuring-bind (arm f out-file) item
+                  (let ((payload (first (read-forms out-file))))
+                    (setf (gethash arm rows-by-arm)
+                          (append (gethash arm rows-by-arm) (getf payload :rows)))
+                    (when (and (plusp (or (getf payload :vocab-cells) 0))
+                               (or (zerop f) (and (null s1-rows) (getf payload :has-new-ops))))
+                      (incf (gethash arm learn-by-arm 0) (getf payload :vocab-cells))))))
+              (when (member :cold-p1 arms)
+                (push (x7-summarize-arm :cold-p1 p1-test 0 p4-by-idx :family-forms all-1darc-forms) summaries))
+              (let ((p4-sum (x7-summarize-arm :cold-p4 p4-test 0 p4-by-idx :family-forms all-1darc-forms)))
+                (when (member :cold-p4 arms) (push p4-sum summaries))
+                (dolist (arm active-arms)
+                  (let* ((arows (sort (copy-list (gethash arm rows-by-arm)) #'< :key (lambda (r) (getf r :idx))))
+                         (lcells (gethash arm learn-by-arm 0))
+                         (asnap (and s1-rows (format nil "~a/~a-~(~a~)-f0.snap.sexp" workdir suite arm)))
+                         (asum (x7-summarize-arm arm arows lcells p4-by-idx
+                                                 :family-forms all-1darc-forms :snap-file asnap)))
+                    (when (x7-flag-p "print-diffs")
+                      (dolist (r arows)
+                        (let* ((b (gethash (getf r :idx) p4-by-idx))
+                               (bv (and b (getf b :verdict)))
+                               (av (getf r :verdict)))
+                          (unless (eq bv av)
+                            (format t "  [DIFF ~a/~(~a~)] ~a: ~a (~:d, ~s) -> ~a (~:d, ~s)~%"
+                                    suite arm (getf r :name)
+                                    bv (and b (getf b :cells)) (and b (getf b :program))
+                                    av (getf r :cells) (getf r :program))))))
+                    (push asum summaries)))
+                (setf summaries (nreverse summaries))
+                (format t "~%~16a ~6a ~5a ~6a ~6a ~14a ~11a ~14a ~8a ~8a~@[ ~7a~]~%"
+                        "arm" "sound" "imp" "undet" "unsolv" "search cells" "learn cells"
+                        "total cells" "vs p4" "mut.spd" (and check-fam-p "fam>=90"))
+                (let ((base-tot (max 1 (getf p4-sum :total-cells))))
+                  (dolist (s summaries)
+                    (let* ((tot (getf s :total-cells))
+                           (pct (* 100d0 (/ (- tot base-tot) (float base-tot 1d0)))))
+                      (format t "~16a ~6d ~5d ~6d ~6d ~14:d ~11:d ~14:d ~+7,1f% ~7,2fx~@[ ~7d~]~%"
+                              (string-downcase (symbol-name (getf s :arm)))
+                              (getf s :sound) (getf s :impostors) (getf s :undetermined) (getf s :unsolved)
+                              (getf s :search-cells) (getf s :learn-cells) tot pct (getf s :mutual-ratio)
+                              (getf s :family-general)))))
+                (finish-output)
+                (list :suite suite :p4 p4-sum :summaries summaries)))))))
 
 ;;; --- Main driver & Gate X7 verdict ---
 
@@ -950,10 +1097,8 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
      (format t "Suites: ~{~a~^, ~} | Arms: ~{~(~a~)~^, ~} | Workers: ~d~@[ | QUICK~]~%"
              suites arms jobs quick-p)
      (unwind-protect
-          (dolist (suite suites)
-            (push (x7-run-suite suite arms jobs quick-p every workdir) results))
+          (setf results (x7-run-all-suites suites arms jobs quick-p every workdir))
        (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
-     (setf results (nreverse results))
      ;; Compute Gate X7 checks. The verdict is about the :FULL arm and nothing else, and a
      ;; criterion that was not put to the test is "untested", not met: the gate passes only when
      ;; the replay suite ran with both controls and every selected held-out suite ran :FULL.

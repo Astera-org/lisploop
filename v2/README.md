@@ -55,7 +55,7 @@ Everything open is sorted under "Open questions, sorted" below. Five things wait
 
 ## How to run it
 
-The kernel needs only SBCL. `make tasks` also needs Python 3 (using the vendored `gates/seqlib.py`). `make public-tasks` needs Python 3, git and, the first time, the network: it downloads 7 MB. Run one target at a time: several ask for a heap of up to 20 GB. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
+The kernel needs only SBCL. `make tasks` also needs Python 3 (using the vendored `gates/seqlib.py`). `make public-tasks` needs Python 3, git and, the first time, the network: it downloads 7 MB. `Makefile` automatically runs under `make -j$(JOBS) -Otarget` (auto-selecting `JOBS=32` on 7950X3D, `JOBS=16` on 5950X, and `nproc` on non-HT servers such as 96-core AWS; override with `make JOBS=N`), scheduling fine-grained balanced shards across one or multiple targets at once (`make gates`, `make gates-all`, `make x3 x4 public`, etc.) so long search paths overlap across suites. Each gate builds its baseline data if it is absent. Each gate and each measurement prints what it measured and writes the same text to `gates/results/`, which is not under git.
 
 The pinned library of 51 functions that X4 and the other measurements read (six of them replaced by hand on 2 December) is tracked in git at `gates/library.sexp`. `make clean` removes `gates/results/` and generated baseline data safely without touching `gates/library.sexp`. `make library` writes a fresh run (52 or 53 functions) to `gates/results/library.sexp` without overwriting `gates/library.sexp`; copy it over only when intentionally updating the benchmark library.
 
@@ -64,7 +64,9 @@ The tests, the gates and the experiments:
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
 | `make test` | The contracts: 137 tests (42,628 checks), about fifteen seconds (including the 3-pass Stage 5 closed-loop curriculum contract). |
-| `make gates` | X1, X2, X3 and the four task sets from outside. Each exits with a code other than 0 when it does not pass. |
+| `make gates` | X1, X2, X3 and the four task sets from outside, scheduled concurrently across `JOBS` workers. Each exits with a code other than 0 when it does not pass. |
+| `make gates-all` | `test`, X1, X2, X3, X7, X9 and `public` in one shared `JOBS` pool. |
+| `make gates-quick` | Fast parallel regression sweep: `test`, X1, X2, `x3-quick`, `x7-quick`, X9 and `public-quick`. |
 | `make x1` | Gate X1: classes and laws, against the recorded baseline. A minute and a half. |
 | `make x2` | Gate X2: solvers and guards from operator tables. |
 | `make x3` | Gate X3: the 16-spec ladder, with its ablations. Several minutes. |

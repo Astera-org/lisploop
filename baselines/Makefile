@@ -9,13 +9,13 @@ AUDIT_COMMIT ?= f4339b2
 all: x1 x2 x3
 
 x1:
-	@(cd x1 && sha256sum -c --quiet x1-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x1
+	@flock /tmp/lisploop-baseline-x1.lock -c '(cd x1 && sha256sum -c --quiet x1-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x1'
 
 x2:
-	@(cd x2 && sha256sum -c --quiet x2-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x2
+	@flock /tmp/lisploop-baseline-x2.lock -c '(cd x2 && sha256sum -c --quiet x2-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x2'
 
 x3:
-	@(cd x3 && sha256sum -c --quiet x3-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x3
+	@flock /tmp/lisploop-baseline-x3.lock -c '(cd x3 && sha256sum -c --quiet x3-SHA256SUMS >/dev/null 2>&1) || $(MAKE) --no-print-directory rebuild-x3'
 
 rebuild-x1:
 	@set -eu; \

@@ -76,6 +76,19 @@ them, or each K-th under every=K."
     (loop for form in (read-forms (tasks-path set)) for place from 0
           when (zerop (mod place every)) collect (cons place form))))
 
+(defun balanced-forms (set budget)
+  "CHOSEN-FORMS ordered descending by recorded :CELLS (when a record exists under gates/public/)
+so modulo sharding distributes long 20M/50M-cell searches evenly across shards instead of clustering
+them into straggler shards. Each pair keeps its original file PLACE for deterministic sorting."
+  (let ((forms (copy-list (chosen-forms set))))
+    (if (not (probe-file (record-path set)))
+        forms
+        (let ((costs (make-hash-table :test 'equal)))
+          (dolist (rec (read-forms (record-path set)))
+            (setf (gethash (getf rec :name) costs) (or (getf rec :cells) budget)))
+          (stable-sort forms #'>
+                       :key (lambda (pair) (gethash (getf (cdr pair) :name) costs budget)))))))
+
 ;;; --- one process: the tasks of one shard, each solved and written as a line ---
 
 (defun solve-form (place form budget)
@@ -103,13 +116,14 @@ them, or each K-th under every=K."
           :seconds (outcome-seconds outcome))))
 
 (defun run-shard (set budget index count)
-  "Solve the tasks of SET whose place among those chosen is INDEX modulo COUNT, and write a line
+  "Solve the tasks of SET whose balanced rank is INDEX modulo COUNT, and write a line
 for each to this shard's file."
+  (ensure-directories-exist (run-path set "txt"))
   (let ((*library* '()) (with (option "with")))
     (setf *solvers* (integer-solvers))
     (when with (eval (read-from-string with)))
     (with-open-file (out (run-path set (format nil "part-~d" index)) :direction :output :if-exists :supersede)
-      (loop for (place . form) in (chosen-forms set) for k from 0
+      (loop for (place . form) in (balanced-forms set budget) for k from 0
             when (= index (mod k count))
               ;; a full collection before each task, so that one search does not depend on
               ;; what the searches before it left behind
@@ -118,32 +132,62 @@ for each to this shard's file."
                  (terpri out)
                  (finish-output out)))))
 
-;;; --- the process that runs a set: start the shards, gather their lines, compare ---
+;;; --- the process that runs sets: gather shard files (from Make or its own pool), compare ---
 
-(defun run-shards (set jobs)
-  "Run SET in JOBS processes of this script and return the lines, in the order of the task file."
-  (ensure-directories-exist (run-path set "txt"))
-  (let* ((arguments (list* "--core" (sb-ext:native-namestring sb-ext:*core-pathname*) "--noinform"
-                           "--dynamic-space-size" "12000" "--script"
-                           (sb-ext:native-namestring cl-user::*public-script*) set
-                           (remove-if-not (lambda (a) (find #\= a)) (rest sb-ext:*posix-argv*))))
-         (processes
-           (loop for i below jobs
-                 collect (sb-ext:run-program sb-ext:*runtime-pathname*
-                                             (append arguments (list (format nil "shard=~d/~d" i jobs)))
-                                             :wait nil :error :output :if-output-exists :supersede
-                                             :output (run-path set (format nil "log-~d" i))))))
-    (mapc #'sb-ext:process-wait processes)
-    (loop for process in processes for i from 0
-          unless (eql 0 (sb-ext:process-exit-code process))
-            do (format t "~a: process ~d of ~d stopped with code ~a; what it printed is in ~a~%" set i jobs
-                       (sb-ext:process-exit-code process) (run-path set (format nil "log-~d" i)))
-               (sb-ext:exit :code 2 :abort t))
-    (let ((lines (loop for i below jobs append (read-forms (run-path set (format nil "part-~d" i))))))
-      (dotimes (i jobs)
-        (delete-file (run-path set (format nil "part-~d" i)))
-        (delete-file (run-path set (format nil "log-~d" i))))
-      (sort lines #'< :key (lambda (line) (getf line :place))))))
+(defun gather-shards (set &optional shards)
+  "Read and delete PART-0 .. PART-(K-1) for SET, returning lines sorted in task-file order."
+  (let* ((k (if (and shards (plusp shards))
+                shards
+                (loop for i from 0
+                      while (probe-file (run-path set (format nil "part-~d" i)))
+                      count t)))
+         (lines (loop for i below k
+                      for part = (run-path set (format nil "part-~d" i))
+                      when (probe-file part)
+                        append (prog1 (read-forms part) (ignore-errors (delete-file part))))))
+    (dotimes (i k)
+      (let ((log (run-path set (format nil "log-~d" i))))
+        (when (probe-file log) (ignore-errors (delete-file log)))))
+    (values (sort lines #'< :key (lambda (line) (getf line :place))) k)))
+
+(defun run-pooled-shards (set-shard-counts max-jobs)
+  "Run all (SET . SHARDS) across requested sets in one rolling pool of MAX-JOBS processes with no
+set-to-set barriers, starting larger sets first to avoid end-of-run stragglers."
+  (let* ((kv-args (remove-if-not (lambda (a) (and (find #\= a)
+                                                  (not (and (>= (length a) 5)
+                                                            (string= "jobs=" a :end2 5)))))
+                                 (rest sb-ext:*posix-argv*)))
+         (ordered (stable-sort (copy-list set-shard-counts) #'> :key #'cdr))
+         (pending (loop for (set . shards) in ordered
+                        do (ensure-directories-exist (run-path set "txt"))
+                        append (loop for i below shards
+                                     collect (list set i shards))))
+         (running '()))
+    (loop while (or pending running) do
+      (loop while (and pending (< (length running) max-jobs)) do
+        (destructuring-bind (set i shards) (pop pending)
+          (let ((proc (sb-ext:run-program
+                       sb-ext:*runtime-pathname*
+                       (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
+                                     "--noinform" "--dynamic-space-size" "6000" "--script"
+                                     (sb-ext:native-namestring cl-user::*public-script*) set)
+                               kv-args
+                               (list (format nil "shard=~d/~d" i shards)))
+                       :wait nil :error :output :if-output-exists :supersede
+                       :output (run-path set (format nil "log-~d" i)))))
+            (push (list proc set i shards) running))))
+      (let ((still '()))
+        (dolist (item running)
+          (destructuring-bind (proc set i shards) item
+            (if (sb-ext:process-alive-p proc)
+                (push item still)
+                (unless (eql 0 (sb-ext:process-exit-code proc))
+                  (format t "~a: process ~d of ~d stopped with code ~a; what it printed is in ~a~%"
+                          set i shards (sb-ext:process-exit-code proc)
+                          (run-path set (format nil "log-~d" i)))
+                  (sb-ext:exit :code 2 :abort t)))))
+        (setf running still))
+      (when running (sleep 0.05)))))
 
 (defun verdict-kind (line)
   "The verdict of LINE as the summary counts it."
@@ -236,30 +280,28 @@ defect."
       (format t "GATE public ~a: ~:[FAILED: ~{~a~^; ~}~;passed~]~%" set (null reasons) (reverse reasons))
       (null reasons))))
 
-(defun run-set (set recording)
-  "Run SET and print its counts. Then write its record, or compare with it. Returns true when the
-record was written or the gate passed."
+(defun finish-set (set recording shards elapsed-s)
+  "Gather completed SHARDS for SET, write its run file, print its summary, and compare or record."
   (let* ((budget (number-option "budget" (second (assoc set *public-sets* :test #'string=))))
-         (forms (chosen-forms set))
-         (jobs (min (number-option "jobs" 8) (length forms)))
-         (t0 (get-internal-real-time))
-         (lines (run-shards set jobs)))
-    (write-run set lines forms)
-    (format t "~%~a, ~a: ~d tasks~@[ (each ~:r)~] at ~:d cells~@[, with ~a~]~%  ~a; ~,1f s of search in ~d processes, ~,1f s elapsed~%"
-            set (third (assoc set *public-sets* :test #'string=)) (length lines)
-            (let ((every (number-option "every" 1))) (and (> every 1) every)) budget (option "with")
-            (tally lines) (reduce #'+ lines :key (lambda (line) (getf line :seconds))) jobs
-            (seconds-since t0))
-    (cond ((not recording) (compare-with-record set lines))
-          (t (write-record set budget lines)
-             (format t "  written to ~a~%" (record-path set))
-             t))))
+         (forms (chosen-forms set)))
+    (multiple-value-bind (lines actual-shards) (gather-shards set shards)
+      (write-run set lines forms)
+      (format t "~%~a, ~a: ~d tasks~@[ (each ~:r)~] at ~:d cells~@[, with ~a~]~%  ~a; ~,1f s of search in ~d shards~@[, ~,1f s elapsed~]~%"
+              set (third (assoc set *public-sets* :test #'string=)) (length lines)
+              (let ((every (number-option "every" 1))) (and (> every 1) every)) budget (option "with")
+              (tally lines) (reduce #'+ lines :key (lambda (line) (getf line :seconds))) actual-shards
+              elapsed-s)
+      (cond ((not recording) (compare-with-record set lines))
+            (t (write-record set budget lines)
+               (format t "  written to ~a~%" (record-path set))
+               t)))))
 
 (defun main ()
   (let* ((words (remove-if (lambda (a) (find #\= a)) (rest sb-ext:*posix-argv*)))
          (recording (member "record" words :test #'string=))
          (sets (or (remove "record" words :test #'string=) (mapcar #'first *public-sets*)))
-         (shard (option "shard")))
+         (shard (option "shard"))
+         (merge (option "merge")))
     (dolist (set sets)
       (unless (assoc set *public-sets* :test #'string=)
         (error "~a is not one of the sets ~{~a~^, ~}" set (mapcar #'first *public-sets*))))
@@ -270,8 +312,24 @@ record was written or the gate passed."
                         (parse-integer shard :end slash) (parse-integer shard :start (1+ slash)))))
           ((and recording (some #'option '("with" "every" "budget" "label")))
            (error "A record is of the default search on every task: record takes none of with=, every=, budget= and label="))
-          (t (let ((passed (mapcar (lambda (set) (run-set set recording)) sets)))
+          (merge
+           ;; Shards were executed externally (e.g. by `make -j` or GNU parallel); gather & score.
+           (let* ((n (or (ignore-errors (parse-integer merge)) 0))
+                  (passed (mapcar (lambda (set) (finish-set set recording n nil)) sets)))
+             (finish-output)
+             (sb-ext:exit :code (if (every #'identity passed) 0 1))))
+          (t
+           ;; Standalone mode: over-shard into 2x JOBS fine-grained balanced shards across all sets.
+           (let* ((jobs (max 1 (number-option "jobs" 16)))
+                  (counts (loop for set in sets
+                                for nforms = (length (chosen-forms set))
+                                collect (cons set (max 1 (min nforms (max jobs (ceiling nforms 20)))))))
+                  (t0 (get-internal-real-time)))
+             (run-pooled-shards counts jobs)
+             (let* ((elapsed (seconds-since t0))
+                    (passed (loop for (set . n) in counts
+                                  collect (finish-set set recording n elapsed))))
                (finish-output)
-               (sb-ext:exit :code (if (every #'identity passed) 0 1)))))))
+               (sb-ext:exit :code (if (every #'identity passed) 0 1))))))))
 
 (main)
