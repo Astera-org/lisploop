@@ -3,22 +3,10 @@
 ;;; Tasks: a function to be found from rows of inputs and output, and when an answer is accepted.
 ;;;
 ;;; Acceptance has three parts (plan sections 7.2 and 8.8).
-;;;
-;;;   1. Root verification. Every finished program is run on every row by the evaluator, which
-;;;      shares only the operators' cell functions with the store that found it.
-;;;   2. The size-order rule, inside the search: a conditional is never accepted ahead of a
-;;;      smaller term without one.
-;;;   3. Held-back rows. The search is repeated with each row left out in turn. If the program
-;;;      found without a row does not predict that row, the rows do not determine the answer,
-;;;      and the task is reported as underdetermined instead of answered.
-
-;;; A library function that the selection row needs: the elements of S at the positions IDX.
-;;; It is TABULATE over AT (plan section 7.1), written here once. It only copies elements, so it
-;;; has the type of the selection fibre that proposes it: a sequence of anything, Booleans and
-;;; nested sequences included. At SEQ(INT) alone, selecting from a sequence of sequences raised an
-;;; error before the first comparison (weekend-second-audit.md section 9.2, branch weekend-astra).
-(define-function 'gather '(s idx) (list (seq-of '?item) (seq-of :int))
-  '(tabulate (length idx) (lambda (i) (at s (at idx i)))))
+;;;   1. Root verification by the independent reference evaluator.
+;;;   2. The size-order rule inside the search.
+;;;   3. Held-back rows to detect underdetermined tasks.
+;;; (Polymorphic GATHER is cold-synthesized and installed by gates/prelude.lisp; §6.1, §6.3 #1.)
 
 (defstruct task
   name
@@ -116,18 +104,19 @@ reserve pass with all *LIBRARY* entries enabled (§4.1, §4.4)."
                             collect (cons (term-head v)
                                           (mapcar (lambda (row) (nth k (car row))) (task-rows task))))))
 
+(defun collect-single-substitutions (program term seen-box variants-box)
+  (unless (member term (car seen-box))
+    (push term (car seen-box))
+    (dolist (alt (and (search-alternates *search*) (gethash term (search-alternates *search*))))
+      (pushnew (substitute-term program (list (cons term alt))) (car variants-box)))
+    (when (member (term-kind term) '(:app :lam))
+      (dolist (a (term-args term)) (collect-single-substitutions program a seen-box variants-box)))))
+
 (defun single-substitutions (program)
   "Every program got from PROGRAM by replacing one sub-term with one of its alternates."
-  (let ((seen '()) (variants '()))
-    (labels ((walk (term)
-               (unless (member term seen)
-                 (push term seen)
-                 (dolist (alternate (and (search-alternates *search*) (gethash term (search-alternates *search*))))
-                   (pushnew (substitute-term program (list (cons term alternate))) variants))
-                 (when (member (term-kind term) '(:app :lam))
-                   (mapc #'walk (term-args term))))))
-      (walk program))
-    (remove program variants)))
+  (let ((seen-box (list '())) (variants-box (list '())))
+    (collect-single-substitutions program program seen-box variants-box)
+    (remove program (car variants-box))))
 
 (defun base-term-size (tm &optional env)
   "Expanded base-grammar tree size of TM after unfolding :REFLECTED macro calls (§4.2)."
@@ -203,33 +192,6 @@ default is false because the made-up rows are drawn one parameter at a time: the
 relation between parameters that every row of the task keeps, such as two sequences having one
 length, or an index lying inside its sequence. A program that fails only there has not failed.")
 
-(defun collect-cell-ints (val out-ht)
-  "Count all integer cells in VAL (returning total integer count) and record distinct non-{0,1}
-integers into OUT-HT."
-  (typecase val
-    (integer (unless (member val '(0 1)) (incf (gethash val out-ht 0))) 1)
-    ((or simple-vector cons) (reduce #'+ val :key (lambda (x) (collect-cell-ints x out-ht))))
-    (t 0)))
-
-(defun extract-recurring-int-constants (rows)
-  "Select at most one dominant non-{0,1} integer recurring in >= 3/4 of ROWS and accounting for
->= 1/4 of all integer cells (with >= 8 occurrences and Elias CONSTANT-SIZE <= 4) (second audit §10 D7)."
-  (let ((nrows (length rows)))
-    (when (< nrows 4) (return-from extract-recurring-int-constants nil))
-    (let ((row-cnt (make-hash-table :test 'eql)) (cell-cnt (make-hash-table :test 'eql))
-          (total-cells 0) (best nil) (best-cells 0))
-      (dolist (row rows)
-        (let ((seen (make-hash-table :test 'eql)))
-          (incf total-cells (collect-cell-ints (cons (cdr row) (car row)) seen))
-          (maphash (lambda (v c) (incf (gethash v row-cnt 0)) (incf (gethash v cell-cnt 0) c)) seen)))
-      (maphash (lambda (v rcnt)
-                 (let ((ccnt (gethash v cell-cnt 0)))
-                   (when (and (>= (* 4 rcnt) (* 3 nrows)) (<= (max 8 (ceiling total-cells 4)) ccnt)
-                              (<= (constant-size v :int) 4d0) (> ccnt best-cells))
-                     (setf best v best-cells ccnt))))
-               row-cnt)
-      (if best (list best)))))
-
 (defun check-hold-back-rows (task rows search-work ledger notes)
   (let ((status :solved))
     (loop for held in rows for k from 0 do
@@ -293,8 +255,7 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
 bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-problem-memo* (and (eq *use-problem-memo* :task) (make-hash-table :test 'eql)))
-         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
-                                      :extra-constants (extract-recurring-int-constants rows)))
+         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (*reserved-inputs* (mapcar #'term-head (task-params task)))

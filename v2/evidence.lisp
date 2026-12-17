@@ -93,3 +93,5 @@ a certificate when it holds."
           ((eq verdict :undecided) (setf (law-certificate law) nil))
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict counterexample)))
+
+(register-stage0-functor-laws)

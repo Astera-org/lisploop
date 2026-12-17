@@ -895,3 +895,169 @@
         (check (not (simp-redundant-entry-p
                      (make-entry :name 's2_mul5 :params (list (list 'u gf5) (list 'v gf5))
                                  :returns gf5 :program '(* u v) :origin :found))))))))
+
+(deftest test-stage3-p3-closed-relational-fiber-and-conflict-table
+  ;; §6.2 P3, §6.3 #1, §8.1 #2: Closed relational FIBER & conflict table unifying singleton Skolem
+  ;; values, finite candidate sets, monotone intervals, coarse masks, readings, multi-row inequalities
+  ;; (r1 . r2), and k>=2 tuple nogoods (#(r0 ...) . #(v0 ...)) / :ALL-EQUAL.
+  (with-fresh-library
+    (let* ((sp (make-space 3 :name :s3-p3))
+           (f0 (make-relational-fiber sp :int
+                                      :intervals #((4 . 4) (1 . 3) (1 . 3))
+                                      :candidates #(#(3 4 5) #(4 2) #(2 3))
+                                      :conflicts '((1 . 2)))))
+      ;; Singleton interval + candidate intersection + inequality unit propagation => #(4 2 3)
+      (check (not (fiber-empty-p f0)))
+      (check (fiber-singleton-p f0))
+      (check (col= #(4 2 3) (fiber-exact f0)))
+      (check (fiber-admits-col-p f0 #(4 2 3)))
+      (check (not (fiber-admits-col-p f0 #(4 2 2))))
+      ;; Closed intersection with coarse bitmasks & empty-fiber detection on contradictory masks/exact
+      (let ((f-ok (fiber-intersect f0 (make-relational-fiber sp :int :masks #(3 1 7))))
+            (f-bad1 (fiber-intersect f0 (make-relational-fiber sp :int :exact #(4 2 9))))
+            (f-bad2 (fiber-intersect f0 (make-relational-fiber sp :int :masks #(0 1 1)))))
+        (check (fiber-singleton-p f-ok))
+        (check (col= #(3 1 7) (fiber-masks f-ok)))
+        (check (fiber-empty-p f-bad1))
+        (check (fiber-empty-p f-bad2)))
+      ;; Joint k=3 tuple nogoods (#(0 1 2) . #(10 20 30)) and :ALL-EQUAL + unit propagation
+      (let ((f-tup (make-relational-fiber sp :int
+                                          :exact (vector 10 20 *none*)
+                                          :candidates #(#(10) #(20) #(30 40))
+                                          :conflicts (list (cons #(0 1 2) #(10 20 30))
+                                                           (cons #(0 1 2) :all-equal))))
+            (f-aeq (make-relational-fiber sp :int :conflicts (list (cons #(0 1 2) :all-equal)))))
+        (check (fiber-singleton-p f-tup))
+        (check (col= #(10 20 40) (fiber-exact f-tup)))
+        (check (fiber-admits-col-p f-aeq #(5 5 6)))
+        (check (not (fiber-admits-col-p f-aeq #(5 5 5)))))
+      ;; FIBER-REINDEX & FIBER-SPACE-COLUMNS
+      (let* ((sp2 (make-space 2 :name :s3-p3-sub))
+             (fr (fiber-reindex #(2 1) f0 sp2)))
+        (check (fiber-singleton-p fr))
+        (check (col= #(3 2) (fiber-exact fr)))
+        (multiple-value-bind (csp cols confs) (fiber-space-columns f0)
+          (check (eq sp csp))
+          (check (= 5 (length cols)))
+          (check (= 1 (length confs)))
+          (check (col= #(4 2 3) (cdr (assoc 'exact cols))))))
+      ;; Immediate :EMPTY-FIBER closure on MAKE-PROBLEM + out-of-bank :BOOL = inversion & scalar constant completion
+      (let* ((*search* (make-search-state :ledger (make-ledger)))
+             (emp (make-problem :label "emp" :space sp :type :int
+                                :leaves (list (cons (var 'x :int) #(1 2 3)))
+                                :target #(1 2 3)
+                                :fiber (make-relational-fiber sp :int :empty-p t))))
+        (check (closed-p emp))
+        (check (problem-exhausted emp)))
+      (let* ((*library* '())
+             (*constants* '((:int 0 1) (:bool nil t)))
+             (xs-in '(0 7 2 7 -3 5 7 9 1 4 7 -2 6 8))
+             (eq-task (make-task :name 's3_eq7 :params (list (var 'x :int)) :returns :bool
+                                 :rows (loop for v in xs-in collect (cons (list v) (= v 7)))))
+             (neq-task (make-task :name 's3_neq7 :params (list (var 'x :int)) :returns :bool
+                                  :rows (loop for v in xs-in collect (cons (list v) (/= v 7)))))
+             (c-task (make-task :name 's3_c19 :params (list (var 'x :int)) :returns :int
+                                :rows (loop for v from 1 to 10 collect (cons (list v) 19)))))
+        (check-equal :solved (outcome-status (solve-task eq-task :budget 100000)))
+        (check-equal :solved (outcome-status (solve-task neq-task :budget 100000)))
+        (check-equal :solved (outcome-status (solve-task c-task :budget 100000)))))))
+
+(deftest test-stage3-p4a-multihole-hof-pullbacks-and-root-container-mend
+  ;; §6.2 P4a, §6.3 #1: Multi-hole Stage-0 :PRELUDE HOF pullbacks (TRY_REPAIR, IF_PATCH, WHERE_IDX,
+  ;; FIND_FIRST_OR, FIND_LAST_OR, MAP_AT_OR) and root-once :REFLECTED container REINDEX propagation.
+  (with-fresh-library
+    (let ((*kernel* (fresh-kernel))
+          (*library* '())
+          (*constants* '((:int 0 1) (:bool nil t))))
+      (bootstrap-stage0-prelude :quiet t :install t :only-installed t)
+      ;; 1. 2-hole TRY_REPAIR fault-subspace synthesis & 3-hole IF_PATCH guard-subspace synthesis
+      (let* ((try-task (make-task :name 's3_try_div
+                                  :params (list (var 'x :int) (var 'y :int)) :returns :int
+                                  :rows (loop for (a b) in '((6 2) (8 0) (12 3) (5 0) (10 5) (9 0) (15 3) (14 7))
+                                              collect (cons (list a b) (if (zerop b) (+ a 1) (truncate a b))))))
+             (if-task (make-task :name 's3_if_patch
+                                 :params (list (var 'k :int) (var 'x :int)) :returns :int
+                                 :rows (loop for i from 1 to 18
+                                             for k = (if (zerop (mod i 5)) 0 (mod i 4))
+                                             for x = (- (* 3 i) 10)
+                                             collect (cons (list k x) (if (zerop k) (- 0 x) (+ x x)))))))
+        (check-equal :solved (outcome-status (solve-task try-task :budget 300000)))
+        (check-equal :solved (outcome-status (solve-task if-task :budget 400000))))
+      ;; 2. Stage-0 :PRELUDE WHERE_IDX, FIND_FIRST_OR, FIND_LAST_OR, and MAP_AT_OR (retiring WHERE-ROUTE & WITNESS-ROUTE)
+      (let* ((seqs '(#(0 3 -2 5) #(-1 0 4) #(2 -5 0 1 -3) #(0 0 -4 6 2) #(7 0 0) #(-2 -1) #(0 8 -3 9) #(4 0 -6)))
+             (w-task (make-task :name 's3_where_pos :params (list (var 'xs (seq-of :int))) :returns (seq-of :int)
+                                :rows (loop for s in seqs
+                                            collect (cons (list s)
+                                                          (coerce (loop for v across s for i from 0 when (> v 0) collect i)
+                                                                  'simple-vector)))))
+             (ff-task (make-task :name 's3_ff_neg :params (list (var 'xs (seq-of :int))) :returns :int
+                                 :rows (loop for s in seqs
+                                             collect (cons (list s) (or (position-if #'minusp s) -1)))))
+             (fl-task (make-task :name 's3_fl_neg :params (list (var 'xs (seq-of :int))) :returns :int
+                                 :rows (loop for s in seqs
+                                             collect (cons (list s) (or (position-if #'minusp s :from-end t) (length s))))))
+             (pad-seqs '(#(3 4 5) #(7 8) #(2 9 1 6) #(5) #(4 2 8) #(9 3 6 1) #(8 5) #(6 1 4)))
+             (mp-task (make-task :name 's3_rshift0 :params (list (var 'xs (seq-of :int))) :returns (seq-of :int)
+                                 :rows (loop for s in pad-seqs
+                                             collect (cons (list s)
+                                                           (coerce (cons 0 (butlast (coerce s 'list))) 'simple-vector))))))
+        (check-equal :solved (outcome-status (solve-task w-task :budget 300000)))
+        (check-equal :solved (outcome-status (solve-task ff-task :budget 350000)))
+        (check-equal :solved (outcome-status (solve-task fl-task :budget 350000)))
+        (check-equal :solved (outcome-status (solve-task mp-task :budget 500000))))
+      ;; 3. Root-once :REFLECTED container coordinate evaluation propagated via REINDEX
+      (define-entry (make-entry :name 's3_rev :params '((s (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length s) (lambda (i) (at s (- (length s) (+ i 1)))))
+                                :origin :found :note :reflected))
+      (let* ((*library* '(s3_rev))
+             (*search* (make-search-state :ledger (make-ledger)))
+             (rtask (make-task :name 's3_coord :params (list (var 'xs (seq-of :int))) :returns (seq-of :int)
+                               :rows '(((#(1 2 3)) . #(3 2 1)) ((#(4 5)) . #(5 4)) ((#(7 8 9)) . #(9 8 7)))))
+             (root (root-problem rtask (task-rows rtask)))
+             (rcoords (ensure-problem-coords root)))
+        (check (= 1 (length rcoords)))
+        (multiple-value-bind (pos-sp home idx-col) (explode (problem-space root) #(3 2 3) :name :pos)
+          (let* ((child (let ((*stepping* root))
+                          (make-problem :label "elem" :space pos-sp :type :int
+                                        :leaves (cons (cons (bound-var 0 :int) idx-col)
+                                                      (pulled-leaves home (problem-leaves root)))
+                                        :target #(3 2 1 5 4 9 8 7) :home home)))
+                 (ccoords (ensure-problem-coords child)))
+            (check (= 1 (length ccoords)))
+            (check (col= (reindex home (cdar rcoords)) (cdar ccoords)))))))))
+
+(deftest test-stage3-unseeded-prelude-and-p5-functor-laws
+  ;; §6.3 #1-2: Unseeded Stage-0 self-bootstrapping of polymorphic GATHER & HOF combinators from *LIBRARY* = '()
+  ;; and P5 functor-law normalization retiring SIMPLIFY-SPINE-TERM.
+  (with-fresh-library
+    (let* ((*kernel* (fresh-kernel))
+          (*library* '()))
+      (multiple-value-bind (ok entries installed work)
+          (bootstrap-stage0-prelude :quiet t :install t :only-installed t)
+        (check ok)
+        (check (>= (length entries) 8))
+        (check (= 7 (length installed)))
+        (check (> work 0))
+        (dolist (nm '(try_repair if_patch where_idx find_first find_first_or find_last_or map_at_or))
+          (check (find nm (kernel-prelude-hofs *kernel*) :key #'entry-name)))
+        ;; GATHER is cold-synthesized & installed as a polymorphic built-in operator (:LIBRARY NIL)
+        (let ((gdef (first (gethash 'gather (kernel-opdefs *kernel*)))))
+          (check gdef)
+          (check (null (opdef-library gdef)))
+          (check (type-variables (opdef-res gdef)))
+          (let ((gi (parse-term '(gather xs idx) (list (cons 'xs (seq-of :int)) (cons 'idx (seq-of :int)))))
+                (gb (parse-term '(gather bs idx) (list (cons 'bs (seq-of :bool)) (cons 'idx (seq-of :int))))))
+            (check (cell= #(30 10) (run-term gi (list (cons 'xs #(10 20 30)) (cons 'idx #(2 0))))))
+            (check (cell= #(nil t) (run-term gb (list (cons 'bs #(t nil)) (cons 'idx #(1 0)))))))))
+      ;; P5 container functor laws reduce LENGTH(TABULATE(LENGTH(XS), F)) and LENGTH(SCAN(...)) while guarding N = -1 and partial F
+      (let* ((env (list (cons 'xs (seq-of :int))))
+             (len-xs (parse-term '(length xs) env))
+             (ltab-tot (parse-term '(length (tabulate (length xs) (lambda (i) (+ i 1)))) env))
+             (ltab-part (parse-term '(length (tabulate (length xs) (lambda (i) (+ (at xs i) 1)))) env))
+             (lbad (parse-term '(length (tabulate -1 (lambda (i) i))) env))
+             (lscan (parse-term '(length (scan 0 (lambda (a x) (+ a x)) xs)) env)))
+        (check (eq len-xs (simp-normalize ltab-tot)))
+        (check (eq ltab-part (simp-normalize ltab-part)))
+        (check (eq len-xs (simp-normalize ltab-part :allow-partial t)))
+        (check (eq lbad (simp-normalize lbad :allow-partial t)))
+        (check (eq len-xs (simp-normalize lscan)))))))

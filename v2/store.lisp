@@ -97,6 +97,12 @@ of a column, and the tables of section 6 are all computed with."
                    (setf (svref groups r) count)
                    (incf count)))))))
 
+(defun group-first-rows (groups count)
+  "Vector of the earliest row index 0..N-1 in each group 0..COUNT-1."
+  (let ((rows (make-array count :initial-element nil)))
+    (dotimes (r (length groups) rows)
+      (unless (svref rows (svref groups r)) (setf (svref rows (svref groups r)) r)))))
+
 (defun dependency (target keys n)
   "Is the column TARGET a function of the columns KEYS on these N rows? Returns the mask of the
 rows that lie in a group where TARGET takes one value only, and the share of rows for which
@@ -333,8 +339,7 @@ or NIL immediately when canonical key palettes or class histograms diverge."
 (defun find-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
                        &key (max-backtracks 4096) (orbit-prune t) (ledger (make-ledger)))
   "Find an attribute- and relation-preserving bijection (:row COD-SPACE) on DOM-SPACE via 1-WL
-colour refinement, certified McKay target-orbit pruning, and smallest-orbit backtracking, capped at
-MAX-BACKTRACKS (docs/plan_v2c.md section 5.9, section 10 Risk 11; docs/research/cross-space.md section M3)."
+colour refinement, certified McKay target-orbit pruning, and smallest-orbit backtracking."
   (let ((n (space-n dom-space)))
     (unless (same-space-shape-p dom-space cod-space dom-init cod-init dom-rels cod-rels)
       (return-from find-space-map
@@ -507,7 +512,9 @@ more is kept aside and entered when the enumeration reaches its size."
       (setf (bank-operators bank)
             (op-instances (bank-op-names bank)
                           (remove-duplicates
-                           (append (bank-types bank) (map 'list #'cls-type (bank-all bank)))
+                           (append (bank-types bank)
+                                   (map 'list #'cls-type (bank-all bank))
+                                   (mapcar (lambda (late) (term-type (second late))) (bank-late-leaves bank)))
                            :test #'equal :from-end t)))
       (bank-operators bank)))
 
@@ -709,12 +716,7 @@ at the mean cost of its operator so far (CELL-COST)."
     lo))
 
 (defun window-blocks (window split vectors)
-  "The candidates over VECTORS, the classes at the levels of SPLIT, that WINDOW admits, as a list
-of blocks. A block is a list (vectors starts limits): one class from each vector, with its index
-from the start to below the limit. WINDOW is (level lo hi), as for a cursor. Call a class of that
-level new when its id is LO or above. The candidates admitted are sorted by the first argument
-that is new: the arguments before it are older, and those after it are any below HI. So each
-candidate lies in one block, and no block holds a candidate that the window does not admit."
+  "The candidates over VECTORS, the classes at the levels of SPLIT, that WINDOW admits, as a list of blocks."
   (destructuring-bind (level lo hi) window
     (let ((at (loop for part in split for p from 0 when (= part level) collect p))
           (k (length vectors)))
@@ -892,40 +894,41 @@ already present. A column with no value in it is dropped. Returns what a hook re
              nil))))
 
 (defun step-bank-cursor-cand (bank cursor op args place ledger limit)
-  (cond ((null op) (if (finish-bank-cursor-pass bank cursor) :pass))
+  (cond ((null op) (finish-bank-cursor-pass bank cursor))
         ((cursor-rank cursor)
          (when (= (rank-at bank place) (cursor-rank cursor))
-           (decf (bank-waiting bank))
-           (stage-candidate bank op args))
+           (decf (bank-waiting bank)) (stage-candidate bank op args))
          nil)
         ((and (bank-skip-candidate bank) (funcall (bank-skip-candidate bank) op args))
          (incf (bank-pruned bank)) nil)
-        (t (let* ((ans (if (bank-defer bank) (funcall (bank-defer bank) op args)))
-                  (rank (cond ((null ans) 0) ((eq ans t) 1) (t ans))))
-             (cond ((plusp rank)
-                    (incf (getf (third (first (cursor-seen cursor))) (put-off bank place rank) 0))
-                    (if (>= (ledger-total ledger) limit) :cutoff))
-                   (t (stage-candidate bank op args) nil))))))
+        (t (let* ((ans (and (bank-defer bank) (funcall (bank-defer bank) op args)))
+                  (rank (if (eq ans t) 1 (or ans 0))))
+             (if (zerop rank)
+                 (progn (stage-candidate bank op args) nil)
+                 (progn (incf (getf (third (first (cursor-seen cursor))) (put-off bank place rank) 0))
+                        (and (>= (ledger-total ledger) limit) :cutoff)))))))
+
+(defun flush-staged-candidate (bank ledger limit)
+  (pay-debt (bank-debt bank) (max 0 (- limit (ledger-total ledger))) ledger :enumerate)
+  (if (plusp (bank-debt bank)) :cutoff (file-candidate bank)))
+
+(defun ensure-bank-cursor (bank max-size operators)
+  (or (bank-cursor bank)
+      (let ((next (next-level bank)))
+        (cond ((or (null next) (> next max-size))
+               (setf (bank-done bank) (max (bank-done bank) (float max-size 1d0))) nil)
+              (t (enter-late-leaves bank next)
+                 (setf (bank-cursor bank) (make-cursor :size next :ops (copy-list operators))))))))
 
 (defun raw-enumerate (bank max-size ledger budget)
-  "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
-Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budget ended first,
-or the true value that a hook returned, which stops enumeration at that candidate."
+  "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units."
   (let ((limit (+ (ledger-total ledger) budget)) (operators (fix-operators bank)))
     (loop
       (when (bank-staged bank)
-        (pay-debt (bank-debt bank) (max 0 (- limit (ledger-total ledger))) ledger :enumerate)
-        (unless (zerop (bank-debt bank)) (return :cutoff))
-        (let ((stop (file-candidate bank)))
+        (let ((stop (flush-staged-candidate bank ledger limit)))
           (if stop (return stop))))
-      (unless (bank-cursor bank)
-        (let ((next (next-level bank)))
-          (when (or (null next) (> next max-size))
-            (if (< (bank-done bank) max-size) (setf (bank-done bank) (float max-size 1d0)))
-            (return :done))
-          (enter-late-leaves bank next)
-          (setf (bank-cursor bank) (make-cursor :size next :ops (copy-list operators)))))
-      (let ((cursor (bank-cursor bank)))
+      (let ((cursor (ensure-bank-cursor bank max-size operators)))
+        (unless cursor (return :done))
         (multiple-value-bind (op args place) (next-candidate bank cursor)
           (let ((res (step-bank-cursor-cand bank cursor op args place ledger limit)))
             (if res (return res))))))))
@@ -1163,3 +1166,196 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                                 draws))))
        (rows->experiment-space variables rows :vary-one)))
     (t (rows->experiment-space variables (made-up-rows variables count :like like :seed seed :max-len max-len)))))
+
+;;; --- Closed relational fiber and conflict table (§2.2, §6.2 P3, §8.1 #2) ---
+
+(defstruct (fiber (:constructor %make-fiber))
+  space type exact candidates intervals masks conflicts (readings '()) empty-p)
+
+(defun iota-range-vec (lo hi)
+  (if (> lo hi) #() (coerce (loop for j from lo to hi collect j) 'simple-vector)))
+
+(defun canon-fiber-conflict (c)
+  (if (integerp (car c)) (cons (vector (car c) (cdr c)) :all-equal) c))
+
+(defun conflict-tup-match-p (sub tup)
+  (if (eq tup :all-equal)
+      (let ((v0 (find-if-not #'none-p sub)))
+        (and v0 (every (lambda (v) (or (none-p v) (cell= v v0))) sub) v0))
+      (and (every (lambda (v tv) (or (none-p v) (cell= v tv))) sub tup) tup)))
+
+(defun conflict-violated-p (c col)
+  (let ((sub (reindex (car c) col)))
+    (and (notany #'status-p sub) (conflict-tup-match-p sub (cdr c)) t)))
+
+(defun prop-fiber-unit (c ex-v cs-v)
+  (let* ((rows (car c)) (sub (reindex rows ex-v)) (idx (position-if #'none-p sub))
+         (m (and cs-v (= 1 (count-if #'none-p sub)) (conflict-tup-match-p sub (cdr c))))
+         (r (and m (svref rows idx)))
+         (forb (and m (if (simple-vector-p m) (svref m idx) m)))
+         (cs (and r (svref cs-v r))))
+    (when (and cs (find forb cs :test #'cell=))
+      (let ((rem (setf (svref cs-v r) (remove forb cs :test #'cell=))))
+        (if (and (= 1 (length rem)) (none-p (svref ex-v r))) (setf (svref ex-v r) (svref rem 0)))
+        t))))
+
+(defun propagate-fiber-conflicts (conflicts ex-v cs-v)
+  (loop while (some (lambda (c) (prop-fiber-unit c ex-v cs-v)) conflicts))
+  (and (notany (lambda (c) (conflict-violated-p c ex-v)) conflicts)
+       (or (null cs-v) (notany (lambda (cs) (and cs (zerop (length cs)))) cs-v))))
+
+(defun intersect-cand-sets (a b)
+  (remove-if-not (lambda (v) (find v b :test #'cell=)) a))
+
+(defun intersect-fiber-vec (v1 v2 fn)
+  (cond ((null v1) v2)
+        ((null v2) v1)
+        (t (map 'simple-vector (lambda (a b) (cond ((null a) b) ((null b) a) (t (funcall fn a b)))) v1 v2))))
+
+(defun row-cand-set (ex cs)
+  (and cs (remove-duplicates
+           (remove-if (lambda (v) (or (status-p v) (and (not (none-p ex)) (not (cell= v ex))))) cs)
+           :test #'cell= :from-end t)))
+
+(defun make-relational-fiber (space type &key exact candidates intervals masks conflicts readings empty-p)
+  "Construct a closed relational FIBER over SPACE, normalizing singleton candidates/intervals into
+EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0 ...) . #(V0 ...))."
+  (when (or empty-p (and exact (some #'fault-p exact)))
+    (return-from make-relational-fiber (%make-fiber :space space :type type :readings readings :empty-p t)))
+  (unless (or candidates intervals masks conflicts)
+    (return-from make-relational-fiber (%make-fiber :space space :type type :exact exact :readings readings)))
+  (let* ((n (space-n space))
+         (iv-cs (and intervals (map 'simple-vector (lambda (iv) (and iv (iota-range-vec (car iv) (cdr iv)))) intervals)))
+         (in-cs (intersect-fiber-vec candidates iv-cs #'intersect-cand-sets))
+         (cconfs (mapcar #'canon-fiber-conflict conflicts))
+         (ex0 (or exact (make-array n :initial-element *none*)))
+         (cs-v (and in-cs (map 'simple-vector #'row-cand-set ex0 in-cs)))
+         (ex-v (if cs-v
+                   (map 'simple-vector (lambda (ex cs) (if (and cs (= 1 (length cs))) (svref cs 0) ex)) ex0 cs-v)
+                   (copy-seq ex0))))
+    (if (and (not (find 0 masks)) (notany #'fault-p ex-v) (propagate-fiber-conflicts cconfs ex-v cs-v))
+        (%make-fiber :space space :type type :exact ex-v :candidates (and cs-v (some #'identity cs-v) cs-v)
+                     :intervals intervals :masks masks :conflicts cconfs :readings readings)
+        (%make-fiber :space space :type type :readings readings :empty-p t))))
+
+(defun fiber-admits-col-p (fiber col)
+  "True when COLUMN satisfies every row domain and multi-row conflict constraint of FIBER."
+  (let ((ex (fiber-exact fiber)) (cs (fiber-candidates fiber)))
+    (and (not (fiber-empty-p fiber)) (= (length col) (space-n (fiber-space fiber)))
+         (values-only-p col)
+         (or (null ex) (every (lambda (v e) (or (none-p e) (cell= v e))) col ex))
+         (or (null cs) (every (lambda (v c) (or (null c) (find v c :test #'cell=))) col cs))
+         (notany (lambda (c) (conflict-violated-p (canon-fiber-conflict c) col)) (fiber-conflicts fiber)))))
+
+(defun merge-exact-cell (a b)
+  (cond ((none-p a) b) ((none-p b) a) ((cell= a b) a) (t (make-fault 'fiber nil))))
+
+(defun fiber-intersect (f1 f2)
+  "Closed relational intersection of F1 and F2 on the same SPACE."
+  (let ((sp (fiber-space f1)) (tp (or (fiber-type f1) (fiber-type f2))))
+    (if (or (fiber-empty-p f1) (fiber-empty-p f2))
+        (%make-fiber :space sp :type tp :empty-p t)
+        (make-relational-fiber
+         sp tp
+         :exact (intersect-fiber-vec (fiber-exact f1) (fiber-exact f2) #'merge-exact-cell)
+         :candidates (intersect-fiber-vec (fiber-candidates f1) (fiber-candidates f2) #'intersect-cand-sets)
+         :intervals (intersect-fiber-vec (fiber-intervals f1) (fiber-intervals f2)
+                                         (lambda (a b) (cons (max (car a) (car b)) (min (cdr a) (cdr b)))))
+         :masks (intersect-fiber-vec (fiber-masks f1) (fiber-masks f2) #'logand)
+         :conflicts (union (copy-list (fiber-conflicts f1)) (copy-list (fiber-conflicts f2)) :test #'equalp)
+         :readings (or (fiber-readings f1) (fiber-readings f2))))))
+
+(defun remap-fiber-conflict (c map)
+  (let ((mapped (map 'simple-vector (lambda (r) (position r map)) (car (canon-fiber-conflict c)))))
+    (and (every #'integerp mapped) (cons mapped (cdr (canon-fiber-conflict c))))))
+
+(defun fiber-reindex (map fiber &optional (target-space (make-space (length map) :name :reindexed-fiber)))
+  "Pull FIBER back along MAP : (:ROW OLD-SPACE) onto TARGET-SPACE."
+  (if (fiber-empty-p fiber)
+      (%make-fiber :space target-space :type (fiber-type fiber) :empty-p t)
+      (make-relational-fiber
+       target-space (fiber-type fiber)
+       :exact (and (fiber-exact fiber) (reindex map (fiber-exact fiber)))
+       :candidates (and (fiber-candidates fiber) (reindex map (fiber-candidates fiber)))
+       :intervals (and (fiber-intervals fiber) (reindex map (fiber-intervals fiber)))
+       :masks (and (fiber-masks fiber) (reindex map (fiber-masks fiber)))
+       :conflicts (remove nil (mapcar (lambda (c) (remap-fiber-conflict c map)) (fiber-conflicts fiber))))))
+
+(defun fiber-singleton-p (fiber)
+  (and fiber (not (fiber-empty-p fiber)) (fiber-exact fiber) (notany #'none-p (fiber-exact fiber)) t))
+
+(defun fiber-space-columns (fiber)
+  "Materialize FIBER as relational store columns over (FIBER-SPACE FIBER)."
+  (let* ((sp (fiber-space fiber)) (n (space-n sp))
+         (ivs (or (fiber-intervals fiber) (make-array n :initial-element nil)))
+         (empty (make-array n :initial-element *none*)))
+    (values sp
+            (list (cons 'exact (or (fiber-exact fiber) empty))
+                  (cons 'candidates (or (fiber-candidates fiber) empty))
+                  (cons 'lo (map 'simple-vector (lambda (iv) (or (car iv) *none*)) ivs))
+                  (cons 'hi (map 'simple-vector (lambda (iv) (or (cdr iv) *none*)) ivs))
+                  (cons 'mask (or (fiber-masks fiber) empty)))
+            (fiber-conflicts fiber))))
+
+(defun construct-fiber (n home candidates values target &key (space (make-space n :name :construct-fiber)) type)
+  "Group CANDIDATES on an exploded space (mapped back by HOME to 0..N-1) whose evaluated VALUES
+equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBER)."
+  (let ((counts (make-array n :initial-element 0))
+        (csets (make-array n :initial-element '())))
+    (loop for r across home for cand across candidates for val across values
+          when (cell= val (svref target r)) do
+            (incf (svref counts r))
+            (pushnew cand (svref csets r) :test #'cell=))
+    (let* ((nonempty (every #'plusp counts))
+           (cvec (map 'simple-vector (lambda (lst) (coerce (nreverse lst) 'simple-vector)) csets))
+           (fib (make-relational-fiber space type :candidates cvec :empty-p (not nonempty))))
+      (values (not (fiber-empty-p fib))
+              (or (fiber-exact fib) (make-array n :initial-element *none*))
+              counts fib))))
+
+(defun index-fiber (space target column &optional type)
+  "Relational fiber of (AT xs ?j) on SPACE: returns (VALUES NONEMPTY-P WANTED COUNTS FIBER)."
+  (let ((n (space-n space)) (counts (map 'simple-vector #'length column)))
+    (when (some #'zerop counts)
+      (return-from index-fiber (values nil nil counts (%make-fiber :space space :type :int :empty-p t))))
+    (multiple-value-bind (positions home idx) (explode space counts :name :index-fiber)
+      (declare (ignore positions))
+      (construct-fiber n home idx (element-column (reindex home column) idx) target
+                       :space space :type (or type :int)))))
+
+(defun left-monotone-positions (short long match)
+  (let* ((k (length short)) (left (make-array k :initial-element 0)) (s 0))
+    (loop for x across long for j from 0 while (< s k)
+          when (funcall match (svref short s) x) do (setf (svref left s) j) (incf s))
+    (and (= s k) left)))
+
+(defun right-monotone-positions (short long match every-way left)
+  (if (not every-way)
+      left
+      (let ((m (1- (length long))))
+        (reverse (map 'simple-vector (lambda (x) (- m x))
+                      (left-monotone-positions (reverse short) (reverse long) match))))))
+
+(defun monotone-subseq-fiber (short long &optional (match #'cell=) (every-way t))
+  "Propagate monotone order bounds [L[s] .. R[s]] for SHORT in LONG under MATCH, returning
+(VALUES POS-TERNARY-VEC SUBSEQ-INDEX-FIBER)."
+  (let ((left (left-monotone-positions short long match)) (k (length short)))
+    (unless left (return-from monotone-subseq-fiber (values nil nil)))
+    (let* ((right (right-monotone-positions short long match every-way left))
+           (out (make-array (length long) :initial-element nil))
+           (ivs (map 'simple-vector #'cons left right))
+           (cands (map 'simple-vector
+                       (lambda (sv iv)
+                         (let* ((l (car iv)) (r (cdr iv))
+                                (cs (remove-if-not (lambda (j) (funcall match sv (svref long j)))
+                                                   (iota-range-vec l r))))
+                           (map nil (lambda (j) (setf (svref out j) (if (= l j r) t (or (eq t (svref out j)) *none*)))) cs)
+                           cs))
+                       short ivs)))
+      (values out
+              (make-relational-fiber (make-space k :name :subseq-fiber) :int
+                                     :intervals ivs :candidates cands
+                                     :conflicts (loop for i below (1- k) collect (cons i (1+ i))))))))
+
+(defun order-fiber (short long &optional (match #'cell=) (every-way t))
+  (nth-value 0 (monotone-subseq-fiber short long match every-way)))

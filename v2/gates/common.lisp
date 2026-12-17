@@ -3,8 +3,11 @@
 (defvar cl-user::*gates-directory* (make-pathname :name nil :type nil :defaults *load-truename*))
 (handler-bind ((warning #'muffle-warning))
   (load (merge-pathnames "../load.lisp" cl-user::*gates-directory*))
-  (load (merge-pathnames "stage0-laws.lisp" cl-user::*gates-directory*)))
+  (load (merge-pathnames "stage0-laws.lisp" cl-user::*gates-directory*))
+  (load (merge-pathnames "prelude.lisp" cl-user::*gates-directory*)))
 (in-package #:lisploop2)
+(unless cl-user::*prelude-standalone-p*
+  (bootstrap-stage0-prelude :quiet t :install t :only-installed t))
 (setf *print-pretty* nil *print-case* :downcase)
 
 (defun baseline-path (name)

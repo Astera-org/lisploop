@@ -55,94 +55,6 @@ third value is the map from the N rows to the rows of the table. A cell of SUMS 
                       (mapcar (lambda (sc) (cons (car sc) (gathered (cdr sc) (lambda (cs) (reduce #'+ cs))))) sums))
               groups))))
 
-;;; --- what a problem is asked for, and how it was posed ---
-
-(defun problem-kind (requirement)
-  "What a problem is asked for, read off its requirement: the names of its holes, and :PULLED-BACK
-when the requirement is not the solved form (= hole wanted) but was pulled back through a
-construct. A list, such as (ELEMENT) or (KEEP :PULLED-BACK)."
-  (append (mapcar #'term-head (term-holes requirement))
-          (unless (eq :hole (term-kind (first (term-args requirement)))) '(:pulled-back))))
-
-(defun construct-kind (construct library)
-  "How a problem was posed, read off the construct, which is the parent's requirement with the
-construct chosen in its hole: the name of the construct's outermost operator, :AGGREGATE where
-that is one of the functions named in LIBRARY, and :SAME-HOLE where the parent's hole was not
-filled at all and the problem is the parent's on another space."
-  (let ((inner (first (term-args construct))))
-    (cond ((eq :hole (term-kind inner)) :same-hole)
-          ((member (op-name (term-head inner)) library) :aggregate)
-          (t (op-name (term-head inner))))))
-
-;;; --- the three readers ---
-
-(defun step-readings (problems problem-columns step-columns &key (cap 100000000))
-  "Three columns over the steps, from which the tables of steps are made. ROOT is true for a
-step of a root problem. MOVE is the route of the step as its number in *ROUTE-NAMES*, and -1 for
-a step that had no route and for the first step of a root problem: that step makes the problem's
-bank and its routes, and its cost is not the route's. PREDICTED is what the route said the step
-would cost, counted up to CAP, since a route with nothing cheap left to try predicts a very large
-cost; it is 0 where MOVE is -1."
-  (let* ((problem (column-named 'problem step-columns))
-         (root (map 'simple-vector #'none-p (reindex problem (column-named 'parent problem-columns))))
-         (seen (make-array (space-n problems) :initial-element nil))
-         (move (map 'simple-vector
-                    (lambda (p route root)
-                      (prog1 (if (or (none-p route) (and root (not (svref seen p)))) -1 route)
-                        (setf (svref seen p) t)))
-                    problem (column-named 'route step-columns) root))
-         (predicted (map 'simple-vector
-                         (lambda (m cost) (if (minusp m) 0 (min cost cap)))
-                         move (column-named 'predicted step-columns))))
-    (values root move predicted)))
-
-(defun route-calibration (record &key (cap 100000000))
-  "What the steps of each route cost, beside what the route said they would, by what the step's
-problem was asked for. Returns a table with one row for each kind of problem and route that
-occur, and its columns: KIND, a number; ROUTE, as STEP-READINGS gives a move; COUNT, the steps;
-PREDICTED and SPENT, in cells. The third value is the list of the kinds (PROBLEM-KIND) in the
-order of their numbers. SPENT over PREDICTED is the factor by which that route's predictions
-were off for that kind of problem. This is the count of moves of plan section 7.4."
-  (multiple-value-bind (problems problem-columns steps step-columns) (derivation record)
-    (multiple-value-bind (root move predicted) (step-readings problems problem-columns step-columns :cap cap)
-      (declare (ignore root))
-      (multiple-value-bind (kind kinds)
-          (coded (map 'list #'problem-kind (column-named 'requirement problem-columns)))
-        (multiple-value-bind (table columns)
-            (tally (list (cons (var 'kind :int) (reindex (column-named 'problem step-columns) kind))
-                         (cons (var 'route :int) move))
-                   (list (cons (var 'predicted :int) predicted)
-                         (cons (var 'spent :int) (column-named 'spent step-columns))
-                         (cons (var 'own :int) (column-named 'own step-columns)))
-                   (space-n steps))
-          (values table columns kinds))))))
-
-(defun construct-table (record &key (library *library*))
-  "Which constructs pose problems that get solved. Returns a table with one row for each way a
-problem was posed and each kind of problem posed that way, and its columns: HOW and KIND,
-numbers; COUNT, the problems posed; SOLVED, how many of them were solved; and SPENT, the cells
-spent under them. The third and fourth values are the lists of the ways (CONSTRUCT-KIND, with
-LIBRARY) and of the kinds (PROBLEM-KIND), in the order of their numbers. A root problem was posed
-by no construct and is not in the table. This is a first form of the table from a problem to the
-move that succeeded (plan section 7.4)."
-  (multiple-value-bind (problems problem-columns) (derivation record)
-    (let* ((construct (column-named 'construct problem-columns))
-           ;; the problems that a construct posed, as the map from them into the problems
-           (posed (nth-value 1 (subspace problems (map 'simple-vector (lambda (c) (not (none-p c))) construct)
-                                         :name :posed))))
-      (multiple-value-bind (how ways)
-          (coded (map 'list (lambda (c) (construct-kind c library)) (reindex posed construct)))
-        (multiple-value-bind (kind kinds)
-            (coded (map 'list #'problem-kind (reindex posed (column-named 'requirement problem-columns))))
-          (multiple-value-bind (table columns)
-              (tally (list (cons (var 'how :int) how) (cons (var 'kind :int) kind))
-                     (list (cons (var 'solved :int)
-                                 (map 'simple-vector (lambda (outcome) (if (= outcome 1) 1 0))
-                                      (reindex posed (column-named 'outcome problem-columns))))
-                           (cons (var 'spent :int) (reindex posed (column-named 'spent problem-columns))))
-                     (length posed))
-            (values table columns ways kinds)))))))
-
 (defun hole-fill-term (requirement answer)
   "The subterm that ANSWER holds where REQUIREMENT has its hole."
   (cond ((eq requirement answer) nil)
@@ -310,35 +222,6 @@ unnested (:TERM T) :SUBTERMS store space (plan section 5.4, section 7.4; claim_c
                   (or (> (cdr a) (cdr b))
                       (and (= (cdr a) (cdr b))
                            (string< (symbol-name (car a)) (symbol-name (car b))))))))))))
-
-(defun step-ledger (record)
-  "Step 0 ledger reader (claim_c_audit.md section 2, section 3.4-3.5, section 6 Step 0): tallies
-step-exclusive OWN cells by (KIND, ROUTE, WANTED) via TALLY, and sums exact answer-path cells from
-:PROBLEMS's recorded WINNER route with zero heuristic path inference. Returns
-(VALUES TABLE COLUMNS KINDS PATH-CELLS TOTAL-CELLS)."
-  (multiple-value-bind (problems pcols steps scols) (derivation record)
-    (let* ((sp (column-named 'problem scols))
-           (sr (column-named 'route scols))
-           (own (column-named 'own scols))
-           (winner (column-named 'winner pcols))
-           (wanted (map 'simple-vector (lambda (b) (if (none-p b) 0 1))
-                        (reindex sp (column-named 'bits pcols))))
-           (move (map 'simple-vector (lambda (r) (if (none-p r) -1 r)) sr))
-           (on-p (on-answer-path problems pcols))
-           (path-cells (loop for s below (space-n steps)
-                             for p = (svref sp s) and r = (svref sr s)
-                             when (svref on-p p) when (or (none-p r) (eql r (svref winner p)))
-                               sum (svref own s)))
-           (total-cells (reduce #'+ own)))
-      (multiple-value-bind (kind kinds)
-          (coded (map 'list #'problem-kind (column-named 'requirement pcols)))
-        (multiple-value-bind (table columns)
-            (tally (list (cons (var 'kind :int) (reindex sp kind))
-                         (cons (var 'route :int) move)
-                         (cons (var 'wanted :int) wanted))
-                   (list (cons (var 'own :int) own))
-                   (space-n steps))
-          (values table columns kinds path-cells total-cells))))))
 
 ;;; --- Phase 3: Cross-task store reflection (claim_c_reflection_plan.md §5 Phase 3 & §A.1-A.3;
 ;;;     claim_c_audit.md §§4, 6 Steps 2-4, 9.5, 10.1; docs/claim_c_phase3/README.md §5) ---
@@ -577,45 +460,38 @@ constant, and caps free arity at <= 2."
           when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
             collect (cons pat specs))))
 
-(defun pattern-matches-term-p (pat tm &optional bound (sbox (list '())))
+(defun pattern-matches-term-p (pat tm)
   "True when PAT (over $0, $1) matches TM consistently with zero inner binder capture."
-  (cond ((place-var-p pat)
-         (and (null (intersection (term-variables tm) bound :test #'eq))
-              (let ((hit (assoc pat (car sbox) :test #'eq)))
-                (if hit (eq (cdr hit) tm) (progn (push (cons pat tm) (car sbox)) t)))))
-        ((eq :app (term-kind pat))
-         (and (eq :app (term-kind tm)) (eq (term-head pat) (term-head tm))
-              (every (lambda (pa xa) (pattern-matches-term-p pa xa bound sbox))
-                     (term-args pat) (term-args tm))))
-        ((eq :lam (term-kind pat))
-         (and (eq :lam (term-kind tm)) (equal (term-head pat) (term-head tm))
-              (pattern-matches-term-p (term-body pat) (term-body tm) (append (term-head pat) bound) sbox)))
-        (t (eq pat tm))))
+  (let ((b (match-pattern pat tm nil))
+        (fvs (term-variables tm)))
+    (and (not (eq b :fail))
+         (loop for (v . sub) in b always (or (not (place-var-p v)) (subsetp (term-variables sub) fvs :test #'eq))))))
+
+(defun record-au-bucket-pairs (items pats)
+  (let* ((dedup (remove-duplicates (reverse items) :key #'first :test #'eq :from-end t))
+         (uniq (subseq dedup 0 (min 20 (length dedup)))))
+    (loop for (a . rest) on uniq do
+      (dolist (b rest)
+        (unless (eql (third a) (third b))
+          (dolist (pp (anti-unify-terms (first a) (first b)))
+            (setf (gethash (car pp) pats) (cdr pp))))))))
 
 (defun extract-au-items (pool min-au-tasks)
   "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
 returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS tasks (§4.3 Stage 2)."
-  (let ((buckets (make-hash-table :test 'equal))
-        (pats (make-hash-table :test 'eq))
-        (out '()))
-    (loop for it in pool for tm = (first it)
-          when (eq :app (term-kind tm))
-            do (push it (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))
-    (maphash (lambda (k items)
-               (declare (ignore k))
-               (let* ((dedup (remove-duplicates (reverse items) :key #'first :test #'eq :from-end t))
-                      (uniq (subseq dedup 0 (min 20 (length dedup)))))
-                 (loop for (a . rest) on uniq do
-                   (loop for b in rest unless (eql (third a) (third b)) do
-                     (dolist (pp (anti-unify-terms (first a) (first b)))
-                       (setf (gethash (car pp) pats) (cdr pp)))))))
-             buckets)
+  (let ((buckets (make-hash-table :test 'equal)) (pats (make-hash-table :test 'eq)) (out '()))
+    (dolist (it pool)
+      (let ((tm (first it)))
+        (if (eq :app (term-kind tm))
+            (push it (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))))
+    (maphash (lambda (k items) (declare (ignore k)) (record-au-bucket-pairs items pats)) buckets)
     (maphash (lambda (pat places)
                (let ((rids (remove-duplicates
-                            (loop for (tm nil rid) in pool
-                                  when (equal (term-type pat) (term-type tm))
-                                  when (pattern-matches-term-p pat tm)
-                                    collect rid))))
+                            (mapcar #'third
+                                    (remove-if-not (lambda (it)
+                                                     (and (equal (term-type pat) (term-type (first it)))
+                                                          (pattern-matches-term-p pat (first it))))
+                                                   pool)))))
                  (when (>= (length rids) min-au-tasks)
                    (dolist (rid rids) (push (list pat places rid) out)))))
              pats)
@@ -835,18 +711,17 @@ over :SUBTERMS (claim_c_audit.md section 6 Step 2)."
                      by-p)))))))
 
 (defun store-policy-multipliers (path-wins seen-keys wins rspent prior-cells max-mult policy)
-  (maphash (lambda (path total-w)
-             (when (>= total-w 2)
-               (let ((cap-m (if (null path) (min 12 max-mult) max-mult)))
-                 (loop for rk in (remove-duplicates (append '(:fold :aggregate :select) (gethash path seen-keys))
-                                                    :test #'equal)
-                       when (targetless-route-key-p rk) do
-                         (let* ((key (cons path rk)) (w (gethash key wins 0)) (sp (gethash key rspent 0)))
-                           (setf (gethash key policy)
-                                 (if (plusp w)
-                                     (max 1 (min cap-m (round (* *targetless-route-prior* total-w) (* 4 w))))
-                                     (min cap-m (* *targetless-route-prior* (1+ (floor sp (max 1 prior-cells))))))))))))
-           path-wins))
+  (loop for path being the hash-keys of path-wins using (hash-value total-w)
+        when (>= total-w 2) do
+          (let ((cap-m (if (null path) (min 12 max-mult) max-mult)))
+            (loop for rk in (remove-duplicates (append '(:fold :aggregate :select) (gethash path seen-keys))
+                                               :test #'equal)
+                  when (targetless-route-key-p rk) do
+                    (let* ((key (cons path rk)) (w (gethash key wins 0)) (sp (gethash key rspent 0)))
+                      (setf (gethash key policy)
+                            (if (plusp w)
+                                (max 1 (min cap-m (round (* *targetless-route-prior* total-w) (* 4 w))))
+                                (min cap-m (* *targetless-route-prior* (1+ (floor sp (max 1 prior-cells))))))))))))
 
 (defun reflect-policy (record &key (prior-cells 50000) (max-mult 24) (ledger (make-ledger)))
   "Compute empirical target-less route multipliers and (:OPS . PATH) pass-1 operator scope vectors
@@ -913,25 +788,21 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
 
 (defun make-synthetic-guard-roots ()
   "Construct interventional contrast root problems dynamically (retiring hardcoded *GUARD-PROBE-SPECS*)."
-  (let ((state (sb-ext:seed-random-state 20261216)) (roots '()))
+  (let ((state (sb-ext:seed-random-state 20261216)) (x0 (list (var 'x0 (seq-of :int)))) (roots '()))
     (flet ((add-root (nm params ret rows)
-             (let ((tk (make-task :name nm :params params :returns ret :rows rows)))
-               (push (root-problem tk rows) roots))))
+             (push (root-problem (make-task :name nm :params params :returns ret :rows rows) rows) roots)))
       (dolist (mode '(:sparse :sparse :signed :dense))
         (let ((seqs (loop for k below 4
                           collect (if (and (eq mode :signed) (zerop k))
                                       #()
                                       (make-contrast-seq state mode (+ 4 (mod k 3)) k)))))
-          (add-root mode (list (var 'x0 (seq-of :int))) (seq-of :int)
-                    (mapcar (lambda (s) (cons (list s) s)) seqs))
-          (add-root mode (list (var 'x0 (seq-of :int))) :int
-                    (mapcar (lambda (s) (cons (list s) (length s))) seqs))))
+          (add-root mode x0 (seq-of :int) (mapcar (lambda (s) (cons (list s) s)) seqs))
+          (add-root mode x0 :int (mapcar (lambda (s) (cons (list s) (length s))) seqs))))
       (add-root :bin (list (var 'x0 (seq-of :int)) (var 'k :int)) (seq-of :int)
-                (loop repeat 4 for s = (made-up-value (seq-of :int) state nil 5)
-                      collect (cons (list s (random 4 state)) s)))
-      (add-root :int (list (var 'n :int)) :int
-                (loop for v in '(1 3 -2 5) collect (cons (list v) (* 2 v)))))
-    (nreverse roots)))
+                (loop repeat 4 collect (let ((s (made-up-value (seq-of :int) state nil 5)))
+                                         (cons (list s (random 4 state)) s))))
+      (add-root :int (list (var 'n :int)) :int (mapcar (lambda (v) (cons (list v) (* 2 v))) '(1 3 -2 5)))
+      (nreverse roots))))
 
 (defun quotient-guard-observations (obs ledger)
   "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
@@ -999,18 +870,17 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
 (defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn probes ledger)
   (let ((obs '()) (pos-feats '())
         (use-tasks (and task-roots (or (null rids) (symbolp (first rids))))))
-    (loop for (rp . win) in (real-guard-targets e rids rec-roots task-roots positive-fn use-tasks)
-          for feats = (problem-guard-features rp e ledger)
-          for v = (if win 1 0) do
-            (if win (push feats pos-feats))
-            (push (cons feats v) obs) (push (cons feats v) obs))
+    (dolist (rw (real-guard-targets e rids rec-roots task-roots positive-fn use-tasks))
+      (let ((feats (problem-guard-features (car rw) e ledger)) (v (if (cdr rw) 1 0)))
+        (if (cdr rw) (push feats pos-feats))
+        (push (cons feats v) obs) (push (cons feats v) obs)))
     (let ((req-nn (and pos-feats (every (lambda (f) (nth 7 f)) pos-feats)))
           (req-z (and pos-feats (every (lambda (f) (nth 8 f)) pos-feats))))
       (dolist (rp probes (nreverse obs))
-        (let ((feats (problem-guard-features rp e ledger)))
-          (if (not (guard-probe-valid-p e feats req-nn req-z))
-              (push (cons feats 0) obs)
-              (unless use-tasks (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
+        (let* ((feats (problem-guard-features rp e ledger))
+               (valid (guard-probe-valid-p e feats req-nn req-z)))
+          (cond ((not valid) (push (cons feats 0) obs))
+                ((not use-tasks) (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
 
 (defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
   "Synthesize compiled Stage 3 scope guards on :PROBLEMS for *LIBRARY* ENTRIES (§4.4)."
@@ -1025,32 +895,7 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
          e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn probes ledger)
          meta-budget ledger)))))
 
-(defun eval-task-batch-cost (tasks lib budget ledger)
-  (let ((cells 0) (*library* lib) (*record* nil))
-    (values (count :solved (mapcar (lambda (tk)
-                                     (let ((out (solve-task tk :budget budget)))
-                                       (charge ledger :reflect (outcome-work out))
-                                       (incf cells (outcome-work out))
-                                       (outcome-status out)))
-                                   tasks))
-            cells)))
-
-(defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
-  "Leave-one-out counterfactual validation (retiring COMMIT-MINTON-UTILITY; §4.4.3): keep each
-candidate E in ENTRIES iff removing E either loses a solved validation task or increases
-total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_WITH)."
-  (let* ((cand-names (mapcar #'entry-name entries))
-         (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
-         (active (copy-list entries)))
-    (multiple-value-bind (cur-solved cur-cells)
-        (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
-      (dolist (e entries (values active ledger))
-        (let ((without (remove e active :test #'eq)))
-          (multiple-value-bind (wo-solved wo-cells)
-              (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
-            (when (and (>= wo-solved cur-solved) (<= wo-cells cur-cells))
-              (setf active without cur-solved wo-solved cur-cells wo-cells
-                    *library* (remove (entry-name e) *library* :test #'eq)))))))))
+(defvar *vet-entries-fn* nil)
 
 (defun install-reflected-state (entries policy clear synthesize-guards guard-tasks vtasks vbudget ledger)
   (if clear (clear-reflection))
@@ -1058,7 +903,9 @@ total validation cells (SOLVED_WITHOUT < SOLVED_WITH, or CELLS_WITHOUT > CELLS_W
   (mapc #'define-entry entries)
   (if synthesize-guards (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks) :ledger ledger))
   (mapc (lambda (e) (setf (entry-work e) nil)) entries)
-  (if vtasks (vet-entries-counterfactually entries vtasks :budget vbudget :ledger ledger) entries))
+  (if (and vtasks *vet-entries-fn*)
+      (funcall *vet-entries-fn* entries vtasks :budget vbudget :ledger ledger)
+      entries))
 
 (defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
                                 (max-skeletons 12) (prior-cells 50000) (synthesize-guards t) guard-tasks
@@ -1079,52 +926,3 @@ Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
                                                validation-budget ledger)))
     (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
             policy (+ (record-work record) (ledger-total ledger)))))
-
-;;; --- Stage 5: Closed-Loop Active + Passive Renormalization Across X5 Passes (§4.6) ---
-
-(defun reorient-new-entries (entries ledger)
-  "Populate :INSTANCES algebraic solvers on newly admitted *LIBRARY* ENTRIES and register them in
-*SOLVERS* and *LAW-SOLVERS* (§4.6, §9 Stage 2)."
-  (declare (ignore ledger))
-  (let ((lib-names (first-order-library-names)))
-    (loop for e in (remove :hof entries :key #'entry-origin)
-          for nm = (entry-name e)
-          when (member nm *library*)
-            append (let ((sols (cdr (ensure-op-law-instance nm (op-audit-scope nm lib-names)))))
-                     (dolist (s sols sols)
-                       (pushnew s *solvers* :test #'eq)
-                       (pushnew s *law-solvers* :test #'eq))))))
-
-(defun maybe-rebuild-curriculum-vocab ()
-  (multiple-value-bind (voc vcells) (extend-vocabulary *vocabulary* *library*)
-    (setf *vocabulary* voc)
-    vcells))
-
-(defun consolidate-curriculum-pass (record &key solved-entries (min-tasks 2) (au-min-tasks 2)
-                                             (synthesize-guards t) guard-tasks
-                                             validation-tasks (validation-budget 1000000)
-                                             (rebuild-vocab t))
-  "Autonomous X5 inter-pass consolidation cycle (docs/coarsening_physics_and_biology.md §4.6):
-admit solved & reflected Stages 1-2 entries into *LIBRARY*, synthesize Stage 3 :PROBLEMS scope
-guards (with optional counterfactual vetting), discover unary algebraic inverses via REORIENT, and
-rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance E[H] improves."
-  (let ((ledger (make-ledger)) (admitted '()))
-    (multiple-value-bind (ref-entries hofs policy rcells)
-        (reflect-record record :min-tasks min-tasks :au-min-tasks au-min-tasks
-                               :synthesize-guards synthesize-guards :guard-tasks guard-tasks
-                               :validation-tasks validation-tasks :validation-budget validation-budget
-                               :clear nil)
-      (declare (ignore hofs policy))
-      (loop for se in solved-entries
-            unless (gethash (entry-name se) (kernel-library-entries *kernel*))
-              do (define-entry se) (push se admitted))
-      (if synthesize-guards
-          (learn-scope-guards (remove-if #'entry-guard (remove-if-not #'entry-work admitted))
-                              :record record :tasks guard-tasks :ledger ledger))
-      (setf admitted (nconc (nreverse admitted) ref-entries))
-      (let* ((before-reorient (scope-reorient-work))
-             (solvers (reorient-new-entries admitted ledger))
-             (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
-        (when (and *use-symmetry* *library*) (scope-sym-catalog))
-        (values admitted solvers *vocabulary*
-                (+ rcells vcells (- (scope-reorient-work) before-reorient) (ledger-total ledger)))))))

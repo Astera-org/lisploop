@@ -324,8 +324,7 @@ given rows (zero held-out access), charging exact canonicalization cells to LEDG
                                     (getf form :returns) (getf form :rows)))
                    (rows (task-rows task))
                    (*search* (make-search-state :ledger ledger
-                                                :alternates (make-hash-table :test 'eq)
-                                                :extra-constants (extract-recurring-int-constants rows)))
+                                                :alternates (make-hash-table :test 'eq)))
                    (*names-in-scope* (and *price-by-names* (scope-names)))
                    (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
                    (p (root-problem task rows))

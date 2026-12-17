@@ -3,13 +3,16 @@ SHELL := /bin/bash
 BASELINES_DIR := ../baselines
 RESULTS_DIR := gates/results
 
-.PHONY: all test baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x7 x7-quick x7-tasks x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
+.PHONY: all test prelude baselines baselines-full baseline-x1 baseline-x2 baseline-x3 x1 x2 x3 x3-quick x7 x7-quick x7-tasks x9 gates public public-quick public-record public-tasks rows distractors tasks library naming unfound sizes alignment sufficiency constants energy x4 x4-all x4-measures vocabulary ceiling anatomy record predictions symmetry symmetry-tasks clean
 
 all: test
 
 # The contracts of the store core and of the synthesizer. Under a second.
 test:
 	$(SBCL) --noinform --script tests/run.lisp
+
+prelude:
+	$(SBCL) --noinform --script gates/prelude.lisp
 
 # Regenerate the recorded v1/Stage-0 baseline data files in ../baselines/ (verified by SHA256SUMS).
 baselines:

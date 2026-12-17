@@ -17,27 +17,34 @@
               :program (term->sexp program)
               :origin origin :work work :evidence evidence :note note))
 
-(defun library-entry-ast (name &optional arg-types)
-  "Return the parsed TERM execution graph for library entry NAME in the current *KERNEL*,
-optionally specialized to concrete ARG-TYPES (§4.2 Stage 1, §4.3 Stage 2, §6.5)."
-  (let* ((entry (gethash name (kernel-library-entries *kernel*)))
-         (def (and entry (entry-definition entry))))
-    (unless (and def (current-definition-p def) (every #'current-definition-p (opdef-requires def)))
-      (return-from library-entry-ast nil))
-    (let* ((ptypes (mapcar #'second (entry-params entry)))
-           (cached (entry-ast entry))
-           (tm (if (and cached (eq *kernel* (car cached)))
+(defun parse-entry-program (entry &optional quiet-p)
+  (let* ((params (mapcar #'first (entry-params entry)))
+         (types (mapcar #'second (entry-params entry)))
+         (ret (entry-returns entry))
+         (*rigid-type-vars* (type-variables (cons ret types)))
+         (env (mapcar #'cons params types)))
+    (if quiet-p
+        (ignore-errors (parse-term (entry-program entry) env ret))
+        (parse-term (entry-program entry) env ret))))
+
+(defun entry-current-p (entry)
+  (or (eq :prelude (entry-origin entry))
+      (let ((def (entry-definition entry)))
+        (and def (every #'current-definition-p (cons def (opdef-requires def)))))))
+
+(defun entry-specialized-ast (entry &optional arg-types)
+  "Return the parsed TERM execution graph for ENTRY in the current *KERNEL*, optionally specialized to ARG-TYPES."
+  (when (and entry (entry-current-p entry))
+    (let* ((ptypes (mapcar #'second (entry-params entry))) (cached (entry-ast entry))
+           (tm (if (eq *kernel* (car cached))
                    (cdr cached)
-                   (let ((*rigid-type-vars* (type-variables (cons (entry-returns entry) ptypes))))
-                     (cdr (setf (entry-ast entry)
-                                (cons *kernel*
-                                      (parse-term (entry-program entry)
-                                                  (mapcar #'cons (mapcar #'first (entry-params entry)) ptypes)
-                                                  (entry-returns entry)))))))))
-      (if (or (null arg-types) (equal arg-types ptypes))
-          tm
-          (let ((b (match-type ptypes arg-types nil)))
-            (unless (eq b :fail) (instantiate-term-types tm b)))))))
+                   (cdr (setf (entry-ast entry) (cons *kernel* (parse-entry-program entry))))))
+           (b (and arg-types (not (equal arg-types ptypes)) (match-type ptypes arg-types nil))))
+      (cond ((null b) tm)
+            ((not (eq b :fail)) (instantiate-term-types tm b))))))
+
+(defun library-entry-ast (name &optional arg-types)
+  (entry-specialized-ast (gethash name (kernel-library-entries *kernel*)) arg-types))
 
 (defun compile-entry-guard-sexp (guard-sexp)
   "Parse and compile a Boolean Stage 3 scope guard S-expression over *GUARD-FEATURE-NAMES* (§4.4)."
@@ -139,12 +146,10 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
 (defun simp-redundant-entry-p (entry)
   "True when candidate ENTRY's body collapses under SIMP-NORMALIZE to a bare leaf or duplicates an
 already-admitted in-scope *LIBRARY* entry's SIMPNF (§6.2 P5, §6.4 #4)."
-  (let* ((params (mapcar #'first (entry-params entry)))
-         (types (mapcar #'second (entry-params entry)))
-         (*rigid-type-vars* (type-variables (cons (entry-returns entry) types)))
-         (prog (ignore-errors (parse-term (entry-program entry) (mapcar #'cons params types) (entry-returns entry)))))
+  (let ((prog (parse-entry-program entry t)))
     (when prog
-      (multiple-value-bind (skey norm) (entry-simp-key prog params types)
+      (multiple-value-bind (skey norm)
+          (entry-simp-key prog (mapcar #'first (entry-params entry)) (mapcar #'second (entry-params entry)))
         (or (member (term-kind norm) '(:var :const))
             (let ((hit (gethash skey (kernel-simp-bodies *kernel*))))
               (and hit (not (eq hit (entry-name entry))) (member hit *library* :test #'eq) t)))))))
@@ -160,15 +165,13 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
     (when (and ground-p (null (entry-seed-types entry)))
       (setf (entry-seed-types entry) (cons orig-ret orig-types)))
     (when (plusp (hash-table-count (kernel-simp-rules *kernel*)))
-      (let* ((*rigid-type-vars* (type-variables (cons orig-ret orig-types)))
-             (parsed (ignore-errors (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
+      (let* ((parsed (parse-entry-program entry t))
              (norm (and parsed (simp-normalize parsed))))
         (when (and norm (not (eq norm parsed)))
           (setf (entry-program entry) (term->sexp norm)))))
     (when ground-p
-      (let ((base-prog (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
-        (multiple-value-setq (types ret)
-          (infer-principal-from-term base-prog (mapcar #'var params orig-types) orig-types orig-ret))))
+      (multiple-value-setq (types ret)
+        (infer-principal-from-term (parse-entry-program entry) (mapcar #'var params orig-types) orig-types orig-ret)))
     (multiple-value-bind (program def requires)
         (handler-case (define-compiled-op (entry-name entry) params types (entry-program entry)
                                           :expected ret :library t)
@@ -186,6 +189,41 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
             (gethash (entry-name entry) (kernel-library-entries *kernel*)) entry
             *library* (append (remove (entry-name entry) *library*) (list (entry-name entry))))
       (entry-name entry))))
+
+(defun inline-library-calls (tm)
+  (case (term-kind tm)
+    (:lam (lam (term-head tm) (inline-library-calls (term-body tm))))
+    (:app (let* ((op (term-head tm)) (args (mapcar #'inline-library-calls (term-args tm)))
+                 (sub-e (and (opdef-library (op-def op)) (gethash (op-name op) (kernel-library-entries *kernel*))))
+                 (sub-ast (and sub-e (library-entry-ast (op-name op) (mapcar #'term-type args)))))
+            (if (null sub-ast)
+                (app-op op args)
+                (substitute-free (canonical-term sub-ast 10)
+                                 (mapcar (lambda (sp a) (cons (var (first sp) (term-type a)) a))
+                                         (entry-params sub-e) args)))))
+    (t tm)))
+
+(defun register-prelude-hof (entry &optional (target-kernel *kernel*))
+  "Inline helper calls, generalize ENTRY's rank-1 polymorphic types, and install it as a Stage-0
+:PRELUDE HOF in TARGET-KERNEL without adding its symbol to *LIBRARY* (§6.2 P4a, §6.3 #1)."
+  (let* ((params (mapcar #'first (entry-params entry)))
+         (types (mapcar #'second (entry-params entry)))
+         (ret (entry-returns entry))
+         (inlined (canonical-term (simp-normalize (inline-library-calls (parse-entry-program entry))) 0 params))
+         (copy (copy-entry entry)))
+    (when (and (every #'ground-type-p types) (ground-type-p ret))
+      (multiple-value-setq (types ret)
+        (infer-principal-from-term inlined (mapcar #'var params types) types ret)))
+    (setf (entry-origin copy) :prelude
+          (entry-program copy) (term->sexp inlined)
+          (entry-params copy) (mapcar #'list params types)
+          (entry-returns copy) ret
+          (entry-definition copy) nil
+          (entry-ast copy) nil
+          (kernel-prelude-hofs target-kernel)
+          (append (remove (entry-name copy) (kernel-prelude-hofs target-kernel) :key #'entry-name)
+                  (list copy)))
+    copy))
 
 (defun save-library (path entries)
   "Write ENTRIES to the file at PATH, replacing it."

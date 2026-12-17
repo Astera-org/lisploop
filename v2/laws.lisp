@@ -16,27 +16,24 @@
 (defun type-values (type)
   "Every value of the finite TYPE, in a fixed order."
   (ecase (type-kind type)
-    (:gf (loop for v below (second type) collect v))
+    (:gf (coerce (iota-vector (second type)) 'list))
     (:bool (list nil t))
-    (:tuple (if (null (rest type))
-                (list '())
-                (loop for v in (type-values (second type))
-                      append (loop for rest in (type-values (cons :tuple (cddr type)))
-                                   collect (cons v rest)))))))
+    (:tuple (reduce (lambda (d rows) (mapcan (lambda (v) (mapcar (lambda (r) (cons v r)) rows)) d))
+                    (mapcar #'type-values (rest type)) :from-end t :initial-value (list '())))))
 
 (defun exhaustive-space (variables &key faults)
   "The space with one row for each assignment of the VARIABLES, which must have finite types.
 Returns the space and an alist from variable name to column. The first variable varies slowest."
-  (let* ((domains (loop for v in variables for values = (type-values (term-type v))
-                        collect (if faults (cons (make-fault 'substitution nil) values) values)))
-         (rows (reduce (lambda (domain rows)
-                         (loop for v in domain append (mapcar (lambda (row) (cons v row)) rows)))
-                       domains :from-end t :initial-value (list '())))
-         (space (make-space (length rows) :name :exhaustive)))
-    (values space
+  (let* ((fcell (and faults (make-fault 'substitution nil)))
+         (domains (mapcar (lambda (v)
+                            (let ((vals (type-values (term-type v))))
+                              (if fcell (cons fcell vals) vals)))
+                          variables))
+         (rows (reduce (lambda (d rs) (mapcan (lambda (v) (mapcar (lambda (r) (cons v r)) rs)) d))
+                       domains :from-end t :initial-value (list '()))))
+    (values (make-space (length rows) :name :exhaustive)
             (loop for v in variables for k from 0
-                  collect (cons (term-head v)
-                                (map 'simple-vector (lambda (row) (nth k row)) rows))))))
+                  collect (cons (term-head v) (map 'simple-vector (lambda (row) (nth k row)) rows))))))
 
 (defun finite-domain-size (type)
   "How many values TYPE has, or nil when it has no finite listing here."
@@ -95,9 +92,7 @@ Boolean GUARD is T when given), which must have finite types."
 ;;; --- an order on terms, and rewriting by laws ---
 
 (defun data-order (a b)
-  "Negative, zero or positive as A comes before, with or after B, in an order on names, types
-and plain values: integers by value, then symbols by name, then lists and sequences element by
-element. Anything else is left at zero."
+  "Negative, zero or positive as A comes before, with or after B."
   (flet ((rank (x) (typecase x (integer 0) (symbol 1) (sequence 2) (t 3))))
     (let ((ra (rank a)) (rb (rank b)))
       (when (/= ra rb) (return-from data-order (- ra rb)))
@@ -111,22 +106,14 @@ element. Anything else is left at zero."
         (t 0)))))
 
 (defun term< (a b)
-  "A total order on terms: fewer nodes first, then leaves before applications, then by the name
-of the head and by its type, then by the arguments in order. A law rewrites its later side to
-its earlier side, so rewriting by laws always ends. The order reads what a term is and not when
-it was made, so which side of a law is the later one is the same in every process. The one
-exception is a constant that DATA-ORDER leaves at zero, such as a function value: two of those
-are ordered by which was made first."
+  "A total order on terms: fewer nodes first, then leaves before applications, then by head/type, then arguments."
   (flet ((kind (term) (position (term-kind term) '(:var :const :hole :app :lam)))
          (name (term) (let ((head (term-head term)))
                         (case (term-kind term) (:app (op-name head)) (:lam nil) (t head))))
          (types (term) (if (eq :app (term-kind term)) (op-args (term-head term)) (term-type term)))
-         (parts (term) (if (eq :lam (term-kind term))
-                           (append (term-head term) (term-args term))
-                           (term-args term)))
+         (parts (term) (if (eq :lam (term-kind term)) (append (term-head term) (term-args term)) (term-args term)))
          (nonzero (order) (and (/= order 0) order)))
     (when (eq a b) (return-from term< nil))
-    ;; the size is worked out each time it is asked for (terms.lisp): once for each side
     (let ((size-a (term-size a)) (size-b (term-size b)))
       (when (/= size-a size-b) (return-from term< (< size-a size-b)))
       (minusp (or (nonzero (- (kind a) (kind b)))
@@ -136,21 +123,37 @@ are ordered by which was made first."
                         do (cond ((term< p q) (return -1)) ((term< q p) (return 1))))
                   (- (term-id a) (term-id b)))))))
 
-(defun match-pattern (pattern term bindings)
-  "One-way matching. A variable of PATTERN matches any term of its type, the same term at each
-of its occurrences. Constants and operators match themselves. Returns the bindings, an alist
-from variable to term, or :FAIL."
-  (when (eq bindings :fail) (return-from match-pattern :fail))
-  (case (term-kind pattern)
-    (:var (let ((bound (assoc pattern bindings)))
-            (cond (bound (if (eq (cdr bound) term) bindings :fail))
-                  ((equal (term-type pattern) (term-type term)) (acons pattern term bindings))
+(declaim (ftype function match-pattern))
+
+(defun match-compound-pat (pat tm vb sc nb)
+  (let ((tk (term-kind tm)))
+    (case (term-kind pat)
+      (:lam (and (eq :lam tk) (equal (term-head pat) (term-head tm))
+                 (multiple-value-list (match-pattern (term-body pat) (term-body tm) vb sc nb))))
+      (:app (and (eq :app tk) (eq (op-def (term-head pat)) (op-def (term-head tm)))
+                 (multiple-value-list (match-arg-list (term-args pat) (term-args tm) vb sc nb))))
+      (:const (and (eq :const tk) (cell= (term-head pat) (term-head tm)) (list vb nb)))
+      (t (and (eq pat tm) (list vb nb))))))
+
+(defun match-arg-list (ps qs vb sc tb)
+  (if (null ps)
+      (values vb tb)
+      (multiple-value-bind (vb1 tb1) (match-pattern (car ps) (car qs) vb sc tb)
+        (match-arg-list (cdr ps) (cdr qs) vb1 sc tb1))))
+
+(defun match-pattern (pat tm vb &optional schematic-p tb)
+  "One-way matching (exact types by default, or schematic type matching when SCHEMATIC-P is true)."
+  (let ((nb (cond ((eq vb :fail) :fail)
+                  (schematic-p (match-type (term-type pat) (term-type tm) tb))
+                  ((equal (term-type pat) (term-type tm)) tb)
                   (t :fail))))
-    (:app (if (and (eq :app (term-kind term)) (eq (term-head pattern) (term-head term)))
-              (reduce (lambda (b pq) (match-pattern (car pq) (cdr pq) b))
-                      (mapcar #'cons (term-args pattern) (term-args term)) :initial-value bindings)
-              :fail))
-    (t (if (eq pattern term) bindings :fail))))
+    (cond ((eq nb :fail) (values :fail :fail))
+          ((eq :var (term-kind pat))
+           (let ((hit (assoc pat vb :test #'eq)))
+             (if (and hit (not (eq (cdr hit) tm)))
+                 (values :fail :fail)
+                 (values (if hit vb (acons pat tm vb)) nb))))
+          (t (values-list (or (match-compound-pat pat tm vb schematic-p nb) '(:fail :fail)))))))
 
 (declaim (ftype function current-law-p law-fault-closed certify-law attest binder-free-p))
 
@@ -180,11 +183,26 @@ guard have no variable that the first lacks. Only a law with a current certifica
             (when (and (eq :app (term-kind r)) (subsetp (union (term-variables l) gvs) (term-variables r)))
               (list (rewrite-rule law r l g))))))
 
-(defun safe-law-instance-p (law bindings)
+(defun total-term-p (tm)
+  (case (term-kind tm)
+    ((:const :var) t)
+    (:lam (total-term-p (term-body tm)))
+    (:app (let ((op (term-head tm)))
+            (if (eq 'try (op-name op))
+                (total-term-p (second (term-args tm)))
+                (and (not (opdef-library (op-def op)))
+                     (not (member (op-name op) '(/ mod at tabulate call)))
+                     (every #'total-term-p (term-args tm))))))))
+
+(defun safe-law-instance-p (law bindings &optional allow-partial)
   "True when LAW's proof covers putting the terms of BINDINGS for its variables."
-  (and (current-law-p law)
-       (or (law-fault-closed law)
-           (every (lambda (b) (member (term-kind (cdr b)) '(:const :var))) bindings))))
+  (declare (notinline certificate-method))
+  (let ((tms (mapcar #'cdr bindings)))
+    (and (current-law-p law)
+         (or (law-fault-closed law)
+             (and (eq :functor-axiom (certificate-method (law-certificate law)))
+                  (or allow-partial (every #'total-term-p tms)))
+             (subsetp (mapcar #'term-kind tms) '(:const :var))))))
 
 (defun rule-statement-p (rule)
   (let ((law (rewrite-rule-law rule)) (a (rewrite-rule-from rule)) (b (rewrite-rule-to rule)))
@@ -194,14 +212,19 @@ guard have no variable that the first lacks. Only a law with a current certifica
 
 ;;; --- P5: Head-indexed O(1) rewrite dispatch & subspace-guarded conditional simp (§6.2 P5, §6.4) ---
 
-(defun rule-head-key (rule)
-  (let ((from (rewrite-rule-from rule)))
-    (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+(defun substitute-rule-term (tm vbindings)
+  (ecase (term-kind tm)
+    (:var (or (cdr (assoc tm vbindings :test #'eq)) (var (term-head tm) (term-type tm))))
+    ((:const :hole) tm)
+    (:lam (lam (term-head tm) (substitute-rule-term (term-body tm) vbindings)))
+    (:app (app-op-retyped (term-head tm)
+                          (mapcar (lambda (a) (substitute-rule-term a vbindings)) (term-args tm))))))
 
 (defun index-rewrite-rules (rules &optional (table (make-hash-table :test 'eq)))
   (dolist (r rules table)
-    (let ((k (rule-head-key r)))
-      (pushnew r (gethash k table) :test #'equalp))))
+    (let* ((from (rewrite-rule-from r))
+           (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+      (pushnew r (gethash key table) :test #'equalp))))
 
 (defun candidate-rules-for-term (term rules)
   (if (hash-table-p rules)
@@ -209,44 +232,51 @@ guard have no variable that the first lacks. Only a law with a current certifica
               (gethash :any rules))
       rules))
 
-(defun rule-guard-holds-p (rule bindings space leaves guard-cache)
-  (let ((g (rewrite-rule-guard rule)))
-    (when (null g) (return-from rule-guard-holds-p t))
-    (when (or (null space) (null leaves)) (return-from rule-guard-holds-p nil))
-    (let* ((inst (substitute-term g bindings))
-           (cached (and guard-cache (gethash inst guard-cache :unset))))
-      (if (not (eq cached :unset))
-          cached
-          (let* ((col (term-column inst space leaves))
-                 (ok (and (plusp (length col)) (every (lambda (v) (eq v t)) col))))
-            (if guard-cache (setf (gethash inst guard-cache) ok))
-            ok)))))
+(defun syntactically-true-guard-p (inst)
+  (and (eq :app (term-kind inst)) (eq '< (op-name (term-head inst)))
+       (equal (first (term-args inst)) (const -1 :int))
+       (let ((b (second (term-args inst))))
+         (and (eq :app (term-kind b)) (eq 'length (op-name (term-head b)))
+              (total-term-p (first (term-args b)))))))
 
-(defun rewrite-at-root (term rules &optional space leaves guard-cache)
+(defun rule-guard-holds-p (rule bindings space leaves guard-cache &optional allow-partial)
+  (let* ((g (rewrite-rule-guard rule))
+         (inst (and g (substitute-rule-term g bindings))))
+    (cond ((or (null g) (syntactically-true-guard-p inst)) t)
+          ((null (term-variables inst)) (eq t (run-term inst nil :fuel 1000)))
+          ((and space leaves (subsetp (mapcar #'term-head (term-variables inst)) (mapcar #'car leaves)))
+           (multiple-value-bind (cached found) (if guard-cache (gethash inst guard-cache) (values nil nil))
+             (if found cached
+                 (let* ((col (term-column inst space leaves))
+                        (ok (and (plusp (length col)) (= (count t col) (length col)))))
+                   (if guard-cache (setf (gethash inst guard-cache) ok))
+                   ok))))
+          (t allow-partial))))
+
+(defun rewrite-at-root (term rules &optional space leaves guard-cache allow-partial)
   "A term earlier than TERM that one instance of a rule gives at the root, or nil."
   (loop for rule in (candidate-rules-for-term term rules)
-        for b = (match-pattern (rewrite-rule-from rule) term nil)
+        for b = (match-pattern (rewrite-rule-from rule) term nil t)
         when (and (not (eq b :fail)) (rule-statement-p rule)
-                  (safe-law-instance-p (rewrite-rule-law rule) b)
-                  (rule-guard-holds-p rule b space leaves guard-cache))
-          do (let ((new (substitute-term (rewrite-rule-to rule) b)))
+                  (safe-law-instance-p (rewrite-rule-law rule) b allow-partial)
+                  (rule-guard-holds-p rule b space leaves guard-cache allow-partial))
+          do (let ((new (substitute-rule-term (rewrite-rule-to rule) b)))
                (if (term< new term) (return new)))))
 
-(defun rewrite-step (term rules &optional space leaves guard-cache)
+(defun rewrite-step (term rules &optional space leaves guard-cache allow-partial)
   "A term earlier than TERM reached by one instance of a rule, at the root or inside, or nil."
-  (or (rewrite-at-root term rules space leaves guard-cache)
-      (and (eq :app (term-kind term))
-           (loop for arg in (term-args term) for k from 0
-                 do (let ((new (rewrite-step arg rules space leaves guard-cache)))
-                      (when new
-                        (return (app-op-retyped
-                                 (term-head term)
-                                 (append (subseq (term-args term) 0 k) (list new)
-                                         (nthcdr (1+ k) (term-args term)))))))))))
+  (or (rewrite-at-root term rules space leaves guard-cache allow-partial)
+      (case (term-kind term)
+        (:lam (let ((new (rewrite-step (term-body term) rules space leaves guard-cache allow-partial)))
+                (and new (lam (term-head term) new))))
+        (:app (loop for arg in (term-args term)
+                    for new = (rewrite-step arg rules space leaves guard-cache allow-partial)
+                    when new return (app-op-retyped (term-head term)
+                                                    (substitute new arg (term-args term) :count 1 :test #'eq)))))))
 
-(defun normalize-by-rules (term rules &key space leaves)
+(defun normalize-by-rules (term rules &key space leaves allow-partial)
   (let ((gcache (and space leaves (make-hash-table :test 'eq))))
-    (loop for new = (rewrite-step term rules space leaves gcache) while new
+    (loop for new = (rewrite-step term rules space leaves gcache allow-partial) while new
           do (setf term new) finally (return term))))
 
 (defun register-simp-law (law)
@@ -256,12 +286,24 @@ guard have no variable that the first lacks. Only a law with a current certifica
     (when rules (index-rewrite-rules rules (kernel-simp-rules *kernel*)))
     rules))
 
-(defun simp-normalize (term &key space leaves)
+(defun register-stage0-functor-laws ()
+  "Register Stage-0 container functor laws (LENGTH (TABULATE N F)) = N [guarded by (< -1 N)] and
+(LENGTH (SCAN INIT STEP XS)) = (LENGTH XS) into KERNEL-SIMP-RULES (§6.3 #2, retiring SIMPLIFY-SPINE-TERM)."
+  (let* ((n (var 'n :int)) (f (var 'f '(:fn (:int) ?t0)))
+         (g (app '< (const -1 :int) n))
+         (l1 (make-law (app 'length (app 'tabulate n f)) n :certified g))
+         (init (var 'init '?t0)) (step (var 'step '(:fn (?t0 ?t1) ?t0))) (xs (var 'xs '(:seq ?t1)))
+         (l2 (make-law (app 'length (app 'scan init step xs)) (app 'length xs) :certified)))
+    (setf (law-certificate l1) (apply #'attest :certified :functor-axiom (law-statement l1))
+          (law-certificate l2) (apply #'attest :certified :functor-axiom (law-statement l2)))
+    (append (register-simp-law l1) (register-simp-law l2))))
+
+(defun simp-normalize (term &key space leaves allow-partial)
   "Normalize TERM in O(1) per node head against KERNEL-SIMP-RULES (and SPACE columns when guarded)."
   (let ((tbl (kernel-simp-rules *kernel*)))
     (if (zerop (hash-table-count tbl))
         term
-        (normalize-by-rules term tbl :space space :leaves leaves))))
+        (normalize-by-rules term tbl :space space :leaves leaves :allow-partial allow-partial))))
 
 (defun small-finite-equation-p (lhs rhs &optional faults)
   "True when LHS = RHS can be checked by exhaustion on at most 65,536 assignments."
@@ -271,8 +313,6 @@ guard have no variable that the first lacks. Only a law with a current certifica
              for k = (finite-domain-size (term-type v))
              always (and k (<= (setf n (* n (+ k (if faults 1 0)))) 65536)))))
 
-;;; --- Experiment-backed definedness check (retiring probe.lisp; §4.2 #2) ---
-
 (defun fuzz-defined (term environments &key (fuel 200000) ledger)
   "First environment of ENVIRONMENTS on which TERM faults or runs out of fuel via RUN-EXPERIMENT."
   (when environments
@@ -280,9 +320,3 @@ guard have no variable that the first lacks. Only a law with a current certifica
       (multiple-value-bind (sp leaves) (rows->experiment-space vars environments :defined-exp)
         (loop for env in environments for v across (run-experiment term sp leaves :fuel fuel :ledger ledger)
               when (status-p v) return (values env v))))))
-
-;;; --- what the store itself knows ---
-
-(defun term-class (bank term &optional (memo (make-hash-table :test 'eq)))
-  "The class of BANK that TERM falls in, found by evaluating TERM on the bank's space."
-  (lookup bank (term-column term (bank-space bank) (bank-leaves bank) memo) (term-type term)))
