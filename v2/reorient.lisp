@@ -50,22 +50,24 @@
       (loop for v in (first lists)
             append (mapcar (lambda (rest) (cons v rest)) (cartesian-product (rest lists))))))
 
-(defun term-table (term variables ranges)
-  "The table of TERM: one row for each combination of values of VARIABLES, drawn from RANGES,
-on which TERM has a value. Returns the space, an alist from variable name to column, and the
-column of the result."
+(defun term-table (term variables ranges &key ledger (persist (not (null ledger))))
+  "The table of TERM via metered RUN-EXPERIMENT: one row for each combination of values of
+VARIABLES drawn from RANGES on which TERM has a value. Returns (VALUES SPACE LEAVES VALUE TRIAL-ID)."
   (let* ((rows (cartesian-product ranges))
          (all (make-space (length rows)))
          (leaves (loop for v in variables for k from 0
                        collect (cons (term-head v)
-                                     (map 'simple-vector (lambda (row) (nth k row)) rows))))
-         (value (term-column term all leaves)))
-    (multiple-value-bind (defined back)
-        (subspace all (map 'simple-vector (lambda (c) (not (status-p c))) value)
-                  :name (list :table term))
-      (values defined
-              (loop for (name . column) in leaves collect (cons name (reindex back column)))
-              (reindex back value)))))
+                                     (map 'simple-vector (lambda (row) (nth k row)) rows)))))
+    (multiple-value-bind (value fks spents w tid)
+        (run-experiment term all leaves :ledger ledger :charge-tag :reorient :persist persist)
+      (declare (ignore fks spents w))
+      (multiple-value-bind (defined back)
+          (subspace all (map 'simple-vector (lambda (c) (not (status-p c))) value)
+                    :name (list :table term))
+        (values defined
+                (loop for (name . column) in leaves collect (cons name (reindex back column)))
+                (reindex back value)
+                tid)))))
 
 (defun find-column (bank target type max-size ledger budget)
   "Enumerate BANK until a class of TYPE has the column TARGET. Returns the class or nil. The
@@ -104,7 +106,7 @@ none was found within MAX-SIZE and BUDGET."
          (notes '()))
     (assert (member unknown variables))
     (assert (not (member result variables)))
-    (multiple-value-bind (wide leaves value) (term-table term variables ranges)
+    (multiple-value-bind (wide leaves value tid) (term-table term variables ranges :ledger ledger)
       (let ((wide-mask (dependency (cdr (assoc (term-head unknown) leaves))
                                    (append (mapcar (lambda (v) (cdr (assoc (term-head v) leaves)))
                                                    knowns)
@@ -165,7 +167,7 @@ none was found within MAX-SIZE and BUDGET."
                                       #'fresh-bank ledger))
               (setf (solver-work solver) (- (ledger-total ledger) start)
                     (solver-notes solver) (nreverse notes))
-              solver)))))))
+              (values solver tid))))))))
 
 (defun fit-solver-reading (solver table unknown result value leaves max-size reading-budget fresh-bank ledger)
   (let ((bank (funcall fresh-bank table #'identity nil (list unknown))))
@@ -223,13 +225,14 @@ heuristic and no part of the claim."
 (defstruct sym-catalog
   comm-ops idem-ops diag-ops kr-classes law-solvers qsolvers dual-charts analogies)
 
-(defun ensure-instance (trait name sig thunk &key op)
+(defun ensure-instance (trait name sig thunk &key op ledger)
   (let ((hit (lookup-instance trait name sig)))
     (if hit
         (instance-row-data hit)
-        (let* ((ledger (make-ledger))
-               (vals (multiple-value-list (funcall thunk ledger))))
-          (incf (kernel-instance-work *kernel*) (ledger-total ledger))
+        (let* ((use-ledger (or ledger (make-ledger)))
+               (before (ledger-total use-ledger))
+               (vals (multiple-value-list (funcall thunk use-ledger))))
+          (incf (kernel-instance-work *kernel*) (- (ledger-total use-ledger) before))
           (record-instance trait name sig (first vals)
                            :op op :terms (second vals) :trial-id (or (third vals) *none*))
           (first vals)))))
@@ -289,28 +292,34 @@ heuristic and no part of the claim."
      :op op)))
 
 (defun reorient-numeric-pair (st ops r0 r1 inner max-size share budget ledger)
-  (loop for nm in '(+ - *)
-        append (loop for pos below 2
-                     for s = (reorient nm (list st st) pos :ranges (if (= pos 0) r0 r1) :inner inner
-                                       :op-names ops :constants (list (list st 0 1))
-                                       :max-size max-size :min-share share :ledger ledger :budget budget)
-                     when (solver-answer s) collect s)))
+  (let ((sols '()) (last-tid *none*))
+    (dolist (nm '(+ - *) (values (nreverse sols) last-tid))
+      (dotimes (pos 2)
+        (multiple-value-bind (s tid)
+            (reorient nm (list st st) pos :ranges (if (= pos 0) r0 r1) :inner inner
+                                          :op-names ops :constants (list (list st 0 1))
+                                          :max-size max-size :min-share share :ledger ledger :budget budget)
+          (when (solver-answer s) (push s sols) (setf last-tid tid)))))))
 
 (defun compute-numeric-solvers (st ledger)
   (if (gf-type-p st)
       (let ((vals (type-values st)))
-        (values (reorient-numeric-pair st '(+ - * / = if) (list vals vals) (list vals vals)
-                                       nil 5 1/2 200000 ledger)
-                nil))
+        (multiple-value-bind (sols tid)
+            (reorient-numeric-pair st '(+ - * / = if) (list vals vals) (list vals vals)
+                                   nil 5 1/2 200000 ledger)
+          (values sols nil tid)))
       (let* ((inner (loop for v from -6 to 6 collect v))
              (wide (loop for v from -12 to 12 collect v))
-             (u (var 'u :int))
-             (sols (reorient-numeric-pair :int '(+ - * / mod < = if) (list wide inner) (list inner wide)
-                                          inner 7 9/10 2000000 ledger))
-             (dbl (reorient-term (app '+ u u) u :ranges (list wide) :op-names '(+ - * / mod)
-                                 :constants '((:int 0 1)) :max-size 7 :min-share 9/10
-                                 :ledger ledger :budget 2000000)))
-        (values (if (solver-answer dbl) (append sols (list dbl)) sols) nil))))
+             (u (var 'u :int)))
+        (multiple-value-bind (sols tid0)
+            (reorient-numeric-pair :int '(+ - * / mod < = if) (list wide inner) (list inner wide)
+                                   inner 7 9/10 2000000 ledger)
+          (multiple-value-bind (dbl tid1)
+              (reorient-term (app '+ u u) u :ranges (list wide) :op-names '(+ - * / mod)
+                             :constants '((:int 0 1)) :max-size 7 :min-share 9/10
+                             :ledger ledger :budget 2000000)
+            (values (if (solver-answer dbl) (append sols (list dbl)) sols)
+                    nil (if (solver-answer dbl) tid1 tid0)))))))
 
 (defun ensure-numeric-solvers (st)
   (ensure-instance :numeric-solvers :numeric st (lambda (ledger) (compute-numeric-solvers st ledger))))
@@ -353,13 +362,17 @@ heuristic and no part of the claim."
            (op-names (append '(+ - * / mod) scope))
            (msz (if unary-base-p 4 3))
            (bud (cond ((op-reflected-p name) 60000) (unary-base-p 5000000) (t 600000)))
-           (sols (loop for pos below (length atypes)
-                       for s = (reorient name atypes pos :ranges ranges :op-names op-names
-                                         :constants '((:int 0 1)) :max-size msz :min-share 9/10
-                                         :ledger ledger :budget bud)
-                       when (solver-answer s) collect s)))
+           (sols '()) (last-tid *none*))
+      (dotimes (pos (length atypes))
+        (multiple-value-bind (s tid)
+            (reorient name atypes pos :ranges ranges :op-names op-names
+                      :constants '((:int 0 1)) :max-size msz :min-share 9/10
+                      :ledger ledger :budget bud)
+          (when (solver-answer s) (push s sols) (setf last-tid tid))))
+      (setf sols (nreverse sols))
       (values (cons (if sols :group :reset) sols)
-              (loop for s in sols append (list (solver-term s) (solver-answer s)))))))
+              (loop for s in sols append (list (solver-term s) (solver-answer s)))
+              last-tid))))
 
 (defun ensure-op-law-instance (name scope)
   (ensure-instance :op-law name scope (lambda (ledger) (compute-op-law-instance name scope ledger))))

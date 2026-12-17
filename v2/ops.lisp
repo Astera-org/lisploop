@@ -374,7 +374,7 @@ length, so a search that makes no such product costs what it did."
 ;;; returning (OUTCOME (STATUS-CODE SPENT)) where STATUS-CODE is 0=ok, 1=fault, 2=fuel-out, 3=other.
 ;;; Type-gated over (:FN ...) / (:TERM ...) so ordinary ground banks instantiate 0 nodes (§4.1, §6.2 P2).
 (defvar *record-cell-trials* nil)
-(declaim (ftype function log-cell-trial ev term-variables term-head))
+(declaim (ftype function log-cell-trial ev term-variables term-head term-type))
 
 (defun eval-cell-experiment (target fn args sub-fuel)
   (let* ((rem (max 0 (- *fuel* *spent*)))
@@ -383,11 +383,21 @@ length, so a search that makes no such product costs what it did."
          (out (let ((*fuel* (+ before cap))) (apply fn args)))
          (delta (- *spent* before))
          (code (cond ((not (status-p out)) 0) ((fault-p out) 1) ((fuel-out-p out) 2) (t 3))))
-    (if (and (fuel-out-p out) (> sub-fuel rem))
+    (if (and (fuel-out-p out) (>= sub-fuel rem))
         *fuel-out*
         (progn
           (if *record-cell-trials* (log-cell-trial target args out delta))
           (list out (list code delta))))))
+
+(defun eval-term-experiment (tm args fuel)
+  (declare (notinline term-head term-type))
+  (let ((vars (term-variables tm)))
+    (if (or (> (length vars) (length args))
+            (some (lambda (v a) (not (value-of-type-p a (term-type v)))) vars args))
+        (list (make-fault 'experiment (cons tm args)) (list 1 0))
+        (eval-cell-experiment
+         tm (lambda (&rest xs) (ev tm (mapcar (lambda (v x) (cons (term-head v) x)) vars xs)))
+         args fuel))))
 
 (defop experiment ((:fn (?a) ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (f a fuel)
   (eval-cell-experiment f (lambda (x) (apply-fn f x)) (list a) fuel))
@@ -396,9 +406,10 @@ length, so a search that makes no such product costs what it did."
   (eval-cell-experiment f (lambda (x y) (apply-fn f x y)) (list a b) fuel))
 
 (defop experiment ((:term ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (tm a fuel)
-  (declare (notinline term-head))
-  (let ((v (first (term-variables tm))))
-    (eval-cell-experiment tm (lambda (x) (ev tm (if v (list (cons (term-head v) x)) '()))) (list a) fuel)))
+  (eval-term-experiment tm (list a) fuel))
+
+(defop experiment ((:term ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (tm a b fuel)
+  (eval-term-experiment tm (list a b) fuel))
 
 ;;; Row-permutation-invariant feature schema and Boolean meta-connectives for Stage 3
 ;;; self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).

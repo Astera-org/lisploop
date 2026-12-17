@@ -975,7 +975,23 @@ contains a lambda, evaluates row by row via RUN-TERM."
 
 (declaim (ftype function finite-domain-size type-values term-operators))
 
-(defstruct trial-record id target space leaves outcomes fault-kinds spent total-spent)
+(defun column-named (name columns)
+  "The column of the variable named NAME among COLUMNS, an alist from a variable to its column."
+  (cdr (or (find name columns :key (lambda (c) (term-head (car c)))) (error "No column ~a" name))))
+
+(defun coded (values &key (test #'equal))
+  "A column of whole numbers for VALUES, a sequence of anything: equal values get one number, and
+the numbers go from 0 in the order in which the values first appear. Returns the column and the
+list of the values in the order of their numbers."
+  (let ((seen '()))
+    (values (map 'simple-vector
+                 (lambda (value)
+                   (or (position value seen :test test)
+                       (progn (setf seen (append seen (list value))) (1- (length seen)))))
+                 values)
+            seen)))
+
+(defstruct trial-record id target rows outcomes fault-codes total-spent defined)
 (defstruct instance-row trait name sig data grade defs versions trial-id)
 
 (defparameter *boundary-integers* '(0 1 -1 2 -2 3 10 -10 100 -100)
@@ -987,12 +1003,26 @@ contains a lambda, evaluates row by row via RUN-TERM."
         ((fuel-out-p cell) :fuel-out)
         (t :none)))
 
+(defun cell-status-code (cell)
+  (cond ((not (status-p cell)) 0) ((fault-p cell) 1) ((fuel-out-p cell) 2) (t 3)))
+
+(defun trial-target-key (target)
+  (etypecase target
+    (op (list :op (op-name target) (op-args target)))
+    (term (list :term (term->sexp target)))
+    (fnval (list :fn (fnval-name target)))
+    (function :oracle)))
+
 (defun record-trial (target space leaves outcomes fault-kinds spent total-spent)
-  (let* ((vec (kernel-trials *kernel*)) (id (length vec)))
-    (vector-push-extend (make-trial-record :id id :target target :space space :leaves leaves
-                                           :outcomes outcomes :fault-kinds fault-kinds
-                                           :spent spent :total-spent total-spent)
-                        vec)
+  (declare (ignore leaves fault-kinds spent))
+  (let* ((vec (kernel-trials *kernel*)) (id (length vec))
+         (n (space-n space)) (cap (min 64 n))
+         (prev (if (= cap n) outcomes (subseq outcomes 0 cap))))
+    (vector-push-extend
+     (make-trial-record :id id :target (trial-target-key target) :rows n
+                        :outcomes prev :fault-codes (map 'simple-vector #'cell-status-code prev)
+                        :total-spent total-spent :defined (count-if-not #'status-p outcomes))
+     vec)
     id))
 
 (defun log-cell-trial (target args out delta)
@@ -1001,17 +1031,17 @@ contains a lambda, evaluates row by row via RUN-TERM."
                   (vector out) (vector (cell-fault-kind out)) (vector delta) delta)))
 
 (defun trials-space (&optional (kernel *kernel*))
-  "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE and column alist."
+  "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE and typed column alist."
   (let* ((vec (kernel-trials kernel)) (n (length vec)) (sp (make-space n :name :trials)))
-    (values sp
-            (list (cons 'target (map 'simple-vector #'trial-record-target vec))
-                  (cons 'rows (map 'simple-vector (lambda (tr) (space-n (trial-record-space tr))) vec))
-                  (cons 'outcomes (map 'simple-vector #'trial-record-outcomes vec))
-                  (cons 'fault-kinds (map 'simple-vector #'trial-record-fault-kinds vec))
-                  (cons 'spent (map 'simple-vector #'trial-record-total-spent vec))
-                  (cons 'defined (map 'simple-vector
-                                      (lambda (tr) (count-if-not #'status-p (trial-record-outcomes tr)))
-                                      vec))))))
+    (multiple-value-bind (tcol targets) (coded (map 'list #'trial-record-target vec))
+      (values sp
+              (list (cons (var 'target :int) tcol)
+                    (cons (var 'rows :int) (map 'simple-vector #'trial-record-rows vec))
+                    (cons (var 'outcomes (seq-of '?a)) (map 'simple-vector #'trial-record-outcomes vec))
+                    (cons (var 'fault-kinds (seq-of :int)) (map 'simple-vector #'trial-record-fault-codes vec))
+                    (cons (var 'spent :int) (map 'simple-vector #'trial-record-total-spent vec))
+                    (cons (var 'defined :int) (map 'simple-vector #'trial-record-defined vec)))
+              targets))))
 
 (defun eval-experiment-row (target leaves r fuel)
   (let ((*spent* 0) (*fuel* (max 0 fuel)))
@@ -1065,24 +1095,29 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
   (let ((row (gethash (list trait name sig) (kernel-instances *kernel*))))
     (and (instance-current-p row) row)))
 
-(defun instances-space (&optional (kernel *kernel*))
-  "Materialize live version-valid :INSTANCES rows as a store SPACE linked via (:ROW :TRIALS)."
-  (let ((rows '()) (ntrials (length (kernel-trials kernel))))
+(defun instances-space (&optional (kernel *kernel*) (trials-sp (trials-space kernel)))
+  "Materialize live version-valid :INSTANCES rows as a typed store SPACE linked via (:ROW :TRIALS)."
+  (let ((rows '()) (ntrials (space-n trials-sp)))
     (maphash (lambda (k row) (declare (ignore k)) (if (instance-current-p row) (push row rows)))
              (kernel-instances kernel))
     (setf rows (nreverse rows))
-    (let ((sp (make-space (length rows) :name :instances)) (rv (coerce rows 'simple-vector)))
-      (values sp
-              (list (cons 'trait (map 'simple-vector #'instance-row-trait rv))
-                    (cons 'name (map 'simple-vector #'instance-row-name rv))
-                    (cons 'sig (map 'simple-vector #'instance-row-sig rv))
-                    (cons 'data (map 'simple-vector #'instance-row-data rv))
-                    (cons 'grade (map 'simple-vector #'instance-row-grade rv))
-                    (cons 'trial (map 'simple-vector
-                                      (lambda (r)
-                                        (let ((id (instance-row-trial-id r)))
-                                          (if (and (integerp id) (< -1 id ntrials)) id *none*)))
-                                      rv)))))))
+    (let ((sp (make-space (length rows) :name :instances)))
+      (multiple-value-bind (tr-c traits) (coded (mapcar #'instance-row-trait rows))
+        (multiple-value-bind (nm-c names) (coded (mapcar #'instance-row-name rows))
+          (multiple-value-bind (sg-c sigs) (coded (mapcar #'instance-row-sig rows))
+            (multiple-value-bind (gr-c grades) (coded (mapcar #'instance-row-grade rows))
+              (values sp
+                      (list (cons (var 'trait :int) tr-c)
+                            (cons (var 'name :int) nm-c)
+                            (cons (var 'sig :int) sg-c)
+                            (cons (var 'grade :int) gr-c)
+                            (cons (var 'trial (row-of trials-sp))
+                                  (map 'simple-vector
+                                       (lambda (r)
+                                         (let ((id (instance-row-trial-id r)))
+                                           (if (and (integerp id) (< -1 id ntrials)) id *none*)))
+                                       rows)))
+                      traits names sigs grades))))))))
 
 (defun sample-int-value (state like)
   (let ((ints (remove-if-not #'integerp like)))
@@ -1146,16 +1181,34 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
             (coerce (nreverse sw) 'simple-vector)
             (coerce (nreverse dm) 'simple-vector))))
 
+(defun design-unary-symmetry-space (v0 pool)
+  (let ((xs '()) (act '()) (dm '()) (idx 0) (vvec (coerce pool 'simple-vector)))
+    (dotimes (i (length vvec))
+      (let* ((x (svref vvec i))
+             (rx (if (simple-vector-p x) (reverse x) x)))
+        (cond ((cell= x rx)
+               (push x xs) (push idx act) (push t dm) (incf idx))
+              (t (push x xs) (push (1+ idx) act) (push nil dm)
+                 (push rx xs) (push idx act) (push nil dm)
+                 (incf idx 2)))))
+    (values (make-space idx :name :symmetry-exp)
+            (list (cons (term-head v0) (coerce (nreverse xs) 'simple-vector)))
+            (coerce (nreverse act) 'simple-vector)
+            (coerce (nreverse dm) 'simple-vector))))
+
 (defun design-experiment-space (variables count &key (mode :domain) like (seed 20261126)
                                                   (max-len 6) (vary-index 0) fixed-env)
   "Construct an interventional SPACE and leaf columns (:DOMAIN, :VARY-ONE, or :SYMMETRY; §4.1)."
   (case mode
     (:symmetry
      (let* ((tp (term-type (first variables))) (state (sb-ext:seed-random-state seed))
+            (sentinels (and (equal tp (seq-of :int)) (list #() #(10) #(10 20) #(10 20 30) #(10 20 30 40))))
             (raw (or (and (finite-domain-size tp) (<= (finite-domain-size tp) 16) (type-values tp))
-                     (loop repeat (max 6 count) collect (made-up-value tp state nil (min 4 max-len)))))
+                     (append sentinels (loop repeat (max 6 count) collect (made-up-value tp state nil (min 4 max-len))))))
             (pool (remove-duplicates raw :test #'cell=)))
-       (design-symmetry-space (first variables) (second variables) pool)))
+       (if (null (cdr variables))
+           (design-unary-symmetry-space (first variables) pool)
+           (design-symmetry-space (first variables) (second variables) pool))))
     (:vary-one
      (let* ((base (or fixed-env (first (made-up-rows variables 1 :like like :seed seed :max-len max-len))))
             (target-v (nth vary-index variables))
@@ -1285,16 +1338,16 @@ EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0
   (and fiber (not (fiber-empty-p fiber)) (fiber-exact fiber) (notany #'none-p (fiber-exact fiber)) t))
 
 (defun fiber-space-columns (fiber)
-  "Materialize FIBER as relational store columns over (FIBER-SPACE FIBER)."
-  (let* ((sp (fiber-space fiber)) (n (space-n sp))
+  "Materialize FIBER as typed relational store columns over (FIBER-SPACE FIBER)."
+  (let* ((sp (fiber-space fiber)) (n (space-n sp)) (tp (or (fiber-type fiber) :int))
          (ivs (or (fiber-intervals fiber) (make-array n :initial-element nil)))
          (empty (make-array n :initial-element *none*)))
     (values sp
-            (list (cons 'exact (or (fiber-exact fiber) empty))
-                  (cons 'candidates (or (fiber-candidates fiber) empty))
-                  (cons 'lo (map 'simple-vector (lambda (iv) (or (car iv) *none*)) ivs))
-                  (cons 'hi (map 'simple-vector (lambda (iv) (or (cdr iv) *none*)) ivs))
-                  (cons 'mask (or (fiber-masks fiber) empty)))
+            (list (cons (var 'exact tp) (or (fiber-exact fiber) empty))
+                  (cons (var 'candidates (seq-of tp)) (or (fiber-candidates fiber) empty))
+                  (cons (var 'lo :int) (map 'simple-vector (lambda (iv) (or (car iv) *none*)) ivs))
+                  (cons (var 'hi :int) (map 'simple-vector (lambda (iv) (or (cdr iv) *none*)) ivs))
+                  (cons (var 'mask :int) (or (fiber-masks fiber) empty)))
             (fiber-conflicts fiber))))
 
 (defun construct-fiber (n home candidates values target &key (space (make-space n :name :construct-fiber)) type)

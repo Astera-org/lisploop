@@ -251,3 +251,33 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                                              :guard (getf form :guard))))
                       (define-entry entry)
                       entry)))))
+
+(defun save-stage0-prelude (path builtins hofs)
+  "Persist cold-synthesized Stage-0 built-ins and :PRELUDE HOFs to PATH as plain Lisp data."
+  (with-open-file (out path :direction :output :if-exists :supersede)
+    (let ((*package* (find-package '#:lisploop2)) (*print-case* :downcase) (*print-pretty* nil))
+      (format out ";;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp).~%")
+      (dolist (e builtins)
+        (format out "~s~%" (list :kind :builtin :name (entry-name e) :params (entry-params e)
+                                 :returns (entry-returns e) :program (entry-program e))))
+      (dolist (e hofs)
+        (format out "~s~%" (list :kind :prelude-hof :name (entry-name e) :params (entry-params e)
+                                 :returns (entry-returns e) :program (entry-program e)))))))
+
+(defun load-stage0-prelude (path &optional (target-kernel *kernel*))
+  "Install cold-synthesized Stage-0 built-ins, :PRELUDE HOFs, and functor laws from PATH."
+  (let ((*kernel* target-kernel) (*package* (find-package '#:lisploop2)) (*read-eval* nil))
+    (setf (kernel-prelude-hofs target-kernel) '())
+    (with-open-file (in path)
+      (loop for form = (read in nil :eof) until (eq form :eof) do
+        (let ((nm (getf form :name)) (ps (getf form :params))
+              (ret (getf form :returns)) (prog (getf form :program)))
+          (ecase (getf form :kind)
+            (:builtin
+             (define-compiled-op nm (mapcar #'first ps) (mapcar #'second ps) prog
+                                 :expected ret :library nil))
+            (:prelude-hof
+             (push (make-entry :name nm :params ps :returns ret :program prog :origin :prelude)
+                   (kernel-prelude-hofs target-kernel)))))))
+    (setf (kernel-prelude-hofs target-kernel) (nreverse (kernel-prelude-hofs target-kernel)))
+    (register-stage0-functor-laws)))

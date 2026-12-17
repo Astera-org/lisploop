@@ -22,23 +22,6 @@
 ;;; predictions are not set from any of them: a search corrects those from its own steps
 ;;; (CELL-COST in store.lisp).
 
-(defun column-named (name columns)
-  "The column of the variable named NAME among COLUMNS, an alist from a variable to its column."
-  (cdr (or (find name columns :key (lambda (c) (term-head (car c)))) (error "No column ~a" name))))
-
-(defun coded (values &key (test #'equal))
-  "A column of whole numbers for VALUES, a sequence of anything: equal values get one number, and
-the numbers go from 0 in the order in which the values first appear. Returns the column and the
-list of the values in the order of their numbers. A cell cannot hold a name (README, decision
-15), so this is how a name becomes the key of a table."
-  (let ((seen '()))
-    (values (map 'simple-vector
-                 (lambda (value)
-                   (or (position value seen :test test)
-                       (progn (setf seen (append seen (list value))) (1- (length seen)))))
-                 values)
-            seen)))
-
 (defun tally (keys sums n)
   "Group N rows by the columns KEYS and add up each of the columns SUMS within a group. KEYS and
 SUMS are alists from a variable to its column, as the leaves of a problem are. Returns the table:
@@ -241,11 +224,22 @@ unnested (:TERM T) :SUBTERMS store space (plan section 5.4, section 7.4; claim_c
 ;;; --- Store-native (:TERM T) canonicalization on a compact probe space (plan_v2c.md §§5.4-5.5) ---
 
 (defun boundary-probe-cell (name type r)
-  "Universal boundary cell for row R in 0..3 (empty and singleton sequences, small indices)."
-  (cond ((equal type (seq-of :int))
-         (svref #(#() #(0) #(1 2) #(-1 0 1)) (mod (if (eq name '$1) (1+ r) r) 4)))
-        ((eq type :int)
-         (svref #(0 1 2 0) (mod (if (eq name 'v1) (1+ r) r) 4)))))
+  "Universal polymorphic boundary cell for row R in 0..3 across containers, scalars, fields, and tuples."
+  (let ((idx (mod (if (member name '($1 v1)) (1+ r) r) 4)))
+    (case (type-kind type)
+      (:int (svref #(0 1 2 -1) idx))
+      (:bool (oddp idx))
+      (:gf (mod idx (second type)))
+      (:seq (let ((et (second type)))
+              (ecase idx
+                (0 #())
+                (1 (vector (or (boundary-probe-cell name et 0) 0)))
+                (2 (vector (or (boundary-probe-cell name et 1) 0) (or (boundary-probe-cell name et 2) 0)))
+                (3 (vector (or (boundary-probe-cell name et 3) 0)
+                           (or (boundary-probe-cell name et 0) 0)
+                           (or (boundary-probe-cell name et 1) 0))))))
+      (:tuple (loop for part in (rest type) for k from 0
+                    collect (boundary-probe-cell name part (+ idx k)))))))
 
 (defun canonical-var-column (var &optional (nrows 24))
   "Deterministic NROWS probe column for variable VAR (4 universal boundary cells + MADE-UP-VALUE),
@@ -256,7 +250,8 @@ shared across all candidates so GROUP-ROWS canonicalization is order-independent
          (col (make-array nrows)))
     (dotimes (r nrows col)
       (setf (svref col r)
-            (or (and (< r 4) (boundary-probe-cell name type r))
+            (if (< r 4)
+                (or (boundary-probe-cell name type r) (made-up-value type state))
                 (if (and (member name '(v0 v1)) (eq type :int))
                     (mod (+ (* r 5) 1) 9)
                     (made-up-value type state)))))))
@@ -275,12 +270,10 @@ shared across all candidates so GROUP-ROWS canonicalization is order-independent
              (some (lambda (v) (not (cell= v (svref vals 0)))) vals)))))
 
 (defun eval-probe-vector (term col-cache ledger &key (nrows 24) (require-non-constant t))
-  "Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space, charging LEDGER (:REFLECT)."
-  (multiple-value-bind (col work)
-      (term-column term (make-space nrows :name :probe)
-                   (probe-var-columns (term-variables term) col-cache nrows)
-                   (make-hash-table :test 'eq) t)
-    (charge ledger :reflect (max 1 work))
+  "Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space via fuel-bounded RUN-EXPERIMENT."
+  (let ((col (run-experiment term (make-space nrows :name :probe)
+                             (probe-var-columns (term-variables term) col-cache nrows)
+                             :fuel 2000 :ledger ledger :charge-tag :reflect :persist nil)))
     (and (informative-probe-vec-p col require-non-constant) col)))
 
 (defun group-identical-term-items (items ledger)

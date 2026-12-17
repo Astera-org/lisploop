@@ -4046,7 +4046,7 @@ profiles so symmetric subproblems (f a b) and (f b a) hit one memo entry."
          ;; under a larger bound, or other prices or constants, is not an answer under these.
          (sig (list n (problem-type p) lspecs *grammar* *library* *use-evidence* *price-by-names*
                     (and (eq *price-by-names* :use) *name-counts*) *strict-conditionals-only* *use-size-order*
-                    *max-size* *size-measure* *prices* *constants*))
+                    *max-size* *size-measure* *prices* *constants* *use-laws* *use-symmetry*))
          (h (reduce #'sb-int:mix (mapcar #'col-hash s-cols)
                     :initial-value (sxhash (list n (problem-type p) lspecs)))))
     (charge ledger :memo (* n (length all-cols)))
