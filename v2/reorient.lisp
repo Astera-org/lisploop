@@ -216,7 +216,7 @@ heuristic and no part of the claim."
   "Per-search cached SYM-CATALOG view assembled from :INSTANCES.")
 
 (defstruct sym-catalog
-  comm-ops idem-ops diag-ops kr-classes law-solvers qsolvers dual-charts analogies)
+  comm-ops idem-ops diag-ops inv-ops kr-classes law-solvers qsolvers dual-charts analogies)
 
 (defun ensure-instance (trait name sig thunk &key op ledger)
   (let ((hit (lookup-instance trait name sig)))
@@ -326,6 +326,20 @@ heuristic and no part of the claim."
                       (eq (solver-unknown s) (second (term-args tm))))
               collect s))))
 
+(defun name-audit-types (nm)
+  (let ((e (gethash nm (kernel-library-entries *kernel*))) (out '()))
+    (dolist (tp (and e (entry-seed-types e))) (push tp out))
+    (dolist (d (gethash nm (kernel-opdefs *kernel*)) out)
+      (when (in-scope-p d)
+        (dolist (tp (cons (opdef-res d) (opdef-args d))) (push tp out))))))
+
+(defun active-audit-types (&optional scope)
+  (remove-duplicates
+   (append '(:int :bool (:seq :int) (:seq :bool) (:seq (:seq :int)))
+           (remove-if-not (lambda (tp) (and (ground-type-p tp) (not (fn-type-p tp))))
+                          (mapcan #'name-audit-types (append *grammar* scope))))
+   :test #'equal :from-end t))
+
 (defun concrete-audit-arg-types (name def allowed-types)
   (let ((e (gethash name (kernel-library-entries *kernel*))))
     (loop for at in (list (cdr (and e (entry-seed-types e))) (mapcar #'default-vocab-type (opdef-args def)))
@@ -334,37 +348,77 @@ heuristic and no part of the claim."
             return at)))
 
 (defun reorient-arg-range (tp unary state)
-  (cond ((eq :int (type-kind tp))
-         (if unary (coerce (iota-range-vec -12 12) 'list) '(0 1 -1 2 -2 3 -3 5 -5 7)))
-        ((seq-type-p (second tp))
-         (loop repeat (if unary 24 8) collect (made-up-value tp state nil 4)))
-        (t (exp-seq-pool (if unary 40 10) 20261203))))
+  (let ((fsize (finite-domain-size tp)))
+    (cond ((and fsize (<= fsize (if unary 32 8))) (type-values tp))
+          ((eq :int (type-kind tp))
+           (if unary (coerce (iota-range-vec -12 12) 'list) '(0 1 -1 2 -2 3 -3 5 -5 7)))
+          ((equal tp (seq-of :int)) (exp-seq-pool (if unary 40 10) 20261203))
+          (t (remove-duplicates (loop repeat (if unary 24 8) collect (made-up-value tp state nil 4))
+                                :test #'cell=)))))
 
 (defun instance-reorient-ranges (arg-types)
   (let ((unary (null (rest arg-types))) (state (sb-ext:seed-random-state 20261203)))
     (loop for tp in arg-types collect (reorient-arg-range tp unary state))))
 
+(defun solver-surjective-on-pool-p (s ledger)
+  "True when SOLVER S has forward uniqueness SHARE = 1 and its replay guard holds identically across
+an independent codomain x knowns pool (distinguishing Rung-I :GROUP bijections from Rung-II :SECTION
+partial injections such as DBL or integer *)."
+  (when (and (solver-answer s) (= 1 (solver-share s)))
+    (let* ((vars (term-variables (solver-term s)))
+           (knowns (remove (solver-unknown s) vars :test #'eq))
+           (unary (null knowns))
+           (state (sb-ext:seed-random-state 20261219))
+           (raw-r (reorient-arg-range (term-type (solver-result s)) unary state))
+           (rpool (subseq raw-r 0 (min (if unary 25 8) (length raw-r))))
+           (kpools (loop for kv in knowns
+                         for kp = (reorient-arg-range (term-type kv) nil state)
+                         collect (subseq kp 0 (min 8 (length kp))))))
+      (multiple-value-bind (sp leaves gcol)
+          (term-table (solver-guard s) (cons (solver-result s) knowns) (cons rpool kpools)
+                      :ledger ledger :persist nil)
+        (declare (ignore leaves))
+        (and (plusp (space-n sp)) (every (lambda (g) (eq g t)) gcol))))))
+
+(defun maybe-register-finite-inv-simp (name atypes s)
+  (let* ((tp (first atypes)) (fsize (and (null (cdr atypes)) (finite-domain-size tp)))
+         (ans (solver-answer s))
+         (inv-nm (and fsize (<= fsize 64) (eq :app (term-kind ans)) (= 1 (length (term-args ans)))
+                      (eq (solver-result s) (first (term-args ans))) (op-name (term-head ans)))))
+    (when (and fsize (<= fsize 64) (equal tp (term-type (solver-result s))))
+      (let ((x (var 'x tp)))
+        (register-simp-law (make-law (app name (app name x)) x :observed))
+        (when (and inv-nm (not (eq name inv-nm)))
+          (register-simp-law (make-law (app name (app inv-nm x)) x :observed))
+          (register-simp-law (make-law (app inv-nm (app name x)) x :observed)))))))
+
 (defun compute-op-law-instance (name scope ledger)
   (let* ((*library* scope)
          (def (find-if #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
-         (atypes (and def (concrete-audit-arg-types name def '(:int (:seq :int) (:seq (:seq :int)))))))
+         (atypes (and def (concrete-audit-arg-types name def (active-audit-types scope)))))
     (unless atypes (return-from compute-op-law-instance nil))
     (let* ((unary-base-p (and (null (cdr atypes)) (not (op-reflected-p name))))
            (ranges (instance-reorient-ranges atypes))
-           (op-names (append '(+ - * / mod) scope))
+           (op-names (append '(+ - * / mod < = if) scope))
            (msz (if unary-base-p 4 3))
            (bud (cond ((op-reflected-p name) 60000) (unary-base-p 5000000) (t 600000)))
            (sols '()) (last-tid *none*))
       (dotimes (pos (length atypes))
         (multiple-value-bind (s tid)
             (reorient name atypes pos :ranges ranges :op-names op-names
-                      :constants '((:int 0 1)) :max-size msz :min-share 9/10
+                      :constants '((:int 0 1) (:bool nil t)) :max-size msz :min-share 9/10
                       :ledger ledger :budget bud)
           (when (solver-answer s) (push s sols) (setf last-tid tid))))
       (setf sols (nreverse sols))
-      (values (cons (if sols :group :reset) sols)
-              (loop for s in sols append (list (solver-term s) (solver-answer s)))
-              last-tid))))
+      (let ((rung (cond ((null sols) :reset)
+                        ((and (= (length sols) (length atypes))
+                              (every (lambda (s) (solver-surjective-on-pool-p s ledger)) sols))
+                         (maybe-register-finite-inv-simp name atypes (first sols))
+                         :group)
+                        (t :section))))
+        (values (cons rung sols)
+                (loop for s in sols append (list (solver-term s) (solver-answer s)))
+                last-tid)))))
 
 (defun ensure-op-law-instance (name scope)
   (ensure-instance :op-law name scope (lambda (ledger) (compute-op-law-instance name scope ledger))))
@@ -604,17 +658,44 @@ heuristic and no part of the claim."
   (when (and op (op-strict op) (= 2 (op-arity op)))
     (destructuring-bind (c-p i-p d-c) (ensure-binary-sym-instance op)
       (if c-p (setf (gethash op comm) t))
-      (if i-p (setf (gethash op idem) t))
+      (when i-p
+        (setf (gethash op idem) t)
+        (let* ((tp (first (op-args op))) (fsize (finite-domain-size tp)))
+          (when (and fsize (<= fsize 64))
+            (let ((x (var 'x tp)))
+              (register-simp-law (make-law (app-op op (list x x)) x :observed))))))
       (if d-c (setf (gethash op diag) d-c)))))
 
+(defun note-unary-inverse-pair (a b inv)
+  (when (and a b)
+    (pushnew b (gethash a inv))
+    (pushnew a (gethash b inv))))
+
+(defun record-catalog-inverses (lib-names kr dcharts inv)
+  (dolist (nm lib-names)
+    (let ((entry (and (eq :group (gethash nm kr))
+                      (ensure-op-law-instance nm (op-audit-scope nm lib-names)))))
+      (when (and entry (= 1 (length (cdr entry))))
+        (let* ((s (second entry)) (ans (solver-answer s)))
+          (when (and (= 1 (length (term-args (solver-term s))))
+                     (eq :app (term-kind ans)) (= 1 (length (term-args ans)))
+                     (eq (solver-result s) (first (term-args ans))))
+            (note-unary-inverse-pair nm (op-name (term-head ans)) inv))))))
+  (dolist (dc dcharts)
+    (let ((psi (dual-chart-psi dc)))
+      (when (and (eq :app (term-kind psi)) (= 1 (length (term-args psi)))
+                 (eq :var (term-kind (first (term-args psi)))))
+        (note-unary-inverse-pair (dual-chart-phi dc) (op-name (term-head psi)) inv)))))
+
 (defun scope-sym-catalog ()
-  "Assemble the active SYM-CATALOG view by querying version-certified :INSTANCES rows."
+  "Assemble the active 4-rung SYM-CATALOG (:GROUP, :SECTION, :PREFIX-QUOTIENT, :RESET) from :INSTANCES."
   (or *active-sym-catalog*
       (let* ((lib-names (first-order-library-names))
              (kr (make-hash-table :test 'eq)) (comm (make-hash-table :test 'eq))
              (idem (make-hash-table :test 'eq)) (diag (make-hash-table :test 'eq))
+             (inv (make-hash-table :test 'eq))
              (base-sols (ensure-numeric-solvers :int)) (lib-sols '()))
-        (dolist (nm '(+ - *)) (setf (gethash nm kr) :group))
+        (setf (gethash '+ kr) :group (gethash '- kr) :group (gethash '* kr) :section)
         (dolist (nm lib-names)
           (let ((entry (ensure-op-law-instance nm (op-audit-scope nm lib-names))))
             (when entry
@@ -625,12 +706,13 @@ heuristic and no part of the claim."
               (analogs (loop for nm in lib-names
                              append (ensure-op-homomorphisms nm (op-audit-scope nm lib-names)))))
           (dolist (qs qsols)
-            (unless (eq :group (gethash (qsolver-op qs) kr))
+            (unless (member (gethash (qsolver-op qs) kr) '(:group :section))
               (setf (gethash (qsolver-op qs) kr) :prefix-quotient)))
-          (dolist (tp '(:int :bool (:seq :int) (:seq (:seq :int))))
+          (record-catalog-inverses lib-names kr dcharts inv)
+          (dolist (tp (active-audit-types lib-names))
             (dolist (nm (remove-duplicates (append *grammar* lib-names)))
               (record-op-sym (find-op nm (list tp tp) nil) comm idem diag)))
-          (make-sym-catalog :comm-ops comm :idem-ops idem :diag-ops diag :kr-classes kr
+          (make-sym-catalog :comm-ops comm :idem-ops idem :diag-ops diag :inv-ops inv :kr-classes kr
                             :law-solvers (append base-sols lib-sols)
                             :qsolvers qsols :dual-charts dcharts :analogies analogs)))))
 

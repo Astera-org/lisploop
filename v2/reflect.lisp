@@ -502,10 +502,13 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
                         (setf (nth pos nargs) (funcall sub-b nbody))
                         (app-op-retyped (term-head tm) nargs))))))))))
 
+(defun non-seq-value-type-p (type)
+  (typep (type-kind type) '(member :int :bool :gf :tuple)))
+
 (defun collect-unary-hof-basis (sub body basis-box)
   (cond ((hof-coord-access-p sub body) (pushnew sub (car basis-box) :test #'eq))
         ((eq :var (term-kind sub))
-         (if (scalar-reading-type-p (term-type sub))
+         (if (non-seq-value-type-p (term-type sub))
              (pushnew sub (car basis-box) :test #'eq)
              (throw 'bad-hof-basis nil)))
         ((member (term-kind sub) '(:lam :hole)) (throw 'bad-hof-basis nil))
@@ -520,7 +523,7 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
          (let ((all (remove-duplicates (append bvars (term-variables body)) :test #'eq :from-end t)))
            (if (and (<= (length all) 3) (not (member body bvars :test #'eq))
                     (every (lambda (v) (or (member v bvars :test #'eq)
-                                           (scalar-reading-type-p (term-type v))))
+                                           (not (fn-type-p (term-type v)))))
                            all))
                (values all nil))))
         ((= 1 (length bvars))
@@ -799,8 +802,20 @@ so first-order landmark guards do not overfit to the Stage-1 task's root return 
         (%make-problem :space (problem-space rp) :leaves (problem-leaves rp)
                        :type alt-type :target alt-tgt)))))
 
-(defun quotient-guard-observations (obs ledger)
-  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY under two-part Kraft residual odds (§5.3 #2)."
+(defun entry-guard-bucket-positive-p (entry w cnt)
+  "Two-part Kraft/Minton tariff odds for admitting ENTRY on a feature bucket with W wins out of CNT
+observations: weighs per-win AST compression gain against arity-dependent false-positive branching tax (§5.3 #2)."
+  (when (plusp w)
+    (let* ((arity (length (remove-if #'fn-type-p (entry-params entry) :key #'second)))
+           (ast (entry-specialized-ast entry))
+           (sz (if ast (float (term-size ast) 1d0) 5d0))
+           (ev (float (max 1d0 (or (entry-evidence entry) 1d0)) 1d0))
+           (gain (+ 4d0 (* 2d0 (max 1d0 (- sz (1+ arity)))) (log (1+ ev) 2d0)))
+           (tax (cond ((eq :hof (entry-origin entry)) 0.35d0) ((<= arity 1) 0.5d0) (t 1.25d0))))
+      (and (>= (* w gain) (* (- cnt w) tax)) t))))
+
+(defun quotient-guard-observations (entry obs ledger)
+  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY under two-part Kraft/Minton odds (§5.3 #2)."
   (let ((n (length obs)))
     (when (< n 8) (return-from quotient-guard-observations nil))
     (let ((kcols (loop for nm in *guard-feature-names* for k from 0
@@ -814,13 +829,13 @@ so first-order landmark guards do not overfit to the Stage-1 task's root return 
           (loop for g below (space-n table)
                 for cnt = (svref ccol g) and w = (svref wsum g)
                 for row = (cons (mapcar (lambda (fc) (svref fc g)) fcols)
-                                (and (plusp w) (>= (* 32 w) cnt) t))
+                                (entry-guard-bucket-positive-p entry w cnt))
                 append (make-list cnt :initial-element row)))))))
 
 (defun synthesize-guard-for-entry (entry obs meta-budget ledger)
   "Call SOLVE-TASK self-referentially with meta-grammar (= BOTH EITHER NOT_B) and (:BOOL NIL T) on
 the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting guard tree (§5.3 #3)."
-  (let ((mrows (quotient-guard-observations obs ledger)))
+  (let ((mrows (quotient-guard-observations entry obs ledger)))
     (unless (and (>= (length mrows) 8) (cdr (remove-duplicates (mapcar #'cdr mrows))))
       (return-from synthesize-guard-for-entry nil))
     (let* ((varying (loop for nm in *guard-feature-names* for k from 0

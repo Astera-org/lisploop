@@ -87,11 +87,25 @@ wakes sleeping operators in-place on existing banks (§5.3 #3)."
 ;;; --- rows the kernel makes up, and the rivals that size cannot choose between (section 5.5) ---
 
 (defun task-probe-rows (task count)
-  "COUNT made-up rows for TASK, as environments, drawn from the domain its rows show (probe.lisp)."
-  (made-up-rows (task-params task) count
-                :like (loop for v in (task-params task) for k from 0
-                            collect (cons (term-head v)
-                                          (mapcar (lambda (row) (nth k (car row))) (task-rows task))))))
+  "Construct COUNT interventional probe environments for TASK via DESIGN-EXPERIMENT-SPACE, combining
+:DOMAIN boundary probes with :VARY-ONE single-parameter interventions anchored at TASK's rows (§5.7 #3, §7.2 #8)."
+  (let* ((params (task-params task)) (trows (task-rows task))
+         (like (loop for v in params for k from 0
+                     collect (cons (term-head v) (mapcar (lambda (row) (nth k (car row))) trows))))
+         (np (length params))
+         (per-p (if (and (> np 1) trows (> count (* 2 np))) (min 4 (floor count (* 4 np))) 0))
+         (n-dom (- count (* np per-p)))
+         (dom-rows (if (plusp n-dom)
+                       (nth-value 2 (design-experiment-space params n-dom :mode :domain :like like :seed 20261126))
+                       '()))
+         (vary-rows (when (plusp per-p)
+                      (loop for k below np
+                            for anchor = (row-environment task (nth (mod k (length trows)) trows))
+                            append (rest (nth-value 2 (design-experiment-space params (1+ per-p)
+                                                                               :mode :vary-one :like like
+                                                                               :vary-index k :fixed-env anchor
+                                                                               :seed (+ 20261300 (* 17 k)))))))))
+    (append dom-rows vary-rows)))
 
 (defun collect-single-substitutions (program term seen-box variants-box)
   (unless (member term (car seen-box))
@@ -126,18 +140,32 @@ wakes sleeping operators in-place on existing banks (§5.3 #3)."
                                   (fits-rows-p v task rows)))
                  (union extras (single-substitutions program))))
 
+(defun best-rival-disambiguator (program rivals environments)
+  "Select the probe environment X* in ENVIRONMENTS maximizing distinct outcome predictions across
+(PROGRAM . RIVALS), returning (VALUES RIVAL X*) (§5.7 #3 iii, §7.2 #8)."
+  (let ((best-r nil) (best-env nil) (best-spread 0))
+    (dolist (env environments (values best-r best-env))
+      (let* ((p0 (run-term program env :fuel 200000))
+             (seen (list p0))
+             (first-diff nil))
+        (dolist (rv rivals)
+          (let ((pv (run-term rv env :fuel 200000)))
+            (unless (cell= p0 pv)
+              (unless first-diff (setf first-diff rv))
+              (pushnew pv seen :test #'cell=))))
+        (when (and first-diff (> (length seen) best-spread))
+          (setf best-r first-diff best-env env best-spread (length seen))
+          (when (> best-spread (length rivals)) (return (values best-r best-env))))))))
+
 (defun find-rival (program task environments &key (rows (task-rows task)) extras)
   "A program of at most PROGRAM's size (and expanded base-grammar size) that fits ROWS of TASK and
-gives a different result on one of the made-up ENVIRONMENTS (claim_c_reflection_plan.md §5 Phase 1.2)."
-  (let ((psz (term-size program)) (pbsz (base-term-size program)))
-    (dolist (variant (remove-if (lambda (v)
-                                  (or (eq v program) (> (term-size v) psz) (> (base-term-size v) pbsz)))
-                                (fitting-program-variants program task rows extras)))
-      (let ((hit (find-if (lambda (env)
-                            (not (cell= (run-term program env :fuel 200000)
-                                        (run-term variant env :fuel 200000))))
-                          environments)))
-        (if hit (return-from find-rival (values variant hit)))))))
+gives a different result on an interventional probe environment X* (claim_c_reflection_plan.md §5 Phase 1.2)."
+  (let* ((psz (term-size program)) (pbsz (base-term-size program))
+         (rivals (remove-if (lambda (v)
+                              (or (eq v program) (> (term-size v) psz) (> (base-term-size v) pbsz)))
+                            (fitting-program-variants program task rows extras))))
+    (when rivals
+      (best-rival-disambiguator program rivals environments))))
 
 (defun exact-program-residual-bits (root program)
   "Kraft two-mode description length of a 0-exception exact PROGRAM in the same currency as
@@ -147,8 +175,10 @@ RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag 
      (* 0.01d0 (term-size program))))
 
 (defun prefer-residual-p (root program cand baseline clean-count)
-  ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was checked by caller.
+  ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was checked by caller,
+  ;; and never adopt a bare input leaf (:VAR) identity copy.
   (and (>= clean-count 5)
+       (not (eq :var (term-kind (res-cand-term cand))))
        (< (+ (res-cand-bits cand) 14d0) baseline)
        (or (null program)
            (and (or (conditional-term-p program)

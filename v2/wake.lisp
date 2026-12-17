@@ -1276,15 +1276,43 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
            (wild (position-if wild-p tmasks)))
       (coerce (if wild (cons wild tight) tight) 'simple-vector))))
 
+(defun kw-val-bit (vb gk mg full-gk v)
+  (multiple-value-bind (lab cost) (kw-cell-label vb gk v)
+    (kw-charge cost)
+    (if (< lab mg) (ash 1 lab) full-gk)))
+
+(defun kw-fiber-dom-mask (vb gk mg full-gk fib r)
+  (let ((ex (and (fiber-exact fib) (svref (fiber-exact fib) r)))
+        (cs (and (fiber-candidates fib) (svref (fiber-candidates fib) r)))
+        (iv (and (eq :int (fiber-type fib)) (fiber-intervals fib) (svref (fiber-intervals fib) r))))
+    (cond ((and ex (not (none-p ex))) (kw-val-bit vb gk mg full-gk ex))
+          ((and cs (<= 1 (length cs) 32))
+           (reduce (lambda (acc v) (logior acc (kw-val-bit vb gk mg full-gk v))) cs :initial-value 0))
+          ((and iv (<= 0 (- (cdr iv) (car iv)) 32))
+           (loop with m = 0 for j from (car iv) to (cdr iv)
+                 do (setf m (logior m (kw-val-bit vb gk mg full-gk j))) finally (return m)))
+          (t full-gk))))
+
+(defun kw-fiber-row-mask (vb gk mg full-gk fib r)
+  (let* ((fms (fiber-masks fib))
+         (b0 (if fms (logand (svref fms r) full-gk) 0))
+         (base (if (plusp b0) b0 full-gk))
+         (dom (kw-fiber-dom-mask vb gk mg full-gk fib r))
+         (hit (logand base dom)))
+    (cond ((plusp hit) hit) ((plusp dom) dom) (t full-gk))))
+
+(defun kw-fiber-target-masks (vb gk full-gk fib n)
+  (when (and (fiber-constrains-p fib) (= (space-n (fiber-space fib)) n))
+    (let ((mg (svref (vb-merged-sizes vb) gk)) (out (make-array n)))
+      (dotimes (r n out) (setf (svref out r) (kw-fiber-row-mask vb gk mg full-gk fib r))))))
+
 (defun kw-make-aim (vb p n)
   (let* ((goal (problem-type p)) (gk (kw-kind-idx vb goal))
          (full-gk (and gk (svref (vb-full-masks vb) gk)))
          (exact-p (and gk (not (and (eq goal :bool) (plusp (problem-depth p)) (> n 16)))))
          (has-target (and exact-p (problem-target p)))
-         (fmasks (and (problem-fiber p) (fiber-masks (problem-fiber p))))
          (tmasks (when (and gk (not has-target))
-                   (if (and exact-p (eql (length fmasks) n))
-                       fmasks
+                   (or (and exact-p (kw-fiber-target-masks vb gk full-gk (problem-fiber p) n))
                        (make-array n :initial-element full-gk)))))
     (make-kw-aim :problem p :goal-type goal :goal-kind gk
                  :target-labs (if has-target (make-array n :element-type '(unsigned-byte 16)
@@ -1559,7 +1587,7 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
                     t)))))))
 
 (defun kw-attach-bank (shared p)
-  (unless (and *search* (or (problem-target p) (and (problem-fiber p) (fiber-masks (problem-fiber p))))
+  (unless (and *search* (or (problem-target p) (fiber-constrains-p (problem-fiber p)))
                *use-wake* *vocabulary* *library*
                (null *label-mode*) (not (eq *defer-mode* :labels)))
     (return-from kw-attach-bank nil))

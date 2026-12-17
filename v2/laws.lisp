@@ -92,36 +92,34 @@ Boolean GUARD is T when given), which must have finite types."
 ;;; --- an order on terms, and rewriting by laws ---
 
 (defun data-order (a b)
-  "Negative, zero or positive as A comes before, with or after B."
-  (flet ((rank (x) (typecase x (integer 0) (symbol 1) (sequence 2) (t 3))))
-    (let ((ra (rank a)) (rb (rank b)))
-      (when (/= ra rb) (return-from data-order (- ra rb)))
-      (case ra
-        (0 (signum (- a b)))
-        (1 (cond ((string< (symbol-name a) (symbol-name b)) -1)
-                 ((string< (symbol-name b) (symbol-name a)) 1)
-                 (t 0)))
-        (2 (or (some (lambda (x y) (let ((o (data-order x y))) (and (/= o 0) o))) a b)
-               (- (length a) (length b))))
-        (t 0)))))
+  "Deterministic process-canonical total comparison (-1, 0, +1) via CANONICAL-CELL<."
+  (cond ((canonical-cell< a b) -1) ((canonical-cell< b a) 1) (t 0)))
+
+(defun term-order-key (tm)
+  (let ((k (term-kind tm)) (h (term-head tm)))
+    (list (position k '(:var :const :hole :app :lam))
+          (case k (:app (op-name h)) (:lam nil) (t h))
+          (term-type tm)
+          (if (eq :app k) (op-args h))
+          (if (eq :app k) (or (position (op-def h) (gethash (op-name h) (kernel-opdefs *kernel*))) 0) 0))))
+
+(defun term-subparts (tm)
+  (if (eq :lam (term-kind tm)) (append (term-head tm) (term-args tm)) (term-args tm)))
+
+(defun term-list< (pa pb)
+  (if (/= (length pa) (length pb))
+      (< (length pa) (length pb))
+      (loop for p in pa for q in pb unless (eq p q) return (term< p q))))
 
 (defun term< (a b)
-  "A total order on terms: fewer nodes first, then leaves before applications, then by head/type, then arguments."
-  (flet ((kind (term) (position (term-kind term) '(:var :const :hole :app :lam)))
-         (name (term) (let ((head (term-head term)))
-                        (case (term-kind term) (:app (op-name head)) (:lam nil) (t head))))
-         (types (term) (if (eq :app (term-kind term)) (op-args (term-head term)) (term-type term)))
-         (parts (term) (if (eq :lam (term-kind term)) (append (term-head term) (term-args term)) (term-args term)))
-         (nonzero (order) (and (/= order 0) order)))
-    (when (eq a b) (return-from term< nil))
-    (let ((size-a (term-size a)) (size-b (term-size b)))
-      (when (/= size-a size-b) (return-from term< (< size-a size-b)))
-      (minusp (or (nonzero (- (kind a) (kind b)))
-                  (nonzero (data-order (name a) (name b)))
-                  (nonzero (data-order (types a) (types b)))
-                  (loop for p in (parts a) for q in (parts b)
-                        do (cond ((term< p q) (return -1)) ((term< q p) (return 1))))
-                  (- (term-id a) (term-id b)))))))
+  "Process-canonical total order on terms (zero TERM-ID allocation dependence): fewer nodes first,
+then kind/head/type signature, then subterms."
+  (unless (eq a b)
+    (let ((sa (term-size a)) (sb (term-size b)))
+      (if (/= sa sb)
+          (< sa sb)
+          (let ((ko (data-order (term-order-key a) (term-order-key b))))
+            (if (/= ko 0) (minusp ko) (term-list< (term-subparts a) (term-subparts b))))))))
 
 (declaim (ftype function match-pattern))
 

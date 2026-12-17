@@ -227,8 +227,7 @@ to its column, as the leaves of a problem are, so that a bank or a problem can b
                                          (term-of :bool) :int :int :int :int :int)))
              (own (step-own-cells (cdr (first of-steps)) (cdr (fourth of-steps)) (cdr (first of-problems))))
              ;; each problem gathers the classes of its steps along the map, and they are added up
-             (classes (map 'simple-vector (lambda (counts) (reduce #'+ counts))
-                           (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps))))))
+             (classes (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps)) :init 0 :fold #'+)))
         (values problems
                 (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
                         (subseq of-problems 6))
