@@ -230,16 +230,11 @@ unnested (:TERM T) :SUBTERMS store space (plan section 5.4, section 7.4; claim_c
       (:int (svref #(0 1 2 -1) idx))
       (:bool (oddp idx))
       (:gf (mod idx (second type)))
-      (:seq (let ((et (second type)))
-              (ecase idx
-                (0 #())
-                (1 (vector (or (boundary-probe-cell name et 0) 0)))
-                (2 (vector (or (boundary-probe-cell name et 1) 0) (or (boundary-probe-cell name et 2) 0)))
-                (3 (vector (or (boundary-probe-cell name et 3) 0)
-                           (or (boundary-probe-cell name et 0) 0)
-                           (or (boundary-probe-cell name et 1) 0))))))
+      (:seq (map 'simple-vector (lambda (j) (boundary-probe-cell name (second type) j))
+                 (svref #(#() #(0) #(1 2) #(3 0 1)) idx)))
       (:tuple (loop for part in (rest type) for k from 0
-                    collect (boundary-probe-cell name part (+ idx k)))))))
+                    collect (boundary-probe-cell name part (+ idx k))))
+      (t (made-up-value type (sb-ext:seed-random-state (1+ idx)))))))
 
 (defun canonical-var-column (var &optional (nrows 24))
   "Deterministic NROWS probe column for variable VAR (4 universal boundary cells + MADE-UP-VALUE),
@@ -250,31 +245,23 @@ shared across all candidates so GROUP-ROWS canonicalization is order-independent
          (col (make-array nrows)))
     (dotimes (r nrows col)
       (setf (svref col r)
-            (if (< r 4)
-                (or (boundary-probe-cell name type r) (made-up-value type state))
-                (if (and (member name '(v0 v1)) (eq type :int))
-                    (mod (+ (* r 5) 1) 9)
-                    (made-up-value type state)))))))
-
-(defun probe-var-columns (vars col-cache nrows)
-  (loop for v in vars
-        for key = (cons (term-head v) (term-type v))
-        collect (cons (term-head v)
-                      (or (gethash key col-cache)
-                          (setf (gethash key col-cache) (canonical-var-column v nrows))))))
-
-(defun informative-probe-vec-p (vec require-non-constant)
-  (let ((vals (remove-if #'status-p vec)))
-    (and (plusp (length vals))
-         (or (not require-non-constant)
-             (some (lambda (v) (not (cell= v (svref vals 0)))) vals)))))
+            (cond ((< r 4) (boundary-probe-cell name type r))
+                  ((and (member name '(v0 v1)) (eq type :int)) (mod (+ (* r 5) 1) 9))
+                  (t (made-up-value type state)))))))
 
 (defun eval-probe-vector (term col-cache ledger &key (nrows 24) (require-non-constant t))
   "Evaluate anonymized (:TERM T) cell TERM on the NROWS probe space via fuel-bounded RUN-EXPERIMENT."
-  (let ((col (run-experiment term (make-space nrows :name :probe)
-                             (probe-var-columns (term-variables term) col-cache nrows)
-                             :fuel 2000 :ledger ledger :charge-tag :reflect :persist nil)))
-    (and (informative-probe-vec-p col require-non-constant) col)))
+  (let* ((vcols (loop for v in (term-variables term) for key = (cons (term-head v) (term-type v))
+                      collect (cons (term-head v)
+                                    (or (gethash key col-cache)
+                                        (setf (gethash key col-cache) (canonical-var-column v nrows))))))
+         (col (run-experiment term (make-space nrows :name :probe) vcols
+                              :fuel 2000 :ledger ledger :charge-tag :reflect :persist nil))
+         (v0 (find-if-not #'status-p col)))
+    (and (not (status-p v0))
+         (or (not require-non-constant)
+             (some (lambda (v) (and (not (status-p v)) (not (cell= v v0)))) col))
+         col)))
 
 (defun group-identical-term-items (items ledger)
   "Deduplicate ITEMS = ((TERM PLACES ROOT-ID) ...) in the store by GROUP-ROWS on their (:TERM T)
@@ -428,30 +415,25 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
               (au-walk (term-body a) (term-body b) (append (term-head a) bound) pairs-box ctr-box)))
         (t (au-disagreement-var a b bound pairs-box ctr-box))))
 
-(defun curry-ternary-au (raw pairs)
-  (loop for ((a . b) . v) in pairs
-        append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
-                       (remove :const (list a b) :key #'term-kind :test-not #'eq))))
-
 (defun anti-unify-terms (t1 t2)
   "Plotkin (1970) first-order anti-unification over hash-consed (:TERM T) cells T1 and T2
 (docs/coarsening_physics_and_biology.md §4.3 Stage 2): merges identical (SUB1 . SUB2) disagreements
 into shared variables, rejects inner binder capture, curries 3-hole patterns when one hole is a
 constant, and caps free arity at <= 2."
-  (unless (and (equal (term-type t1) (term-type t2))
-               (eq :app (term-kind t1)) (eq :app (term-kind t2))
-               (eq (term-head t1) (term-head t2)))
-    (return-from anti-unify-terms nil))
-  (let* ((pairs-box (list '())) (ctr-box (list 0))
-         (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
-         (nvars (if raw (length (term-variables raw)) 0))
-         (cands (cond ((<= 1 nvars 2) (list raw))
-                      ((= nvars 3) (curry-ternary-au raw (car pairs-box))))))
-    (loop for cand in cands
-          for pat = (anonymize-term cand (term-variables cand))
-          for specs = (and pat (place-specs-of-anon pat))
-          when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
-            collect (cons pat specs))))
+  (when (and (equal (term-type t1) (term-type t2))
+             (eq :app (term-kind t1)) (eq :app (term-kind t2)) (eq (term-head t1) (term-head t2)))
+    (let* ((pairs-box (list '())) (ctr-box (list 0))
+           (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
+           (nvars (if raw (length (term-variables raw)) 0))
+           (cands (cond ((<= 1 nvars 2) (list raw))
+                        ((= nvars 3)
+                         (loop for ((a . b) . v) in (car pairs-box)
+                               append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
+                                              (remove :const (list a b) :key #'term-kind :test-not #'eq)))))))
+      (loop for cand in cands for pat = (anonymize-term cand (term-variables cand))
+            for specs = (and pat (place-specs-of-anon pat))
+            when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
+              collect (cons pat specs)))))
 
 (defun pattern-matches-term-p (pat tm)
   "True when PAT (over $0, $1) matches TM consistently with zero inner binder capture."
@@ -766,41 +748,59 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
   (clrhash (kernel-problem-memo kernel))
   nil)
 
-;;; --- Stage 3: Self-referential scope guards on :PROBLEMS via interventional contrast spaces (§4.4, §5.3) ---
+;;; --- Stage 4: Behavioral RUN-EXPERIMENT + corpus-negative scope guards on :PROBLEMS (§5.3) ---
 
-(defun make-contrast-seq (state mode len row-idx)
-  (let ((hot (+ (mod row-idx (max 1 (- len 1))))))
-    (coerce (loop for i below len
-                  collect (ecase mode
-                            (:sparse (if (or (= i hot) (and (= i (1+ hot)) (< (1+ hot) len) (evenp row-idx)))
-                                         (1+ (random 8 state))
-                                         0))
-                            (:dense (1+ (random 9 state)))
-                            (:signed (- (random 9 state) 8))))
-            'simple-vector)))
+(defun stratum-like-samples (tp stratum)
+  (cond ((equal tp (seq-of :int))
+         (case stratum
+           (:pos '(#(1 3) #(2 5 4) #(7)))
+           (:neg '(#(-3 -1) #(-5 -2 -4) #(-7)))
+           (:const '(#(-2 -2 -2 -2) #(-5 -5 -5) #(0 0 0)))))
+        ((eq tp :int)
+         (if (eq stratum :pos) '(1 9) '(-9 -1)))))
 
-(defun make-synthetic-guard-roots ()
-  "Construct interventional contrast root problems dynamically (retiring hardcoded *GUARD-PROBE-SPECS*)."
-  (let ((state (sb-ext:seed-random-state 20261216)) (x0 (list (var 'x0 (seq-of :int)))) (roots '()))
-    (flet ((add-root (nm params ret rows)
-             (push (root-problem (make-task :name nm :params params :returns ret :rows rows) rows) roots)))
-      (dolist (mode '(:sparse :sparse :signed :dense))
-        (let ((seqs (loop for k below 4
-                          collect (if (and (eq mode :signed) (zerop k))
-                                      #()
-                                      (make-contrast-seq state mode (+ 4 (mod k 3)) k)))))
-          (add-root mode x0 (seq-of :int) (mapcar (lambda (s) (cons (list s) s)) seqs))
-          (add-root mode x0 :int (mapcar (lambda (s) (cons (list s) (length s))) seqs))))
-      (add-root :bin (list (var 'x0 (seq-of :int)) (var 'k :int)) (seq-of :int)
-                (loop repeat 4 collect (let ((s (made-up-value (seq-of :int) state nil 5)))
-                                         (cons (list s (random 4 state)) s))))
-      (add-root :int (list (var 'n :int)) :int (mapcar (lambda (v) (cons (list v) (* 2 v))) '(1 3 -2 5)))
-      (nreverse roots))))
+(defun make-contrast-root (vars ret seed &optional stratum)
+  (let ((like (and stratum
+                   (mapcar (lambda (v) (cons (term-head v) (stratum-like-samples (term-type v) stratum)))
+                           vars))))
+    (multiple-value-bind (sp leaves) (design-experiment-space vars 6 :mode :domain :seed seed :like like)
+      (let ((st (sb-ext:seed-random-state (1+ seed))))
+        (%make-problem :space sp :type ret
+                       :leaves (mapcar (lambda (v lf) (cons v (cdr lf))) vars leaves)
+                       :target (if (equal ret (term-type (first vars)))
+                                   (cdar leaves)
+                                   (coerce (loop repeat 6 collect (made-up-value ret st)) 'simple-vector)))))))
+
+(defun make-domain-blind-contrast-roots (entry)
+  "Construct domain-blind interventional contrast root problems via DESIGN-EXPERIMENT-SPACE
+across mixed, signed, and constant-fiber boundary strata (§5.3 #1-2)."
+  (let* ((stypes (cdr (entry-seed-types entry)))
+         (pvars (or (loop for (nm tp) in (remove-if #'fn-type-p (entry-params entry) :key #'second) for k from 0
+                          for gtp = (if (ground-type-p tp) tp (or (nth k stypes) (default-vocab-type tp)))
+                          collect (var nm (if (fn-type-p gtp) :int gtp)))
+                    (list (var 'x0 :int))))
+         (sret (or (car (entry-seed-types entry)) (default-vocab-type (entry-returns entry))))
+         (aret (if (seq-type-p sret) :int (seq-of :int))))
+    (append (mapcan (lambda (spec)
+                      (list (make-contrast-root pvars sret (car spec) (cdr spec))
+                            (make-contrast-root pvars aret (+ (car spec) 10) (cdr spec))))
+                    '((20261217 . nil) (20261218 . :pos) (20261219 . :neg) (20261220 . :const)))
+            (list (make-contrast-root (list (var 'n :int)) :int 20261230)
+                  (make-contrast-root (list (var 'xs (seq-of :int))) (seq-of :int) 20261231 :pos)))))
+
+(defun positive-output-projection-root (rp)
+  "Project positive root RP's real input space onto the complementary return shape (:INT <-> (:SEQ ?A))
+so first-order landmark guards do not overfit to the Stage-1 task's root return type (§5.3)."
+  (let ((s0 (first (sequence-leaves rp))))
+    (when s0
+      (let* ((seq-ret-p (seq-type-p (problem-type rp)))
+             (alt-type (if seq-ret-p :int (term-type (car s0))))
+             (alt-tgt (if seq-ret-p (map 'simple-vector #'length (cdr s0)) (cdr s0))))
+        (%make-problem :space (problem-space rp) :leaves (problem-leaves rp)
+                       :type alt-type :target alt-tgt)))))
 
 (defun quotient-guard-observations (obs ledger)
-  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
-stochastic fiber tendencies become deterministic DEPENDENCY = 1 targets without losing sample size
-(docs/coarsening_physics_and_biology.md §3.4 Exp 3B & §4.4.2)."
+  "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY under two-part Kraft residual odds (§5.3 #2)."
   (let ((n (length obs)))
     (when (< n 8) (return-from quotient-guard-observations nil))
     (let ((kcols (loop for nm in *guard-feature-names* for k from 0
@@ -819,7 +819,7 @@ stochastic fiber tendencies become deterministic DEPENDENCY = 1 targets without 
 
 (defun synthesize-guard-for-entry (entry obs meta-budget ledger)
   "Call SOLVE-TASK self-referentially with meta-grammar (= BOTH EITHER NOT_B) and (:BOOL NIL T) on
-the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting guard (§4.4.1-4.4.2)."
+the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting guard tree (§5.3 #3)."
   (let ((mrows (quotient-guard-observations obs ledger)))
     (unless (and (>= (length mrows) 8) (cdr (remove-duplicates (mapcar #'cdr mrows))))
       (return-from synthesize-guard-for-entry nil))
@@ -842,50 +842,66 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
                 (entry-guard-fn entry) (compile-entry-guard-sexp gsexp))
           gsexp)))))
 
-(defun guard-probe-valid-p (entry feats req-nonneg req-zero)
-  (and (nth 9 feats)
-       (or (not req-nonneg) (nth 7 feats))
-       (or (not req-zero) (nth 8 feats))
-       (or (eq :hof (entry-origin entry))
-           (and (nth 10 feats) (or (not (eq :landmark (entry-origin entry))) (nth 11 feats))))))
+(defun probe-behaviorally-active-p (entry rp feats)
+  (and (nth 9 feats) (nth 10 feats) (nth 11 feats)
+       (or (not (eq :hof (entry-origin entry)))
+           (not (eq :fail (match-type (entry-returns entry) (problem-type rp) nil))))))
 
 (defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
   (if use-tasks
       (mapcar (lambda (tr)
                 (destructuring-bind (tk rp tag) tr
-                  (cons rp (cond ((not (eq tag :ask)) tag)
-                                 (positive-fn (funcall positive-fn e tk))
-                                 (t (member (task-name tk) rids))))))
+                  (cons rp (and (cond ((not (eq tag :ask)) tag)
+                                      (positive-fn (funcall positive-fn e tk))
+                                      (t (member (task-name tk) rids)))
+                                t))))
               task-roots)
       (and rec-roots
-           (mapcan (lambda (rid) (let ((rp (gethash rid rec-roots))) (and rp (list (cons rp t))))) rids))))
+           (let ((targets '()))
+             (maphash (lambda (rid rp)
+                        (push (cons rp (if (member rid rids) t :off-winner)) targets))
+                      rec-roots)
+             (nreverse targets)))))
 
-(defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn probes ledger)
-  (let ((obs '()) (pos-feats '())
-        (use-tasks (and task-roots (or (null rids) (symbolp (first rids))))))
+(defun collect-real-guard-obs (e rw use-tasks hof-p ledger pos-box obs)
+  (let* ((rp (car rw)) (tag (cdr rw)) (feats (problem-guard-features rp e ledger))
+         (alt (and (eq tag t) (not use-tasks) (not hof-p) (positive-output-projection-root rp))))
+    (cond ((eq tag t)
+           (push feats (car pos-box))
+           (setf obs (list* (cons feats 1) (cons feats 1) obs))
+           (when alt
+             (let ((afeats (problem-guard-features alt e ledger)))
+               (push afeats (car pos-box))
+               (setf obs (list* (cons afeats 1) (cons afeats 1) obs)))))
+          ((or (null tag) (not (and (nth 9 feats) (nth 10 feats))))
+           (setf obs (list* (cons feats 0) (cons feats 0) obs))))
+    obs))
+
+(defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn ledger)
+  (let* ((obs '()) (pos-box (list '()))
+         (use-tasks (and task-roots (or (null rids) (symbolp (first rids)))))
+         (hof-p (eq :hof (entry-origin e))))
     (dolist (rw (real-guard-targets e rids rec-roots task-roots positive-fn use-tasks))
-      (let ((feats (problem-guard-features (car rw) e ledger)) (v (if (cdr rw) 1 0)))
-        (if (cdr rw) (push feats pos-feats))
-        (push (cons feats v) obs) (push (cons feats v) obs)))
-    (let ((req-nn (and pos-feats (every (lambda (f) (nth 7 f)) pos-feats)))
-          (req-z (and pos-feats (every (lambda (f) (nth 8 f)) pos-feats))))
-      (dolist (rp probes (nreverse obs))
-        (let* ((feats (problem-guard-features rp e ledger))
-               (valid (guard-probe-valid-p e feats req-nn req-z)))
-          (cond ((not valid) (push (cons feats 0) obs))
-                ((not use-tasks) (push (cons feats 1) obs) (push (cons feats 1) obs))))))))
+      (setf obs (collect-real-guard-obs e rw use-tasks hof-p ledger pos-box obs)))
+    (let* ((pos (car pos-box))
+           (req-quot (and pos (> (* 2 (count-if (lambda (f) (nth 7 f)) pos)) (length pos)))))
+      (dolist (rp (make-domain-blind-contrast-roots e) (nreverse obs))
+        (let ((feats (problem-guard-features rp e ledger)))
+          (cond ((not (and (probe-behaviorally-active-p e rp feats) (or (not req-quot) (nth 7 feats))))
+                 (setf obs (list* (cons feats 0) (cons feats 0) obs)))
+                ((null pos)
+                 (push (cons feats 1) obs))))))))
 
 (defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
-  "Synthesize compiled Stage 3 scope guards on :PROBLEMS for *LIBRARY* ENTRIES (§4.4)."
+  "Synthesize compiled Stage 4 behavioral scope guards on :PROBLEMS for *LIBRARY* ENTRIES (§5.3)."
   (let* ((*search* (make-search-state :ledger ledger))
-         (probes (make-synthetic-guard-roots))
          (rec-roots (and record (record-roots record)))
          (task-roots (loop for it in tasks for tk = (if (consp it) (car it) it)
                            collect (list tk (root-problem tk (task-rows tk)) (if (consp it) (cdr it) :ask)))))
     (dolist (e entries entries)
       (let ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil))))
         (synthesize-guard-for-entry
-         e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn probes ledger)
+         e (collect-entry-guard-obs e rids rec-roots task-roots positive-fn ledger)
          meta-budget ledger)))))
 
 (defvar *vet-entries-fn* nil)

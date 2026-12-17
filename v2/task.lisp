@@ -65,28 +65,17 @@ HELD exceeds *MAX-SIZE* on a <=4-row few-shot task) before budget exhaustion (De
                         5 10)))
          (>= (* denom done) (fit-own held)))))
 
-(defun run-guard-reserve-pass (task rows root start budget)
-  (when (and *use-scope-guards* (null (problem-held root)) (problem-exhausted root)
-             (<= (search-classes *search*) *max-classes*)
-             (rassoc nil (problem-guards root)))
-    (let ((*use-scope-guards* nil)
-          (rem (ash (- budget (- (ledger-total (search-ledger *search*)) start)) -2)))
-      (if (plusp rem)
-          (let ((r2 (root-problem task rows)))
-            (values (advance r2 rem) r2))))))
+(declaim (ftype function wake-guarded-reserve))
 
 (defun solve-rows (task rows budget)
   "Search for a program that gives each row's output from its inputs. Returns the program or nil,
 and the root problem. When the budget ends while a partially confirmed non-strict fit is held at
 the root, that term is returned: it fits, and only the search for a smaller one was cut short.
-When Stage 3 scope guards deferred entries and the primary pass exhausted cleanly, runs the
-reserve pass with all *LIBRARY* entries enabled (§4.1, §4.4)."
+When Stage 4 scope guards put *LIBRARY* entries to sleep and the primary pass exhausted cleanly,
+wakes sleeping operators in-place on existing banks (§5.3 #3)."
   (let* ((start (ledger-total (search-ledger *search*)))
          (root (root-problem task rows))
-         (program (advance root budget)))
-    (unless program
-      (multiple-value-bind (p2 r2) (run-guard-reserve-pass task rows root start budget)
-        (if r2 (setf program p2 root r2))))
+         (program (or (advance root budget) (wake-guarded-reserve root start budget))))
     (when (and (null program) (problem-held root)
                (confirmed-enough-at-cutoff-p root (problem-held root)))
       (push (format nil "root: the budget ended before every smaller term than ~a was ruled out" (held-term root))

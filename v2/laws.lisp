@@ -239,18 +239,22 @@ guard have no variable that the first lacks. Only a law with a current certifica
          (and (eq :app (term-kind b)) (eq 'length (op-name (term-head b)))
               (total-term-p (first (term-args b)))))))
 
+(defun eval-guard-on-space (inst space leaves guard-cache)
+  (multiple-value-bind (cached found) (if guard-cache (gethash inst guard-cache) (values nil nil))
+    (if found
+        cached
+        (let* ((col (term-column inst space leaves))
+               (ok (and (plusp (length col)) (= (count t col) (length col)))))
+          (if guard-cache (setf (gethash inst guard-cache) ok))
+          ok))))
+
 (defun rule-guard-holds-p (rule bindings space leaves guard-cache &optional allow-partial)
   (let* ((g (rewrite-rule-guard rule))
          (inst (and g (substitute-rule-term g bindings))))
     (cond ((or (null g) (syntactically-true-guard-p inst)) t)
           ((null (term-variables inst)) (eq t (run-term inst nil :fuel 1000)))
           ((and space leaves (subsetp (mapcar #'term-head (term-variables inst)) (mapcar #'car leaves)))
-           (multiple-value-bind (cached found) (if guard-cache (gethash inst guard-cache) (values nil nil))
-             (if found cached
-                 (let* ((col (term-column inst space leaves))
-                        (ok (and (plusp (length col)) (= (count t col) (length col)))))
-                   (if guard-cache (setf (gethash inst guard-cache) ok))
-                   ok))))
+           (eval-guard-on-space inst space leaves guard-cache))
           (t allow-partial))))
 
 (defun rewrite-at-root (term rules &optional space leaves guard-cache allow-partial)

@@ -1,0 +1,10 @@
+;;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp).
+(:kind :builtin :name gather :params ((xs (:seq ?a)) (idx (:seq :int))) :returns (:seq ?a) :program (tabulate (length idx) (lambda (v0) (at xs (at idx v0)))))
+(:kind :prelude-hof :name try_repair :params ((m (:fn (?a) ?b)) (patch (:fn (?a) ?b)) (x ?a)) :returns ?b :program (try (call m x) (call patch x)))
+(:kind :prelude-hof :name if_patch :params ((g (:fn (?a) :bool)) (patch (:fn (?a) ?b)) (m (:fn (?a) ?b)) (x ?a)) :returns ?b :program (if (call g x) (call patch x) (call m x)))
+(:kind :prelude-hof :name where_idx :params ((pred (:fn (:int) :bool)) (xs (:seq ?a))) :returns (:seq :int) :program (where (length xs) pred))
+(:kind :prelude-hof :name find_first :params ((pred (:fn (:int) :bool)) (xs (:seq ?a))) :returns :int :program (at (where (length xs) pred) 0))
+(:kind :prelude-hof :name find_first_or :params ((pred (:fn (:int) :bool)) (xs (:seq ?a)) (fb :int)) :returns :int :program (try (at (where (length xs) pred) 0) fb))
+(:kind :prelude-hof :name find_last_or :params ((pred (:fn (:int) :bool)) (xs (:seq ?a)) (fb :int)) :returns :int :program (fold fb (lambda (v0 v1) v1) (where (length xs) pred)))
+(:kind :prelude-hof :name map_at_or :params ((idx (:fn (:int) :int)) (xs (:seq ?a)) (pad ?a)) :returns (:seq ?a) :program (tabulate (length xs) (lambda (v0) (try (at xs (call idx v0)) pad))))
+(:kind :prelude-hof :name fold_map :params ((step (:fn (?a ?b) ?a)) (init ?a) (xs (:seq ?b))) :returns ?a :program (fold init step xs))

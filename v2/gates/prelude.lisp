@@ -240,7 +240,8 @@
                                (- i 4) (list (+ i 1) 2 (- 3 (mod i 5)))))
            (lambda (step init xs)
              (let ((acc init))
-               (dolist (x xs acc) (setf acc (eval-prelude-code step acc x))))))
+               (dolist (x xs acc) (setf acc (eval-prelude-code step acc x)))))
+           :install-hof t)
        ;; 14. recur_step : (:int ?a (:fn (?a :int) ?a)) -> ?a
        (mk 'recur_step '((n :int) (init :int) (step (:fn (:int :int) :int))) :int
            (list (list 4 0 (funcall c :add))
@@ -282,9 +283,37 @@ via metered P2 RUN-EXPERIMENT trials and register both in KERNEL-SIMP-RULES (§6
          (col= out2a out2b)
          (plusp (length (register-stage0-functor-laws))))))
 
-(defun bootstrap-stage0-prelude (&key (quiet t) (install t) (budget 2500000) only-installed)
+(defun strip-stage0-prelude (k)
+  (setf (kernel-prelude-hofs k) '())
+  (clrhash (kernel-simp-rules k))
+  (remhash 'gather (kernel-opdefs k))
+  (let ((drop '()))
+    (maphash (lambda (key val) (declare (ignore val)) (if (eq 'gather (car key)) (push key drop)))
+             (kernel-ops k))
+    (dolist (key drop) (remhash key (kernel-ops k)))))
+
+(defparameter *prelude-sexp-path*
+  (merge-pathnames "../prelude.sexp" (make-pathname :name nil :type nil :defaults *load-truename*)))
+
+(defun default-prelude-sexp-path () *prelude-sexp-path*)
+
+(defun prelude-file-matches-p (path builtins hofs)
+  (let ((forms (and (probe-file path)
+                    (with-open-file (in path)
+                      (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil))
+                        (loop for form = (read in nil :eof) until (eq form :eof) collect form)))))
+        (expected (append (loop for e in builtins
+                                collect (list :kind :builtin :name (entry-name e) :params (entry-params e)
+                                              :returns (entry-returns e) :program (entry-program e)))
+                          (loop for e in hofs
+                                collect (list :kind :prelude-hof :name (entry-name e) :params (entry-params e)
+                                              :returns (entry-returns e) :program (entry-program e))))))
+    (equal forms expected)))
+
+(defun bootstrap-stage0-prelude (&key (quiet t) (install t) (budget 2500000) only-installed
+                                   (verify-path (default-prelude-sexp-path)) write-path)
   "Run the unseeded Stage-0 prelude curriculum inside an isolated scratch kernel (*LIBRARY* = '(),
-zero AST hints), optionally installing the synthesized :PRELUDE HOFs into *KERNEL*."
+zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verifying prelude.sexp."
   (let* ((outer *kernel*)
          (scratch (fresh-kernel outer))
          (t0 (get-internal-real-time))
@@ -295,7 +324,7 @@ zero AST hints), optionally installing the synthesized :PRELUDE HOFs into *KERNE
                                    (build-prelude-specs))
                     (build-prelude-specs)))
          (entries '()) (installed '()) (builtins '()) (total-cells 0) (all-ok t) (laws-ok nil))
-    (setf (kernel-prelude-hofs scratch) '())
+    (strip-stage0-prelude scratch)
     (let ((*kernel* scratch) (*library* '()) (*solvers* '()))
       (dolist (spec specs)
         (let* ((name (getf spec :name))
@@ -330,6 +359,12 @@ zero AST hints), optionally installing the synthesized :PRELUDE HOFs into *KERNE
       (let ((law-ledger (make-ledger)))
         (setf laws-ok (verify-prelude-functor-laws law-ledger))
         (incf total-cells (ledger-total law-ledger))))
+    (when (and all-ok laws-ok write-path)
+      (save-stage0-prelude write-path (reverse builtins) (reverse installed)))
+    (when (and all-ok laws-ok verify-path (probe-file verify-path))
+      (unless (prelude-file-matches-p verify-path (reverse builtins) (reverse installed))
+        (setf all-ok nil)
+        (unless quiet (format t "FAIL prelude.sexp mismatch against cold synthesis!~%"))))
     (when (and install all-ok laws-ok)
       (let ((*kernel* outer))
         (dolist (e (reverse builtins))
@@ -514,4 +549,8 @@ zero AST hints), optionally installing the synthesized :PRELUDE HOFs into *KERNE
                 (+ rcells vcells (- (scope-reorient-work) before-reorient) (ledger-total ledger)))))))
 
 (when (and cl-user::*prelude-standalone-p* (not cl-user::*prelude-loading-p*))
-  (sb-ext:exit :code (if (bootstrap-stage0-prelude :quiet nil :install t) 0 1)))
+  (let ((pfile (default-prelude-sexp-path)))
+    (sb-ext:exit :code (if (bootstrap-stage0-prelude :quiet nil :install t
+                                                     :write-path (unless (probe-file pfile) pfile)
+                                                     :verify-path pfile)
+                           0 1))))

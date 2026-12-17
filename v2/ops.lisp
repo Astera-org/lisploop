@@ -411,11 +411,10 @@ length, so a search that makes no such product costs what it did."
 (defop experiment ((:term ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (tm a b fuel)
   (eval-term-experiment tm (list a b) fuel))
 
-;;; Row-permutation-invariant feature schema and Boolean meta-connectives for Stage 3
-;;; self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
+;;; Domain-agnostic behavioral RUN-EXPERIMENT + store quotient guard schema on :PROBLEMS (§5.3, §9 Stage 4).
 (defparameter *guard-feature-names*
-  '(ret_int ret_bool ret_seq has_seq two_seqs has_int
-    same_len nonneg_seq has_zero m_defined m_nonconst m_in_bounds))
+  '(ret_scalar ret_bool ret_seq has_seq two_seqs has_scalar
+    same_len leaf_quotient word_conserved exp_defined exp_nonconst exp_novel))
 
 (defop both (:bool :bool) :bool (a b) (and a b))
 (defop either (:bool :bool) :bool (a b) (or a b))

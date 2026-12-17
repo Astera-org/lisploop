@@ -86,18 +86,32 @@ check is one hash probe per new class."
 fails counts as false."
   (app 'try (app '= (substitute-term term (list (cons unknown answer))) result) (false)))
 
+(defun solve-reoriented-unknown (solver term unknown result table mask share leaves fresh-bank max-size ledger budget start)
+  (multiple-value-bind (determined to-table) (if (= share 1) table (subspace table mask))
+    (let* ((pull2 (if to-table (lambda (c) (reindex to-table c)) #'identity))
+           (bank (funcall fresh-bank determined pull2 nil))
+           (left (max 0 (- budget (- (ledger-total ledger) start))))
+           (class (find-column bank (funcall pull2 (cdr (assoc (term-head unknown) leaves)))
+                               (term-type unknown) max-size ledger left)))
+      (incf (solver-candidates solver) (bank-candidates bank))
+      (when class
+        (setf (solver-answer solver) (cls-term class)
+              (solver-guard solver) (replay-guard term unknown (cls-term class) result)
+              (solver-grade solver) :observed)
+        t))))
+
+(defun solve-reoriented-unique-guard (solver table mask fresh-bank max-size ledger budget start)
+  (let ((bank (funcall fresh-bank table #'identity '(:bool)))
+        (left (max 0 (- budget (- (ledger-total ledger) start)))))
+    (add-constant bank t :bool) (add-constant bank nil :bool)
+    (let ((class (find-column bank mask :bool max-size ledger left)))
+      (incf (solver-candidates solver) (bank-candidates bank))
+      (when class (setf (solver-unique-guard solver) (cls-term class)) t))))
+
 (defun reorient-term (term unknown
                       &key ranges inner op-names constants (result-name 'c) (max-size 9)
                            (min-share 0) (ledger (make-ledger)) (budget 5000000) (reading-budget 0))
-  "Solve c = TERM for its variable UNKNOWN.
-
-RANGES gives one list of values for each variable of TERM, in the order of TERM-VARIABLES; for
-a finite type it defaults to every value. INNER, when given, lists the values of the unknown
-that the rows solved on may have; RANGES then gives the wider range used to judge uniqueness.
-OP-NAMES are the operators in scope for the answer and the uniqueness guard, and CONSTANTS is
-an alist from type to constant values. READING-BUDGET is the work allowed for the search for a
-reading, beyond BUDGET; none is looked for when it is 0. Returns a SOLVER; its ANSWER is nil when
-none was found within MAX-SIZE and BUDGET."
+  "Solve c = TERM for its variable UNKNOWN."
   (let* ((variables (term-variables term))
          (ranges (or ranges (mapcar (lambda (v) (type-values (term-type v))) variables)))
          (result (var result-name (term-type term)))
@@ -108,60 +122,39 @@ none was found within MAX-SIZE and BUDGET."
     (assert (not (member result variables)))
     (multiple-value-bind (wide leaves value tid) (term-table term variables ranges :ledger ledger)
       (let ((wide-mask (dependency (cdr (assoc (term-head unknown) leaves))
-                                   (append (mapcar (lambda (v) (cdr (assoc (term-head v) leaves)))
-                                                   knowns)
+                                   (append (mapcar (lambda (v) (cdr (assoc (term-head v) leaves))) knowns)
                                            (list value))
                                    (space-n wide))))
         (charge ledger :dependency (space-n wide))
-        ;; the rows that are solved on: all of them, or those whose unknown lies in INNER
         (multiple-value-bind (table to-wide)
             (if inner
-                (subspace wide (map 'simple-vector
-                                    (lambda (u) (and (member u inner :test #'cell=) t))
+                (subspace wide (map 'simple-vector (lambda (u) (and (member u inner :test #'cell=) t))
                                     (cdr (assoc (term-head unknown) leaves)))
                           :name (list :table term))
                 wide)
-          (let* ((pull (lambda (column) (if to-wide (reindex to-wide column) column)))
+          (let* ((pull (lambda (c) (if to-wide (reindex to-wide c) c)))
                  (leaves (loop for (name . column) in leaves collect (cons name (funcall pull column))))
                  (value (funcall pull value))
                  (mask (funcall pull wide-mask))
                  (share (if (zerop (space-n table)) 0 (/ (count t mask) (space-n table))))
                  (solver (make-solver :term term :unknown unknown :result result :share share
                                       :rows (space-n table) :candidates 0)))
-            (labels ((left () (max 0 (- budget (- (ledger-total ledger) start))))
-                     (fresh-bank (space pull types &optional (over knowns))
-                       ;; a bank over the variables OVER, the result, and the constants
-                       (let ((bank (make-bank space op-names :types types)))
-                         (dolist (v over)
-                           (add-leaf bank v (funcall pull (cdr (assoc (term-head v) leaves)))))
-                         (add-leaf bank result (funcall pull value))
-                         (loop for (type . values) in constants
-                               do (dolist (c values) (add-constant bank c type)))
-                         bank)))
-              ;; the answer: a term for the unknown, on the rows where it is determined
+            (flet ((fresh-bank (space pull2 types &optional (over knowns))
+                     (let ((bank (make-bank space op-names :types types)))
+                       (dolist (v over) (add-leaf bank v (funcall pull2 (cdr (assoc (term-head v) leaves)))))
+                       (add-leaf bank result (funcall pull2 value))
+                       (loop for (type . values) in constants do (dolist (c values) (add-constant bank c type)))
+                       bank)))
               (cond ((zerop share) (push "the unknown is determined on no row" notes))
                     ((< share min-share) (push "the unknown is determined below min-share" notes))
-                    (t (multiple-value-bind (determined to-table) (if (= share 1) table (subspace table mask))
-                         (let* ((pull2 (if to-table (lambda (column) (reindex to-table column)) #'identity))
-                                (bank (fresh-bank determined pull2 nil))
-                                (class (find-column bank (funcall pull2 (cdr (assoc (term-head unknown) leaves)))
-                                                    (term-type unknown) max-size ledger (left))))
-                           (incf (solver-candidates solver) (bank-candidates bank))
-                           (if class
-                               (setf (solver-answer solver) (cls-term class)
-                                     (solver-guard solver) (replay-guard term unknown (cls-term class) result)
-                                     (solver-grade solver) :observed)
-                               (push "no term found for the unknown" notes))))))
-              ;; the uniqueness guard and optional reading on the whole table
+                    ((not (solve-reoriented-unknown solver term unknown result table mask share leaves
+                                                    #'fresh-bank max-size ledger budget start))
+                     (push "no term found for the unknown" notes)))
               (cond ((= share 1) (setf (solver-unique-guard solver) (true)))
-                    ((and (solver-answer solver) (plusp share) (>= share min-share))
-                     (let ((bank (fresh-bank table #'identity '(:bool))))
-                       (add-constant bank t :bool) (add-constant bank nil :bool)
-                       (let ((class (find-column bank mask :bool max-size ledger (left))))
-                         (incf (solver-candidates solver) (bank-candidates bank))
-                         (if class
-                             (setf (solver-unique-guard solver) (cls-term class))
-                             (push "no term found for the uniqueness mask" notes))))))
+                    ((and (solver-answer solver)
+                          (not (solve-reoriented-unique-guard solver table mask #'fresh-bank
+                                                              max-size ledger budget start)))
+                     (push "no term found for the uniqueness mask" notes)))
               (if (and (solver-answer solver) (< share 1) (plusp reading-budget))
                   (fit-solver-reading solver table unknown result value leaves max-size reading-budget
                                       #'fresh-bank ledger))
@@ -308,8 +301,8 @@ heuristic and no part of the claim."
             (reorient-numeric-pair st '(+ - * / = if) (list vals vals) (list vals vals)
                                    nil 5 1/2 200000 ledger)
           (values sols nil tid)))
-      (let* ((inner (loop for v from -6 to 6 collect v))
-             (wide (loop for v from -12 to 12 collect v))
+      (let* ((inner (coerce (iota-range-vec -6 6) 'list))
+             (wide (coerce (iota-range-vec -12 12) 'list))
              (u (var 'u :int)))
         (multiple-value-bind (sols tid0)
             (reorient-numeric-pair :int '(+ - * / mod < = if) (list wide inner) (list inner wide)
@@ -341,12 +334,11 @@ heuristic and no part of the claim."
             return at)))
 
 (defun reorient-arg-range (tp unary state)
-  (let ((n (if unary 24 8)))
-    (cond ((eq :int (type-kind tp))
-           (if unary (coerce (iota-range-vec -12 12) 'list) '(0 1 -1 2 -2 3 -3 5 -5 7)))
-          ((seq-type-p (second tp))
-           (loop repeat n collect (made-up-value tp state nil 4)))
-          (t (exp-seq-pool (if unary 40 10) 20261203)))))
+  (cond ((eq :int (type-kind tp))
+         (if unary (coerce (iota-range-vec -12 12) 'list) '(0 1 -1 2 -2 3 -3 5 -5 7)))
+        ((seq-type-p (second tp))
+         (loop repeat (if unary 24 8) collect (made-up-value tp state nil 4)))
+        (t (exp-seq-pool (if unary 40 10) 20261203))))
 
 (defun instance-reorient-ranges (arg-types)
   (let ((unary (null (rest arg-types))) (state (sb-ext:seed-random-state 20261203)))
@@ -377,30 +369,236 @@ heuristic and no part of the claim."
 (defun ensure-op-law-instance (name scope)
   (ensure-instance :op-law name scope (lambda (ledger) (compute-op-law-instance name scope ledger))))
 
-(defvar *op-qsolvers-fn* nil)
-(defvar *op-dual-chart-fn* nil)
-(defvar *op-homomorphisms-fn* nil)
+(defun synth-one-col (space ops leaves target type max-size ledger &optional (budget 400000))
+  (let ((bank (make-bank space ops :types (list (seq-of :int) :int))))
+    (loop for (v . col) in leaves do (add-leaf bank v col))
+    (add-constant bank 0 :int) (add-constant bank 1 :int)
+    (let ((hit (find-column bank target type max-size ledger budget)))
+      (and hit (cls-term hit)))))
+
+(defun qsolver-length-spec (sub ucol kcol ccol kvar cvar ledger)
+  (let* ((n (space-n sub)) (lu (map 'simple-vector #'length ucol))
+         (lk (map 'simple-vector #'length kcol)) (lc (map 'simple-vector #'length ccol)))
+    (charge ledger :dependency n)
+    (when (= 1 (nth-value 1 (dependency lu (list lk lc) n)))
+      (let ((ltm (synth-one-col sub '(+ - / mod) (list (cons (var 'lk :int) lk) (cons (var 'lc :int) lc))
+                                lu :int 3 ledger)))
+        (return-from qsolver-length-spec
+          (when ltm
+            (values :exact
+                    (subst-var-by-name (subst-var-by-name ltm 'lk (app 'length kvar)) 'lc (app 'length cvar))
+                    sub ucol kcol ccol lu)))))
+    (let ((pmask (map 'simple-vector (lambda (u-l k-l c-l) (and (plusp c-l) (>= u-l c-l) (>= k-l c-l) t))
+                      lu lk lc)))
+      (when (>= (count t pmask) 12)
+        (multiple-value-bind (psub back) (subspace sub pmask)
+          (values :prefix (app 'length cvar) psub
+                  (reindex back ucol) (reindex back kcol) (reindex back ccol) (reindex back lc)))))))
+
+(defun synth-qsolver-elem (name pos-sp leaves ue ledger)
+  (let ((core '(+ - / mod length at)))
+    (or (synth-one-col pos-sp core leaves ue :int 7 ledger 400000)
+        (let ((lib-ops (remove-if-not
+                        (lambda (nm)
+                          (some (lambda (d)
+                                  (and (in-scope-p d) (<= (length (opdef-args d)) 2)
+                                       (member (type-kind (opdef-res d)) '(:int :bool))))
+                                (gethash nm (kernel-opdefs *kernel*))))
+                        (first-order-library-names))))
+          (and lib-ops
+               (synth-one-col pos-sp (append core lib-ops) leaves ue :int 7 ledger
+                              (if (op-reflected-p name) 60000 800000)))))))
+
+(defun exploded-pos-qsolver (name arg-types res-type pos sub us ks cs k c iv ledger)
+  (multiple-value-bind (kind len-tm rsub ru rk rc counts) (qsolver-length-spec sub us ks cs k c ledger)
+    (unless kind (return-from exploded-pos-qsolver nil))
+    (multiple-value-bind (pos-sp home idx) (explode rsub counts)
+      (when (< (space-n pos-sp) 16) (return-from exploded-pos-qsolver nil))
+      (let ((ue (element-column (reindex home ru) idx))
+            (kp (reindex home rk)) (cp (reindex home rc)))
+        (charge ledger :dependency (space-n pos-sp))
+        (when (= 1 (nth-value 1 (dependency ue (list kp cp idx) (space-n pos-sp))))
+          (let ((etm (synth-qsolver-elem name pos-sp (list (cons k kp) (cons c cp) (cons iv idx))
+                                         ue ledger)))
+            (and etm (make-qsolver :kind kind :op name :arg-types arg-types :res-type res-type :pos pos
+                                   :answer (app 'tabulate len-tm (lam (list iv) etm))))))))))
+
+(defun exploded-qsolver (name arg-types res-type pos seqs ops ledger)
+  (let* ((u (var 'u (seq-of :int))) (k (var 'k (seq-of :int))) (c (var 'c (seq-of :int)))
+         (iv (var 'i :int)) (term (if (= pos 0) (app name u k) (app name k u))))
+    (multiple-value-bind (sp leaves val tid) (term-table term (list u k) (list seqs seqs) :ledger ledger)
+      (when (>= (space-n sp) 16)
+        (let* ((us (cdr (assoc 'u leaves))) (ks (cdr (assoc 'k leaves)))
+               (hit (or (exploded-pos-qsolver name arg-types res-type pos sp us ks val k c iv ledger)
+                        (progn (charge ledger :dependency (space-n sp))
+                               (when (= 1 (nth-value 1 (dependency us (list ks val) (space-n sp))))
+                                 (let ((ans (synth-one-col sp ops (list (cons k ks) (cons c val))
+                                                           us (seq-of :int) 3 ledger 80000)))
+                                   (and ans (make-qsolver :kind :exact :op name :arg-types arg-types
+                                                          :res-type res-type :pos pos :answer ans))))))))
+          (values hit tid))))))
+
+(defun non-local-bijection-p (sp ucol out n ledger)
+  (and (>= n 12)
+       (progn (charge ledger :dependency n) (= 1 (nth-value 1 (dependency ucol (list out) n))))
+       (some (lambda (u y) (not (equalp (sort (copy-seq u) #'<) (sort (copy-seq y) #'<)))) ucol out)
+       (multiple-value-bind (pos home idx) (explode sp (map 'simple-vector #'length ucol))
+         (charge ledger :dependency (space-n pos))
+         (< (nth-value 1 (dependency (element-column (reindex home out) idx)
+                                     (list (element-column (reindex home ucol) idx))
+                                     (space-n pos)))
+            1))))
+
+(defun audit-one-dual-chart (name sp ucol cvar scope ledger &optional known-psi)
+  (let ((op (find-op name (list (seq-of :int)) nil)))
+    (unless (and op (equal (op-res op) (seq-of :int))) (return-from audit-one-dual-chart nil))
+    (multiple-value-bind (raw fks spents w tid)
+        (run-experiment op sp (list (cons 'u ucol)) :ledger ledger :charge-tag :reorient)
+      (declare (ignore fks spents w))
+      (let ((vmask (map 'simple-vector (lambda (u y) (and (simple-vector-p y) (= (length u) (length y))))
+                        ucol raw)))
+        (unless (>= (count t vmask) 12) (return-from audit-one-dual-chart nil))
+        (multiple-value-bind (sub back) (subspace sp vmask)
+          (let ((us (reindex back ucol)) (ys (reindex back raw)))
+            (unless (non-local-bijection-p sub us ys (space-n sub) ledger)
+              (return-from audit-one-dual-chart nil))
+            (let ((psi (or (and known-psi
+                                (multiple-value-bind (got gw) (term-column known-psi sub (list (cons 'c ys)))
+                                  (charge ledger :reorient gw) (and (col= got us) known-psi)))
+                           (synth-one-col sub (unary-seq-ops scope) (list (cons cvar ys)) us (seq-of :int) 3 ledger)
+                           (and (not (op-reflected-p name))
+                                (synth-one-col sub scope (list (cons cvar ys)) us (seq-of :int) 4 ledger 400000)))))
+              (and psi (values (make-dual-chart :phi name :psi psi) (list psi) tid)))))))))
+
+(defun analogy-probe-maps (op1-inst a-col b-col ledger)
+  (let* ((raw-n (length a-col)) (sp (make-space raw-n :name :analogy-exp))
+         (raw-c (run-experiment op1-inst sp (list (cons 'a a-col) (cons 'b b-col))
+                                :ledger ledger :charge-tag :analogy))
+         (keep (coerce (loop for i below raw-n
+                             unless (some #'status-p (list (svref a-col i) (svref b-col i) (svref raw-c i)))
+                               collect i)
+                       'simple-vector))
+         (n (length keep)))
+    (when (plusp n)
+      (let ((all (concatenate 'simple-vector (reindex keep a-col) (reindex keep b-col) (reindex keep raw-c))))
+        (charge ledger :analogy (* 3 n))
+        (multiple-value-bind (groups nbase) (group-rows (list all) (* 3 n))
+          (values (make-space nbase :name :analogy-base)
+                  (reindex (group-first-rows groups nbase) all)
+                  (subseq groups 0 n) (subseq groups n (* 2 n)) (subseq groups (* 2 n) (* 3 n)) n))))))
+
+(defun verify-homomorphism-fresh-p (f-term op1-inst op2-inst fresh-a fresh-b ledger)
+  (let* ((sp (make-space (length fresh-a) :name :analogy-fresh))
+         (ab (run-experiment op1-inst sp (list (cons 'a fresh-a) (cons 'b fresh-b)) :ledger ledger :charge-tag :analogy))
+         (fa (run-experiment f-term sp (list (cons 'x fresh-a)) :ledger ledger :charge-tag :analogy))
+         (fb (run-experiment f-term sp (list (cons 'x fresh-b)) :ledger ledger :charge-tag :analogy))
+         (fab (run-experiment f-term sp (list (cons 'x ab)) :ledger ledger :charge-tag :analogy))
+         (rhs (run-experiment op2-inst sp (list (cons 'a fa) (cons 'b fb)) :ledger ledger :charge-tag :analogy)))
+    (loop for z across ab for fz across fab for r across rhs
+          always (or (status-p z) (and (not (status-p fz)) (not (status-p r)) (cell= fz r))))))
+
+(defun check-analogy-pair (ftm xvar op1 op1-inst domain-type codomain-type pair fa fb fz fresh-cols ledger)
+  (let ((o2 (car pair)) (o2-inst (cdr pair)) (n (length fa)))
+    (unless (and (eq ftm xvar) (equal domain-type codomain-type) (eq op1 o2))
+      (let ((rhs (run-experiment o2-inst (make-space n :name :analogy-chk)
+                                 (list (cons 'a fa) (cons 'b fb))
+                                 :ledger ledger :charge-tag :analogy :persist nil)))
+        (when (and (values-only-p rhs) (col= fz rhs)
+                   (or (null fresh-cols)
+                       (verify-homomorphism-fresh-p ftm op1-inst o2-inst
+                                                    (car fresh-cols) (cdr fresh-cols) ledger)))
+          (list :term ftm :sexp (term->sexp ftm) :op1 op1 :op2 o2 :verified-p t :rows-checked n))))))
+
+(defun discover-operator-analogies (op1 ops2 domain-type codomain-type pair-cols
+                                    &key (grammar '(+ - * < = if length at fold tabulate))
+                                      (constants '(0 1 2)) (max-size 4)
+                                      fresh-cols (ledger (make-ledger)) (budget 500000))
+  (let ((op1-inst (find-op op1 (list domain-type domain-type) nil)))
+    (unless op1-inst (return-from discover-operator-analogies nil))
+    (multiple-value-bind (base-space base-col map-a map-b map-c n)
+        (analogy-probe-maps op1-inst (car pair-cols) (cdr pair-cols) ledger)
+      (unless (and base-space (plusp n)) (return-from discover-operator-analogies nil))
+      (let* ((xvar (var 'x domain-type))
+             (fbank (make-bank base-space (append grammar *library*)
+                               :types (remove-duplicates (list domain-type codomain-type :int :bool) :test #'equal)))
+             (op2-insts (loop for o2 in ops2 for inst = (find-op o2 (list codomain-type codomain-type) nil)
+                              when inst collect (cons o2 inst)))
+             (found '()))
+        (add-leaf fbank xvar base-col)
+        (dolist (c constants) (add-constant fbank c :int))
+        (enumerate fbank max-size ledger budget)
+        (loop for fc across (bank-all fbank) for fcol = (cls-col fc) and ftm = (cls-term fc)
+              when (equal (cls-type fc) codomain-type) when (notany #'status-p fcol)
+              unless (every (lambda (v) (cell= v (svref fcol 0))) fcol)
+                do (let ((fa (reindex map-a fcol)) (fb (reindex map-b fcol)) (fz (reindex map-c fcol)))
+                     (charge ledger :analogy (* 3 n))
+                     (dolist (pair op2-insts)
+                       (let ((hit (check-analogy-pair ftm xvar op1 op1-inst domain-type codomain-type
+                                                      pair fa fb fz fresh-cols ledger)))
+                         (if hit (push hit found))))))
+        (nreverse found)))))
+
+(defun compute-op-qsolvers (name scope ledger)
+  (let* ((*library* scope)
+         (op (find-op name (list (seq-of :int) (seq-of :int)) nil)))
+    (when (and op (in-scope-p (op-def op)) (equal (op-res op) (seq-of :int)))
+      (let ((seqs (exp-seq-pool 8 20261208)) (qlist '()) (tid *none*))
+        (dotimes (pos 2 (values (nreverse qlist) (mapcar #'qsolver-answer qlist) tid))
+          (multiple-value-bind (qs qtid)
+              (exploded-qsolver name (op-args op) (op-res op) pos seqs (append '(+ - * / mod) scope) ledger)
+            (when qs (push qs qlist) (setf tid qtid))))))))
+
+(defun ensure-op-qsolvers (name scope)
+  (ensure-instance :op-qsolver name scope (lambda (ledger) (compute-op-qsolvers name scope ledger))))
+
+(defun ensure-op-dual-chart (name scope &optional known-psi)
+  (ensure-instance
+   :op-dual-chart name scope
+   (lambda (ledger)
+     (let* ((*library* scope)
+            (ucol (coerce (append (exp-seq-pool 16 20261208 4) (exp-seq-pool 8 20261209)) 'simple-vector))
+            (sp (make-space (length ucol) :name :chart-exp)))
+       (audit-one-dual-chart name sp ucol (var 'c (seq-of :int)) scope ledger known-psi)))))
+
+(defun ensure-op-homomorphisms (op1 scope)
+  (ensure-instance
+   :op-homomorphism op1 scope
+   (lambda (ledger)
+     (let* ((*library* scope)
+            (op (find-op op1 (list (seq-of :int) (seq-of :int)) nil)))
+       (when (and op (equal (seq-of :int) (op-res op)))
+         (let ((p0 (coerce (exp-seq-pool 18 20261211) 'simple-vector))
+               (p1 (coerce (exp-seq-pool 18 20261212) 'simple-vector))
+               (f0 (coerce (exp-seq-pool 12 20261213) 'simple-vector))
+               (f1 (coerce (exp-seq-pool 12 20261214) 'simple-vector))
+               (b-int (loop for nm in scope for io = (find-op nm '(:int :int) nil)
+                            when (and io (eq :int (op-res io))) collect nm)))
+           (let ((hits (discover-operator-analogies op1 (remove-duplicates (append '(+ - *) b-int))
+                                                    (seq-of :int) :int (cons p0 p1)
+                                                    :grammar '(length) :constants '() :max-size 2
+                                                    :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))
+             (values hits (mapcar (lambda (h) (getf h :term)) hits)))))))))
 
 (defun scope-qsolvers ()
-  (when *op-qsolvers-fn*
-    (loop for nm in (first-order-library-names)
+  (let ((names (first-order-library-names)))
+    (loop for nm in names
           for def = (first (remove-if-not #'in-scope-p (gethash nm (kernel-opdefs *kernel*))))
           when (and def (= 2 (length (opdef-args def))))
-            append (funcall *op-qsolvers-fn* nm (op-audit-scope nm (first-order-library-names))))))
+            append (ensure-op-qsolvers nm (op-audit-scope nm names)))))
 
 (defun scope-dual-charts (&optional lib-solvers)
-  (cond ((not (eq *dual-charts* :auto)) *dual-charts*)
-        (*op-dual-chart-fn*
-         (let ((names (first-order-library-names)))
-           (loop for nm in (unary-seq-ops names)
-                 for scope = (op-audit-scope nm names)
-                 for known = (find-if (lambda (s)
-                                        (and (= 1 (solver-share s))
-                                             (eq nm (op-name (term-head (solver-term s))))
-                                             (= 1 (length (term-args (solver-term s))))))
-                                      lib-solvers)
-                 for dc = (funcall *op-dual-chart-fn* nm scope (and known (solver-answer known)))
-                 when dc collect dc)))))
+  (if (not (eq *dual-charts* :auto))
+      *dual-charts*
+      (let ((names (first-order-library-names)))
+        (loop for nm in (unary-seq-ops names)
+              for scope = (op-audit-scope nm names)
+              for known = (find-if (lambda (s)
+                                     (and (= 1 (solver-share s))
+                                          (eq nm (op-name (term-head (solver-term s))))
+                                          (= 1 (length (term-args (solver-term s))))))
+                                   lib-solvers)
+              for dc = (ensure-op-dual-chart nm scope (and known (solver-answer known)))
+              when dc collect dc))))
 
 (defun record-op-sym (op comm idem diag)
   (when (and op (op-strict op) (= 2 (op-arity op)))
@@ -408,10 +606,6 @@ heuristic and no part of the claim."
       (if c-p (setf (gethash op comm) t))
       (if i-p (setf (gethash op idem) t))
       (if d-c (setf (gethash op diag) d-c)))))
-
-(defun populate-sym-binary-ops (names comm idem diag)
-  (dolist (tp '(:int :bool (:seq :int) (:seq (:seq :int))))
-    (dolist (nm names) (record-op-sym (find-op nm (list tp tp) nil) comm idem diag))))
 
 (defun scope-sym-catalog ()
   "Assemble the active SYM-CATALOG view by querying version-certified :INSTANCES rows."
@@ -428,13 +622,14 @@ heuristic and no part of the claim."
                     lib-sols (nconc lib-sols (copy-list (cdr entry)))))))
         (let ((qsols (scope-qsolvers))
               (dcharts (scope-dual-charts lib-sols))
-              (analogs (and *op-homomorphisms-fn*
-                            (loop for nm in lib-names
-                                  append (funcall *op-homomorphisms-fn* nm (op-audit-scope nm lib-names))))))
+              (analogs (loop for nm in lib-names
+                             append (ensure-op-homomorphisms nm (op-audit-scope nm lib-names)))))
           (dolist (qs qsols)
             (unless (eq :group (gethash (qsolver-op qs) kr))
               (setf (gethash (qsolver-op qs) kr) :prefix-quotient)))
-          (populate-sym-binary-ops (remove-duplicates (append *grammar* lib-names)) comm idem diag)
+          (dolist (tp '(:int :bool (:seq :int) (:seq (:seq :int))))
+            (dolist (nm (remove-duplicates (append *grammar* lib-names)))
+              (record-op-sym (find-op nm (list tp tp) nil) comm idem diag)))
           (make-sym-catalog :comm-ops comm :idem-ops idem :diag-ops diag :kr-classes kr
                             :law-solvers (append base-sols lib-sols)
                             :qsolvers qsols :dual-charts dcharts :analogies analogs)))))

@@ -284,6 +284,16 @@ a constant sequence, whose elements may be of any type."
     (lam (mapcar #'var params (second expected))
          (parse-term body (append (mapcar #'cons params (second expected)) env) (third expected)))))
 
+(defun parse-symbol-term (sexp env expected)
+  (case sexp
+    (true (true))
+    (false (false))
+    (t (let ((bound (assoc sexp env)))
+         (cond (bound (var sexp (cdr bound)))
+               ((not (type-variable-p sexp)) (error "Unbound variable ~a" sexp))
+               ((and expected (known-type-p expected)) (hole sexp expected))
+               (t (error "A hole needs a known type: ~a" sexp)))))))
+
 (defun parse-term (sexp env &optional expected)
   "The term written as SEXP. ENV is an alist from variable names to types. EXPECTED, when given,
 is the type the term should have, possibly with type variables left in it; it decides the type
@@ -291,14 +301,7 @@ of a numeric literal and the parameter types of a lambda."
   (etypecase sexp
     (integer (let ((tp (if (numeric-expected-p expected) expected :int)))
                (const (sexp->value sexp tp) tp)))
-    (symbol (case sexp
-              (true (true))
-              (false (false))
-              (t (let ((bound (assoc sexp env)))
-                   (cond (bound (var sexp (cdr bound)))
-                         ((not (type-variable-p sexp)) (error "Unbound variable ~a" sexp))
-                         ((and expected (known-type-p expected)) (hole sexp expected))
-                         (t (error "A hole needs a known type: ~a" sexp)))))))
+    (symbol (parse-symbol-term sexp env expected))
     (cons (case (first sexp)
             (seq (let ((type (if (and expected (seq-type-p expected) (known-type-p expected))
                                  expected (seq-of :int))))
@@ -306,26 +309,26 @@ of a numeric literal and the parameter types of a lambda."
             (lambda (parse-lambda-term sexp env expected))
             (t (parse-application sexp env expected))))))
 
+(defun try-parse-opdef (name def written n env expected)
+  (multiple-value-bind (d-args d-res) (freshen-def-types (opdef-args def) (opdef-res def))
+    (let ((bindings (and expected
+                         (let ((b (match-partial d-res expected nil)))
+                           (if (eq b :fail) (error "result type mismatch") b))))
+          (args (make-list n)))
+      (dolist (deferred '(nil t))
+        (loop for w in written for pattern in d-args for k from 0
+              when (eq deferred (and (deferred-argument-p w) t)) do
+                (let ((arg (parse-term w env (partial-substitute pattern bindings))))
+                  (setf bindings (match-type pattern (term-type arg) bindings))
+                  (if (eq bindings :fail) (error "argument type mismatch"))
+                  (setf (nth k args) arg))))
+      (app-op (find-op name (mapcar #'term-type args)) args))))
+
 (defun parse-application (sexp env expected)
   (let* ((name (first sexp)) (written (rest sexp)) (n (length written)) (failures '())
          (defs (or (gethash name (kernel-opdefs *kernel*)) (error "Unknown operator ~a in ~s" name sexp))))
     (dolist (def (remove n defs :test-not #'= :key (lambda (d) (length (opdef-args d)))))
-      (handler-case
-          (multiple-value-bind (d-args d-res) (freshen-def-types (opdef-args def) (opdef-res def))
-            (let ((bindings (and expected
-                                 (let ((b (match-partial d-res expected nil)))
-                                   (if (eq b :fail) (error "result type mismatch") b))))
-                  (args (make-list n)))
-              ;; arguments whose type can be read off them first, then the deferred ones
-              (dolist (deferred '(nil t))
-                (loop for w in written for pattern in d-args for k from 0
-                      when (eq deferred (and (deferred-argument-p w) t))
-                        do (let ((arg (parse-term w env (partial-substitute pattern bindings))))
-                             (setf bindings (match-type pattern (term-type arg) bindings))
-                             (if (eq bindings :fail) (error "argument type mismatch"))
-                             (setf (nth k args) arg))))
-              (return-from parse-application
-                (app-op (find-op name (mapcar #'term-type args)) args))))
+      (handler-case (return-from parse-application (try-parse-opdef name def written n env expected))
         (error (e) (push e failures))))
     (error "Cannot type ~s~@[: ~a~]" sexp (first failures))))
 

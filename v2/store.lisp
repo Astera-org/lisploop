@@ -336,6 +336,11 @@ or NIL immediately when canonical key palettes or class histograms diverge."
               (mark-aut-cycles aut nh cls pruned)
               (push v reps)))))))
 
+(defun orbit-branch-cands (n nh cod-init cod-rels k cls orbit-prune ledger)
+  (if orbit-prune
+      (target-orbit-reps n nh cod-init cod-rels k cls ledger)
+      (loop for v below n when (= (svref nh v) cls) collect v)))
+
 (defun find-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
                        &key (max-backtracks 4096) (orbit-prune t) (ledger (make-ledger)))
   "Find an attribute- and relation-preserving bijection (:row COD-SPACE) on DOM-SPACE via 1-WL
@@ -366,16 +371,13 @@ colour refinement, certified McKay target-orbit pruning, and smallest-orbit back
                            (let ((cand (discrete-bijection n k ng nh)))
                              (return-from dfs
                                (and (verify-space-map n cand dom-init cod-init dom-rels cod-rels ledger) cand))))
-                         (let ((u (position cls ng))
-                               (cands (if orbit-prune
-                                          (target-orbit-reps n nh cod-init cod-rels k cls ledger)
-                                          (loop for v below n when (= (svref nh v) cls) collect v))))
-                           (dolist (v cands)
+                         (let ((u (position cls ng)))
+                           (dolist (v (orbit-branch-cands n nh cod-init cod-rels k cls orbit-prune ledger))
                              (incf indiv)
                              (let ((cg1 (copy-seq ng)) (ch1 (copy-seq nh)))
                                (setf (svref cg1 u) k (svref ch1 v) k)
                                (let ((hit (dfs cg1 ch1 (1+ k))))
-                                 (when (or hit cutoff) (return hit)))
+                                  (if (or hit cutoff) (return hit)))
                                (when (> (incf back) max-backtracks)
                                  (setf cutoff t) (return nil)))))))))
             (let ((perm (dfs cg0 ch0 kg0)))
@@ -520,39 +522,32 @@ more is kept aside and entered when the enumeration reaches its size."
 
 ;;; --- evaluation by column ---
 
+(defun eval-strict-cell (fn arity columns r)
+  (declare (type function fn) (type fixnum arity r))
+  (case arity
+    (1 (let ((x (svref (first columns) r))) (if (status-p x) x (funcall fn x))))
+    (2 (let ((x (svref (first columns) r)) (y (svref (second columns) r)))
+         (cond ((status-p x) x) ((status-p y) y) (t (funcall fn x y)))))
+    (3 (let ((x (svref (first columns) r)) (y (svref (second columns) r)) (z (svref (third columns) r)))
+         (cond ((status-p x) x) ((status-p y) y) ((status-p z) z) (t (funcall fn x y z)))))
+    (t (let ((cells (mapcar (lambda (c) (svref c r)) columns)))
+         (or (find-if #'status-p cells) (apply fn cells))))))
+
 (defun apply-op-column (op columns buffer n)
   "Apply OP down the argument COLUMNS into BUFFER. Returns the hash of the result, whether any
 cell is a value, and the work spent beyond one unit per row."
   (declare (type simple-vector buffer) (type fixnum n))
-  (let ((fn (op-fn op)) (h +hash-seed+) (any nil) (*spent* 0) (*fuel* 0))
-    (declare (type function fn) (type fixnum h))
-    (macrolet ((cell-loop (form)
-                 `(dotimes (r n)
-                    ;; each cell has its own fuel (section 7.1): one that exceeds it is out of fuel
-                    (setf *fuel* (+ *spent* *cell-fuel*))
-                    (let ((v ,form))
-                      (unless (status-p v) (setf any t))
-                      (setf (svref buffer r) v
-                            h (hash-mix h (cell-hash v)))))))
-      (if (op-strict op)
-          (case (op-arity op)
-            (1 (let ((a (first columns)))
-                 (declare (type simple-vector a))
-                 (cell-loop (let ((x (svref a r))) (if (status-p x) x (funcall fn x))))))
-            (2 (let ((a (first columns)) (b (second columns)))
-                 (declare (type simple-vector a b))
-                 (cell-loop (let ((x (svref a r)) (y (svref b r)))
-                              (cond ((status-p x) x) ((status-p y) y) (t (funcall fn x y)))))))
-            (3 (let ((a (first columns)) (b (second columns)) (c (third columns)))
-                 (declare (type simple-vector a b c))
-                 (cell-loop (let ((x (svref a r)) (y (svref b r)) (z (svref c r)))
-                              (cond ((status-p x) x) ((status-p y) y) ((status-p z) z)
-                                    (t (funcall fn x y z)))))))
-            ;; any other number of arguments, none included
-            (t (cell-loop (let ((cells (mapcar (lambda (c) (svref c r)) columns)))
-                            (or (find-if #'status-p cells) (apply fn cells))))))
-          (cell-loop (apply fn (mapcar (lambda (c) (svref c r)) columns)))))
-    (values h any *spent*)))
+  (let ((fn (op-fn op)) (strict (op-strict op)) (arity (op-arity op))
+        (h +hash-seed+) (any nil) (*spent* 0) (*fuel* 0))
+    (declare (type function fn) (type fixnum h arity))
+    (dotimes (r n (values h any *spent*))
+      ;; each cell has its own fuel (section 7.1): one that exceeds it is out of fuel
+      (setf *fuel* (+ *spent* *cell-fuel*))
+      (let ((v (if strict
+                   (eval-strict-cell fn arity columns r)
+                   (apply fn (mapcar (lambda (c) (svref c r)) columns)))))
+        (unless (status-p v) (setf any t))
+        (setf (svref buffer r) v h (hash-mix h (cell-hash v)))))))
 
 ;;; --- enumeration, by size, of terms over classes ---
 ;;;
@@ -763,33 +758,33 @@ at the mean cost of its operator so far (CELL-COST)."
         (open-cursor-block cursor (list vectors (make-array (length vectors) :initial-element 0)
                                         (map 'simple-vector #'length vectors))))))
 
+(defun begin-cursor-op (bank cursor op)
+  (setf (cursor-op cursor) op
+        (cursor-splits cursor)
+        (level-splits (bank-levels bank) (- (cursor-size cursor) (price (op-name op))) (op-arity op))))
+
+(defun step-raw-cursor-op (bank cursor entry)
+  (cond ((cursor-rank cursor)
+         (destructuring-bind (op start put-off) entry
+           (when (plusp (getf put-off (cursor-rank cursor) 0))
+             (setf (cursor-count cursor) start)
+             (begin-cursor-op bank cursor op))))
+        ((and (bank-skip-op bank) (not (cursor-every cursor))
+              (funcall (bank-skip-op bank) entry (cursor-size cursor)))
+         (incf (bank-skipped bank)))
+        (t (push (list entry (cursor-count cursor) '()) (cursor-seen cursor))
+           (begin-cursor-op bank cursor entry))))
+
 (defun raw-next-candidate (bank cursor)
   "The next candidate of the cursor's size as an operator and a list of argument classes, or
 nil when the size is exhausted. The third value is the candidate's place among those of its pass:
 the same candidate has the same place in every pass of its level."
-  (flet ((begin (op)
-           (setf (cursor-op cursor) op
-                 (cursor-splits cursor)
-                 (level-splits (bank-levels bank)
-                               (- (cursor-size cursor) (price (op-name op)))
-                               (op-arity op)))))
-    (loop
-      (cond ((cursor-vectors cursor) (return (advance-cursor-odometer cursor)))
-            ((cursor-blocks cursor) (open-cursor-block cursor (pop (cursor-blocks cursor))))
-            ((cursor-splits cursor) (open-cursor-split bank cursor (pop (cursor-splits cursor))))
-            ((cursor-ops cursor)
-             (let ((op (pop (cursor-ops cursor))))
-               (cond ((cursor-rank cursor)
-                      (destructuring-bind (op start put-off) op
-                        (when (plusp (getf put-off (cursor-rank cursor) 0))
-                          (setf (cursor-count cursor) start)
-                          (begin op))))
-                     ((and (bank-skip-op bank) (not (cursor-every cursor))
-                           (funcall (bank-skip-op bank) op (cursor-size cursor)))
-                      (incf (bank-skipped bank)))
-                     (t (push (list op (cursor-count cursor) '()) (cursor-seen cursor))
-                        (begin op)))))
-            (t (return nil))))))
+  (loop
+    (cond ((cursor-vectors cursor) (return (advance-cursor-odometer cursor)))
+          ((cursor-blocks cursor) (open-cursor-block cursor (pop (cursor-blocks cursor))))
+          ((cursor-splits cursor) (open-cursor-split bank cursor (pop (cursor-splits cursor))))
+          ((cursor-ops cursor) (step-raw-cursor-op bank cursor (pop (cursor-ops cursor))))
+          (t (return nil)))))
 
 (defun next-candidate (bank cursor)
   (if (and *kw-next-candidate-fn* (not (eq cursor (bank-cursor bank))))
@@ -1003,24 +998,21 @@ list of the values in the order of their numbers."
         ((fuel-out-p cell) :fuel-out)
         (t :none)))
 
-(defun cell-status-code (cell)
-  (cond ((not (status-p cell)) 0) ((fault-p cell) 1) ((fuel-out-p cell) 2) (t 3)))
-
-(defun trial-target-key (target)
-  (etypecase target
-    (op (list :op (op-name target) (op-args target)))
-    (term (list :term (term->sexp target)))
-    (fnval (list :fn (fnval-name target)))
-    (function :oracle)))
-
 (defun record-trial (target space leaves outcomes fault-kinds spent total-spent)
   (declare (ignore leaves fault-kinds spent))
   (let* ((vec (kernel-trials *kernel*)) (id (length vec))
          (n (space-n space)) (cap (min 64 n))
-         (prev (if (= cap n) outcomes (subseq outcomes 0 cap))))
+         (prev (if (= cap n) outcomes (subseq outcomes 0 cap)))
+         (tkey (etypecase target
+                 (op (list :op (op-name target) (op-args target)))
+                 (term (list :term (term->sexp target)))
+                 (fnval (list :fn (fnval-name target)))
+                 (function :oracle)))
+         (fcodes (map 'simple-vector
+                      (lambda (c) (cond ((not (status-p c)) 0) ((fault-p c) 1) ((fuel-out-p c) 2) (t 3)))
+                      prev)))
     (vector-push-extend
-     (make-trial-record :id id :target (trial-target-key target) :rows n
-                        :outcomes prev :fault-codes (map 'simple-vector #'cell-status-code prev)
+     (make-trial-record :id id :target tkey :rows n :outcomes prev :fault-codes fcodes
                         :total-spent total-spent :defined (count-if-not #'status-p outcomes))
      vec)
     id))
@@ -1166,35 +1158,27 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                   collect (cons nm (map 'simple-vector (lambda (r) (cdr (assoc nm r))) rows)))
             rows)))
 
-(defun design-symmetry-space (v0 v1 pool)
-  (let ((a '()) (b '()) (sw '()) (dm '()) (idx 0) (vvec (coerce pool 'simple-vector)))
-    (dotimes (i (length vvec))
-      (push (svref vvec i) a) (push (svref vvec i) b) (push idx sw) (push t dm) (incf idx))
-    (dotimes (i (length vvec))
-      (loop for j from (1+ i) below (length vvec) do
-        (push (svref vvec i) a) (push (svref vvec j) b) (push (1+ idx) sw) (push nil dm)
-        (push (svref vvec j) a) (push (svref vvec i) b) (push idx sw) (push nil dm)
-        (incf idx 2)))
-    (values (make-space idx :name :symmetry-exp)
-            (list (cons (term-head v0) (coerce (nreverse a) 'simple-vector))
-                  (cons (term-head v1) (coerce (nreverse b) 'simple-vector)))
-            (coerce (nreverse sw) 'simple-vector)
-            (coerce (nreverse dm) 'simple-vector))))
+(defun pack-orbit-symmetry-space (variables orbits)
+  (let ((rows '()) (sw '()) (dm '()) (idx 0))
+    (dolist (orb orbits)
+      (cond ((null (cdr orb))
+             (push (first orb) rows) (push idx sw) (push t dm) (incf idx))
+            (t (push (first orb) rows) (push (1+ idx) sw) (push nil dm)
+               (push (second orb) rows) (push idx sw) (push nil dm) (incf idx 2))))
+    (let ((rvec (nreverse rows)))
+      (values (make-space idx :name :symmetry-exp)
+              (loop for v in variables for k from 0
+                    collect (cons (term-head v) (map 'simple-vector (lambda (r) (nth k r)) rvec)))
+              (coerce (nreverse sw) 'simple-vector)
+              (coerce (nreverse dm) 'simple-vector)))))
 
-(defun design-unary-symmetry-space (v0 pool)
-  (let ((xs '()) (act '()) (dm '()) (idx 0) (vvec (coerce pool 'simple-vector)))
-    (dotimes (i (length vvec))
-      (let* ((x (svref vvec i))
-             (rx (if (simple-vector-p x) (reverse x) x)))
-        (cond ((cell= x rx)
-               (push x xs) (push idx act) (push t dm) (incf idx))
-              (t (push x xs) (push (1+ idx) act) (push nil dm)
-                 (push rx xs) (push idx act) (push nil dm)
-                 (incf idx 2)))))
-    (values (make-space idx :name :symmetry-exp)
-            (list (cons (term-head v0) (coerce (nreverse xs) 'simple-vector)))
-            (coerce (nreverse act) 'simple-vector)
-            (coerce (nreverse dm) 'simple-vector))))
+(defun symmetry-pool-orbits (unary-p pool)
+  (if unary-p
+      (loop for x in pool for rx = (if (simple-vector-p x) (reverse x) x)
+            collect (if (cell= x rx) (list (list x)) (list (list x) (list rx))))
+      (append (mapcar (lambda (x) (list (list x x))) pool)
+              (loop for (x . rest) on pool
+                    append (mapcar (lambda (y) (list (list x y) (list y x))) rest)))))
 
 (defun design-experiment-space (variables count &key (mode :domain) like (seed 20261126)
                                                   (max-len 6) (vary-index 0) fixed-env)
@@ -1206,9 +1190,7 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
             (raw (or (and (finite-domain-size tp) (<= (finite-domain-size tp) 16) (type-values tp))
                      (append sentinels (loop repeat (max 6 count) collect (made-up-value tp state nil (min 4 max-len))))))
             (pool (remove-duplicates raw :test #'cell=)))
-       (if (null (cdr variables))
-           (design-unary-symmetry-space (first variables) pool)
-           (design-symmetry-space (first variables) (second variables) pool))))
+       (pack-orbit-symmetry-space variables (symmetry-pool-orbits (null (cdr variables)) pool))))
     (:vary-one
      (let* ((base (or fixed-env (first (made-up-rows variables 1 :like like :seed seed :max-len max-len))))
             (target-v (nth vary-index variables))
@@ -1382,19 +1364,16 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
           when (funcall match (svref short s) x) do (setf (svref left s) j) (incf s))
     (and (= s k) left)))
 
-(defun right-monotone-positions (short long match every-way left)
-  (if (not every-way)
-      left
-      (let ((m (1- (length long))))
-        (reverse (map 'simple-vector (lambda (x) (- m x))
-                      (left-monotone-positions (reverse short) (reverse long) match))))))
-
 (defun monotone-subseq-fiber (short long &optional (match #'cell=) (every-way t))
   "Propagate monotone order bounds [L[s] .. R[s]] for SHORT in LONG under MATCH, returning
 (VALUES POS-TERNARY-VEC SUBSEQ-INDEX-FIBER)."
   (let ((left (left-monotone-positions short long match)) (k (length short)))
     (unless left (return-from monotone-subseq-fiber (values nil nil)))
-    (let* ((right (right-monotone-positions short long match every-way left))
+    (let* ((m (1- (length long)))
+           (right (if every-way
+                      (reverse (map 'simple-vector (lambda (x) (- m x))
+                                    (left-monotone-positions (reverse short) (reverse long) match)))
+                      left))
            (out (make-array (length long) :initial-element nil))
            (ivs (map 'simple-vector #'cons left right))
            (cands (map 'simple-vector
