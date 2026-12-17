@@ -124,9 +124,34 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
         (values orig-types orig-ret)
         (values types ret))))
 
+(defun entry-simp-key (program params types)
+  "Canonical (PRINCIPAL-SIG . SIMPNF-SEXP) key of PROGRAM after head-indexed P5 SIMP-NORMALIZE."
+  (let* ((norm (simp-normalize program))
+         (pvars (mapcar #'var params types))
+         (ret (term-type norm)))
+    (when (and (every #'ground-type-p types) (ground-type-p ret))
+      (multiple-value-setq (types ret) (infer-principal-from-term norm pvars types ret)))
+    (let* ((subst (loop for pv in pvars for k from 0
+                        collect (cons pv (var (intern (format nil "%SP~d" k) '#:lisploop2) (term-type pv)))))
+           (canon (canonical-term (substitute-free norm subst) 0)))
+      (values (cons (cons ret types) (term->sexp canon)) norm))))
+
+(defun simp-redundant-entry-p (entry)
+  "True when candidate ENTRY's body collapses under SIMP-NORMALIZE to a bare leaf or duplicates an
+already-admitted in-scope *LIBRARY* entry's SIMPNF (§6.2 P5, §6.4 #4)."
+  (let* ((params (mapcar #'first (entry-params entry)))
+         (types (mapcar #'second (entry-params entry)))
+         (*rigid-type-vars* (type-variables (cons (entry-returns entry) types)))
+         (prog (ignore-errors (parse-term (entry-program entry) (mapcar #'cons params types) (entry-returns entry)))))
+    (when prog
+      (multiple-value-bind (skey norm) (entry-simp-key prog params types)
+        (or (member (term-kind norm) '(:var :const))
+            (let ((hit (gethash skey (kernel-simp-bodies *kernel*))))
+              (and hit (not (eq hit (entry-name entry))) (member hit *library* :test #'eq) t)))))))
+
 (defun define-entry (entry)
-  "Enter ENTRY's function in *LIBRARY* with dual representation and principal rank-1 polymorphic
-types (docs/coarsening_physics_and_biology.md §§4.2, 4.4; docs/information_routing_and_experimentation.md §6.5)."
+  "Enter ENTRY's function in *LIBRARY* with dual representation, P5 SIMPNF body normalization,
+and principal rank-1 polymorphic types (docs/information_routing_and_experimentation.md §6.2 P1/P5, §6.5)."
   (let* ((params (mapcar #'first (entry-params entry)))
          (orig-types (mapcar #'second (entry-params entry)))
          (orig-ret (entry-returns entry))
@@ -134,6 +159,12 @@ types (docs/coarsening_physics_and_biology.md §§4.2, 4.4; docs/information_rou
          (types orig-types) (ret orig-ret))
     (when (and ground-p (null (entry-seed-types entry)))
       (setf (entry-seed-types entry) (cons orig-ret orig-types)))
+    (when (plusp (hash-table-count (kernel-simp-rules *kernel*)))
+      (let* ((*rigid-type-vars* (type-variables (cons orig-ret orig-types)))
+             (parsed (ignore-errors (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
+             (norm (and parsed (simp-normalize parsed))))
+        (when (and norm (not (eq norm parsed)))
+          (setf (entry-program entry) (term->sexp norm)))))
     (when ground-p
       (let ((base-prog (parse-term (entry-program entry) (mapcar #'cons params orig-types) orig-ret)))
         (multiple-value-setq (types ret)
@@ -151,6 +182,7 @@ types (docs/coarsening_physics_and_biology.md §§4.2, 4.4; docs/information_rou
             (entry-guard-fn entry) (compile-entry-guard-sexp (entry-guard entry))
             (entry-deps entry) (captured-library-names requires)
             (entry-definition entry) def
+            (gethash (entry-simp-key program params types) (kernel-simp-bodies *kernel*)) (entry-name entry)
             (gethash (entry-name entry) (kernel-library-entries *kernel*)) entry
             *library* (append (remove (entry-name entry) *library*) (list (entry-name entry))))
       (entry-name entry))))

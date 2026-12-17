@@ -58,32 +58,39 @@ Returns the space and an alist from variable name to column. The first variable 
        (not (term-holes lhs)) (not (term-holes rhs))
        (= (length variables) (length (remove-duplicates variables :key #'term-head)))))
 
-(defun certify-equation (lhs rhs &key faults)
-  "Check the equation LHS = RHS on every assignment of its variables, which must have finite
-types. Returns :CERTIFIED, or :REFUTED with a counterexample as an alist from variable name to
-value, or :UNDECIDED with an assignment on which a side ran out of fuel: two computations that
-were both cut off are equal as cells, and that is not a proof that they are equal; and one that
-was cut off, beside one that was not, refutes nothing. This is the
-one proof rule: exhaustion of a finite domain (v1/laws.lisp, finite-field certification).
-When the programs lack a common finite input context or result type, return :UNDECIDED."
+(defun row-assignment (leaves r)
+  (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves))
+
+(defun check-equation-rows (n leaves gcol a b)
+  (let ((checked 0) (cut nil))
+    (dotimes (r n (cond (cut (values :undecided (row-assignment leaves cut)))
+                        ((and gcol (zerop checked)) :undecided)
+                        (t :certified)))
+      (let ((gv (if gcol (svref gcol r) t)))
+        (cond ((fuel-out-p gv) (setf cut (or cut r)))
+              ((not (eq gv t)))
+              ((or (fuel-out-p (svref a r)) (fuel-out-p (svref b r)))
+               (incf checked) (setf cut (or cut r)))
+              ((not (cell= (svref a r) (svref b r)))
+               (return (values :refuted (row-assignment leaves r))))
+              (t (incf checked)))))))
+
+(defun certify-equation (lhs rhs &key faults guard)
+  "Check the equation LHS = RHS on every assignment of its variables (restricted to rows where
+Boolean GUARD is T when given), which must have finite types."
   (let ((variables (equation-variables lhs rhs)))
     (unless (and (equation-context-p lhs rhs variables)
                  (binder-free-p lhs) (binder-free-p rhs)
+                 (or (null guard) (and (eq :bool (term-type guard)) (binder-free-p guard)
+                                       (not (term-holes guard)) (subsetp (term-variables guard) variables)))
                  (every (lambda (v) (finite-domain-size (term-type v))) variables))
       (return-from certify-equation :undecided))
     (multiple-value-bind (space leaves) (exhaustive-space variables :faults faults)
-      (let* ((memo (make-hash-table :test 'eq))
-             (a (term-column lhs space leaves memo))
-             (b (term-column rhs space leaves memo)))
-        (flet ((assignment (r) (loop for (name . column) in leaves collect (cons name (svref column r)))))
-          (let ((cut-off (position-if #'fuel-out-p a)))
-            (dotimes (r (space-n space) (if (or cut-off (find-if #'fuel-out-p b))
-                                            (values :undecided
-                                                    (assignment (or cut-off (position-if #'fuel-out-p b))))
-                                            :certified))
-              (unless (or (fuel-out-p (svref a r)) (fuel-out-p (svref b r))
-                          (cell= (svref a r) (svref b r)))
-                (return (values :refuted (assignment r)))))))))))
+      (let ((memo (make-hash-table :test 'eq)))
+        (check-equation-rows (space-n space) leaves
+                             (and guard (term-column guard space leaves memo))
+                             (term-column lhs space leaves memo)
+                             (term-column rhs space leaves memo))))))
 
 ;;; --- an order on terms, and rewriting by laws ---
 
@@ -145,171 +152,137 @@ from variable to term, or :FAIL."
               :fail))
     (t (if (eq pattern term) bindings :fail))))
 
-(defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed))))
-  "The equation LHS = RHS, with RHS the earlier side under TERM<."
-  lhs rhs grade
+(declaim (ftype function current-law-p law-fault-closed certify-law attest binder-free-p))
+
+(defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed) guard)))
+  "The equation LHS = RHS (optionally conditioned on GUARD = T), with RHS the earlier side under TERM<."
+  lhs rhs grade guard
   certificate)  ; set by CERTIFY-LAW (evidence.lisp)
 
+(defun law-statement (law)
+  (if (law-guard law) (list (law-lhs law) (law-rhs law) (law-guard law)) (list (law-lhs law) (law-rhs law))))
+
 (defmethod print-object ((law law) stream)
-  (format stream "~a = ~a" (law-lhs law) (law-rhs law)))
+  (format stream "~@[~a => ~]~a = ~a" (law-guard law) (law-lhs law) (law-rhs law)))
 
 ;;; A rule keeps the law it came from, so that its proof can be asked again where the rule is used
-;;; (docs/v2_integration_audit.md on branch weekend-astra, defect C: a law seen on sampled rows rewrote
-;;; (try (mod a (* a b)) b) to (mod a (* a b)), and 113 recorded programs stopped fitting).
-(defstruct (rewrite-rule (:constructor rewrite-rule (law from to))) law from to)
+;;; (docs/v2_integration_audit.md on branch weekend-astra, defect C).
+(defstruct (rewrite-rule (:constructor rewrite-rule (law from to &optional guard))) law from to guard)
 
 (defun law-rules (law)
-  "The directions in which LAW may rewrite: from a side to the other when the other side has no
-variable that the first lacks. Only a law with a current certificate gives any: an observed or
-tested collision is exact on its own rows and proposes nothing for all inputs (plan section 5.5)."
+  "The directions in which LAW may rewrite: from a side to the other when the other side and any
+guard have no variable that the first lacks. Only a law with a current certificate gives any."
   (unless (current-law-p law) (return-from law-rules nil))
-  (let ((l (law-lhs law)) (r (law-rhs law)))
-    (append (when (subsetp (term-variables r) (term-variables l)) (list (rewrite-rule law l r)))
-            (when (and (eq :app (term-kind r)) (subsetp (term-variables l) (term-variables r)))
-              (list (rewrite-rule law r l))))))
+  (let* ((l (law-lhs law)) (r (law-rhs law)) (g (law-guard law))
+         (gvs (and g (term-variables g))))
+    (append (when (subsetp (union (term-variables r) gvs) (term-variables l))
+              (list (rewrite-rule law l r g)))
+            (when (and (eq :app (term-kind r)) (subsetp (union (term-variables l) gvs) (term-variables r)))
+              (list (rewrite-rule law r l g))))))
 
 (defun safe-law-instance-p (law bindings)
   "True when LAW's proof covers putting the terms of BINDINGS for its variables."
-  ;; A proof over values alone does not justify (try (/ x 0) y) -> (/ x 0).
-  ;; In that case only actual value leaves may be substituted.
   (and (current-law-p law)
        (or (law-fault-closed law)
            (every (lambda (b) (member (term-kind (cdr b)) '(:const :var))) bindings))))
 
 (defun rule-statement-p (rule)
-  ;; An existing LAW can be edited and certified again. A cached
-  ;; rule still names the original terms, in either orientation.
   (let ((law (rewrite-rule-law rule)) (a (rewrite-rule-from rule)) (b (rewrite-rule-to rule)))
-    (or (and (eq a (law-lhs law)) (eq b (law-rhs law)))
-        (and (eq b (law-lhs law)) (eq a (law-rhs law))))))
+    (and (eq (rewrite-rule-guard rule) (law-guard law))
+         (or (and (eq a (law-lhs law)) (eq b (law-rhs law)))
+             (and (eq b (law-lhs law)) (eq a (law-rhs law)))))))
 
-(defun rewrite-at-root (term rules)
+;;; --- P5: Head-indexed O(1) rewrite dispatch & subspace-guarded conditional simp (§6.2 P5, §6.4) ---
+
+(defun rule-head-key (rule)
+  (let ((from (rewrite-rule-from rule)))
+    (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+
+(defun index-rewrite-rules (rules &optional (table (make-hash-table :test 'eq)))
+  (dolist (r rules table)
+    (let ((k (rule-head-key r)))
+      (pushnew r (gethash k table) :test #'equalp))))
+
+(defun candidate-rules-for-term (term rules)
+  (if (hash-table-p rules)
+      (append (and (eq :app (term-kind term)) (gethash (op-name (term-head term)) rules))
+              (gethash :any rules))
+      rules))
+
+(defun rule-guard-holds-p (rule bindings space leaves guard-cache)
+  (let ((g (rewrite-rule-guard rule)))
+    (when (null g) (return-from rule-guard-holds-p t))
+    (when (or (null space) (null leaves)) (return-from rule-guard-holds-p nil))
+    (let* ((inst (substitute-term g bindings))
+           (cached (and guard-cache (gethash inst guard-cache :unset))))
+      (if (not (eq cached :unset))
+          cached
+          (let* ((col (term-column inst space leaves))
+                 (ok (and (plusp (length col)) (every (lambda (v) (eq v t)) col))))
+            (if guard-cache (setf (gethash inst guard-cache) ok))
+            ok)))))
+
+(defun rewrite-at-root (term rules &optional space leaves guard-cache)
   "A term earlier than TERM that one instance of a rule gives at the root, or nil."
-  (loop for rule in rules
+  (loop for rule in (candidate-rules-for-term term rules)
         for b = (match-pattern (rewrite-rule-from rule) term nil)
         when (and (not (eq b :fail)) (rule-statement-p rule)
-                  (safe-law-instance-p (rewrite-rule-law rule) b))
+                  (safe-law-instance-p (rewrite-rule-law rule) b)
+                  (rule-guard-holds-p rule b space leaves guard-cache))
           do (let ((new (substitute-term (rewrite-rule-to rule) b)))
                (if (term< new term) (return new)))))
 
-(defun rewrite-step (term rules)
+(defun rewrite-step (term rules &optional space leaves guard-cache)
   "A term earlier than TERM reached by one instance of a rule, at the root or inside, or nil."
-  (or (rewrite-at-root term rules)
+  (or (rewrite-at-root term rules space leaves guard-cache)
       (and (eq :app (term-kind term))
            (loop for arg in (term-args term) for k from 0
-                 do (let ((new (rewrite-step arg rules)))
+                 do (let ((new (rewrite-step arg rules space leaves guard-cache)))
                       (when new
                         (return (app-op-retyped
                                  (term-head term)
                                  (append (subseq (term-args term) 0 k) (list new)
                                          (nthcdr (1+ k) (term-args term)))))))))))
 
-(defun normalize-by-rules (term rules)
-  (loop for new = (rewrite-step term rules) while new do (setf term new) finally (return term)))
+(defun normalize-by-rules (term rules &key space leaves)
+  (let ((gcache (and space leaves (make-hash-table :test 'eq))))
+    (loop for new = (rewrite-step term rules space leaves gcache) while new
+          do (setf term new) finally (return term))))
 
-;;; --- collecting laws during enumeration ---
+(defun register-simp-law (law)
+  "Certify LAW (if uncertified) and index its active rewrite directions in KERNEL-SIMP-RULES."
+  (unless (current-law-p law) (certify-law law))
+  (let ((rules (law-rules law)))
+    (when rules (index-rewrite-rules rules (kernel-simp-rules *kernel*)))
+    rules))
 
-(defstruct (law-book (:constructor %make-law-book))
-  "The laws that enumeration of a bank has found. Every collision is counted. A collision is
-kept as a law unless it follows from the laws already kept (FOLLOWS-P): such a collision is an
-instance of what is known. (That a kept law rewrites the later side is not enough. On GF(3),
-x1 + x1 + x1 = x0 + x0 + x0 has a later side that associativity rewrites, and it follows from no
-law about one variable: of the 708 collisions that the weaker test dropped at four leaves, 14
-did not follow from the laws kept.)"
-  bank grade
-  (laws (make-array 64 :adjustable t :fill-pointer 0))
-  (rules '())
-  (loose '())                   ; the kept laws that give no rewrite rule: neither side has every
-                                ; variable of the other, as in x1 + x1 + x1 = x0 + x0 + x0
-  table                         ; when every collision is kept: the colliding term -> the class's term
-  (collisions 0) (instances 0))
+(defun simp-normalize (term &key space leaves)
+  "Normalize TERM in O(1) per node head against KERNEL-SIMP-RULES (and SPACE columns when guarded)."
+  (let ((tbl (kernel-simp-rules *kernel*)))
+    (if (zerop (hash-table-count tbl))
+        term
+        (normalize-by-rules term tbl :space space :leaves leaves))))
 
 (defun small-finite-equation-p (lhs rhs &optional faults)
   "True when LHS = RHS can be checked by exhaustion on at most 65,536 assignments."
-  ;; A proof must never allocate an unbounded Cartesian product. The bound is a hand-set number.
   (and (equal (term-type lhs) (term-type rhs))
        (binder-free-p lhs) (binder-free-p rhs) (not (term-holes lhs)) (not (term-holes rhs))
        (loop with n = 1 for v in (union (term-variables lhs) (term-variables rhs))
              for k = (finite-domain-size (term-type v))
              always (and k (<= (setf n (* n (+ k (if faults 1 0)))) 65536)))))
 
-(defun keep-collision (book a b)
-  "Keep the collision of A and B in BOOK as a law, and as rules when it can be certified."
-  (let ((law (if (term< a b) (make-law b a) (make-law a b))))
-    (vector-push-extend law (law-book-laws book))
-    ;; A requested grade or a space's name is never itself a proof. Recheck the
-    ;; normalized sides, including their definedness, on the actual finite domain.
-    (when (and (or (eq (law-book-grade book) :certified)
-                   (eq (space-name (bank-space (law-book-bank book))) :exhaustive))
-               (small-finite-equation-p a b)
-               (eq :certified (certify-law law)))
-      (let ((rules (law-rules law)))
-        (if rules
-            (setf (law-book-rules book) (append (law-book-rules book) rules))
-            (push law (law-book-loose book)))))))
+;;; --- Experiment-backed definedness check (retiring probe.lisp; §4.2 #2) ---
 
-(defun collect-laws (bank &key (grade :observed) every)
-  "Record the laws that further enumeration of BANK finds. Returns the law book. With EVERY, each
-collision is also kept in a table from the colliding term to the smallest term of its class."
-  (let ((book (%make-law-book :bank bank :grade grade
-                              :table (and every (make-hash-table :test 'eq)))))
-    (setf (bank-on-collision bank)
-          (lambda (class op args)
-            (incf (law-book-collisions book))
-            (let* ((new (app-op op (mapcar #'cls-term args)))
-                   (rep (cls-term class))
-                   (later (if (term< rep new) new rep))
-                   (earlier (if (eq later new) rep new)))
-              (when every (setf (gethash new (law-book-table book)) rep))
-              (multiple-value-bind (follows a b) (follows-p later earlier book)
-                (if follows
-                    (incf (law-book-instances book))
-                    ;; The law is kept between the two normal forms, the later one first. No
-                    ;; older rule rewrites a normal form, so the rule that this law gives is
-                    ;; the one that applies to its later side. Kept as the collision stood, a
-                    ;; law could be shut out by an older rule that rewrote its later side to
-                    ;; some third term, and would then give nothing.
-                    (keep-collision book a b))))
-            nil))
-    book))
-
-(defun instance-of-law-p (law a b)
-  "True when the equation A = B is LAW with terms put for its variables, either way round."
-  (flet ((matches (x y)
-           (let ((bindings (match-pattern (law-lhs law) x nil)))
-             (let ((all (match-pattern (law-rhs law) y bindings)))
-               (and (not (eq all :fail)) (safe-law-instance-p law all))))))
-    (or (matches a b) (matches b a))))
-
-(defun follows-p (lhs rhs book)
-  "True when the laws kept in BOOK give LHS = RHS: their rewrite rules take the two sides to one
-term, or to the two sides of a kept law that gives no rule. Returns also the two normal forms."
-  (let* ((rules (law-book-rules book))
-         (a (normalize-by-rules lhs rules)) (b (normalize-by-rules rhs rules)))
-    (values (or (eq a b)
-                (and (some (lambda (law) (instance-of-law-p law a b)) (law-book-loose book)) t))
-            a b)))
-
-(defun normal-form (term table)
-  "TERM rewritten bottom-up by the collisions kept in TABLE, using nothing else. Each argument is
-first replaced by its normal form; the resulting term is then either the smallest term of a class,
-or a term that enumeration built and found to collide, and the table gives the class's term.
-Every collision is one equation, so two terms with one normal form are equal by those equations
-and the rule that equals may be replaced inside a term. No column is evaluated."
-  (if (eq :app (term-kind term))
-      (let ((rebuilt (app-op-retyped (term-head term)
-                                     (mapcar (lambda (a) (normal-form a table)) (term-args term)))))
-        (or (gethash rebuilt table) rebuilt))
-      term))
-
-(defun derivable-p (lhs rhs rules)
-  "True when the kept laws rewrite LHS and RHS to one term."
-  (eq (normalize-by-rules lhs rules) (normalize-by-rules rhs rules)))
+(defun fuzz-defined (term environments &key (fuel 200000) ledger)
+  "First environment of ENVIRONMENTS on which TERM faults or runs out of fuel via RUN-EXPERIMENT."
+  (when environments
+    (let ((vars (loop for (nm) in (first environments) collect (var nm :int))))
+      (multiple-value-bind (sp leaves) (rows->experiment-space vars environments :defined-exp)
+        (loop for env in environments for v across (run-experiment term sp leaves :fuel fuel :ledger ledger)
+              when (status-p v) return (values env v))))))
 
 ;;; --- what the store itself knows ---
 
 (defun term-class (bank term &optional (memo (make-hash-table :test 'eq)))
-  "The class of BANK that TERM falls in, found by evaluating TERM on the bank's space. Nil when
-the bank has not reached that column. This is what the store knows without any list of laws:
-two terms are equal on the space exactly when they fall in one class."
+  "The class of BANK that TERM falls in, found by evaluating TERM on the bank's space."
   (lookup bank (term-column term (bank-space bank) (bank-leaves bank) memo) (term-type term)))

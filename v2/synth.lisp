@@ -386,7 +386,9 @@ such as nested INDEX-ROUTE under narrow grammars; claim_c_audit.md §3.5, §7 De
     (emit-positive positive-int (lambda (w v) (declare (ignore v)) (incf bits w)))
     bits))
 
-(declaim (ftype function value-delta-bits two-mode-correction-bits))
+(declaim (ftype function value-delta-bits two-mode-correction-bits
+                vocabulary-vbundle vocabulary-words column-labels labels-admit-p
+                column-signature aim-at aim-view labels-reach-p))
 
 (defun seq-two-mode-bits (want have elem-type sparse-p)
   (if (/= (length want) (length have))

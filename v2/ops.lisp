@@ -369,6 +369,37 @@ length, so a search that makes no such product costs what it did."
 (defop call ((:fn (?a ?b) ?r) ?a ?b) ?r (f a b) (apply-fn f a b))
 (defop call ((:fn (?a ?b ?c) ?r) ?a ?b ?c) ?r (f a b c) (apply-fn f a b c))
 
+;;; (experiment target arg ... fuel): execute a function/oracle closure or quoted term under an
+;;; isolated sub-fuel cap billed to *SPENT*, catching inner FAULT / *FUEL-OUT* statuses and
+;;; returning (OUTCOME (STATUS-CODE SPENT)) where STATUS-CODE is 0=ok, 1=fault, 2=fuel-out, 3=other.
+;;; Type-gated over (:FN ...) / (:TERM ...) so ordinary ground banks instantiate 0 nodes (§4.1, §6.2 P2).
+(defvar *record-cell-trials* nil)
+(declaim (ftype function log-cell-trial ev term-variables term-head))
+
+(defun eval-cell-experiment (target fn args sub-fuel)
+  (let* ((rem (max 0 (- *fuel* *spent*)))
+         (cap (min rem (max 0 sub-fuel)))
+         (before *spent*)
+         (out (let ((*fuel* (+ before cap))) (apply fn args)))
+         (delta (- *spent* before))
+         (code (cond ((not (status-p out)) 0) ((fault-p out) 1) ((fuel-out-p out) 2) (t 3))))
+    (if (and (fuel-out-p out) (> sub-fuel rem))
+        *fuel-out*
+        (progn
+          (if *record-cell-trials* (log-cell-trial target args out delta))
+          (list out (list code delta))))))
+
+(defop experiment ((:fn (?a) ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (f a fuel)
+  (eval-cell-experiment f (lambda (x) (apply-fn f x)) (list a) fuel))
+
+(defop experiment ((:fn (?a ?b) ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (f a b fuel)
+  (eval-cell-experiment f (lambda (x y) (apply-fn f x y)) (list a b) fuel))
+
+(defop experiment ((:term ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (tm a fuel)
+  (declare (notinline term-head))
+  (let ((v (first (term-variables tm))))
+    (eval-cell-experiment tm (lambda (x) (ev tm (if v (list (cons (term-head v) x)) '()))) (list a) fuel)))
+
 ;;; Row-permutation-invariant feature schema and Boolean meta-connectives for Stage 3
 ;;; self-referential scope-guard synthesis on :PROBLEMS (docs/coarsening_physics_and_biology.md §4.4).
 (defparameter *guard-feature-names*

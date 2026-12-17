@@ -65,11 +65,11 @@ lapsed, has that grade, and is about the claim the solver makes now (SOLVER-STAT
          (equal (certificate-statement cert) (solver-statement solver)))))
 
 (defun current-law-p (law)
-  "True when LAW is certified for the two terms it now holds, under the definitions now in force.
+  "True when LAW is certified for the statement it now holds, under the definitions now in force.
 An observed collision is exact only on its own rows; a grade without a certificate is a stamp."
   (let ((cert (law-certificate law)))
     (and (eq (law-grade law) :certified) (licenses-elimination-p cert)
-         (equal (certificate-statement cert) (list (law-lhs law) (law-rhs law))))))
+         (equal (certificate-statement cert) (law-statement law)))))
 
 (defun law-fault-closed (law)
   "True when LAW's proof also covered substitutions that fault (CERTIFY-LAW)."
@@ -77,20 +77,19 @@ An observed collision is exact only on its own rows; a grade without a certifica
        (eq (certificate-method (law-certificate law)) :exhaustive-with-faults)))
 
 (defun certify-law (law)
-  "Check LAW on every assignment of its variables, and attach a certificate when it holds.
-Returns the verdict of CERTIFY-EQUATION, and its counterexample when the law is refuted. The
-certificate's method is :EXHAUSTIVE-WITH-FAULTS when the law also holds with a fault put for any
-variable; only then may a term that can fault be put for a variable (SAFE-LAW-INSTANCE-P)."
+  "Check LAW on every assignment of its variables (restricted to LAW-GUARD when given), and attach
+a certificate when it holds."
   (setf (law-certificate law) nil)
-  (multiple-value-bind (verdict counterexample) (certify-equation (law-lhs law) (law-rhs law))
+  (multiple-value-bind (verdict counterexample)
+      (certify-equation (law-lhs law) (law-rhs law) :guard (law-guard law))
     (cond ((eq verdict :certified)
-           (let* ((a (law-lhs law)) (b (law-rhs law))
-                  (faults (and (small-finite-equation-p a b t)
+           (let* ((a (law-lhs law)) (b (law-rhs law)) (g (law-guard law))
+                  (faults (and (null g) (small-finite-equation-p a b t)
                                (eq :certified (certify-equation a b :faults t)))))
              (setf (law-grade law) :certified
                    (law-certificate law)
-                   (attest :certified (if faults :exhaustive-with-faults :exhaustive) a b))))
-          ;; neither proved nor refuted: the law keeps the grade it had, and gets no certificate
+                   (apply #'attest :certified (if faults :exhaustive-with-faults :exhaustive)
+                          (law-statement law)))))
           ((eq verdict :undecided) (setf (law-certificate law) nil))
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict counterexample)))

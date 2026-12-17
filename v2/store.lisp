@@ -967,3 +967,199 @@ contains a lambda, evaluates row by row via RUN-TERM."
                                      (incf work (+ n extra)))
                                    out)))))))
       (values (walk term) work))))
+
+;;; --- Metered experiments and relational :TRIALS / :INSTANCES spaces (§4.1-4.2, §6.2 P2) ---
+
+(declaim (ftype function finite-domain-size type-values term-operators))
+
+(defstruct trial-record id target space leaves outcomes fault-kinds spent total-spent)
+(defstruct instance-row trait name sig data grade defs versions trial-id)
+
+(defparameter *boundary-integers* '(0 1 -1 2 -2 3 10 -10 100 -100)
+  "Boundary integers included in interventional experiment spaces to expose edge behavior.")
+
+(defun cell-fault-kind (cell)
+  (cond ((not (status-p cell)) :ok)
+        ((fault-p cell) (fault-op cell))
+        ((fuel-out-p cell) :fuel-out)
+        (t :none)))
+
+(defun record-trial (target space leaves outcomes fault-kinds spent total-spent)
+  (let* ((vec (kernel-trials *kernel*)) (id (length vec)))
+    (vector-push-extend (make-trial-record :id id :target target :space space :leaves leaves
+                                           :outcomes outcomes :fault-kinds fault-kinds
+                                           :spent spent :total-spent total-spent)
+                        vec)
+    id))
+
+(defun log-cell-trial (target args out delta)
+  (let ((sp (make-space 1 :name :cell-trial)))
+    (record-trial target sp (loop for a in args for k from 0 collect (cons k (vector a)))
+                  (vector out) (vector (cell-fault-kind out)) (vector delta) delta)))
+
+(defun trials-space (&optional (kernel *kernel*))
+  "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE and column alist."
+  (let* ((vec (kernel-trials kernel)) (n (length vec)) (sp (make-space n :name :trials)))
+    (values sp
+            (list (cons 'target (map 'simple-vector #'trial-record-target vec))
+                  (cons 'rows (map 'simple-vector (lambda (tr) (space-n (trial-record-space tr))) vec))
+                  (cons 'outcomes (map 'simple-vector #'trial-record-outcomes vec))
+                  (cons 'fault-kinds (map 'simple-vector #'trial-record-fault-kinds vec))
+                  (cons 'spent (map 'simple-vector #'trial-record-total-spent vec))
+                  (cons 'defined (map 'simple-vector
+                                      (lambda (tr) (count-if-not #'status-p (trial-record-outcomes tr)))
+                                      vec))))))
+
+(defun eval-experiment-row (target leaves r fuel)
+  (let ((*spent* 0) (*fuel* (max 0 fuel)))
+    (values (etypecase target
+              (op (let ((args (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
+                    (cond ((and (op-strict target) (find-if #'status-p args)))
+                          ((> (incf *spent*) *fuel*) *fuel-out*)
+                          (t (apply (op-fn target) args)))))
+              (term (ev target (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves)))
+              (fnval (apply-fn target (svref (cdar leaves) r)))
+              (function (apply target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves))))
+            (max 1 *spent*))))
+
+(defun run-experiment (target space leaves &key (fuel *cell-fuel*) ledger (charge-tag :experiment) (persist t))
+  "Execute TARGET (an OP, TERM, FNVAL, or external oracle function) across SPACE under per-row
+sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) into :TRIALS."
+  (let* ((n (space-n space)) (outs (make-array n)) (fks (make-array n)) (spents (make-array n)) (tot 0))
+    (dotimes (r n)
+      (multiple-value-bind (val w) (eval-experiment-row target leaves r fuel)
+        (incf tot w)
+        (setf (svref outs r) val (svref fks r) (cell-fault-kind val) (svref spents r) w)))
+    (if ledger (charge ledger charge-tag tot))
+    (let ((tid (if persist (record-trial target space leaves outs fks spents tot) *none*)))
+      (values outs fks spents tot tid))))
+
+(defun collect-instance-deps (name op terms)
+  (let ((defs (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
+                  (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
+        (names (if name (list name) '())))
+    (dolist (tm terms)
+      (when (term-p tm)
+        (setf defs (union defs (term-definitions tm) :test #'eq)
+              names (union names (term-operators tm) :test #'eq))))
+    (dolist (d defs) (pushnew (opdef-name d) names :test #'eq))
+    (values (remove-duplicates defs :test #'eq)
+            (mapcar (lambda (nm) (cons nm (definition-version nm))) names))))
+
+(defun instance-current-p (row)
+  (and row
+       (every #'current-definition-p (instance-row-defs row))
+       (loop for (nm . ver) in (instance-row-versions row)
+             always (eql ver (definition-version nm)))))
+
+(defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*))
+  (multiple-value-bind (defs vers) (collect-instance-deps name op terms)
+    (setf (gethash (list trait name sig) (kernel-instances *kernel*))
+          (make-instance-row :trait trait :name name :sig sig :data data :grade grade
+                             :defs defs :versions vers :trial-id trial-id))))
+
+(defun lookup-instance (trait name sig)
+  (let ((row (gethash (list trait name sig) (kernel-instances *kernel*))))
+    (and (instance-current-p row) row)))
+
+(defun instances-space (&optional (kernel *kernel*))
+  "Materialize live version-valid :INSTANCES rows as a store SPACE linked via (:ROW :TRIALS)."
+  (let ((rows '()) (ntrials (length (kernel-trials kernel))))
+    (maphash (lambda (k row) (declare (ignore k)) (if (instance-current-p row) (push row rows)))
+             (kernel-instances kernel))
+    (setf rows (nreverse rows))
+    (let ((sp (make-space (length rows) :name :instances)) (rv (coerce rows 'simple-vector)))
+      (values sp
+              (list (cons 'trait (map 'simple-vector #'instance-row-trait rv))
+                    (cons 'name (map 'simple-vector #'instance-row-name rv))
+                    (cons 'sig (map 'simple-vector #'instance-row-sig rv))
+                    (cons 'data (map 'simple-vector #'instance-row-data rv))
+                    (cons 'grade (map 'simple-vector #'instance-row-grade rv))
+                    (cons 'trial (map 'simple-vector
+                                      (lambda (r)
+                                        (let ((id (instance-row-trial-id r)))
+                                          (if (and (integerp id) (< -1 id ntrials)) id *none*)))
+                                      rv)))))))
+
+(defun sample-int-value (state like)
+  (let ((ints (remove-if-not #'integerp like)))
+    (cond (ints (let ((lo (reduce #'min ints)) (hi (reduce #'max ints)))
+                  (+ lo (random (1+ (- hi lo)) state))))
+          ((zerop (random 3 state))
+           (nth (random (length *boundary-integers*) state) *boundary-integers*))
+          (t (- (random 19 state) 9)))))
+
+(defun made-up-seq-value (elem-type state like max-len)
+  (let* ((vecs (remove-if-not #'simple-vector-p like))
+         (lo (if vecs (reduce #'min vecs :key #'length) 0))
+         (hi (if vecs (+ 3 (reduce #'max vecs :key #'length)) max-len))
+         (elems (loop for s in vecs append (coerce s 'list))))
+    (coerce (loop repeat (+ lo (random (1+ (- hi lo)) state))
+                  collect (made-up-value elem-type state elems max-len))
+            'simple-vector)))
+
+(defun made-up-value (type state &optional like (max-len 6))
+  "Sample an interventional probe value of TYPE, respecting observed domain LIKE when provided."
+  (ecase (type-kind type)
+    (:int (sample-int-value state like))
+    (:bool (zerop (random 2 state)))
+    (:gf (random (second type) state))
+    (:seq (made-up-seq-value (second type) state like max-len))
+    (:tuple (loop for part in (rest type) for k from 0
+                  collect (made-up-value part state (mapcar (lambda (v) (and (listp v) (nth k v))) like) max-len)))
+    (:fn (if like (nth (random (length like) state) like)
+             (error "A function can be made up only from functions already seen")))))
+
+(defun probe-sequence (state &optional (max-len 7))
+  (made-up-value (seq-of :int) state nil max-len))
+
+(defun made-up-rows (variables count &key like (seed 20261126) (max-len 6))
+  (let ((state (sb-ext:seed-random-state seed)))
+    (loop repeat count
+          collect (loop for v in variables
+                        collect (cons (term-head v)
+                                      (made-up-value (term-type v) state
+                                                     (cdr (assoc (term-head v) like)) max-len))))))
+
+(defun rows->experiment-space (variables rows &optional (name :experiment))
+  (let ((sp (make-space (length rows) :name name)))
+    (values sp
+            (loop for v in variables for nm = (term-head v)
+                  collect (cons nm (map 'simple-vector (lambda (r) (cdr (assoc nm r))) rows)))
+            rows)))
+
+(defun design-symmetry-space (v0 v1 pool)
+  (let ((a '()) (b '()) (sw '()) (dm '()) (idx 0) (vvec (coerce pool 'simple-vector)))
+    (dotimes (i (length vvec))
+      (push (svref vvec i) a) (push (svref vvec i) b) (push idx sw) (push t dm) (incf idx))
+    (dotimes (i (length vvec))
+      (loop for j from (1+ i) below (length vvec) do
+        (push (svref vvec i) a) (push (svref vvec j) b) (push (1+ idx) sw) (push nil dm)
+        (push (svref vvec j) a) (push (svref vvec i) b) (push idx sw) (push nil dm)
+        (incf idx 2)))
+    (values (make-space idx :name :symmetry-exp)
+            (list (cons (term-head v0) (coerce (nreverse a) 'simple-vector))
+                  (cons (term-head v1) (coerce (nreverse b) 'simple-vector)))
+            (coerce (nreverse sw) 'simple-vector)
+            (coerce (nreverse dm) 'simple-vector))))
+
+(defun design-experiment-space (variables count &key (mode :domain) like (seed 20261126)
+                                                  (max-len 6) (vary-index 0) fixed-env)
+  "Construct an interventional SPACE and leaf columns (:DOMAIN, :VARY-ONE, or :SYMMETRY; §4.1)."
+  (case mode
+    (:symmetry
+     (let* ((tp (term-type (first variables))) (state (sb-ext:seed-random-state seed))
+            (raw (or (and (finite-domain-size tp) (<= (finite-domain-size tp) 16) (type-values tp))
+                     (loop repeat (max 6 count) collect (made-up-value tp state nil (min 4 max-len)))))
+            (pool (remove-duplicates raw :test #'cell=)))
+       (design-symmetry-space (first variables) (second variables) pool)))
+    (:vary-one
+     (let* ((base (or fixed-env (first (made-up-rows variables 1 :like like :seed seed :max-len max-len))))
+            (target-v (nth vary-index variables))
+            (draws (made-up-rows (list target-v) (max 0 (1- count)) :like like :seed (1+ seed) :max-len max-len))
+            (rows (cons base
+                        (mapcar (lambda (d) (acons (term-head target-v) (cdar d)
+                                                   (remove (term-head target-v) base :key #'car)))
+                                draws))))
+       (rows->experiment-space variables rows :vary-one)))
+    (t (rows->experiment-space variables (made-up-rows variables count :like like :seed seed :max-len max-len)))))

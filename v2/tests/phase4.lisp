@@ -524,9 +524,9 @@
            (sp (make-space 4 :name :s4b))
            (xs (var 'xs (seq-of :int)))
            (xcol #(#(1 -2 3) #(0 4) #(-1 -3 2 5) #(6))))
-      ;; Step 4c: build time < 2.0 s, 12-bank replay note present, quadratic word excluded
+      ;; Stage 2: build time < 2.0 s, store MI :trials note present, quadratic word excluded
       (check (< (vocabulary-seconds *vocabulary*) 2.0))
-      (check (some (lambda (n) (search "12-bank Knuth replay" n)) (vocabulary-notes *vocabulary*)))
+      (check (some (lambda (n) (search "store MI selector over :trials" n)) (vocabulary-notes *vocabulary*)))
       (let* ((state (sb-ext:seed-random-state 20261201))
              (pvals (coerce (loop repeat 64 collect (probe-sequence state)) 'simple-vector))
              (cwords (candidate-words pvals (seq-of :int) :library lib)))

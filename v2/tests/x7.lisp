@@ -742,3 +742,156 @@
         (check (> (third (kernel-law-counts *kernel*)) before))
         (check-equal 2 (run-on (outcome-program out-law) tk-law 3)))
       (check-equal 0 (kernel-offers-refused *kernel*)))))
+
+(deftest test-stage2-experiment-operator-trials-and-instances
+  ;; §4.1-4.2, §6.2 P2, §9 Stage 2: Type-gated metered EXPERIMENT primitive, relational :TRIALS
+  ;; and version-lapsing :INSTANCES store tables, and 0-invalidation EXTEND-VOCABULARY.
+  (with-fresh-library
+    (let ((*kernel* (fresh-kernel))
+          (*library* '()))
+      ;; 1. Zero ground-bank branching tax even when EXPERIMENT is listed in operator names
+      (let ((gbank (make-bank (make-space 4) '(+ - * / length at experiment)
+                              :types (list :int (seq-of :int) :bool))))
+        (check-equal 0 (count 'experiment (fix-operators gbank) :key #'op-name)))
+      ;; 2. Higher-order bank instantiates EXPERIMENT and isolates inner fault & sub-fuel exhaustion
+      (let ((hbank (make-bank (make-space 2) '(+ / experiment left right)
+                              :types '((:fn (:int) :int) :int))))
+        (check (plusp (count 'experiment (fix-operators hbank) :key #'op-name))))
+      (let* ((*record-cell-trials* t)
+             (fn-tp '(:fn (:int) :int))
+             (exp-tm (parse-term '(experiment f x cap) '((f . (:fn (:int) :int)) (x . :int) (cap . :int))))
+             (f-ok (run-term (parse-term '(lambda (z) (+ (* z z) 1)) '() fn-tp) '()))
+             (f-div (run-term (parse-term '(lambda (z) (/ 10 z)) '() fn-tp) '()))
+             (f-slow (run-term (parse-term '(lambda (z) (fold 0 (lambda (a e) (+ a e)) (tabulate z (lambda (i) i))))
+                                           '() fn-tp)
+                               '())))
+        (multiple-value-bind (r-ok w-ok)
+            (run-term exp-tm (list (cons 'f f-ok) (cons 'x 5) (cons 'cap 50)) :fuel 500)
+          (check-equal 26 (first r-ok))
+          (check-equal 0 (first (second r-ok)))
+          (check (> (second (second r-ok)) 0))
+          (check (>= w-ok (second (second r-ok)))))
+        (multiple-value-bind (r-flt w-flt)
+            (run-term exp-tm (list (cons 'f f-div) (cons 'x 0) (cons 'cap 50)) :fuel 500)
+          (check (fault-p (first r-flt)))
+          (check-equal '/ (fault-op (first r-flt)))
+          (check-equal 1 (first (second r-flt)))
+          (check (plusp w-flt)))
+        (multiple-value-bind (r-cut w-cut)
+            (run-term exp-tm (list (cons 'f f-slow) (cons 'x 100) (cons 'cap 6)) :fuel 500)
+          (check (fuel-out-p (first r-cut)))
+          (check-equal 2 (first (second r-cut)))
+          (check (<= (second (second r-cut)) 7))
+          (check (< w-cut 30))))
+      ;; 3. Space-level RUN-EXPERIMENT + DESIGN-EXPERIMENT-SPACE + TRIALS-SPACE + INSTANCES-SPACE lapsing
+      (let* ((ledger (make-ledger))
+             (x (var 'x :int)) (y (var 'y :int))
+             (div-tm (parse-term '(/ y x) '((x . :int) (y . :int)))))
+        (multiple-value-bind (sp leaves)
+            (design-experiment-space (list x y) 12 :mode :vary-one :vary-index 0
+                                     :fixed-env '((x . 0) (y . 12)) :like '((x 0 2 -3)))
+          (multiple-value-bind (outs fks spents tot tid)
+              (run-experiment div-tm sp leaves :ledger ledger)
+            (check (= 12 (length outs)))
+            (check (find '/ fks))
+            (check (find :ok fks))
+            (check (= tot (reduce #'+ spents)))
+            (check-equal tot (ledger-count ledger :experiment))
+            (check (integerp tid))))
+        (multiple-value-bind (osp oleaves) (rows->experiment-space (list x) '(((x . 4)) ((x . 7))))
+          (let ((oouts (run-experiment (lambda (v) (* v 3)) osp oleaves :ledger ledger)))
+            (check-equal #(12 21) oouts)))
+        (multiple-value-bind (tsp tcols) (trials-space)
+          (check (>= (space-n tsp) 5))
+          (check (= (space-n tsp) (length (cdr (assoc 'outcomes tcols))))))
+        ;; Populate :INSTANCES for a library involution and verify foreign-key & automatic semantic lapsing
+        (define-entry (make-entry :name 's2_neg :params '((n :int)) :returns :int :program '(- 0 n) :origin :found))
+        (let ((*library* '(s2_neg)))
+          (let ((law-entry (ensure-op-law-instance 's2_neg *library*))
+                (add-sym (ensure-binary-sym-instance (find-op '+ '(:int :int)))))
+            (check-equal :group (car law-entry))
+            (check (first add-sym))
+            (multiple-value-bind (isp icols) (instances-space)
+              (multiple-value-bind (tsp) (trials-space)
+                (check (>= (space-n isp) 2))
+                (check (every (lambda (tr) (or (none-p tr) (and (integerp tr) (< -1 tr (space-n tsp)))))
+                              (cdr (assoc 'trial icols))))))
+            ;; Redefining s2_neg to a constant lapses its :INSTANCES row immediately
+            (define-entry (make-entry :name 's2_neg :params '((n :int)) :returns :int :program '0 :origin :found))
+            (check (null (lookup-instance :op-law 's2_neg *library*))))))
+      ;; 4. Incremental EXTEND-VOCABULARY preserves word basis (0 invalidations) with bounded delta cells
+      (define-entry (make-entry :name 's2_len :params '((xs (:seq :int))) :returns :int
+                                :program '(length xs) :origin :found))
+      (define-entry (make-entry :name 's2_rev :params '((xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length xs) (lambda (i) (at xs (- (- (length xs) 1) i))))
+                                :origin :found))
+      (define-entry (make-entry :name 's2_sum :params '((xs (:seq :int))) :returns :int
+                                :program '(fold 0 (lambda (a e) (+ a e)) xs) :origin :found))
+      (let* ((v0 (build-vocabulary '(s2_len s2_rev s2_sum) :words 4 :rows 48))
+             (w0 (mapcar #'word-seq-term (vocabulary-words v0))))
+        (check w0)
+        (define-entry (make-entry :name 's2_dbl :params '((xs (:seq :int))) :returns '(:seq :int)
+                                  :program '(tabulate (length xs) (lambda (i) (* 2 (at xs i)))) :origin :found))
+        (multiple-value-bind (v1 delta) (extend-vocabulary v0 '(s2_len s2_rev s2_sum s2_dbl))
+          (check-equal w0 (mapcar #'word-seq-term (vocabulary-words v1)))
+          (check (< 0 delta 50000))
+          (check (member 's2_dbl (vocabulary-library v1)))
+          (check (> (vb-max-op-id (vocabulary-vbundle v1)) 0)))))))
+
+(deftest test-stage2-p5-head-indexed-conditional-simp-and-simpnf
+  ;; §6.2 P5, §6.4 #4, §9 Stage 2: Head-indexed O(1) rewrite dispatch, subspace-guarded conditional
+  ;; laws guard(S) = true => lhs -> rhs, certificate lapsing, and pre-admission simpNF body check.
+  (with-fresh-library
+    (let* ((*kernel* (fresh-kernel))
+           (*library* '())
+           (gf5 (gf 5))
+           (env (list (cons 'x gf5) (cons 'y gf5)))
+           (zero-tm (parse-term '(+ y 0) env))
+           (y-tm (parse-term 'y env))
+           (div-lhs (parse-term '(* (/ y x) x) env))
+           (nz-guard (parse-term '(not_b (= x 0)) env))
+           (nested (parse-term '(* (/ (+ y 0) x) x) env)))
+      ;; 1. Unguarded (* (/ y x) x) = y is refuted at x = 0, while guarded law is exhaustively certified
+      (check-equal :refuted (certify-law (make-law div-lhs y-tm :observed)))
+      (let ((u-law (make-law zero-tm y-tm :observed))
+            (g-law (make-law div-lhs y-tm :observed nz-guard)))
+        (check (register-simp-law u-law))
+        (check (register-simp-law g-law))
+        (check-equal :certified (law-grade g-law))
+        ;; Without an active space, unconditional simp fires but guarded simp does not
+        (check (eq (parse-term '(* (/ y x) x) env) (simp-normalize nested)))
+        ;; On a subspace where x != 0 on every row, both unconditional and guarded simp discharge to y
+        (let ((sp-nz (make-space 4))
+              (lv-nz (list (cons 'x #(1 2 3 4)) (cons 'y #(4 3 2 1)))))
+          (check (eq y-tm (simp-normalize nested :space sp-nz :leaves lv-nz))))
+        ;; On a space where x = 0 on any row, the guarded rule refuses to fire
+        (let ((sp-mix (make-space 4))
+              (lv-mix (list (cons 'x #(1 0 3 4)) (cons 'y #(4 3 2 1)))))
+          (check (eq div-lhs (simp-normalize nested :space sp-mix :leaves lv-mix)))))
+      ;; 2. Lapsing of a simp rule when a referenced library operator is redefined
+      (define-entry (make-entry :name 's2_id5 :params (list (list 'z gf5)) :returns gf5 :program 'z :origin :found))
+      (let* ((*library* '(s2_id5))
+             (id-tm (parse-term '(s2_id5 x) env))
+             (x-tm (parse-term 'x env))
+             (id-law (make-law id-tm x-tm :observed)))
+        (check (register-simp-law id-law))
+        (check (eq x-tm (simp-normalize id-tm)))
+        (define-entry (make-entry :name 's2_id5 :params (list (list 'z gf5)) :returns gf5 :program '(+ z 1) :origin :found))
+        (check (eq id-tm (simp-normalize id-tm))))
+      ;; 3. Pre-admission simpNF body normalization & duplicate/projection redundancy filter
+      (let ((e1 (make-entry :name 's2_add5
+                            :params (list (list 'a gf5) (list 'b gf5))
+                            :returns gf5
+                            :program '(+ (+ a 0) b)
+                            :origin :found)))
+        (define-entry e1)
+        (check-equal '(+ a b) (entry-program e1))
+        (check (simp-redundant-entry-p
+                (make-entry :name 's2_dup5 :params (list (list 'u gf5) (list 'v gf5))
+                            :returns gf5 :program '(+ (+ u 0) (+ v 0)) :origin :found)))
+        (check (simp-redundant-entry-p
+                (make-entry :name 's2_proj5 :params (list (list 'u gf5))
+                            :returns gf5 :program '(+ u 0) :origin :found)))
+        (check (not (simp-redundant-entry-p
+                     (make-entry :name 's2_mul5 :params (list (list 'u gf5) (list 'v gf5))
+                                 :returns gf5 :program '(* u v) :origin :found))))))))

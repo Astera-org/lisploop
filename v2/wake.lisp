@@ -12,9 +12,168 @@
 ;;;   - Step 4c: Compact 12-bank Knuth replay word chooser (KW-CHOOSE-REPLAY-WORDS) selecting
 ;;;     loss-0 merged word tuples minimizing kept_cells + metered_word_cells in < 2.0 s.
 
-(defvar *use-wake* nil
-  "When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
-1-step *LABEL-MODE* or (*DEFER-MODE* :LABELS) override, use the multi-step wake-sleep store.")
+(defvar *use-replay-words* t
+  "Compatibility switch for admitting VM-metered 1-pass scalar *LIBRARY* summaries into word selection.")
+
+(defparameter *word-constants* '((:int 0 1 2)))
+(defconstant +any-label+ #xFFFF)
+(declaim (ftype function candidate-words))
+
+(defun word-entry-for-type (word type)
+  (let ((hit (assoc type (append (word-by-type word)
+                                 (list (list* (seq-of :int) (word-seq-term word) (word-seq-cells word))
+                                       (list* :int (word-int-term word) (word-int-cells word))))
+                    :test #'equal)))
+    (values (second hit) (cddr hit))))
+
+(defstruct aim types free masks)
+
+(defun probeable-vocab-type-p (type)
+  (case (type-kind type)
+    ((:int :bool :gf) t)
+    (:seq (probeable-vocab-type-p (second type)))
+    (:tuple (every #'probeable-vocab-type-p (rest type)))))
+
+(defun library-vocab-types (names &optional extra-types include-bool-args)
+  (let* ((defs (loop for nm in names append (remove-if-not #'in-scope-p (gethash nm (kernel-opdefs *kernel*)))))
+         (seeds (loop for nm in names
+                      for e = (gethash nm (kernel-library-entries *kernel*))
+                      when e append (entry-seed-types e)))
+         (arg-tps (mapcar #'default-vocab-type (loop for d in defs append (opdef-args d))))
+         (res-tps (mapcar #'default-vocab-type
+                          (append (mapcar #'opdef-res defs) seeds (remove nil extra-types))))
+         (raw (append (if include-bool-args arg-tps (remove :bool arg-tps)) (remove :bool res-tps))))
+    (remove-duplicates (append (list (seq-of :int) :int) (remove-if #'fn-type-p raw))
+                       :test #'equal :from-end t)))
+
+(defun cell-label-key (cell) (if (status-p cell) :no-value cell))
+
+(defun grouping (column)
+  (let ((ids (make-hash-table)) (out (make-array (length column))))
+    (dotimes (i (length column) (values out (hash-table-count ids) ids))
+      (let ((key (cell-label-key (svref column i))))
+        (setf (svref out i) (or (gethash key ids) (setf (gethash key ids) (hash-table-count ids))))))))
+
+(defun labels-key (labels)
+  (let ((key 0)) (dolist (l labels key) (setf key (+ (* 16 key) l)))))
+
+(defun value-label (word value &optional type)
+  (let ((tp (or type
+                (typecase value
+                  (simple-vector (seq-of :int))
+                  (integer :int)
+                  (t (first (find-if (lambda (e) (value-of-type-p value (first e)))
+                                     (word-by-type word))))))))
+    (multiple-value-bind (term cells) (word-entry-for-type word tp)
+      (if (null term)
+          (values +other+ 0)
+          (multiple-value-bind (v work) (run-term term (list (cons 'w value)) :fuel 10000)
+            (values (gethash (cell-label-key v) cells +other+) work))))))
+
+(defun column-labels (vocabulary column &optional type)
+  (mapcar (lambda (word)
+            (map 'simple-vector (lambda (cell) (if (status-p cell) +other+ (value-label word cell type))) column))
+          (vocabulary-words vocabulary)))
+
+(defun column-signature (vocabulary column type)
+  (let* ((n (length column)) (words (vocabulary-words vocabulary))
+         (out (make-array (* n (length words)) :initial-element +other+)) (work 0))
+    (unless (some (lambda (w) (nth-value 0 (word-entry-for-type w type))) words)
+      (return-from column-signature (values out 0)))
+    (let ((space (make-space n)) (memo (make-hash-table :test 'eq)) (leaves (list (cons 'w column))))
+      (loop for word in words for j from 0 do
+        (multiple-value-bind (term cells) (word-entry-for-type word type)
+          (when term
+            (multiple-value-bind (vals s) (term-column term space leaves memo)
+              (loop for r below n unless (status-p (svref column r))
+                    do (setf (svref out (+ (* j n) r)) (gethash (cell-label-key (svref vals r)) cells +other+)))
+              (incf work (+ s n)))))))
+    (values out work)))
+
+(defun labels-admit-p (vocabulary name argument-labels target-labels)
+  (loop for j from 0 below (length (vocabulary-words vocabulary))
+        for wanted in target-labels
+        for table = (gethash (cons name j) (vocabulary-tables vocabulary))
+        always (or (null table)
+                   (loop for want across wanted for r from 0
+                         always (or (= want +other+)
+                                    (logbitp want
+                                             (gethash (labels-key (mapcar (lambda (ls) (svref (nth j ls) r))
+                                                                          argument-labels))
+                                                      table +any-label+)))))))
+
+(defun fast-tables (vocabulary name arity)
+  (let ((cached (gethash name (vocabulary-fast vocabulary) :unset)))
+    (unless (eq cached :unset) (return-from fast-tables cached))
+    (setf (gethash name (vocabulary-fast vocabulary))
+          (when (and (<= 1 arity 3) (gethash (cons name 0) (vocabulary-tables vocabulary)))
+            (coerce (loop for j below (length (vocabulary-words vocabulary))
+                          for out = (make-array (expt 16 arity) :initial-element +any-label+)
+                          and table = (gethash (cons name j) (vocabulary-tables vocabulary))
+                          do (if table (maphash (lambda (key mask) (setf (svref out key) mask)) table))
+                          collect out)
+                    'simple-vector)))))
+
+(defun build-aim-reach (from consumers vocabulary wanted n places)
+  (let ((reach (make-array (* places 16) :initial-element 0)) (bit 0))
+    (loop for (op) in consumers
+          when (= 1 (op-arity op)) when (equal from (first (op-args op))) do
+            (let ((tables (fast-tables vocabulary (op-name op) 1)))
+              (loop for i below places for want = (svref wanted i) and table = (svref tables (floor i n)) do
+                (loop for a below 16 when (or (= want +other+) (logbitp want (svref table a)))
+                      do (setf (svref reach (+ (* i 16) a))
+                               (logior (svref reach (+ (* i 16) a)) (ash 1 bit))))))
+            (incf bit))
+    reach))
+
+(defun aim-at (consumers vocabulary target type)
+  (let ((types '()) (free '()) (masks '()) (work 0))
+    (loop for (op . k) in consumers for from = (nth k (op-args op)) do
+      (pushnew from types :test #'equal)
+      (unless (and vocabulary (= 1 (op-arity op)) (fast-tables vocabulary (op-name op) 1))
+        (pushnew from free :test #'equal)))
+    (when vocabulary
+      (multiple-value-bind (wanted spent) (column-signature vocabulary target type)
+        (setf work spent)
+        (loop for from in types unless (member from free :test #'equal) do
+          (push (cons from (build-aim-reach from consumers vocabulary wanted (length target) (length wanted)))
+                masks))))
+    (values (make-aim :types types :free free :masks masks) work)))
+
+(defun aim-view (aim vocabulary op)
+  (let ((type (op-res op)))
+    (cond ((not (member type (aim-types aim) :test #'equal)) :put-off)
+          ((or (null vocabulary) (member type (aim-free aim) :test #'equal)) :keep)
+          (t (let ((tables (fast-tables vocabulary (op-name op) (op-arity op)))
+                   (reach (cdr (assoc type (aim-masks aim) :test #'equal))))
+               (if (and tables reach) (cons tables reach) :keep))))))
+
+(defun expand-reach-bits (seen reach base)
+  (declare (type fixnum seen base) (type simple-vector reach))
+  (let ((some 0))
+    (loop while (plusp seen)
+          do (setf some (logior some (svref reach (+ base (1- (integer-length (logand seen (- seen)))))))
+                   seen (logand seen (1- seen))))
+    some))
+
+(defun labels-reach-p (view signatures n)
+  (declare (type fixnum n) (optimize (speed 2)))
+  (let ((tables (car view)) (reach (cdr view)) (live -1) (i 0))
+    (declare (type simple-vector tables reach) (type fixnum i))
+    (dotimes (j (length tables) (values t i))
+      (let ((table (svref tables j)))
+        (declare (type simple-vector table))
+        (dotimes (r n)
+          (let ((key 0))
+            (declare (type fixnum key))
+            (dolist (s signatures)
+              (setf key (+ (* 16 key) (the fixnum (svref (the simple-vector s) i)))))
+            (let ((seen (svref table key)))
+              (declare (type fixnum seen))
+              (unless (= seen +any-label+)
+                (setf live (logand live (expand-reach-bits seen reach (* i 16))))
+                (if (eql live 0) (return-from labels-reach-p (values nil (1+ i)))))))
+          (incf i))))))
 
 (defvar *wake-extensions* nil
   "The extensions of a VBUNDLE made for the banks of the task in hand (KW-VBUNDLE-FOR-BANK), or
@@ -45,7 +204,8 @@ bundle: the first task to need an extension paid for it and every later task had
   unary-lseen   ; simple-vector by op-id -> nil or #(9) output bitmasks by input seq length 0..8
   len-counts    ; #(9) count of probe sequences per length bucket 0..8
   binary-tab    ; simple-vector by op-id -> nil or 2D array of forward output bitmasks
-  uby-in uby-out bby0 bby1 bby-out)
+  uby-in uby-out bby0 bby1 bby-out
+  obs full-pools)
 
 (defstruct (kw-aim (:conc-name kwa-))
   problem goal-type goal-kind (seen 0d0)
@@ -170,29 +330,38 @@ under :VOCABULARY, or one cell when the label was read from the cache."
         (prog1 (setf (gethash v ht) (hash-table-count ht))
           (vector-push-extend v (svref vecs k))))))
 
-(defun kw-sample-op-obs (op aks rk vecs state hts out-vecs &optional (u-cap 2000) (b-cap 512))
-  (let ((tuples (if (= 1 (length aks))
-                    (loop for x across (subseq (first vecs) 0 (min u-cap (length (first vecs)))) collect (list x))
-                    (loop repeat b-cap
-                          collect (mapcar (lambda (v) (svref v (random (length v) state))) vecs))))
-        (obs '()) (spent 0))
-    (dolist (args tuples (values obs spent))
-      (let* ((*spent* 0) (*fuel* 10000) (out (apply (op-fn op) args)))
-        (incf spent (1+ *spent*))
-        (unless (status-p out)
-          (push (list op aks rk (mapcar (lambda (k a) (kw-place-pool-val hts out-vecs k a)) aks args)
-                      (kw-place-pool-val hts out-vecs rk out))
-                obs))))))
+(defun experiment-op-transitions (op aks rk vecs state hts out-vecs &optional (u-cap 2000) (b-cap 512))
+  "Probe OP on an interventional SPACE via RUN-EXPERIMENT, persisting to :TRIALS and returning transitions."
+  (let* ((unary (= 1 (length aks)))
+         (n (if unary (min u-cap (length (first vecs))) b-cap))
+         (sp (make-space n :name :verb-trial))
+         (cols (if unary
+                   (list (subseq (first vecs) 0 n))
+                   (mapcar (lambda (v)
+                             (let ((c (make-array n)))
+                               (dotimes (i n c) (setf (svref c i) (svref v (random (length v) state))))))
+                           vecs)))
+         (leaves (loop for c in cols for j from 0 collect (cons j c)))
+         (obs '()))
+    (multiple-value-bind (outs fks spents tot) (run-experiment op sp leaves :fuel 10000)
+      (declare (ignore fks spents))
+      (dotimes (r n (values (nreverse obs) tot))
+        (let ((out (svref outs r)))
+          (unless (status-p out)
+            (push (list op aks rk (mapcar (lambda (k c) (kw-place-pool-val hts out-vecs k (svref c r))) aks cols)
+                        (kw-place-pool-val hts out-vecs rk out))
+                  obs)))))))
 
-(defun kw-sample-grammar-obs (grammar-ops types pools hts out-vecs &optional (u-cap 2000) (b-cap 512))
+(defun experiment-ops-transitions (ops types pools hts out-vecs &optional (u-cap 2000) (b-cap 512))
   (let ((state (sb-ext:seed-random-state 20261207)) (all '()) (spent 0))
-    (loop for op in grammar-ops
+    (loop for op in ops
           for rk = (position (op-res op) types :test #'equal)
           and aks = (kw-type-indices (op-args op) types)
           when rk when (<= 1 (length aks) 2) when (notany #'null aks) do
             (let ((vecs (mapcar (lambda (k) (svref pools k)) aks)))
               (unless (find 0 vecs :key #'length)
-                (multiple-value-bind (obs s) (kw-sample-op-obs op aks rk vecs state hts out-vecs u-cap b-cap)
+                (multiple-value-bind (obs s)
+                    (experiment-op-transitions op aks rk vecs state hts out-vecs u-cap b-cap)
                   (setf all (nconc obs all)) (incf spent s)))))
     (values all spent)))
 
@@ -350,45 +519,50 @@ under :VOCABULARY, or one cell when the label was read from the cache."
       (setf (svref off k) acc)
       (incf acc (svref sizes k)))))
 
-(defun kw-sym-kind (sym types nk)
-  (or (and (integerp sym) (< -1 sym nk) sym)
-      (position (if (eq sym :seq) (seq-of :int) sym) types :test #'equal)))
-
-(defun kw-seed-extra-pool (hts vecs k tp val-alist state)
-  (let ((given (cdr (assoc tp val-alist :test #'equal))))
-    (when (and given (plusp (length given)))
-      (loop for v across given do (kw-place-pool-val hts vecs k v))
-      (return-from kw-seed-extra-pool nil))
-    (when (probeable-vocab-type-p tp)
-      (dotimes (i 32) (kw-place-pool-val hts vecs k (made-up-value tp state))))))
-
-(defun kw-seed-vbundle-pools (types vocab-obs seq-values int-values val-alist max-id)
-  (let* ((nk (length types))
+(defun kw-seed-vbundle-pools (types vocab-obs val-alist max-id)
+  (let* ((nk (length types)) (state (sb-ext:seed-random-state 20261211))
          (hts (coerce (loop repeat nk collect (make-hash-table :test 'equalp)) 'simple-vector))
-         (vecs (coerce (loop repeat nk collect (make-array 8 :adjustable t :fill-pointer 0)) 'simple-vector))
-         (state (sb-ext:seed-random-state 20261211)))
-    (loop for v across seq-values do (kw-place-pool-val hts vecs 0 v))
-    (loop for v across int-values do (kw-place-pool-val hts vecs 1 v))
+         (vecs (coerce (loop repeat nk collect (make-array 8 :adjustable t :fill-pointer 0)) 'simple-vector)))
     (kw-place-pool-val hts vecs 1 0) (kw-place-pool-val hts vecs 1 1)
     (kw-place-pool-val hts vecs 2 nil) (kw-place-pool-val hts vecs 2 t)
-    (loop for k from 3 below nk do (kw-seed-extra-pool hts vecs k (svref types k) val-alist state))
+    (loop for k below nk for tp = (svref types k)
+          for given = (cdr (assoc tp val-alist :test #'equal))
+          unless (= k 2) do
+            (loop for v across (or (and (plusp (length given)) given)
+                                   (if (and (>= k 3) (probeable-vocab-type-p tp))
+                                       (coerce (loop repeat 32 collect (made-up-value tp state)) 'simple-vector)
+                                       #()))
+                  do (kw-place-pool-val hts vecs k v)))
     (values hts vecs
-            (loop for (op kinds rk-sym places out) in vocab-obs
-                  for rk = (kw-sym-kind rk-sym types nk)
-                  and aks = (mapcar (lambda (s) (kw-sym-kind s types nk)) kinds)
-                  when rk when (<= 1 (length aks) 2) when (notany #'null aks) when (<= (op-id op) max-id)
-                    collect (list op aks rk places out))
-            (coerce (loop for k below nk
-                          collect (if (= k 2) #(nil t) (coerce (svref vecs k) 'simple-vector)))
+            (remove-if-not (lambda (o) (and (< (third o) nk) (<= (op-id (first o)) max-id))) vocab-obs)
+            (coerce (loop for k below nk collect (if (= k 2) #(nil t) (coerce (svref vecs k) 'simple-vector)))
                     'simple-vector))))
 
-(defun build-vbundle (words vocab-obs seq-values int-values library-names
-                      &optional val-alist tvec extra-types extra-ops sample-cap sizes-cap)
+(defun kw-init-vbundle-edges (ops types atoms sizes utab ucnt ugrids uacnts unrs bmasks)
+  (let ((uedges '()) (bedges '()))
+    (loop for op in ops
+          for rk = (position (op-res op) types :test #'equal)
+          and aks = (kw-type-indices (op-args op) types)
+          and pr = (round (price (op-name op))) and oid = (op-id op)
+          when rk when (notany #'null aks) do
+            (cond ((= 1 (length aks))
+                   (let* ((ak (first aks)) (na (length (svref atoms ak))) (nr (length (svref atoms rk))))
+                     (setf (svref unrs oid) nr)
+                     (push (list op pr ak rk
+                                 (setf (svref utab oid) (make-array (svref sizes ak) :initial-element 0))
+                                 (setf (svref ucnt oid) (make-array (svref sizes ak) :initial-element 0))
+                                 (setf (svref ugrids oid) (make-array (* na nr 16) :initial-element 0))
+                                 (setf (svref uacnts oid) (make-array (* na 16) :initial-element 0))
+                                 na nr)
+                           uedges)))
+                  ((= 2 (length aks))
+                   (setf (svref bmasks oid) (make-array (length (svref atoms rk)) :initial-element nil))
+                   (push (list op pr (first aks) (second aks) rk (eq (op-name op) 'try)) bedges))))
+    (values (nreverse uedges) (nreverse bedges))))
+
+(defun build-vbundle (words vocab-obs library-names &optional val-alist tvec extra-types extra-ops sample-cap sizes-cap)
   "Construct a dynamically typed learned-word VBUNDLE (§4.5 Steps 4a & 4b)."
   (let* ((base-list (if tvec (coerce tvec 'list) (append (library-vocab-types library-names) (list :bool))))
-         ;; The first occurrence is kept: slots 0 to 2 are read by number, and the index of an
-         ;; observation must survive an extension by further types. Keeping the last, as before,
-         ;; moved :BOOL behind a third library type.
          (type-list (remove-duplicates (append (list (seq-of :int) :int :bool) base-list extra-types)
                                        :test #'equal :from-end t))
          (types (coerce type-list 'simple-vector)) (nk (length types))
@@ -399,12 +573,13 @@ under :VOCABULARY, or one cell when the label was read from the cache."
                                  :test #'eq))
          (max-id (reduce #'max ops :key #'op-id :initial-value 0)))
     (multiple-value-bind (hts vecs valid sample-pools)
-        (kw-seed-vbundle-pools types vocab-obs seq-values int-values val-alist max-id)
+        (kw-seed-vbundle-pools types vocab-obs val-alist max-id)
       (multiple-value-bind (g-obs g-spent)
           (if (or (eql sample-cap 0) (and (null words) (null extra-types)))
               (values '() 0)
-              (kw-sample-grammar-obs ops types sample-pools hts vecs (or sample-cap 2000) (or sample-cap 512)))
-        (let ((pricing (make-ledger))      ; the label work of this bundle, returned with G-SPENT
+              (experiment-ops-transitions (or extra-ops ops) types sample-pools hts vecs
+                                          (or sample-cap 2000) (min 512 (or sample-cap 512))))
+        (let ((pricing (make-ledger))
               (atom-cols (make-array nk)) (merged-cols (make-array nk))
               (state-atoms (make-array nk)) (tuple-ids (make-array nk)) (sizes (make-array nk))
               (utab (make-array (1+ max-id) :initial-element nil))
@@ -417,8 +592,7 @@ under :VOCABULARY, or one cell when the label was read from the cache."
               (ulseen (make-array (1+ max-id) :initial-element nil))
               (lcnts (make-array 9 :initial-element 0))
               (btab (make-array (1+ max-id) :initial-element nil))
-              (bmasks (make-array (1+ max-id) :initial-element nil))
-              (uedges '()) (bedges '()))
+              (bmasks (make-array (1+ max-id) :initial-element nil)))
           (loop for sv across (svref sample-pools 0)
                 when (simple-vector-p sv) do (incf (svref lcnts (min 8 (length sv)))))
           (dotimes (k nk)
@@ -428,47 +602,26 @@ under :VOCABULARY, or one cell when the label was read from the cache."
                 (return-from build-vbundle (values nil (+ g-spent (ledger-total pricing)))))
               (setf (svref atom-cols k) ac (svref merged-cols k) mc
                     (svref state-atoms k) tups (svref tuple-ids k) tids (svref sizes k) sz)))
-          (loop for op in ops
-                for rk = (position (op-res op) types :test #'equal)
-                and aks = (kw-type-indices (op-args op) types)
-                and pr = (round (price (op-name op))) and oid = (op-id op)
-                when rk when (notany #'null aks) do
-                  (cond ((= 1 (length aks))
-                         (let* ((ak (first aks)) (na (length (svref atoms ak))) (nr (length (svref atoms rk))))
-                           (setf (svref unrs oid) nr)
-                           (push (list op pr ak rk
-                                       (setf (svref utab oid) (make-array (svref sizes ak) :initial-element 0))
-                                       (setf (svref ucnt oid) (make-array (svref sizes ak) :initial-element 0))
-                                       (setf (svref ugrids oid) (make-array (* na nr 16) :initial-element 0))
-                                       (setf (svref uacnts oid) (make-array (* na 16) :initial-element 0))
-                                       na nr)
-                                 uedges)))
-                        ((= 2 (length aks))
-                         (setf (svref bmasks oid) (make-array (length (svref atoms rk)) :initial-element nil))
-                         (push (list op pr (first aks) (second aks) rk (eq (op-name op) 'try)) bedges))))
-          (let ((all-entries (nconc valid g-obs))
-                (full (map 'simple-vector (lambda (sz) (1- (ash 1 sz))) sizes)))
-            (kw-record-obs all-entries utab ucnt ugrids uacnts unrs bmasks atom-cols merged-cols sizes
-                           ulseen (svref sample-pools 0))
-            (let ((comp-u (mapcar (lambda (u) (kw-compile-unary-edge u sizes full state-atoms utab ubvec useen))
-                                  (nreverse uedges)))
-                  (comp-b (mapcar (lambda (b) (kw-compile-binary-edge b sizes full state-atoms bmasks btab))
-                                  (nreverse bedges))))
-              (multiple-value-bind (uin uout b0 b1 bout) (kw-index-edges comp-u comp-b nk)
-                (multiple-value-bind (off tot) (kw-compute-offsets sizes)
-                  (values (make-vbundle :types types :words words :library library-names
-                                        :pools (map 'simple-vector (lambda (v) (subseq v 0 (min 256 (length v)))) sample-pools)
-                                        :atoms atoms :merged-sizes sizes :full-masks full :tuple-ids tuple-ids
-                                        :offsets off :total tot :max-op-id max-id
-                                        :unary-tab utab :unary-bvec ubvec :unary-seen useen
-                                        :unary-lseen ulseen :len-counts lcnts :binary-tab btab
-                                        :uby-in uin :uby-out uout :bby0 b0 :bby1 b1 :bby-out bout)
-                          (+ g-spent (ledger-total pricing)) all-entries
-                          (coerce (svref vecs 0) 'simple-vector)
-                          (coerce (svref vecs 1) 'simple-vector)
-                          ;; every pool with its type, in slot order: what a second bundle
-                          ;; over the same observations must be built from
-                          (map 'list (lambda (tp v) (cons tp (coerce v 'simple-vector))) types vecs)))))))))))
+          (multiple-value-bind (uedges bedges)
+              (kw-init-vbundle-edges ops types atoms sizes utab ucnt ugrids uacnts unrs bmasks)
+            (let ((all-entries (nconc valid g-obs))
+                  (full (map 'simple-vector (lambda (sz) (1- (ash 1 sz))) sizes))
+                  (fpools (map 'list (lambda (tp v) (cons tp (coerce v 'simple-vector))) types vecs)))
+              (kw-record-obs all-entries utab ucnt ugrids uacnts unrs bmasks atom-cols merged-cols sizes
+                             ulseen (svref sample-pools 0))
+              (let ((comp-u (mapcar (lambda (u) (kw-compile-unary-edge u sizes full state-atoms utab ubvec useen)) uedges))
+                    (comp-b (mapcar (lambda (b) (kw-compile-binary-edge b sizes full state-atoms bmasks btab)) bedges)))
+                (multiple-value-bind (uin uout b0 b1 bout) (kw-index-edges comp-u comp-b nk)
+                  (multiple-value-bind (off tot) (kw-compute-offsets sizes)
+                    (values (make-vbundle :types types :words words :library library-names
+                                          :pools (map 'simple-vector (lambda (v) (subseq v 0 (min 256 (length v)))) sample-pools)
+                                          :atoms atoms :merged-sizes sizes :full-masks full :tuple-ids tuple-ids
+                                          :offsets off :total tot :max-op-id max-id
+                                          :unary-tab utab :unary-bvec ubvec :unary-seen useen
+                                          :unary-lseen ulseen :len-counts lcnts :binary-tab btab
+                                          :uby-in uin :uby-out uout :bby0 b0 :bby1 b1 :bby-out bout
+                                          :obs all-entries :full-pools fpools)
+                            (+ g-spent (ledger-total pricing)))))))))))))
 
 (defun kw-extend-type-words (tp state ext-words)
   (let ((vals (coerce (loop repeat 32 collect (made-up-value tp state)) 'simple-vector)))
@@ -500,8 +653,7 @@ defined *LIBRARY* operators in (FIX-OPERATORS BANK) not yet present in VB (§2.3
           (multiple-value-bind (vals nw cs) (kw-extend-type-words tp state ext-words)
             (push (cons tp vals) val-alist) (setf ext-words nw) (incf spent cs)))
         (multiple-value-bind (ext-vb vb-spent)
-            (build-vbundle ext-words '() (svref (vb-pools vb) 0) (svref (vb-pools vb) 1)
-                           (vb-library vb) val-alist known extra (fix-operators bank))
+            (build-vbundle ext-words '() (vb-library vb) val-alist known extra (fix-operators bank))
           (kw-charge (+ spent vb-spent))
           (when *wake-extensions* (setf (gethash ckey *wake-extensions*) ext-vb))
           ext-vb)))))
@@ -620,146 +772,352 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
               (incf work (kw-bw-expand-node vb op-present rk sr d g min-k ordered bw-le step-out off buckets))))
     (values step-out work)))
 
-;;; --- 2b. Compact 12-bank Knuth replay word chooser (§4.5 Step 4c) ---
+;;; --- 2b. Store MI word selection over :TRIALS & incremental EXTEND-VOCABULARY (§5.3, §6.1, §9 Stage 2) ---
 
-(defun kw-class-ancestors (c t->c top &optional acc)
-  (when (eq :app (term-kind (cls-term c)))
-    (loop for a in (term-args (cls-term c)) for p = (gethash a t->c)
-          when p when (< (round (cls-size p)) top) unless (member p acc :test #'eq)
-            do (setf acc (kw-class-ancestors p t->c top (cons p acc)))))
-  acc)
+(defun word-vm-cost-avg (term p96 &optional (mult 2) (base 4) ledger)
+  (let ((n (length p96)))
+    (when (zerop n) (return-from word-vm-cost-avg 1d0))
+    (let ((budget (loop for v across p96 sum (max base (* mult (if (simple-vector-p v) (length v) 1)))))
+          (spent 0))
+      (dotimes (i n (/ (float spent 1d0) n))
+        (incf spent (charge ledger :vocabulary
+                            (nth-value 1 (run-term term (list (cons 'w (svref p96 i))) :fuel 2000))))
+        (when (> spent budget) (return-from word-vm-cost-avg nil))))))
 
-(defun kw-play-col (rows fn)
-  (let ((v (make-array rows)))
-    (dotimes (r rows v) (setf (svref v r) (funcall fn)))))
+(defun eligible-word-lib-ops (library type p96 ledger)
+  (when (and *use-replay-words* library (seq-type-p type))
+    (let ((*library* library) (wvar (var 'w type)))
+      (loop for nm in library for op = (find-op nm (list type) nil)
+            when (and op (in-scope-p (op-def op))) when (member (op-res op) '(:int :bool))
+            when (word-vm-cost-avg (app-op op (list wvar)) p96 2 4 ledger) collect nm))))
 
-(defun kw-build-one-play-bank (names bi state)
-  (let* ((rows 4) (top (if (< bi 1) 4 3))
-         (bank (make-bank (make-space rows :name :play) (append *grammar* names)
-                          :types (list (seq-of :int) :int :bool)))
-         (ledger (make-ledger)) (t->c (make-hash-table :test 'eq))
-         (below '()) (at-top '()) (b-w 0))
-    (add-leaf bank (var 'xs (seq-of :int)) (kw-play-col rows (lambda () (probe-sequence state))))
-    (when (>= bi 9)
-      (add-leaf bank (var 'ys (seq-of :int)) (kw-play-col rows (lambda () (probe-sequence state))))
-      (add-leaf bank (var 'n :int) (kw-play-col rows (lambda () (- (random 19 state) 9)))))
-    (mapc (lambda (c) (add-constant bank c :int)) (cdr (assoc :int *constants*)))
-    (let ((*library* names)) (enumerate bank top ledger most-positive-fixnum))
-    (loop for c across (bank-all bank) for sz = (round (cls-size c)) and tm = (cls-term c)
-          for app-p = (eq :app (term-kind tm)) do
-            (setf (gethash tm t->c) c)
-            (cond ((< sz top)
-                   (let ((w (if (and app-p (member (op-name (term-head tm)) names)) 96 8)))
-                     (incf b-w (* 49 w))
-                     (push (list c (if app-p (remove nil (mapcar (lambda (a) (gethash a t->c)) (term-args tm)))) w)
-                           below)))
-                  ((not (eq (cls-type c) :bool)) (push c at-top))))
-    (let* ((tv (coerce (nreverse at-top) 'simple-vector))
-           (picked (loop for i below (min 4 (length tv))
-                         do (rotatef (svref tv i) (svref tv (+ i (random (- (length tv) i) state))))
-                         collect (cons (svref tv i) (kw-class-ancestors (svref tv i) t->c top)))))
-      (values (list bank (nreverse below) picked (float top 1d0))
-              (ledger-total ledger) (* (length picked) b-w)))))
+(defun eval-candidate-word-col (c u-lib p96 values full-sp memo ledger)
+  (when (member (type-kind (cls-type c)) '(:int :bool :gf :row :term))
+    (if (null u-lib)
+        (cls-col c)
+        (when (word-vm-cost-avg (cls-term c) p96 2 4 ledger)
+          (multiple-value-bind (fc fs) (term-column (cls-term c) full-sp (list (cons 'w values)) memo)
+            (charge ledger :vocabulary fs) fc)))))
 
-(defun kw-make-play-banks (names seed)
-  "Build 12 synthetic play banks (9 unary, 3 multi-leaf; 4 rows) for Step 4c's replay judge."
-  (let ((state (sb-ext:seed-random-state (+ seed 7))) (out '()) (spent 0) (tbase 0d0))
-    (dotimes (bi 12 (values (nreverse out) spent (max 1d0 tbase)))
-      (multiple-value-bind (entry s bw) (kw-build-one-play-bank names bi state)
-        (push entry out) (incf spent s) (incf tbase bw)))))
+(defun candidate-words (values type &key (max-cost 5) (max-labels 8) library)
+  "Small terms over W of TYPE that partition VALUES into 2..MAX-LABELS classes (with 1-pass *LIBRARY* cap)."
+  (when (zerop (length values)) (return-from candidate-words (values '() 0)))
+  (let* ((p96 (subseq values 0 (min 96 (length values))))
+         (ledger (make-ledger))
+         (u-lib (eligible-word-lib-ops library type p96 ledger))
+         (btypes (remove (seq-of :int)
+                         (remove-duplicates (append (nreverse (collect-type-parts type)) '(:int :bool))
+                                            :test #'equal)
+                         :test #'equal))
+         (base-ops (if (eq type :int) '(+ - * / mod < =) '(length at left right + - * / mod < = try)))
+         (ev (if u-lib p96 values))
+         (bank (make-bank (make-space (length ev) :name :values) (append base-ops u-lib) :types btypes))
+         (full-sp (make-space (length values) :name :full-values))
+         (memo (make-hash-table :test 'eq))
+         (seen (make-hash-table :test 'equalp)) (words '()))
+    (add-leaf bank (var 'w type) ev)
+    (if u-lib
+        (setf (bank-skip-op bank) (lambda (op size) (and (> size 2) (member (op-name op) u-lib :test #'eq)))))
+    (let ((*constants* *word-constants*) (*library* (or library *library*)))
+      (mapc (lambda (c) (add-constant bank c :int)) (cdr (assoc :int *word-constants*)))
+      (loop for bt in btypes when (gf-type-p bt) do
+        (dotimes (c (min 3 (second bt))) (add-constant bank c bt)))
+      (enumerate bank max-cost ledger most-positive-fixnum))
+    (loop for c across (bank-all bank)
+          for col = (eval-candidate-word-col c u-lib p96 values full-sp memo ledger)
+          when col do
+            (multiple-value-bind (groups count cells) (grouping col)
+              (when (and (<= 2 count max-labels) (not (gethash groups seen)))
+                (setf (gethash groups seen) t)
+                (push (list (cls-term c) groups cells count) words))))
+    (values (nreverse words) (ledger-total ledger))))
 
-(defun kw-verify-play-loss-zero (vb pbanks)
-  (loop for (bank nil targets bnd) in pbanks
-        for kws = (make-kw-state :bank bank :vb vb :n 4 :bound bnd
-                                 :h (make-array (1+ (length (bank-all bank))) :initial-element 0))
-        collect (cons kws
-                      (loop for (tgt . ancs) in targets
-                            for aim = (list (kw-make-aim vb (%make-problem :space (bank-space bank)
-                                                                           :type (cls-type tgt) :target (cls-col tgt))
-                                                         4))
-                            do (fill (kws-h kws) 0) (setf (kws-aims kws) aim)
-                               (unless (every (lambda (a) (kw-judge-class-rows kws a)) ancs)
-                                 (return-from kw-verify-play-loss-zero nil))
-                            collect aim))))
+(defun entropy (counts)
+  (let ((total (reduce #'+ counts)))
+    (if (zerop total) 0d0
+        (- (loop for c across counts when (plusp c)
+                 sum (let ((p (/ c (float total 1d0)))) (* p (log p 2d0))))))))
 
-(defun kw-score-one-play-aim (kws aim below awake)
-  (fill (kws-h kws) 0) (setf (kws-aims kws) aim) (fill awake 0)
-  (let ((kept 0d0))
-    (loop for (c ps w) in below
-          when (every (lambda (p) (= 1 (sbit awake (cls-id p)))) ps) do
-            (incf kept w)
-            (when (kw-judge-class-rows kws c)
-              (setf (sbit awake (cls-id c)) 1) (incf kept (* 48 w))))
-    kept))
+(defun label-entropies (pairs)
+  (let ((by-key (make-hash-table)) (all (make-array 64 :initial-element 0)) (n 0) (cond-h 0d0))
+    (loop for (key . label) in pairs when (< label 64) do
+      (incf n) (incf (svref all label))
+      (incf (svref (or (gethash key by-key) (setf (gethash key by-key) (make-array 64 :initial-element 0)))
+                   label)))
+    (maphash (lambda (k cv) (declare (ignore k))
+               (incf cond-h (* (/ (reduce #'+ cv) (float (max 1 n) 1d0)) (entropy cv))))
+             by-key)
+    (values (entropy all) cond-h)))
 
-(defun kw-judge-replay-words (wlist pbanks tbase cap-ratio obs pools names)
-  "Replay WAKE's own KW-JUDGE-CLASS-ROWS across PBANKS; returns (kept+4*label_cells)/tbase if loss = 0.
-POOLS is an alist from each type slot to its values, as BUILD-VBUNDLE returns it: the indices in
-OBS are positions in these pools, so the bundle judged here is built over the same slots."
-  (multiple-value-bind (vb vspent)
-      (build-vbundle wlist obs (cdar pools) (cdadr pools) names pools (mapcar #'car pools) nil nil 0 96)
-    (unless vb (return-from kw-judge-replay-words (values nil vspent)))
-    (let* ((*search* (make-search-state))
-           (states (kw-verify-play-loss-zero vb pbanks)))
-      (unless states
-        (return-from kw-judge-replay-words (values nil (+ vspent (ledger-total (search-ledger *search*))))))
-      (let ((kept 0d0) (cap (if cap-ratio (* cap-ratio tbase))))
-        (loop for (bank below) in pbanks for (kws . aims) in states
-              for awake = (make-array (1+ (length (bank-all bank))) :element-type 'bit) do
-                (dolist (aim aims)
-                  (incf kept (kw-score-one-play-aim kws aim below awake))
-                  (when (and cap (>= (+ kept (* 4d0 (ledger-count (search-ledger *search*) :label))) cap))
-                    (return-from kw-judge-replay-words
-                      (values nil (+ vspent (ledger-total (search-ledger *search*))))))))
-        (values (/ (+ kept (* 4d0 (ledger-count (search-ledger *search*) :label))) tbase)
-                (+ vspent (ledger-total (search-ledger *search*))))))))
+(defun told-share (pairs)
+  (multiple-value-bind (h conditional) (label-entropies pairs)
+    (if (< h 1d-9) 0d0 (- 1d0 (/ conditional h)))))
 
-(defun kw-pick-next-replay-word (pool chosen cur pbanks tbase pre-obs pools names)
-  (let ((best nil) (bc cur) (spent 0))
-    (loop for cand in (rest pool) unless (member cand chosen :test #'eq) do
-      (multiple-value-bind (c cs)
-          (kw-judge-replay-words (mapcar #'first (append (reverse chosen) (list cand)))
-                                 pbanks tbase (- bc 0.0005d0) pre-obs pools names)
-        (incf spent cs)
-        (if (and c (< c (- bc 0.0005d0))) (setf bc c best cand))))
-    (values best bc spent)))
+(defun told-bits (pairs)
+  (multiple-value-bind (h conditional) (label-entropies pairs)
+    (max 0d0 (- h conditional))))
 
-(defun kw-choose-replay-words (seq-cands int-cands observations canon-vecs values types names max-words seed)
-  "Select up to MAX-WORDS sequence/integer words via 12-bank Knuth replay (loss = 0; §4.5 Step 4c).
-VALUES holds the pool of each type slot and TYPES the slots, as COLLECT-VOCAB-OBSERVATIONS left them."
-  (when (or (zerop (length (svref values 0))) (zerop (length (svref values 1))))
-    (return-from kw-choose-replay-words (values nil 0 nil)))
-  (let* ((prim-p (lambda (c) (subsetp (term-operators (first c)) '(length at + - * / mod < = try))))
-         (lib-s (remove-if prim-p seq-cands))
-         (top-s (append (choose-words-for-tid (remove-if-not prim-p seq-cands) 0 observations canon-vecs (if lib-s 5 8) 0.3d0)
-                        (choose-words-for-tid lib-s 0 observations canon-vecs 4 0.3d0)))
-         (top-i (mapcar #'rest (choose-words-for-tid int-cands 1 observations canon-vecs 5 0.25d0 #'told-bits))))
-    (when (or (null top-s) (null top-i))
-      (return-from kw-choose-replay-words (values nil 0 nil)))
-    (let ((pool (pair-seq-int-words top-s top-i observations canon-vecs #'told-bits (length types)))
-          (*kw-atom-eval-cache* (make-hash-table :test 'eq)))
-      (multiple-value-bind (vb0 s0 pre-obs pre-seq pre-int pools)
-          (build-vbundle (list (first (first pool))) observations (svref values 0) (svref values 1)
-                         names (map 'list #'cons types values) types nil nil 256)
-        (declare (ignore vb0 pre-seq pre-int))
-        (multiple-value-bind (pbanks spent tbase) (kw-make-play-banks names seed)
-          (incf spent s0)
-          (let ((chosen (list (first pool))))
-            (multiple-value-bind (cur c0)
-                (kw-judge-replay-words (list (first (first chosen))) pbanks tbase nil pre-obs pools names)
-              (incf spent c0)
-              (dotimes (step (if cur (min 5 (1- max-words)) 0))
-                (multiple-value-bind (best bc cs)
-                    (kw-pick-next-replay-word pool chosen cur pbanks tbase pre-obs pools names)
-                  (incf spent cs)
-                  (unless best (return))
-                  (push best chosen) (setf cur bc)))
-              (unless (and cur (cdr chosen))
-                (return-from kw-choose-replay-words (values nil spent nil)))
-              (let ((res (nreverse chosen)))
-                (values res spent
-                        (format nil "12-bank Knuth replay chooser (loss 0, cost ~,3f): ~{~a~^, ~}"
-                                cur (mapcar (lambda (x) (word-seq-term (first x))) res)))))))))))
+(defun canonical-type-groups (values type)
+  (values
+   (grouping
+    (map 'simple-vector
+         (lambda (v)
+           (if (status-p v) :no-value
+               (case (type-kind type)
+                 (:int (* (signum v) (min 3 (integer-length (abs v)))))
+                 (:bool (if v 1 0))
+                 (:seq (min 7 (length v)))
+                 (t (mod (cell-hash v) 8)))))
+         values))))
+
+(defun score-word-observations (observations gvecs pred &optional (measure #'told-share))
+  (let ((by-op (make-hash-table :test 'eq)) (sum 0d0))
+    (loop for (op kinds result places out) in observations
+          when (svref gvecs result) when (funcall pred kinds result)
+          when (every (lambda (k) (svref gvecs k)) kinds)
+            do (push (cons (loop with key = 0 for k in kinds for pl in places
+                                 do (setf key (+ (* 64 key) (svref (svref gvecs k) pl))) finally (return key))
+                           (svref (svref gvecs result) out))
+                     (gethash (op-name op) by-op)))
+    (maphash (lambda (nm pairs) (declare (ignore nm)) (incf sum (funcall measure pairs))) by-op)
+    (if (zerop (hash-table-count by-op)) 0d0 (/ sum (hash-table-count by-op)))))
+
+(defun word-tid-predicate (tid observations)
+  (let ((pure '()))
+    (loop for (op kinds res) in observations
+          when (and (= res tid) (every (lambda (k) (= k tid)) kinds))
+            do (pushnew (op-name op) pure :test #'eq))
+    (if (cdr pure)
+        (lambda (ks r) (and (= r tid) (every (lambda (k) (= k tid)) ks)))
+        (lambda (ks r) (or (= r tid) (member tid ks))))))
+
+(defun nonredundant-joint-groups (gr chosen repeat joint-g state-cap)
+  (when (notany (lambda (tk) (> (told-share (map 'list #'cons (third tk) gr)) (- 1d0 repeat))) chosen)
+    (multiple-value-bind (mg mcnt)
+        (if joint-g (group-rows (list joint-g gr) (length gr)) (grouping gr))
+      (when (<= mcnt state-cap) (values mg mcnt)))))
+
+(defun eval-joint-mi-cand (cand chosen repeat joint-g joint-cnt state-cap tid gvecs observations pred)
+  (destructuring-bind (m0 tm gr tbl) cand
+    (declare (ignore m0))
+    (unless (member tm chosen :key #'second :test #'eq)
+      (multiple-value-bind (mg mcnt) (nonredundant-joint-groups gr chosen repeat joint-g state-cap)
+        (when (and mg (> mcnt joint-cnt))
+          (setf (svref gvecs tid) mg)
+          (let* ((raw (score-word-observations observations gvecs pred #'told-bits))
+                 (adj (- raw (* 0.008d0 (let ((*constants* *word-constants*)) (term-size tm))))))
+            (list adj (list raw tm gr tbl) mg mcnt)))))))
+
+(defun choose-joint-mi-words (top max-words repeat state-cap min-gain tid gvecs observations pred)
+  (let ((chosen '()) (joint-g nil) (joint-cnt 1) (cur-mi 0d0))
+    (dotimes (step max-words (nreverse chosen))
+      (let ((best nil))
+        (dolist (cand top)
+          (let ((hit (eval-joint-mi-cand cand chosen repeat joint-g joint-cnt state-cap tid gvecs observations pred)))
+            (if (and hit (> (- (first hit) cur-mi) (max min-gain (if best (- (first best) cur-mi) -1d0))))
+                (setf best hit))))
+        (unless best (return (nreverse chosen)))
+        (push (second best) chosen)
+        (setf cur-mi (first best) joint-g (third best) joint-cnt (fourth best))))))
+
+(defun choose-mi-words-for-tid (candidates tid observations canon-vecs max-words repeat
+                                &key (measure #'told-share) (state-cap 60) (min-gain 0d0) compact-p)
+  "Select up to MAX-WORDS predicates for TID by mutual information over :TRIALS transitions."
+  (when (null candidates) (return-from choose-mi-words-for-tid '()))
+  (let* ((gvecs (copy-seq canon-vecs)) (pred (word-tid-predicate tid observations))
+         (pool (or (and compact-p (remove-if (lambda (c) (> (or (fourth c) 2) 5)) candidates)) candidates))
+         (scored (sort (loop for (tm gr tbl) in (if (< (length pool) 3) candidates pool)
+                             do (setf (svref gvecs tid) gr)
+                             collect (list (score-word-observations observations gvecs pred measure) tm gr tbl))
+                       #'> :key #'first)))
+    (if compact-p
+        (choose-joint-mi-words (subseq scored 0 (min 32 (length scored)))
+                               max-words repeat state-cap min-gain tid gvecs observations pred)
+        (let ((chosen '()) (joint-g nil))
+          (dolist (cand scored (nreverse chosen))
+            (when (and (< (length chosen) max-words) (> (first cand) 0d0))
+              (let ((mg (nonredundant-joint-groups (third cand) chosen repeat joint-g state-cap)))
+                (when mg (push cand chosen) (setf joint-g mg)))))))))
+
+(defun best-companion-int-word (groups int-cands joint-ig state-cap observations canon-vecs ipred measure)
+  (let ((gv (copy-seq canon-vecs)) (best nil) (best-s -1d0) (best-jg joint-ig))
+    (setf (svref gv 0) groups)
+    (dolist (ic int-cands (values best best-s best-jg))
+      (multiple-value-bind (mg mcnt)
+          (if joint-ig (group-rows (list joint-ig (second ic)) (length (second ic))) (grouping (second ic)))
+        (when (<= mcnt state-cap)
+          (setf (svref gv 1) (second ic))
+          (let ((sc (score-word-observations observations gv ipred measure)))
+            (when (> sc best-s) (setf best ic best-s sc best-jg mg))))))))
+
+(defun pair-mi-seq-int-words (seq-picks int-cands observations canon-vecs measure state-cap)
+  (let* ((has-s2i (some (lambda (o) (and (= (third o) 1) (member 0 (second o)))) observations))
+         (ipred (if has-s2i
+                    (lambda (ks r) (and (= r 1) (member 0 ks)))
+                    (lambda (ks r) (and (member 1 (cons r ks)) (member 0 (cons r ks))))))
+         (joint-ig nil) (notes '()) (words '()))
+    (dolist (sp seq-picks (values (nreverse words) (nreverse notes)))
+      (destructuring-bind (share term groups table) sp
+        (multiple-value-bind (best best-s next-jg)
+            (best-companion-int-word groups int-cands joint-ig state-cap observations canon-vecs ipred measure)
+          (setf joint-ig next-jg)
+          (push (format nil "store MI word ~a (~,2f)~@[, int ~a (~,2f)~]" term share (first best) best-s) notes)
+          (push (make-word :seq-term term :seq-cells table :int-term (first best) :int-cells (third best)
+                           :by-type (cons (list* (seq-of :int) term table)
+                                          (if (first best) (list (list* :int (first best) (third best))))))
+                words))))))
+
+(defun experiment-library-trials (names rows seed tvec)
+  "Probe NAMES via 2-pass interventional RUN-EXPERIMENT trials, enriching pools and logging to :TRIALS."
+  (let* ((state (sb-ext:seed-random-state seed)) (nt (length tvec)) (tlist (coerce tvec 'list))
+         (pools (coerce (loop repeat nt collect (make-hash-table :test 'equalp)) 'simple-vector))
+         (vecs (coerce (loop repeat nt collect (make-array 8 :adjustable t :fill-pointer 0)) 'simple-vector))
+         (lib-ops (let ((*library* names)) (op-instances names tlist)))
+         (g-ops (remove-if (lambda (op) (member (op-name op) names)) (op-instances *grammar* tlist))))
+    (kw-place-pool-val pools vecs 1 0) (kw-place-pool-val pools vecs 1 1)
+    (kw-place-pool-val pools vecs 2 nil) (kw-place-pool-val pools vecs 2 t)
+    (dotimes (k nt)
+      (when (and (/= k 2) (probeable-vocab-type-p (svref tvec k)))
+        (dotimes (r (* 2 rows)) (kw-place-pool-val pools vecs k (made-up-value (svref tvec k) state nil 7)))))
+    (flet ((pvecs () (map 'simple-vector (lambda (v) (coerce v 'simple-vector)) vecs)))
+      (multiple-value-bind (obs1 s1) (experiment-ops-transitions lib-ops tvec (pvecs) pools vecs (* 2 rows) (* 2 rows))
+        (multiple-value-bind (obs2 s2) (experiment-ops-transitions lib-ops tvec (pvecs) pools vecs (* 3 rows) (* 2 rows))
+          (multiple-value-bind (own s3) (experiment-ops-transitions g-ops tvec (pvecs) pools vecs 512 0)
+            (values (nconc obs1 obs2) own (pvecs) (+ s1 s2 s3))))))))
+
+(defun word-label-vec-on-pool (word tp col)
+  (cond ((eq tp :bool) (map 'simple-vector (lambda (b) (if b 1 0)) col))
+        ((plusp (length col)) (kw-build-atom-col word col tp nil))))
+
+(defun record-verb-obs (tables j gv op ks rk places out)
+  (when (and (svref gv rk) (every (lambda (k) (svref gv k)) ks))
+    (let ((out-lab (aref (svref gv rk) out))
+          (alabs (mapcar (lambda (k pl) (aref (svref gv k) pl)) ks places)))
+      (when (and (< out-lab +other+) (every (lambda (l) (< l +other+)) alabs))
+        (let ((tbl (or (gethash (cons (op-name op) j) tables)
+                       (setf (gethash (cons (op-name op) j) tables) (make-hash-table))))
+              (key (labels-key alabs)))
+          (setf (gethash key tbl) (logior (gethash key tbl 0) (ash 1 out-lab))))))))
+
+(defun build-verb-tables (words vb)
+  (let* ((tables (make-hash-table :test 'equal))
+         (tvec (vb-types vb)) (fpools (vb-full-pools vb))
+         (fvecs (map 'simple-vector (lambda (tp) (or (cdr (assoc tp fpools :test #'equal)) #())) tvec)))
+    (loop for w in words for j from 0
+          for gv = (map 'simple-vector (lambda (tp col) (word-label-vec-on-pool w tp col)) tvec fvecs) do
+            (loop for (op ks rk places out) in (vb-obs vb) do
+              (record-verb-obs tables j gv op ks rk places out)))
+    tables))
+
+(defun attach-extra-mi-words (words int-cands vals-vec tvec observations canon-vecs cap-labels max-words repeat names)
+  (let ((spent 0))
+    (when (and (null words) int-cands)
+      (setf words (loop for (nil it nil itbl) in (choose-mi-words-for-tid int-cands 1 observations canon-vecs max-words repeat :state-cap 32)
+                        collect (make-word :int-term it :int-cells itbl :by-type (list (list* :int it itbl))))))
+    (loop for k from 3 below (length tvec) for etp = (svref tvec k) do
+      (multiple-value-bind (ecands espent) (candidate-words (svref vals-vec k) etp :max-labels cap-labels :library names)
+        (incf spent espent)
+        (loop for (nil et nil etbl) in (choose-mi-words-for-tid ecands k observations canon-vecs max-words repeat :state-cap 32)
+              for j from 0 do
+                (if (>= j (length words)) (setf words (append words (list (make-word)))))
+                (push (list* etp et etbl) (word-by-type (nth j words))))))
+    (values words spent)))
+
+(defun first-order-names (raw-names)
+  (remove-if (lambda (nm)
+               (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                 (and e (eq :hof (entry-origin e)))))
+             raw-names))
+
+(defun build-vocabulary (raw-names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
+                                         (int-score :bits) (int-labels 8) (replay *use-replay-words*)
+                                         types &allow-other-keys)
+  "Select up to WORDS (<= 64) predicates over :TRIALS by store mutual information and compile 1-step & multi-step verb tables."
+  (let* ((names (first-order-names raw-names))
+         (t0 (get-internal-real-time)) (cells 0) (notes '())
+         (vtypes (library-vocab-types names types))
+         (tvec (coerce (list* (seq-of :int) :int :bool (cddr vtypes)) 'simple-vector))
+         (cap-labels (min int-labels 15))
+         (measure (if (eq int-score :bits) #'told-bits #'told-share))
+         (compact-p (>= (length names) 8))
+         (*use-replay-words* replay))
+    (when (null names)
+      (multiple-value-bind (vb vbs) (build-vbundle '() '() '() nil tvec)
+        (return-from build-vocabulary
+          (make-vocabulary :words '() :tables (make-hash-table :test 'equal) :library '()
+                           :vbundle vb :cells vbs :seconds 0d0 :notes '("empty library")))))
+    (multiple-value-bind (observations own vals-vec t-spent)
+        (experiment-library-trials names rows seed tvec)
+      (incf cells t-spent)
+      (let ((canon-vecs (map 'simple-vector #'canonical-type-groups vals-vec tvec))
+            (seq-values (svref vals-vec 0)) (int-values (svref vals-vec 1)))
+        (multiple-value-bind (seq-cands s-spent)
+            (candidate-words seq-values (seq-of :int) :max-labels (if compact-p 5 6) :library names)
+          (multiple-value-bind (int-cands i-spent)
+              (candidate-words int-values :int :max-labels (if compact-p 6 (min 6 cap-labels)))
+            (incf cells (+ s-spent i-spent))
+            (let ((seq-picks (choose-mi-words-for-tid seq-cands 0 observations canon-vecs
+                                                      (if compact-p (min words 5) words) repeat
+                                                      :measure #'told-share
+                                                      :state-cap (if compact-p 40 60)
+                                                      :min-gain (if compact-p 0.015d0 0d0)
+                                                      :compact-p compact-p)))
+              (multiple-value-bind (pwords pnotes)
+                  (pair-mi-seq-int-words seq-picks int-cands observations canon-vecs measure (if compact-p 28 56))
+                (setf notes (append pnotes notes))
+                (multiple-value-bind (wlist ext-spent)
+                    (attach-extra-mi-words pwords int-cands vals-vec tvec observations canon-vecs
+                                           cap-labels words repeat names)
+                  (incf cells ext-spent)
+                  (multiple-value-bind (vb vb-spent)
+                      (build-vbundle wlist (append observations own) names (map 'list #'cons tvec vals-vec) tvec)
+                    (incf cells vb-spent)
+                    (push (format nil "store MI selector over :trials (~:d transitions, ~d words, states ~a)"
+                                  (length (vb-obs vb)) (length wlist) (vb-merged-sizes vb))
+                          notes)
+                    (make-vocabulary :words wlist :tables (build-verb-tables wlist vb)
+                                     :library names :vbundle vb :cells cells
+                                     :seconds (/ (- (get-internal-real-time) t0)
+                                                 (float internal-time-units-per-second))
+                                     :notes (nreverse notes))))))))))))
+
+(defun extend-vocabulary (vocab raw-names)
+  "Incrementally probe newly admitted RAW-NAMES on VOCAB's pools via RUN-EXPERIMENT and append
+their verb-table hyperedges with 0 dictionary-edit word invalidations (§5.2 #2, §9 Stage 2)."
+  (let ((names (first-order-names raw-names)))
+    (when (or (null vocab) (not (kw-nondegenerate-vbundle-p (vocabulary-vbundle vocab))))
+      (let ((v (build-vocabulary names)))
+        (return-from extend-vocabulary (values v (vocabulary-cells v)))))
+    (let* ((base-vb (vocabulary-vbundle vocab))
+           (added (set-difference names (vocabulary-library vocab) :test #'eq)))
+      (when (null added) (return-from extend-vocabulary (values vocab 0)))
+      (let* ((t0 (get-internal-real-time)) (spent 0)
+             (known (vb-types base-vb))
+             (extra (remove-if (lambda (tp) (find tp known :test #'equal)) (library-vocab-types names)))
+             (type-list (remove-duplicates (append (coerce known 'list) extra) :test #'equal :from-end t))
+             (val-alist (copy-list (vb-full-pools base-vb)))
+             (ext-words (mapcar #'copy-word (vocabulary-words vocab)))
+             (state (sb-ext:seed-random-state 20261216)))
+        (dolist (tp extra)
+          (when (probeable-vocab-type-p tp)
+            (multiple-value-bind (vals nw cs) (kw-extend-type-words tp state ext-words)
+              (push (cons tp vals) val-alist) (setf ext-words nw) (incf spent cs))))
+        (let ((new-ops (let ((*library* names))
+                         (remove-if-not (lambda (op) (member (op-name op) added :test #'eq))
+                                        (op-instances names type-list)))))
+          (multiple-value-bind (new-vb vbs)
+              (build-vbundle ext-words (copy-list (vb-obs base-vb)) names val-alist known extra new-ops 256)
+            (incf spent vbs)
+            (values (make-vocabulary :words ext-words :tables (build-verb-tables ext-words new-vb)
+                                     :library names :vbundle new-vb
+                                     :cells (+ (vocabulary-cells vocab) spent)
+                                     :seconds (+ (vocabulary-seconds vocab)
+                                                 (/ (- (get-internal-real-time) t0)
+                                                    (float internal-time-units-per-second)))
+                                     :notes (append (vocabulary-notes vocab)
+                                                    (list (format nil "incremental experiment extension (+~d ops, ~:d cells)"
+                                                                  (length added) spent))))
+                    spent)))))))
 
 ;;; --- 3. Lazy per-row labelling, bitmask target pullbacks, and admissibility (§4.5 Step 4b) ---
 
@@ -1327,7 +1685,8 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
                (null *label-mode*) (not (eq *defer-mode* :labels)))
     (return-from kw-attach-bank nil))
   (let* ((bank (shared-bank shared))
-         (base-vb (vocabulary-vbundle *vocabulary*))
+         (has-lib-op (some #'library-op-p (fix-operators bank)))
+         (base-vb (and has-lib-op (vocabulary-vbundle *vocabulary*)))
          (vb (if base-vb (kw-vbundle-for-bank base-vb bank))))
     (unless (and (kw-nondegenerate-vbundle-p vb) (kw-kind-idx vb (problem-type p)))
       (return-from kw-attach-bank nil))

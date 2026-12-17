@@ -785,7 +785,7 @@ higher-order (:FN ...) abstractions directly as *LIBRARY* ENTRY structs
                                               min-tasks max-entries "REF_" seen-sexps))
                (hofs (if (plusp max-hof)
                          (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps))))
-          (values (append multi hofs) ledger))))))
+          (values (remove-if #'simp-redundant-entry-p (append multi hofs)) ledger))))))
 
 ;;; --- Store-derived count multipliers & per-path operator scope (docs/coarsening_physics_and_biology.md §4.2) ---
 
@@ -898,35 +898,40 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
   (clrhash (kernel-problem-memo kernel))
   nil)
 
-;;; --- Stage 3: Self-referential scope guards on :PROBLEMS & counterfactual vetting (§4.4) ---
+;;; --- Stage 3: Self-referential scope guards on :PROBLEMS via interventional contrast spaces (§4.4, §5.3) ---
 
-(defparameter *guard-probe-specs*
-  '((%gp-sp0 ((x0 (:seq :int))) (:seq :int)
-     ((((0 0 3 3 0)) (0 0 3 3 0)) (((0 5 5 0 0)) (0 5 5 0 0)) (((2 2 0 0)) (2 2 0 0)) (((0 0 0 4 4)) (0 0 0 4 4))))
-    (%gp-sp1 ((x0 (:seq :int))) :int
-     ((((0 0 3 3 0)) 2) (((0 5 5 0 0)) 1) (((2 2 0 0)) 0) (((0 0 0 4 4)) 3)))
-    (%gp-sp2 ((x0 (:seq :int))) (:seq :int)
-     ((((0 1 0 4 0)) (0 1 0 4 0)) (((0 0 6 2 0)) (0 0 6 2 0)) (((7 0 1 0)) (7 0 1 0)) (((0 3 3 3 0)) (0 3 3 3 0))))
-    (%gp-sp3 ((x0 (:seq :int))) :int
-     ((((0 1 0 4 0)) 1) (((0 0 6 2 0)) 2) (((7 0 1 0)) 0) (((0 3 3 3 0)) 1)))
-    (%gp-neg0 ((x0 (:seq :int))) (:seq :int)
-     (((() ) ()) (((-3 -1)) (-2 0)) (((-5 -2 -4)) (-4 -1 -3)) (((0 -2)) (1 -1))))
-    (%gp-neg1 ((x0 (:seq :int))) :int
-     (((() ) 0) (((-3 -1)) 2) (((-5 2 -4)) 3) (((-1 -8)) 2)))
-    (%gp-pos0 ((x0 (:seq :int))) (:seq :int)
-     ((((1 2 4 3 1 2)) (2 3 5 4 2 3)) (((2 1 3 1 4)) (3 2 4 2 5)) (((1 3 2 5 1 4)) (2 4 3 6 2 5)) (((2 4 1 2 3)) (3 5 2 3 4))))
-    (%gp-pos1 ((x0 (:seq :int))) :int
-     ((((1 2 4 3 1 2)) 13) (((2 1 3 1 4)) 11) (((1 3 2 5 1 4)) 15) (((2 4 1 2 3)) 12)))
-    (%gp-bin ((x0 (:seq :int)) (k :int)) (:seq :int)
-     ((((3 -1 4 2) 1) (4 2)) (((-2 -5 0) 2) ()) (((7 1 5) 0) (7 1 5)) (((4 8 2 9) 3) (8 9))))
-    (%gp-int ((n :int)) :int
-     (((1) 2) ((3) 6) ((-2) -4) ((5) 10))))
-  "Domain-agnostic boundary probe specifications for Stage 3 scope-guard synthesis (§4.4.2).")
+(defun make-contrast-seq (state mode len row-idx)
+  (let ((hot (+ (mod row-idx (max 1 (- len 1))))))
+    (coerce (loop for i below len
+                  collect (ecase mode
+                            (:sparse (if (or (= i hot) (and (= i (1+ hot)) (< (1+ hot) len) (evenp row-idx)))
+                                         (1+ (random 8 state))
+                                         0))
+                            (:dense (1+ (random 9 state)))
+                            (:signed (- (random 9 state) 8))))
+            'simple-vector)))
 
 (defun make-synthetic-guard-roots ()
-  (loop for (nm params ret rows) in *guard-probe-specs*
-        for tk = (read-task nm params ret rows)
-        collect (root-problem tk (task-rows tk))))
+  "Construct interventional contrast root problems dynamically (retiring hardcoded *GUARD-PROBE-SPECS*)."
+  (let ((state (sb-ext:seed-random-state 20261216)) (roots '()))
+    (flet ((add-root (nm params ret rows)
+             (let ((tk (make-task :name nm :params params :returns ret :rows rows)))
+               (push (root-problem tk rows) roots))))
+      (dolist (mode '(:sparse :sparse :signed :dense))
+        (let ((seqs (loop for k below 4
+                          collect (if (and (eq mode :signed) (zerop k))
+                                      #()
+                                      (make-contrast-seq state mode (+ 4 (mod k 3)) k)))))
+          (add-root mode (list (var 'x0 (seq-of :int))) (seq-of :int)
+                    (mapcar (lambda (s) (cons (list s) s)) seqs))
+          (add-root mode (list (var 'x0 (seq-of :int))) :int
+                    (mapcar (lambda (s) (cons (list s) (length s))) seqs))))
+      (add-root :bin (list (var 'x0 (seq-of :int)) (var 'k :int)) (seq-of :int)
+                (loop repeat 4 for s = (made-up-value (seq-of :int) state nil 5)
+                      collect (cons (list s (random 4 state)) s)))
+      (add-root :int (list (var 'n :int)) :int
+                (loop for v in '(1 3 -2 5) collect (cons (list v) (* 2 v)))))
+    (nreverse roots)))
 
 (defun quotient-guard-observations (obs ledger)
   "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY while preserving row multiplicities so
@@ -1078,40 +1083,21 @@ Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
 ;;; --- Stage 5: Closed-Loop Active + Passive Renormalization Across X5 Passes (§4.6) ---
 
 (defun reorient-new-entries (entries ledger)
-  "Discover unary algebraic inverses on newly admitted *LIBRARY* ENTRIES via REORIENT and register
-them in *SOLVERS*, immediately empowering LAW-ROUTE and PULLBACK-AST-FIBER (§4.6 Stage 5)."
-  (let* ((state (sb-ext:seed-random-state 20261216))
-         (irange '(-12 -9 -7 -5 -4 -3 -2 -1 0 1 2 3 4 5 7 9 12))
-         (srange (list* #() #(0) #(1) #(-1) #(2 -2) (loop repeat 27 collect (probe-sequence state)))))
+  "Populate :INSTANCES algebraic solvers on newly admitted *LIBRARY* ENTRIES and register them in
+*SOLVERS* and *LAW-SOLVERS* (§4.6, §9 Stage 2)."
+  (declare (ignore ledger))
+  (let ((lib-names (first-order-library-names)))
     (loop for e in (remove :hof entries :key #'entry-origin)
-          for def = (entry-definition e)
-          for atypes = (and def (= 1 (length (opdef-args def)))
-                            (concrete-audit-arg-types (entry-name e) def '(:int (:seq :int))))
-          for op = (and atypes (find-op (entry-name e) atypes nil))
-          when (and op (equal atypes (list (op-res op))))
-          when (member (entry-name e) *library*)
-            append (let ((s (reorient (entry-name e) atypes 0
-                                      :ranges (list (if (eq (first atypes) :int) irange srange))
-                                      :op-names (append '(+ - * / mod) *library*)
-                                      :constants '((:int 0 1)) :max-size 3
-                                      :ledger ledger :budget 250000)))
-                     (when (solver-answer s)
-                       (push s *solvers*) (push s *law-solvers*) (list s))))))
+          for nm = (entry-name e)
+          when (member nm *library*)
+            append (let ((sols (cdr (ensure-op-law-instance nm (op-audit-scope nm lib-names)))))
+                     (dolist (s sols sols)
+                       (pushnew s *solvers* :test #'eq)
+                       (pushnew s *law-solvers* :test #'eq))))))
 
 (defun maybe-rebuild-curriculum-vocab ()
-  (let* ((cand (build-vocabulary *library*)) (vcells (vocabulary-cells cand))
-         (c-vb (vocabulary-vbundle cand)) (old-vb (and *vocabulary* (vocabulary-vbundle *vocabulary*)))
-         (same-ops (or (null old-vb) (subsetp (vb-library c-vb) (vb-library old-vb))))
-         (cmp-vb (if same-ops
-                     old-vb
-                     (multiple-value-bind (rvb rs)
-                         (build-vbundle (vb-words old-vb) '() (svref (vb-pools c-vb) 0)
-                                        (svref (vb-pools c-vb) 1) (vb-library c-vb))
-                       (incf vcells rs) rvb)))
-         (old-h (kw-expected-h cmp-vb)) (new-h (kw-expected-h c-vb)))
-    (cond ((or (null cmp-vb) (> new-h old-h) (and (not same-ops) (>= new-h (* 0.95d0 old-h))))
-           (setf *vocabulary* cand))
-          ((not same-ops) (setf (vocabulary-vbundle *vocabulary*) cmp-vb)))
+  (multiple-value-bind (voc vcells) (extend-vocabulary *vocabulary* *library*)
+    (setf *vocabulary* voc)
     vcells))
 
 (defun consolidate-curriculum-pass (record &key solved-entries (min-tasks 2) (au-min-tasks 2)
@@ -1136,9 +1122,9 @@ rebuild Stage 4 *VOCABULARY* / VBUNDLE whenever net expected hyperpath distance 
           (learn-scope-guards (remove-if #'entry-guard (remove-if-not #'entry-work admitted))
                               :record record :tasks guard-tasks :ledger ledger))
       (setf admitted (nconc (nreverse admitted) ref-entries))
-      (let ((solvers (reorient-new-entries admitted ledger))
-            (before-reorient (scope-reorient-work))
-            (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
+      (let* ((before-reorient (scope-reorient-work))
+             (solvers (reorient-new-entries admitted ledger))
+             (vcells (if (and rebuild-vocab *library*) (maybe-rebuild-curriculum-vocab) 0)))
         (when (and *use-symmetry* *library*) (scope-sym-catalog))
         (values admitted solvers *vocabulary*
                 (+ rcells vcells (- (scope-reorient-work) before-reorient) (ledger-total ledger)))))))

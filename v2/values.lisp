@@ -35,6 +35,7 @@
 
 (defvar *none* (make-none) "The one cell that holds nothing.")
 (defvar *fuel-out* (make-fuel-out) "The one out-of-fuel cell.")
+(defconstant +other+ 15 "The label of a value outside active macrostate word buckets.")
 
 (defstruct (fnval (:constructor make-fnval (name arity fn)))
   "A function as a value. NAME identifies it: two function cells are equal when their names are
@@ -172,6 +173,14 @@ vectors, by identity, so two closures of one term over equal sequences would dif
   (cond ((or (atom type) (member (first type) '(:gf :row))) 0)
         ((eq :fn (first type)) (1+ (reduce #'max (cons (third type) (second type)) :key #'type-depth)))
         (t (1+ (reduce #'max (rest type) :key #'type-depth :initial-value 0)))))
+
+(defun collect-type-parts (type &optional acc)
+  (when (member type acc :test #'equal) (return-from collect-type-parts acc))
+  (let ((next (cons type acc)))
+    (case (type-kind type)
+      (:seq (collect-type-parts (second type) next))
+      (:tuple (reduce (lambda (a p) (collect-type-parts p a)) (rest type) :initial-value next))
+      (t next))))
 
 (defun match-type (pattern type bindings)
   "Match the type PATTERN, which may contain type variables such as ?A, against TYPE.

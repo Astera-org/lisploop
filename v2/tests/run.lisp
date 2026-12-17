@@ -5,6 +5,7 @@
        (root (merge-pathnames (make-pathname :directory '(:relative :up)) here)))
   (handler-bind ((warning (lambda (w) (format t "WARNING: ~a~%" w) (muffle-warning w))))
     (load (merge-pathnames "load.lisp" root))
+    (load (merge-pathnames "gates/stage0-laws.lisp" root))
     (with-compilation-unit ()
       (dolist (name '("support" "core" "codec" "algebra" "synth" "law" "audit" "record" "kernel" "phase1" "phase2" "phase3" "phase4" "x7"))
         (load (merge-pathnames (make-pathname :name name :type "lisp") here))))))

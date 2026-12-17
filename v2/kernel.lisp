@@ -65,9 +65,31 @@
   ;; Kept per-kernel so FRESH-KERNEL and worker threads share no mutable tables.
   (library-entries (make-hash-table :test 'eq))
   (route-policy (make-hash-table :test 'equal))
-  (problem-memo (make-hash-table :test 'eql)))
+  (problem-memo (make-hash-table :test 'eql))
+  ;; Stage 2 (P2 & P5): relational :TRIALS and version-tracked :INSTANCES catalogs, plus
+  ;; head-indexed conditional SIMP rewrite rules and SIMPNF body deduplication table.
+  (trials (make-array 0 :adjustable t :fill-pointer 0))
+  (instances (make-hash-table :test 'equal))
+  (instance-work 0 :type fixnum)
+  (simp-rules (make-hash-table :test 'eq))
+  (simp-bodies (make-hash-table :test 'equal)))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
+(defvar *vocabulary* nil "The vocabulary that a search may read, or nil.")
+(defvar *label-mode* nil)
+(defvar *use-wake* nil
+  "When true and *VOCABULARY* (with a nondegenerate VBUNDLE) and *LIBRARY* are in force without a
+1-step *LABEL-MODE* or (*DEFER-MODE* :LABELS) override, use the multi-step wake-sleep store.")
+
+(defstruct word
+  seq-term seq-cells
+  int-term int-cells
+  (by-type '()))
+
+(defstruct vocabulary
+  words tables library
+  (fast (make-hash-table :test 'eq))
+  vbundle cells seconds notes)
 
 (defun reset-tallies (&optional (kernel *kernel*))
   "Set the tallies of KERNEL back to zero."
@@ -95,4 +117,11 @@ from FROM holds."
                 :term-count (kernel-term-count from)
                 :space-count (kernel-space-count from)
                 ;; Entries are annotated in place (guards, AST caches), so each kernel has its own.
-                :library-entries (copy-table (kernel-library-entries from) #'fork-entry)))
+                :library-entries (copy-table (kernel-library-entries from) #'fork-entry)
+                :trials (let* ((src (kernel-trials from)) (n (length src))
+                               (dst (make-array n :adjustable t :fill-pointer n)))
+                          (replace dst src))
+                :instances (copy-table (kernel-instances from))
+                :instance-work (kernel-instance-work from)
+                :simp-rules (copy-table (kernel-simp-rules from) #'copy-list)
+                :simp-bodies (copy-table (kernel-simp-bodies from))))
