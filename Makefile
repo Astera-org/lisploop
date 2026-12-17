@@ -7,7 +7,12 @@
 PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
 PANDOC_FLAGS = -f markdown+gfm_auto_identifiers --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
 
-DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf docs/topological_synthesis.pdf docs/claim_c_reflection_plan.pdf docs/claim_c_audit.pdf docs/claim_c_phase3_4_audit.pdf v2/README.pdf symmetry.pdf docs/claim_c_phase3_4_second_audit.pdf
+DOCS = v2/README.pdf docs/LINEAGE.pdf \
+	docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf \
+	docs/reflection.pdf docs/reflection_datasets.pdf \
+	docs/topological_synthesis.pdf docs/symmetry.pdf docs/coarsening_physics_and_biology.pdf\
+	docs/claim_c_reflection_plan.pdf docs/claim_c_audit.pdf docs/claim_c_phase3_4_audit.pdf docs/claim_c_phase3_4_second_audit.pdf
+
 SBCL ?= sbcl
 
 .PHONY: all test baselines clean

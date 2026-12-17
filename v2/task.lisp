@@ -164,13 +164,59 @@ default is false because the made-up rows are drawn one parameter at a time: the
 relation between parameters that every row of the task keeps, such as two sequences having one
 length, or an index lying inside its sequence. A program that fails only there has not failed.")
 
+(defun collect-cell-ints (val out-ht)
+  "Count all integer cells in VAL (returning total integer count) and record distinct non-{0,1}
+integers into OUT-HT."
+  (cond ((integerp val)
+         (unless (or (= val 0) (= val 1)) (incf (gethash val out-ht 0)))
+         1)
+        ((simple-vector-p val)
+         (loop for x across val sum (collect-cell-ints x out-ht)))
+        ((consp val)
+         (loop for x in val sum (collect-cell-ints x out-ht)))
+        (t 0)))
+
+(defun extract-recurring-int-constants (rows)
+  "Select at most one dominant non-{0,1} integer recurring in >= 3/4 of ROWS and accounting for
+>= 1/4 of all integer cells (with >= 8 occurrences and Elias CONSTANT-SIZE <= 4) so non-zero
+background/canvas values enter BANK-LATE-LEAVES at their honest Elias bit cost without privileging 0
+or picking uniform-draw integers by chance (second audit section 10 D7)."
+  (let ((nrows (length rows)))
+    (when (>= nrows 4)
+      (let ((row-cnt (make-hash-table :test 'eql))
+            (cell-cnt (make-hash-table :test 'eql))
+            (total-cells 0)
+            (best nil) (best-cells 0))
+        (dolist (row rows)
+          (let ((seen (make-hash-table :test 'eql)))
+            (dolist (in-v (car row)) (incf total-cells (collect-cell-ints in-v seen)))
+            (incf total-cells (collect-cell-ints (cdr row) seen))
+            (maphash (lambda (v c)
+                       (incf (gethash v row-cnt 0))
+                       (incf (gethash v cell-cnt 0) c))
+                     seen)))
+        (maphash (lambda (v rcnt)
+                   (let ((ccnt (gethash v cell-cnt 0)))
+                     (when (and (>= (* 4 rcnt) (* 3 nrows))
+                                (>= ccnt 8)
+                                (>= (* 4 ccnt) total-cells)
+                                (<= (constant-size v :int) 4d0)
+                                (> ccnt best-cells))
+                       (setf best v best-cells ccnt))))
+                 row-cnt)
+        (and best (list best))))))
+
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy)
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
 determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row. With NOISY,
 bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
-         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
+         (*task-problem-memo* (and (eq *use-problem-memo* :task) (make-hash-table :test 'eql)))
+         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                      :extra-constants (extract-recurring-int-constants rows)
+                                      :item-spent (and *use-minton-utility* (make-hash-table :test 'equal))
+                                      :item-sources (and *use-minton-utility* (make-hash-table :test 'eq))))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (constant (and (rest rows)
@@ -213,6 +259,9 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                    (status (cond ((and program (not verified)) :unverified)
                                  ((or constant rival) :underdetermined)
                                  (undefined :partial)
+                                 ;; Never report :SOLVED when ADOPT-RESIDUAL-FIT dropped a given row
+                                 ;; (second audit section 2.2 S2, section 10 D8).
+                                 ((and program (< (length fit-rows) (length rows))) :solved-with-residual)
                                  (program :solved)
                                  ;; the rows do not determine an answer when the evidence rule closed
                                  ;; the root, or closed a part and every route then came to an end.
@@ -238,6 +287,8 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
                                                 k other)
                                         notes)
                                   (setf status :underdetermined))))))
+              (when *use-minton-utility*
+                (commit-minton-utility program status (length rows) search-work))
               (when *record* (settle-record *record*))
               (make-outcome :status status :program program
                             :evidence (problem-evidence root)

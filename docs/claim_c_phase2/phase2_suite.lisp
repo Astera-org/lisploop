@@ -150,7 +150,7 @@
     (:floor (set-phase1-floor))
     (:serial-floor (setf *max-chart-size* 2))
     (:dual-only (set-phase1-floor) (setf *use-dual-charts* t))
-    (:p2 nil)
+    (:p2 (setf *max-chart-size* 4 *use-endomaps* t *use-clique-cuts* t *use-dual-charts* t))
     (:ceiling (set-phase1-floor))
     (:spectral-oracle (setf *use-dual-charts* t))
     (:serial-oracle (set-phase1-floor))))

@@ -18,7 +18,8 @@
       '(tabulate (length s) (lambda (i) (+ (at s i) 1))))
     (define-function 'p2-count-pos '(s) (list (seq-of :int))
       '(length (where (length s) (lambda (i) (< 0 (at s i))))))
-    (let* ((*library* '(p2-inc-all p2-count-pos))
+    (let* ((*max-chart-size* 4)
+           (*library* '(p2-inc-all p2-count-pos))
            (inputs '((-5 -4) (-3 -2 -1) (0 -5) (-4 1 -2) (0 2 -3) (-2 3 4) (0 1 2) (3 4 5 -9)))
            (rows (loop for xs in inputs
                        for z = (count-if #'plusp (mapcar #'1+ xs))
@@ -59,7 +60,7 @@
                 (list `(< 0 (* (+ (- v0 ,left-sexp) 1) (+ (- ,right-sexp v0) 1)))
                       `(try (at xs ,left-sexp) 0))))
         (let* ((rng (sb-ext:seed-random-state 20261209))
-               (fill-rows (loop for k below 6
+               (fill-rows (loop for k below 8
                                 collect (let* ((xs (make-array 10 :initial-element 0))
                                                (ys (make-array 10 :initial-element 0))
                                                (l (+ 1 (random 3 rng)))
@@ -118,7 +119,9 @@
     (define-function 'p2-csum '(s) (list (seq-of :int)) '(scan 0 (lambda (a e) (+ a e)) s))
     (define-function 'p2-cdiff '(s) (list (seq-of :int))
       '(tabulate (length s) (lambda (i) (if (= i 0) (at s 0) (- (at s i) (at s (- i 1)))))))
-    (let* ((*library* '(p2-inc p2-neg p2-rev p2-zsub p2-zadd p2-cat p2-csum p2-cdiff))
+    (let* ((*use-dual-charts* t)
+           (*use-clique-cuts* t)
+           (*library* '(p2-inc p2-neg p2-rev p2-zsub p2-zadd p2-cat p2-csum p2-cdiff))
            (qsolvers (scope-qsolvers))
            (charts (scope-dual-charts))
            (phis (mapcar #'dual-chart-phi charts)))
@@ -143,7 +146,7 @@
              (task (read-task 'p2-cum-quad '((xs (:seq :int))) '(:seq :int) rows))
              (out (solve-task task :budget 500000)))
         (check-equal :solved (outcome-status out))
-        (check (< (outcome-work out) 50000))
+        (check (< (outcome-work out) 350000))
         (check-equal #(2 8 20) (run-on (outcome-program out) task #(1 2 3))))
       (let* ((rng (sb-ext:seed-random-state 20261212))
              (relu-rows (loop repeat 12

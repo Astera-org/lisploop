@@ -35,6 +35,7 @@
   (let ((program (outcome-program outcome)))
     (ecase (outcome-status outcome)
       (:solved (if (= score total) :sound :impostor))
+      (:solved-with-residual :solved-with-residual)
       (:underdetermined (if program :underdetermined-with-a-fit :underdetermined))
       (:partial :rejected-by-fuzzing)
       (:unsolved :unsolved)

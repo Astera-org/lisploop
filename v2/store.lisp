@@ -227,15 +227,16 @@ Returns (VALUES COLORS NUM-CLASSES CANONICAL-SIGNATURE ROUNDS), where CANONICAL-
 pure s-expression list invariant under row/edge permutations (usable in :TEST 'EQUAL hash tables)."
   (let ((n (space-n space)))
     (when (zerop n)
-      (return-from wl-refine (values #() 0 '(0 () () ()) 0)))
-    (multiple-value-bind (colors k init-keys counts) (rank-canonical-groups init-cols n ledger)
-      (declare (ignore counts))
+      (return-from wl-refine (values #() 0 '(0 () () () ()) 0)))
+    (multiple-value-bind (colors k init-keys init-counts) (rank-canonical-groups init-cols n ledger)
       (loop for rounds from 1 do
         (multiple-value-bind (next-colors next-k step-keys next-counts)
             (wl-round n colors relations ledger)
           (when (= next-k k)
+            ;; Include INIT-COUNTS alongside INIT-KEYS so graphs with distinct initial attribute
+            ;; multiplicities never collide on one 1-WL signature (second audit section 2.2 S1).
             (return (values next-colors next-k
-                            (wl-sexp (list n init-keys step-keys next-counts))
+                            (wl-sexp (list n init-keys init-counts step-keys next-counts))
                             rounds)))
           (setf colors next-colors k next-k))))))
 
@@ -568,15 +569,19 @@ and the costs of its arguments, or a constant that enters at that cost. Nil when
               (offer (and sum (+ (car kind) sum))))))))
     best))
 
+(defvar *kw-next-level-fn* nil)
+(defvar *kw-next-candidate-fn* nil)
+(defvar *kw-enumerate-fn* nil)
+
 (defun next-level (bank)
   "The least cost above the last complete one that some term of the bank can have. Nil when there
 is none. Types are not looked at, so a level may turn out to hold nothing."
   (let ((done (bank-done bank)))
     (if (and (bank-next bank) (= done (car (bank-next bank))))
-        (cdr (bank-next bank))
+        (or (cdr (bank-next bank)) (and *kw-next-level-fn* (funcall *kw-next-level-fn* bank)))
         (let ((best (least-cost-above bank done (bank-levels bank))))
           (setf (bank-next bank) (cons done best))
-          best))))
+          (or best (and *kw-next-level-fn* (funcall *kw-next-level-fn* bank)))))))
 
 (defun levels-with (bank level)
   "The levels of BANK with LEVEL among them, ascending."
@@ -684,7 +689,7 @@ candidate lies in one block, and no block holds a candidate that the window does
               (t (list (list vectors (make-array k :initial-element 0)
                              (map 'simple-vector #'length vectors)))))))))
 
-(defun next-candidate (bank cursor)
+(defun raw-next-candidate (bank cursor)
   "The next candidate of the cursor's size as an operator and a list of argument classes, or
 nil when the size is exhausted. The third value is the candidate's place among those of its pass:
 the same candidate has the same place in every pass of its level."
@@ -742,6 +747,11 @@ the same candidate has the same place in every pass of its level."
                      (t (push (list op (cursor-count cursor) '()) (cursor-seen cursor))
                         (begin op)))))
             (t (return nil))))))
+
+(defun next-candidate (bank cursor)
+  (if (and *kw-next-candidate-fn* (not (eq cursor (bank-cursor bank))))
+      (funcall *kw-next-candidate-fn* bank cursor)
+      (raw-next-candidate bank cursor)))
 
 (defconstant +last-rank+ 255
   "The highest rank a candidate can be given: a rank is kept in one byte, and a higher one counts
@@ -811,7 +821,7 @@ already present. A column with no value in it is dropped. Returns what a hook re
                                             (app-op op (mapcar #'cls-term args)))))
                           (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))))
 
-(defun enumerate (bank max-size ledger budget)
+(defun raw-enumerate (bank max-size ledger budget)
   "Enumerate the terms of BANK up to the cost MAX-SIZE, charging LEDGER at most BUDGET units.
 Returns :DONE when every size up to MAX-SIZE is complete, :CUTOFF when the budget ended first,
 or the true value that a hook returned, which stops enumeration at that candidate. In every
@@ -885,6 +895,11 @@ changes."
                             ;; that gave the rank may have charged for it
                             (when (>= (ledger-total ledger) limit) (return :cutoff)))
                            (t (stage-candidate bank op args))))))))))))
+
+(defun enumerate (bank max-size ledger budget)
+  (if *kw-enumerate-fn*
+      (funcall *kw-enumerate-fn* bank max-size ledger budget)
+      (raw-enumerate bank max-size ledger budget)))
 
 ;;; --- evaluating a given term on a space ---
 
