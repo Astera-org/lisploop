@@ -78,3 +78,35 @@
       (let ((*reserved-inputs* '(v0 v2)))
         (check-equal 'v1 (term-head (bound-var 0 :int)))
         (check-equal 'v3 (term-head (bound-var 1 :int)))))))
+
+(deftest test-codec-type-conditioned-isolation
+  ;; Type-conditioned application and function-constant coding (IRAE.md §10.2):
+  ;; adding store operators whose return types cannot unify with :INT (:BOOL predicates, (:SEQ ?A)
+  ;; transforms, (:TUPLE :INT :BOOL) builders, or (:TERM ?A) meta-ops) adds 0 bits to :INT terms,
+  ;; while LEAST-BITS remains a valid lower bound across all internal subterm types.
+  (let ((*kernel* (fresh-kernel)) (*library* '()))
+    (let* ((scope (list (var 'x :int) (var 'y :int) (var 'xs '(:seq :int)) (var 'b :bool)))
+           (env (mapcar (lambda (v) (cons (term-head v) (term-type v))) scope))
+           (*names-in-scope* (scope-names))
+           (int-tm (parse-term '(+ x (* y 2)) env))
+           (cond-tm (parse-term '(if (< x y) (- y x) 0) env))
+           (base-int-bits (term-bits int-tm scope))
+           (base-cond-bits (term-bits cond-tm scope)))
+      (dotimes (i 12)
+        (let ((bp (intern (format nil "CODEC_PRED_~d" i) '#:lisploop2))
+              (sp (intern (format nil "CODEC_SEQ_~d" i) '#:lisploop2)))
+          (define-entry (make-entry :name bp :params '((a :int)) :returns :bool :program '(< 0 a)))
+          (define-entry (make-entry :name sp :params '((s (:seq :int))) :returns '(:seq :int)
+                                    :program '(tabulate (length s) (lambda (v0) (at s v0)))))))
+      (let ((*names-in-scope* (scope-names)))
+        (check-equal base-int-bits (term-bits int-tm scope)
+                     ":BOOL and (:SEQ ?A) store growth bled bits into an :INT arithmetic term")
+        (check (eq int-tm (decode-term (encode-term int-tm scope) :int scope)))
+        (check (eq cond-tm (decode-term (encode-term cond-tm scope) :int scope)))
+        ;; :BOOL child (< x y) inside COND-TM grew with the 12 new :BOOL predicates, while :INT stayed isolated
+        (check (> (term-bits cond-tm scope) base-cond-bits))
+        (check (<= (least-bits (nodes (term-size int-tm))) (term-bits int-tm scope)))
+        (check (<= (least-bits (nodes (term-size cond-tm))) (term-bits cond-tm scope)))
+        (let ((*name-prices* (let ((*name-counts* '((+ . 50) (< . 25) (if . 40)))) (use-prices))))
+          (check (<= (least-bits (nodes (term-size cond-tm)))
+                     (+ (term-bits cond-tm scope) (use-adjustment cond-tm)))))))))

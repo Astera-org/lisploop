@@ -820,21 +820,33 @@ price of a name with no use.")
   (sort (remove-duplicates (append *grammar* *library* (list 'if 'gather 'tuple)))
         #'string< :key #'symbol-name))
 
-(defun use-prices ()
-  "The price in bits of each name in scope under a code built from counts of use: minus the
-logarithm of the name's share of the uses. Every name in scope starts with one use, so a name
-never used has a price, and the prices are the lengths of a complete prefix code. Reads explicit
-*NAME-COUNTS* first, falling back to reflected :NAME-COUNTS in KERNEL-ROUTE-POLICY (plan §11.2 X7)."
+(defun use-prices (&optional (names (scope-names)))
+  "The price in bits of each name in NAMES under a Laplace-smoothed prefix code built from counts of
+use: -log2((count + 1) / total). Also records (:U . NAME) smoothed weights and :MIN-TYPED universal
+lower-bound bits so TYPED-USE-PRICE and LEAST-BITS form complete per-type conditional prefix codes
+(docs/information_routing_and_experimentation.md §10.2; plan §7.1 change 5, §11.2 X7)."
   (let* ((counts (or *name-counts*
                      (gethash :name-counts (kernel-route-policy *kernel*))))
-         (names (scope-names)) (table (make-hash-table :test 'eq))
+         (table (make-hash-table :test 'equal))
          (uses (mapcar (lambda (name) (1+ (or (cdr (assoc name counts)) 0))) names))
-         (total (float (reduce #'+ uses) 1d0)))
+         (total (float (max 1 (reduce #'+ uses)) 1d0))
+         (umax (float (reduce #'max uses :initial-value 1) 1d0))
+         (nuniv (length (let ((*names-in-scope* names)) (universal-return-names)))))
     (loop for name in names for use in uses
-          do (setf (gethash name table) (log (/ total use) 2)))
-    (setf (gethash t table) (loop for name in names minimize (gethash name table))
+          do (setf (gethash name table) (log (/ total use) 2)
+                   (gethash (cons :u name) table) use))
+    (setf (gethash t table) (if names (loop for name in names minimize (gethash name table)) 0d0)
+          (gethash :min-typed table) (log (/ (+ umax (max 0 (1- nuniv))) umax) 2)
           (gethash :unused table) (log total 2))
     table))
+
+(defun typed-use-price (name type &optional (prices *name-prices*))
+  "Conditional empirical Kraft price L_use(NAME | TYPE) normalized over (TYPED-NAMES-IN-SCOPE TYPE),
+so sum_{g in N(TYPE)} 2^{-L_use(g | TYPE)} = 1 without cross-type dilution (IRAE.md §10.2)."
+  (let* ((tnames (typed-names-in-scope type))
+         (total (float (max 1 (loop for nm in tnames sum (gethash (cons :u nm) prices 1))) 1d0))
+         (use (gethash (cons :u name) prices 1)))
+    (log (/ total use) 2)))
 
 (defun order-library-by-counts (names &optional (counts (or *name-counts*
                                                             (gethash :name-counts
@@ -845,32 +857,34 @@ never used has a price, and the prices are the lengths of a complete prefix code
       (stable-sort (copy-list names) #'> :key (lambda (nm) (or (cdr (assoc nm counts)) 0)))))
 
 (defun use-adjustment (term)
-  "What pricing names by use adds to the flat code of TERM: for each application in it, the
-price of its name less the flat bits to pick one name in scope."
-  (let ((flat (index-width (length (operator-names)))) (sum 0d0))
+  "What conditional :USE pricing adds to the type-conditioned flat code of TERM: at each :APP node
+of return type TP, L_use(op | TP) less the flat index-width of (TYPED-NAMES-IN-SCOPE TP) (IRAE.md §10.2)."
+  (let ((sum 0d0))
     (labels ((walk (term)
                (case (term-kind term)
-                 (:app (incf sum (- (gethash (op-name (term-head term)) *name-prices*
-                                             (gethash :unused *name-prices*))
-                                    flat))
-                       (mapc #'walk (term-args term)))
+                 (:app (let ((tp (term-type term)))
+                         (incf sum (- (typed-use-price (op-name (term-head term)) tp)
+                                      (index-width (length (typed-names-in-scope tp)))))
+                         (mapc #'walk (term-args term))))
                  (:lam (walk (term-body term))))))
       (walk term))
     sum))
 
 (defun name-bits (p term)
   "The bits of TERM's code, given the variables in scope at P. Under the measure :USE each
-name costs its price by use, in place of the flat bits to pick one name in scope."
+name costs its type-conditioned price by use, in place of the type-conditioned flat name bits."
   (let ((bits (term-bits term (union (term-variables term)
                                      (loop for (leaf) in (problem-leaves p)
                                            when (eq :var (term-kind leaf)) collect leaf)))))
     (if *name-prices* (+ bits (use-adjustment term)) bits)))
 
 (defun least-bits (size)
-  "A lower bound on the code of any term of SIZE nodes: two bits for each node, and the price of
-a name for each application, of which a term of SIZE nodes has at least a third of SIZE - 1.
-The price of a name is the flat one, or under the measure :USE that of the cheapest name."
-  (+ (* 2 size) (* (if *name-prices* (gethash t *name-prices*) (index-width (length (operator-names))))
+  "A sound universal lower bound on the code of any term of SIZE nodes across all internal subterm
+types: 2 tag bits per node plus at least ceil((SIZE - 1)/3) applications priced at the smallest
+unconstrained-return codebook (UNIVERSAL-RETURN-NAMES, or :MIN-TYPED under :USE; IRAE.md §10.2)."
+  (+ (* 2 size) (* (if *name-prices*
+                       (gethash :min-typed *name-prices* 0d0)
+                       (index-width (length (universal-return-names))))
                    (ceiling (1- size) 3))))
 
 (defun place (p)
