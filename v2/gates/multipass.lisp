@@ -1,26 +1,33 @@
-;;; Stage-5 Heterogeneous Multi-Pass Induction Gate (IRAE.md §5.1, §9 Stage 5)
+;;; Stage-5 Leak-Free Out-of-Sample Multi-Pass Induction Gate (IRAE.md §5.1, §9 Stage 5)
 ;;;
 ;;;   make -C v2 multipass-quick
 ;;;   make -C v2 multipass
 ;;;   sbcl --noinform --dynamic-space-size 6000 --script gates/multipass.lisp [quick] [every=K] [budget=B] [jobs=N]
 ;;;
-;;; Evaluates fixed-budget (B = const) multi-pass inductive depth collapse across a single
-;;; deterministically interleaved heterogeneous stream spanning 6 domains:
-;;;   LF250 + DreamCoder (eclist) + SyGuS + 1D-ARC (Stage-1 + families) + Symmetry + Physics (Stage-0 + tasks).
+;;; Evaluates fixed-budget (B = const) cold-to-warm solve-rate & expense deltas across a 6-domain
+;;; heterogeneous benchmark (LF250 + DreamCoder + SyGuS + 1D-ARC + Symmetry + Physics) under a
+;;; strict Pass-0 -> Pass-1+ non-leakage firewall:
 ;;;
-;;; Pass 1 (`pass1-cold`) runs strictly cold (*LIBRARY* = '(), *VOCABULARY* = nil) at per-task cap B.
-;;; Inter-pass consolidation runs strictly on Pass-1 training-row derivations (zero held-out access):
-;;;   1. Store reflection (landmarks, Plotkin anti-unification, 1-hole HOFs) + Stage-0 building blocks,
-;;;      deduplicated by principal-type simpNF;
-;;;   2. Behavioral RUN-EXPERIMENT + two-part Kraft/Minton :PROBLEMS scope guards;
-;;;   3. Relational REORIENT over EXPERIMENT :TRIALS (:INSTANCES 4-rung lattice, solvers, dual charts,
-;;;      quotient/prefix solvers, homomorphisms, :OP-FIBER predictors);
-;;;   4. Store-MI *VOCABULARY* / Knuth WAKE verb tables.
-;;;
-;;; Pass 2 runs at the EXACT SAME per-task cap B across three parallel arms:
-;;;   - `plain-lib`    : standing control (same *LIBRARY*, guards/wake/memo/symmetry OFF; §5.1 #5)
-;;;   - `pass2-struct` : novel structural transfer (*LIBRARY* + guards + :INSTANCES + wake, root :MEMO OFF; §5.1 #2)
-;;;   - `pass2-full`   : full persistent kernel (*LIBRARY* + guards + :INSTANCES + wake + :MEMO; §5.1 #4)
+;;;   1. Strictly Disjoint Train / Test Corpora (D_train ∩ D_test = ∅):
+;;;      - Stage-0 / Stage-1 curriculum tasks (`arc-s1`, `phys-s0`) live EXCLUSIVELY in D_train
+;;;        and never appear in D_test.
+;;;      - All benchmark tasks are partitioned into balanced, strictly disjoint whole-family /
+;;;        problem-stem halves across every domain (whole `:family` in DreamCoder & 1D-ARC;
+;;;        stripped variant stem in SyGuS; group-disjoint `:held` split in Symmetry; sub-system
+;;;        stem within each of the 9 Physics families; even/odd concept index in LF250).
+;;;   2. Zero Held-Out / Pass-0 Test Leakage:
+;;;      - Pass-0 Training (`mp-worker=train`) runs strictly on D_train with `:score-held-out nil`
+;;;        (never parses or evaluates `:held-out` rows).
+;;;      - Pass-0 Cold Test (`pass0-cold`) runs strictly on D_test with `:capture-record nil`
+;;;        (creates zero derivation records and has zero data path to consolidation).
+;;;      - Inter-pass consolidation (`mp-consolidate-train`) reads D_train derivations only.
+;;;   3. Per-Task Test Isolation & Complete Warm Expense Accounting:
+;;;      - Every worker resets per-task `kernel-conflict-motifs` via `reset-task-isolation`.
+;;;      - `pass1-full` binds `*use-problem-memo*` to `:frozen` (seeded from D_train only;
+;;;        D_test tasks cannot write to `kernel-problem-memo`).
+;;;      - `Learn Cells` charges Stage-0 synthesis + store reflection (`plain-lib`), plus scope
+;;;        guards + `:instances` symmetry catalog + `wake` vocabulary (`pass1-struct`), plus
+;;;        memo canonicalization (`pass1-full`).
 
 (defparameter cl-user::*multipass-script* *load-truename*)
 (defvar cl-user::*x7-library-only* t)
@@ -33,10 +40,79 @@
       (loop for f in forms for i from 0
             when (= (mod offset every) (mod i every)) collect f)))
 
-(defun mp-tag-domain (forms domain &key stage0)
+(defun mp-tag-domain (forms domain &key stage0 group-key)
   (mapcar (lambda (f)
-            (append (list :mp-domain domain :mp-stage0 stage0) f))
+            (append (list :mp-domain domain
+                          :mp-stage0 stage0
+                          :mp-group (and group-key (funcall group-key f)))
+                    f))
           forms))
+
+(defun mp-strip-suffix (str suffixes)
+  (dolist (suf suffixes str)
+    (let ((n (length str)) (m (length suf)))
+      (when (and (> n m) (string= suf str :start2 (- n m)))
+        (return (subseq str 0 (- n m)))))))
+
+(defun mp-sygus-stem (form)
+  (mp-strip-suffix (string-downcase (princ-to-string (getf form :name)))
+                   '("-long-repeat" "-small-repeat" "-short-repeat"
+                     "-repeat" "-long" "-short" "-small")))
+
+(defun mp-split-hyphens (s)
+  (loop for start = 0 then (1+ pos)
+        for pos = (position #\- s :start start)
+        collect (subseq s start pos)
+        while pos))
+
+(defun mp-physics-stem (form)
+  (let* ((nm (string-downcase (princ-to-string (getf form :name))))
+         (parts (mp-split-hyphens nm))
+         (p2 (second parts))
+         (keep (if (member p2 '("cont" "rca" "wht" "2field" "ctrl" "circuit"
+                                "optics" "thermo" "traj" "verlet" "lattice")
+                           :test #'string=)
+                   3 2))
+         (stem (format nil "~{~a~^-~}" (subseq parts 0 (min keep (length parts))))))
+    (format nil "~(~a~):~a" (getf form :family) stem)))
+
+(defun mp-split-by-key (forms key-fn)
+  "Deterministically partition FORMS into two balanced halves (VALUES TRAIN TEST) with zero
+KEY-FN overlap between halves."
+  (let ((by-k (make-hash-table :test 'equal))
+        (groups '()))
+    (dolist (f forms)
+      (push f (gethash (funcall key-fn f) by-k)))
+    (maphash (lambda (k fs) (push (cons k (nreverse fs)) groups)) by-k)
+    (setf groups (sort groups (lambda (a b)
+                                (or (> (length (cdr a)) (length (cdr b)))
+                                    (and (= (length (cdr a)) (length (cdr b)))
+                                         (string< (car a) (car b)))))))
+    (let ((tr-keys (make-hash-table :test 'equal))
+          (n-tr 0) (n-te 0)
+          (tr '()) (te '()))
+      (dolist (g groups)
+        (if (<= n-tr n-te)
+            (progn (setf (gethash (car g) tr-keys) t) (incf n-tr (length (cdr g))))
+            (incf n-te (length (cdr g)))))
+      (dolist (f forms (values (nreverse tr) (nreverse te)))
+        (if (gethash (funcall key-fn f) tr-keys)
+            (push f tr)
+            (push f te))))))
+
+(defun mp-split-within-families (forms fam-fn stem-fn)
+  "Partition FORMS 50/50 by STEM-FN inside each FAM-FN bucket so every family is represented on
+both sides with zero shared STEM-FN groups."
+  (let ((fams '()) (by-f (make-hash-table :test 'equal))
+        (tr '()) (te '()))
+    (dolist (f forms)
+      (let ((fk (funcall fam-fn f)))
+        (unless (gethash fk by-f) (push fk fams))
+        (push f (gethash fk by-f))))
+    (dolist (fk (nreverse fams) (values tr te))
+      (multiple-value-bind (ftr fte)
+          (mp-split-by-key (nreverse (gethash fk by-f)) stem-fn)
+        (setf tr (nconc tr ftr) te (nconc te fte))))))
 
 (defun mp-interleave-lists (lists)
   (let ((ptrs (copy-list lists))
@@ -47,38 +123,89 @@
           (push (pop (nth i ptrs)) out))))
     (nreverse out)))
 
-(defun mp-build-corpus (quick-p every)
-  "Construct deterministically interleaved 6-domain task corpus."
-  (let* ((ev (if (> every 1) every (if quick-p 15 5)))
-         (s1-ev (if quick-p 2 1))
-         (lf250 (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/lf250.sexp")) ev) :lf250))
-         (eclist (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/eclist.sexp")) ev) :eclist))
-         (sygus (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/sygus.sexp")) ev) :sygus))
-         (arc-s1 (mp-tag-domain (mp-sample (x7-stage1-boundary-forms) s1-ev) :1darc :stage0 :landmark))
-         (arc-main (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/1darc.sexp"))
-                                             (if quick-p (* 2 ev) ev))
-                                  :1darc))
-         (sym-all (remove-if (lambda (f) (eq :library (getf f :scope)))
-                             (read-forms (x7-file "results/tasks/symmetry.sexp"))))
-         (sym (mp-tag-domain (mp-sample sym-all ev) :symmetry))
-         (phys-s0 (mp-tag-domain (read-forms (x7-file "results/tasks/physics-stage0.sexp"))
-                                 :physics :stage0 :found))
-         (phys-main (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/physics.sexp"))
-                                              (max 2 (floor ev 2)))
-                                   :physics)))
-    (mp-interleave-lists
-     (list lf250 eclist sygus (append arc-s1 arc-main) sym (append phys-s0 phys-main)))))
+(defun mp-assert-split-hygiene (train-forms test-forms)
+  "Enforce D_train ∩ D_test = ∅, zero Stage-0 tasks in D_test, and zero shared family/stem groups."
+  (let ((tr-names (make-hash-table :test 'equal))
+        (tr-groups (make-hash-table :test 'equal)))
+    (dolist (f train-forms)
+      (setf (gethash (princ-to-string (getf f :name)) tr-names) t)
+      (when (getf f :mp-group)
+        (setf (gethash (cons (getf f :mp-domain) (getf f :mp-group)) tr-groups) t)))
+    (dolist (f test-forms)
+      (when (getf f :mp-stage0)
+        (error "Hygiene violation: Stage-0 task ~s leaked into test corpus" (getf f :name)))
+      (when (gethash (princ-to-string (getf f :name)) tr-names)
+        (error "Hygiene violation: task ~s present in both train and test" (getf f :name)))
+      (when (and (getf f :mp-group)
+                 (gethash (cons (getf f :mp-domain) (getf f :mp-group)) tr-groups))
+        (error "Hygiene violation: group (~s . ~s) shared across train and test"
+               (getf f :mp-domain) (getf f :mp-group)))))
+  t)
 
-(defun mp-stage0-candidates (forms pass1-rows root-pids)
-  "Extract solved Stage-0 curriculum candidates strictly from given-row acceptance (:PROGRAM non-nil,
+(defun mp-build-splits (quick-p every)
+  "Construct deterministically interleaved, strictly disjoint (VALUES TRAIN-FORMS TEST-FORMS)
+spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS."
+  (let* ((ev-lf   (if (> every 1) every (if quick-p 8 3)))
+         (ev-ec   (if (> every 1) every (if quick-p 5 2)))
+         (ev-sy   (if (> every 1) every (if quick-p 4 2)))
+         (ev-arc  (if (> every 1) every (if quick-p 12 4)))
+         (ev-sym  (if (> every 1) every (if quick-p 5 2)))
+         (ev-phys (if (> every 1) every (if quick-p 4 1)))
+         (s1-ev   (if quick-p 2 1))
+         ;; 1. LF250: 250 distinct concepts -> even/odd split
+         (lf-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/lf250.sexp")) ev-lf)
+                                :lf250 :group-key (lambda (f) (princ-to-string (getf f :name)))))
+         (lf-tr  (loop for f in lf-sub for i from 0 when (evenp i) collect f))
+         (lf-te  (loop for f in lf-sub for i from 0 when (oddp i) collect f))
+         ;; 2. DreamCoder: whole-family disjoint split
+         (ec-key (lambda (f) (symbol-name (getf f :family))))
+         (ec-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/eclist.sexp")) ev-ec)
+                                :eclist :group-key ec-key))
+         ;; 3. SyGuS: variant-stripped problem-stem disjoint split
+         (sy-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/sygus.sexp")) ev-sy)
+                                :sygus :group-key #'mp-sygus-stem))
+         ;; 4. 1D-ARC: Stage-1 boundary curriculum in TRAIN only + whole-family disjoint 1D-ARC split
+         (arc-key (lambda (f) (symbol-name (getf f :family))))
+         (arc-s1  (mp-tag-domain (mp-sample (x7-stage1-boundary-forms) s1-ev) :1darc :stage0 :landmark))
+         (arc-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/1darc.sexp")) ev-arc)
+                                 :1darc :group-key arc-key))
+         ;; 5. Symmetry: make-symmetry-tasks.py's group-disjoint :HELD NIL (train) vs :HELD T (test)
+         (sym-key (lambda (f) (format nil "~(~a~):~a" (getf f :family) (getf f :group))))
+         (sym-raw (remove-if (lambda (f) (eq :library (getf f :scope)))
+                             (read-forms (x7-file "results/tasks/symmetry.sexp"))))
+         (sym-tr  (mp-tag-domain (mp-sample (remove-if (lambda (f) (getf f :held)) sym-raw) ev-sym)
+                                 :symmetry :group-key sym-key))
+         (sym-te  (mp-tag-domain (mp-sample (remove-if-not (lambda (f) (getf f :held)) sym-raw) ev-sym)
+                                 :symmetry :group-key sym-key))
+         ;; 6. Physics: Stage-0 field basis in TRAIN only + sub-system-disjoint split per physical family
+         (phys-s0  (mp-tag-domain (read-forms (x7-file "results/tasks/physics-stage0.sexp"))
+                                  :physics :stage0 :found))
+         (phys-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/physics.sexp")) ev-phys)
+                                  :physics :group-key #'mp-physics-stem)))
+    (multiple-value-bind (ec-tr ec-te) (mp-split-by-key ec-sub (lambda (f) (getf f :mp-group)))
+      (multiple-value-bind (sy-tr sy-te) (mp-split-by-key sy-sub (lambda (f) (getf f :mp-group)))
+        (multiple-value-bind (arc-tr arc-te) (mp-split-by-key arc-sub (lambda (f) (getf f :mp-group)))
+          (multiple-value-bind (ph-tr ph-te)
+              (mp-split-within-families phys-sub
+                                        (lambda (f) (symbol-name (getf f :family)))
+                                        (lambda (f) (getf f :mp-group)))
+            (let ((train-forms (mp-interleave-lists
+                                (list lf-tr ec-tr sy-tr (append arc-s1 arc-tr) sym-tr (append phys-s0 ph-tr))))
+                  (test-forms  (mp-interleave-lists
+                                (list lf-te ec-te sy-te arc-te sym-te ph-te))))
+              (mp-assert-split-hygiene train-forms test-forms)
+              (values train-forms test-forms))))))))
+
+(defun mp-stage0-candidates (train-forms train-rows root-pids)
+  "Extract solved Stage-0 curriculum candidates strictly from given-row acceptance (:SOLVED status,
 zero :HELD-OUT or :VERDICT inspection!)."
   (let ((by-idx (make-hash-table :test 'eql))
         (entries '()))
-    (dolist (r pass1-rows) (setf (gethash (getf r :idx) by-idx) r))
-    (loop for form in forms for idx from 0
+    (dolist (r train-rows) (setf (gethash (getf r :idx) by-idx) r))
+    (loop for form in train-forms for idx from 0
           for s0 = (getf form :mp-stage0)
           for row = (and s0 (gethash idx by-idx))
-          for prog = (and row (getf row :program))
+          for prog = (and row (eq :solved (getf row :status)) (getf row :program))
           when (and prog (eq :found s0)) do
             (let* ((task (read-task (getf form :name) (getf form :params)
                                     (getf form :returns) (getf form :rows)))
@@ -92,30 +219,46 @@ zero :HELD-OUT or :VERDICT inspection!)."
                   (push e entries)))))
     (nreverse entries)))
 
-(defun mp-consolidate-pass1 (forms pass1-rows snap-path)
-  "Run inter-pass reflection, Stage-0 promotion, scope-guard synthesis, Relational REORIENT, and
-vocabulary construction inside an isolated FRESH-KERNEL, returning total consolidation cells."
+(defun mp-write-consolidated-snapshot (path entries policy learn-plist train-memo)
+  (with-open-file (out path :direction :output :if-exists :supersede)
+    (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+      (prin1 (list :learn-cells (getf learn-plist :full)
+                   :learn-breakdown learn-plist
+                   :entries (mapcar #'x7-serialize-entry entries)
+                   :policy (x7-ht->alist policy)
+                   :train-memo train-memo)
+             out)
+      (terpri out))))
+
+(defun mp-consolidate-train (train-forms train-rows snap-path)
+  "Run inter-pass reflection, Stage-0 promotion, scope-guard synthesis, Relational REORIENT,
+vocabulary construction, and memo-seeding strictly on D_train inside an isolated FRESH-KERNEL."
   (let* ((*kernel* (fresh-kernel))
          (*library* '())
          (*solvers* (integer-solvers))
-         (merged-rec (x7-merge-records (mapcar (lambda (r) (getf r :record)) pass1-rows)
-                                       (copy-list forms)))
+         (merged-rec (x7-merge-records (mapcar (lambda (r) (getf r :record)) train-rows)
+                                       (copy-list train-forms)))
          (root-pids (sort (loop for k being the hash-keys of (record-roots merged-rec) collect k) #'<))
-         (train-memo (loop for r in pass1-rows
-                           when (getf r :program)
+         (s0-cells (loop for form in train-forms for idx from 0
+                         for r = (find idx train-rows :key (lambda (x) (getf x :idx)))
+                         when (and r (getf form :mp-stage0))
+                           sum (getf r :cells)))
+         (train-memo (loop for r in train-rows
+                           when (and (eq :solved (getf r :status)) (getf r :program))
                              collect (cons (getf r :idx) (getf r :program)))))
     (multiple-value-bind (ref-entries hofs policy ref-cells)
         (reflect-record merged-rec :min-tasks 2 :au-min-tasks 3
                                    :max-landmarks 16 :max-skeletons 12
                                    :synthesize-guards nil :install nil :clear t)
       (declare (ignore hofs))
-      (let* ((s0-raw (mp-stage0-candidates forms pass1-rows root-pids))
+      (let* ((s0-raw (mp-stage0-candidates train-forms train-rows root-pids))
              (all-raw (append ref-entries
                               (remove-if (lambda (e)
                                            (or (simp-redundant-entry-p e)
                                                (member (entry-name e) ref-entries :key #'entry-name :test #'eq)))
                                          s0-raw)))
-             (guard-ledger (make-ledger)))
+             (guard-ledger (make-ledger))
+             (memo-ledger (make-ledger)))
         (clear-reflection)
         (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
         (dolist (e all-raw) (define-entry e))
@@ -125,19 +268,29 @@ vocabulary construction inside an isolated FRESH-KERNEL, returning total consoli
                (sym-cells (- (scope-reorient-work) sym-before))
                (voc (build-vocabulary *library*))
                (vcells (vocabulary-cells voc))
-               (total-learn (+ ref-cells (ledger-total guard-ledger) sym-cells vcells)))
-          (x7-write-snapshot snap-path all-raw policy total-learn train-memo)
-          (values total-learn
+               (mcells (let ((*use-problem-memo* :frozen))
+                         (x7-seed-memo-from-train train-memo train-forms memo-ledger)
+                         (clrhash (kernel-problem-memo *kernel*))
+                         (ledger-total memo-ledger)))
+               (guard-cells (ledger-total guard-ledger))
+               (l-plain (+ s0-cells ref-cells))
+               (l-struct (+ l-plain guard-cells sym-cells vcells))
+               (l-full (+ l-struct mcells))
+               (breakdown (list :stage0 s0-cells :reflect ref-cells :guards guard-cells
+                                :sym sym-cells :vocab vcells :memo mcells
+                                :plain l-plain :struct l-struct :full l-full)))
+          (mp-write-consolidated-snapshot snap-path all-raw policy breakdown train-memo)
+          (values breakdown
                   (length all-raw)
                   (count :hof all-raw :key #'entry-origin)
                   (length (sym-catalog-law-solvers cat))
                   (length (sym-catalog-dual-charts cat))
-                  (length (sym-catalog-qsolvers cat))
-                  vcells))))))
+                  (length (sym-catalog-qsolvers cat))))))))
 
 (defun mp-call-with-arm (arm thunk)
   (let* ((*targetless-route-prior* 4)
-         (*use-problem-memo* (eq arm :pass2-full))
+         ;; :FROZEN reads D_train's memo while preventing D_test tasks from writing cross-task entries!
+         (*use-problem-memo* (and (member arm '(:pass1-full :pass2-full)) :frozen))
          (*use-scope-order*  (not (eq arm :plain-lib)))
          (*use-route-policy* (not (eq arm :plain-lib)))
          (*use-hof-routes*   t)
@@ -160,45 +313,63 @@ vocabulary construction inside an isolated FRESH-KERNEL, returning total consoli
          (s-cnt (parse-integer shard-str :start (1+ slash)))
          (out-path (x7-opt "out"))
          (snap-path (x7-opt "snap"))
-         (arm (intern (string-upcase (x7-opt "arm" "pass1-cold")) :keyword))
-         (forms (mp-build-corpus quick-p every))
+         (arm (intern (string-upcase (x7-opt "arm" "pass0-cold")) :keyword))
          (*kernel* (fresh-kernel))
          (*library* '())
          (*solvers* (integer-solvers)))
-    (cond
-      ((string= mode "pass1")
-       (let ((*targetless-route-prior* 4)
-             (*use-problem-memo* nil)
-             (rows '()))
-         (loop for form in forms for idx from 0
-               when (= s-idx (mod idx s-cnt)) do
-                 (compact-terms)
-                 (push (append (list :domain (getf form :mp-domain))
-                               (x7-solve-one idx form budget :capture-record t))
-                       rows))
-         (with-open-file (out out-path :direction :output :if-exists :supersede)
-           (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
-             (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))
-      ((string= mode "pass2")
-       (multiple-value-bind (learn-cells train-memo loaded) (x7-load-snapshot snap-path)
-         (declare (ignore learn-cells loaded))
-         (let ((*vocabulary* (and (not (eq arm :plain-lib)) *library* (build-vocabulary *library*))))
-           (mp-call-with-arm
-            arm
-            (lambda ()
-              (when *use-symmetry* (scope-sym-catalog))
-              (when *use-problem-memo*
-                (x7-seed-memo-from-train train-memo forms (make-ledger)))
-              (let ((rows '()))
-                (loop for form in forms for idx from 0
-                      when (= s-idx (mod idx s-cnt)) do
-                        (compact-terms)
-                        (push (append (list :domain (getf form :mp-domain))
-                                      (x7-solve-one idx form budget :capture-record nil))
-                              rows))
-                (with-open-file (out out-path :direction :output :if-exists :supersede)
-                  (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
-                    (dolist (r (nreverse rows)) (prin1 r out) (terpri out)))))))))))))
+    (multiple-value-bind (train-forms test-forms) (mp-build-splits quick-p every)
+      (cond
+        ;; 1. Pass-0 Training on D_train ONLY (zero :HELD-OUT evaluation!)
+        ((string= mode "train")
+         (let ((*targetless-route-prior* 4)
+               (*use-problem-memo* nil)
+               (rows '()))
+           (loop for form in train-forms for idx from 0
+                 when (= s-idx (mod idx s-cnt)) do
+                   (reset-task-isolation)
+                   (let ((t-budget (if (getf form :mp-stage0) (min budget 5000000) budget)))
+                     (push (append (list :domain (getf form :mp-domain))
+                                   (x7-solve-one idx form t-budget :capture-record t :score-held-out nil))
+                           rows)))
+           (with-open-file (out out-path :direction :output :if-exists :supersede)
+             (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+               (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))
+        ;; 2. Pass-0 Cold Baseline on D_test ONLY (zero record capture, zero path to consolidation!)
+        ((string= mode "cold-test")
+         (let ((*targetless-route-prior* 4)
+               (*use-problem-memo* nil)
+               (rows '()))
+           (loop for form in test-forms for idx from 0
+                 when (= s-idx (mod idx s-cnt)) do
+                   (reset-task-isolation)
+                   (push (append (list :domain (getf form :mp-domain))
+                                 (x7-solve-one idx form budget :capture-record nil :score-held-out t))
+                         rows))
+           (with-open-file (out out-path :direction :output :if-exists :supersede)
+             (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+               (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))
+        ;; 3. Pass-1 Warm Evaluation on D_test ONLY (isolated per task, :FROZEN D_train memo)
+        ((string= mode "warm-test")
+         (multiple-value-bind (learn-cells train-memo loaded) (x7-load-snapshot snap-path)
+           (declare (ignore learn-cells loaded))
+           (let ((*vocabulary* (and (not (eq arm :plain-lib)) *library* (build-vocabulary *library*))))
+             (mp-call-with-arm
+              arm
+              (lambda ()
+                (when *use-symmetry* (scope-sym-catalog))
+                (when *use-problem-memo*
+                  (x7-seed-memo-from-train train-memo train-forms (make-ledger)))
+                (let ((rows '())
+                      (base-motifs (copy-list (kernel-conflict-motifs *kernel*))))
+                  (loop for form in test-forms for idx from 0
+                        when (= s-idx (mod idx s-cnt)) do
+                          (reset-task-isolation base-motifs)
+                          (push (append (list :domain (getf form :mp-domain))
+                                        (x7-solve-one idx form budget :capture-record nil :score-held-out t))
+                                rows))
+                  (with-open-file (out out-path :direction :output :if-exists :supersede)
+                    (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+                      (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))))))))))
 
 (defun mp-launch-shards (script-args tag njobs workdir)
   (let ((outs '()) (cmds '()))
@@ -223,7 +394,7 @@ vocabulary construction inside an isolated FRESH-KERNEL, returning total consoli
              (s-now (eq :sound (getf r :verdict)))
              (s-base (and b (eq :sound (getf b :verdict))))
              (dom (getf r :domain))
-             ( cell (or (gethash dom by-dom) (setf (gethash dom by-dom) (list 0 0 0)))))
+             (cell (or (gethash dom by-dom) (setf (gethash dom by-dom) (list 0 0 0)))))
         (incf (third cell))
         (if s-now (incf (first cell)))
         (if (eq :impostor (getf r :verdict)) (incf (second cell)))
@@ -232,71 +403,96 @@ vocabulary construction inside an isolated FRESH-KERNEL, returning total consoli
     (append sum (list :gained gained :lost lost :by-domain by-dom))))
 
 (defun mp-run-suite (quick-p every budget jobs workdir)
-  (let* ((forms (mp-build-corpus quick-p every))
-         (nforms (length forms))
-         (njobs (max 1 (min nforms (max jobs (ceiling nforms 10)))))
-         (common-args (append (list (format nil "every=~d" every)
-                                    (format nil "budget=~d" budget))
-                              (and quick-p (list "quick"))))
-         (snap-path (format nil "~a/pass1-consolidated.sexp" workdir)))
-    (format t "Stage-5 Heterogeneous Multi-Pass Induction Benchmark (IRAE.md §5.1, §9 Stage 5)~%")
-    (format t "Tasks: ~d interleaved (6 domains) | Fixed Cap B: ~:d cells/task | Workers: ~d~@[ | QUICK~]~%~%"
-            nforms budget jobs quick-p)
-    (finish-output)
-    ;; 1. Pass 1 Cold
-    (multiple-value-bind (p1-cmds p1-outs)
-        (mp-launch-shards (cons "mp-worker=pass1" common-args) "pass1" njobs workdir)
-      (let ((cl-user::*x7-script* cl-user::*multipass-script*))
-        (x7-run-pool p1-cmds jobs))
-      (let* ((p1-rows (x7-collect-cold-rows p1-outs "pass1" njobs workdir))
-             (base-map (let ((ht (make-hash-table :test 'eql)))
-                         (dolist (r p1-rows ht) (setf (gethash (getf r :idx) ht) r)))))
-        ;; 2. Inter-pass Consolidation
-        (multiple-value-bind (learn-cells n-ent n-hof n-sol n-dc n-qs vcells)
-            (mp-consolidate-pass1 forms p1-rows snap-path)
-          (format t "Consolidation: ~d entries (~d HOFs), ~d solvers, ~d dual-charts, ~d qsolvers, vocab ~:d c | Total Learn: ~:d cells~%~%"
-                  n-ent n-hof n-sol n-dc n-qs vcells learn-cells)
-          (finish-output)
-          ;; 3. Pass 2 Parallel Arms (plain-lib, pass2-struct, pass2-full)
-          (let ((all-p2-cmds '())
-                (arm-outs '())
-                (arms '(:plain-lib :pass2-struct :pass2-full)))
-            (dolist (arm arms)
-              (let ((tag (string-downcase (symbol-name arm))))
-                (multiple-value-bind (cmds outs)
-                    (mp-launch-shards (append (list "mp-worker=pass2"
-                                                    (format nil "arm=~a" tag)
-                                                    (format nil "snap=~a" snap-path))
-                                              common-args)
-                                      tag njobs workdir)
-                  (push (cons arm outs) arm-outs)
-                  (setf all-p2-cmds (nconc all-p2-cmds cmds)))))
-            (let ((cl-user::*x7-script* cl-user::*multipass-script*))
-              (x7-run-pool all-p2-cmds jobs))
-            (let* ((p1-sum (mp-summarize :pass1-cold p1-rows 0 base-map))
-                   (p2-sums (loop for arm in arms
-                                  for outs = (cdr (assoc arm arm-outs))
-                                  for tag = (string-downcase (symbol-name arm))
-                                  for rows = (x7-collect-cold-rows outs tag njobs workdir)
-                                  for lcells = (if (eq arm :plain-lib) 0 learn-cells)
-                                  collect (mp-summarize arm rows lcells base-map))))
-              (cons p1-sum p2-sums))))))))
+  (multiple-value-bind (train-forms test-forms) (mp-build-splits quick-p every)
+    (let* ((n-train (length train-forms))
+           (n-s0 (count-if (lambda (f) (getf f :mp-stage0)) train-forms))
+           (n-test (length test-forms))
+           (tr-jobs (max 1 (min n-train (max jobs (ceiling n-train 10)))))
+           (te-jobs (max 1 (min n-test (max jobs (ceiling n-test 10)))))
+           (common-args (append (list (format nil "every=~d" every)
+                                      (format nil "budget=~d" budget))
+                                (and quick-p (list "quick"))))
+           (snap-path (format nil "~a/train-consolidated.sexp" workdir)))
+      (format t "Stage-5 Leak-Free Out-of-Sample Multi-Pass Induction Gate (IRAE.md §5.1, §9 Stage 5)~%")
+      (format t "Disjoint Split: D_train = ~d tasks (incl. ~d Stage-0) | D_test = ~d tasks (0 overlap, 0 Stage-0)~%"
+              n-train n-s0 n-test)
+      (format t "Fixed Cap B: ~:d cells/task | Workers: ~d~@[ | QUICK~]~%~%"
+              budget jobs quick-p)
+      (finish-output)
+      ;; 1. Pool Pass-0 Training (on D_train, no :held-out) + Pass-0 Cold Yardstick (on D_test, no :record)
+      (multiple-value-bind (tr-cmds tr-outs)
+          (mp-launch-shards (cons "mp-worker=train" common-args) "p0-train" tr-jobs workdir)
+        (multiple-value-bind (c0-cmds c0-outs)
+            (mp-launch-shards (cons "mp-worker=cold-test" common-args) "p0-cold" te-jobs workdir)
+          (let ((cl-user::*x7-script* cl-user::*multipass-script*))
+            (x7-run-pool (append tr-cmds c0-cmds) jobs))
+          (let* ((train-rows (x7-collect-cold-rows tr-outs "p0-train" tr-jobs workdir))
+                 (p0-test-rows (x7-collect-cold-rows c0-outs "p0-cold" te-jobs workdir))
+                 (train-solved (count :solved train-rows :key (lambda (r) (getf r :status))))
+                 (train-search-cells (reduce #'+ train-rows :key (lambda (r) (getf r :cells))))
+                 (base-map (let ((ht (make-hash-table :test 'eql)))
+                             (dolist (r p0-test-rows ht) (setf (gethash (getf r :idx) ht) r)))))
+            ;; 2. Inter-Pass Consolidation strictly on D_train (p0-test-rows NEVER passed here!)
+            (multiple-value-bind (breakdown n-ent n-hof n-sol n-dc n-qs)
+                (mp-consolidate-train train-forms train-rows snap-path)
+              (format t "Pass-0 Train (D_train only, 0 held-out reads): ~d/~d given-row solved (~:d train search cells)~%"
+                      train-solved n-train train-search-cells)
+              (format t "Consolidation: ~d entries (~d HOFs), ~d solvers, ~d dual-charts, ~d qsolvers~%"
+                      n-ent n-hof n-sol n-dc n-qs)
+              (format t "Learn Ledger: stage0 ~:d + reflect ~:d + guards ~:d + sym ~:d + vocab ~:d + memo ~:d = ~:d cells~%~%"
+                      (getf breakdown :stage0) (getf breakdown :reflect) (getf breakdown :guards)
+                      (getf breakdown :sym) (getf breakdown :vocab) (getf breakdown :memo)
+                      (getf breakdown :full))
+              (finish-output)
+              ;; 3. Pass-1 Warm Parallel Arms on disjoint D_test (plain-lib, pass1-struct, pass1-full)
+              (let ((all-p1-cmds '())
+                    (arm-outs '())
+                    (arms '(:plain-lib :pass1-struct :pass1-full)))
+                (dolist (arm arms)
+                  (let ((tag (string-downcase (symbol-name arm))))
+                    (multiple-value-bind (cmds outs)
+                        (mp-launch-shards (append (list "mp-worker=warm-test"
+                                                        (format nil "arm=~a" tag)
+                                                        (format nil "snap=~a" snap-path))
+                                                  common-args)
+                                          tag te-jobs workdir)
+                      (push (cons arm outs) arm-outs)
+                      (setf all-p1-cmds (nconc all-p1-cmds cmds)))))
+                (let ((cl-user::*x7-script* cl-user::*multipass-script*))
+                  (x7-run-pool all-p1-cmds jobs))
+                (let* ((p0-sum (mp-summarize :pass0-cold p0-test-rows 0 base-map))
+                       (p1-sums (loop for arm in arms
+                                      for outs = (cdr (assoc arm arm-outs))
+                                      for tag = (string-downcase (symbol-name arm))
+                                      for rows = (x7-collect-cold-rows outs tag te-jobs workdir)
+                                      for lcells = (ecase arm
+                                                     (:plain-lib (getf breakdown :plain))
+                                                     (:pass1-struct (getf breakdown :struct))
+                                                     (:pass1-full (getf breakdown :full)))
+                                      collect (mp-summarize arm rows lcells base-map))))
+                  (cons p0-sum p1-sums))))))))))
 
 (defun mp-print-table (sums)
-  (let* ((p1 (first sums))
-         (p1-tot (max 1 (getf p1 :total-cells)))
+  (let* ((p0 (first sums))
+         (p0-snd (getf p0 :sound))
+         (p0-srch (max 1 (getf p0 :search-cells)))
+         (p0-tot (max 1 (getf p0 :total-cells)))
          (doms '(:lf250 :eclist :sygus :1darc :symmetry :physics)))
-    (format t "~14a ~6a ~5a ~9a ~14a ~11a ~14a ~8a ~7a~%"
-            "arm" "sound" "imp" "+G/-L" "search cells" "learn cells" "total cells" "vs p1" "mut.spd")
+    (format t "~14a ~6a ~6a ~5a ~9a ~14a ~11a ~14a ~8a ~8a ~7a~%"
+            "arm" "sound" "d.snd" "imp" "+G/-L" "search cells" "learn cells"
+            "total cells" "d.srch" "d.total" "mut.spd")
     (dolist (s sums)
-      (let* ((tot (getf s :total-cells))
-             (pct (* 100d0 (/ (- tot p1-tot) (float p1-tot 1d0)))))
-        (format t "~14a ~6d ~5d ~9a ~14:d ~11:d ~14:d ~+7,1f% ~6,2fx~%"
+      (let* ((srch (getf s :search-cells))
+             (tot (getf s :total-cells))
+             (dsnd (- (getf s :sound) p0-snd))
+             (pct-s (* 100d0 (/ (- srch p0-srch) (float p0-srch 1d0))))
+             (pct-t (* 100d0 (/ (- tot p0-tot) (float p0-tot 1d0)))))
+        (format t "~14a ~6d ~+6d ~5d ~9a ~14:d ~11:d ~14:d ~+7,1f% ~+7,1f% ~6,2fx~%"
                 (string-downcase (symbol-name (getf s :arm)))
-                (getf s :sound) (getf s :impostors)
+                (getf s :sound) dsnd (getf s :impostors)
                 (format nil "+~d/-~d" (getf s :gained) (getf s :lost))
-                (getf s :search-cells) (getf s :learn-cells) tot pct (getf s :mutual-ratio))))
-    (format t "~%By domain (sound/imp of N):~%  ~14a~{ ~12a~}~%"
+                srch (getf s :learn-cells) tot pct-s pct-t (getf s :mutual-ratio))))
+    (format t "~%By domain on held-out D_test (sound/imp of N):~%  ~14a~{ ~12a~}~%"
             "arm" (mapcar (lambda (d) (string-downcase (symbol-name d))) doms))
     (dolist (s sums)
       (let ((bd (getf s :by-domain)))
@@ -321,25 +517,28 @@ vocabulary construction inside an isolated FRESH-KERNEL, returning total consoli
           (setf sums (mp-run-suite quick-p every budget jobs workdir))
        (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
      (mp-print-table sums)
-     (let* ((p1 (find :pass1-cold sums :key (lambda (s) (getf s :arm))))
+     (let* ((p0 (find :pass0-cold sums :key (lambda (s) (getf s :arm))))
             (plain (find :plain-lib sums :key (lambda (s) (getf s :arm))))
-            (p2s (find :pass2-struct sums :key (lambda (s) (getf s :arm))))
-            (p2f (find :pass2-full sums :key (lambda (s) (getf s :arm))))
+            (p1s (find :pass1-struct sums :key (lambda (s) (getf s :arm))))
+            (p1f (find :pass1-full sums :key (lambda (s) (getf s :arm))))
             (zero-defects (every (lambda (s) (zerop (getf s :defects))) sums))
-            (struct-beats-cold (> (getf p2s :sound) (getf p1 :sound)))
-            (struct-beats-plain (>= (getf p2s :sound) (getf plain :sound)))
-            (full-beats-cold (> (getf p2f :sound) (getf p1 :sound)))
-            (net-ledger (- (getf p1 :total-cells) (getf p2f :total-cells)))
-            (passed (and zero-defects struct-beats-cold struct-beats-plain full-beats-cold (plusp net-ledger))))
-       (format t "~%GATE MULTIPASS~%")
+            (struct-beats-cold (> (getf p1s :sound) (getf p0 :sound)))
+            (struct-beats-plain (>= (getf p1s :sound) (getf plain :sound)))
+            (full-beats-cold (> (getf p1f :sound) (getf p0 :sound)))
+            (search-saving (- (getf p0 :search-cells) (getf p1s :search-cells)))
+            (net-ledger (- (getf p0 :total-cells) (getf p1s :total-cells)))
+            (passed (and zero-defects struct-beats-cold struct-beats-plain
+                         full-beats-cold (plusp search-saving) (plusp net-ledger))))
+       (format t "~%GATE MULTIPASS (strictly out-of-sample D_test, 0 Pass-0 leakage)~%")
        (format t "  defects across all arms: ~:[NON-ZERO~;0~]~%" zero-defects)
-       (format t "  pass2-struct > pass1-cold sound (~d vs ~d): ~:[no~;yes~]~%"
-               (getf p2s :sound) (getf p1 :sound) struct-beats-cold)
-       (format t "  pass2-struct >= plain-lib sound (~d vs ~d): ~:[no~;yes~]~%"
-               (getf p2s :sound) (getf plain :sound) struct-beats-plain)
-       (format t "  pass2-full > pass1-cold sound (~d vs ~d): ~:[no~;yes~]~%"
-               (getf p2f :sound) (getf p1 :sound) full-beats-cold)
-       (format t "  net total ledger saving (Pass1 - [Pass2Full + Learn]): ~+:d cells~%" net-ledger)
+       (format t "  pass1-struct > pass0-cold sound (~d vs ~d): ~:[no~;yes~]~%"
+               (getf p1s :sound) (getf p0 :sound) struct-beats-cold)
+       (format t "  pass1-struct >= plain-lib sound (~d vs ~d): ~:[no~;yes~]~%"
+               (getf p1s :sound) (getf plain :sound) struct-beats-plain)
+       (format t "  pass1-full > pass0-cold sound (~d vs ~d): ~:[no~;yes~]~%"
+               (getf p1f :sound) (getf p0 :sound) full-beats-cold)
+       (format t "  held-out search cell saving (Pass0Cold - Pass1Struct): ~+:d cells~%" search-saving)
+       (format t "  net total ledger saving (Pass0Cold - [Pass1Struct + Learn]): ~+:d cells~%" net-ledger)
        (format t "  total elapsed: ~,1f s~%" (seconds-since t0))
        (format t "  ~a~%" (if passed "passed" "FAILED"))
        (sb-ext:exit :code (if passed 0 1))))))

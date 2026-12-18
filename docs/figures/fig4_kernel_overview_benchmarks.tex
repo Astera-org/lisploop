@@ -1,0 +1,175 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,positioning,arrows.meta,calc}
+
+% Colorblind-safe publication palette (Okabe-Ito / Nature-inspired)
+\definecolor{cRecord}{HTML}{94A3B8}
+\definecolor{cCold}{HTML}{475569}
+\definecolor{cPlain}{HTML}{D97706}
+\definecolor{cStruct}{HTML}{0284C7}
+\definecolor{cFull}{HTML}{0F766E}
+\definecolor{cLearn}{HTML}{F59E0B}
+\definecolor{cLeak}{HTML}{DC2626}
+\definecolor{cGain}{HTML}{15803D}
+\definecolor{cGrid}{HTML}{CBD5E1}
+
+\pgfplotsset{
+  dashline/.style={
+    legend image code/.code={
+      \draw[dashed, cCold, line width=0.95pt] (0cm,0cm) -- (0.55cm,0cm);
+    }
+  },
+  pubaxis/.style={
+    axis lines*=left,
+    ymajorgrids=true,
+    grid style={dashed, draw=cGrid, line width=0.4pt},
+    tick align=outside,
+    tick style={draw=black!60, line width=0.4pt},
+    axis line style={draw=black!75, line width=0.55pt},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    every axis legend/.append style={
+      font=\scriptsize,
+      draw=black!22,
+      fill=white,
+      rounded corners=1.5pt,
+      inner sep=2.5pt,
+      column sep=5pt
+    }
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% --- Panel (a): Public External Benchmarks (1,476 Tasks, Cold *library*='()): Dec-8 Record -> Current v2 ---
+\begin{axis}[
+  pubaxis,
+  name=axA,
+  width=10.8cm, height=5.5cm,
+  ybar=3pt,
+  bar width=12pt,
+  ymin=0, ymax=94,
+  enlarge x limits=0.19,
+  ylabel={Cold sound solve rate (\%)},
+  xtick={0,1,2,3},
+  xticklabels={
+    {LF250\\[-1pt]\tiny($N=250$)},
+    {DreamCoder\\[-1pt]\tiny($N=217$)},
+    {SyGuS Strings\\[-1pt]\tiny($N=109$)},
+    {1D-ARC\\[-1pt]\tiny($N=900$)}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=2,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt},
+  title={(a) External Public Suites Cold (\texttt{make public}, 1{,}476 Tasks)\\Dec-8 Record (436 Sound) vs.\ Stage-5 Cold (525 Sound)}
+]
+  \addplot[fill=cRecord!85, draw=cRecord!70!black, line width=0.45pt]
+    coordinates {(0,46.4) (1,77.4) (2,31.2) (3,13.1)};
+  \addlegendentry{Dec-8 Record (Cold)}
+  \addplot[fill=cStruct!85, draw=cStruct!95!black, line width=0.45pt]
+    coordinates {(0,54.0) (1,78.8) (2,36.7) (3,19.9)};
+  \addlegendentry{Stage-5 Cold (\texttt{*library* = '()})}
+
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:0.15,54.0) {135 (+19)};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:1.15,78.8) {171 (+3)};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:2.15,36.7) {40 (+6, 0 imp)};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:3.15,19.9) {179 (+61)};
+\end{axis}
+
+% --- Panel (b): X4 Compositional Depth Collapse (339 Held-Out Tasks) & Symmetry Panel (227 Tasks) ---
+\begin{axis}[
+  pubaxis,
+  name=axB,
+  at={($(axA.east)+(2.2cm,0)$)}, anchor=west,
+  width=10.8cm, height=5.5cm,
+  ybar=2.2pt,
+  bar width=8.5pt,
+  ymin=50, ymax=106,
+  enlarge x limits=0.18,
+  ylabel={Held-out sound solve rate (\%)},
+  xtick={0,1,2,3},
+  xticklabels={
+    {X4: 2-Op\\[-1pt]\tiny($N=130$)},
+    {X4: 3-Op\\[-1pt]\tiny($N=122$)},
+    {X4: 4-Op\\[-1pt]\tiny($N=87$)},
+    {Symmetry Panel\\[-1pt]\tiny($N=227$)}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=3,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt},
+  title={(b) Compositional Depth (\texttt{wake} on X4)\\\& Automatic Symmetry Reorientation}
+]
+  \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.45pt]
+    coordinates {(0,97.7) (1,87.7) (2,77.0) (3,59.5)};
+  \addlegendentry{Base / Dec-3 Off}
+  \addplot[fill=cPlain!85, draw=cPlain!95!black, line width=0.45pt]
+    coordinates {(0,97.7) (1,86.9) (2,77.0) (3,75.8)};
+  \addlegendentry{1-Step / Endomaps}
+  \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.45pt]
+    coordinates {(0,97.7) (1,88.5) (2,85.1) (3,81.9)};
+  \addlegendentry{Multi-Step \texttt{wake} / Auto Sym}
+
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,97.7) {127/130};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:1.20,88.5) {108/122};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,85.1) {74/87\\[-2pt]\normalfont\tiny($-$23.5\% c)};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:3.20,81.9) {186/227\\[-2pt]\normalfont\tiny($-$26.4\% c)};
+\end{axis}
+
+% --- Panel (c): Suite-by-Suite Total Expense Comparison (Billions of Cells) ---
+\begin{axis}[
+  pubaxis,
+  name=axC,
+  at={($(axA.south)!0.5!(axB.south)-(0,2.9cm)$)}, anchor=north,
+  width=23.0cm, height=5.0cm,
+  ybar=4pt,
+  bar width=15pt,
+  ymin=0, ymax=31.0,
+  enlarge x limits=0.14,
+  ylabel={Total expense (billions of cells)},
+  xtick={0,1,2,3,4},
+  xticklabels={
+    {{4 Public Suites Cold\\[-1pt]\tiny(Record $\to$ Current, 1{,}476 tasks)}},
+    {{1D-ARC Stage-1 Xfer\\[-1pt]\tiny(Cold $\to$ Warm LFO, 900 tasks)}},
+    {{6-Domain Multipass\\[-1pt]\tiny(Cold $\to$ Warm Struct, 365 test)}},
+    {{Symmetry Held-Out\\[-1pt]\tiny(Dec-3 Off $\to$ Auto, 227 tasks)}},
+    {{X4 Held-Out Battery\\[-1pt]\tiny(Plain $\to$ \texttt{wake}+Vocab, 339 tasks)}}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=2,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=21.5cm, yshift=20pt},
+  title={(c) Suite-by-Suite Total Compute Expense Reduction (Including All Vocabulary, Stage-0/1 \& Catalog Costs)}
+]
+  \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.5pt]
+    coordinates {(0,26.20) (1,13.66) (2,3.52) (3,4.75) (4,2.59)};
+  \addlegendentry{Baseline / Cold Total Expense}
+  \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.5pt]
+    coordinates {(0,22.11) (1,11.96) (2,3.25) (3,2.36) (4,0.915)};
+  \addlegendentry{Current / Warm Learned-Structure Total Expense}
+
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:-0.14,26.20) {26.20B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:0.15,22.11) {22.11B\\[-2pt]\normalfont\tiny($-$15.6\%)};
+
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:0.86,13.66) {13.66B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:1.15,11.96) {11.96B\\[-2pt]\normalfont\tiny(-12.5\%)};
+
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:1.86,3.52) {3.52B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:2.15,3.25) {3.25B\\[-2pt]\normalfont\tiny(-7.7\%)};
+
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:2.86,4.75) {4.75B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:3.15,2.36) {2.36B\\[-2pt]\normalfont\tiny($-$50.3\%)};
+
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:3.86,2.59) {2.59B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:4.15,0.915) {0.91B\\[-2pt]\normalfont\tiny($-$64.7\%)};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

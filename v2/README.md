@@ -28,7 +28,7 @@ Fourteen contracts were added, and each fails on the kernel before the repairs (
 
 | Measure | Today |
 |:-------------------------------|:-------------------------------------------------------------------|
-| Tests | 137, all passing (`make test`: 42,628 checks, 0 failures) |
+| Tests | 149, all passing (`make test`: 42,958 checks, 0 failures; includes 3-pass Stage-5 curriculum and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts) |
 | Kernel | 22 `.lisp` files; `4,492` points (`max = 25`) on `../measure_complexity.sh v2/` (`4,363` before the repairs of 14 December, which add 129, a quarter of them in `laws.lisp`; `3,906` excluding `wake.lisp` at `586`), of which `synth.lisp` is `1,712`, `reflect.lisp` is `411`, `store.lisp` is `357`, and `vocab.lisp` is `230` |
 | X3, the ladder of 16 specs | Default (`*use-size-order*` off, `*strict-conditionals-only*` on): 11 sound, 5 not determined, 0 impostors; 44 million cells, 2.4 seconds (`make x3-quick`) |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds (strict); current floor (`*use-size-order*` off, `*use-determined*` on): 300 sound, 3 impostors, 1,464 million cells |
@@ -42,6 +42,16 @@ Fourteen contracts were added, and each fails on the kernel before the repairs (
 Work is counted in *cells*: one cell is one operator applied on one row. Four words are used for what a search returns. A program is *sound* when it is right on every held-out row. An *impostor* is a program returned as the answer that fits the given rows and fails held-out rows. A task is *not determined* when the kernel reports that its rows do not decide the answer, and *unsolved* when the budget ends with nothing to return.
 
 The figures in the table are from the 3 December measurement runs summarized in `notes/scheduler-predictions-2026-12-03.md` and `notes/x4-gate-relaxed-2026-12-03.md`. The two rows of the panel were measured on 4 December (`notes/laws-and-symmetry-2026-12-03.md`). The row of the four sets from outside is the record of 8 December 2026, made at commit `8518320`; `make public` compares the kernel with it.
+
+### Visual Overview: Cold vs. Warm Solve Rate, Compositional Depth, and Amortized Expense
+
+All charts below are generated directly from `gates/results/{multipass,x7,physics}.txt` via `make -C .. figures` ([`../docs/figures/generate_charts.py`](../docs/figures/generate_charts.py)), producing standalone `pgfplots`/TikZ vector `.pdf` and `.svg` files alongside 300-DPI raster `.png` previews (Pandoc PDF builds automatically substitute the vector `.pdf` via [`../pandoc/pdf.lua`](../pandoc/pdf.lua)).
+
+![v2 Kernel Benchmark Overview: Cold Public Suites, Compositional Depth & Symmetry, and Suite-by-Suite Total Expense](../docs/figures/fig4_kernel_overview_benchmarks.png)
+
+**Strict Pass-0 $\to$ Pass-1+ Test & Gate Hygiene (`make multipass`, `make x7`, `make physics`).** Every reported cold-to-warm delta enforces five non-leakage invariants (verified by `test-pass0-to-pass1-non-leakage-hygiene` in [`tests/x7.lisp`](tests/x7.lisp)): (1) strictly disjoint family/group holdout ($\mathcal{D}_{\text{train}} \cap \mathcal{D}_{\text{test}} = \varnothing$, with all Stage-0/1 curriculum tasks confined to $\mathcal{D}_{\text{train}}$); (2) Pass-0 training and Stage-0 promotion run with `:score-held-out nil` (zero peeking at `:held-out` test verdicts), while Pass-0 cold test baselines run with `:capture-record nil`; (3) warm test passes bind `(*use-problem-memo* :frozen)` so subproblem memos read $\mathcal{D}_{\text{train}}$ entries without mutating `(kernel-problem-memo *kernel*)` across $\mathcal{D}_{\text{test}}$ tasks; (4) `reset-task-isolation` clears `(kernel-conflict-motifs *kernel*)` between tasks in multi-task worker shards; and (5) `Total Cells = Search + Learn` bills every Stage-0/1 synthesis cell, reflection pass, scope-guard solve, `:instances` catalog probe (`scope-reorient-work`), and `wake` vocabulary sweep.
+
+![Out-of-Sample 6-Domain Multi-Pass Cold vs. Warm Solve Rate, Amortized Expense, and Leakage Diagnostic](../docs/figures/fig1_multipass_cold_vs_warm.png)
 
 ## Asked of you now
 
@@ -63,7 +73,7 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 137 tests (42,628 checks), about fifteen seconds (including the 3-pass Stage 5 closed-loop curriculum contract). |
+| `make test` | The contracts: 149 tests (42,958 checks), about fifteen seconds (including the 3-pass Stage-5 curriculum and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts). |
 | `make gates` | X1, X2, X3 and the four task sets from outside, scheduled concurrently across `JOBS` workers. Each exits with a code other than 0 when it does not pass. |
 | `make gates-all` | `test`, X1, X2, X3, X7, X9 and `public` in one shared `JOBS` pool. |
 | `make gates-quick` | Fast parallel regression sweep: `test`, X1, X2, `x3-quick`, `x7-quick`, X9 and `public-quick`. |
@@ -83,6 +93,9 @@ The tests, the gates and the experiments:
 | `make x4-all` | All ten arms of X4. About seventeen minutes. |
 | `make record` | The record of a search as two spaces, and what the readers of it give. A minute. |
 | `make symmetry` | The panel for symmetry and reorientation: its held-out half in three arms, each in a process of its own. Not a gate. About ten minutes. |
+| `make physics` | 140-task discrete physics benchmark across 9 families in 6 arms (`cold-nosym`, `cold-sym`, `closed-loop-nosym`, `closed-loop-sym`, `lib-nosym`, `lib-sym`), billing all Stage-0 and `:instances` catalog cells (`0` `:held-out` verdict reads during Stage 0). |
+| `make multipass` | Leak-free 6-domain out-of-sample multi-pass induction gate ($\mathcal{D}_{\text{train}} = 417$ incl. 51 Stage-0 $\to$ strictly disjoint $\mathcal{D}_{\text{test}} = 365$ across `lf250`, `eclist`, `sygus`, `1darc`, `symmetry`, and `physics` at fixed $B = 20\text{M}$ cells/task; `make multipass-quick` runs a 16-second sampled check). |
+| `make -C .. figures` | Compiles all four publication benchmark charts (`docs/figures/fig1..fig4.{pdf,svg,png}`) from `gates/results/{multipass,x7,physics}.txt`. |
 | `make tasks` | Writes the task files of the library and the battery to `gates/results/tasks/`. |
 | `make symmetry-tasks` | Writes the task file of the panel for symmetry and reorientation to the same place. `make symmetry` runs it when the file is absent. |
 | `make baselines` | Regenerates and verifies the baseline data in `../baselines/`. `make baselines-full` does all of it. |

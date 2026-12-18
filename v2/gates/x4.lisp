@@ -174,7 +174,7 @@ programs the plain arm returned on the tasks kept for counts: an alist, as *NAME
         (*price-by-names* (case arm (:names t) (:use :use)))
         (*label-mode* (case arm (:ordered :order) (:labels :filter)))
         (*defer-mode* (case arm (:types :types) (:tentative :labels))))
-    (compact-terms)
+    (reset-task-isolation)
     (solve-task (btask-task btask) :budget budget)))
 
 (defun x4-opt (key)

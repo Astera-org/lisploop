@@ -1,0 +1,208 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,positioning,arrows.meta,calc}
+
+% Colorblind-safe publication palette (Okabe-Ito / Nature-inspired)
+\definecolor{cRecord}{HTML}{94A3B8}
+\definecolor{cCold}{HTML}{475569}
+\definecolor{cPlain}{HTML}{D97706}
+\definecolor{cStruct}{HTML}{0284C7}
+\definecolor{cFull}{HTML}{0F766E}
+\definecolor{cLearn}{HTML}{F59E0B}
+\definecolor{cLeak}{HTML}{DC2626}
+\definecolor{cGain}{HTML}{15803D}
+\definecolor{cGrid}{HTML}{CBD5E1}
+
+\pgfplotsset{
+  dashline/.style={
+    legend image code/.code={
+      \draw[dashed, cCold, line width=0.95pt] (0cm,0cm) -- (0.55cm,0cm);
+    }
+  },
+  pubaxis/.style={
+    axis lines*=left,
+    ymajorgrids=true,
+    grid style={dashed, draw=cGrid, line width=0.4pt},
+    tick align=outside,
+    tick style={draw=black!60, line width=0.4pt},
+    axis line style={draw=black!75, line width=0.55pt},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    every axis legend/.append style={
+      font=\scriptsize,
+      draw=black!22,
+      fill=white,
+      rounded corners=1.5pt,
+      inner sep=2.5pt,
+      column sep=5pt
+    }
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% --- Panel (a): Out-of-Sample Held-Out Solve Rate & Gained/Lost Delta ---
+\begin{axis}[
+  pubaxis,
+  name=axA,
+  width=10.6cm, height=5.8cm,
+  ybar,
+  bar width=22pt,
+  ymin=42, ymax=64.5,
+  enlarge x limits=0.20,
+  ylabel={Held-out sound solve rate (\%)},
+  xtick={0,1,2,3},
+  xticklabels={
+    {Pass-0\\[-1pt]Cold},
+    {Warm: Plain\\[-1pt]Lib (No Struct)},
+    {Warm: Learned\\[-1pt]Structure},
+    {Warm: Full\\[-1pt](+Frozen Memo)}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=1,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=10.4cm, yshift=20pt},
+  title={(a) Out-of-Sample Held-Out Solve Rate\\($\mathcal{D}_{\text{test}} = 365$ unseen tasks; $\mathcal{D}_{\text{train}}\cap\mathcal{D}_{\text{test}}=\varnothing$)}
+]
+  \addlegendimage{dashline}
+  \addlegendentry{Pass-0 Cold baseline (52.9\%)}
+  \draw[dashed, cCold, line width=0.65pt] (axis cs:-1,52.88) -- (axis cs:5,52.88);
+  \addplot[ybar, bar shift=0pt, fill=cCold!85, draw=cCold!95!black, line width=0.5pt]
+    coordinates {(0,52.88)};
+  \addplot[ybar, bar shift=0pt, fill=cPlain!85, draw=cPlain!95!black, line width=0.5pt]
+    coordinates {(1,56.71)};
+  \addplot[ybar, bar shift=0pt, fill=cStruct!85, draw=cStruct!95!black, line width=0.5pt]
+    coordinates {(2,57.53)};
+  \addplot[ybar, bar shift=0pt, fill=cFull!85, draw=cFull!95!black, line width=0.5pt]
+    coordinates {(3,57.53)};
+
+  \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:0,52.88)
+    {193/365 (52.9\%)\\[-1pt]\normalfont\tiny imp: 5};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cPlain!80!black] at (axis cs:1,56.71)
+    {207/365 (+14)\\[-1pt]\normalfont\tiny +26/$-$12, imp: 8};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cStruct!80!black] at (axis cs:2,57.53)
+    {210/365 (+17)\\[-1pt]\normalfont\tiny +24/$-$7, imp: 6};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cFull!80!black] at (axis cs:3,57.53)
+    {210/365 (+17)\\[-1pt]\normalfont\tiny +24/$-$7, imp: 6};
+\end{axis}
+
+% --- Panel (b): Stacked Expense (Search + Complete Learn/Stage-0/Vocab/Catalog) ---
+\begin{axis}[
+  pubaxis,
+  name=axB,
+  at={($(axA.east)+(2.2cm,0)$)}, anchor=west,
+  width=10.6cm, height=5.8cm,
+  ybar stacked,
+  bar width=22pt,
+  ymin=0, ymax=4150,
+  enlarge x limits=0.20,
+  ylabel={Total expense (millions of cells)},
+  xtick={0,1,2,3},
+  xticklabels={
+    {Pass-0\\[-1pt]Cold},
+    {Warm: Plain\\[-1pt]Lib (No Struct)},
+    {Warm: Learned\\[-1pt]Structure},
+    {Warm: Full\\[-1pt](+Frozen Memo)}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=2,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=10.4cm, yshift=20pt},
+  title={(b) Amortized Expense: Search + Learn Ledger\\(Stage-0, Reflection, Guards, Sym \& Vocab; $B = 20\text{M}$)}
+]
+  \addplot[fill=cStruct!78, draw=cStruct!95!black, line width=0.5pt]
+    coordinates {(0,3519.4) (1,3224.2) (2,3208.4) (3,3208.4)};
+  \addlegendentry{Test search cells}
+  \addplot[fill=cLearn!88, postaction={pattern=north east lines, pattern color=black!45}, draw=cPlain!95!black, line width=0.5pt]
+    coordinates {(0,0.00) (1,33.08) (2,39.64) (3,39.65)};
+  \addlegendentry{Learn \& Stage-0 setup cells}
+
+  \draw[dashed, cCold, line width=0.65pt] (axis cs:-1,3519.4) -- (axis cs:5,3519.4);
+
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0,3519.4)
+    {3519M\\[-1pt]\normalfont\tiny(baseline)};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cPlain!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:1,3257.3)
+    {3257M (-7.4\%)\\[-1pt]\normalfont\tiny +33.1M learn};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cStruct!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:2,3248.0)
+    {3248M (-7.7\%)\\[-1pt]\normalfont\tiny +39.6M learn};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center, text=cFull!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:3,3248.0)
+    {3248M (-7.7\%)\\[-1pt]\normalfont\tiny $-$271M net};
+\end{axis}
+
+% --- Panel (c): Per-Domain Out-of-Sample Solve Rate Across All 6 Domains ---
+\begin{axis}[
+  pubaxis,
+  name=axC,
+  at={($(axA.south)-(0,3.1cm)$)}, anchor=north,
+  width=10.6cm, height=5.6cm,
+  ybar=2pt,
+  bar width=7.8pt,
+  ymin=0, ymax=106,
+  enlarge x limits=0.11,
+  ylabel={Domain sound solve rate (\%)},
+  xtick={0,1,2,3,4,5},
+  xticklabels={{LF250\\[-1pt]\tiny($N=42$)},{DreamCoder\\[-1pt]\tiny($N=54$)},{SyGuS\\[-1pt]\tiny($N=27$)},{1D-ARC\\[-1pt]\tiny($N=112$)},{Symmetry\\[-1pt]\tiny($N=60$)},{Physics\\[-1pt]\tiny($N=70$)}},
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=3,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=9.6cm, yshift=20pt},
+  title={(c) Per-Domain Out-of-Sample Solve Rate\\Across All 6 Heterogeneous Domains}
+]
+  \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.45pt] coordinates {(0,50.0) (1,90.7) (2,22.2) (3,27.7) (4,83.3) (5,51.4)};
+  \addlegendentry{Pass-0 Cold}
+  \addplot[fill=cPlain!85, draw=cPlain!95!black, line width=0.45pt] coordinates {(0,47.6) (1,92.6) (2,22.2) (3,32.1) (4,81.7) (5,65.7)};
+  \addlegendentry{Warm: Plain Lib}
+  \addplot[fill=cStruct!85, draw=cStruct!95!black, line width=0.45pt] coordinates {(0,47.6) (1,90.7) (2,22.2) (3,32.1) (4,83.3) (5,70.0)};
+  \addlegendentry{Warm: Learned Struct}
+\end{axis}
+
+% --- Panel (d): Hygiene Diagnostic — Leaky Train=Test vs Leak-Free Disjoint Holdout ---
+\begin{axis}[
+  pubaxis,
+  name=axD,
+  at={($(axB.south)-(0,3.1cm)$)}, anchor=north,
+  width=10.6cm, height=5.6cm,
+  ybar=4pt,
+  bar width=16pt,
+  ymin=0, ymax=24.5,
+  enlarge x limits=0.23,
+  ylabel={Pass-0 $\to$ Pass-1 $\Delta$ (\%)},
+  xtick={0,1,2},
+  xticklabels={
+    {Solve-Rate Lift\\[-1pt]($\Delta$ Sound \%)},
+    {Net Total Expense\\[-1pt]Saving ($-\Delta$ Cells \%)},
+    {Lost Pass-0 Solves\\[-1pt](Minton Loss \%)}
+  },
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=2,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=9.6cm, yshift=20pt},
+  title={(d) Effect of Sealing Pass-0 $\to$ Pass-1+ Test Leakage\\(Same-Task Replay vs.\ Disjoint Holdout on \texttt{pass1-full})}
+]
+  % Leaky same-corpus multipass (before fix): 222->266 (+19.8%), -20.0% cells, 0/222 lost (0.0%), 3159.5x mut.spd
+  % Clean disjoint D_test (after fix): 193->212 (+9.8%), -6.9% net cells, 7/193 lost (3.6%), 0.84x mut.spd
+  \addplot[fill=cLeak!80, draw=cLeak!95!black, line width=0.5pt]
+    coordinates {(0,19.8) (1,20.0) (2,0.0)};
+  \addlegendentry{Unsealed ($\mathcal{D}_{\text{train}}=\mathcal{D}_{\text{test}}$, $3{,}159\times$ replay)}
+  \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.5pt]
+    coordinates {(0,8.8) (1,7.7) (2,3.6)};
+  \addlegendentry{Sealed ($\mathcal{D}_{\text{train}}\cap\mathcal{D}_{\text{test}}=\varnothing$, \texttt{:frozen})}
+
+  \node[anchor=south, font=\scriptsize\bfseries, text=cLeak!85!black] at (axis cs:-0.15,19.8) {+19.8\%};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black] at (axis cs:0.15,8.8) {+8.8\%};
+
+  \node[anchor=south, font=\scriptsize\bfseries, text=cLeak!85!black] at (axis cs:0.85,20.0) {$-$20.0\%};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black] at (axis cs:1.15,7.7) {$-$7.7\%};
+
+  \node[anchor=south, font=\scriptsize\bfseries, text=cLeak!85!black, align=center] at (axis cs:1.80,0.15) {0.0\%\\[-2pt]\normalfont\tiny(masked)};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,3.6) {3.6\%\\[-2pt]\normalfont\tiny(7/193 lost)};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

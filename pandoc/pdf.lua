@@ -262,10 +262,39 @@ local function format_table(tbl)
   return tbl
 end
 
+local function prefer_vector_image(img)
+  local src = img.src
+  local base_dir = '.'
+  if PANDOC_STATE and PANDOC_STATE.input_files and #PANDOC_STATE.input_files > 0 then
+    base_dir = pandoc.path.directory(PANDOC_STATE.input_files[1])
+  end
+  local function exists(p)
+    local f = io.open(p, 'rb')
+    if f then f:close(); return true end
+    return false
+  end
+  local resolved = src
+  if not exists(resolved) then
+    local cand = pandoc.path.normalize(pandoc.path.join{base_dir, src})
+    if exists(cand) then resolved = cand end
+  end
+  local vec = resolved:gsub('%.png$', '.pdf')
+  if vec ~= resolved and exists(vec) then
+    img.src = vec
+  else
+    img.src = resolved
+  end
+  if not img.attributes['width'] then
+    img.attributes['width'] = '100%'
+  end
+  return img
+end
+
 return {{
   traverse = 'topdown',
   Meta = add_header,
   Header = function(h) return h, false end,
   Table = format_table,
+  Image = prefer_vector_image,
   Code = break_code,
 }}

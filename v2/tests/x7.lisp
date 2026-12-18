@@ -394,7 +394,7 @@
              (seed-lib '(s5_inc s5_neg))
              (seed-voc (build-vocabulary seed-lib :words 3 :rows 48))
              (budget 950000))
-        (flet ((eval-arm (lib voc wake-p guards-p solv pol-p)
+        (flet ((eval-arm (lib voc wake-p guards-p solv pol-p sym-p)
                  (clrhash (kernel-route-policy *kernel*))
                  (when pol-p
                    (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) saved-pol))
@@ -402,13 +402,16 @@
                        (*vocabulary* voc)
                        (*use-wake* wake-p)
                        (*use-scope-guards* guards-p)
+                       (*use-symmetry* sym-p)
                        (*solvers* solv)
                        (*law-solvers* solv)
                        (*use-laws* (not (null solv)))
                        (*use-early-comparison* t)
+                       (*use-problem-memo* nil)
                        (*record* nil)
                        (sound 0) (imp 0) (by-tk '()))
                    (dolist (sp p3-specs (values sound imp (nreverse by-tk)))
+                     (setf (kernel-conflict-motifs *kernel*) '())
                      (destructuring-bind (nm kind fn) sp
                        (let* ((tk (cond ((eq kind :arc) (funcall mk-int-task nm fn arc-ins))
                                         ((eq kind :seq)
@@ -425,9 +428,9 @@
                          (cond (ok (incf sound))
                                (pr (incf imp)))
                          (push (list nm ok (outcome-work out)) by-tk)))))))
-          (multiple-value-bind (s-pas i-pas r-pas) (eval-arm seed-lib seed-voc t nil '() nil)
-            (multiple-value-bind (s-act i-act r-act) (eval-arm full-lib nil nil nil '() nil)
-              (multiple-value-bind (s-cls i-cls r-cls) (eval-arm full-lib full-voc t t full-solv t)
+          (multiple-value-bind (s-pas i-pas r-pas) (eval-arm seed-lib seed-voc t nil '() nil nil)
+            (multiple-value-bind (s-act i-act r-act) (eval-arm full-lib nil nil nil '() nil nil)
+              (multiple-value-bind (s-cls i-cls r-cls) (eval-arm full-lib full-voc t t full-solv t t)
                 (check-equal 6 s-cls)
                 ;; >= 20% more Pass-3 solves than both passive-only and active-only
                 (check (>= (* 5 s-cls) (* 6 s-pas)))
@@ -1360,6 +1363,7 @@
         (check (plusp (ledger-count (kernel-last-ledger *kernel*) :experiment)))
         (check-equal 10 (run-on (outcome-program out-yes) otask 2 5))))))
 
+
 (deftest test-unified-polymorphic-typed-store-and-free-theorems
   ;; IRAE.md §10.1-10.4: 5-sort polymorphic type lattice, fresh-kernel term re-interning,
   ;; transitive simpNF digests & polymorphic caller eviction, Reynolds-Wadler backward support
@@ -1522,3 +1526,81 @@
                   (check (not (current-law-p (rewrite-rule-law (first l-rules)))))
                   (check (lookup-instance :op-law 'u_id :any)))))
           (when (probe-file tmp) (delete-file tmp)))))))
+
+(deftest test-pass0-to-pass1-non-leakage-hygiene
+  ;; Verifies the Pass-0 -> Pass-1+ benchmark hygiene firewall:
+  ;;   1. *USE-PROBLEM-MEMO* :FROZEN reads train-seeded KERNEL-PROBLEM-MEMO while keeping
+  ;;      KERNEL-PROBLEM-MEMO strictly immutable across test tasks (no test-to-test memo leakage),
+  ;;      yet still memoizes intra-task sibling subspaces via *TASK-PROBLEM-MEMO*.
+  ;;   2. CLEAR-REFLECTION resets KERNEL-CONFLICT-MOTIFS alongside route-policy, problem-memo,
+  ;;      and :REFLECTED library entries.
+  ;;   3. Running Pass-0 cold evaluation on test tasks with (*RECORD* NIL) and (*USE-PROBLEM-MEMO* NIL)
+  ;;      leaves zero trace in training records or warm Pass-1+ search cost.
+  (with-fresh-library
+    (let* ((*kernel* (fresh-kernel))
+           (*library* '())
+           (train-rows '(((3 1) 10) ((-2 4) 8) ((5 -3) 22) ((0 2) 2) ((4 -1) 15) ((-3 -2) 7)))
+           (test-rows-a (loop for (a b) in '((1 2) (3 -1) (-2 5) (4 0) (2 3) (-1 -3))
+                              collect (list (list a b) (+ (* a a) b b))))
+           (test-rows-b (reverse test-rows-a))
+           (t-train (read-task 'hyg-train '((a :int) (b :int)) :int train-rows))
+           (t-train-perm (read-task 'hyg-train-p '((u :int) (v :int)) :int (reverse train-rows)))
+           (t-test-a (read-task 'hyg-test-a '((x :int) (y :int)) :int test-rows-a))
+           (t-test-b (read-task 'hyg-test-b '((p :int) (q :int)) :int test-rows-b)))
+      ;; 1. Pass-0 cold test run leaves zero memo, zero motifs, and zero training record rows
+      (let ((train-rec (make-record)))
+        (let ((*record* nil) (*use-problem-memo* nil))
+          (check-equal :solved (outcome-status (solve-task t-test-a :budget 500000))))
+        (check-equal 0 (hash-table-count (kernel-problem-memo *kernel*)))
+        (check-equal 0 (length (record-problems train-rec)))
+        ;; Seed memo strictly from Pass-0 training task under T
+        (let ((*record* train-rec) (*use-problem-memo* t))
+          (check-equal :solved (outcome-status (solve-task t-train :budget 500000))))
+        (let ((memo-after-train (hash-table-count (kernel-problem-memo *kernel*))))
+          (check (plusp memo-after-train))
+          ;; Under :FROZEN, train-seeded memo hits in O(N) with 0 enumeration...
+          (let ((*use-problem-memo* :frozen) (*record* nil))
+            (let ((out-hit (solve-task t-train-perm :budget 500000)))
+              (check-equal :solved (outcome-status out-hit))
+              (check (plusp (ledger-count (kernel-last-ledger *kernel*) :memo)))
+              (check-equal 0 (ledger-count (kernel-last-ledger *kernel*) :enumerate)))
+            ;; ...while solving novel test task A does NOT write to KERNEL-PROBLEM-MEMO, so permuted
+            ;; test task B must enumerate normally (exact same cells as A, zero test-to-test memo hit!).
+            (let ((out-a (solve-task t-test-a :budget 500000)))
+              (check-equal :solved (outcome-status out-a))
+              (check-equal memo-after-train (hash-table-count (kernel-problem-memo *kernel*)))
+              (let ((out-b (solve-task t-test-b :budget 500000)))
+                (check-equal :solved (outcome-status out-b))
+                (check (plusp (ledger-count (kernel-last-ledger *kernel*) :enumerate)))
+                (check (> (outcome-work out-b) 5000))
+                (check-equal memo-after-train (hash-table-count (kernel-problem-memo *kernel*))))))))
+      ;; 2. CLEAR-REFLECTION wipes certified conflict motifs as well as memo & policy
+      (let* ((sp3 (make-space 3 :name :hyg-k3))
+             (fib3 (make-relational-fiber sp3 :int
+                                          :candidates #(#(1 2) #(1 2) #(1 2))
+                                          :conflicts '((0 . 1) (1 . 2) (0 . 2)))))
+        (check (fiber-refuted-by-conflict-motif-p fib3))
+        (check (plusp (length (kernel-conflict-motifs *kernel*))))
+        (clear-reflection)
+        (check (null (kernel-conflict-motifs *kernel*)))
+        (check-equal 0 (hash-table-count (kernel-problem-memo *kernel*))))
+      ;; 3. Mixed-type (:INT, (:SEQ :INT)) -> (:SEQ :INT) CLIQUE-ROUTE under *VOCABULARY* + scope guards
+      ;;    preserves target RES-TYPE on auxiliary clique banks without type mismatch in COLUMN-SIGNATURE.
+      (define-entry (make-entry :name 'hyg_zadd :params '((a (:seq :int)) (b (:seq :int)))
+                                :returns '(:seq :int)
+                                :program '(tabulate (if (< (length a) (length b)) (length a) (length b))
+                                                    (lambda (i) (+ (at a i) (at b i))))
+                                :origin :found :note :reflected :guard 'true))
+      (let* ((*library* '(hyg_zadd))
+             (*vocabulary* (build-vocabulary *library* :words 3 :rows 32))
+             (*use-wake* t)
+             (*use-scope-guards* t)
+             (*use-clique-cuts* t)
+             (mrows '(((2 (9 8)) (0 1 9 8))
+                      ((2 (5))   (0 1 5))
+                      ((3 (9 8)) (0 1 2 9 8))
+                      ((1 (7 6)) (0 7 6))))
+             (mtask (read-task 'hyg_mixed_clique '((n :int) (xs (:seq :int))) '(:seq :int) mrows))
+             (mout (solve-task mtask :budget 250000)))
+        (check-equal :solved (outcome-status mout))))))
+

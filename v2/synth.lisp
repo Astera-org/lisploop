@@ -164,8 +164,9 @@ under the strict size-order rule while confirming non-conditional ahead-of-size 
 ;;; --- Reflection & Memoization Ablation Switches (docs/coarsening_physics_and_biology.md §4.1-§4.4) ---
 (defvar *use-problem-memo* nil
   "Controls canonical sub-problem memoization across branches and tasks (docs/plan_v2c.md §7.4 #1,
-§11.2 X7): NIL off, :TASK within one SOLVE-TASK (across sibling routes and HOLD-BACK runs), T across
-tasks in KERNEL-PROBLEM-MEMO.")
+§11.2 X7): NIL off, :TASK within one SOLVE-TASK (across sibling routes and HOLD-BACK runs), :FROZEN
+reads KERNEL-PROBLEM-MEMO while writing only to per-task *TASK-PROBLEM-MEMO* (preventing test-to-test
+leakage during warm evaluation), and T reads/writes KERNEL-PROBLEM-MEMO across tasks.")
 (defvar *use-scope-order* t
   "When true, LEAF-ROUTE ranks empirically active (:OPS . PATH) operators ahead of unused training
 operators during early comparison and pass deferral (docs/plan_v2c.md §11.2 X7; audit Step 2).")
@@ -4194,8 +4195,8 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
 
 ;;; --- Polymorphic quotient-reading MITM clique-join route (§6.2 P4b, §9 Stage 5) ---
 
-(defun make-clique-problem (space leaf res-type target)
-  (let* ((prob (%make-problem :space space :type (term-type (car leaf)) :leaves (list leaf) :target target
+(defun make-clique-problem (parent space leaf res-type target)
+  (let* ((prob (%make-problem :parent parent :space space :type res-type :leaves (list leaf) :target target
                               :fiber (make-relational-fiber space res-type :exact target)))
          (*grammar* '()) (*constants* '()))
     (ensure-bank prob)
@@ -4300,8 +4301,8 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
            (when (eq h-filters :unset)
              (setf h-filters (build-clique-hom-filters raw-qs target space ledger)))
            (unless p0
-             (setf p0 (make-clique-problem space (first leaves) res-type target)
-                   p1 (make-clique-problem space (second leaves) res-type target)))
+             (setf p0 (make-clique-problem p space (first leaves) res-type target)
+                   p1 (make-clique-problem p space (second leaves) res-type target)))
            (incf sz)
            (let ((qsolvers (if h-filters
                                (stable-sort (copy-list raw-qs) #'>
@@ -4530,8 +4531,15 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
 (defun active-problem-memo-table ()
   (case *use-problem-memo*
     ((nil) nil)
-    (:task *task-problem-memo*)
+    ((:task :frozen) *task-problem-memo*)
     (t (kernel-problem-memo *kernel*))))
+
+(defun lookup-problem-memo-entry (key)
+  (flet ((hit-in (tbl)
+           (and tbl (find-if (lambda (e) (memo-keys-equal-p key (memo-entry-key e)))
+                             (gethash (memo-key-hash key) tbl)))))
+    (or (hit-in (active-problem-memo-table))
+        (and (eq *use-problem-memo* :frozen) (hit-in (kernel-problem-memo *kernel*))))))
 
 (defun memo-var-name (k) (intern (format nil "%M~d" k) '#:lisploop2))
 (defun memo-var (k type) (var (memo-var-name k) type))
@@ -4633,24 +4641,24 @@ profiles so symmetric subproblems (f a b) and (f b a) hit one memo entry."
 
 (defun try-problem-memo (p)
   "Check the active problem memo before creating P's routes; returns T when P closed from memo."
-  (let ((table (active-problem-memo-table)))
-    (unless (and table (memoizable-problem-p p)) (return-from try-problem-memo nil))
-    (let* ((key (build-problem-memo-key p (search-ledger *search*)))
-           (hit (find-if (lambda (e) (memo-keys-equal-p key (memo-entry-key e)))
-                         (gethash (memo-key-hash key) table))))
-      (setf (problem-memo-probe p) key)
-      (unless hit (return-from try-problem-memo nil))
-      (let* ((leaf-terms (or (memo-key-lterms key) (mapcar #'car (problem-leaves p))))
-             (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
-        (when (and inst (satisfies-p p inst))
-          (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
-                for rinst = (instantiate-by-leaves rsexp leaf-terms (problem-type p))
-                when rinst unless (eq rinst inst)
-                  do (pushnew rinst (gethash inst (search-alternates *search*)) :test #'eq))
-          (setf (problem-solution p) inst
-                (problem-evidence p) (memo-entry-evidence hit)
-                (problem-winner p) :memo)
-          t)))))
+  (unless (and (or (active-problem-memo-table) (eq *use-problem-memo* :frozen))
+               (memoizable-problem-p p))
+    (return-from try-problem-memo nil))
+  (let* ((key (build-problem-memo-key p (search-ledger *search*)))
+         (hit (lookup-problem-memo-entry key)))
+    (setf (problem-memo-probe p) key)
+    (unless hit (return-from try-problem-memo nil))
+    (let* ((leaf-terms (or (memo-key-lterms key) (mapcar #'car (problem-leaves p))))
+           (inst (instantiate-by-leaves (memo-entry-sexp hit) leaf-terms (problem-type p))))
+      (when (and inst (satisfies-p p inst))
+        (loop for rsexp in (and (search-alternates *search*) (memo-entry-rivals hit))
+              for rinst = (instantiate-by-leaves rsexp leaf-terms (problem-type p))
+              when rinst unless (eq rinst inst)
+                do (pushnew rinst (gethash inst (search-alternates *search*)) :test #'eq))
+        (setf (problem-solution p) inst
+              (problem-evidence p) (memo-entry-evidence hit)
+              (problem-winner p) :memo)
+        t))))
 
 (defun store-problem-memo (p)
   "Record P's solution in the problem memo, as a template over P's leaves. A problem that closed
