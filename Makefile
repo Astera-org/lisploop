@@ -13,9 +13,12 @@ SBCL ?= sbcl
 V2_TARGETS := gates gates-all gates-quick public public-quick x1 x2 x3 x3-quick x4 x4-all x7 x7-quick x9 symmetry physics arc2d multipass multipass-quick
 V2_REQUESTED := $(filter $(V2_TARGETS),$(MAKECMDGOALS))
 
-.PHONY: all test $(V2_TARGETS) baselines omniglot omniglot-verify omniglot-clean clean
+.PHONY: all figures test $(V2_TARGETS) baselines omniglot omniglot-verify omniglot-clean clean
 
-all: $(DOCS)
+all: figures $(DOCS)
+
+figures:
+	python3 docs/figures/generate_charts.py
 
 test:
 	$(MAKE) -C v2 test

@@ -178,7 +178,7 @@ spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS
          (sym-te  (mp-tag-domain (mp-sample (remove-if-not (lambda (f) (getf f :held)) sym-raw) ev-sym)
                                  :symmetry :group-key sym-key))
          ;; 6. Physics: Stage-0 field basis in TRAIN only + sub-system-disjoint split per physical family
-         (phys-s0  (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/physics-stage0.sexp")) s1-ev)
+         (phys-s0  (mp-tag-domain (read-forms (x7-file "results/tasks/physics-stage0.sexp"))
                                   :physics :stage0 :found))
          (phys-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/physics.sexp")) ev-phys)
                                   :physics :group-key #'mp-physics-stem)))
@@ -327,9 +327,10 @@ vocabulary construction, and memo-seeding strictly on D_train inside an isolated
            (loop for form in train-forms for idx from 0
                  when (= s-idx (mod idx s-cnt)) do
                    (reset-task-isolation)
-                   (push (append (list :domain (getf form :mp-domain))
-                                 (x7-solve-one idx form budget :capture-record t :score-held-out nil))
-                         rows))
+                   (let ((t-budget (if (getf form :mp-stage0) (min budget 5000000) budget)))
+                     (push (append (list :domain (getf form :mp-domain))
+                                   (x7-solve-one idx form t-budget :capture-record t :score-held-out nil))
+                           rows)))
            (with-open-file (out out-path :direction :output :if-exists :supersede)
              (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
                (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))

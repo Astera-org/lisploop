@@ -1,0 +1,127 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,positioning,arrows.meta,calc}
+
+% Colorblind-safe publication palette (Okabe-Ito / Nature-inspired)
+\definecolor{cRecord}{HTML}{94A3B8}
+\definecolor{cCold}{HTML}{475569}
+\definecolor{cPlain}{HTML}{D97706}
+\definecolor{cStruct}{HTML}{0284C7}
+\definecolor{cFull}{HTML}{0F766E}
+\definecolor{cLearn}{HTML}{F59E0B}
+\definecolor{cLeak}{HTML}{DC2626}
+\definecolor{cGain}{HTML}{15803D}
+\definecolor{cGrid}{HTML}{CBD5E1}
+
+\pgfplotsset{
+  dashline/.style={
+    legend image code/.code={
+      \draw[dashed, cCold, line width=0.95pt] (0cm,0cm) -- (0.55cm,0cm);
+    }
+  },
+  pubaxis/.style={
+    axis lines*=left,
+    ymajorgrids=true,
+    grid style={dashed, draw=cGrid, line width=0.4pt},
+    tick align=outside,
+    tick style={draw=black!60, line width=0.4pt},
+    axis line style={draw=black!75, line width=0.55pt},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    every axis legend/.append style={
+      font=\scriptsize,
+      draw=black!22,
+      fill=white,
+      rounded corners=1.5pt,
+      inner sep=2.5pt,
+      column sep=5pt
+    }
+  }
+}
+
+\begin{document}
+\begin{tikzpicture}
+
+% --- Panel (a): 140-Task Physics Solve Rate Across Cold, Autonomous Stage-0 Closed-Loop, & Ref Lib ---
+\begin{axis}[
+  pubaxis,
+  name=axA,
+  width=10.8cm, height=5.5cm,
+  ybar,
+  bar width=16pt,
+  ymin=0, ymax=102,
+  enlarge x limits=0.12,
+  ylabel={Held-out sound solve rate (\%)},
+  xtick={0,1,2,3,4,5},
+  xticklabels={{Cold\\[-1pt]No Sym},{Cold\\[-1pt]+Sym},{Closed-Lp\\[-1pt]No Sym},{Closed-Lp\\[-1pt]+Sym},{Ref.\ Lib\\[-1pt]No Sym},{Ref.\ Lib\\[-1pt]+Sym}},
+  xticklabel style={align=center, font=\scriptsize},
+  title style={font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt},
+  title={(a) Discrete Physics Solve Rate (140 Held-Out Tasks)\\Stage-0 Promotions Sealed Against \texttt{:held-out} Verdict Peeking}
+]
+  \addplot[ybar, bar shift=0pt, fill=cCold!85, draw=cCold!95!black, line width=0.5pt] coordinates {(0,37.1)}; \addplot[ybar, bar shift=0pt, fill=cStruct!85, draw=cStruct!95!black, line width=0.5pt] coordinates {(1,43.6)}; \addplot[ybar, bar shift=0pt, fill=cPlain!85, draw=cPlain!95!black, line width=0.5pt] coordinates {(2,67.9)}; \addplot[ybar, bar shift=0pt, fill=cFull!85, draw=cFull!95!black, line width=0.5pt] coordinates {(3,74.3)}; \addplot[ybar, bar shift=0pt, fill=cPlain!85, draw=cPlain!95!black, line width=0.5pt] coordinates {(4,74.3)}; \addplot[ybar, bar shift=0pt, fill=cFull!85, draw=cFull!95!black, line width=0.5pt] coordinates {(5,82.1)};
+  \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:0,37.1) {52/140\\[-1pt]\normalfont\tiny(37\%)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:1,43.6) {61/140\\[-1pt]\normalfont\tiny(44\%)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:2,67.9) {95/140\\[-1pt]\normalfont\tiny(68\%)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:3,74.3) {104/140\\[-1pt]\normalfont\tiny(74\%)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:4,74.3) {104/140\\[-1pt]\normalfont\tiny(74\%)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:5,82.1) {115/140\\[-1pt]\normalfont\tiny(82\%)};
+\end{axis}
+
+% --- Panel (b): Total Expense (Search + Stage-0 Synthesis + :instances Catalog) ---
+\begin{axis}[
+  pubaxis,
+  name=axB,
+  at={($(axA.east)+(2.2cm,0)$)}, anchor=west,
+  width=10.8cm, height=5.5cm,
+  ybar stacked,
+  bar width=16pt,
+  ymin=0, ymax=3050,
+  enlarge x limits=0.12,
+  ylabel={Total expense (millions of cells)},
+  xtick={0,1,2,3,4,5},
+  xticklabels={{Cold\\[-1pt]No Sym},{Cold\\[-1pt]+Sym},{Closed-Lp\\[-1pt]No Sym},{Closed-Lp\\[-1pt]+Sym},{Ref.\ Lib\\[-1pt]No Sym},{Ref.\ Lib\\[-1pt]+Sym}},
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=2,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt},
+  title={(b) Physics Total Expense \& Speedup vs.\ Cold\\Task Search + Stage-0 Synthesis + \texttt{:instances} Catalog}
+]
+  \addplot[fill=cStruct!78, draw=cStruct!95!black, line width=0.5pt] coordinates {(0,2516.0) (1,2361.6) (2,1411.8) (3,1252.6) (4,1318.6) (5,982.5)};
+  \addlegendentry{Task search cells}
+  \addplot[fill=cLearn!90, postaction={pattern=north east lines, pattern color=black!45}, draw=cPlain!95!black, line width=0.5pt]
+    coordinates {(0,0.00) (1,0.00) (2,19.48) (3,22.15) (4,0.00) (5,3.79)};
+  \addlegendentry{Stage-0 synthesis + \texttt{:instances} catalog}
+  \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:0,2516.0) {2516M\\[-1pt]\normalfont\tiny(1.00$\times$)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:1,2361.6) {2362M\\[-1pt]\normalfont\tiny(1.07$\times$)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:2,1431.2) {1431M\\[-1pt]\normalfont\tiny(1.76$\times$, +19M)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:3,1274.8) {1275M\\[-1pt]\normalfont\tiny(1.97$\times$, +22M)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:4,1318.6) {1319M\\[-1pt]\normalfont\tiny(1.91$\times$)}; \node[anchor=south, font=\scriptsize\bfseries, align=center] at (axis cs:5,986.2) {986M\\[-1pt]\normalfont\tiny(2.55$\times$, +4M)};
+\end{axis}
+
+% --- Panel (c): Per-Family Breakdown Across All 9 Physical Families ---
+\begin{axis}[
+  pubaxis,
+  name=axC,
+  at={($(axA.south)!0.5!(axB.south)-(0,2.9cm)$)}, anchor=north,
+  width=23.0cm, height=5.2cm,
+  ybar=1.8pt,
+  bar width=6.2pt,
+  ymin=0, ymax=110,
+  enlarge x limits=0.07,
+  ylabel={Family sound solve rate (\%)},
+  xtick={0,1,2,3,4,5,6,7,8},
+  xticklabels={{Momentum\\[-1pt]\tiny($N=20$)},{Work/Torque\\[-1pt]\tiny($N=20$)},{Circuits/Opt\\[-1pt]\tiny($N=18$)},{Symplectic\\[-1pt]\tiny($N=14$)},{Cont. Flux\\[-1pt]\tiny($N=16$)},{Rev. CA\\[-1pt]\tiny($N=14$)},{2-Field\\[-1pt]\tiny($N=12$)},{Spectral\\[-1pt]\tiny($N=14$)},{Dissip. Ctrl\\[-1pt]\tiny($N=12$)}},
+  xticklabel style={align=center, font=\scriptsize},
+  legend columns=4,
+  legend style={at={(0.5,1.03)}, anchor=south},
+  title style={font=\small\bfseries, align=center, text width=22.6cm, yshift=20pt},
+  title={(c) Per-Family Sound Solve Rate Across All 9 Physical Families: Conservation Laws, Stage-0 Dual Charts/Quotients, and \texttt{wht4} Spectral Gap}
+]
+  \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.4pt] coordinates {(0,45.0) (1,45.0) (2,72.2) (3,78.6) (4,6.2) (5,14.3) (6,0.0) (7,7.1) (8,50.0)};
+  \addlegendentry{Cold (No Sym)}
+  \addplot[fill=cStruct!70, draw=cStruct!90!black, line width=0.4pt] coordinates {(0,65.0) (1,60.0) (2,83.3) (3,78.6) (4,6.2) (5,14.3) (6,0.0) (7,7.1) (8,50.0)};
+  \addlegendentry{Cold (+Sym Conservation)}
+  \addplot[fill=cPlain!85, draw=cPlain!95!black, line width=0.4pt] coordinates {(0,65.0) (1,60.0) (2,83.3) (3,100.0) (4,100.0) (5,100.0) (6,100.0) (7,7.1) (8,58.3)};
+  \addlegendentry{Warm Closed-Loop Stage-0 (+Sym)}
+  \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.4pt] coordinates {(0,65.0) (1,60.0) (2,83.3) (3,100.0) (4,100.0) (5,92.9) (6,100.0) (7,92.9) (8,58.3)};
+  \addlegendentry{Ref.\ Physics-Lib (+Sym incl.\ \texttt{wht4})}
+\end{axis}
+
+\end{tikzpicture}
+\end{document}
