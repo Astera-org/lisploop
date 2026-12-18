@@ -39,7 +39,7 @@ row it refers to. A row that holds a status in MAP gets that status: NONE where 
   "Move COLUMN back along MAP onto N rows (the dependent pushforward Sigma_MAP / Pi_MAP): by default
 gathers each fiber in order as a sequence; when FOLD (and optional INIT) are supplied, reduces each
 row's fiber directly through (FUNCALL FOLD ACC V) without intermediate sequence allocation."
-  (let ((acc (make-array n :initial-element (if fold (if init-p init *none*) '())))
+  (let ((acc (make-array n :initial-element (cond ((not fold) '()) (init-p init) (t *none*))))
         (bad (make-array n :initial-element nil)))
     (loop for r across map for v across column
           do (cond ((status-p r))
@@ -47,7 +47,7 @@ row's fiber directly through (FUNCALL FOLD ACC V) without intermediate sequence 
                    (t (step-collect-cell acc r v init-p fold))))
     (dotimes (r n acc)
       (setf (svref acc r)
-            (or (svref bad r) (if fold (svref acc r) (coerce (nreverse (svref acc r)) 'simple-vector)))))))
+            (cond ((svref bad r)) (fold (svref acc r)) (t (coerce (nreverse (svref acc r)) 'simple-vector)))))))
 
 (defun explode (space counts &key name)
   "The space with one row for each pair (row r of SPACE, index i below COUNTS[r]). Returns the
@@ -219,21 +219,16 @@ Returns (VALUES COLORS K SORTED-KEYS COUNTS)."
             (setf (svref colors r) rk)
             (incf (svref counts rk))))))))
 
-(defun wl-channel-column (n colors from-map to-map ledger)
-  "Pull node COLORS along TO-MAP, COLLECT back along FROM-MAP onto N nodes, and sort each node's
-neighbour colour multiset into a canonical (:seq :int) column."
-  (let* ((m (length from-map))
-         (eff-from (if (some #'status-p to-map)
-                       (map 'simple-vector (lambda (u v) (if (status-p v) *none* u)) from-map to-map)
-                       from-map))
-         (raw (collect eff-from n (reindex to-map colors))))
-    (charge ledger :wl (+ (* 2 m) n))
-    (map 'simple-vector (lambda (s) (sort (copy-seq s) #'<)) raw)))
-
 (defun wl-round (n colors relations ledger)
   "Execute one 1-WL colour refinement round over RELATIONS ((FROM-MAP . TO-MAP) ...)."
   (let ((channels (loop for (from-map . to-map) in relations
-                        collect (wl-channel-column n colors from-map to-map ledger))))
+                        for m = (length from-map)
+                        for eff = (if (some #'status-p to-map)
+                                      (map 'simple-vector (lambda (u v) (if (status-p v) *none* u)) from-map to-map)
+                                      from-map)
+                        do (charge ledger :wl (+ (* 2 m) n))
+                        collect (map 'simple-vector (lambda (s) (sort (copy-seq s) #'<))
+                                     (collect eff n (reindex to-map colors))))))
     (rank-canonical-groups (cons colors channels) n ledger)))
 
 (defun wl-sexp (x)
@@ -324,12 +319,6 @@ or NIL immediately when canonical key palettes or class histograms diverge."
     (dotimes (v n) (setf (svref inv (svref ch v)) v))
     (dotimes (u n perm) (setf (svref perm u) (svref inv (svref cg u))))))
 
-(defun same-space-shape-p (dom-space cod-space dom-init cod-init dom-rels cod-rels)
-  (and (= (space-n dom-space) (space-n cod-space))
-       (= (length dom-init) (length cod-init))
-       (= (length dom-rels) (length cod-rels))
-       (every (lambda (dr cr) (= (length (car dr)) (length (car cr)))) dom-rels cod-rels)))
-
 (defun aut-dfs (n ca cb ncol guard-cols rels cap-box ledger)
   (multiple-value-bind (na nb k cnt) (wl-refine-pair n ca cb ncol rels rels ledger)
     (unless na (return-from aut-dfs nil))
@@ -352,11 +341,6 @@ or NIL immediately when canonical key palettes or class histograms diverge."
                 do (setf (svref pruned (max w z)) t)
                    (if (< z w) (return)))))
 
-(defun try-aut-pair (n nh guard-cols cod-rels k r v ledger)
-  (let ((ca (copy-seq nh)) (cb (copy-seq nh)) (cap (list 8)))
-    (setf (svref ca r) k (svref cb v) k)
-    (aut-dfs n ca cb (1+ k) guard-cols cod-rels cap ledger)))
-
 (defun target-orbit-reps (n nh cod-init cod-rels k cls ledger)
   "Canonical orbit representatives of colour CLS in NH under VERIFY-SPACE-MAP-certified self-maps."
   (let ((pruned (make-array n :initial-element nil))
@@ -364,7 +348,10 @@ or NIL immediately when canonical key palettes or class histograms diverge."
         (reps '()))
     (dotimes (v n (nreverse reps))
       (when (and (= (svref nh v) cls) (not (svref pruned v)))
-        (let ((aut (some (lambda (r) (try-aut-pair n nh guard-cols cod-rels k r v ledger)) reps)))
+        (let ((aut (loop for r in reps
+                         for ca = (copy-seq nh) and cb = (copy-seq nh)
+                         do (setf (svref ca r) k (svref cb v) k)
+                         thereis (aut-dfs n ca cb (1+ k) guard-cols cod-rels (list 8) ledger))))
           (if aut
               (mark-aut-cycles aut nh cls pruned)
               (push v reps)))))))
@@ -378,11 +365,11 @@ or NIL immediately when canonical key palettes or class histograms diverge."
   nd nc dom-init cod-init dom-rels cod-rels etabs mode orbit-prune max-back
   (first-pass t) (r0 0) (k0 0) (u0 0) (rounds 0) (indiv 0) (back 0) cutoff ledger)
 
-(defun space-map-result (status map &optional ctx)
+(defun space-map-result (status map &optional (ctx (make-smap-ctx)))
   (list :status status :map map
-        :rounds0 (if ctx (smap-ctx-r0 ctx) 0) :classes0 (if ctx (smap-ctx-k0 ctx) 0)
-        :unique0 (if ctx (smap-ctx-u0 ctx) 0) :rounds (if ctx (smap-ctx-rounds ctx) 0)
-        :individualizations (if ctx (smap-ctx-indiv ctx) 0) :backtracks (if ctx (smap-ctx-back ctx) 0)))
+        :rounds0 (smap-ctx-r0 ctx) :classes0 (smap-ctx-k0 ctx)
+        :unique0 (smap-ctx-u0 ctx) :rounds (smap-ctx-rounds ctx)
+        :individualizations (smap-ctx-indiv ctx) :backtracks (smap-ctx-back ctx)))
 
 (defun build-rel-edge-tables (cod-rels)
   (mapcar (lambda (cr)
@@ -418,16 +405,17 @@ or NIL immediately when canonical key palettes or class histograms diverge."
     hit))
 
 (defun directed-map-dfs (ctx rem cands perm used)
-  (if (null rem)
+  (when (null rem)
+    (return-from directed-map-dfs
       (and (verify-space-map (smap-ctx-nd ctx) perm (smap-ctx-dom-init ctx) (smap-ctx-cod-init ctx)
                              (smap-ctx-dom-rels ctx) (smap-ctx-cod-rels ctx) (smap-ctx-ledger ctx)
                              :mode (smap-ctx-mode ctx) :cod-n (smap-ctx-nc ctx))
-           (copy-seq perm))
-      (let ((u (car rem)))
-        (dolist (v (svref cands u))
-          (when (directed-step-ok-p ctx u v perm used)
-            (let ((hit (try-directed-choice ctx u v (cdr rem) cands perm used)))
-              (if (or hit (smap-ctx-cutoff ctx)) (return hit))))))))
+           (copy-seq perm))))
+  (let ((u (car rem)))
+    (dolist (v (svref cands u))
+      (when (directed-step-ok-p ctx u v perm used)
+        (let ((hit (try-directed-choice ctx u v (cdr rem) cands perm used)))
+          (if (or hit (smap-ctx-cutoff ctx)) (return hit)))))))
 
 (defun directed-node-cands (nd nc dom-init cod-init)
   (let ((cands (make-array nd)))
@@ -503,21 +491,21 @@ or NIL immediately when canonical key palettes or class histograms diverge."
       (find-directed-space-map dom-space cod-space dom-init cod-init dom-rels cod-rels
                                mode max-backtracks ledger)))
   (let ((n (space-n dom-space)))
-    (cond ((not (same-space-shape-p dom-space cod-space dom-init cod-init dom-rels cod-rels))
-           (space-map-result :not-isomorphic nil))
-          ((zerop n) (space-map-result :isomorphic #()))
-          (t (multiple-value-bind (cg0 kg0 ik-g cnt-g) (rank-canonical-groups dom-init n ledger)
-               (multiple-value-bind (ch0 kh0 ik-h cnt-h) (rank-canonical-groups cod-init n ledger)
-                 (if (not (and (= kg0 kh0) (equalp ik-g ik-h) (equalp cnt-g cnt-h)))
-                     (space-map-result :not-isomorphic nil)
-                     (let* ((ctx (make-smap-ctx :nd n :nc n :dom-init dom-init :cod-init cod-init
-                                                :dom-rels dom-rels :cod-rels cod-rels
-                                                :orbit-prune orbit-prune :max-back max-backtracks
-                                                :ledger ledger))
-                            (perm (iso-space-dfs ctx n cg0 ch0 kg0)))
-                       (space-map-result (cond (perm :isomorphic) ((smap-ctx-cutoff ctx) :cutoff)
-                                               (t :not-isomorphic))
-                                         perm ctx)))))))))
+    (unless (and (= n (space-n cod-space)) (= (length dom-init) (length cod-init))
+                 (= (length dom-rels) (length cod-rels))
+                 (every (lambda (dr cr) (= (length (car dr)) (length (car cr)))) dom-rels cod-rels))
+      (return-from find-space-map (space-map-result :not-isomorphic nil)))
+    (when (zerop n) (return-from find-space-map (space-map-result :isomorphic #())))
+    (multiple-value-bind (cg0 kg0 ik-g cnt-g) (rank-canonical-groups dom-init n ledger)
+      (multiple-value-bind (ch0 kh0 ik-h cnt-h) (rank-canonical-groups cod-init n ledger)
+        (unless (and (= kg0 kh0) (equalp ik-g ik-h) (equalp cnt-g cnt-h))
+          (return-from find-space-map (space-map-result :not-isomorphic nil)))
+        (let* ((ctx (make-smap-ctx :nd n :nc n :dom-init dom-init :cod-init cod-init
+                                   :dom-rels dom-rels :cod-rels cod-rels
+                                   :orbit-prune orbit-prune :max-back max-backtracks :ledger ledger))
+               (perm (iso-space-dfs ctx n cg0 ch0 kg0)))
+          (space-map-result (cond (perm :isomorphic) ((smap-ctx-cutoff ctx) :cutoff) (t :not-isomorphic))
+                            perm ctx))))))
 
 ;;; --- classes and banks ---
 
@@ -828,11 +816,11 @@ at the mean cost of its operator so far (CELL-COST)."
 
 (defun level-after (bank cost)
   "The least level of BANK above COST, or nil."
-  (find-if (lambda (level) (> level cost)) (bank-levels bank)))
+  (find cost (bank-levels bank) :test #'<))
 
 (defun level-before (bank cost)
   "The greatest level of BANK below COST, or nil."
-  (find-if (lambda (level) (< level cost)) (reverse (bank-levels bank))))
+  (find cost (bank-levels bank) :from-end t :test #'>))
 
 (defun classes-before (vector id)
   "How many classes of VECTOR, which is in the order of their creation, have an id below ID."
@@ -1006,7 +994,7 @@ already present. A column with no value in it is dropped. Returns what a hook re
 
 (defun finish-bank-cursor-pass (bank cursor)
   (let* ((rank (cursor-rank cursor))
-         (later (find-if (lambda (r) (> r (or rank 0))) (bank-ranks bank))))
+         (later (find (or rank 0) (bank-ranks bank) :test #'<)))
     (cond (later
            (let ((entries (if rank (cursor-seen cursor) (reverse (cursor-seen cursor)))))
              (setf (bank-pass-starts bank)
@@ -1191,7 +1179,7 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
     (let ((tid (if persist (record-trial target space leaves outs fks spents tot) *none*)))
       (values outs fks spents tot tid))))
 
-(defun collect-instance-deps (name op terms)
+(defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*))
   (let ((defs (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
                   (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
         (names (if name (list name) '())))
@@ -1200,20 +1188,17 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
         (setf defs (union defs (term-definitions tm) :test #'eq)
               names (union names (term-operators tm) :test #'eq))))
     (dolist (d defs) (pushnew (opdef-name d) names :test #'eq))
-    (values (remove-duplicates defs :test #'eq)
-            (mapcar (lambda (nm) (cons nm (definition-version nm))) names))))
+    (setf (gethash (list trait name sig) (kernel-instances *kernel*))
+          (make-instance-row :trait trait :name name :sig sig :data data :grade grade
+                             :defs (remove-duplicates defs :test #'eq)
+                             :versions (mapcar (lambda (nm) (cons nm (definition-version nm))) names)
+                             :trial-id trial-id))))
 
 (defun instance-current-p (row)
   (and row
        (every #'current-definition-p (instance-row-defs row))
        (loop for (nm . ver) in (instance-row-versions row)
              always (eql ver (definition-version nm)))))
-
-(defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*))
-  (multiple-value-bind (defs vers) (collect-instance-deps name op terms)
-    (setf (gethash (list trait name sig) (kernel-instances *kernel*))
-          (make-instance-row :trait trait :name name :sig sig :data data :grade grade
-                             :defs defs :versions vers :trial-id trial-id))))
 
 (defun lookup-instance (trait name sig)
   (let ((row (gethash (list trait name sig) (kernel-instances *kernel*))))
@@ -1313,11 +1298,9 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
       (:int base)
       (:gf (mod base (second type)))
       (:bool (evenp r))
-      (:seq (if (zerop r)
-                #()
-                (coerce (loop for j below (1+ (mod r 4))
-                              collect (sentinel-probe-cell (second type) (+ (* 5 r) j 1)))
-                        'simple-vector)))
+      (:seq (coerce (loop for j below (if (zerop r) 0 (1+ (mod r 4)))
+                          collect (sentinel-probe-cell (second type) (+ (* 5 r) j 1)))
+                    'simple-vector))
       (:tuple (loop for part in (rest type) for k from 0
                     collect (sentinel-probe-cell part (+ (* 3 r) k)))))))
 
@@ -1408,9 +1391,6 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
   (loop while (some (lambda (c) (prop-fiber-unit c ex-v cs-v)) conflicts))
   (and (notany (lambda (c) (conflict-violated-p c ex-v)) conflicts)
        (or (null cs-v) (notany (lambda (cs) (and cs (zerop (length cs)))) cs-v))))
-
-(defun intersect-cand-sets (a b)
-  (remove-if-not (lambda (v) (find v b :test #'cell=)) a))
 
 (defun intersect-fiber-vec (v1 v2 fn)
   (cond ((null v1) v2)
@@ -1505,16 +1485,13 @@ EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0
         (make-relational-fiber
          sp tp
          :exact (intersect-fiber-vec (fiber-exact f1) (fiber-exact f2) #'merge-exact-cell)
-         :candidates (intersect-fiber-vec (fiber-candidates f1) (fiber-candidates f2) #'intersect-cand-sets)
+         :candidates (intersect-fiber-vec (fiber-candidates f1) (fiber-candidates f2)
+                                          (lambda (a b) (remove-if-not (lambda (v) (find v b :test #'cell=)) a)))
          :intervals (intersect-fiber-vec (fiber-intervals f1) (fiber-intervals f2)
                                          (lambda (a b) (cons (max (car a) (car b)) (min (cdr a) (cdr b)))))
          :masks (intersect-fiber-vec (fiber-masks f1) (fiber-masks f2) #'logand)
          :conflicts (union (copy-list (fiber-conflicts f1)) (copy-list (fiber-conflicts f2)) :test #'equalp)
          :readings (or (fiber-readings f1) (fiber-readings f2))))))
-
-(defun remap-fiber-conflict (c map)
-  (let ((mapped (map 'simple-vector (lambda (r) (position r map)) (car (canon-fiber-conflict c)))))
-    (and (every #'integerp mapped) (cons mapped (cdr (canon-fiber-conflict c))))))
 
 (defun fiber-reindex (map fiber &optional (target-space (make-space (length map) :name :reindexed-fiber)))
   "Pull FIBER back along MAP : (:ROW OLD-SPACE) onto TARGET-SPACE."
@@ -1526,7 +1503,10 @@ EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0
        :candidates (and (fiber-candidates fiber) (reindex map (fiber-candidates fiber)))
        :intervals (and (fiber-intervals fiber) (reindex map (fiber-intervals fiber)))
        :masks (and (fiber-masks fiber) (reindex map (fiber-masks fiber)))
-       :conflicts (remove nil (mapcar (lambda (c) (remap-fiber-conflict c map)) (fiber-conflicts fiber))))))
+       :conflicts (loop for c in (fiber-conflicts fiber)
+                        for cc = (canon-fiber-conflict c)
+                        for mapped = (map 'simple-vector (lambda (r) (position r map)) (car cc))
+                        when (every #'integerp mapped) collect (cons mapped (cdr cc))))))
 
 (defun fiber-singleton-p (fiber)
   (and fiber (not (fiber-empty-p fiber)) (fiber-exact fiber) (notany #'none-p (fiber-exact fiber)) t))
@@ -1610,33 +1590,28 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
 
 (defun row-finite-domain (fib r tp)
   (let ((ex (and (fiber-exact fib) (svref (fiber-exact fib) r)))
-        (cs (and (fiber-candidates fib) (svref (fiber-candidates fib) r)))
-        (iv (and (fiber-intervals fib) (svref (fiber-intervals fib) r))))
+        (cs (and (fiber-candidates fib) (svref (fiber-candidates fib) r))))
     (cond ((and ex (not (none-p ex))) (vector ex))
           ((and cs (<= 1 (length cs) 6)) cs)
-          ((and iv (<= 0 (- (cdr iv) (car iv)) 5)) (iota-range-vec (car iv) (cdr iv)))
           ((and tp (finite-domain-size tp) (<= (finite-domain-size tp) 6))
            (coerce (type-values tp) 'simple-vector)))))
 
-(defun pairwise-eq-conflicts (conflicts)
-  (loop for raw in conflicts
-        for c = (canon-fiber-conflict raw)
-        when (and (eq :all-equal (cdr c)) (= 2 (length (car c))) (/= (svref (car c) 0) (svref (car c) 1)))
-          collect (cons (min (svref (car c) 0) (svref (car c) 1))
-                        (max (svref (car c) 0) (svref (car c) 1)))))
-
 (defun extract-fiber-conflict-slice (fib)
   (let* ((tp (and fib (fiber-type fib)))
+         (raw-e (loop for raw in (and fib (fiber-conflicts fib))
+                      for c = (canon-fiber-conflict raw)
+                      when (and (eq :all-equal (cdr c)) (= 2 (length (car c))) (/= (svref (car c) 0) (svref (car c) 1)))
+                        collect (cons (min (svref (car c) 0) (svref (car c) 1))
+                                      (max (svref (car c) 0) (svref (car c) 1)))))
          (edges (remove-if-not (lambda (e)
                                  (and (row-finite-domain fib (car e) tp)
                                       (row-finite-domain fib (cdr e) tp)))
-                               (remove-duplicates (pairwise-eq-conflicts (and fib (fiber-conflicts fib)))
-                                                  :test #'equal))))
-    (when edges
-      (let ((rows (sort (remove-duplicates (append (mapcar #'car edges) (mapcar #'cdr edges))) #'<)))
-        (when (<= (length rows) 16)
-          (values (map 'simple-vector (lambda (r) (row-finite-domain fib r tp)) rows)
-                  (mapcar (lambda (e) (cons (position (car e) rows) (position (cdr e) rows))) edges)))))))
+                               (remove-duplicates raw-e :test #'equal))))
+    (unless edges (return-from extract-fiber-conflict-slice nil))
+    (let ((rows (sort (remove-duplicates (append (mapcar #'car edges) (mapcar #'cdr edges))) #'<)))
+      (when (<= (length rows) 16)
+        (values (map 'simple-vector (lambda (r) (row-finite-domain fib r tp)) rows)
+                (mapcar (lambda (e) (cons (position (car e) rows) (position (cdr e) rows))) edges))))))
 
 (defun build-conflict-motif-space (doms edges ledger)
   (let* ((nr (length doms))
@@ -1653,20 +1628,17 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
         (make-conflict-motif :wl-sig (nth-value 2 (wl-refine sp (list init) rels :ledger ledger))
                              :space sp :init (list init) :rels rels :n-rows nr)))))
 
-(defun csp-assign-consistent-p (u val assign adj)
-  (loop for v in (svref adj u)
-        never (and (not (none-p (svref assign v))) (cell= val (svref assign v)))))
-
 (defun csp-sat-dfs (order doms adj assign budget-box)
-  (cond ((null order) t)
-        ((minusp (decf (car budget-box))) :cutoff)
-        (t (let ((u (car order)))
-             (loop for val across (svref doms u)
-                   when (csp-assign-consistent-p u val assign adj) do
-                     (setf (svref assign u) val)
-                     (let ((hit (csp-sat-dfs (cdr order) doms adj assign budget-box)))
-                       (setf (svref assign u) *none*)
-                       (when hit (return hit))))))))
+  (when (null order) (return-from csp-sat-dfs t))
+  (when (minusp (decf (car budget-box))) (return-from csp-sat-dfs :cutoff))
+  (let ((u (car order)))
+    (loop for val across (svref doms u)
+          when (notany (lambda (v) (and (not (none-p (svref assign v))) (cell= val (svref assign v))))
+                       (svref adj u))
+            do (setf (svref assign u) val)
+               (let ((hit (csp-sat-dfs (cdr order) doms adj assign budget-box)))
+                 (setf (svref assign u) *none*)
+                 (when hit (return hit))))))
 
 (defun fiber-csp-unsat-p (doms edges &optional (max-nodes 512))
   (let* ((nr (length doms)) (adj (make-array nr :initial-element '())))
@@ -1678,24 +1650,26 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
       (null (csp-sat-dfs order doms adj (make-array nr :initial-element *none*) (list max-nodes))))))
 
 (defun motif-embeds-in-p (m cur ledger)
-  (when (and (<= (conflict-motif-n-rows m) (conflict-motif-n-rows cur))
-             (<= (space-n (conflict-motif-space m)) (space-n (conflict-motif-space cur))))
-    (let* ((mode (if (equal (conflict-motif-wl-sig m) (conflict-motif-wl-sig cur)) :isomorphism :injective))
-           (res (find-space-map (conflict-motif-space m) (conflict-motif-space cur)
-                                (conflict-motif-init m) (conflict-motif-init cur)
-                                (conflict-motif-rels m) (conflict-motif-rels cur)
-                                :mode mode :max-backtracks 256 :ledger ledger)))
-      (and (member (getf res :status) '(:isomorphic :injective)) t))))
+  (and (<= (conflict-motif-n-rows m) (conflict-motif-n-rows cur))
+       (<= (space-n (conflict-motif-space m)) (space-n (conflict-motif-space cur)))
+       (member (getf (find-space-map (conflict-motif-space m) (conflict-motif-space cur)
+                                     (conflict-motif-init m) (conflict-motif-init cur)
+                                     (conflict-motif-rels m) (conflict-motif-rels cur)
+                                     :mode (if (equal (conflict-motif-wl-sig m) (conflict-motif-wl-sig cur))
+                                               :isomorphism :injective)
+                                     :max-backtracks 256 :ledger ledger)
+                     :status)
+               '(:isomorphic :injective))))
 
 (defun fiber-refuted-by-conflict-motif-p (fib &optional (ledger (make-ledger)))
   "Refute FIB when an already-certified unsat conflict motif embeds injectively via VERIFY-SPACE-MAP,
 or certify & cache a new 1-WL-indexed unsat motif on small finite-domain conflict graphs (§7.2 #7)."
   (multiple-value-bind (doms edges) (extract-fiber-conflict-slice fib)
-    (when doms
-      (let ((cur (build-conflict-motif-space doms edges ledger)))
-        (cond ((some (lambda (m) (motif-embeds-in-p m cur ledger)) (kernel-conflict-motifs *kernel*))
-               (values t :motif-hit))
-              ((and (<= (length doms) 12) (fiber-csp-unsat-p doms edges))
-               (if (< (length (kernel-conflict-motifs *kernel*)) 32)
-                   (push cur (kernel-conflict-motifs *kernel*)))
-               (values t :motif-learned)))))))
+    (unless doms (return-from fiber-refuted-by-conflict-motif-p nil))
+    (let ((cur (build-conflict-motif-space doms edges ledger)))
+      (cond ((some (lambda (m) (motif-embeds-in-p m cur ledger)) (kernel-conflict-motifs *kernel*))
+             (values t :motif-hit))
+            ((and (<= (length doms) 12) (fiber-csp-unsat-p doms edges))
+             (if (< (length (kernel-conflict-motifs *kernel*)) 32)
+                 (push cur (kernel-conflict-motifs *kernel*)))
+             (values t :motif-learned))))))

@@ -73,7 +73,7 @@ evaluated here: the caller checks the term that comes back against the rows."
   (let ((solvable '()) (any-on-y nil))
     (loop for solver in solvers for term = (solver-term solver)
           when (>= (solver-share solver) 9/10)
-          when (every (lambda (a) (eq :var (term-kind a))) (term-args term)) do
+          unless (position :var (term-args term) :key #'term-kind :test-not #'eq) do
             (if (equal (term-type (solver-unknown solver)) target-type) (setf any-on-y t))
             (pushnew (cons (op-name (term-head term))
                            (position (solver-unknown solver) (term-args term)))
@@ -93,11 +93,6 @@ evaluated here: the caller checks the term that comes back against the rows."
                     :size (and (eq *law-size* :law)
                                (- (+ (term-size left) (term-size right)) (term-size y)))))))
 
-(defun seed-law-bank-constants (bank)
-  (loop for (type . entries) in *constants* do
-    (loop for entry in entries for val = (constant-entry-value entry)
-          when (= 1 (term-size (const val type))) do (add-constant bank val type))))
-
 (defun handle-new-law-class (p y solvers class own reads ledger)
   (incf (search-classes *search*))
   (setf (gethash class reads) t)
@@ -108,7 +103,7 @@ evaluated here: the caller checks the term that comes back against the rows."
            (propose-law-term p y solvers (cls-term class) (cls-term right)
                              (* (1+ (cls-id class)) (1+ (cls-id right)))))
           ((and (member (type-kind ctp) '(:int :bool :gf))
-                (not (status-p first)) (every (lambda (v) (cell= v first)) column))
+                (not (status-p first)) (not (position first column :test-not #'cell=)))
            (propose-law-term p y solvers (cls-term class) (const first ctp)
                              (* (1+ (cls-id class)) (expt 2 (raw-value-bits first ctp)))))))
   (not (active-p p)))
@@ -119,7 +114,9 @@ evaluated here: the caller checks the term that comes back against the rows."
          (shared (make-shared :bank bank :space (problem-space p))))
     (setf (bank-costs bank) (search-costs *search*))
     (loop for (term . column) in (problem-leaves p) do (add-leaf bank term column))
-    (seed-law-bank-constants bank)
+    (loop for (type . entries) in *constants* do
+      (loop for entry in entries for val = (constant-entry-value entry)
+            when (= 1 (term-size (const val type))) do (add-constant bank val type)))
     (let ((class (add-leaf bank y (problem-target p))))
       (unless (eq y (cls-term class)) (return-from init-law-side-bank nil))
       (setf (gethash class reads) t))

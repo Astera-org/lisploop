@@ -117,14 +117,14 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
 ;;; all read one flat store table via SUBSPACE, GROUP-ROWS, and TALLY.
 
 (defun emit-subterm-node (sub top-p seen pid rid sem-path rvars dedup-p rows-box)
-  (unless (and seen (gethash sub seen))
-    (if seen (setf (gethash sub seen) t))
-    (push (list pid rid sem-path top-p
-                (if (eq :app (term-kind sub)) (op-name (term-head sub)))
-                sub (or (and dedup-p (anonymize-term sub rvars)) *none*))
-          (car rows-box))
-    (dolist (a (term-args sub))
-      (if (term-p a) (emit-subterm-node a nil seen pid rid sem-path rvars dedup-p rows-box)))))
+  (when (and seen (gethash sub seen)) (return-from emit-subterm-node nil))
+  (if seen (setf (gethash sub seen) t))
+  (push (list pid rid sem-path top-p
+              (and (eq :app (term-kind sub)) (op-name (term-head sub)))
+              sub (or (and dedup-p (anonymize-term sub rvars)) *none*))
+        (car rows-box))
+  (dolist (a (remove-if-not #'term-p (term-args sub)))
+    (emit-subterm-node a nil seen pid rid sem-path rvars dedup-p rows-box)))
 
 (defun unnest-one-problem-fill (p fill sem rid rv roots-only dedup-per-fill rows-box)
   (when fill
@@ -327,17 +327,12 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
         unless (gethash sym (kernel-opdefs *kernel*))
           return (values sym (1+ k))))
 
-(defun entry-mdl-gain (support size arity)
-  "Two-part MDL net node savings across SUPPORT tasks: K * (S - (1 + A)) - (S + 4)
-(docs/coarsening_physics_and_biology.md §3.1 & §4.2-4.3)."
-  (- (* support (- size (+ 1d0 arity))) (+ size 4d0)))
-
 (defun rank-canonical-entries (canon-items min-tasks cap prefix seen-sexps)
   "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs."
   (let ((scored (loop for it in canon-items
                       for sup = (getf it :support) and pl = (getf it :places) and sexp = (getf it :sexp)
                       for sz = (float (term-size (getf it :term)) 1d0)
-                      for gain = (entry-mdl-gain sup sz (length pl))
+                      for gain = (- (* sup (- sz (+ 1d0 (length pl)))) (+ sz 4d0))
                       when (>= sup (max min-tasks (1+ (length pl)))) when (<= 1 (length pl) 2) when (> gain 0d0)
                       unless (gethash sexp seen-sexps)
                         collect (cons (- gain (* 1d-4 sz)) it)))
@@ -388,20 +383,21 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
 (docs/coarsening_physics_and_biology.md §4.3 Stage 2): merges identical (SUB1 . SUB2) disagreements
 into shared variables, rejects inner binder capture, curries 3-hole patterns when one hole is a
 constant, and caps free arity at <= 2."
-  (when (and (equal (term-type t1) (term-type t2))
-             (eq :app (term-kind t1)) (eq :app (term-kind t2)) (eq (term-head t1) (term-head t2)))
-    (let* ((pairs-box (list '())) (ctr-box (list 0))
-           (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
-           (nvars (if raw (length (term-variables raw)) 0))
-           (cands (cond ((<= 1 nvars 2) (list raw))
-                        ((= nvars 3)
-                         (loop for ((a . b) . v) in (car pairs-box)
-                               append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
-                                              (remove :const (list a b) :key #'term-kind :test-not #'eq)))))))
-      (loop for cand in cands for pat = (anonymize-term cand (term-variables cand))
-            for specs = (and pat (place-specs-of-anon pat))
-            when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
-              collect (cons pat specs)))))
+  (unless (and (equal (term-type t1) (term-type t2))
+               (eq :app (term-kind t1)) (eq :app (term-kind t2)) (eq (term-head t1) (term-head t2)))
+    (return-from anti-unify-terms nil))
+  (let* ((pairs-box (list '())) (ctr-box (list 0))
+         (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
+         (nvars (if raw (length (term-variables raw)) 0))
+         (cands (cond ((<= 1 nvars 2) (list raw))
+                      ((= nvars 3)
+                       (loop for ((a . b) . v) in (car pairs-box)
+                             append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
+                                            (remove :const (list a b) :key #'term-kind :test-not #'eq)))))))
+    (loop for cand in cands for pat = (anonymize-term cand (term-variables cand))
+          for specs = (and pat (place-specs-of-anon pat))
+          when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
+            collect (cons pat specs))))
 
 (defun pattern-matches-term-p (pat tm)
   "True when PAT (over $0, $1) matches TM consistently with zero inner binder capture."
@@ -457,26 +453,23 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
                (not (member (op-name (term-head tm)) '(if try fold) :test #'eq)))
     (return-from split-hof-spine nil))
   (let ((largs (remove-if #'binder-free-p (term-args tm))))
-    (when (= 1 (length largs))
-      (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
-        (multiple-value-bind (bvars body tag sub-b)
-            (if (eq :lam (term-kind larg))
-                (values (term-head larg) (term-body larg) '() (lambda (nb) (lam (term-head larg) nb)))
-                (split-hof-spine larg))
-          (when bvars
-            (values bvars body (cons (op-name (term-head tm)) tag)
-                    (lambda (nbody)
-                      (let ((nargs (copy-list (term-args tm))))
-                        (setf (nth pos nargs) (funcall sub-b nbody))
-                        (app-op-retyped (term-head tm) nargs))))))))))
-
-(defun non-seq-value-type-p (type)
-  (typep (type-kind type) '(member :int :bool :gf :tuple)))
+    (unless (= 1 (length largs)) (return-from split-hof-spine nil))
+    (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
+      (multiple-value-bind (bvars body tag sub-b)
+          (if (eq :lam (term-kind larg))
+              (values (term-head larg) (term-body larg) '() (lambda (nb) (lam (term-head larg) nb)))
+              (split-hof-spine larg))
+        (when bvars
+          (values bvars body (cons (op-name (term-head tm)) tag)
+                  (lambda (nbody)
+                    (let ((nargs (copy-list (term-args tm))))
+                      (setf (nth pos nargs) (funcall sub-b nbody))
+                      (app-op-retyped (term-head tm) nargs)))))))))
 
 (defun collect-unary-hof-basis (sub body basis-box)
   (cond ((hof-coord-access-p sub body) (pushnew sub (car basis-box) :test #'eq))
         ((eq :var (term-kind sub))
-         (if (non-seq-value-type-p (term-type sub))
+         (if (typep (type-kind (term-type sub)) '(member :int :bool :gf :tuple))
              (pushnew sub (car basis-box) :test #'eq)
              (throw 'bad-hof-basis nil)))
         ((member (term-kind sub) '(:lam :hole)) (throw 'bad-hof-basis nil))
@@ -559,12 +552,13 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
                                     :evidence (float (length (getf info :roots)) 1d0) :note :reflected)))))))
 
 (defun record-subterm-pool-item (anon places rid root-p ok-path boxes)
-  (let ((sz (term-size anon)) (min-sz (+ 4d0 (length places))) (item (list anon places rid)))
+  (let ((sz (term-size anon)) (item (list anon places rid)))
     (if (and root-p (>= sz 3d0)) (push item (third boxes)))
-    (if (and ok-path (<= min-sz sz 26d0)) (push item (second boxes)))
-    (if (and ok-path (<= min-sz sz 26d0) (compound-place-reading-p anon)
-             (or root-p (and (scalar-reading-type-p (term-type anon)) (not (top-conditional-p anon)))))
-        (push item (first boxes)))))
+    (when (and ok-path (<= (+ 4d0 (length places)) sz 26d0))
+      (push item (second boxes))
+      (if (and (compound-place-reading-p anon)
+               (or root-p (and (scalar-reading-type-p (term-type anon)) (not (top-conditional-p anon)))))
+          (push item (first boxes))))))
 
 (defun collect-subterm-pools (sub-space sub-cols paths)
   (let ((prob-col (column-named 'problem sub-cols))
@@ -772,14 +766,14 @@ so first-order landmark guards do not overfit to the Stage-1 task's root return 
 (defun entry-guard-bucket-positive-p (entry w cnt)
   "Two-part Kraft/Minton tariff odds for admitting ENTRY on a feature bucket with W wins out of CNT
 observations: weighs per-win AST compression gain against arity-dependent false-positive branching tax (§5.3 #2)."
-  (when (plusp w)
-    (let* ((arity (length (remove-if #'fn-type-p (entry-params entry) :key #'second)))
-           (ast (entry-specialized-ast entry))
-           (sz (if ast (float (term-size ast) 1d0) 5d0))
-           (ev (float (max 1d0 (or (entry-evidence entry) 1d0)) 1d0))
-           (gain (+ 4d0 (* 2d0 (max 1d0 (- sz (1+ arity)))) (log (1+ ev) 2d0)))
-           (tax (cond ((eq :hof (entry-origin entry)) 0.35d0) ((<= arity 1) 0.5d0) (t 1.25d0))))
-      (and (>= (* w gain) (* (- cnt w) tax)) t))))
+  (unless (plusp w) (return-from entry-guard-bucket-positive-p nil))
+  (let* ((arity (length (remove-if #'fn-type-p (entry-params entry) :key #'second)))
+         (ast (entry-specialized-ast entry))
+         (sz (if ast (float (term-size ast) 1d0) 5d0))
+         (ev (float (max 1d0 (or (entry-evidence entry) 1d0)) 1d0))
+         (gain (+ 4d0 (* 2d0 (max 1d0 (- sz (1+ arity)))) (log (1+ ev) 2d0)))
+         (tax (cond ((eq :hof (entry-origin entry)) 0.35d0) ((<= arity 1) 0.5d0) (t 1.25d0))))
+    (and (>= (* w gain) (* (- cnt w) tax)) t)))
 
 (defun quotient-guard-observations (entry obs ledger)
   "Quotient OBS = ((12-BOOL-LIST . WIN-0-OR-1) ...) by TALLY under two-part Kraft/Minton odds (§5.3 #2)."
@@ -829,16 +823,20 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
        (or (not (eq :hof (entry-origin entry)))
            (not (eq :fail (match-type (entry-returns entry) (problem-type rp) nil))))))
 
+(defun task-root-guard-tag (e tk tag rids positive-fn)
+  (and (cond ((not (eq tag :ask)) tag)
+             (positive-fn (funcall positive-fn e tk))
+             (t (member (task-name tk) rids)))
+       t))
+
 (defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
-  (if use-tasks
+  (when use-tasks
+    (return-from real-guard-targets
       (loop for (tk rp tag) in task-roots
-            collect (cons rp (and (cond ((not (eq tag :ask)) tag)
-                                        (positive-fn (funcall positive-fn e tk))
-                                        (t (member (task-name tk) rids)))
-                                  t)))
-      (and rec-roots
-           (loop for rid being the hash-keys of rec-roots using (hash-value rp)
-                 collect (cons rp (if (member rid rids) t :off-winner))))))
+            collect (cons rp (task-root-guard-tag e tk tag rids positive-fn)))))
+  (when rec-roots
+    (loop for rid being the hash-keys of rec-roots using (hash-value rp)
+          collect (cons rp (if (member rid rids) t :off-winner)))))
 
 (defun record-positive-guard-feats (feats pos-box obs)
   (push feats (car pos-box))

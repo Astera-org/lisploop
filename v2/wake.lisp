@@ -169,12 +169,6 @@ bundle: the first task to need an extension paid for it and every later task had
            (loop for tp across (vb-types vb) for m across (vb-merged-sizes vb)
                  thereis (and (not (eq tp :bool)) (> m 1))))))
 
-(defun kw-vbundle-type-info (vb type)
-  "Return (VALUES FULL-MASK KIND MERGED-SIZE) for TYPE in nondegenerate VB, or NIL."
-  (when (kw-nondegenerate-vbundle-p vb)
-    (let ((k (kw-kind-idx vb type)))
-      (if k (values (svref (vb-full-masks vb) k) k (svref (vb-merged-sizes vb) k))))))
-
 (defvar *kw-atom-eval-cache* nil)
 
 (defun kw-atom-eval (atom cell &optional type)
@@ -443,8 +437,8 @@ under :VOCABULARY, or one cell when the label was read from the cache."
           (let* ((tp (svref types k)) (given (cdr (assoc tp val-alist :test #'equal)))
                  (src (or (and (plusp (length given)) given)
                           (and (>= k 3) (probeable-vocab-type-p tp)
-                               (coerce (loop repeat 32 collect (made-up-value tp state)) 'simple-vector)))))
-            (if src (map nil (lambda (v) (kw-place-pool-val hts vecs k v)) src)))))
+                               (loop repeat 32 collect (made-up-value tp state))))))
+            (map nil (lambda (v) (kw-place-pool-val hts vecs k v)) src))))
       (values hts vecs
               (remove-if-not (lambda (o) (and (< (third o) nk) (<= (op-id (first o)) max-id))) vocab-obs)
               (map 'simple-vector (lambda (v) (coerce v 'simple-vector)) vecs)))))
@@ -455,7 +449,7 @@ under :VOCABULARY, or one cell when the label was read from the cache."
           for rk = (position (op-res op) types :test #'equal)
           and aks = (kw-type-indices (op-args op) types)
           and pr = (round (price (op-name op))) and oid = (op-id op)
-          when rk when (notany #'null aks) do
+          when (and rk (notany #'null aks)) do
             (cond ((= 1 (length aks))
                    (let* ((ak (first aks)) (na (length (svref atoms ak))) (nr (length (svref atoms rk))))
                      (setf (svref unrs oid) nr)
@@ -796,30 +790,31 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
     (if (zerop (hash-table-count by-op)) 0d0 (/ sum (hash-table-count by-op)))))
 
 (defun nonredundant-joint-groups (gr chosen repeat joint-g state-cap)
-  (when (notany (lambda (tk) (> (told-share (map 'list #'cons (third tk) gr)) (- 1d0 repeat))) chosen)
-    (multiple-value-bind (mg mcnt)
-        (if joint-g (group-rows (list joint-g gr) (length gr)) (grouping gr))
-      (when (<= mcnt state-cap) (values mg mcnt)))))
+  (unless (notany (lambda (tk) (> (told-share (map 'list #'cons (third tk) gr)) (- 1d0 repeat))) chosen)
+    (return-from nonredundant-joint-groups nil))
+  (multiple-value-bind (mg mcnt)
+      (if joint-g (group-rows (list joint-g gr) (length gr)) (grouping gr))
+    (when (<= mcnt state-cap) (values mg mcnt))))
 
 (defun eval-joint-mi-cand (cand chosen repeat joint-g joint-cnt state-cap tid gvecs observations pred measure tax)
   (destructuring-bind (m0 tm gr tbl) cand
     (declare (ignore m0))
-    (unless (member tm chosen :key #'second :test #'eq)
-      (multiple-value-bind (mg mcnt) (nonredundant-joint-groups gr chosen repeat joint-g state-cap)
-        (when (and mg (> mcnt joint-cnt))
-          (setf (svref gvecs tid) mg)
-          (let* ((raw (score-word-observations observations gvecs pred measure))
-                 (adj (- raw (* tax (let ((*constants* *word-constants*)) (term-size tm))))))
-            (list adj (list raw tm gr tbl) mg mcnt)))))))
+    (when (member tm chosen :key #'second :test #'eq) (return-from eval-joint-mi-cand nil))
+    (multiple-value-bind (mg mcnt) (nonredundant-joint-groups gr chosen repeat joint-g state-cap)
+      (when (and mg (> mcnt joint-cnt))
+        (setf (svref gvecs tid) mg)
+        (let* ((raw (score-word-observations observations gvecs pred measure))
+               (adj (- raw (* tax (let ((*constants* *word-constants*)) (term-size tm))))))
+          (list adj (list raw tm gr tbl) mg mcnt))))))
 
 (defun choose-joint-mi-words (top max-words repeat state-cap min-gain tid gvecs observations pred measure tax)
   (let ((chosen '()) (joint-g nil) (joint-cnt 1) (cur-mi 0d0))
     (dotimes (step max-words (values (nreverse chosen) joint-g))
-      (let ((best nil))
+      (let ((best nil) (best-mi (+ cur-mi min-gain)))
         (dolist (cand top)
           (let ((hit (eval-joint-mi-cand cand chosen repeat joint-g joint-cnt state-cap tid gvecs observations pred measure tax)))
-            (if (and hit (> (- (first hit) cur-mi) (max min-gain (if best (- (first best) cur-mi) -1d0))))
-                (setf best hit))))
+            (when (and hit (> (first hit) best-mi))
+              (setf best hit best-mi (first hit)))))
         (unless best (return (values (nreverse chosen) joint-g)))
         (push (second best) chosen)
         (setf cur-mi (first best) joint-g (third best) joint-cnt (fourth best))))))
@@ -827,41 +822,41 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
 (defun word-tid-predicate (tid observations)
   (let ((pure (remove-duplicates
                (loop for (op kinds res) in observations
-                     when (and (= res tid) (every (lambda (k) (= k tid)) kinds)) collect (op-name op)))))
+                     when (and (= res tid) (not (position tid kinds :test-not #'=)))
+                       collect (op-name op)))))
     (if (cdr pure)
-        (lambda (ks r) (and (= r tid) (every (lambda (k) (= k tid)) ks)))
+        (lambda (ks r) (and (= r tid) (not (position tid ks :test-not #'=))))
         (lambda (ks r) (or (= r tid) (member tid ks))))))
 
 (defun greedy-mi-words (scored max-words repeat state-cap)
   (let ((chosen '()) (joint-g nil))
     (dolist (cand (remove-if-not #'plusp scored :key #'first) (nreverse chosen))
-      (when (< (length chosen) max-words)
-        (let ((mg (nonredundant-joint-groups (third cand) chosen repeat joint-g state-cap)))
-          (when mg (push cand chosen) (setf joint-g mg)))))))
+      (when (>= (length chosen) max-words) (return (nreverse chosen)))
+      (let ((mg (nonredundant-joint-groups (third cand) chosen repeat joint-g state-cap)))
+        (when mg (push cand chosen) (setf joint-g mg))))))
 
 (defun choose-mi-words-for-tid (candidates tid observations canon-vecs max-words repeat
                                 &key (measure #'told-share) (state-cap 60) (min-gain 0d0) compact-p)
   "Select up to MAX-WORDS predicates for TID by mutual information over :TRIALS transitions."
-  (when candidates
-    (let* ((gvecs (copy-seq canon-vecs)) (pred (word-tid-predicate tid observations))
-           (pool (or (and compact-p (remove-if (lambda (c) (> (or (fourth c) 2) 5)) candidates)) candidates))
-           (scored (sort (mapcar (lambda (c)
-                                   (setf (svref gvecs tid) (second c))
-                                   (list (score-word-observations observations gvecs pred measure)
-                                         (first c) (second c) (third c)))
-                                 (if (< (length pool) 3) candidates pool))
-                         #'> :key #'first)))
-      (if compact-p
-          (choose-joint-mi-words (subseq scored 0 (min 32 (length scored))) max-words repeat state-cap min-gain
-                                 tid gvecs observations pred #'told-bits 0.008d0)
-          (greedy-mi-words scored max-words repeat state-cap)))))
+  (unless candidates (return-from choose-mi-words-for-tid nil))
+  (let* ((gvecs (copy-seq canon-vecs)) (pred (word-tid-predicate tid observations))
+         (pool (or (and compact-p (remove-if (lambda (c) (> (or (fourth c) 2) 5)) candidates)) candidates))
+         (scored (sort (mapcar (lambda (c)
+                                 (setf (svref gvecs tid) (second c))
+                                 (list (score-word-observations observations gvecs pred measure)
+                                       (first c) (second c) (third c)))
+                               (if (< (length pool) 3) candidates pool))
+                       #'> :key #'first)))
+    (if compact-p
+        (choose-joint-mi-words (subseq scored 0 (min 32 (length scored))) max-words repeat state-cap min-gain
+                               tid gvecs observations pred #'told-bits 0.008d0)
+        (greedy-mi-words scored max-words repeat state-cap))))
 
 (defun install-tid-word-picks (wlist tid etp picks)
   (loop for (nil tm nil tbl) in picks for j from 0 do
     (if (>= j (length wlist)) (setf wlist (append wlist (list (make-word)))))
     (let ((w (nth j wlist)))
-      (cond ((= tid 0) (setf (word-seq-term w) tm (word-seq-cells w) tbl))
-            ((= tid 1) (setf (word-int-term w) tm (word-int-cells w) tbl)))
+      (if (= tid 1) (setf (word-int-term w) tm (word-int-cells w) tbl))
       (push (list* etp tm tbl) (word-by-type w))))
   wlist)
 
@@ -885,26 +880,54 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
       (funcall *build-verb-tables-fn* words vb)
       (make-hash-table :test 'equal)))
 
-(defun select-one-tid-words (k vals-vec tvec observations canon-vecs words repeat cap-labels measure compact-p names wlist)
-  (let* ((k0-p (= k 0)) (k1-p (= k 1)) (kc (and k0-p compact-p))
-         (max-l (cond (kc 5) (k0-p 6) (compact-p 6) (k1-p (min 6 cap-labels)) (t cap-labels)))
-         (max-w (if kc (min words 5) words))
-         (meas (if k1-p measure #'told-share))
-         (scap (cond (kc 40) (k0-p 60) (t 32)))
-         (mgain (if kc 0.015d0 0d0)))
-    (multiple-value-bind (cands cspent)
-        (candidate-words (svref vals-vec k) (svref tvec k) :max-labels max-l :library (unless k1-p names))
-      (let ((picks (choose-mi-words-for-tid cands k observations canon-vecs max-w repeat
-                                            :measure meas :state-cap scap :min-gain mgain :compact-p kc)))
-        (values (install-tid-word-picks wlist k (svref tvec k) picks) cspent)))))
+(defun best-companion-int-word (groups int-cands joint-ig state-cap observations canon-vecs ipred measure)
+  (let ((gv (copy-seq canon-vecs)) (best nil) (best-s -1d0) (best-jg joint-ig))
+    (setf (svref gv 0) groups)
+    (dolist (ic int-cands (values best best-s best-jg))
+      (multiple-value-bind (mg mcnt)
+          (if joint-ig (group-rows (list joint-ig (second ic)) (length (second ic))) (grouping (second ic)))
+        (when (<= mcnt state-cap)
+          (setf (svref gv 1) (second ic))
+          (let ((sc (score-word-observations observations gv ipred measure)))
+            (when (> sc best-s) (setf best ic best-s sc best-jg mg))))))))
+
+(defun pair-mi-seq-int-words (seq-picks int-cands observations canon-vecs measure state-cap)
+  (let* ((has-s2i (some (lambda (o) (and (= (third o) 1) (member 0 (second o)))) observations))
+         (ipred (if has-s2i
+                    (lambda (ks r) (and (= r 1) (member 0 ks)))
+                    (lambda (ks r) (and (member 1 (cons r ks)) (member 0 (cons r ks))))))
+         (joint-ig nil) (words '()))
+    (dolist (sp seq-picks (nreverse words))
+      (destructuring-bind (share term groups table) sp
+        (declare (ignore share))
+        (multiple-value-bind (best best-s next-jg)
+            (best-companion-int-word groups int-cands joint-ig state-cap observations canon-vecs ipred measure)
+          (declare (ignore best-s))
+          (setf joint-ig next-jg)
+          (push (make-word :seq-term term :seq-cells table :int-term (first best) :int-cells (third best)
+                           :by-type (cons (list* (seq-of :int) term table)
+                                          (if (first best) (list (list* :int (first best) (third best))))))
+                words))))))
 
 (defun select-vocab-words (vals-vec tvec observations canon-vecs words repeat cap-labels measure compact-p names)
-  (let ((wlist '()) (spent 0))
-    (dotimes (k (length tvec) (values wlist spent))
-      (when (and (/= k 2) (some (lambda (ob) (or (eql k (third ob)) (member k (second ob)))) observations))
-        (multiple-value-bind (nw cs)
-            (select-one-tid-words k vals-vec tvec observations canon-vecs words repeat cap-labels measure compact-p names wlist)
-          (setf wlist nw) (incf spent cs))))))
+  (let ((has-s (some (lambda (ob) (or (eql 0 (third ob)) (member 0 (second ob)))) observations))
+        (spent 0) (wlist '()))
+    (multiple-value-bind (scands ss)
+        (if has-s (candidate-words (svref vals-vec 0) (seq-of :int) :max-labels (if compact-p 5 6) :library names) (values '() 0))
+      (multiple-value-bind (icands is)
+          (candidate-words (svref vals-vec 1) :int :max-labels (if compact-p 6 (min 6 cap-labels)))
+        (incf spent (+ ss is))
+        (let ((spicks (choose-mi-words-for-tid scands 0 observations canon-vecs (if compact-p (min words 5) words) repeat
+                                               :state-cap (if compact-p 40 60) :min-gain (if compact-p 0.015d0 0d0) :compact-p compact-p)))
+          (setf wlist (if spicks
+                          (pair-mi-seq-int-words spicks icands observations canon-vecs measure (if compact-p 28 56))
+                          (install-tid-word-picks '() 1 :int (choose-mi-words-for-tid icands 1 observations canon-vecs words repeat :state-cap 32)))))))
+    (loop for k from 3 below (length tvec) do
+      (multiple-value-bind (ec es) (candidate-words (svref vals-vec k) (svref tvec k) :max-labels cap-labels :library names)
+        (incf spent es)
+        (setf wlist (install-tid-word-picks wlist k (svref tvec k)
+                                            (choose-mi-words-for-tid ec k observations canon-vecs words repeat :state-cap 32)))))
+    (values wlist spent)))
 
 (defun build-vocabulary (raw-names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
                                          (int-score :bits) (int-labels 8) (replay *use-replay-words*)
@@ -1072,9 +1095,8 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
         (kw-charge (+ fw-w bw-w))
         (loop for rk below nk unless (= rk gk) do
           (setf (aref out rk)
-                (kw-pack-bounds (svref (vb-full-masks vb) rk) (svref (vb-full-masks vb) rk)
-                                dvec (svref (vb-offsets vb) rk) (svref (vb-merged-sizes vb) rk)
-                                (svref (vb-full-masks vb) gk) nil)))
+                (kw-pack-bounds (svref (vb-full-masks vb) rk) dvec
+                                (svref (vb-offsets vb) rk) (svref (vb-full-masks vb) gk) nil)))
         (setf (kwa-wild-bounds aim) out)))))
 
 (defun kw-row-step-d (kws aim r)
@@ -1096,15 +1118,14 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
         (kw-charge (+ fw-w bw-w))
         (setf (gethash dkey dpc) dvec (svref (kwa-row-step-d aim) r) dvec)))))
 
-(defun kw-pack-bounds (mask full-rk dvec ork mrk want-mask same-goal)
-  (declare (type (simple-array (unsigned-byte 8) (*)) dvec) (ignore full-rk mrk))
-  (if (zerop mask)
-      #xFFFF
-      (let ((lo (if (and same-goal (logtest want-mask mask)) 0 255)) (hi 0))
-        (map-set-bits mask (lambda (b)
-                             (let ((d (aref dvec (+ ork b))))
-                               (setf lo (min lo d) hi (max hi d)))))
-        (logior lo (ash hi 8)))))
+(defun kw-pack-bounds (mask dvec ork want-mask same-goal)
+  (declare (type (simple-array (unsigned-byte 8) (*)) dvec))
+  (when (zerop mask) (return-from kw-pack-bounds #xFFFF))
+  (let ((lo (if (and same-goal (logtest want-mask mask)) 0 255)) (hi 0))
+    (map-set-bits mask (lambda (b)
+                         (let ((d (aref dvec (+ ork b))))
+                           (setf lo (min lo d) hi (max hi d)))))
+    (logior lo (ash hi 8))))
 
 (defun kw-probe-op-bounds (kws aim r rcache oid rk same-goal idx nslots mask)
   (let* ((vb (kws-vb kws))
@@ -1114,8 +1135,7 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
          (packed (aref (the (simple-array (signed-byte 32) (*)) cvec) idx)))
     (charge (search-ledger *search*) :label 1)
     (when (< packed 0)
-      (setf packed (kw-pack-bounds mask (svref (vb-full-masks vb) rk) (kw-row-step-d kws aim r)
-                                   (svref (vb-offsets vb) rk) (svref (vb-merged-sizes vb) rk)
+      (setf packed (kw-pack-bounds mask (kw-row-step-d kws aim r) (svref (vb-offsets vb) rk)
                                    (kw-target-row-mask kws aim r) same-goal)
             (aref cvec idx) packed))
     (values (logand packed #xFF) (ash packed -8))))
@@ -1313,17 +1333,17 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
                       max-ev))))))))
 
 (defun kw-wake-buckets (kws bound max-ev)
-  (when (plusp (kws-sleep-cnt kws))
-    (let ((buckets (kws-sleep kws))
-          (top-b (if (kws-off kws) +kw-max-bucket+ (min +kw-max-bucket+ (max 0 (round bound)))))
-          (old-cmps (kws-woken-cmps kws)))
-      (setf (kws-woken-cmps kws) '())
-      (loop for b from 0 to top-b
-            for entries = (nreverse (shiftf (svref buckets b) '()))
-            do (dolist (entry entries)
-                 (decf (kws-sleep-cnt kws))
-                 (setf max-ev (kw-wake-one-entry kws entry bound max-ev))))
-      (setf (kws-woken-cmps kws) (nconc old-cmps (nreverse (kws-woken-cmps kws))))))
+  (unless (plusp (kws-sleep-cnt kws)) (return-from kw-wake-buckets max-ev))
+  (let ((buckets (kws-sleep kws))
+        (top-b (if (kws-off kws) +kw-max-bucket+ (min +kw-max-bucket+ (max 0 (round bound)))))
+        (old-cmps (kws-woken-cmps kws)))
+    (setf (kws-woken-cmps kws) '())
+    (loop for b from 0 to top-b
+          for entries = (nreverse (shiftf (svref buckets b) '()))
+          do (dolist (entry entries)
+               (decf (kws-sleep-cnt kws))
+               (setf max-ev (kw-wake-one-entry kws entry bound max-ev))))
+    (setf (kws-woken-cmps kws) (nconc old-cmps (nreverse (kws-woken-cmps kws)))))
   max-ev)
 
 (defun kw-wake-pass (kws)
@@ -1402,19 +1422,15 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
       (let ((blocks (kw-delta-blocks vectors (kwc-marks cu))))
         (if blocks (setf (kwc-cursor cu) (make-cursor :size level :op op :blocks blocks)))))))
 
-(defun kw-catch-above-goals (kws bank next)
-  (let ((above (and (null (bank-cursor bank)) (level-above bank next))))
-    (when above
-      (values above (mapcar #'kwa-goal-type
-                            (remove-if-not (lambda (a) (and (problem-target (kwa-problem a)) (>= (kwa-seen a) above)))
-                                           (kws-aims kws)))))))
-
 (defun kw-catch-next-level (kws cu bank)
   (let ((next (if (kwc-level cu)
                   (least-cost-above bank (kwc-level cu) (bank-levels bank))
                   (first (bank-levels bank)))))
     (when (and next (<= next (kwc-top cu)))
-      (multiple-value-bind (above gs) (kw-catch-above-goals kws bank next)
+      (let* ((above (and (null (bank-cursor bank)) (level-above bank next)))
+             (gs (and above (mapcar #'kwa-goal-type
+                                    (remove-if-not (lambda (a) (and (problem-target (kwa-problem a)) (>= (kwa-seen a) above)))
+                                                   (kws-aims kws))))))
         (setf (kwc-level cu) (float next 1d0)
               (kwc-stages cu)
               (append (and gs (list (list :compare above :without next gs)))
@@ -1495,16 +1511,17 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
 (defun kw-compare-catch-pending (kws cu ledger)
   (destructuring-bind (op args level) (shiftf (kwc-pending cu) nil)
     (let ((taken nil))
-      (loop for aim in (kws-aims kws) for p = (kwa-problem aim)
-            when (problem-target p) when (>= (kwa-seen aim) level)
-            when (equal (op-res op) (kwa-goal-type aim)) when (active-p p)
-            when (comparison-permitted-p p op args) do
-              (count-try p)
-              (multiple-value-bind (fits rows extra)
-                  (compare-problem-candidate p op args (problem-target p) (problem-n p))
-                (charge ledger :compare (+ rows extra))
-                (if (and fits (offer p (app-op op (mapcar #'cls-term args)))) (setf taken t))))
-      (if taken :taken))))
+      (dolist (aim (kws-aims kws) taken)
+        (let ((p (kwa-problem aim)))
+          (when (and (problem-target p) (>= (kwa-seen aim) level)
+                     (equal (op-res op) (kwa-goal-type aim)) (active-p p)
+                     (comparison-permitted-p p op args))
+            (count-try p)
+            (multiple-value-bind (fits rows extra)
+                (compare-problem-candidate p op args (problem-target p) (problem-n p))
+              (charge ledger :compare (+ rows extra))
+              (if (and fits (offer p (app-op op (mapcar #'cls-term args))))
+                  (setf taken :taken)))))))))
 
 (defun kw-catch-up (kws ledger limit)
   (let ((cu (kws-catch kws)) (bank (kws-bank kws)))
@@ -1555,7 +1572,7 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
                  (problem-leaves p)))))
 
 (defun kw-attach-bank (shared p)
-  (unless (and *search* (or (problem-target p) (problem-owner p) (fiber-constrains-p (problem-fiber p)))
+  (unless (and *search* (or (problem-target p) (fiber-constrains-p (problem-fiber p)))
                *use-wake* *vocabulary* *library*
                (null *label-mode*) (not (eq *defer-mode* :labels)))
     (return-from kw-attach-bank nil))
@@ -1654,10 +1671,6 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
     (let ((res (raw-enumerate bank to ledger (max 0 (- limit (ledger-total ledger))))))
       (if (or (not (eq res :done)) (>= to max-size)) res :again))))
 
-(defun kw-enumerate-loop (kws bank max-size ledger limit)
-  (loop for step = (kw-step-enumerate-once kws bank max-size ledger limit)
-        unless (eq step :again) return step))
-
 (defun kw-enumerate (bank max-size ledger budget)
   (let ((kws (kw-bank-state bank)))
     (when (null kws)
@@ -1665,7 +1678,9 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
     (let ((limit (+ (ledger-total ledger) budget)))
       (kw-ensure-started kws)
       (setf (kws-enum-limit kws) limit)
-      (unwind-protect (kw-enumerate-loop kws bank max-size ledger limit)
+      (unwind-protect
+           (loop for step = (kw-step-enumerate-once kws bank max-size ledger limit)
+                 unless (eq step :again) return step)
         (setf (kws-enum-limit kws) nil)))))
 
 (setf *kw-next-level-fn* #'kw-sleeping-next-level

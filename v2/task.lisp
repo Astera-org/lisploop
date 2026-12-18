@@ -163,13 +163,6 @@ gives a different result on an interventional probe environment X* (claim_c_refl
     (when rivals
       (best-rival-disambiguator program rivals environments))))
 
-(defun exact-program-residual-bits (root program)
-  "Kraft two-mode description length of a 0-exception exact PROGRAM in the same currency as
-RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag + 0.01*size)."
-  (+ 5d0
-     (let ((*names-in-scope* (scope-names))) (name-bits root program))
-     (* 0.01d0 (term-size program))))
-
 (defun prefer-residual-p (root program cand baseline clean-count)
   ;; Never overwrite an already-verified 0-error exact PROGRAM unless :NOISY T was checked by caller,
   ;; and never adopt a bare input leaf (:VAR) identity copy.
@@ -180,7 +173,8 @@ RECORD-RESIDUAL-CANDIDATE (4-bit header + name-bits + 1-bit exact residual flag 
            (and (or (conditional-term-p program)
                     (>= (term-size program) (max 7 (+ 3 (term-size (res-cand-term cand))))))
                 (< (+ (res-cand-bits cand) 3d0)
-                   (exact-program-residual-bits root program))))))
+                   (+ 5d0 (let ((*names-in-scope* (scope-names))) (name-bits root program))
+                      (* 0.01d0 (term-size program))))))))
 
 (defun adopt-residual-fit (rows program root &key noisy)
   "Adopt a bounded-exception Kraft MDL candidate at ROOT when PROGRAM is NIL (or NOISY is true and
@@ -365,7 +359,7 @@ With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMEN
            (let* ((env (mapcar #'cons params (second type)))
                   (term (lam (mapcar #'var params (second type))
                              (parse-term body env (third type)))))
-             (make-closure term nil))))
+             (ev term nil))))
     (t datum)))
 
 (defun solver-enabled-p (solver)
@@ -375,7 +369,7 @@ lapsed certificate is not; and every term it would put in a program is in scope,
 function out of *LIBRARY* also takes out the solver that inverts it."
   (and (or (eq (solver-grade solver) :observed) (current-solver-evidence-p solver))
        (loop for tm in (cons (solver-reading solver) (solver-statement solver))
-             always (or (not tm) (term-in-scope-p tm)))))
+             always (or (not (term-p tm)) (term-in-scope-p tm)))))
 
 (defun read-task (name params returns rows)
   "A task from plain data: PARAMS is a list of (name type), ROWS a list of ((input ...) output)."

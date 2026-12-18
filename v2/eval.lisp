@@ -12,19 +12,12 @@
 ;;; propagates through every strict operator, so a fault or a cut-off anywhere inside a term is
 ;;; the value of the whole term, unless a TRY or an IF branch that is not taken hides it.
 
-(defun make-closure (term env)
-  "The function value of the lambda TERM in ENV."
-  (let ((params (mapcar #'term-head (term-head term))) (body (term-body term)))
-    (make-fnval (list term env) (length params)
-                (lambda (&rest values) (ev body (pairlis params values env))))))
-
 (defun ev-strict-call (op args env)
   (let ((values '()))
-    (dolist (arg args)
+    (dolist (arg args (apply (op-fn op) (nreverse values)))
       (let ((v (ev arg env)))
-        (when (status-p v) (return-from ev-strict-call v))
-        (push v values)))
-    (apply (op-fn op) (nreverse values))))
+        (when (status-p v) (return v))
+        (push v values)))))
 
 (defun ev-app (term env)
   (when (> (incf *spent*) *fuel*) (return-from ev-app *fuel-out*))
@@ -42,14 +35,18 @@
   "The value of TERM, or a status. ENV is an alist from variable names to values."
   (ecase (term-kind term)
     (:const (term-head term))
-    (:var (let ((bound (or (assoc (term-head term) env)
-                           (error "Unbound variable ~a" (term-head term)))))
-            (cdr bound)))
-    (:lam (make-closure term env))
-    (:hole (let ((bound (or (assoc (term-head term) env)
-                            (error "A hole that is not filled has no value: ~a" term))))
-             (if (functionp (cdr bound)) (funcall (cdr bound) env) (cdr bound))))
+    (:var (cdr (or (assoc (term-head term) env) (error "Unbound variable ~a" (term-head term)))))
+    (:lam (let ((params (mapcar #'term-head (term-head term))) (body (term-body term)))
+            (make-fnval (list term env) (length params)
+                        (lambda (&rest values) (ev body (pairlis params values env))))))
+    (:hole (let ((val (cdr (or (assoc (term-head term) env)
+                               (error "A hole that is not filled has no value: ~a" term)))))
+             (if (functionp val) (funcall val env) val)))
     (:app (ev-app term env))))
+
+(defun make-closure (lam env)
+  "The function cell for a lambda term LAM closed over ENV."
+  (ev lam env))
 
 (defun run-term (term env &key (fuel 1000000))
   "Evaluate TERM in ENV with a fuel limit. Returns the value or status, and the work spent."

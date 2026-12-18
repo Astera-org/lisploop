@@ -224,18 +224,15 @@ substitution, so the operator is looked up again."
 (defun sexp->value (sexp type)
   "The value of TYPE that is written SEXP: what VALUE->SEXP writes, read back. A function has no
 written form that can be read."
-  (case (if (numeric-type-variable-p type) :int (type-kind type))
-    (:bool (case sexp (true t) (false nil) (t (bad-written-value sexp type))))
-    (:seq (if (and (consp sexp) (eq 'seq (first sexp)))
-              (map 'simple-vector (lambda (s) (sexp->value s (second type))) (rest sexp))
-              (bad-written-value sexp type)))
-    (:tuple (if (and (consp sexp) (eq 'tuple (first sexp)) (= (length (rest sexp)) (length (rest type))))
-                (mapcar #'sexp->value (rest sexp) (rest type))
-                (bad-written-value sexp type)))
-    ((:int :gf) (if (integerp sexp)
-                    (if (gf-type-p type) (mod sexp (second type)) sexp)
-                    (bad-written-value sexp type)))
-    (t (bad-written-value sexp type))))
+  (or (case (if (numeric-type-variable-p type) :int (type-kind type))
+        (:bool (cond ((eq sexp 'true) (return-from sexp->value t))
+                     ((eq sexp 'false) (return-from sexp->value nil))))
+        (:seq (and (consp sexp) (eq 'seq (first sexp))
+                   (map 'simple-vector (lambda (s) (sexp->value s (second type))) (rest sexp))))
+        (:tuple (and (consp sexp) (eq 'tuple (first sexp)) (= (length (rest sexp)) (length (rest type)))
+                     (return-from sexp->value (mapcar #'sexp->value (rest sexp) (rest type)))))
+        ((:int :gf) (and (integerp sexp) (if (gf-type-p type) (mod sexp (second type)) sexp))))
+      (bad-written-value sexp type)))
 
 (defun term->sexp (term)
   (ecase (term-kind term)
@@ -273,9 +270,6 @@ a constant sequence, whose elements may be of any type."
                        collect (cons v (make-symbol (symbol-name v))))))
         (values (substitute-type args ren) (substitute-type res ren)))))
 
-(defun numeric-expected-p (tp)
-  (and tp (known-type-p tp) (or (numeric-type-p tp) (numeric-type-variable-p tp))))
-
 (defun parse-lambda-term (sexp env expected)
   (destructuring-bind (params body) (rest sexp)
     (unless (and expected (fn-type-p expected) (known-type-p (second expected))
@@ -299,7 +293,9 @@ a constant sequence, whose elements may be of any type."
 is the type the term should have, possibly with type variables left in it; it decides the type
 of a numeric literal and the parameter types of a lambda."
   (etypecase sexp
-    (integer (let ((tp (if (numeric-expected-p expected) expected :int)))
+    (integer (let ((tp (if (and expected (known-type-p expected)
+                                (or (numeric-type-p expected) (numeric-type-variable-p expected)))
+                           expected :int)))
                (const (sexp->value sexp tp) tp)))
     (symbol (parse-symbol-term sexp env expected))
     (cons (case (first sexp)

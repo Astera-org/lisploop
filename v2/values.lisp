@@ -186,14 +186,15 @@ vectors, by identity, so two closures of one term over equal sequences would dif
   "Match the type PATTERN, which may contain type variables such as ?A, against TYPE.
 Returns the extended bindings, or :FAIL. ?N, ?N0, ... match only numeric types or numeric type variables."
   (when (eq bindings :fail) (return-from match-type :fail))
-  (cond ((type-variable-p pattern)
-         (let ((bound (assoc pattern bindings)))
-           (cond (bound (if (equal (cdr bound) type) bindings :fail))
-                 ((and (numeric-type-variable-p pattern)
-                       (not (or (numeric-type-p type) (numeric-type-variable-p type))))
-                  :fail)
-                 (t (acons pattern type bindings)))))
-        ((atom pattern) (if (eq pattern type) bindings :fail))
+  (when (type-variable-p pattern)
+    (let ((bound (assoc pattern bindings)))
+      (return-from match-type
+        (cond (bound (if (equal (cdr bound) type) bindings :fail))
+              ((and (numeric-type-variable-p pattern)
+                    (not (or (numeric-type-p type) (numeric-type-variable-p type))))
+               :fail)
+              (t (acons pattern type bindings))))))
+  (cond ((atom pattern) (if (eq pattern type) bindings :fail))
         ((or (atom type) (/= (length pattern) (length type))) :fail)
         (t (reduce (lambda (b pq) (match-type (car pq) (cdr pq) b))
                    (mapcar #'cons pattern type) :initial-value bindings))))

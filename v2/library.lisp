@@ -27,14 +27,11 @@
         (ignore-errors (parse-term (entry-program entry) env ret))
         (parse-term (entry-program entry) env ret))))
 
-(defun entry-current-p (entry)
-  (or (eq :prelude (entry-origin entry))
-      (let ((def (entry-definition entry)))
-        (and def (every #'current-definition-p (cons def (opdef-requires def)))))))
-
 (defun entry-specialized-ast (entry &optional arg-types)
   "Return the parsed TERM execution graph for ENTRY in the current *KERNEL*, optionally specialized to ARG-TYPES."
-  (when (and entry (entry-current-p entry))
+  (when (and entry (or (eq :prelude (entry-origin entry))
+                       (let ((def (entry-definition entry)))
+                         (and def (every #'current-definition-p (cons def (opdef-requires def)))))))
     (let* ((ptypes (mapcar #'second (entry-params entry))) (cached (entry-ast entry))
            (tm (if (eq *kernel* (car cached))
                    (cdr cached)
@@ -71,10 +68,10 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
     (or (eq u d) (and (consp d) (not (eq :uvar (first d))) (some (lambda (p) (hm-occurs-p u p)) d)))))
 
 (defun hm-bind (u b)
-  (and (not (hm-occurs-p u b))
-       (cond ((not (second u)) (setf (third u) b) t)
-             ((and (consp b) (eq :uvar (first b))) (setf (second b) t (third u) b) t)
-             ((numeric-type-p b) (setf (third u) b) t))))
+  (when (and (not (hm-occurs-p u b))
+             (or (not (second u)) (numeric-type-p b)
+                 (and (consp b) (eq :uvar (first b)) (setf (second b) t))))
+    (setf (third u) b) t))
 
 (defun hm-unify (t1 t2)
   (let ((a (hm-deref t1)) (b (hm-deref t2)))
@@ -119,9 +116,9 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
   (let* ((vtypes (make-hash-table :test 'eq)) (ok-box (list t)) (na -1) (nn -1)
          (inf-ret (hm-infer-term base-prog vtypes ok-box))
          (next-fn (lambda (num-p)
-                    (let ((idx (if num-p (incf nn) (incf na))))
-                      (or (nth idx (if num-p '(?n ?n1 ?n2 ?n3) '(?a ?b ?c ?d ?e ?f)))
-                          (intern (format nil "?~c~d" (if num-p #\N #\A) idx) '#:lisploop2)))))
+                    (if num-p
+                        (or (nth (incf nn) '(?n ?n1 ?n2 ?n3)) (intern (format nil "?N~d" nn) '#:lisploop2))
+                        (or (nth (incf na) '(?a ?b ?c ?d ?e ?f)) (intern (format nil "?A~d" na) '#:lisploop2)))))
          (types (and (car ok-box)
                      (mapcar (lambda (pv)
                                (hm-reify (or (gethash pv vtypes) (hm-skel (term-type pv))) nil next-fn))

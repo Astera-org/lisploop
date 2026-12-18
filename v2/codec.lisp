@@ -32,7 +32,6 @@
     (funcall emit (1- width) (ldb (byte (1- width) 0) value))))
 
 (defun signed-code (n) "A bijection from the integers to the positive integers." (if (minusp n) (* -2 n) (1+ (* 2 n))))
-(defun signed-decode (k) (if (evenp k) (- (/ k 2)) (/ (1- k) 2)))
 
 (defun index-width (count) "Bits to name one of COUNT things." (integer-length (max 0 (1- count))))
 
@@ -55,17 +54,15 @@ the name of a primitive, once solved, cost every later use of the primitive one 
   (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
 
 (defun emit-type (type emit)
-  (ecase (type-kind type)
-    (:int (funcall emit 3 0))
-    (:bool (funcall emit 3 1))
-    (:gf (funcall emit 3 2) (emit-positive (second type) emit))
-    (:tuple (funcall emit 3 3) (emit-positive (length type) emit)
-            (dolist (part (rest type)) (emit-type part emit)))
-    (:seq (funcall emit 3 4) (emit-type (second type) emit))
-    (:fn (funcall emit 3 5) (emit-positive (1+ (length (second type))) emit)
-         (dolist (part (second type)) (emit-type part emit))
-         (emit-type (third type) emit))
-    (:term (funcall emit 3 6) (emit-type (second type) emit))))
+  (let ((kind (type-kind type)))
+    (funcall emit 3 (position kind '(:int :bool :gf :tuple :seq :fn :term)))
+    (case kind
+      (:gf (emit-positive (second type) emit))
+      (:tuple (emit-positive (length type) emit) (dolist (part (rest type)) (emit-type part emit)))
+      ((:seq :term) (emit-type (second type) emit))
+      (:fn (emit-positive (1+ (length (second type))) emit)
+           (dolist (part (second type)) (emit-type part emit))
+           (emit-type (third type) emit)))))
 
 (defun emit-value (value type emit &optional scope)
   "Write VALUE, which has TYPE. SCOPE is for a value that holds a term: the variables and holes
@@ -87,7 +84,7 @@ rows; the type of a row has no code, since a code does not name a space."
 
 (defun typed-variables (scope type)
   "The leaves of SCOPE, a list of variable and hole terms, that have TYPE, in order."
-  (remove-if-not (lambda (v) (equal type (term-type v))) scope))
+  (remove type scope :key #'term-type :test-not #'equal))
 
 (defun emit-term (term type scope emit)
   "Write TERM, which must have TYPE, given the variables in SCOPE (innermost binding first)."
@@ -142,28 +139,23 @@ rows; the type of a row has no code, since a code does not name a space."
     (loop for nm = (bound-name depth) do (incf depth)
           unless (member nm reserved) return (var nm tp))))
 
-(defun rename-variables (term depth reserved bindings)
-  "TERM with the parameters of its lambdas renamed, and with BINDINGS, an alist from variable to
-variable of the same type, applied to its free variables. RESERVED holds the name of every free
-variable after renaming; no parameter is given one of those. An inner binder shadows a binding."
-  (labels ((walk (term depth renaming)
-             (ecase (term-kind term)
-               (:var (let ((hit (assoc term renaming))) (if hit (cdr hit) term)))
-               ((:const :hole) term)
-               (:app (app-op (term-head term)
-                             (mapcar (lambda (a) (walk a depth renaming)) (term-args term))))
-               (:lam (let* ((params (term-head term))
-                            (fresh (fresh-binders (mapcar #'term-type params) depth
-                                                  (append reserved (mapcar (lambda (a) (term-head (cdr a)))
-                                                                           renaming)))))
-                       (lam fresh (walk (term-body term) (+ depth (length params))
-                                        (append (mapcar #'cons params fresh) renaming))))))))
-    (walk term depth bindings)))
-
 (defun canonical-term (term &optional (depth 0) avoid)
   "TERM with the parameters of its lambdas renamed V0, V1, ... by depth of binding, skipping the
 names of TERM's free variables and the names in AVOID. Free variables are left as they are."
-  (rename-variables term depth (append avoid (mapcar #'term-head (term-variables term))) nil))
+  (let ((reserved (append avoid (mapcar #'term-head (term-variables term)))))
+    (labels ((walk (term depth renaming)
+               (ecase (term-kind term)
+                 (:var (or (cdr (assoc term renaming)) term))
+                 ((:const :hole) term)
+                 (:app (app-op (term-head term)
+                               (mapcar (lambda (a) (walk a depth renaming)) (term-args term))))
+                 (:lam (let* ((params (term-head term))
+                              (fresh (fresh-binders (mapcar #'term-type params) depth
+                                                    (append reserved (mapcar (lambda (a) (term-head (cdr a)))
+                                                                             renaming)))))
+                         (lam fresh (walk (term-body term) (+ depth (length params))
+                                          (append (mapcar #'cons params fresh) renaming))))))))
+      (walk term depth nil))))
 
 (defun substitute-free (term bindings)
   "TERM with the terms of BINDINGS, an alist from variable to term, put for its free variables,
@@ -201,7 +193,7 @@ unused code, and any code that is not the one the encoder writes for the decoded
                  (6 (term-of (read-type)))))
              (read-value (type scope depth)
                (ecase (type-kind type)
-                 (:int (signed-decode (positive)))
+                 (:int (let ((k (positive))) (if (evenp k) (- (/ k 2)) (/ (1- k) 2))))
                  (:bool (= 1 (take 1)))
                  (:gf (let ((v (take (index-width (second type)))))
                         (assert (< v (second type)) () "Unused field element") v))

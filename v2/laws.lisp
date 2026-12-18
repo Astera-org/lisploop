@@ -91,10 +91,6 @@ Boolean GUARD is T when given), which must have finite types."
 
 ;;; --- an order on terms, and rewriting by laws ---
 
-(defun data-order (a b)
-  "Deterministic process-canonical total comparison (-1, 0, +1) via CANONICAL-CELL<."
-  (cond ((canonical-cell< a b) -1) ((canonical-cell< b a) 1) (t 0)))
-
 (defun term-order-key (tm)
   (let ((k (term-kind tm)) (h (term-head tm)))
     (list (position k '(:var :const :hole :app :lam))
@@ -118,8 +114,10 @@ then kind/head/type signature, then subterms."
     (let ((sa (term-size a)) (sb (term-size b)))
       (if (/= sa sb)
           (< sa sb)
-          (let ((ko (data-order (term-order-key a) (term-order-key b))))
-            (if (/= ko 0) (minusp ko) (term-list< (term-subparts a) (term-subparts b))))))))
+          (let ((ka (term-order-key a)) (kb (term-order-key b)))
+            (cond ((canonical-cell< ka kb) t)
+                  ((canonical-cell< kb ka) nil)
+                  (t (term-list< (term-subparts a) (term-subparts b)))))))))
 
 (declaim (ftype function match-pattern))
 
@@ -148,9 +146,9 @@ then kind/head/type signature, then subterms."
     (cond ((eq nb :fail) (values :fail :fail))
           ((eq :var (term-kind pat))
            (let ((hit (assoc pat vb :test #'eq)))
-             (if (and hit (not (eq (cdr hit) tm)))
-                 (values :fail :fail)
-                 (values (if hit vb (acons pat tm vb)) nb))))
+             (cond ((null hit) (values (acons pat tm vb) nb))
+                   ((eq (cdr hit) tm) (values vb nb))
+                   (t (values :fail :fail)))))
           (t (values-list (or (match-compound-pat pat tm vb schematic-p nb) '(:fail :fail)))))))
 
 (declaim (ftype function current-law-p law-fault-closed certify-law attest binder-free-p))
@@ -218,18 +216,6 @@ guard have no variable that the first lacks. Only a law with a current certifica
     (:app (app-op-retyped (term-head tm)
                           (mapcar (lambda (a) (substitute-rule-term a vbindings)) (term-args tm))))))
 
-(defun index-rewrite-rules (rules &optional (table (make-hash-table :test 'eq)))
-  (dolist (r rules table)
-    (let* ((from (rewrite-rule-from r))
-           (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
-      (pushnew r (gethash key table) :test #'equalp))))
-
-(defun candidate-rules-for-term (term rules)
-  (if (hash-table-p rules)
-      (append (and (eq :app (term-kind term)) (gethash (op-name (term-head term)) rules))
-              (gethash :any rules))
-      rules))
-
 (defun syntactically-true-guard-p (inst)
   (and (eq :app (term-kind inst)) (eq '< (op-name (term-head inst)))
        (equal (first (term-args inst)) (const -1 :int))
@@ -238,11 +224,11 @@ guard have no variable that the first lacks. Only a law with a current certifica
               (total-term-p (first (term-args b)))))))
 
 (defun eval-guard-on-space (inst space leaves guard-cache)
-  (multiple-value-bind (cached found) (if guard-cache (gethash inst guard-cache) (values nil nil))
-    (if found
-        cached
+  (let ((v (if guard-cache (gethash inst guard-cache :unset) :unset)))
+    (if (not (eq v :unset))
+        v
         (let* ((col (term-column inst space leaves))
-               (ok (and (plusp (length col)) (= (count t col) (length col)))))
+               (ok (and (plusp (length col)) (not (position t col :test-not #'eq)))))
           (if guard-cache (setf (gethash inst guard-cache) ok))
           ok))))
 
@@ -257,13 +243,17 @@ guard have no variable that the first lacks. Only a law with a current certifica
 
 (defun rewrite-at-root (term rules &optional space leaves guard-cache allow-partial)
   "A term earlier than TERM that one instance of a rule gives at the root, or nil."
-  (loop for rule in (candidate-rules-for-term term rules)
-        for b = (match-pattern (rewrite-rule-from rule) term nil t)
-        when (and (not (eq b :fail)) (rule-statement-p rule)
-                  (safe-law-instance-p (rewrite-rule-law rule) b allow-partial)
-                  (rule-guard-holds-p rule b space leaves guard-cache allow-partial))
-          do (let ((new (substitute-rule-term (rewrite-rule-to rule) b)))
-               (if (term< new term) (return new)))))
+  (let ((cands (if (hash-table-p rules)
+                   (append (and (eq :app (term-kind term)) (gethash (op-name (term-head term)) rules))
+                           (gethash :any rules))
+                   rules)))
+    (loop for rule in cands
+          for b = (match-pattern (rewrite-rule-from rule) term nil t)
+          when (and (not (eq b :fail)) (rule-statement-p rule)
+                    (safe-law-instance-p (rewrite-rule-law rule) b allow-partial)
+                    (rule-guard-holds-p rule b space leaves guard-cache allow-partial))
+            do (let ((new (substitute-rule-term (rewrite-rule-to rule) b)))
+                 (if (term< new term) (return new))))))
 
 (defun rewrite-step (term rules &optional space leaves guard-cache allow-partial)
   "A term earlier than TERM reached by one instance of a rule, at the root or inside, or nil."
@@ -284,9 +274,11 @@ guard have no variable that the first lacks. Only a law with a current certifica
 (defun register-simp-law (law)
   "Certify LAW (if uncertified) and index its active rewrite directions in KERNEL-SIMP-RULES."
   (unless (current-law-p law) (certify-law law))
-  (let ((rules (law-rules law)))
-    (when rules (index-rewrite-rules rules (kernel-simp-rules *kernel*)))
-    rules))
+  (let ((rules (law-rules law)) (table (kernel-simp-rules *kernel*)))
+    (dolist (r rules rules)
+      (let* ((from (rewrite-rule-from r))
+             (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+        (pushnew r (gethash key table) :test #'equalp)))))
 
 (defun register-stage0-functor-laws ()
   "Register Stage-0 container functor laws (LENGTH (TABULATE N F)) = N [guarded by (< -1 N)] and
