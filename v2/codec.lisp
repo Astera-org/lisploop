@@ -10,12 +10,13 @@
 ;;; were not kept.
 ;;;
 ;;; A term is written as a two-bit tag and then:
-;;;   variable   its index among the variables of the expected type that are in scope
-;;;   constant   its value, by type
-;;;   application  the operator's index in the list of operator names; the overload, when the
-;;;              name has several in scope; each type variable that the expected result type does not
-;;;              fix; then the arguments, each at its now known type
-;;;   lambda     its body; the parameter types are known from the expected type
+;;;   variable     its index among the variables of the expected type that are in scope
+;;;   constant     its value, by type (for :FN constants, among operators matching (:FN ARGS RES))
+;;;   application  the operator's index in TYPED-NAMES-IN-SCOPE for the expected result type; the
+;;;                overload in TYPED-OVERLOADS-IN-SCOPE, when the name has several matching that
+;;;                type; each argument type variable that the expected result type does not fix;
+;;;                then the arguments, each at its now known type (docs/information_routing_and_experimentation.md §10.2)
+;;;   lambda       its body; the parameter types are known from the expected type
 ;;; A hole is a leaf of the scope, as a variable is, and is written as one: a term with holes has a
 ;;; code wherever its holes are in scope. A term that is a constant (quoted code) is written as a
 ;;; term, in the scope where the constant stands.
@@ -53,6 +54,37 @@ entered from a task counts only while the library names it (ops.lisp): without t
 the name of a primitive, once solved, cost every later use of the primitive one more bit."
   (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
 
+;;; Type-conditioned operator and overload codebooks (IRAE.md §10.2, "Type-Complete Conditional
+;;; Kraft Coding"): both encoder and decoder hold the expected TYPE at every AST node, so excluding
+;;; definitions whose codomain cannot unify with TYPE eliminates wasted sub-Kraft mass and prevents
+;;; disjoint store types (:BOOL, (:SEQ ?A), (:TERM ?A), (:ROW ?S)) from taxing unrelated nodes.
+
+(defun typed-overloads-in-scope (name type)
+  "In-scope definitions of NAME whose result pattern unifies with expected TYPE (IRAE.md §10.2)."
+  (remove-if (lambda (def) (eq :fail (match-type (opdef-res def) type nil)))
+             (overloads-in-scope name)))
+
+(defun typed-names-in-scope (type)
+  "Operator names in scope with at least one overload unifying with expected TYPE (IRAE.md §10.2)."
+  (remove-if-not (lambda (name) (typed-overloads-in-scope name type)) (operator-names)))
+
+(defun typed-fn-names-in-scope (type)
+  "Operator names in scope denoting a function constant of (:FN ARGS RES) TYPE (IRAE.md §10.2)."
+  (remove-if-not (lambda (name)
+                   (let ((op (find-op name (second type) nil)))
+                     (and op (in-scope-p (op-def op)) (equal (op-res op) (third type)))))
+                 (operator-names)))
+
+(defun universal-return-names ()
+  "Operator names in scope with an unconstrained type-variable return, unifying with every TYPE
+(used by LEAST-BITS as a universal lower bound across subterm types; IRAE.md §10.2)."
+  (remove-if-not (lambda (name)
+                   (some (lambda (d)
+                           (let ((r (opdef-res d)))
+                             (and (type-variable-p r) (not (numeric-type-variable-p r)))))
+                         (overloads-in-scope name)))
+                 (operator-names)))
+
 (defun emit-type (type emit)
   (let ((kind (type-kind type)))
     (funcall emit 3 (position kind '(:int :bool :gf :tuple :seq :fn :term)))
@@ -77,10 +109,10 @@ rows; the type of a row has no code, since a code does not name a space."
           (loop for item across value do (emit-value item (second type) emit scope)))
     (:term (emit-term value (second type) scope emit))
     (:row (funcall emit (index-width (space-n (second type))) value))
-    (:fn (let ((names (operator-names)))
+    (:fn (let ((names (typed-fn-names-in-scope type)))
            (funcall emit (index-width (length names))
                     (or (position (fnval-name value) names)
-                        (error "Only a named operator can be written as a function constant")))))))
+                        (error "Only a named operator of type ~s can be written as a function constant" type)))))))
 
 (defun typed-variables (scope type)
   "The leaves of SCOPE, a list of variable and hole terms, that have TYPE, in order."
@@ -96,12 +128,14 @@ rows; the type of a row has no code, since a code does not name a space."
        (funcall emit (index-width (length choices))
                 (or (position term choices) (error "The leaf ~a is not in scope" term)))))
     (:const (funcall emit 2 1) (emit-value (term-head term) type emit scope))
-    (:app (let* ((op (term-head term)) (def (op-def op)) (names (operator-names))
-                 (overloads (overloads-in-scope (op-name op)))
+    (:app (let* ((op (term-head term)) (def (op-def op)) (names (typed-names-in-scope type))
+                 (overloads (typed-overloads-in-scope (op-name op) type))
                  (bindings (match-type (opdef-args def) (op-args op) nil))
                  (fixed (match-type (opdef-res def) type nil)))
             (funcall emit 2 2)
-            (funcall emit (index-width (length names)) (position (op-name op) names))
+            (funcall emit (index-width (length names))
+                     (or (position (op-name op) names)
+                         (error "The operator ~a is not in scope for type ~s" (op-name op) type)))
             (funcall emit (index-width (length overloads))
                      (or (position def overloads)
                          (error "The definition of ~a that ~a uses is not in scope" (op-name op) term)))
@@ -204,7 +238,7 @@ unused code, and any code that is not the one the encoder writes for the decoded
                  (:term (read-term (second type) scope depth))
                  (:row (let ((v (take (index-width (space-n (second type))))))
                          (assert (< v (space-n (second type))) () "Unused row number") v))
-                 (:fn (let* ((names (operator-names)) (k (take (index-width (length names)))))
+                 (:fn (let* ((names (typed-fn-names-in-scope type)) (k (take (index-width (length names)))))
                         (assert (< k (length names)) () "Unused operator code")
                         (let ((op (find-op (nth k names) (second type) nil)))
                           (assert (and op (equal (op-res op) (third type))) ()
@@ -217,9 +251,9 @@ unused code, and any code that is not the one the encoder writes for the decoded
                       (assert (< k (length choices)) () "Unused variable code")
                       (nth k choices)))
                  (1 (const (read-value type scope depth) type))
-                 (2 (let* ((names (operator-names)) (k (take (index-width (length names)))))
+                 (2 (let* ((names (typed-names-in-scope type)) (k (take (index-width (length names)))))
                       (assert (< k (length names)) () "Unused operator code")
-                      (let* ((overloads (overloads-in-scope (nth k names)))
+                      (let* ((overloads (typed-overloads-in-scope (nth k names) type))
                              (j (take (index-width (length overloads)))))
                         (assert (< j (length overloads)) () "Unused overload code")
                         (let* ((def (nth j overloads))
