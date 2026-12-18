@@ -1106,8 +1106,8 @@ list of the values in the order of their numbers."
                  values)
             seen)))
 
-(defstruct trial-record id target rows outcomes fault-codes total-spent defined)
-(defstruct instance-row trait name sig data grade defs versions trial-id)
+(defstruct trial-record id target rows leaves outcomes fault-codes total-spent defined)
+(defstruct instance-row trait name sig data grade defs deps scope-digest trial-id)
 
 (defparameter *boundary-integers* '(0 1 -1 2 -2 3 10 -10 100 -100)
   "Boundary integers included in interventional experiment spaces to expose edge behavior.")
@@ -1118,11 +1118,34 @@ list of the values in the order of their numbers."
         ((fuel-out-p cell) :fuel-out)
         (t :none)))
 
+(defun trial-witness-priority-p (r cell seen)
+  (let ((h (cell-hash cell)))
+    (when (or (< r 4) (status-p cell) (not (gethash h seen)))
+      (setf (gethash h seen) t))))
+
+(defun select-trial-witness-map (outcomes n &optional (cap 32))
+  "Select up to CAP witness row indices prioritizing boundary rows 0..3, faults, and distinct output fibers (IRAE.md §10.4 #2)."
+  (when (<= n cap)
+    (let ((v (make-array n))) (dotimes (i n v) (setf (svref v i) i)) (return-from select-trial-witness-map v)))
+  (let ((keep '()) (seen (make-hash-table :test 'eql)))
+    (loop for r below n while (< (length keep) cap)
+          when (trial-witness-priority-p r (svref outcomes r) seen) do (push r keep))
+    (loop for r below n while (< (length keep) cap)
+          unless (member r keep) do (push r keep))
+    (coerce (sort keep #'<) 'simple-vector)))
+
+(defun pack-trial-input-rows (wleaves m)
+  "Transpose witness WLEAVES ((NAME . COL) ...) into a vector of M per-row argument vectors for TRIALS-SPACE."
+  (let ((rows (make-array m)))
+    (dotimes (r m rows)
+      (setf (svref rows r) (coerce (mapcar (lambda (lc) (svref (cdr lc) r)) wleaves) 'simple-vector)))))
+
 (defun record-trial (target space leaves outcomes fault-kinds spent total-spent)
-  (declare (ignore leaves fault-kinds spent))
+  (declare (ignore fault-kinds spent))
   (let* ((vec (kernel-trials *kernel*)) (id (length vec))
-         (n (space-n space)) (cap (min 64 n))
-         (prev (if (= cap n) outcomes (subseq outcomes 0 cap)))
+         (n (space-n space)) (wmap (select-trial-witness-map outcomes n 32))
+         (prev (reindex wmap outcomes))
+         (wleaves (loop for (nm . col) in leaves collect (cons nm (reindex wmap col))))
          (tkey (etypecase target
                  (op (list :op (op-name target) (op-args target)))
                  (term (list :term (term->sexp target)))
@@ -1132,7 +1155,7 @@ list of the values in the order of their numbers."
                       (lambda (c) (cond ((not (status-p c)) 0) ((fault-p c) 1) ((fuel-out-p c) 2) (t 3)))
                       prev)))
     (vector-push-extend
-     (make-trial-record :id id :target tkey :rows n :outcomes prev :fault-codes fcodes
+     (make-trial-record :id id :target tkey :rows n :leaves wleaves :outcomes prev :fault-codes fcodes
                         :total-spent total-spent :defined (count-if-not #'status-p outcomes))
      vec)
     id))
@@ -1143,12 +1166,16 @@ list of the values in the order of their numbers."
                   (vector out) (vector (cell-fault-kind out)) (vector delta) delta)))
 
 (defun trials-space (&optional (kernel *kernel*))
-  "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE and typed column alist."
+  "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE with witness INPUTS and OUTCOMES (IRAE.md §10.4 #2)."
   (let* ((vec (kernel-trials kernel)) (n (length vec)) (sp (make-space n :name :trials)))
     (multiple-value-bind (tcol targets) (coded (map 'list #'trial-record-target vec))
       (values sp
               (list (cons (var 'target :int) tcol)
                     (cons (var 'rows :int) (map 'simple-vector #'trial-record-rows vec))
+                    (cons (var 'inputs (seq-of '?a))
+                          (map 'simple-vector
+                               (lambda (tr) (pack-trial-input-rows (trial-record-leaves tr) (length (trial-record-outcomes tr))))
+                               vec))
                     (cons (var 'outcomes (seq-of '?a)) (map 'simple-vector #'trial-record-outcomes vec))
                     (cons (var 'fault-kinds (seq-of :int)) (map 'simple-vector #'trial-record-fault-codes vec))
                     (cons (var 'spent :int) (map 'simple-vector #'trial-record-total-spent vec))
@@ -1179,10 +1206,12 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
     (let ((tid (if persist (record-trial target space leaves outs fks spents tot) *none*)))
       (values outs fks spents tot tid))))
 
-(defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*))
-  (let ((defs (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
-                  (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
-        (names (if name (list name) '())))
+(defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*) scope-digest explicit-deps)
+  (let ((defs (if explicit-deps
+                  '()
+                  (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
+                      (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*)))))))
+        (names (if (and name (not (keywordp name))) (list name) '())))
     (dolist (tm terms)
       (when (term-p tm)
         (setf defs (union defs (term-definitions tm) :test #'eq)
@@ -1191,17 +1220,23 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
     (setf (gethash (list trait name sig) (kernel-instances *kernel*))
           (make-instance-row :trait trait :name name :sig sig :data data :grade grade
                              :defs (remove-duplicates defs :test #'eq)
-                             :versions (mapcar (lambda (nm) (cons nm (definition-version nm))) names)
+                             :deps (or explicit-deps
+                                       (mapcar (lambda (nm) (cons nm (name-semantic-digest nm))) names))
+                             :scope-digest scope-digest
                              :trial-id trial-id))))
 
 (defun instance-current-p (row)
+  "True while every referenced operator in ROW's transitive closure keeps its semantic digest (IRAE.md §10.4 #1)."
   (and row
        (every #'current-definition-p (instance-row-defs row))
-       (loop for (nm . ver) in (instance-row-versions row)
-             always (eql ver (definition-version nm)))))
+       (loop for (nm . dig) in (instance-row-deps row)
+             always (and (plusp (name-semantic-digest nm))
+                         (eql dig (name-semantic-digest nm))))))
 
 (defun lookup-instance (trait name sig)
-  (let ((row (gethash (list trait name sig) (kernel-instances *kernel*))))
+  (let ((row (or (gethash (list trait name sig) (kernel-instances *kernel*))
+                 (and (consp sig) (symbolp (car sig)) (not (keywordp (car sig)))
+                      (gethash (list trait name :any) (kernel-instances *kernel*))))))
     (and (instance-current-p row) row)))
 
 (defun instances-space (&optional (kernel *kernel*) (trials-sp (trials-space kernel)))

@@ -280,18 +280,6 @@ guard have no variable that the first lacks. Only a law with a current certifica
              (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
         (pushnew r (gethash key table) :test #'equalp)))))
 
-(defun register-stage0-functor-laws ()
-  "Register Stage-0 container functor laws (LENGTH (TABULATE N F)) = N [guarded by (< -1 N)] and
-(LENGTH (SCAN INIT STEP XS)) = (LENGTH XS) into KERNEL-SIMP-RULES (§6.3 #2, retiring SIMPLIFY-SPINE-TERM)."
-  (let* ((n (var 'n :int)) (f (var 'f '(:fn (:int) ?t0)))
-         (g (app '< (const -1 :int) n))
-         (l1 (make-law (app 'length (app 'tabulate n f)) n :certified g))
-         (init (var 'init '?t0)) (step (var 'step '(:fn (?t0 ?t1) ?t0))) (xs (var 'xs '(:seq ?t1)))
-         (l2 (make-law (app 'length (app 'scan init step xs)) (app 'length xs) :certified)))
-    (setf (law-certificate l1) (apply #'attest :certified :functor-axiom (law-statement l1))
-          (law-certificate l2) (apply #'attest :certified :functor-axiom (law-statement l2)))
-    (append (register-simp-law l1) (register-simp-law l2))))
-
 (defun simp-normalize (term &key space leaves allow-partial)
   "Normalize TERM in O(1) per node head against KERNEL-SIMP-RULES (and SPACE columns when guarded)."
   (let ((tbl (kernel-simp-rules *kernel*)))

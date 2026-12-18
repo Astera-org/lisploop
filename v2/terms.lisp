@@ -358,3 +358,15 @@ of a numeric literal and the parameter types of a lambda."
                (instantiate-term-types (term-body term) bindings)))
     (:app (let ((args (mapcar (lambda (a) (instantiate-term-types a bindings)) (term-args term))))
             (app-op (find-op (op-name (term-head term)) (mapcar #'term-type args)) args)))))
+
+(defun reintern-term (term)
+  "Intern TERM and all subterms/operators into the current *KERNEL* so per-kernel EQ holds (IRAE.md §10.1 #1)."
+  (if (not (term-p term))
+      term
+      (ecase (term-kind term)
+        (:var (var (term-head term) (term-type term)))
+        (:hole (hole (term-head term) (term-type term)))
+        (:const (const (term-head term) (term-type term)))
+        (:lam (lam (mapcar #'reintern-term (term-head term)) (reintern-term (term-body term))))
+        (:app (let ((args (mapcar #'reintern-term (term-args term))))
+                (app-op (find-op (op-name (term-head term)) (mapcar #'term-type args)) args))))))

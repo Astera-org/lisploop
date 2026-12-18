@@ -112,25 +112,32 @@
                   (declare (ignorable ,@pgs))
                   ,(emit-compiled-term program smap e0))))))
 
+(defun canonical-body-digest-sexp (body params types)
+  "Alpha-canonicalize BODY's formal PARAMS to %D0, %D1, ... so semantic digests are parameter-name-invariant."
+  (let ((subst (loop for p in params for tp in types for k from 0
+                     collect (cons (var p tp) (var (intern (format nil "%D~d" k) '#:lisploop2) tp)))))
+    (term->sexp (substitute-term body subst))))
+
 (defun define-compiled-op (name params types body-sexp &key expected library)
   "Parse BODY-SEXP under any schematic type variables in TYPES/EXPECTED, compile natively (once when
-ground, or per concrete BINDINGS when polymorphic), and install NAME."
+ground, or per concrete BINDINGS when polymorphic), and install NAME with its deterministic digest."
   (let* ((*rigid-type-vars* (type-variables (cons expected types)))
          (body (parse-term body-sexp (mapcar #'cons params types) expected))
          (res-type (term-type body))
          (poly-p (not (every #'ground-type-p types)))
-         (requires (term-definitions body)))
+         (requires (term-definitions body))
+         (cbody (canonical-body-digest-sexp body params types)))
     (unless (subsetp (type-variables res-type) (type-variables types))
       (error "Unbound return type variable in ~a: ~s -> ~s" name types res-type))
     (let ((def (if poly-p
                    (define-op name types res-type
                      (lambda (bindings)
                        (compile-term-fn (instantiate-term-types body bindings) params))
-                     :library library :requires requires)
+                     :library library :requires requires :body cbody)
                    (let ((fn (compile-term-fn body params)))
                      (define-op name types res-type
                        (lambda (bindings) (declare (ignore bindings)) fn)
-                       :library library :requires requires)))))
+                       :library library :requires requires :body cbody)))))
       (values body def requires))))
 
 (defun define-function (name params types body-sexp)

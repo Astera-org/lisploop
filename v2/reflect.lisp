@@ -169,8 +169,8 @@ Returns (VALUES SPACE COLUMNS PATHS OP-NAMES SOLVED-ROOTS)."
                               (cons (var 'path :int) path-ids)
                               (cons (var 'fill :bool) (map 'simple-vector #'fourth rows))
                               (cons (var 'head :int) head-col)
-                              (cons (var 'term '(:term t)) (map 'simple-vector #'sixth rows))
-                              (cons (var 'anon '(:term t)) (map 'simple-vector #'seventh rows)))
+                              (cons (var 'term (term-of '?a)) (map 'simple-vector #'sixth rows))
+                              (cons (var 'anon (term-of '?a)) (map 'simple-vector #'seventh rows)))
                         paths op-names solved-roots)))))))))
 
 (defun names-used (record &key (ledger (make-ledger)))
@@ -415,14 +415,45 @@ constant, and caps free arity at <= 2."
           (dolist (pp (anti-unify-terms (first a) (first b)))
             (setf (gethash (car pp) pats) (cdr pp))))))))
 
+(defun non-int-carrier-p (tp)
+  (cond ((eq tp :int) nil)
+        ((atom tp) t)
+        ((eq :gf (first tp)) t)
+        (t (some #'non-int-carrier-p (rest tp)))))
+
+(defun normalize-au-carrier-term (tm)
+  "Project polymorphic carrier types of TM (e.g. (:SEQ :BOOL), (:GF P)) onto canonical :INT via HM
+inference so cross-type solutions bucket together and anti-unify into one polymorphic entry (IRAE.md §10.3 #3)."
+  (let* ((fvs (and (eq :app (term-kind tm)) (term-variables tm)))
+         (orig (mapcar #'term-type fvs)))
+    (if (or (null fvs) (not (some #'non-int-carrier-p (cons (term-type tm) orig))))
+        tm
+        (multiple-value-bind (ptypes pret) (infer-principal-from-term tm fvs orig (term-type tm))
+          (let ((tvs (type-variables (cons pret ptypes))))
+            (if (null tvs)
+                tm
+                (handler-case
+                    (let* ((*rigid-type-vars* tvs)
+                           (schem (parse-term (term->sexp tm)
+                                              (mapcar (lambda (v tp) (cons (term-head v) tp)) fvs ptypes)
+                                              pret)))
+                      (instantiate-term-types schem (mapcar (lambda (tv) (cons tv (default-vocab-type tv))) tvs)))
+                  (error () tm))))))))
+
+(defun normalize-pool-item (it)
+  (let* ((raw (first it))
+         (tm (if (eq :app (term-kind raw)) (normalize-au-carrier-term raw) raw)))
+    (if (eq tm raw) it (list tm (place-specs-of-anon tm) (third it)))))
+
 (defun extract-au-items (pool min-au-tasks)
   "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
-returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS tasks (§4.3 Stage 2)."
-  (let ((buckets (make-hash-table :test 'equal)) (pats (make-hash-table :test 'eq)) (out '()))
-    (dolist (it pool)
-      (let ((tm (first it)))
+projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cleanly (IRAE.md §10.3 #3)."
+  (let ((buckets (make-hash-table :test 'equal)) (pats (make-hash-table :test 'eq))
+        (norm-pool (mapcar #'normalize-pool-item pool)) (out '()))
+    (dolist (nit norm-pool)
+      (let ((tm (first nit)))
         (if (eq :app (term-kind tm))
-            (push it (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))))
+            (push nit (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))))
     (maphash (lambda (k items) (declare (ignore k)) (record-au-bucket-pairs items pats)) buckets)
     (maphash (lambda (pat places)
                (let ((rids (remove-duplicates
@@ -430,7 +461,7 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
                                     (remove-if-not (lambda (it)
                                                      (and (equal (term-type pat) (term-type (first it)))
                                                           (pattern-matches-term-p pat (first it))))
-                                                   pool)))))
+                                                   norm-pool)))))
                  (when (>= (length rids) min-au-tasks)
                    (dolist (rid rids) (push (list pat places rid) out)))))
              pats)
@@ -595,7 +626,8 @@ higher-order (:FN ...) abstractions directly as *LIBRARY* ENTRY structs
                 for ar = (length (opdef-args def))
                 when (in-scope-p def) when (<= 1 ar 2)
                   do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
-        (let* ((all-shared (append shared (extract-au-items au-pool (max min-tasks au-min-tasks))))
+        (let* ((all-shared (append (mapcar #'normalize-pool-item shared)
+                                   (extract-au-items au-pool (max min-tasks au-min-tasks))))
                (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
                                               min-tasks max-entries "REF_" seen-sexps))
                (hofs (if (plusp max-hof)

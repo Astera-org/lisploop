@@ -76,12 +76,10 @@ the name of a primitive, once solved, cost every later use of the primitive one 
                  (operator-names)))
 
 (defun universal-return-names ()
-  "Operator names in scope with an unconstrained type-variable return, unifying with every TYPE
-(used by LEAST-BITS as a universal lower bound across subterm types; IRAE.md §10.2)."
+  "Operator names in scope with an unconstrained :ANY type-variable return, unifying with every TYPE
+(used by LEAST-BITS as a universal lower bound across subterm types; IRAE.md §10.2-§10.3)."
   (remove-if-not (lambda (name)
-                   (some (lambda (d)
-                           (let ((r (opdef-res d)))
-                             (and (type-variable-p r) (not (numeric-type-variable-p r)))))
+                   (some (lambda (d) (eq :any (type-variable-sort (opdef-res d))))
                          (overloads-in-scope name)))
                  (operator-names)))
 

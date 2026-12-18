@@ -33,21 +33,23 @@
     names))
 
 (defun attest (grade method &rest terms)
-  "A certificate of GRADE for the statement made of TERMS, under the definitions now in force."
-  (make-certificate
-   :grade grade :method method :statement terms
-   :definitions (remove-duplicates (mapcan #'term-definitions (copy-list terms)))
-   :dependencies (loop for name in (remove-duplicates (mapcan #'term-operators (copy-list terms)))
-                       collect (cons name (definition-version name)))))
+  "A certificate of GRADE for the statement made of TERMS, under the semantic digests now in force (IRAE.md §10.4 #1)."
+  (let* ((defs (remove-duplicates (mapcan #'term-definitions (copy-list terms)) :test #'eq))
+         (names (remove-duplicates (append (mapcan #'term-operators (copy-list terms))
+                                           (mapcar #'opdef-name defs))
+                                   :test #'eq :from-end t)))
+    (make-certificate
+     :grade grade :method method :statement terms :definitions defs
+     :dependencies (loop for name in names collect (cons name (name-semantic-digest name))))))
 
 (defun certificate-current-p (certificate)
-  "True while every operator the statement uses still has the definition it was checked under,
-and so does every definition those were compiled over: a version counts the definitions of a
-name, and says nothing when a function that the name calls is defined again."
+  "True while every operator in CERTIFICATE's transitive closure still has its attested semantic digest
+and (when live definitions were attached in RAM) every attached OPDEF remains current (IRAE.md §10.4 #1)."
   (and certificate
        (every #'current-definition-p (certificate-definitions certificate))
-       (loop for (name . version) in (certificate-dependencies certificate)
-             always (eql version (definition-version name)))))
+       (loop for (name . digest) in (certificate-dependencies certificate)
+             always (and (plusp (name-semantic-digest name))
+                         (eql digest (name-semantic-digest name))))))
 
 (defun licenses-elimination-p (certificate)
   "True when the certificate may be used to rule an alternative out for all inputs: it is
@@ -94,4 +96,76 @@ a certificate when it holds."
           (t (setf (law-grade law) :refuted (law-certificate law) nil)))
     (values verdict counterexample)))
 
-(register-stage0-functor-laws)
+(defun reintern-cert (cert)
+  (when cert
+    (let ((c (copy-certificate cert)))
+      (setf (certificate-statement c) (mapcar #'reintern-term (certificate-statement c)))
+      c)))
+
+(defun reintern-solver (s)
+  (when s
+    (let ((c (copy-solver s)))
+      (setf (solver-term c) (reintern-term (solver-term c))
+            (solver-unknown c) (reintern-term (solver-unknown c))
+            (solver-result c) (reintern-term (solver-result c))
+            (solver-answer c) (reintern-term (solver-answer c))
+            (solver-reading c) (reintern-term (solver-reading c))
+            (solver-guard c) (reintern-term (solver-guard c))
+            (solver-unique-guard c) (reintern-term (solver-unique-guard c))
+            (solver-certificate c) (reintern-cert (solver-certificate c)))
+      c)))
+
+(defun reintern-instance-value (x)
+  (cond ((null x) nil)
+        ((term-p x) (reintern-term x))
+        ((solver-p x) (reintern-solver x))
+        ((qsolver-p x)
+         (let ((q (copy-qsolver x)))
+           (setf (qsolver-answer q) (reintern-term (qsolver-answer q))
+                 (qsolver-solver q) (reintern-solver (qsolver-solver q)))
+           q))
+        ((dual-chart-p x)
+         (let ((d (copy-dual-chart x)))
+           (setf (dual-chart-psi d) (reintern-term (dual-chart-psi d)))
+           d))
+        ((op-fiber-p x)
+         (let ((f (copy-op-fiber x)))
+           (setf (op-fiber-unknown f) (reintern-term (op-fiber-unknown f))
+                 (op-fiber-knowns f) (mapcar #'reintern-term (op-fiber-knowns f))
+                 (op-fiber-result f) (reintern-term (op-fiber-result f))
+                 (op-fiber-cand-terms f) (mapcar #'reintern-term (op-fiber-cand-terms f))
+                 (op-fiber-solvers f) (mapcar #'reintern-solver (op-fiber-solvers f)))
+           f))
+        ((consp x) (cons (reintern-instance-value (car x)) (reintern-instance-value (cdr x))))
+        (t x)))
+
+(defun reintern-law (law memo)
+  (or (gethash law memo)
+      (let ((nl (make-law (reintern-term (law-lhs law))
+                          (reintern-term (law-rhs law))
+                          (law-grade law)
+                          (reintern-term (law-guard law)))))
+        (setf (law-certificate nl) (reintern-cert (law-certificate law))
+              (gethash law memo) nl))))
+
+(defun reintern-kernel-tables (fresh)
+  "Re-intern all parent-kernel TERM pointers inside FRESH's copied :INSTANCES and SIMP-RULES tables (IRAE.md §10.1 #1)."
+  (let ((*kernel* fresh) (law-memo (make-hash-table :test 'eq)))
+    (maphash (lambda (k row)
+               (let ((nr (copy-instance-row row)))
+                 (setf (instance-row-data nr) (reintern-instance-value (instance-row-data row))
+                       (gethash k (kernel-instances fresh)) nr)))
+             (kernel-instances fresh))
+    (maphash (lambda (k rules)
+               (setf (gethash k (kernel-simp-rules fresh))
+                     (mapcar (lambda (r)
+                               (let* ((nl (reintern-law (rewrite-rule-law r) law-memo))
+                                      (l-p (eq (rewrite-rule-from r) (law-lhs (rewrite-rule-law r)))))
+                                 (rewrite-rule nl
+                                               (if l-p (law-lhs nl) (law-rhs nl))
+                                               (if l-p (law-rhs nl) (law-lhs nl))
+                                               (law-guard nl))))
+                             rules)))
+             (kernel-simp-rules fresh))))
+
+(setf *reintern-kernel-hook* #'reintern-kernel-tables)

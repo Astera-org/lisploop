@@ -56,17 +56,22 @@ of TERM that reads UNKNOWN and its other variables for parts that do not. Where 
 answer gives what that part must equal, and the same question is asked of the part. No guard is
 evaluated here: the caller checks the term that comes back against the rows."
   (when (eq term unknown) (return-from solve-for result))
-  (loop for solver in solvers
-        for bindings = (match-pattern (solver-term solver) term nil)
-        for inner = (unless (eq bindings :fail) (cdr (assoc (solver-unknown solver) bindings)))
+  (loop for raw in solvers
+        for (bindings tbindings) = (multiple-value-list (match-pattern (solver-term raw) term nil t))
+        for solver = (unless (eq bindings :fail) (specialize-solver-types raw tbindings))
+        for inner = (and solver (cdr (assoc (solver-unknown raw) bindings)))
         when inner when (member unknown (term-variables inner))
-        when (every (lambda (vp) (or (eq (car vp) (solver-unknown solver))
+        when (every (lambda (vp) (or (eq (car vp) (solver-unknown raw))
                                      (not (member unknown (term-variables (cdr vp))))))
                     bindings)
-          do (let ((solved (solve-for inner unknown
-                                      (substitute-term (solver-answer solver)
-                                                       (acons (solver-result solver) result bindings))
-                                      solvers)))
+          do (let* ((ibind (if tbindings
+                               (mapcar (lambda (vp) (cons (instantiate-term-types (car vp) tbindings) (cdr vp)))
+                                       bindings)
+                               bindings))
+                    (solved (solve-for inner unknown
+                                       (substitute-term (solver-answer solver)
+                                                        (acons (solver-result solver) result ibind))
+                                       solvers)))
                (if solved (return solved)))))
 
 (defun collect-law-solvables (solvers target-type)
@@ -74,7 +79,8 @@ evaluated here: the caller checks the term that comes back against the rows."
     (loop for solver in solvers for term = (solver-term solver)
           when (>= (solver-share solver) 9/10)
           unless (position :var (term-args term) :key #'term-kind :test-not #'eq) do
-            (if (equal (term-type (solver-unknown solver)) target-type) (setf any-on-y t))
+            (unless (eq :fail (match-type (term-type (solver-unknown solver)) target-type nil))
+              (setf any-on-y t))
             (pushnew (cons (op-name (term-head term))
                            (position (solver-unknown solver) (term-args term)))
                      solvable :test #'equal))

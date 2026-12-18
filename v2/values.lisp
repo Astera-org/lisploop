@@ -128,6 +128,25 @@ vectors, by identity, so two closures of one term over equal sequences would dif
   "Exact equality of two columns. Every hash hit is confirmed with this."
   (and (= (length a) (length b)) (every #'cell= a b)))
 
+(defun sexp-digest (x)
+  "Cross-process deterministic 36-bit FNV-style structural digest over plain Lisp data (IRAE.md §10.4 #1)."
+  (typecase x
+    (null #x10000001)
+    ((eql t) #x10000002)
+    (symbol (hash-mix #x20000003 (logand (sxhash (symbol-name x)) +hash-mask+)))
+    (integer (hash-mix #x30000005 (logand x +hash-mask+)))
+    (string (hash-mix #x40000007 (logand (sxhash x) +hash-mask+)))
+    (simple-vector
+     (let ((h (hash-mix +hash-seed+ (length x))))
+       (loop for e across x do (setf h (hash-mix h (sexp-digest e))))
+       h))
+    (cons
+     (let ((h #x5000000B))
+       (loop for cur = x then (cdr cur) while (consp cur)
+             do (setf h (hash-mix h (sexp-digest (car cur))))
+             finally (return (if cur (hash-mix h (sexp-digest cur)) h)))))
+    (t (hash-mix #x6000000D (cell-hash x)))))
+
 ;;; --- types ---
 
 (defun gf (p) (list :gf p))
@@ -135,22 +154,50 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 (defun fn-type (args res) (list :fn args res))
 (defun term-of (type) (list :term type))
 (defun row-of (space) (list :row space))
+(defun fiber-of (type) (list :fiber type))
 
 (defun type-kind (type) (if (consp type) (first type) type))
 (defun gf-type-p (type) (and (consp type) (eq :gf (first type))))
 (defun seq-type-p (type) (and (consp type) (eq :seq (first type))))
 (defun fn-type-p (type) (and (consp type) (eq :fn (first type))))
+(defun fiber-type-p (type) (and (consp type) (eq :fiber (first type))))
 (defun numeric-type-p (type) (or (eq type :int) (gf-type-p type)))
 
 (defun type-variable-p (x)
   (and (symbolp x) (plusp (length (symbol-name x))) (char= #\? (char (symbol-name x) 0))))
 
+(defun type-variable-sort (x)
+  "Constraint sort (:ANY, :EQ, :ORD, :RING, :FIELD, or :SPACE) of type variable X, or NIL (IRAE.md §10.3)."
+  (when (type-variable-p x)
+    (let* ((s (symbol-name x)) (n (length s)))
+      (if (or (< n 2) (and (> n 2) (not (every #'digit-char-p (subseq s 2)))))
+          :any
+          (case (char-upcase (char s 1))
+            (#\N :ring) (#\E :eq) (#\O :ord) (#\F :field) (#\S :space) (t :any))))))
+
 (defun numeric-type-variable-p (x)
-  "True for ?N, ?N0, ?N1, ...: type variables constrained to numeric types (:INT and (:GF P))."
-  (and (type-variable-p x)
-       (let ((s (symbol-name x)))
-         (and (>= (length s) 2) (char-equal #\N (char s 1))
-              (every #'digit-char-p (subseq s 2))))))
+  "True for ?N/#\N (:RING) and ?F/#\F (:FIELD) numeric type variables."
+  (and (member (type-variable-sort x) '(:ring :field)) t))
+
+(defun eq-type-p (type)
+  (let ((sv (type-variable-sort type)))
+    (if sv
+        (not (member sv '(:any :space)))
+        (case (type-kind type)
+          ((:int :bool :gf :row :term) t)
+          ((:seq :tuple) (every #'eq-type-p (rest type)))))))
+
+(defun type-satisfies-sort-p (type sort)
+  "True when TYPE (ground or schematic) inhabits constraint SORT in the 5-sort lattice (IRAE.md §10.3)."
+  (declare (notinline space-p))
+  (let ((sv (type-variable-sort type)))
+    (ecase sort
+      (:any (not (space-p type)))
+      (:space (or (space-p type) (eq sv :space)))
+      (:field (or (gf-type-p type) (eq sv :field)))
+      (:ring (or (numeric-type-p type) (member sv '(:ring :field))))
+      (:ord (or (eq type :int) (eq sv :ord)))
+      (:eq (and (not (space-p type)) (eq-type-p type))))))
 
 (defun type-variables (patterns)
   "The type variables of PATTERNS, each once, in order of first appearance."
@@ -164,7 +211,11 @@ vectors, by identity, so two closures of one term over equal sequences would dif
   (null (type-variables pattern)))
 
 (defun default-vocab-type (pattern)
-  (cond ((type-variable-p pattern) :int)
+  (cond ((type-variable-p pattern)
+         (case (type-variable-sort pattern)
+           (:field (gf 5))
+           (:space pattern)
+           (t :int)))
         ((atom pattern) pattern)
         (t (mapcar #'default-vocab-type pattern))))
 
@@ -183,18 +234,16 @@ vectors, by identity, so two closures of one term over equal sequences would dif
       (t next))))
 
 (defun match-type (pattern type bindings)
-  "Match the type PATTERN, which may contain type variables such as ?A, against TYPE.
-Returns the extended bindings, or :FAIL. ?N, ?N0, ... match only numeric types or numeric type variables."
+  "Match PATTERN (possibly containing sorted type variables ?A, ?E, ?O, ?N, ?F, ?S) against TYPE,
+returning extended BINDINGS or :FAIL (IRAE.md §10.3)."
   (when (eq bindings :fail) (return-from match-type :fail))
   (when (type-variable-p pattern)
     (let ((bound (assoc pattern bindings)))
       (return-from match-type
         (cond (bound (if (equal (cdr bound) type) bindings :fail))
-              ((and (numeric-type-variable-p pattern)
-                    (not (or (numeric-type-p type) (numeric-type-variable-p type))))
-               :fail)
+              ((not (type-satisfies-sort-p type (type-variable-sort pattern))) :fail)
               (t (acons pattern type bindings))))))
-  (cond ((atom pattern) (if (eq pattern type) bindings :fail))
+  (cond ((atom pattern) (if (eql pattern type) bindings :fail))
         ((or (atom type) (/= (length pattern) (length type))) :fail)
         (t (reduce (lambda (b pq) (match-type (car pq) (cdr pq) b))
                    (mapcar #'cons pattern type) :initial-value bindings))))
@@ -208,9 +257,16 @@ Returns the extended bindings, or :FAIL. ?N, ?N0, ... match only numeric types o
         ((atom pattern) pattern)
         (t (mapcar (lambda (p) (substitute-type p bindings errorp)) pattern))))
 
+(defun meta-value-of-type-p (value type)
+  (declare (notinline term-p term-type space-p space-n fiber-p fiber-type))
+  (case (type-kind type)
+    (:term (and (term-p value) (not (eq :fail (match-type (second type) (term-type value) nil)))))
+    (:fiber (and (fiber-p value) (not (eq :fail (match-type (second type) (fiber-type value) nil)))))
+    (:row (and (integerp value) (or (type-variable-p (second type))
+                                    (and (space-p (second type)) (< -1 value (space-n (second type)))))))))
+
 (defun value-of-type-p (value type)
   "True when VALUE is a well-formed value of TYPE. Used at the boundary, where rows come in."
-  (declare (notinline term-p term-type space-n))   ; TERM and SPACE are defined after this file
   (case (type-kind type)
     (:int (integerp value))
     (:bool (typep value 'boolean))
@@ -220,6 +276,5 @@ Returns the extended bindings, or :FAIL. ?N, ?N0, ... match only numeric types o
     (:tuple (and (listp value) (= (length value) (length (rest type)))
                  (every #'value-of-type-p value (rest type))))
     (:fn (and (fnval-p value) (= (fnval-arity value) (length (second type)))))
-    (:term (and (term-p value) (equal (term-type value) (second type))))
-    (:row (and (integerp value) (< -1 value (space-n (second type)))))
+    ((:term :fiber :row) (meta-value-of-type-p value type))
     (t nil)))

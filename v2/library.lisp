@@ -67,11 +67,25 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
   (let ((d (hm-deref tp)))
     (or (eq u d) (and (consp d) (not (eq :uvar (first d))) (some (lambda (p) (hm-occurs-p u p)) d)))))
 
+(defun hm-sort-rank (tv)
+  (case (type-variable-sort tv)
+    ((:ring :field) 2)
+    ((:eq :ord) 1)
+    (t 0)))
+
+(defun hm-rank-accepts-p (rank tp)
+  (ecase rank
+    (0 t)
+    (1 (eq-type-p tp))
+    (2 (numeric-type-p tp))))
+
 (defun hm-bind (u b)
-  (when (and (not (hm-occurs-p u b))
-             (or (not (second u)) (numeric-type-p b)
-                 (and (consp b) (eq :uvar (first b)) (setf (second b) t))))
-    (setf (third u) b) t))
+  (when (not (hm-occurs-p u b))
+    (let ((ru (second u)))
+      (cond ((and (consp b) (eq :uvar (first b)))
+             (setf (second b) (max ru (second b)) (third u) b) t)
+            ((hm-rank-accepts-p ru b)
+             (setf (third u) b) t)))))
 
 (defun hm-unify (t1 t2)
   (let ((a (hm-deref t1)) (b (hm-deref t2)))
@@ -83,8 +97,8 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
 
 (defun hm-skel (tp &optional const-p)
   (case (type-kind tp)
-    (:bool (if const-p :bool (list :uvar nil nil)))
-    ((:int :gf) (list :uvar const-p nil))
+    (:bool (if const-p :bool (list :uvar 0 nil)))
+    ((:int :gf) (list :uvar (if const-p 2 0) nil))
     (:row tp)
     (t (if (atom tp) tp (mapcar (lambda (p) (hm-skel p const-p)) tp)))))
 
@@ -92,17 +106,24 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
   (ecase (term-kind tm)
     ((:var :hole) (or (gethash tm vtypes) (setf (gethash tm vtypes) (hm-skel (term-type tm)))))
     (:const (if (and (seq-type-p (term-type tm)) (zerop (length (term-head tm))))
-                (seq-of (list :uvar nil nil))
+                (seq-of (list :uvar 0 nil))
                 (hm-skel (term-type tm) t)))
     (:lam (fn-type (mapcar (lambda (v) (hm-infer-term v vtypes ok-box)) (term-head tm))
                    (hm-infer-term (term-body tm) vtypes ok-box)))
     (:app (let* ((def (op-def (term-head tm)))
-                 (ren (mapcar (lambda (v) (cons v (list :uvar (numeric-type-variable-p v) nil)))
+                 (ren (mapcar (lambda (v) (cons v (list :uvar (hm-sort-rank v) nil)))
                               (type-variables (cons (opdef-res def) (opdef-args def))))))
             (mapc (lambda (a pat)
                     (unless (hm-unify pat (hm-infer-term a vtypes ok-box)) (setf (car ok-box) nil)))
                   (term-args tm) (substitute-type (opdef-args def) ren))
             (substitute-type (opdef-res def) ren)))))
+
+(defun hm-fresh-tvar (rank counters)
+  (let ((idx (incf (svref counters rank))))
+    (ecase rank
+      (2 (or (nth idx '(?n ?n1 ?n2 ?n3)) (intern (format nil "?N~d" idx) '#:lisploop2)))
+      (1 (or (nth idx '(?e ?e1 ?e2 ?e3)) (intern (format nil "?E~d" idx) '#:lisploop2)))
+      (0 (or (nth idx '(?a ?b ?c ?d)) (intern (format nil "?A~d" idx) '#:lisploop2))))))
 
 (defun hm-reify (tp orig next-fn)
   (let ((d (hm-deref tp)))
@@ -113,17 +134,15 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
            (mapcar (lambda (p o) (hm-reify p o nil)) d orig)))))
 
 (defun infer-principal-from-term (base-prog param-vars orig-types orig-ret)
-  (let* ((vtypes (make-hash-table :test 'eq)) (ok-box (list t)) (na -1) (nn -1)
+  (let* ((vtypes (make-hash-table :test 'eq)) (ok-box (list t)) (counters (vector -1 -1 -1))
          (inf-ret (hm-infer-term base-prog vtypes ok-box))
-         (next-fn (lambda (num-p)
-                    (if num-p
-                        (or (nth (incf nn) '(?n ?n1 ?n2 ?n3)) (intern (format nil "?N~d" nn) '#:lisploop2))
-                        (or (nth (incf na) '(?a ?b ?c ?d ?e ?f)) (intern (format nil "?A~d" na) '#:lisploop2)))))
+         (next-fn (lambda (rank) (hm-fresh-tvar rank counters)))
          (types (and (car ok-box)
                      (mapcar (lambda (pv)
                                (hm-reify (or (gethash pv vtypes) (hm-skel (term-type pv))) nil next-fn))
                              param-vars)))
-         (ret (and types (plusp (+ na nn 2)) (hm-reify inf-ret orig-ret nil))))
+         (any-poly (> (+ (svref counters 0) (svref counters 1) (svref counters 2) 3) 0))
+         (ret (and types any-poly (hm-reify inf-ret orig-ret nil))))
     (if (or (null ret) (eq :fail (match-type (cons ret types) (cons orig-ret orig-types) nil)))
         (values orig-types orig-ret)
         (values types ret))))
@@ -222,59 +241,347 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                   (list copy)))
     copy))
 
-(defun save-library (path entries)
-  "Write ENTRIES to the file at PATH, replacing it."
-  (with-open-file (out path :direction :output :if-exists :supersede)
-    (let ((*package* (find-package '#:lisploop2)) (*print-case* :downcase) (*print-pretty* nil))
-      (format out ";;; A library written by the kernel: one entry to a form, oldest first.~%")
-      (dolist (e entries)
-        (format out "~s~%"
-                (append (list :name (entry-name e) :params (entry-params e) :returns (entry-returns e)
-                              :program (entry-program e) :origin (entry-origin e)
-                              :work (entry-work e) :evidence (entry-evidence e) :note (entry-note e))
-                        (and (entry-guard e) (list :guard (entry-guard e))))))))
+;;; --- Unified Polymorphically Typed Store Serialization (IRAE.md §10.4 Phase 3) ---
+;;;
+;;; Both prelude.sexp and library.sexp share one reader-safe (*READ-EVAL* = NIL) typed record stream
+;;; dispatching on :KIND (:BUILTIN, :PRELUDE-HOF, :ENTRY, :LAW, :INSTANCE, :TRIAL, :MOTIF, :VOCAB,
+;;; :META; untagged legacy plists default to :ENTRY). All terms and runtime cells serialize as pure
+;;; typed sexps with zero raw kernel TERM or SPACE pointers on disk.
+
+(defun store-cell->sexp (x)
+  (cond ((or (null x) (eq x t) (numberp x) (stringp x)) x)
+        ((symbolp x) (list :sym x))
+        ((fault-p x) (list :fault (fault-op x) (mapcar #'store-cell->sexp (fault-args x))))
+        ((fuel-out-p x) '(:fuel-out))
+        ((none-p x) '(:none))
+        ((simple-vector-p x) (cons :vec (map 'list #'store-cell->sexp x)))
+        ((consp x) (list :cons (store-cell->sexp (car x)) (store-cell->sexp (cdr x))))
+        (t (error "Cannot serialize store cell ~s" x))))
+
+(defun sexp->store-cell (s)
+  (if (not (consp s))
+      s
+      (case (first s)
+        (:sym (second s))
+        (:fault (make-fault (second s) (mapcar #'sexp->store-cell (third s))))
+        (:fuel-out *fuel-out*)
+        (:none *none*)
+        (:vec (coerce (mapcar #'sexp->store-cell (rest s)) 'simple-vector))
+        (:cons (cons (sexp->store-cell (second s)) (sexp->store-cell (third s))))
+        (t s))))
+
+(defun store-term->sexp (tm)
+  (when tm
+    (list :tm (term-type tm)
+          (mapcar (lambda (v) (list (term-head v) (term-type v))) (term-variables tm))
+          (mapcar (lambda (h) (list (term-head h) (term-type h))) (term-holes tm))
+          (term->sexp tm))))
+
+(defun sexp->store-term (spec)
+  (when spec
+    (destructuring-bind (tag tp vars holes sx) spec
+      (declare (ignore tag))
+      (let* ((all (append vars holes))
+             (*rigid-type-vars* (type-variables (cons tp (mapcar #'second all))))
+             (parsed (parse-term sx (mapcar (lambda (vt) (cons (first vt) (second vt))) all) tp)))
+        (if (null holes)
+            parsed
+            (substitute-term parsed
+                             (mapcar (lambda (ht) (cons (var (first ht) (second ht))
+                                                        (hole (first ht) (second ht))))
+                                     holes)))))))
+
+(defun store-cert->sexp (c)
+  (when c
+    (list :grade (certificate-grade c) :method (certificate-method c)
+          :statement (mapcar #'store-term->sexp (certificate-statement c))
+          :deps (certificate-dependencies c))))
+
+(defun sexp->store-cert (s)
+  (when s
+    (make-certificate :grade (getf s :grade) :method (getf s :method)
+                      :statement (mapcar #'sexp->store-term (getf s :statement))
+                      :dependencies (getf s :deps) :definitions '())))
+
+(defun store-solver->sexp (s)
+  (when s
+    (list :term (store-term->sexp (solver-term s)) :unknown (store-term->sexp (solver-unknown s))
+          :result (store-term->sexp (solver-result s)) :share (solver-share s)
+          :answer (store-term->sexp (solver-answer s)) :reading (store-term->sexp (solver-reading s))
+          :guard (store-term->sexp (solver-guard s)) :uguard (store-term->sexp (solver-unique-guard s))
+          :grade (solver-grade s) :cert (store-cert->sexp (solver-certificate s))
+          :rows (solver-rows s) :work (solver-work s) :cands (solver-candidates s))))
+
+(defun sexp->store-solver (s)
+  (when s
+    (make-solver :term (sexp->store-term (getf s :term)) :unknown (sexp->store-term (getf s :unknown))
+                 :result (sexp->store-term (getf s :result)) :share (getf s :share)
+                 :answer (sexp->store-term (getf s :answer)) :reading (sexp->store-term (getf s :reading))
+                 :guard (sexp->store-term (getf s :guard)) :unique-guard (sexp->store-term (getf s :uguard))
+                 :grade (getf s :grade) :certificate (sexp->store-cert (getf s :cert))
+                 :rows (getf s :rows) :work (getf s :work) :candidates (getf s :cands))))
+
+(defun store-op-fiber->sexp (f)
+  (list :op-fiber :op (op-fiber-op f) :args (op-fiber-arg-types f) :res (op-fiber-res-type f)
+        :pos (op-fiber-pos f) :u (store-term->sexp (op-fiber-unknown f))
+        :ks (mapcar #'store-term->sexp (op-fiber-knowns f)) :r (store-term->sexp (op-fiber-result f))
+        :cands (mapcar #'store-term->sexp (op-fiber-cand-terms f))
+        :sols (mapcar #'store-solver->sexp (op-fiber-solvers f))
+        :nneg (op-fiber-nonneg-out-p f) :orig (op-fiber-origin-elems-p f)
+        :edef (store-cell->sexp (op-fiber-empty-default f)) :grade (op-fiber-grade f)))
+
+(defun sexp->store-op-fiber (s)
+  (let ((pl (rest s)))
+    (make-op-fiber :op (getf pl :op) :arg-types (getf pl :args) :res-type (getf pl :res)
+                   :pos (getf pl :pos) :unknown (sexp->store-term (getf pl :u))
+                   :knowns (mapcar #'sexp->store-term (getf pl :ks))
+                   :result (sexp->store-term (getf pl :r))
+                   :cand-terms (mapcar #'sexp->store-term (getf pl :cands))
+                   :solvers (mapcar #'sexp->store-solver (getf pl :sols))
+                   :nonneg-out-p (getf pl :nneg) :origin-elems-p (getf pl :orig)
+                   :empty-default (sexp->store-cell (getf pl :edef)) :grade (getf pl :grade))))
+
+(defun store-data->sexp (x)
+  (cond ((null x) nil)
+        ((term-p x) (cons :term-val (store-term->sexp x)))
+        ((solver-p x) (cons :solver (store-solver->sexp x)))
+        ((qsolver-p x)
+         (list :qsolver :kind (qsolver-kind x) :op (qsolver-op x) :args (qsolver-arg-types x)
+               :res (qsolver-res-type x) :pos (qsolver-pos x)
+               :ans (store-term->sexp (qsolver-answer x)) :sol (store-solver->sexp (qsolver-solver x))))
+        ((dual-chart-p x)
+         (list :dual-chart :phi (dual-chart-phi x) :psi (store-term->sexp (dual-chart-psi x))
+               :type (dual-chart-type x)))
+        ((op-fiber-p x) (store-op-fiber->sexp x))
+        ((and (consp x) (eq :term (car x)) (term-p (second x)))
+         (list* :hom :term (store-term->sexp (second x)) (cddr x)))
+        ((consp x) (list :pair (store-data->sexp (car x)) (store-data->sexp (cdr x))))
+        (t (list :cell (store-cell->sexp x)))))
+
+(defun sexp->store-data (s)
+  (when s
+    (ecase (first s)
+      (:term-val (sexp->store-term (rest s)))
+      (:solver (sexp->store-solver (rest s)))
+      (:qsolver (let ((pl (rest s)))
+                  (make-qsolver :kind (getf pl :kind) :op (getf pl :op) :arg-types (getf pl :args)
+                                :res-type (getf pl :res) :pos (getf pl :pos)
+                                :answer (sexp->store-term (getf pl :ans))
+                                :solver (sexp->store-solver (getf pl :sol)))))
+      (:dual-chart (let ((pl (rest s)))
+                     (make-dual-chart :phi (getf pl :phi) :psi (sexp->store-term (getf pl :psi))
+                                      :type (getf pl :type))))
+      (:op-fiber (sexp->store-op-fiber s))
+      (:hom (let ((pl (rest s))) (list* :term (sexp->store-term (getf pl :term)) (cddr pl))))
+      (:pair (cons (sexp->store-data (second s)) (sexp->store-data (third s))))
+      (:cell (sexp->store-cell (second s))))))
+
+(defun entry->store-form (e &optional (kind :entry))
+  (if (member kind '(:builtin :prelude-hof))
+      (list :kind kind :name (entry-name e) :params (entry-params e)
+            :returns (entry-returns e) :program (entry-program e))
+      (append (list :kind :entry :name (entry-name e) :params (entry-params e) :returns (entry-returns e)
+                    :program (entry-program e) :origin (entry-origin e)
+                    :work (entry-work e) :evidence (entry-evidence e) :note (entry-note e))
+              (and (entry-seed-types e) (list :seed-types (entry-seed-types e)))
+              (and (entry-guard e) (list :guard (entry-guard e))))))
+
+(defun collect-store-laws (kernel)
+  (let ((laws '()))
+    (maphash (lambda (k rules)
+               (declare (ignore k))
+               (dolist (r rules)
+                 (let ((l (rewrite-rule-law r)))
+                   (when (current-law-p l) (pushnew l laws :test #'eq)))))
+             (kernel-simp-rules kernel))
+    (sort laws #'canonical-cell< :key (lambda (l) (list (term->sexp (law-lhs l)) (term->sexp (law-rhs l)))))))
+
+(defun collect-store-instances (kernel)
+  (let ((rows '()))
+    (maphash (lambda (k row) (declare (ignore k)) (when (instance-current-p row) (push row rows)))
+             (kernel-instances kernel))
+    (sort rows #'canonical-cell<
+          :key (lambda (r) (list (instance-row-trait r) (instance-row-name r) (instance-row-sig r))))))
+
+(defun law->store-form (l)
+  (list :kind :law :type (term-type (law-lhs l))
+        :lhs (store-term->sexp (law-lhs l)) :rhs (store-term->sexp (law-rhs l))
+        :guard (store-term->sexp (law-guard l)) :grade (law-grade l)
+        :cert (store-cert->sexp (law-certificate l))))
+
+(defun instance->store-form (r)
+  (list :kind :instance :trait (instance-row-trait r) :name (instance-row-name r)
+        :sig (instance-row-sig r) :grade (instance-row-grade r) :deps (instance-row-deps r)
+        :scope-digest (instance-row-scope-digest r) :trial-id (store-cell->sexp (instance-row-trial-id r))
+        :data (store-data->sexp (instance-row-data r))))
+
+(defun trial->store-form (tr)
+  (list :kind :trial :id (trial-record-id tr) :target (store-cell->sexp (trial-record-target tr))
+        :rows (trial-record-rows tr) :leaves (store-cell->sexp (trial-record-leaves tr))
+        :outcomes (store-cell->sexp (trial-record-outcomes tr))
+        :fault-codes (store-cell->sexp (trial-record-fault-codes tr))
+        :spent (trial-record-total-spent tr) :defined (trial-record-defined tr)))
+
+(defun motif->store-form (m)
+  (list :kind :motif :wl-sig (store-cell->sexp (conflict-motif-wl-sig m))
+        :n (space-n (conflict-motif-space m)) :n-rows (conflict-motif-n-rows m)
+        :init (store-cell->sexp (conflict-motif-init m))
+        :rels (store-cell->sexp (conflict-motif-rels m))))
+
+(defun vocab->store-form (voc)
+  (when (and voc (vocabulary-words voc))
+    (list :kind :vocab :library (vocabulary-library voc)
+          :words (loop for w in (vocabulary-words voc)
+                       collect (list :seq (store-term->sexp (word-seq-term w))
+                                     :int (store-term->sexp (word-int-term w)))))))
+
+(defun meta->store-form (kernel)
+  (when (plusp (hash-table-count (kernel-route-policy kernel)))
+    (let ((pairs '()))
+      (maphash (lambda (k v) (push (cons k v) pairs)) (kernel-route-policy kernel))
+      (list :kind :meta :policy (store-cell->sexp (sort pairs #'canonical-cell< :key #'car))))))
+
+(defun push-store-extras (forms kernel laws instances motifs vocab meta)
+  (when laws
+    (dolist (l (collect-store-laws kernel)) (push (law->store-form l) forms)))
+  (when instances
+    (dolist (r (collect-store-instances kernel)) (push (instance->store-form r) forms)))
+  (when motifs
+    (dolist (m (reverse (kernel-conflict-motifs kernel))) (push (motif->store-form m) forms)))
+  (let ((vf (and vocab *vocabulary* (vocab->store-form *vocabulary*)))
+        (mf (and meta (meta->store-form kernel))))
+    (if vf (push vf forms))
+    (if mf (push mf forms)))
+  (nreverse forms))
+
+(defun collect-store-forms (&key builtins prelude-hofs entries (kernel *kernel*)
+                              laws instances trials motifs vocab meta)
+  "Assemble canonical typed store sexp forms in dependency order (IRAE.md §10.4)."
+  (let ((forms '()))
+    (dolist (e builtins) (push (entry->store-form e :builtin) forms))
+    (dolist (e prelude-hofs) (push (entry->store-form e :prelude-hof) forms))
+    (dolist (e entries) (push (entry->store-form e :entry) forms))
+    (when trials
+      (loop for tr across (kernel-trials kernel) do (push (trial->store-form tr) forms)))
+    (push-store-extras forms kernel laws instances motifs vocab meta)))
+
+(defun save-store (path &key builtins prelude-hofs (entries :auto) (kernel *kernel*)
+                          (laws t) (instances t) (trials t) (motifs t) (vocab t) (meta t) header)
+  "Persist a unified polymorphically typed store packet to PATH (IRAE.md §10.4)."
+  (let* ((*kernel* kernel)
+         (ent-list (if (eq entries :auto)
+                       (loop for nm in *library*
+                             for e = (gethash nm (kernel-library-entries kernel))
+                             when e collect e)
+                       entries))
+         (forms (collect-store-forms :builtins builtins :prelude-hofs prelude-hofs :entries ent-list
+                                     :kernel kernel :laws laws :instances instances :trials trials
+                                     :motifs motifs :vocab vocab :meta meta)))
+    (with-open-file (out path :direction :output :if-exists :supersede)
+      (let ((*package* (find-package '#:lisploop2)) (*print-case* :downcase) (*print-pretty* nil))
+        (format out "~a~%" (or header ";;; Unified polymorphically typed store written by the kernel (IRAE.md §10.4)."))
+        (dolist (f forms) (format out "~s~%" f))))
+    (length forms)))
+
+(defun load-store-law (form)
+  (let ((l (make-law (sexp->store-term (getf form :lhs)) (sexp->store-term (getf form :rhs))
+                     (getf form :grade) (sexp->store-term (getf form :guard)))))
+    (setf (law-certificate l) (sexp->store-cert (getf form :cert)))
+    (when (current-law-p l)
+      (let ((table (kernel-simp-rules *kernel*)))
+        (dolist (r (law-rules l) t)
+          (let* ((from (rewrite-rule-from r))
+                 (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+            (pushnew r (gethash key table) :test #'equalp)))))))
+
+(defun load-store-instance (form)
+  (let* ((deps (getf form :deps))
+         (ok (loop for (nm . dig) in deps
+                   always (and (plusp (name-semantic-digest nm)) (eql dig (name-semantic-digest nm))))))
+    (when ok
+      (let ((data (sexp->store-data (getf form :data))))
+        (record-instance (getf form :trait) (getf form :name) (getf form :sig) data
+                         :grade (getf form :grade) :trial-id (sexp->store-cell (getf form :trial-id))
+                         :scope-digest (getf form :scope-digest) :explicit-deps deps)))))
+
+(defun load-store-trial (form)
+  (vector-push-extend
+   (make-trial-record :id (length (kernel-trials *kernel*))
+                      :target (sexp->store-cell (getf form :target))
+                      :rows (getf form :rows)
+                      :leaves (sexp->store-cell (getf form :leaves))
+                      :outcomes (sexp->store-cell (getf form :outcomes))
+                      :fault-codes (sexp->store-cell (getf form :fault-codes))
+                      :total-spent (getf form :spent) :defined (getf form :defined))
+   (kernel-trials *kernel*)))
+
+(defun load-store-motif (form)
+  (push (make-conflict-motif :wl-sig (sexp->store-cell (getf form :wl-sig))
+                             :space (make-space (getf form :n) :name :conflict-motif)
+                             :n-rows (getf form :n-rows)
+                             :init (sexp->store-cell (getf form :init))
+                             :rels (sexp->store-cell (getf form :rels)))
+        (kernel-conflict-motifs *kernel*)))
+
+(defun load-store-meta (form)
+  (dolist (kv (sexp->store-cell (getf form :policy)))
+    (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv))))
+
+(defun load-store-vocab (form)
+  (let ((lib (remove-if-not (lambda (nm) (plusp (name-semantic-digest nm))) (getf form :library))))
+    (when lib (setf *vocabulary* (build-vocabulary lib :words (max 1 (length (getf form :words))) :rows 64)))))
+
+(defun apply-store-form (form entries-box)
+  (let ((nm (getf form :name)) (ps (getf form :params))
+        (ret (getf form :returns)) (prog (getf form :program)))
+    (ecase (or (getf form :kind) :entry)
+      (:builtin
+       (define-compiled-op nm (mapcar #'first ps) (mapcar #'second ps) prog :expected ret :library nil))
+      (:prelude-hof
+       (setf (kernel-prelude-hofs *kernel*)
+             (append (remove nm (kernel-prelude-hofs *kernel*) :key #'entry-name)
+                     (list (make-entry :name nm :params ps :returns ret :program prog :origin :prelude)))))
+      (:entry
+       (let ((entry (make-entry :name nm :params ps :returns ret :program prog
+                                :origin (getf form :origin) :work (getf form :work)
+                                :evidence (getf form :evidence) :note (getf form :note)
+                                :seed-types (getf form :seed-types) :guard (getf form :guard))))
+         (define-entry entry)
+         (push entry (car entries-box))))
+      (:law (load-store-law form))
+      (:instance (load-store-instance form))
+      (:trial (load-store-trial form))
+      (:motif (load-store-motif form))
+      (:vocab (load-store-vocab form))
+      (:meta (load-store-meta form)))))
+
+(defun load-store (path &key (kernel *kernel*))
+  "Load a unified polymorphically typed store file (or legacy library.sexp) into KERNEL (IRAE.md §10.4)."
+  (let ((*kernel* kernel) (*package* (find-package '#:lisploop2)) (*read-eval* nil)
+        (entries-box (list '())) (nforms 0))
+    (with-open-file (in path)
+      (loop for form = (read in nil :eof) until (eq form :eof)
+            do (incf nforms) (apply-store-form form entries-box)))
+    (values (nreverse (car entries-box)) nforms)))
+
+(defun save-library (path entries &key include-store)
+  "Write ENTRIES (and, when INCLUDE-STORE is true, all live typed store laws/instances/trials/meta) to PATH."
+  (save-store path :entries entries :laws include-store :instances include-store
+              :trials include-store :motifs include-store :vocab include-store :meta include-store
+              :header ";;; A library written by the kernel: one entry to a form, oldest first.")
   (length entries))
 
 (defun load-library (path)
-  "Read the entries of the file at PATH, define each in order, and return them."
-  (with-open-file (in path)
-    ;; the file is data: the reader evaluates nothing in it
-    (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil))
-      (loop for form = (read in nil :eof) until (eq form :eof)
-            collect (let ((entry (make-entry :name (getf form :name) :params (getf form :params)
-                                             :returns (getf form :returns) :program (getf form :program)
-                                             :origin (getf form :origin) :work (getf form :work)
-                                             :evidence (getf form :evidence) :note (getf form :note)
-                                             :guard (getf form :guard))))
-                      (define-entry entry)
-                      entry)))))
+  "Read the entries (and any companion typed store records) of PATH, install each in order, and return entries."
+  (values (load-store path)))
 
-(defun save-stage0-prelude (path builtins hofs)
-  "Persist cold-synthesized Stage-0 built-ins and :PRELUDE HOFs to PATH as plain Lisp data."
-  (with-open-file (out path :direction :output :if-exists :supersede)
-    (let ((*package* (find-package '#:lisploop2)) (*print-case* :downcase) (*print-pretty* nil))
-      (format out ";;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp).~%")
-      (dolist (e builtins)
-        (format out "~s~%" (list :kind :builtin :name (entry-name e) :params (entry-params e)
-                                 :returns (entry-returns e) :program (entry-program e))))
-      (dolist (e hofs)
-        (format out "~s~%" (list :kind :prelude-hof :name (entry-name e) :params (entry-params e)
-                                 :returns (entry-returns e) :program (entry-program e)))))))
+(defun save-stage0-prelude (path builtins hofs &key (laws t) (instances t))
+  "Persist cold-synthesized Stage-0 built-ins, :PRELUDE HOFs, functor :LAWs, and base :INSTANCE solvers to PATH."
+  (save-store path :builtins builtins :prelude-hofs hofs :entries '()
+              :laws laws :instances instances :trials nil :motifs nil :vocab nil :meta nil
+              :header ";;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp)."))
 
 (defun load-stage0-prelude (path &optional (target-kernel *kernel*))
-  "Install cold-synthesized Stage-0 built-ins, :PRELUDE HOFs, and functor laws from PATH."
-  (let ((*kernel* target-kernel) (*package* (find-package '#:lisploop2)) (*read-eval* nil))
-    (setf (kernel-prelude-hofs target-kernel) '())
-    (with-open-file (in path)
-      (loop for form = (read in nil :eof) until (eq form :eof) do
-        (let ((nm (getf form :name)) (ps (getf form :params))
-              (ret (getf form :returns)) (prog (getf form :program)))
-          (ecase (getf form :kind)
-            (:builtin
-             (define-compiled-op nm (mapcar #'first ps) (mapcar #'second ps) prog
-                                 :expected ret :library nil))
-            (:prelude-hof
-             (push (make-entry :name nm :params ps :returns ret :program prog :origin :prelude)
-                   (kernel-prelude-hofs target-kernel)))))))
-    (setf (kernel-prelude-hofs target-kernel) (nreverse (kernel-prelude-hofs target-kernel)))
-    (register-stage0-functor-laws)))
+  "Install cold-synthesized Stage-0 built-ins, :PRELUDE HOFs, functor laws, and base solvers from PATH."
+  (setf (kernel-prelude-hofs target-kernel) '())
+  (load-store path :kernel target-kernel))

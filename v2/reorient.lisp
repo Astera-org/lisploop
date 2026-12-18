@@ -221,16 +221,35 @@ heuristic and no part of the claim."
 (defstruct sym-catalog
   comm-ops idem-ops diag-ops inv-ops kr-classes law-solvers qsolvers dual-charts analogies fibers)
 
-(defun ensure-instance (trait name sig thunk &key op ledger)
-  (let ((hit (lookup-instance trait name sig)))
-    (if hit
+(defun positive-instance-data-p (trait data)
+  (case trait
+    (:op-law (and (consp data) (member (car data) '(:group :section)) (not (null (cdr data)))))
+    (:op-dual-chart (dual-chart-p data))
+    ((:op-qsolver :op-homomorphism :op-fiber) (not (null data)))
+    (t t)))
+
+(defun row-deps-in-scope-p (row scope)
+  (loop for (nm) in (instance-row-deps row)
+        always (or (not (gethash nm (kernel-library-entries *kernel*)))
+                   (member nm scope :test #'eq))))
+
+(defun ensure-instance (trait name sig thunk &key op ledger (scope nil scope-p))
+  "Query or compute (TRAIT NAME SIG) in KERNEL-INSTANCES; when SCOPE is supplied, positive discoveries
+reuse across library extensions as long as their referenced operators stay current and in SCOPE (IRAE.md §10.4 #1)."
+  (let* ((sdig (and scope-p (sexp-digest scope)))
+         (hit (lookup-instance trait name sig)))
+    (if (and hit (or (not scope-p)
+                     (and (row-deps-in-scope-p hit scope)
+                          (or (positive-instance-data-p trait (instance-row-data hit))
+                              (eql sdig (instance-row-scope-digest hit))))))
         (instance-row-data hit)
         (let* ((use-ledger (or ledger (make-ledger)))
                (before (ledger-total use-ledger))
                (vals (multiple-value-list (funcall thunk use-ledger))))
           (incf (kernel-instance-work *kernel*) (- (ledger-total use-ledger) before))
           (record-instance trait name sig (first vals)
-                           :op op :terms (second vals) :trial-id (or (third vals) *none*))
+                           :op op :terms (second vals) :trial-id (or (third vals) *none*)
+                           :scope-digest sdig)
           (first vals)))))
 
 (defun scope-reorient-work () (kernel-instance-work *kernel*))
@@ -306,7 +325,7 @@ heuristic and no part of the claim."
            (multiple-value-bind (sols tid)
                (reorient-numeric-pair st '(+ - * / = if) (list vals vals) (list vals vals)
                                       nil 5 1/2 200000 ledger)
-             (values sols nil tid)))
+             (values sols (loop for s in sols append (list (solver-term s) (solver-answer s))) tid)))
          (let* ((inner (coerce (iota-range-vec -6 6) 'list))
                 (wide (coerce (iota-range-vec -12 12) 'list))
                 (u (var 'u :int)))
@@ -317,8 +336,10 @@ heuristic and no part of the claim."
                  (reorient-term (app '+ u u) u :ranges (list wide) :op-names '(+ - * / mod)
                                 :constants '((:int 0 1)) :max-size 7 :min-share 9/10
                                 :ledger ledger :budget 2000000)
-               (values (if (solver-answer dbl) (append sols (list dbl)) sols)
-                       nil (if (solver-answer dbl) tid1 tid0)))))))))
+               (let ((all (if (solver-answer dbl) (append sols (list dbl)) sols)))
+                 (values all
+                         (loop for s in all append (list (solver-term s) (solver-answer s)))
+                         (if (solver-answer dbl) tid1 tid0))))))))))
 
 (defun ensure-decode-solvers (type)
   "Query pos=1 algebraic solvers for + (and * on scalars or finite fields) over TYPE from :INSTANCES."
@@ -405,6 +426,65 @@ partial injections such as DBL or integer *)."
         (register-simp-law (make-law (app name (app inv-nm x)) x :observed))
         (register-simp-law (make-law (app inv-nm (app name x)) x :observed))))))
 
+(defun specialize-solver-types (solver tbindings)
+  "Instantiate schematic type variables in SOLVER under TBINDINGS, rebuilding its replay guard (IRAE.md §10.3 #2)."
+  (if (null tbindings)
+      solver
+      (let* ((tm (instantiate-term-types (solver-term solver) tbindings))
+             (uk (instantiate-term-types (solver-unknown solver) tbindings))
+             (res (instantiate-term-types (solver-result solver) tbindings))
+             (ans (and (solver-answer solver) (instantiate-term-types (solver-answer solver) tbindings)))
+             (rd (and (solver-reading solver) (instantiate-term-types (solver-reading solver) tbindings)))
+             (ug (and (solver-unique-guard solver) (instantiate-term-types (solver-unique-guard solver) tbindings)))
+             (cp (copy-solver solver)))
+        (setf (solver-term cp) tm (solver-unknown cp) uk (solver-result cp) res (solver-answer cp) ans
+              (solver-reading cp) rd (solver-unique-guard cp) ug
+              (solver-guard cp) (if rd (true) (replay-guard tm uk ans res)))
+        cp)))
+
+(defun sentinel-verify-bindings (tvs)
+  (mapcar (lambda (tv) (cons tv (if (numeric-type-variable-p tv) (gf 5) :bool))) tvs))
+
+(defun solver-valid-on-sentinel-p (s rung ledger)
+  (and (or (not (eq rung :group)) (solver-surjective-on-pool-p s ledger))
+       (let* ((vars (term-variables (solver-term s))) (unary (null (cdr vars)))
+              (state (sb-ext:seed-random-state 20261223))
+              (pools (loop for v in vars
+                           for p = (reorient-arg-range (term-type v) unary state)
+                           collect (subseq p 0 (min (if unary 20 8) (length p)))))
+              (inv-tm (substitute-term (solver-answer s)
+                                       (list (cons (solver-result s) (solver-term s)))))
+              (chk (app 'try (app '= inv-tm (solver-unknown s)) (false))))
+         (multiple-value-bind (sp leaves gcol)
+             (term-table chk vars pools :ledger ledger :persist nil)
+           (declare (ignore leaves))
+           (and (plusp (space-n sp)) (>= (count t gcol) (* 9/10 (space-n sp))))))))
+
+(defun maybe-generalize-op-solver (def rung s ledger)
+  "Lift ground-discovered SOLVER S to DEF's principal schematic signature when verified on an independent
+carrier (:BOOL for :ANY/:EQ, (:GF 5) for :RING/:FIELD; IRAE.md §10.3 #2)."
+  (let* ((tvs (and def (solver-answer s) (null (solver-reading s))
+                   (type-variables (cons (opdef-res def) (opdef-args def)))))
+         (args (and tvs (term-args (solver-term s))))
+         (pos (and args (position (solver-unknown s) args :test #'eq))))
+    (unless (and tvs pos (every (lambda (a) (eq :var (term-kind a))) args))
+      (return-from maybe-generalize-op-solver s))
+    (handler-case
+        (let* ((*rigid-type-vars* tvs)
+               (env (cons (cons (term-head (solver-result s)) (opdef-res def))
+                          (mapcar (lambda (a pat) (cons (term-head a) pat)) args (opdef-args def))))
+               (stm (parse-term (term->sexp (solver-term s)) env (opdef-res def)))
+               (suk (nth pos (term-args stm)))
+               (sres (var (term-head (solver-result s)) (opdef-res def)))
+               (sans (parse-term (term->sexp (solver-answer s)) env (nth pos (opdef-args def))))
+               (sug (and (solver-unique-guard s) (parse-term (term->sexp (solver-unique-guard s)) env :bool)))
+               (cand (make-solver :term stm :unknown suk :result sres :share (solver-share s)
+                                  :answer sans :unique-guard sug :guard (true) :grade (solver-grade s)
+                                  :rows (solver-rows s) :work (solver-work s) :candidates (solver-candidates s)))
+               (test-s (specialize-solver-types cand (sentinel-verify-bindings tvs))))
+          (if (solver-valid-on-sentinel-p test-s rung ledger) cand s))
+      (error () s))))
+
 (defun compute-op-law-instance (name scope ledger)
   (let ((*library* scope))
     (multiple-value-bind (op atypes) (resolve-op-audit-target name scope)
@@ -422,18 +502,19 @@ partial injections such as DBL or integer *)."
                         :ledger ledger :budget bud)
             (when (solver-answer s) (push s sols) (setf last-tid tid))))
         (setf sols (nreverse sols))
-        (let ((rung (cond ((null sols) :reset)
-                          ((and (= (length sols) (length atypes))
-                                (every (lambda (s) (solver-surjective-on-pool-p s ledger)) sols))
-                           (maybe-register-finite-inv-simp name atypes (first sols))
-                           :group)
-                          (t :section))))
-          (values (cons rung sols)
-                  (loop for s in sols append (list (solver-term s) (solver-answer s)))
+        (let* ((rung (cond ((null sols) :reset)
+                           ((and (= (length sols) (length atypes))
+                                 (every (lambda (s) (solver-surjective-on-pool-p s ledger)) sols))
+                            (maybe-register-finite-inv-simp name atypes (first sols))
+                            :group)
+                           (t :section)))
+               (gsols (mapcar (lambda (s) (maybe-generalize-op-solver (op-def op) rung s ledger)) sols)))
+          (values (cons rung gsols)
+                  (loop for s in gsols append (list (solver-term s) (solver-answer s)))
                   last-tid))))))
 
 (defun ensure-op-law-instance (name scope)
-  (ensure-instance :op-law name scope (lambda (ledger) (compute-op-law-instance name scope ledger))))
+  (ensure-instance :op-law name :any (lambda (ledger) (compute-op-law-instance name scope ledger)) :scope scope))
 
 (defun synth-one-col (space ops leaves target type max-size ledger &optional (budget 400000))
   (let* ((ltypes (mapcar (lambda (vc) (term-type (car vc))) leaves))
@@ -647,18 +728,19 @@ partial injections such as DBL or integer *)."
 
 (defun ensure-op-dual-chart (name scope &optional known-psi (seq-type (seq-of :int)))
   (ensure-instance
-   :op-dual-chart name (cons seq-type scope)
+   :op-dual-chart name seq-type
    (lambda (ledger)
      (let* ((*library* scope)
             (ucol (coerce (append (polymorphic-seq-pool seq-type 16 20261208 4)
                                   (polymorphic-seq-pool seq-type 8 20261209))
                           'simple-vector))
             (sp (make-space (length ucol) :name :chart-exp)))
-       (audit-one-dual-chart name sp ucol (var 'c seq-type) scope ledger known-psi seq-type)))))
+       (audit-one-dual-chart name sp ucol (var 'c seq-type) scope ledger known-psi seq-type)))
+   :scope scope))
 
 (defun ensure-op-homomorphisms (op1 scope)
   (ensure-instance
-   :op-homomorphism op1 scope
+   :op-homomorphism op1 :any
    (lambda (ledger)
      (let ((*library* scope))
        (multiple-value-bind (op atypes) (resolve-op-audit-target op1 scope 2)
@@ -674,7 +756,8 @@ partial injections such as DBL or integer *)."
                                                         stp :int (cons p0 p1)
                                                         :grammar '(length) :constants '() :max-size 2
                                                         :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))
-                 (values hits (mapcar (lambda (h) (getf h :term)) hits)))))))))))
+                 (values hits (mapcar (lambda (h) (getf h :term)) hits)))))))))
+   :scope scope))
 
 (defun verify-cand-terms-cover-p (cands sp ucol vcols ledger)
   (let ((outs (mapcar (lambda (tm)
@@ -721,9 +804,20 @@ partial injections such as DBL or integer *)."
                                                      (acons (term-head cvar) fval fleaves) ledger))
                   cands)))))))))
 
+(defun parametric-seq-elem-op-p (def)
+  "True when DEF has unary principal signature ((:SEQ TV)) -> TV for a pure :ANY or :EQ type variable TV,
+certifying output-in-input element conservation by Reynolds-Wadler parametricity (IRAE.md §10.3 #1)."
+  (and def (= 1 (length (opdef-args def)))
+       (let ((a (first (opdef-args def))) (r (opdef-res def)))
+         (and (seq-type-p a) (eq (second a) r) (member (type-variable-sort r) '(:any :eq)) t))))
+
 (defun probe-seq-origin-fiber (op seq-tp res-tp ledger)
   (unless (and (seq-type-p seq-tp) (equal (second seq-tp) res-tp))
     (return-from probe-seq-origin-fiber nil))
+  (when (parametric-seq-elem-op-p (op-def op))
+    (let ((outs (run-experiment op (make-space 1 :name :empty-origin) (list (cons 'u (vector #())))
+                                :ledger ledger :charge-tag :reorient :persist nil)))
+      (return-from probe-seq-origin-fiber (values t (svref outs 0)))))
   (multiple-value-bind (sp leaves)
       (design-experiment-space (list (var 'u seq-tp)) 8 :mode :sentinels)
     (let ((outs (run-experiment op sp leaves :ledger ledger :charge-tag :reorient :persist nil))
@@ -787,7 +881,7 @@ partial injections such as DBL or integer *)."
               (setf terms (append fterms terms) tid ftid))))))))
 
 (defun ensure-op-qsolvers (nm scope)
-  (ensure-instance :op-qsolver nm scope (lambda (ledger) (compute-op-qsolvers nm scope ledger))))
+  (ensure-instance :op-qsolver nm :any (lambda (ledger) (compute-op-qsolvers nm scope ledger)) :scope scope))
 
 (defun scope-qsolvers ()
   (let ((names (first-order-library-names)))
@@ -796,20 +890,22 @@ partial injections such as DBL or integer *)."
           when (and def (= 2 (length (opdef-args def))))
             append (ensure-op-qsolvers nm (op-audit-scope nm names)))))
 
+(defun known-dual-chart-psi (nm stp lib-solvers)
+  (loop for s in lib-solvers
+        for tb = (and (= 1 (solver-share s)) (eq nm (op-name (term-head (solver-term s))))
+                      (= 1 (length (term-args (solver-term s))))
+                      (match-type (term-type (solver-result s)) stp nil))
+        when (and tb (not (eq tb :fail)))
+          return (instantiate-term-types (solver-answer s) tb)))
+
 (defun scope-dual-charts (&optional lib-solvers)
   (unless (eq *dual-charts* :auto) (return-from scope-dual-charts *dual-charts*))
   (let ((names (first-order-library-names)))
     (remove nil
             (mapcan (lambda (stp)
                       (mapcar (lambda (nm)
-                                (let ((known (find-if (lambda (s)
-                                                        (and (= 1 (solver-share s))
-                                                             (eq nm (op-name (term-head (solver-term s))))
-                                                             (= 1 (length (term-args (solver-term s))))
-                                                             (equal stp (term-type (solver-result s)))))
-                                                      lib-solvers)))
-                                  (ensure-op-dual-chart nm (op-audit-scope nm names)
-                                                        (and known (solver-answer known)) stp)))
+                                (ensure-op-dual-chart nm (op-audit-scope nm names)
+                                                      (known-dual-chart-psi nm stp lib-solvers) stp))
                               (unary-seq-ops names stp)))
                     (remove-if-not #'seq-type-p (active-audit-types names))))))
 
@@ -865,8 +961,9 @@ partial injections such as DBL or integer *)."
               (fibers (loop for nm in lib-names
                             for sc = (op-audit-scope nm lib-names)
                             when (member (gethash nm kr) '(nil :reset :section))
-                              append (ensure-instance :op-fiber nm sc
-                                                      (lambda (ledger) (compute-op-fiber-instance nm sc ledger))))))
+                              append (ensure-instance :op-fiber nm :any
+                                                      (lambda (ledger) (compute-op-fiber-instance nm sc ledger))
+                                                      :scope sc))))
           (dolist (qs qsols)
             (unless (member (gethash (qsolver-op qs) kr) '(:group :section))
               (setf (gethash (qsolver-op qs) kr) :prefix-quotient)))

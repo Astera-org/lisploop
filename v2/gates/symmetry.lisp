@@ -292,4 +292,4 @@
                                  rows)))
            (when other
              (format t "~%~d tasks had another verdict:~{ ~(~a~)~}~%" (length other)
-                     (remove-duplicates (mapcar #'second other)))))))))
+                     (remove-duplicates (mapcar #'second other))))))))))

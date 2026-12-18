@@ -257,9 +257,32 @@
                (dotimes (i n acc) (setf acc (eval-prelude-code step acc i)))))
            :use-lib '(iota))))))
 
+(defun install-verified-functor-laws ()
+  "Install the experiment-verified Stage-0 container functor laws into KERNEL-SIMP-RULES (IRAE.md §10.4 #3)."
+  (let* ((n (var 'n :int)) (f (var 'f '(:fn (:int) ?t0)))
+         (g (app '< (const -1 :int) n))
+         (l1 (make-law (app 'length (app 'tabulate n f)) n :certified g))
+         (init (var 'init '?t0)) (step (var 'step '(:fn (?t0 ?t1) ?t0))) (xs (var 'xs '(:seq ?t1)))
+         (l2 (make-law (app 'length (app 'scan init step xs)) (app 'length xs) :certified)))
+    (setf (law-certificate l1) (apply #'attest :certified :functor-axiom (law-statement l1))
+          (law-certificate l2) (apply #'attest :certified :functor-axiom (law-statement l2)))
+    (append (register-simp-law l1) (register-simp-law l2))))
+
+(defun synthesize-stage0-base-solvers (ledger)
+  "Cold-derive Stage-0 base :INT :NUMERIC-SOLVERS and *GRAMMAR* :BINARY-SYM traits via RUN-EXPERIMENT
+for persistence in prelude.sexp (IRAE.md §10.4 #3)."
+  (let ((before (kernel-instance-work *kernel*))
+        (sols (ensure-numeric-solvers :int)))
+    (dolist (tp '(:int :bool))
+      (dolist (nm '(+ - * / mod < =))
+        (let ((op (find-op nm (list tp tp) nil)))
+          (when (and op (op-strict op)) (ensure-binary-sym-instance op)))))
+    (charge ledger :reorient (- (kernel-instance-work *kernel*) before))
+    (plusp (length sols))))
+
 (defun verify-prelude-functor-laws (ledger)
   "Test LENGTH(TABULATE(N, F)) = N (under -1 < N) and LENGTH(SCAN(INIT, STEP, XS)) = LENGTH(XS)
-via metered P2 RUN-EXPERIMENT trials and register both in KERNEL-SIMP-RULES (§6.3 #2)."
+via metered P2 RUN-EXPERIMENT trials, register both in KERNEL-SIMP-RULES, and cold-derive base solvers (§6.3 #2, §10.4 #3)."
   (let* ((cp (prelude-closure-pool))
          (f-fn (read-value (getf cp :inc) '(:fn (:int) :int)))
          (s-fn (read-value (getf cp :add) '(:fn (:int :int) :int)))
@@ -281,11 +304,14 @@ via metered P2 RUN-EXPERIMENT trials and register both in KERNEL-SIMP-RULES (§6
          (out2b (run-experiment rhs2 sp2 lv2 :ledger ledger)))
     (and (col= out1 #(0 1 2 3 4 5 6 7))
          (col= out2a out2b)
-         (plusp (length (register-stage0-functor-laws))))))
+         (plusp (length (install-verified-functor-laws)))
+         (synthesize-stage0-base-solvers ledger))))
 
 (defun strip-stage0-prelude (k)
-  (setf (kernel-prelude-hofs k) '())
+  (setf (kernel-prelude-hofs k) '()
+        (fill-pointer (kernel-trials k)) 0)
   (clrhash (kernel-simp-rules k))
+  (clrhash (kernel-instances k))
   (remhash 'gather (kernel-opdefs k))
   (let ((drop '()))
     (maphash (lambda (key val) (declare (ignore val)) (if (eq 'gather (car key)) (push key drop)))
@@ -297,17 +323,13 @@ via metered P2 RUN-EXPERIMENT trials and register both in KERNEL-SIMP-RULES (§6
 
 (defun default-prelude-sexp-path () *prelude-sexp-path*)
 
-(defun prelude-file-matches-p (path builtins hofs)
+(defun prelude-file-matches-p (path builtins hofs &optional (kernel *kernel*))
   (let ((forms (and (probe-file path)
                     (with-open-file (in path)
                       (let ((*package* (find-package '#:lisploop2)) (*read-eval* nil))
                         (loop for form = (read in nil :eof) until (eq form :eof) collect form)))))
-        (expected (append (loop for e in builtins
-                                collect (list :kind :builtin :name (entry-name e) :params (entry-params e)
-                                              :returns (entry-returns e) :program (entry-program e)))
-                          (loop for e in hofs
-                                collect (list :kind :prelude-hof :name (entry-name e) :params (entry-params e)
-                                              :returns (entry-returns e) :program (entry-program e))))))
+        (expected (collect-store-forms :builtins builtins :prelude-hofs hofs :entries '()
+                                       :kernel kernel :laws t :instances t)))
     (equal forms expected)))
 
 (defun bootstrap-stage0-prelude (&key (quiet t) (install t) (budget 2500000) only-installed
@@ -360,9 +382,11 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
         (setf laws-ok (verify-prelude-functor-laws law-ledger))
         (incf total-cells (ledger-total law-ledger))))
     (when (and all-ok laws-ok write-path)
-      (save-stage0-prelude write-path (reverse builtins) (reverse installed)))
+      (let ((*kernel* scratch) (*library* '()))
+        (save-stage0-prelude write-path (reverse builtins) (reverse installed))))
     (when (and all-ok laws-ok verify-path (probe-file verify-path))
-      (unless (prelude-file-matches-p verify-path (reverse builtins) (reverse installed))
+      (unless (let ((*library* '()))
+                (prelude-file-matches-p verify-path (reverse builtins) (reverse installed) scratch))
         (setf all-ok nil)
         (unless quiet (format t "FAIL prelude.sexp mismatch against cold synthesis!~%"))))
     (when (and install all-ok laws-ok)
@@ -371,8 +395,12 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
           (define-compiled-op (entry-name e) (mapcar #'first (entry-params e))
                               (mapcar #'second (entry-params e)) (entry-program e)
                               :expected (entry-returns e) :library nil))
-        (register-stage0-functor-laws)
-        (setf (kernel-prelude-hofs outer) (mapcar #'fork-entry (reverse installed)))))
+        (setf (kernel-prelude-hofs outer) (mapcar #'fork-entry (reverse installed)))
+        (maphash (lambda (k v) (setf (gethash k (kernel-simp-rules outer)) (copy-list v)))
+                 (kernel-simp-rules scratch))
+        (maphash (lambda (k v) (setf (gethash k (kernel-instances outer)) v))
+                 (kernel-instances scratch))
+        (reintern-kernel-tables outer)))
     (unless quiet
       (format t "~%Stage-0 Prelude: ~d/~d combinators sound on 24 held-out rows each, functor laws=~a, ~:d total cells (~,2f s)~%"
               (length entries) (length specs) laws-ok total-cells
@@ -553,8 +581,9 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
                 (+ rcells vcells (- (scope-reorient-work) before-reorient) (ledger-total ledger)))))))
 
 (when (and cl-user::*prelude-standalone-p* (not cl-user::*prelude-loading-p*))
-  (let ((pfile (default-prelude-sexp-path)))
+  (let ((pfile (default-prelude-sexp-path))
+        (regen (member "write" sb-ext:*posix-argv* :test #'string=)))
     (sb-ext:exit :code (if (bootstrap-stage0-prelude :quiet nil :install t
-                                                     :write-path (unless (probe-file pfile) pfile)
+                                                     :write-path (and (or regen (not (probe-file pfile))) pfile)
                                                      :verify-path pfile)
                            0 1))))

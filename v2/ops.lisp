@@ -31,13 +31,15 @@ large product, ran until the heap was exhausted.")
 (declaim (type fixnum *cell-fuel*))
 
 (defstruct opdef
-  name     ; a symbol
-  args     ; list of type patterns
-  res      ; type pattern
-  maker    ; function of the type bindings, returning the cell function
-  strict   ; true when a status argument is passed through without calling the cell function
-  library  ; true for a definition that is in scope only while its name is in *LIBRARY*
-  requires) ; the definitions the compiled body closes over, transitively: fixed at definition
+  name      ; a symbol
+  args      ; list of type patterns
+  res       ; type pattern
+  maker     ; function of the type bindings, returning the cell function
+  strict    ; true when a status argument is passed through without calling the cell function
+  library   ; true for a definition that is in scope only while its name is in *LIBRARY*
+  requires  ; the definitions the compiled body closes over, transitively: fixed at definition
+  (body :primitive) ; canonical body sexp (or :PRIMITIVE / (:OPAQUE . ver)) for cross-process digests
+  (digest 0 :type fixnum)) ; transitive semantic digest (IRAE.md §10.4 #1)
 
 (defstruct (op (:constructor %make-op))
   id name args res fn (arity 0 :type fixnum) strict def)
@@ -134,16 +136,33 @@ is in *LIBRARY*, it is the definition its entry holds, and the library names it 
            (some #'in-scope-p (gethash name (kernel-opdefs *kernel*))))))
    *library*))
 
-(defun define-op (name args res maker &key (strict t) library requires)
-  (let* ((def (make-opdef :name name :args args :res res :maker maker :strict strict :library library
-                          :requires requires))
+(defun compute-opdef-digest (name args res body requires)
+  "Deterministic transitive semantic digest of an operator definition (IRAE.md §10.4 #1)."
+  (sexp-digest (list name args res body (sort (mapcar #'opdef-digest requires) #'<))))
+
+(defun name-semantic-digest (name &optional (kernel *kernel*))
+  "Combined semantic digest of all IN-SCOPE-P definitions of NAME in KERNEL (0 when out of scope or undefined)."
+  (let ((defs (remove-if-not #'in-scope-p (gethash name (kernel-opdefs kernel)))))
+    (if (null defs)
+        0
+        (sexp-digest (cons name (mapcar #'opdef-digest defs))))))
+
+(defun define-op (name args res maker &key (strict t) library requires (body nil body-p))
+  (let* ((ver (incf (gethash name (kernel-versions *kernel*) 0)))
+         (eff-body (if body-p body (cons :opaque ver)))
+         (def (make-opdef :name name :args args :res res :maker maker :strict strict :library library
+                          :requires requires :body eff-body
+                          :digest (compute-opdef-digest name args res eff-body requires)))
          (cur (gethash name (kernel-opdefs *kernel*)))
          (replaced (loop for d in cur when (or (and library (opdef-library d)) (equal (opdef-args d) args))
                          collect d)))
-    (incf (gethash name (kernel-versions *kernel*) 0))
     (setf (gethash name (kernel-opdefs *kernel*)) (append (set-difference cur replaced) (list def)))
+    ;; Evict both direct specializations of REPLACED and any polymorphic caller OP whose compiled
+    ;; closure inlined a replaced callee definition (IRAE.md §10.1 Defect 3, §10.4 Phase 2).
     (loop for key being the hash-keys of (kernel-ops *kernel*) using (hash-value op)
-          when (member (op-def op) replaced) do (remhash key (kernel-ops *kernel*)))
+          when (or (member (op-def op) replaced)
+                   (intersection (opdef-requires (op-def op)) replaced))
+            do (remhash key (kernel-ops *kernel*)))
     def))
 
 ;;; --- prices ---
@@ -221,9 +240,10 @@ the result types that appear up to one constructor depth past TYPES (Contraindic
     (stable-sort (reverse (car found-box)) #'< :key (lambda (op) (position (op-name op) names)))))
 
 (defmacro defop (name (&rest args) res (&rest lambda-list) &body body)
-  "Define a strict operator whose cell function does not depend on the type bindings."
+  "Define a strict primitive operator whose cell function does not depend on the type bindings."
   `(define-op ',name ',args ',res
-     (lambda (bindings) (declare (ignore bindings)) (lambda ,lambda-list ,@body))))
+     (lambda (bindings) (declare (ignore bindings)) (lambda ,lambda-list ,@body))
+     :body :primitive))
 
 ;;; --- arithmetic ---
 
@@ -267,9 +287,9 @@ length, so a search that makes no such product costs what it did."
       *fuel-out*
       (* a b)))
 
-(define-op '+ '(?n ?n) '?n (numeric-maker #'+))
-(define-op '* '(?n ?n) '?n (numeric-maker #'* #'times))
-(define-op '- '(?n ?n) '?n (numeric-maker #'-))
+(define-op '+ '(?n ?n) '?n (numeric-maker #'+) :body :primitive)
+(define-op '* '(?n ?n) '?n (numeric-maker #'* #'times) :body :primitive)
+(define-op '- '(?n ?n) '?n (numeric-maker #'-) :body :primitive)
 
 ;;; Division on the integers rounds down, as MOD does and as Python's `//` and `%` do, so
 ;;; a = b * (a / b) + (a mod b) for every a and every b but 0. (v1 truncated, and this kernel did
@@ -282,20 +302,23 @@ length, so a search that makes no such product costs what it did."
           (lambda (a b) (if (zerop b) (make-fault '/ (list a b)) (values (floor a b))))
           (let ((p (field-modulus type)))
             (lambda (a b)
-              (if (zerop b) (make-fault '/ (list a b)) (mod (* a (modular-inverse b p)) p))))))))
+              (if (zerop b) (make-fault '/ (list a b)) (mod (* a (modular-inverse b p)) p)))))))
+  :body :primitive)
 
 (defop mod (:int :int) :int (a b)
   (if (zerop b) (make-fault 'mod (list a b)) (mod a b)))
 
 (defop < (:int :int) :bool (a b) (< a b))
-(defop = (?a ?a) :bool (a b) (cell= a b))
+;;; Equality requires :EQ sort (?E, excluding :FN closures) so pure parametric ?A operators
+;;; license full Reynolds-Wadler free theorems (IRAE.md §10.3).
+(defop = (?e ?e) :bool (a b) (cell= a b))
 
 ;;; --- the two operators that are not strict ---
 
 (define-op 'if '(:bool ?a ?a) '?a
   (lambda (bindings) (declare (ignore bindings))
     (lambda (g a b) (cond ((status-p g) g) (g a) (t b))))
-  :strict nil)
+  :strict nil :body :primitive)
 
 ;;; (try e fallback): the value of E, or of FALLBACK where E fails. It lets a guard that was
 ;;; learned from failures be written in the object language. It applies to faults, not to
@@ -303,7 +326,7 @@ length, so a search that makes no such product costs what it did."
 (define-op 'try '(?a ?a) '?a
   (lambda (bindings) (declare (ignore bindings))
     (lambda (e fallback) (if (fault-p e) fallback e)))
-  :strict nil)
+  :strict nil :body :primitive)
 
 ;;; --- sequences: three that take them apart, three that build them ---
 

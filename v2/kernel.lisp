@@ -109,25 +109,30 @@
     (maphash (lambda (key value) (setf (gethash key copy) (funcall copy-value value))) table)
     copy))
 
+(defvar *reintern-kernel-hook* nil
+  "Hook bound by evidence.lisp to re-intern parent TERM structs into a child FRESH-KERNEL (IRAE.md §10.1 #1).")
+
 (defun fresh-kernel (&optional (from *kernel*))
   "A kernel that starts with every operator that is defined in FROM, and with no terms. What is
 defined in it afterwards is not defined in FROM, and the other way round. Its terms are numbered
 on from FROM's, so that no term built in it has the number of a term that a definition copied
 from FROM holds."
-  (%make-kernel :opdefs (copy-table (kernel-opdefs from))
-                :ops (copy-table (kernel-ops from))
-                :op-count (kernel-op-count from)
-                :versions (copy-table (kernel-versions from))
-                :term-count (kernel-term-count from)
-                :space-count (kernel-space-count from)
-                ;; Entries are annotated in place (guards, AST caches), so each kernel has its own.
-                :library-entries (copy-table (kernel-library-entries from) #'fork-entry)
-                :trials (let* ((src (kernel-trials from)) (n (length src))
-                               (dst (make-array n :adjustable t :fill-pointer n)))
-                          (replace dst src))
-                :instances (copy-table (kernel-instances from))
-                :instance-work (kernel-instance-work from)
-                :simp-rules (copy-table (kernel-simp-rules from) #'copy-list)
-                :simp-bodies (copy-table (kernel-simp-bodies from))
-                :prelude-hofs (mapcar #'fork-entry (kernel-prelude-hofs from))
-                :conflict-motifs (copy-list (kernel-conflict-motifs from))))
+  (let ((fresh (%make-kernel :opdefs (copy-table (kernel-opdefs from))
+                             :ops (copy-table (kernel-ops from))
+                             :op-count (kernel-op-count from)
+                             :versions (copy-table (kernel-versions from))
+                             :term-count (kernel-term-count from)
+                             :space-count (kernel-space-count from)
+                             ;; Entries are annotated in place (guards, AST caches), so each kernel has its own.
+                             :library-entries (copy-table (kernel-library-entries from) #'fork-entry)
+                             :trials (let* ((src (kernel-trials from)) (n (length src))
+                                            (dst (make-array n :adjustable t :fill-pointer n)))
+                                       (replace dst src))
+                             :instances (copy-table (kernel-instances from))
+                             :instance-work (kernel-instance-work from)
+                             :simp-rules (copy-table (kernel-simp-rules from) #'copy-list)
+                             :simp-bodies (copy-table (kernel-simp-bodies from))
+                             :prelude-hofs (mapcar #'fork-entry (kernel-prelude-hofs from))
+                             :conflict-motifs (copy-list (kernel-conflict-motifs from)))))
+    (when *reintern-kernel-hook* (funcall *reintern-kernel-hook* fresh))
+    fresh))
