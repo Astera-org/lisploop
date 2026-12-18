@@ -61,6 +61,12 @@ read. Returns COUNTS."
 (defun seconds-since (start)
   (/ (- (get-internal-real-time) start) (float internal-time-units-per-second)))
 
+(defun reset-task-isolation (&optional base-motifs)
+  "Compact the weak term table and reset per-task learned conflict motifs to BASE-MOTIFS so no
+task in a multi-task worker shard leaks search state to later tasks."
+  (setf (kernel-conflict-motifs *kernel*) (copy-list base-motifs))
+  (compact-terms))
+
 (defun integer-solvers (&key (reach 6) (pad 6))
   "The solvers of + - * / on the integers, found from each operator's own table (gate X2): the
 unknown in -REACH..REACH, uniqueness judged on a range wider by PAD on each side."

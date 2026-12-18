@@ -300,7 +300,7 @@ determine the answer: the outcome is :UNDERDETERMINED, with a note for each such
 bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better.
 With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMENT queries (§7.2 #8)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
-         (*task-problem-memo* (and (eq *use-problem-memo* :task) (make-hash-table :test 'eql)))
+         (*task-problem-memo* (and (member *use-problem-memo* '(:task :frozen)) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))

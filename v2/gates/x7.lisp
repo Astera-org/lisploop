@@ -316,25 +316,27 @@ docs/x7_audit.md §§2.2, 9.3)."
   "Populate (KERNEL-PROBLEM-MEMO *KERNEL*) from training tasks (IDX . PROGRAM-SEXP) solved on
 given rows (zero held-out access), charging exact canonicalization cells to LEDGER."
   (when (and *use-problem-memo* train-memo forms)
-    (dolist (pair train-memo)
-      (destructuring-bind (idx . psexp) pair
-        (let ((form (and psexp (< idx (length forms)) (nth idx forms))))
-          (when form
-            (let* ((task (read-task (getf form :name) (getf form :params)
-                                    (getf form :returns) (getf form :rows)))
-                   (rows (task-rows task))
-                   (*search* (make-search-state :ledger ledger
-                                                :alternates (make-hash-table :test 'eq)))
-                   (*names-in-scope* (and *price-by-names* (scope-names)))
-                   (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
-                   (p (root-problem task rows))
-                   (env (loop for v in (task-params task)
-                              collect (cons (term-head v) (term-type v))))
-                   (sol (ignore-errors (parse-term psexp env (task-returns task)))))
-              (when (and sol (memoizable-problem-p p))
-                (setf (problem-memo-probe p) (build-problem-memo-key p ledger)
-                      (problem-solution p) sol)
-                (store-problem-memo p)))))))))
+    (let ((*use-problem-memo* t)
+          (*task-problem-memo* nil))
+      (dolist (pair train-memo)
+        (destructuring-bind (idx . psexp) pair
+          (let ((form (and psexp (< idx (length forms)) (nth idx forms))))
+            (when form
+              (let* ((task (read-task (getf form :name) (getf form :params)
+                                      (getf form :returns) (getf form :rows)))
+                     (rows (task-rows task))
+                     (*search* (make-search-state :ledger ledger
+                                                  :alternates (make-hash-table :test 'eq)))
+                     (*names-in-scope* (and *price-by-names* (scope-names)))
+                     (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
+                     (p (root-problem task rows))
+                     (env (loop for v in (task-params task)
+                                collect (cons (term-head v) (term-type v))))
+                     (sol (ignore-errors (parse-term psexp env (task-returns task)))))
+                (when (and sol (memoizable-problem-p p))
+                  (setf (problem-memo-probe p) (build-problem-memo-key p ledger)
+                        (problem-solution p) sol)
+                  (store-problem-memo p))))))))))
 
 (defun x7-reflect-for-arm (arm rec lib-names)
   "Run ONLY the reflection learner(s) required by ARM inside an isolated FRESH-KERNEL so unified
@@ -452,22 +454,24 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
       (setf (entry-guard e) (if admit-p nil 'false)
             (entry-guard-fn e) (if admit-p nil (constantly nil))))))
 
-(defun x7-solve-one (idx form budget &key capture-record)
+(defun x7-solve-one (idx form budget &key capture-record (score-held-out t))
   (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)))
          (types (mapcar #'term-type (task-params task)))
-         (held (loop for (inputs output) in (getf form :held-out)
-                     collect (cons (mapcar #'read-value inputs types)
-                                   (read-value output (task-returns task)))))
+         (held (when score-held-out
+                 (loop for (inputs output) in (getf form :held-out)
+                       collect (cons (mapcar #'read-value inputs types)
+                                     (read-value output (task-returns task))))))
          (rec (and capture-record (make-record)))
          (*record* rec)
          (outcome (solve-task task :budget budget))
          (program (outcome-program outcome))
-         (score (and program
+         (score (and score-held-out program
                      (count-if (lambda (row) (cell= (cdr row) (program-value program task row))) held)))
-         (verd (verdict outcome score (length held))))
+         (verd (and score-held-out (verdict outcome score (length held)))))
     (list :idx idx
           :name (getf form :name)
           :family (x7-family-of form idx)
+          :status (outcome-status outcome)
           :verdict verd
           :cells (outcome-work outcome)
           :seconds (outcome-seconds outcome)
@@ -483,7 +487,7 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
   "Bind the orthogonal ablation switches for ARM and invoke THUNK."
   (let* ((full-p (x7-full-like-arm-p arm))
          (*targetless-route-prior* (if (eq arm :cold-p1) 1 4))
-         (*use-problem-memo* (or full-p (and (member arm '(:memo :full-noguard :full-nominton)) t)))
+         (*use-problem-memo* (and (or full-p (member arm '(:memo :full-noguard :full-nominton))) :frozen))
          (*use-scope-order*  (or full-p (and (member arm '(:op-order :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
          (*price-by-names*   (and (eq arm :name-price) :use))
          (*use-route-policy* (or full-p (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
@@ -532,8 +536,11 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
         (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
           (loop for form in forms for idx from 0
                 when (= shard-i (mod idx shard-n))
-                  do (compact-terms)
-                     (prin1 (x7-solve-one idx form budget :capture-record capture-p) out)
+                  do (reset-task-isolation)
+                     (prin1 (x7-solve-one idx form budget
+                                          :capture-record capture-p
+                                          :score-held-out (not (x7-flag-p "stage1")))
+                            out)
                      (terpri out)
                      (finish-output out)))))))
 
@@ -604,9 +611,10 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
                  (incf sym-cells (scope-reorient-work)))
                (incf vcells sym-cells))
              (x7-seed-memo-from-train train-memo forms (make-ledger))
-             (let ((rows '()))
+             (let ((rows '())
+                   (base-motifs (copy-list (kernel-conflict-motifs *kernel*))))
                (dolist (idx test-indices)
-                 (compact-terms)
+                 (reset-task-isolation base-motifs)
                  (let ((form (nth idx forms)))
                    (when (eq arm :placebo)
                      (x7-apply-placebo-task-gate (getf form :name) loaded-entries))
@@ -944,12 +952,14 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                                             (clrhash (kernel-problem-memo *kernel*))
                                             (ledger-total ml))
                                           0))
-                              (tot-lcells (+ lcells mcells))
-                              ;; Memo arms preserve sequential within-fold KERNEL-PROBLEM-MEMO order (1 worker/fold);
-                              ;; non-memo arms split large folds into ~15-task sub-shards so no fold holds up the tail.
-                              (fshards (if (x7-arm-uses-memo-p arm)
-                                           1
-                                           (max 1 (ceiling (length test-idxs) 15)))))
+                              (s1-cells (if (and s1-rows (zerop f)
+                                                 (member (x7-reflect-kind arm) '(:policy :noguard :guarded)))
+                                            (reduce #'+ s1-rows :key (lambda (r) (getf r :cells)))
+                                            0))
+                              (tot-lcells (+ lcells mcells s1-cells))
+                              ;; Under :FROZEN memo mode, KERNEL-PROBLEM-MEMO is immutable during test evaluation
+                              ;; so every arm is shard-invariant and can split large folds into ~15-task sub-shards.
+                              (fshards (max 1 (ceiling (length test-idxs) 15))))
                          (when (or (null s1-rows) (zerop f))
                            (incf (gethash arm learn-by-arm 0) tot-lcells))
                          (x7-write-snapshot snap-file entries pol tot-lcells use-memo)
@@ -1014,8 +1024,8 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                       (length lib-names) (getf spec :budget))
               (format t "====================================================================================================~%")
               (when s1-rows
-                (format t "Stage-1 unseeded boundary synthesis: ~d/~d sound (~:d search cells)~%"
-                        (count :sound s1-rows :key (lambda (r) (getf r :verdict)))
+                (format t "Stage-1 unseeded boundary synthesis: ~d/~d solved on given rows (~:d search cells, billed to learn cells)~%"
+                        (count :solved s1-rows :key (lambda (r) (getf r :status)))
                         (length s1-rows)
                         (reduce #'+ s1-rows :key (lambda (r) (getf r :cells)))))
               (when (and s1-guard-snap all-1darc-forms)

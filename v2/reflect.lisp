@@ -710,6 +710,7 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
            (kernel-library-entries kernel))
   (clrhash (kernel-route-policy kernel))
   (clrhash (kernel-problem-memo kernel))
+  (setf (kernel-conflict-motifs kernel) '())
   nil)
 
 ;;; --- Stage 4: Behavioral RUN-EXPERIMENT + corpus-negative scope guards on :PROBLEMS (§5.3) ---

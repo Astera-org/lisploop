@@ -125,9 +125,9 @@ for each to this shard's file."
     (with-open-file (out (run-path set (format nil "part-~d" index)) :direction :output :if-exists :supersede)
       (loop for (place . form) in (balanced-forms set budget) for k from 0
             when (= index (mod k count))
-              ;; a full collection before each task, so that one search does not depend on
-              ;; what the searches before it left behind
-              do (compact-terms)
+              ;; a full collection and motif reset before each task, so that one search does not
+              ;; depend on what the searches before it left behind
+              do (reset-task-isolation)
                  (prin1 (solve-form place form budget) out)
                  (terpri out)
                  (finish-output out)))))

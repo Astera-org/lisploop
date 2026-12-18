@@ -116,7 +116,7 @@
                  (recs '()))
              (loop for p in tasks for idx from 0
                    when (= s-idx (mod idx s-cnt)) do
-                     (compact-terms)
+                     (reset-task-isolation)
                      (let* ((before (copy-list (kernel-law-counts *kernel*)))
                             (*library* (if (ptask-library p) (copy-list names) '()))
                             (*use-symmetry* (not (eq arm :off)))
@@ -241,7 +241,7 @@
          (with-open-file (out (results-path (format nil "~a.txt" stem))
                               :direction :output :if-exists :supersede)
            (dolist (p tasks)
-             (compact-terms)
+             (reset-task-isolation)
              (let* ((before (copy-list (kernel-law-counts *kernel*)))
                     (*library* (if (ptask-library p) (copy-list names) '()))
                     (*use-symmetry* (not (eq arm :off)))
