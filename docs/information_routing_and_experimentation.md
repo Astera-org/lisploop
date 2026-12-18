@@ -6,7 +6,46 @@ header-includes:
 
 # Information Routing, Causal Attribution, Kernel Learnability Audit, and an `experiment` Operator for the Topology--Geometry Kernel
 
-*14--18 December 2026. Written against `v2/` on branch `coarse` (diagnosing the `44`-file, `8,585`-point `weekend-astra` working tree at `16cf27a` alongside the restored `coarse` kernel across `2e896cd` [`4,363` points], `ffbc77a` [`4,492` points after the 14 December soundness repairs], `d0bbc04` [`4,746` points, `max = 25` after the 15 December symmetry unification], `7d593e1` [`4,741` points, `max = 23` after Stage-1 rank-1 polymorphism], `7b98b2f` [`4,700` points after retiring `:replay` from the kernel], Stage 2 [`20` files, `4,686` points, `max = 22`, `142/142` unit tests after implementing **P2** metered `experiment` / `:trials` / `:instances`, **P5** head-indexed conditional `simp` & `simpNF`, store-MI `wake` word selection + `extend-vocabulary`, and retiring `probe.lisp` + `vocab.lisp`], Stage 3 [`20` files, `4,661` points, `max = 21` in `v2/*.lisp` plus `~165` hooked-back active `*use-symmetry*` runtime points in `gates/stage0-laws.lisp` = `~4,826` active runtime points, `145/145` unit tests, `17/17` unseeded Stage-0 prelude combinators after implementing **P3** closed relational `fiber` & conflict tables and **P4a** multi-hole HOF AST-fiber pullbacks], the 17 December Post-Stage-3 & Section-2 Forensic Audits [\S 5.7, [`irae_section2_audit.md`](irae_section2_audit.md)], Stage 4 [`20` files, `5,281` honest active runtime points [`4,364` top-level fn sum], `max = 17`, `146/146` unit tests, `v2/prelude.sexp`, `fiber`-carried `pull-hof-node` + `kw-fiber-target-masks` + near-chart conflict coboundaries, 4-rung morphism lattice, domain-blind `run-experiment` + two-part Kraft/Minton scope guards, $B_{\text{leaf}}(Y)$, and full-budget in-place `wake-guarded-reserve`; \S 5.8], completed **Stage 5** at `32c8da2` [`20` files, **`5,278` honest active runtime points, `max = 17` (`0` functions/lambdas $\ge 18$)** with **`0` active runtime hooks in `v2/gates/`**, `147/147` unit tests, `42,929` checks, **P4b** carrier-general relational `reorient` + two-sided checked `:op-fiber` guarded sections, range bounds & Wadler sentinel origin invariants, 1-hole HOF dual-chart transport retiring `dual-chart-route` + unified quotient-reading MITM, DIP coboundary Boolean chart separators, 1-WL + `verify-space-map` `:injective` conflict-motif `:empty-fiber` refutation, metered `:oracle` rival disambiguation, and the 6-domain `464`-task Heterogeneous Multi-Pass Induction Gate: `pass1-cold` `222/4` $\to$ `plain-lib` `253/9` $\to$ `pass2-struct` `257/7` (`-12.8%`) $\to$ `pass2-full` `266/10` (`+44/-0`, `-20.0%`, saving `964.27M` cells net); \S 5.9], and the **Unified Polymorphically Typed Store** specification & mathematics [\S 10], vs.\ `v1/` at `6,427` points [`max = 141`] via [`measure_complexity.sh`](../measure_complexity.sh)), cross-referencing [`plan_v2c.md`](plan_v2c.md), [`symmetry.md`](symmetry.md), [`symmetry_audit.md`](symmetry_audit.md), [`reflection.md`](reflection.md), [`topological_synthesis.md`](topological_synthesis.md), [`coarsening_physics_and_biology.md`](coarsening_physics_and_biology.md), [`multistep_reach.md`](multistep_reach.md), [`claim_c_phase3_4_audit.md`](claim_c_phase3_4_audit.md), [`claim_c_phase3_4_second_audit.md`](claim_c_phase3_4_second_audit.md), [`x7_audit.md`](x7_audit.md), [`irae_section2_audit.md`](irae_section2_audit.md), [`graph_isomorphism_20261211.md`](graph_isomorphism_20261211.md), [`residual_funnels/`](residual_funnels/) (`overlay.lisp`, `exp1_verify.lisp`, `exp2_public_ablation.lisp`, `exp3_multipass_and_guards.lisp`), and the `weekend-astra` forensic records (`weekend-astra:docs/v2_integration_audit.md`, `weekend-astra:docs/v2_reflective_search.md`, `weekend-astra:docs/v2_reflective_search/weekend-audit.md`, and `weekend-astra:docs/v2_reflective_search/weekend-second-audit.md`).*
+*14--18 December 2026. Written against `v2/` on branch `coarse` (complexity measured via [`measure_complexity.sh`](../measure_complexity.sh)).*
+
+- **Baselines & Comparison Targets**
+  - `weekend-astra` working tree (`16cf27a`): `44` files, `8,585` points (diagnosed alongside restored `coarse`).
+  - `v1/`: `6,427` points (`max = 141`).
+- **Restored `coarse` Kernel (`v2/`) Progression**
+  - **Pre-Stage & Stage-1 Commits**
+    - `2e896cd`: `4,363` points (restored `coarse` baseline).
+    - `ffbc77a`: `4,492` points (after the 14 December soundness repairs).
+    - `d0bbc04`: `4,746` points, `max = 25` (after the 15 December symmetry unification).
+    - `7d593e1`: `4,741` points, `max = 23` (after Stage-1 rank-1 polymorphism).
+    - `7b98b2f`: `4,700` points (after retiring `:replay` from the kernel).
+  - **Stage 2**: `20` files, `4,686` points, `max = 22`, `142/142` unit tests.
+    - **P2**: metered `experiment` / `:trials` / `:instances`.
+    - **P5**: head-indexed conditional `simp` & `simpNF`.
+    - Store-MI `wake` word selection + `extend-vocabulary`.
+    - Retired `probe.lisp` + `vocab.lisp`.
+  - **Stage 3**: `20` files, `4,661` points, `max = 21` in `v2/*.lisp` plus `~165` hooked-back active `*use-symmetry*` runtime points in `gates/stage0-laws.lisp` (`~4,826` active runtime points), `145/145` unit tests, `17/17` unseeded Stage-0 prelude combinators.
+    - **P3**: closed relational `fiber` & conflict tables.
+    - **P4a**: multi-hole HOF AST-fiber pullbacks.
+  - **17 December Post-Stage-3 & Section-2 Forensic Audits** (\S 5.7, [`irae_section2_audit.md`](irae_section2_audit.md)).
+  - **Stage 4** (\S 5.8): `20` files, `5,281` honest active runtime points (`4,364` top-level fn sum), `max = 17`, `146/146` unit tests.
+    - `v2/prelude.sexp`.
+    - `fiber`-carried `pull-hof-node` + `kw-fiber-target-masks` + near-chart conflict coboundaries.
+    - 4-rung morphism lattice.
+    - Domain-blind `run-experiment` + two-part Kraft/Minton scope guards, $B_{\text{leaf}}(Y)$, and full-budget in-place `wake-guarded-reserve`.
+  - **Completed Stage 5** (`32c8da2`, \S 5.9): `20` files, **`5,278` honest active runtime points, `max = 17` (`0` functions/lambdas $\ge 18$)** with **`0` active runtime hooks in `v2/gates/`**, `147/147` unit tests, `42,929` checks.
+    - **P4b**: carrier-general relational `reorient` + two-sided checked `:op-fiber` guarded sections.
+    - Range bounds & Wadler sentinel origin invariants.
+    - 1-hole HOF dual-chart transport retiring `dual-chart-route` + unified quotient-reading MITM.
+    - DIP coboundary Boolean chart separators.
+    - 1-WL + `verify-space-map` `:injective` conflict-motif `:empty-fiber` refutation.
+    - Metered `:oracle` rival disambiguation.
+    - 6-domain `464`-task Heterogeneous Multi-Pass Induction Gate: `pass1-cold` `222/4` $\to$ `plain-lib` `253/9` $\to$ `pass2-struct` `257/7` (`-12.8%`) $\to$ `pass2-full` `266/10` (`+44/-0`, `-20.0%`, saving `964.27M` cells net).
+  - **Unified Polymorphically Typed Store**: specification & mathematics (\S 10).
+- **Cross-References**
+  - **Design & Theory**: [`plan_v2c.md`](plan_v2c.md), [`symmetry.md`](symmetry.md), [`reflection.md`](reflection.md), [`topological_synthesis.md`](topological_synthesis.md), [`coarsening_physics_and_biology.md`](coarsening_physics_and_biology.md), [`multistep_reach.md`](multistep_reach.md), [`graph_isomorphism_20261211.md`](graph_isomorphism_20261211.md).
+  - **Audits**: [`symmetry_audit.md`](symmetry_audit.md), [`claim_c_phase3_4_audit.md`](claim_c_phase3_4_audit.md), [`claim_c_phase3_4_second_audit.md`](claim_c_phase3_4_second_audit.md), [`x7_audit.md`](x7_audit.md), [`irae_section2_audit.md`](irae_section2_audit.md).
+  - **Experiments**: [`residual_funnels/`](residual_funnels/) (`overlay.lisp`, `exp1_verify.lisp`, `exp2_public_ablation.lisp`, `exp3_multipass_and_guards.lisp`).
+  - **`weekend-astra` Forensic Records**: `weekend-astra:docs/v2_integration_audit.md`, `weekend-astra:docs/v2_reflective_search.md`, `weekend-astra:docs/v2_reflective_search/weekend-audit.md`, `weekend-astra:docs/v2_reflective_search/weekend-second-audit.md`.
 
 ---
 
