@@ -50,7 +50,7 @@ SHARD_SCALE := $(shell echo $$(( $(JOBS) > 32 ? 2 : 1 )))
         public public-quick public-record public-tasks \
         rows distractors tasks library naming unfound sizes alignment sufficiency constants energy \
         x4 x4-all x4-measures vocabulary ceiling anatomy record predictions \
-        symmetry symmetry-tasks physics physics-tasks arc2d clean
+        symmetry symmetry-tasks physics physics-tasks arc2d multipass multipass-quick clean
 
 all: test
 
@@ -342,6 +342,12 @@ physics: physics-tasks | $(RESULTS_DIR)
 
 arc2d: | $(RESULTS_DIR)
 	set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/arc2d.lisp jobs=$(JOBS) | tee $(RESULTS_DIR)/arc2d.txt
+
+multipass: public-tasks symmetry-tasks physics-tasks | $(RESULTS_DIR)
+	+set -o pipefail; $(SBCL) --noinform --dynamic-space-size 6000 --script gates/multipass.lisp jobs=$(JOBS) | tee $(RESULTS_DIR)/multipass.txt
+
+multipass-quick: public-tasks symmetry-tasks physics-tasks | $(RESULTS_DIR)
+	+$(SBCL) --noinform --dynamic-space-size 6000 --script gates/multipass.lisp quick jobs=$(JOBS)
 
 # Remove gate results and all generated baseline data, logs, and scratch copies.
 clean:

@@ -146,15 +146,11 @@ wakes sleeping operators in-place on existing banks (§5.3 #3)."
   (let ((best-r nil) (best-env nil) (best-spread 0))
     (dolist (env environments (values best-r best-env))
       (let* ((p0 (run-term program env :fuel 200000))
-             (seen (list p0))
-             (first-diff nil))
-        (dolist (rv rivals)
-          (let ((pv (run-term rv env :fuel 200000)))
-            (unless (cell= p0 pv)
-              (unless first-diff (setf first-diff rv))
-              (pushnew pv seen :test #'cell=))))
-        (when (and first-diff (> (length seen) best-spread))
-          (setf best-r first-diff best-env env best-spread (length seen))
+             (diffs (loop for rv in rivals for pv = (run-term rv env :fuel 200000)
+                          unless (cell= p0 pv) collect (cons rv pv)))
+             (spread (1+ (length (remove-duplicates diffs :key #'cdr :test #'cell=)))))
+        (when (and diffs (> spread best-spread))
+          (setf best-r (caar diffs) best-env env best-spread spread)
           (when (> best-spread (length rivals)) (return (values best-r best-env))))))))
 
 (defun find-rival (program task environments &key (rows (task-rows task)) extras)
@@ -267,11 +263,48 @@ length, or an index lying inside its sequence. A program that fails only there h
                   (problem-solution root) program (problem-winner root) :leaf)))
       (values program verified fit-rows environments rival))))
 
-(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy)
+(defun step-oracle-rival-query (task rows raw-program root probes oracle budget ledger)
+  (multiple-value-bind (rival env) (find-rival raw-program task (task-probe-rows task probes) :rows rows)
+    (unless (and rival env) (return-from step-oracle-rival-query (values raw-program root rows t)))
+    (let* ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) (task-params task)))
+           (oleaves (mapcar (lambda (v val) (cons (term-head v) (vector val))) (task-params task) inputs))
+           (y (svref (run-experiment oracle (make-space 1 :name :oracle) oleaves :ledger ledger) 0)))
+      (when (status-p y) (return-from step-oracle-rival-query (values raw-program root rows t)))
+      (setf rows (append rows (list (cons inputs y))))
+      (push (format nil "oracle: queried ~a -> ~a to separate ~a from ~a" inputs y raw-program rival)
+            (search-notes *search*))
+      (unless (cell= y (program-value raw-program task (cons inputs y)))
+        (let ((rem (- budget (ledger-total ledger))) (saved (search-notes *search*)))
+          (when (<= rem 0) (return-from step-oracle-rival-query (values nil root rows t)))
+          (setf *search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq))
+                (search-notes *search*) saved)
+          (multiple-value-setq (raw-program root) (solve-rows task rows rem))))
+      (values raw-program root rows nil))))
+
+(defun query-oracle-on-rivals (task rows raw-program root probes check-rivals oracle max-queries budget ledger)
+  "Actively disambiguate tying rivals by querying metered external ORACLE via RUN-EXPERIMENT on the
+maximally separating probe witness X*, logging every query to :TRIALS (§7.2 #8)."
+  (when (and oracle check-rivals)
+    (loop repeat (max 0 max-queries) while (and raw-program (fits-rows-p raw-program task rows)) do
+      (multiple-value-bind (np nr nrows done)
+          (step-oracle-rival-query task rows raw-program root probes oracle budget ledger)
+        (setf raw-program np root nr rows nrows)
+        (if done (return)))))
+  (values raw-program root rows))
+
+(defun constant-task-params (params rows)
+  (when (rest rows)
+    (loop for v in params for k from 0
+          when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows))))) rows)
+            collect v)))
+
+(defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy
+                             oracle (max-oracle-queries 4))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
 determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row. With NOISY,
-bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better."
+bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better.
+With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMENT queries (§7.2 #8)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-problem-memo* (and (eq *use-problem-memo* :task) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
@@ -281,18 +314,17 @@ bounded-exception Kraft MDL may also replace an overfitted exact fit when it com
          (*wake-extensions* (and *use-wake* *vocabulary* (make-hash-table :test 'equal)))
          (*active-sym-catalog* (maybe-active-sym-catalog))
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
-         (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*))
-         (constant (and (rest rows)
-                        (loop for v in (task-params task) for k from 0
-                              when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows)))))
-                                          rows)
-                                collect v))))
+         (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*)))
     (multiple-value-bind (raw-program root) (solve-rows task rows budget)
-      (unless raw-program (note-terms-still-held))
-      (dolist (v constant)
-        (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it" v)
-              (search-notes *search*)))
-      (let ((search-work (ledger-total ledger)))
+      (multiple-value-setq (raw-program root rows)
+        (query-oracle-on-rivals task rows raw-program root probes check-rivals
+                                oracle max-oracle-queries budget ledger))
+      (let ((constant (constant-task-params (task-params task) rows))
+            (search-work (ledger-total ledger)))
+        (unless raw-program (note-terms-still-held))
+        (dolist (v constant)
+          (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it" v)
+                (search-notes *search*)))
         (multiple-value-bind (program verified fit-rows environments rival)
             (verify-and-check-rivals task rows root raw-program probes check-rivals noisy)
           (let* ((undefined (check-fuzz-undefined program verified environments))

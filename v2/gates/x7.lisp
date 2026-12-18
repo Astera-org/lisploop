@@ -1068,6 +1068,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
 ;;; --- Main driver & Gate X7 verdict ---
 
 (cond
+  ((boundp 'cl-user::*x7-library-only*) nil)
   ((string= (x7-opt "worker") "cold") (x7-worker-cold))
   ((string= (x7-opt "worker") "fold") (x7-worker-fold))
   (t

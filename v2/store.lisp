@@ -440,27 +440,28 @@ or NIL immediately when canonical key palettes or class histograms diverge."
 (defun find-directed-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
                                 mode max-backtracks ledger)
   (let ((nd (space-n dom-space)) (nc (space-n cod-space)))
-    (cond ((not (and (= (length dom-init) (length cod-init)) (= (length dom-rels) (length cod-rels))
-                     (or (eq mode :homomorphism)
-                         (and (<= nd nc)
-                              (every (lambda (dr cr) (<= (length (car dr)) (length (car cr))))
-                                     dom-rels cod-rels)))))
-           (space-map-result :no-map nil))
-          ((zerop nd) (space-map-result mode #()))
-          (t (let* ((cands (directed-node-cands nd nc dom-init cod-init))
-                    (order (sort (loop for u below nd collect u) #'<
-                                 :key (lambda (u) (length (svref cands u)))))
-                    (ctx (make-smap-ctx :nd nd :nc nc :dom-init dom-init :cod-init cod-init
-                                        :dom-rels dom-rels :cod-rels cod-rels
-                                        :etabs (build-rel-edge-tables cod-rels)
-                                        :mode mode :max-back max-backtracks :ledger ledger)))
-               (charge ledger :wl (* nd (max 1 nc)))
-               (if (some #'null cands)
-                   (space-map-result :no-map nil)
-                   (let ((ans (directed-map-dfs ctx order cands (make-array nd :initial-element nil)
-                                                (make-array nc :initial-element nil))))
-                     (space-map-result (cond (ans mode) ((smap-ctx-cutoff ctx) :cutoff) (t :no-map))
-                                       ans ctx))))))))
+    (unless (and (= (length dom-init) (length cod-init)) (= (length dom-rels) (length cod-rels))
+                 (or (eq mode :homomorphism)
+                     (and (<= nd nc)
+                          (every (lambda (dr cr) (<= (length (car dr)) (length (car cr))))
+                                 dom-rels cod-rels))))
+      (return-from find-directed-space-map (space-map-result :no-map nil)))
+    (when (zerop nd)
+      (return-from find-directed-space-map (space-map-result mode #())))
+    (let* ((cands (directed-node-cands nd nc dom-init cod-init))
+           (order (sort (loop for u below nd collect u) #'<
+                        :key (lambda (u) (length (svref cands u)))))
+           (ctx (make-smap-ctx :nd nd :nc nc :dom-init dom-init :cod-init cod-init
+                               :dom-rels dom-rels :cod-rels cod-rels
+                               :etabs (build-rel-edge-tables cod-rels)
+                               :mode mode :max-back max-backtracks :ledger ledger)))
+      (charge ledger :wl (* nd (max 1 nc)))
+      (when (some #'null cands)
+        (return-from find-directed-space-map (space-map-result :no-map nil)))
+      (let ((ans (directed-map-dfs ctx order cands (make-array nd :initial-element nil)
+                                   (make-array nc :initial-element nil))))
+        (space-map-result (cond (ans mode) ((smap-ctx-cutoff ctx) :cutoff) (t :no-map))
+                          ans ctx)))))
 
 (defun iso-branch-children (ctx n u k ng nh cntands)
   (dolist (v cntands)
@@ -661,8 +662,6 @@ more is kept aside and entered when the enumeration reaches its size."
     (1 (let ((x (svref (first columns) r))) (if (status-p x) x (funcall fn x))))
     (2 (let ((x (svref (first columns) r)) (y (svref (second columns) r)))
          (cond ((status-p x) x) ((status-p y) y) (t (funcall fn x y)))))
-    (3 (let ((x (svref (first columns) r)) (y (svref (second columns) r)) (z (svref (third columns) r)))
-         (cond ((status-p x) x) ((status-p y) y) ((status-p z) z) (t (funcall fn x y z)))))
     (t (let ((cells (mapcar (lambda (c) (svref c r)) columns)))
          (or (find-if #'status-p cells) (apply fn cells))))))
 
@@ -1068,7 +1067,7 @@ already present. A column with no value in it is dropped. Returns what a hook re
 
 ;;; --- evaluating a given term on a space ---
 
-(defun term-column (term space leaves &optional (memo (make-hash-table :test 'eq)) allow-lam)
+(defun term-column (term space leaves &optional (memo (make-hash-table :test 'eq)) (allow-lam t))
   "The column that TERM denotes on SPACE. LEAVES is an alist from variable names to their
 columns on SPACE. MEMO, a table from term to column, shares the work across calls: with
 hash-consed terms a shared sub-term is evaluated once. Returns the column and the work spent,
@@ -1176,7 +1175,7 @@ list of the values in the order of their numbers."
                           ((> (incf *spent*) *fuel*) *fuel-out*)
                           (t (apply (op-fn target) args)))))
               (term (ev target (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves)))
-              (fnval (apply-fn target (svref (cdar leaves) r)))
+              (fnval (apply #'apply-fn target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
               (function (apply target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves))))
             (max 1 *spent*))))
 
@@ -1276,13 +1275,30 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
 (defun probe-sequence (state &optional (max-len 7))
   (made-up-value (seq-of :int) state nil max-len))
 
+(defun boundary-probe-cell (name type r)
+  "Universal polymorphic boundary cell for row R in 0..3 across containers, scalars, fields, and tuples."
+  (let ((idx (mod (if (member name '($1 v1 b y k k0 x1)) (1+ r) r) 4)))
+    (case (type-kind type)
+      (:int (svref #(0 1 2 -1) idx))
+      (:bool (oddp idx))
+      (:gf (mod idx (second type)))
+      (:seq (map 'simple-vector (lambda (j) (boundary-probe-cell name (second type) j))
+                 (svref #(#() #(0) #(1 2) #(3 0 1)) idx)))
+      (:tuple (loop for part in (rest type) for k from 0
+                    collect (boundary-probe-cell name part (+ idx k))))
+      (t (made-up-value type (sb-ext:seed-random-state (1+ idx)))))))
+
 (defun made-up-rows (variables count &key like (seed 20261126) (max-len 6))
-  (let ((state (sb-ext:seed-random-state seed)))
-    (loop repeat count
+  (let ((state (sb-ext:seed-random-state seed))
+        (use-b (and (null like) (>= count 6)
+                    (notany (lambda (v) (fn-type-p (term-type v))) variables))))
+    (loop for r below count
           collect (loop for v in variables
                         collect (cons (term-head v)
-                                      (made-up-value (term-type v) state
-                                                     (cdr (assoc (term-head v) like)) max-len))))))
+                                      (if (and use-b (< r 4))
+                                          (boundary-probe-cell (term-head v) (term-type v) r)
+                                          (made-up-value (term-type v) state
+                                                         (cdr (assoc (term-head v) like)) max-len)))))))
 
 (defun rows->experiment-space (variables rows &optional (name :experiment))
   (let ((sp (make-space (length rows) :name name)))
@@ -1290,6 +1306,20 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
             (loop for v in variables for nm = (term-head v)
                   collect (cons nm (map 'simple-vector (lambda (r) (cdr (assoc nm r))) rows)))
             rows)))
+
+(defun sentinel-probe-cell (type r)
+  (let ((base (+ 101 (* 37 r))))
+    (case (type-kind type)
+      (:int base)
+      (:gf (mod base (second type)))
+      (:bool (evenp r))
+      (:seq (if (zerop r)
+                #()
+                (coerce (loop for j below (1+ (mod r 4))
+                              collect (sentinel-probe-cell (second type) (+ (* 5 r) j 1)))
+                        'simple-vector)))
+      (:tuple (loop for part in (rest type) for k from 0
+                    collect (sentinel-probe-cell part (+ (* 3 r) k)))))))
 
 (defun pack-orbit-symmetry-space (variables orbits)
   (let ((rows '()) (sw '()) (dm '()) (idx 0))
@@ -1315,11 +1345,18 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
 
 (defun design-experiment-space (variables count &key (mode :domain) like (seed 20261126)
                                                   (max-len 6) (vary-index 0) fixed-env)
-  "Construct an interventional SPACE and leaf columns (:DOMAIN, :VARY-ONE, or :SYMMETRY; §4.1)."
+  "Construct an interventional SPACE and leaf columns (:DOMAIN, :VARY-ONE, :SYMMETRY, or :SENTINELS; §4.1)."
   (case mode
+    (:sentinels
+     (let ((rows (loop for r below count
+                       collect (loop for v in variables for k from 0
+                                     collect (cons (term-head v)
+                                                   (sentinel-probe-cell (term-type v) (+ r (* 7 k))))))))
+       (rows->experiment-space variables rows :sentinels)))
     (:symmetry
      (let* ((tp (term-type (first variables))) (state (sb-ext:seed-random-state seed))
-            (sentinels (and (equal tp (seq-of :int)) (list #() #(10) #(10 20) #(10 20 30) #(10 20 30 40))))
+            (sentinels (and (seq-type-p tp)
+                            (loop for r below 5 collect (sentinel-probe-cell tp r))))
             (raw (or (and (finite-domain-size tp) (<= (finite-domain-size tp) 16) (type-values tp))
                      (append sentinels (loop repeat (max 6 count) collect (made-up-value tp state nil (min 4 max-len))))))
             (pool (remove-duplicates raw :test #'cell=)))
@@ -1566,3 +1603,99 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
 
 (defun order-fiber (short long &optional (match #'cell=) (every-way t))
   (nth-value 0 (monotone-subseq-fiber short long match every-way)))
+
+;;; --- Stage 5 (§7.2 #7, §8.1 #1): 1-WL indexed, VERIFY-SPACE-MAP-certified conflict motifs ---
+
+(defstruct conflict-motif wl-sig space init rels n-rows)
+
+(defun row-finite-domain (fib r tp)
+  (let ((ex (and (fiber-exact fib) (svref (fiber-exact fib) r)))
+        (cs (and (fiber-candidates fib) (svref (fiber-candidates fib) r)))
+        (iv (and (fiber-intervals fib) (svref (fiber-intervals fib) r))))
+    (cond ((and ex (not (none-p ex))) (vector ex))
+          ((and cs (<= 1 (length cs) 6)) cs)
+          ((and iv (<= 0 (- (cdr iv) (car iv)) 5)) (iota-range-vec (car iv) (cdr iv)))
+          ((and tp (finite-domain-size tp) (<= (finite-domain-size tp) 6))
+           (coerce (type-values tp) 'simple-vector)))))
+
+(defun pairwise-eq-conflicts (conflicts)
+  (loop for raw in conflicts
+        for c = (canon-fiber-conflict raw)
+        when (and (eq :all-equal (cdr c)) (= 2 (length (car c))) (/= (svref (car c) 0) (svref (car c) 1)))
+          collect (cons (min (svref (car c) 0) (svref (car c) 1))
+                        (max (svref (car c) 0) (svref (car c) 1)))))
+
+(defun extract-fiber-conflict-slice (fib)
+  (let* ((tp (and fib (fiber-type fib)))
+         (edges (remove-if-not (lambda (e)
+                                 (and (row-finite-domain fib (car e) tp)
+                                      (row-finite-domain fib (cdr e) tp)))
+                               (remove-duplicates (pairwise-eq-conflicts (and fib (fiber-conflicts fib)))
+                                                  :test #'equal))))
+    (when edges
+      (let ((rows (sort (remove-duplicates (append (mapcar #'car edges) (mapcar #'cdr edges))) #'<)))
+        (when (<= (length rows) 16)
+          (values (map 'simple-vector (lambda (r) (row-finite-domain fib r tp)) rows)
+                  (mapcar (lambda (e) (cons (position (car e) rows) (position (cdr e) rows))) edges)))))))
+
+(defun build-conflict-motif-space (doms edges ledger)
+  (let* ((nr (length doms))
+         (flat (loop for d across doms append (coerce d 'list)))
+         (asrc (loop for d across doms for r from 0 append (make-list (length d) :initial-element r))))
+    (multiple-value-bind (vcodes vals) (coded flat :test #'cell=)
+      (let* ((nv (length vals)) (sp (make-space (+ nr nv) :name :conflict-motif))
+             (init (make-array (+ nr nv) :initial-element 0))
+             (adst (map 'simple-vector (lambda (c) (+ nr c)) vcodes))
+             (csrc (coerce (mapcan (lambda (e) (list (car e) (cdr e))) edges) 'simple-vector))
+             (cdst (coerce (mapcan (lambda (e) (list (cdr e) (car e))) edges) 'simple-vector))
+             (rels (list (cons (coerce asrc 'simple-vector) adst) (cons csrc cdst))))
+        (dotimes (r nr) (setf (svref init r) (- -1 (length (svref doms r)))))
+        (make-conflict-motif :wl-sig (nth-value 2 (wl-refine sp (list init) rels :ledger ledger))
+                             :space sp :init (list init) :rels rels :n-rows nr)))))
+
+(defun csp-assign-consistent-p (u val assign adj)
+  (loop for v in (svref adj u)
+        never (and (not (none-p (svref assign v))) (cell= val (svref assign v)))))
+
+(defun csp-sat-dfs (order doms adj assign budget-box)
+  (cond ((null order) t)
+        ((minusp (decf (car budget-box))) :cutoff)
+        (t (let ((u (car order)))
+             (loop for val across (svref doms u)
+                   when (csp-assign-consistent-p u val assign adj) do
+                     (setf (svref assign u) val)
+                     (let ((hit (csp-sat-dfs (cdr order) doms adj assign budget-box)))
+                       (setf (svref assign u) *none*)
+                       (when hit (return hit))))))))
+
+(defun fiber-csp-unsat-p (doms edges &optional (max-nodes 512))
+  (let* ((nr (length doms)) (adj (make-array nr :initial-element '())))
+    (dolist (e edges)
+      (push (cdr e) (svref adj (car e)))
+      (push (car e) (svref adj (cdr e))))
+    (let ((order (sort (loop for r below nr collect r) #'<
+                       :key (lambda (r) (- (* 16 (length (svref doms r))) (length (svref adj r)))))))
+      (null (csp-sat-dfs order doms adj (make-array nr :initial-element *none*) (list max-nodes))))))
+
+(defun motif-embeds-in-p (m cur ledger)
+  (when (and (<= (conflict-motif-n-rows m) (conflict-motif-n-rows cur))
+             (<= (space-n (conflict-motif-space m)) (space-n (conflict-motif-space cur))))
+    (let* ((mode (if (equal (conflict-motif-wl-sig m) (conflict-motif-wl-sig cur)) :isomorphism :injective))
+           (res (find-space-map (conflict-motif-space m) (conflict-motif-space cur)
+                                (conflict-motif-init m) (conflict-motif-init cur)
+                                (conflict-motif-rels m) (conflict-motif-rels cur)
+                                :mode mode :max-backtracks 256 :ledger ledger)))
+      (and (member (getf res :status) '(:isomorphic :injective)) t))))
+
+(defun fiber-refuted-by-conflict-motif-p (fib &optional (ledger (make-ledger)))
+  "Refute FIB when an already-certified unsat conflict motif embeds injectively via VERIFY-SPACE-MAP,
+or certify & cache a new 1-WL-indexed unsat motif on small finite-domain conflict graphs (§7.2 #7)."
+  (multiple-value-bind (doms edges) (extract-fiber-conflict-slice fib)
+    (when doms
+      (let ((cur (build-conflict-motif-space doms edges ledger)))
+        (cond ((some (lambda (m) (motif-embeds-in-p m cur ledger)) (kernel-conflict-motifs *kernel*))
+               (values t :motif-hit))
+              ((and (<= (length doms) 12) (fiber-csp-unsat-p doms edges))
+               (if (< (length (kernel-conflict-motifs *kernel*)) 32)
+                   (push cur (kernel-conflict-motifs *kernel*)))
+               (values t :motif-learned)))))))

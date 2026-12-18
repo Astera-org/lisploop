@@ -23,19 +23,16 @@
 ;;; (CELL-COST in store.lisp).
 
 (defun tally (keys sums n)
-  "Group N rows by the columns KEYS and add up each of the columns SUMS within a group. KEYS and
-SUMS are alists from a variable to its column, as the leaves of a problem are. Returns the table:
-a space with one row for each group, in the order in which the groups first appear, and its
-columns, which are the keys, then COUNT, the number of rows in the group, then the sums. The
-third value is the map from the N rows to the rows of the table. A cell of SUMS must be a number."
+  "Group N rows by the columns KEYS and add up each of the columns SUMS within a group. Returns
+(VALUES TABLE-SPACE COLUMNS GROUPS)."
   (multiple-value-bind (groups count) (group-rows (mapcar #'cdr keys) n)
-    (flet ((gathered (column fn) (map 'simple-vector fn (collect groups count column))))
+    (let ((reps (group-first-rows groups count))
+          (counts (make-array count :initial-element 0)))
+      (dotimes (r n) (incf (svref counts (svref groups r))))
       (values (make-space count :name :groups)
-              (append (mapcar (lambda (kc) (cons (car kc) (gathered (cdr kc) (lambda (cs) (svref cs 0))))) keys)
-                      (list (cons (var 'count :int)
-                                  (let ((counts (make-array count :initial-element 0)))
-                                    (dotimes (r n counts) (incf (svref counts (svref groups r)))))))
-                      (mapcar (lambda (sc) (cons (car sc) (gathered (cdr sc) (lambda (cs) (reduce #'+ cs))))) sums))
+              (append (mapcar (lambda (kc) (cons (car kc) (reindex reps (cdr kc)))) keys)
+                      (list (cons (var 'count :int) counts))
+                      (mapcar (lambda (sc) (cons (car sc) (collect groups count (cdr sc) :init 0 :fold #'+))) sums))
               groups))))
 
 (defun hole-fill-term (requirement answer)
@@ -120,31 +117,23 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
 ;;; all read one flat store table via SUBSPACE, GROUP-ROWS, and TALLY.
 
 (defun emit-subterm-node (sub top-p seen pid rid sem-path rvars dedup-p rows-box)
-  (when (and seen (gethash sub seen)) (return-from emit-subterm-node nil))
-  (if seen (setf (gethash sub seen) t))
-  (push (list pid rid sem-path top-p
-              (if (eq :app (term-kind sub)) (op-name (term-head sub)))
-              sub (or (and dedup-p (anonymize-term sub rvars)) *none*))
-        (car rows-box))
-  (case (term-kind sub)
-    (:app (dolist (a (term-args sub))
-            (emit-subterm-node a nil seen pid rid sem-path rvars dedup-p rows-box)))
-    (:lam (emit-subterm-node (term-body sub) nil seen pid rid sem-path rvars dedup-p rows-box))))
-
-(defun unnest-subterm-tree (fill sem-path pid rid rvars dedup-p rows-box)
-  (emit-subterm-node fill t (if dedup-p (make-hash-table :test 'eq))
-                     pid rid sem-path rvars dedup-p rows-box))
+  (unless (and seen (gethash sub seen))
+    (if seen (setf (gethash sub seen) t))
+    (push (list pid rid sem-path top-p
+                (if (eq :app (term-kind sub)) (op-name (term-head sub)))
+                sub (or (and dedup-p (anonymize-term sub rvars)) *none*))
+          (car rows-box))
+    (dolist (a (term-args sub))
+      (if (term-p a) (emit-subterm-node a nil seen pid rid sem-path rvars dedup-p rows-box)))))
 
 (defun unnest-one-problem-fill (p fill sem rid rv roots-only dedup-per-fill rows-box)
-  (unless fill (return-from unnest-one-problem-fill nil))
-  (unnest-subterm-tree fill sem p rid rv dedup-per-fill rows-box)
-  (when (and (not roots-only) (null sem) (eq :app (term-kind fill))
-             (eq 'tabulate (op-name (term-head fill))))
-    (unnest-subterm-tree (first (term-args fill)) '((tabulate . ?n)) p rid rv t rows-box)
-    (let ((fn (second (term-args fill))))
-      (if (and (eq :lam (term-kind fn)) (= 1 (length (term-head fn)))
-               (eq 'v0 (term-head (first (term-head fn)))))
-          (unnest-subterm-tree (term-body fn) '((tabulate . ?e)) p rid rv t rows-box)))))
+  (when fill
+    (emit-subterm-node fill t (if dedup-per-fill (make-hash-table :test 'eq)) p rid sem rv dedup-per-fill rows-box)
+    (when (and (not roots-only) (null sem) (eq :app (term-kind fill)) (eq 'tabulate (op-name (term-head fill))))
+      (emit-subterm-node (first (term-args fill)) t (make-hash-table :test 'eq) p rid '((tabulate . ?n)) rv t rows-box)
+      (let ((fn (second (term-args fill))))
+        (if (and (eq :lam (term-kind fn)) (null (cdr (term-head fn))) (eq 'v0 (term-head (first (term-head fn)))))
+            (emit-subterm-node (term-body fn) t (make-hash-table :test 'eq) p rid '((tabulate . ?e)) rv t rows-box))))))
 
 (defun unnest-answer-subterms (record &key roots-only (dedup-per-fill t) (ledger (make-ledger)))
   "Unnest ON-ANSWER-PATH hole-fill (:TERM T) cells of RECORD into a flat :SUBTERMS store space.
@@ -223,19 +212,6 @@ unnested (:TERM T) :SUBTERMS store space (plan section 5.4, section 7.4; claim_c
 
 ;;; --- Store-native (:TERM T) canonicalization on a compact probe space (plan_v2c.md §§5.4-5.5) ---
 
-(defun boundary-probe-cell (name type r)
-  "Universal polymorphic boundary cell for row R in 0..3 across containers, scalars, fields, and tuples."
-  (let ((idx (mod (if (member name '($1 v1)) (1+ r) r) 4)))
-    (case (type-kind type)
-      (:int (svref #(0 1 2 -1) idx))
-      (:bool (oddp idx))
-      (:gf (mod idx (second type)))
-      (:seq (map 'simple-vector (lambda (j) (boundary-probe-cell name (second type) j))
-                 (svref #(#() #(0) #(1 2) #(3 0 1)) idx)))
-      (:tuple (loop for part in (rest type) for k from 0
-                    collect (boundary-probe-cell name part (+ idx k))))
-      (t (made-up-value type (sb-ext:seed-random-state (1+ idx)))))))
-
 (defun canonical-var-column (var &optional (nrows 24))
   "Deterministic NROWS probe column for variable VAR (4 universal boundary cells + MADE-UP-VALUE),
 shared across all candidates so GROUP-ROWS canonicalization is order-independent (claim_c_audit.md §10.1)."
@@ -280,10 +256,7 @@ column before probe evaluation (values.lisp hashes hash-consed TERM cells direct
 
 (defun better-rep-term-p (cand-tm best-tm)
   (let ((cs (term-size cand-tm)) (bs (term-size best-tm)))
-    (or (< cs bs)
-        (and (= cs bs)
-             (string< (prin1-to-string (term->sexp cand-tm))
-                      (prin1-to-string (term->sexp best-tm)))))))
+    (or (< cs bs) (and (= cs bs) (term< cand-tm best-tm)))))
 
 (defun probe-canonicalize-same-type (items ledger col-cache &key (nrows 24) (require-non-constant t))
   "Quotient (:TERM T) ITEMS of one type first by exact (:TERM T) GROUP-ROWS and then by extensional
@@ -378,11 +351,6 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
                                 :origin (if (positional-landmark-term-p tm places) :landmark :found)
                                 :work (getf it :roots) :evidence (float (getf it :support) 1d0)
                                 :note :reflected)))))
-
-(defun contains-lam-p (tm)
-  (and (term-p tm)
-       (or (eq :lam (term-kind tm))
-           (and (eq :app (term-kind tm)) (some #'contains-lam-p (term-args tm))))))
 
 (defun au-disagreement-var (a b bound pairs-box ctr-box)
   (unless (and (equal (term-type a) (term-type b))
@@ -488,7 +456,7 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
   (unless (and (eq :app (term-kind tm))
                (not (member (op-name (term-head tm)) '(if try fold) :test #'eq)))
     (return-from split-hof-spine nil))
-  (let ((largs (remove-if-not #'contains-lam-p (term-args tm))))
+  (let ((largs (remove-if #'binder-free-p (term-args tm))))
     (when (= 1 (length largs))
       (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
         (multiple-value-bind (bvars body tag sub-b)
@@ -536,8 +504,7 @@ returning ((PAT PLACES RID) ...) for patterns supported across >= MIN-AU-TASKS t
 (defun register-hof-candidate (row g-map seen-sexps min-tasks groups)
   (destructuring-bind (rid body basis sortable-p tag build orig) row
     (let* ((cbasis (if sortable-p
-                       (sort (remove-duplicates (mapcar (lambda (g) (gethash g g-map g)) basis) :test #'eq)
-                             #'string< :key (lambda (g) (prin1-to-string (term->sexp g))))
+                       (sort (remove-duplicates (mapcar (lambda (g) (gethash g g-map g)) basis) :test #'eq) #'term<)
                        basis))
            (ftype (fn-type (mapcar #'term-type cbasis) (term-type body)))
            (fvar (var 'f ftype))
@@ -864,33 +831,28 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
 
 (defun real-guard-targets (e rids rec-roots task-roots positive-fn use-tasks)
   (if use-tasks
-      (mapcar (lambda (tr)
-                (destructuring-bind (tk rp tag) tr
-                  (cons rp (and (cond ((not (eq tag :ask)) tag)
-                                      (positive-fn (funcall positive-fn e tk))
-                                      (t (member (task-name tk) rids)))
-                                t))))
-              task-roots)
+      (loop for (tk rp tag) in task-roots
+            collect (cons rp (and (cond ((not (eq tag :ask)) tag)
+                                        (positive-fn (funcall positive-fn e tk))
+                                        (t (member (task-name tk) rids)))
+                                  t)))
       (and rec-roots
-           (let ((targets '()))
-             (maphash (lambda (rid rp)
-                        (push (cons rp (if (member rid rids) t :off-winner)) targets))
-                      rec-roots)
-             (nreverse targets)))))
+           (loop for rid being the hash-keys of rec-roots using (hash-value rp)
+                 collect (cons rp (if (member rid rids) t :off-winner))))))
+
+(defun record-positive-guard-feats (feats pos-box obs)
+  (push feats (car pos-box))
+  (list* (cons feats 1) (cons feats 1) obs))
 
 (defun collect-real-guard-obs (e rw use-tasks hof-p ledger pos-box obs)
   (let* ((rp (car rw)) (tag (cdr rw)) (feats (problem-guard-features rp e ledger))
          (alt (and (eq tag t) (not use-tasks) (not hof-p) (positive-output-projection-root rp))))
     (cond ((eq tag t)
-           (push feats (car pos-box))
-           (setf obs (list* (cons feats 1) (cons feats 1) obs))
-           (when alt
-             (let ((afeats (problem-guard-features alt e ledger)))
-               (push afeats (car pos-box))
-               (setf obs (list* (cons afeats 1) (cons afeats 1) obs)))))
+           (setf obs (record-positive-guard-feats feats pos-box obs))
+           (if alt (record-positive-guard-feats (problem-guard-features alt e ledger) pos-box obs) obs))
           ((or (null tag) (not (and (nth 9 feats) (nth 10 feats))))
-           (setf obs (list* (cons feats 0) (cons feats 0) obs))))
-    obs))
+           (list* (cons feats 0) (cons feats 0) obs))
+          (t obs))))
 
 (defun collect-entry-guard-obs (e rids rec-roots task-roots positive-fn ledger)
   (let* ((obs '()) (pos-box (list '()))

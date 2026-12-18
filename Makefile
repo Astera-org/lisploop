@@ -10,7 +10,7 @@ PANDOC_FLAGS = -f markdown+gfm_auto_identifiers --pdf-engine=pdflatex -V geometr
 DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf docs/topological_synthesis.pdf docs/claim_c_reflection_plan.pdf docs/claim_c_audit.pdf docs/claim_c_phase3_4_audit.pdf docs/coarsening_physics_and_biology.pdf v2/README.pdf docs/symmetry.pdf docs/information_routing_and_experimentation.pdf docs/irae_section2_audit.pdf
 SBCL ?= sbcl
 
-V2_TARGETS := gates gates-all gates-quick public public-quick x1 x2 x3 x3-quick x4 x4-all x7 x7-quick x9 symmetry physics arc2d
+V2_TARGETS := gates gates-all gates-quick public public-quick x1 x2 x3 x3-quick x4 x4-all x7 x7-quick x9 symmetry physics arc2d multipass multipass-quick
 V2_REQUESTED := $(filter $(V2_TARGETS),$(MAKECMDGOALS))
 
 .PHONY: all test $(V2_TARGETS) baselines omniglot omniglot-verify omniglot-clean clean
