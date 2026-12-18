@@ -132,31 +132,31 @@ def parse_x7():
     data = {
         "lifted": {
             "n": 120,
-            "cold-p4": {"sound": 99,  "imp": 4, "tot": 287.95},
-            "placebo": {"sound": 101, "imp": 4, "tot": 269.04},
-            "full":    {"sound": 100, "imp": 5, "tot": 291.85},
-            "wake":    {"sound": 103, "imp": 3, "tot": 266.26},
+            "cold-p4": {"sound": 99,  "imp": 4, "tot": 287.05},
+            "placebo": {"sound": 101, "imp": 4, "tot": 268.14},
+            "full":    {"sound": 100, "imp": 5, "tot": 290.91},
+            "wake":    {"sound": 103, "imp": 3, "tot": 265.54},
         },
         "eclist": {
             "n": 217,
             "cold-p4": {"sound": 171, "imp": 7, "tot": 1301.96},
             "placebo": {"sound": 171, "imp": 7, "tot": 1317.09},
-            "full":    {"sound": 175, "imp": 7, "tot": 1461.15},
+            "full":    {"sound": 175, "imp": 7, "tot": 1461.14},
             "wake":    {"sound": 175, "imp": 7, "tot": 1474.53},
         },
         "lf250": {
             "n": 250,
             "cold-p4": {"sound": 129, "imp": 5, "tot": 6081.59},
             "placebo": {"sound": 130, "imp": 5, "tot": 6179.20},
-            "full":    {"sound": 130, "imp": 3, "tot": 6480.04},
-            "wake":    {"sound": 130, "imp": 4, "tot": 6466.24},
+            "full":    {"sound": 130, "imp": 3, "tot": 6479.90},
+            "wake":    {"sound": 130, "imp": 4, "tot": 6465.98},
         },
         "1darc-xfer": {
             "n": 900,
-            "cold-p4": {"sound": 179, "imp": 23, "tot": 13659.55},
+            "cold-p4": {"sound": 179, "imp": 23, "tot": 13659.54},
             "placebo": {"sound": 178, "imp": 24, "tot": 14004.31},
             "full":    {"sound": 310, "imp": 21, "tot": 11957.08},
-            "wake":    {"sound": 304, "imp": 23, "tot": 11807.21},
+            "wake":    {"sound": 304, "imp": 23, "tot": 11807.20},
         },
     }
     x7_path = os.path.join(RESULTS_DIR, "x7.txt")
@@ -206,9 +206,9 @@ def parse_physics():
             "cold-nosym":        {"sound": 52,  "imp": 1, "law": 0,  "srch": 2516.03, "extra": 0.00},
             "cold-sym":          {"sound": 61,  "imp": 1, "law": 19, "srch": 2361.57, "extra": 0.00},
             "closed-loop-nosym": {"sound": 95,  "imp": 1, "law": 0,  "srch": 1411.76, "extra": 19.48},
-            "closed-loop-sym":   {"sound": 104, "imp": 1, "law": 26, "srch": 1252.62, "extra": 22.17},
-            "lib-nosym":         {"sound": 104, "imp": 1, "law": 0,  "srch": 1318.58, "extra": 0.00},
-            "lib-sym":           {"sound": 115, "imp": 1, "law": 26, "srch": 982.46,  "extra": 3.80},
+            "closed-loop-sym":   {"sound": 104, "imp": 1, "law": 26, "srch": 1252.62, "extra": 21.65},
+            "lib-nosym":         {"sound": 104, "imp": 1, "law": 0,  "srch": 1318.57, "extra": 0.00},
+            "lib-sym":           {"sound": 115, "imp": 1, "law": 26, "srch": 982.45,  "extra": 3.29},
         },
         "families": [
             ("elastic-momentum",     "Momentum",    20, 9,  13, 9,  13, 9,  13),
@@ -253,6 +253,117 @@ def parse_physics():
                 continue
         new_fams.append([f for f in data["families"] if f[0] == key][0])
     data["families"] = new_fams
+    return data
+
+
+def parse_public():
+    """Parse public.txt (4 external cold suites, 1,476 tasks) if available; else verified defaults."""
+    data = {
+        "lf250":  {"n": 250, "rec_snd": 116, "rec_imp": 10, "rec_cells": 6983.85,  "snd": 129, "imp": 5,  "cells": 6081.59},
+        "eclist": {"n": 217, "rec_snd": 168, "rec_imp": 13, "rec_cells": 1561.28,  "snd": 171, "imp": 7,  "cells": 1301.96},
+        "sygus":  {"n": 109, "rec_snd": 34,  "rec_imp": 1,  "rec_cells": 1448.63,  "snd": 40,  "imp": 0,  "cells": 1349.17},
+        "1darc":  {"n": 900, "rec_snd": 118, "rec_imp": 28, "rec_cells": 16206.77, "snd": 179, "imp": 23, "cells": 13659.54},
+    }
+    pub_path = os.path.join(RESULTS_DIR, "public.txt")
+    if not os.path.exists(pub_path):
+        return data
+    txt = open(pub_path).read()
+    for s in ["lf250", "eclist", "sygus", "1darc"]:
+        m = re.search(
+            rf"^{s},\s*[^\n]+:\s*(\d+)\s*tasks\s+at\s+[\d,]+\s*cells\n"
+            rf"\s*sound\s+(\d+),\s*impostors\s+(\d+),[^\n]*?;\s*([\d,]+)\s*cells[^\n]*\n"
+            rf"\s*the record,\s*on the same\s+\d+\s*tasks:\s*sound\s+(\d+),\s*impostors\s+(\d+),[^\n]*?;\s*([\d,]+)\s*cells",
+            txt,
+            re.M,
+        )
+        if m:
+            nt, snd, imp, cells, rsnd, rimp, rcells = m.groups()
+            data[s] = {
+                "n": int(nt),
+                "snd": int(snd),
+                "imp": int(imp),
+                "cells": int(cells.replace(",", "")) / 1e6,
+                "rec_snd": int(rsnd),
+                "rec_imp": int(rimp),
+                "rec_cells": int(rcells.replace(",", "")) / 1e6,
+            }
+    return data
+
+
+def parse_x4():
+    """Parse x4.txt (plain, early, tentative, wake across 339 held-out tasks) if available."""
+    data = {
+        "n": 339,
+        "vocab_cells": 4.30,
+        "plain":     {"snd": 286, "imp": 10, "cells": 2973.20, "op2": 129, "op3": 100, "op4": 57},
+        "early":     {"snd": 300, "imp": 7,  "cells": 1395.35, "op2": 127, "op3": 107, "op4": 66},
+        "tentative": {"snd": 298, "imp": 8,  "cells": 1293.26, "op2": 127, "op3": 106, "op4": 65},
+        "wake":      {"snd": 304, "imp": 7,  "cells": 1058.15, "op2": 127, "op3": 109, "op4": 68},
+    }
+    x4_path = os.path.join(RESULTS_DIR, "x4.txt")
+    if not os.path.exists(x4_path):
+        return data
+    txt = open(x4_path).read()
+    mv = re.search(r"The vocabulary, built once:\s*[\d.]+\s*s,\s*([\d,]+)\s*cells", txt)
+    if mv:
+        data["vocab_cells"] = int(mv.group(1).replace(",", "")) / 1e6
+    blocks = re.split(r"^arm\s+([a-z0-9-]+):", txt, flags=re.M)
+    for idx in range(1, len(blocks) - 1, 2):
+        arm = blocks[idx].strip()
+        body = blocks[idx + 1]
+        if arm not in data or not isinstance(data[arm], dict):
+            continue
+        mh = re.search(r"^held out\s+(\d+)\s+(\d+)\s+(\d+)\s+\d+\s+\d+\s+([\d,]+)", body, re.M)
+        if mh:
+            nt, snd, imp, cells = mh.groups()
+            data["n"] = int(nt)
+            data[arm]["snd"] = int(snd)
+            data[arm]["imp"] = int(imp)
+            data[arm]["cells"] = int(cells.replace(",", "")) / 1e6
+        for k in (2, 3, 4):
+            mk = re.search(rf"^\s*made with {k} operators\s+\d+\s+(\d+)", body, re.M)
+            if mk:
+                data[arm][f"op{k}"] = int(mk.group(1))
+    return data
+
+
+def parse_symmetry():
+    """Parse symmetry.txt (227 held-out tasks across off, law, auto) if available."""
+    data = {
+        "n": 227,
+        "dec3_snd": 135,
+        "dec3_tot": 4751.0,
+        "off":  {"snd": 170, "imp": 2, "tot": 3290.88},
+        "law":  {"snd": 182, "imp": 5, "tot": 2552.83},
+        "auto": {"snd": 180, "imp": 5, "tot": 2457.16},
+    }
+    sym_path = os.path.join(RESULTS_DIR, "symmetry.txt")
+    if not os.path.exists(sym_path):
+        return data
+    txt = open(sym_path).read()
+    chunks = re.split(r"The panel for symmetry and reorientation:", txt)
+    for ch in chunks[1:]:
+        ma = re.search(r"^arm\s+([a-z0-9-]+),", ch, re.M)
+        mi = re.search(r"^in all\s+(\d+)\s+(\d+)\s+(\d+)\s+\d+\s+\d+\s+\d+\s+([\d,]+)", ch, re.M)
+        if not (ma and mi):
+            continue
+        arm = ma.group(1)
+        if arm not in ("off", "law", "auto"):
+            continue
+        nt, snd, imp, cells = mi.groups()
+        cat_cells = 0.0
+        mc1 = re.search(r"more of library functions \(([\d,]+) cells\)", ch)
+        mc2 = re.search(r"homomorphisms \(([\d,]+) cells\)", ch)
+        if mc1:
+            cat_cells = int(mc1.group(1).replace(",", "")) / 1e6
+        elif mc2:
+            cat_cells = int(mc2.group(1).replace(",", "")) / 1e6
+        data["n"] = int(nt)
+        data[arm] = {
+            "snd": int(snd),
+            "imp": int(imp),
+            "tot": int(cells.replace(",", "")) / 1e6 + cat_cells,
+        }
     return data
 
 
@@ -452,21 +563,27 @@ def build_fig1_multipass(mp):
 """
 
 
-def build_fig2_noncircular_ablation(x7):
+def build_fig2_noncircular_ablation(x7, x4):
     """Gate X7 + X4 Non-Circular Leave-Family-Out (Train ∩ Test = ∅) Solve Rate & Relative Expense."""
+    x4n = x4["n"]
+    x4_early_tot = x4["early"]["cells"]
+    x4_tent_tot = x4["tentative"]["cells"] + x4["vocab_cells"]
+    x4_wake_tot = x4["wake"]["cells"] + x4["vocab_cells"]
+    x4_wake_dpct = 100.0 * (x4_wake_tot - x4_early_tot) / x4_early_tot
+
     suites = [
-        ("x4",         r"X4 Battery\\[-1pt]\tiny(\texttt{lib51}, $N=339$)",       r"X4 Battery\\[-1pt]\tiny(\texttt{early}=1.20B)"),
+        ("x4",         rf"X4 Battery\\[-1pt]\tiny(\texttt{{lib51}}, $N={x4n}$)",       rf"X4 Battery\\[-1pt]\tiny(\texttt{{early}}={x4_early_tot/1e3:.2f}B)"),
         ("lifted",     rf"X7 Lifted\\[-1pt]\tiny(6f, $N={x7['lifted']['n']}$)",   rf"X7 Lifted\\[-1pt]\tiny(\texttt{{cold}}={x7['lifted']['cold-p4']['tot']:.0f}M)"),
         ("eclist",     rf"X7 DreamCoder\\[-1pt]\tiny(6f, $N={x7['eclist']['n']}$)", rf"X7 DreamCoder\\[-1pt]\tiny(\texttt{{cold}}={x7['eclist']['cold-p4']['tot']/1e3:.2f}B)"),
         ("lf250",      rf"X7 LF250\\[-1pt]\tiny(5f, $N={x7['lf250']['n']}$)",     rf"X7 LF250\\[-1pt]\tiny(\texttt{{cold}}={x7['lf250']['cold-p4']['tot']/1e3:.2f}B)"),
         ("1darc-xfer", rf"X7 1D-ARC\\[-1pt]\tiny(S1, $N={x7['1darc-xfer']['n']}$)", rf"X7 1D-ARC\\[-1pt]\tiny(\texttt{{cold}}={x7['1darc-xfer']['cold-p4']['tot']/1e3:.2f}B)"),
     ]
 
-    # Solve rates (%): Cold, Placebo/Early, Warm Struct (Ex-Wake), Warm Struct + Wake
-    sr_cold = [85.5]
-    sr_plac = [88.8]
-    sr_full = [88.5]
-    sr_wake = [91.2]
+    # Solve rates (%): Cold/Plain, Placebo/Early, Warm Struct (Ex-Wake), Warm Struct + Wake
+    sr_cold = [100.0 * x4["plain"]["snd"] / x4n]
+    sr_plac = [100.0 * x4["early"]["snd"] / x4n]
+    sr_full = [100.0 * x4["tentative"]["snd"] / x4n]
+    sr_wake = [100.0 * x4["wake"]["snd"] / x4n]
     for k in ["lifted", "eclist", "lf250", "1darc-xfer"]:
         n = x7[k]["n"]
         sr_cold.append(100.0 * x7[k]["cold-p4"]["sound"] / n)
@@ -475,8 +592,8 @@ def build_fig2_noncircular_ablation(x7):
         sr_wake.append(100.0 * x7[k]["wake"]["sound"] / n)
 
     # Normalized total expense (Cold / Early = 100%)
-    ex_full = [92.0]
-    ex_wake = [76.5]
+    ex_full = [100.0 * x4_tent_tot / x4_early_tot]
+    ex_wake = [100.0 * x4_wake_tot / x4_early_tot]
     for k in ["lifted", "eclist", "lf250", "1darc-xfer"]:
         bt = x7[k]["cold-p4"]["tot"]
         ex_full.append(100.0 * x7[k]["full"]["tot"] / bt)
@@ -538,7 +655,7 @@ def build_fig2_noncircular_ablation(x7):
   \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.45pt] coordinates {{{coords(sr_wake)}}};
   \addlegendentry{{Warm: Learned Struct + \texttt{{wake}}}}
 
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,{sr_wake[0]:.1f}) {{309 (+19)}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,{sr_wake[0]:.1f}) {{{x4['wake']['snd']} ({x4['wake']['snd']-x4['plain']['snd']:+d})}};
   \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:1.20,{sr_wake[1]:.1f}) {{{lifted_w['sound']} ({lifted_w['sound']-lifted_c['sound']:+d},\\[-2pt]{lifted_w['imp']} imp)}};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:2.08,{sr_full[2]:.1f}) {{{ec_f['sound']} ({ec_f['sound']-ec_c['sound']:+d})}};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:3.08,{sr_full[3]:.1f}) {{{lf_f['sound']} ({lf_f['imp']-lf_c['imp']:+d} imp)}};
@@ -576,7 +693,7 @@ def build_fig2_noncircular_ablation(x7):
     coordinates {{{coords(ex_wake)}}};
   \addlegendentry{{Warm: Struct + \texttt{{wake}}}}
 
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0.20,{ex_wake[0]:.1f}) {{$-$23.5\%}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:0.20,{ex_wake[0]:.1f}) {{{x4_wake_dpct:+.1f}\%}};
   \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:1.20,{ex_wake[1]:.1f}) {{{d_lifted_ex:+.1f}\%}};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:2.05,{ex_full[2]:.1f}) {{{d_ec_ex:+.1f}\%}};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt] at (axis cs:3.05,{ex_full[3]:.1f}) {{{d_lf_ex:+.1f}\%}};
@@ -721,8 +838,8 @@ def build_fig3_physics(ph):
 """
 
 
-def build_fig4_readme_overview(mp, x7):
-    """Master v2 Kernel Benchmark Overview for v2/README.md (Cold Progress + X4 Depth + Symmetry)."""
+def build_fig4_readme_overview(mp, x7, pub, x4, sym):
+    """Master v2 Kernel Benchmark Overview (Cold Public + X4 Depth + Symmetry + Expense)."""
     arc_warm_b = x7["1darc-xfer"]["full"]["tot"] / 1e3
     arc_cold_b = x7["1darc-xfer"]["cold-p4"]["tot"] / 1e3
     arc_dpct = 100.0 * (arc_warm_b - arc_cold_b) / arc_cold_b
@@ -730,6 +847,34 @@ def build_fig4_readme_overview(mp, x7):
     mp_cold_b = mp["arms"]["pass0-cold"]["tot"] / 1e3
     mp_warm_b = mp["arms"]["pass1-struct"]["tot"] / 1e3
     mp_dpct = 100.0 * (mp_warm_b - mp_cold_b) / mp_cold_b
+
+    pub_order = ["lf250", "eclist", "sygus", "1darc"]
+    pub_rec_tot_snd = sum(pub[k]["rec_snd"] for k in pub_order)
+    pub_cur_tot_snd = sum(pub[k]["snd"] for k in pub_order)
+    pub_rec_b = sum(pub[k]["rec_cells"] for k in pub_order) / 1e3
+    pub_cur_b = sum(pub[k]["cells"] for k in pub_order) / 1e3
+    pub_dpct = 100.0 * (pub_cur_b - pub_rec_b) / pub_rec_b
+
+    pub_rec_coords = " ".join(f"({i},{100.0*pub[k]['rec_snd']/pub[k]['n']:.1f})" for i, k in enumerate(pub_order))
+    pub_cur_coords = " ".join(f"({i},{100.0*pub[k]['snd']/pub[k]['n']:.1f})" for i, k in enumerate(pub_order))
+
+    x4_e2, x4_e3, x4_e4 = x4["early"]["op2"], x4["early"]["op3"], x4["early"]["op4"]
+    x4_t2, x4_t3, x4_t4 = x4["tentative"]["op2"], x4["tentative"]["op3"], x4["tentative"]["op4"]
+    x4_w2, x4_w3, x4_w4 = x4["wake"]["op2"], x4["wake"]["op3"], x4["wake"]["op4"]
+    x4_plain_b = x4["plain"]["cells"] / 1e3
+    x4_wake_b = (x4["wake"]["cells"] + x4["vocab_cells"]) / 1e3
+    x4_vs_early_pct = 100.0 * ((x4["wake"]["cells"] + x4["vocab_cells"]) - x4["early"]["cells"]) / x4["early"]["cells"]
+    x4_vs_plain_pct = 100.0 * (x4_wake_b - x4_plain_b) / x4_plain_b
+
+    sym_n = sym["n"]
+    sym_dec3_pct = 100.0 * sym["dec3_snd"] / sym_n
+    sym_off_pct = 100.0 * sym["off"]["snd"] / sym_n
+    sym_best = sym["auto"] if sym["auto"]["snd"] >= sym["law"]["snd"] else sym["law"]
+    sym_best_pct = 100.0 * sym_best["snd"] / sym_n
+    sym_vs_off_pct = 100.0 * (sym_best["tot"] - sym["off"]["tot"]) / sym["off"]["tot"]
+    sym_dec3_b = sym["dec3_tot"] / 1e3
+    sym_best_b = sym_best["tot"] / 1e3
+    sym_vs_dec3_pct = 100.0 * (sym_best_b - sym_dec3_b) / sym_dec3_b
 
     return PREAMBLE + rf"""
 \begin{{document}}
@@ -747,28 +892,28 @@ def build_fig4_readme_overview(mp, x7):
   ylabel={{Cold sound solve rate (\%)}},
   xtick={{0,1,2,3}},
   xticklabels={{
-    {{LF250\\[-1pt]\tiny($N=250$)}},
-    {{DreamCoder\\[-1pt]\tiny($N=217$)}},
-    {{SyGuS Strings\\[-1pt]\tiny($N=109$)}},
-    {{1D-ARC\\[-1pt]\tiny($N=900$)}}
+    {{LF250\\[-1pt]\tiny($N={pub['lf250']['n']}$)}},
+    {{DreamCoder\\[-1pt]\tiny($N={pub['eclist']['n']}$)}},
+    {{SyGuS Strings\\[-1pt]\tiny($N={pub['sygus']['n']}$)}},
+    {{1D-ARC\\[-1pt]\tiny($N={pub['1darc']['n']}$)}}
   }},
   xticklabel style={{align=center, font=\scriptsize}},
   legend columns=2,
   legend style={{at={{(0.5,1.03)}}, anchor=south}},
-  title style={{font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt}},
-  title={{(a) External Public Suites Cold (\texttt{{make public}}, 1{{,}}476 Tasks)\\Dec-8 Record (436 Sound) vs.\ Stage-5 Cold (525 Sound)}}
+  title style={{font=\small\bfseries, align=center, text width=10.6cm, yshift=20pt}},
+  title={{(a) External Public Suites Cold (\texttt{{make public}}, 1{{,}}476 Tasks)\\Dec-8 Record ({pub_rec_tot_snd} Sound) vs.\ Unified Store Cold ({pub_cur_tot_snd} Sound)}}
 ]
   \addplot[fill=cRecord!85, draw=cRecord!70!black, line width=0.45pt]
-    coordinates {{(0,46.4) (1,77.4) (2,31.2) (3,13.1)}};
+    coordinates {{{pub_rec_coords}}};
   \addlegendentry{{Dec-8 Record (Cold)}}
   \addplot[fill=cStruct!85, draw=cStruct!95!black, line width=0.45pt]
-    coordinates {{(0,54.0) (1,78.8) (2,36.7) (3,19.9)}};
-  \addlegendentry{{Stage-5 Cold (\texttt{{*library* = '()}})}}
+    coordinates {{{pub_cur_coords}}};
+  \addlegendentry{{Unified Store Cold (\texttt{{*library* = '()}})}}
 
-  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:0.15,54.0) {{135 (+19)}};
-  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:1.15,78.8) {{171 (+3)}};
-  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:2.15,36.7) {{40 (+6, 0 imp)}};
-  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:3.15,19.9) {{179 (+61)}};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:0.15,{100.0*pub['lf250']['snd']/pub['lf250']['n']:.1f}) {{{pub['lf250']['snd']} ({pub['lf250']['snd']-pub['lf250']['rec_snd']:+d})}};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:1.15,{100.0*pub['eclist']['snd']/pub['eclist']['n']:.1f}) {{{pub['eclist']['snd']} ({pub['eclist']['snd']-pub['eclist']['rec_snd']:+d})}};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:2.15,{100.0*pub['sygus']['snd']/pub['sygus']['n']:.1f}) {{{pub['sygus']['snd']} ({pub['sygus']['snd']-pub['sygus']['rec_snd']:+d}, {pub['sygus']['imp']} imp)}};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:3.15,{100.0*pub['1darc']['snd']/pub['1darc']['n']:.1f}) {{{pub['1darc']['snd']} ({pub['1darc']['snd']-pub['1darc']['rec_snd']:+d})}};
 \end{{axis}}
 
 % --- Panel (b): X4 Compositional Depth Collapse (339 Held-Out Tasks) & Symmetry Panel (227 Tasks) ---
@@ -787,7 +932,7 @@ def build_fig4_readme_overview(mp, x7):
     {{X4: 2-Op\\[-1pt]\tiny($N=130$)}},
     {{X4: 3-Op\\[-1pt]\tiny($N=122$)}},
     {{X4: 4-Op\\[-1pt]\tiny($N=87$)}},
-    {{Symmetry Panel\\[-1pt]\tiny($N=227$)}}
+    {{Symmetry Panel\\[-1pt]\tiny($N={sym_n}$)}}
   }},
   xticklabel style={{align=center, font=\scriptsize}},
   legend columns=3,
@@ -796,19 +941,19 @@ def build_fig4_readme_overview(mp, x7):
   title={{(b) Compositional Depth (\texttt{{wake}} on X4)\\\& Automatic Symmetry Reorientation}}
 ]
   \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.45pt]
-    coordinates {{(0,97.7) (1,87.7) (2,77.0) (3,59.5)}};
+    coordinates {{(0,{100.0*x4_e2/130.0:.1f}) (1,{100.0*x4_e3/122.0:.1f}) (2,{100.0*x4_e4/87.0:.1f}) (3,{sym_dec3_pct:.1f})}};
   \addlegendentry{{Base / Dec-3 Off}}
   \addplot[fill=cPlain!85, draw=cPlain!95!black, line width=0.45pt]
-    coordinates {{(0,97.7) (1,86.9) (2,77.0) (3,75.8)}};
+    coordinates {{(0,{100.0*x4_t2/130.0:.1f}) (1,{100.0*x4_t3/122.0:.1f}) (2,{100.0*x4_t4/87.0:.1f}) (3,{sym_off_pct:.1f})}};
   \addlegendentry{{1-Step / Endomaps}}
   \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.45pt]
-    coordinates {{(0,97.7) (1,88.5) (2,85.1) (3,81.9)}};
+    coordinates {{(0,{100.0*x4_w2/130.0:.1f}) (1,{100.0*x4_w3/122.0:.1f}) (2,{100.0*x4_w4/87.0:.1f}) (3,{sym_best_pct:.1f})}};
   \addlegendentry{{Multi-Step \texttt{{wake}} / Auto Sym}}
 
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,97.7) {{127/130}};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:1.20,88.5) {{108/122}};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,85.1) {{74/87\\[-2pt]\normalfont\tiny($-$23.5\% c)}};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:3.20,81.9) {{186/227\\[-2pt]\normalfont\tiny($-$26.4\% c)}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,{100.0*x4_w2/130.0:.1f}) {{{x4_w2}/130}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:1.20,{100.0*x4_w3/122.0:.1f}) {{{x4_w3}/122}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,{100.0*x4_w4/87.0:.1f}) {{{x4_w4}/87\\[-2pt]\normalfont\tiny({x4_vs_early_pct:+.1f}\% c)}};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:3.20,{sym_best_pct:.1f}) {{{sym_best['snd']}/{sym_n}\\[-2pt]\normalfont\tiny({sym_vs_off_pct:+.1f}\% c)}};
 \end{{axis}}
 
 % --- Panel (c): Suite-by-Suite Total Expense Comparison (Billions of Cells) ---
@@ -827,8 +972,8 @@ def build_fig4_readme_overview(mp, x7):
     {{{{4 Public Suites Cold\\[-1pt]\tiny(Record $\to$ Current, 1{{,}}476 tasks)}}}},
     {{{{1D-ARC Stage-1 Xfer\\[-1pt]\tiny(Cold $\to$ Warm LFO, 900 tasks)}}}},
     {{{{6-Domain Multipass\\[-1pt]\tiny(Cold $\to$ Warm Struct, {mp['n_test']} test)}}}},
-    {{{{Symmetry Held-Out\\[-1pt]\tiny(Dec-3 Off $\to$ Auto, 227 tasks)}}}},
-    {{{{X4 Held-Out Battery\\[-1pt]\tiny(Plain $\to$ \texttt{{wake}}+Vocab, 339 tasks)}}}}
+    {{{{Symmetry Held-Out\\[-1pt]\tiny(Dec-3 Off $\to$ Auto, {sym_n} tasks)}}}},
+    {{{{X4 Held-Out Battery\\[-1pt]\tiny(Plain $\to$ \texttt{{wake}}+Vocab, {x4['n']} tasks)}}}}
   }},
   xticklabel style={{align=center, font=\scriptsize}},
   legend columns=2,
@@ -837,14 +982,14 @@ def build_fig4_readme_overview(mp, x7):
   title={{(c) Suite-by-Suite Total Compute Expense Reduction (Including All Vocabulary, Stage-0/1 \& Catalog Costs)}}
 ]
   \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.5pt]
-    coordinates {{(0,26.20) (1,{arc_cold_b:.2f}) (2,{mp_cold_b:.2f}) (3,4.75) (4,2.59)}};
+    coordinates {{(0,{pub_rec_b:.2f}) (1,{arc_cold_b:.2f}) (2,{mp_cold_b:.2f}) (3,{sym_dec3_b:.2f}) (4,{x4_plain_b:.2f})}};
   \addlegendentry{{Baseline / Cold Total Expense}}
   \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.5pt]
-    coordinates {{(0,22.11) (1,{arc_warm_b:.2f}) (2,{mp_warm_b:.2f}) (3,2.36) (4,0.915)}};
+    coordinates {{(0,{pub_cur_b:.2f}) (1,{arc_warm_b:.2f}) (2,{mp_warm_b:.2f}) (3,{sym_best_b:.2f}) (4,{x4_wake_b:.3f})}};
   \addlegendentry{{Current / Warm Learned-Structure Total Expense}}
 
-  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:-0.14,26.20) {{26.20B}};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:0.15,22.11) {{22.11B\\[-2pt]\normalfont\tiny($-$15.6\%)}};
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:-0.14,{pub_rec_b:.2f}) {{{pub_rec_b:.2f}B}};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:0.15,{pub_cur_b:.2f}) {{{pub_cur_b:.2f}B\\[-2pt]\normalfont\tiny({pub_dpct:+.1f}\%)}};
 
   \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:0.86,{arc_cold_b:.2f}) {{{arc_cold_b:.2f}B}};
   \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:1.15,{arc_warm_b:.2f}) {{{arc_warm_b:.2f}B\\[-2pt]\normalfont\tiny({arc_dpct:+.1f}\%)}};
@@ -852,11 +997,11 @@ def build_fig4_readme_overview(mp, x7):
   \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:1.86,{mp_cold_b:.2f}) {{{mp_cold_b:.2f}B}};
   \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:2.15,{mp_warm_b:.2f}) {{{mp_warm_b:.2f}B\\[-2pt]\normalfont\tiny({mp_dpct:+.1f}\%)}};
 
-  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:2.86,4.75) {{4.75B}};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:3.15,2.36) {{2.36B\\[-2pt]\normalfont\tiny($-$50.3\%)}};
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:2.86,{sym_dec3_b:.2f}) {{{sym_dec3_b:.2f}B}};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:3.15,{sym_best_b:.2f}) {{{sym_best_b:.2f}B\\[-2pt]\normalfont\tiny({sym_vs_dec3_pct:+.1f}\%)}};
 
-  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:3.86,2.59) {{2.59B}};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:4.15,0.915) {{0.91B\\[-2pt]\normalfont\tiny($-$64.7\%)}};
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:3.86,{x4_plain_b:.2f}) {{{x4_plain_b:.2f}B}};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:4.15,{x4_wake_b:.3f}) {{{x4_wake_b:.2f}B\\[-2pt]\normalfont\tiny({x4_vs_plain_pct:+.1f}\%)}};
 \end{{axis}}
 
 \end{{tikzpicture}}
@@ -901,11 +1046,14 @@ def main():
     mp = parse_multipass()
     x7 = parse_x7()
     ph = parse_physics()
+    pub = parse_public()
+    x4 = parse_x4()
+    sym = parse_symmetry()
     figures = [
         ("fig1_multipass_cold_vs_warm", build_fig1_multipass(mp)),
-        ("fig2_noncircular_ablation_x7", build_fig2_noncircular_ablation(x7)),
+        ("fig2_noncircular_ablation_x7", build_fig2_noncircular_ablation(x7, x4)),
         ("fig3_physics_closed_loop", build_fig3_physics(ph)),
-        ("fig4_kernel_overview_benchmarks", build_fig4_readme_overview(mp, x7)),
+        ("fig4_kernel_overview_benchmarks", build_fig4_readme_overview(mp, x7, pub, x4, sym)),
     ]
     for stem, src in figures:
         compile_figure(stem, src)

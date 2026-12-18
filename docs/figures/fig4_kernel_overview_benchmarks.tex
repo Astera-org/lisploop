@@ -67,17 +67,17 @@
   xticklabel style={align=center, font=\scriptsize},
   legend columns=2,
   legend style={at={(0.5,1.03)}, anchor=south},
-  title style={font=\small\bfseries, align=center, text width=9.8cm, yshift=20pt},
-  title={(a) External Public Suites Cold (\texttt{make public}, 1{,}476 Tasks)\\Dec-8 Record (436 Sound) vs.\ Stage-5 Cold (525 Sound)}
+  title style={font=\small\bfseries, align=center, text width=10.6cm, yshift=20pt},
+  title={(a) External Public Suites Cold (\texttt{make public}, 1{,}476 Tasks)\\Dec-8 Record (436 Sound) vs.\ Unified Store Cold (519 Sound)}
 ]
   \addplot[fill=cRecord!85, draw=cRecord!70!black, line width=0.45pt]
     coordinates {(0,46.4) (1,77.4) (2,31.2) (3,13.1)};
   \addlegendentry{Dec-8 Record (Cold)}
   \addplot[fill=cStruct!85, draw=cStruct!95!black, line width=0.45pt]
-    coordinates {(0,54.0) (1,78.8) (2,36.7) (3,19.9)};
-  \addlegendentry{Stage-5 Cold (\texttt{*library* = '()})}
+    coordinates {(0,51.6) (1,78.8) (2,36.7) (3,19.9)};
+  \addlegendentry{Unified Store Cold (\texttt{*library* = '()})}
 
-  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:0.15,54.0) {135 (+19)};
+  \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:0.15,51.6) {129 (+13)};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:1.15,78.8) {171 (+3)};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:2.15,36.7) {40 (+6, 0 imp)};
   \node[anchor=south, font=\tiny\bfseries, text=cStruct!85!black] at (axis cs:3.15,19.9) {179 (+61)};
@@ -108,19 +108,19 @@
   title={(b) Compositional Depth (\texttt{wake} on X4)\\\& Automatic Symmetry Reorientation}
 ]
   \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.45pt]
-    coordinates {(0,97.7) (1,87.7) (2,77.0) (3,59.5)};
+    coordinates {(0,97.7) (1,87.7) (2,75.9) (3,59.5)};
   \addlegendentry{Base / Dec-3 Off}
   \addplot[fill=cPlain!85, draw=cPlain!95!black, line width=0.45pt]
-    coordinates {(0,97.7) (1,86.9) (2,77.0) (3,75.8)};
+    coordinates {(0,97.7) (1,86.9) (2,74.7) (3,74.9)};
   \addlegendentry{1-Step / Endomaps}
   \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.45pt]
-    coordinates {(0,97.7) (1,88.5) (2,85.1) (3,81.9)};
+    coordinates {(0,97.7) (1,89.3) (2,78.2) (3,80.2)};
   \addlegendentry{Multi-Step \texttt{wake} / Auto Sym}
 
   \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:0.20,97.7) {127/130};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:1.20,88.5) {108/122};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,85.1) {74/87\\[-2pt]\normalfont\tiny($-$23.5\% c)};
-  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:3.20,81.9) {186/227\\[-2pt]\normalfont\tiny($-$26.4\% c)};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black] at (axis cs:1.20,89.3) {109/122};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:2.20,78.2) {68/87\\[-2pt]\normalfont\tiny(-23.9\% c)};
+  \node[anchor=south, font=\tiny\bfseries, text=cFull!85!black, align=center] at (axis cs:3.20,80.2) {182/227\\[-2pt]\normalfont\tiny(-22.4\% c)};
 \end{axis}
 
 % --- Panel (c): Suite-by-Suite Total Expense Comparison (Billions of Cells) ---
@@ -149,14 +149,14 @@
   title={(c) Suite-by-Suite Total Compute Expense Reduction (Including All Vocabulary, Stage-0/1 \& Catalog Costs)}
 ]
   \addplot[fill=cCold!85, draw=cCold!95!black, line width=0.5pt]
-    coordinates {(0,26.20) (1,13.66) (2,3.52) (3,4.75) (4,2.59)};
+    coordinates {(0,26.20) (1,13.66) (2,3.52) (3,4.75) (4,2.97)};
   \addlegendentry{Baseline / Cold Total Expense}
   \addplot[fill=cFull!85, draw=cFull!95!black, line width=0.5pt]
-    coordinates {(0,22.11) (1,11.96) (2,3.25) (3,2.36) (4,0.915)};
+    coordinates {(0,22.39) (1,11.96) (2,3.25) (3,2.55) (4,1.062)};
   \addlegendentry{Current / Warm Learned-Structure Total Expense}
 
   \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:-0.14,26.20) {26.20B};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:0.15,22.11) {22.11B\\[-2pt]\normalfont\tiny($-$15.6\%)};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:0.15,22.39) {22.39B\\[-2pt]\normalfont\tiny(-14.5\%)};
 
   \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:0.86,13.66) {13.66B};
   \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:1.15,11.96) {11.96B\\[-2pt]\normalfont\tiny(-12.5\%)};
@@ -165,10 +165,10 @@
   \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:2.15,3.25) {3.25B\\[-2pt]\normalfont\tiny(-7.7\%)};
 
   \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:2.86,4.75) {4.75B};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:3.15,2.36) {2.36B\\[-2pt]\normalfont\tiny($-$50.3\%)};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:3.15,2.55) {2.55B\\[-2pt]\normalfont\tiny(-46.3\%)};
 
-  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:3.86,2.59) {2.59B};
-  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:4.15,0.915) {0.91B\\[-2pt]\normalfont\tiny($-$64.7\%)};
+  \node[anchor=south, font=\scriptsize\bfseries] at (axis cs:3.86,2.97) {2.97B};
+  \node[anchor=south, font=\scriptsize\bfseries, text=cFull!85!black, align=center] at (axis cs:4.15,1.062) {1.06B\\[-2pt]\normalfont\tiny(-64.3\%)};
 \end{axis}
 
 \end{tikzpicture}

@@ -28,7 +28,7 @@ Fourteen contracts were added, and each fails on the kernel before the repairs (
 
 | Measure | Today |
 |:-------------------------------|:-------------------------------------------------------------------|
-| Tests | 149, all passing (`make test`: 42,958 checks, 0 failures; includes 3-pass Stage-5 curriculum and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts) |
+| Tests | 150, all passing (`make test`: 43,013 checks, 0 failures; includes 3-pass Stage-5 curriculum, unified polymorphically typed store, and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts) |
 | Kernel | 22 `.lisp` files; `4,492` points (`max = 25`) on `../measure_complexity.sh v2/` (`4,363` before the repairs of 14 December, which add 129, a quarter of them in `laws.lisp`; `3,906` excluding `wake.lisp` at `586`), of which `synth.lisp` is `1,712`, `reflect.lisp` is `411`, `store.lisp` is `357`, and `vocab.lisp` is `230` |
 | X3, the ladder of 16 specs | Default (`*use-size-order*` off, `*strict-conditionals-only*` on): 11 sound, 5 not determined, 0 impostors; 44 million cells, 2.4 seconds (`make x3-quick`) |
 | X4, the default search (arm 2) on 339 held-out tasks | 297 sound, 2 impostors, 22 not determined, 18 unsolved; 1,815 million cells, 56 seconds (strict); current floor (`*use-size-order*` off, `*use-determined*` on): 300 sound, 3 impostors, 1,464 million cells |
@@ -73,7 +73,7 @@ The tests, the gates and the experiments:
 
 | Target | What it does |
 |:--------------------------|:--------------------------------------------------------------------------|
-| `make test` | The contracts: 149 tests (42,958 checks), about fifteen seconds (including the 3-pass Stage-5 curriculum and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts). |
+| `make test` | The contracts: 150 tests (43,013 checks), about fifteen seconds (including the 3-pass Stage-5 curriculum, unified polymorphic store, and Pass-0 $\to$ Pass-1+ non-leakage hygiene contracts). |
 | `make gates` | X1, X2, X3 and the four task sets from outside, scheduled concurrently across `JOBS` workers. Each exits with a code other than 0 when it does not pass. |
 | `make gates-all` | `test`, X1, X2, X3, X7, X9 and `public` in one shared `JOBS` pool. |
 | `make gates-quick` | Fast parallel regression sweep: `test`, X1, X2, `x3-quick`, `x7-quick`, X9 and `public-quick`. |

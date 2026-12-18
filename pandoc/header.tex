@@ -32,3 +32,12 @@
 \newcommand{\codeblocksize}{\fontsize{9}{10.5}\selectfont}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\codeblocksize,breaklines}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\codeblocksize,breaklines}
+
+% Keep floating figures within their own top-level / ## section.
+\usepackage[section]{placeins}
+\makeatletter
+\@ifundefined{subsection}{}{%
+  \let\agy@orig@subsection\subsection
+  \renewcommand{\subsection}{\FloatBarrier\agy@orig@subsection}%
+}
+\makeatother
