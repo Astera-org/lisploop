@@ -73,6 +73,16 @@ An observed collision is exact only on its own rows; a grade without a certifica
     (and (eq (law-grade law) :certified) (licenses-elimination-p cert)
          (equal (certificate-statement cert) (law-statement law)))))
 
+(defun current-tested-or-certified-law-p (law)
+  "True when LAW is backed by a non-lapsed :TESTED or :CERTIFIED certificate matching LAW-STATEMENT,
+licensing offline reflection-time SIMPNF canonicalization without relaxing LICENSES-ELIMINATION-P
+(docs/information_routing_and_experimentation.md §12.2 #1, §12.4 #4)."
+  (let ((cert (law-certificate law)))
+    (and (member (law-grade law) '(:tested :certified))
+         (certificate-current-p cert)
+         (eq (law-grade law) (certificate-grade cert))
+         (equal (certificate-statement cert) (law-statement law)))))
+
 (defun law-fault-closed (law)
   "True when LAW's proof also covered substitutions that fault (CERTIFY-LAW)."
   (and (current-law-p law)
@@ -148,24 +158,28 @@ a certificate when it holds."
         (setf (law-certificate nl) (reintern-cert (law-certificate law))
               (gethash law memo) nl))))
 
+(defun reintern-rule-table (tbl law-memo)
+  (maphash (lambda (k rules)
+             (setf (gethash k tbl)
+                   (mapcar (lambda (r)
+                             (let* ((nl (reintern-law (rewrite-rule-law r) law-memo))
+                                    (l-p (eq (rewrite-rule-from r) (law-lhs (rewrite-rule-law r)))))
+                               (rewrite-rule nl
+                                             (if l-p (law-lhs nl) (law-rhs nl))
+                                             (if l-p (law-rhs nl) (law-lhs nl))
+                                             (law-guard nl))))
+                           rules)))
+           tbl))
+
 (defun reintern-kernel-tables (fresh)
-  "Re-intern all parent-kernel TERM pointers inside FRESH's copied :INSTANCES and SIMP-RULES tables (IRAE.md §10.1 #1)."
+  "Re-intern all parent-kernel TERM pointers inside FRESH's copied :INSTANCES, SIMP-RULES, and REFLECT-RULES tables (IRAE.md §10.1 #1)."
   (let ((*kernel* fresh) (law-memo (make-hash-table :test 'eq)))
     (maphash (lambda (k row)
                (let ((nr (copy-instance-row row)))
                  (setf (instance-row-data nr) (reintern-instance-value (instance-row-data row))
                        (gethash k (kernel-instances fresh)) nr)))
              (kernel-instances fresh))
-    (maphash (lambda (k rules)
-               (setf (gethash k (kernel-simp-rules fresh))
-                     (mapcar (lambda (r)
-                               (let* ((nl (reintern-law (rewrite-rule-law r) law-memo))
-                                      (l-p (eq (rewrite-rule-from r) (law-lhs (rewrite-rule-law r)))))
-                                 (rewrite-rule nl
-                                               (if l-p (law-lhs nl) (law-rhs nl))
-                                               (if l-p (law-rhs nl) (law-lhs nl))
-                                               (law-guard nl))))
-                             rules)))
-             (kernel-simp-rules fresh))))
+    (reintern-rule-table (kernel-simp-rules fresh) law-memo)
+    (reintern-rule-table (kernel-reflect-rules fresh) law-memo)))
 
 (setf *reintern-kernel-hook* #'reintern-kernel-tables)

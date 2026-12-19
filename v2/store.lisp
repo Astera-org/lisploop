@@ -1280,6 +1280,56 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                   collect (made-up-value elem-type state elems max-len))
             'simple-vector)))
 
+(defvar *making-fnval-pool-p* nil)
+(declaim (ftype function raw-enumerate design-experiment-space boundary-probe-cell sentinel-probe-cell))
+
+(defun seed-fnval-probe-constants (bank types)
+  (dolist (tp types)
+    (case (type-kind tp)
+      (:int (dolist (c '(0 1 2 -1)) (add-constant bank c :int)))
+      (:bool (add-constant bank nil :bool) (add-constant bank t :bool))
+      (:gf (dotimes (c (min 3 (second tp))) (add-constant bank c tp)))
+      (:seq (add-constant bank #() tp)))))
+
+(defun build-fnval-pool (fn-type)
+  "Synthesize a deterministic basis of <= 12 metered VM FNVAL closures for FN-TYPE = (:FN ATYPES RTYPE)
+by enumerating a 12-row mini-bank up to size 3, enabling X6 function-space laws and C[?f] loop probing
+(docs/plan_v2c.md §11.2 X6; docs/information_routing_and_experimentation.md §4.1, §12.2 #1)."
+  (let* ((atypes (second fn-type)) (rtype (third fn-type))
+         (pvars (loop for tp in atypes for k from 0
+                      collect (var (intern (format nil "%FP~d" k) '#:lisploop2) tp))))
+    (when (or *making-fnval-pool-p* (null pvars))
+      (return-from build-fnval-pool
+        (loop for r below 2
+              collect (make-closure (lam pvars (const (boundary-probe-cell 'f rtype r) rtype)) nil))))
+    (let* ((*making-fnval-pool-p* t)
+           (btypes (remove-duplicates
+                    (append (collect-type-parts rtype)
+                            (mapcan (lambda (t0) (copy-list (collect-type-parts t0))) atypes)
+                            '(:int :bool))
+                    :test #'equal)))
+      (multiple-value-bind (sp leaves) (design-experiment-space pvars 12 :seed 20261206)
+        (let ((bank (make-bank sp (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*)))
+                                                 '(+ - * < = not_b length at tuple left right call))
+                               :types btypes)))
+          (loop for pv in pvars for (nil . col) in leaves do (add-leaf bank pv col))
+          (seed-fnval-probe-constants bank (remove-if #'fn-type-p btypes))
+          (raw-enumerate bank 3 (make-ledger) 240)
+          (let* ((cands (loop for c across (bank-all bank)
+                              when (and (equal rtype (cls-type c))
+                                        (>= (count-if-not #'status-p (cls-col c)) 6))
+                                collect c))
+                 (ordered (append (remove-if-not (lambda (c) (position (svref (cls-col c) 0) (cls-col c) :test-not #'cell=)) cands)
+                                  (remove-if (lambda (c) (position (svref (cls-col c) 0) (cls-col c) :test-not #'cell=)) cands)))
+                 (picked (subseq ordered 0 (min 12 (length ordered)))))
+            (or (mapcar (lambda (c) (make-closure (lam pvars (cls-term c)) nil)) picked)
+                (list (make-closure (lam pvars (const (boundary-probe-cell 'f rtype 0) rtype)) nil)))))))))
+
+(defun probe-fnval-pool (fn-type)
+  (let ((gtp (default-vocab-type fn-type)))
+    (or (gethash gtp (kernel-fnval-pools *kernel*))
+        (setf (gethash gtp (kernel-fnval-pools *kernel*)) (build-fnval-pool gtp)))))
+
 (defun made-up-value (type state &optional like (max-len 6))
   "Sample an interventional probe value of TYPE, respecting observed domain LIKE when provided."
   (ecase (type-kind type)
@@ -1289,15 +1339,15 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
     (:seq (made-up-seq-value (second type) state like max-len))
     (:tuple (loop for part in (rest type) for k from 0
                   collect (made-up-value part state (mapcar (lambda (v) (and (listp v) (nth k v))) like) max-len)))
-    (:fn (if like (nth (random (length like) state) like)
-             (error "A function can be made up only from functions already seen")))))
+    (:fn (let ((pool (or like (probe-fnval-pool type))))
+           (nth (random (length pool) state) pool)))))
 
 (defun probe-sequence (state &optional (max-len 7))
   (made-up-value (seq-of :int) state nil max-len))
 
 (defun boundary-probe-cell (name type r)
-  "Universal polymorphic boundary cell for row R in 0..3 across containers, scalars, fields, and tuples."
-  (let ((idx (mod (if (member name '($1 v1 b y k k0 x1)) (1+ r) r) 4)))
+  "Universal polymorphic boundary cell for row R in 0..3 across containers, scalars, fields, functions, and tuples."
+  (let ((idx (mod (if (member name '($1 v1 b y k k0 x1 g)) (1+ r) r) 4)))
     (case (type-kind type)
       (:int (svref #(0 1 2 -1) idx))
       (:bool (oddp idx))
@@ -1306,12 +1356,13 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                  (svref #(#() #(0) #(1 2) #(3 0 1)) idx)))
       (:tuple (loop for part in (rest type) for k from 0
                     collect (boundary-probe-cell name part (+ idx k))))
+      (:fn (let ((pool (probe-fnval-pool type)))
+             (nth (mod idx (length pool)) pool)))
       (t (made-up-value type (sb-ext:seed-random-state (1+ idx)))))))
 
 (defun made-up-rows (variables count &key like (seed 20261126) (max-len 6))
   (let ((state (sb-ext:seed-random-state seed))
-        (use-b (and (null like) (>= count 6)
-                    (notany (lambda (v) (fn-type-p (term-type v))) variables))))
+        (use-b (and (null like) (>= count 6))))
     (loop for r below count
           collect (loop for v in variables
                         collect (cons (term-head v)
@@ -1337,7 +1388,9 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                           collect (sentinel-probe-cell (second type) (+ (* 5 r) j 1)))
                     'simple-vector))
       (:tuple (loop for part in (rest type) for k from 0
-                    collect (sentinel-probe-cell part (+ (* 3 r) k)))))))
+                    collect (sentinel-probe-cell part (+ (* 3 r) k))))
+      (:fn (let ((pool (probe-fnval-pool type)))
+             (nth (mod r (length pool)) pool))))))
 
 (defun pack-orbit-symmetry-space (variables orbits)
   (let ((rows '()) (sw '()) (dm '()) (idx 0))

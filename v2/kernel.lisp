@@ -72,6 +72,8 @@
   (instances (make-hash-table :test 'equal))
   (instance-work 0 :type fixnum)
   (simp-rules (make-hash-table :test 'eq))
+  (reflect-rules (make-hash-table :test 'eq))
+  (fnval-pools (make-hash-table :test 'equal))
   (simp-bodies (make-hash-table :test 'equal))
   ;; Stage 3 (§6.3 #1-2): Stage-0 polymorphic HOF combinators available to P4a PULLBACK-AST-FIBER.
   (prelude-hofs '())
@@ -131,6 +133,7 @@ from FROM holds."
                              :instances (copy-table (kernel-instances from))
                              :instance-work (kernel-instance-work from)
                              :simp-rules (copy-table (kernel-simp-rules from) #'copy-list)
+                             :reflect-rules (copy-table (kernel-reflect-rules from) #'copy-list)
                              :simp-bodies (copy-table (kernel-simp-bodies from))
                              :prelude-hofs (mapcar #'fork-entry (kernel-prelude-hofs from))
                              :conflict-motifs (copy-list (kernel-conflict-motifs from)))))

@@ -151,7 +151,7 @@ then kind/head/type signature, then subterms."
                    (t (values :fail :fail)))))
           (t (values-list (or (match-compound-pat pat tm vb schematic-p nb) '(:fail :fail)))))))
 
-(declaim (ftype function current-law-p law-fault-closed certify-law attest binder-free-p))
+(declaim (ftype function current-law-p current-tested-or-certified-law-p law-fault-closed certify-law attest binder-free-p))
 
 (defstruct (law (:constructor make-law (lhs rhs &optional (grade :observed) guard)))
   "The equation LHS = RHS (optionally conditioned on GUARD = T), with RHS the earlier side under TERM<."
@@ -286,6 +286,215 @@ guard have no variable that the first lacks. Only a law with a current certifica
     (if (zerop (hash-table-count tbl))
         term
         (normalize-by-rules term tbl :space space :leaves leaves :allow-partial allow-partial))))
+
+;;; --- Stage 2: Reflection-time SIMPNF, AC / dyadic signed-sum canonicalization, & X6 functor fusion
+;;;     (docs/information_routing_and_experimentation.md §11.2 #2, §12.2 #1, §12.4 #4) ---
+
+(defun reflect-law-rules (law)
+  "Total-safe reducing rewrite rules from a :TESTED or :CERTIFIED LAW for offline reflection SIMPNF."
+  (when (current-tested-or-certified-law-p law)
+    (let* ((l (law-lhs law)) (r (law-rhs law)) (g (law-guard law))
+           (gvs (and g (term-variables g))))
+      (append (when (and (term< r l) (subsetp (union (term-variables r) gvs) (term-variables l)))
+                (list (rewrite-rule law l r g)))
+              (when (and (eq :app (term-kind r)) (term< l r)
+                         (subsetp (union (term-variables l) gvs) (term-variables r)))
+                (list (rewrite-rule law r l g)))))))
+
+(defun register-reflect-law (law)
+  "Index reducing directions of a :TESTED or :CERTIFIED LAW in KERNEL-REFLECT-RULES."
+  (let ((rules (reflect-law-rules law)) (table (kernel-reflect-rules *kernel*)))
+    (dolist (r rules rules)
+      (let* ((from (rewrite-rule-from r))
+             (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+        (pushnew r (gethash key table) :test #'equalp)))))
+
+(defun apply-reflect-table-at-root (term tbl)
+  (when (plusp (hash-table-count tbl))
+    (loop for rule in (append (and (eq :app (term-kind term)) (gethash (op-name (term-head term)) tbl))
+                              (gethash :any tbl))
+          for b = (match-pattern (rewrite-rule-from rule) term nil t)
+          when (and (not (eq b :fail)) (rule-statement-p rule)
+                    (current-tested-or-certified-law-p (rewrite-rule-law rule))
+                    (every (lambda (kv) (total-term-p (cdr kv))) b)
+                    (rule-guard-holds-p rule b nil nil nil nil))
+            do (let ((new (substitute-rule-term (rewrite-rule-to rule) b)))
+                 (if (term< new term) (return new))))))
+
+(defun in-bounds-tabulate-body-p (body len-tm idx-var)
+  "True when BODY inside (TABULATE LEN-TM (LAMBDA (IDX-VAR) BODY)) cannot fault at 0 <= IDX-VAR < LEN-TM."
+  (or (total-term-p body)
+      (and (eq :app (term-kind len-tm)) (eq 'length (op-name (term-head len-tm)))
+           (let ((xs (first (term-args len-tm))))
+             (and (total-term-p xs)
+                  (labels ((ok (sub)
+                             (case (term-kind sub)
+                               ((:const :var) t)
+                               (:lam (ok (term-body sub)))
+                               (:app (let ((nm (op-name (term-head sub))) (as (term-args sub)))
+                                       (cond ((eq nm 'try) (ok (second as)))
+                                             ((eq nm 'at) (and (eq (first as) xs) (eq (second as) idx-var)))
+                                             (t (and (not (opdef-library (op-def (term-head sub))))
+                                                     (not (member nm '(/ mod tabulate call)))
+                                                     (every #'ok as)))))))))
+                    (ok body)))))))
+
+(defun fuse-tabulate-reads (body len-tm outer-idx)
+  "Fuse (AT (TABULATE LEN-TM (LAMBDA (J) INNER)) OUTER-IDX) -> INNER[J := OUTER-IDX] inside TABULATE."
+  (case (term-kind body)
+    (:lam (if (member outer-idx (term-head body) :test #'eq)
+              body
+              (lam (term-head body) (fuse-tabulate-reads (term-body body) len-tm outer-idx))))
+    (:app (let* ((op (term-head body))
+                 (args (mapcar (lambda (a) (fuse-tabulate-reads a len-tm outer-idx)) (term-args body)))
+                 (a0 (first args)))
+            (if (and (eq 'at (op-name op)) (eq (second args) outer-idx)
+                     (eq :app (term-kind a0)) (eq 'tabulate (op-name (term-head a0)))
+                     (eq len-tm (first (term-args a0)))
+                     (eq :lam (term-kind (second (term-args a0)))))
+                (let* ((ilam (second (term-args a0))) (jvar (first (term-head ilam))) (ibody (term-body ilam)))
+                  (if (in-bounds-tabulate-body-p ibody len-tm jvar)
+                      (substitute-free ibody (list (cons jvar outer-idx)))
+                      (app-op-retyped op args)))
+                (app-op-retyped op args))))
+    (t body)))
+
+(defun flatten-ac-args (op-nm tm)
+  (if (and (eq :app (term-kind tm)) (eq op-nm (op-name (term-head tm))))
+      (append (flatten-ac-args op-nm (first (term-args tm)))
+              (flatten-ac-args op-nm (second (term-args tm))))
+      (list tm)))
+
+(defun build-right-chain (op-nm items)
+  (if (null (cdr items))
+      (first items)
+      (app op-nm (first items) (build-right-chain op-nm (rest items)))))
+
+(defun collect-signed-int-leaves (tm sign pos-box neg-box const-box)
+  (cond ((and (eq :const (term-kind tm)) (integerp (term-head tm)))
+         (incf (car const-box) (* sign (term-head tm))))
+        ((and (eq :app (term-kind tm)) (eq '+ (op-name (term-head tm))))
+         (collect-signed-int-leaves (first (term-args tm)) sign pos-box neg-box const-box)
+         (collect-signed-int-leaves (second (term-args tm)) sign pos-box neg-box const-box))
+        ((and (eq :app (term-kind tm)) (eq '- (op-name (term-head tm))))
+         (collect-signed-int-leaves (first (term-args tm)) sign pos-box neg-box const-box)
+         (collect-signed-int-leaves (second (term-args tm)) (- sign) pos-box neg-box const-box))
+        ((plusp sign) (push tm (car pos-box)))
+        (t (push tm (car neg-box)))))
+
+(defun cancel-total-signed-pairs (pos neg)
+  (let ((rem-p '()) (rem-n (copy-list neg)))
+    (dolist (p pos (values (nreverse rem-p) rem-n))
+      (if (and (total-term-p p) (member p rem-n :test #'eq))
+          (setf rem-n (remove p rem-n :count 1 :test #'eq))
+          (push p rem-p)))))
+
+(defun dyadic-leaf-sign (tm pos)
+  (if (member tm pos :test #'eq) 1 -1))
+
+(defun dyadic-pair-term (x y same-sign-p)
+  (if same-sign-p (app '+ x y) (app '- x y)))
+
+(defun try-dyadic-four-butterfly (pos neg)
+  "When 4 distinct :INT leaves have Kronecker-separable signs s0*s1 = s2*s3 (s0 = +1), emit the
+2-level balanced butterfly ((t0 +- t1) +- (t2 +- t3)) so multi-slot transforms share Stage-1 DAG nodes."
+  (let ((all (and (= 4 (+ (length pos) (length neg)))
+                  (sort (copy-list (append pos neg)) #'term<))))
+    (when (and all (= 4 (length (remove-duplicates all :test #'eq))))
+      (destructuring-bind (t0 t1 t2 t3) all
+        (let ((s0 (dyadic-leaf-sign t0 pos)) (s1 (dyadic-leaf-sign t1 pos))
+              (s2 (dyadic-leaf-sign t2 pos)) (s3 (dyadic-leaf-sign t3 pos)))
+          (when (and (plusp s0) (= (* s0 s1) (* s2 s3)))
+            (dyadic-pair-term (dyadic-pair-term t0 t1 (= s0 s1))
+                              (dyadic-pair-term t2 t3 (= s2 s3))
+                              (plusp s2))))))))
+
+(defun canon-signed-int-term (tm)
+  (let ((pbox (list '())) (nbox (list '())) (cbox (list 0)))
+    (collect-signed-int-leaves tm 1 pbox nbox cbox)
+    (multiple-value-bind (pos neg) (cancel-total-signed-pairs (car pbox) (car nbox))
+      (let ((c (car cbox)))
+        (cond ((plusp c) (push (const c :int) pos))
+              ((minusp c) (if pos (push (const (- c) :int) neg) (push (const c :int) pos))))
+        (setf pos (sort pos #'term<) neg (sort neg #'term<))
+        (let ((rebuilt (or (and (zerop c) (try-dyadic-four-butterfly pos neg))
+                           (cond ((and (null pos) (null neg)) (const 0 :int))
+                                 ((null neg) (build-right-chain '+ pos))
+                                 ((null pos) (app '- (const 0 :int) (build-right-chain '+ neg)))
+                                 (t (app '- (build-right-chain '+ pos) (build-right-chain '+ neg)))))))
+          (if (<= (term-size rebuilt) (term-size tm)) rebuilt tm))))))
+
+(defun simplify-functor-app (tm nm args)
+  (let ((a (first args)) (b (second args)))
+    (case nm
+      (call (when (and (eq :lam (term-kind a)) (every #'total-term-p (rest args)))
+              (substitute-free (term-body a) (mapcar #'cons (term-head a) (rest args)))))
+      (length (when (and (eq :app (term-kind a)) (eq 'tabulate (op-name (term-head a))))
+                (let ((ltm (first (term-args a))) (fn (second (term-args a))))
+                  (when (and (eq :lam (term-kind fn))
+                             (syntactically-true-guard-p (app '< (const -1 :int) ltm))
+                             (in-bounds-tabulate-body-p (term-body fn) ltm (first (term-head fn))))
+                    ltm))))
+      (tabulate (when (eq :lam (term-kind b))
+                  (let* ((ivar (first (term-head b))) (fbody (fuse-tabulate-reads (term-body b) a ivar)))
+                    (unless (eq fbody (term-body b))
+                      (app-op-retyped (term-head tm) (list a (lam (term-head b) fbody))))))))))
+
+(defun simplify-mul-or-comm-app (tm nm a b)
+  (case nm
+    (* (cond ((and (eq :const (term-kind a)) (eql 1 (term-head a))) b)
+             ((and (eq :const (term-kind b)) (eql 1 (term-head b))) a)
+             ((and (eq :const (term-kind a)) (eql 0 (term-head a)) (total-term-p b)) a)
+             ((and (eq :const (term-kind b)) (eql 0 (term-head b)) (total-term-p a)) b)
+             (t (build-right-chain '* (sort (flatten-ac-args '* tm) #'term<)))))
+    (= (if (and (eq a b) (total-term-p a)) (true) (if (term< b a) (app-op (term-head tm) (list b a)) tm)))
+    ((both either) (if (and (eq a b) (total-term-p a)) a (if (term< b a) (app-op (term-head tm) (list b a)) tm)))))
+
+(defun simplify-logic-tuple-app (nm args)
+  (let ((a (first args)) (b (second args)))
+    (case nm
+      ((not not_b) (and (eq :app (term-kind a)) (eq nm (op-name (term-head a))) (first (term-args a))))
+      (< (and (eq a b) (total-term-p a) (false)))
+      (if (cond ((and (eq :const (term-kind a)) (total-term-p b) (total-term-p (third args)))
+                 (if (term-head a) b (third args)))
+                ((and (eq b (third args)) (total-term-p a)) b)))
+      (left (and (eq :app (term-kind a)) (eq 'tuple (op-name (term-head a)))
+                 (total-term-p (second (term-args a))) (first (term-args a))))
+      (right (and (eq :app (term-kind a)) (eq 'tuple (op-name (term-head a)))
+                  (total-term-p (first (term-args a))) (second (term-args a)))))))
+
+(defun simplify-core-total-app (tm nm args)
+  (or (simplify-functor-app tm nm args)
+      (simplify-mul-or-comm-app tm nm (first args) (second args))
+      (simplify-logic-tuple-app nm args)))
+
+(defun reflect-simp-step (tm)
+  (let* ((sub (case (term-kind tm)
+                (:lam (let ((nb (reflect-simp-step (term-body tm))))
+                        (if (eq nb (term-body tm)) tm (lam (term-head tm) nb))))
+                (:app (let ((nargs (mapcar #'reflect-simp-step (term-args tm))))
+                        (if (every #'eq nargs (term-args tm)) tm (app-op-retyped (term-head tm) nargs))))
+                (t tm)))
+         (r1 (or (rewrite-at-root sub (kernel-simp-rules *kernel*))
+                 (apply-reflect-table-at-root sub (kernel-reflect-rules *kernel*))
+                 sub)))
+    (if (not (eq :app (term-kind r1)))
+        r1
+        (let ((nm (op-name (term-head r1))))
+          (cond ((and (eq :int (term-type r1)) (member nm '(+ -)))
+                 (canon-signed-int-term r1))
+                ((and (gf-type-p (term-type r1)) (eq nm '+))
+                 (build-right-chain '+ (sort (flatten-ac-args '+ r1) #'term<)))
+                (t (or (simplify-core-total-app r1 nm (term-args r1)) r1)))))))
+
+(defun reflect-simp-normalize (term)
+  "Canonicalize TERM offline before anti-unification using certified/tested laws, functor beta/tabulate
+fusion, total identities, and AC / dyadic signed-sum normal forms (IRAE.md §11.2 #2, §12.4 #4)."
+  (loop repeat 8
+        for next = (reflect-simp-step term)
+        until (eq next term)
+        do (setf term next)
+        finally (return term)))
 
 (defun small-finite-equation-p (lhs rhs &optional faults)
   "True when LHS = RHS can be checked by exhaustion on at most 65,536 assignments."

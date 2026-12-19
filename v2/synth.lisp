@@ -683,6 +683,19 @@ toward the targets of its present problems is not given to a new one."
     (and n (plusp n)
          (lookup bank (make-array n :initial-element val) res-type))))
 
+(defun container-length-redex-p (op c1 alts)
+  (let ((tm (cls-term c1)))
+    (and (eq 'length (op-name op))
+         (eq :app (term-kind tm))
+         (values-only-p (cls-col c1))
+         (null (and alts (gethash tm alts)))
+         (case (op-name (term-head tm))
+           (scan t)
+           (tabulate (let ((n (first (term-args tm))))
+                       (and (eq :app (term-kind n))
+                            (eq 'length (op-name (term-head n)))
+                            (total-term-p (first (term-args n))))))))))
+
 (defun unary-inverse-redundant-p (cat op c1 alts)
   (let ((tm (cls-term c1)))
     (and (eq :app (term-kind tm))
@@ -692,12 +705,15 @@ toward the targets of its present problems is not given to a new one."
          t)))
 
 (defun symmetric-redundant-candidate-p (bank cat op args alts)
-  "Pre-evaluation algebraic orbit pruning from CAT: prune unary inverse cancellations (op (inv c)),
+  "Pre-evaluation algebraic orbit pruning from CAT and P5 container-length redexes: skip
+LENGTH(SCAN(...)) / LENGTH(TABULATE(LENGTH(XS), ...)), prune unary inverse cancellations (op (inv c)),
 canonicalize commutative binary argument pairs by CLS-ID, prune idempotent (op c c) -> c, and prune
 constant-diagonal (op c c) -> k once k is in BANK."
-  (unless cat (return-from symmetric-redundant-candidate-p nil))
   (when (= 1 (op-arity op))
-    (return-from symmetric-redundant-candidate-p (unary-inverse-redundant-p cat op (first args) alts)))
+    (return-from symmetric-redundant-candidate-p
+      (or (container-length-redex-p op (first args) alts)
+          (and cat (unary-inverse-redundant-p cat op (first args) alts)))))
+  (unless cat (return-from symmetric-redundant-candidate-p nil))
   (when (= 2 (op-arity op))
     (let ((c1 (first args)) (c2 (second args)))
       (cond ((not (eq c1 c2))

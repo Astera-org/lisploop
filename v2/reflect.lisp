@@ -368,7 +368,8 @@ granting a 2-node header credit when backed by verified ambient Hora/coordinate 
                     (setf ctr next-c)
                     (make-entry :name nm :params places :returns (getf it :type) :program sexp
                                 :origin (if (positional-landmark-term-p tm places) :landmark :found)
-                                :work (getf it :roots) :evidence (float (getf it :support) 1d0)
+                                :work (remove-if #'minusp (getf it :roots))
+                                :evidence (float (getf it :support) 1d0)
                                 :note :reflected)))))
 
 (defun au-disagreement-var (a b bound pairs-box ctr-box)
@@ -390,25 +391,52 @@ granting a 2-node header credit when backed by verified ambient Hora/coordinate 
              (not (member (first (term-head (second xa)))
                           (term-variables (term-body (second xa))) :test #'eq))))))
 
+(defun commutative-au-op-p (op)
+  (and (member (op-name op) '(+ * = both either) :test #'eq) (= 2 (op-arity op))))
+
+(defun au-template-score (tm)
+  (if tm (- (float (term-size tm) 1d0) (* 1.5d0 (length (term-variables tm)))) -1d9))
+
 (defun au-walk (a b bound pairs-box ctr-box)
   (cond ((eq a b) a)
-        ((and (eq :app (term-kind a)) (eq :app (term-kind b)) (eq (term-head a) (term-head b))
+        ((and (eq :app (term-kind a)) (eq :app (term-kind b))
+              (eq (op-def (term-head a)) (op-def (term-head b)))
+              (equal (term-type a) (term-type b))
               (not (sentinel-only-au-p (term-head a) (term-args a) (term-args b))))
-         (app-op (term-head a)
-                 (mapcar (lambda (x y) (au-walk x y bound pairs-box ctr-box))
-                         (term-args a) (term-args b))))
+         (let* ((op (term-head a)) (xa (term-args a)) (ya (term-args b))
+                (p1 (list (copy-list (car pairs-box)))) (c1 (list (car ctr-box)))
+                (d1 (catch 'au-fail
+                      (app-op op (mapcar (lambda (x y) (au-walk x y bound p1 c1)) xa ya)))))
+           (if (not (commutative-au-op-p op))
+               (if d1
+                   (progn (setf (car pairs-box) (car p1) (car ctr-box) (car c1)) d1)
+                   (throw 'au-fail nil))
+               (let* ((p2 (list (copy-list (car pairs-box)))) (c2 (list (car ctr-box)))
+                      (d2 (catch 'au-fail
+                            (app-op op (list (au-walk (first xa) (second ya) bound p2 c2)
+                                             (au-walk (second xa) (first ya) bound p2 c2))))))
+                 (cond ((and d1 (or (null d2) (>= (au-template-score d1) (au-template-score d2))))
+                        (setf (car pairs-box) (car p1) (car ctr-box) (car c1)) d1)
+                       (d2 (setf (car pairs-box) (car p2) (car ctr-box) (car c2)) d2)
+                       (t (throw 'au-fail nil)))))))
         ((and (eq :lam (term-kind a)) (eq :lam (term-kind b)) (equal (term-head a) (term-head b)))
          (lam (term-head a)
               (au-walk (term-body a) (term-body b) (append (term-head a) bound) pairs-box ctr-box)))
         (t (au-disagreement-var a b bound pairs-box ctr-box))))
 
+(defun curriable-au-subterm-p (tm)
+  (or (eq :const (term-kind tm))
+      (and (binder-free-p tm) (<= (term-size tm) 3d0)
+           (eq :app (term-kind tm)) (member (op-name (term-head tm)) '(at length) :test #'eq))))
+
 (defun anti-unify-terms (t1 t2)
-  "Plotkin (1970) first-order anti-unification over hash-consed (:TERM T) cells T1 and T2
-(docs/coarsening_physics_and_biology.md §4.3 Stage 2): merges identical (SUB1 . SUB2) disagreements
-into shared variables, rejects inner binder capture, curries 3-hole patterns when one hole is a
-constant, and caps free arity at <= 2."
+  "Law-modulo & commutative-aligned anti-unification over hash-consed (:TERM T) cells T1 and T2
+(docs/coarsening_physics_and_biology.md §4.3 Stage 2; IRAE.md §10.3 #3, §12.2 #1): merges identical
+(SUB1 . SUB2) disagreements into shared variables, aligns commutative binary arguments, rejects inner
+binder capture, curries 3-hole patterns via constants or ground coordinate reads, and caps arity <= 2."
   (unless (and (equal (term-type t1) (term-type t2))
-               (eq :app (term-kind t1)) (eq :app (term-kind t2)) (eq (term-head t1) (term-head t2)))
+               (eq :app (term-kind t1)) (eq :app (term-kind t2))
+               (eq (op-def (term-head t1)) (op-def (term-head t2))))
     (return-from anti-unify-terms nil))
   (let* ((pairs-box (list '())) (ctr-box (list 0))
          (raw (catch 'au-fail (au-walk t1 t2 '() pairs-box ctr-box)))
@@ -417,10 +445,11 @@ constant, and caps free arity at <= 2."
                       ((= nvars 3)
                        (loop for ((a . b) . v) in (car pairs-box)
                              append (mapcar (lambda (s) (substitute-term raw (list (cons v s))))
-                                            (remove :const (list a b) :key #'term-kind :test-not #'eq)))))))
+                                            (remove-if-not #'curriable-au-subterm-p (list a b))))))))
     (loop for cand in cands for pat = (anonymize-term cand (term-variables cand))
           for specs = (and pat (place-specs-of-anon pat))
-          when (and specs (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
+          when (and specs (<= (length specs) 2)
+                    (>= (term-size pat) (+ 4d0 (length specs))) (compound-place-reading-p pat))
             collect (cons pat specs))))
 
 (defun pattern-matches-term-p (pat tm)
@@ -465,9 +494,179 @@ inference so cross-type solutions bucket together and anti-unify into one polymo
                   (error () tm))))))))
 
 (defun normalize-pool-item (it)
+  "Project polymorphic carriers and canonicalize ASTs via REFLECT-SIMP-NORMALIZE before AU & 1-WL DAG reflection."
   (let* ((raw (first it))
-         (tm (if (eq :app (term-kind raw)) (normalize-au-carrier-term raw) raw)))
+         (c0 (if (eq :app (term-kind raw))
+                 (reflect-simp-normalize (normalize-au-carrier-term raw))
+                 raw))
+         (fvs (term-variables c0))
+         (tm (cond ((eq c0 raw) raw)
+                   ((and (<= 1 (length fvs) 2) (eq :app (term-kind c0)))
+                    (or (anonymize-term c0 fvs) raw))
+                   (t raw))))
     (if (eq tm raw) it (list tm (place-specs-of-anon tm) (third it)))))
+
+;;; --- Stage 2: 1-WL + Injective FIND-SPACE-MAP Sub-DAG Anti-Unification & Multi-Stage Butterfly Extraction
+;;;     (docs/information_routing_and_experimentation.md §11.2 #1-2, §12.2 #1, §12.4 #1 & #4) ---
+
+(defun ast-node-dag-label (u)
+  "Encode AST vertex U's kind, head, and type as an integer-/cell-tuple for WL-REFINE / GROUP-ROWS."
+  (let ((th (logand (sxhash (term-type u)) #xFFFFFFF)))
+    (ecase (term-kind u)
+      ((:var :hole) (list 0 th))
+      (:const (list 1 (term-head u) th))
+      (:lam (list 2 (length (term-head u)) th))
+      (:app (list 3 (logand (sxhash (op-name (term-head u))) #xFFFFFFF) th)))))
+
+(defun ast->dag-space (tm)
+  "Convert hash-consed AST TM into a deduplicated dataflow DAG SPACE with vertex labels, 3 positional
+argument relations, node vector, and in-degree counts so shared sub-DAGs appear as fanout >= 2 vertices."
+  (let ((ids (make-hash-table :test 'eq))
+        (nodes (make-array 16 :adjustable t :fill-pointer 0))
+        (indeg (make-array 16 :adjustable t :fill-pointer 0))
+        (edges (vector '() '() '())))
+    (labels ((visit (u)
+               (or (gethash u ids)
+                   (let ((children (case (term-kind u)
+                                     (:app (mapcar #'visit (term-args u)))
+                                     (:lam (list (visit (term-body u))))))
+                         (uid (length nodes)))
+                     (setf (gethash u ids) uid)
+                     (vector-push-extend u nodes)
+                     (vector-push-extend 0 indeg)
+                     (loop for cid in children for slot from 0 below 3 do
+                       (incf (aref indeg cid))
+                       (push (cons uid cid) (svref edges slot)))
+                     uid))))
+      (visit tm))
+    (let* ((m (length nodes))
+           (nvec (coerce nodes 'simple-vector))
+           (dvec (coerce indeg 'simple-vector))
+           (lcol (map 'simple-vector #'ast-node-dag-label nvec))
+           (rels (loop for slot below 3
+                       for pairs = (nreverse (svref edges slot))
+                       collect (cons (map 'simple-vector #'car pairs)
+                                     (map 'simple-vector #'cdr pairs)))))
+      (values (make-space m :name :ast-dag) (list lcol) rels nvec dvec))))
+
+(defun proper-subterm-of-any-p (u others)
+  (labels ((inside (w)
+             (and (not (eq u w))
+                  (or (and (eq :app (term-kind w)) (some #'contains (term-args w)))
+                      (and (eq :lam (term-kind w)) (contains (term-body w))))))
+           (contains (w) (or (eq u w) (inside w))))
+    (some #'inside others)))
+
+(defun mux-spine-slot-count (tm idx expected-j)
+  "When TM is an unrolled slot multiplexer (IF (= IDX 0) S0 (IF (= IDX 1) S1 ... S_{K-1})), return K."
+  (if (and (eq :app (term-kind tm)) (eq 'if (op-name (term-head tm))))
+      (let* ((args (term-args tm)) (cond-tm (first args)) (cargs (and (eq :app (term-kind cond-tm)) (term-args cond-tm))))
+        (if (and cargs (eq '= (op-name (term-head cond-tm)))
+                 (or (and (eq (first cargs) idx) (equal (second cargs) (const expected-j :int)))
+                     (and (eq (second cargs) idx) (equal (first cargs) (const expected-j :int)))))
+            (mux-spine-slot-count (third args) idx (1+ expected-j))
+            (and (> expected-j 0) (1+ expected-j))))
+      (and (> expected-j 0) (1+ expected-j))))
+
+(defun dag-shared-stage-nodes (nodes indeg etp p0)
+  (let ((shared (loop for u across nodes for d across indeg
+                      when (and (>= d 2) (eq :app (term-kind u))
+                                (not (eq 'at (op-name (term-head u))))
+                                (equal etp (term-type u)) (>= (term-size u) 5d0)
+                                (binder-free-p u) (equal (term-variables u) (list p0)))
+                        collect u)))
+    (sort (remove-if (lambda (u) (proper-subterm-of-any-p u shared)) shared)
+          (lambda (a b)
+            (let ((oa (op-name (term-head a))) (ob (op-name (term-head b))))
+              (if (eq oa ob) (term< a b) (canonical-cell< oa ob)))))))
+
+(defun parse-tabulate-mux-spine (anon places)
+  (let* ((args (and (= 1 (length places)) (seq-type-p (term-type anon))
+                    (eq :app (term-kind anon)) (eq 'tabulate (op-name (term-head anon)))
+                    (term-args anon)))
+         (ktm (first args)) (ltm (second args))
+         (idx (and ltm (eq :lam (term-kind ltm)) (first (term-head ltm))))
+         (mux (and idx (term-body ltm)))
+         (k (or (and ktm (eq :const (term-kind ktm)) (integerp (term-head ktm)) (term-head ktm))
+                (and mux (mux-spine-slot-count mux idx 0)))))
+    (when (and k (<= 2 k 8) mux) (values ktm idx mux k))))
+
+(defun extract-one-stage-butterfly (anon places rid ledger)
+  (multiple-value-bind (ktm idx mux k) (parse-tabulate-mux-spine anon places)
+    (when k
+      (multiple-value-bind (sp init rels nodes indeg) (ast->dag-space mux)
+        (wl-refine sp init rels :ledger ledger)
+        (let ((maximal (dag-shared-stage-nodes nodes indeg (second (term-type anon))
+                                               (place-var 0 (second (first places))))))
+          (when (= (length maximal) k)
+            (multiple-value-bind (dsp dinit drels) (ast->dag-space (first maximal))
+              (when (eq :injective
+                        (getf (find-space-map dsp sp dinit init drels rels
+                                              :mode :injective :max-backtracks 64 :ledger ledger)
+                              :status))
+                (let ((stage-tm (app 'tabulate ktm (lam (list idx) (build-slot-mux idx 0 maximal)))))
+                  (unless (eq stage-tm anon)
+                    (list (list stage-tm places rid)
+                          (list stage-tm places (- -1000 rid)))))))))))))
+
+(defun extract-dag-stage-butterflies (norm-roots ledger)
+  "Extract multi-use intermediate stage transforms (e.g. Pease's WHT butterfly from cold WHT4) across
+fixed-slot root DAGs via WL-REFINE fanout >= 2 analysis and FIND-SPACE-MAP :MODE :INJECTIVE."
+  (mapcan (lambda (it)
+            (copy-list (extract-one-stage-butterfly (first it) (second it) (third it) ledger)))
+          norm-roots))
+
+(defun dag-non-open-label-set (lcol)
+  (remove-duplicates (loop for lb across lcol unless (eql 0 (first lb)) collect lb) :test #'equal))
+
+(defun wl-dag-embeds-in-p (dom cod matched ledger)
+  (and (< (getf dom :n) (getf cod :n) 22)
+       (set-difference (getf cod :rids) matched)
+       (subsetp (getf dom :labs) (getf cod :labs) :test #'equal)
+       (eq :injective
+           (getf (find-space-map (getf dom :sp) (getf cod :sp)
+                                 (getf dom :init) (getf cod :init)
+                                 (getf dom :rels) (getf cod :rels)
+                                 :mode :injective :max-backtracks 32 :ledger ledger)
+                 :status))))
+
+(defun embed-wl-dag-motifs (cands min-tasks ledger out)
+  (dolist (dom cands out)
+    (when (and (<= 5 (getf dom :n) 12) (< (length (getf dom :rids)) min-tasks))
+      (let ((matched (copy-list (getf dom :rids))))
+        (dolist (cod cands)
+          (when (wl-dag-embeds-in-p dom cod matched ledger)
+            (setf matched (union matched (getf cod :rids)))))
+        (when (>= (length matched) min-tasks)
+          (dolist (rid matched) (push (list (getf dom :tm) (getf dom :places) rid) out)))))))
+
+(defun extract-wl-dag-items (norm-pool min-tasks ledger)
+  "Discover shared multi-task AST dataflow sub-DAGs via 1-WL canonical signatures and injective
+subgraph monomorphism (WL-REFINE + FIND-SPACE-MAP :MODE :INJECTIVE; IRAE.md §12.2 #1)."
+  (let ((cands '()) (seen (make-hash-table :test 'eq))
+        (by-sig (make-hash-table :test 'equal)) (out '()))
+    (dolist (it norm-pool)
+      (let ((tm (first it)) (pl (second it)) (rid (third it)))
+        (when (and (eq :app (term-kind tm)) (binder-free-p tm) (<= 1 (length pl) 2)
+                   (<= 6d0 (term-size tm) 22d0) (compound-place-reading-p tm))
+          (let ((hit (gethash tm seen)))
+            (cond (hit (pushnew rid (getf hit :rids) :test #'eql))
+                  ((< (length cands) 48)
+                   (multiple-value-bind (sp init rels) (ast->dag-space tm)
+                     (let* ((sig (nth-value 2 (wl-refine sp init rels :ledger ledger)))
+                            (rec (list :tm tm :places pl :rids (list rid) :sp sp :init init
+                                       :rels rels :n (space-n sp) :labs (dag-non-open-label-set (first init)))))
+                       (setf (gethash tm seen) rec)
+                       (push rec cands)
+                       (push rec (gethash (cons (term-type tm) sig) by-sig))))))))))
+    (maphash (lambda (k recs)
+               (declare (ignore k))
+               (let ((rids (remove-duplicates (mapcan (lambda (r) (copy-list (getf r :rids))) recs))))
+                 (when (and (cdr recs) (>= (length rids) min-tasks))
+                   (let ((rep (first (sort (copy-list recs) #'term< :key (lambda (r) (getf r :tm))))))
+                     (dolist (rid rids) (push (list (getf rep :tm) (getf rep :places) rid) out))))))
+             by-sig)
+    (embed-wl-dag-motifs (nreverse cands) min-tasks ledger out)))
 
 (defun extract-au-items (pool min-au-tasks)
   "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
@@ -652,14 +851,19 @@ docs/information_routing_and_experimentation.md §12.2 #1)."
                 for ar = (length (opdef-args def))
                 when (in-scope-p def) when (<= 1 ar 2)
                   do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
-        (let* ((all-shared (append (mapcar #'normalize-pool-item shared)
-                                   (extract-au-items au-pool (max min-tasks au-min-tasks))))
+        (let* ((norm-shared (mapcar #'normalize-pool-item shared))
+               (norm-roots (mapcar #'normalize-pool-item roots))
+               (eff-au-min (max min-tasks au-min-tasks))
+               (all-shared (append norm-shared
+                                   (extract-au-items au-pool eff-au-min)
+                                   (extract-dag-stage-butterflies norm-roots ledger)
+                                   (extract-wl-dag-items (append norm-shared norm-roots) eff-au-min ledger)))
                (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
                                               min-tasks max-entries "REF_" seen-sexps
                                               (and (plusp (hash-table-count (record-stepping record)))
                                                    (record-stepping record))))
                (hofs (if (plusp max-hof)
-                         (extract-hof-entries roots min-tasks max-hof ledger probe-cache seen-sexps))))
+                         (extract-hof-entries norm-roots min-tasks max-hof ledger probe-cache seen-sexps))))
           (values (remove-if #'simp-redundant-entry-p (append multi hofs)) ledger))))))
 
 ;;; --- Store-derived count multipliers & per-path operator scope (docs/coarsening_physics_and_biology.md §4.2) ---

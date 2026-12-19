@@ -1736,4 +1736,93 @@
             (check (entry-admitted-on-root-p sparse-rp 's1_sparse))
             (check (not (entry-admitted-on-root-p dense-rp 's1_sparse)))))))))
 
+(deftest test-stage2-x6-function-laws-simpnf-and-wl-dag-au
+  ;; Stage 2 Mountain-Pass contracts (IRAE.md §11.3 Rung A, §12.2 #1, §12.4 #4; plan_v2c.md §11.2 X6/X9):
+  ;;   1. X6 :FUNCTIONS closure-space probing (PROBE-FNVAL-POOL) + DISCOVER-X6-LAWS + :TESTED law
+  ;;      certificates that preserve :CERTIFIED-only LICENSES-ELIMINATION-P and lapse on redefinition.
+  ;;   2. REFLECT-SIMP-NORMALIZE: single-pass TABULATE-AT (map-fusion), fault-safe total identities,
+  ;;      AC & dyadic signed-sum canonicalization, and commutative-aligned ANTI-UNIFY-TERMS.
+  ;;   3. 1-WL + FIND-SPACE-MAP :MODE :INJECTIVE sub-DAG discovery + curriculum-free cold WHT4 ->
+  ;;      Pease butterfly REF_0 -> 3-node (REF_0 (REF_0 X0)) self-compression.
+  (with-fresh-library
+    ;; 1 & 2. X6 :FUNCTIONS closure probing, DISCOVER-X6-LAWS, map-fusion, total-safety, and digest lapsing
+    (let* ((*kernel* (fresh-kernel))
+           (*library* '()))
+      (define-entry (make-entry :name 's2_map :params '((f (:fn (:int) :int)) (xs (:seq :int)))
+                                :returns '(:seq :int)
+                                :program '(tabulate (length xs) (lambda (i) (call f (at xs i))))
+                                :origin :hof))
+      (define-entry (make-entry :name 's2_rev :params '((xs (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length xs) (lambda (i) (at xs (- (- (length xs) 1) i))))
+                                :origin :found))
+      (let* ((env '((f . (:fn (:int) :int)) (g . (:fn (:int) :int)) (xs . (:seq :int))))
+             (l-len (make-law (parse-term '(length (s2_map f xs)) env)
+                              (parse-term '(length xs) env)))
+             (l-bad (make-law (parse-term '(s2_map f (s2_map g xs)) env)
+                              (parse-term '(s2_map g (s2_map f xs)) env))))
+        (check-equal :tested (test-law l-len :count 40))
+        (check (certificate-current-p (law-certificate l-len)))
+        (check (not (licenses-elimination-p (law-certificate l-len))))
+        (check-equal :refuted (test-law l-bad :count 40)))
+      (let ((found (discover-x6-laws :scope '(+ - * length s2_map s2_rev) :max-size 4 :count 32)))
+        (check (>= (length found) 3))
+        (let* ((env '((xs . (:seq :int)) (a . :int) (b . :int) (c . :int) (d . :int)))
+               (xs-tm (parse-term 'xs env))
+               (rr (parse-term '(s2_rev (s2_rev xs)) env))
+               (unfused (parse-term '(tabulate (length (tabulate (length xs) (lambda (j) (+ (at xs j) 1))))
+                                       (lambda (i) (* 2 (at (tabulate (length xs) (lambda (j) (+ (at xs j) 1))) i))))
+                                    env))
+               (fused-exp (reflect-simp-normalize
+                           (parse-term '(tabulate (length xs) (lambda (i) (* 2 (+ 1 (at xs i))))) env)))
+               (partial-div (parse-term '(* (/ a 0) 0) env))
+               (w1 (parse-term '(- c (- (+ b d) a)) env))
+               (w2 (parse-term '(+ (- a b) (- c d)) env)))
+          (check (eq xs-tm (reflect-simp-normalize rr)))
+          (check (eq fused-exp (reflect-simp-normalize unfused)))
+          (check (fault-p (run-term (reflect-simp-normalize partial-div) '((a . 5))))
+                 "must not drop partial fault in (* (/ a 0) 0)")
+          (check (eq (reflect-simp-normalize w1) (reflect-simp-normalize w2)))
+          ;; Commutative-aligned ANTI-UNIFY-TERMS extracts shared structure across swapped binary operands
+          (let* ((t1 (parse-term '(+ (length xs) (* a a)) env))
+                 (t2 (parse-term '(+ (* b b) (length xs)) env))
+                 (au (anti-unify-terms t1 t2)))
+            (check au))
+          ;; Redefining S2_REV surgically lapses its reflection rewrite rule with zero manual cache clear
+          (define-entry (make-entry :name 's2_rev :params '((xs (:seq :int))) :returns '(:seq :int)
+                                    :program '(tabulate (length xs) (lambda (i) 0)) :origin :found))
+          (let ((rr2 (parse-term '(s2_rev (s2_rev xs)) env)))
+            (check (eq rr2 (reflect-simp-normalize rr2)))))))
+    ;; 3. Cross-task 1-WL injective sub-DAG embedding + Cold curriculum-free WHT4 -> Pease butterfly -> 3-node collapse
+    (let* ((*kernel* (fresh-kernel))
+           (*library* '())
+           (*solvers* (ensure-numeric-solvers :int))
+           (dledger (make-ledger))
+           (p0 (place-var 0 '(:seq :int)))
+           (small-dag (app '+ (app 'at p0 (const 0 :int)) (app 'at p0 (const 1 :int))))
+           (large-dag (app '* small-dag (app '- (app 'at p0 (const 2 :int)) (const 1 :int))))
+           (wl-hits (extract-wl-dag-items (list (list small-dag '(($0 (:seq :int))) 10)
+                                                (list large-dag '(($0 (:seq :int))) 20))
+                                          2 dledger)))
+      (check (>= (length wl-hits) 2) "EXTRACT-WL-DAG-ITEMS did not embed shared sub-DAG across tasks")
+      (let* ((rec (make-record))
+             (wht-inputs '((3 1 4 2) (5 -2 1 3) (-1 4 2 -3) (2 2 -1 5)
+                           (0 3 -2 1) (4 1 1 -2) (-3 2 5 0) (6 -1 -3 2)))
+             (wht-fn (lambda (v)
+                       (destructuring-bind (a b c d) v
+                         (list (+ (+ a b) (+ c d)) (+ (- a b) (- c d))
+                               (- (+ a b) (+ c d)) (- (- a b) (- c d))))))
+             (wht-rows (loop for ins in wht-inputs collect (list (list ins) (funcall wht-fn ins))))
+             (wht-task (read-task 'cold_wht4 '((x0 (:seq :int))) '(:seq :int) wht-rows)))
+        (let* ((*record* rec)
+               (p1 (solve-task wht-task :budget 400000)))
+          (check-equal :solved (outcome-status p1))
+          (let ((entries (reflect-library-entries rec :min-tasks 2 :au-min-tasks 2)))
+            (check entries "Cold WHT4 did not extract Stage-1 Pease butterfly via 1-WL DAG fanout")
+            (mapc #'define-entry entries)
+            (let ((p2 (solve-task wht-task :budget 25000)))
+              (check-equal :solved (outcome-status p2))
+              (check (<= (term-size (outcome-program p2)) 3.1d0))
+              (check-equal #(14 0 -2 8) (run-on (outcome-program p2) wht-task #(5 1 2 6))))))))))
+
+
 

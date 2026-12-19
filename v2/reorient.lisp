@@ -921,10 +921,46 @@ certifying output-in-input element conservation by Reynolds-Wadler parametricity
         (let ((x (var 'x tp)))
           (register-simp-law (make-law (app-op op (list x x)) x :observed)))))))
 
-(defun note-unary-inverse-pair (a b inv)
+(defun verify-x6-law (law &key (count 64) (seed 20261206) (fuel 50000) ledger)
+  "Test LAW across interventional :DOMAIN / :FUNCTIONS experiment rows (including FNVAL closures)
+via metered RUN-EXPERIMENT, attaching a :TESTED certificate and indexing reducing rules in
+KERNEL-REFLECT-RULES on survival (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §12.2 #1)."
+  (let* ((a (law-lhs law)) (b (law-rhs law)) (vars (equation-variables a b))
+         (compared 0) (clean 0))
+    (unless (equation-context-p a b vars) (return-from verify-x6-law :undecided))
+    (multiple-value-bind (sp leaves) (design-experiment-space vars count :seed seed)
+      (let ((xa (run-experiment a sp leaves :fuel fuel :ledger ledger))
+            (xb (run-experiment b sp leaves :fuel fuel :ledger ledger)))
+        (loop for u across xa for v across xb
+              unless (or (fuel-out-p u) (fuel-out-p v)) do
+                (incf compared)
+                (unless (status-p u) (incf clean))
+                (unless (cell= u v)
+                  (setf (law-grade law) :refuted (law-certificate law) nil)
+                  (return-from verify-x6-law :refuted)))
+        (cond ((and (plusp compared) (>= clean (min 4 count)))
+               (setf (law-grade law) :tested
+                     (law-certificate law) (apply #'attest :tested :experiment (law-statement law)))
+               (register-reflect-law law)
+               :tested)
+              (t :undecided))))))
+
+(defun maybe-register-tested-inverse-law (a b tp)
+  (let ((oa (find-op a (list tp) nil))
+        (ob (find-op b (list tp) nil)))
+    (when (and oa ob (equal tp (op-res oa)) (equal tp (op-res ob)))
+      (let* ((x (var 'x tp))
+             (lhs (app a (app b x))))
+        (unless (eq x (reflect-simp-normalize lhs))
+          (verify-x6-law (make-law lhs x :observed) :count 32 :seed 20261221))))))
+
+(defun note-unary-inverse-pair (a b inv &optional tp)
   (when (and a b)
     (pushnew b (gethash a inv))
-    (pushnew a (gethash b inv))))
+    (pushnew a (gethash b inv))
+    (when tp
+      (maybe-register-tested-inverse-law a b tp)
+      (unless (eq a b) (maybe-register-tested-inverse-law b a tp)))))
 
 (defun unary-app-head-on-var (tm)
   (and (eq :app (term-kind tm)) (= 1 (length (term-args tm)))
@@ -936,9 +972,12 @@ certifying output-in-input element conservation by Reynolds-Wadler parametricity
     (let ((entry (and (eq :group (gethash nm kr))
                       (ensure-op-law-instance nm (op-audit-scope nm lib-names)))))
       (when (and entry (null (cddr entry)) (= 1 (length (term-args (solver-term (second entry))))))
-        (note-unary-inverse-pair nm (unary-app-head-on-var (solver-answer (second entry))) inv))))
+        (let ((s (second entry)))
+          (note-unary-inverse-pair nm (unary-app-head-on-var (solver-answer s)) inv
+                                   (default-vocab-type (term-type (solver-unknown s))))))))
   (dolist (dc dcharts)
-    (note-unary-inverse-pair (dual-chart-phi dc) (unary-app-head-on-var (dual-chart-psi dc)) inv)))
+    (note-unary-inverse-pair (dual-chart-phi dc) (unary-app-head-on-var (dual-chart-psi dc)) inv
+                             (dual-chart-type dc))))
 
 (defun scope-sym-catalog ()
   "Assemble the active 4-rung SYM-CATALOG (:GROUP, :SECTION, :PREFIX-QUOTIENT, :RESET) + :OP-FIBER predictors from :INSTANCES."
@@ -977,3 +1016,43 @@ certifying output-in-input element conservation by Reynolds-Wadler parametricity
 
 (defun maybe-active-sym-catalog ()
   (if *use-symmetry* (scope-sym-catalog)))
+
+(defun discover-x6-laws (&key (scope (remove-duplicates (append *grammar* *library*)))
+                           (max-size 4) (count 64) (budget 120000) (ledger (make-ledger)))
+  "Discover and attest reducing higher-order :FUNCTIONS & container/algebraic laws over SCOPE
+via collision detection + fresh interventional RUN-EXPERIMENT trials, indexing verified laws in
+KERNEL-REFLECT-RULES (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §12.2 #1)."
+  (let* ((vars (list (var 'f '(:fn (:int) :int))
+                     (var 'g '(:fn (:int) :int))
+                     (var 'p '(:fn (:int) :bool))
+                     (var 'xs (seq-of :int))
+                     (var 'x :int)))
+         (btypes '(:int :bool (:seq :int) (:fn (:int) :int) (:fn (:int) :bool)))
+         (cands '()) (kept '()))
+    (multiple-value-bind (sp leaves) (design-experiment-space vars 24 :seed 20261207)
+      (let ((bank (make-bank sp (append '(call) scope) :types btypes)))
+        (loop for v in vars for (nil . col) in leaves do (add-leaf bank v col))
+        (add-constant bank 0 :int) (add-constant bank 1 :int)
+        (setf (bank-on-collision bank)
+              (lambda (cls op args)
+                (let* ((new (app-op op (mapcar #'cls-term args)))
+                       (rep (cls-term cls))
+                       (later (if (term< rep new) new rep))
+                       (earlier (if (eq later new) rep new)))
+                  (when (and (values-only-p (cls-col cls))
+                             (term-variables later)
+                             (subsetp (term-variables earlier) (term-variables later) :test #'eq)
+                             (< (length cands) 128))
+                    (push (cons later earlier) cands)))
+                nil))
+        (enumerate bank max-size ledger budget)))
+    (dolist (pair (nreverse cands) (nreverse kept))
+      (let ((nl (reflect-simp-normalize (car pair)))
+            (nr (reflect-simp-normalize (cdr pair))))
+        (unless (eq nl nr)
+          (let* ((later (if (term< nr nl) nl nr))
+                 (earlier (if (eq later nl) nr nl))
+                 (law (and (subsetp (term-variables earlier) (term-variables later) :test #'eq)
+                           (make-law later earlier :observed))))
+            (when (and law (eq :tested (verify-x6-law law :count count :seed 20261299 :ledger ledger)))
+              (push law kept))))))))
