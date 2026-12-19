@@ -2755,7 +2755,126 @@ on every row."
                            :evidence (+ step-ev (- (problem-baseline sub) (+ 1 (log2 (problem-tries sub))))))
                     nil)))))))
 
-;;; --- the fold row (plan section 7.3 case 4; claim_c_audit.md section 6 Step 4) ---
+;;; --- the fold row (plan section 7.3 case 4; claim_c_audit.md section 6 Step 4; IRAE.md §7.2 #4, §12.3 #3) ---
+
+(defvar *use-loop-probing* t
+  "When true, probe open (:TARGET NIL) FOLD loop contexts C[?f] via object-DSL (EXPERIMENT ...)
+trials on synthetic FNVAL step closures before enumerating blind 2D probe grids.")
+
+(defun build-small-scaled-term (coeff v)
+  (ecase coeff
+    (0 (const 0 :int))
+    (1 v)
+    (-1 (app '- (const 0 :int) v))
+    (2 (app '+ v v))
+    (-2 (app '- (const 0 :int) (app '+ v v)))))
+
+(defun build-small-int-const-term (k)
+  (cond ((member k '(0 1 -1)) (const k :int))
+        ((= k 2) (app '+ (const 1 :int) (const 1 :int)))
+        ((= k -2) (app '- (const 0 :int) (app '+ (const 1 :int) (const 1 :int))))
+        (t (const k :int))))
+
+(defun add-non-zero-int-terms (a b)
+  (cond ((and (eq :const (term-kind a)) (eql 0 (term-head a))) b)
+        ((and (eq :const (term-kind b)) (eql 0 (term-head b))) a)
+        ((and (eq :app (term-kind b)) (eq '- (op-name (term-head b)))
+              (eq :const (term-kind (first (term-args b)))) (eql 0 (term-head (first (term-args b)))))
+         (app '- a (second (term-args b))))
+        (t (app '+ a b))))
+
+(defun build-affine-step-ast (acc x alpha beta gamma)
+  (add-non-zero-int-terms
+   (add-non-zero-int-terms (build-small-scaled-term alpha acc)
+                           (build-small-scaled-term beta x))
+   (build-small-int-const-term gamma)))
+
+(defun run-open-fold-probe-cols (space column ledger)
+  "Probe open loop C_0(?f) = (FOLD 0 ?f XS) across SPACE via the object-DSL EXPERIMENT operator
+on 6 basis step FNVAL closures, returning (VALUES L S1 S2 P2 SM1 PM1) or NIL."
+  (let* ((n (space-n space))
+         (fold-op (find-op 'fold '(:int (:fn (:int :int) :int) (:seq :int)) nil))
+         (a (var '%fa :int)) (e (var '%fe :int))
+         (f-type '(:fn (:int :int) :int))
+         (loop-type (list :fn (list f-type) :int))
+         (loop-var (var '%loop loop-type)) (f-var (var '%step f-type))
+         (dsl-exp (app 'left (app 'experiment loop-var f-var (const 2000 :int))))
+         (loop-col (and fold-op
+                        (map 'simple-vector
+                             (lambda (xs-r)
+                               (make-fnval (list :fold0 xs-r) 1
+                                           (lambda (sfn) (funcall (op-fn fold-op) 0 sfn xs-r))))
+                             column))))
+    (when loop-col
+      (flet ((probe-step (body)
+               (let* ((clos (make-closure (lam (list a e) body) nil))
+                      (fcol (make-array n :initial-element clos))
+                      (out (run-experiment dsl-exp space (list (cons '%loop loop-col) (cons '%step fcol))
+                                           :fuel 50000 :ledger ledger :persist nil)))
+                 (and (values-only-p out) out))))
+        (let ((s2  (probe-step (app '+ (app '+ a a) e)))
+              (p2  (probe-step (app '+ (app '+ a a) (const 1 :int))))
+              (sm1 (probe-step (app '+ (app '- (const 0 :int) a) e)))
+              (pm1 (probe-step (app '- (const 1 :int) a))))
+          (when (and s2 p2 sm1 pm1)
+            (values s2 p2 sm1 pm1)))))))
+
+(defun affine-fold-predicts-target-p (target icol alpha beta gamma s2 p2 sm1 pm1)
+  (loop for r below (length target)
+        for y = (svref target r) and ir = (svref icol r)
+        for pred = (ecase alpha
+                     (2  (+ (* ir (1+ (svref p2 r))) (* beta (svref s2 r)) (* gamma (svref p2 r))))
+                     (-1 (+ (* ir (- 1 (* 2 (svref pm1 r)))) (* beta (svref sm1 r)) (* gamma (svref pm1 r)))))
+        always (= y pred)))
+
+(defun fold-probe-init-candidates (bank starts n)
+  (let ((out '()))
+    (dolist (st starts)
+      (let ((c (find st (bank-all bank) :key #'cls-term :test #'eq)))
+        (when (and c (values-only-p (cls-col c)))
+          (push (cons st (cls-col c)) out))))
+    (dolist (k '(0 1 -1))
+      (let ((tm (const k :int)))
+        (unless (assoc tm out :test #'eq)
+          (push (cons tm (make-array n :initial-element k)) out))))
+    (nreverse out)))
+
+(defparameter *affine-fold-coeffs*
+  (loop for alpha in '(2 -1)
+        nconc (loop for beta in '(1 -1 0 2 -2)
+                    nconc (loop for gamma in '(0 1 -1 2 -2)
+                                unless (and (zerop beta) (zerop gamma))
+                                  collect (list alpha beta gamma))))
+  "State-coupled affine step triples (ALPHA BETA GAMMA) with ALPHA /= 1 for FOLD recurrence probing.")
+
+(defun best-affine-fold-candidate (p xs acc x inits s2 p2 sm1 pm1)
+  (let ((target (problem-target p)) (best nil))
+    (dolist (triple *affine-fold-coeffs* best)
+      (destructuring-bind (alpha beta gamma) triple
+        (dolist (ip inits)
+          (when (affine-fold-predicts-target-p target (cdr ip) alpha beta gamma s2 p2 sm1 pm1)
+            (let ((cand (app 'fold (car ip)
+                             (lam (list acc x) (build-affine-step-ast acc x alpha beta gamma))
+                             xs)))
+              (when (and (or (null best) (< (term-size cand) (term-size best)))
+                         (satisfies-p p cand))
+                (setf best cand)))))))))
+
+(defun probe-open-fold-context (p xs column acc x bank starts)
+  "Abduce state-coupled affine accumulator recurrences (ALPHA /= 1) on C[?f] = (FOLD ?INIT ?STEP XS)
+via black-box object-DSL (EXPERIMENT ...) probes when >= 5 rows witness multi-step loops (IRAE.md §7.2 #4, §12.3 #3)."
+  (let ((target (problem-target p)) (n (problem-n p)))
+    (when (and *use-loop-probing* (eq :int (problem-type p)) (eq :int (second (term-type xs)))
+               (>= n 5) target (values-only-p target)
+               (some (lambda (s) (>= (length s) 2)) column)
+               (member '+ *grammar*) (member '- *grammar*) (member 'fold *grammar*))
+      (multiple-value-bind (s2 p2 sm1 pm1)
+          (run-open-fold-probe-cols (problem-space p) column (search-ledger *search*))
+        (let* ((inits (and s2 (fold-probe-init-candidates bank starts n)))
+               (best (and inits (best-affine-fold-candidate p xs acc x inits s2 p2 sm1 pm1))))
+          (when best
+            (offer p best :alternatives (* 48 (length inits)))
+            best))))))
 
 (defun probe-values (type target-value row-values)
   "Values of TYPE on which to try a step function's accumulator: a few made up, and the ones
@@ -2787,6 +2906,8 @@ this row offers."
                          collect (cls-term c))))
     (when (or (null starts) (zerop n) (zerop (length (svref probes 0))))
       (return-from make-probe-grid-fold nil))
+    (probe-open-fold-context p xs column acc x bank starts)
+    (unless (active-p p) (return-from make-probe-grid-fold nil))
     (multiple-value-bind (positions home index-column) (explode space (map 'simple-vector #'length column))
       (let ((elements (element-column (reindex home column) index-column))
             (probes-at-position (reindex home probes)))

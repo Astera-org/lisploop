@@ -1824,5 +1824,59 @@
               (check (<= (term-size (outcome-program p2)) 3.1d0))
               (check-equal #(14 0 -2 8) (run-on (outcome-program p2) wht-task #(5 1 2 6))))))))))
 
+(deftest test-stage3-x5-hora-residuals-dsl-experiment-oracle-and-loop-probing
+  ;; Stage 3 Mountain-Pass contracts (IRAE.md §7.2 #4 & #8, §12.2 #1, §12.3 #1 & #3, §12.4 #1;
+  ;; plan_v2c.md §§2.8, 7.5 X5):
+  ;;   1. Black-box object-DSL (EXPERIMENT ...) probing of open (:TARGET NIL) FOLD contexts C[?f]
+  ;;      on synthetic FNVAL step closures abduces affine accumulator recurrences before 2D grid search.
+  ;;   2. Active :ORACLE :VARY-ONE / base-case question design via DESIGN-EXPERIMENT-SPACE + object-DSL
+  ;;      (EXPERIMENT ...) logs metered trials to :TRIALS and resolves underdetermined sparse tables.
+  ;;   3. Active X5 inter-pass Hora residual synthesis (SOLVE-HORA-RESIDUAL-TASKS / REFLECT-RECORD
+  ;;      :SOLVE-RESIDUALS T) composes (X, Z -> Y - Z) / (X, Z -> Y) patches on single-task near-misses.
+  (with-fresh-library
+    ;; 1. Open (:TARGET NIL) FOLD loop probing via object-DSL EXPERIMENT
+    (let* ((*kernel* (fresh-kernel)) (*library* '())
+           (rows (loop for xs in '(() (3) (1 2) (2 -1 3) (4 0 -2 1) (-1 3 2))
+                       collect (list (list xs)
+                                     (let ((acc 0))
+                                       (dolist (x xs acc) (setf acc (+ (* 2 acc) (* 2 x) 1)))))))
+           (tk (read-task 'horner_bias '((x0 (:seq :int))) :int rows))
+           (o-off (let ((*use-loop-probing* nil)) (solve-task tk :budget 25000)))
+           (o-on  (let ((*use-loop-probing* t))   (solve-task tk :budget 25000))))
+      (check-equal :unsolved (outcome-status o-off))
+      (check-equal :solved (outcome-status o-on))
+      (check (< (outcome-work o-on) 5000))
+      (check-equal 29 (run-on (outcome-program o-on) tk #(1 2 3))))
+    ;; 2. Active :ORACLE :VARY-ONE stepping-stone agenda via object-DSL EXPERIMENT
+    (let* ((*kernel* (fresh-kernel)) (*library* '())
+           (tk (read-task 'sparse_oracle '((a :int) (b :int)) :int '(((3 5) 11) ((3 7) 13))))
+           (o-no (solve-task tk :budget 50000))
+           (t0 (space-n (trials-space)))
+           (o-yes (solve-task tk :budget 50000 :oracle (lambda (a b) (+ (* 2 a) b))))
+           (t1 (space-n (trials-space))))
+      (check-equal :underdetermined (outcome-status o-no))
+      (check-equal :solved (outcome-status o-yes))
+      (check (> t1 t0) "active :ORACLE queries were not logged through :TRIALS")
+      (check-equal 14 (run-term (outcome-program o-yes) '((a . 5) (b . 4)))))
+    ;; 3. Active X5 single-task Hora residual synthesis (X, Z -> Y - Z) / (X, Z -> Y)
+    (let* ((*kernel* (fresh-kernel)) (*library* '())
+           (*solvers* (ensure-numeric-solvers :int))
+           (rec (make-record))
+           (rows-a (loop for xs in '((2 -2 0 4 5 3) (2 5 3 4 -3 2) (5 0 2 3 6 4) (3 4 -2 2 5 3))
+                         collect (list (list xs)
+                                       (loop for v in xs for i from 0
+                                             collect (if (= v 0) 1 (* v i))))))
+           (ta (read-task 'x5_hora_single '((x0 (:seq :int))) '(:seq :int) rows-a)))
+      (let ((*record* rec))
+        (let ((o0 (solve-task ta :budget 115000)))
+          (check-equal :unsolved (outcome-status o0))
+          (check (plusp (hash-table-count (record-stepping rec))))))
+      (let ((upgraded (solve-hora-residual-tasks rec :budget 250000)))
+        (check (= 1 (length upgraded)) "SOLVE-HORA-RESIDUAL-TASKS did not upgrade single-task Hora near-miss")
+        (check (record-root-solved-p rec 0))
+        (check-equal #(0 1 8)
+                     (run-term (getf (first upgraded) :program) (list (cons 'x0 #(2 0 4)))))))))
+
+
 
 

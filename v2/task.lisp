@@ -257,12 +257,50 @@ length, or an index lying inside its sequence. A program that fails only there h
                   (problem-solution root) program (problem-winner root) :leaf)))
       (values program verified fit-rows environments rival))))
 
+(defun eval-oracle-via-dsl-experiment (oracle task inputs ledger)
+  "Execute external ORACLE through the object-DSL EXPERIMENT operator (ops.lisp §4.1, §6.2 P2)
+when arity <= 2, logging trials to :TRIALS and isolating sub-fuel faults."
+  (let* ((params (task-params task))
+         (oleaves (mapcar (lambda (v val) (cons (term-head v) (vector val))) params inputs))
+         (sp (make-space 1 :name :oracle)))
+    (if (and (or (fnval-p oracle) (functionp oracle)) (<= 1 (length params) 2))
+        (let* ((fnv (if (fnval-p oracle) oracle (make-fnval :oracle (length params) oracle)))
+               (fvar (var '%orc (fn-type (mapcar #'term-type params) (task-returns task))))
+               (etm (app 'left (apply #'app 'experiment fvar (append params (list (const 50000 :int)))))))
+          (svref (run-experiment etm sp (cons (cons '%orc (vector fnv)) oleaves) :ledger ledger) 0))
+        (svref (run-experiment oracle sp oleaves :ledger ledger) 0))))
+
+(defun query-oracle-stepping-rows (task rows oracle max-queries ledger)
+  "Actively design boundary and :VARY-ONE stepping-stone experiments when initial ROWS are too
+sparse (< 4 rows) or leave a parameter constant (IRAE.md §12.2 #1, §12.3 #1)."
+  (let* ((params (task-params task))
+         (cvars (constant-task-params params rows))
+         (used 0))
+    (when (and oracle (plusp max-queries) (or (< (length rows) 4) cvars))
+      (let* ((vidx (if cvars (position (first cvars) params :test #'eq) 0))
+             (base-env (and rows (mapcar (lambda (v val) (cons (term-head v) val)) params (caar rows))))
+             (cap (min max-queries (max 2 (- 5 (length rows)))))
+             (erows (nth-value 2 (design-experiment-space params 8
+                                                          :mode (if (and cvars base-env) :vary-one :domain)
+                                                          :vary-index (or vidx 0) :fixed-env base-env
+                                                          :seed 20261225))))
+        (dolist (env erows)
+          (when (>= used cap) (return))
+          (let ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) params)))
+            (unless (find inputs rows :key #'car :test #'cell=)
+              (let ((y (eval-oracle-via-dsl-experiment oracle task inputs ledger)))
+                (unless (status-p y)
+                  (incf used)
+                  (setf rows (append rows (list (cons inputs y))))
+                  (push (format nil "oracle: active stepping probe ~a -> ~a" inputs y)
+                        (search-notes *search*)))))))))
+    (values rows used)))
+
 (defun step-oracle-rival-query (task rows raw-program root probes oracle budget ledger)
   (multiple-value-bind (rival env) (find-rival raw-program task (task-probe-rows task probes) :rows rows)
     (unless (and rival env) (return-from step-oracle-rival-query (values raw-program root rows t)))
     (let* ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) (task-params task)))
-           (oleaves (mapcar (lambda (v val) (cons (term-head v) (vector val))) (task-params task) inputs))
-           (y (svref (run-experiment oracle (make-space 1 :name :oracle) oleaves :ledger ledger) 0)))
+           (y (eval-oracle-via-dsl-experiment oracle task inputs ledger)))
       (when (status-p y) (return-from step-oracle-rival-query (values raw-program root rows t)))
       (setf rows (append rows (list (cons inputs y))))
       (push (format nil "oracle: queried ~a -> ~a to separate ~a from ~a" inputs y raw-program rival)
@@ -298,7 +336,8 @@ maximally separating probe witness X*, logging every query to :TRIALS (§7.2 #8)
 out in turn. When the program found without a row does not predict that row, the rows do not
 determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row. With NOISY,
 bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better.
-With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMENT queries (§7.2 #8)."
+With ORACLE, sparse/constant-param tables and tying rivals trigger up to MAX-ORACLE-QUERIES metered
+object-DSL (EXPERIMENT ...) queries (§7.2 #8, §12.2 #1)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*task-problem-memo* (and (member *use-problem-memo* '(:task :frozen)) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
@@ -309,10 +348,13 @@ With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMEN
          (*active-sym-catalog* (maybe-active-sym-catalog))
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
          (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*)))
-    (multiple-value-bind (raw-program root) (solve-rows task rows budget)
-      (multiple-value-setq (raw-program root rows)
-        (query-oracle-on-rivals task rows raw-program root probes check-rivals
-                                oracle max-oracle-queries budget ledger))
+    (multiple-value-bind (srows pre-used)
+        (query-oracle-stepping-rows task rows oracle max-oracle-queries ledger)
+      (setf rows srows)
+      (multiple-value-bind (raw-program root) (solve-rows task rows (max 1 (- budget (ledger-total ledger))))
+        (multiple-value-setq (raw-program root rows)
+          (query-oracle-on-rivals task rows raw-program root probes check-rivals
+                                  oracle (- max-oracle-queries pre-used) budget ledger))
       (let ((constant (constant-task-params (task-params task) rows))
             (search-work (ledger-total ledger)))
         (unless raw-program (note-terms-still-held))
@@ -335,7 +377,7 @@ With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMEN
                                       (float internal-time-units-per-second))
                           :held (if program nil (held-term root))
                           :rival rival
-                          :notes notes)))))))
+                          :notes notes))))))))
 
 ;;; --- reading rows written as plain Lisp data ---
 ;;;

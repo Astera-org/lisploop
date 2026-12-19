@@ -1215,22 +1215,118 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
       (funcall *vet-entries-fn* entries vtasks :budget vbudget :ledger ledger)
       entries))
 
+;;; --- Stage 3: Active X5 Inter-Pass Hora Residual Synthesis Tasks (X, Z -> Y)
+;;;     (docs/plan_v2c.md §§2.8, 7.5 X5; IRAE.md §12.2 #1, §12.4 #1) ---
+
+(defun compute-hora-delta-col (target zcol rtype)
+  (cond ((eq rtype :int)
+         (map 'simple-vector #'- target zcol))
+        ((and (equal rtype '(:seq :int))
+              (every (lambda (y z) (= (length y) (length z))) target zcol))
+         (map 'simple-vector (lambda (y z) (map 'simple-vector #'- y z)) target zcol))))
+
+(defun compose-hora-delta-solution (m1 rprog zvar rtype)
+  (let ((rtm (substitute-free rprog (list (cons zvar m1)))))
+    (cond ((eq rtype :int)
+           (reflect-simp-normalize (app '+ m1 rtm)))
+          ((equal rtype '(:seq :int))
+           (let ((idx (var (intern "%HI" '#:lisploop2) :int)))
+             (reflect-simp-normalize
+              (app 'tabulate (app 'length m1)
+                   (lam (list idx) (app '+ (app 'at m1 idx) (app 'at rtm idx))))))))))
+
+(defun try-solve-one-residual-subtask (name params rtype in-rows tcol sub-budget ledger)
+  (when (and tcol (plusp sub-budget))
+    (let* ((tk (make-task :name name :params params :returns rtype
+                          :rows (map 'list #'cons in-rows tcol)))
+           (out (let ((*record* nil) (*use-hora-residuals* nil))
+                  (solve-task tk :budget sub-budget :check-rivals nil :probes 0))))
+      (charge ledger :reflect (outcome-work out))
+      (outcome-program out))))
+
+(defun verify-and-upgrade-hora-root (record rid rp pvars in-base rtype target m1 rprog composed)
+  (when (and composed (null (term-holes composed))
+             (subsetp (term-variables composed) pvars :test #'eq))
+    (let* ((rtask (make-task :name 'hora_verify :params pvars :returns rtype
+                             :rows (map 'list #'cons in-base target)))
+           (nbits (let ((*names-in-scope* (scope-names)))
+                    (min (name-bits rp composed)
+                         (+ (name-bits rp m1) (name-bits rp rprog))))))
+      (when (and (< nbits (- (column-bits target rtype) 2d0))
+                 (fits-rows-p composed rtask (task-rows rtask)))
+        (let ((prows (record-problems record)))
+          (when (< -1 rid (length prows))
+            (let ((prow (aref prows rid)))
+              (setf (svref prow 6) 1
+                    (svref prow 7) (app '= composed (wanted rtype))
+                    (svref prow 12) 0))))
+        composed))))
+
+(defun attempt-one-hora-root-residual (record rid stone budget ledger)
+  (let* ((rp (gethash rid (record-roots record)))
+         (m1 (and rp (not (record-root-solved-p record rid)) (getf stone :term)))
+         (target (and m1 (problem-target rp)))
+         (rtype (and rp (problem-type rp)))
+         (pvars (and rp (loop for (tm) in (problem-leaves rp) when (eq :var (term-kind tm)) collect tm))))
+    (unless (and m1 target pvars (values-only-p target))
+      (return-from attempt-one-hora-root-residual nil))
+    (let* ((vcols (loop for (tm . col) in (problem-leaves rp)
+                        when (eq :var (term-kind tm)) collect (cons (term-head tm) col)))
+           (zcol (run-experiment m1 (problem-space rp) vcols :fuel 8000 :ledger ledger :persist nil)))
+      (unless (and (values-only-p zcol) (not (col= target zcol)))
+        (return-from attempt-one-hora-root-residual nil))
+      (let* ((zvar (var '%z_hora rtype))
+             (params (append pvars (list zvar)))
+             (in-base (loop for r below (problem-n rp)
+                            collect (mapcar (lambda (v) (svref (cdr (assoc v (problem-leaves rp) :test #'eq)) r)) pvars)))
+             (in-rows (map 'list (lambda (base z) (append base (list z))) in-base zcol))
+             (dcol (compute-hora-delta-col target zcol rtype))
+             (dbud (if dcol (floor budget 2) 0))
+             (dprog (try-solve-one-residual-subtask 'hora_delta params rtype in-rows dcol dbud ledger))
+             (composed (and dprog (compose-hora-delta-solution m1 dprog zvar rtype)))
+             (verified (and composed (verify-and-upgrade-hora-root
+                                      record rid rp pvars in-base rtype target m1 dprog composed))))
+        (or verified
+            (let* ((pprog (try-solve-one-residual-subtask 'hora_patch params rtype in-rows target
+                                                          (- budget dbud) ledger))
+                   (pcomp (and pprog (reflect-simp-normalize (substitute-free pprog (list (cons zvar m1)))))))
+              (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 pprog pcomp)))))))
+
+(defun solve-hora-residual-tasks (record &key (budget 300000) (max-tasks 20) (ledger (make-ledger)))
+  "Turn persisted unsolved :HORA near-misses Z = M_1(X) in RECORD into active inter-pass residual
+synthesis tasks (X, Z -> Y - Z) and (X, Z -> Y), upgrading verified exact whole-task compositions
+in RECORD so reflection bootstraps deeper multi-stage abstractions (plan_v2c.md §7.5 X5; IRAE.md §12.4 #1)."
+  (let ((cands '()) (upgraded '()))
+    (maphash (lambda (rid stones)
+               (let ((hs (find :hora stones :key (lambda (s) (getf s :kind)))))
+                 (when (and hs (not (record-root-solved-p record rid)))
+                   (push (cons rid hs) cands))))
+             (record-stepping record))
+    (setf cands (sort cands #'> :key (lambda (p) (or (getf (cdr p) :gain) 0))))
+    (loop for (rid . stone) in (subseq cands 0 (min max-tasks (length cands)))
+          for prog = (attempt-one-hora-root-residual record rid stone budget ledger)
+          when prog do (push (list :root rid :program prog) upgraded))
+    (nreverse upgraded)))
+
 (defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
                                 (max-skeletons 12) (prior-cells 50000) (synthesize-guards t) guard-tasks
-                                validation-tasks (validation-budget 1000000) (install t) (clear t))
-  "Run offline store reflection over RECORD on one unified learning ledger, installing all learned
-first-order and higher-order entries into *LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled
-scope guards via self-referential SOLVE-TASK, and optionally vetting counterfactually (§4.2-§4.4).
-Returns (VALUES ENTRIES HOF-ENTRIES POLICY LEARNING-CELLS)."
-  (let* ((ledger (make-ledger))
-         (probe-cache (make-hash-table :test 'equal))
-         (policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
-         (entries (reflect-library-entries record :min-tasks min-tasks :au-min-tasks au-min-tasks
-                                                  :max-entries max-landmarks :max-hof max-skeletons
-                                                  :ledger ledger :probe-cache probe-cache)))
-    (if install
-        (setf entries (install-reflected-state entries policy clear synthesize-guards
-                                               (cons record guard-tasks) validation-tasks
-                                               validation-budget ledger)))
-    (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
-            policy (+ (record-work record) (ledger-total ledger)))))
+                                validation-tasks (validation-budget 1000000)
+                                solve-residuals (residual-budget 300000) (max-residuals 20)
+                                (install t) (clear t))
+  "Run offline store reflection over RECORD on one unified learning ledger, optionally solving X5
+Hora residual subproblems first, installing all learned first-order and higher-order entries into
+*LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled scope guards, and optionally vetting (§4.2-§4.4)."
+  (let ((ledger (make-ledger))
+        (probe-cache (make-hash-table :test 'equal)))
+    (when solve-residuals
+      (solve-hora-residual-tasks record :budget residual-budget :max-tasks max-residuals :ledger ledger))
+    (let ((policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
+          (entries (reflect-library-entries record :min-tasks min-tasks :au-min-tasks au-min-tasks
+                                                   :max-entries max-landmarks :max-hof max-skeletons
+                                                   :ledger ledger :probe-cache probe-cache)))
+      (if install
+          (setf entries (install-reflected-state entries policy clear synthesize-guards
+                                                 (cons record guard-tasks) validation-tasks
+                                                 validation-budget ledger)))
+      (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
+              policy (+ (record-work record) (ledger-total ledger))))))
