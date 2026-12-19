@@ -139,7 +139,7 @@
                   (let ((tm (ignore-errors (parse-term sexp env tp))))
                     (when tm
                       (push (list :kind kind :term tm :gain gain)
-                            (gethash (+ p-off rid) (record-stepping rec))))))))))
+                            (gethash (+ p-off rid) (record-stepping rec)))))))))))
       (maphash (lambda (k v) (setf (gethash k (record-stepping rec)) (nreverse v))) (record-stepping rec))
       rec)))
 

@@ -440,15 +440,25 @@ guard have no variable that the first lacks. Only a law with a current certifica
                     (unless (eq fbody (term-body b))
                       (app-op-retyped (term-head tm) (list a (lam (term-head b) fbody))))))))))
 
+(defun simplify-mul-app (tm a b)
+  (cond ((and (eq :const (term-kind a)) (eql 1 (term-head a))) b)
+        ((and (eq :const (term-kind b)) (eql 1 (term-head b))) a)
+        ((and (eq :const (term-kind a)) (eql 0 (term-head a)) (total-term-p b)) a)
+        ((and (eq :const (term-kind b)) (eql 0 (term-head b)) (total-term-p a)) b)
+        (t (build-right-chain '* (sort (flatten-ac-args '* tm) #'term<)))))
+
 (defun simplify-mul-or-comm-app (tm nm a b)
   (case nm
-    (* (cond ((and (eq :const (term-kind a)) (eql 1 (term-head a))) b)
-             ((and (eq :const (term-kind b)) (eql 1 (term-head b))) a)
-             ((and (eq :const (term-kind a)) (eql 0 (term-head a)) (total-term-p b)) a)
-             ((and (eq :const (term-kind b)) (eql 0 (term-head b)) (total-term-p a)) b)
-             (t (build-right-chain '* (sort (flatten-ac-args '* tm) #'term<)))))
+    (* (simplify-mul-app tm a b))
     (= (if (and (eq a b) (total-term-p a)) (true) (if (term< b a) (app-op (term-head tm) (list b a)) tm)))
     ((both either) (if (and (eq a b) (total-term-p a)) a (if (term< b a) (app-op (term-head tm) (list b a)) tm)))))
+
+(defun simplify-tuple-proj-app (nm a)
+  (when (and (eq :app (term-kind a)) (eq 'tuple (op-name (term-head a))))
+    (let ((l (first (term-args a))) (r (second (term-args a))))
+      (if (eq nm 'left)
+          (and (total-term-p r) l)
+          (and (total-term-p l) r)))))
 
 (defun simplify-logic-tuple-app (nm args)
   (let ((a (first args)) (b (second args)))
@@ -458,10 +468,7 @@ guard have no variable that the first lacks. Only a law with a current certifica
       (if (cond ((and (eq :const (term-kind a)) (total-term-p b) (total-term-p (third args)))
                  (if (term-head a) b (third args)))
                 ((and (eq b (third args)) (total-term-p a)) b)))
-      (left (and (eq :app (term-kind a)) (eq 'tuple (op-name (term-head a)))
-                 (total-term-p (second (term-args a))) (first (term-args a))))
-      (right (and (eq :app (term-kind a)) (eq 'tuple (op-name (term-head a)))
-                  (total-term-p (first (term-args a))) (second (term-args a)))))))
+      ((left right) (simplify-tuple-proj-app nm a)))))
 
 (defun simplify-core-total-app (tm nm args)
   (or (simplify-functor-app tm nm args)

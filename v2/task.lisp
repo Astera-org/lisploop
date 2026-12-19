@@ -270,21 +270,21 @@ when arity <= 2, logging trials to :TRIALS and isolating sub-fuel faults."
           (svref (run-experiment etm sp (cons (cons '%orc (vector fnv)) oleaves) :ledger ledger) 0))
         (svref (run-experiment oracle sp oleaves :ledger ledger) 0))))
 
+(defun design-oracle-stepping-envs (params rows cvars)
+  (let* ((vidx (if cvars (position (first cvars) params :test #'eq) 0))
+         (base-env (and rows (mapcar (lambda (v val) (cons (term-head v) val)) params (caar rows)))))
+    (nth-value 2 (design-experiment-space params 8
+                                          :mode (if (and cvars base-env) :vary-one :domain)
+                                          :vary-index (or vidx 0) :fixed-env base-env
+                                          :seed 20261225))))
+
 (defun query-oracle-stepping-rows (task rows oracle max-queries ledger)
   "Actively design boundary and :VARY-ONE stepping-stone experiments when initial ROWS are too
 sparse (< 4 rows) or leave a parameter constant (IRAE.md §12.2 #1, §12.3 #1)."
-  (let* ((params (task-params task))
-         (cvars (constant-task-params params rows))
-         (used 0))
+  (let* ((params (task-params task)) (cvars (constant-task-params params rows)) (used 0))
     (when (and oracle (plusp max-queries) (or (< (length rows) 4) cvars))
-      (let* ((vidx (if cvars (position (first cvars) params :test #'eq) 0))
-             (base-env (and rows (mapcar (lambda (v val) (cons (term-head v) val)) params (caar rows))))
-             (cap (min max-queries (max 2 (- 5 (length rows)))))
-             (erows (nth-value 2 (design-experiment-space params 8
-                                                          :mode (if (and cvars base-env) :vary-one :domain)
-                                                          :vary-index (or vidx 0) :fixed-env base-env
-                                                          :seed 20261225))))
-        (dolist (env erows)
+      (let ((cap (min max-queries (max 2 (- 5 (length rows))))))
+        (dolist (env (design-oracle-stepping-envs params rows cvars))
           (when (>= used cap) (return))
           (let ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) params)))
             (unless (find inputs rows :key #'car :test #'cell=)
