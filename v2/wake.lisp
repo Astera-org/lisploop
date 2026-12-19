@@ -706,8 +706,34 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
           (multiple-value-bind (fc fs) (term-column (cls-term c) full-sp (list (cons 'w values)) memo)
             (charge ledger :vocabulary fs) fc)))))
 
+(defun whole-seq-word-specs (type)
+  "Object-language 1-pass O(|w|) sequence quotient invariants (clipped length, nonzero support weight,
+abelian sum sign/parity, and signedness; IRAE.md §12.1 #2, §12.2 #4) supplementing size-<=5 bank words."
+  (when (equal type (seq-of :int))
+    '(((if (< (length w) 3) (length w) 3) . :int)
+      ((if (< (length (where (length w) (lambda (v0) (if (= (at w v0) 0) false true)))) 2)
+           (length (where (length w) (lambda (v0) (if (= (at w v0) 0) false true))))
+           2) . :int)
+      ((if (= (fold 0 (lambda (v0 v1) (+ v0 v1)) w) 0)
+           0
+           (if (< 0 (fold 0 (lambda (v0 v1) (+ v0 v1)) w)) 1 -1)) . :int)
+      ((mod (fold 0 (lambda (v0 v1) (+ v0 v1)) w) 2) . :int)
+      ((< 0 (length (where (length w) (lambda (v0) (< (at w v0) 0))))) . :bool))))
+
+(defun append-whole-seq-words (values type p96 full-sp max-labels memo seen ledger words)
+  (dolist (spec (whole-seq-word-specs type) words)
+    (let ((tm (ignore-errors (parse-term (car spec) (list (cons 'w type)) (cdr spec)))))
+      (when (and tm (word-vm-cost-avg tm p96 3 6 ledger))
+        (multiple-value-bind (fc fs) (term-column tm full-sp (list (cons 'w values)) memo)
+          (charge ledger :vocabulary fs)
+          (multiple-value-bind (groups count cells) (grouping fc)
+            (when (and (<= 2 count max-labels) (not (gethash groups seen)))
+              (setf (gethash groups seen) t)
+              (push (list tm groups cells count) words))))))))
+
 (defun candidate-words (values type &key (max-cost 5) (max-labels 8) library)
-  "Small terms over W of TYPE that partition VALUES into 2..MAX-LABELS classes (with 1-pass *LIBRARY* cap)."
+  "Small terms over W of TYPE that partition VALUES into 2..MAX-LABELS classes (with 1-pass *LIBRARY* cap
+and 1-pass O(|w|) sequence quotient summaries)."
   (when (zerop (length values)) (return-from candidate-words (values '() 0)))
   (let* ((p96 (subseq values 0 (min 96 (length values))))
          (ledger (make-ledger))
@@ -737,6 +763,7 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
               (when (and (<= 2 count max-labels) (not (gethash groups seen)))
                 (setf (gethash groups seen) t)
                 (push (list (cls-term c) groups cells count) words))))
+    (setf words (append-whole-seq-words values type p96 full-sp max-labels memo seen ledger words))
     (values (nreverse words) (ledger-total ledger))))
 
 (defun entropy (counts)
@@ -860,12 +887,40 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
       (push (list* etp tm tbl) (word-by-type w))))
   wlist)
 
-(defun experiment-library-trials (names rows seed tvec)
+(declaim (ftype function record-p record-roots))
+
+(defun seed-one-vocab-col (col k pools vecs counts cap-per-type)
+  (when (and col k (/= k 2) (< (svref counts k) cap-per-type))
+    (loop for v across col while (< (svref counts k) cap-per-type)
+          unless (status-p v) do
+            (let ((before (length (svref vecs k))))
+              (kw-place-pool-val pools vecs k v)
+              (if (> (length (svref vecs k)) before) (incf (svref counts k)))))))
+
+(defun seed-vocab-pools-from-record (record tvec pools vecs &optional (cap-per-type 32))
+  "DMRG data-manifold seeding (IRAE.md §12.1 #2, §12.2 #4): seed up to CAP-PER-TYPE real training
+leaf/target values from RECORD-ROOTS (in deterministic sorted RID order) before random fill so verb
+trials cover sparse/structured task manifolds without touching held-out or test tasks."
+  (declare (notinline record-p record-roots))
+  (when (and record (fboundp 'record-p) (record-p record))
+    (let ((roots (record-roots record))
+          (counts (make-array (length tvec) :initial-element 0)))
+      (dolist (rid (sort (loop for k being the hash-keys of roots collect k) #'<))
+        (let ((rp (gethash rid roots)))
+          (when rp
+            (dolist (pair (cons (cons (problem-type rp) (problem-target rp))
+                                (mapcar (lambda (lf) (cons (term-type (car lf)) (cdr lf)))
+                                        (problem-leaves rp))))
+              (seed-one-vocab-col (cdr pair) (position (car pair) tvec :test #'equal)
+                                  pools vecs counts cap-per-type))))))))
+
+(defun experiment-library-trials (names rows seed tvec &optional record)
   "Probe NAMES via 2-pass interventional RUN-EXPERIMENT trials, enriching pools and logging to :TRIALS."
   (let* ((state (sb-ext:seed-random-state seed)) (nt (length tvec)) (tlist (coerce tvec 'list))
          (lib-ops (let ((*library* names)) (op-instances names tlist)))
          (g-ops (remove-if (lambda (op) (member (op-name op) names)) (op-instances *grammar* tlist))))
     (multiple-value-bind (pools vecs) (kw-make-type-pools nt)
+      (seed-vocab-pools-from-record record tvec pools vecs)
       (dotimes (k nt)
         (when (and (/= k 2) (probeable-vocab-type-p (svref tvec k)))
           (dotimes (r (* 2 rows)) (kw-place-pool-val pools vecs k (made-up-value (svref tvec k) state nil 7)))))
@@ -931,7 +986,7 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
 
 (defun build-vocabulary (raw-names &key (words 6) (repeat 0.3d0) (rows 96) (seed 20261201)
                                          (int-score :bits) (int-labels 8) (replay *use-replay-words*)
-                                         types &allow-other-keys)
+                                         (record *record*) types &allow-other-keys)
   "Select up to WORDS (<= 64) predicates over :TRIALS by store mutual information and compile 1-step & multi-step verb tables."
   (let* ((names (first-order-library-names raw-names))
          (t0 (get-internal-real-time)) (cells 0)
@@ -945,7 +1000,7 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
           (make-vocabulary :words '() :tables (make-hash-table :test 'equal) :library '()
                            :vbundle vb :cells vbs :seconds 0d0 :notes '("empty library")))))
     (multiple-value-bind (observations own vals-vec t-spent)
-        (experiment-library-trials names rows seed tvec)
+        (experiment-library-trials names rows seed tvec record)
       (incf cells t-spent)
       (let ((canon-vecs (map 'simple-vector #'canonical-type-groups vals-vec tvec)))
         (multiple-value-bind (wlist w-spent)

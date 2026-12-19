@@ -65,6 +65,10 @@ and STEPS, after which the record no longer holds a problem or its banks."
   (paths (make-array 1 :adjustable t :fill-pointer 1 :initial-element '()))
   (path-ids (let ((table (make-hash-table :test 'equal))) (setf (gethash '() table) 0) table))
   (roots (make-hash-table :test 'eql))
+  ;; Per-root Hora near-misses and solved deterministic child coordinates persisted on unsolved
+  ;; (:CUTOFF / exhausted) roots so inter-pass reflection and scope-guard learning harvest partial
+  ;; stepping stones instead of discarding 100% of search work (IRAE.md §12.1 #3, §12.2 #1).
+  (stepping (make-hash-table :test 'eql))
   (work 0))
 
 (defun record-problem (p) (push p (record-live *record*)))
@@ -180,27 +184,85 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
                             (cons s (nreverse rest)))
               (svref own s) (- (svref step-spent s) sub-sum))))))
 
+(defun harvest-root-hora-stone (root live-problems record)
+  "Lift the sharpest root or single-hole child Hora near-miss under unsolved ROOT and verify ambient
+Kraft compression against ROOT-LEAF-HORA-BASELINE (docs/plan_v2c.md §§2.7-2.8, 6.3; IRAE.md §12.2 #1)."
+  (unless (and *use-hora-residuals* (problem-target root) (values-only-p (problem-target root)))
+    (return-from harvest-root-hora-stone nil))
+  (let* ((target (problem-target root)) (rtype (problem-type root))
+         (base-bits (root-leaf-hora-baseline root))
+         (vcols (loop for (v . col) in (context-variables root) collect (cons (term-head v) col)))
+         (leaf-cols (loop for (tm . col) in (problem-leaves root)
+                          when (equal rtype (term-type tm)) collect col))
+         (best nil) (best-gain 0d0))
+    (dolist (p live-problems best)
+      (when (and (eq root (problem-root p)) (problem-best-hora p))
+        (multiple-value-bind (r rtm) (lift-approx-to-root p (first (problem-best-hora p)))
+          (when (and (eq r root) rtm (null (term-holes rtm)) (<= 4 (term-size rtm) 28))
+            (multiple-value-bind (rcol outs-fk spents work)
+                (run-experiment rtm (problem-space root) vcols :fuel 4000 :persist nil)
+              (declare (ignore outs-fk spents))
+              (incf (record-work record) work)
+              (when (and (values-only-p rcol) (non-constant-col-p rcol)
+                         (not (col= target rcol))
+                         (notany (lambda (lc) (col= rcol lc)) leaf-cols))
+                (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root rtm)))
+                       (cbits (hora-correction-bits target rcol rtype t))
+                       (gain (- base-bits (+ nbits cbits))))
+                  (when (and (>= gain (max *min-hora-gain-bits* (* 0.20d0 base-bits)))
+                             (> gain best-gain))
+                    (setf best-gain gain
+                          best (list :kind :hora :term rtm :gain (round gain)))))))))))))
+
+(defun harvest-root-coord-stones (root live-problems)
+  "Collect up to 4 verified solved child coordinate terms (e.g. fixed-length vector slots, tuple slots,
+or tabulate lengths) under an unsolved ROOT so reflection preserves partial coordinate progress
+(IRAE.md §12.1 #3, §12.2 #1)."
+  (let ((rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
+        (seen (make-hash-table :test 'eq))
+        (stones '()))
+    (dolist (p live-problems (subseq (sort stones #'> :key (lambda (s) (getf s :gain)))
+                                     0 (min 4 (length stones))))
+      (let ((sol (and (not (eq p root)) (eq root (problem-root p)) (problem-solution p))))
+        (when (and sol (not (gethash sol seen))
+                   (> (or (problem-evidence p) 0) 4)
+                   (<= 4 (term-size sol) 24)
+                   (null (term-holes sol))
+                   (let ((fvs (term-variables sol)))
+                     (and fvs (subsetp fvs rvars :test #'eq))))
+          (setf (gethash sol seen) t)
+          (push (list :kind :coord :term sol :gain (round (problem-evidence p))) stones))))))
+
 (defun settle-record (record)
   "Turn the problems and the steps of the search in hand into rows of cells. A problem that an
-earlier search wrote and this one stepped again has its row written again."
-  (let ((rows (record-problems record)))
-    (dolist (p (reverse (record-live record)))
+earlier search wrote and this one stepped again has its row written again. On unsolved roots, also
+lifts and persists verified Hora near-misses and solved child coordinate slots (IRAE.md §12.2 #1)."
+  (let ((rows (record-problems record))
+        (live (record-live record)))
+    (dolist (p (reverse live))
       (setf (problem-row p) (length rows))
       (vector-push-extend nil rows))
     (dolist (step (reverse (record-fresh record)))
       (destructuring-bind (p route predicted spent classes ended) step
-        (pushnew p (record-live record))
+        (pushnew p live)
         (vector-push-extend (vector (problem-row p)
                                     (if route (route-number route) *none*)
                                     (if route predicted *none*)
                                     spent classes ended)
                             (record-steps record))))
-    (dolist (p (record-live record))
+    (dolist (p live)
       (setf (aref rows (problem-row p)) (problem-cells p record))
       (when (null (problem-parent p))
         (setf (gethash (problem-row p) (record-roots record))
               (%make-problem :space (problem-space p) :leaves (problem-leaves p)
-                             :type (problem-type p) :target (problem-target p)))))
+                             :type (problem-type p) :target (problem-target p)))
+        (when (null (problem-solution p))
+          (let* ((hora (harvest-root-hora-stone p live record))
+                 (coords (harvest-root-coord-stones p live))
+                 (all (if hora (cons hora coords) coords)))
+            (if all
+                (setf (gethash (problem-row p) (record-stepping record)) all)
+                (remhash (problem-row p) (record-stepping record)))))))
     (setf (record-live record) '() (record-fresh record) '())
     record))
 

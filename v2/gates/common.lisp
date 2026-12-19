@@ -1,5 +1,6 @@
 ;;; Shared by the gate runners: load the kernel, and read the recorded baselines.
 (setf *compile-verbose* nil *load-verbose* nil)
+(require :sb-posix)
 (defvar cl-user::*gates-directory* (make-pathname :name nil :type nil :defaults *load-truename*))
 (handler-bind ((warning #'muffle-warning))
   (load (merge-pathnames "../load.lisp" cl-user::*gates-directory*))

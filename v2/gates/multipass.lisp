@@ -29,6 +29,7 @@
 ;;;        guards + `:instances` symmetry catalog + `wake` vocabulary (`pass1-struct`), plus
 ;;;        memo canonicalization (`pass1-full`).
 
+(require :sb-posix)
 (defparameter cl-user::*multipass-script* *load-truename*)
 (defvar cl-user::*x7-library-only* t)
 (load (merge-pathnames "x7.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
@@ -266,7 +267,7 @@ vocabulary construction, and memo-seeding strictly on D_train inside an isolated
         (let* ((sym-before (scope-reorient-work))
                (cat (let ((*use-symmetry* t)) (scope-sym-catalog)))
                (sym-cells (- (scope-reorient-work) sym-before))
-               (voc (build-vocabulary *library*))
+               (voc (build-vocabulary *library* :record merged-rec))
                (vcells (vocabulary-cells voc))
                (mcells (let ((*use-problem-memo* :frozen))
                          (x7-seed-memo-from-train train-memo train-forms memo-ledger)

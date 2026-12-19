@@ -194,7 +194,16 @@ WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJECTED construct tags, and :STEP
                                 (if (none-p pr) nil pr)
                                 (svref sspent s)
                                 (svref scls s)
-                                (svref send s)))))))
+                                (svref send s)))
+            :stepping
+            (loop for rid in (sort (loop for k being the hash-keys of (record-stepping rec) collect k) #'<)
+                  append (loop for st in (gethash rid (record-stepping rec))
+                               for tm = (getf st :term)
+                               when tm
+                                 collect (list rid (getf st :kind) (term->sexp tm)
+                                               (loop for v in (term-variables tm)
+                                                     collect (cons (term-head v) (term-type v)))
+                                               (term-type tm) (getf st :gain))))))))
 
 (defun x7-intern-chain (chain rec)
   (let ((table (record-path-ids rec)))
@@ -260,7 +269,14 @@ RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3 scope-guard synthesis."
                 (destructuring-bind (sp r pr spent cls ended) srow
                   (vector-push-extend
                    (vector (+ p-off sp) (or r *none*) (or pr *none*) spent cls ended)
-                   (record-steps rec))))))
+                   (record-steps rec))))
+              (dolist (st (getf sum :stepping))
+                (destructuring-bind (rid kind sexp env tp gain) st
+                  (let ((tm (ignore-errors (parse-term sexp env tp))))
+                    (when tm
+                      (push (list :kind kind :term tm :gain gain)
+                            (gethash (+ p-off rid) (record-stepping rec)))))))))
+    (maphash (lambda (k v) (setf (gethash k (record-stepping rec)) (nreverse v))) (record-stepping rec))
     rec))
 
 (defun x7-ht->alist (ht)
