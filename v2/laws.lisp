@@ -180,14 +180,18 @@ guard have no variable that the first lacks. Only a law with a current certifica
               (list (rewrite-rule law r l g))))))
 
 (defun total-term-p (tm)
+  "True when TM is syntactically guaranteed not to fault or diverge on any well-typed inputs.
+Excludes partial primitives (/, MOD, AT, TABULATE, WHERE, :BUILTIN GATHER, CALL), *LIBRARY* ops,
+and uninspected (:FN ...) variables that could bind partial closures (IRAE.md §14.3 Defect 1)."
   (case (term-kind tm)
-    ((:const :var) t)
+    (:const t)
+    (:var (not (fn-type-p (term-type tm))))
     (:lam (total-term-p (term-body tm)))
     (:app (let ((op (term-head tm)))
             (if (eq 'try (op-name op))
                 (total-term-p (second (term-args tm)))
                 (and (not (opdef-library (op-def op)))
-                     (not (member (op-name op) '(/ mod at tabulate call)))
+                     (not (member (op-name op) '(/ mod at tabulate where gather call)))
                      (every #'total-term-p (term-args tm))))))))
 
 (defun safe-law-instance-p (law bindings &optional allow-partial)
@@ -287,8 +291,8 @@ guard have no variable that the first lacks. Only a law with a current certifica
         term
         (normalize-by-rules term tbl :space space :leaves leaves :allow-partial allow-partial))))
 
-;;; --- Stage 2: Reflection-time SIMPNF, AC / dyadic signed-sum canonicalization, & X6 functor fusion
-;;;     (docs/information_routing_and_experimentation.md §11.2 #2, §12.2 #1, §12.4 #4) ---
+;;; --- Stage 2: Reflection-time SIMPNF, AC signed-sum canonicalization, & X6 functor fusion
+;;;     (docs/information_routing_and_experimentation.md §11.2 #2, §12.2 #1, §14.3, §14.6) ---
 
 (defun reflect-law-rules (law)
   "Total-safe reducing rewrite rules from a :TESTED or :CERTIFIED LAW for offline reflection SIMPNF."
@@ -309,16 +313,22 @@ guard have no variable that the first lacks. Only a law with a current certifica
              (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
         (pushnew r (gethash key table) :test #'equalp)))))
 
+(defun reflect-binding-safe-p (kv rto-vars)
+  (or (total-term-p (cdr kv))
+      (and (eq :var (term-kind (cdr kv))) (member (car kv) rto-vars :test #'eq))))
+
 (defun apply-reflect-table-at-root (term tbl)
   (when (plusp (hash-table-count tbl))
     (loop for rule in (append (and (eq :app (term-kind term)) (gethash (op-name (term-head term)) tbl))
                               (gethash :any tbl))
           for b = (match-pattern (rewrite-rule-from rule) term nil t)
+          for rto = (rewrite-rule-to rule)
           when (and (not (eq b :fail)) (rule-statement-p rule)
                     (current-tested-or-certified-law-p (rewrite-rule-law rule))
-                    (every (lambda (kv) (total-term-p (cdr kv))) b)
+                    (let ((tvs (term-variables rto)))
+                      (every (lambda (kv) (reflect-binding-safe-p kv tvs)) b))
                     (rule-guard-holds-p rule b nil nil nil nil))
-            do (let ((new (substitute-rule-term (rewrite-rule-to rule) b)))
+            do (let ((new (substitute-rule-term rto b)))
                  (if (term< new term) (return new))))))
 
 (defun in-bounds-tabulate-body-p (body len-tm idx-var)
@@ -329,13 +339,14 @@ guard have no variable that the first lacks. Only a law with a current certifica
              (and (total-term-p xs)
                   (labels ((ok (sub)
                              (case (term-kind sub)
-                               ((:const :var) t)
+                               (:const t)
+                               (:var (not (fn-type-p (term-type sub))))
                                (:lam (ok (term-body sub)))
                                (:app (let ((nm (op-name (term-head sub))) (as (term-args sub)))
                                        (cond ((eq nm 'try) (ok (second as)))
                                              ((eq nm 'at) (and (eq (first as) xs) (eq (second as) idx-var)))
                                              (t (and (not (opdef-library (op-def (term-head sub))))
-                                                     (not (member nm '(/ mod tabulate call)))
+                                                     (not (member nm '(/ mod tabulate where gather call)))
                                                      (every #'ok as)))))))))
                     (ok body)))))))
 
@@ -389,27 +400,9 @@ guard have no variable that the first lacks. Only a law with a current certifica
           (setf rem-n (remove p rem-n :count 1 :test #'eq))
           (push p rem-p)))))
 
-(defun dyadic-leaf-sign (tm pos)
-  (if (member tm pos :test #'eq) 1 -1))
-
-(defun dyadic-pair-term (x y same-sign-p)
-  (if same-sign-p (app '+ x y) (app '- x y)))
-
-(defun try-dyadic-four-butterfly (pos neg)
-  "When 4 distinct :INT leaves have Kronecker-separable signs s0*s1 = s2*s3 (s0 = +1), emit the
-2-level balanced butterfly ((t0 +- t1) +- (t2 +- t3)) so multi-slot transforms share Stage-1 DAG nodes."
-  (let ((all (and (= 4 (+ (length pos) (length neg)))
-                  (sort (copy-list (append pos neg)) #'term<))))
-    (when (and all (= 4 (length (remove-duplicates all :test #'eq))))
-      (destructuring-bind (t0 t1 t2 t3) all
-        (let ((s0 (dyadic-leaf-sign t0 pos)) (s1 (dyadic-leaf-sign t1 pos))
-              (s2 (dyadic-leaf-sign t2 pos)) (s3 (dyadic-leaf-sign t3 pos)))
-          (when (and (plusp s0) (= (* s0 s1) (* s2 s3)))
-            (dyadic-pair-term (dyadic-pair-term t0 t1 (= s0 s1))
-                              (dyadic-pair-term t2 t3 (= s2 s3))
-                              (plusp s2))))))))
-
 (defun canon-signed-int-term (tm)
+  "Canonicalize integer +/- trees into sorted right-associated positive/negative sums, canceling
+identical total subterms without length-4-specific butterfly special cases (IRAE.md §14.3 Defect 10)."
   (let ((pbox (list '())) (nbox (list '())) (cbox (list 0)))
     (collect-signed-int-leaves tm 1 pbox nbox cbox)
     (multiple-value-bind (pos neg) (cancel-total-signed-pairs (car pbox) (car nbox))
@@ -417,11 +410,10 @@ guard have no variable that the first lacks. Only a law with a current certifica
         (cond ((plusp c) (push (const c :int) pos))
               ((minusp c) (if pos (push (const (- c) :int) neg) (push (const c :int) pos))))
         (setf pos (sort pos #'term<) neg (sort neg #'term<))
-        (let ((rebuilt (or (and (zerop c) (try-dyadic-four-butterfly pos neg))
-                           (cond ((and (null pos) (null neg)) (const 0 :int))
-                                 ((null neg) (build-right-chain '+ pos))
-                                 ((null pos) (app '- (const 0 :int) (build-right-chain '+ neg)))
-                                 (t (app '- (build-right-chain '+ pos) (build-right-chain '+ neg)))))))
+        (let ((rebuilt (cond ((and (null pos) (null neg)) (const 0 :int))
+                             ((null neg) (build-right-chain '+ pos))
+                             ((null pos) (app '- (const 0 :int) (build-right-chain '+ neg)))
+                             (t (app '- (build-right-chain '+ pos) (build-right-chain '+ neg))))))
           (if (<= (term-size rebuilt) (term-size tm)) rebuilt tm))))))
 
 (defun simplify-functor-app (tm nm args)
@@ -463,6 +455,7 @@ guard have no variable that the first lacks. Only a law with a current certifica
 (defun simplify-logic-tuple-app (nm args)
   (let ((a (first args)) (b (second args)))
     (case nm
+      (try (and (total-term-p a) a))
       ((not not_b) (and (eq :app (term-kind a)) (eq nm (op-name (term-head a))) (first (term-args a))))
       (< (and (eq a b) (total-term-p a) (false)))
       (if (cond ((and (eq :const (term-kind a)) (total-term-p b) (total-term-p (third args)))

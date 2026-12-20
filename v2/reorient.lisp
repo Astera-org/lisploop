@@ -1017,20 +1017,25 @@ KERNEL-REFLECT-RULES on survival (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §1
 (defun maybe-active-sym-catalog ()
   (if *use-symmetry* (scope-sym-catalog)))
 
-(defun discover-x6-laws (&key (scope (remove-duplicates (append *grammar* *library*)))
-                           (max-size 4) (count 64) (budget 120000) (ledger (make-ledger)))
-  "Discover and attest reducing higher-order :FUNCTIONS & container/algebraic laws over SCOPE
-via collision detection + fresh interventional RUN-EXPERIMENT trials, indexing verified laws in
-KERNEL-REFLECT-RULES (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §12.2 #1)."
+(defun x6-discovery-scope (raw-scope)
+  "Filter RAW-SCOPE for X6 law discovery: omit TRY (preventing defined-row (TRY X C) = X coincidences)
+and binder/branching/partial primitives so enumeration reaches depth-2 *LIBRARY* functor compositions
+up to size 5 within budget (IRAE.md §14.3 Defect 11, §14.6)."
+  (remove-if (lambda (nm)
+               (member nm '(try if tabulate fold scan where experiment tuple left right call / mod)
+                       :test #'eq))
+             (remove-duplicates raw-scope :test #'eq)))
+
+(defun collect-x6-law-candidates (ops max-size budget ledger)
   (let* ((vars (list (var 'f '(:fn (:int) :int))
                      (var 'g '(:fn (:int) :int))
                      (var 'p '(:fn (:int) :bool))
                      (var 'xs (seq-of :int))
                      (var 'x :int)))
          (btypes '(:int :bool (:seq :int) (:fn (:int) :int) (:fn (:int) :bool)))
-         (cands '()) (kept '()))
+         (cands '()))
     (multiple-value-bind (sp leaves) (design-experiment-space vars 24 :seed 20261207)
-      (let ((bank (make-bank sp (append '(call) scope) :types btypes)))
+      (let ((bank (make-bank sp (cons 'call ops) :types btypes)))
         (loop for v in vars for (nil . col) in leaves do (add-leaf bank v col))
         (add-constant bank 0 :int) (add-constant bank 1 :int)
         (setf (bank-on-collision bank)
@@ -1042,17 +1047,32 @@ KERNEL-REFLECT-RULES (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §12.2 #1)."
                   (when (and (values-only-p (cls-col cls))
                              (term-variables later)
                              (subsetp (term-variables earlier) (term-variables later) :test #'eq)
-                             (< (length cands) 128))
+                             (< (length cands) 160))
                     (push (cons later earlier) cands)))
                 nil))
         (enumerate bank max-size ledger budget)))
-    (dolist (pair (nreverse cands) (nreverse kept))
-      (let ((nl (reflect-simp-normalize (car pair)))
-            (nr (reflect-simp-normalize (cdr pair))))
-        (unless (eq nl nr)
-          (let* ((later (if (term< nr nl) nl nr))
-                 (earlier (if (eq later nl) nr nl))
-                 (law (and (subsetp (term-variables earlier) (term-variables later) :test #'eq)
-                           (make-law later earlier :observed))))
-            (when (and law (eq :tested (verify-x6-law law :count count :seed 20261299 :ledger ledger)))
-              (push law kept))))))))
+    (nreverse cands)))
+
+(defun maybe-verify-x6-pair (pair count ledger)
+  (let ((nl (reflect-simp-normalize (car pair)))
+        (nr (reflect-simp-normalize (cdr pair))))
+    (unless (eq nl nr)
+      (let* ((later (if (term< nr nl) nl nr))
+             (earlier (if (eq later nl) nr nl))
+             (law (and (term-variables later)
+                       (subsetp (term-variables earlier) (term-variables later) :test #'eq)
+                       (make-law later earlier :observed))))
+        (and law (eq :tested (verify-x6-law law :count count :seed 20261299 :ledger ledger)) law)))))
+
+(defun discover-x6-laws (&key (scope (remove-duplicates (append *grammar* *library*)))
+                           (max-size 5) (count 64) (budget 150000) (ledger (make-ledger)))
+  "Discover and attest reducing higher-order :FUNCTIONS & container/algebraic laws over SCOPE
+via collision detection + fresh interventional RUN-EXPERIMENT trials, indexing verified laws in
+KERNEL-REFLECT-RULES while excluding defined-only TRY coincidences (docs/plan_v2c.md §11.2 X6;
+docs/information_routing_and_experimentation.md §4.1, §14.3 Defect 11, §14.6)."
+  (let ((ops (x6-discovery-scope scope))
+        (kept '()))
+    (when ops
+      (dolist (pair (collect-x6-law-candidates ops max-size budget ledger) (nreverse kept))
+        (let ((law (maybe-verify-x6-pair pair count ledger)))
+          (if law (push law kept)))))))

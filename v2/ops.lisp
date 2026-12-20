@@ -433,11 +433,11 @@ length, so a search that makes no such product costs what it did."
 (defop experiment ((:term ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (tm a b fuel)
   (eval-term-experiment tm (list a b) fuel))
 
-;;; Domain-agnostic 17-Boolean relational I/O action, residual, and behavioral RUN-EXPERIMENT guard
-;;; schema on :PROBLEMS (docs/information_routing_and_experimentation.md §5.3, §12.2 #1 & #4).
+;;; Domain-agnostic 16-Boolean relational I/O action, residual, and behavioral RUN-EXPERIMENT guard
+;;; schema on :PROBLEMS (docs/information_routing_and_experimentation.md §5.3, §14.3, §14.6).
 (defparameter *guard-feature-names*
   '(ret_scalar ret_bool ret_seq has_seq two_seqs has_scalar
-    same_len len_shrinks len_grows sparse_edit support_subset bag_conserved
+    same_len len_shrinks len_grows sparse_edit support_subset
     leaf_quotient word_conserved exp_defined exp_nonconst exp_novel))
 
 (defop both (:bool :bool) :bool (a b) (and a b))

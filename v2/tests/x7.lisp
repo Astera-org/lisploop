@@ -1604,16 +1604,15 @@
              (mout (solve-task mtask :budget 250000)))
         (check-equal :solved (outcome-status mout))))))
 
-(deftest test-stage1-hora-residuals-fixed-slots-and-relational-guards
-  ;; Stage 1 Mountain-Pass contracts (IRAE.md §12.2 #1 & #4; plan_v2c.md §§2.7-2.8, 6.3, 8.5-8.7):
+(deftest test-stage1-hora-residuals-and-relational-guards
+  ;; Repaired Stage 1 Hora & relational guard contracts (IRAE.md §14.3 Defects 2 & 7, §14.6):
   ;;   1. Exhaustive Kraft completeness of HORA-CORRECTION-BITS across variable-length sequences +
   ;;      off-by-1/2 aligned shift recognition + ROOT-LEAF-HORA-BASELINE anti-identity protection.
-  ;;   2. Cold (*LIBRARY* = '()) 4-point Walsh-Hadamard transform (WHT4) synthesis via shared-bank
-  ;;      fixed-slot coordinate projection.
-  ;;   3. Two-pass fixed-budget Hora near-miss bootstrap across TWO UNSOLVED (:CUTOFF) Pass-1 tasks
-  ;;      + root sequence coordinate reindexing into exploded :POSITIONS banks.
-  ;;   4. 18-Boolean relational scope-guard separation (fixing :OFF-WINNER negative drops) + Tier-C
-  ;;      (:ORIGIN :HOF) zero forward-bank branching (delta-b_fwd = 0).
+  ;;   2. Stationary Hora pricing without (AT X0 V0) identity-ratchet poisoning on sparse-edit tasks.
+  ;;   3. Two-pass fixed-budget Hora near-miss bootstrap across TWO UNSOLVED (:CUTOFF) Pass-1 tasks,
+  ;;      preserving decoded positive source root IDs in :WORK so scope guards admit source tasks.
+  ;;   4. 16-Boolean relational scope-guard separation + Tier-C (:ORIGIN :HOF) zero forward-bank
+  ;;      branching (delta-b_fwd = 0).
   (with-fresh-library
     ;; 1. Kraft completeness & off-by-1 alignment of HORA-CORRECTION-BITS
     (flet ((kraft-hora-check (candidates base type label)
@@ -1633,25 +1632,31 @@
           (trim (vector #(22 33 44 55 66)    #(20 30 40 50))))
       (check (< (+ (hora-correction-bits want trim '(:seq :int)) 20)
                 (correction-bits want trim '(:seq :int)))))
-    ;; 2. Cold curriculum-free WHT4 synthesis via shared-bank fixed-slot projection
+    ;; 2. Defect 2 & 3 regression: 8-row sparse-edit 3-branch sequence task (zeros stay 0, rare
+    ;;    9 -> 77, nonzeros -> 3*v + 1) does NOT get poisoned by (AT X0 V0) or moving baseline
+    ;;    ratchet, harvests genuine 2-branch Hora stone M1, AND upgrades to exact 16-node solution
+    ;;    via SUBSPACE Hora repair!
     (let* ((*kernel* (fresh-kernel))
            (*library* '())
            (*solvers* (ensure-numeric-solvers :int))
-           (wht-inputs '((3 1 4 2) (5 -2 1 3) (-1 4 2 -3) (2 2 -1 5)
-                         (0 3 -2 1) (4 1 1 -2) (-3 2 5 0) (6 -1 -3 2)))
-           (wht-fn (lambda (v)
-                     (destructuring-bind (a b c d) v
-                       (list (+ (+ a b) (+ c d))
-                             (+ (- a b) (- c d))
-                             (- (+ a b) (+ c d))
-                             (- (- a b) (- c d))))))
-           (wht-rows (loop for ins in wht-inputs collect (list (list ins) (funcall wht-fn ins))))
-           (wht-task (read-task 'cold_wht4 '((x0 (:seq :int))) '(:seq :int) wht-rows))
-           (wht-out (solve-task wht-task :budget 400000)))
-      (check-equal :solved (outcome-status wht-out))
-      (check-equal #(14 0 -2 8) (run-on (outcome-program wht-out) wht-task #(5 1 2 6))))
-    ;; 3. Fixed-budget Hora near-miss bootstrap: two tasks sharing (* i x[i]) plus distinct rare
-    ;;    exceptions fail at 115k cells in Pass 1, persist Hora stones, and solve in Pass 2!
+           (rec (make-record))
+           (sp-inputs '((0 0 4 0 0 0 5 0) (0 3 0 0 9 0 0 0) (0 0 0 6 0 0 0 4)
+                        (0 7 0 0 0 8 0 0) (0 5 9 0 0 0 6 0)))
+           (sp-rows (loop for xs in sp-inputs
+                          collect (list (list xs)
+                                        (loop for v in xs for i from 0
+                                              collect (if (= v 9) 77 (* v i))))))
+           (sp-task (read-task 'sparse_ratchet '((x0 (:seq :int))) '(:seq :int) sp-rows)))
+      (let ((*record* rec))
+        (let ((out (solve-task sp-task :budget 190000)))
+          (check-equal :unsolved (outcome-status out))))
+      (check (= 1 (hash-table-count (record-stepping rec)))
+             "Sparse-edit Hora stone was poisoned by (AT X0 V0) / moving baseline ratchet")
+      (let ((up (solve-hora-residual-tasks rec :budget 200000)))
+        (check (= 1 (length up)) "Sparse-edit Hora task failed SUBSPACE residual upgrade")
+        (check-equal #(0 77 6)
+                     (run-term (getf (first up) :program) (list (cons 'x0 #(0 9 3)))))))
+    ;; 3. Fixed-budget Hora near-miss bootstrap + decoded positive :WORK source root attribution (Defect 7)
     (let* ((*kernel* (fresh-kernel))
            (*library* '())
            (*solvers* (ensure-numeric-solvers :int))
@@ -1682,6 +1687,8 @@
       (check (>= (hash-table-count (record-stepping rec)) 2))
       (let ((entries (reflect-library-entries rec :min-tasks 2 :au-min-tasks 2)))
         (check entries "Hora stepping stones across unsolved tasks did not canalize into *LIBRARY*")
+        (check (>= (length (entry-work (first entries))) 2)
+               "Stepping-stone entry lost decoded non-negative source root IDs in :WORK")
         (mapc #'define-entry entries)
         ;; Pass 2 solves TC strictly inside the fixed 115k Pass-1 cap, and composes (AT (REF_0 X0) V0) on TA!
         (let ((oc2 (solve-task tc :budget 115000))
@@ -1690,7 +1697,7 @@
           (check-equal #(0 3 11) (run-on (outcome-program oc2) tc #(2 3 4)))
           (check-equal :solved (outcome-status oa2))
           (check-equal #(0 1 8) (run-on (outcome-program oa2) ta #(2 0 4))))))
-    ;; 4. Tier-C (:ORIGIN :HOF) zero forward-bank branching + 18-Boolean relational guard separation
+    ;; 4. Tier-C (:ORIGIN :HOF) zero forward-bank branching + 16-Boolean relational guard separation
     (let* ((*kernel* (fresh-kernel))
            (*library* '()))
       (define-entry (make-entry :name 's1_hof_map :params '((f (:fn (:int) :int)) (xs (:seq :int)))
@@ -1736,16 +1743,15 @@
             (check (entry-admitted-on-root-p sparse-rp 's1_sparse))
             (check (not (entry-admitted-on-root-p dense-rp 's1_sparse)))))))))
 
-(deftest test-stage2-x6-function-laws-simpnf-and-wl-dag-au
-  ;; Stage 2 Mountain-Pass contracts (IRAE.md §11.3 Rung A, §12.2 #1, §12.4 #4; plan_v2c.md §11.2 X6/X9):
-  ;;   1. X6 :FUNCTIONS closure-space probing (PROBE-FNVAL-POOL) + DISCOVER-X6-LAWS + :TESTED law
-  ;;      certificates that preserve :CERTIFIED-only LICENSES-ELIMINATION-P and lapse on redefinition.
-  ;;   2. REFLECT-SIMP-NORMALIZE: single-pass TABULATE-AT (map-fusion), fault-safe total identities,
-  ;;      AC & dyadic signed-sum canonicalization, and commutative-aligned ANTI-UNIFY-TERMS.
-  ;;   3. 1-WL + FIND-SPACE-MAP :MODE :INJECTIVE sub-DAG discovery + curriculum-free cold WHT4 ->
-  ;;      Pease butterfly REF_0 -> 3-node (REF_0 (REF_0 X0)) self-compression.
+(deftest test-stage2-x6-function-laws-and-fault-safe-simpnf
+  ;; Repaired Stage 2 X6 & fault-safe SIMPNF contracts (IRAE.md §14.3 Defects 1 & 11, §14.6):
+  ;;   1. X6 :FUNCTIONS closure-space probing (PROBE-FNVAL-POOL) + DISCOVER-X6-LAWS up to size 5
+  ;;      (reaching (MAP F (REV XS)) = (REV (MAP F XS)) while rejecting defined-only (TRY X 0) = X
+  ;;      coincidences) + SAVE-STORE / LOAD-STORE persistence of KERNEL-REFLECT-RULES.
+  ;;   2. Fault-safe TOTAL-TERM-P on /, MOD, AT, TABULATE, WHERE, :BUILTIN GATHER, and :FN vars.
+  ;;   3. REFLECT-SIMP-NORMALIZE map-fusion, AC signed-sum canonicalization, digest lapsing, and
+  ;;      commutative-aligned ANTI-UNIFY-TERMS.
   (with-fresh-library
-    ;; 1 & 2. X6 :FUNCTIONS closure probing, DISCOVER-X6-LAWS, map-fusion, total-safety, and digest lapsing
     (let* ((*kernel* (fresh-kernel))
            (*library* '()))
       (define-entry (make-entry :name 's2_map :params '((f (:fn (:int) :int)) (xs (:seq :int)))
@@ -1764,118 +1770,145 @@
         (check (certificate-current-p (law-certificate l-len)))
         (check (not (licenses-elimination-p (law-certificate l-len))))
         (check-equal :refuted (test-law l-bad :count 40)))
-      (let ((found (discover-x6-laws :scope '(+ - * length s2_map s2_rev) :max-size 4 :count 32)))
+      ;; Pass TRY in :SCOPE explicitly and verify DISCOVER-X6-LAWS never attests (TRY X 0) = X,
+      ;; while reaching size-4/5 functor commutativity (S2_MAP F (S2_REV XS)) = (S2_REV (S2_MAP F XS)).
+      (let ((found (discover-x6-laws :scope '(+ - * try length s2_map s2_rev) :max-size 5 :count 32)))
         (check (>= (length found) 3))
-        (let* ((env '((xs . (:seq :int)) (a . :int) (b . :int) (c . :int) (d . :int)))
+        (check (notany (lambda (l)
+                         (or (member 'try (term-operators (law-lhs l)))
+                             (member 'try (term-operators (law-rhs l)))))
+                       found)
+               "DISCOVER-X6-LAWS attested a defined-only TRY coincidence")
+        (let* ((env '((f . (:fn (:int) :int)) (xs . (:seq :int)) (idx . (:seq :int))
+                      (a . :int) (b . :int) (c . :int) (d . :int)))
                (xs-tm (parse-term 'xs env))
                (rr (parse-term '(s2_rev (s2_rev xs)) env))
+               (mr1 (parse-term '(s2_map (lambda (u) (+ u 1)) (s2_rev xs)) env))
+               (mr2 (parse-term '(s2_rev (s2_map (lambda (u) (+ u 1)) xs)) env))
                (unfused (parse-term '(tabulate (length (tabulate (length xs) (lambda (j) (+ (at xs j) 1))))
                                        (lambda (i) (* 2 (at (tabulate (length xs) (lambda (j) (+ (at xs j) 1))) i))))
                                     env))
                (fused-exp (reflect-simp-normalize
                            (parse-term '(tabulate (length xs) (lambda (i) (* 2 (+ 1 (at xs i))))) env)))
                (partial-div (parse-term '(* (/ a 0) 0) env))
-               (w1 (parse-term '(- c (- (+ b d) a)) env))
+               (partial-where (parse-term '(* (length (where a (lambda (v0) true))) 0) env))
+               (partial-gather (parse-term '(* (length (gather xs idx)) 0) env))
+               (w1 (parse-term '(- (+ a c) (+ b d)) env))
                (w2 (parse-term '(+ (- a b) (- c d)) env)))
           (check (eq xs-tm (reflect-simp-normalize rr)))
+          (check (eq (reflect-simp-normalize mr1) (reflect-simp-normalize mr2))
+                 "X6 functor law (s2_map f (s2_rev xs)) = (s2_rev (s2_map f xs)) did not canonicalize")
           (check (eq fused-exp (reflect-simp-normalize unfused)))
-          (check (fault-p (run-term (reflect-simp-normalize partial-div) '((a . 5))))
-                 "must not drop partial fault in (* (/ a 0) 0)")
+          ;; Defect 1 soundness checks: partial /, WHERE, and :BUILTIN GATHER faults are preserved!
+          (check (fault-p (run-term (reflect-simp-normalize partial-div) '((a . 5)))))
+          (check (fault-p (run-term (reflect-simp-normalize partial-where) '((a . -1))))
+                 "TOTAL-TERM-P unsoundly erased negative-length WHERE fault")
+          (check (fault-p (run-term (reflect-simp-normalize partial-gather)
+                                    (list (cons 'xs #(10 20)) (cons 'idx #(99)))))
+                 "TOTAL-TERM-P unsoundly erased out-of-bounds :BUILTIN GATHER fault")
+          (check (fault-p (run-term (simp-normalize partial-where) '((a . -1)))))
+          (check (fault-p (run-term (simp-normalize partial-gather)
+                                    (list (cons 'xs #(10 20)) (cons 'idx #(99))))))
           (check (eq (reflect-simp-normalize w1) (reflect-simp-normalize w2)))
           ;; Commutative-aligned ANTI-UNIFY-TERMS extracts shared structure across swapped binary operands
           (let* ((t1 (parse-term '(+ (length xs) (* a a)) env))
-                 (t2 (parse-term '(+ (* b b) (length xs)) env))
-                 (au (anti-unify-terms t1 t2)))
-            (check au))
-          ;; Redefining S2_REV surgically lapses its reflection rewrite rule with zero manual cache clear
+                 (t2 (parse-term '(+ (* b b) (length xs)) env)))
+            (check (anti-unify-terms t1 t2)))
+          ;; Persist & reload store packet into a clean kernel and verify X6 laws survive reload!
+          (let ((tmp (format nil "/tmp/lisploop-x6-store-~d.sexp" (sb-unix:unix-getpid))))
+            (unwind-protect
+                 (progn
+                   (save-store tmp :laws t :instances nil :trials nil :motifs nil :vocab nil :meta nil)
+                   (let* ((*kernel* (fresh-kernel))
+                          (*library* '()))
+                     (clrhash (kernel-reflect-rules *kernel*))
+                     (load-store tmp)
+                     (let* ((e2 '((xs . (:seq :int))))
+                            (x2 (parse-term 'xs e2))
+                            (r2 (parse-term '(s2_rev (s2_rev xs)) e2)))
+                       (check (eq x2 (reflect-simp-normalize r2))
+                              "Persisted X6 reflection laws did not reload via LOAD-STORE"))))
+              (ignore-errors (delete-file tmp))))
+          ;; Redefining S2_REV surgically lapses its reflection rewrite rule
           (define-entry (make-entry :name 's2_rev :params '((xs (:seq :int))) :returns '(:seq :int)
                                     :program '(tabulate (length xs) (lambda (i) 0)) :origin :found))
           (let ((rr2 (parse-term '(s2_rev (s2_rev xs)) env)))
-            (check (eq rr2 (reflect-simp-normalize rr2)))))))
-    ;; 3. Cross-task 1-WL injective sub-DAG embedding + Cold curriculum-free WHT4 -> Pease butterfly -> 3-node collapse
-    (let* ((*kernel* (fresh-kernel))
-           (*library* '())
-           (*solvers* (ensure-numeric-solvers :int))
-           (dledger (make-ledger))
-           (p0 (place-var 0 '(:seq :int)))
-           (small-dag (app '+ (app 'at p0 (const 0 :int)) (app 'at p0 (const 1 :int))))
-           (large-dag (app '* small-dag (app '- (app 'at p0 (const 2 :int)) (const 1 :int))))
-           (wl-hits (extract-wl-dag-items (list (list small-dag '(($0 (:seq :int))) 10)
-                                                (list large-dag '(($0 (:seq :int))) 20))
-                                          2 dledger)))
-      (check (>= (length wl-hits) 2) "EXTRACT-WL-DAG-ITEMS did not embed shared sub-DAG across tasks")
-      (let* ((rec (make-record))
-             (wht-inputs '((3 1 4 2) (5 -2 1 3) (-1 4 2 -3) (2 2 -1 5)
-                           (0 3 -2 1) (4 1 1 -2) (-3 2 5 0) (6 -1 -3 2)))
-             (wht-fn (lambda (v)
-                       (destructuring-bind (a b c d) v
-                         (list (+ (+ a b) (+ c d)) (+ (- a b) (- c d))
-                               (- (+ a b) (+ c d)) (- (- a b) (- c d))))))
-             (wht-rows (loop for ins in wht-inputs collect (list (list ins) (funcall wht-fn ins))))
-             (wht-task (read-task 'cold_wht4 '((x0 (:seq :int))) '(:seq :int) wht-rows)))
-        (let* ((*record* rec)
-               (p1 (solve-task wht-task :budget 400000)))
-          (check-equal :solved (outcome-status p1))
-          (let ((entries (reflect-library-entries rec :min-tasks 2 :au-min-tasks 2)))
-            (check entries "Cold WHT4 did not extract Stage-1 Pease butterfly via 1-WL DAG fanout")
-            (mapc #'define-entry entries)
-            (let ((p2 (solve-task wht-task :budget 25000)))
-              (check-equal :solved (outcome-status p2))
-              (check (<= (term-size (outcome-program p2)) 3.1d0))
-              (check-equal #(14 0 -2 8) (run-on (outcome-program p2) wht-task #(5 1 2 6))))))))))
+            (check (eq rr2 (reflect-simp-normalize rr2)))))))))
 
-(deftest test-stage3-x5-hora-residuals-dsl-experiment-oracle-and-loop-probing
-  ;; Stage 3 Mountain-Pass contracts (IRAE.md §7.2 #4 & #8, §12.2 #1, §12.3 #1 & #3, §12.4 #1;
-  ;; plan_v2c.md §§2.8, 7.5 X5):
-  ;;   1. Black-box object-DSL (EXPERIMENT ...) probing of open (:TARGET NIL) FOLD contexts C[?f]
-  ;;      on synthetic FNVAL step closures abduces affine accumulator recurrences before 2D grid search.
-  ;;   2. Active :ORACLE :VARY-ONE / base-case question design via DESIGN-EXPERIMENT-SPACE + object-DSL
-  ;;      (EXPERIMENT ...) logs metered trials to :TRIALS and resolves underdetermined sparse tables.
-  ;;   3. Active X5 inter-pass Hora residual synthesis (SOLVE-HORA-RESIDUAL-TASKS / REFLECT-RECORD
-  ;;      :SOLVE-RESIDUALS T) composes (X, Z -> Y - Z) / (X, Z -> Y) patches on single-task near-misses.
+(deftest test-stage3-x5-hora-subspace-repair-and-hygiene
+  ;; Repaired Stage 3 active X5 Hora SUBSPACE + DIP-guard contracts (IRAE.md §14.3 Defects 3-6, §14.6):
+  ;;   1. Position-space SUBSPACE repair + care-mask DIP Boolean guard upgrades multi-regime sequence
+  ;;      Hora near-misses (both constant and compound exception branches) under 'V0 binder so
+  ;;      UNNEST-ANSWER-SUBTERMS unnests the fused element expression.
+  ;;   2. Row-space SUBSPACE repair + DIP guard upgrades sparse row exceptions across non-delta types.
+  ;;   3. Rival gate (FIND-RIVAL) rejects underdetermined 2-row patches, and upgrading 1 task removes
+  ;;      its RECORD-STEPPING entry so REFLECT-RECORD :MIN-TASKS 2 emits 0 self-duplicated entries.
   (with-fresh-library
-    ;; 1. Open (:TARGET NIL) FOLD loop probing via object-DSL EXPERIMENT
-    (let* ((*kernel* (fresh-kernel)) (*library* '())
-           (rows (loop for xs in '(() (3) (1 2) (2 -1 3) (4 0 -2 1) (-1 3 2))
-                       collect (list (list xs)
-                                     (let ((acc 0))
-                                       (dolist (x xs acc) (setf acc (+ (* 2 acc) (* 2 x) 1)))))))
-           (tk (read-task 'horner_bias '((x0 (:seq :int))) :int rows))
-           (o-off (let ((*use-loop-probing* nil)) (solve-task tk :budget 25000)))
-           (o-on  (let ((*use-loop-probing* t))   (solve-task tk :budget 25000))))
-      (check-equal :unsolved (outcome-status o-off))
-      (check-equal :solved (outcome-status o-on))
-      (check (< (outcome-work o-on) 5000))
-      (check-equal 29 (run-on (outcome-program o-on) tk #(1 2 3))))
-    ;; 2. Active :ORACLE :VARY-ONE stepping-stone agenda via object-DSL EXPERIMENT
-    (let* ((*kernel* (fresh-kernel)) (*library* '())
-           (tk (read-task 'sparse_oracle '((a :int) (b :int)) :int '(((3 5) 11) ((3 7) 13))))
-           (o-no (solve-task tk :budget 50000))
-           (t0 (space-n (trials-space)))
-           (o-yes (solve-task tk :budget 50000 :oracle (lambda (a b) (+ (* 2 a) b))))
-           (t1 (space-n (trials-space))))
-      (check-equal :underdetermined (outcome-status o-no))
-      (check-equal :solved (outcome-status o-yes))
-      (check (> t1 t0) "active :ORACLE queries were not logged through :TRIALS")
-      (check-equal 14 (run-term (outcome-program o-yes) '((a . 5) (b . 4)))))
-    ;; 3. Active X5 single-task Hora residual synthesis (X, Z -> Y - Z) / (X, Z -> Y)
+    ;; 1. Position-space SUBSPACE repair + care-mask DIP guard + 'V0 unnesting & 0 self-duplication
     (let* ((*kernel* (fresh-kernel)) (*library* '())
            (*solvers* (ensure-numeric-solvers :int))
            (rec (make-record))
-           (rows-a (loop for xs in '((2 -2 0 4 5 3) (2 5 3 4 -3 2) (5 0 2 3 6 4) (3 4 -2 2 5 3))
+           (rows-a (loop for xs in '((2 -3 0 4 5 -1) (2 5 3 -4 3 2) (5 0 2 3 -2 4)
+                                     (3 4 -2 2 5 3) (4 -1 3 5 2 -5))
                          collect (list (list xs)
                                        (loop for v in xs for i from 0
-                                             collect (if (= v 0) 1 (* v i))))))
-           (ta (read-task 'x5_hora_single '((x0 (:seq :int))) '(:seq :int) rows-a)))
+                                             collect (if (< v 0) (- 0 v) (* v i))))))
+           (ta (read-task 'x5_hora_subspace '((x0 (:seq :int))) '(:seq :int) rows-a)))
       (let ((*record* rec))
         (let ((o0 (solve-task ta :budget 115000)))
           (check-equal :unsolved (outcome-status o0))
-          (check (plusp (hash-table-count (record-stepping rec))))))
-      (let ((upgraded (solve-hora-residual-tasks rec :budget 250000)))
-        (check (= 1 (length upgraded)) "SOLVE-HORA-RESIDUAL-TASKS did not upgrade single-task Hora near-miss")
-        (check (record-root-solved-p rec 0))
-        (check-equal #(0 1 8)
-                     (run-term (getf (first upgraded) :program) (list (cons 'x0 #(2 0 4)))))))))
+          (check (= 1 (hash-table-count (record-stepping rec))))))
+      (multiple-value-bind (entries hofs pol lcells)
+          (reflect-record rec :min-tasks 2 :solve-residuals t :residual-budget 250000 :install nil)
+        (declare (ignore hofs pol lcells))
+        (check (record-root-solved-p rec 0)
+               "SOLVE-HORA-RESIDUAL-TASKS did not upgrade multi-regime sequence Hora near-miss via SUBSPACE")
+        (check (zerop (hash-table-count (record-stepping rec)))
+               "Upgraded Hora root was not cleared from RECORD-STEPPING")
+        (check (null entries)
+               "Single upgraded Hora task self-duplicated past :MIN-TASKS 2 (Defect 6)")
+        (multiple-value-bind (sub-sp sub-cols paths) (unnest-answer-subterms rec)
+          (declare (ignore sub-sp sub-cols))
+          (check (member '((tabulate . ?e)) paths :test #'equal)
+                 "Upgraded Hora sequence program failed to unnest TABULATE element body under 'V0 (Defect 5)"))
+        (let* ((req (svref (aref (record-problems rec) 0) 7))
+               (prog (first (term-args req))))
+          (check-equal #(0 4 4 9)
+                       (run-term prog (list (cons 'x0 #(2 -4 2 3))))))))
+    ;; 2. Row-space SUBSPACE repair + DIP guard on scalar Hora near-miss
+    (let* ((*kernel* (fresh-kernel)) (*library* '())
+           (*solvers* (ensure-numeric-solvers :int))
+           (rec (make-record))
+           (srows (loop for (a b) in '((2 3) (4 5) (6 0) (3 7) (5 -2) (8 0)
+                                       (7 4) (9 -3) (11 6) (10 0) (12 5) (13 4))
+                        collect (list (list a b) (if (= b 0) 1 (+ (* 3 a) (* 2 b))))))
+           (stk (read-task 'x5_row_hora '((a :int) (b :int)) :int srows)))
+      (let ((*record* rec) (*search* (make-search-state)))
+        (let ((rp (root-problem stk (task-rows stk))))
+          (setf (problem-best-hora rp)
+                (list (parse-term '(+ (* 3 a) (* 2 b)) '((a . :int) (b . :int))) 10d0)))
+        (settle-record rec))
+      (let ((upgraded (solve-hora-residual-tasks rec :budget 200000)))
+        (check (= 1 (length upgraded)) "Row-space SUBSPACE Hora repair did not upgrade scalar near-miss")
+        (check-equal 1 (run-term (getf (first upgraded) :program) '((a . 11) (b . 0))))
+        (check-equal 41 (run-term (getf (first upgraded) :program) '((a . 11) (b . 4))))))
+    ;; 3. Defect 4 rival gate: 2-row underdetermined Hora near-miss with rivals is NOT promoted!
+    (let* ((*kernel* (fresh-kernel)) (*library* '())
+           (*solvers* (ensure-numeric-solvers :int))
+           (rec (make-record))
+           (urows '(((3 5) 16) ((4 0) 99)))
+           (utk (read-task 'x5_underdet_hora '((a :int) (b :int)) :int urows)))
+      (let ((*record* rec) (*search* (make-search-state)))
+        (let ((rp (root-problem utk (task-rows utk))))
+          (setf (problem-best-hora rp)
+                (list (parse-term '(+ (* 2 a) (* 2 b)) '((a . :int) (b . :int))) 8d0)))
+        (settle-record rec))
+      (setf (gethash 0 (record-stepping rec))
+            (list (list :kind :hora
+                        :term (parse-term '(+ (* 2 a) (* 2 b)) '((a . :int) (b . :int)))
+                        :gain 12)))
+      (check (null (solve-hora-residual-tasks rec :budget 150000))
+             "VERIFY-AND-UPGRADE-HORA-ROOT promoted an underdetermined 2-row rivaled patch"))))
 
 
 

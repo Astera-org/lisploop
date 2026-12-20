@@ -248,9 +248,24 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
 ;;; :META; untagged legacy plists default to :ENTRY). All terms and runtime cells serialize as pure
 ;;; typed sexps with zero raw kernel TERM or SPACE pointers on disk.
 
+(declaim (ftype function store-term->sexp sexp->store-term store-cell->sexp sexp->store-cell))
+
+(defun fnval->store-sexp (x)
+  (let ((nm (fnval-name x)))
+    (if (and (consp nm) (term-p (first nm)))
+        (list :closure (store-term->sexp (first nm)) (store-cell->sexp (second nm)))
+        (list :fnval (fnval-arity x) (store-cell->sexp nm)))))
+
+(defun store-sexp->fnval (s)
+  (if (eq :closure (first s))
+      (make-closure (sexp->store-term (second s)) (sexp->store-cell (third s)))
+      (make-fnval (sexp->store-cell (third s)) (second s)
+                  (lambda (&rest args) (make-fault 'call args)))))
+
 (defun store-cell->sexp (x)
   (cond ((or (null x) (eq x t) (numberp x) (stringp x)) x)
         ((symbolp x) (list :sym x))
+        ((fnval-p x) (fnval->store-sexp x))
         ((fault-p x) (list :fault (fault-op x) (mapcar #'store-cell->sexp (fault-args x))))
         ((fuel-out-p x) '(:fuel-out))
         ((none-p x) '(:none))
@@ -263,6 +278,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
       s
       (case (first s)
         (:sym (second s))
+        ((:closure :fnval) (store-sexp->fnval s))
         (:fault (make-fault (second s) (mapcar #'sexp->store-cell (third s))))
         (:fuel-out *fuel-out*)
         (:none *none*)
@@ -386,8 +402,20 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
               (and (entry-seed-types e) (list :seed-types (entry-seed-types e)))
               (and (entry-guard e) (list :guard (entry-guard e))))))
 
-(defun collect-store-laws (kernel)
+(defun collect-store-reflect-laws (kernel)
+  "Collect live :TESTED or :CERTIFIED reflection laws from KERNEL-REFLECT-RULES in canonical order
+so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IRAE.md §14.3 Defect 11)."
   (let ((laws '()))
+    (maphash (lambda (k rules)
+               (declare (ignore k))
+               (dolist (r rules)
+                 (let ((l (rewrite-rule-law r)))
+                   (when (current-tested-or-certified-law-p l) (pushnew l laws :test #'eq)))))
+             (kernel-reflect-rules kernel))
+    (sort laws #'canonical-cell< :key (lambda (l) (list (term->sexp (law-lhs l)) (term->sexp (law-rhs l)))))))
+
+(defun collect-store-laws (kernel &optional include-reflect-p)
+  (let ((laws (if include-reflect-p (copy-list (collect-store-reflect-laws kernel)) '())))
     (maphash (lambda (k rules)
                (declare (ignore k))
                (dolist (r rules)
@@ -441,9 +469,9 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
       (maphash (lambda (k v) (push (cons k v) pairs)) (kernel-route-policy kernel))
       (list :kind :meta :policy (store-cell->sexp (sort pairs #'canonical-cell< :key #'car))))))
 
-(defun push-store-extras (forms kernel laws instances motifs vocab meta)
+(defun push-store-extras (forms kernel laws reflect-laws instances motifs vocab meta)
   (when laws
-    (dolist (l (collect-store-laws kernel)) (push (law->store-form l) forms)))
+    (dolist (l (collect-store-laws kernel reflect-laws)) (push (law->store-form l) forms)))
   (when instances
     (dolist (r (collect-store-instances kernel)) (push (instance->store-form r) forms)))
   (when motifs
@@ -455,7 +483,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
   (nreverse forms))
 
 (defun collect-store-forms (&key builtins prelude-hofs entries (kernel *kernel*)
-                              laws instances trials motifs vocab meta)
+                              laws reflect-laws instances trials motifs vocab meta)
   "Assemble canonical typed store sexp forms in dependency order (IRAE.md §10.4)."
   (let ((forms '()))
     (dolist (e builtins) (push (entry->store-form e :builtin) forms))
@@ -463,10 +491,10 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
     (dolist (e entries) (push (entry->store-form e :entry) forms))
     (when trials
       (loop for tr across (kernel-trials kernel) do (push (trial->store-form tr) forms)))
-    (push-store-extras forms kernel laws instances motifs vocab meta)))
+    (push-store-extras forms kernel laws reflect-laws instances motifs vocab meta)))
 
 (defun save-store (path &key builtins prelude-hofs (entries :auto) (kernel *kernel*)
-                          (laws t) (instances t) (trials t) (motifs t) (vocab t) (meta t) header)
+                          (laws t) (reflect-laws t) (instances t) (trials t) (motifs t) (vocab t) (meta t) header)
   "Persist a unified polymorphically typed store packet to PATH (IRAE.md §10.4)."
   (let* ((*kernel* kernel)
          (ent-list (if (eq entries :auto)
@@ -475,7 +503,8 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                              when e collect e)
                        entries))
          (forms (collect-store-forms :builtins builtins :prelude-hofs prelude-hofs :entries ent-list
-                                     :kernel kernel :laws laws :instances instances :trials trials
+                                     :kernel kernel :laws laws :reflect-laws reflect-laws
+                                     :instances instances :trials trials
                                      :motifs motifs :vocab vocab :meta meta)))
     (with-open-file (out path :direction :output :if-exists :supersede)
       (let ((*package* (find-package '#:lisploop2)) (*print-case* :downcase) (*print-pretty* nil))
@@ -487,12 +516,14 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
   (let ((l (make-law (sexp->store-term (getf form :lhs)) (sexp->store-term (getf form :rhs))
                      (getf form :grade) (sexp->store-term (getf form :guard)))))
     (setf (law-certificate l) (sexp->store-cert (getf form :cert)))
-    (when (current-law-p l)
-      (let ((table (kernel-simp-rules *kernel*)))
-        (dolist (r (law-rules l) t)
-          (let* ((from (rewrite-rule-from r))
-                 (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
-            (pushnew r (gethash key table) :test #'equalp)))))))
+    (cond ((current-law-p l)
+           (let ((table (kernel-simp-rules *kernel*)))
+             (dolist (r (law-rules l) t)
+               (let* ((from (rewrite-rule-from r))
+                      (key (if (eq :app (term-kind from)) (op-name (term-head from)) :any)))
+                 (pushnew r (gethash key table) :test #'equalp)))))
+          ((current-tested-or-certified-law-p l)
+           (register-reflect-law l)))))
 
 (defun load-store-instance (form)
   (let* ((deps (getf form :deps))
@@ -578,7 +609,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
 (defun save-stage0-prelude (path builtins hofs &key (laws t) (instances t))
   "Persist cold-synthesized Stage-0 built-ins, :PRELUDE HOFs, functor :LAWs, and base :INSTANCE solvers to PATH."
   (save-store path :builtins builtins :prelude-hofs hofs :entries '()
-              :laws laws :instances instances :trials nil :motifs nil :vocab nil :meta nil
+              :laws laws :reflect-laws nil :instances instances :trials nil :motifs nil :vocab nil :meta nil
               :header ";;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp)."))
 
 (defun load-stage0-prelude (path &optional (target-kernel *kernel*))

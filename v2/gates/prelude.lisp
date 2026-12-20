@@ -311,6 +311,7 @@ via metered P2 RUN-EXPERIMENT trials, register both in KERNEL-SIMP-RULES, and co
   (setf (kernel-prelude-hofs k) '()
         (fill-pointer (kernel-trials k)) 0)
   (clrhash (kernel-simp-rules k))
+  (clrhash (kernel-reflect-rules k))
   (clrhash (kernel-instances k))
   (remhash 'gather (kernel-opdefs k))
   (let ((drop '()))

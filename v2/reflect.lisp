@@ -135,17 +135,24 @@ order of first appearance (docs/claim_c_phase3/README.md §4.3, §5 Module 3A/3C
         (if (and (eq :lam (term-kind fn)) (null (cdr (term-head fn))) (eq 'v0 (term-head (first (term-head fn)))))
             (emit-subterm-node (term-body fn) t (make-hash-table :test 'eq) p rid '((tabulate . ?e)) rv t rows-box))))))
 
+(defun record-root-solved-p (record rid)
+  (let ((prows (and record (record-problems record))))
+    (and prows (< -1 rid (length prows)) (= 1 (svref (aref prows rid) 6)))))
+
+(defun real-task-rid (r)
+  (if (minusp r) (- -1 r) r))
+
 (defun root-input-vars (record rid fallback-tm)
   (let ((rp (and record (gethash rid (record-roots record)))))
     (or (and rp (loop for (tm) in (problem-leaves rp) when (eq :var (term-kind tm)) collect tm))
         (and fallback-tm (term-variables fallback-tm)))))
 
 (defun unnest-stepping-stones (record np roots-only dedup-per-fill rows-box)
-  "Unnest persisted Hora near-misses and solved child coordinate slots on unsolved roots into
-:SUBTERMS so reflection, anti-unification, and HOF extraction harvest partial stepping stones
-under joint multi-task MDL (IRAE.md §12.1 #3, §12.2 #1; plan_v2c.md §8.7)."
+  "Unnest persisted Hora near-misses and solved child coordinate slots on strictly UNSOLVED roots
+into :SUBTERMS so reflection, anti-unification, and HOF extraction harvest partial stepping stones
+without double-counting upgraded tasks (IRAE.md §14.3 Defect 6, §14.6; plan_v2c.md §8.7)."
   (dolist (rid (sort (loop for k being the hash-keys of (record-stepping record) collect k) #'<))
-    (when (< rid np)
+    (when (and (< rid np) (not (record-root-solved-p record rid)))
       (dolist (stone (gethash rid (record-stepping record)))
         (let* ((tm (getf stone :term))
                (rvars (and tm (root-input-vars record rid tm)))
@@ -349,10 +356,12 @@ without GATHER, so it should not spawn unobserved (:AGGREGATE F) routes (§4.2 S
           return (values sym (1+ k))))
 
 (defun rank-canonical-entries (canon-items min-tasks cap prefix seen-sexps &optional stepping-rids)
-  "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain and wrap as *LIBRARY* ENTRY structs,
-granting a 2-node header credit when backed by verified ambient Hora/coordinate stepping stones."
+  "Rank canonicalized arity-<=2 (:TERM T) items by two-part MDL gain over distinct real source tasks
+(decoding negative stepping-stone IDs via REAL-TASK-RID so :WORK retains positive source task IDs
+and 1-task items never self-duplicate; IRAE.md §14.3 Defects 6 & 7)."
   (let ((scored (loop for it in canon-items
-                      for sup = (getf it :support) and pl = (getf it :places) and sexp = (getf it :sexp)
+                      for real-rids = (remove-duplicates (mapcar #'real-task-rid (getf it :roots)) :test #'eql)
+                      for sup = (length real-rids) and pl = (getf it :places) and sexp = (getf it :sexp)
                       for sz = (float (term-size (getf it :term)) 1d0)
                       for hdr = (if (and (= 1 (length pl))
                                          (some (lambda (r) (or (minusp r) (and stepping-rids (gethash r stepping-rids))))
@@ -361,17 +370,17 @@ granting a 2-node header credit when backed by verified ambient Hora/coordinate 
                       for gain = (- (* sup (- sz (+ 1d0 (length pl)))) (+ sz hdr))
                       when (>= sup (max min-tasks (1+ (length pl)))) when (<= 1 (length pl) 2) when (> gain 0d0)
                       unless (gethash sexp seen-sexps)
-                        collect (cons (- gain (* 1d-4 sz)) it)))
+                        collect (list (- gain (* 1d-4 sz)) it real-rids)))
         (ctr 0))
-    (loop for (nil . it) in (subseq (sort scored #'> :key #'car) 0 (min cap (length scored)))
+    (loop for (nil it real-rids) in (subseq (sort scored #'> :key #'first) 0 (min cap (length scored)))
           for tm = (getf it :term) and places = (getf it :places) and sexp = (getf it :sexp)
           do (setf (gethash sexp seen-sexps) t)
           collect (multiple-value-bind (nm next-c) (fresh-reflected-name prefix ctr)
                     (setf ctr next-c)
                     (make-entry :name nm :params places :returns (getf it :type) :program sexp
                                 :origin (if (positional-landmark-term-p tm places) :landmark :found)
-                                :work (remove-if #'minusp (getf it :roots))
-                                :evidence (float (getf it :support) 1d0)
+                                :work real-rids
+                                :evidence (float (length real-rids) 1d0)
                                 :note :reflected)))))
 
 (defun au-disagreement-var (a b bound pairs-box ctr-box)
@@ -464,7 +473,7 @@ binder capture, curries 3-hole patterns via constants or ground coordinate reads
          (uniq (subseq dedup 0 (min 20 (length dedup)))))
     (loop for (a . rest) on uniq do
       (dolist (b rest)
-        (unless (eql (third a) (third b))
+        (unless (eql (real-task-rid (third a)) (real-task-rid (third b)))
           (dolist (pp (anti-unify-terms (first a) (first b)))
             (setf (gethash (car pp) pats) (cdr pp))))))))
 
@@ -494,7 +503,7 @@ inference so cross-type solutions bucket together and anti-unify into one polymo
                   (error () tm))))))))
 
 (defun normalize-pool-item (it)
-  "Project polymorphic carriers and canonicalize ASTs via REFLECT-SIMP-NORMALIZE before AU & 1-WL DAG reflection."
+  "Project polymorphic carriers and canonicalize ASTs via REFLECT-SIMP-NORMALIZE before AU reflection."
   (let* ((raw (first it))
          (c0 (if (eq :app (term-kind raw))
                  (reflect-simp-normalize (normalize-au-carrier-term raw))
@@ -506,164 +515,8 @@ inference so cross-type solutions bucket together and anti-unify into one polymo
                    (t raw))))
     (if (eq tm raw) it (list tm (place-specs-of-anon tm) (third it)))))
 
-;;; --- Stage 2: 1-WL + Injective FIND-SPACE-MAP Sub-DAG Anti-Unification & Multi-Stage Butterfly Extraction
-;;;     (docs/information_routing_and_experimentation.md §11.2 #1-2, §12.2 #1, §12.4 #1 & #4) ---
-
-(defun ast-node-dag-label (u)
-  "Encode AST vertex U's kind, head, and type as an integer-/cell-tuple for WL-REFINE / GROUP-ROWS."
-  (let ((th (logand (sxhash (term-type u)) #xFFFFFFF)))
-    (ecase (term-kind u)
-      ((:var :hole) (list 0 th))
-      (:const (list 1 (term-head u) th))
-      (:lam (list 2 (length (term-head u)) th))
-      (:app (list 3 (logand (sxhash (op-name (term-head u))) #xFFFFFFF) th)))))
-
-(defun ast->dag-space (tm)
-  "Convert hash-consed AST TM into a deduplicated dataflow DAG SPACE with vertex labels, 3 positional
-argument relations, node vector, and in-degree counts so shared sub-DAGs appear as fanout >= 2 vertices."
-  (let ((ids (make-hash-table :test 'eq))
-        (nodes (make-array 16 :adjustable t :fill-pointer 0))
-        (indeg (make-array 16 :adjustable t :fill-pointer 0))
-        (edges (vector '() '() '())))
-    (labels ((visit (u)
-               (or (gethash u ids)
-                   (let ((children (case (term-kind u)
-                                     (:app (mapcar #'visit (term-args u)))
-                                     (:lam (list (visit (term-body u))))))
-                         (uid (length nodes)))
-                     (setf (gethash u ids) uid)
-                     (vector-push-extend u nodes)
-                     (vector-push-extend 0 indeg)
-                     (loop for cid in children for slot from 0 below 3 do
-                       (incf (aref indeg cid))
-                       (push (cons uid cid) (svref edges slot)))
-                     uid))))
-      (visit tm))
-    (let* ((m (length nodes))
-           (nvec (coerce nodes 'simple-vector))
-           (dvec (coerce indeg 'simple-vector))
-           (lcol (map 'simple-vector #'ast-node-dag-label nvec))
-           (rels (loop for slot below 3
-                       for pairs = (nreverse (svref edges slot))
-                       collect (cons (map 'simple-vector #'car pairs)
-                                     (map 'simple-vector #'cdr pairs)))))
-      (values (make-space m :name :ast-dag) (list lcol) rels nvec dvec))))
-
-(defun proper-subterm-of-any-p (u others)
-  (labels ((inside (w)
-             (and (not (eq u w))
-                  (or (and (eq :app (term-kind w)) (some #'contains (term-args w)))
-                      (and (eq :lam (term-kind w)) (contains (term-body w))))))
-           (contains (w) (or (eq u w) (inside w))))
-    (some #'inside others)))
-
-(defun mux-spine-slot-count (tm idx expected-j)
-  "When TM is an unrolled slot multiplexer (IF (= IDX 0) S0 (IF (= IDX 1) S1 ... S_{K-1})), return K."
-  (if (and (eq :app (term-kind tm)) (eq 'if (op-name (term-head tm))))
-      (let* ((args (term-args tm)) (cond-tm (first args)) (cargs (and (eq :app (term-kind cond-tm)) (term-args cond-tm))))
-        (if (and cargs (eq '= (op-name (term-head cond-tm)))
-                 (or (and (eq (first cargs) idx) (equal (second cargs) (const expected-j :int)))
-                     (and (eq (second cargs) idx) (equal (first cargs) (const expected-j :int)))))
-            (mux-spine-slot-count (third args) idx (1+ expected-j))
-            (and (> expected-j 0) (1+ expected-j))))
-      (and (> expected-j 0) (1+ expected-j))))
-
-(defun dag-shared-stage-nodes (nodes indeg etp p0)
-  (let ((shared (loop for u across nodes for d across indeg
-                      when (and (>= d 2) (eq :app (term-kind u))
-                                (not (eq 'at (op-name (term-head u))))
-                                (equal etp (term-type u)) (>= (term-size u) 5d0)
-                                (binder-free-p u) (equal (term-variables u) (list p0)))
-                        collect u)))
-    (sort (remove-if (lambda (u) (proper-subterm-of-any-p u shared)) shared)
-          (lambda (a b)
-            (let ((oa (op-name (term-head a))) (ob (op-name (term-head b))))
-              (if (eq oa ob) (term< a b) (canonical-cell< oa ob)))))))
-
-(defun parse-tabulate-mux-spine (anon places)
-  (let* ((args (and (= 1 (length places)) (seq-type-p (term-type anon))
-                    (eq :app (term-kind anon)) (eq 'tabulate (op-name (term-head anon)))
-                    (term-args anon)))
-         (ktm (first args)) (ltm (second args))
-         (idx (and ltm (eq :lam (term-kind ltm)) (first (term-head ltm))))
-         (mux (and idx (term-body ltm)))
-         (k (or (and ktm (eq :const (term-kind ktm)) (integerp (term-head ktm)) (term-head ktm))
-                (and mux (mux-spine-slot-count mux idx 0)))))
-    (when (and k (<= 2 k 8) mux) (values ktm idx mux k))))
-
-(defun extract-one-stage-butterfly (anon places rid ledger)
-  (multiple-value-bind (ktm idx mux k) (parse-tabulate-mux-spine anon places)
-    (when k
-      (multiple-value-bind (sp init rels nodes indeg) (ast->dag-space mux)
-        (wl-refine sp init rels :ledger ledger)
-        (let ((maximal (dag-shared-stage-nodes nodes indeg (second (term-type anon))
-                                               (place-var 0 (second (first places))))))
-          (when (= (length maximal) k)
-            (multiple-value-bind (dsp dinit drels) (ast->dag-space (first maximal))
-              (when (eq :injective
-                        (getf (find-space-map dsp sp dinit init drels rels
-                                              :mode :injective :max-backtracks 64 :ledger ledger)
-                              :status))
-                (let ((stage-tm (app 'tabulate ktm (lam (list idx) (build-slot-mux idx 0 maximal)))))
-                  (unless (eq stage-tm anon)
-                    (list (list stage-tm places rid)
-                          (list stage-tm places (- -1000 rid)))))))))))))
-
-(defun extract-dag-stage-butterflies (norm-roots ledger)
-  "Extract multi-use intermediate stage transforms (e.g. Pease's WHT butterfly from cold WHT4) across
-fixed-slot root DAGs via WL-REFINE fanout >= 2 analysis and FIND-SPACE-MAP :MODE :INJECTIVE."
-  (mapcan (lambda (it)
-            (copy-list (extract-one-stage-butterfly (first it) (second it) (third it) ledger)))
-          norm-roots))
-
-(defun dag-non-open-label-set (lcol)
-  (remove-duplicates (loop for lb across lcol unless (eql 0 (first lb)) collect lb) :test #'equal))
-
-(defun wl-dag-embeds-in-p (dom cod matched ledger)
-  (and (< (getf dom :n) (getf cod :n) 22)
-       (set-difference (getf cod :rids) matched)
-       (subsetp (getf dom :labs) (getf cod :labs) :test #'equal)
-       (eq :injective
-           (getf (find-space-map (getf dom :sp) (getf cod :sp)
-                                 (getf dom :init) (getf cod :init)
-                                 (getf dom :rels) (getf cod :rels)
-                                 :mode :injective :max-backtracks 32 :ledger ledger)
-                 :status))))
-
-(defun matched-wl-dag-roots (dom cands ledger)
-  (let ((matched (copy-list (getf dom :rids))))
-    (dolist (cod cands matched)
-      (when (wl-dag-embeds-in-p dom cod matched ledger)
-        (setf matched (union matched (getf cod :rids)))))))
-
-(defun embed-wl-dag-motifs (cands min-tasks ledger out)
-  (dolist (dom cands out)
-    (when (and (<= 5 (getf dom :n) 12) (< (length (getf dom :rids)) min-tasks))
-      (let ((matched (matched-wl-dag-roots dom cands ledger)))
-        (when (>= (length matched) min-tasks)
-          (dolist (rid matched) (push (list (getf dom :tm) (getf dom :places) rid) out)))))))
-
-(defun extract-wl-dag-items (norm-pool min-tasks ledger)
-  "Discover shared multi-task AST dataflow sub-DAGs via 1-WL canonical signatures and injective
-subgraph monomorphism (WL-REFINE + FIND-SPACE-MAP :MODE :INJECTIVE; IRAE.md §12.2 #1)."
-  (let ((cands '()) (seen (make-hash-table :test 'eq)))
-    (dolist (it norm-pool)
-      (let ((tm (first it)) (pl (second it)) (rid (third it)))
-        (when (and (eq :app (term-kind tm)) (binder-free-p tm) (<= 1 (length pl) 2)
-                   (<= 5d0 (term-size tm) 20d0) (compound-place-reading-p tm))
-          (let ((hit (gethash tm seen)))
-            (cond (hit (pushnew rid (getf hit :rids) :test #'eql))
-                  ((< (length cands) 48)
-                   (multiple-value-bind (sp init rels) (ast->dag-space tm)
-                     (wl-refine sp init rels :ledger ledger)
-                     (let ((rec (list :tm tm :places pl :rids (list rid) :sp sp :init init
-                                      :rels rels :n (space-n sp) :labs (dag-non-open-label-set (first init)))))
-                       (setf (gethash tm seen) rec)
-                       (push rec cands)))))))))
-    (embed-wl-dag-motifs (nreverse cands) min-tasks ledger '())))
-
 (defun extract-au-items (pool min-au-tasks)
-  "Anti-unify same-(type, head) AST pairs across distinct tasks in POOL = ((ANON PLACES RID) ...),
+  "Anti-unify same-(type, head) AST pairs across distinct real tasks in POOL = ((ANON PLACES RID) ...),
 projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cleanly (IRAE.md §10.3 #3)."
   (let ((buckets (make-hash-table :test 'equal)) (pats (make-hash-table :test 'eq))
         (norm-pool (mapcar #'normalize-pool-item pool)) (out '()))
@@ -674,7 +527,7 @@ projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cl
     (maphash (lambda (k items) (declare (ignore k)) (record-au-bucket-pairs items pats)) buckets)
     (maphash (lambda (pat places)
                (let ((rids (remove-duplicates
-                            (mapcar #'third
+                            (mapcar (lambda (it) (real-task-rid (third it)))
                                     (remove-if-not (lambda (it)
                                                      (and (equal (term-type pat) (term-type (first it)))
                                                           (pattern-matches-term-p pat (first it))))
@@ -760,14 +613,15 @@ projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cl
                     (and (equal tag '(gather where)) (null (cdr places)) (zerop deep-c)))
             (return-from register-hof-candidate nil))
           (let ((cur (gethash sexp groups))
+                (rrid (real-task-rid rid))
                 (savings (+ (max 1d0 (- (term-size orig) (term-size body)))
                             (reduce #'+ cbasis :key (lambda (g) (max 0d0 (- (term-size g) 1d0)))))))
             (if cur
-                (pushnew rid (getf cur :roots) :test #'eql)
+                (pushnew rrid (getf cur :roots) :test #'eql)
                 (setf (gethash sexp groups)
                       (list :term htm :sexp sexp :type (term-type htm)
                             :params (cons (list 'f ftype) places)
-                            :min-sup min-tasks :roots (list rid) :savings savings)))))))))
+                            :min-sup min-tasks :roots (list rrid) :savings savings)))))))))
 
 (defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps)
   "Discover 1-hole higher-order (:FN ...) container/combinator abstractions across solved ROOT items,
@@ -803,7 +657,7 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
   (let ((sz (term-size anon)) (item (list anon places rid)))
     (if (and root-p (>= sz 3d0)) (push item (third boxes)))
     (when (and ok-path (<= (+ 4d0 (length places)) sz 26d0))
-      (if (>= rid 0) (push item (second boxes)))
+      (push item (second boxes))
       (if (and (compound-place-reading-p anon)
                (or root-p (and (scalar-reading-type-p (term-type anon)) (not (top-conditional-p anon)))))
           (push item (first boxes))))))
@@ -849,9 +703,7 @@ docs/information_routing_and_experimentation.md §12.2 #1)."
                (norm-roots (mapcar #'normalize-pool-item roots))
                (eff-au-min (max min-tasks au-min-tasks))
                (all-shared (append norm-shared
-                                   (extract-au-items au-pool eff-au-min)
-                                   (extract-dag-stage-butterflies norm-roots ledger)
-                                   (extract-wl-dag-items (append norm-shared norm-roots) eff-au-min ledger)))
+                                   (extract-au-items au-pool eff-au-min)))
                (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
                                               min-tasks max-entries "REF_" seen-sexps
                                               (and (plusp (hash-table-count (record-stepping record)))
@@ -968,6 +820,7 @@ from RECORD's :PROBLEMS, :STEPS, and :SUBTERMS store spaces (retiring SIMON-KADA
            (kernel-library-entries kernel))
   (clrhash (kernel-route-policy kernel))
   (clrhash (kernel-problem-memo kernel))
+  (clrhash (kernel-reflect-rules kernel))
   (setf (kernel-conflict-motifs kernel) '())
   nil)
 
@@ -1024,14 +877,15 @@ so first-order landmark guards do not overfit to the Stage-1 task's root return 
 
 (defun entry-guard-bucket-positive-p (entry w cnt)
   "Two-part Kraft/Minton tariff odds for admitting ENTRY on a feature bucket with W wins out of CNT
-observations: weighs per-win AST compression gain against arity-dependent false-positive branching tax (§5.3 #2)."
+observations: weighs per-win AST compression gain against arity-dependent false-positive branching
+tax so quadratic O(|B|^2) binary macros sleep in noisy buckets (IRAE.md §5.3 #2, §14.3 Defect 7)."
   (unless (plusp w) (return-from entry-guard-bucket-positive-p nil))
   (let* ((arity (length (remove-if #'fn-type-p (entry-params entry) :key #'second)))
-         (ast (entry-specialized-ast entry))
+         (ast (or (entry-specialized-ast entry) (parse-entry-program entry t)))
          (sz (if ast (float (term-size ast) 1d0) 5d0))
          (ev (float (max 1d0 (or (entry-evidence entry) 1d0)) 1d0))
          (gain (+ 4d0 (* 2d0 (max 1d0 (- sz (1+ arity)))) (log (1+ ev) 2d0)))
-         (tax (cond ((eq :hof (entry-origin entry)) 0.35d0) ((<= arity 1) 0.5d0) (t 1.25d0))))
+         (tax (cond ((eq :hof (entry-origin entry)) 0.5d0) ((<= arity 1) 1.0d0) (t 2.5d0))))
     (and (>= (* w gain) (* (- cnt w) tax)) t)))
 
 (defun quotient-guard-observations (entry obs ledger)
@@ -1095,10 +949,6 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
        (or (not (eq :hof (entry-origin entry)))
            (not (eq :fail (match-type (entry-returns entry) (problem-type rp) nil))))))
 
-(defun record-root-solved-p (record rid)
-  (let ((prows (and record (record-problems record))))
-    (and prows (< -1 rid (length prows)) (= 1 (svref (aref prows rid) 6)))))
-
 (defun task-root-guard-tag (e tk tag rids positive-fn)
   (and (cond ((not (eq tag :ask)) tag)
              (positive-fn (funcall positive-fn e tk))
@@ -1121,35 +971,35 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
   (push feats (car pos-box))
   (nconc (make-list pos-w :initial-element (cons feats 1)) obs))
 
-(defun collect-real-guard-obs (e rw basis-p pos-w ledger pos-box obs)
-  "Label real training roots for scope-guard synthesis (IRAE.md §12.1 #2, §12.2 #1):
-   - Every 0-positive out-of-domain bucket receives real-corpus negatives (fixing :OFF-WINNER drops).
-   - Multi-task corpus-reflected macros (POS-W = 2) sleep in primary search when corpus Minton
-     utility is negative; 1-root Stage-0 and :LANDMARK basis primitives (BASIS-P = T, POS-W = 24)
-     project complementary return shapes and stay awake in their positive feature buckets."
+(defun collect-real-guard-obs (e rw use-tasks basis-p pos-w ledger pos-box obs)
+  "Label real training roots for scope-guard synthesis (IRAE.md §14.3 Defect 7, §14.6):
+   - Every 0-positive out-of-domain bucket receives real-corpus negatives.
+   - Multi-task corpus macros (POS-W = 6 vs. 1 corpus negative per solved non-winner) stay awake
+     in their matching domain sub-buckets while sleeping across noisy/out-of-domain buckets;
+     1-root Stage-0 / :LANDMARK basis primitives (BASIS-P = T, POS-W = 24) project complementary
+     return shapes."
   (let* ((rp (car rw)) (tag (cdr rw))
-         (want-align (and (not (eq tag t)) (not (null tag))))
+         (feats (problem-guard-features rp e ledger))
          (alt (and (eq tag t) basis-p (positive-output-projection-root rp))))
-    (multiple-value-bind (feats aligned-p) (problem-guard-features rp e ledger want-align)
-      (cond ((and (eq tag t) (or basis-p (eq :hof (entry-origin e)) (guard-feat feats 'exp_defined)))
-             (setf obs (record-positive-guard-feats feats pos-box obs pos-w))
-             (if alt
-                 (record-positive-guard-feats (problem-guard-features alt e ledger) pos-box obs (max 2 (floor pos-w 2)))
-                 obs))
-            ((or (null tag) (not (and (guard-feat feats 'exp_defined) (guard-feat feats 'exp_nonconst))))
-             (list* (cons feats 0) (cons feats 0) obs))
-            ((and aligned-p (guard-feat feats 'exp_novel))
-             (push feats (car pos-box))
-             (cons (cons feats 1) obs))
-            (t (cons (cons feats 0) obs))))))
+    (cond ((and (eq tag t) (or use-tasks basis-p (eq :hof (entry-origin e)) (guard-feat feats 'exp_defined)))
+           (setf obs (record-positive-guard-feats feats pos-box obs pos-w))
+           (if alt
+               (record-positive-guard-feats (problem-guard-features alt e ledger) pos-box obs (max 2 (floor pos-w 2)))
+               obs))
+          ((or (and use-tasks (null tag))
+               (not (and (guard-feat feats 'exp_defined) (guard-feat feats 'exp_nonconst))))
+           (list* (cons feats 0) (cons feats 0) obs))
+          ((null tag)
+           (cons (cons feats 0) obs))
+          (t obs))))
 
 (defun collect-entry-guard-obs (e rids record rec-roots task-roots positive-fn ledger)
   (let* ((obs '()) (pos-box (list '()))
          (use-tasks (and task-roots (or (null rids) (symbolp (first rids)))))
          (basis-p (and (not use-tasks) (or (= 1 (length rids)) (eq :landmark (entry-origin e)))))
-         (pos-w (if basis-p 24 2)))
+         (pos-w (cond (use-tasks 2) (basis-p 24) (t 6))))
     (dolist (rw (real-guard-targets e rids record rec-roots task-roots positive-fn use-tasks))
-      (setf obs (collect-real-guard-obs e rw basis-p pos-w ledger pos-box obs)))
+      (setf obs (collect-real-guard-obs e rw use-tasks basis-p pos-w ledger pos-box obs)))
     (let* ((pos (car pos-box))
            (req-quot (and pos (> (* 2 (count-if (lambda (f) (guard-feat f 'leaf_quotient)) pos)) (length pos)))))
       (dolist (rp (make-domain-blind-contrast-roots e) (nreverse obs))
@@ -1186,8 +1036,110 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
       (funcall *vet-entries-fn* entries vtasks :budget vbudget :ledger ledger)
       entries))
 
-;;; --- Stage 3: Active X5 Inter-Pass Hora Residual Synthesis Tasks (X, Z -> Y)
-;;;     (docs/plan_v2c.md §§2.8, 7.5 X5; IRAE.md §12.2 #1, §12.4 #1) ---
+;;; --- Stage 3: Active X5 Inter-Pass Hora Subspace & Delta Residual Synthesis
+;;;     (docs/plan_v2c.md §§2.8, 7.5 X5; IRAE.md §14.3 Defects 3-6, §14.4, §14.6) ---
+
+(defun solve-hora-subspace-task (name params cols rtype y-col mask sub-budget ledger)
+  "Restrict (COLS -> Y-COL) strictly to (SUBSPACE S MASK) and solve on the shrunk rows; full-table
+Kraft MDL and rival disambiguation are enforced on the assembled program by VERIFY-AND-UPGRADE-HORA-ROOT."
+  (when (and y-col (plusp sub-budget))
+    (multiple-value-bind (sub-sp sub-map)
+        (subspace (make-space (length y-col) :name :hora-full) mask :name :hora-sub)
+      (when (plusp (space-n sub-sp))
+        (let* ((scols (mapcar (lambda (c) (reindex sub-map c)) cols))
+               (sy (reindex sub-map y-col))
+               (in-rows (loop for r below (space-n sub-sp)
+                              collect (mapcar (lambda (c) (svref c r)) scols)))
+               (tk (make-task :name name :params params :returns rtype
+                              :rows (map 'list #'cons in-rows sy)))
+               (out (let ((*record* nil) (*use-hora-residuals* nil) (*use-evidence* nil))
+                      (solve-task tk :budget sub-budget :check-rivals nil :probes 0))))
+          (charge ledger :reflect (outcome-work out))
+          (outcome-program out))))))
+
+(defun build-hora-care-mask (diff-mask y-col patch-col)
+  "Build the care-mask for Boolean guard synthesis: DIFF-MASK rows require T; non-DIFF rows where
+PATCH-COL != Y-COL require NIL; rows where PATCH-COL == Z-COL == Y-COL are omitted as don't-cares."
+  (when (and patch-col (= (length patch-col) (length y-col)))
+    (let* ((n (length y-col)) (care (make-array n :initial-element nil)) (need-false nil))
+      (dotimes (i n (values t care need-false))
+        (let ((same-p (cell= (svref patch-col i) (svref y-col i))))
+          (cond ((svref diff-mask i)
+                 (unless same-p (return nil))
+                 (setf (svref care i) t))
+                ((not same-p)
+                 (setf (svref care i) t need-false t))))))))
+
+(defun synthesize-hora-subspace-if (params cols rtype y-col z-col zvar budget ledger)
+  "Synthesize a sparse repair (IF GUARD PATCH ZVAR) by solving PATCH strictly on the disagreeing
+SUBSPACE (1 <= |S_diff| <= |S|/2) and solving Boolean DIP separator GUARD on the care-mask SUBSPACE."
+  (let* ((n (length y-col))
+         (diff (map 'simple-vector (lambda (y z) (not (cell= y z))) y-col z-col))
+         (ndiff (count t diff)))
+    (when (and (plusp ndiff) (<= (* 2 ndiff) n) (plusp budget))
+      (let* ((patch (solve-hora-subspace-task 'hora_patch params cols rtype y-col diff
+                                              (floor budget 2) ledger))
+             (pcol (and patch
+                        (run-experiment patch (make-space n :name :hora-eval)
+                                        (mapcar (lambda (v c) (cons (term-head v) c)) params cols)
+                                        :fuel 4000 :ledger ledger :persist nil))))
+        (multiple-value-bind (ok care need-g) (build-hora-care-mask diff y-col pcol)
+          (cond ((not ok) nil)
+                ((not need-g) patch)
+                (t (let ((guard (solve-hora-subspace-task 'hora_guard params cols :bool diff care
+                                                          (floor budget 2) ledger)))
+                     (and guard (app 'if guard patch zvar))))))))))
+
+(defun hora-seq-elem-reading (tm ivar)
+  (if (and (eq :app (term-kind tm)) (eq 'tabulate (op-name (term-head tm)))
+           (eq :lam (term-kind (second (term-args tm)))))
+      (let ((fn (second (term-args tm))))
+        (values (first (term-args tm))
+                (substitute-free (term-body fn) (list (cons (first (term-head fn)) ivar)))))
+      (values (app 'length tm) (app 'at tm ivar))))
+
+(defun hora-pos-elem-params (rp pvars lengths home idx-col ivar)
+  "Augment PVARS on exploded position space with scalar element leaves %XE_K = (AT XS_K IVAR) for
+equal-length sequence inputs XS_K, cutting inner patch/guard AST depth by 2 levels."
+  (let ((params '()) (cols '()) (subst '()))
+    (loop for v in pvars for k from 0
+          for col = (cdr (assoc v (problem-leaves rp) :test #'eq))
+          for pcol = (reindex home col) do
+      (push v params) (push pcol cols)
+      (when (and (seq-type-p (term-type v))
+                 (every (lambda (s l) (= (length s) l)) col lengths))
+        (let ((ev (var (intern (format nil "%XE~d" k) '#:lisploop2) (second (term-type v)))))
+          (push ev params)
+          (push (element-column pcol idx-col) cols)
+          (push (cons ev (app 'at v ivar)) subst))))
+    (values (nreverse params) (nreverse cols) subst)))
+
+(defun try-hora-pos-subspace (rp pvars m1 target zcol rtype budget ledger)
+  "Explode equal-length sequence Hora near-misses to position space, synthesize sparse SUBSPACE
+repair + DIP guard, and fuse under standard binder V0 (IRAE.md §14.3 Defects 3 & 5)."
+  (when (and (seq-type-p rtype) (plusp budget)
+             (every (lambda (y z) (= (length y) (length z))) target zcol))
+    (let* ((lengths (map 'simple-vector #'length target))
+           (etp (second rtype))
+           (ivar (first (fresh-binders '(:int) 0 (mapcar #'term-head pvars))))
+           (zvar (var '%zh etp)))
+      (multiple-value-bind (pos-sp home idx-col) (explode (problem-space rp) lengths :name :hora-pos)
+        (when (plusp (space-n pos-sp))
+          (multiple-value-bind (base-params base-cols esubst)
+              (hora-pos-elem-params rp pvars lengths home idx-col ivar)
+            (let* ((y-elem (element-column (reindex home target) idx-col))
+                   (z-elem (element-column (reindex home zcol) idx-col))
+                   (epatch (synthesize-hora-subspace-if (append base-params (list ivar zvar))
+                                                        (append base-cols (list idx-col z-elem))
+                                                        etp y-elem z-elem zvar budget ledger)))
+              (when epatch
+                (multiple-value-bind (len-tm m1-elem) (hora-seq-elem-reading m1 ivar)
+                  (let ((clean-ep (substitute-free epatch esubst)))
+                    (values clean-ep
+                            (reflect-simp-normalize
+                             (app 'tabulate len-tm
+                                  (lam (list ivar)
+                                       (substitute-free clean-ep (list (cons zvar m1-elem)))))))))))))))))
 
 (defun compute-hora-delta-col (target zcol rtype)
   (cond ((eq rtype :int)
@@ -1196,35 +1148,35 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
               (every (lambda (y z) (= (length y) (length z))) target zcol))
          (map 'simple-vector (lambda (y z) (map 'simple-vector #'- y z)) target zcol))))
 
-(defun compose-hora-delta-solution (m1 rprog zvar rtype)
+(defun compose-hora-delta-solution (m1 rprog zvar pvars rtype)
   (let ((rtm (substitute-free rprog (list (cons zvar m1)))))
     (cond ((eq rtype :int)
            (reflect-simp-normalize (app '+ m1 rtm)))
           ((equal rtype '(:seq :int))
-           (let ((idx (var (intern "%HI" '#:lisploop2) :int)))
-             (reflect-simp-normalize
-              (app 'tabulate (app 'length m1)
-                   (lam (list idx) (app '+ (app 'at m1 idx) (app 'at rtm idx))))))))))
-
-(defun try-solve-one-residual-subtask (name params rtype in-rows tcol sub-budget ledger)
-  (when (and tcol (plusp sub-budget))
-    (let* ((tk (make-task :name name :params params :returns rtype
-                          :rows (map 'list #'cons in-rows tcol)))
-           (out (let ((*record* nil) (*use-hora-residuals* nil))
-                  (solve-task tk :budget sub-budget :check-rivals nil :probes 0))))
-      (charge ledger :reflect (outcome-work out))
-      (outcome-program out))))
+           (let ((ivar (first (fresh-binders '(:int) 0 (mapcar #'term-head pvars)))))
+             (multiple-value-bind (len-tm m1-elem) (hora-seq-elem-reading m1 ivar)
+               (multiple-value-bind (rlen r-elem) (hora-seq-elem-reading rtm ivar)
+                 (declare (ignore rlen))
+                 (reflect-simp-normalize
+                  (app 'tabulate len-tm (lam (list ivar) (app '+ m1-elem r-elem)))))))))))
 
 (defun verify-and-upgrade-hora-root (record rid rp pvars in-base rtype target m1 rprog composed)
-  (when (and composed (null (term-holes composed))
+  "Verify exact row fit, ambient Kraft gain strictly beating ROOT-LEAF-HORA-BASELINE by > 2 bits,
+and rival disambiguation (FIND-RIVAL) before upgrading RID in RECORD and removing its stepping
+stones so upgraded tasks never self-duplicate (IRAE.md §14.3 Defects 4 & 6)."
+  (when (and composed rprog (null (term-holes composed))
              (subsetp (term-variables composed) pvars :test #'eq))
     (let* ((rtask (make-task :name 'hora_verify :params pvars :returns rtype
                              :rows (map 'list #'cons in-base target)))
            (nbits (let ((*names-in-scope* (scope-names)))
                     (min (name-bits rp composed)
-                         (+ (name-bits rp m1) (name-bits rp rprog))))))
-      (when (and (< nbits (- (column-bits target rtype) 2d0))
-                 (fits-rows-p composed rtask (task-rows rtask)))
+                         (+ 2d0 (name-bits rp m1) (name-bits rp rprog))))))
+      (when (and (< nbits (- (root-leaf-hora-baseline rp) 2d0))
+                 (fits-rows-p composed rtask (task-rows rtask))
+                 (let ((*search* (make-search-state :ledger (make-ledger))))
+                   (null (find-rival composed rtask (task-probe-rows rtask 32)
+                                     :rows (task-rows rtask)))))
+        (remhash rid (record-stepping record))
         (let ((prows (record-problems record)))
           (when (< -1 rid (length prows))
             (let ((prow (aref prows rid)))
@@ -1240,31 +1192,46 @@ the multiplicity-quotiented :PROBLEMS rows for ENTRY, compiling the resulting gu
            (zcol (run-experiment m1 (problem-space rp) vcols :fuel 8000 :ledger ledger :persist nil)))
       (and (values-only-p zcol) (not (col= (problem-target rp) zcol)) zcol))))
 
+(defun try-hora-row-or-delta (record rid rp pvars in-base rtype target m1 zcol budget ledger)
+  (let* ((zvar (var '%z_hora rtype))
+         (params (append pvars (list zvar)))
+         (cols (append (mapcar (lambda (v) (cdr (assoc v (problem-leaves rp) :test #'eq))) pvars)
+                       (list zcol)))
+         (dcol (compute-hora-delta-col target zcol rtype))
+         (rbud (if dcol (floor (* 2 budget) 3) budget))
+         (rpatch (synthesize-hora-subspace-if params cols rtype target zcol zvar rbud ledger))
+         (rcomp (and rpatch (reflect-simp-normalize (substitute-free rpatch (list (cons zvar m1)))))))
+    (or (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 rpatch rcomp)
+        (when dcol
+          (let* ((all-t (make-array (length dcol) :initial-element t))
+                 (dprog (solve-hora-subspace-task 'hora_delta params cols rtype dcol all-t
+                                                  (- budget rbud) ledger))
+                 (dcomp (and dprog (compose-hora-delta-solution m1 dprog zvar pvars rtype))))
+            (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 dprog dcomp))))))
+
 (defun attempt-one-hora-root-residual (record rid stone budget ledger)
   (let* ((rp (gethash rid (record-roots record)))
          (m1 (and rp (not (record-root-solved-p record rid)) (getf stone :term)))
          (pvars (and rp (loop for (tm) in (problem-leaves rp) when (eq :var (term-kind tm)) collect tm)))
          (zcol (and m1 (eval-hora-stone-zcol rp m1 pvars ledger))))
     (when zcol
-      (let* ((target (problem-target rp)) (rtype (problem-type rp)) (zvar (var '%z_hora rtype))
-             (params (append pvars (list zvar)))
+      (let* ((target (problem-target rp)) (rtype (problem-type rp))
              (in-base (loop for r below (problem-n rp)
-                            collect (mapcar (lambda (v) (svref (cdr (assoc v (problem-leaves rp) :test #'eq)) r)) pvars)))
-             (in-rows (map 'list (lambda (base z) (append base (list z))) in-base zcol))
-             (dcol (compute-hora-delta-col target zcol rtype))
-             (dbud (if dcol (floor budget 2) 0))
-             (dprog (try-solve-one-residual-subtask 'hora_delta params rtype in-rows dcol dbud ledger))
-             (composed (and dprog (compose-hora-delta-solution m1 dprog zvar rtype))))
-        (or (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 dprog composed)
-            (let* ((pprog (try-solve-one-residual-subtask 'hora_patch params rtype in-rows target
-                                                          (- budget dbud) ledger))
-                   (pcomp (and pprog (reflect-simp-normalize (substitute-free pprog (list (cons zvar m1)))))))
-              (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 pprog pcomp)))))))
+                            collect (mapcar (lambda (v)
+                                              (svref (cdr (assoc v (problem-leaves rp) :test #'eq)) r))
+                                            pvars)))
+             (pbud (if (seq-type-p rtype) (floor (* 2 budget) 3) 0)))
+        (or (multiple-value-bind (epatch ecomp)
+                (try-hora-pos-subspace rp pvars m1 target zcol rtype pbud ledger)
+              (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 epatch ecomp))
+            (try-hora-row-or-delta record rid rp pvars in-base rtype target m1 zcol
+                                   (- budget pbud) ledger))))))
 
 (defun solve-hora-residual-tasks (record &key (budget 300000) (max-tasks 20) (ledger (make-ledger)))
-  "Turn persisted unsolved :HORA near-misses Z = M_1(X) in RECORD into active inter-pass residual
-synthesis tasks (X, Z -> Y - Z) and (X, Z -> Y), upgrading verified exact whole-task compositions
-in RECORD so reflection bootstraps deeper multi-stage abstractions (plan_v2c.md §7.5 X5; IRAE.md §12.4 #1)."
+  "Turn persisted unsolved :HORA near-misses Z = M_1(X) in RECORD into active SUBSPACE + DIP-guard
+and fused-delta residual synthesis tasks, upgrading verified rival-checked whole-task compositions
+in RECORD so reflection bootstraps deeper multi-stage abstractions (plan_v2c.md §7.5 X5;
+docs/information_routing_and_experimentation.md §14.3 Defects 3-6, §14.4, §14.6)."
   (let ((cands '()) (upgraded '()))
     (maphash (lambda (rid stones)
                (let ((hs (find :hora stones :key (lambda (s) (getf s :kind)))))
@@ -1281,21 +1248,26 @@ in RECORD so reflection bootstraps deeper multi-stage abstractions (plan_v2c.md 
                                 (max-skeletons 12) (prior-cells 50000) (synthesize-guards t) guard-tasks
                                 validation-tasks (validation-budget 1000000)
                                 solve-residuals (residual-budget 300000) (max-residuals 20)
-                                (install t) (clear t))
-  "Run offline store reflection over RECORD on one unified learning ledger, optionally solving X5
-Hora residual subproblems first, installing all learned first-order and higher-order entries into
-*LIBRARY* via DEFINE-ENTRY, synthesizing Stage 3 compiled scope guards, and optionally vetting (§4.2-§4.4)."
+                                (discover-laws t) (install t) (clear t))
+  "Run offline store reflection over RECORD on one unified learning ledger: discover pre-reflection
+X6 laws over existing *LIBRARY* ops, optionally solve X5 Hora SUBSPACE residual subproblems, extract
+and install learned first-order and higher-order entries, synthesize Stage 3 compiled scope guards,
+and discover X6 laws over newly installed entries (§4.2-§4.4, §14.3 Defect 11)."
   (let ((ledger (make-ledger))
         (probe-cache (make-hash-table :test 'equal)))
+    (when (and discover-laws *library*)
+      (discover-x6-laws :ledger ledger))
     (when solve-residuals
       (solve-hora-residual-tasks record :budget residual-budget :max-tasks max-residuals :ledger ledger))
     (let ((policy (reflect-policy record :prior-cells prior-cells :ledger ledger))
           (entries (reflect-library-entries record :min-tasks min-tasks :au-min-tasks au-min-tasks
                                                    :max-entries max-landmarks :max-hof max-skeletons
                                                    :ledger ledger :probe-cache probe-cache)))
-      (if install
-          (setf entries (install-reflected-state entries policy clear synthesize-guards
-                                                 (cons record guard-tasks) validation-tasks
-                                                 validation-budget ledger)))
+      (when install
+        (setf entries (install-reflected-state entries policy clear synthesize-guards
+                                               (cons record guard-tasks) validation-tasks
+                                               validation-budget ledger))
+        (when (and discover-laws entries)
+          (discover-x6-laws :ledger ledger)))
       (values entries (remove :hof entries :key #'entry-origin :test-not #'eq)
               policy (+ (record-work record) (ledger-total ledger))))))

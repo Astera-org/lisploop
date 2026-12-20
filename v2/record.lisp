@@ -220,24 +220,31 @@ Kraft compression against ROOT-LEAF-HORA-BASELINE (docs/plan_v2c.md §§2.7-2.8,
                   (setf best-gain gain
                         best (list :kind :hora :term rtm :gain (round gain))))))))))))
 
+(defun ready-child-coord-stone (p root)
+  (when (and (not (eq p root)) (eq root (problem-root p)))
+    (cond ((problem-solution p)
+           (values (problem-solution p) (or (problem-evidence p) 0)))
+          ((and (problem-held p) (not (fit-strict (problem-held p))))
+           (values (held-term p) (or (fit-evidence (problem-held p)) 0))))))
+
 (defun harvest-root-coord-stones (root live-problems)
-  "Collect up to 4 verified solved child coordinate terms (e.g. fixed-length vector slots, tuple slots,
-or tabulate lengths) under an unsolved ROOT so reflection preserves partial coordinate progress
-(IRAE.md §12.1 #3, §12.2 #1)."
+  "Collect up to 4 verified solved or confirmed non-strict held child coordinate terms (e.g. tuple
+slots or tabulate lengths) under an unsolved ROOT so reflection preserves partial coordinate progress
+even on :CUTOFF before parent finalization (IRAE.md §14.3 Defect 12, §14.6)."
   (let ((rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
         (seen (make-hash-table :test 'eq))
         (stones '()))
     (dolist (p live-problems (subseq (sort stones #'> :key (lambda (s) (getf s :gain)))
                                      0 (min 4 (length stones))))
-      (let ((sol (and (not (eq p root)) (eq root (problem-root p)) (problem-solution p))))
+      (multiple-value-bind (sol ev) (ready-child-coord-stone p root)
         (when (and sol (not (gethash sol seen))
-                   (> (or (problem-evidence p) 0) 4)
+                   (> ev 4)
                    (<= 4 (term-size sol) 24)
                    (null (term-holes sol))
                    (let ((fvs (term-variables sol)))
                      (and fvs (subsetp fvs rvars :test #'eq))))
           (setf (gethash sol seen) t)
-          (push (list :kind :coord :term sol :gain (round (problem-evidence p))) stones))))))
+          (push (list :kind :coord :term sol :gain (round ev)) stones))))))
 
 (defun settle-root-record-entry (p live record)
   (setf (gethash (problem-row p) (record-roots record))

@@ -303,6 +303,7 @@ docs/x7_audit.md §§2.2, 9.3)."
     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
       (prin1 (list :learn-cells learn-cells
                    :entries (mapcar (lambda (e) (if (entry-p e) (x7-serialize-entry e) e)) entries)
+                   :laws (mapcar #'law->store-form (collect-store-reflect-laws *kernel*))
                    :policy (x7-ht->alist policy)
                    :train-memo train-memo)
              out)
@@ -310,7 +311,7 @@ docs/x7_audit.md §§2.2, 9.3)."
 
 (defun x7-load-snapshot (path)
   "Reset reflection tables and install serialized *LIBRARY* entries (compiled forward + AST backward
-+ compiled Stage 3 scope guard) and route-policy counts from PATH."
++ compiled Stage 3 scope guard), persisted X6 reflection laws, and route-policy counts from PATH."
   (clear-reflection)
   (when (and path (plusp (length path)) (probe-file path))
     (let ((snap (first (read-forms path)))
@@ -324,6 +325,8 @@ docs/x7_audit.md §§2.2, 9.3)."
                              :note (or (getf spec :note) :reflected) :guard (getf spec :guard))))
           (define-entry e)
           (push e loaded)))
+      (dolist (lf (getf snap :laws))
+        (load-store-law lf))
       (values (or (getf snap :learn-cells) 0)
               (getf snap :train-memo)
               (nreverse loaded)))))
