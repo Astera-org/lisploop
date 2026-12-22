@@ -14,7 +14,7 @@
 ;;; scoring them are in ladder.lisp, which other measurements on the same tasks share.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 (defparameter *quick* (member "quick" sb-ext:*posix-argv* :test #'string=))

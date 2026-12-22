@@ -15,6 +15,7 @@
               :params (loop for v in (task-params task) collect (list (term-head v) (term-type v)))
               :returns (task-returns task)
               :program (term->sexp program)
+              :dataset (task-dataset task)
               :origin origin :work work :evidence evidence :note note))
 
 (defun parse-entry-program (entry &optional quiet-p)
@@ -96,11 +97,15 @@ and any other whose name is in *LIBRARY* without being an operator of the gramma
           (t (and (= (length a) (length b)) (every #'hm-unify a b))))))
 
 (defun hm-skel (tp &optional const-p)
-  (case (type-kind tp)
-    (:bool (if const-p :bool (list :uvar 0 nil)))
-    ((:int :gf) (list :uvar (if const-p 2 0) nil))
-    (:row tp)
-    (t (if (atom tp) tp (mapcar (lambda (p) (hm-skel p const-p)) tp)))))
+  "Principal HM type skeleton: unconstrained value variables start as (:UVAR 0 NIL) so functions
+discovered on nested containers like (:SEQ (:SEQ :INT)) generalize to their true principal rank-1
+signature (:SEQ ?A) -> (:SEQ ?A) rather than baking in outer container nesting (IRAE.md §14.6, Appendix A.4)."
+  (cond ((member (type-kind tp) '(:row :term :fiber)) tp)
+        ((not const-p) (list :uvar 0 nil))
+        (t (case (type-kind tp)
+             (:bool :bool)
+             ((:int :gf) (list :uvar 2 nil))
+             (t (if (atom tp) tp (mapcar (lambda (p) (hm-skel p t)) tp)))))))
 
 (defun hm-infer-term (tm vtypes ok-box)
   (ecase (term-kind tm)
@@ -357,9 +362,22 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                    :nonneg-out-p (getf pl :nneg) :origin-elems-p (getf pl :orig)
                    :empty-default (sexp->store-cell (getf pl :edef)) :grade (getf pl :grade))))
 
+(defun law->store-form (l)
+  (list :kind :law :type (term-type (law-lhs l))
+        :lhs (store-term->sexp (law-lhs l)) :rhs (store-term->sexp (law-rhs l))
+        :guard (store-term->sexp (law-guard l)) :grade (law-grade l)
+        :cert (store-cert->sexp (law-certificate l))))
+
+(defun sexp->store-law (form)
+  (let ((l (make-law (sexp->store-term (getf form :lhs)) (sexp->store-term (getf form :rhs))
+                     (getf form :grade) (sexp->store-term (getf form :guard)))))
+    (setf (law-certificate l) (sexp->store-cert (getf form :cert)))
+    l))
+
 (defun store-data->sexp (x)
   (cond ((null x) nil)
         ((term-p x) (cons :term-val (store-term->sexp x)))
+        ((law-p x) (cons :law (law->store-form x)))
         ((solver-p x) (cons :solver (store-solver->sexp x)))
         ((qsolver-p x)
          (list :qsolver :kind (qsolver-kind x) :op (qsolver-op x) :args (qsolver-arg-types x)
@@ -378,6 +396,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
   (when s
     (ecase (first s)
       (:term-val (sexp->store-term (rest s)))
+      (:law (sexp->store-law (rest s)))
       (:solver (sexp->store-solver (rest s)))
       (:qsolver (let ((pl (rest s)))
                   (make-qsolver :kind (getf pl :kind) :op (getf pl :op) :arg-types (getf pl :args)
@@ -400,6 +419,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                     :program (entry-program e) :origin (entry-origin e)
                     :work (entry-work e) :evidence (entry-evidence e) :note (entry-note e))
               (and (entry-seed-types e) (list :seed-types (entry-seed-types e)))
+              (and (entry-dataset e) (list :dataset (entry-dataset e)))
               (and (entry-guard e) (list :guard (entry-guard e))))))
 
 (defun collect-store-reflect-laws (kernel)
@@ -430,12 +450,6 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
              (kernel-instances kernel))
     (sort rows #'canonical-cell<
           :key (lambda (r) (list (instance-row-trait r) (instance-row-name r) (instance-row-sig r))))))
-
-(defun law->store-form (l)
-  (list :kind :law :type (term-type (law-lhs l))
-        :lhs (store-term->sexp (law-lhs l)) :rhs (store-term->sexp (law-rhs l))
-        :guard (store-term->sexp (law-guard l)) :grade (law-grade l)
-        :cert (store-cert->sexp (law-certificate l))))
 
 (defun instance->store-form (r)
   (list :kind :instance :trait (instance-row-trait r) :name (instance-row-name r)
@@ -513,9 +527,7 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
     (length forms)))
 
 (defun load-store-law (form)
-  (let ((l (make-law (sexp->store-term (getf form :lhs)) (sexp->store-term (getf form :rhs))
-                     (getf form :grade) (sexp->store-term (getf form :guard)))))
-    (setf (law-certificate l) (sexp->store-cert (getf form :cert)))
+  (let ((l (sexp->store-law form)))
     (cond ((current-law-p l)
            (let ((table (kernel-simp-rules *kernel*)))
              (dolist (r (law-rules l) t)
@@ -576,7 +588,8 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
        (let ((entry (make-entry :name nm :params ps :returns ret :program prog
                                 :origin (getf form :origin) :work (getf form :work)
                                 :evidence (getf form :evidence) :note (getf form :note)
-                                :seed-types (getf form :seed-types) :guard (getf form :guard))))
+                                :seed-types (getf form :seed-types)
+                                :dataset (getf form :dataset) :guard (getf form :guard))))
          (define-entry entry)
          (push entry (car entries-box))))
       (:law (load-store-law form))

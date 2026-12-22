@@ -4,8 +4,8 @@
 (defvar cl-user::*gates-directory* (make-pathname :name nil :type nil :defaults *load-truename*))
 (handler-bind ((warning #'muffle-warning))
   (load (merge-pathnames "../load.lisp" cl-user::*gates-directory*))
-  (load (merge-pathnames "stage0-laws.lisp" cl-user::*gates-directory*))
-  (load (merge-pathnames "prelude.lisp" cl-user::*gates-directory*)))
+  (cl-user::v2-load-gate-file cl-user::*gates-directory* "stage0-laws")
+  (cl-user::v2-load-gate-file cl-user::*gates-directory* "prelude" '("stage0-laws")))
 (in-package #:lisploop2)
 (unless (or cl-user::*prelude-standalone-p* (kernel-prelude-hofs *kernel*))
   (bootstrap-stage0-prelude :quiet t :install t :only-installed t))
@@ -161,3 +161,118 @@ with a rival on record."
   "A line for the sums COUNTS of OWN-LEVEL-NOTES over an arm, made in TASKS of its tasks."
   (format t "a held term's own level was compared ~:d times, in ~:d tasks: ~:d times the whole level, ~:d times until the work allowed ran out, and ~:d times with a rival on record at the end~%"
           (first counts) tasks (second counts) (third counts) (fourth counts)))
+
+;;; --- Shared parallel SBCL worker pool (GNU Make 4.4+ FIFO jobserver client) ---
+
+(defun make-jobserver-fifo ()
+  "Return the GNU Make 4.4+ FIFO jobserver path from MAKEFLAGS, or NIL when standalone."
+  (let* ((mf (sb-ext:posix-getenv "MAKEFLAGS"))
+         (key "--jobserver-auth=fifo:")
+         (pos (and mf (search key mf))))
+    (when pos
+      (let* ((start (+ pos (length key)))
+             (end (or (position #\Space mf :start start) (length mf)))
+             (path (subseq mf start end)))
+        (and (plusp (length path)) (probe-file path) path)))))
+
+(defun run-worker-pool (script-path cmd-specs max-jobs &key (dynamic-space-size 6000) (tag "worker"))
+  "Run CMD-SPECS = ((LABEL ARGS LOG-PATH) ...) by spawning SCRIPT-PATH with up to MAX-JOBS
+concurrent SBCL workers. When invoked under `make -j` (`+` recipe, `--jobserver-auth=fifo:PATH`),
+uses the recipe's 1 implicit Make slot plus non-blocking tokens acquired from Make's FIFO,
+promoting a running token worker into the implicit slot as soon as the implicit slot frees so
+sibling Make targets receive freed tokens immediately without cross-suite oversubscription."
+  (when (null cmd-specs) (return-from run-worker-pool nil))
+  (let* ((pending (copy-list cmd-specs))
+         (running '())
+         (implicit-busy nil)
+         (fifo (and (> max-jobs 1) (make-jobserver-fifo)))
+         (js-rfd (and fifo (ignore-errors (sb-posix:open fifo (logior sb-posix:o-rdonly sb-posix:o-nonblock)))))
+         (js-wfd (and js-rfd (ignore-errors (sb-posix:open fifo sb-posix:o-wronly))))
+         (held-tokens '())
+         (heap-arg (princ-to-string dynamic-space-size))
+         (script-str (sb-ext:native-namestring script-path)))
+    (when (and js-rfd (not js-wfd))
+      (ignore-errors (sb-posix:close js-rfd))
+      (setf js-rfd nil))
+    (labels ((acquire-slot-p ()
+               (cond ((not implicit-busy)
+                      (setf implicit-busy t)
+                      :implicit)
+                     ((not js-rfd) :standalone)
+                     (t (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
+                          (sb-sys:without-gcing
+                            (when (eql 1 (sb-unix:unix-read js-rfd (sb-sys:vector-sap buf) 1))
+                              (push (aref buf 0) held-tokens)
+                              :token))))))
+             (release-token ()
+               (when (and js-wfd held-tokens)
+                 (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
+                   (setf (aref buf 0) (pop held-tokens))
+                   (sb-sys:without-gcing
+                     (loop until (eql 1 (sb-unix:unix-write js-wfd (sb-sys:vector-sap buf) 0 1)))))))
+             (promote-token-to-implicit ()
+               ;; If the implicit slot is free while a token worker is still running, move that
+               ;; worker onto the implicit slot and return its FIFO token to Make immediately.
+               (when (and (not implicit-busy) held-tokens)
+                 (let ((tok-item (find :token running :key #'fourth)))
+                   (when tok-item
+                     (setf (fourth tok-item) :implicit
+                           implicit-busy t)
+                     (release-token)))))
+             (launch-next (slot-kind)
+               (destructuring-bind (label args log-path) (pop pending)
+                 (ensure-directories-exist log-path)
+                 (let ((proc (sb-ext:run-program
+                              sb-ext:*runtime-pathname*
+                              (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
+                                            "--noinform" "--dynamic-space-size" heap-arg
+                                            "--script" script-str)
+                                      args)
+                              :wait nil :error :output :if-output-exists :supersede
+                              :output log-path)))
+                   (push (list proc label log-path slot-kind) running))))
+             (terminate-all ()
+               (dolist (item running)
+                 (let ((proc (first item)))
+                   (when (sb-ext:process-alive-p proc)
+                     (ignore-errors (sb-ext:process-kill proc sb-posix:sigterm)))))
+               (dolist (item running)
+                 (ignore-errors (sb-ext:process-wait (first item))))
+               (setf running '() implicit-busy nil))
+             (reap-finished ()
+               (let ((still '()) (failed nil))
+                 (dolist (item running)
+                   (destructuring-bind (proc label log-path slot-kind) item
+                     (if (sb-ext:process-alive-p proc)
+                         (push item still)
+                         (progn
+                           (case slot-kind
+                             (:implicit (setf implicit-busy nil))
+                             (:token (release-token)))
+                           (unless (eql 0 (sb-ext:process-exit-code proc))
+                             (setf failed (list label (sb-ext:process-exit-code proc) log-path)))))))
+                 (setf running still)
+                 (when failed
+                   (destructuring-bind (label code log-path) failed
+                     (format t "~&~a worker ~a failed (exit ~a); log at ~a~%" tag label code log-path)
+                     (when (probe-file log-path)
+                       (with-open-file (in log-path)
+                         (loop repeat 40 for line = (read-line in nil nil) while line
+                               do (format t "  ~a~%" line))))
+                     (finish-output)
+                     (terminate-all)
+                     (loop while held-tokens do (release-token))
+                     (sb-ext:exit :code 2)))
+                 (promote-token-to-implicit))))
+      (unwind-protect
+           (loop while (or pending running)
+                 do (loop while (and pending (< (length running) max-jobs))
+                          for slot = (acquire-slot-p)
+                          while slot
+                          do (launch-next slot))
+                    (reap-finished)
+                    (when running (sleep 0.03)))
+        (terminate-all)
+        (loop while held-tokens do (release-token))
+        (when js-rfd (ignore-errors (sb-posix:close js-rfd)))
+        (when js-wfd (ignore-errors (sb-posix:close js-wfd)))))))

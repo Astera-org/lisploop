@@ -320,7 +320,12 @@ via metered P2 RUN-EXPERIMENT trials, register both in KERNEL-SIMP-RULES, and co
     (dolist (key drop) (remhash key (kernel-ops k)))))
 
 (defparameter *prelude-sexp-path*
-  (merge-pathnames "../prelude.sexp" (make-pathname :name nil :type nil :defaults *load-truename*)))
+  (cond ((and (boundp 'cl-user::*v2-root*) cl-user::*v2-root*)
+         (merge-pathnames "prelude.sexp" cl-user::*v2-root*))
+        ((and (boundp 'cl-user::*gates-directory*) cl-user::*gates-directory*)
+         (merge-pathnames "../prelude.sexp" cl-user::*gates-directory*))
+        (t (merge-pathnames "../prelude.sexp"
+                            (make-pathname :name nil :type nil :defaults *load-truename*)))))
 
 (defun default-prelude-sexp-path () *prelude-sexp-path*)
 

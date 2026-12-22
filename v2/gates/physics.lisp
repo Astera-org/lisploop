@@ -16,7 +16,7 @@
 
 (defparameter cl-user::*physics-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 (defun popt (key &optional default)
@@ -152,42 +152,32 @@ function to OUT-LIB-PATH with ZERO :HELD-OUT / :VERDICT inspection. Returns (VAL
     (values (length entries) (length forms) tot-cells
             (mapcar (lambda (e) (cons (entry-name e) (entry-program e))) entries))))
 
-(defun run-arm-sharded (arm jobs budget limit lib-file workdir)
-  (let* ((script (sb-ext:native-namestring cl-user::*physics-script*))
-         (procs
-           (loop for i below jobs
-                 for part = (format nil "~a/~(~a~)-p~d.sexp" workdir arm i)
-                 for log  = (format nil "~a/~(~a~)-p~d.log" workdir arm i)
-                 collect (sb-ext:run-program
-                          sb-ext:*runtime-pathname*
-                          (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                "--noinform" "--dynamic-space-size" "4500"
-                                "--script" script
-                                "worker=1"
-                                (format nil "arm=~(~a~)" arm)
-                                (format nil "budget=~d" budget)
-                                (format nil "limit=~d" limit)
-                                (format nil "lib-file=~a" (or lib-file ""))
-                                (format nil "shard=~d/~d" i jobs)
-                                (format nil "out=~a" part))
-                          :wait nil :error :output :if-output-exists :supersede :output log))))
-    (mapc #'sb-ext:process-wait procs)
-    (loop for pr in procs for i from 0
-          unless (eql 0 (sb-ext:process-exit-code pr))
-            do (format t "ERROR in arm ~(~a~) shard ~d (code ~a):~%~a~%"
-                       arm i (sb-ext:process-exit-code pr)
-                       (with-open-file (in (format nil "~a/~(~a~)-p~d.log" workdir arm i))
-                         (let ((s (make-string (file-length in)))) (read-sequence s in) s)))
-               (sb-ext:exit :code 2))
-    (let ((log0 (format nil "~a/~(~a~)-p0.log" workdir arm)))
-      (when (probe-file log0)
-        (with-open-file (in log0)
-          (loop for ln = (read-line in nil nil) while ln
-                when (and (>= (length ln) 8) (string= "[CATALOG" ln :end2 8))
-                  do (format t "~a~%" ln)))))
-    (let ((rows (loop for i below jobs
-                      append (read-forms (format nil "~a/~(~a~)-p~d.sexp" workdir arm i)))))
-      (sort rows #'< :key (lambda (r) (getf r :idx))))))
+(defun physics-arm-cmd-specs (arm shards budget limit lib-file workdir)
+  "Build RUN-WORKER-POOL command specs for all SHARDS of ARM."
+  (loop for i below shards
+        for part = (format nil "~a/~(~a~)-p~d.sexp" workdir arm i)
+        for log  = (format nil "~a/~(~a~)-p~d.log" workdir arm i)
+        collect (list (format nil "~(~a~)/~d" arm i)
+                      (list "worker=1"
+                            (format nil "arm=~(~a~)" arm)
+                            (format nil "budget=~d" budget)
+                            (format nil "limit=~d" limit)
+                            (format nil "lib-file=~a" (or lib-file ""))
+                            (format nil "shard=~d/~d" i shards)
+                            (format nil "out=~a" part))
+                      log)))
+
+(defun physics-collect-arm (arm shards workdir)
+  "Collect completed shard outputs and print any [CATALOG ...] line for ARM."
+  (let ((log0 (format nil "~a/~(~a~)-p0.log" workdir arm)))
+    (when (probe-file log0)
+      (with-open-file (in log0)
+        (loop for ln = (read-line in nil nil) while ln
+              when (and (>= (length ln) 8) (string= "[CATALOG" ln :end2 8))
+                do (format t "~a~%" ln)))))
+  (sort (loop for i below shards
+              append (read-forms (format nil "~a/~(~a~)-p~d.sexp" workdir arm i)))
+        #'< :key (lambda (r) (getf r :idx))))
 
 (defun print-physics-summary (arms-rows stage0-cells)
   (let* ((first-rows (cdr (first arms-rows)))
@@ -255,19 +245,28 @@ function to OUT-LIB-PATH with ZERO :HELD-OUT / :VERDICT inspection. Returns (VAL
                  (dolist (kv progs)
                    (format t "  ~16a := ~s~%" (string-downcase (symbol-name (car kv))) (cdr kv)))
                  (finish-output)))
-             (dolist (arm arms)
-               (let* ((lf (cond ((member arm '(:lib-nosym :lib-sym)) phys-lib)
-                                ((member arm '(:closed-loop-nosym :closed-loop-sym)) s0-lib)
-                                (t "")))
-                      (ta (get-internal-real-time))
-                      (rows (run-arm-sharded arm jobs budget limit lf workdir)))
-                 (format t "[~(~a~)] done in ~,1f s (~d sound, ~d imp, ~:d cells)~%"
-                         arm (seconds-since ta)
-                         (count :sound rows :key (lambda (r) (getf r :verdict)))
-                         (count :impostor rows :key (lambda (r) (getf r :verdict)))
-                         (reduce #'+ rows :key (lambda (r) (getf r :cells))))
-                 (finish-output)
-                 (push (cons arm rows) arms-rows)))
+             ;; Pool all requested arms together across one shared jobserver-aware worker pool
+             ;; (eliminating inter-arm barriers and straggler tails).
+             (let* ((ta (get-internal-real-time))
+                    (shards (max 1 (min (if (plusp limit) limit 140) jobs)))
+                    (all-cmds
+                      (loop for arm in arms
+                            for lf = (cond ((member arm '(:lib-nosym :lib-sym)) phys-lib)
+                                           ((member arm '(:closed-loop-nosym :closed-loop-sym)) s0-lib)
+                                           (t ""))
+                            append (physics-arm-cmd-specs arm shards budget limit lf workdir))))
+               (run-worker-pool cl-user::*physics-script* all-cmds jobs
+                                :dynamic-space-size 4500 :tag "physics")
+               (let ((pool-s (seconds-since ta)))
+                 (dolist (arm arms)
+                   (let ((rows (physics-collect-arm arm shards workdir)))
+                     (format t "[~(~a~)] done (pooled ~,1f s; ~d sound, ~d imp, ~:d cells)~%"
+                             arm pool-s
+                             (count :sound rows :key (lambda (r) (getf r :verdict)))
+                             (count :impostor rows :key (lambda (r) (getf r :verdict)))
+                             (reduce #'+ rows :key (lambda (r) (getf r :cells))))
+                     (finish-output)
+                     (push (cons arm rows) arms-rows)))))
              (print-physics-summary (nreverse arms-rows) s0-cells)
              (format t "~%Total elapsed: ~,1f s~%" (seconds-since t0)))
         (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))))

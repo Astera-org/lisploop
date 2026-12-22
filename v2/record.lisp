@@ -189,7 +189,8 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
     (multiple-value-bind (rcol outs-fk spents work)
         (run-experiment rtm (problem-space root) vcols :fuel 4000 :persist nil)
       (declare (ignore outs-fk spents))
-      (incf (record-work record) work)
+      (cond (record (incf (record-work record) work))
+            (*search* (charge (search-ledger *search*) :experiment work)))
       (when (and (values-only-p rcol) (non-constant-col-p rcol)
                  (not (col= target rcol))
                  (notany (lambda (lc) (col= rcol lc)) leaf-cols))
@@ -205,16 +206,61 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
           (loop for (tm . col) in (problem-leaves root)
                 when (equal (problem-type root) (term-type tm)) collect col)))
 
+(defun valid-lifted-hora-term-p (root rvars r rtm)
+  (and (eq r root) rtm (null (term-holes rtm)) (<= 4 (term-size rtm) 28)
+       (equal (term-type rtm) (problem-type root))
+       (subsetp (term-variables rtm) rvars :test #'eq)))
+
+(defun count-hora-cell-diffs (want have)
+  (cond ((and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have)))
+         (let ((d 0) (tot 0))
+           (loop for w across want for h across have do
+             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
+               (incf d sd) (incf tot st)))
+           (values d tot)))
+        ((and (consp want) (consp have) (= (length want) (length have)))
+         (let ((d 0) (tot 0))
+           (loop for w in want for h in have do
+             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
+               (incf d sd) (incf tot st)))
+           (values d tot)))
+        (t (values (if (cell= want have) 0 1) 1))))
+
+(defun harvest-identity-hora-stone (root)
+  "Fallback sparse-edit identity baseline M_1(X) = X_i when no non-identity near-miss compressed
+better: requires >= 8 total cells, 2 <= diffs <= tot/3, and >= 20% Kraft gain over raw target bits
+(docs/information_routing_and_experimentation.md §14.7)."
+  (let* ((target (problem-target root)) (rtype (problem-type root))
+         (raw-bits (column-bits target rtype))
+         (best nil) (best-gain 0d0))
+    (dolist (lf (problem-leaves root) best)
+      (let ((tm (car lf)) (col (cdr lf)))
+        (when (and (eq :var (term-kind tm)) (equal rtype (term-type tm))
+                   (not (member tm (problem-hora-tried root) :test #'eq))
+                   (values-only-p col) (not (col= target col)))
+          (multiple-value-bind (diffs tot) (count-hora-cell-diffs target col)
+            (when (and (>= tot 8) (>= diffs 2) (<= (* 3 diffs) tot))
+              (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root tm)))
+                     (cbits (hora-correction-bits target col rtype t))
+                     (gain (- raw-bits (+ nbits cbits))))
+                (when (and (>= gain (max *min-hora-gain-bits* (* 0.20d0 raw-bits)))
+                           (> gain best-gain))
+                  (setf best-gain gain
+                        best (list :kind :hora :term tm :gain (round gain))))))))))))
+
 (defun harvest-root-hora-stone (root live-problems record)
   "Lift the sharpest root or single-hole child Hora near-miss under unsolved ROOT and verify ambient
-Kraft compression against ROOT-LEAF-HORA-BASELINE (docs/plan_v2c.md §§2.7-2.8, 6.3; IRAE.md §12.2 #1)."
+Kraft compression against ROOT-LEAF-HORA-BASELINE, falling back to a sparse-edit identity leaf M_1 = X_i
+when appropriate (docs/plan_v2c.md §§2.7-2.8, 6.3; IRAE.md §12.2 #1, §14.7)."
   (when (and *use-hora-residuals* (problem-target root) (values-only-p (problem-target root)))
     (multiple-value-bind (base-bits vcols leaf-cols) (root-hora-context root)
-      (let ((best nil) (best-gain 0d0))
-        (dolist (p live-problems best)
+      (let ((rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
+            (best nil) (best-gain 0d0))
+        (dolist (p live-problems (or best (harvest-identity-hora-stone root)))
           (when (and (eq root (problem-root p)) (problem-best-hora p))
             (multiple-value-bind (r rtm) (lift-approx-to-root p (first (problem-best-hora p)))
-              (let ((gain (and (eq r root) rtm (null (term-holes rtm)) (<= 4 (term-size rtm) 28)
+              (let ((gain (and (not (member rtm (problem-hora-tried root) :test #'eq))
+                               (valid-lifted-hora-term-p root rvars r rtm)
                                (score-lifted-hora-stone root rtm vcols leaf-cols base-bits record))))
                 (when (and gain (> gain best-gain))
                   (setf best-gain gain
@@ -249,7 +295,8 @@ even on :CUTOFF before parent finalization (IRAE.md §14.3 Defect 12, §14.6)."
 (defun settle-root-record-entry (p live record)
   (setf (gethash (problem-row p) (record-roots record))
         (%make-problem :space (problem-space p) :leaves (problem-leaves p)
-                       :type (problem-type p) :target (problem-target p)))
+                       :type (problem-type p) :target (problem-target p)
+                       :dataset (problem-dataset p)))
   (when (null (problem-solution p))
     (let* ((hora (harvest-root-hora-stone p live record))
            (coords (harvest-root-coord-stones p live))
@@ -281,10 +328,33 @@ lifts and persists verified Hora near-misses and solved child coordinate slots (
     (setf (record-live record) '() (record-fresh record) '())
     record))
 
+(defun problem-dataset-column (record parent-col)
+  "Build an opaque (:ROW :DATASETS) foreign-key column on :PROBLEMS linking every root problem
+(and its descendants along PARENT-COL) to its coincidence/dataset group, or *NONE* when unlabelled
+(docs/information_routing_and_experimentation.md §14.7)."
+  (let* ((n (length parent-col))
+         (tags (make-array n :initial-element nil))
+         (non-nil '()))
+    (dotimes (r n)
+      (let* ((par (svref parent-col r))
+             (tag (if (none-p par)
+                      (let ((rp (gethash r (record-roots record))))
+                        (and rp (problem-dataset rp)))
+                      (svref tags par))))
+        (setf (svref tags r) tag)
+        (when tag (push tag non-nil))))
+    (multiple-value-bind (codes names) (coded (nreverse non-nil))
+      (declare (ignore codes))
+      (let ((dspace (make-space (length names) :name :datasets))
+            (dcol (make-array n :initial-element *none*)))
+        (dotimes (r n (values dspace dcol names))
+          (let ((tag (svref tags r)))
+            (when tag (setf (svref dcol r) (position tag names :test #'equal)))))))))
+
 (defun derivation (record)
-  "The record as two spaces (see the head of this file). Returns the space of the problems, its
-columns, the space of the steps, and its columns. Each set of columns is an alist from a variable
-to its column, as the leaves of a problem are, so that a bank or a problem can be given them."
+  "The record as relational spaces (see the head of this file). Returns the space of the problems,
+its columns (including the opaque (:ROW :DATASETS) foreign-key column DATASET), the space of the
+steps, its columns, and (as 5th/6th values) the :DATASETS space and coincidence tag table."
   (settle-record record)
   (let ((problems (make-space (length (record-problems record)) :name :problems))
         (steps (make-space (length (record-steps record)) :name :steps)))
@@ -302,8 +372,13 @@ to its column, as the leaves of a problem are, so that a bank or a problem can b
              (own (step-own-cells (cdr (first of-steps)) (cdr (fourth of-steps)) (cdr (first of-problems))))
              ;; each problem gathers the classes of its steps along the map, and they are added up
              (classes (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps)) :init 0 :fold #'+)))
-        (values problems
-                (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
-                        (subseq of-problems 6))
-                steps
-                (append of-steps (list (cons (var 'own :int) own))))))))
+        (multiple-value-bind (datasets dcol ds-names)
+            (problem-dataset-column record (cdr (first of-problems)))
+          (values problems
+                  (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
+                          (subseq of-problems 6)
+                          (list (cons (var 'dataset (row-of datasets)) dcol)))
+                  steps
+                  (append of-steps (list (cons (var 'own :int) own)))
+                  datasets
+                  ds-names))))))

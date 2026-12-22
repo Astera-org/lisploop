@@ -77,6 +77,7 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
   definition  ; the overload DEFINE-ENTRY installed for this entry, itself and not its name
   (deps '())  ; names of the library operators the compiled body closes over, transitively
   (seed-types '()) ; concrete (returns . param-types) before rank-1 generalization
+  (dataset nil) ; categorical :DATASET provenance symbol when single-domain, or NIL when universal
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
   guard-fn)   ; compiled native scope-guard closure, or nil
 
@@ -433,12 +434,16 @@ length, so a search that makes no such product costs what it did."
 (defop experiment ((:term ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (tm a b fuel)
   (eval-term-experiment tm (list a b) fuel))
 
-;;; Domain-agnostic 16-Boolean relational I/O action, residual, and behavioral RUN-EXPERIMENT guard
-;;; schema on :PROBLEMS (docs/information_routing_and_experimentation.md §5.3, §14.3, §14.6).
-(defparameter *guard-feature-names*
+;;; Domain-agnostic 18-Boolean relational I/O action, residual, behavioral RUN-EXPERIMENT,
+;;; synthesized dataset-law compatibility, and coincidence fallback guard schema on :PROBLEMS
+;;; (docs/information_routing_and_experimentation.md §5.3, §14.6, §14.7).
+(defparameter *task-guard-feature-names*
   '(ret_scalar ret_bool ret_seq has_seq two_seqs has_scalar
     same_len len_shrinks len_grows sparse_edit support_subset
     leaf_quotient word_conserved exp_defined exp_nonconst exp_novel))
+
+(defparameter *guard-feature-names*
+  (append *task-guard-feature-names* '(domain_laws same_dataset)))
 
 (defop both (:bool :bool) :bool (a b) (and a b))
 (defop either (:bool :bool) :bool (a b) (or a b))

@@ -42,7 +42,7 @@
 
 (defparameter cl-user::*public-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 (defparameter *public-sets*

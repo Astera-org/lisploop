@@ -512,8 +512,10 @@ or NIL immediately when canonical key palettes or class histograms diverge."
 (defstruct (cls (:constructor %make-cls))
   "All the terms that denote one column on a space. It stores the column once, the smallest
 term that denotes it, and an evidence grade (plan section 5.5): :observed means the same column
-on this space, which is exact for any question about this space."
-  (id 0 :type fixnum) col base type (size 1d0 :type double-float) term (grade :observed))
+on this space, which is exact for any question about this space. CAT marks classes carrying an
+attested Erlangen S_{Sigma\\{0}}-categorical payload sort (IRAE.md §14.7)."
+  (id 0 :type fixnum) col base type (size 1d0 :type double-float) term (grade :observed)
+  (cat nil :type boolean))
 
 (defmethod print-object ((c cls) stream)
   (format stream "#<class ~d ~a>" (cls-id c) (cls-term c)))
@@ -622,12 +624,13 @@ more is kept aside and entered when the enumeration reaches its size."
 (defun enter-late-leaves (bank size)
   "Enter the constants that count for SIZE nodes, unless a smaller term has their column already."
   (dolist (late (remove size (reverse (bank-late-leaves bank)) :test-not #'= :key #'first))
-    (destructuring-bind (at term column &optional bcol) late
+    (destructuring-bind (at term column &optional bcol cat-p) late
       (declare (ignore at))
       (let ((old (lookup bank column (term-type term))))
-        (cond (old (if (and bcol (null (cls-base old))) (setf (cls-base old) bcol)))
+        (cond (old (if (and bcol (null (cls-base old))) (setf (cls-base old) bcol))
+                   (unless cat-p (setf (cls-cat old) nil)))
               (t (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
-                   (setf (cls-base c) bcol)
+                   (setf (cls-base c) bcol (cls-cat c) (and cat-p t))
                    (if (bank-on-new bank) (funcall (bank-on-new bank) c)))))))))
 
 (defun fix-operators (bank)
@@ -950,7 +953,7 @@ between two passes."
 
 (defun stage-candidate (bank op args)
   "Evaluate the candidate into the bank's buffer and stage it with its cost, commuting evaluation
-with BANK-BASE-MAP via REINDEX whenever every argument is base-invariant (§4.2 Stage 1)."
+with BANK-BASE-MAP via REINDEX whenever every argument is base-invariant (§4.2 Stage 1, §14.7)."
   (let* ((n (space-n (bank-space bank)))
          (bmap (bank-base-map bank))
          (bn (and bmap (bank-base-n bank))))
@@ -974,6 +977,18 @@ with BANK-BASE-MAP via REINDEX whenever every argument is base-invariant (§4.2 
       (setf (bank-staged bank) (list op args hash any bbuf)
             (bank-debt bank) (+ n extra)))))
 
+(defun op-propagates-cat-p (op args)
+  "Propagate Erlangen categorical payload provenance through parametric (?A/?E) container & control
+operators while clearing cardinal (:INT/?N/:BOOL) outputs like LENGTH (IRAE.md §14.7)."
+  (let* ((def (op-def op)) (rpat (and def (opdef-res def))))
+    (and rpat (not (or (eq rpat :int) (eq rpat :bool) (numeric-type-variable-p rpat)))
+         (if (eq 'at (op-name op))
+             (cls-cat (first args))
+             (some (lambda (pat a)
+                     (and (cls-cat a)
+                          (not (or (eq pat :int) (eq pat :bool) (numeric-type-variable-p pat)))))
+                   (opdef-args def) args)))))
+
 (defun file-candidate (bank)
   "File the staged candidate, which is now paid for: a new class, or a collision with a class
 already present. A column with no value in it is dropped. Returns what a hook returned."
@@ -989,7 +1004,8 @@ already present. A column with no value in it is dropped. Returns what a hook re
             (t (let ((c (new-class bank (copy-seq (bank-buffer bank)) hash (op-res op)
                                    (cursor-size (bank-cursor bank))
                                    (app-op op (mapcar #'cls-term args)))))
-                 (setf (cls-base c) bbuf)
+                 (setf (cls-base c) bbuf
+                       (cls-cat c) (and (op-propagates-cat-p op args) t))
                  (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))
 
 (defun finish-bank-cursor-pass (bank cursor)
@@ -1211,7 +1227,9 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
                   '()
                   (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
                       (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*)))))))
-        (names (if (and name (not (keywordp name))) (list name) '())))
+        (names (if (and name (not (keywordp name)) (gethash name (kernel-opdefs *kernel*)))
+                   (list name)
+                   '())))
     (dolist (tm terms)
       (when (term-p tm)
         (setf defs (union defs (term-definitions tm) :test #'eq)
@@ -1265,8 +1283,9 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
 
 (defun sample-int-value (state like)
   (let ((ints (remove-if-not #'integerp like)))
-    (cond (ints (let ((lo (reduce #'min ints)) (hi (reduce #'max ints)))
-                  (+ lo (random (1+ (- hi lo)) state))))
+    (cond (ints
+           (let ((lo (reduce #'min ints)) (hi (reduce #'max ints)))
+             (+ lo (random (1+ (- hi lo)) state))))
           ((zerop (random 3 state))
            (nth (random (length *boundary-integers*) state) *boundary-integers*))
           (t (- (random 19 state) 9)))))

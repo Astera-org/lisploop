@@ -54,6 +54,10 @@ collector walks a weak table at its full capacity on every collection."
 ;;; at one node, a special case on the number 2 is smaller than the right program for several
 ;;; library tasks, and they return impostors.
 (defvar *constants* '((:int 0 1)) "The constants in scope: an alist from type to entries.")
+(defvar *categorical-const-cost* nil
+  "When bound to (PALETTE-VECTOR NODE-COST ACTIVE-LATE-VECTOR) on a task of an attested
+S_{Sigma\\{0}}-categorical dataset, prices dataset-palette symbol constants outside [-1..1] by
+log2(|Sigma|) and admits ACTIVE-LATE-VECTOR into forward BANK-LATE-LEAVES (IRAE.md §14.7).")
 
 (defun constant-entry-value (entry) (if (consp entry) (car entry) entry))
 (defun constant-entry-size (entry) (if (consp entry) (cdr entry) 1))
@@ -76,6 +80,9 @@ counts 1 node, 2 and 3 count 1.25, 4 to 7 count 2, and 100 counts 3.5. The owner
   (let ((entry (find value (cdr (assoc type *constants* :test #'equal))
                      :key #'constant-entry-value :test #'equalp)))
     (cond (entry (as-cost (constant-entry-size entry)))
+          ((and *categorical-const-cost* (eq type :int) (integerp value)
+                (not (<= -1 value 1)) (find value (first *categorical-const-cost*) :test #'=))
+           (second *categorical-const-cost*))
           ((and (or (eq type :int) (numeric-type-variable-p type)) (integerp value))
            (as-cost (max 1 (/ (integer-code-bits value) (integer-code-bits 1)))))
           (t 1d0))))

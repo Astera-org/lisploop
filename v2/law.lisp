@@ -149,6 +149,32 @@ evaluated here: the caller checks the term that comes back against the rows."
           (shared-goals (problem-shared p)))
     (cons bank shared)))
 
+(defun try-one-dataset-io-law (p y solvers subst leaves law)
+  (when (and (active-p p) (law-mentions-var-p law 'wanted))
+    (let* ((a (substitute-term (law-lhs law) subst))
+           (b (substitute-term (law-rhs law) subst))
+           (a-y (and (member y (term-variables a) :test #'eq) t))
+           (b-y (and (member y (term-variables b) :test #'eq) t)))
+      (when (and (not (eq a-y b-y))
+                 (dataset-law-holds-on-space-p (make-law a b :observed) (problem-space p) leaves))
+        (let ((left (if a-y a b)) (right (if a-y b a)))
+          (propose-law-term p y solvers left right
+                            (expt 2 (ceiling (+ (term-size left) (term-size right))))))))))
+
+(defun try-dataset-io-laws (p y solvers)
+  "Check cross-task :DATASET-IO-LAWS of P's dataset on P's own rows and solve any matching
+conserved equation L(X, Y) = R(X) via SOLVE-FOR + PROPOSE-LAW-TERM (IRAE.md §14.7)."
+  (let* ((ds (and (null (problem-parent p)) (problem-dataset p)))
+         (pvars (and ds (mapcar #'car (problem-leaves p))))
+         (laws (and pvars (dataset-io-laws ds (mapcar #'term-type pvars) (problem-type p)))))
+    (when (and laws (problem-target p) (values-only-p (problem-target p)))
+      (let ((subst (acons (var 'wanted (problem-type p)) y
+                          (loop for v in pvars for k from 0
+                                collect (cons (dataset-io-var k (term-type v)) v))))
+            (leaves (acons (term-head y) (problem-target p)
+                           (loop for (v . col) in (problem-leaves p) collect (cons (term-head v) col)))))
+        (dolist (l laws) (try-one-dataset-io-law p y solvers subst leaves l))))))
+
 (defun law-route (p &key gated)
   "The route that looks for a law of P between a term around the wanted value and a class of P's
 own bank, and offers P the term that the law gives when it is solved for the wanted value."
@@ -161,7 +187,8 @@ own bank, and offers P the term that the law gives when it is solved for the wan
             dead (or (not any-on-y) (member (problem-target p) (problem-leaves p) :key #'cdr :test #'col=))))
     (flet ((ensure-law-bank ()
              (when (and (not dead) (null bank))
-               (let ((pair (init-law-side-bank p y own solvers solvable reads ledger)))
+               (try-dataset-io-laws p y solvers)
+               (let ((pair (and (active-p p) (init-law-side-bank p y own solvers solvable reads ledger))))
                  (if pair (setf bank (car pair) shared (cdr pair)) (setf dead t))))))
       (unless gated (ensure-law-bank))
       (make-route

@@ -12,7 +12,8 @@
   name
   params      ; list of variable terms
   returns     ; the result type
-  rows)       ; list of (inputs . output), with inputs a list of values in the order of PARAMS
+  rows        ; list of (inputs . output), with inputs a list of values in the order of PARAMS
+  (dataset nil)) ; optional categorical dataset symbol for conservation & guard extraction (IRAE.md §14.6)
 
 ;;; STATUS is one of:
 ;;;   :solved           a program was found, verified on every row, and accepted
@@ -42,6 +43,7 @@
   (let ((space (make-space (length rows) :name (task-name task))))
     (make-problem
      :label "root" :space space :type (task-returns task)
+     :dataset (task-dataset task)
      :leaves (loop for v in (task-params task) for k from 0
                    collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rows)))
      :target (map 'simple-vector #'cdr rows))))
@@ -65,26 +67,190 @@ HELD exceeds *MAX-SIZE* on a <=4-row few-shot task) before budget exhaustion (De
                         5 10)))
          (>= (* denom done) (fit-own held)))))
 
-(declaim (ftype function wake-guarded-reserve))
+(defvar *use-live-hora-repair* t
+  "When true and a >=2M-cell search holds an open root with a verified B_leaf-compressing Hora stone
+near cutoff, spend up to a 6.7% budget reserve on live SUBSPACE + DIP-guard Hora repair within the
+same metered task ledger, resuming standard enumeration if no repair is found (IRAE.md §14.5-§14.6).")
+
+(declaim (ftype function wake-guarded-reserve attempt-live-hora-root-repair))
+
+(defun open-root-lifting-fit-p (root)
+  (or (problem-held root)
+      (some (lambda (q)
+              (and (not (closed-p q)) (problem-held q)
+                   (multiple-value-bind (r lifted) (lift-approx-to-root q (held-term q))
+                     (and (eq r root) lifted (null (term-holes lifted))))))
+            (search-problems *search*))))
+
+(defun try-live-hora-repair-reserve (root ledger ceil)
+  (let* ((stone (and (not (closed-p root))
+                     (not (open-root-lifting-fit-p root))
+                     (harvest-root-hora-stone root (search-problems *search*) nil)))
+         (rem (- ceil (ledger-total ledger)))
+         (rep (when (and stone (plusp rem))
+                (pushnew (getf stone :term) (problem-hora-tried root) :test #'eq)
+                (attempt-live-hora-root-repair root (getf stone :term) rem ledger))))
+    (when (and rep (satisfies-p root rep))
+      (let ((gain (- (root-leaf-hora-baseline root)
+                     (let ((*names-in-scope* (scope-names))) (name-bits root rep)))))
+        (push (format nil "root: live Hora SUBSPACE + DIP-guard repair ~a (+~,1f bits over leaf baseline)"
+                      rep gain)
+              (search-notes *search*))
+        (setf (problem-solution root) rep
+              (problem-winner root) :tabulate
+              (problem-evidence root) gain)
+        rep))))
+
+(defun advance-erlangen-or-plain (root start budget ceil res esort ledger)
+  (when esort
+    (let ((p1 (- (- ceil res (floor budget 4)) (ledger-total ledger))))
+      (when (plusp p1)
+        (let ((hit (advance root p1)))
+          (when hit (return-from advance-erlangen-or-plain hit))))
+      (let ((w (wake-guarded-reserve root start (- budget res) t)))
+        (when w (return-from advance-erlangen-or-plain w)))))
+  (let ((rem1 (- (- ceil res) (ledger-total ledger))))
+    (and (plusp rem1)
+         (or (advance root rem1) (wake-guarded-reserve root start (- budget res))))))
+
+(defun advance-with-live-hora (root start budget ledger)
+  "Anytime staged search + elastic Erlangen primary/reserve pass + live Hora SUBSPACE repair on the
+same resumable ROOT and banks: probes an early Hora reserve after 1/4 of BUDGET, runs the stiff
+S_{Sigma\\{0}}-equivariant primary pass up to ~60% of BUDGET before waking cross-sort ring/index
+candidates in-place for the remaining ~33%, and runs a final Hora reserve near cutoff (IRAE.md §14.7)."
+  (let ((esort (root-erlangen-sort root)))
+    (if (not (and *use-live-hora-repair* *use-hora-residuals* (>= budget 2000000)))
+        (or (and esort (>= budget 100000)
+                 (or (advance root (floor (* 3 budget) 5))
+                     (wake-guarded-reserve root start budget t)))
+            (let ((rem (- (+ start budget) (ledger-total ledger))))
+              (and (plusp rem) (advance root rem)))
+            (wake-guarded-reserve root start budget))
+        (let* ((ceil (+ start budget))
+               (res (min 1200000 (floor budget 15)))
+               (m1-bud (and (>= budget 4000000) (floor budget 4))))
+          (or (and m1-bud (advance root m1-bud))
+              (and m1-bud (not (open-root-lifting-fit-p root))
+                   (try-live-hora-repair-reserve root ledger (+ (ledger-total ledger) (floor res 2))))
+              (advance-erlangen-or-plain root start budget ceil res esort ledger)
+              (try-live-hora-repair-reserve root ledger ceil)
+              (let ((rem2 (- ceil (ledger-total ledger))))
+                (and (plusp rem2)
+                     (or (advance root rem2) (wake-guarded-reserve root start budget)))))))))
+
+(defun lifted-child-cutoff-cand (ep root cur-best)
+  (when (and (>= (problem-depth ep) 2) (eq root (problem-root ep))
+             (problem-held ep) (not (problem-undetermined ep))
+             (> (term-size (held-term ep)) *max-size*)
+             (confirmed-enough-at-cutoff-p ep (problem-held ep)))
+    (multiple-value-bind (r lifted) (lift-approx-to-root ep (held-term ep))
+      (when (and (eq r root) lifted (null (term-holes lifted))
+                 (or (null cur-best) (< (term-size lifted) (term-size cur-best)))
+                 (satisfies-p root lifted))
+        (let ((ev (- (problem-baseline root)
+                     (let ((*names-in-scope* (scope-names))) (name-bits root lifted)))))
+          (when (> ev 4d0) (cons lifted ev)))))))
+
+(defun lift-confirmed-child-fit (root)
+  "When ROOT reaches budget cutoff with no root-level held fit, lift the smallest confirmed non-strict
+held fit along a single-hole construct spine (e.g. nested TABULATE) to ROOT (IRAE.md §14.7)."
+  (when (and (null (problem-solution root)) (null (problem-held root))
+             (not (problem-undetermined root)) (problem-baseline root))
+    (let ((best nil) (best-ev 0d0))
+      (dolist (ep (search-problems *search*))
+        (let ((hit (lifted-child-cutoff-cand ep root best)))
+          (when hit (setf best (car hit) best-ev (cdr hit)))))
+      (when best
+        (push (format nil "root: lifted confirmed child fit ~a at budget cutoff" best)
+              (search-notes *search*))
+        (setf (problem-solution root) best
+              (problem-winner root) :tabulate
+              (problem-evidence root) best-ev)
+        best))))
 
 (defun solve-rows (task rows budget)
   "Search for a program that gives each row's output from its inputs. Returns the program or nil,
 and the root problem. When the budget ends while a partially confirmed non-strict fit is held at
-the root, that term is returned: it fits, and only the search for a smaller one was cut short.
-When Stage 4 scope guards put *LIBRARY* entries to sleep and the primary pass exhausted cleanly,
-wakes sleeping operators in-place on existing banks (§5.3 #3)."
-  (let* ((start (ledger-total (search-ledger *search*)))
+the root (or along a confirmed single-hole TABULATE spine), that term is returned. When Stage 4
+scope guards put *LIBRARY* entries to sleep and the primary pass exhausted cleanly, wakes sleeping
+operators in-place on existing banks (§5.3 #3, §14.7)."
+  (let* ((ledger (search-ledger *search*))
+         (start (ledger-total ledger))
          (root (root-problem task rows))
-         (program (or (advance root budget) (wake-guarded-reserve root start budget))))
+         (program (advance-with-live-hora root start budget ledger)))
     (when (and (null program) (problem-held root)
                (confirmed-enough-at-cutoff-p root (problem-held root)))
       (push (format nil "root: the budget ended before every smaller term than ~a was ruled out" (held-term root))
             (search-notes *search*))
       (finalize root)
       (setf program (problem-solution root)))
+    (when (null program)
+      (setf program (lift-confirmed-child-fit root)))
     (values program root)))
 
 ;;; --- rows the kernel makes up, and the rivals that size cannot choose between (section 5.5) ---
+
+(defun collect-typed-atoms (val tp pools)
+  (case (type-kind tp)
+    (:seq (when (simple-vector-p val)
+            (loop for e across val do (collect-typed-atoms e (second tp) pools))))
+    (:tuple (when (consp val)
+              (mapc (lambda (e sub) (collect-typed-atoms e sub pools)) val (rest tp))))
+    ((:int :bool :gf) (pushnew val (gethash tp pools) :test #'cell=))))
+
+(defun perturb-value-atoms (val tp pools state)
+  "Domain-agnostic leaf-atom perturbation preserving container shape (IRAE.md §14.6)."
+  (case (type-kind tp)
+    (:seq (map 'simple-vector (lambda (e) (perturb-value-atoms e (second tp) pools state)) val))
+    (:tuple (mapcar (lambda (e sub) (perturb-value-atoms e sub pools state)) val (rest tp)))
+    ((:int :bool :gf)
+     (let ((pool (gethash tp pools)))
+       (if (and pool (zerop (random 2 state))) (nth (random (length pool) state) pool) val)))
+    (t val)))
+
+(defun dataset-env-obeys-laws-p (ds-name params io-laws env)
+  (and (every (lambda (v)
+                (let* ((tp (term-type v))
+                       (laws (dataset-input-laws ds-name tp))
+                       (val (cdr (assoc (term-head v) env :test #'eq))))
+                  (or (null laws) (dataset-laws-hold-on-col-p laws tp (vector val)))))
+              params)
+       (or (null io-laws)
+           (let ((lvs (loop for v in params
+                            collect (cons v (vector (cdr (assoc (term-head v) env :test #'eq)))))))
+             (dataset-io-laws-hold-on-leaves-p io-laws params lvs nil)))))
+
+(defun dataset-manifold-probes (ds-name params io-laws count seed)
+  "Sample up to COUNT fresh probe environments from DS-NAME's :DATASET-LAWS witness samples via
+generic leaf-atom perturbation, keeping only environments certified by DS-NAME's conservation laws."
+  (let ((state (sb-ext:seed-random-state seed)) (pools (make-hash-table :test 'equal)) (out '()))
+    (dolist (v params)
+      (let ((samps (dataset-input-samples ds-name (term-type v))))
+        (when samps
+          (loop for s across samps do (collect-typed-atoms s (term-type v) pools)))))
+    (loop repeat (* 2 count) while (< (length out) count)
+          for env = (loop for v in params for tp = (term-type v)
+                          for samps = (dataset-input-samples ds-name tp)
+                          for raw = (if (and samps (plusp (length samps)))
+                                        (perturb-value-atoms (svref samps (random (length samps) state)) tp pools state)
+                                        (made-up-value tp state nil 6))
+                          collect (cons (term-head v) raw))
+          when (dataset-env-obeys-laws-p ds-name params io-laws env) do (push env out))
+    (nreverse out)))
+
+(defun filter-probes-by-dataset-laws (ds-name params rtype raw-envs count)
+  "Restrict synthetic probes to the manifold certified by DS-NAME's :DATASET-LAWS & input-only
+:DATASET-IO-LAWS in KERNEL-INSTANCES, replenishing from law-certified manifold perturbations when
+needed (IRAE.md §14.6-§14.7)."
+  (unless ds-name (return-from filter-probes-by-dataset-laws raw-envs))
+  (let* ((ptypes (mapcar #'term-type params))
+         (io-laws (remove-if-not #'dataset-io-law-input-only-p (dataset-io-laws ds-name ptypes rtype)))
+         (has-laws (or io-laws (some (lambda (tp) (dataset-input-laws ds-name tp)) ptypes))))
+    (unless has-laws (return-from filter-probes-by-dataset-laws raw-envs))
+    (let* ((kept (remove-if-not (lambda (env) (dataset-env-obeys-laws-p ds-name params io-laws env)) raw-envs))
+           (need (max 0 (- count (length kept))))
+           (extra (if (plusp need) (dataset-manifold-probes ds-name params io-laws need 20261501) '())))
+      (or (append kept extra) raw-envs))))
 
 (defun task-probe-rows (task count)
   "Construct COUNT interventional probe environments for TASK via DESIGN-EXPERIMENT-SPACE, combining
@@ -105,7 +271,8 @@ wakes sleeping operators in-place on existing banks (§5.3 #3)."
                                                                                :mode :vary-one :like like
                                                                                :vary-index k :fixed-env anchor
                                                                                :seed (+ 20261300 (* 17 k)))))))))
-    (append dom-rows vary-rows)))
+    (filter-probes-by-dataset-laws (task-dataset task) params (task-returns task)
+                                   (append dom-rows vary-rows) count)))
 
 (defun collect-single-substitutions (program term seen-box variants-box)
   (unless (member term (car seen-box))
@@ -292,14 +459,57 @@ maximally separating probe witness X*, logging every query to :TRIALS (§7.2 #8)
           when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows))))) rows)
             collect v)))
 
+(defun task-erlangen-const-binding (task rows)
+  "When TASK belongs to an attested S_{Sigma\\{0}}-categorical dataset in KERNEL-INSTANCES, return
+(PALETTE-VEC CAT-COST ACTIVE-LATE-VEC) pricing all dataset-palette symbols by log2(|Sigma|) and
+selecting up to 2 cross-row output-supported symbols for forward BANK-LATE-LEAVES."
+  (let* ((ds (and *use-erlangen-sorts* rows (task-dataset task)))
+         (rtype (task-returns task))
+         (ptypes (mapcar #'term-type (task-params task)))
+         (esort (and ds (or (dataset-categorical-sort ds rtype)
+                            (loop for tp in ptypes for s = (dataset-categorical-sort ds tp)
+                                  when s return s)))))
+    (when esort
+      (let ((pal (getf esort :palette)) (cost (getf esort :cat-cost))
+            (min-r (min 2 (length rows)))
+            (diff-cnt (make-hash-table :test 'eql))
+            (out-cnt (make-hash-table :test 'eql)))
+        (dolist (row rows)
+          (let ((ro (make-hash-table :test 'eql)) (ri (make-hash-table :test 'eql)))
+            (when (or (seq-int-carrier-p rtype) (eq :int rtype))
+              (collect-seq-int-atoms (cdr row) rtype ro))
+            (loop for x in (car row) for tp in ptypes
+                  when (seq-int-carrier-p tp) do (collect-seq-int-atoms x tp ri))
+            (maphash (lambda (c v)
+                       (declare (ignore v))
+                       (incf (gethash c out-cnt 0))
+                       (unless (gethash c ri) (incf (gethash c diff-cnt 0))))
+                     ro)))
+        (let* ((cands (loop for c across pal
+                            when (and (not (<= -1 c 1)) (>= (gethash c out-cnt 0) min-r))
+                              collect c))
+               (ranked (sort cands
+                             (lambda (a b)
+                               (let ((da (gethash a diff-cnt 0)) (db (gethash b diff-cnt 0))
+                                     (oa (gethash a out-cnt 0)) (ob (gethash b out-cnt 0)))
+                                 (cond ((/= da db) (> da db))
+                                       ((/= oa ob) (> oa ob))
+                                       (t (< a b)))))))
+               (kept (subseq ranked 0 (min 2 (length ranked)))))
+          (list pal cost (coerce kept 'simple-vector)))))))
+
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy
                              oracle (max-oracle-queries 4))
   "Solve TASK. Returns an OUTCOME. With HOLD-BACK the search is also repeated with each row left
 out in turn. When the program found without a row does not predict that row, the rows do not
 determine the answer: the outcome is :UNDERDETERMINED, with a note for each such row. With NOISY,
 bounded-exception Kraft MDL may also replace an overfitted exact fit when it compresses better.
-With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMENT queries (§7.2 #8)."
+With ORACLE, tying rivals trigger up to MAX-ORACLE-QUERIES metered RUN-EXPERIMENT queries (§7.2 #8).
+SOLVE-TASK reads already-consolidated :DATASET-LAWS / :DATASET-IO-LAWS from KERNEL-INSTANCES when
+present, and never mutates cross-task dataset state so cold and sharded searches remain 100%
+task-order invariant (§14.7)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
+         (*categorical-const-cost* (task-erlangen-const-binding task rows))
          (*task-problem-memo* (and (member *use-problem-memo* '(:task :frozen)) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))
@@ -371,13 +581,14 @@ function out of *LIBRARY* also takes out the solver that inverts it."
        (loop for tm in (cons (solver-reading solver) (solver-statement solver))
              always (or (not (term-p tm)) (term-in-scope-p tm)))))
 
-(defun read-task (name params returns rows)
+(defun read-task (name params returns rows &key dataset)
   "A task from plain data: PARAMS is a list of (name type), ROWS a list of ((input ...) output)."
   (let* ((types (mapcar (lambda (p) (read-type (second p))) params))
          (returns (read-type returns)))
     (make-task :name name
                :params (mapcar (lambda (p type) (var (first p) type)) params types)
                :returns returns
+               :dataset dataset
                :rows (loop for (inputs output) in rows
                            collect (cons (mapcar #'read-value inputs types)
                                          (read-value output returns))))))

@@ -10,7 +10,7 @@
 ;;;      (WL-REFINE and FIND-SPACE-MAP in store.lisp, honoring Risk 11's backtrack cap).
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 ;;; --- Clause 1: Selective specs without a hand-written aligner ---

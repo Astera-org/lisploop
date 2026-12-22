@@ -11,7 +11,7 @@
 
 (defparameter cl-user::*arc2d-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 (defun aopt (key &optional default)
@@ -96,9 +96,11 @@
                      (setf (gethash chain tbl) id)))))
            (mk-root (form)
              (let* ((tk (read-task (getf form :name) (getf form :params)
-                                   (getf form :returns) (getf form :rows)))
+                                   (getf form :returns) (getf form :rows)
+                                   :dataset 'arc2d))
                     (rws (task-rows tk)))
                (%make-problem :space (make-space (length rws) :name (task-name tk))
+                              :dataset 'arc2d
                               :leaves (loop for v in (task-params tk) for k from 0
                                             collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rws)))
                               :type (task-returns tk)
@@ -145,6 +147,7 @@
 
 (defun arc-setup-lib (lib-mode snap-path)
   (clear-reflection)
+  (clear-dataset-instances *kernel*)
   (setf *solvers* (integer-solvers))
   (cond
     ((string= lib-mode "none")
@@ -155,13 +158,16 @@
     ((string= lib-mode "snap")
      (let ((snap (first (read-forms snap-path))))
        (setf *library* '())
+       (dolist (inf (getf snap :dataset-instances))
+         (load-store-instance inf))
        (dolist (kv (getf snap :policy))
          (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
        (dolist (spec (getf snap :entries))
          (define-entry (make-entry :name (getf spec :name) :params (getf spec :params)
                                    :returns (getf spec :returns) :program (getf spec :program)
                                    :origin (getf spec :origin) :evidence (getf spec :evidence)
-                                   :note (or (getf spec :note) :reflected) :guard (getf spec :guard))))
+                                   :note (or (getf spec :note) :reflected)
+                                   :dataset (getf spec :dataset) :guard (getf spec :guard))))
        (setf *use-hof-routes* t *use-scope-guards* t
              *use-route-policy* t *use-scope-order* t)))))
 
@@ -205,7 +211,8 @@
                      (when (= s-idx (mod k s-cnt))
                        (reset-task-isolation)
                        (let* ((task (read-task (getf form :name) (getf form :params)
-                                               (getf form :returns) (getf form :rows)))
+                                               (getf form :returns) (getf form :rows)
+                                               :dataset 'arc2d))
                               (types (mapcar #'term-type (task-params task)))
                               (held (loop for (inputs output) in (getf form :held-out)
                                           collect (cons (mapcar #'read-value inputs types)
@@ -238,33 +245,28 @@
                          (terpri out)
                          (finish-output out)))))))))
 
-(defun arc-spawn-shards (label jobs workdir extra-args)
-  (let* ((script (sb-ext:native-namestring cl-user::*arc2d-script*))
-         (procs
-           (loop for i below jobs
-                 for part = (format nil "~a/~a-p~d.sexp" workdir label i)
-                 for log  = (format nil "~a/~a-p~d.log" workdir label i)
-                 collect (sb-ext:run-program
-                          sb-ext:*runtime-pathname*
-                          (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                        "--noinform" "--dynamic-space-size" "4500"
-                                        "--script" script "worker=1"
-                                        (format nil "shard=~d/~d" i jobs)
-                                        (format nil "out=~a" part))
-                                  extra-args)
-                          :wait nil :error :output :if-output-exists :supersede :output log))))
-    (mapc #'sb-ext:process-wait procs)
-    (loop for pr in procs for i from 0
-          unless (eql 0 (sb-ext:process-exit-code pr))
-            do (format t "ERROR in ~a shard ~d~%" label i) (sb-ext:exit :code 2))
-    (let ((log0 (format nil "~a/~a-p0.log" workdir label)))
-      (when (probe-file log0)
-        (with-open-file (in log0)
-          (loop for ln = (read-line in nil nil) while ln
-                when (and (>= (length ln) 8) (string= "[CATALOG" ln :end2 8))
-                  do (format t "  ~a~%" ln)))))
-    (sort (loop for i below jobs append (read-forms (format nil "~a/~a-p~d.sexp" workdir label i)))
-          #'< :key (lambda (r) (getf r :idx)))))
+(defun arc-make-cmd-specs (label shards workdir extra-args)
+  "Build RUN-WORKER-POOL command specs for SHARDS shards of LABEL."
+  (loop for i below shards
+        for part = (format nil "~a/~a-p~d.sexp" workdir label i)
+        for log  = (format nil "~a/~a-p~d.log" workdir label i)
+        collect (list (format nil "~a/~d" label i)
+                      (append (list "worker=1"
+                                    (format nil "shard=~d/~d" i shards)
+                                    (format nil "out=~a" part))
+                              extra-args)
+                      log)))
+
+(defun arc-collect-shards (label shards workdir)
+  "Collect completed shard outputs and print any [CATALOG ...] line for LABEL."
+  (let ((log0 (format nil "~a/~a-p0.log" workdir label)))
+    (when (probe-file log0)
+      (with-open-file (in log0)
+        (loop for ln = (read-line in nil nil) while ln
+              when (and (>= (length ln) 8) (string= "[CATALOG" ln :end2 8))
+                do (format t "  ~a~%" ln)))))
+  (sort (loop for i below shards append (read-forms (format nil "~a/~a-p~d.sexp" workdir label i)))
+        #'< :key (lambda (r) (getf r :idx))))
 
 (if (string= (aopt "worker") "1")
     (arc-run-worker)
@@ -284,97 +286,97 @@
            (progn
              (format t "=== 2D ARC-AGI-1 Spatial Dihedral Benchmark (~d tasks, every=~d, budget=~:d, jobs=~d) ===~%"
                      (floor (length forms) every) every budget jobs)
-             (let ((r-cn (arc-spawn-shards "cold-nosym" jobs workdir
-                                           (list (format nil "tasks=~a" tasks-path)
-                                                 (format nil "every=~d" every)
-                                                 (format nil "budget=~d" budget)
-                                                 "lib-mode=none" "sym=0")))
-                   (r-cs (arc-spawn-shards "cold-sym" jobs workdir
-                                           (list (format nil "tasks=~a" tasks-path)
-                                                 (format nil "every=~d" every)
-                                                 (format nil "budget=~d" budget)
-                                                 "lib-mode=none" "sym=1" "capture=1"))))
-               (push (list "cold-nosym" r-cn 0) arms)
-               (push (list "cold-sym" r-cs 0) arms)
-               ;; Build 5 non-circular reflection snapshots from cold-sym records
-               (let ((tot-lcells 0) (snaps '()))
-                 (dotimes (f 5)
-                   (let* ((train (loop for r in r-cs
-                                       for pos = (floor (getf r :idx) every)
-                                       unless (= (mod pos 5) f) collect r))
-                          (merged (arc-merge-records train forms-by-idx))
-                          (sfile (format nil "~a/fold-~d.snap.sexp" workdir f))
-                          (*kernel* (fresh-kernel))
-                          (*library* '()))
-                     (multiple-value-bind (entries hofs pol lcells)
-                         (reflect-record merged :min-tasks 2 :synthesize-guards t :install t :clear t)
-                       (declare (ignore hofs))
-                       (incf tot-lcells lcells)
-                       (let ((al '()))
-                         (maphash (lambda (k v) (push (cons k v) al)) pol)
-                         (with-open-file (out sfile :direction :output :if-exists :supersede)
-                           (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
-                             (prin1 (list :learn-cells lcells
-                                          :entries (mapcar (lambda (e)
-                                                             (list :name (entry-name e) :params (entry-params e)
-                                                                   :returns (entry-returns e) :program (entry-program e)
-                                                                   :origin (entry-origin e) :evidence (entry-evidence e)
-                                                                   :note (entry-note e) :guard (entry-guard e)))
-                                                           entries)
-                                          :policy al)
-                                    out)
-                             (terpri out))))
-                       (format t "  [Fold ~d] reflected ~d entries (~:d learn cells)~%" f (length entries) lcells)
-                       (push (cons f sfile) snaps))))
-                 ;; Evaluate all 5 folds x 2 arms (scaled to JOBS instead of hardcoded 30 workers)
-                 (let ((script (sb-ext:native-namestring cl-user::*arc2d-script*))
-                       (fshards (max 1 (floor jobs 10)))
-                       (procs '())
-                       (nosym-parts '())
-                       (sym-parts '()))
-                   (dolist (pair (nreverse snaps))
-                     (let ((f (car pair)) (sfile (cdr pair)))
-                       (dolist (sym-val '("0" "1"))
-                         (dotimes (s fshards)
-                           (let ((part (format nil "~a/ref-s~a-f~d-p~d.sexp" workdir sym-val f s))
-                                 (log  (format nil "~a/ref-s~a-f~d-p~d.log" workdir sym-val f s)))
-                             (if (string= sym-val "0") (push part nosym-parts) (push part sym-parts))
-                             (push (sb-ext:run-program
-                                    sb-ext:*runtime-pathname*
-                                    (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                          "--noinform" "--dynamic-space-size" "4500"
-                                          "--script" script "worker=1"
-                                          (format nil "tasks=~a" tasks-path)
-                                          (format nil "every=~d" every)
-                                          (format nil "budget=~d" budget)
-                                          "fold-mod=5" (format nil "fold-rem=~d" f)
-                                          (format nil "shard=~d/~d" s fshards)
-                                          "lib-mode=snap" (format nil "snap=~a" sfile)
-                                          (format nil "sym=~a" sym-val)
-                                          (format nil "out=~a" part))
-                                    :wait nil :error :output :if-output-exists :supersede :output log)
-                                   procs))))))
-                   (mapc #'sb-ext:process-wait procs)
-                   (dolist (pr procs)
-                     (unless (eql 0 (sb-ext:process-exit-code pr))
-                       (format t "ERROR in reflected fold worker~%") (sb-ext:exit :code 2)))
-                   (let ((r-rn (loop for p in nosym-parts append (read-forms p)))
-                         (r-rs (loop for p in sym-parts append (read-forms p))))
-                     (push (list "reflected-nosym" (sort r-rn #'< :key (lambda (r) (getf r :idx))) tot-lcells) arms)
-                     (push (list "reflected-sym"   (sort r-rs #'< :key (lambda (r) (getf r :idx))) tot-lcells) arms)))))
-             ;; Also evaluate elementary 8-op D4 spatial library: d4lib-nosym vs d4lib-sym
-             (let ((r-dn (arc-spawn-shards "d4lib-nosym" jobs workdir
-                                           (list (format nil "tasks=~a" tasks-path)
-                                                 (format nil "every=~d" every)
-                                                 (format nil "budget=~d" budget)
-                                                 "lib-mode=d4lib" "sym=0")))
-                   (r-ds (arc-spawn-shards "d4lib-sym" jobs workdir
-                                           (list (format nil "tasks=~a" tasks-path)
-                                                 (format nil "every=~d" every)
-                                                 (format nil "budget=~d" budget)
-                                                 "lib-mode=d4lib" "sym=1"))))
-               (push (list "d4lib-nosym" r-dn 0) arms)
-               (push (list "d4lib-sym"   r-ds 0) arms))
+             ;; Pool all 4 independent arms (cold-nosym, cold-sym, d4lib-nosym, d4lib-sym) together
+             ;; via the shared jobserver-aware worker pool.
+             (let* ((base-args (list (format nil "tasks=~a" tasks-path)
+                                     (format nil "every=~d" every)
+                                     (format nil "budget=~d" budget)))
+                    (shards (max 1 (min (max 1 (floor (length forms) every)) jobs)))
+                    (indep-cmds
+                      (append (arc-make-cmd-specs "cold-nosym" shards workdir
+                                                  (append base-args '("lib-mode=none" "sym=0")))
+                              (arc-make-cmd-specs "cold-sym" shards workdir
+                                                  (append base-args '("lib-mode=none" "sym=1" "capture=1")))
+                              (arc-make-cmd-specs "d4lib-nosym" shards workdir
+                                                  (append base-args '("lib-mode=d4lib" "sym=0")))
+                              (arc-make-cmd-specs "d4lib-sym" shards workdir
+                                                  (append base-args '("lib-mode=d4lib" "sym=1"))))))
+               (run-worker-pool cl-user::*arc2d-script* indep-cmds jobs
+                                :dynamic-space-size 4500 :tag "arc2d")
+               (let ((r-cn (arc-collect-shards "cold-nosym" shards workdir))
+                     (r-cs (arc-collect-shards "cold-sym" shards workdir))
+                     (r-dn (arc-collect-shards "d4lib-nosym" shards workdir))
+                     (r-ds (arc-collect-shards "d4lib-sym" shards workdir)))
+                 (push (list "cold-nosym" r-cn 0) arms)
+                 (push (list "cold-sym" r-cs 0) arms)
+                 ;; Build 5 non-circular reflection snapshots from cold-sym records
+                 (let ((tot-lcells 0) (snaps '()))
+                   (dotimes (f 5)
+                     (let* ((train (loop for r in r-cs
+                                         for pos = (floor (getf r :idx) every)
+                                         unless (= (mod pos 5) f) collect r))
+                            (merged (arc-merge-records train forms-by-idx))
+                            (sfile (format nil "~a/fold-~d.snap.sexp" workdir f))
+                            (*kernel* (fresh-kernel))
+                            (*library* '()))
+                       (multiple-value-bind (entries hofs pol lcells)
+                           (reflect-record merged :min-tasks 2 :synthesize-guards t :install t :clear t)
+                         (declare (ignore hofs))
+                         (incf tot-lcells lcells)
+                         (let ((al '()))
+                           (maphash (lambda (k v) (push (cons k v) al)) pol)
+                           (with-open-file (out sfile :direction :output :if-exists :supersede)
+                             (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+                               (prin1 (list :learn-cells lcells
+                                            :entries (mapcar (lambda (e)
+                                                               (list :name (entry-name e) :params (entry-params e)
+                                                                     :returns (entry-returns e) :program (entry-program e)
+                                                                     :origin (entry-origin e) :evidence (entry-evidence e)
+                                                                     :note (entry-note e) :dataset (entry-dataset e)
+                                                                     :guard (entry-guard e)))
+                                                             entries)
+                                            :dataset-instances
+                                            (mapcar #'instance->store-form
+                                                    (remove-if-not (lambda (r)
+                                                                     (member (instance-row-trait r)
+                                                                             '(:dataset-laws :dataset-io-laws) :test #'eq))
+                                                                   (collect-store-instances *kernel*)))
+                                            :policy al)
+                                      out)
+                               (terpri out))))
+                         (format t "  [Fold ~d] reflected ~d entries (~:d learn cells)~%" f (length entries) lcells)
+                         (finish-output)
+                         (push (cons f sfile) snaps))))
+                   ;; Evaluate all 5 folds x 2 arms through the shared jobserver-aware pool
+                   (let ((fshards (max 2 (floor jobs 5)))
+                         (ref-cmds '())
+                         (nosym-parts '())
+                         (sym-parts '()))
+                     (dolist (pair (nreverse snaps))
+                       (let ((f (car pair)) (sfile (cdr pair)))
+                         (dolist (sym-val '("0" "1"))
+                           (dotimes (s fshards)
+                             (let ((part (format nil "~a/ref-s~a-f~d-p~d.sexp" workdir sym-val f s))
+                                   (log  (format nil "~a/ref-s~a-f~d-p~d.log" workdir sym-val f s)))
+                               (if (string= sym-val "0") (push part nosym-parts) (push part sym-parts))
+                               (push (list (format nil "ref-s~a-f~d/~d" sym-val f s)
+                                           (append (list "worker=1")
+                                                   base-args
+                                                   (list "fold-mod=5" (format nil "fold-rem=~d" f)
+                                                         (format nil "shard=~d/~d" s fshards)
+                                                         "lib-mode=snap" (format nil "snap=~a" sfile)
+                                                         (format nil "sym=~a" sym-val)
+                                                         (format nil "out=~a" part)))
+                                           log)
+                                     ref-cmds))))))
+                     (run-worker-pool cl-user::*arc2d-script* (nreverse ref-cmds) jobs
+                                      :dynamic-space-size 4500 :tag "arc2d")
+                     (let ((r-rn (loop for p in nosym-parts append (read-forms p)))
+                           (r-rs (loop for p in sym-parts append (read-forms p))))
+                       (push (list "reflected-nosym" (sort r-rn #'< :key (lambda (r) (getf r :idx))) tot-lcells) arms)
+                       (push (list "reflected-sym"   (sort r-rs #'< :key (lambda (r) (getf r :idx))) tot-lcells) arms))))
+                 (push (list "d4lib-nosym" r-dn 0) arms)
+                 (push (list "d4lib-sym"   r-ds 0) arms)))
              (setf arms (nreverse arms))
              (format t "~%==========================================================================================================~%")
              (format t "2D ARC-AGI-1 SPATIAL DIHEDRAL RESULTS (~d real tasks, 100%% exact held-out test grid match)~%"

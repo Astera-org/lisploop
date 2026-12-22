@@ -35,7 +35,7 @@
 
 (defparameter cl-user::*x7-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 ;;; --- CLI options & file paths ---
@@ -224,12 +224,18 @@ WINNER, per-problem SPENT, (:AGGREGATE F) / :PROJECTED construct tags, and :STEP
                *none*)))
         (t *none*)))
 
+(defun x7-form-dataset (form)
+  (or (getf form :dataset) (getf form :mp-domain)))
+
 (defun x7-form-root-problem (form)
-  "Construct a side-effect-free root PROBLEM struct from FORM's given rows (zero held-out access)."
+  "Construct a side-effect-free root PROBLEM struct from FORM's given rows (zero held-out access),
+attaching FORM's opaque coincidence :DATASET / :MP-DOMAIN key."
   (let* ((tk (read-task (getf form :name) (getf form :params)
-                        (getf form :returns) (getf form :rows)))
+                        (getf form :returns) (getf form :rows)
+                        :dataset (x7-form-dataset form)))
          (rows (task-rows tk)))
     (%make-problem :space (make-space (length rows) :name (task-name tk))
+                   :dataset (task-dataset tk)
                    :leaves (loop for v in (task-params tk) for k from 0
                                  collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rows)))
                    :type (task-returns tk)
@@ -287,7 +293,8 @@ RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3 scope-guard synthesis."
 (defun x7-serialize-entry (e)
   (list :name (entry-name e) :params (entry-params e) :returns (entry-returns e)
         :program (entry-program e) :origin (entry-origin e)
-        :evidence (entry-evidence e) :note (entry-note e) :guard (entry-guard e)))
+        :evidence (entry-evidence e) :note (entry-note e)
+        :dataset (entry-dataset e) :guard (entry-guard e)))
 
 (defun x7-placebo-entry-specs ()
   "Unlearned domain-agnostic placeholder *LIBRARY* entries (§4.1 & §4.4 placebo control;
@@ -298,6 +305,11 @@ docs/x7_audit.md §§2.2, 9.3)."
               :program '(tabulate (length $0) (lambda (v0) (+ (at $0 v0) (+ $1 97))))
               :origin :found :note :reflected)))
 
+(defun x7-dataset-instance-forms ()
+  (mapcar #'instance->store-form
+          (remove-if-not (lambda (r) (member (instance-row-trait r) '(:dataset-laws :dataset-io-laws) :test #'eq))
+                         (collect-store-instances *kernel*))))
+
 (defun x7-write-snapshot (path entries policy learn-cells &optional train-memo)
   (with-open-file (out path :direction :output :if-exists :supersede)
     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
@@ -305,24 +317,29 @@ docs/x7_audit.md §§2.2, 9.3)."
                    :entries (mapcar (lambda (e) (if (entry-p e) (x7-serialize-entry e) e)) entries)
                    :laws (mapcar #'law->store-form (collect-store-reflect-laws *kernel*))
                    :policy (x7-ht->alist policy)
+                   :dataset-instances (x7-dataset-instance-forms)
                    :train-memo train-memo)
              out)
       (terpri out))))
 
 (defun x7-load-snapshot (path)
   "Reset reflection tables and install serialized *LIBRARY* entries (compiled forward + AST backward
-+ compiled Stage 3 scope guard), persisted X6 reflection laws, and route-policy counts from PATH."
++ compiled Stage 3 scope guard), persisted X6 reflection laws, :INSTANCES dataset laws, and route-policy counts from PATH."
   (clear-reflection)
+  (clear-dataset-instances *kernel*)
   (when (and path (plusp (length path)) (probe-file path))
     (let ((snap (first (read-forms path)))
           (loaded '()))
+      (dolist (inf (getf snap :dataset-instances))
+        (load-store-instance inf))
       (dolist (kv (getf snap :policy))
         (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
       (dolist (spec (getf snap :entries))
         (let ((e (make-entry :name (getf spec :name) :params (getf spec :params)
                              :returns (getf spec :returns) :program (getf spec :program)
                              :origin (getf spec :origin) :evidence (getf spec :evidence)
-                             :note (or (getf spec :note) :reflected) :guard (getf spec :guard))))
+                             :note (or (getf spec :note) :reflected)
+                             :dataset (getf spec :dataset) :guard (getf spec :guard))))
           (define-entry e)
           (push e loaded)))
       (dolist (lf (getf snap :laws))
@@ -342,7 +359,8 @@ given rows (zero held-out access), charging exact canonicalization cells to LEDG
           (let ((form (and psexp (< idx (length forms)) (nth idx forms))))
             (when form
               (let* ((task (read-task (getf form :name) (getf form :params)
-                                      (getf form :returns) (getf form :rows)))
+                                      (getf form :returns) (getf form :rows)
+                                      :dataset (x7-form-dataset form)))
                      (rows (task-rows task))
                      (*search* (make-search-state :ledger ledger
                                                   :alternates (make-hash-table :test 'eq)))
@@ -474,7 +492,8 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
             (entry-guard-fn e) (if admit-p nil (constantly nil))))))
 
 (defun x7-solve-one (idx form budget &key capture-record (score-held-out t))
-  (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)))
+  (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)
+                          :dataset (x7-form-dataset form)))
          (types (mapcar #'term-type (task-params task)))
          (held (when score-held-out
                  (loop for (inputs output) in (getf form :held-out)
@@ -648,91 +667,11 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
                           out)
                    (terpri out)))))))))))
 
-;;; --- Parallel process pool (participates in GNU Make 4.4+ FIFO jobserver when active) ---
-
-(eval-when (:compile-toplevel :load-toplevel :execute)
-  (require :sb-posix))
-
-(defun x7-jobserver-fifo ()
-  (let* ((mf (sb-ext:posix-getenv "MAKEFLAGS"))
-         (key "--jobserver-auth=fifo:")
-         (pos (and mf (search key mf))))
-    (when pos
-      (let* ((start (+ pos (length key)))
-             (end (or (position #\Space mf :start start) (length mf)))
-             (path (subseq mf start end)))
-        (and (plusp (length path)) (probe-file path) path)))))
+;;; --- Parallel process pool (delegates to shared RUN-WORKER-POOL in gates/common.lisp) ---
 
 (defun x7-run-pool (cmd-specs max-jobs)
-  "Run CMD-SPECS = ((LABEL ARGS LOG-PATH) ...) with at most MAX-JOBS concurrent SBCL workers.
-When invoked under `make -j` (--jobserver-auth=fifo:PATH), acquires tokens for extra workers from
-Make's jobserver FIFO and releases each token immediately as the queue drains, avoiding cross-suite
-oversubscription while freeing cores for sibling targets instead of stalling on a straggler."
-  (when (null cmd-specs) (return-from x7-run-pool nil))
-  (let* ((pending (copy-list cmd-specs))
-         (running '())
-         (fifo (and (> max-jobs 1) (x7-jobserver-fifo)))
-         (js-rfd (and fifo (ignore-errors (sb-posix:open fifo (logior sb-posix:o-rdonly sb-posix:o-nonblock)))))
-         (js-wfd (and js-rfd (ignore-errors (sb-posix:open fifo sb-posix:o-wronly))))
-         (held-tokens '()))
-    (when (and js-rfd (not js-wfd))
-      (ignore-errors (sb-posix:close js-rfd))
-      (setf js-rfd nil))
-    (labels ((acquire-slot-p ()
-               (cond ((null running) :implicit)
-                     ((not js-rfd) :standalone)
-                     (t (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
-                          (sb-sys:without-gcing
-                            (when (eql 1 (sb-unix:unix-read js-rfd (sb-sys:vector-sap buf) 1))
-                              (push (aref buf 0) held-tokens)
-                              :token))))))
-             (release-token ()
-               (when (and js-wfd held-tokens)
-                 (let ((buf (make-array 1 :element-type '(unsigned-byte 8))))
-                   (setf (aref buf 0) (pop held-tokens))
-                   (sb-sys:without-gcing
-                     (loop until (eql 1 (sb-unix:unix-write js-wfd (sb-sys:vector-sap buf) 0 1)))))))
-             (launch-next (slot-kind)
-               (destructuring-bind (label args log-path) (pop pending)
-                 (ensure-directories-exist log-path)
-                 (let ((proc (sb-ext:run-program
-                              sb-ext:*runtime-pathname*
-                              (append (list "--core" (sb-ext:native-namestring sb-ext:*core-pathname*)
-                                            "--noinform" "--dynamic-space-size" "6000"
-                                            "--script" (sb-ext:native-namestring cl-user::*x7-script*))
-                                      args)
-                              :wait nil :error :output :if-output-exists :supersede
-                              :output log-path)))
-                   (push (list proc label log-path (eq slot-kind :token)) running))))
-             (reap-finished ()
-               (let ((still '()))
-                 (dolist (item running)
-                   (destructuring-bind (proc label log-path has-tok) item
-                     (if (sb-ext:process-alive-p proc)
-                         (push item still)
-                         (progn
-                           (when has-tok (release-token))
-                           (unless (eql 0 (sb-ext:process-exit-code proc))
-                             (format t "~&X7 worker ~a failed (exit ~a); log at ~a~%"
-                                     label (sb-ext:process-exit-code proc) log-path)
-                             (when (probe-file log-path)
-                               (with-open-file (in log-path)
-                                 (loop repeat 20 for line = (read-line in nil nil) while line
-                                       do (format t "  ~a~%" line))))
-                             (loop while held-tokens do (release-token))
-                             (sb-ext:exit :code 2))))))
-                 (setf running still))))
-      (unwind-protect
-           (loop while (or pending running)
-                 do (loop while (and pending (< (length running) max-jobs))
-                          for slot = (acquire-slot-p)
-                          while slot
-                          do (launch-next slot))
-                    (reap-finished)
-                    (when running (sleep 0.03)))
-        (loop while held-tokens do (release-token))
-        (when js-rfd (ignore-errors (sb-posix:close js-rfd)))
-        (when js-wfd (ignore-errors (sb-posix:close js-wfd)))))))
+  "Run CMD-SPECS = ((LABEL ARGS LOG-PATH) ...) with up to MAX-JOBS workers via RUN-WORKER-POOL."
+  (run-worker-pool cl-user::*x7-script* cmd-specs max-jobs :dynamic-space-size 6000 :tag "X7"))
 
 ;;; --- 1D-ARC sibling-family generality & cross-domain Stage 3 guard diagnostics ---
 

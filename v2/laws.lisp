@@ -511,3 +511,512 @@ fusion, total identities, and AC / dyadic signed-sum normal forms (IRAE.md §11.
       (multiple-value-bind (sp leaves) (rows->experiment-space vars environments :defined-exp)
         (loop for env in environments for v across (run-experiment term sp leaves :fuel fuel :ledger ledger)
               when (status-p v) return (values env v))))))
+
+;;; --- Unsupervised relational dataset conservation law discovery via :PROBLEMS & :INSTANCES ---
+;;;     (docs/information_routing_and_experimentation.md §14.6-§14.7, Appendix A.2)
+;;;
+;;; Reading opaque (:ROW :DATASETS) coincidence groups directly from DERIVATION's :PROBLEMS space
+;;; (or a list of tasks/roots), the kernel discovers BOTH:
+;;;   1. Separated input-manifold conservation laws (:DATASET-LAWS in KERNEL-INSTANCES, keyed by
+;;;      (DS-NAME . TYPE)), validated across 100% of observed input values (zero sample-cap blind
+;;;      spot) and pruned against unconstrained DESIGN-EXPERIMENT-SPACE via REFUTE-MASK subsumption;
+;;;   2. Cross-task paired (X0..XK, WANTED) & multi-input conservation laws (:DATASET-IO-LAWS in
+;;;      KERNEL-INSTANCES, keyed by (DS-NAME . (:IO PTYPES RTYPE))), including conserved numeric
+;;;      constants Q(X, Y) = c_0 spanning tasks in a dataset — attested via ATTEST (:TESTED).
+
+(declaim (notinline record-p record-roots problem-p problem-dataset problem-leaves
+                    problem-target problem-type problem-solution
+                    task-p task-dataset task-params task-returns task-rows)
+         (ftype function record-p derivation hole-fill-term record-roots problem-p problem-dataset
+                problem-leaves problem-target problem-type problem-solution
+                task-p task-dataset task-params task-returns task-rows))
+
+(defun dataset-input-laws (ds-name tp)
+  "Return the attested ((LEVEL . LAW) ...) list for (DS-NAME, TP) from KERNEL-INSTANCES, or NIL."
+  (let ((row (and ds-name (lookup-instance :dataset-laws ds-name tp))))
+    (and row (getf (instance-row-data row) :laws))))
+
+(defun dataset-input-samples (ds-name tp)
+  "Return the spread witness sample vector for (DS-NAME, TP) from KERNEL-INSTANCES, or NIL."
+  (let ((row (and ds-name (lookup-instance :dataset-laws ds-name tp))))
+    (and row (getf (instance-row-data row) :samples))))
+
+(defun dataset-categorical-sort (ds-name tp)
+  "Return the attested Erlangen S_{Sigma\\{0}}-categorical sort plist (:CATEGORICAL T :PALETTE
+:CAT-COST :EQUIV-SHARE) for (DS-NAME, TP) from KERNEL-INSTANCES, or NIL (IRAE.md §14.7)."
+  (let* ((row (and ds-name (lookup-instance :dataset-laws ds-name tp)))
+         (data (and row (instance-row-data row))))
+    (and (getf data :categorical) data)))
+
+(defun dataset-io-laws (ds-name ptypes rtype)
+  "Return the attested cross-task I/O & multi-input LAW list for (DS-NAME, PTYPES -> RTYPE)."
+  (let ((row (and ds-name (lookup-instance :dataset-io-laws ds-name (list :io ptypes rtype)))))
+    (and row (getf (instance-row-data row) :laws))))
+
+(defun clear-dataset-instances (&optional (kernel *kernel*))
+  "Remove :DATASET-LAWS and :DATASET-IO-LAWS rows from KERNEL-INSTANCES."
+  (let ((dead '()))
+    (maphash (lambda (k v)
+               (declare (ignore v))
+               (when (and (consp k) (member (first k) '(:dataset-laws :dataset-io-laws) :test #'eq))
+                 (push k dead)))
+             (kernel-instances kernel))
+    (dolist (k dead) (remhash k (kernel-instances kernel)))))
+
+(defun explode-seq-col (sp col)
+  (multiple-value-bind (csp home idx) (explode sp (map 'simple-vector #'length col))
+    (let ((re (reindex home col)))
+      (values csp home idx re (element-column re idx)))))
+
+(defun dataset-law-holds-on-space-p (law sp leaves)
+  (let ((a (term-column (law-lhs law) sp leaves))
+        (b (term-column (law-rhs law) sp leaves)))
+    (dotimes (r (space-n sp) t)
+      (when (or (status-p (svref a r)) (status-p (svref b r))
+                (not (cell= (svref a r) (svref b r))))
+        (return nil)))))
+
+(defun dataset-law-refute-mask (law sp leaves)
+  (let ((a (term-column (law-lhs law) sp leaves))
+        (b (term-column (law-rhs law) sp leaves))
+        (mask 0))
+    (dotimes (r (space-n sp) mask)
+      (when (or (status-p (svref a r)) (status-p (svref b r))
+                (not (cell= (svref a r) (svref b r))))
+        (setf mask (logior mask (ash 1 r)))))))
+
+(defun laws-for-level (entries level)
+  (loop for (lv . l) in entries when (eq lv level) collect l))
+
+(defun dataset-laws-hold-on-level-p (entries level sp leaves)
+  (every (lambda (l) (dataset-law-holds-on-space-p l sp leaves))
+         (laws-for-level entries level)))
+
+(defun dataset-exploded-laws-hold-p (entries tp sp0 col)
+  (multiple-value-bind (csp1 h1 idx1 x1 el1) (explode-seq-col sp0 col)
+    (declare (ignore h1))
+    (when (zerop (space-n csp1)) (return-from dataset-exploded-laws-hold-p t))
+    (and (dataset-laws-hold-on-level-p entries :l1x csp1 (list (cons 'x x1) (cons 'v0 idx1)))
+         (dataset-laws-hold-on-level-p entries :l1e csp1 (list (cons 'e0 el1)))
+         (or (not (and (seq-type-p (second tp)) (laws-for-level entries :l2e)))
+             (multiple-value-bind (csp2 h2 i2 r2 el2) (explode-seq-col csp1 el1)
+               (declare (ignore h2 i2 r2))
+               (or (zerop (space-n csp2))
+                   (dataset-laws-hold-on-level-p entries :l2e csp2 (list (cons 'e1 el2)))))))))
+
+(defun dataset-laws-hold-on-col-p (entries tp col)
+  "True when every kernel-synthesized conservation law in ENTRIES = ((LEVEL . LAW) ...) holds on COL."
+  (when (or (null entries) (zerop (length col)))
+    (return-from dataset-laws-hold-on-col-p t))
+  (let ((sp0 (make-space (length col) :name :ds-chk)))
+    (and (dataset-laws-hold-on-level-p entries :l0 sp0 (list (cons 'x col)))
+         (or (not (and (seq-type-p tp) (some (lambda (p) (not (eq :l0 (car p)))) entries)))
+             (dataset-exploded-laws-hold-p entries tp sp0 col)))))
+
+(defun constant-scalar-class-law (cls)
+  "If CLS is a non-ground scalar class taking one constant value V0 on every row, emit TM = V0."
+  (let* ((tm (cls-term cls)) (ctp (cls-type cls)) (col (cls-col cls)))
+    (when (and (term-variables tm) (> (length col) 1)
+               (member (type-kind ctp) '(:int :bool :gf)))
+      (let ((v0 (svref col 0)))
+        (when (and (not (status-p v0))
+                   (or (not (integerp v0)) (<= (abs v0) 10000))
+                   (not (position v0 col :test-not #'cell=)))
+          (make-law tm (const v0 ctp) :tested))))))
+
+(defun collect-raw-space-laws (sp leaves max-size budget &optional ledger
+                               (op-names '(length at < = + - mod)) detect-const-p)
+  "Run a compact MAKE-BANK + RAW-ENUMERATE collision pass over SPACE/LEAVES using universal base
+ops and constants (0 1 -1 NIL T), optionally emitting constant-column conservation laws Q = c_0,
+charging LEDGER (IRAE.md §14.7)."
+  (let* ((types (remove-duplicates
+                 (append (mapcan (lambda (lf) (copy-list (collect-type-parts (term-type (car lf))))) leaves)
+                         '(:int :bool))
+                 :test #'equal))
+         (ops (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) op-names))
+         (bank (make-bank sp ops :types (remove-if #'fn-type-p types)))
+         (laws '())
+         (eff-ledger (or ledger (ledger-in-hand) (make-ledger))))
+    (setf (bank-on-collision bank)
+          (lambda (cls op args)
+            (let ((tm (app-op op (mapcar #'cls-term args))) (rep (cls-term cls)))
+              (when (and (or (term-variables tm) (term-variables rep)) (not (eq tm rep)))
+                (push (make-law tm rep :tested) laws)))
+            nil))
+    (when detect-const-p
+      (setf (bank-on-new bank)
+            (lambda (cls)
+              (let ((cl (constant-scalar-class-law cls))) (when cl (push cl laws)))
+              nil)))
+    (dolist (lf leaves) (add-leaf bank (car lf) (cdr lf)))
+    (dolist (c '(0 1 -1)) (add-constant bank c :int))
+    (add-constant bank nil :bool)
+    (add-constant bank t :bool)
+    (raw-enumerate bank max-size eff-ledger budget)
+    (nreverse laws)))
+
+(defun law-mentions-var-p (law vname)
+  (or (null vname)
+      (member vname (union (term-variables (law-lhs law)) (term-variables (law-rhs law)))
+              :key #'term-head :test #'eq)))
+
+(defun dataset-law-cand< (p1 p2)
+  (let ((c1 (logcount (cdr p1))) (c2 (logcount (cdr p2)))
+        (s1 (+ (term-size (law-lhs (car p1))) (term-size (law-rhs (car p1)))))
+        (s2 (+ (term-size (law-lhs (car p2))) (term-size (law-rhs (car p2))))))
+    (cond ((/= c1 c2) (> c1 c2))
+          ((/= s1 s2) (< s1 s2))
+          (t (term< (law-lhs (car p1)) (law-lhs (car p2)))))))
+
+(defun orient-dataset-law (law)
+  (let ((a (law-lhs law)) (b (law-rhs law)))
+    (cond ((and (term-variables a) (null (term-variables b))) law)
+          ((and (term-variables b) (null (term-variables a))) (make-law b a :tested))
+          ((term< b a) law)
+          (t (make-law b a :tested)))))
+
+(defun attest-dataset-law (law)
+  (setf (law-grade law) :tested
+        (law-certificate law) (attest :tested :dataset-collision (law-lhs law) (law-rhs law)))
+  law)
+
+(defun prune-dataset-laws (raw val-sp val-leaves ref-sp ref-leaves &optional req-var)
+  "Validate RAW collisions on 100% of VAL-SP, reject universal tautologies via unconstrained REF-SP,
+keep maximal-strength minimal-AST non-subsumed equations via REFUTE-MASK subsumption, and attest."
+  (let ((cands '()) (seen (make-hash-table :test 'equal)))
+    (dolist (l raw)
+      (let* ((nl (orient-dataset-law l))
+             (key (list (term->sexp (law-lhs nl)) (term->sexp (law-rhs nl)))))
+        (when (and (not (gethash key seen)) (setf (gethash key seen) t)
+                   (term-variables (law-lhs nl)) (law-mentions-var-p nl req-var)
+                   (dataset-law-holds-on-space-p nl val-sp val-leaves))
+          (let ((rmask (dataset-law-refute-mask nl ref-sp ref-leaves)))
+            (if (plusp rmask) (push (cons nl rmask) cands))))))
+    (let ((kept '()) (covered 0))
+      (dolist (p (sort cands #'dataset-law-cand<) (nreverse kept))
+        (when (plusp (logandc2 (cdr p) covered))
+          (push (attest-dataset-law (car p)) kept)
+          (setf covered (logior covered (cdr p))))))))
+
+(defun discover-level-laws (level sp leaves val-sp val-leaves ref-pair max-size budget &optional req-var ledger)
+  (when (and ref-pair (plusp (space-n sp)) (plusp (space-n val-sp)))
+    (mapcar (lambda (l) (cons level l))
+            (prune-dataset-laws (collect-raw-space-laws sp leaves max-size budget ledger)
+                                val-sp val-leaves (car ref-pair) (cdr ref-pair) req-var))))
+
+(defun build-dataset-ref-spaces (tp &optional (n 40))
+  (let ((xvar (var 'x tp)))
+    (multiple-value-bind (sp0 l0) (design-experiment-space (list xvar) n :mode :domain :seed 20261221)
+      (let ((col0 (cdar l0)) (res (list :l0 (cons sp0 l0))))
+        (when (seq-type-p tp)
+          (multiple-value-bind (csp1 h1 idx1 x1 el1) (explode-seq-col sp0 col0)
+            (declare (ignore h1))
+            (when (plusp (space-n csp1))
+              (setf (getf res :l1x) (cons csp1 (list (cons 'x x1) (cons 'v0 idx1)))
+                    (getf res :l1e) (cons csp1 (list (cons 'e0 el1))))
+              (when (seq-type-p (second tp))
+                (multiple-value-bind (csp2 h2 i2 r2 el2) (explode-seq-col csp1 el1)
+                  (declare (ignore h2 i2 r2))
+                  (when (plusp (space-n csp2))
+                    (setf (getf res :l2e) (cons csp2 (list (cons 'e1 el2))))))))))
+        res))))
+
+(defun pick-spread-vec (vals cap)
+  (let ((n (length vals)))
+    (if (<= n cap)
+        (coerce vals 'simple-vector)
+        (coerce (loop for i below cap collect (nth (floor (* i n) cap) vals)) 'simple-vector))))
+
+(defun discover-exploded-type-laws (tp sp0 vt sp0v vv refs &optional ledger)
+  (let ((etp (second tp)))
+    (multiple-value-bind (csp1 h1 idx1 x1 el1) (explode-seq-col sp0 vt)
+      (declare (ignore h1))
+      (multiple-value-bind (csp1v h1v idx1v x1v el1v) (explode-seq-col sp0v vv)
+        (declare (ignore h1v))
+        (when (and (plusp (space-n csp1)) (plusp (space-n csp1v)))
+          (append
+           (discover-level-laws :l1x csp1 (list (cons (var 'x tp) x1) (cons (var 'v0 :int) idx1))
+                                csp1v (list (cons 'x x1v) (cons 'v0 idx1v)) (getf refs :l1x) 4.5d0 40000 'v0 ledger)
+           (discover-level-laws :l1e csp1 (list (cons (var 'e0 etp) el1))
+                                csp1v (list (cons 'e0 el1v)) (getf refs :l1e) 4.0d0 25000 nil ledger)
+           (when (seq-type-p etp)
+             (multiple-value-bind (csp2 h2 i2 r2 el2) (explode-seq-col csp1 el1)
+               (declare (ignore h2 i2 r2))
+               (multiple-value-bind (csp2v h2v i2v r2v el2v) (explode-seq-col csp1v el1v)
+                 (declare (ignore h2v i2v r2v))
+                 (discover-level-laws :l2e csp2 (list (cons (var 'e1 (second etp)) el2))
+                                      csp2v (list (cons 'e1 el2v)) (getf refs :l2e) 4.0d0 25000 nil ledger))))))))))
+
+(defun discover-type-conservation-laws (tp vals &optional ledger)
+  "Synthesize minimal independent input conservation laws for type TP validated across ALL VALS."
+  (when (and (>= (length vals) 6) (not (fn-type-p tp)))
+    (let* ((vt (pick-spread-vec vals 16))
+           (vv (coerce vals 'simple-vector))
+           (sp0 (make-space (length vt) :name :ds-tr))
+           (sp0v (make-space (length vv) :name :ds-val))
+           (refs (build-dataset-ref-spaces tp 40)))
+      (append
+       (discover-level-laws :l0 sp0 (list (cons (var 'x tp) vt))
+                            sp0v (list (cons 'x vv)) (getf refs :l0) 4.0d0 12000 nil ledger)
+       (when (seq-type-p tp)
+         (discover-exploded-type-laws tp sp0 vt sp0v vv refs ledger))))))
+
+(defun dedup-cell-list (vals)
+  "O(N) order-preserving deduplication of store cells by CELL-HASH / CELL=."
+  (let ((ht (make-hash-table :test 'eql)) (out '()))
+    (dolist (v vals (nreverse out))
+      (unless (status-p v)
+        (let* ((h (cell-hash v)) (b (gethash h ht)))
+          (unless (find v b :test #'cell=)
+            (setf (gethash h ht) (cons v b))
+            (push v out)))))))
+
+(defun dataset-law-terms (laws)
+  (loop for l in laws collect (law-lhs l) collect (law-rhs l)))
+
+(defun dataset-io-var (k tp)
+  (var (intern (format nil "X~d" k) '#:lisploop2) tp))
+
+(defun dataset-io-law-input-only-p (law)
+  (not (law-mentions-var-p law 'wanted)))
+
+(defun negated-eq-law-p (law)
+  (let ((a (law-lhs law)) (b (law-rhs law)))
+    (and (eq :app (term-kind a)) (eq '= (op-name (term-head a)))
+         (eq :const (term-kind b)) (null (term-head b)))))
+
+(defun dataset-io-coupled-p (law)
+  "Keep cross-task I/O laws that either constrain WANTED or relate >= 2 distinct input parameters,
+excluding coincidental negated equalities (= A B) = FALSE."
+  (and (not (negated-eq-law-p law))
+       (or (law-mentions-var-p law 'wanted)
+           (>= (length (remove-duplicates (mapcar #'term-head (equation-variables (law-lhs law) (law-rhs law)))
+                                          :test #'eq))
+               2))))
+
+(defun dataset-io-laws-hold-on-leaves-p (laws pvars leaves &optional target)
+  "Evaluate canonical X0..XK / WANTED dataset I/O laws against PVARS' columns (and optional TARGET)."
+  (when (null laws) (return-from dataset-io-laws-hold-on-leaves-p t))
+  (let* ((env (loop for v in pvars for k from 0
+                    for col = (cdr (assoc v leaves :test #'eq))
+                    when col collect (cons (term-head (dataset-io-var k (term-type v))) col)))
+         (n (and env (length (cdar env)))))
+    (when (or (null n) (zerop n)) (return-from dataset-io-laws-hold-on-leaves-p t))
+    (when target (push (cons 'wanted target) env))
+    (let ((sp (make-space n :name :ds-io-chk)))
+      (every (lambda (l)
+               (or (and (null target) (not (dataset-io-law-input-only-p l)))
+                   (dataset-law-holds-on-space-p l sp env)))
+             laws))))
+
+(defun item->dataset-root-spec (item)
+  (cond ((and (problem-p item) (symbolp (problem-dataset item)) (problem-dataset item))
+         (list (problem-dataset item) (problem-leaves item) (problem-target item)
+               (problem-type item) (problem-solution item)))
+        ((and (task-p item) (symbolp (task-dataset item)) (task-dataset item))
+         (let ((rws (task-rows item)))
+           (list (task-dataset item)
+                 (loop for v in (task-params item) for k from 0
+                       collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rws)))
+                 (map 'simple-vector #'cdr rws)
+                 (task-returns item)
+                 nil)))))
+
+(defun record->dataset-root-specs (rec)
+  (multiple-value-bind (problems pcols steps scols datasets ds-names) (derivation rec)
+    (declare (ignore steps scols datasets))
+    (let ((parent (column-named 'parent pcols)) (dcol (column-named 'dataset pcols))
+          (outcome (column-named 'outcome pcols)) (req (column-named 'requirement pcols))
+          (ans (column-named 'answer pcols)) (roots (record-roots rec)))
+      (loop for r below (space-n problems)
+            for ds-id = (svref dcol r)
+            for rp = (and (none-p (svref parent r)) (not (none-p ds-id)) (gethash r roots))
+            when rp
+              collect (list (nth ds-id ds-names)
+                            (problem-leaves rp) (problem-target rp) (problem-type rp)
+                            (or (problem-solution rp)
+                                (and (= 1 (svref outcome r)) (not (none-p (svref ans r)))
+                                     (hole-fill-term (svref req r) (svref ans r)))))))))
+
+(defun extract-dataset-root-specs (source)
+  "Extract ((DS-NAME LEAVES TARGET RTYPE PROG) ...) from DERIVATION's :PROBLEMS space (when SOURCE
+is a RECORD) or directly from a list of PROBLEM / TASK structs (IRAE.md §14.7)."
+  (cond ((record-p source) (record->dataset-root-specs source))
+        ((listp source) (remove nil (mapcar #'item->dataset-root-spec source)))))
+
+(defun seq-int-carrier-p (tp)
+  "True when TP is a non-empty (:SEQ ...) tower whose innermost element type is :INT."
+  (and (seq-type-p tp)
+       (loop for cur = (second tp) then (second cur)
+             while (seq-type-p cur)
+             finally (return (eq cur :int)))))
+
+(defun collect-seq-int-atoms (val tp ht)
+  (cond ((status-p val) nil)
+        ((and (seq-type-p tp) (simple-vector-p val))
+         (loop for e across val do (collect-seq-int-atoms e (second tp) ht)))
+        ((and (eq :int tp) (integerp val))
+         (setf (gethash val ht) t))))
+
+(defun apply-seq-int-perm (val tp perm)
+  (cond ((status-p val) val)
+        ((and (seq-type-p tp) (simple-vector-p val))
+         (map 'simple-vector (lambda (e) (apply-seq-int-perm e (second tp) perm)) val))
+        ((and (eq :int tp) (integerp val))
+         (or (gethash val perm) val))
+        (t val)))
+
+(defun make-nz-derangement (nz-vec shift)
+  (let ((k (length nz-vec)) (ht (make-hash-table :test 'eql)))
+    (dotimes (i k ht)
+      (setf (gethash (svref nz-vec i) ht) (svref nz-vec (mod (+ i shift) k))))))
+
+(defun spec-equivariant-under-perm-p (sp perm ledger)
+  "Test whether solved root SP = (DS LEAVES TARGET RTYPE PROG) commutes with or is invariant under
+nonzero payload permutation PERM: F(pi . X) = pi . Y or F(pi . X) = Y across all training rows."
+  (let* ((leaves (second sp)) (target (third sp)) (rtype (fourth sp)) (prog (fifth sp))
+         (n (and target (length target))))
+    (when (and n (plusp n) (values-only-p target))
+      (let* ((pleaves (loop for (v . col) in leaves
+                            collect (cons (term-head v)
+                                          (if (seq-int-carrier-p (term-type v))
+                                              (map 'simple-vector
+                                                   (lambda (x) (apply-seq-int-perm x (term-type v) perm))
+                                                   col)
+                                              col))))
+             (pout (run-experiment prog (make-space n :name :erlangen-exp) pleaves
+                                   :fuel 20000 :ledger ledger :persist nil)))
+        (and (values-only-p pout)
+             (or (col= pout target)
+                 (and (or (seq-int-carrier-p rtype) (eq :int rtype))
+                      (col= pout (map 'simple-vector
+                                      (lambda (y) (apply-seq-int-perm y rtype perm))
+                                      target)))))))))
+
+(defun discover-type-categorical-sort (tp all-vals specs prior-cat ledger)
+  "Klein's Erlangen Program sort discovery (IRAE.md §14.7): test whether solved morphisms touching
+container type TP commute with nonzero payload permutations S_{Sigma\\{0}} via metered RUN-EXPERIMENT.
+Separates categorical symbol alphabets (e.g. ARC grids/sequences) from ring-coupled integer arrays
+(e.g. cellular automata, list arithmetic) with zero hardcoded dataset predicates."
+  (when (seq-int-carrier-p tp)
+    (let ((atoms (make-hash-table :test 'eql)))
+      (dolist (v all-vals) (collect-seq-int-atoms v tp atoms))
+      (dolist (sp specs)
+        (when (and (third sp) (seq-int-carrier-p (fourth sp)))
+          (loop for y across (third sp) do (collect-seq-int-atoms y (fourth sp) atoms))))
+      (let* ((sigma (sort (loop for k being the hash-keys of atoms collect k) #'<))
+             (nz (coerce (remove 0 sigma :test #'=) 'simple-vector))
+             (solved (loop for sp in specs
+                           when (and (fifth sp) (null (term-holes (fifth sp)))
+                                     (some (lambda (lf) (equal tp (term-type (car lf)))) (second sp)))
+                             collect sp)))
+        (when (and (<= 3 (length sigma) 24) (>= (length nz) 2)
+                   (not (minusp (first sigma))) (<= (car (last sigma)) 31))
+          (let ((cost (as-cost (max 1.25d0 (/ (+ 2 (index-width (length sigma))) 4d0))))
+                (pvec (coerce sigma 'simple-vector)))
+            (cond ((< (length solved) 3)
+                   (when prior-cat
+                     (list :categorical t :palette pvec :cat-cost cost
+                           :equiv-share (getf prior-cat :equiv-share))))
+                  (t (let ((trials 0) (equiv 0)
+                           (eff-l (or ledger (ledger-in-hand) (make-ledger))))
+                       (dolist (sp (subseq solved 0 (min 20 (length solved))))
+                         (dolist (shift '(1 2 3))
+                           (when (< shift (length nz))
+                             (incf trials)
+                             (when (spec-equivariant-under-perm-p sp (make-nz-derangement nz shift) eff-l)
+                               (incf equiv)))))
+                       (when (and (>= trials 6) (>= (* 4 equiv) (* 3 trials)))
+                         (list :categorical t :palette pvec :cat-cost cost
+                               :equiv-share (/ equiv trials))))))))))))
+
+(defun discover-dataset-input-laws (ds-name specs ledger)
+  "Discover separated input-manifold conservation laws and Erlangen S_{Sigma\\{0}}-categorical sorts
+across ALL roots in coincidence group DS-NAME, merging prior witness samples."
+  (let ((by-tp (make-hash-table :test 'equal)) (n-tasks (length specs)))
+    (dolist (sp specs)
+      (dolist (lf (second sp))
+        (let ((tp (term-type (car lf))))
+          (unless (fn-type-p tp)
+            (loop for v across (cdr lf) unless (status-p v) do (push v (gethash tp by-tp)))))))
+    (maphash (lambda (tp raw-vals)
+               (let* ((prior (dataset-input-samples ds-name tp))
+                      (prior-cat (dataset-categorical-sort ds-name tp))
+                      (all-vals (dedup-cell-list (append (if prior (coerce prior 'list) '()) (nreverse raw-vals))))
+                      (entries (discover-type-conservation-laws tp all-vals ledger))
+                      (cat-plist (discover-type-categorical-sort tp all-vals specs prior-cat ledger))
+                      (terms (dataset-law-terms (mapcar #'cdr entries))))
+                 (record-instance :dataset-laws ds-name tp
+                                  (append (list :tasks n-tasks :laws entries
+                                                :samples (and (or entries cat-plist)
+                                                              (pick-spread-vec all-vals 32)))
+                                          cat-plist)
+                                  :terms terms :grade :tested)))
+             by-tp)))
+
+(defun build-io-concat-spaces (sig-specs ptypes rtype)
+  (let* ((k (length ptypes)) (rows '()))
+    (dolist (sp sig-specs)
+      (let* ((lvs (second sp)) (tgt (third sp)) (n (and tgt (length tgt))))
+        (when (and n (plusp n) (= k (length lvs)) (values-only-p tgt)
+                   (every (lambda (lf) (values-only-p (cdr lf))) lvs))
+          (dotimes (r n)
+            (push (append (mapcar (lambda (lf) (svref (cdr lf) r)) lvs) (list (svref tgt r))) rows)))))
+    (setf rows (nreverse rows))
+    (when (>= (length rows) 6)
+      (let* ((vars (append (loop for tp in ptypes for i from 0 collect (dataset-io-var i tp))
+                           (list (var 'wanted rtype))))
+             (vcols (loop for i below (1+ k)
+                          collect (map 'simple-vector (lambda (row) (nth i row)) rows)))
+             (tidxs (pick-spread-vec (loop for i below (length rows) collect i) 20))
+             (tcols (mapcar (lambda (c) (reindex tidxs c)) vcols)))
+        (values vars
+                (make-space (length tidxs) :name :ds-io-tr) (mapcar #'cons vars tcols)
+                (make-space (length rows) :name :ds-io-val)
+                (mapcar (lambda (v c) (cons (term-head v) c)) vars vcols))))))
+
+(defun discover-one-io-sig-laws (ds-name sig grp ledger)
+  (multiple-value-bind (vars tr-sp tr-lvs val-sp val-lvs)
+      (build-io-concat-spaces grp (car sig) (cdr sig))
+    (when vars
+      (multiple-value-bind (ref-sp ref-lvs)
+          (design-experiment-space vars 40 :mode :domain :seed 20261223)
+        (let* ((raw (collect-raw-space-laws tr-sp tr-lvs 4.0d0 25000 ledger
+                                            '(length at < = + - * mod) t))
+               (prior (dataset-io-laws ds-name (car sig) (cdr sig)))
+               (kept (remove-if-not #'dataset-io-coupled-p
+                                    (prune-dataset-laws (append prior raw) val-sp val-lvs
+                                                        ref-sp ref-lvs))))
+          (record-instance :dataset-io-laws ds-name (list :io (car sig) (cdr sig))
+                           (list :tasks (length grp) :laws kept)
+                           :terms (dataset-law-terms kept) :grade :tested))))))
+
+(defun discover-dataset-io-laws (ds-name specs ledger)
+  "Discover cross-task paired (X0..XK, WANTED) & multi-input conservation laws per signature in
+DS-NAME (reusing CODED + MAKE-BANK + RAW-ENUMERATE + REFUTE-MASK subsumption; IRAE.md §14.7)."
+  (let ((eligible (loop for sp in specs
+                        for ptypes = (mapcar (lambda (lf) (term-type (car lf))) (second sp))
+                        for rtype = (fourth sp)
+                        when (and (<= 1 (length ptypes) 3) (third sp)
+                                  (not (fn-type-p rtype)) (notany #'fn-type-p ptypes))
+                          collect (cons (cons ptypes rtype) sp))))
+    (when (>= (length eligible) 2)
+      (multiple-value-bind (scol snames) (coded (mapcar #'car eligible))
+        (dotimes (g (length snames))
+          (let ((grp (loop for it in eligible for i from 0 when (= g (svref scol i)) collect (cdr it))))
+            (when (>= (length grp) 2)
+              (discover-one-io-sig-laws ds-name (nth g snames) grp ledger))))))))
+
+(defun discover-dataset-laws (source &optional ledger)
+  "Partition SOURCE (a settled RECORD via DERIVATION's opaque DATASET column, or a list of
+PROBLEM/TASK structs) by opaque coincidence key via CODED and record attested :DATASET-LAWS &
+:DATASET-IO-LAWS rows in KERNEL-INSTANCES (IRAE.md §14.7)."
+  (let ((specs (extract-dataset-root-specs source)))
+    (when (>= (length specs) 2)
+      (multiple-value-bind (dcol dnames) (coded (mapcar #'first specs))
+        (dotimes (g (length dnames) t)
+          (let ((grp (loop for sp in specs for i from 0 when (= g (svref dcol i)) collect sp)))
+            (when (>= (length grp) 2)
+              (let ((ds-name (nth g dnames)))
+                (discover-dataset-input-laws ds-name grp ledger)
+                (discover-dataset-io-laws ds-name grp ledger)))))))))

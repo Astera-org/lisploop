@@ -30,7 +30,7 @@
 ;;; those two words to gates/results/symmetry-ARM-own.txt or symmetry-ARM-no-own.txt.
 
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
-(load (merge-pathnames "ladder.lisp" cl-user::*gates-directory*))
+(cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
 (in-package #:lisploop2)
 
 (defun results-path (name)

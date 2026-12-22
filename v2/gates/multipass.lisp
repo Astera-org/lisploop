@@ -209,7 +209,8 @@ zero :HELD-OUT or :VERDICT inspection!)."
           for prog = (and row (eq :solved (getf row :status)) (getf row :program))
           when (and prog (eq :found s0)) do
             (let* ((task (read-task (getf form :name) (getf form :params)
-                                    (getf form :returns) (getf form :rows)))
+                                    (getf form :returns) (getf form :rows)
+                                    :dataset (getf form :mp-domain)))
                    (env (loop for v in (task-params task) collect (cons (term-head v) (term-type v))))
                    (tm (ignore-errors (parse-term prog env (task-returns task)))))
               (when (and tm (> (term-size tm) 2d0))
@@ -228,6 +229,7 @@ zero :HELD-OUT or :VERDICT inspection!)."
                    :entries (mapcar #'x7-serialize-entry entries)
                    :laws (mapcar #'law->store-form (collect-store-reflect-laws *kernel*))
                    :policy (x7-ht->alist policy)
+                   :dataset-instances (x7-dataset-instance-forms)
                    :train-memo train-memo)
              out)
       (terpri out))))
@@ -265,6 +267,7 @@ an isolated FRESH-KERNEL."
             (define-entry e)
             (setf (entry-work e) saved-w))))
       (let ((pre-x6-ledger (make-ledger)))
+        (discover-dataset-laws merged-rec pre-x6-ledger)
         (when *library*
           (discover-x6-laws :ledger pre-x6-ledger))
         (let ((upgraded (solve-hora-residual-tasks merged-rec :budget 1000000 :max-tasks 24 :ledger res-ledger)))
@@ -275,7 +278,7 @@ an isolated FRESH-KERNEL."
           (multiple-value-bind (ref-entries hofs policy ref-cells)
               (reflect-record merged-rec :min-tasks 2 :au-min-tasks 3
                                          :max-landmarks 16 :max-skeletons 12
-                                         :synthesize-guards nil :install nil :clear nil)
+                                         :synthesize-guards nil :discover-datasets nil :install nil :clear nil)
             (declare (ignore hofs))
             (let* ((kept-names (append (mapcar #'entry-name prior-entries)
                                        (mapcar #'entry-name ref-entries)))
@@ -327,7 +330,7 @@ an isolated FRESH-KERNEL."
                         (count :hof all-raw :key #'entry-origin)
                         (length (sym-catalog-law-solvers cat))
                         (length (sym-catalog-dual-charts cat))
-                        (length (sym-catalog-qsolvers cat))))))))
+                        (length (sym-catalog-qsolvers cat)))))))))))
 
 (defun mp-call-with-arm (arm thunk)
   (let* ((*targetless-route-prior* 4)

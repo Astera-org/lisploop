@@ -7,21 +7,18 @@
 PANDOC_SUPPORT = pandoc/pdf.lua pandoc/header.tex
 PANDOC_FLAGS = -f markdown+gfm_auto_identifiers --pdf-engine=pdflatex -V geometry:margin=0.45in -V fontsize=12pt --lua-filter=pandoc/pdf.lua
 
-DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf docs/topological_synthesis.pdf docs/claim_c_reflection_plan.pdf docs/claim_c_audit.pdf docs/claim_c_phase3_4_audit.pdf docs/coarsening_physics_and_biology.pdf v2/README.pdf docs/symmetry.pdf docs/information_routing_and_experimentation.pdf docs/irae_section2_audit.pdf
+DOCS = docs/LINEAGE.pdf docs/plan_v2c.pdf docs/plan_v2c_audit.pdf docs/plan_v2c_x4_audit.pdf docs/reflection.pdf docs/reflection_datasets.pdf docs/topological_synthesis.pdf docs/claim_c_reflection_plan.pdf docs/claim_c_audit.pdf docs/claim_c_phase3_4_audit.pdf docs/coarsening_physics_and_biology.pdf v2/README.pdf docs/symmetry.pdf docs/information_routing_and_experimentation.pdf docs/irae_section2_audit.pdf docs/multilevel_library_audit.pdf
 SBCL ?= sbcl
 
-V2_TARGETS := gates gates-all gates-quick public public-quick x1 x2 x3 x3-quick x4 x4-all x7 x7-quick x9 symmetry physics arc2d multipass multipass-quick
+V2_TARGETS := test fasls gates gates-all gates-quick public public-quick x1 x2 x3 x3-quick x4 x4-all x4-measures x7 x7-quick x9 symmetry physics arc2d multipass multipass-quick pc2 pc2-quick pc3 pc3-quick pc4 pc4-quick pc-all
 V2_REQUESTED := $(filter $(V2_TARGETS),$(MAKECMDGOALS))
 
-.PHONY: all figures test $(V2_TARGETS) baselines omniglot omniglot-verify omniglot-clean clean
+.PHONY: all figures $(V2_TARGETS) baselines omniglot omniglot-verify omniglot-clean clean
 
 all: figures $(DOCS)
 
 figures:
 	python3 docs/figures/generate_charts.py
-
-test:
-	$(MAKE) -C v2 test
 
 ifneq ($(V2_REQUESTED),)
 $(firstword $(V2_REQUESTED)):
