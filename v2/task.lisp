@@ -103,7 +103,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
 
 (defun advance-erlangen-or-plain (root start budget ceil res esort ledger)
   (when esort
-    (let ((p1 (- (- ceil res (floor budget 4)) (ledger-total ledger))))
+    (let ((p1 (- (- ceil res (floor budget 3)) (ledger-total ledger))))
       (when (plusp p1)
         (let ((hit (advance root p1)))
           (when hit (return-from advance-erlangen-or-plain hit))))

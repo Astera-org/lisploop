@@ -1636,8 +1636,7 @@ attested categorical palette, else RAW-VALUE-BITS (IRAE.md §14.7)."
 (defun separating-eq-const (col stp bank eq-mask neq-mask min-eq)
   (multiple-value-bind (cval ok) (constant-on-mask col eq-mask stp min-eq)
     (when (and ok (>= (logcount neq-mask) 2)
-               (not (and (or (null *categorical-const-cost*) (<= (constant-size cval stp) 1))
-                         (bank-has-const-col-p bank stp cval)))
+               (not (and (<= (constant-size cval stp) 1) (bank-has-const-col-p bank stp cval)))
                (not (find cval (masked-col-values col neq-mask) :test #'cell=)))
       (values cval t))))
 
@@ -1652,8 +1651,7 @@ attested categorical palette, else RAW-VALUE-BITS (IRAE.md §14.7)."
 (defun find-eq-const-guard-pair (bank a mask not-a)
   (unless (and *use-decode* (member '= *grammar*) (>= (logcount mask) 2)
                (or (<= (cls-size a) 3)
-                   (and *categorical-const-cost* (<= (cls-size a) 7)
-                        (>= (logcount mask) (logcount not-a)))))
+                   (and (<= (cls-size a) 7) (>= (logcount mask) (logcount not-a)))))
     (return-from find-eq-const-guard-pair nil))
   (loop for src in (cons a (remove (if (<= (cls-size a) 3) 1 5)
                                    (coerce (bank-all bank) 'list) :key #'cls-size :test #'<))
@@ -1667,16 +1665,14 @@ attested categorical palette, else RAW-VALUE-BITS (IRAE.md §14.7)."
 (defun const-branch-pair (bank target not-a type)
   (when *use-decode*
     (multiple-value-bind (c2 ok2) (constant-on-mask target not-a type 2)
-      (when (and ok2 (not (and (or (null *categorical-const-cost*) (<= (constant-size c2 type) 1))
-                               (bank-has-const-col-p bank type c2))))
+      (when (and ok2 (not (and (<= (constant-size c2 type) 1) (bank-has-const-col-p bank type c2))))
         (cons (const c2 type) (expt 2 (const-alt-bits c2 type)))))))
 
 (defun step-split-mask (bank target type n full masks by-mask small-bools mask a best-box)
   (let* ((not-a (logxor full mask)) (work (* 2 n))
          (dec-ok (and *use-decode*
                       (or (<= (cls-size a) 3)
-                          (and *categorical-const-cost* (<= (cls-size a) 7)
-                               (>= (logcount mask) (logcount not-a))))))
+                          (and (<= (cls-size a) 7) (>= (logcount mask) (logcount not-a))))))
          (gp (cls-split-pair (lookup-mask-guard bank mask n)))
          (ngp (cls-split-pair (lookup-mask-guard bank not-a n)))
          (b (and (or gp ngp dec-ok)
@@ -2128,8 +2124,7 @@ WANTED actually hits an existing class in BANK (saving ~4x :INVERSE cells; IRAE.
   "Invert (= CLASS CVAL) or its negation on :BOOL problems when CLASS takes a single out-of-bank
 constant CVAL on one polarity of TARGET and never on the other (§6.2 P3)."
   (let ((ctp (cls-type class)) (col (cls-col class)) (n (length target)))
-    (when (and *use-decode* target (<= (cls-size class) (if *categorical-const-cost* 5 3))
-               (eq :bool (problem-type p)) (>= n 3)
+    (when (and *use-decode* target (<= (cls-size class) 5) (eq :bool (problem-type p)) (>= n 3)
                (member '= *grammar*) (member (type-kind ctp) '(:int :gf)) (values-only-p col))
       (charge ledger :decode n)
       (let* ((tm (bool-col-mask target)) (fm (logxor (1- (ash 1 n)) tm))
