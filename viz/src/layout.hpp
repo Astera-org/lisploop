@@ -138,14 +138,11 @@ const char* colorModeName(ColorMode c);
 
 class SceneBuilder {
 public:
+    // Builds purely deterministic, static 3D scene geometry at discrete trace tick cur_t.
     void build(const TraceData& trace, const TraceData* ghost, int cur_t,
-               const LayoutOptions& opts, float dt, SceneGeometry& out);
-    void resetMorphCache() { prev_pos_.clear(); }
+               const LayoutOptions& opts, SceneGeometry& out);
 
 private:
-    std::unordered_map<uint64_t, Vec3> prev_pos_;
-    std::unordered_map<uint64_t, Vec3> smooth_pos_;
-
     void buildSingleTrace(const TraceData& trace, int cur_t, const LayoutOptions& opts,
                           bool is_ghost, SceneGeometry& out);
     void buildSpacetime(const TraceData& trace, int cur_t, const LayoutOptions& opts,
@@ -165,7 +162,6 @@ private:
                       int entity_id, bool is_ghost, SceneGeometry& out);
     void applyCustomAxisOverrides(const TraceData& trace, int cur_t, const LayoutOptions& opts,
                                   SceneGeometry& out);
-    void applySmoothMorph(float dt, SceneGeometry& out);
 };
 
 } // namespace v2viz

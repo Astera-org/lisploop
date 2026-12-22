@@ -1,4 +1,5 @@
 #include "gl_renderer.hpp"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -43,6 +44,7 @@ static GLuint linkProgram(const char* vs_src, const char* fs_src) {
     return p;
 }
 
+// Purely static 3D node vertex shader (no idle time pulsing; selected nodes get static 1.18x radius).
 static const char* kNodeVS = R"GLSL(
 #version 450 core
 layout(location=0) in vec3 aPos;
@@ -52,7 +54,6 @@ layout(location=3) in vec4 iColor;
 layout(location=4) in vec4 iFlags; // x=selected, y=ghost
 
 uniform mat4 uVP;
-uniform float uTime;
 
 out vec3 vWorldPos;
 out vec3 vNorm;
@@ -61,7 +62,7 @@ out float vSelected;
 out float vGhost;
 
 void main() {
-    float scale = iPosRad.w * (1.0 + 0.14 * iFlags.x * (0.5 + 0.5 * sin(uTime * 5.0)));
+    float scale = iPosRad.w * (1.0 + 0.18 * iFlags.x);
     vec3 wp = iPosRad.xyz + aPos * scale;
     vWorldPos = wp;
     vNorm = normalize(aNorm);
@@ -72,6 +73,9 @@ void main() {
 }
 )GLSL";
 
+// Technical-illustration Light Mode shading:
+// Matte-satin key/fill lighting + darkened Fresnel ink contour rim so every 3D solid
+// (even light-gray ARC zero-cells) reads crisply against the paper-white background.
 static const char* kNodeFS = R"GLSL(
 #version 450 core
 in vec3 vWorldPos;
@@ -86,69 +90,92 @@ out vec4 FragColor;
 void main() {
     vec3 N = normalize(vNorm);
     vec3 V = normalize(uEye - vWorldPos);
-    vec3 L1 = normalize(vec3(0.55, 0.85, 0.45));
-    vec3 L2 = normalize(vec3(-0.60, -0.25, -0.75));
+    vec3 L1 = normalize(vec3(0.48, 0.84, 0.50));
+    vec3 L2 = normalize(vec3(-0.55, -0.22, 0.68));
     float d1 = max(dot(N, L1), 0.0);
-    float d2 = max(dot(N, L2), 0.0) * 0.30;
+    float d2 = max(dot(N, L2), 0.0) * 0.22;
     vec3 H = normalize(L1 + V);
-    float spec = pow(max(dot(N, H), 0.0), 36.0) * 0.42;
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+    float spec = pow(max(dot(N, H), 0.0), 34.0) * 0.22;
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.1);
 
-    vec3 base = vColor.rgb * (0.34 + 0.72 * d1 + d2) + vec3(spec);
-    vec3 rim = mix(vColor.rgb * 0.65 + vec3(0.18), vec3(1.0, 0.96, 0.55), vSelected);
-    vec3 col = base + rim * fresnel * (0.45 + 0.75 * vSelected);
+    vec3 lit = vColor.rgb * (0.50 + 0.52 * d1 + d2) + vec3(spec);
+    // Darken grazing silhouette edges like technical ink contours on white paper
+    vec3 contour_ink = vColor.rgb * 0.26;
+    vec3 col = mix(lit, contour_ink, fresnel * 0.72);
+
     if (vSelected > 0.5) {
-        col = mix(col, vec3(1.0, 0.97, 0.72), 0.22);
+        // Bold deep-navy selection contour + bright core lift
+        col = mix(col, min(vColor.rgb * 1.22 + vec3(0.10), vec3(0.95)), 0.20);
+        col = mix(col, vec3(0.04, 0.14, 0.46), smoothstep(0.32, 0.78, fresnel));
     }
     FragColor = vec4(col, vColor.a);
 }
 )GLSL";
 
+// Screen-space extruded quad line vertex shader (DPI-scaled pixel thickness + AA feather margin).
 static const char* kLineVS = R"GLSL(
 #version 450 core
-layout(location=0) in vec3 aPos;
-layout(location=1) in vec4 aColor;
-layout(location=2) in vec2 aMeta; // x=u, y=style
+layout(location=0) in vec3 aPos0;
+layout(location=1) in vec3 aPos1;
+layout(location=2) in vec4 aColor;
+layout(location=3) in vec4 aMeta; // x=u, y=style, z=side(-1..1), w=width_px
+layout(location=4) in float aEndT;
 
 uniform mat4 uVP;
+uniform vec2 uViewport;
+
 out vec4 vColor;
-out vec2 vMeta;
+out vec4 vMeta;
 
 void main() {
+    vec4 c0 = uVP * vec4(aPos0, 1.0);
+    vec4 c1 = uVP * vec4(aPos1, 1.0);
+    vec4 c = mix(c0, c1, aEndT);
+
+    float w0 = max(c0.w, 0.001);
+    float w1 = max(c1.w, 0.001);
+    vec2 half_vp = max(uViewport * 0.5, vec2(1.0));
+    vec2 s0 = (c0.xy / w0) * half_vp;
+    vec2 s1 = (c1.xy / w1) * half_vp;
+    vec2 dir = s1 - s0;
+    float len = length(dir);
+    vec2 nrm = (len > 1e-3) ? vec2(-dir.y, dir.x) / len : vec2(0.0, 1.0);
+
+    float half_px = 0.5 * aMeta.w + 0.85;
+    vec2 off_ndc = (nrm * (aMeta.z * half_px)) / half_vp;
+    c.xy += off_ndc * max(c.w, 0.001);
+
     vColor = aColor;
     vMeta = aMeta;
-    gl_Position = uVP * vec4(aPos, 1.0);
+    gl_Position = c;
 }
 )GLSL";
 
+// Static ink line fragment shader with exact physical-pixel smoothstep anti-aliasing.
 static const char* kLineFS = R"GLSL(
 #version 450 core
 in vec4 vColor;
-in vec2 vMeta;
-uniform float uTime;
+in vec4 vMeta; // x=u, y=style, z=side(-1..1), w=width_px
 out vec4 FragColor;
 
 void main() {
     float u = vMeta.x;
     float st = vMeta.y;
     vec4 col = vColor;
+
     if (st > 1.5 && st < 2.5) {
-        // Pulsing crimson coboundary conflict anti-edge
-        float pulse = 0.65 + 0.35 * sin(u * 26.0 - uTime * 8.0);
-        if (fract(u * 10.0 - uTime * 1.4) > 0.72) discard;
-        col.rgb *= (0.85 + 0.45 * pulse);
+        // Static crimson coboundary conflict anti-edge dash
+        if (fract(u * 9.0) > 0.64) discard;
     } else if (st > 0.5 && st < 1.5) {
-        // Dashed refuted/dropped edge
-        if (fract(u * 12.0) > 0.55) discard;
-    } else if (st > 2.5) {
-        // Flowing residual extrusion arrow
-        float flow = 0.75 + 0.35 * sin(u * 14.0 - uTime * 6.0);
-        col.rgb *= flow;
-    } else {
-        // Subtle directional pulse along active topological edges
-        float wave = 0.90 + 0.14 * sin(u * 9.0 - uTime * 3.0);
-        col.rgb *= wave;
+        // Static dashed refuted/dropped edge
+        if (fract(u * 12.0) > 0.56) discard;
     }
+
+    float half_px = 0.5 * vMeta.w + 0.85;
+    float dist_px = abs(vMeta.z) * half_px;
+    float aa = 1.0 - smoothstep(max(0.0, 0.5 * vMeta.w - 0.35), 0.5 * vMeta.w + 0.75, dist_px);
+    col.a *= aa;
+    if (col.a < 0.01) discard;
     FragColor = col;
 }
 )GLSL";
@@ -296,7 +323,7 @@ bool GLRenderer::init() {
     plane_prog_ = linkProgram(kPlaneVS, kPlaneFS);
     if (!node_prog_ || !line_prog_ || !plane_prog_) return false;
 
-    buildSphereMesh(glyphs_[0], 14, 20);
+    buildSphereMesh(glyphs_[0], 16, 22);
     buildOctahedronMesh(glyphs_[1]);
     buildCubeMesh(glyphs_[2]);
     buildHexPrismMesh(glyphs_[3]);
@@ -306,11 +333,15 @@ bool GLRenderer::init() {
     glBindVertexArray(line_vao_);
     glBindBuffer(GL_ARRAY_BUFFER, line_vbo_);
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(LineVertex), (void*)0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(LineQuadVert), (void*)0);
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, sizeof(LineVertex), (void*)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(LineQuadVert), (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(LineVertex), (void*)(7 * sizeof(float)));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(LineQuadVert), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(3);
+    glVertexAttribPointer(3, 4, GL_FLOAT, GL_FALSE, sizeof(LineQuadVert), (void*)(10 * sizeof(float)));
+    glEnableVertexAttribArray(4);
+    glVertexAttribPointer(4, 1, GL_FLOAT, GL_FALSE, sizeof(LineQuadVert), (void*)(14 * sizeof(float)));
     glBindVertexArray(0);
 
     glGenVertexArrays(1, &plane_vao_);
@@ -343,45 +374,59 @@ void GLRenderer::shutdown() {
 }
 
 void GLRenderer::renderScene(const SceneGeometry& scene, const OrbitCamera& cam,
-                             int fb_w, int fb_h, float anim_time) {
+                             int fb_w, int fb_h, float dpi_scale) {
+    float s = std::clamp(dpi_scale, 0.5f, 6.0f);
     glViewport(0, 0, fb_w, fb_h);
-    glClearColor(0.047f, 0.059f, 0.090f, 1.0f);
+    // Warm architectural paper-white Light Mode canvas (#F9FAFC)
+    glClearColor(0.976f, 0.980f, 0.988f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LEQUAL);
     glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    // Separate alpha blend keeps destination alpha == 1.0 for opaque PNG exports & composited desktops
+    glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
     glEnable(GL_MULTISAMPLE);
-    glEnable(GL_LINE_SMOOTH);
 
     float aspect = static_cast<float>(fb_w) / std::max(1.0f, static_cast<float>(fb_h));
     Mat4 vp = cam.proj(aspect) * cam.view();
     Vec3 eye = cam.eye();
 
-    // 1. Subtle world coordinate grid + glowing X/Y/Z axes
-    std::vector<LineVertex> lines;
-    lines.reserve(scene.edges.size() * 28 + 256);
+    // 1. Subtle drafting coordinate grid + crisp X/Y/Z axis triad
+    std::vector<LineQuadVert> quads;
+    quads.reserve((scene.edges.size() * 14 + scene.planes.size() * 4 + 40) * 6);
 
     auto pushSeg = [&](const Vec3& a, const Vec3& b, const Vec4& ca, const Vec4& cb,
-                       float ua, float ub, float st) {
-        lines.push_back({a.x, a.y, a.z, ca.x, ca.y, ca.z, ca.w, ua, st});
-        lines.push_back({b.x, b.y, b.z, cb.x, cb.y, cb.z, cb.w, ub, st});
+                       float ua, float ub, float st, float width_px) {
+        LineQuadVert v0{a.x, a.y, a.z, b.x, b.y, b.z, ca.x, ca.y, ca.z, ca.w, ua, st, -1.0f, width_px, 0.0f};
+        LineQuadVert v1{a.x, a.y, a.z, b.x, b.y, b.z, ca.x, ca.y, ca.z, ca.w, ua, st, +1.0f, width_px, 0.0f};
+        LineQuadVert v2{a.x, a.y, a.z, b.x, b.y, b.z, cb.x, cb.y, cb.z, cb.w, ub, st, +1.0f, width_px, 1.0f};
+        LineQuadVert v3{a.x, a.y, a.z, b.x, b.y, b.z, cb.x, cb.y, cb.z, cb.w, ub, st, -1.0f, width_px, 1.0f};
+        quads.push_back(v0); quads.push_back(v1); quads.push_back(v2);
+        quads.push_back(v0); quads.push_back(v2); quads.push_back(v3);
     };
 
     float gy = std::min(-4.6f, scene.bounds_min.y - 1.2f);
-    Vec4 gcol{0.14f, 0.19f, 0.28f, 0.36f};
-    for (int i = -14; i <= 14; i += 2) {
-        pushSeg({static_cast<float>(i), gy, -12.0f}, {static_cast<float>(i), gy, 24.0f}, gcol, gcol, 0, 1, 0);
+    int gx0 = std::clamp(static_cast<int>(std::floor((scene.bounds_min.x - 4.0f) * 0.5f)) * 2, -48, -10);
+    int gx1 = std::clamp(static_cast<int>(std::ceil((scene.bounds_max.x + 4.0f) * 0.5f)) * 2, 10, 48);
+    int gz0 = std::clamp(static_cast<int>(std::floor((scene.bounds_min.z - 4.0f) * 0.5f)) * 2, -48, -8);
+    int gz1 = std::clamp(static_cast<int>(std::ceil((scene.bounds_max.z + 4.0f) * 0.5f)) * 2, 12, 56);
+    Vec4 gcol{0.78f, 0.82f, 0.88f, 0.72f};
+    float grid_w = 1.05f * s;
+    for (int i = gx0; i <= gx1; i += 2) {
+        pushSeg({static_cast<float>(i), gy, static_cast<float>(gz0)},
+                {static_cast<float>(i), gy, static_cast<float>(gz1)}, gcol, gcol, 0, 1, 0, grid_w);
     }
-    for (int k = -12; k <= 24; k += 2) {
-        pushSeg({-14.0f, gy, static_cast<float>(k)}, {14.0f, gy, static_cast<float>(k)}, gcol, gcol, 0, 1, 0);
+    for (int k = gz0; k <= gz1; k += 2) {
+        pushSeg({static_cast<float>(gx0), gy, static_cast<float>(k)},
+                {static_cast<float>(gx1), gy, static_cast<float>(k)}, gcol, gcol, 0, 1, 0, grid_w);
     }
-    // World X/Y/Z axis triad anchored cleanly at the lower-left bound corner
-    Vec3 ax0{scene.bounds_min.x - 2.2f, gy + 0.05f, scene.bounds_min.z - 2.2f};
-    pushSeg(ax0, ax0 + Vec3{4.2f, 0, 0}, {0.96f, 0.36f, 0.38f, 0.92f}, {0.96f, 0.36f, 0.38f, 0.92f}, 0, 1, 0);
-    pushSeg(ax0, ax0 + Vec3{0, 4.2f, 0}, {0.30f, 0.94f, 0.56f, 0.92f}, {0.30f, 0.94f, 0.56f, 0.92f}, 0, 1, 0);
-    pushSeg(ax0, ax0 + Vec3{0, 0, 4.2f}, {0.36f, 0.72f, 0.98f, 0.92f}, {0.36f, 0.72f, 0.98f, 0.92f}, 0, 1, 0);
+    // World X/Y/Z axis triad anchored cleanly at the foreground-left corner of the drafting grid
+    Vec3 ax0{static_cast<float>(gx0), gy + 0.05f, static_cast<float>(gz1) - 4.2f};
+    float axis_w = 2.2f * s;
+    pushSeg(ax0, ax0 + Vec3{4.2f, 0, 0}, {0.82f, 0.16f, 0.20f, 0.95f}, {0.82f, 0.16f, 0.20f, 0.95f}, 0, 1, 0, axis_w);
+    pushSeg(ax0, ax0 + Vec3{0, 4.2f, 0}, {0.08f, 0.58f, 0.30f, 0.95f}, {0.08f, 0.58f, 0.30f, 0.95f}, 0, 1, 0, axis_w);
+    pushSeg(ax0, ax0 + Vec3{0, 0, 4.2f}, {0.10f, 0.40f, 0.84f, 0.95f}, {0.10f, 0.40f, 0.84f, 0.95f}, 0, 1, 0, axis_w);
 
     // 2. Tessellate all topological edges, multi-fiber curves, conflicts, and residual arrows
     const int kSegs = 12;
@@ -389,12 +434,13 @@ void GLRenderer::renderScene(const SceneGeometry& scene, const OrbitCamera& cam,
         Vec3 prev = e.p0;
         Vec4 prev_c = e.color0;
         float prev_u = 0.0f;
-        for (int s = 1; s <= kSegs; ++s) {
-            float u = static_cast<float>(s) / kSegs;
+        float ew = std::max(1.0f, e.width * s);
+        for (int seg = 1; seg <= kSegs; ++seg) {
+            float u = static_cast<float>(seg) / kSegs;
             float omt = 1.0f - u;
             Vec3 cur = e.p0 * (omt * omt) + e.ctrl * (2.0f * omt * u) + e.p1 * (u * u);
             Vec4 cur_c = lerp(e.color0, e.color1, u);
-            pushSeg(prev, cur, prev_c, cur_c, prev_u, u, static_cast<float>(e.style));
+            pushSeg(prev, cur, prev_c, cur_c, prev_u, u, static_cast<float>(e.style), ew);
             prev = cur;
             prev_c = cur_c;
             prev_u = u;
@@ -405,15 +451,16 @@ void GLRenderer::renderScene(const SceneGeometry& scene, const OrbitCamera& cam,
             Vec3 side = cross(dir, Vec3{0, 1, 0});
             if (length(side) < 1e-4f) side = Vec3{1, 0, 0};
             side = normalize(side);
-            Vec3 back = e.p1 - dir * 0.24f;
-            pushSeg(e.p1, back + side * 0.12f, e.color1, e.color1, 0.9f, 1.0f, 0.0f);
-            pushSeg(e.p1, back - side * 0.12f, e.color1, e.color1, 0.9f, 1.0f, 0.0f);
+            Vec3 back = e.p1 - dir * 0.25f;
+            pushSeg(e.p1, back + side * 0.13f, e.color1, e.color1, 0.9f, 1.0f, 0.0f, ew * 1.05f);
+            pushSeg(e.p1, back - side * 0.13f, e.color1, e.color1, 0.9f, 1.0f, 0.0f, ew * 1.05f);
         }
     }
 
-    // Space plate borders into the same line buffer
+    // Space plate washes & crisp ink borders
     std::vector<PlaneVertex> pverts;
     pverts.reserve(scene.planes.size() * 6);
+    float border_w = 1.55f * s;
     for (const auto& pl : scene.planes) {
         Vec3 c0 = pl.center - pl.half_u - pl.half_v;
         Vec3 c1 = pl.center + pl.half_u - pl.half_v;
@@ -424,38 +471,46 @@ void GLRenderer::renderScene(const SceneGeometry& scene, const OrbitCamera& cam,
         };
         pv(c0); pv(c1); pv(c2);
         pv(c0); pv(c2); pv(c3);
-        pushSeg(c0, c1, pl.border_color, pl.border_color, 0, 1, 0);
-        pushSeg(c1, c2, pl.border_color, pl.border_color, 0, 1, 0);
-        pushSeg(c2, c3, pl.border_color, pl.border_color, 0, 1, 0);
-        pushSeg(c3, c0, pl.border_color, pl.border_color, 0, 1, 0);
+        pushSeg(c0, c1, pl.border_color, pl.border_color, 0, 1, 0, border_w);
+        pushSeg(c1, c2, pl.border_color, pl.border_color, 0, 1, 0, border_w);
+        pushSeg(c2, c3, pl.border_color, pl.border_color, 0, 1, 0, border_w);
+        pushSeg(c3, c0, pl.border_color, pl.border_color, 0, 1, 0, border_w);
     }
 
-    // Draw opaque/solid instanced 3D nodes first for clean depth ordering!
-    std::vector<InstanceData> buckets[4];
+    // Partition 3D nodes into opaque primary solids vs translucent (ghost / sleeping) solids
+    // so translucent watermarks never punch depth holes into primary geometry!
+    std::vector<InstanceData> opaque_buckets[4];
+    std::vector<InstanceData> trans_buckets[4];
     for (const auto& n : scene.nodes) {
         int g = std::clamp(n.glyph, 0, 3);
-        buckets[g].push_back({n.pos.x, n.pos.y, n.pos.z, n.radius,
-                              n.color.x, n.color.y, n.color.z, n.color.w,
-                              n.selected ? 1.0f : 0.0f, n.is_ghost ? 1.0f : 0.0f, 0.0f, 0.0f});
+        InstanceData inst{n.pos.x, n.pos.y, n.pos.z, n.radius,
+                          n.color.x, n.color.y, n.color.z, n.color.w,
+                          n.selected ? 1.0f : 0.0f, n.is_ghost ? 1.0f : 0.0f, 0.0f, 0.0f};
+        if (!n.is_ghost && n.color.w >= 0.90f) opaque_buckets[g].push_back(inst);
+        else trans_buckets[g].push_back(inst);
     }
 
-    glUseProgram(node_prog_);
-    glUniformMatrix4fv(glGetUniformLocation(node_prog_, "uVP"), 1, GL_FALSE, vp.m);
-    glUniform3f(glGetUniformLocation(node_prog_, "uEye"), eye.x, eye.y, eye.z);
-    glUniform1f(glGetUniformLocation(node_prog_, "uTime"), anim_time);
+    auto drawNodeBuckets = [&](std::vector<InstanceData> (&buckets)[4]) {
+        glUseProgram(node_prog_);
+        glUniformMatrix4fv(glGetUniformLocation(node_prog_, "uVP"), 1, GL_FALSE, vp.m);
+        glUniform3f(glGetUniformLocation(node_prog_, "uEye"), eye.x, eye.y, eye.z);
+        for (int g = 0; g < 4; ++g) {
+            if (buckets[g].empty()) continue;
+            glBindVertexArray(glyphs_[g].vao);
+            glBindBuffer(GL_ARRAY_BUFFER, glyphs_[g].inst_vbo);
+            glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(buckets[g].size() * sizeof(InstanceData)),
+                         buckets[g].data(), GL_STREAM_DRAW);
+            glDrawElementsInstanced(GL_TRIANGLES, glyphs_[g].index_count, GL_UNSIGNED_INT, nullptr,
+                                    static_cast<GLsizei>(buckets[g].size()));
+        }
+        glBindVertexArray(0);
+    };
 
-    for (int g = 0; g < 4; ++g) {
-        if (buckets[g].empty()) continue;
-        glBindVertexArray(glyphs_[g].vao);
-        glBindBuffer(GL_ARRAY_BUFFER, glyphs_[g].inst_vbo);
-        glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(buckets[g].size() * sizeof(InstanceData)),
-                     buckets[g].data(), GL_STREAM_DRAW);
-        glDrawElementsInstanced(GL_TRIANGLES, glyphs_[g].index_count, GL_UNSIGNED_INT, nullptr,
-                                static_cast<GLsizei>(buckets[g].size()));
-    }
-    glBindVertexArray(0);
+    // Pass A: Opaque primary 3D nodes (writes depth)
+    glDepthMask(GL_TRUE);
+    drawNodeBuckets(opaque_buckets);
 
-    // Draw translucent Space plates (depth write off so nodes & edges behind stay luminous)
+    // Pass B: Translucent Space plate washes (depth test on, depth write off)
     glDepthMask(GL_FALSE);
     if (!pverts.empty()) {
         glUseProgram(plane_prog_);
@@ -467,18 +522,22 @@ void GLRenderer::renderScene(const SceneGeometry& scene, const OrbitCamera& cam,
         glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(pverts.size()));
     }
 
-    // Draw edges & borders
-    if (!lines.empty()) {
+    // Pass C: Screen-space AA ink edges & borders
+    if (!quads.empty()) {
         glUseProgram(line_prog_);
         glUniformMatrix4fv(glGetUniformLocation(line_prog_, "uVP"), 1, GL_FALSE, vp.m);
-        glUniform1f(glGetUniformLocation(line_prog_, "uTime"), anim_time);
-        glLineWidth(1.6f);
+        glUniform2f(glGetUniformLocation(line_prog_, "uViewport"),
+                    static_cast<float>(fb_w), static_cast<float>(fb_h));
         glBindVertexArray(line_vao_);
         glBindBuffer(GL_ARRAY_BUFFER, line_vbo_);
-        glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(lines.size() * sizeof(LineVertex)),
-                     lines.data(), GL_STREAM_DRAW);
-        glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(lines.size()));
+        glBufferData(GL_ARRAY_BUFFER, static_cast<GLsizeiptr>(quads.size() * sizeof(LineQuadVert)),
+                     quads.data(), GL_STREAM_DRAW);
+        glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(quads.size()));
     }
+
+    // Pass D: Translucent ghost & sleeping nodes
+    drawNodeBuckets(trans_buckets);
+
     glBindVertexArray(0);
     glDepthMask(GL_TRUE);
 }

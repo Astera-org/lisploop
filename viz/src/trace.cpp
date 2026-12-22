@@ -116,44 +116,45 @@ static std::vector<std::pair<std::string, int64_t>> parseLedgerCats(const Json* 
     return out;
 }
 
+// High-contrast ink palettes tuned for Light Mode (dark/saturated pigments on paper white).
 Vec4 routeColor(const std::string& route) {
-    if (route.find("leaf") != std::string::npos)      return {0.32f, 0.72f, 0.98f, 1.0f};
-    if (route.find("tabulate") != std::string::npos)  return {0.22f, 0.88f, 0.68f, 1.0f};
-    if (route.find("scan") != std::string::npos)      return {0.26f, 0.92f, 0.42f, 1.0f};
-    if (route.find("fold") != std::string::npos)      return {0.98f, 0.78f, 0.24f, 1.0f};
-    if (route.find("aligned") != std::string::npos)   return {0.72f, 0.56f, 0.98f, 1.0f};
-    if (route.find("select") != std::string::npos)    return {0.86f, 0.44f, 0.94f, 1.0f};
-    if (route.find("index") != std::string::npos)     return {0.98f, 0.58f, 0.26f, 1.0f};
-    if (route.find("project") != std::string::npos)   return {0.96f, 0.38f, 0.66f, 1.0f};
-    if (route.find("law") != std::string::npos)       return {0.99f, 0.88f, 0.28f, 1.0f};
-    if (route.find("hof") != std::string::npos)       return {0.34f, 0.94f, 0.94f, 1.0f};
-    if (route.find("tuple") != std::string::npos)     return {0.62f, 0.86f, 0.42f, 1.0f};
-    return {0.70f, 0.76f, 0.84f, 1.0f};
+    if (route.find("leaf") != std::string::npos)      return {0.12f, 0.44f, 0.82f, 1.0f};
+    if (route.find("tabulate") != std::string::npos)  return {0.08f, 0.58f, 0.46f, 1.0f};
+    if (route.find("scan") != std::string::npos)      return {0.12f, 0.64f, 0.26f, 1.0f};
+    if (route.find("fold") != std::string::npos)      return {0.82f, 0.52f, 0.06f, 1.0f};
+    if (route.find("aligned") != std::string::npos)   return {0.46f, 0.28f, 0.80f, 1.0f};
+    if (route.find("select") != std::string::npos)    return {0.66f, 0.18f, 0.74f, 1.0f};
+    if (route.find("index") != std::string::npos)     return {0.84f, 0.36f, 0.08f, 1.0f};
+    if (route.find("project") != std::string::npos)   return {0.78f, 0.16f, 0.46f, 1.0f};
+    if (route.find("law") != std::string::npos)       return {0.76f, 0.54f, 0.04f, 1.0f};
+    if (route.find("hof") != std::string::npos)       return {0.06f, 0.58f, 0.68f, 1.0f};
+    if (route.find("tuple") != std::string::npos)     return {0.34f, 0.60f, 0.16f, 1.0f};
+    return {0.36f, 0.43f, 0.54f, 1.0f};
 }
 
 Vec4 morphismColor(const std::string& mtype) {
-    if (mtype == "explode" || mtype == "home") return {0.28f, 0.82f, 0.98f, 0.82f};
-    if (mtype == "subspace")                   return {0.26f, 0.90f, 0.56f, 0.85f};
-    if (mtype == "quotient")                   return {0.98f, 0.40f, 0.72f, 0.92f};
-    if (mtype == "endomap")                    return {0.98f, 0.30f, 0.92f, 0.92f};
-    if (mtype == "space_map")                  return {0.98f, 0.86f, 0.30f, 0.90f};
-    return {0.65f, 0.75f, 0.92f, 0.78f};
+    if (mtype == "explode" || mtype == "home") return {0.08f, 0.48f, 0.78f, 0.84f};
+    if (mtype == "subspace")                   return {0.10f, 0.62f, 0.36f, 0.86f};
+    if (mtype == "quotient")                   return {0.78f, 0.16f, 0.50f, 0.90f};
+    if (mtype == "endomap")                    return {0.62f, 0.14f, 0.76f, 0.90f};
+    if (mtype == "space_map")                  return {0.78f, 0.50f, 0.06f, 0.88f};
+    return {0.32f, 0.42f, 0.58f, 0.80f};
 }
 
 Vec4 opEventColor(const std::string& op) {
-    if (op == "offer")              return {0.26f, 0.96f, 0.58f, 1.0f};
-    if (op == "finalize")           return {0.18f, 1.00f, 0.44f, 1.0f};
-    if (op == "law_collision")      return {1.00f, 0.86f, 0.22f, 1.0f};
-    if (op == "hora_expose")        return {1.00f, 0.58f, 0.16f, 1.0f};
-    if (op == "hora_recurse_start") return {1.00f, 0.32f, 0.52f, 1.0f};
-    if (op == "hora_recurse_end")   return {0.96f, 0.26f, 0.84f, 1.0f};
-    if (op == "inverse_hit")        return {0.36f, 0.84f, 1.00f, 1.0f};
-    if (op == "split_hit" || op == "eq_mitm_split") return {0.82f, 0.44f, 1.00f, 1.0f};
-    if (op == "dual_chart")         return {0.24f, 0.98f, 0.94f, 1.0f};
-    if (op == "clique_join")        return {0.96f, 0.68f, 0.32f, 1.0f};
-    if (op == "pullback_hit")       return {0.56f, 0.94f, 0.46f, 1.0f};
-    if (op == "wake_raise")         return {0.56f, 0.62f, 0.98f, 1.0f};
-    return {0.80f, 0.82f, 0.88f, 1.0f};
+    if (op == "offer")              return {0.08f, 0.64f, 0.32f, 1.0f};
+    if (op == "finalize")           return {0.05f, 0.58f, 0.26f, 1.0f};
+    if (op == "law_collision")      return {0.78f, 0.52f, 0.04f, 1.0f};
+    if (op == "hora_expose")        return {0.86f, 0.38f, 0.06f, 1.0f};
+    if (op == "hora_recurse_start") return {0.82f, 0.14f, 0.30f, 1.0f};
+    if (op == "hora_recurse_end")   return {0.68f, 0.14f, 0.62f, 1.0f};
+    if (op == "inverse_hit")        return {0.08f, 0.50f, 0.78f, 1.0f};
+    if (op == "split_hit" || op == "eq_mitm_split") return {0.54f, 0.18f, 0.78f, 1.0f};
+    if (op == "dual_chart")         return {0.06f, 0.58f, 0.66f, 1.0f};
+    if (op == "clique_join")        return {0.76f, 0.44f, 0.10f, 1.0f};
+    if (op == "pullback_hit")       return {0.24f, 0.62f, 0.18f, 1.0f};
+    if (op == "wake_raise")         return {0.28f, 0.36f, 0.74f, 1.0f};
+    return {0.36f, 0.42f, 0.52f, 1.0f};
 }
 
 const BankSnapRec* TraceData::latestBankSnapForProblem(int pid, int cur_t) const {
@@ -336,9 +337,9 @@ bool loadTraceFile(const std::string& path, TraceData& out, std::string& err) {
                 }
             }
             bool major = fb.empty || fb.multi_rows > 0 || !fb.conflicts.empty();
-            Vec4 col = fb.empty ? Vec4{0.98f, 0.22f, 0.28f, 1.0f}
-                     : (!fb.conflicts.empty() ? Vec4{1.00f, 0.30f, 0.24f, 1.0f}
-                                              : Vec4{0.34f, 0.90f, 0.88f, 1.0f});
+            Vec4 col = fb.empty ? Vec4{0.82f, 0.14f, 0.20f, 1.0f}
+                     : (!fb.conflicts.empty() ? Vec4{0.86f, 0.20f, 0.16f, 1.0f}
+                                              : Vec4{0.06f, 0.58f, 0.64f, 1.0f});
             out.ticks.push_back({t, ledger, "fiber", fb.label, col, fb.problem_id, fb.space_id, major});
             out.fibers.push_back(std::move(fb));
         } else if (kind == "problem") {
@@ -375,7 +376,7 @@ bool loadTraceFile(const std::string& path, TraceData& out, std::string& err) {
             pr.target_seq = parseSeqPayload(j.get("target_seq"));
             out.problem_idx_by_id[pr.id] = static_cast<int>(out.problems.size());
             out.ticks.push_back({t, ledger, "problem", "P" + std::to_string(pr.id) + ":" + pr.label,
-                                 {0.92f, 0.94f, 1.0f, 1.0f}, pr.id, pr.space_id, true});
+                                 {0.12f, 0.36f, 0.76f, 1.0f}, pr.id, pr.space_id, true});
             out.problems.push_back(std::move(pr));
         } else if (kind == "bank_snap") {
             BankSnapRec bs;
@@ -465,7 +466,7 @@ bool loadTraceFile(const std::string& path, TraceData& out, std::string& err) {
             dt.groups = parseIntArr(j.get("groups"));
             dt.accepted = j.getBool("accepted", false);
             out.ticks.push_back({t, ledger, "dep_test", "chart:" + dt.mode,
-                                 {0.98f, 0.42f, 0.72f, 1.0f}, dt.problem_id, dt.space_id, true});
+                                 {0.78f, 0.16f, 0.50f, 1.0f}, dt.problem_id, dt.space_id, true});
             out.dep_tests.push_back(std::move(dt));
         } else if (kind == "op_event") {
             OpEventRec ev;

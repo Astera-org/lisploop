@@ -17,7 +17,11 @@ make -C viz
 make -C viz traces
 
 # 3. Launch the interactive native OpenGL viewer on the local machine
+#    (auto-detects Linux/Xorg DPI & 4K HiDPI panels automatically)
 ./viz/v2viz
+
+# Override DPI explicitly (e.g. for a 17.3" 4K laptop display):
+./viz/v2viz --dpi 228
 
 # Or open a specific trace (with optional Ghost Diff comparison overlay):
 ./viz/v2viz viz/traces/physics_mom_sym.v2trace --ghost viz/traces/physics_mom_nosym.v2trace --preset 3
@@ -56,20 +60,35 @@ Works even over SSH without `DISPLAY`/`WAYLAND_DISPLAY`:
 ```bash
 ./viz/v2viz viz/traces/arc2d_transpose.v2trace --preset 2 --time 1.0 \
   --screenshot /tmp/arc2d.png
+
+# 4K HiDPI screenshot:
+./viz/v2viz viz/traces/lf250_c008.v2trace --preset 0 --dpi 228 \
+  --width 3840 --height 2160 --screenshot /tmp/spacetime_4k.png
 ```
+
+### HiDPI / 4K Display Scaling
+
+`v2viz` scales FreeType font rasterization, HUD panels, 3D callout pills, default window dimensions, and screen-space extruded 3D quad line weights seamlessly across 96–384+ DPI (`src/dpi_probe.cpp`):
+
+1. **`--dpi <N>`** (or `--dpi=<N>`): explicit command-line override.
+2. **Linux desktop hints**: `QT_FONT_DPI`, `GDK_SCALE` / `GDK_DPI_SCALE`, `QT_SCALE_FACTOR`.
+3. **Xorg resource database**: `Xft.dpi` from `XResourceManagerString` (plus explicit Xorg `-dpi` screen dimensions).
+4. **GLFW monitor content scale**: Wayland fractional scaling / XSettings.
+5. **XRandR / EDID physical panel dimensions**: auto-detects unconfigured bare-Xorg 4K laptop panels (`>= 135` physical PPI, e.g. 17.3" `3840x2160`).
+6. **Live adjustment**: press **`-`** / **`+`** (`=`) or click **`-` / `+`** next to `DPI` in the left Dimension Deck to rescale fonts, UI, and line weights on the fly.
 
 ---
 
 ## Visual Ontology & Controls
 
-### Literal Geometry Mapping
-- **Spheres (`o`)**: Row nodes ($r \in S$) in every `space` (`root`, `:positions`, `:groups`, `:determined`, `:hora-sub`, etc.).
+### Literal Geometry Mapping (Static Light Mode)
+- **Spheres (`o`)**: Row nodes ($r \in S$) in every `space` (`root`, `:positions`, `:groups`, `:determined`, `:hora-sub`, etc.), shaded with darkened Fresnel ink contours on paper white.
 - **Diamonds (`<>`)**: Bank equivalence classes (`cls` in `Bank(S)`), colored by Lawvere quasi-metric distance (`hora-correction-bits` / `diffs` to target).
-- **Cubes (`[]`)**: Problem anchors and 2D ARC grid cells (using the 10-color ARC palette for `1darc`/`arc2d`).
-- **Hexagonal Prisms (`O`)**: Conservation law bridges, Hora residual events, target basins, and hash-consed AST DAG operators (shared DAG subterms glow gold `[shared]`).
-- **Multi-Strand Curves (`|fiber| > 1`)**: Fanned quadratic Bezier strands for `explode` fiber bundles, `projected-problem` quotients, `index-fiber` / `order-fiber` multi-candidates, and vaulted `endomap` arches.
-- **Pulsing Crimson Edges**: Coboundary gluing-obstruction conflicts (`fiber-conflicts`).
-- **Amber-Red Directional Arrows**: Exposed Hora residuals ($M_1 \to Y$) extruded along lineage into recursed repair subspaces.
+- **Cubes (`[]`)**: Problem anchors and 2D ARC grid cells (using the 10-color ARC palette for `1darc`/`arc2d`, with cool light-slate zero tiles).
+- **Hexagonal Prisms (`O`)**: Conservation law bridges, Hora residual events, target basins, and hash-consed AST DAG operators (shared DAG subterms highlighted in burnished gold `[shared]`).
+- **Multi-Strand Curves (`|fiber| > 1`)**: DPI-scaled anti-aliased quadratic Bezier ribbons for `explode` fiber bundles, `projected-problem` quotients, `index-fiber` / `order-fiber` multi-candidates, and vaulted `endomap` arches.
+- **Dashed Crimson Edges**: Static coboundary gluing-obstruction conflicts (`fiber-conflicts`).
+- **Amber-Crimson Directional Arrows**: Exposed Hora residuals ($M_1 \to Y$) extruded along lineage into recursed repair subspaces.
 
 ### Six Dimension Deck Presets (`1`–`6`)
 1. **`[1] Hyperdoctrine Spacetime`**: Spaces × Refinement Depth × Compute Time (`log10(1 + cells)`), with Bank clouds, `(:row S)` morphisms, fibers, conservation laws, Hora extrusions, and hash-consed AST DAG.
@@ -79,11 +98,12 @@ Works even over SSH without `DISPLAY`/`WAYLAND_DISPLAY`:
 5. **`[5] Bank Lawvere Funnel + DAG`**: Selected problem's `Bank(S)` arranged by `(Type Sector, Lawvere Distance, AST Size)` above the exact target basin (`d = 0`), plus full 3D AST DAG.
 6. **`[6] Fiber & Dependency Lens`**: Opposing parallel source/codomain planes exposing every `|fiber| > 1` multi-edge fan cleanly without occlusion.
 
-Any axis (`X`, `Y`, `Z`, `Color`) can also be rebound independently in the left **Dimension Deck** with smooth GPU-eased morphing.
+Any axis (`X`, `Y`, `Z`, `Color`) can also be rebound independently in the left **Dimension Deck** with deterministic static positioning.
 
 ### Mouse & Keyboard Shortcuts
 - **Left-drag**: Orbit camera · **Shift+Left-drag / Right-drag**: Pan · **Scroll wheel**: Zoom
 - **Left-click node**: Inspect Problem / Row / Bank Class / AST DAG / Event in right panel
 - **`Space`**: Play / Pause compute-time playback · **`Left` / `Right`**: Step `t - 1` / `t + 1`
 - **`[` / `]`**: Jump to previous / next major structural event (or click any row in the Inspector event feed / drag the bottom scrubber)
+- **`-` / `+` (`=`)**: Decrease / increase UI, font, and 3D line DPI scale live (±12 DPI)
 - **`1`–`6`**: Switch Dimension Deck preset · **`F` / `R`**: Fit / Reset camera · **`H` / `I`**: Toggle Left Deck / Right Inspector · **`Q` / `Esc`**: Quit

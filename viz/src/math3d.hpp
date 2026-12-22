@@ -199,46 +199,46 @@ inline float ringScale(double v) {
     return static_cast<float>(std::asinh(v * 0.35) * 1.45);
 }
 
-// Standard 10-color ARC-AGI palette (plus fallback HSL for >9).
+// Standard 10-color ARC-AGI palette tuned for crisp legibility on a white Light Mode canvas.
 inline Vec4 arcColor(int v, float alpha = 1.0f) {
     static const Vec3 pal[10] = {
-        {0.14f, 0.16f, 0.21f}, // 0: slate-black background
-        {0.16f, 0.52f, 0.96f}, // 1: blue
-        {0.94f, 0.27f, 0.24f}, // 2: red
-        {0.20f, 0.80f, 0.35f}, // 3: green
-        {0.98f, 0.84f, 0.16f}, // 4: yellow
-        {0.62f, 0.65f, 0.70f}, // 5: gray
-        {0.92f, 0.28f, 0.74f}, // 6: magenta
-        {0.98f, 0.54f, 0.16f}, // 7: orange
-        {0.28f, 0.86f, 0.94f}, // 8: cyan
-        {0.58f, 0.16f, 0.22f}, // 9: maroon
+        {0.78f, 0.82f, 0.88f}, // 0: cool light-slate zero tile (distinct against paper-white background)
+        {0.10f, 0.42f, 0.86f}, // 1: cobalt blue
+        {0.84f, 0.17f, 0.18f}, // 2: crimson red
+        {0.11f, 0.64f, 0.27f}, // 3: emerald green
+        {0.88f, 0.66f, 0.04f}, // 4: rich golden amber
+        {0.45f, 0.49f, 0.56f}, // 5: medium slate gray
+        {0.78f, 0.15f, 0.60f}, // 6: deep magenta
+        {0.88f, 0.42f, 0.06f}, // 7: burnt orange
+        {0.06f, 0.62f, 0.76f}, // 8: deep teal-cyan
+        {0.52f, 0.12f, 0.18f}, // 9: maroon
     };
     if (v >= 0 && v < 10) return Vec4(pal[v], alpha);
     float h = std::fmod(std::abs(v) * 0.6180339f, 1.0f);
     float r = std::clamp(std::abs(h * 6.0f - 3.0f) - 1.0f, 0.0f, 1.0f);
     float g = std::clamp(2.0f - std::abs(h * 6.0f - 2.0f), 0.0f, 1.0f);
     float b = std::clamp(2.0f - std::abs(h * 6.0f - 4.0f), 0.0f, 1.0f);
-    return {0.25f + 0.7f * r, 0.25f + 0.7f * g, 0.25f + 0.7f * b, alpha};
+    return {0.14f + 0.64f * r, 0.14f + 0.64f * g, 0.14f + 0.64f * b, alpha};
 }
 
-// Scientific diverging cool-warm palette for integer ring values.
+// Diverging cool-warm ink palette for integer ring values on white paper.
 inline Vec4 ringColor(double v, float alpha = 1.0f) {
     float s = std::tanh(static_cast<float>(v) * 0.15f); // [-1, 1]
     if (s >= 0.0f) {
-        return lerp(Vec4{0.35f, 0.78f, 0.86f, alpha}, Vec4{0.99f, 0.55f, 0.22f, alpha}, s);
+        return lerp(Vec4{0.12f, 0.54f, 0.68f, alpha}, Vec4{0.86f, 0.36f, 0.08f, alpha}, s);
     } else {
-        return lerp(Vec4{0.35f, 0.78f, 0.86f, alpha}, Vec4{0.30f, 0.40f, 0.96f, alpha}, -s);
+        return lerp(Vec4{0.12f, 0.54f, 0.68f, alpha}, Vec4{0.18f, 0.28f, 0.82f, alpha}, -s);
     }
 }
 
-// Heat gradient for Lawvere quasi-metric distance (0 = emerald exact hit, high = indigo/crimson).
+// Saturated ink heat gradient for Lawvere quasi-metric distance (0 = deep emerald hit, high = ochre/crimson).
 inline Vec4 lawvereColor(float norm_dist, float alpha = 1.0f) {
     float t = std::clamp(norm_dist, 0.0f, 1.0f);
-    if (t < 0.01f) return {0.18f, 0.96f, 0.54f, alpha};
+    if (t < 0.01f) return {0.06f, 0.66f, 0.34f, alpha};
     if (t < 0.5f) {
-        return lerp(Vec4{0.25f, 0.90f, 0.65f, alpha}, Vec4{0.98f, 0.72f, 0.20f, alpha}, t * 2.0f);
+        return lerp(Vec4{0.10f, 0.64f, 0.42f, alpha}, Vec4{0.84f, 0.52f, 0.06f, alpha}, t * 2.0f);
     }
-    return lerp(Vec4{0.98f, 0.72f, 0.20f, alpha}, Vec4{0.84f, 0.26f, 0.48f, alpha}, (t - 0.5f) * 2.0f);
+    return lerp(Vec4{0.84f, 0.52f, 0.06f, alpha}, Vec4{0.76f, 0.14f, 0.36f, alpha}, (t - 0.5f) * 2.0f);
 }
 
 } // namespace v2viz

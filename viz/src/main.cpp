@@ -1,3 +1,4 @@
+#include "dpi_probe.hpp"
 #include "gl_renderer.hpp"
 #include "layout.hpp"
 #include "live_client.hpp"
@@ -99,6 +100,9 @@ struct AppArgs {
     std::string screenshot_path;
     int width = 1600;
     int height = 960;
+    bool width_set = false;
+    bool height_set = false;
+    float dpi = 0.0f; // 0 = auto-detect from Linux / Xorg / monitor EDID
     int preset = 0;
     float time_frac = 1.0f;
     int live_port = 0;
@@ -111,12 +115,14 @@ static bool parseArgs(int argc, char** argv, AppArgs& out) {
         else if (a == "--screenshot" && i + 1 < argc) out.screenshot_path = argv[++i];
         else if (a == "--preset" && i + 1 < argc) out.preset = std::clamp(std::atoi(argv[++i]), 0, 5);
         else if (a == "--time" && i + 1 < argc) out.time_frac = std::clamp(static_cast<float>(std::atof(argv[++i])), 0.0f, 1.0f);
-        else if (a == "--width" && i + 1 < argc) out.width = std::max(640, std::atoi(argv[++i]));
-        else if (a == "--height" && i + 1 < argc) out.height = std::max(480, std::atoi(argv[++i]));
+        else if (a == "--width" && i + 1 < argc) { out.width = std::max(640, std::atoi(argv[++i])); out.width_set = true; }
+        else if (a == "--height" && i + 1 < argc) { out.height = std::max(480, std::atoi(argv[++i])); out.height_set = true; }
+        else if (a == "--dpi" && i + 1 < argc) out.dpi = static_cast<float>(std::atof(argv[++i]));
+        else if (a.rfind("--dpi=", 0) == 0) out.dpi = static_cast<float>(std::atof(a.c_str() + 6));
         else if (a == "--live") out.live_port = 7420;
         else if (a == "--port" && i + 1 < argc) out.live_port = std::atoi(argv[++i]);
         else if (a == "-h" || a == "--help") {
-            std::printf("Usage: v2viz [trace1.v2trace ...] [--ghost other.v2trace] [--live | --port 7420]\n"
+            std::printf("Usage: v2viz [trace1.v2trace ...] [--ghost other.v2trace] [--dpi N] [--live | --port 7420]\n"
                         "             [--screenshot out.png --preset 0..5 --time 0..1 --width W --height H]\n");
             return false;
         } else {
@@ -141,6 +147,12 @@ static bool parseArgs(int argc, char** argv, AppArgs& out) {
 }
 
 static int runHeadlessScreenshot(const AppArgs& args, const TraceData& trace, const TraceData* ghost) {
+    std::string dpi_src;
+    float dpi = probeSystemDPI(args.dpi, nullptr, dpi_src);
+    float dpi_scale = dpi / 96.0f;
+    int render_w = args.width_set ? args.width : static_cast<int>(std::round(1600.0f * dpi_scale));
+    int render_h = args.height_set ? args.height : static_cast<int>(std::round(960.0f * dpi_scale));
+
     EGLDisplay dpy = eglGetDisplay(EGL_DEFAULT_DISPLAY);
     if (dpy == EGL_NO_DISPLAY) { std::fprintf(stderr, "[egl] eglGetDisplay failed\n"); return 1; }
     if (!eglInitialize(dpy, nullptr, nullptr)) { std::fprintf(stderr, "[egl] eglInitialize failed\n"); return 1; }
@@ -157,7 +169,7 @@ static int runHeadlessScreenshot(const AppArgs& args, const TraceData& trace, co
         std::fprintf(stderr, "[egl] eglChooseConfig failed\n"); return 1;
     }
     eglBindAPI(EGL_OPENGL_API);
-    const EGLint pb_attr[] = { EGL_WIDTH, args.width, EGL_HEIGHT, args.height, EGL_NONE };
+    const EGLint pb_attr[] = { EGL_WIDTH, render_w, EGL_HEIGHT, render_h, EGL_NONE };
     EGLSurface surf = eglCreatePbufferSurface(dpy, cfg, pb_attr);
     const EGLint ctx_attr[] = {
         EGL_CONTEXT_MAJOR_VERSION, 4, EGL_CONTEXT_MINOR_VERSION, 5,
@@ -177,7 +189,7 @@ static int runHeadlessScreenshot(const AppArgs& args, const TraceData& trace, co
 
     GLRenderer renderer;
     HUDRenderer hud;
-    if (!renderer.init() || !hud.init()) {
+    if (!renderer.init() || !hud.init(dpi_scale)) {
         std::fprintf(stderr, "[v2viz] OpenGL/HUD init failed\n"); return 1;
     }
 
@@ -186,30 +198,32 @@ static int runHeadlessScreenshot(const AppArgs& args, const TraceData& trace, co
     if (!trace.problems.empty()) opts.selected_problem_id = trace.problems[0].id;
 
     UIState ui;
+    ui.current_dpi = dpi;
     ui.cur_t = std::max(1, static_cast<int>(std::round(1.0f + args.time_frac * std::max(0, trace.max_t - 1))));
     ui.cur_t_f = static_cast<float>(ui.cur_t);
 
     SceneBuilder builder;
     SceneGeometry scene;
-    builder.build(trace, ghost, ui.cur_t, opts, 1.0f, scene);
+    builder.build(trace, ghost, ui.cur_t, opts, scene);
 
     OrbitCamera cam;
     fitCameraToScene(cam, scene, opts.preset);
 
     UIInput in;
-    in.win_w = args.width;
-    in.win_h = args.height;
+    in.win_w = render_w;
+    in.win_h = render_h;
 
-    renderer.renderScene(scene, cam, args.width, args.height, 0.5f);
+    renderer.renderScene(scene, cam, render_w, render_h, dpi_scale);
     hud.renderHUD(trace, ghost, scene, cam, opts, ui, in, 0, std::max(1, static_cast<int>(args.trace_files.size())));
     glFinish();
 
-    std::vector<uint8_t> pixels(args.width * args.height * 4);
+    std::vector<uint8_t> pixels(render_w * render_h * 4);
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(0, 0, args.width, args.height, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
-    bool saved = savePngFlipped(args.screenshot_path, args.width, args.height, pixels);
-    std::printf("[v2viz] headless screenshot (%dx%d, preset=%s, t=%d/%d, nodes=%zu, edges=%zu) -> %s (%s)\n",
-                args.width, args.height, presetName(opts.preset), ui.cur_t, trace.max_t,
+    glReadPixels(0, 0, render_w, render_h, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+    bool saved = savePngFlipped(args.screenshot_path, render_w, render_h, pixels);
+    std::printf("[v2viz] headless screenshot (%dx%d, dpi=%.0f [%.2fx, %s], preset=%s, t=%d/%d, nodes=%zu, edges=%zu) -> %s (%s)\n",
+                render_w, render_h, dpi, dpi_scale, dpi_src.c_str(),
+                presetName(opts.preset), ui.cur_t, trace.max_t,
                 scene.nodes.size(), scene.edges.size(), args.screenshot_path.c_str(),
                 saved ? "OK" : "FAILED");
 
@@ -262,12 +276,39 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "[glfw] init failed (no DISPLAY/WAYLAND_DISPLAY? Use --screenshot for headless EGL).\n");
         return 1;
     }
+
+    GLFWmonitor* primary = glfwGetPrimaryMonitor();
+    std::string dpi_source;
+    float dpi = probeSystemDPI(args.dpi, primary, dpi_source);
+    float dpi_scale = dpi / 96.0f;
+
+    int init_w = args.width;
+    int init_h = args.height;
+    if (!args.width_set || !args.height_set) {
+        int max_w = 3840, max_h = 2160;
+        if (primary) {
+            int wx = 0, wy = 0, ww = 0, wh = 0;
+            glfwGetMonitorWorkarea(primary, &wx, &wy, &ww, &wh);
+            if (ww >= 800 && wh >= 600) {
+                max_w = static_cast<int>(ww * 0.92f);
+                max_h = static_cast<int>(wh * 0.90f);
+            } else if (const GLFWvidmode* vm = glfwGetVideoMode(primary)) {
+                max_w = static_cast<int>(vm->width * 0.92f);
+                max_h = static_cast<int>(vm->height * 0.90f);
+            }
+        }
+        if (!args.width_set)  init_w = std::min(max_w, static_cast<int>(std::round(1600.0f * dpi_scale)));
+        if (!args.height_set) init_h = std::min(max_h, static_cast<int>(std::round(960.0f * dpi_scale)));
+    }
+    std::printf("[v2viz] DPI: %.1f (scale %.2fx, source: %s), window: %dx%d\n",
+                dpi, dpi_scale, dpi_source.c_str(), init_w, init_h);
+
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_SAMPLES, 4);
 
-    GLFWwindow* win = glfwCreateWindow(args.width, args.height, "v2viz — Topology-Geometry Kernel Observatory", nullptr, nullptr);
+    GLFWwindow* win = glfwCreateWindow(init_w, init_h, "v2viz — Topology-Geometry Kernel Observatory", nullptr, nullptr);
     if (!win) {
         std::fprintf(stderr, "[glfw] failed to create OpenGL 4.5 window.\n");
         glfwTerminate();
@@ -291,7 +332,7 @@ int main(int argc, char** argv) {
 
     GLRenderer renderer;
     HUDRenderer hud;
-    if (!renderer.init() || !hud.init()) {
+    if (!renderer.init() || !hud.init(dpi_scale)) {
         std::fprintf(stderr, "[v2viz] OpenGL/FreeType initialization failed.\n");
         glfwDestroyWindow(win);
         glfwTerminate();
@@ -300,6 +341,7 @@ int main(int argc, char** argv) {
 
     LiveClient live;
     UIState ui;
+    ui.current_dpi = dpi;
     if (args.live_port > 0) {
         ui.live_connected = live.connectTo("127.0.0.1", args.live_port);
         ui.live_status = ui.live_connected ? ("Connected :" + std::to_string(args.live_port)) : "Connect failed";
@@ -313,7 +355,7 @@ int main(int argc, char** argv) {
 
     SceneBuilder builder;
     SceneGeometry scene;
-    builder.build(trace, ghost.get(), ui.cur_t, opts, 1.0f, scene);
+    builder.build(trace, ghost.get(), ui.cur_t, opts, scene);
 
     OrbitCamera cam;
     fitCameraToScene(cam, scene, opts.preset);
@@ -330,16 +372,29 @@ int main(int argc, char** argv) {
         return edge;
     };
 
+    auto applyNewDpi = [&](float next_dpi) {
+        dpi = std::clamp(next_dpi, 60.0f, 480.0f);
+        dpi_scale = dpi / 96.0f;
+        ui.current_dpi = dpi;
+        hud.setDpiScale(dpi_scale);
+        std::printf("[v2viz] DPI adjusted: %.0f (scale %.2fx)\n", dpi, dpi_scale);
+    };
+
     while (!glfwWindowShouldClose(win)) {
         glfwPollEvents();
         double now = glfwGetTime();
         float dt = std::clamp(static_cast<float>(now - last_time), 0.001f, 0.1f);
         last_time = now;
 
-        int fb_w = 1, fb_h = 1;
+        int fb_w = 1, fb_h = 1, win_w = 1, win_h = 1;
         glfwGetFramebufferSize(win, &fb_w, &fb_h);
-        double mx = 0, my = 0;
-        glfwGetCursorPos(win, &mx, &my);
+        glfwGetWindowSize(win, &win_w, &win_h);
+        double raw_mx = 0, raw_my = 0;
+        glfwGetCursorPos(win, &raw_mx, &raw_my);
+        // Convert logical window cursor coords to physical framebuffer pixel coords (handles both X11 & Wayland HiDPI)
+        double mx = raw_mx * (static_cast<double>(fb_w) / std::max(1, win_w));
+        double my = raw_my * (static_cast<double>(fb_h) / std::max(1, win_h));
+
         bool lmb = glfwGetMouseButton(win, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS;
         bool rmb = glfwGetMouseButton(win, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS;
         bool shift = (glfwGetKey(win, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS ||
@@ -352,6 +407,12 @@ int main(int argc, char** argv) {
         if (keyPressed(GLFW_KEY_F)) ui.req_fit_cam = true;
         if (keyPressed(GLFW_KEY_H)) ui.show_left_panel = !ui.show_left_panel;
         if (keyPressed(GLFW_KEY_I)) ui.show_right_panel = !ui.show_right_panel;
+        if (keyPressed(GLFW_KEY_EQUAL) || keyPressed(GLFW_KEY_KP_ADD)) applyNewDpi(dpi + 12.0f);
+        if (keyPressed(GLFW_KEY_MINUS) || keyPressed(GLFW_KEY_KP_SUBTRACT)) applyNewDpi(dpi - 12.0f);
+        if (ui.req_dpi_delta != 0) {
+            applyNewDpi(dpi + static_cast<float>(ui.req_dpi_delta) * 12.0f);
+            ui.req_dpi_delta = 0;
+        }
         if (keyPressed(GLFW_KEY_LEFT))  { ui.playing = false; ui.cur_t = std::max(1, ui.cur_t - 1); ui.cur_t_f = static_cast<float>(ui.cur_t); }
         if (keyPressed(GLFW_KEY_RIGHT)) { ui.playing = false; ui.cur_t = std::min(trace.max_t, ui.cur_t + 1); ui.cur_t_f = static_cast<float>(ui.cur_t); }
         if (keyPressed(GLFW_KEY_LEFT_BRACKET)) {
@@ -394,13 +455,12 @@ int main(int argc, char** argv) {
             TraceData next_t;
             if (loadTraceFile(args.trace_files[trace_idx], next_t, err)) {
                 trace = std::move(next_t);
-                builder.resetMorphCache();
                 opts.selected_kind = EntityKind::None;
                 opts.selected_problem_id = trace.problems.empty() ? -1 : trace.problems[0].id;
                 ui.cur_t = trace.max_t;
                 ui.cur_t_f = static_cast<float>(ui.cur_t);
                 ui.playing = false;
-                builder.build(trace, ghost.get(), ui.cur_t, opts, 1.0f, scene);
+                builder.build(trace, ghost.get(), ui.cur_t, opts, scene);
                 fitCameraToScene(cam, scene, opts.preset);
             }
         }
@@ -429,15 +489,15 @@ int main(int argc, char** argv) {
             }
         }
 
-        builder.build(trace, ghost.get(), ui.cur_t, opts, dt, scene);
+        builder.build(trace, ghost.get(), ui.cur_t, opts, scene);
 
         if (ui.req_reset_cam || ui.req_fit_cam) {
             fitCameraToScene(cam, scene, opts.preset);
             ui.req_reset_cam = ui.req_fit_cam = false;
         }
 
-        // Render 3D scene first, then HUD
-        renderer.renderScene(scene, cam, fb_w, fb_h, static_cast<float>(now));
+        // Render 3D scene first, then HUD (purely static — no idle shader/morph animations)
+        renderer.renderScene(scene, cam, fb_w, fb_h, dpi_scale);
 
         UIInput uin;
         uin.mx = static_cast<float>(mx);

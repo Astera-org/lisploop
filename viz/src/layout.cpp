@@ -63,7 +63,8 @@ static Vec4 valueColor(double v, bool is_arc, float alpha = 1.0f) {
 
 static Vec4 ghostTint(const Vec4& c, bool is_ghost) {
     if (!is_ghost) return c;
-    return {0.52f * c.x + 0.30f, 0.36f * c.y + 0.16f, 0.65f * c.z + 0.32f, c.w * 0.34f};
+    // Cool muted lavender-slate watermark ink on paper-white Light Mode canvas
+    return {0.42f * c.x + 0.34f, 0.38f * c.y + 0.30f, 0.52f * c.z + 0.38f, c.w * 0.36f};
 }
 
 static Vec3 multiStrandCtrl(const Vec3& p0, const Vec3& p1, int strand, int total, float lift = 1.1f) {
@@ -124,21 +125,21 @@ void SceneBuilder::appendAstDag(const DagData& dag, const Vec3& origin, const st
     pl.center = origin + Vec3{0.0f, -0.5f * max_d * 1.15f, -0.25f};
     pl.half_u = Vec3{std::max(2.4f, 0.85f * n * 0.45f), 0.0f, 0.0f};
     pl.half_v = Vec3{0.0f, std::max(1.6f, 0.65f * (max_d + 1) * 1.15f), 0.0f};
-    pl.fill_color = ghostTint({0.09f, 0.14f, 0.22f, 0.28f}, is_ghost);
-    pl.border_color = ghostTint({0.25f, 0.88f, 0.68f, 0.55f}, is_ghost);
+    pl.fill_color = ghostTint({0.90f, 0.95f, 0.94f, 0.52f}, is_ghost);
+    pl.border_color = ghostTint({0.10f, 0.58f, 0.44f, 0.78f}, is_ghost);
     pl.label = title;
     pl.is_ghost = is_ghost;
     out.planes.push_back(pl);
 
     for (int i = 0; i < n; ++i) {
         const auto& dn = dag.nodes[i];
-        Vec4 col{0.38f, 0.78f, 0.98f, 1.0f};
+        Vec4 col{0.12f, 0.44f, 0.84f, 1.0f};
         int glyph = 3;
-        if (dn.kind == "var")        { col = {0.28f, 0.94f, 0.62f, 1.0f}; glyph = 0; }
-        else if (dn.kind == "const") { col = {0.98f, 0.76f, 0.24f, 1.0f}; glyph = 1; }
-        else if (dn.kind == "lam")   { col = {0.86f, 0.42f, 0.98f, 1.0f}; glyph = 2; }
-        else if (dn.kind == "hole")  { col = {0.98f, 0.28f, 0.42f, 1.0f}; glyph = 2; }
-        if (indeg[i] > 1) col = {1.0f, 0.88f, 0.30f, 1.0f}; // shared DAG node highlight
+        if (dn.kind == "var")        { col = {0.08f, 0.62f, 0.36f, 1.0f}; glyph = 0; }
+        else if (dn.kind == "const") { col = {0.84f, 0.50f, 0.06f, 1.0f}; glyph = 1; }
+        else if (dn.kind == "lam")   { col = {0.62f, 0.16f, 0.78f, 1.0f}; glyph = 2; }
+        else if (dn.kind == "hole")  { col = {0.82f, 0.16f, 0.28f, 1.0f}; glyph = 2; }
+        if (indeg[i] > 1) col = {0.86f, 0.58f, 0.04f, 1.0f}; // shared DAG node highlight (burnished gold)
 
         SceneNode sn;
         sn.key = makeKey(9, entity_id, i, is_ghost);
@@ -161,8 +162,8 @@ void SceneBuilder::appendAstDag(const DagData& dag, const Vec3& origin, const st
         se.p0 = pos[e.from];
         se.p1 = pos[e.to];
         se.ctrl = multiStrandCtrl(se.p0, se.p1, e.arg_pos, 2, 0.35f);
-        se.color0 = ghostTint({0.42f, 0.86f, 0.98f, 0.90f}, is_ghost);
-        se.color1 = ghostTint({0.28f, 0.94f, 0.68f, 0.85f}, is_ghost);
+        se.color0 = ghostTint({0.12f, 0.44f, 0.80f, 0.88f}, is_ghost);
+        se.color1 = ghostTint({0.08f, 0.58f, 0.42f, 0.86f}, is_ghost);
         se.width = 2.0f;
         se.kind = EntityKind::DagVertex;
         se.entity_id = entity_id;
@@ -234,12 +235,12 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
         bool closed_fail = (p.close_t >= 0 && p.close_t <= cur_t && p.solution.empty());
         bool is_sel = (!is_ghost && opts.selected_kind == EntityKind::Problem && opts.selected_entity_id == p.id);
 
-        Vec4 pcol = solved ? Vec4{0.18f, 0.96f, 0.56f, 1.0f}
-                  : (closed_fail ? Vec4{0.62f, 0.44f, 0.52f, 0.85f}
-                                 : (p.projected ? Vec4{0.98f, 0.42f, 0.76f, 1.0f}
-                                                : Vec4{0.34f, 0.78f, 1.00f, 1.0f}));
+        Vec4 pcol = solved ? Vec4{0.08f, 0.64f, 0.32f, 1.0f}
+                  : (closed_fail ? Vec4{0.50f, 0.38f, 0.46f, 0.88f}
+                                 : (p.projected ? Vec4{0.78f, 0.16f, 0.52f, 1.0f}
+                                                : Vec4{0.12f, 0.44f, 0.86f, 1.0f}));
 
-        // Space plate beneath this problem
+        // Space plate beneath this problem (subtle tinted paper wash + crisp ink border)
         int vis_rows = std::min(p.n, 64);
         int cols_grid = std::max(1, static_cast<int>(std::ceil(std::sqrt(static_cast<float>(std::max(1, vis_rows))))));
         int rows_grid = (std::max(1, vis_rows) + cols_grid - 1) / cols_grid;
@@ -250,8 +251,9 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
         pl.center = anchor + Vec3{0.0f, -0.12f, 0.0f};
         pl.half_u = Vec3{plate_w * 0.5f, 0.0f, 0.0f};
         pl.half_v = Vec3{0.0f, 0.0f, plate_d * 0.5f};
-        pl.fill_color = ghostTint({pcol.x * 0.18f, pcol.y * 0.22f, pcol.z * 0.28f, is_sel ? 0.46f : 0.24f}, is_ghost);
-        pl.border_color = ghostTint({pcol.x, pcol.y, pcol.z, is_sel ? 0.98f : 0.60f}, is_ghost);
+        pl.fill_color = ghostTint({0.87f + 0.09f * pcol.x, 0.90f + 0.07f * pcol.y, 0.94f + 0.04f * pcol.z,
+                                   is_sel ? 0.68f : 0.46f}, is_ghost);
+        pl.border_color = ghostTint({pcol.x, pcol.y, pcol.z, is_sel ? 0.98f : 0.76f}, is_ghost);
         pl.label = "P" + std::to_string(p.id) + " " + p.label + " (n=" + std::to_string(p.n) + ")";
         pl.space_id = p.space_id;
         pl.problem_id = p.id;
@@ -280,7 +282,7 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
             pe.p0 = par_a + Vec3{0.0f, -0.15f, 0.0f};
             pe.p1 = anchor + Vec3{0.0f, 0.15f, 0.0f};
             pe.ctrl = multiStrandCtrl(pe.p0, pe.p1, 0, 1, 0.45f);
-            pe.color0 = ghostTint({0.58f, 0.72f, 0.96f, 0.75f}, is_ghost);
+            pe.color0 = ghostTint({0.26f, 0.38f, 0.58f, 0.82f}, is_ghost);
             pe.color1 = ghostTint(pcol, is_ghost);
             pe.width = solved ? 2.6f : 1.7f;
             pe.kind = EntityKind::Problem;
@@ -290,7 +292,7 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
             out.edges.push_back(pe);
         }
 
-        // Row nodes on Space plate
+        // Row nodes on Space plate (keyed uniquely by (p.id, r) so shared spaces never collide)
         std::vector<Vec3> rpos;
         rpos.reserve(vis_rows);
         for (int r = 0; r < vis_rows; ++r) {
@@ -299,20 +301,20 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
             float rx = (static_cast<float>(gx) - 0.5f * (cols_grid - 1)) * 0.46f;
             float rz = (static_cast<float>(gz) - 0.5f * (rows_grid - 1)) * 0.46f;
             float ry = 0.0f;
-            Vec4 rcol{0.52f, 0.76f, 0.96f, 0.95f};
+            Vec4 rcol{0.18f, 0.46f, 0.78f, 0.96f};
             if (r < static_cast<int>(p.target.nums.size()) && p.target.has_num[r]) {
                 ry = std::clamp(ringScale(p.target.nums[r]) * 0.18f, -0.55f, 0.85f);
-                rcol = valueColor(p.target.nums[r], trace.is_categorical_arc, 0.95f);
+                rcol = valueColor(p.target.nums[r], trace.is_categorical_arc, 0.96f);
             } else if (!p.leaves.empty() && r < static_cast<int>(p.leaves[0].col.nums.size()) &&
                        p.leaves[0].col.has_num[r]) {
-                rcol = valueColor(p.leaves[0].col.nums[r], trace.is_categorical_arc, 0.88f);
+                rcol = valueColor(p.leaves[0].col.nums[r], trace.is_categorical_arc, 0.92f);
             }
             Vec3 rp = anchor + Vec3{rx, ry, rz};
             rpos.push_back(rp);
 
             if (opts.show_rows) {
                 SceneNode rn;
-                rn.key = makeKey(2, p.space_id, r, is_ghost);
+                rn.key = makeKey(2, p.id, r, is_ghost);
                 rn.pos = rp;
                 rn.radius = (vis_rows > 32 ? 0.10f : 0.14f);
                 rn.color = ghostTint(rcol, is_ghost);
@@ -347,9 +349,9 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
                     float norm_d = (c.diffs >= 0 && p.n > 0)
                                        ? static_cast<float>(c.diffs) / static_cast<float>(p.n)
                                        : 0.5f;
-                    Vec4 ccol = c.exact_hit ? Vec4{0.18f, 1.00f, 0.54f, 1.0f}
-                                            : (c.asleep ? Vec4{0.42f, 0.46f, 0.62f, 0.45f}
-                                                        : lawvereColor(norm_d, 0.90f));
+                    Vec4 ccol = c.exact_hit ? Vec4{0.06f, 0.68f, 0.34f, 1.0f}
+                                            : (c.asleep ? Vec4{0.56f, 0.62f, 0.72f, 0.40f}
+                                                        : lawvereColor(norm_d, 0.94f));
                     SceneNode cn;
                     cn.key = makeKey(3, p.id, c.cls_id, is_ghost);
                     cn.pos = cp;
@@ -452,8 +454,8 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
                         se.p0 = base;
                         se.p1 = tip;
                         se.ctrl = multiStrandCtrl(base, tip, s, show_k, 0.7f);
-                        se.color0 = ghostTint({0.28f, 0.94f, 0.92f, 0.85f}, is_ghost);
-                        se.color1 = ghostTint({0.98f, 0.80f, 0.24f, 0.92f}, is_ghost);
+                        se.color0 = ghostTint({0.06f, 0.56f, 0.68f, 0.88f}, is_ghost);
+                        se.color1 = ghostTint({0.84f, 0.50f, 0.06f, 0.92f}, is_ghost);
                         se.width = 1.6f;
                         se.fiber_mult = k;
                         se.strand_idx = s;
@@ -476,8 +478,8 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
                     ce.p0 = rpos[r0];
                     ce.p1 = rpos[r1];
                     ce.ctrl = multiStrandCtrl(ce.p0, ce.p1, 0, 1, 1.5f);
-                    ce.color0 = ghostTint({1.0f, 0.18f, 0.24f, 0.96f}, is_ghost);
-                    ce.color1 = ghostTint({1.0f, 0.44f, 0.20f, 0.96f}, is_ghost);
+                    ce.color0 = ghostTint({0.86f, 0.10f, 0.18f, 0.96f}, is_ghost);
+                    ce.color1 = ghostTint({0.90f, 0.28f, 0.10f, 0.96f}, is_ghost);
                     ce.width = 2.6f;
                     ce.style = 2; // pulsing conflict anti-edge!
                     ce.kind = EntityKind::Fiber;
@@ -507,14 +509,14 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
             float y = anchor.y + 1.8f + (law_idx % 7) * 0.34f;
             Vec3 left_p{anchor.x - spread, y, z};
             Vec3 right_p{anchor.x + spread, y, z};
-            Vec4 lcol = ev.accepted ? Vec4{1.0f, 0.92f, 0.22f, 1.0f} : Vec4{0.82f, 0.66f, 0.24f, 0.45f};
+            Vec4 lcol = ev.accepted ? Vec4{0.80f, 0.52f, 0.04f, 1.0f} : Vec4{0.68f, 0.52f, 0.20f, 0.44f};
 
             SceneEdge le;
             le.p0 = left_p;
             le.p1 = right_p;
             le.ctrl = Vec3{anchor.x, y + (ev.accepted ? 1.35f : 0.65f), z};
             le.color0 = ghostTint(lcol, is_ghost);
-            le.color1 = ghostTint({0.28f, 0.96f, 0.72f, lcol.w}, is_ghost);
+            le.color1 = ghostTint({0.08f, 0.64f, 0.38f, lcol.w}, is_ghost);
             le.width = ev.accepted ? 3.2f : 1.2f;
             le.kind = EntityKind::LawBridge;
             le.entity_id = idx;
@@ -559,7 +561,7 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
             he.p0 = anchor;
             he.p1 = hp;
             he.ctrl = multiStrandCtrl(anchor, hp, 0, 1, 0.9f);
-            he.color0 = ghostTint({1.0f, 0.56f, 0.16f, 0.92f}, is_ghost);
+            he.color0 = ghostTint({0.88f, 0.40f, 0.06f, 0.94f}, is_ghost);
             he.color1 = ghostTint(hcol, is_ghost);
             he.width = 2.4f;
             he.style = 3; // residual extrusion vector!
@@ -579,8 +581,8 @@ void SceneBuilder::buildSpacetime(const TraceData& trace, int cur_t, const Layou
                     re.p0 = rp;
                     re.p1 = rp + Vec3{0.0f, 1.05f, 0.0f};
                     re.ctrl = (re.p0 + re.p1) * 0.5f;
-                    re.color0 = ghostTint({1.0f, 0.58f, 0.14f, 0.95f}, is_ghost);
-                    re.color1 = ghostTint({1.0f, 0.24f, 0.34f, 0.95f}, is_ghost);
+                    re.color0 = ghostTint({0.88f, 0.40f, 0.06f, 0.95f}, is_ghost);
+                    re.color1 = ghostTint({0.82f, 0.14f, 0.26f, 0.96f}, is_ghost);
                     re.width = 2.3f;
                     re.style = 3;
                     re.kind = EntityKind::OpEvent;
@@ -669,8 +671,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
             pl.center = Vec3{0.5f * std::max(1, max_l - 1) * 0.9f, 0.0f, z_base};
             pl.half_u = Vec3{std::max(2.0f, max_l * 0.48f), 0.0f, 0.0f};
             pl.half_v = Vec3{0.0f, 0.0f, 0.95f};
-            pl.fill_color = ghostTint({0.09f, 0.12f, 0.18f, 0.25f}, is_ghost);
-            pl.border_color = ghostTint({0.30f, 0.52f, 0.74f, 0.45f}, is_ghost);
+            pl.fill_color = ghostTint({0.90f, 0.93f, 0.97f, 0.48f}, is_ghost);
+            pl.border_color = ghostTint({0.24f, 0.46f, 0.72f, 0.68f}, is_ghost);
             pl.label = "Row " + std::to_string(r);
             pl.is_ghost = is_ghost;
             out.planes.push_back(pl);
@@ -686,8 +688,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                     sn.key = makeKey(11, r, i, is_ghost);
                     sn.pos = p;
                     sn.radius = 0.16f;
-                    sn.color = ghostTint(is_arc ? arcColor(static_cast<int>(xseq[i]), 0.88f)
-                                                : Vec4{0.34f, 0.72f, 0.98f, 0.92f}, is_ghost);
+                    sn.color = ghostTint(is_arc ? arcColor(static_cast<int>(xseq[i]), 0.94f)
+                                                : Vec4{0.12f, 0.46f, 0.86f, 0.96f}, is_ghost);
                     sn.glyph = 0;
                     sn.kind = EntityKind::SpaceRow;
                     sn.entity_id = root.id;
@@ -697,7 +699,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                     if (i > 0) {
                         SceneEdge e;
                         e.p0 = in_pts[i - 1]; e.p1 = p; e.ctrl = (e.p0 + e.p1) * 0.5f;
-                        e.color0 = ghostTint({0.28f, 0.62f, 0.92f, 0.60f}, is_ghost);
+                        e.color0 = ghostTint({0.14f, 0.44f, 0.78f, 0.72f}, is_ghost);
                         e.color1 = e.color0; e.width = 1.5f; e.is_ghost = is_ghost;
                         out.edges.push_back(e);
                     }
@@ -713,8 +715,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                 sn.key = makeKey(12, r, i, is_ghost);
                 sn.pos = p;
                 sn.radius = 0.20f;
-                sn.color = ghostTint(is_arc ? arcColor(static_cast<int>(yseq[i]), 1.0f)
-                                            : Vec4{0.20f, 0.96f, 0.58f, 1.0f}, is_ghost);
+                sn.color = ghostTint(is_arc ? arcColor(static_cast<int>(yseq[i]), 0.98f)
+                                            : Vec4{0.08f, 0.64f, 0.34f, 1.0f}, is_ghost);
                 sn.glyph = 2;
                 sn.kind = EntityKind::SpaceRow;
                 sn.entity_id = root.id;
@@ -724,7 +726,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                 if (i > 0) {
                     SceneEdge e;
                     e.p0 = y_pts[i - 1]; e.p1 = p; e.ctrl = (e.p0 + e.p1) * 0.5f;
-                    e.color0 = ghostTint({0.20f, 0.92f, 0.56f, 0.85f}, is_ghost);
+                    e.color0 = ghostTint({0.08f, 0.62f, 0.34f, 0.88f}, is_ghost);
                     e.color1 = e.color0; e.width = 2.0f; e.is_ghost = is_ghost;
                     out.edges.push_back(e);
                 }
@@ -735,8 +737,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                         re.p0 = in_pts[i];
                         re.p1 = p;
                         re.ctrl = (re.p0 + re.p1) * 0.5f + Vec3{0.0f, 0.35f, 0.0f};
-                        re.color0 = ghostTint({1.0f, 0.62f, 0.16f, 0.90f}, is_ghost);
-                        re.color1 = ghostTint({1.0f, 0.28f, 0.36f, 0.95f}, is_ghost);
+                        re.color0 = ghostTint({0.88f, 0.42f, 0.06f, 0.92f}, is_ghost);
+                        re.color1 = ghostTint({0.82f, 0.14f, 0.26f, 0.96f}, is_ghost);
                         re.width = 2.1f;
                         re.style = 3;
                         re.is_ghost = is_ghost;
@@ -756,7 +758,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
             sn.key = makeKey(13, root.id, r, is_ghost);
             sn.pos = Vec3{x, y_tgt, 0.0f};
             sn.radius = 0.24f;
-            sn.color = ghostTint({0.20f, 0.96f, 0.58f, 1.0f}, is_ghost);
+            sn.color = ghostTint({0.08f, 0.64f, 0.34f, 1.0f}, is_ghost);
             sn.glyph = 2;
             sn.kind = EntityKind::SpaceRow;
             sn.entity_id = root.id;
@@ -770,7 +772,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                 ln.key = makeKey(14, root.id, r, is_ghost);
                 ln.pos = Vec3{x, y_in, -1.2f};
                 ln.radius = 0.18f;
-                ln.color = ghostTint({0.34f, 0.72f, 0.98f, 0.92f}, is_ghost);
+                ln.color = ghostTint({0.12f, 0.46f, 0.86f, 0.95f}, is_ghost);
                 ln.glyph = 0;
                 ln.kind = EntityKind::SpaceRow;
                 ln.entity_id = root.id;
@@ -781,8 +783,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
                 SceneEdge e;
                 e.p0 = Vec3{x, y_in, -1.2f}; e.p1 = Vec3{x, y_tgt, 0.0f};
                 e.ctrl = (e.p0 + e.p1) * 0.5f;
-                e.color0 = ghostTint({0.34f, 0.72f, 0.98f, 0.65f}, is_ghost);
-                e.color1 = ghostTint({0.20f, 0.96f, 0.58f, 0.85f}, is_ghost);
+                e.color0 = ghostTint({0.12f, 0.46f, 0.84f, 0.78f}, is_ghost);
+                e.color1 = ghostTint({0.08f, 0.64f, 0.34f, 0.88f}, is_ghost);
                 e.width = 1.6f; e.is_ghost = is_ghost;
                 out.edges.push_back(e);
             }
@@ -797,8 +799,8 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
         hp.center = Vec3{0.5f * std::max(1, m - 1) * 0.55f, 0.0f, z_lineage};
         hp.half_u = Vec3{std::max(2.5f, m * 0.30f), 0.0f, 0.0f};
         hp.half_v = Vec3{0.0f, 0.0f, 1.1f};
-        hp.fill_color = ghostTint({0.24f, 0.13f, 0.06f, 0.32f}, is_ghost);
-        hp.border_color = ghostTint({1.0f, 0.58f, 0.16f, 0.80f}, is_ghost);
+        hp.fill_color = ghostTint({0.97f, 0.92f, 0.86f, 0.55f}, is_ghost);
+        hp.border_color = ghostTint({0.86f, 0.40f, 0.06f, 0.85f}, is_ghost);
         hp.label = "Hora Exposed M1: " + latest_hora->term;
         hp.is_ghost = is_ghost;
         out.planes.push_back(hp);
@@ -809,7 +811,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
             sn.key = makeKey(15, latest_hora->t, i, is_ghost);
             sn.pos = Vec3{static_cast<float>(i) * 0.55f, y, z_lineage};
             sn.radius = diff ? 0.22f : 0.13f;
-            sn.color = ghostTint(diff ? Vec4{1.0f, 0.30f, 0.22f, 1.0f} : Vec4{0.98f, 0.72f, 0.24f, 0.72f}, is_ghost);
+            sn.color = ghostTint(diff ? Vec4{0.84f, 0.16f, 0.14f, 1.0f} : Vec4{0.84f, 0.52f, 0.08f, 0.85f}, is_ghost);
             sn.glyph = diff ? 1 : 0;
             sn.kind = EntityKind::OpEvent;
             sn.entity_id = 0;
@@ -833,7 +835,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
         pn.key = makeKey(1, p.id, 0, is_ghost);
         pn.pos = cpos;
         pn.radius = 0.34f;
-        pn.color = ghostTint(!p.solution.empty() ? Vec4{0.20f, 0.96f, 0.56f, 1.0f} : Vec4{0.42f, 0.78f, 0.98f, 1.0f}, is_ghost);
+        pn.color = ghostTint(!p.solution.empty() ? Vec4{0.08f, 0.64f, 0.34f, 1.0f} : Vec4{0.12f, 0.46f, 0.86f, 1.0f}, is_ghost);
         pn.glyph = 2;
         pn.kind = EntityKind::Problem;
         pn.entity_id = p.id;
@@ -847,7 +849,7 @@ void SceneBuilder::buildSpatialRing(const TraceData& trace, int cur_t, const Lay
             le.p0 = lin_pos[p.parent_id];
             le.p1 = cpos;
             le.ctrl = multiStrandCtrl(le.p0, le.p1, 0, 1, 0.45f);
-            le.color0 = ghostTint({0.58f, 0.72f, 0.96f, 0.72f}, is_ghost);
+            le.color0 = ghostTint({0.26f, 0.38f, 0.58f, 0.80f}, is_ghost);
             le.color1 = ghostTint(pn.color, is_ghost);
             le.width = 1.8f;
             le.is_ghost = is_ghost;
@@ -890,8 +892,8 @@ void SceneBuilder::buildGrid2D(const TraceData& trace, int cur_t, const LayoutOp
             pl.center = Vec3{ox + 0.5f * W * tile - 0.5f * tile, oy - 0.5f * H * tile + 0.5f * tile, z - 0.18f};
             pl.half_u = Vec3{std::max(0.8f, 0.52f * W * tile), 0.0f, 0.0f};
             pl.half_v = Vec3{0.0f, std::max(0.8f, 0.52f * H * tile), 0.0f};
-            pl.fill_color = ghostTint({0.07f, 0.10f, 0.16f, 0.40f}, is_ghost);
-            pl.border_color = ghostTint({0.34f, 0.72f, 0.98f, 0.75f}, is_ghost);
+            pl.fill_color = ghostTint({0.90f, 0.93f, 0.98f, 0.56f}, is_ghost);
+            pl.border_color = ghostTint({0.12f, 0.46f, 0.84f, 0.80f}, is_ghost);
             pl.label = "Row " + std::to_string(r) + " Input (" + std::to_string(H) + "x" + std::to_string(W) + ")";
             pl.is_ghost = is_ghost;
             out.planes.push_back(pl);
@@ -903,7 +905,7 @@ void SceneBuilder::buildGrid2D(const TraceData& trace, int cur_t, const LayoutOp
                     cn.key = makeKey(21, r * 1024 + y, x, is_ghost);
                     cn.pos = Vec3{ox + x * tile, oy - y * tile, z};
                     cn.radius = tile * 0.42f;
-                    cn.color = ghostTint(arcColor(v, v == 0 ? 0.42f : 0.96f), is_ghost);
+                    cn.color = ghostTint(arcColor(v, v == 0 ? 0.88f : 0.98f), is_ghost);
                     cn.glyph = 2;
                     cn.kind = EntityKind::GridCell;
                     cn.entity_id = root.id;
@@ -926,8 +928,8 @@ void SceneBuilder::buildGrid2D(const TraceData& trace, int cur_t, const LayoutOp
             pl.center = Vec3{ox + 0.5f * W * tile - 0.5f * tile, oy - 0.5f * H * tile + 0.5f * tile, z - 0.18f};
             pl.half_u = Vec3{std::max(0.8f, 0.52f * W * tile), 0.0f, 0.0f};
             pl.half_v = Vec3{0.0f, std::max(0.8f, 0.52f * H * tile), 0.0f};
-            pl.fill_color = ghostTint({0.07f, 0.14f, 0.12f, 0.40f}, is_ghost);
-            pl.border_color = ghostTint({0.20f, 0.96f, 0.58f, 0.78f}, is_ghost);
+            pl.fill_color = ghostTint({0.89f, 0.96f, 0.92f, 0.56f}, is_ghost);
+            pl.border_color = ghostTint({0.08f, 0.64f, 0.34f, 0.82f}, is_ghost);
             pl.label = "Row " + std::to_string(r) + " Target (" + std::to_string(H) + "x" + std::to_string(W) + ")";
             pl.is_ghost = is_ghost;
             out.planes.push_back(pl);
@@ -939,7 +941,7 @@ void SceneBuilder::buildGrid2D(const TraceData& trace, int cur_t, const LayoutOp
                     cn.key = makeKey(22, r * 1024 + y, x, is_ghost);
                     cn.pos = Vec3{ox + x * tile, oy - y * tile, z};
                     cn.radius = tile * 0.42f;
-                    cn.color = ghostTint(arcColor(v, v == 0 ? 0.42f : 0.98f), is_ghost);
+                    cn.color = ghostTint(arcColor(v, v == 0 ? 0.88f : 0.99f), is_ghost);
                     cn.glyph = 2;
                     cn.kind = EntityKind::GridCell;
                     cn.entity_id = root.id;
@@ -954,8 +956,8 @@ void SceneBuilder::buildGrid2D(const TraceData& trace, int cur_t, const LayoutOp
             br.p0 = Vec3{-1.6f, 0.0f, z};
             br.p1 = Vec3{1.6f, 0.0f, z};
             br.ctrl = Vec3{0.0f, 0.75f, z};
-            br.color0 = ghostTint({0.34f, 0.72f, 0.98f, 0.78f}, is_ghost);
-            br.color1 = ghostTint({0.20f, 0.96f, 0.58f, 0.85f}, is_ghost);
+            br.color0 = ghostTint({0.12f, 0.46f, 0.84f, 0.84f}, is_ghost);
+            br.color1 = ghostTint({0.08f, 0.64f, 0.34f, 0.88f}, is_ghost);
             br.width = 2.0f;
             br.is_ghost = is_ghost;
             out.edges.push_back(br);
@@ -1024,8 +1026,8 @@ void SceneBuilder::buildPhaseSpace(const TraceData& trace, int cur_t, const Layo
         drop.p0 = Vec3{pts[r].x, -4.2f, pts[r].z};
         drop.p1 = pts[r];
         drop.ctrl = (drop.p0 + drop.p1) * 0.5f;
-        drop.color0 = ghostTint({0.25f, 0.34f, 0.48f, 0.35f}, is_ghost);
-        drop.color1 = ghostTint({col.x, col.y, col.z, 0.55f}, is_ghost);
+        drop.color0 = ghostTint({0.56f, 0.64f, 0.75f, 0.55f}, is_ghost);
+        drop.color1 = ghostTint({col.x, col.y, col.z, 0.72f}, is_ghost);
         drop.width = 1.1f;
         drop.is_ghost = is_ghost;
         out.edges.push_back(drop);
@@ -1036,8 +1038,8 @@ void SceneBuilder::buildPhaseSpace(const TraceData& trace, int cur_t, const Layo
     base.center = Vec3{0.0f, -4.2f, 0.0f};
     base.half_u = Vec3{7.5f, 0.0f, 0.0f};
     base.half_v = Vec3{0.0f, 0.0f, 7.5f};
-    base.fill_color = ghostTint({0.07f, 0.10f, 0.16f, 0.25f}, is_ghost);
-    base.border_color = ghostTint({0.32f, 0.54f, 0.80f, 0.50f}, is_ghost);
+    base.fill_color = ghostTint({0.90f, 0.93f, 0.97f, 0.45f}, is_ghost);
+    base.border_color = ghostTint({0.26f, 0.46f, 0.72f, 0.70f}, is_ghost);
     base.label = "Base Coordinate Plane (" + lx + ", " + ly + ")";
     base.is_ghost = is_ghost;
     out.planes.push_back(base);
@@ -1054,7 +1056,7 @@ void SceneBuilder::buildPhaseSpace(const TraceData& trace, int cur_t, const Layo
                 fe.p0 = pts[it->second];
                 fe.p1 = pts[r];
                 fe.ctrl = multiStrandCtrl(fe.p0, fe.p1, 0, 1, 0.9f);
-                fe.color0 = ghostTint({0.98f, 0.42f, 0.72f, 0.82f}, is_ghost);
+                fe.color0 = ghostTint({0.78f, 0.16f, 0.50f, 0.86f}, is_ghost);
                 fe.color1 = fe.color0;
                 fe.width = 2.0f;
                 fe.is_ghost = is_ghost;
@@ -1077,7 +1079,7 @@ void SceneBuilder::buildPhaseSpace(const TraceData& trace, int cur_t, const Layo
         ln.key = makeKey(32, idx, 0, is_ghost);
         ln.pos = lp;
         ln.radius = ev.accepted ? 0.36f : 0.16f;
-        ln.color = ghostTint(ev.accepted ? Vec4{1.0f, 0.92f, 0.22f, 1.0f} : Vec4{0.82f, 0.68f, 0.28f, 0.52f}, is_ghost);
+        ln.color = ghostTint(ev.accepted ? Vec4{0.82f, 0.54f, 0.04f, 1.0f} : Vec4{0.68f, 0.52f, 0.20f, 0.55f}, is_ghost);
         ln.glyph = 3;
         ln.kind = EntityKind::OpEvent;
         ln.entity_id = idx;
@@ -1089,8 +1091,8 @@ void SceneBuilder::buildPhaseSpace(const TraceData& trace, int cur_t, const Layo
             for (int r = 0; r < std::min(n, 8); ++r) {
                 SceneEdge e;
                 e.p0 = lp; e.p1 = pts[r]; e.ctrl = multiStrandCtrl(lp, pts[r], r, 8, 0.5f);
-                e.color0 = ghostTint({1.0f, 0.90f, 0.22f, 0.78f}, is_ghost);
-                e.color1 = ghostTint({0.20f, 0.96f, 0.58f, 0.55f}, is_ghost);
+                e.color0 = ghostTint({0.80f, 0.52f, 0.04f, 0.82f}, is_ghost);
+                e.color1 = ghostTint({0.08f, 0.64f, 0.34f, 0.68f}, is_ghost);
                 e.width = 1.8f; e.is_ghost = is_ghost;
                 out.edges.push_back(e);
             }
@@ -1117,7 +1119,7 @@ void SceneBuilder::buildBankFunnel(const TraceData& trace, int cur_t, const Layo
     tgt.key = makeKey(40, p->id, 0, is_ghost);
     tgt.pos = Vec3{0.0f, 0.0f, 0.0f};
     tgt.radius = 0.45f;
-    tgt.color = ghostTint({0.18f, 1.00f, 0.56f, 1.0f}, is_ghost);
+    tgt.color = ghostTint({0.06f, 0.66f, 0.34f, 1.0f}, is_ghost);
     tgt.glyph = 3;
     tgt.kind = EntityKind::Problem;
     tgt.entity_id = p->id;
@@ -1130,8 +1132,8 @@ void SceneBuilder::buildBankFunnel(const TraceData& trace, int cur_t, const Layo
     floor.center = Vec3{0.0f, -0.35f, 3.0f};
     floor.half_u = Vec3{7.0f, 0.0f, 0.0f};
     floor.half_v = Vec3{0.0f, 0.0f, 5.5f};
-    floor.fill_color = ghostTint({0.07f, 0.14f, 0.13f, 0.28f}, is_ghost);
-    floor.border_color = ghostTint({0.20f, 0.94f, 0.58f, 0.55f}, is_ghost);
+    floor.fill_color = ghostTint({0.89f, 0.96f, 0.92f, 0.48f}, is_ghost);
+    floor.border_color = ghostTint({0.08f, 0.62f, 0.34f, 0.74f}, is_ghost);
     floor.label = "Exact Target Basin (d = 0)";
     floor.is_ghost = is_ghost;
     out.planes.push_back(floor);
@@ -1176,7 +1178,7 @@ void SceneBuilder::buildBankFunnel(const TraceData& trace, int cur_t, const Layo
             cn.key = makeKey(3, p->id, c.cls_id, is_ghost);
             cn.pos = cp;
             cn.radius = c.exact_hit ? 0.34f : (sel ? 0.28f : (c.size <= 1.01 ? 0.22f : 0.16f));
-            cn.color = ghostTint(c.asleep ? Vec4{0.42f, 0.48f, 0.64f, 0.42f} : lawvereColor(norm_d, 0.94f), is_ghost);
+            cn.color = ghostTint(c.asleep ? Vec4{0.56f, 0.62f, 0.72f, 0.40f} : lawvereColor(norm_d, 0.96f), is_ghost);
             cn.glyph = 1;
             cn.kind = EntityKind::BankClass;
             cn.entity_id = p->id;
@@ -1193,7 +1195,7 @@ void SceneBuilder::buildBankFunnel(const TraceData& trace, int cur_t, const Layo
                 fe.p0 = cp; fe.p1 = Vec3{0.0f, 0.0f, 0.0f};
                 fe.ctrl = multiStrandCtrl(cp, fe.p1, 0, 1, 0.4f);
                 fe.color0 = ghostTint(lawvereColor(norm_d, 0.85f), is_ghost);
-                fe.color1 = ghostTint({0.18f, 1.00f, 0.56f, 0.92f}, is_ghost);
+                fe.color1 = ghostTint({0.06f, 0.66f, 0.34f, 0.92f}, is_ghost);
                 fe.width = c.exact_hit ? 2.8f : 1.5f;
                 fe.style = c.exact_hit ? 0 : 3;
                 fe.is_ghost = is_ghost;
@@ -1233,7 +1235,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
         ps.center = Vec3{0.0f, y, -3.8f};
         ps.half_u = Vec3{std::max(2.2f, ns * 0.24f), 0.0f, 0.0f};
         ps.half_v = Vec3{0.0f, 0.55f, 0.0f};
-        ps.fill_color = ghostTint({0.09f, 0.13f, 0.22f, 0.30f}, is_ghost);
+        ps.fill_color = ghostTint({0.90f, 0.93f, 0.98f, 0.52f}, is_ghost);
         ps.border_color = ghostTint(morphismColor(m.mtype), is_ghost);
         ps.label = m.label + " src (S" + std::to_string(m.src_space) + ")";
         ps.is_ghost = is_ghost;
@@ -1242,8 +1244,8 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
         pd.center = Vec3{0.0f, y, 3.8f};
         pd.half_u = Vec3{std::max(2.2f, nd * 0.28f), 0.0f, 0.0f};
         pd.half_v = Vec3{0.0f, 0.55f, 0.0f};
-        pd.fill_color = ghostTint({0.09f, 0.18f, 0.16f, 0.30f}, is_ghost);
-        pd.border_color = ghostTint({0.28f, 0.94f, 0.68f, 0.72f}, is_ghost);
+        pd.fill_color = ghostTint({0.89f, 0.96f, 0.92f, 0.52f}, is_ghost);
+        pd.border_color = ghostTint({0.10f, 0.60f, 0.38f, 0.80f}, is_ghost);
         pd.label = "dst (S" + std::to_string(m.dst_space) + ") max|F|=" + std::to_string(m.max_fiber);
         pd.is_ghost = is_ghost;
         out.planes.push_back(pd);
@@ -1254,7 +1256,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
             SceneNode sn;
             sn.key = makeKey(51, m.id, i, is_ghost);
             sn.pos = sp[i]; sn.radius = 0.14f;
-            sn.color = ghostTint({0.38f, 0.78f, 1.0f, 0.94f}, is_ghost);
+            sn.color = ghostTint({0.12f, 0.46f, 0.86f, 0.96f}, is_ghost);
             sn.glyph = 0; sn.kind = EntityKind::Morphism; sn.entity_id = m.id; sn.sub_idx = i;
             sn.is_ghost = is_ghost;
             out.nodes.push_back(std::move(sn));
@@ -1264,7 +1266,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
             SceneNode dn;
             dn.key = makeKey(52, m.id, j, is_ghost);
             dn.pos = dp[j]; dn.radius = 0.17f;
-            dn.color = ghostTint({0.22f, 0.94f, 0.62f, 0.96f}, is_ghost);
+            dn.color = ghostTint({0.08f, 0.64f, 0.36f, 0.98f}, is_ghost);
             dn.glyph = 2; dn.kind = EntityKind::Morphism; dn.entity_id = m.id; dn.sub_idx = j;
             dn.is_ghost = is_ghost;
             out.nodes.push_back(std::move(dn));
@@ -1281,7 +1283,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
             e.p0 = sp[i]; e.p1 = dp[dst];
             e.ctrl = multiStrandCtrl(sp[i], dp[dst], st, tot, 0.55f);
             e.color0 = mc;
-            e.color1 = (tot > 1) ? ghostTint({1.0f, 0.74f, 0.24f, 0.92f}, is_ghost) : mc;
+            e.color1 = (tot > 1) ? ghostTint({0.84f, 0.48f, 0.06f, 0.92f}, is_ghost) : mc;
             e.width = (tot > 1) ? 2.1f : 1.4f;
             e.fiber_mult = tot; e.strand_idx = st;
             e.kind = EntityKind::Morphism; e.entity_id = m.id;
@@ -1306,8 +1308,8 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
         fps.center = Vec3{0.0f, y, -3.8f};
         fps.half_u = Vec3{std::max(2.0f, nr * 0.28f), 0.0f, 0.0f};
         fps.half_v = Vec3{0.0f, 0.50f, 0.0f};
-        fps.fill_color = ghostTint({0.08f, 0.16f, 0.20f, 0.30f}, is_ghost);
-        fps.border_color = ghostTint({0.28f, 0.92f, 0.94f, 0.72f}, is_ghost);
+        fps.fill_color = ghostTint({0.89f, 0.95f, 0.97f, 0.52f}, is_ghost);
+        fps.border_color = ghostTint({0.06f, 0.58f, 0.68f, 0.80f}, is_ghost);
         fps.label = fb.label + " rows";
         fps.is_ghost = is_ghost;
         out.planes.push_back(fps);
@@ -1315,8 +1317,8 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
         fpd.center = Vec3{0.0f, y, 3.8f};
         fpd.half_u = Vec3{std::max(2.0f, max_c * 0.30f), 0.0f, 0.0f};
         fpd.half_v = Vec3{0.0f, 0.50f, 0.0f};
-        fpd.fill_color = ghostTint({0.18f, 0.14f, 0.07f, 0.30f}, is_ghost);
-        fpd.border_color = ghostTint({1.0f, 0.76f, 0.22f, 0.75f}, is_ghost);
+        fpd.fill_color = ghostTint({0.97f, 0.94f, 0.88f, 0.52f}, is_ghost);
+        fpd.border_color = ghostTint({0.84f, 0.50f, 0.06f, 0.80f}, is_ghost);
         fpd.label = "fiber candidates max|F|=" + std::to_string(fb.max_mult);
         fpd.is_ghost = is_ghost;
         out.planes.push_back(fpd);
@@ -1326,7 +1328,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
             SceneNode cn;
             cn.key = makeKey(54, fb.id, cv, is_ghost);
             cn.pos = p1; cn.radius = 0.15f;
-            cn.color = ghostTint({1.0f, 0.78f, 0.26f, 0.95f}, is_ghost);
+            cn.color = ghostTint({0.84f, 0.52f, 0.06f, 0.98f}, is_ghost);
             cn.glyph = 1; cn.kind = EntityKind::Fiber; cn.entity_id = fb.id; cn.sub_idx = cv;
             cn.is_ghost = is_ghost;
             out.nodes.push_back(std::move(cn));
@@ -1337,7 +1339,7 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
             SceneNode sn;
             sn.key = makeKey(53, fb.id, r, is_ghost);
             sn.pos = p0; sn.radius = 0.15f;
-            sn.color = ghostTint(fb.empty ? Vec4{1.0f, 0.22f, 0.28f, 1.0f} : Vec4{0.34f, 0.92f, 0.96f, 0.96f}, is_ghost);
+            sn.color = ghostTint(fb.empty ? Vec4{0.84f, 0.14f, 0.20f, 1.0f} : Vec4{0.06f, 0.58f, 0.68f, 0.98f}, is_ghost);
             sn.glyph = 0; sn.kind = EntityKind::Fiber; sn.entity_id = fb.id; sn.sub_idx = r;
             sn.is_ghost = is_ghost;
             out.nodes.push_back(std::move(sn));
@@ -1349,8 +1351,8 @@ void SceneBuilder::buildFiberLens(const TraceData& trace, int cur_t, const Layou
                 SceneEdge e;
                 e.p0 = p0; e.p1 = p1;
                 e.ctrl = multiStrandCtrl(p0, p1, s, std::min(k, 8), 0.75f);
-                e.color0 = ghostTint({0.28f, 0.92f, 0.94f, 0.88f}, is_ghost);
-                e.color1 = ghostTint(k == 1 ? Vec4{0.20f, 0.98f, 0.54f, 0.95f} : Vec4{1.0f, 0.76f, 0.22f, 0.92f}, is_ghost);
+                e.color0 = ghostTint({0.06f, 0.58f, 0.68f, 0.88f}, is_ghost);
+                e.color1 = ghostTint(k == 1 ? Vec4{0.08f, 0.64f, 0.34f, 0.94f} : Vec4{0.84f, 0.50f, 0.06f, 0.92f}, is_ghost);
                 e.width = (k == 1 ? 2.4f : 1.7f);
                 e.fiber_mult = k; e.strand_idx = s;
                 e.kind = EntityKind::Fiber; e.entity_id = fb.id;
@@ -1461,21 +1463,8 @@ void SceneBuilder::buildSingleTrace(const TraceData& trace, int cur_t, const Lay
     }
 }
 
-void SceneBuilder::applySmoothMorph(float dt, SceneGeometry& out) {
-    float alpha = (dt <= 0.0f || dt >= 1.0f) ? 1.0f : (1.0f - std::exp(-dt * 11.0f));
-    for (auto& n : out.nodes) {
-        auto it = smooth_pos_.find(n.key);
-        if (it == smooth_pos_.end() || alpha >= 0.999f) {
-            smooth_pos_[n.key] = n.pos;
-        } else {
-            it->second = lerp(it->second, n.pos, alpha);
-            n.pos = it->second;
-        }
-    }
-}
-
 void SceneBuilder::build(const TraceData& trace, const TraceData* ghost, int cur_t,
-                         const LayoutOptions& opts, float dt, SceneGeometry& out) {
+                         const LayoutOptions& opts, SceneGeometry& out) {
     out.nodes.clear();
     out.edges.clear();
     out.planes.clear();
@@ -1493,7 +1482,6 @@ void SceneBuilder::build(const TraceData& trace, const TraceData* ghost, int cur
     }
 
     applyCustomAxisOverrides(trace, cur_t, opts, out);
-    applySmoothMorph(dt, out);
 
     if (!out.nodes.empty()) {
         Vec3 lo = out.nodes[0].pos, hi = out.nodes[0].pos;

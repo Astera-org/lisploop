@@ -26,11 +26,13 @@ struct UIState {
     bool scrubbing = false;
     bool live_connected = false;
     std::string live_status;
+    float current_dpi = 96.0f;
 
     // Interactive requests raised by HUD buttons (handled by main loop)
     bool req_reset_cam = false;
     bool req_fit_cam = false;
     int req_switch_trace_delta = 0; // -1 prev, +1 next
+    int req_dpi_delta = 0;          // -1 (-12 DPI), +1 (+12 DPI)
     bool req_live_ghost_run = false;
     bool live_sym = true;
     bool live_laws = true;
@@ -47,10 +49,12 @@ struct GlyphInfo {
 
 class HUDRenderer {
 public:
-    bool init();
+    bool init(float dpi_scale = 1.0f);
+    bool setDpiScale(float dpi_scale);
+    float dpiScale() const { return dpi_scale_; }
     void shutdown();
 
-    // Renders 3D projected labels + full interactive 2D scientific HUD.
+    // Renders 3D projected labels + full interactive 2D scientific Light Mode HUD.
     // Returns true if the mouse interacted with a HUD widget (suppressing 3D orbit/pick).
     bool renderHUD(const TraceData& trace, const TraceData* ghost,
                    const SceneGeometry& scene, const OrbitCamera& cam,
@@ -62,6 +66,7 @@ private:
     GLuint text_prog_ = 0;
     GLuint font_tex_ = 0;
     GLuint vao_ = 0, vbo_ = 0;
+    float dpi_scale_ = 1.0f;
     int atlas_w_ = 512, atlas_h_ = 256;
     float font_px_ = 15.0f;
     GlyphInfo glyphs_[128];
@@ -78,7 +83,7 @@ private:
     float measureText(const std::string& s, float scale = 1.0f) const;
     void pushText(float x, float y, const std::string& s, const Vec4& col, float scale = 1.0f);
     bool button(float x, float y, float w, float h, const std::string& lbl,
-                bool active, const UIInput& in, const Vec4& accent = {0.26f, 0.78f, 0.98f, 1.0f});
+                bool active, const UIInput& in, const Vec4& accent = {0.10f, 0.42f, 0.84f, 1.0f});
     void flush();
 };
 
