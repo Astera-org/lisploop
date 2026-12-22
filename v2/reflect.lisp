@@ -563,16 +563,168 @@ inference so cross-type solutions bucket together and anti-unify into one polymo
                    (t raw))))
     (if (eq tm raw) it (list tm (place-specs-of-anon tm) (third it)))))
 
-(defun extract-au-items (pool min-au-tasks)
+;;; --- Layer 4a/4b: Cross-Table Constant Anti-Unification & L2 Probationary Hygiene
+;;;     (docs/multilevel_library_audit.md §3.2-3.3; docs/v2_kernel_assessment_and_experiments.md §5, §6.2, §7.2) ---
+
+(defun term-has-magic-int-const-p (tm)
+  "True when TM contains an :INT constant literal outside {-1, 0, 1}."
+  (cond ((eq :const (term-kind tm))
+         (and (eq :int (term-type tm)) (integerp (term-head tm)) (not (<= -1 (term-head tm) 1))))
+        ((eq :app (term-kind tm)) (some #'term-has-magic-int-const-p (term-args tm)))
+        ((eq :lam (term-kind tm)) (term-has-magic-int-const-p (term-body tm)))
+        (t nil)))
+
+(defun term-has-baked-dim-const-p (tm &optional in-coord-p)
+  "True when TM bakes a fixed dimension/offset integer literal (|k| >= 3) inside a TABULATE length
+or AT coordinate index expression (quarantined in L2 Probation until Cross-Table AU abstracts it)."
+  (cond ((eq :const (term-kind tm))
+         (and in-coord-p (eq :int (term-type tm)) (integerp (term-head tm)) (>= (abs (term-head tm)) 3)))
+        ((eq :lam (term-kind tm))
+         (term-has-baked-dim-const-p (term-body tm) in-coord-p))
+        ((eq :app (term-kind tm))
+         (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+           (cond ((eq nm 'tabulate)
+                  (or (term-has-baked-dim-const-p (first args) t)
+                      (some (lambda (a) (term-has-baked-dim-const-p a in-coord-p)) (rest args))))
+                 ((eq nm 'at)
+                  (or (term-has-baked-dim-const-p (first args) in-coord-p)
+                      (term-has-baked-dim-const-p (second args) t)))
+                 (t (some (lambda (a) (term-has-baked-dim-const-p a in-coord-p)) args)))))
+        (t nil)))
+
+(defun maybe-quarantine-l2-entry (entry)
+  "Mark reflected :FOUND / :HOF ENTRY as :TIER :L2 (:PROBATION, delta-b_fwd = 0) when its body still
+bakes unabstracted container dimension/index constants >= 3."
+  (when (and (eq :reflected (entry-note entry))
+             (member (entry-origin entry) '(:found :hof) :test #'eq))
+    (let ((tm (parse-entry-program entry t)))
+      (when (and tm (term-has-baked-dim-const-p tm))
+        (setf (entry-tier entry) :l2))))
+  entry)
+
+(defun align-modulo-int-consts (t1 t2 holes-box ctr-box)
+  "Structurally align T1 and T2 modulo :INT constant disagreements, recording ((C1 . C2) . ?CK)
+in HOLES-BOX; throws 'ALIGN-FAIL on non-constant structural mismatch."
+  (cond
+    ((eq t1 t2) t1)
+    ((and (eq :const (term-kind t1)) (eq :const (term-kind t2))
+          (eq :int (term-type t1)) (eq :int (term-type t2))
+          (integerp (term-head t1)) (integerp (term-head t2)))
+     (let* ((pair (cons (term-head t1) (term-head t2)))
+            (hit (assoc pair (car holes-box) :test #'equal)))
+       (if hit
+           (cdr hit)
+           (let ((hv (var (intern (format nil "%XTC~d" (incf (car ctr-box))) '#:lisploop2) :int)))
+             (push (cons pair hv) (car holes-box))
+             hv))))
+    ((and (eq :app (term-kind t1)) (eq :app (term-kind t2))
+          (eq (op-name (term-head t1)) (op-name (term-head t2)))
+          (equal (term-type t1) (term-type t2))
+          (= (length (term-args t1)) (length (term-args t2))))
+     (app-op-retyped (term-head t1)
+                     (mapcar (lambda (a b) (align-modulo-int-consts a b holes-box ctr-box))
+                             (term-args t1) (term-args t2))))
+    ((and (eq :lam (term-kind t1)) (eq :lam (term-kind t2))
+          (equal (term-head t1) (term-head t2)))
+     (lam (term-head t1) (align-modulo-int-consts (term-body t1) (term-body t2) holes-box ctr-box)))
+    (t (throw 'align-fail nil))))
+
+(defun root-data-param-cols (rp d-specs)
+  "Extract positional variable leaf columns on root problem RP matching D-SPECS = ((SYM TYPE) ...)."
+  (let ((vleaves (and rp (remove :var (problem-leaves rp) :test-not #'eq
+                                 :key (lambda (lf) (term-kind (car lf)))))))
+    (when (and vleaves (= (length vleaves) (length d-specs))
+               (every (lambda (ds lf)
+                        (and (equal (second ds) (term-type (car lf)))
+                             (values-only-p (cdr lf))))
+                      d-specs vleaves))
+      (mapcar (lambda (ds lf) (cons (var (first ds) (second ds)) (cdr lf)))
+              d-specs vleaves))))
+
+(defun synth-cross-table-invariant (pcols1 pcols2 c1 c2 ledger &key (max-size 8) (budget 200000))
+  "Stack root input tables PCOLS1 and PCOLS2 into joint witness space (S_1 u S_2) and synthesize
+the smallest fault-free binder-free :INT expression over $0..$k taking value C1 on S_1 and C2 on S_2."
+  (let* ((n1 (length (cdar pcols1)))
+         (n2 (length (cdar pcols2)))
+         (ntot (+ n1 n2))
+         (sp (make-space ntot :name :cross-table-au))
+         (target (make-array ntot))
+         (bank (make-bank sp '(+ - * / mod length at) :types '(:int))))
+    (dotimes (i n1) (setf (svref target i) c1))
+    (dotimes (j n2) (setf (svref target (+ n1 j)) c2))
+    (loop for (pv . col1) in pcols1
+          for (nil . col2) in pcols2
+          do (add-leaf bank pv (concatenate 'simple-vector col1 col2)))
+    (add-constant bank 0 :int)
+    (add-constant bank 1 :int)
+    (add-constant bank 2 :int)
+    (let ((sub-l (make-ledger)))
+      (enumerate bank max-size sub-l budget)
+      (if ledger (charge ledger :reflect (ledger-total sub-l))))
+    (let ((cls (lookup bank target :int)))
+      (and cls (cls-term cls)))))
+
+(defun cross-table-au-generalize (tm1 rid1 tm2 rid2 d-specs rec-roots ledger)
+  "Generalize differing magic :INT constants between (TM1, RID1) and (TM2, RID2) into closed input
+scale invariants over D-SPECS on their stacked root spaces (S_1 u S_2)."
+  (when (and rec-roots d-specs (/= rid1 rid2)
+             (or (term-has-magic-int-const-p tm1) (term-has-magic-int-const-p tm2)))
+    (let ((pcols1 (root-data-param-cols (gethash rid1 rec-roots) d-specs))
+          (pcols2 (root-data-param-cols (gethash rid2 rec-roots) d-specs)))
+      (when (and pcols1 pcols2)
+        (let* ((holes-box (list '()))
+               (ctr-box (list 0))
+               (skel (catch 'align-fail (align-modulo-int-consts tm1 tm2 holes-box ctr-box)))
+               (holes (nreverse (car holes-box))))
+          (when (and skel (<= 1 (length holes) 2)
+                     (some (lambda (h) (/= (caar h) (cdar h))) holes))
+            (let ((subst '()) (ok t))
+              (dolist (entry holes)
+                (destructuring-bind ((c1 . c2) . hvar) entry
+                  (if (= c1 c2)
+                      (push (cons hvar (const c1 :int)) subst)
+                      (let ((inv (synth-cross-table-invariant pcols1 pcols2 c1 c2 ledger)))
+                        (if inv
+                            (push (cons hvar inv) subst)
+                            (setf ok nil))))))
+              (when ok
+                (reflect-simp-normalize (substitute-term skel subst))))))))))
+
+(defun extract-cross-table-au-bucket (items rec-roots ledger out-box)
+  "Run Cross-Table Constant AU over magic-constant AST pairs in one (TYPE . HEAD) bucket."
+  (when rec-roots
+    (let* ((magic (remove-if-not (lambda (it) (term-has-magic-int-const-p (first it))) items))
+           (dedup (remove-duplicates (reverse magic) :key #'first :test #'eq :from-end t))
+           (uniq (subseq dedup 0 (min 12 (length dedup))))
+           (attempts 0))
+      (loop for (a . rest) on uniq while (< attempts 16) do
+        (dolist (b rest)
+          (when (>= attempts 16) (return))
+          (let ((r1 (real-task-rid (third a)))
+                (r2 (real-task-rid (third b))))
+            (when (and (/= r1 r2) (equal (second a) (second b)))
+              (incf attempts)
+              (let ((gen (cross-table-au-generalize (first a) r1 (first b) r2
+                                                    (second a) rec-roots ledger)))
+                (when (and gen (equal (place-specs-of-anon gen) (second a)))
+                  (push (list gen (second a) r1) (car out-box))
+                  (push (list gen (second a) r2) (car out-box)))))))))))
+
+(defun extract-au-items (pool min-au-tasks &optional rec-roots ledger)
   "Anti-unify same-(type, head) AST pairs across distinct real tasks in POOL = ((ANON PLACES RID) ...),
-projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cleanly (IRAE.md §10.3 #3)."
+projecting polymorphic non-:INT carriers and synthesizing Cross-Table Constant AU scale invariants
+when REC-ROOTS is available (IRAE.md §10.3 #3; multilevel_library_audit.md §3.2-3.3)."
   (let ((buckets (make-hash-table :test 'equal)) (pats (make-hash-table :test 'eq))
-        (norm-pool (mapcar #'normalize-pool-item pool)) (out '()))
+        (norm-pool (mapcar #'normalize-pool-item pool)) (out '()) (xtau-box (list '())))
     (dolist (nit norm-pool)
       (let ((tm (first nit)))
         (if (eq :app (term-kind tm))
             (push nit (gethash (cons (term-type tm) (op-name (term-head tm))) buckets)))))
-    (maphash (lambda (k items) (declare (ignore k)) (record-au-bucket-pairs items pats)) buckets)
+    (maphash (lambda (k items)
+               (declare (ignore k))
+               (record-au-bucket-pairs items pats)
+               (extract-cross-table-au-bucket items rec-roots ledger xtau-box))
+             buckets)
     (maphash (lambda (pat places)
                (let ((rids (remove-duplicates
                             (mapcar (lambda (it) (real-task-rid (third it)))
@@ -583,7 +735,7 @@ projecting polymorphic non-:INT carriers so cross-domain solutions anti-unify cl
                  (when (>= (length rids) min-au-tasks)
                    (dolist (rid rids) (push (list pat places rid) out)))))
              pats)
-    out))
+    (nconc (car xtau-box) out)))
 
 (defun hof-coord-access-p (tm body)
   (and (not (eq tm body)) (eq :app (term-kind tm))
@@ -689,10 +841,51 @@ binders or a 2-argument SCAN step (IRAE.md §14.6, Appendix A.3)."
                             :params (cons (list 'f ftype) places)
                             :min-sup min-tasks :roots (list rrid) :savings savings)))))))))
 
-(defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps)
+(defun merge-cross-table-hof-groups (groups seen-sexps min-tasks rec-roots ledger)
+  "Pair constant-baked HOF skeleton groups of matching (:PARAMS, :TYPE) across distinct tasks and
+promote generalized scale-invariant HOFs via CROSS-TABLE-AU-GENERALIZE
+(docs/v2_kernel_assessment_and_experiments.md §5 #1, §6.2, §7.2)."
+  (when rec-roots
+    (let ((by-sig (make-hash-table :test 'equal))
+          (attempts 0))
+      (maphash (lambda (sx info)
+                 (declare (ignore sx))
+                 (when (term-has-magic-int-const-p (getf info :term))
+                   (push info (gethash (cons (getf info :type) (getf info :params)) by-sig))))
+               groups)
+      (maphash
+       (lambda (sig infos)
+         (declare (ignore sig))
+         (let ((sub (subseq infos 0 (min 10 (length infos)))))
+           (loop for (i1 . rest) on sub while (< attempts 16) do
+             (dolist (i2 rest)
+               (when (>= attempts 16) (return))
+               (let* ((r1 (first (getf i1 :roots)))
+                      (r2 (find-if (lambda (r) (/= r r1)) (getf i2 :roots)))
+                      (d-specs (remove-if #'fn-type-p (getf i1 :params) :key #'second)))
+                 (when (and r1 r2 d-specs)
+                   (incf attempts)
+                   (let* ((gen (cross-table-au-generalize (getf i1 :term) r1 (getf i2 :term) r2
+                                                          d-specs rec-roots ledger))
+                          (gsexp (and gen (term->sexp gen))))
+                     (when (and gen gsexp (not (gethash gsexp seen-sexps)))
+                       (let ((cur (gethash gsexp groups))
+                             (u-roots (remove-duplicates (append (getf i1 :roots) (getf i2 :roots))
+                                                         :test #'eql)))
+                         (if cur
+                             (dolist (r u-roots) (pushnew r (getf cur :roots) :test #'eql))
+                             (setf (gethash gsexp groups)
+                                   (list :term gen :sexp gsexp :type (getf i1 :type)
+                                         :params (getf i1 :params) :min-sup min-tasks
+                                         :roots u-roots
+                                         :savings (max (getf i1 :savings) (getf i2 :savings))))))))))))))
+       by-sig))))
+
+(defun extract-hof-entries (roots min-tasks cap ledger probe-cache seen-sexps &optional rec-roots)
   "Discover 1-hole higher-order (:FN ...) container/combinator abstractions across solved ROOT items,
-canonicalizing coordinate accesses via PROBE-CANONICALIZE and installing them as ordinary *LIBRARY*
-ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.md §4.3 Stage 2)."
+canonicalizing coordinate accesses via PROBE-CANONICALIZE, promoting scale-invariant HOFs via
+Cross-Table Constant AU, and installing them as *LIBRARY* ENTRY structs
+(docs/coarsening_physics_and_biology.md §4.3 Stage 2; docs/v2_kernel_assessment_and_experiments.md §7.2)."
   (let ((raw '()) (coord-items '()))
     (loop for (anon places rid) in roots do
       (multiple-value-bind (bvars body tag build) (split-hof-spine anon)
@@ -707,6 +900,7 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
       (dolist (c (probe-canonicalize coord-items ledger probe-cache :require-non-constant t))
         (dolist (m (getf c :members)) (setf (gethash m g-map) (getf c :term))))
       (dolist (row (nreverse raw)) (register-hof-candidate row g-map seen-sexps min-tasks groups))
+      (merge-cross-table-hof-groups groups seen-sexps min-tasks rec-roots ledger)
       (let ((cands (loop for info being the hash-values of groups
                          for sup = (length (getf info :roots))
                          when (>= sup (getf info :min-sup))
@@ -715,9 +909,10 @@ ENTRY structs (retiring REFLECT-SKELETONS; docs/coarsening_physics_and_biology.m
               do (setf (gethash (getf info :sexp) seen-sexps) t)
               collect (multiple-value-bind (nm next-c) (fresh-reflected-name "HOF_" ctr)
                         (setf ctr next-c)
-                        (make-entry :name nm :params (getf info :params) :returns (getf info :type)
-                                    :program (getf info :sexp) :origin :hof :work (getf info :roots)
-                                    :evidence (float (length (getf info :roots)) 1d0) :note :reflected)))))))
+                        (maybe-quarantine-l2-entry
+                         (make-entry :name nm :params (getf info :params) :returns (getf info :type)
+                                     :program (getf info :sexp) :origin :hof :work (getf info :roots)
+                                     :evidence (float (length (getf info :roots)) 1d0) :note :reflected))))))))
 
 (defun record-subterm-pool-item (anon places rid root-p ok-path boxes)
   (let ((sz (term-size anon)) (item (list anon places rid)))
@@ -768,17 +963,20 @@ docs/information_routing_and_experimentation.md §12.2 #1)."
                 for ar = (length (opdef-args def))
                 when (in-scope-p def) when (<= 1 ar 2)
                   do (setf (gethash (cons nm (loop for i below ar collect (place-name i))) seen-sexps) t)))
-        (let* ((norm-shared (mapcar #'normalize-pool-item shared))
+        (let* ((rec-roots (and (plusp (hash-table-count (record-roots record)))
+                               (record-roots record)))
+               (norm-shared (mapcar #'normalize-pool-item shared))
                (norm-roots (mapcar #'normalize-pool-item roots))
                (eff-au-min (max min-tasks au-min-tasks))
                (all-shared (append norm-shared
-                                   (extract-au-items au-pool eff-au-min)))
-               (multi (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
-                                              min-tasks max-entries "REF_" seen-sexps
-                                              (and (plusp (hash-table-count (record-stepping record)))
-                                                   (record-stepping record))))
+                                   (extract-au-items au-pool eff-au-min rec-roots ledger)))
+               (multi (mapcar #'maybe-quarantine-l2-entry
+                              (rank-canonical-entries (probe-canonicalize all-shared ledger probe-cache)
+                                                      min-tasks max-entries "REF_" seen-sexps
+                                                      (and (plusp (hash-table-count (record-stepping record)))
+                                                           (record-stepping record)))))
                (hofs (if (plusp max-hof)
-                         (extract-hof-entries norm-roots min-tasks max-hof ledger probe-cache seen-sexps))))
+                         (extract-hof-entries norm-roots min-tasks max-hof ledger probe-cache seen-sexps rec-roots))))
           (values (remove-if #'simp-redundant-entry-p (append multi hofs)) ledger))))))
 
 ;;; --- Store-derived count multipliers & per-path operator scope (docs/coarsening_physics_and_biology.md §4.2) ---
@@ -1032,12 +1230,20 @@ coincidence fallback never shortcuts within-dataset per-task guard learning (IRA
     (multiple-value-bind (m-in) (quotient-guard-observations entry in-obs ledger active-idxs)
       (run-guard-meta-task entry m-in active-names meta-budget ledger))))
 
+(defun guard-positives-always-have-p (obs sym)
+  "True when OBS has >= 1 positive row and every positive row satisfies Boolean feature SYM."
+  (let ((pos (remove-if-not (lambda (r) (plusp (cdr r))) obs)))
+    (and pos (every (lambda (r) (guard-feat (car r) sym)) pos))))
+
 (defun synthesize-guard-for-entry (entry obs meta-budget ledger &optional allow-sleep-p)
   "3-tier non-shortcutting guard synthesis on multiplicity-quotiented :PROBLEMS rows (IRAE.md §5.3 #3,
-§14.7): (1) try 16 per-task structural/behavioral features first; (2) add downstream laws.lisp
-DOMAIN_LAWS only when it strictly resolves a Tier-1 bucket collision; (3) add coincidence fallback
-SAME_DATASET only when Tier 1+2 still leave unseparated cross-dataset Minton drag (or killed positives),
-always synthesizing and conjoining a per-task within-dataset guard so SAME_DATASET never shortcuts."
+§14.7; docs/v2_kernel_assessment_and_experiments.md §7.2):
+   1. Try 16 per-task structural/behavioral features first;
+   2. Add downstream laws.lisp DOMAIN_LAWS only when it strictly resolves a Tier-1 bucket collision;
+   3. Add SAME_DATASET when Tier 1+2 leave unseparated cross-dataset Minton drag;
+   4. Minton Fallback Gate: when Boolean guard search times out (GSEXP = NIL) on a colliding corpus,
+      never leave a noisy entry unconditionally awake across all domains — install conservative
+      SAME_DATASET guard when single-domain, or quarantine in L2 Probation (:TIER :L2) when drag > 2*gain."
   (let* ((n1 (length *task-guard-feature-names*))
          (t1 (eval-guard-tier entry obs ledger n1)))
     (when (< (length (getf t1 :mrows)) 8) (return-from synthesize-guard-for-entry nil))
@@ -1060,7 +1266,67 @@ always synthesizing and conjoining a per-task within-dataset guard so SAME_DATAS
                       (if gw
                           (list 'both 'same_dataset gw)
                           (run-guard-meta-task entry (getf t3 :mrows) (getf t3 :names) meta-budget ledger))))))
-          (when gsexp (install-entry-guard entry gsexp)))))))
+          (cond (gsexp (install-entry-guard entry gsexp))
+                ((and use-ds-p (entry-dataset entry))
+                 (install-entry-guard entry
+                                      (if (guard-positives-always-have-p obs 'exp_defined)
+                                          '(both same_dataset exp_defined)
+                                          'same_dataset)))
+                ((>= (getf cur :risk) (* 2d0 gain))
+                 (setf (entry-tier entry) :l2)
+                 nil)))))))
+
+(defun entry-type-active-on-root-p (e rp)
+  "True when first-order ENTRY E's parameter types can instantiate over RP's carrier subtypes in OP-INSTANCES."
+  (let ((carriers (list :int :bool)))
+    (dolist (rt (cons (problem-type rp) (mapcar (lambda (lf) (term-type (car lf))) (problem-leaves rp))))
+      (setf carriers (collect-type-parts rt carriers)))
+    (every (lambda (sp)
+             (let ((pt (second sp)))
+               (and (not (fn-type-p pt))
+                    (some (lambda (ct) (not (eq :fail (match-type pt ct nil)))) carriers))))
+           (entry-params e))))
+
+(defun ratify-entries-minton-on-record (entries record &key (grace 4000000))
+  "Meter online Minton (saved - spent) utility across RECORD's derivation roots for prior-pass :L3
+reflected ENTRIES, reversibly demoting :L3 -> :L2 whenever cumulative branching drag exceeds savings
+by more than GRACE cells (docs/multilevel_library_audit.md §3.3-3.4)."
+  (when (and entries record (plusp (hash-table-count (record-roots record))))
+    (multiple-value-bind (problems pcols) (derivation record)
+      (let* ((np (space-n problems))
+             (parent-col (column-named 'parent pcols))
+             (ans-col (column-named 'answer pcols))
+             (spent-col (column-named 'spent pcols))
+             (active-l3 (remove-if-not (lambda (e)
+                                         (and (eq :reflected (entry-note e))
+                                              (eq :l3 (entry-tier e))
+                                              (member (entry-name e) *library* :test #'eq)))
+                                       entries))
+             (n-act (max 1 (length active-l3))))
+        (when active-l3
+          (dotimes (rid np)
+            (when (none-p (svref parent-col rid))
+              (let* ((rp (gethash rid (record-roots record)))
+                     (ans (svref ans-col rid))
+                     (fill (and (not (none-p ans)) (term-p ans) (first (term-args ans))))
+                     (used-ops (and fill (term-operators fill)))
+                     (rspent (svref spent-col rid)))
+                (when rp
+                  (dolist (e active-l3)
+                    (let ((nm (entry-name e)))
+                      (cond ((member nm used-ops :test #'eq)
+                             ;; Credit compression savings proportional to base vs compressed size delta
+                             (let ((delta (max 1d0 (- (base-term-size fill) (term-size fill)))))
+                               (incf (entry-minton-utility e) (round (* 150000d0 delta)))))
+                            ((and (not (eq :hof (entry-origin e)))
+                                  (entry-type-active-on-root-p e rp)
+                                  (or (not *use-scope-guards*) (entry-admitted-on-root-p rp nm)))
+                             ;; Debit awake forward-bank branching share on non-winning type-active root
+                             (decf (entry-minton-utility e) (floor rspent (* 4 n-act)))))))))))
+          (dolist (e active-l3)
+            (when (< (entry-minton-utility e) (- grace))
+              (setf (entry-tier e) :l2)))))))
+  entries)
 
 (defun probe-behaviorally-active-p (entry rp feats)
   (and (guard-feat feats 'exp_defined) (guard-feat feats 'exp_nonconst) (guard-feat feats 'exp_novel)
@@ -1073,7 +1339,7 @@ always synthesizing and conjoining a per-task within-dataset guard so SAME_DATAS
              (t (member (task-name tk) rids)))
        t))
 
-(defun real-guard-targets (e rids record rec-roots task-roots positive-fn use-tasks)
+(defun real-guard-targets (e rids record rec-roots task-roots positive-fn use-tasks &optional ds-basis-p)
   (when use-tasks
     (return-from real-guard-targets
       (loop for (tk rp tag) in task-roots
@@ -1081,9 +1347,14 @@ always synthesizing and conjoining a per-task within-dataset guard so SAME_DATAS
   (when rec-roots
     (loop for rid in (sort (loop for k being the hash-keys of rec-roots collect k) #'<)
           for rp = (gethash rid rec-roots)
-          collect (cons rp (cond ((member rid rids) t)
-                                 ((record-root-solved-p record rid) nil)
-                                 (t :unsolved-other))))))
+          for tag = (cond ((member rid rids) t)
+                          ((and ds-basis-p (entry-dataset e)
+                                (eq (problem-dataset rp) (entry-dataset e)))
+                           :same-dataset-unseen)
+                          ((record-root-solved-p record rid) nil)
+                          (t :unsolved-other))
+          unless (eq tag :same-dataset-unseen)
+            collect (cons rp tag))))
 
 (defun record-positive-guard-feats (feats pos-box obs &optional (pos-w 2))
   (push feats (car pos-box))
@@ -1111,12 +1382,13 @@ always synthesizing and conjoining a per-task within-dataset guard so SAME_DATAS
            (cons (cons feats 0) obs))
           (t obs))))
 
-(defun collect-entry-guard-obs (e rids record rec-roots task-roots positive-fn ledger)
+(defun collect-entry-guard-obs (e rids record rec-roots task-roots positive-fn ledger &optional ds-scoped-p)
   (let* ((obs '()) (pos-box (list '()))
          (use-tasks (and task-roots (or (null rids) (symbolp (first rids)))))
          (basis-p (and (not use-tasks) (or (= 1 (length rids)) (eq :landmark (entry-origin e)))))
+         (ds-basis-p (and basis-p ds-scoped-p))
          (pos-w (cond (use-tasks 2) (basis-p 24) (t 6))))
-    (dolist (rw (real-guard-targets e rids record rec-roots task-roots positive-fn use-tasks))
+    (dolist (rw (real-guard-targets e rids record rec-roots task-roots positive-fn use-tasks ds-basis-p))
       (setf obs (collect-real-guard-obs e rw use-tasks basis-p pos-w ledger pos-box obs)))
     (let* ((pos (car pos-box))
            (req-quot (and pos (> (* 2 (count-if (lambda (f) (guard-feat f 'leaf_quotient)) pos)) (length pos)))))
@@ -1143,20 +1415,35 @@ shed to NIL (universal) whenever corroborated across >= 2 distinct datasets (IRA
           ((null (rest dsets)) (first dsets))
           (t nil))))
 
+(defun record-has-multiple-datasets-p (rec-roots)
+  "True when REC-ROOTS spans >= 2 distinct non-NIL :DATASET cohorts."
+  (when rec-roots
+    (let ((seen '()))
+      (maphash (lambda (k rp)
+                 (declare (ignore k))
+                 (let ((ds (and rp (problem-dataset rp))))
+                   (when ds (pushnew ds seen :test #'eq))))
+               rec-roots)
+      (not (null (rest seen))))))
+
 (defun learn-scope-guards (entries &key record tasks positive-fn (meta-budget 150000) (ledger (make-ledger)))
   "Synthesize compiled Stage 4 behavioral & relational scope guards on :PROBLEMS for *LIBRARY* ENTRIES (§5.3, §12.2 #1)."
   (let* ((*search* (make-search-state :ledger ledger))
          (rec-roots (and record (record-roots record)))
+         (multi-ds-p (record-has-multiple-datasets-p rec-roots))
          (task-roots (loop for it in tasks for tk = (if (consp it) (car it) it)
                            collect (list tk (root-problem tk (task-rows tk)) (if (consp it) (cdr it) :ask)))))
     (dolist (e entries entries)
-      (let* ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil)))
-             (allow-sleep (and rec-roots (null task-roots)
-                               (not (= 1 (length rids))) (not (eq :landmark (entry-origin e))))))
+      (let ((rids (and (listp (entry-work e)) (shiftf (entry-work e) nil))))
         (setf (entry-dataset e) (infer-entry-dataset e rids rec-roots task-roots))
-        (synthesize-guard-for-entry
-         e (collect-entry-guard-obs e rids record rec-roots task-roots positive-fn ledger)
-         meta-budget ledger allow-sleep)))))
+        (let* ((ds-scoped-p (and multi-ds-p (not (null (entry-dataset e)))))
+               (allow-sleep (and rec-roots (null task-roots)
+                                 (or ds-scoped-p
+                                     (and (not (= 1 (length rids)))
+                                          (not (eq :landmark (entry-origin e))))))))
+          (synthesize-guard-for-entry
+           e (collect-entry-guard-obs e rids record rec-roots task-roots positive-fn ledger ds-scoped-p)
+           meta-budget ledger allow-sleep))))))
 
 (defvar *vet-entries-fn* nil)
 
@@ -1164,7 +1451,10 @@ shed to NIL (universal) whenever corroborated across >= 2 distinct datasets (IRA
   (if clear (clear-reflection))
   (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
   (mapc #'define-entry entries)
-  (if synthesize-guards (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks) :ledger ledger))
+  (when synthesize-guards
+    (learn-scope-guards entries :record (car guard-tasks) :tasks (cdr guard-tasks) :ledger ledger))
+  (when (car guard-tasks)
+    (ratify-entries-minton-on-record entries (car guard-tasks)))
   (mapc (lambda (e) (setf (entry-work e) nil)) entries)
   (if (and vtasks *vet-entries-fn*)
       (funcall *vet-entries-fn* entries vtasks :budget vbudget :ledger ledger)

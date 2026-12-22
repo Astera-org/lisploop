@@ -460,43 +460,55 @@ maximally separating probe witness X*, logging every query to :TRIALS (§7.2 #8)
             collect v)))
 
 (defun task-erlangen-const-binding (task rows)
-  "When TASK belongs to an attested S_{Sigma\\{0}}-categorical dataset in KERNEL-INSTANCES, return
-(PALETTE-VEC CAT-COST ACTIVE-LATE-VEC) pricing all dataset-palette symbols by log2(|Sigma|) and
-selecting up to 2 cross-row output-supported symbols for forward BANK-LATE-LEAVES."
-  (let* ((ds (and *use-erlangen-sorts* rows (task-dataset task)))
-         (rtype (task-returns task))
-         (ptypes (mapcar #'term-type (task-params task)))
-         (esort (and ds (or (dataset-categorical-sort ds rtype)
-                            (loop for tp in ptypes for s = (dataset-categorical-sort ds tp)
-                                  when s return s)))))
-    (when esort
-      (let ((pal (getf esort :palette)) (cost (getf esort :cat-cost))
-            (min-r (min 2 (length rows)))
-            (diff-cnt (make-hash-table :test 'eql))
-            (out-cnt (make-hash-table :test 'eql)))
-        (dolist (row rows)
-          (let ((ro (make-hash-table :test 'eql)) (ri (make-hash-table :test 'eql)))
-            (when (or (seq-int-carrier-p rtype) (eq :int rtype))
-              (collect-seq-int-atoms (cdr row) rtype ro))
-            (loop for x in (car row) for tp in ptypes
-                  when (seq-int-carrier-p tp) do (collect-seq-int-atoms x tp ri))
-            (maphash (lambda (c v)
-                       (declare (ignore v))
-                       (incf (gethash c out-cnt 0))
-                       (unless (gethash c ri) (incf (gethash c diff-cnt 0))))
-                     ro)))
-        (let* ((cands (loop for c across pal
-                            when (and (not (<= -1 c 1)) (>= (gethash c out-cnt 0) min-r))
-                              collect c))
-               (ranked (sort cands
-                             (lambda (a b)
-                               (let ((da (gethash a diff-cnt 0)) (db (gethash b diff-cnt 0))
-                                     (oa (gethash a out-cnt 0)) (ob (gethash b out-cnt 0)))
-                                 (cond ((/= da db) (> da db))
-                                       ((/= oa ob) (> oa ob))
-                                       (t (< a b)))))))
-               (kept (subseq ranked 0 (min 2 (length ranked)))))
-          (list pal cost (coerce kept 'simple-vector)))))))
+  "When TASK belongs to an attested S_{Sigma\\{b_0}}-categorical dataset in KERNEL-INSTANCES, or
+passes Cold Pass-0 discrete-alphabet Erlangen inference (when DS has not yet been tested/rejected by
+DISCOVER-DATASET-LAWS), return (PALETTE-VEC CAT-COST ACTIVE-LATE-VEC ESORT) pricing palette symbols
+by log2(|Sigma|) and selecting up to 2 cross-row output-supported symbols for BANK-LATE-LEAVES
+(IRAE.md §14.7; docs/v2_kernel_assessment_and_experiments.md §7.3)."
+  (when (and *use-erlangen-sorts* rows)
+    (let* ((ds (task-dataset task))
+           (rtype (task-returns task))
+           (ptypes (mapcar #'term-type (task-params task)))
+           (attested (and ds (or (dataset-categorical-sort ds rtype)
+                                 (loop for tp in ptypes for s = (dataset-categorical-sort ds tp)
+                                       when s return s))))
+           (checked-p (and ds (or (lookup-instance :dataset-laws ds rtype)
+                                  (some (lambda (tp) (lookup-instance :dataset-laws ds tp)) ptypes))))
+           (esort (or attested
+                      (and (not checked-p)
+                           (infer-cold-task-erlangen-sort ptypes rtype rows)))))
+      (when esort
+        (let ((pal (getf esort :palette))
+              (bg (getf esort :bg 0))
+              (cost (getf esort :cat-cost))
+              (min-r (min 2 (length rows)))
+              (diff-cnt (make-hash-table :test 'eql))
+              (out-cnt (make-hash-table :test 'eql)))
+          (dolist (row rows)
+            (let ((ro (make-hash-table :test 'eql)) (ri (make-hash-table :test 'eql)))
+              (when (or (seq-int-carrier-p rtype) (eq :int rtype))
+                (collect-seq-int-atoms (cdr row) rtype ro))
+              (loop for x in (car row) for tp in ptypes
+                    when (seq-int-carrier-p tp) do (collect-seq-int-atoms x tp ri))
+              (maphash (lambda (c v)
+                         (declare (ignore v))
+                         (incf (gethash c out-cnt 0))
+                         (unless (gethash c ri) (incf (gethash c diff-cnt 0))))
+                       ro)))
+          (let* ((cands (loop for c across pal
+                              when (and (not (<= -1 c 1)) (>= (gethash c out-cnt 0) min-r))
+                                collect c))
+                 (ranked (sort cands
+                               (lambda (a b)
+                                 (let ((da (gethash a diff-cnt 0)) (db (gethash b diff-cnt 0))
+                                       (fa (if (/= a bg) 1 0)) (fb (if (/= b bg) 1 0))
+                                       (oa (gethash a out-cnt 0)) (ob (gethash b out-cnt 0)))
+                                   (cond ((/= da db) (> da db))
+                                         ((/= fa fb) (> fa fb))
+                                         ((/= oa ob) (> oa ob))
+                                         (t (< a b)))))))
+                 (kept (subseq ranked 0 (min 2 (length ranked)))))
+            (list pal cost (coerce kept 'simple-vector) esort)))))))
 
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy
                              oracle (max-oracle-queries 4))
@@ -510,6 +522,7 @@ present, and never mutates cross-task dataset state so cold and sharded searches
 task-order invariant (§14.7)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
          (*categorical-const-cost* (task-erlangen-const-binding task rows))
+         (*l1-episode-cache* (make-l1-episode-cache))
          (*task-problem-memo* (and (member *use-problem-memo* '(:task :frozen)) (make-hash-table :test 'eql)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
          (*names-in-scope* (and *price-by-names* (scope-names)))

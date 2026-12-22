@@ -78,6 +78,8 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
   (deps '())  ; names of the library operators the compiled body closes over, transitively
   (seed-types '()) ; concrete (returns . param-types) before rank-1 generalization
   (dataset nil) ; categorical :DATASET provenance symbol when single-domain, or NIL when universal
+  (tier :l3)    ; cache tier: :L3 ratified persistent store vs :L2 probationary cohort cache (multilevel_library_audit.md §3.2-3.3)
+  (minton-utility 0 :type integer) ; cumulative (saved - spent) Minton cell utility for reversible L3 <-> L2 gating
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
   guard-fn)   ; compiled native scope-guard closure, or nil
 
@@ -96,6 +98,8 @@ parsed again on first use in that kernel."
           (entry-params copy) (copy-tree (entry-params entry))
           (entry-returns copy) (copy-tree (entry-returns entry))
           (entry-program copy) (copy-tree (entry-program entry))
+          (entry-tier copy) (entry-tier entry)
+          (entry-minton-utility copy) (entry-minton-utility entry)
           (entry-guard copy) (copy-tree (entry-guard entry)))
     copy))
 

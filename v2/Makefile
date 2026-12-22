@@ -405,9 +405,15 @@ pc4-quick: $(FASL_STAMP) | $(RESULTS_DIR)
 
 pc-all: pc2 pc3 pc4
 
-# Remove gate results and all generated baseline data, logs, and scratch copies.
+# Remove gate results and generated logs/FASLs/scratch copies while preserving non-regenerable
+# public task corpora under gates/results/tasks/public/ (e.g. arc2d.sexp; docs/v2_kernel_assessment_and_experiments.md §3 #5).
 clean:
-	rm -rf $(RESULTS_DIR)
+	@if [ -d "$(RESULTS_DIR)" ]; then \
+	  find "$(RESULTS_DIR)" -mindepth 1 -maxdepth 1 ! -name tasks -exec rm -rf {} +; \
+	  if [ -d "$(TASKS_DIR)" ]; then \
+	    find "$(TASKS_DIR)" -mindepth 1 ! -path "$(PUBLIC_TASKS_DIR)" ! -path "$(PUBLIC_TASKS_DIR)/arc2d.sexp" ! -path "$(PUBLIC_TASKS_DIR)/arc2d-v2.sexp" -delete 2>/dev/null || true; \
+	  fi; \
+	fi
 	$(MAKE) -C $(BASELINES_DIR) clean
 
 endif

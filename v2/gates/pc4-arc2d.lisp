@@ -197,6 +197,8 @@ construction strictly on a fold's complement training tasks inside an isolated F
               (define-entry e)
               (setf (entry-work e) saved-w)))
           (learn-scope-guards fresh-entries :record merged :ledger guard-ledger)
+          (when prior-entries
+            (ratify-entries-minton-on-record prior-entries merged))
           (let* ((sym-before (scope-reorient-work))
                  (x6-laws (let ((*use-symmetry* t))
                             (discover-x6-laws :ledger x6-ledger)))

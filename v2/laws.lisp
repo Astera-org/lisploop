@@ -893,41 +893,112 @@ nonzero payload permutation PERM: F(pi . X) = pi . Y or F(pi . X) = Y across all
                                       (lambda (y) (apply-seq-int-perm y rtype perm))
                                       target)))))))))
 
+(defun count-seq-int-atoms (val tp counts)
+  "Accumulate occurrence counts of all :INT atoms inside container VAL of type TP."
+  (let ((total 0))
+    (labels ((rec (v tsub)
+               (cond ((status-p v) nil)
+                     ((and (seq-type-p tsub) (simple-vector-p v))
+                      (loop for e across v do (rec e (second tsub))))
+                     ((and (eq :int tsub) (integerp v))
+                      (incf (gethash v counts 0))
+                      (incf total)))))
+      (rec val tp)
+      total)))
+
+(defun modal-atom-from-counts (counts)
+  "Return (VALUES MODAL-BG MODAL-COUNT TOTAL-COUNT) from atom frequency table COUNTS,
+preferring 0 on exact ties."
+  (let ((best 0) (bc -1) (tot 0))
+    (maphash (lambda (k cnt)
+               (incf tot cnt)
+               (when (or (> cnt bc) (and (= cnt bc) (zerop k)))
+                 (setf bc cnt best k)))
+             counts)
+    (values best (max 0 bc) tot)))
+
+(defun infer-cold-task-erlangen-sort (ptypes rtype rows)
+  "Cold Pass-0 Klein Erlangen discrete-alphabet sort inference (docs/v2_kernel_assessment_and_experiments.md
+§2.1, §6.1, §7.3): detect strictly from a single task's given ROWS whether (:SEQ ... :INT) carries a
+discrete categorical symbol alphabet S_{Sigma\\{b_0}} (with inferred modal background b_0, never
+hardcoding 0) rather than a metric/ring integer domain."
+  (when (and (>= (length rows) 2)
+             (or (seq-int-carrier-p rtype) (some #'seq-int-carrier-p ptypes)))
+    (let ((all-cnt (make-hash-table :test 'eql))
+          (out-row-cnt (make-hash-table :test 'eql))
+          (fresh-out-rows (make-hash-table :test 'eql))
+          (total-in-cells 0)
+          (has-2d-p (or (and (seq-type-p rtype) (seq-type-p (second rtype)))
+                        (some (lambda (tp) (and (seq-type-p tp) (seq-type-p (second tp)))) ptypes))))
+      (dolist (row rows)
+        (let ((ri (make-hash-table :test 'eql))
+              (ro (make-hash-table :test 'eql)))
+          (loop for x in (car row) for tp in ptypes
+                when (seq-int-carrier-p tp) do
+                  (incf total-in-cells (count-seq-int-atoms x tp all-cnt))
+                  (collect-seq-int-atoms x tp ri))
+          (when (or (seq-int-carrier-p rtype) (eq :int rtype))
+            (count-seq-int-atoms (cdr row) rtype all-cnt)
+            (collect-seq-int-atoms (cdr row) rtype ro))
+          (maphash (lambda (c present)
+                     (declare (ignore present))
+                     (incf (gethash c out-row-cnt 0))
+                     (unless (gethash c ri)
+                       (incf (gethash c fresh-out-rows 0))))
+                   ro)))
+      (let* ((sigma (sort (loop for k being the hash-keys of all-cnt collect k) #'<))
+             (nsig (length sigma)))
+        (multiple-value-bind (modal-bg modal-cnt total-all) (modal-atom-from-counts all-cnt)
+          (when (and (>= total-in-cells 24)
+                     (or has-2d-p (>= (/ total-in-cells (max 1 (length rows))) 10))
+                     (<= 3 nsig 14)
+                     (not (minusp (first sigma)))
+                     (<= (car (last sigma)) 15)
+                     (>= (* 4 modal-cnt) total-all)
+                     (loop for c being the hash-keys of fresh-out-rows
+                           always (>= (gethash c out-row-cnt 0) 2)))
+            (let ((cost (as-cost (max 1.25d0 (/ (+ 2 (index-width nsig)) 4d0)))))
+              (list :categorical t
+                    :palette (coerce sigma 'simple-vector)
+                    :bg modal-bg
+                    :cat-cost cost))))))))
+
 (defun discover-type-categorical-sort (tp all-vals specs prior-cat ledger)
-  "Klein's Erlangen Program sort discovery (IRAE.md §14.7): test whether solved morphisms touching
-container type TP commute with nonzero payload permutations S_{Sigma\\{0}} via metered RUN-EXPERIMENT.
-Separates categorical symbol alphabets (e.g. ARC grids/sequences) from ring-coupled integer arrays
-(e.g. cellular automata, list arithmetic) with zero hardcoded dataset predicates."
+  "Klein's Erlangen Program sort discovery (IRAE.md §14.7; docs/v2_kernel_assessment_and_experiments.md §7.3):
+test whether solved morphisms touching container type TP commute with non-background payload
+permutations S_{Sigma\\{b_0}} (inferring modal vacuum symbol b_0 rather than hardcoding 0) via
+metered RUN-EXPERIMENT."
   (when (seq-int-carrier-p tp)
-    (let ((atoms (make-hash-table :test 'eql)))
-      (dolist (v all-vals) (collect-seq-int-atoms v tp atoms))
+    (let ((atom-counts (make-hash-table :test 'eql)))
+      (dolist (v all-vals) (count-seq-int-atoms v tp atom-counts))
       (dolist (sp specs)
         (when (and (third sp) (seq-int-carrier-p (fourth sp)))
-          (loop for y across (third sp) do (collect-seq-int-atoms y (fourth sp) atoms))))
-      (let* ((sigma (sort (loop for k being the hash-keys of atoms collect k) #'<))
-             (nz (coerce (remove 0 sigma :test #'=) 'simple-vector))
+          (loop for y across (third sp) do (count-seq-int-atoms y (fourth sp) atom-counts))))
+      (let* ((sigma (sort (loop for k being the hash-keys of atom-counts collect k) #'<))
+             (modal-bg (modal-atom-from-counts atom-counts))
+             (non-bg (coerce (remove modal-bg sigma :test #'=) 'simple-vector))
              (solved (loop for sp in specs
                            when (and (fifth sp) (null (term-holes (fifth sp)))
                                      (some (lambda (lf) (equal tp (term-type (car lf)))) (second sp)))
                              collect sp)))
-        (when (and (<= 3 (length sigma) 24) (>= (length nz) 2)
+        (when (and (<= 3 (length sigma) 24) (>= (length non-bg) 2)
                    (not (minusp (first sigma))) (<= (car (last sigma)) 31))
           (let ((cost (as-cost (max 1.25d0 (/ (+ 2 (index-width (length sigma))) 4d0))))
                 (pvec (coerce sigma 'simple-vector)))
             (cond ((< (length solved) 3)
                    (when prior-cat
-                     (list :categorical t :palette pvec :cat-cost cost
+                     (list :categorical t :palette pvec :bg modal-bg :cat-cost cost
                            :equiv-share (getf prior-cat :equiv-share))))
                   (t (let ((trials 0) (equiv 0)
                            (eff-l (or ledger (ledger-in-hand) (make-ledger))))
                        (dolist (sp (subseq solved 0 (min 20 (length solved))))
                          (dolist (shift '(1 2 3))
-                           (when (< shift (length nz))
+                           (when (< shift (length non-bg))
                              (incf trials)
-                             (when (spec-equivariant-under-perm-p sp (make-nz-derangement nz shift) eff-l)
+                             (when (spec-equivariant-under-perm-p sp (make-nz-derangement non-bg shift) eff-l)
                                (incf equiv)))))
                        (when (and (>= trials 6) (>= (* 4 equiv) (* 3 trials)))
-                         (list :categorical t :palette pvec :cat-cost cost
+                         (list :categorical t :palette pvec :bg modal-bg :cat-cost cost
                                :equiv-share (/ equiv trials))))))))))))
 
 (defun discover-dataset-input-laws (ds-name specs ledger)

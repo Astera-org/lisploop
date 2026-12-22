@@ -6,7 +6,7 @@
   (make-pathname :name nil :type nil :defaults *load-truename*))
 (defparameter cl-user::*v2-kernel-files*
   '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec"
-    "laws" "reorient" "evidence" "synth" "wake" "law" "record" "task" "library" "reflect"))
+    "laws" "reorient" "evidence" "synth" "objects" "wake" "law" "record" "task" "library" "reflect"))
 (defparameter cl-user::*v2-fasl-dir*
   (merge-pathnames
    (make-pathname :directory `(:relative "gates" "results" ".fasl" ,(lisp-implementation-version)))

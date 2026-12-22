@@ -3,6 +3,7 @@
 (:kind :prelude-hof :name try_repair :params ((m (:fn (?a) ?b)) (patch (:fn (?a) ?b)) (x ?a)) :returns ?b :program (try (call m x) (call patch x)))
 (:kind :prelude-hof :name if_patch :params ((g (:fn (?a) :bool)) (patch (:fn (?a) ?b)) (m (:fn (?a) ?b)) (x ?a)) :returns ?b :program (if (call g x) (call patch x) (call m x)))
 (:kind :prelude-hof :name where_idx :params ((pred (:fn (:int) :bool)) (xs (:seq ?a))) :returns (:seq :int) :program (where (length xs) pred))
+(:kind :prelude-hof :name zip_with :params ((f (:fn (?a ?b) ?c)) (xs (:seq ?a)) (ys (:seq ?b))) :returns (:seq ?c) :program (tabulate (length xs) (lambda (v0) (call f (at xs v0) (at ys v0)))))
 (:kind :prelude-hof :name find_first :params ((pred (:fn (:int) :bool)) (xs (:seq ?a))) :returns :int :program (at (where (length xs) pred) 0))
 (:kind :prelude-hof :name find_first_or :params ((pred (:fn (:int) :bool)) (xs (:seq ?a)) (fb :int)) :returns :int :program (try (at (where (length xs) pred) 0) fb))
 (:kind :prelude-hof :name find_last_or :params ((pred (:fn (:int) :bool)) (xs (:seq ?a)) (fb :int)) :returns :int :program (fold fb (lambda (v0 v1) v1) (where (length xs) pred)))

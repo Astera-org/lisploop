@@ -301,6 +301,8 @@ an isolated FRESH-KERNEL."
                   (define-entry e)
                   (setf (entry-work e) saved-w)))
               (learn-scope-guards fresh-entries :record merged-rec :ledger guard-ledger)
+              (when prior-entries
+                (ratify-entries-minton-on-record prior-entries merged-rec))
               (let* ((eff-policy (kernel-route-policy *kernel*))
                      (sym-before (scope-reorient-work))
                      (x6-ledger (make-ledger))

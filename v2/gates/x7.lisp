@@ -294,7 +294,8 @@ RECORD-ROOTS from parallel TRAIN-FORMS for Stage 3 scope-guard synthesis."
   (list :name (entry-name e) :params (entry-params e) :returns (entry-returns e)
         :program (entry-program e) :origin (entry-origin e)
         :evidence (entry-evidence e) :note (entry-note e)
-        :dataset (entry-dataset e) :guard (entry-guard e)))
+        :dataset (entry-dataset e) :tier (entry-tier e)
+        :minton-utility (entry-minton-utility e) :guard (entry-guard e)))
 
 (defun x7-placebo-entry-specs ()
   "Unlearned domain-agnostic placeholder *LIBRARY* entries (§4.1 & §4.4 placebo control;
@@ -339,7 +340,10 @@ docs/x7_audit.md §§2.2, 9.3)."
                              :returns (getf spec :returns) :program (getf spec :program)
                              :origin (getf spec :origin) :evidence (getf spec :evidence)
                              :note (or (getf spec :note) :reflected)
-                             :dataset (getf spec :dataset) :guard (getf spec :guard))))
+                             :dataset (getf spec :dataset)
+                             :tier (or (getf spec :tier) :l3)
+                             :minton-utility (or (getf spec :minton-utility) 0)
+                             :guard (getf spec :guard))))
           (define-entry e)
           (push e loaded)))
       (dolist (lf (getf snap :laws))

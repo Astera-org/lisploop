@@ -134,7 +134,8 @@
            (loop for i below 24
                  for a = (list i (- 5 i) (+ i 2)) and b = (list (* 2 i) 3 (- i 1))
                  collect (list (funcall c (nth (mod i 3) '(:add :sub :mul))) a b))
-           (lambda (f xs ys) (mapcar (lambda (a b) (eval-prelude-code f a b)) xs ys)))
+           (lambda (f xs ys) (mapcar (lambda (a b) (eval-prelude-code f a b)) xs ys))
+           :install-hof t)
        ;; 4. filter : ((:fn (?a) :bool) (:seq ?a)) -> (:seq ?a)
        (mk 'filter '((p (:fn (:int) :bool)) (xs (:seq :int))) '(:seq :int)
            (list (list (funcall c :pos) '(-2 3 0 5 -1 4))
