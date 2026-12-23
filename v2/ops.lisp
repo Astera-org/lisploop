@@ -395,6 +395,7 @@ length, so a search that makes no such product costs what it did."
 (defop call ((:fn (?a) ?r) ?a) ?r (f a) (apply-fn f a))
 (defop call ((:fn (?a ?b) ?r) ?a ?b) ?r (f a b) (apply-fn f a b))
 (defop call ((:fn (?a ?b ?c) ?r) ?a ?b ?c) ?r (f a b c) (apply-fn f a b c))
+(defop call ((:fn (?a ?b ?c ?d) ?r) ?a ?b ?c ?d) ?r (f a b c d) (apply-fn f a b c d))
 
 ;;; (experiment target arg ... fuel): execute a function/oracle closure or quoted term under an
 ;;; isolated sub-fuel cap billed to *SPENT*, catching inner FAULT / *FUEL-OUT* statuses and

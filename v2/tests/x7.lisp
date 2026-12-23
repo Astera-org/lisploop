@@ -2698,6 +2698,112 @@
                                                  #(0 2 0 0 0)
                                                  #(3 3 0 0 9))))))))))
 
+(deftest test-anytime-pid-cegis-and-object-patch-move
+  ;; End-to-end verification of Anytime PID Control & Compositional Object Pullbacks
+  ;; (docs/arc_agi_2_deep_8pass_report.md §4.1-§4.2):
+  ;;   1. Discrete PID-UPDATE proportional, integral anti-windup, and derivative damping response.
+  ;;   2. Anytime PID :SAMPLE CEGIS route speedup & full-space verification on a large 2D grid
+  ;;      (3 x 14 x 14 = 588 exploded pixel rows >= *MIN-SAMPLE-ROWS*).
+  ;;   3. OBJ_PATCH coordinate pullback recovering an 8-occluded patch via global vertical D4 reflection.
+  ;;   4. OBJ_MOVE rigid kinematics docking moving components via Euclidean ray-clearance features.
+  (with-fresh-library
+    (let* ((*kernel* (fresh-kernel))
+           (*library* '())
+           (*solvers* (ensure-numeric-solvers :int)))
+      ;; 1. PID controller response & anti-windup:
+      (let ((ctrl (make-pid :kp 0.6d0 :ki 0.2d0 :kd 0.25d0 :cap 2.0d0)))
+        (let ((u1 (pid-update ctrl 0.5d0 -1d0 2d0))
+              (u2 (pid-update ctrl 0.1d0 -1d0 2d0)))
+          (check (> u1 0.35d0))
+          ;; Falling error (0.5 -> 0.1) yields negative derivative damping: u2 < u1
+          (check (< u2 u1)))
+        (dotimes (i 20) (pid-update ctrl 1.0d0 -1d0 2d0))
+        (check (<= (pid-int ctrl) 2.0001d0)))
+      ;; 2. Anytime PID :SAMPLE route speedup on 3 x 18 x 18 = 972 exploded pixel rows:
+      (flet ((mk-large-grid (h w seed)
+               (loop for r below h
+                     collect (loop for c below w
+                                   collect (mod (+ (* 2 r) (* 3 c) seed) 4)))))
+        (let* ((ins (list (mk-large-grid 18 18 1)
+                          (mk-large-grid 18 18 2)
+                          (mk-large-grid 18 18 3)))
+               (rows (loop for g in ins
+                           for h = (length g)
+                           collect (list (list g)
+                                         (loop for r below h
+                                               collect (loop for x in (nth r g)
+                                                             for c from 0
+                                                             collect (if (= r (+ c c)) 7 x))))))
+               (tk (read-task 'pid_large_2d '((x0 (:seq (:seq :int)))) '(:seq (:seq :int)) rows))
+               (out-pid (let ((*use-anytime-pid* t)) (solve-task tk :budget 2000000)))
+               (out-off (let ((*use-anytime-pid* nil)) (solve-task tk :budget 2000000))))
+          (check-equal :solved (outcome-status out-pid))
+          (check (or (not (eq :solved (outcome-status out-off)))
+                     (< (* 2 (outcome-search-work out-pid)) (outcome-search-work out-off)))
+                 "Anytime PID :SAMPLE route did not accelerate large-grid 2D synthesis")))
+      ;; 3. OBJ_PATCH coordinate pullback: recover an 8-masked rectangle from global vertical reflection
+      (flet ((mk-sym-mask-pair (top mask-r mask-c mh mw)
+               (let* ((full (append top (reverse (mapcar #'copy-list top))))
+                      (h (length full))
+                      (masked (mapcar #'copy-list full))
+                      (ans (loop for i below mh
+                                 collect (subseq (nth (+ mask-r i) full) mask-c (+ mask-c mw)))))
+                 (declare (ignore h))
+                 (dotimes (i mh)
+                   (dotimes (j mw)
+                     (setf (nth (+ mask-c j) (nth (+ mask-r i) masked)) 8)))
+                 (list (list masked) ans))))
+        (let* ((ptk (read-task 'obj_patch_vreflect
+                               '((x0 (:seq (:seq :int)))) '(:seq (:seq :int))
+                               (list (mk-sym-mask-pair '((1 2 3 2 1) (2 4 1 4 2) (3 1 5 1 3)) 0 1 2 3)
+                                     (mk-sym-mask-pair '((2 1 4 3 2) (1 5 2 3 1) (4 2 1 5 4)) 1 2 2 2)
+                                     (mk-sym-mask-pair '((3 4 1 2 3) (1 2 5 4 1) (2 3 4 1 2)) 0 0 2 2))))
+               (pout (solve-task ptk :budget 1500000))
+               (pprog (outcome-program pout))
+               (test-pair (mk-sym-mask-pair '((5 1 2 3 5) (2 3 4 1 2) (1 4 2 5 1)) 1 1 2 3)))
+          (check-equal :solved (outcome-status pout))
+          (check (member 'obj_patch (term-operators pprog)))
+          (check-equal (read-value (second test-pair) '(:seq (:seq :int)))
+                       (run-term pprog (list (cons 'x0 (read-value (caar test-pair) '(:seq (:seq :int)))))))))
+      ;; 4. OBJ_MOVE rigid kinematics with Euclidean ray-clearance (drop objects down until obstacle/floor)
+      (let* ((mtk (read-task 'obj_move_gravity_dock
+                             '((x0 (:seq (:seq :int)))) '(:seq (:seq :int))
+                             '(((((0 2 0 0)
+                                  (0 0 0 3)
+                                  (0 0 0 0)
+                                  (0 5 0 0)))
+                                ((0 0 0 0)
+                                 (0 0 0 0)
+                                 (0 2 0 0)
+                                 (0 5 0 3)))
+                               ((((4 0 0 0)
+                                  (0 0 2 0)
+                                  (0 0 0 0)
+                                  (5 0 5 0)))
+                                ((0 0 0 0)
+                                 (0 0 0 0)
+                                 (4 0 2 0)
+                                 (5 0 5 0)))
+                               ((((0 0 6 0)
+                                  (3 0 0 0)
+                                  (0 0 5 0)
+                                  (0 0 5 0)))
+                                ((0 0 0 0)
+                                 (0 0 6 0)
+                                 (0 0 5 0)
+                                 (3 0 5 0))))))
+             (mout (solve-task mtk :budget 800000))
+             (mprog (outcome-program mout)))
+        (check-equal :solved (outcome-status mout))
+        (check (member 'obj_move (term-operators mprog)))
+        (check-equal #(#(0 0 0 0)
+                       #(0 7 0 0)
+                       #(0 5 0 9))
+                     (run-term mprog
+                               (list (cons 'x0 #(#(0 7 0 9)
+                                                 #(0 0 0 0)
+                                                 #(0 5 0 0))))))))))
+
 
 
 

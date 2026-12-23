@@ -192,6 +192,33 @@ defer non-matching *LIBRARY* entries to the reserve pass (docs/coarsening_physic
   "When true, defer non-S_{Sigma\\{0}}-equivariant ring/index cross-sort candidates on attested
 categorical container payloads to the elastic reserve wakeup, and admit cross-row supported
 task-palette constants at log2(|Sigma|) cost (IRAE.md §14.7).")
+(defvar *use-anytime-pid* t
+  "When true, drive anytime active-row CEGIS resolution (:SAMPLE) and competing-route stall pacing
+via closed-loop PID feedback controllers (docs/arc_agi_2_deep_8pass_report.md §4.1).")
+(defvar *min-sample-rows* 128
+  "Least problem row count N required before attaching the anytime PID active-sample CEGIS route (:SAMPLE).")
+
+(defstruct (pid (:constructor make-pid (&key (kp 0.6d0) (ki 0.15d0) (kd 0.25d0) (cap 3.0d0))))
+  "Discrete closed-loop PID controller with integral anti-windup for anytime search adaptation."
+  (kp 0.6d0 :type double-float)
+  (ki 0.15d0 :type double-float)
+  (kd 0.25d0 :type double-float)
+  (cap 3.0d0 :type double-float)
+  (int 0d0 :type double-float)
+  (prev 0d0 :type double-float)
+  (has-prev nil :type boolean)
+  (out 0d0 :type double-float))
+
+(defun pid-update (ctrl err &optional (lo -1d0) (hi 2d0))
+  "Advance discrete PID controller CTRL on scalar error ERR, clamping output to [LO, HI]."
+  (let* ((e (float err 1d0))
+         (d (if (pid-has-prev ctrl) (- e (pid-prev ctrl)) 0d0))
+         (ni (max (- (pid-cap ctrl)) (min (pid-cap ctrl) (+ (pid-int ctrl) e))))
+         (u (+ (* (pid-kp ctrl) e) (* (pid-ki ctrl) ni) (* (pid-kd ctrl) d))))
+    (setf (pid-int ctrl) ni
+          (pid-prev ctrl) e
+          (pid-has-prev ctrl) t
+          (pid-out ctrl) (max (float lo 1d0) (min (float hi 1d0) u)))))
 (defvar *max-problem-memo-entries* 32768
   "Maximum canonical sub-problem entries retained in a problem memo table.")
 (defvar *task-problem-memo* nil
@@ -382,6 +409,7 @@ such as nested INDEX-ROUTE under narrow grammars; claim_c_audit.md §3.5, §7 De
   (own (constantly nil))    ; function: is a part of the held term's own level still to be
                             ; compared by this route? (*COMPARE-OWN-LEVEL*)
   (targetless (constantly nil)) ; function: true while this route searches without a wanted column
+  (pid nil)                 ; optional anytime closed-loop PID stall/pacing controller
   (status :open))
 
 (defun log2 (x) (/ (log (max 1 x)) (log 2)))
@@ -1492,13 +1520,17 @@ the best description found without one."
   "True when TM is an exploded identity projection (AT ... (AT XS V0) ... VK) matching P's
 own ancestor explosion binders in outer-to-inner order, rejecting identity copies at any container
 rank while keeping transposes like (AT (AT XS V1) V0) (IRAE.md §14.3 Defect 2, §14.6, Appendix A.3)."
-  (if (null (problem-home p))
-      (eq :var (term-kind tm))
-      (let ((idx (car (first (problem-leaves p)))))
-        (and idx (eq :var (term-kind idx))
-             (eq :app (term-kind tm)) (eq 'at (op-name (term-head tm)))
-             (eq idx (second (term-args tm)))
-             (identity-at-projection-p (problem-parent p) (first (term-args tm)))))))
+  (cond ((null (problem-home p))
+         (eq :var (term-kind tm)))
+        ((and (problem-parent p) (problem-construct p)
+              (eq :app (term-kind (problem-construct p)))
+              (eq (first (term-args (problem-construct p))) (problem-hole p)))
+         (identity-at-projection-p (problem-parent p) tm))
+        (t (let ((idx (car (first (problem-leaves p)))))
+             (and idx (eq :var (term-kind idx))
+                  (eq :app (term-kind tm)) (eq 'at (op-name (term-head tm)))
+                  (eq idx (second (term-args tm)))
+                  (identity-at-projection-p (problem-parent p) (first (term-args tm))))))))
 
 (defun trivial-hora-candidate-p (p class)
   "True when CLASS is a bare leaf copy or an exploded (AT ... XS V0 ... VK) identity projection
@@ -1533,6 +1565,7 @@ so far: its place in the search, and the corrections that turn its column into t
   (record-residual-candidate p (cls-term class) (cls-col class))
   (record-hora-candidate p class)
   (when (and *use-evidence* (<= (cls-size class) 3)
+             (not (equal "sample" (problem-label p)))
              (not (and (eq :app (term-kind (cls-term class)))
                        (op-reflected-p (op-name (term-head (cls-term class)))))))
     (setf (problem-baseline p)
@@ -1983,7 +2016,7 @@ instead of forward depth |A| + |B| + 1 (IRAE.md §14.7)."
 and small partial-fit classes paired with constant complements (IRAE.md §14.7)."
   (let* ((bank (problem-bank p)) (target (problem-target p)) (type (problem-type p))
          (n (problem-n p)) (full (1- (ash 1 n))) (best-box (cons nil 1))
-         (work (if (<= *min-residual-rows* n 2048)
+         (work (if (<= *min-residual-rows* n 4096)
                    (if (eq :bool type)
                        (find-bool-eq-mitm bank target n full best-box)
                        (find-branch-eq-mitm bank target type n full best-box))
@@ -2370,7 +2403,7 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
 (defun try-after-leaf-eq-mitm (p ledger)
   (let ((b (problem-bank p)) (n (problem-n p)))
     (when (and *use-decode* (member '= *grammar*)
-               (or (<= *min-residual-rows* n 2048) (seq-type-p (problem-type p)))
+               (or (<= *min-residual-rows* n 4096) (seq-type-p (problem-type p)))
                b (>= (bank-done b) 5d0))
       (multiple-value-bind (esp ealts) (find-eq-mitm-split p ledger)
         (if esp (offer p esp :alternatives ealts :strict t))))))
@@ -3040,7 +3073,8 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
                         (some (lambda (d) (and (in-scope-p d) (seq-type-p (opdef-res d))))
                               (gethash nm (kernel-opdefs *kernel*))))
                       (remove-if #'op-reflected-p *library*))
-              (>= (bank-done (ensure-bank element-problem)) 3))
+              (or (>= (bank-done (ensure-bank element-problem)) 3)
+                  (>= (problem-spent element-problem) (* 64 (problem-n element-problem)))))
              (t (>= (problem-spent element-problem) 12000000)))))
 
 (defun make-tabulate-elem-problem (p space lengths target length-problem index element)
@@ -3829,6 +3863,8 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
       (kw-wake-sleeping-ops bank)
       t)))
 
+(declaim (ftype function sample-route))
+
 (defun reopen-guarded-problem (q ledger &optional step-limit)
   (setf (problem-coords q) :unset)
   (when (and (null (problem-solution q)) (not (eq :empty-fiber (problem-reason q))))
@@ -3840,6 +3876,7 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                       (:leaf (leaf-route q ledger t step-limit))
                       (:hof (hof-library-route q))
                       (:object (object-space-route q))
+                      (:sample (sample-route q))
                       (t r)))
                   (problem-routes q)))))
 
@@ -5394,6 +5431,186 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
       (declare (ignore counts))
       (if ok (funcall add-fn (index-route p leaf wanted fib))))))
 
+;;; --- Anytime Closed-Loop PID Active-Sample CEGIS Route (:SAMPLE) ---
+;;;
+;;; References:
+;;;   - docs/arc_agi_2_deep_8pass_report.md §4.1 (10x-25x cell-budget dilution on 30x30 exploded grids)
+;;;   - docs/v2_kernel_assessment_and_experiments.md §6.1, §7
+;;;
+;;; Regulates active subspace resolution m(t) in [48..N] on large target spaces (N >= *MIN-SAMPLE-ROWS*)
+;;; via a discrete PID controller tracking full-space counterexample rate |R_ce|/N:
+;;;   - Starts on a stratified 48-row witness mask (covering parent boundaries, every distinct target
+;;;     symbol, and leaf!=target edit sites) so 64-bit fixnum splits and bank enumeration run up to
+;;;     56x deeper per cell budget.
+;;;   - Immediately tests any held or accepted subproblem fit across all N rows of P; zero-error fits
+;;;     are offered directly to P (100% full-space verified), while counterexamples feed PID-UPDATE
+;;;     to grow m(t) adaptively and damp route priority if repeated aliasing occurs.
+
+(defun sample-route-eligible-p (p)
+  (and *use-anytime-pid*
+       (>= (problem-n p) *min-sample-rows*)
+       (problem-target p)
+       (values-only-p (problem-target p))
+       (not (problem-projected p))
+       (not (equal "sample" (problem-label p)))
+       (member (type-kind (problem-type p)) '(:int :bool :gf))))
+
+(defun initial-sample-mask (p &optional (cap 48))
+  "Select a deterministic stratified CAP-row witness mask across parent boundaries, distinct target
+values, leaf!=target diff positions, and uniform strides."
+  (let* ((n (problem-n p))
+         (target (problem-target p))
+         (home (problem-home p))
+         (mask (make-array n :initial-element nil))
+         (picked 0)
+         (val-cnt (make-hash-table :test 'equal))
+         (diff-cols (loop for (tm . col) in (problem-leaves p)
+                          when (and (equal (problem-type p) (term-type tm)) (values-only-p col))
+                            collect col)))
+    (flet ((take (r)
+             (when (and (< picked cap) (< -1 r n) (null (svref mask r)))
+               (setf (svref mask r) t)
+               (incf picked))))
+      ;; 1. First and last index of each parent example along HOME
+      (when (and home (plusp n))
+        (take 0) (take (1- n))
+        (loop for r from 1 below n
+              while (< picked (floor cap 4))
+              unless (eql (svref home r) (svref home (1- r)))
+                do (take (1- r)) (take r)))
+      ;; 2. Up to 3 witnesses for every distinct target value (preserves rare foreground symbols)
+      (dotimes (r n)
+        (when (>= picked (floor (* 5 cap) 8)) (return))
+        (let* ((y (svref target r))
+               (c (gethash y val-cnt 0)))
+          (when (< c 3)
+            (setf (gethash y val-cnt) (1+ c))
+            (take r))))
+      ;; 3. Leaf!=target edit witnesses
+      (when diff-cols
+        (let ((step (max 1 (floor n (max 1 (- cap picked))))))
+          (loop for r from 0 below n by step
+                while (< picked (floor (* 7 cap) 8))
+                when (some (lambda (dc) (not (cell= (svref target r) (svref dc r)))) diff-cols)
+                  do (take r))))
+      ;; 4. Uniform stride fill up to CAP
+      (let ((step (max 1 (floor n (max 1 (- cap picked))))))
+        (loop for r from 0 below n by step while (< picked cap) do (take r)))
+      (loop for r below n while (< picked cap) do (take r)))
+    mask))
+
+(defun sample-counterexamples (p vcols cand ledger)
+  "Evaluate CAND on all N rows of P and return mismatching row indices (empty list when exact)."
+  (multiple-value-bind (col work)
+      (term-column cand (problem-space p) vcols (make-hash-table :test 'eq) t)
+    (charge ledger :compare work)
+    (loop for r below (problem-n p)
+          unless (cell= (svref col r) (svref (problem-target p) r))
+            collect r)))
+
+(defun expand-sample-mask-pid (mask ce-rows n m pid)
+  "Feed counterexample rate |CE-ROWS|/N into PID and fold an adaptive strided witness slice into MASK."
+  (let* ((nce (length ce-rows))
+         (err (max 0.08d0 (/ (float nce 1d0) (float (max 1 n) 1d0))))
+         (u (pid-update pid err 0d0 2d0))
+         (want (min nce (max 8 (round (* m (+ 0.25d0 u))))))
+         (step (max 1 (floor nce (max 1 want))))
+         (added 0))
+    (loop for idx from 0 below nce by step
+          while (< added want)
+          for r = (nth idx ce-rows)
+          unless (svref mask r)
+            do (setf (svref mask r) t) (incf added))
+    (dolist (r ce-rows)
+      (when (>= added want) (return))
+      (unless (svref mask r)
+        (setf (svref mask r) t) (incf added)))
+    (count t mask)))
+
+(defun make-sample-subproblem (p mask)
+  (multiple-value-bind (rows back) (subspace (problem-space p) mask :name :sample)
+    (let ((sub (make-problem :label "sample" :space rows
+                             :leaves (pulled-leaves back (problem-leaves p))
+                             :bound (pulled-leaves back (problem-bound p))
+                             :type (problem-type p)
+                             :target (reindex back (problem-target p))
+                             :depth (problem-depth p)
+                             :hole (problem-hole p)
+                             :construct (problem-requirement p)
+                             :home (and (problem-home p) (reindex back (problem-home p))))))
+      (dolist (g (problem-guards p))
+        (when (eq :cat (cdr g)) (pushnew g (problem-guards sub) :test #'equal)))
+      (setf (problem-baseline sub) (max (or (problem-baseline sub) 0) (or (problem-baseline p) 0)))
+      sub)))
+
+(defun sample-route (p)
+  "Anytime PID-controlled active-sample CEGIS route (:SAMPLE) for large target spaces."
+  (let ((bank (ensure-bank p))
+        (n (problem-n p))
+        (pid (make-pid :kp 0.75d0 :ki 0.20d0 :kd 0.25d0 :cap 3.0d0))
+        (mask nil)
+        (m 0)
+        (sub nil)
+        (checked-held nil)
+        (vcols nil))
+    (make-route
+     :name :sample
+     :cost (lambda ()
+             (cond ((not (hof-bank-ready-p p bank 3))
+                    (defer-behind-leaf-cost p n))
+                   ((null sub) (min n 64))
+                   ((closed-p sub) most-positive-fixnum)
+                   (t (round (* (max 1d0 (exp (max 0d0 (pid-out pid))))
+                                (max m (problem-next-cost sub)))))))
+     :bound (lambda ()
+              (cond ((null sub) 3)
+                    ((closed-p sub) most-positive-fixnum)
+                    (t (problem-lower-bound sub))))
+     :step (lambda (budget)
+             (block step
+               (unless (hof-bank-ready-p p bank 3) (return-from step :working))
+               (unless vcols
+                 (setf vcols (loop for (tm . col) in (context-variables p)
+                                   collect (cons (term-head tm) col))))
+               (unless sub
+                 (setf mask (initial-sample-mask p 48)
+                       m (count t mask))
+                 (when (>= m (floor (* 3 n) 4)) (return-from step :exhausted))
+                 (setf sub (make-sample-subproblem p mask)))
+               (step-problem sub (min budget (max 16000 (* 512 (max 1 m)))))
+               (when (and (null (problem-solution sub)) (problem-held sub)
+                          (not (fit-strict (problem-held sub)))
+                          (>= (problem-spent sub) (problem-confirm-limit sub)))
+                 (finalize sub))
+               (let ((cand (or (problem-solution sub)
+                               (and (problem-held sub)
+                                    (not (eq (held-term sub) checked-held))
+                                    (held-term sub)))))
+                 (when cand
+                   (let ((ce (sample-counterexamples p vcols cand (search-ledger *search*))))
+                     (cond (ce
+                            (setf m (expand-sample-mask-pid mask ce n m pid)
+                                  checked-held nil)
+                            (when (>= m (floor (* 3 n) 4))
+                              (return-from step :exhausted))
+                            (setf sub (make-sample-subproblem p mask))
+                            (return-from step :working))
+                           (t
+                            (setf checked-held cand)
+                            (pid-update pid -0.15d0 -0.3d0 2d0)
+                            (offer p cand
+                                   :alternatives (max 2 (place sub))
+                                   :strict (top-conditional-p cand))
+                            ;; Contrapositive subspace confirmation: any smaller term fitting all N
+                            ;; rows of P also fits SUB's sample S <= P, so once SUB itself confirms
+                            ;; and finalizes CAND, a non-strict held CAND on P is confirmed too.
+                            (when (and (problem-solution sub)
+                                       (problem-held p)
+                                       (eq (held-term p) (problem-solution sub))
+                                       (not (fit-strict (problem-held p))))
+                              (finalize p)))))))
+               (if (and (active-p p) sub (not (closed-p sub))) :working :exhausted))))))
+
 (defun make-routes (p)
   "The routes for P: a short fixed list keyed on the type of the hole, using CONSTRUCT-FIBER and
 ORDER-FIBER both to guard constructs and to supply their determined wanted columns."
@@ -5402,6 +5619,7 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
     (unless (and target (values-only-p target)) (return-from make-routes routes))
     (flet ((add (r) (push r routes)))
       (if (and *use-projection* (not (problem-projected p)) (< tdepth 5)) (add (chart-route p)))
+      (if (sample-route-eligible-p p) (add (sample-route p)))
       (add-root-reorient-routes p type tdepth #'add)
       (if (and *use-index* (< tdepth 4)) (add-index-routes p type target #'add))
       (if (and *use-object-spaces* (object-space-eligible-p p)) (add (object-space-route p)))
@@ -5491,15 +5709,19 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
              *targetless-route-prior*))))
 
 (defun effective-route-cost (p r)
-  "Predicted step cost of route R on P, scaled by POLICY-ROUTE-MULTIPLIER (Simon & Kadane 1975)."
+  "Predicted step cost of route R on P, scaled by POLICY-ROUTE-MULTIPLIER (Simon & Kadane 1975)
+and anytime closed-loop PID stall pacing when competing routes are open."
   (let ((raw (funcall (route-cost r))))
     (when (>= raw (floor most-positive-fixnum 64)) (return-from effective-route-cost raw))
     (let* ((held (problem-held p)) (pol (kernel-route-policy *kernel*))
            (mult (if (and *use-route-policy* held (> (rule-size held) *max-size*)
                           (plusp (hash-table-count pol)))
                      1
-                     (policy-route-multiplier p r pol))))
-      (* raw (max 1 mult)))))
+                     (policy-route-multiplier p r pol)))
+           (base (* raw (max 1 mult))))
+      (if (and *use-anytime-pid* (route-pid r) (null held))
+          (max 1 (round (* base (exp (pid-out (route-pid r))))))
+          base))))
 
 (defun problem-next-cost (p)
   "The predicted cost of the cheapest next step anywhere under P."
@@ -5674,8 +5896,28 @@ without one leaves nothing: see MEMO-ENTRY."
                                :rivals (remove nil (mapcar (lambda (r) (templatize-by-leaves r lterms)) alts)))
               (gethash (memo-key-hash key) table))))))
 
+(defun total-search-tries ()
+  (reduce #'+ (search-problems *search*) :key #'problem-tries))
+
+(defun update-route-pacing-pid (p route spent new-cls new-tries got-fit status)
+  "Update ROUTE's closed-loop PID stall pacing controller when competing routes are active on P,
+counting both stored bank classes and streaming early-comparison candidate evaluations."
+  (when (and *use-anytime-pid*
+             (not (eq status :exhausted))
+             (>= spent (max 200000 (* 128 (max 1 (problem-n p)))))
+             (cdr (open-routes p)))
+    (let* ((ctrl (or (route-pid route)
+                     (setf (route-pid route)
+                           (make-pid :kp 0.45d0 :ki 0.12d0 :kd 0.18d0 :cap 2.5d0))))
+           (work-eq (* (max 1 (problem-n p)) (+ (* 4 (max 0 new-cls)) (max 0 new-tries))))
+           (yield (if got-fit
+                      1d0
+                      (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))))
+      (pid-update ctrl (- 0.25d0 yield) -0.30d0 1.25d0))))
+
 (defun execute-route-step (p route budget before classes held sol)
-  (let* ((step-budget
+  (let* ((tries-before (if *use-anytime-pid* (total-search-tries) 0))
+         (step-budget
            (if (and (confirming-under-policy-p p) (not (funcall (route-own route))))
                (min budget (max (problem-n p) (- (policy-confirm-cap p route) (problem-spent p))))
                budget))
@@ -5689,9 +5931,11 @@ without one leaves nothing: see MEMO-ENTRY."
                    (unwind-protect
                         (catch 'kw-step-pause (funcall (route-step route) step-budget))
                      (setf (search-step-end *search*) prev-end))))
-         (spent (- (ledger-total (search-ledger *search*)) before)))
+         (spent (- (ledger-total (search-ledger *search*)) before))
+         (new-cls (- (search-classes *search*) classes))
+         (new-tries (if *use-anytime-pid* (- (total-search-tries) tries-before) 0)))
     (if *record*
-        (record-step p route raw-predicted spent (- (search-classes *search*) classes) (eq status :exhausted)))
+        (record-step p route raw-predicted spent new-cls (eq status :exhausted)))
     (if *trace-steps*
         (format t "~&step ~a/~(~a~): predicted ~:d, spent ~:d, total ~:d~@[, holds ~a~]~%"
                 (problem-label p) (route-name route) predicted spent
@@ -5703,6 +5947,10 @@ without one leaves nothing: see MEMO-ENTRY."
     (if (and (problem-solution p) (not (eq sol (problem-solution p))))
         (setf (problem-winner p) route))
     (if (eq status :exhausted) (setf (route-status route) :exhausted))
+    (update-route-pacing-pid p route spent new-cls new-tries
+                             (or (not (eq held (problem-held p)))
+                                 (not (eq sol (problem-solution p))))
+                             status)
     (settle p)))
 
 (defun note-init-closed-problem (p before classes memo-hit)
