@@ -3,6 +3,7 @@
 # The four task sets from outside, as downloaded (`make -C v2 public-tasks`). The List Function
 # 250 asks not to be republished.
 /v2/gates/public/data/
+/viz/v2viz
 
 # Local editor and agent files
 /GEMINI.md

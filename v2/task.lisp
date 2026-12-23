@@ -127,7 +127,7 @@ candidates in-place for the remaining ~33%, and runs a final Hora reserve near c
               (and (plusp rem) (advance root rem)))
             (wake-guarded-reserve root start budget))
         (let* ((ceil (+ start budget))
-               (res (min 1200000 (floor budget 15)))
+               (res (min 12000000 (floor budget 15)))
                (m1-bud (and (>= budget 4000000) (floor budget 4))))
           (or (and m1-bud (advance root m1-bud))
               (and m1-bud (not (open-root-lifting-fit-p root))
