@@ -259,6 +259,13 @@ may belong to the integers or to a field, a lambda, whose parameters have no wri
 a constant sequence, whose elements may be of any type."
   (or (integerp sexp) (and (consp sexp) (member (first sexp) '(lambda seq)) t)))
 
+(defun argument-parse-stage (sexp)
+  "Parse order for TRY-PARSE-OPDEF: concrete terms (0) -> numeric/seq literals (1, defaulting to
+:INT / (:SEQ :INT) when unconstrained) -> lambdas (2, so (CALL (LAMBDA (V) ...) 1) types V)."
+  (cond ((and (consp sexp) (eq 'lambda (first sexp))) 2)
+        ((deferred-argument-p sexp) 1)
+        (t 0)))
+
 (defvar *rigid-type-vars* '()
   "Type variables treated as rigid schematic parameters during PARSE-TERM (Contraindication C).")
 
@@ -318,9 +325,9 @@ of a numeric literal and the parameter types of a lambda."
                          (let ((b (match-partial d-res expected nil)))
                            (if (eq b :fail) (error "result type mismatch") b))))
           (args (make-list n)))
-      (dolist (deferred '(nil t))
+      (dolist (stage '(0 1 2))
         (loop for w in written for pattern in d-args for k from 0
-              when (eq deferred (and (deferred-argument-p w) t)) do
+              when (= stage (argument-parse-stage w)) do
                 (let ((arg (parse-term w env (partial-substitute pattern bindings))))
                   (setf bindings (match-type pattern (term-type arg) bindings))
                   (if (eq bindings :fail) (error "argument type mismatch"))

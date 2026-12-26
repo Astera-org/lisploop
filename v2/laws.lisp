@@ -191,7 +191,7 @@ and uninspected (:FN ...) variables that could bind partial closures (IRAE.md §
             (if (eq 'try (op-name op))
                 (total-term-p (second (term-args tm)))
                 (and (not (opdef-library (op-def op)))
-                     (not (member (op-name op) '(/ mod at tabulate where gather call)))
+                     (not (member (op-name op) '(/ mod at tabulate where gather scatter slice set_at call)))
                      (every #'total-term-p (term-args tm))))))))
 
 (defun safe-law-instance-p (law bindings &optional allow-partial)
@@ -346,7 +346,7 @@ and uninspected (:FN ...) variables that could bind partial closures (IRAE.md §
                                        (cond ((eq nm 'try) (ok (second as)))
                                              ((eq nm 'at) (and (eq (first as) xs) (eq (second as) idx-var)))
                                              (t (and (not (opdef-library (op-def (term-head sub))))
-                                                     (not (member nm '(/ mod tabulate where gather call)))
+                                                     (not (member nm '(/ mod tabulate where gather scatter slice set_at call)))
                                                      (every #'ok as)))))))))
                     (ok body)))))))
 

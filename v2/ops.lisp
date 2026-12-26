@@ -381,6 +381,56 @@ length, so a search that makes no such product costs what it did."
             (when (status-p v) (return v))
             (when v (push i out)))))))
 
+;;; (quotient xs rel): equivalence classes of XS under the reflexive-transitive closure (0-th
+;;; homology H_0) of symmetric binary relation REL, preserving index order within and across classes.
+(defun eval-quotient-op (xs rel)
+  (let ((n (length xs)))
+    (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-quotient-op *fuel-out*))
+    (when (zerop n) (return-from eval-quotient-op #()))
+    (let ((parent (make-array n :element-type 'fixnum)))
+      (dotimes (i n) (setf (aref parent i) i))
+      (labels ((uf-find (x)
+                 (let ((p (aref parent x)))
+                   (if (= p x) x (setf (aref parent x) (uf-find p))))))
+        (loop for j from 1 below n do
+          (loop for i downfrom (1- j) to 0 do
+            (let ((rj (uf-find j)) (ri (uf-find i)))
+              (when (/= ri rj)
+                (let ((linked (apply-fn rel (svref xs i) (svref xs j))))
+                  (when (status-p linked) (return-from eval-quotient-op linked))
+                  (when linked
+                    (if (< ri rj)
+                        (setf (aref parent rj) ri)
+                        (setf (aref parent ri) rj))))))))
+        (let ((buckets (make-array n :initial-element nil))
+              (roots '()))
+          (dotimes (i n)
+            (let ((r (uf-find i)))
+              (unless (svref buckets r) (push r roots))
+              (push (svref xs i) (svref buckets r))))
+          (coerce (loop for r in (nreverse roots)
+                        collect (coerce (nreverse (svref buckets r)) 'simple-vector))
+                  'simple-vector))))))
+
+(defop quotient ((:seq ?a) (:fn (?a ?a) :bool)) (:seq (:seq ?a)) (xs rel)
+  (eval-quotient-op xs rel))
+
+;;; (scatter base updates): covariant pushforward dual to GATHER, depositing (index, value)
+;;; writes into a fresh copy of BASE in sequence order.
+(defun eval-scatter-op (base updates)
+  (let ((n (length base)) (m (length updates)))
+    (when (> (incf *spent* (+ (max 1 n) m)) *fuel*) (return-from eval-scatter-op *fuel-out*))
+    (let ((out (copy-seq base)))
+      (loop for u across updates
+            for idx = (first u) and val = (second u) do
+              (unless (and (integerp idx) (<= 0 idx) (< idx n))
+                (return-from eval-scatter-op (make-fault 'scatter (list idx n))))
+              (setf (svref out idx) val))
+      out)))
+
+(defop scatter ((:seq ?a) (:seq (:tuple :int ?a))) (:seq ?a) (base updates)
+  (eval-scatter-op base updates))
+
 ;;; Pairs. A tuple is built by the tuple row of the refinement table and read with LEFT and RIGHT.
 (defop tuple (?a ?b) (:tuple ?a ?b) (a b) (list a b))
 (defop left ((:tuple ?a ?b)) ?a (pair) (first pair))

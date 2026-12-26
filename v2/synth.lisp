@@ -81,9 +81,11 @@ runs out of first (plan section 8.4), so a task's banks are bounded like its wor
   "Conservation route control: T runs LAW-ROUTE across subproblems; :AUTO runs invariant-gated root
 conservation while *USE-SYMMETRY* is true; NIL disables LAW-ROUTE.")
 (defvar *use-object-spaces* t
-  "When true, pose 1-WL determinized 2D object-space subproblems (OBJ_SELECT, OBJ_RECOLOR, OBJ_KEEP)
-on eligible (:SEQ (:SEQ :INT)) root problems (objects.lisp; docs/v2_kernel_assessment_and_experiments.md §7.4).")
-(declaim (ftype function law-route effective-law-solvers object-space-eligible-p object-space-route))
+  "When true, pose 1-WL & partial-join determinized polymorphic quotient-lens subproblems
+across eligible rank-1 (:SEQ ?E) and rank-2 (:SEQ (:SEQ ?E)) root problems (lenses.lisp; IRAE.md §15.4).")
+(declaim (ftype function law-route effective-law-solvers
+                object-space-eligible-p object-space-route
+                scatter-point-eligible-leaf-p scatter-point-route))
 (defvar *use-decode* t)
 (defvar *use-index* t)
 (defvar *use-scan* t)
@@ -491,16 +493,47 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
   (let* ((lw (length want)) (lh (length have)) (d (abs (- lw lh))))
     (when (and (plusp lh) (<= 1 d 2))
       (if (< lw lh)
-          (+ 5 (min (hora-two-mode-bits want (subseq have d (+ d lw)) elem-type nil)
+          (+ 6 (min (hora-two-mode-bits want (subseq have d (+ d lw)) elem-type nil)
                     (hora-two-mode-bits want (subseq have 0 lw) elem-type nil)))
-          (+ 5 (min (+ (raw-seq-slice-bits want 0 d elem-type)
+          (+ 6 (min (+ (raw-seq-slice-bits want 0 d elem-type)
                        (hora-two-mode-bits (subseq want d) have elem-type nil))
                     (+ (hora-two-mode-bits (subseq want 0 lh) have elem-type nil)
                        (raw-seq-slice-bits want lh lw elem-type))))))))
 
+(defvar *in-hora-shift* nil)
+
+(defun seq-shift-match-count (want have w-start h-start count)
+  (loop for k below count
+        count (cell= (svref want (+ w-start k)) (svref have (+ h-start k)))))
+
+(defun hora-seq-same-len-shift-bits (want have elem-type)
+  "Prefix '111' + 2-bit shift header ({+1, -1, +2, -2}, total weight 4 * 2^-5 = 1/8) scoring
+1..2-cell spatial translations on equal-length 1D sequences and 2D grids with O(N) zero-alloc filtering."
+  (let* ((n (length want))
+         (m0 (seq-shift-match-count want have 0 0 n))
+         (best nil))
+    (when (< m0 (1- n))
+      (let ((*in-hora-shift* t))
+        (dolist (d '(1 2))
+          (when (> n d)
+            (let* ((len (- n d))
+                   (min-m (max (1+ m0) (- len (floor len 3)))))
+              (when (>= (seq-shift-match-count want have d 0 len) min-m)
+                (let ((pos-shift (+ 5 (raw-seq-slice-bits want 0 d elem-type)
+                                    (hora-two-mode-bits (subseq want d n) (subseq have 0 len) elem-type nil))))
+                  (setf best (if best (min best pos-shift) pos-shift))))
+              (when (>= (seq-shift-match-count want have 0 d len) min-m)
+                (let ((neg-shift (+ 5 (hora-two-mode-bits (subseq want 0 len) (subseq have d n) elem-type nil)
+                                    (raw-seq-slice-bits want len n elem-type))))
+                  (setf best (if best (min best neg-shift) neg-shift)))))))))
+    best))
+
 (defun hora-seq-two-mode-bits (want have elem-type sparse-p)
   (if (= (length want) (length have))
-      (+ 1 (hora-two-mode-bits want have elem-type sparse-p))
+      (let ((base (+ 1 (hora-two-mode-bits want have elem-type sparse-p)))
+            (shifted (and (not *in-hora-shift*) (<= 3 (length want) 64)
+                          (hora-seq-same-len-shift-bits want have elem-type))))
+        (if shifted (min base shifted) base))
       (let ((raw (+ 2 (raw-value-bits want (seq-of elem-type))))
             (aligned (hora-seq-aligned-bits want have elem-type)))
         (if aligned (min raw aligned) raw))))
@@ -1349,8 +1382,8 @@ price of a name with no use.")
 
 (defun scope-names ()
   "The operator names a search may produce, in the order of their codes."
-  (sort (remove-duplicates (append *grammar* *library*
-                                   (list 'if 'gather 'tuple 'obj_select 'obj_recolor 'obj_keep)))
+  (sort (remove-duplicates
+         (append *grammar* *library* '(if tuple gather scatter quotient slice set_at)))
         #'string< :key #'symbol-name))
 
 (defun use-prices (&optional (names (scope-names)))
@@ -2833,10 +2866,20 @@ integer sequence, and its answers are no padding for the integers."
             (return nil))
           (setf (svref out k) (svref (svref g r) c)))))))
 
+(defun slice-coord-locality-cost (ctm ccol base-var base-col npos)
+  "Soft area-law distance-decay rank for 2D slice coordinate CTM against current axis BASE-VAR:
+variable-tracking slices come ahead of global constant-index reads, ordered by AST complexity tier
+first and L1 displacement distance within each tier so rigid panel strides are never evicted
+(IRAE.md §15.4 Step 6; coarsening_physics_and_biology.md §5.2 #1)."
+  (if (not (and base-var (member base-var (term-variables ctm) :test #'eq)))
+      (+ 10000000 (round (* 100 (term-size ctm))))
+      (+ (* 100000 (floor (term-size ctm)))
+         (min 99999 (loop for i below npos sum (abs (- (svref ccol i) (svref base-col i))))))))
+
 (defun collect-2d-pullback-slices (p home idx idx-col pulled-p coord-bank elem-type npos)
   "Collect exact 2D (AT (AT GRID R-EXPR) C-EXPR) slices across both horizontal row offsets and
-vertical column offsets for relational unary/ZIP_WITH functional-dependency testing."
-  (let ((slices '())
+vertical column offsets, soft-ordered by ambient L1 displacement distance (§15.4 Step 6)."
+  (let ((scored '())
         (outer-lf (find-if (lambda (lf)
                              (and (eq :int (term-type (car lf)))
                                   (eq :var (term-kind (car lf)))
@@ -2853,15 +2896,20 @@ vertical column offsets for relational unary/ZIP_WITH functional-dependency test
                        ((not (member idx (term-variables ctm) :test #'eq))
                         (let ((pcol (pullback-2d-slice-col g-pos ccol idx-col npos)))
                           (when (and pcol (non-constant-col-p pcol)
-                                     (not (find pcol slices :key #'cdr :test #'col=)))
-                            (push (cons (app 'at (app 'at g-tm ctm) idx) pcol) slices))))
+                                     (not (find pcol scored :key #'cddr :test #'col=)))
+                            (let ((dcost (if outer-lf
+                                             (slice-coord-locality-cost ctm ccol (car outer-lf) (cdr outer-lf) npos)
+                                             1000000)))
+                              (push (cons dcost (cons (app 'at (app 'at g-tm ctm) idx) pcol)) scored)))))
                        ;; Column expression C-EXPR varying with IDX at outer row index -> (at (at g outer) c-expr)
                        (outer-lf
                         (let ((pcol (pullback-2d-slice-col g-pos (cdr outer-lf) ccol npos)))
                           (when (and pcol (non-constant-col-p pcol)
-                                     (not (find pcol slices :key #'cdr :test #'col=)))
-                            (push (cons (app 'at (app 'at g-tm (car outer-lf)) ctm) pcol) slices))))))))))
-    (nreverse slices)))
+                                     (not (find pcol scored :key #'cddr :test #'col=)))
+                            (let ((dcost (slice-coord-locality-cost ctm ccol idx idx-col npos)))
+                              (push (cons dcost (cons (app 'at (app 'at g-tm (car outer-lf)) ctm) pcol))
+                                    scored)))))))))))
+    (mapcar #'cdr (stable-sort (nreverse scored) #'< :key #'car))))
 
 (defun functorial-slice-length-term (p len-prob lengths idx slice-tm)
   "When LEN-PROB solved to a bare constant literal (risking fixed-width overfitting on uniform-width
@@ -3888,9 +3936,8 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                       (case (route-name r)
                         (:leaf (if woke-bank-p (leaf-route q ledger t step-limit) r))
                         (:hof (hof-library-route q))
-                        (:object (object-space-route q))
                         (:sample (if woke-bank-p (sample-route q) r))
-                        ((:tabulate :scan :fold)
+                        ((:tabulate :scan :fold :scatter :object)
                          (when (and was-exh (eq :exhausted (route-status r)))
                            (setf (route-status r) :open))
                          r)
@@ -4262,7 +4309,7 @@ passes a lambda into a nested HOF, enabling multi-pass compositional HOF pullbac
         (return-from unfold-hof-app
           (unfold-hof-spine reduced f-vars (1+ depth) space vcols))))
     (let* ((rebuilt (app-op op args))
-           (sub-e (and (not (member nm '(tabulate at gather where scan fold call if try) :test #'eq))
+           (sub-e (and (not (member nm '(tabulate at gather scatter quotient where scan fold call if try) :test #'eq))
                        (not (and (null (cdr f-vars)) (find-spine-solver rebuilt (first f-vars))))
                        (or (gethash nm (kernel-library-entries *kernel*))
                            (find nm (kernel-prelude-hofs *kernel*) :key #'entry-name))))
@@ -4366,10 +4413,11 @@ F-BINDINGS = ((F-VAR FPARAMS . SOL) ...) into INST-AST for pure-*GRAMMAR* Stage-
 
 (defun valid-hof-lengths-p (lcol cur-w check-match-p)
   (when lcol
-    (loop for l across lcol for w across cur-w
-          always (and (integerp l) (<= 0 l 10000)
-                      (or (not check-match-p) (none-p w)
-                          (and (simple-vector-p w) (= l (length w))))))))
+    (let ((tot 0))
+      (loop for l across lcol for w across cur-w
+            always (and (integerp l) (<= 0 l 10000) (<= (incf tot l) 32768)
+                        (or (not check-match-p) (none-p w)
+                            (and (simple-vector-p w) (= l (length w)))))))))
 
 (defun hof-row-fiber (nm w s l)
   (cond ((none-p w) (make-array l :initial-element *none*))
@@ -5481,7 +5529,11 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
                                           :input-positions)))
             (if *use-alignment*
                 (funcall add-fn (aligned-route p leaf unnest (and *use-determined* kept))))
-            (funcall add-fn (select-route p leaf unnest kept)))))
+            (funcall add-fn (select-route p leaf unnest kept))))
+  ;; covariant single-point pushforward dual to GATHER selection
+  (dolist (leaf (sequence-leaves p (second type)))
+    (when (scatter-point-eligible-leaf-p target (cdr leaf))
+      (funcall add-fn (scatter-point-route p leaf)))))
 
 (defun add-scalar-routes (p type target add-fn)
   (dolist (leaf (sequence-leaves p)) (funcall add-fn (fold-route p leaf)))
@@ -5869,7 +5921,8 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                     collect (cons (memo-var-name k) (term-type lf))))
          (base (ignore-errors (parse-term sexp env expected-type))))
     (when (and base (equal (term-type base) expected-type) (term-in-scope-p base)
-               (subsetp (term-operators base) (append '(if gather tuple) *grammar* *library*)))
+               (subsetp (term-operators base)
+                        (append '(if tuple gather scatter quotient slice set_at) *grammar* *library*)))
       (let ((subst (loop for lf in leaf-terms for k from 0
                          collect (cons (memo-var k (term-type lf)) lf))))
         (substitute-free base subst)))))

@@ -1,5 +1,7 @@
 ;;; Stage-0 prelude cold-synthesized from *LIBRARY* = '() (verified by gates/prelude.lisp).
 (:kind :builtin :name gather :params ((xs (:seq ?a)) (idx (:seq :int))) :returns (:seq ?a) :program (tabulate (length idx) (lambda (v0) (at xs (at idx v0)))))
+(:kind :builtin :name slice :params ((xs (:seq ?a)) (lo :int) (len :int)) :returns (:seq ?a) :program (tabulate len (lambda (v0) (at xs (+ v0 lo)))))
+(:kind :builtin :name set_at :params ((xs (:seq ?a)) (i :int) (v ?a)) :returns (:seq ?a) :program (scatter xs (tabulate 1 (lambda (v0) (tuple i v)))))
 (:kind :prelude-hof :name try_repair :params ((m (:fn (?a) ?b)) (patch (:fn (?a) ?b)) (x ?a)) :returns ?b :program (try (call m x) (call patch x)))
 (:kind :prelude-hof :name if_patch :params ((g (:fn (?a) :bool)) (patch (:fn (?a) ?b)) (m (:fn (?a) ?b)) (x ?a)) :returns ?b :program (if (call g x) (call patch x) (call m x)))
 (:kind :prelude-hof :name where_idx :params ((pred (:fn (:int) :bool)) (xs (:seq ?a))) :returns (:seq :int) :program (where (length xs) pred))

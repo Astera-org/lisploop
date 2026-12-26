@@ -17,7 +17,7 @@
                   root))
        (stamp (merge-pathnames "stamp" fasl-dir))
        (kernel-files '("package" "ledger" "values" "kernel" "ops" "terms" "eval" "store" "codec"
-                       "laws" "reorient" "evidence" "synth" "objects" "wake" "law" "record" "task" "library" "reflect"))
+                       "laws" "reorient" "evidence" "synth" "lenses" "wake" "law" "record" "task" "library" "reflect"))
        (gate-files '("stage0-laws" "prelude" "ladder"))
        (t0 (get-internal-real-time)))
   (defparameter cl-user::*v2-root* root)
