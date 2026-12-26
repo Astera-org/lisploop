@@ -255,9 +255,11 @@ ruling of 2 December 2026 each slot was a variable of the process.)"
   (wake-dp nil)
   (step-end nil)
   (last-cursor nil)
-  ;; Elastic Erlangen primary/reserve state (IRAE.md §14.7).
+  ;; Elastic Erlangen & Minton guarded-library primary/reserve state (IRAE.md §14.7;
+  ;; docs/arc_agi_2_deep_8pass_report.md §4.1).
   (cat-woken nil :type boolean)
-  (cat-put-off 0 :type fixnum))
+  (cat-put-off 0 :type fixnum)
+  (guards-woken nil :type boolean))
 
 (defvar *search* nil "The state of the search in hand: a SEARCH-STATE.")
 
@@ -341,6 +343,7 @@ work either way.")
   (coords :unset)           ; lazy root-evaluated unary scalar *LIBRARY* coordinates moved by REINDEX (§4.2 Stage 1)
   (guards '())              ; per-root cache of (ENTRY-NAME . ADMITTED-P) under Stage 3 scope guards (§4.4)
   memo-probe                ; cached MEMO-KEY computed on first step under *USE-PROBLEM-MEMO*
+  (pid nil)                 ; optional PID stall-pacing controller for multi-pick child fibers (:HOF / :OBJECT)
   (spent 0)                 ; work spent under this problem
   confirm-limit)            ; the value of SPENT at which a held term is accepted
 
@@ -663,7 +666,9 @@ there: what a term over P's context is evaluated in on that row."
                   (some #'in-scope-p (gethash fname (kernel-opdefs *kernel*)))
                   (find-op fname (list (term-type v)) nil))))
     (unless (and op (member (type-kind (op-res op)) (if ref-p '(:int :bool :gf :seq :tuple) '(:int :bool :gf)))
-                 (or (not *use-scope-guards*) (entry-admitted-on-root-p root fname))
+                 (or (not *use-scope-guards*)
+                     (and *search* (search-guards-woken *search*))
+                     (and (not (eq :l2 (entry-tier e))) (entry-admitted-on-root-p root fname)))
                  (zerop (path-scope-rank root op)))
       (return-from eval-one-root-coord nil))
     (let ((buf (make-array n)))
@@ -834,10 +839,12 @@ for rivals do not pass through the bank's filter, so they ask here."
              (exploded-omit-entry-p p name)))))
 
 (defun guard-sleeping-entry-p (root name)
-  "Defer *LIBRARY* entry NAME to the reserve wakeup when *USE-SCOPE-GUARDS* is active and either
-NAME sits in L2 Probation (:TIER :L2, delta-b_fwd = 0) or its Stage 3 scope guard sleeps on ROOT
-(docs/multilevel_library_audit.md §3.2; docs/v2_kernel_assessment_and_experiments.md §7.2)."
-  (let ((e (and *use-scope-guards* (gethash name (kernel-library-entries *kernel*)))))
+  "Defer *LIBRARY* entry NAME to the reserve wakeup when *USE-SCOPE-GUARDS* is active (prior to
+reserve wakeup) and either NAME sits in L2 Probation (:TIER :L2, delta-b_fwd = 0) or its Stage 3
+scope guard sleeps on ROOT (docs/multilevel_library_audit.md §3.2; docs/v2_kernel_assessment_and_experiments.md §7.2)."
+  (let ((e (and *use-scope-guards*
+                (not (and *search* (search-guards-woken *search*)))
+                (gethash name (kernel-library-entries *kernel*)))))
     (and e (or (eq :l2 (entry-tier e))
                (not (entry-admitted-on-root-p root name))))))
 
@@ -2523,11 +2530,15 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
          (first (and (leaf-ctx-own ctx) (held-term p))))
     (if (and mode lc) (funcall (getf *leaf-label-hooks* :target) lc (leaf-ctx-target ctx)))
     (if (leaf-ctx-own ctx)
-        (setf budget (setf (fit-own (problem-held p)) (min budget (fit-own (problem-held p))))))
+        (setf budget (min budget (fit-own (problem-held p)))))
     (setf (leaf-ctx-in-hand ctx) (list level part below))
     (loop while (or first (active-p p)) do
       (when (>= (- (ledger-total ledger) start) budget)
-        (if first (leaf-finish-compare ctx level part below mode start first :cut))
+        (when first
+          (let ((spent (- (ledger-total ledger) start)))
+            (if (<= (- (fit-own (problem-held p)) spent) 0)
+                (leaf-finish-compare ctx level part below mode start first :cut)
+                (decf (fit-own (problem-held p)) spent))))
         (return :working))
       (unless (leaf-ctx-comparing ctx)
         (setf (leaf-ctx-comparing ctx)
@@ -3036,7 +3047,7 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
 
 (defun try-tabulate-maps (p len-prob positions home idx idx-col lengths target-elem budget)
   (let* ((ledger (search-ledger *search*)) (start (ledger-total ledger))
-         (cap (min (floor budget 3) 1000000))
+         (cap (min (max (min budget 320000) (floor budget 3)) 1000000))
          (pulled-p (pulled-leaves home (problem-leaves p)))
          (pulled-b (pulled-leaves home (context-variables p)))
          (cbank (make-bank positions '(+ - * / mod) :types '(:int)))
@@ -3057,7 +3068,7 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
         (add-leaf cbank (car rc) (reindex home (cdr rc))))
       (add-constant cbank 0 :int) (add-constant cbank 1 :int)
       (dolist (k (harvest-l1-episode-constants p)) (add-constant cbank k :int))
-      (enumerate cbank 5 ledger (min (left) 200000))
+      (enumerate cbank 5 ledger (min (floor (* 3 cap) 5) 200000))
       (try-cross-space-pullbacks p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-b cbank #'left)
       (when (and (active-p p) (>= (problem-n p) 6))
         (try-position-endomaps p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-b cbank #'left)))))
@@ -3833,9 +3844,9 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                       (problem-domain-laws-p root entry)
                       (problem-same-dataset-p root entry)))))))
 
-(defun wake-shared-sleeping-ops (shared)
-  (let ((woken (shiftf (shared-sleeping-ops shared) '()))
-        (was-cat (shiftf (shared-cat-defer shared) nil)))
+(defun wake-shared-sleeping-ops (shared &optional (wake-guards t) (wake-cat t))
+  (let ((woken (and wake-guards (shiftf (shared-sleeping-ops shared) '())))
+        (was-cat (and wake-cat (shiftf (shared-cat-defer shared) nil))))
     (unless (or woken was-cat) (return-from wake-shared-sleeping-ops nil))
     (let* ((bank (shared-bank shared)) (n0 (bank-size bank)) (d0 (bank-done bank))
            (old-ops (copy-list (fix-operators bank)))
@@ -3863,48 +3874,77 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
       (kw-wake-sleeping-ops bank)
       t)))
 
-(declaim (ftype function sample-route))
+(declaim (ftype function sample-route open-root-lifting-fit-p entry-admitted-on-root-p))
 
-(defun reopen-guarded-problem (q ledger &optional step-limit)
+(defun reopen-guarded-problem (q woken-shared ledger &optional step-limit)
   (setf (problem-coords q) :unset)
   (when (and (null (problem-solution q)) (not (eq :empty-fiber (problem-reason q))))
-    (setf (problem-exhausted q) nil
-          (problem-undetermined q) nil
-          (problem-routes q)
-          (mapcar (lambda (r)
-                    (case (route-name r)
-                      (:leaf (leaf-route q ledger t step-limit))
-                      (:hof (hof-library-route q))
-                      (:object (object-space-route q))
-                      (:sample (sample-route q))
-                      (t r)))
-                  (problem-routes q)))))
+    (let ((woke-bank-p (member (problem-shared q) woken-shared :test #'eq))
+          (was-exh (problem-exhausted q)))
+      (setf (problem-exhausted q) nil
+            (problem-undetermined q) nil
+            (problem-routes q)
+            (mapcar (lambda (r)
+                      (case (route-name r)
+                        (:leaf (if woke-bank-p (leaf-route q ledger t step-limit) r))
+                        (:hof (hof-library-route q))
+                        (:object (object-space-route q))
+                        (:sample (if woke-bank-p (sample-route q) r))
+                        ((:tabulate :scan :fold)
+                         (when (and was-exh (eq :exhausted (route-status r)))
+                           (setf (route-status r) :open))
+                         r)
+                        (t r)))
+                    (problem-routes q))))))
 
-(declaim (ftype function open-root-lifting-fit-p))
+(defun has-sleeping-library-reserve-p (root)
+  "True when any shared bank holds sleeping *LIBRARY*/:L2 ops or any scope-guarded/:L2 entry awaits wakeup."
+  (and *use-scope-guards*
+       (not (search-guards-woken *search*))
+       (or (some #'shared-sleeping-ops (search-banks *search*))
+           (rassoc nil (problem-guards root))
+           (some (lambda (nm)
+                   (let ((e (gethash nm (kernel-library-entries *kernel*))))
+                     (and e (or (eq :l2 (entry-tier e))
+                                (not (entry-admitted-on-root-p root nm))))))
+                 *library*))))
 
-(defun wake-guarded-reserve (root start budget &optional force-cat-p)
-  "Wake sleeping guard-deferred *LIBRARY* operators and/or deferred Erlangen cross-sort candidates
-in-place on existing banks without discarding already-enumerated classes (§5.3 #3, §14.7)."
-  (let ((guard-wake (and *use-scope-guards* (problem-exhausted root) (rassoc nil (problem-guards root))))
-        (cat-wake (and (not (search-cat-woken *search*))
-                       (plusp (search-cat-put-off *search*))
-                       (or force-cat-p (problem-exhausted root))
-                       (not (open-root-lifting-fit-p root)))))
-    (unless (and (null (problem-held root)) (<= (search-classes *search*) *max-classes*)
-                 (or guard-wake cat-wake))
-      (return-from wake-guarded-reserve nil))
-    (let* ((*use-scope-guards* (and (not guard-wake) *use-scope-guards*))
-           (ledger (search-ledger *search*))
-           (limit (+ start budget))
-           (rem (max 0 (- limit (ledger-total ledger)))))
-      (when cat-wake (setf (search-cat-woken *search*) t))
-      (when (plusp rem)
+(defun wake-reserve-in-place (root limit &key wake-cat wake-guards)
+  "Wake deferred Erlangen cross-sort candidates (WAKE-CAT) and/or sleeping guard-deferred/:L2
+*LIBRARY* operators (WAKE-GUARDS) in-place on existing banks without advancing ROOT to cutoff,
+returning T when at least one reserve stage transitioned from asleep to awake (§5.3 #3, §14.7)."
+  (let ((do-cat (and wake-cat
+                     (not (search-cat-woken *search*))
+                     (plusp (search-cat-put-off *search*))
+                     (not (open-root-lifting-fit-p root))))
+        (do-guards (and wake-guards
+                        (has-sleeping-library-reserve-p root)
+                        (not (open-root-lifting-fit-p root))))
+        (ledger (search-ledger *search*)))
+    (when (and (null (problem-held root))
+               (<= (search-classes *search*) *max-classes*)
+               (< (ledger-total ledger) limit)
+               (or do-cat do-guards))
+      (when do-cat (setf (search-cat-woken *search*) t))
+      (when do-guards (setf (search-guards-woken *search*) t))
+      (let ((woken-shared '()))
         (dolist (sh (search-banks *search*))
-          (setf (shared-goals sh) '() (shared-problems sh) '())
-          (wake-shared-sleeping-ops sh))
-        (dolist (q (search-problems *search*)) (reopen-guarded-problem q ledger limit))
-        (let ((rem2 (max 0 (- limit (ledger-total ledger)))))
-          (and (plusp rem2) (advance root rem2)))))))
+          (when (wake-shared-sleeping-ops sh do-guards do-cat)
+            (setf (shared-goals sh) '() (shared-problems sh) '())
+            (push sh woken-shared)))
+        (dolist (q (search-problems *search*))
+          (reopen-guarded-problem q woken-shared ledger limit)))
+      t)))
+
+(defun wake-guarded-reserve (root start budget &optional force-cat-p force-guard-p)
+  "Wake sleeping guard-deferred/:L2 *LIBRARY* operators and/or deferred Erlangen cross-sort candidates
+in-place on existing banks and advance ROOT through the remaining budget (§5.3 #3, §14.7)."
+  (let* ((limit (+ start budget))
+         (woke (wake-reserve-in-place root limit
+                                      :wake-cat (or force-cat-p (problem-exhausted root))
+                                      :wake-guards (or force-guard-p (problem-exhausted root))))
+         (rem (max 0 (- limit (ledger-total (search-ledger *search*))))))
+    (and woke (plusp rem) (advance root rem))))
 
 (defun entry-admitted-on-root-p (root name)
   "Evaluate NAME's compiled Stage 3 scope guard once per ROOT problem (cached on PROBLEM-GUARDS)."
@@ -5040,8 +5080,9 @@ ENTRY's execution graph without host spy closures (§4.3, §6.2 P4a, §6.5)."
       (let ((e (gethash nm (kernel-library-entries *kernel*))))
         (when (and e (hof-entry-spec e) (not (eq :fail (match-type (entry-returns e) (problem-type p) nil))))
           (incf n-lib)
-          (if (and (not (eq :l2 (entry-tier e)))
-                   (or (not *use-scope-guards*) (entry-admitted-on-root-p (problem-root p) nm)))
+          (if (or (and *search* (search-guards-woken *search*))
+                  (and (not (eq :l2 (entry-tier e)))
+                       (or (not *use-scope-guards*) (entry-admitted-on-root-p (problem-root p) nm))))
               (push e admitted)
               (push e reserve)))))
     (dolist (pe (kernel-prelude-hofs *kernel*))
@@ -5122,8 +5163,32 @@ via PULL-HOF-NODE across any (:SEQ E) carrier (retiring DUAL-CHART-ROUTE; §6.2 
     (+ (1- (term-size (funcall (first pick) (hole '?b (problem-type sub)))))
        (problem-lower-bound sub))))
 
+(declaim (ftype function total-search-tries))
+
+(defun subproblem-pid-cost (sub raw-cost)
+  "Scale multi-pick child SUB's predicted cost by its closed-loop PID stall multiplier when active."
+  (if (and *use-anytime-pid* (problem-pid sub) (null (problem-held sub)))
+      (max 1 (round (* raw-cost (exp (pid-out (problem-pid sub))))))
+      raw-cost))
+
+(defun update-subproblem-pick-pid (sub spent new-cls new-tries)
+  "Update child SUB's closed-loop PID controller when competing picks share a parent route (:HOF / :OBJECT)."
+  (when (and *use-anytime-pid*
+             (active-p sub)
+             (null (problem-solution sub))
+             (>= spent (max 45000 (* 64 (max 1 (problem-n sub))))))
+    (let* ((ctrl (or (problem-pid sub)
+                     (setf (problem-pid sub)
+                           (make-pid :kp 0.45d0 :ki 0.12d0 :kd 0.18d0 :cap 2.5d0))))
+           (work-eq (* (max 1 (problem-n sub)) (+ (* 4 (max 0 new-cls)) (max 0 new-tries))))
+           (yield (if (problem-held sub)
+                      1d0
+                      (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))))
+      (pid-update ctrl (- 0.25d0 yield) -0.25d0 1.25d0))))
+
 (defun hof-pick-cost (pick)
-  (* (second pick) (max 1 (problem-next-cost (hof-pick-sub pick)))))
+  (let ((sub (hof-pick-sub pick)))
+    (subproblem-pid-cost sub (* (second pick) (max 1 (problem-next-cost sub))))))
 
 (defun complement-subspace-split (sub sol)
   (let ((bank (problem-bank sub)))
@@ -5152,8 +5217,17 @@ via PULL-HOF-NODE across any (:SEQ E) carrier (retiring DUAL-CHART-ROUTE; §6.2 
          (n-alts (cond ((integerp tag) tag) (tag lib-hofs) (t 1)))
          (sbud (if (= 4 (second pick))
                    (min budget (max 5000 (floor budget 2)))
-                   budget)))
+                   budget))
+         (multi-p (and *use-anytime-pid* (cdr active)))
+         (s0 (if multi-p (ledger-total (search-ledger *search*)) 0))
+         (c0 (if multi-p (search-classes *search*) 0))
+         (t0 (if multi-p (total-search-tries) 0)))
     (step-problem sub sbud)
+    (when multi-p
+      (update-subproblem-pick-pid sub
+                                  (- (ledger-total (search-ledger *search*)) s0)
+                                  (- (search-classes *search*) c0)
+                                  (- (total-search-tries) t0)))
     (when (and (null (problem-solution sub)) (problem-held sub)
                (not (fit-strict (problem-held sub)))
                (>= (problem-spent sub) (problem-confirm-limit sub)))
@@ -5700,7 +5774,9 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
          (base-key (if (consp rname) (first rname) rname))
          (targetless (funcall (route-targetless r))))
     (unless targetless (return-from policy-route-multiplier 1))
-    (when (and *use-scope-guards* (consp rname) (eq :aggregate base-key)
+    (when (and *use-scope-guards*
+               (not (and *search* (search-guards-woken *search*)))
+               (consp rname) (eq :aggregate base-key)
                (not (entry-admitted-on-root-p (problem-root p) (second rname))))
       (return-from policy-route-multiplier 24))
     (max (if (eq targetless :preimage-refuted) 16 1)
@@ -5898,6 +5974,13 @@ without one leaves nothing: see MEMO-ENTRY."
 
 (defun total-search-tries ()
   (reduce #'+ (search-problems *search*) :key #'problem-tries))
+
+(defun total-search-progress-cells ()
+  "Dimensionally exact semantic progress volume in cell-equivalents across all spaces of *SEARCH*."
+  (+ (loop for q in (search-problems *search*)
+           sum (* (max 1 (problem-n q)) (problem-tries q)))
+     (loop for sh in (search-banks *search*)
+           sum (* 4 (max 1 (space-n (shared-space sh))) (bank-size (shared-bank sh))))))
 
 (defun update-route-pacing-pid (p route spent new-cls new-tries got-fit status)
   "Update ROUTE's closed-loop PID stall pacing controller when competing routes are active on P,

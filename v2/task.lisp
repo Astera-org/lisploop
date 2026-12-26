@@ -72,7 +72,8 @@ HELD exceeds *MAX-SIZE* on a <=4-row few-shot task) before budget exhaustion (De
 near cutoff, spend up to a 6.7% budget reserve on live SUBSPACE + DIP-guard Hora repair within the
 same metered task ledger, resuming standard enumeration if no repair is found (IRAE.md §14.5-§14.6).")
 
-(declaim (ftype function wake-guarded-reserve attempt-live-hora-root-repair))
+(declaim (ftype function wake-guarded-reserve wake-reserve-in-place has-sleeping-library-reserve-p
+                total-search-progress-cells harvest-root-hora-stone attempt-live-hora-root-repair))
 
 (defun open-root-lifting-fit-p (root)
   (or (problem-held root)
@@ -82,10 +83,11 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                      (and (eq r root) lifted (null (term-holes lifted))))))
             (search-problems *search*))))
 
-(defun try-live-hora-repair-reserve (root ledger ceil)
-  (let* ((stone (and (not (closed-p root))
-                     (not (open-root-lifting-fit-p root))
-                     (harvest-root-hora-stone root (search-problems *search*) nil)))
+(defun try-live-hora-repair-reserve (root ledger ceil &optional pre-stone)
+  (let* ((stone (or pre-stone
+                    (and (not (closed-p root))
+                         (not (open-root-lifting-fit-p root))
+                         (harvest-root-hora-stone root (search-problems *search*) nil))))
          (rem (- ceil (ledger-total ledger)))
          (rep (when (and stone (plusp rem))
                 (pushnew (getf stone :term) (problem-hora-tried root) :test #'eq)
@@ -113,11 +115,101 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
     (and (plusp rem1)
          (or (advance root rem1) (wake-guarded-reserve root start (- budget res))))))
 
+(defun advance-anytime-pid (root start budget ledger)
+  "Closed-loop multi-controller PID supervisor over ROOT's resumable banks (replacing hardcoded
+60/40 Erlangen splits, static 1/4 & 14/15 Hora milestones, and exhaustion-only library wakeups):
+   1. ERL-PID relaxes S_{Sigma\\{b_0}}-equivariant sort deferral once stiff-sort novelty decays;
+   2. LIB-PID wakes Minton :L2 probationary and false-negative scope-guarded *LIBRARY* reserves
+      only after primary/Erlangen semantic progress saturates (zero Minton tax while productive);
+   3. HORA-PID triggers live SUBSPACE + DIP-guard residual repair when a high-compression Hora
+      stone plateaus (derivative-damped while forward enumeration is still sharpening the stone)."
+  (let* ((ceil (+ start budget))
+         (hora-on (and *use-live-hora-repair* *use-hora-residuals* (>= budget 2000000)))
+         (hora-cap (if hora-on (min 12000000 (floor budget 15)) 0))
+         (hora-spent 0)
+         (prev-hg 0d0)
+         (slice (max (min budget 90000) (min 3500000 (floor budget 8))))
+         (erl-pid (make-pid :kp 0.70d0 :ki 0.25d0 :kd 0.20d0 :cap 2.5d0))
+         (lib-pid (make-pid :kp 0.55d0 :ki 0.20d0 :kd 0.18d0 :cap 2.5d0))
+         (hora-pid (make-pid :kp 0.65d0 :ki 0.20d0 :kd 0.30d0 :cap 2.5d0)))
+    (loop
+      (when (or (problem-solution root) (problem-undetermined root))
+        (return (problem-solution root)))
+      (let ((rem (- ceil (ledger-total ledger))))
+        (when (<= rem 0) (return (problem-solution root)))
+        (when (problem-exhausted root)
+          (unless (wake-reserve-in-place root ceil :wake-cat t :wake-guards t)
+            (when (and hora-on (< hora-spent hora-cap))
+              (try-live-hora-repair-reserve root ledger
+                                            (+ (ledger-total ledger) (min rem (- hora-cap hora-spent)))))
+            (return (problem-solution root))))
+        (let* ((tail-res (if (and hora-on (< hora-spent (floor hora-cap 2)))
+                             (min (- hora-cap hora-spent) (floor budget 30))
+                             0))
+               (step-bud (min slice (max 1 (- rem tail-res))))
+               (s0 (ledger-total ledger))
+               (p0 (total-search-progress-cells))
+               (c0 (search-classes *search*))
+               (t0 (total-search-tries))
+               (put0 (search-cat-put-off *search*))
+               (h0 (held-term root)))
+          (when (advance root step-bud) (return (problem-solution root)))
+          (let* ((ds (max 1 (- (ledger-total ledger) s0)))
+                 (dp (max 0 (- (total-search-progress-cells) p0)))
+                 (dact (+ (max 0 (- (search-classes *search*) c0))
+                          (max 0 (- (total-search-tries) t0))))
+                 (dput (max 0 (- (search-cat-put-off *search*) put0)))
+                 (frac (/ (float (- (ledger-total ledger) start) 1d0) (float (max 1 budget) 1d0)))
+                 (novelty (if (or (not (eq h0 (held-term root))) (open-root-lifting-fit-p root))
+                              1d0
+                              (min 1d0 (/ (float dp 1d0) (float (* 2 ds) 1d0))))))
+            ;; 1. Elastic Erlangen cross-sort relaxation PID (driven by real-time sort-deferral friction)
+            (when (and (not (search-cat-woken *search*))
+                       (plusp (search-cat-put-off *search*))
+                       (not (open-root-lifting-fit-p root)))
+              (let* ((friction (/ (float dput 1d0) (float (max 1 (+ dput dact)) 1d0)))
+                     (u (pid-update erl-pid (- friction 0.42d0) -0.4d0 1.5d0)))
+                (when (or (>= u 0.22d0) (>= frac 0.56d0))
+                  (wake-reserve-in-place root ceil :wake-cat t))))
+            ;; 2. Online Minton :L2 & guarded-library reserve relaxation PID
+            (when (and (has-sleeping-library-reserve-p root)
+                       (not (open-root-lifting-fit-p root))
+                       (or (search-cat-woken *search*) (zerop (search-cat-put-off *search*))))
+              (let ((u (pid-update lib-pid (- 0.35d0 novelty) -0.4d0 1.5d0)))
+                (when (or (and (>= frac 0.25d0) (>= u 0.30d0))
+                          (>= frac 0.65d0))
+                  (wake-reserve-in-place root ceil :wake-guards t))))
+            ;; 3. Live Hora SUBSPACE residual repair PID (derivative-damped on active sharpening)
+            (when (and hora-on (< hora-spent hora-cap)
+                       (not (closed-p root)) (not (open-root-lifting-fit-p root)))
+              (let* ((stone (harvest-root-hora-stone root (search-problems *search*) nil))
+                     (gain (if stone (float (or (getf stone :gain) 0d0) 1d0) 0d0))
+                     (g (min 1.5d0 (/ gain 24d0)))
+                     (dg (max 0d0 (- g prev-hg)))
+                     (err (if stone
+                              (+ (- g 0.35d0) (* 0.25d0 (- 0.30d0 novelty)) (- (* 1.2d0 dg)))
+                              -0.35d0))
+                     (u (pid-update hora-pid err -0.5d0 1.5d0)))
+                (setf prev-hg g)
+                (when (and stone (or (>= u 0.40d0) (and (>= frac 0.88d0) (>= gain 10d0))))
+                  (let* ((h-rem (min (- hora-cap hora-spent) (- ceil (ledger-total ledger))))
+                         (h-bud (min h-rem
+                                     (max 250000
+                                          (round (* (max 0.45d0 (min 1.25d0 (+ 0.5d0 u)))
+                                                    (floor budget 14))))))
+                         (hs0 (ledger-total ledger)))
+                    (when (plusp h-bud)
+                      (setf (pid-int hora-pid) 0d0 (pid-out hora-pid) 0d0)
+                      (when (try-live-hora-repair-reserve root ledger (+ hs0 h-bud) stone)
+                        (return (problem-solution root)))
+                      (incf hora-spent (- (ledger-total ledger) hs0)))))))))))))
+
 (defun advance-with-live-hora (root start budget ledger)
   "Anytime staged search + elastic Erlangen primary/reserve pass + live Hora SUBSPACE repair on the
-same resumable ROOT and banks: probes an early Hora reserve after 1/4 of BUDGET, runs the stiff
-S_{Sigma\\{0}}-equivariant primary pass up to ~60% of BUDGET before waking cross-sort ring/index
-candidates in-place for the remaining ~33%, and runs a final Hora reserve near cutoff (IRAE.md §14.7)."
+same resumable ROOT and banks: delegates to closed-loop ADVANCE-ANYTIME-PID when *USE-ANYTIME-PID*
+is active (budget >= 100k), retaining the open-loop schedule as an ablation baseline (IRAE.md §14.7)."
+  (when (and *use-anytime-pid* (>= budget 100000))
+    (return-from advance-with-live-hora (advance-anytime-pid root start budget ledger)))
   (let ((esort (root-erlangen-sort root)))
     (if (not (and *use-live-hora-repair* *use-hora-residuals* (>= budget 2000000)))
         (or (and esort (>= budget 100000)

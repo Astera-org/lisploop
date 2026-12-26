@@ -2,6 +2,8 @@
 header-includes:
   - \usepackage{amsmath}
   - \usepackage{amssymb}
+  - \usepackage{tikz}
+  - \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
 ---
 
 # Information Routing, Causal Attribution, Kernel Learnability Audit, and an `experiment` Operator for the Topology--Geometry Kernel
@@ -43,6 +45,7 @@ header-includes:
   - **Unified Polymorphically Typed Store (`585c6d7`, \S 10):** Implemented across all 4 phases (`mean_sum = 5,601`, **`max = 17`**, `0` runtime hooks in `v2/gates/`, **`150/150` unit suites, `43,013` checks, `0` failures**), passing all 15 production test, gate, and multi-pass benchmarks (`X1`, `X2`, full `X3` [`16/16` snd+undet, `0` imp], `X4` [`wake` `304/7` at `-23.9%` vs.\ `early` / `-64.3%` vs.\ `plain`; `use` `-6.1%` vs.\ `names`], `X7` [all 5 suites $\times$ 12 arms, `1darc-xfer` `179/23` $\to$ `310/21` at `-12.5%` net], `X9`, full `1,476`-task `Public` [`519` snd, `+83` vs.\ record, `-14.5%` cells], `Symmetry` [`170/2` $\to$ `182/5` `law` / `180/5` `auto`, `-22.4%..-25.3%`], `Physics` [`closed-loop-sym` `104/140`, `lib-sym` `115/140` at `2.55x`], `ARC-2D` [`reflected-sym` `15` snd / `20` exact, `d4lib-sym` `16` snd / `24` exact with `0` imp], and leak-free `Multipass`).
   - **18 December Post-Section-10 Critical Retrospective (\S 12):** Traces why general-suite evaluation gains remained modest while runtime `cccc` rose from `4,363` to `5,601` (`max = 25 \to 17`), evaluates unexplored `X9` / `X6` / `X5` capabilities alongside geometric atrophy, diagnoses why DSL `experiment` has not yet retired `synth.lisp`'s construct routes, and characterizes five structural limits of naive reflective self-compression.
   - **18--20 December `residual` Mountain-Pass Attempt (\S 13) & Forensic Post-Audit + Positive-Control Blueprint (\S 14):** Audits `residual` (`bdac53e`, `6,383` `cccc`, `max = 17`) against `coarse` (`4640c43`, `5,601` `cccc`) across full 32-core `Public`, 5-suite `Gate X7`, and 417-task `Multipass` provenance (`0` X5 upgrades, `0` 1-WL DAG/butterfly items, `0` persisted X6 laws, `-1` solve on `Public` and `X7`), documents 12 empirically reproduced logical/soundness defects (including `total-term-p` fault erasure on `where`/`gather` and the `(at x0 v0)` Hora identity-ratchet), evaluates `weekend-astra` CEGIS, defines five reality-aligned $>8\text{--}12$ node positive-control tracks (`PC-1`..`PC-5`), and executes the surgical Option-1(b) contraction & repair.
+  - **22--25 December Closed-Loop Anytime PID Control & Functional Deconstruction of `objects.lisp` (\S 15):** Replaces open-loop search schedules (`60/40` Erlangen split, `1/4` & `14/15` Hora milestones, exhaustion-only Minton library wakeups, and full-row large-grid enumeration) with six unified discrete PID feedback controllers (`+1,715` AST nodes = `+2.29%` of `v2/` via [`measure_complexity.lisp`](../measure_complexity.lisp), `159/159` unit suites, `43,170` checks), and deconstructs [`objects.lisp`](../v2/objects.lisp) (`4,903` AST nodes) into five missing or 1D-restricted functional/store primitives: covariant `scatter`/lens updates (`HOF + persistent memory`), quotient-space lifting ($P \twoheadrightarrow P/{\sim}$), lexical scene/table closures for binary $(q_i, q_j)$ self-joins, `:dag`/`let` sharing, and universal 1-WL `find-space-map` CADET determinization.
 - **Cross-References**
   - **Design & Theory**: [`plan_v2c.md`](plan_v2c.md), [`symmetry.md`](symmetry.md), [`reflection.md`](reflection.md), [`topological_synthesis.md`](topological_synthesis.md), [`coarsening_physics_and_biology.md`](coarsening_physics_and_biology.md), [`multistep_reach.md`](multistep_reach.md), [`graph_isomorphism_20261211.md`](graph_isomorphism_20261211.md).
   - **Audits**: [`symmetry_audit.md`](symmetry_audit.md), [`claim_c_phase3_4_audit.md`](claim_c_phase3_4_audit.md), [`claim_c_phase3_4_second_audit.md`](claim_c_phase3_4_second_audit.md), [`x7_audit.md`](x7_audit.md), [`irae_section2_audit.md`](irae_section2_audit.md).
@@ -1127,6 +1130,173 @@ Post-`PC-4` diagnostic analysis of the remaining multi-axis entropic walls (`16-
    - *Hygienic 32-core `PC-4` (`400` real `ARC-AGI-1` tasks, [`pc4-arc2d.txt`](../v2/gates/results/pc4-arc2d.txt), $B = 15\text{M}$, `0` `arc2d-lib.sexp`, `0` cold cross-task dataset state):* Cold Pass 0 (`pass0-cold-sym`) rises from \S 14.6's **`14` sound / `18` `ExactGuess` / `5` Rung-3** to **`21` sound / `30` `ExactGuess` / `6` imp** (`17` `undet`, `R1/2/3 = 3/6/12`, `5,408.7M` search cells, solving `27`-node 2D conditional replacement `arc-c9f8e694` cold alongside `37`-node `arc-22eb0ac0`, `27`-node `arc-e98196ab`, `27.25`-node `arc-94f9d214`, `25.75`-node `arc-fafffa47`, `22`-node `arc-496994bd`, and `14.5`-node `arc-5bd6f4ac`). Consolidating strictly on each fold's `300` complement training tasks (`26.5M` P1 / `45.4M` P2 metered learn cells, certifying `:categorical t` on `arc2d` across all 4 folds) lifts out-of-sample solves to **`29` sound / `31` `ExactGuess` (`+10` new out-of-sample Rung-3 solves over cold, `Undet` collapsing `17 -> 3`, `R1/2/3 = 3/6/20`, `26` Rung-2/3 tasks $\ge 12$ base nodes)**---accelerating **`56.5`-base-node `arc-25d8a9c8` `10.1x` (`6.27M -> 622,595` cells)** and split-panel tasks `3.7x--6.1x` (`arc-3428a4f5` `602k` c, `arc-6430c8c4` `435k` c, `arc-94f9d214` `420k` c, `arc-ce4f8723` `262k` c), unlocking new Rung-3 breakthroughs **`arc-963e52fc`** (`37` base nodes, `2.37M` c), **`arc-a79310a0`** (`35.25` base nodes, `6.50M` c), **`arc-c8f0f002`** (`26` base nodes, 2D recoloring `7 -> 5`, `3.16M` c), and **`arc-44f52bb0`** (`17.25` base nodes, `335k` c), while preserving cross-sort pixel addition **`arc-e98196ab`** (`27` base nodes, `1.18M` c vs.\ `1.98M` pre-Erlangen) via the automatic elastic reserve wakeup.
    - *Full 32-core `GATE MULTIPASS` ([`multipass.txt`](../v2/gates/results/multipass.txt), `D_train = 417 -> D_test = 365`, `0` overlap, $B = 20\text{M}$):* Canonical 2-pass `GATE MULTIPASS` passes in `87.2 s` with `0` defects, lifting `D_test` solves from **`198` cold $\to$ `218` warm (`+20` over cold, `+9` over `plain-lib` `209`, `-12.5%` = `427.35M` search cells saved, `-11.0%` = `377.20M` net total cells saved, `1.01x` `mut.spd`, `2` autonomous `dual-charts`)**---with `1darc` (the sole $S_{\Sigma \setminus \{0\}}$-categorical domain among the six) climbing to **`40/112` sound (`+9` over cold `31`, `+4` over `plain-lib` `36`, `+2` over pre-Erlangen `38`)** and `physics` holding **`54/70` sound (`+18` over cold `36`, `0` false categorical sort triggers)**.
    - *Remaining `L2 / L3` Minton drag confirming [`multilevel_library_audit.md`](multilevel_library_audit.md):* Because `:min-tasks 2` reflection still installs directly into persistent `*library*` without an `L2` probationary tier, constant-hygiene gate, or Minton `(saved - spent)` ratification ledger, `PC-4` Fold 0 still admits unguarded `ref_0` (`guard=nil`) alongside dimension-baked macros (`hof_0` baking in `(tabulate 4 ... (+ v0 5))`, `ref_1`/`hof_1` baking in `(- 5 v0)`), costing `+156.2M` warm search cells on unsolved tasks. Eliminating this unratified macro drag via `L2 -> L3` Minton ratification and constant-hygiene stripping is the next open architectural step.
+
+---
+
+## 15. Closed-Loop Anytime PID Control and the Functional Deconstruction of `objects.lisp` (`HOF + Memory`, Quotients, and Lexical Closures)
+
+*22--25 December 2026. Audited against `v2/` on branch `experiments` (`21` files, `1,412` functions, `ast_nodes = 79,040`, `eff_cog_sum = 13,390`, `eff_max = 1,445`, `159/159` unit suites, `43,170` checks via [`measure_complexity.lisp`](../measure_complexity.lisp)), cross-referencing [`v2_kernel_assessment_and_experiments.md`](v2_kernel_assessment_and_experiments.md) and [`arc_agi_2_deep_8pass_report.md`](arc_agi_2_deep_8pass_report.md).*
+
+### 15.1 Replacing Open-Loop Search Schedules with Six Closed-Loop Anytime PID Controllers
+
+Because the problem table $S$ inside [`store.lisp`](../v2/store.lisp) provides an exact, zero-latency feedback sensor on every candidate evaluation and bank expansion, open-loop magic fractions in the anytime scheduler can be retired in favor of a single discrete **Proportional--Integral--Derivative (PID)** controller (`defstruct pid` and `pid-update` with clamped integral anti-windup in [`synth.lisp`](../v2/synth.lisp)):
+$$u_t \;=\; \mathrm{clamp}_{[u_{\min},\, u_{\max}]}\!\Big(K_p\, e_t \;+\; K_i\, \mathrm{clamp}_{[-C, C]}\!\big(I_{t-1} + e_t\big) \;+\; K_d\,(e_t - e_{t-1})\Big).$$
+Six anytime control loops across [`synth.lisp`](../v2/synth.lisp), [`task.lisp`](../v2/task.lisp), and [`objects.lisp`](../v2/objects.lisp) now share this single feedback primitive (`+1,715` AST nodes = **`+2.29%` of `v2/`**, `+339` `eff_cog_sum` = `+2.71%`, with [`synth.lisp`](../v2/synth.lisp)'s `raw_max = 69` unchanged):
+
+| Loop & Location | Feedback Sensor ($e_t$) | Control Actuator ($u_t$) | Open-Loop Schedule Retired / Defect Fixed |
+| :--- | :--- | :--- | :--- |
+| **1. Active-Row CEGIS (`:sample`)** ([`synth.lisp`](../v2/synth.lisp)) | Full-space counterexample mismatch rate $|R_{\text{ce}}| / N$ on spaces $N \ge 128$ (e.g.\ $2{,}700$ pixel rows) | Regulates active `subspace` sample mask $m(t) \in [48..N]$; verifies 100% of $N$ rows before `offer` + contrapositive confirmation | Eliminates full-$N$ enumeration overhead on early sizes while damping sample bloat as error shrinks ($D < 0$) |
+| **2. Outer Route Stall Pacing (`route-pid`)** ([`synth.lisp`](../v2/synth.lisp)) | Route step semantic yield deficit $0.25 - \text{yield}(\Delta\text{cls}, \Delta\text{tries}, \Delta\text{spent})$ | Scales `effective-route-cost` by $\exp(u_t) \in [0.74\times .. 3.49\times]$ across competing open routes | Prevents target-less or stalling sibling routes from starving productive structural routes |
+| **3. Intra-Route Multi-Fiber Pacing (`problem-pid`)** ([`synth.lisp`](../v2/synth.lisp), [`objects.lisp`](../v2/objects.lisp)) | Child fiber semantic yield deficit across $> 1$ active `:hof` or `:object` picks | Scales `hof-pick-cost` and `obj-pick-cost` by $\exp(u_t)$ | Replaces uniform round-robining across 12--24 learned HOF skeletons with performance-weighted concentration |
+| **4. Elastic Erlangen Sort-Friction Wakeup (`erl-pid`)** ([`task.lisp`](../v2/task.lisp)) | Real-time sort-deferral friction $\frac{\Delta\text{cat\_put\_off}}{\Delta\text{cat\_put\_off} + \Delta\text{cls} + \Delta\text{tries}} - 0.42$ | Triggers in-place `wake-reserve-in-place` (`:wake-cat t`) when stiff $S_{\Sigma\setminus\{b_0\}}$ sort saturates | Retires fixed `60% / 40%` budget split (\S 14.7); wakes cross-sort `+ - * / mod <` early when equivariant frontier dries up |
+| **5. Decoupled Minton `:L2` & Guarded-Library Wakeup (`lib-pid`)** ([`task.lisp`](../v2/task.lisp), [`synth.lisp`](../v2/synth.lisp)) | Post-primary cell-normalized semantic novelty deficit $0.35 - \frac{\Delta\text{progress\_cells}}{2\,\Delta\text{spent}}$ | Triggers `:wake-guards t` only after primary/Erlangen progress stalls (`0` Minton tax while productive) | Fixes prior coupling where Erlangen wakeup dumped sleeping library ops into banks, and rescues `:L2` / false-negative guards prior to cutoff |
+| **6. Derivative-Damped Live Hora Repair (`hora-pid`)** ([`task.lisp`](../v2/task.lisp)) | Normalized Hora compression $\frac{\text{gain}}{24} - 0.35 + 0.25(0.30 - \text{novelty}) - 1.2\,\Delta g_t$ | Fires live Hora `SUBSPACE` repair reserve (`try-live-hora-...`) with PID-scaled slice when a strong stone plateaus | Retires static `1/4` and `14/15` milestones; derivative damping ($-1.2\,\Delta g_t$) prevents interrupting active stone sharpening |
+
+---
+
+### 15.2 Is `objects.lisp` a Principled Import? The FP $\leftrightarrow$ OOP Isomorphism
+
+> **Important (Architectural Verdict on [`objects.lisp`](../v2/objects.lisp)).** As currently factored, [`objects.lisp`](../v2/objects.lisp) (`4,903` AST nodes, `eff_cog_sum = 1,087`) is **not** a principled kernel import. It violates [`ops.lisp`](../v2/ops.lisp)'s constitutional boundary (*"A primitive may encode the shape of a container, never the content of a domain"*) and the repository's core learnability axiom (*"do not put anything into the kernel that can be learned"*).
+>
+> Crucially, the exact reason it unlocked `+17` 2D ARC solves on `D_train-1000` (`56 -> 64 / 1,000` Cold Pass 0 at $20\text{M}$ cells, `81 -> 101` `:rows`-solved, and `+9` brand-new warm solves lifting the 8-pass cumulative ceiling `87 -> 96 / 1,000`)---*and* the exact reason it hit a **`0 / 15` wall on the 15 official `ARC-AGI-2 Eval-120` tasks whose object targets it determinized**---is that **"objects" in OOP are functionally isomorphic to `Quotient Data + Lexical Scene Closure + Read-Modify-Write Memory Lens (HOF + Memory)`**, and `objects.lisp` bundled **five general, domain-agnostic capabilities currently missing or 1D-restricted in `v2/`** into five 2D-grid-only operators.
+
+In programming language semantics and category theory (Reynolds 1975; Steele & Sussman 1976; Cook 2009; Pickering, Gibbons, & Wu 2017 on profunctor lenses), an "object" moving, recoloring, or interacting in an ambient environment is never an irreducible primitive. It factors into three orthogonal functional constructs plus DAG sharing:
+$$\text{Object System} \;\cong\; \underbrace{\big(Q = P / {\sim}\big)}_{\substack{\text{1. Quotient Data}\\\text{(Partition / Fixed Point)}}} \;\times\; \underbrace{\big(\lambda q.\; \mathcal{F}(q, Q, M_0)\big)}_{\substack{\text{2. Lexical Closure}\\\text{Capturing Table } Q \text{ \& Scene } M_0}} \;\times\; \underbrace{\mathrm{scatter}\big(M_0,\, \mathrm{map}(\dots, Q)\big)}_{\substack{\text{3. Covariant Memory Lens}\\\text{(HOF + Persistent Memory)}}}.$$
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  box/.style={draw, rounded corners=2pt, fill=white, align=center, font=\footnotesize, inner sep=5pt, minimum height=1.12cm},
+  grp/.style={draw, dashed, rounded corners=3pt, inner sep=8pt},
+  hdr/.style={font=\scriptsize\bfseries}
+]
+  \node[box, text width=5.4cm] (c1) {1. \texttt{bfs-grid-component} (\texttt{modes 0..3})\\2D 4/8-neighbor flood fill on \texttt{(:seq (:seq :int))}};
+  \node[box, text width=5.4cm, below=0.45cm of c1] (c2) {2. \texttt{compute-object-feature-vectors}\\20 hardcoded human integer slots (\texttt{*object-feature-count*})};
+  \node[box, text width=5.4cm, below=0.45cm of c2] (c3) {3. Five 2D-only \texttt{defop}s\\(\texttt{obj\_select}, \texttt{recolor}, \texttt{keep}, \texttt{patch}, \texttt{move})};
+  \node[box, text width=5.4cm, below=0.45cm of c3] (c4) {4. Five bespoke 2D determinizers\\(\texttt{determinize-obj-*-mode})};
+  \node[hdr, above=0.16cm of c1.north] (ch) {What \texttt{objects.lisp} Hardcoded (2D-Only, \texttt{4,903} AST Nodes)};
+  \begin{scope}[on background layer]
+    \node[grp, fill=gray!6, fit=(ch)(c1)(c2)(c3)(c4)] (cg) {};
+  \end{scope}
+  \draw[->] (c1) -- (c2);
+  \draw[->] (c2) -- (c3);
+  \draw[->] (c4) -- (c3);
+
+  \node[box, text width=6.9cm, right=1.9cm of c1] (g1) {1. Quotient Lifting $P \twoheadrightarrow P/{\sim}$\\(\texttt{group-rows} + relational fixed-point closure / \texttt{wl-refine})};
+  \node[box, text width=6.9cm, below=0.45cm of g1] (g2) {2. Lexical Closure Over $(q, Q, M_0)$ + \texttt{:dag}/\texttt{let} Sharing\\(Self-joins \texttt{where}/\texttt{fold} on $Q$ + reflected \texttt{*LIBRARY*} coords)};
+  \node[box, text width=6.9cm, below=0.45cm of g2] (g3) {3. Covariant \texttt{scatter} / Functional Lens (\texttt{HOF + Memory})\\(Pushforward $\Sigma_g$ over persistent memory $M_0$, dual to \texttt{gather})};
+  \node[box, text width=6.9cm, below=0.45cm of g3] (g4) {4. Universal CADET Lens Determinizer in \texttt{synth.lisp}\\(1-WL \texttt{find-space-map} aligning $Q_{\text{in}} \leftrightarrow Q_{\text{out}}$ on any container)};
+  \node[hdr, above=0.16cm of g1.north] (gh) {Exact General Decomposition in Pure FP + \texttt{store.lisp}};
+  \begin{scope}[on background layer]
+    \node[grp, fill=gray!6, fit=(gh)(g1)(g2)(g3)(g4)] (gg) {};
+  \end{scope}
+  \draw[->] (g1) -- (g2);
+  \draw[->] (g2) -- (g3);
+  \draw[->] (g4) -- (g3);
+
+  \draw[->, dashed, thick] (c1.east) -- node[above, font=\scriptsize] {deconstructs} (g1.west);
+  \draw[->, dashed, thick] (c2.east) -- (g2.west);
+  \draw[->, dashed, thick] (c3.east) -- (g3.west);
+  \draw[->, dashed, thick] (c4.east) -- (g4.west);
+\end{tikzpicture}%
+}
+\end{center}
+
+Every piece of [`objects.lisp`](../v2/objects.lisp) corresponds directly to an operation that [`store.lisp`](../v2/store.lisp) and [`synth.lisp`](../v2/synth.lisp) *already* possess at the meta-level, but withhold from object-level programs:
+
+| `objects.lisp` Construct | What It Computes on `(:seq (:seq :int))` | General FP / `store.lisp` Equivalent | Why `v2/` Could Not Synthesize It Directly |
+| :--- | :--- | :--- | :--- |
+| `infer-grid-modal-bg` | Most frequent cell symbol $b_0$ | Argmax over `group-rows` fiber cardinalities (`mode(X)`) | No `group_by` / histogram primitive or prelude HOF over nested containers |
+| `extract-color-` `quotient-objects` (`mode 3`) | Partitions non-$b_0$ pixels by color | `subspace` + `group-rows` + `collect` ([`store.lisp`](../v2/store.lisp)) | `group-rows` & `collect` exist only in host Lisp, not as synthesizable container quotients |
+| `bfs-grid-component` (`modes 0..2`) | 4/8-neighbor flood-fill components | Least fixed point (transitive closure $R^*$) of local adjacency $R(p,q)$ on index space $P$ | `*grammar*` only has 1D linear `fold`/`scan`; cannot express graph/2D fixed-point closure |
+| `*object-feature-count* = 20` | Precomputes `mass`, `rank`, `freq`, `hollow`, `touch_deg`, `ray_clear` | Fiber folds (`length`, `min`, `max`), self-joins over $Q$ (`count_if`), ray `find_first` on $M_0$, memoized via `let` | Exploded child spaces isolate row $q_i$ from sibling table $Q$; `:tree` size double-charges shared subterms |
+| `obj_recolor`, `obj_keep`, `obj_move` | Allocates 2D canvas `out` and paints `(r', c') <- val` | **Covariant Lens / `scatter` (`HOF + Memory`)**: `fold` sparse updates into persistent memory $M_0$ | `*grammar*` is **pull-only** (`tabulate` + `at` / `gather`); forward sparse writes explode to 30--45 AST nodes |
+| `obj_select`, `obj_patch` | Selects fiber $q^*$ and crops or tabulates over its bounding chart | Rank-2 `aligned-route` (`gather` rows $\circ$ `gather` cols) + affine chart pullback | `aligned-route` and `pullback-ast-fiber` ([`synth.lisp`](../v2/synth.lisp)) are hardcoded to 1D `(:seq ?a)` |
+| `determinize-obj-*` | Matches $S_{\text{in}} \leftrightarrow S_{\text{out}}$ via 1-WL `find-space-map` to get exact `wanted` | **CADET backward determinization** (\S 2.1 Action 2) through a `quotient -> map -> scatter` lens | [`store.lisp`](../v2/store.lisp)'s `find-space-map` had `0` general construct-route callers in [`synth.lisp`](../v2/synth.lisp) (\S 1) |
+
+---
+
+### 15.3 The Five General Kernel Limitations Hidden Behind `objects.lisp`
+
+**Limitation 1 --- `"HOF + Memory"`: Contravariant Pull (`gather`) Without Covariant Push (`scatter` / Functional Lens Update).**
+At the meta-level (\S 2.1 #2), [`store.lisp`](../v2/store.lisp) is built on the **adjoint pair** along any index map $g : J \to I$:
+
+1. **`reindex` (Contravariant Pullback $g^* : A^I \to A^J$):** Given memory $M \in A^I$ and read-address map $g : J \to I$, construct $Y[j] = M[g(j)]$.
+2. **`collect` (Covariant Pushforward $\Sigma_g : A^J \to (A^*)^I$, or with reducer $\oplus$ over base memory $M_0 \in A^I$, `scatter`):** Given persistent initial memory $M_0 \in A^I$ and update stream $u : K \to I \times A$, deposit each write $(g(k), v(k))$ into address $g(k)$ of $M_0$.
+
+In `v2/`'s object-level `*grammar*` ([`synth.lisp`](../v2/synth.lisp), [`prelude.sexp`](../v2/prelude.sexp)), **only the contravariant half is exposed**:
+
+- **Pulling from memory (`reindex` / `gather`)** takes `5--7` AST nodes: `(tabulate n (lambda (j) (at M (g j))))`.
+- **Pushing sparse updates into memory (`scatter` = `HOF + persistent memory`)** has **no object-level construct**. Whenever $K$ items (1D tokens, 2D components, physical particles, or sparse table writes) move forward from $p \mapsto g(p) = p + \Delta(p)$ over background memory $M_0$, expressing that covariant write via contravariant `tabulate` alone forces the program to **syntactically invert $g$ by linear search (`where`) at every destination cell $i \in I$**:
+
+  ```lisp
+  ;; Contravariant pull-simulation of a 1D sparse move/write in pure *grammar*:
+  (tabulate (length M0)
+    (lambda (i)
+      (try (at vals (at (where (length keys) (lambda (k) (= (+ (at keys k) (delta k)) i))) 0))
+           (at M0 i))))
+  ```
+
+  On 1D sequences this pull-inversion already costs `19+` AST nodes and $O(|I|\cdot |K|)$ evaluation work; on 2D containers `(:seq (:seq :int))`, nested 2D `tabulate` + flattened 2D `where` inversion explodes to **`32--45` AST nodes**---unreachable at `*max-size* = 13..16` and opaque to `pullback-ast-fiber`.
+
+> **Note (OOP Mutation as a Functional Memory Lens).** What OOP models as *"stateful objects mutating positions or colors in an environment"* is functionally a pure **`scatter` / profunctor lens HOF over persistent container memory $M_0$**:
+> $$\mathrm{scatter} : M_0 \times \mathrm{Updates} \to M'.$$
+> `obj_recolor` ($M_0 = X$), `obj_keep` ($M_0 = \mathrm{const}_{b_0}$), and `obj_move` ($M_0 = \mathrm{const}_{b_0}$, $g(p) = p + \Delta(q)$) are three specializations of `scatter`.
+
+**Limitation 2 --- Missing Quotient-Space Lifting ($P \twoheadrightarrow P / {\sim}$) and Fixed-Point Closure.**
+As established in [`topological_synthesis.md`](topological_synthesis.md) (\S 1) and \S 2.1 above, exponential search reductions require **quotienting the base space prior to enumeration**:
+
+1. **Reified value quotients (`group_by`):** `chart-route` (`projection-route` in [`synth.lisp`](../v2/synth.lisp)) calls `group-rows` only passively on an existing problem space $P$ when the target $Y$ is already constant on each equivalence class (`dependency = 1`). It cannot **reify** the quotient $Q = P / \ker(K)$ as an intermediate sequence of fibers when downstream logic depends on **fiber aggregates** (cardinality `mass`, span `max - min`, or normalized mask).
+2. **Transitive-closure quotients ($0$-th homology $H_0(P, R)$):** A 1D contiguous run, 2D connected component, graph cluster, or execution clique is the quotient of an index space $P$ by the reflexive-transitive closure $R^*$ of a local incidence relation $R(p, q)$. `*grammar*`'s `fold` and `scan` express 1D directed chain recurrences along $0 < 1 < \dots < n-1$, which cannot capture non-monotone 2D/graph connectivity (e.g.\ U-shaped components) without iterating full-space relaxation to a fixed point---even though [`store.lisp`](../v2/store.lisp) already implements relational fixed-point iteration in `wl-refine`.
+
+**Limitation 3 --- Post-`explode` Lexical Isolation (Why 20 Features Were Hardcoded *and* Why `Eval-120` Stalled at `0 / 15`).**
+Inspecting the 20 slots of `compute-object-feature-vectors` ([`objects.lisp`](../v2/objects.lisp)) shows that every slot is a **frozen unary functional query** over one of three scopes:
+
+1. **Intra-fiber reductions ($F_i$ alone):** `color`, `mass` (`length`), `h`, `w`, `area`, `hollow`, `ncolors`, `min_r`, `min_c`.
+2. **Cross-fiber unary self-joins ($F_i$ against sibling table $Q$):** `color_freq`, `shape_freq`, `mass_rank_desc`, `mass_rank_asc`, `h_rank_desc`, `w_rank_desc`, `touch_deg`---each of the form `(length (where (length Q) (lambda (j) (pred (at Q i) (at Q j)))))`.
+3. **Ambient-memory ray queries ($F_i$ against $M_0$):** `up_clear..right_clear`---directional `find_first_or` ([`prelude.sexp`](../v2/prelude.sexp)) queries on $M_0$.
+
+Hardcoding these 20 unary numbers in host Lisp caused two failures simultaneously:
+
+- **Violation of learnability:** Domain/cohort landmarks like `area = (* h w)`, `hollow = (- area mass)`, rank, and frequency should be synthesized from primitive fiber operations and ratified into `*library*` (`:L2 / :L3`) by multi-pass reflection (`reflect-library-entries`).
+- **Destruction of binary relational joins $(q_i, q_j) \in Q \times Q$:** A structural census across all `120` official `ARC-AGI-2 Eval-120` tasks revealed that [`objects.lisp`](../v2/objects.lisp) **already determinized exact `|fiber| = 1` object subproblems on `15 / 120` tasks** (`10` `obj_patch`, `4` `obj_move`, `1` `obj_recolor`), yet solved **`0 / 15`**. Inspecting the visible `:rows` subproblems of those 15 tasks (with zero `:held-out` access) showed that **every single one requires a binary join $(q_i, q_j) \in Q \times Q$ across distinct objects in the same scene**:
+  - *Relational docking (`arc-62593bfd`, `arc-581f7754`, `arc-88e364bc` in `obj_move`):* Component $q_i$ translates to dock against a **partner component $q_j \in Q$** matching a color/shape key, $\Delta r(q_i) = r(q_j) - r(q_i)$ where $q_j = \iota q \in Q.\,\Phi(q_i, q)$.
+  - *Topological enclosure recoloring (`arc-7b0280bc` in `obj_recolor`):* Interior hole $q_i$ inherits the color of its **enclosing frame $q_j \in Q$**.
+  - *Template / wallpaper patching (`arc-0934a4d8` in `obj_patch`):* Occluded patch $q^*$ reconstructs pixels from **matching unoccluded tiles $q_j \in Q$** elsewhere in the grid.
+
+  Flattening a closure's lexical environment into *any* fixed finite tuple of unary numbers $f(q_i) \in \mathbb{Z}^k$ severs the reference to the sibling table $Q$, making $\Delta r(q_i) = r(\mathrm{partner}(q_i, Q)) - r(q_i)$ unrepresentable. In pure FP, keeping $Q$ in the child closure's lexical `bound` environment makes both unary rank aggregates and binary partner joins native first-class expressions.
+
+**Limitation 4 --- Missing Intra-Term `let` / Memoized Record Closures Under `:tree` Size Pricing.**
+In FP, an "object with cached fields" is a **`let`-bound record or closure** computed once and read at $O(1)$ variable-reference cost:
+
+```lisp
+(let ((Q (quotient X)))
+  (scatter M0 (map (lambda (q) (move_toward q (find_partner pred q Q))) Q)))
+```
+
+Because `*grammar*` has no intra-term `let` node and `*size-measure*` defaults to `:tree` ([`synth.lisp`](../v2/synth.lisp)), referencing an intermediate sub-term $k$ times pays $k \times |t|$ in AST size during enumeration and confirmation. [`objects.lisp`](../v2/objects.lisp) served as an implicit `let`-record materializing $Q$ and 20 shared columns once at fixed construct overhead `3`.
+
+**Limitation 5 --- 1D-Restricted Container Pullbacks & Unwired `find-space-map` Determinization.**
+
+1. **1D container bias in [`synth.lisp`](../v2/synth.lisp):** `aligned-route` aligns 1D subsequences via LCS, not rank-2 slices (`gather` rows $\circ$ `gather` cols = `obj_select`), and `pullback-ast-fiber` (\S 5.6, \S 5.8) unfolds 1-level `(:seq ?a)` spines (`tabulate`, `where`, `scan`, `gather`) without pulling fibers backward through rank-2 nested containers or `scatter`/`fold` accumulators.
+2. **The one genuinely universal mechanism inside [`objects.lisp`](../v2/objects.lisp):** `determinize-obj-recolor-mode` and `determinize-obj-keep-mode` align input quotient table $Q_{\text{in}}$ against output quotient table $Q_{\text{out}}$ using [`store.lisp`](../v2/store.lisp)'s domain-agnostic **1-WL `find-space-map` (`:isomorphism` / `:injective`)** to extract an exact `|fiber| = 1` per-element `wanted` column. That is **CADET 2QBF relational determinization** (\S 2.1 Action 2) over container quotients, with nothing 2D-specific about it.
+
+---
+
+### 15.4 Principled Subsumption Roadmap: Retiring 2D Object Primitives into Polymorphic FP + `store.lisp`
+
+Rather than expanding [`objects.lisp`](../v2/objects.lisp) with bespoke `obj_dock` or `obj_enclose` operators, its `4,903` AST nodes can be progressively subsumed across 1D sequences, 2D grids, graphs, relational tables, and physical trajectories by five small, level-agnostic mechanisms:
+
+1. **Polymorphic Covariant Memory Lens (`scatter` HOF in Stage-0 `:prelude`):** Expose `scatter : Container I A -> (:seq (:tuple I A)) -> Container I A` (or `fold_update`) as the covariant pushforward dual to `gather`, giving `v2/` general `HOF + persistent memory` and subsuming `obj_recolor`, `obj_keep`, and `obj_move`.
+2. **Polymorphic Quotient Lifting ($P \twoheadrightarrow P / {\sim}$):** Lift [`store.lisp`](../v2/store.lisp)'s `group-rows` (value quotient) and relational fixed-point closure (local-incidence transitive closure on any exploded position space $P$, optionally separating the modal background fiber by `group-rows` cardinality) into a polymorphic quotient constructor producing standard fiber tables $Q$.
+3. **Lexical Table Closure + Binary Relational Join HOFs:** Retain sibling table $Q$ in the child subproblem's lexical `bound` scope alongside polymorphic Stage-0 relational join HOFs (`count_where`, `find_partner`, `arg_extremum`), **retiring the hardcoded 20-slot feature vector** (allowing reflection to cache recurring fiber summaries into `:L2 / :L3`) while **unlocking binary $(q_i, q_j) \in Q \times Q$ joins** on the 15 determinized `Eval-120` tasks.
+4. **Universal 1-WL Lens Determinization in [`synth.lisp`](../v2/synth.lisp):** Lift `find-space-map` backward fiber determinization out of [`objects.lisp`](../v2/objects.lisp) into [`synth.lisp`](../v2/synth.lisp) for *any* `quotient -> map -> scatter` or rank-$k$ slice pipeline.
+5. **`:dag` / `let`-Shared Description Pricing:** Price shared pure intermediate bindings by `term-dag-size` (`:dag`) during confirmation and Kraft-MDL scoring so reused functional data structures and closures pay their description length once rather than per reference.
+
+### 15.5 Primary Literature Cited in Section 15
+
+- **Data Abstraction, Closures vs.\ Objects, and Functional Lenses:** Abelson & Sussman (1985/1996), *Structure and Interpretation of Computer Programs* (MIT Press); Åström & Murray (2008), *Feedback Systems: An Introduction for Scientists and Engineers* (Princeton Univ.\ Press); Clarke, Drossopoulou, Noble, & Wrigstad / Cook (2009), *On Understanding Data Abstraction, Revisited* (*OOPSLA*); Foster, Greenwald, Moore, Pierce, & Schmitt (2007), *Combinators for Bidirectional Tree Transformations: A Linguistic Approach to the View-Update Problem* (*TOPLAS*); Pickering, Gibbons, & Wu (2017), *Profunctor Optics: Modular Data Accessors* (*Art Sci.\ Eng.\ Program.*); Reynolds (1975), *User-Defined Types and Procedural Data Structures as Complementary Approaches to Data Abstraction*; Steele & Sussman (1976), *Lambda: The Ultimate Imperative / Declarative* (MIT AI Memos 353 & 379).
 
 ---
 

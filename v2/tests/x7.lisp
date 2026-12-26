@@ -2802,7 +2802,53 @@
                      (run-term mprog
                                (list (cons 'x0 #(#(0 7 0 9)
                                                  #(0 0 0 0)
-                                                 #(0 5 0 0))))))))))
+                                                 #(0 5 0 0)))))))
+      ;; 5. Closed-loop Elastic Erlangen PID early wakeup vs open-loop 60/40 schedule,
+      ;;    plus online Minton :L2 probationary library reserve PID rescue:
+      (let ((crec (make-record)))
+        (let ((*record* crec))
+          (dolist (stk (list (read-task 'pcat_rev '((x0 (:seq :int))) '(:seq :int)
+                                        '((((1 4 0 7)) (7 0 4 1)) (((3 8 2)) (2 8 3)) (((9 5 6 0 2)) (2 0 6 5 9)))
+                                        :dataset 'pid_cat_wake_ds)
+                             (read-task 'pcat_rep0 '((x0 (:seq :int))) '(:seq :int)
+                                        '((((4 7 0 2)) (4 4 4 4)) (((8 1 9)) (8 8 8)) (((5 0 3 6 1)) (5 5 5 5 5)))
+                                        :dataset 'pid_cat_wake_ds)
+                             (read-task 'pcat_init '((x0 (:seq :int))) '(:seq :int)
+                                        '((((7 2 9 4)) (7 2 9)) (((3 0 8)) (3 0)) (((6 1 5 2 9)) (6 1 5 2)))
+                                        :dataset 'pid_cat_wake_ds)))
+            (solve-task stk :budget 150000)))
+        (discover-dataset-laws crec))
+      (let* ((exc-tk (read-task 'pid_erlangen_ring_wake '((x0 (:seq :int))) '(:seq :int)
+                                '((((5 0 2 1)) (10 5 7 6))
+                                  (((1 4 0 2 3)) (2 5 1 3 4))
+                                  (((6 2 0)) (12 8 6))
+                                  (((2 1 0 5 4 3)) (4 3 2 7 6 5)))
+                                :dataset 'pid_cat_wake_ds))
+             (out-pid (let ((*use-anytime-pid* t)) (solve-task exc-tk :budget 600000)))
+             (out-open (let ((*use-anytime-pid* nil)) (solve-task exc-tk :budget 600000))))
+        (check-equal :solved (outcome-status out-pid))
+        (check-equal :solved (outcome-status out-open))
+        (check (< (outcome-search-work out-pid) (outcome-search-work out-open))
+               "Closed-loop Erlangen PID did not wake cross-sort ring operators earlier than open-loop 60/40"))
+      ;; Online Minton :L2 reserve PID wakeup: an :L2 probationary operator stays asleep on primary
+      ;; search (zero Minton tax on simple tasks), yet wakes automatically mid-search when primary stalls!
+      (define-entry (make-entry :name 'pid_l2_poly
+                                :params '((x :int)) :returns :int
+                                :program '(+ (* (* x x) (+ (* 3 x) 5)) 11)
+                                :origin :landmark :note :reflected :tier :l2))
+      (pushnew 'pid_l2_poly *library*)
+      (unwind-protect
+           (let* ((l2-tk (read-task 'pid_l2_rescue '((x0 (:seq :int))) '(:seq :int)
+                                    (loop for xs in '((1 2 3 4) (2 5 0 3) (4 1 6 2) (3 0 2 7))
+                                          collect (list (list xs)
+                                                        (loop for v in xs
+                                                              collect (+ (* (* v v) (+ (* 3 v) 5)) 12))))))
+                  (out-l2 (let ((*use-scope-guards* t) (*use-anytime-pid* t) (*max-size* 8))
+                            (solve-task l2-tk :budget 450000))))
+             (check-equal :solved (outcome-status out-l2))
+             (check (member 'pid_l2_poly (term-operators (outcome-program out-l2)))
+                    "Online Minton :L2 PID reserve wakeup did not wake probationary library operator on stalled task"))
+        (setf *library* (remove 'pid_l2_poly *library*))))))
 
 
 
