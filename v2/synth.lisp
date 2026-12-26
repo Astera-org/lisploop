@@ -1383,7 +1383,9 @@ price of a name with no use.")
 (defun scope-names ()
   "The operator names a search may produce, in the order of their codes."
   (sort (remove-duplicates
-         (append *grammar* *library* '(if tuple gather scatter quotient slice set_at)))
+         (append *grammar* *library*
+                 '(if tuple gather scatter quotient slice set_at
+                   map filter min_by count_where arg_min_or update_at)))
         #'string< :key #'symbol-name))
 
 (defun use-prices (&optional (names (scope-names)))

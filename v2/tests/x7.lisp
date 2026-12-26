@@ -2606,7 +2606,7 @@
              (out-crop (solve-task crop-tk :budget 400000))
              (prog-crop (outcome-program out-crop)))
         (check-equal :solved (outcome-status out-crop))
-        (check (subsetp '(slice where quotient) (term-operators prog-crop)))
+        (check (subsetp '(slice map filter quotient) (term-operators prog-crop)))
         ;; Prefix-codec round-trip under SCOPE-NAMES
         (let* ((*names-in-scope* (scope-names))
                (scope (task-params crop-tk))
@@ -2688,7 +2688,7 @@
              (out-keep (solve-task keep-tk :budget 400000))
              (prog-keep (outcome-program out-keep)))
         (check-equal :solved (outcome-status out-keep))
-        (check (subsetp '(set_at gather quotient) (term-operators prog-keep)))
+        (check (subsetp '(set_at update_at filter quotient) (term-operators prog-keep)))
         ;; Out-of-sample test grid
         (check-equal #(#(0 0 0 8 8)
                        #(0 0 0 0 0)
@@ -2868,7 +2868,8 @@
       (dolist (banned '(obj_select obj_recolor obj_keep obj_patch obj_move
                         bg_canvas crop fval fbox fshape paint shift fdist slide_vec find_one find_nearest))
         (check (null (gethash banned (kernel-opdefs *kernel*)))))
-      (dolist (present '(quotient scatter gather slice set_at))
+      (dolist (present '(quotient scatter gather slice set_at
+                         map filter min_by count_where arg_min_or update_at))
         (check (not (null (gethash present (kernel-opdefs *kernel*))))))
       ;; 2a. 1D (:SEQ :INT) topological run recoloring (runs of length >= 2 -> 9, singletons -> 4)
       (let* ((tk-1d (read-task 'lens_1d_run_recolor
@@ -2937,7 +2938,7 @@
              (out-encl (let ((*record* rec)) (solve-task encl-tk :budget 600000)))
              (prog-encl (outcome-program out-encl)))
         (check-equal :solved (outcome-status out-encl))
-        (check (subsetp '(quotient set_at fold where) (term-operators prog-encl)))
+        (check (subsetp '(quotient set_at update_at arg_min_or filter) (term-operators prog-encl)))
         ;; Generalizes to unseen frame color 7 while keeping open U-cup 8's pocket 0!
         (check-equal #(#(7 7 7 7 0 8 0 8)
                        #(7 7 7 7 0 8 8 8)
@@ -2995,7 +2996,7 @@
                (out-dock (let ((*record* rec)) (solve-task dock-tk :budget 800000)))
                (prog-dock (outcome-program out-dock)))
           (check-equal :solved (outcome-status out-dock))
-          (check (subsetp '(quotient set_at fold where) (term-operators prog-dock)))
+          (check (subsetp '(quotient set_at update_at arg_min_or filter) (term-operators prog-dock)))
           ;; Unseen color 5 aligns to column 3 of its 2-cell 5-anchor, ignoring decoy 2-anchor at col 0!
           (check-equal #(#(2 0 0 5 0)
                          #(2 0 0 5 0)
@@ -3032,7 +3033,7 @@
                (out-tile (let ((*record* rec)) (solve-task tile-tk :budget 500000)))
                (prog-tile (outcome-program out-tile)))
           (check-equal :solved (outcome-status out-tile))
-          (check (subsetp '(quotient slice fold where) (term-operators prog-tile)))
+          (check (subsetp '(quotient slice map arg_min_or filter) (term-operators prog-tile)))
           (check-equal #(#(7 4) #(3 9))
                        (run-term prog-tile
                                  (list (cons 'x0 #(#(7 4 0 0 0)
