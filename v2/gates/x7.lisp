@@ -356,8 +356,7 @@ docs/x7_audit.md §§2.2, 9.3)."
   "Populate (KERNEL-PROBLEM-MEMO *KERNEL*) from training tasks (IDX . PROGRAM-SEXP) solved on
 given rows (zero held-out access), charging exact canonicalization cells to LEDGER."
   (when (and *use-problem-memo* train-memo forms)
-    (let ((*use-problem-memo* t)
-          (*task-problem-memo* nil))
+    (let ((*use-problem-memo* t))
       (dolist (pair train-memo)
         (destructuring-bind (idx . psexp) pair
           (let ((form (and psexp (< idx (length forms)) (nth idx forms))))

@@ -223,8 +223,6 @@ via closed-loop PID feedback controllers (docs/arc_agi_2_deep_8pass_report.md §
           (pid-out ctrl) (max (float lo 1d0) (min (float hi 1d0) u)))))
 (defvar *max-problem-memo-entries* 32768
   "Maximum canonical sub-problem entries retained in a problem memo table.")
-(defvar *task-problem-memo* nil
-  "Per-SOLVE-TASK canonical problem memo table when *USE-PROBLEM-MEMO* is :TASK.")
 (declaim (ftype function record-problem record-step route-number))
 (defvar *use-projection* t
   "Whether a problem has the route that solves it on a few cheap columns which determine its
@@ -257,13 +255,19 @@ ruling of 2 December 2026 each slot was a variable of the process.)"
   (wake-dp nil)
   (step-end nil)
   (last-cursor nil)
-  ;; Elastic Erlangen & Minton guarded-library primary/reserve state (IRAE.md §14.7;
-  ;; docs/arc_agi_2_deep_8pass_report.md §4.1).
-  (cat-woken nil :type boolean)
+  ;; Elastic Erlangendeferral counter & active episode propagator blackboard.
   (cat-put-off 0 :type fixnum)
-  (guards-woken nil :type boolean))
+  (blackboard nil))
 
 (defvar *search* nil "The state of the search in hand: a SEARCH-STATE.")
+
+(defun ensure-blackboard (&optional p)
+  "Return active *BLACKBOARD*, or lazily attach one to *SEARCH* for standalone callers."
+  (declare (ignore p))
+  (or *blackboard*
+      (and *search*
+           (or (search-blackboard *search*)
+               (setf (search-blackboard *search*) (make-blackboard))))))
 
 (defun ledger-in-hand ()
   "The ledger of the search in hand, or nil when there is none. A term can be checked against a
@@ -338,8 +342,6 @@ work either way.")
   reason                    ; explicit close reason (:empty-fiber or :word-refuted), when known
   winner                    ; ROUTE (or :LEAF) that supplied the held/accepted term (Step 0)
   best-residual             ; best bounded-exception RES-CAND under *RESIDUAL-MDL*
-  best-hora                 ; sharpest local (TERM TOTAL-BITS) Hora near-miss candidate (IRAE.md §14.3 Defect 2)
-  (hora-tried '())          ; root Hora stones already attempted live during this search (IRAE.md §14.7)
   target-bits               ; cached raw COLUMN-BITS of TARGET at TYPE
   (leaf-hora :unset)        ; cached ((TERM COL CBITS DIFFS TOT) ...) across root leaves
   home                      ; (:row parent-space) map when exploded from parent, or nil
@@ -706,8 +708,10 @@ the requirement)."
                 :initial-value raw))))
 
 (defun make-problem (&rest keys &key target-mask fiber &allow-other-keys)
-  (let ((p (apply #'%make-problem :parent *stepping* :allow-other-keys t keys)))
+  (let ((p (apply #'%make-problem :parent *stepping* :allow-other-keys t keys))
+        (bb (ensure-blackboard)))
     (init-problem-fiber p target-mask fiber)
+    (when bb (bb-sync-problem-conflicts! bb p))
     (cond ((problem-target p)
            (unless (problem-hole p) (setf (problem-hole p) (hole '?h (problem-type p))))
            (setf (problem-requirement p) (app '= (problem-hole p) (wanted (problem-type p) p))
@@ -715,6 +719,7 @@ the requirement)."
           (t (assert (and (problem-requirement p) (problem-hole p) (problem-rows p)))
              (unless (problem-construct p) (setf (problem-construct p) (problem-requirement p)))))
     (unless (problem-reader p) (setf (problem-reader p) (lambda (class r) (svref (cls-col class) r))))
+    (when bb (bb-note-expand-question bb p :map (problem-home p)))
     (when (and (not (fiber-empty-p (problem-fiber p))) (fiber-conflicts (problem-fiber p))
                (fiber-refuted-by-conflict-motif-p (problem-fiber p) (search-ledger *search*)))
       (setf (fiber-empty-p (problem-fiber p)) t))
@@ -771,7 +776,7 @@ there: what a term over P's context is evaluated in on that row."
                   (find-op fname (list (term-type v)) nil))))
     (unless (and op (member (type-kind (op-res op)) (if ref-p '(:int :bool :gf :seq :tuple) '(:int :bool :gf)))
                  (or (not *use-scope-guards*)
-                     (and *search* (search-guards-woken *search*))
+                     (bb-stage-woken-p (ensure-blackboard root) :guarded-lib)
                      (and (not (eq :l2 (entry-tier e))) (entry-admitted-on-root-p root fname)))
                  (zerop (path-scope-rank root op)))
       (return-from eval-one-root-coord nil))
@@ -872,16 +877,22 @@ constant-diagonal (op c c) -> k once k is in BANK."
                       (bank-has-const-col-p bank (car diag) (cdr diag)))))))))
 
 (defun root-erlangen-sort (root)
-  "Return the attested cohort or Cold Pass-0 S_{Sigma\\{b_0}}-categorical sort plist for ROOT, or NIL
-(IRAE.md §14.7; docs/v2_kernel_assessment_and_experiments.md §7.3)."
+  "Return the attested cohort or Cold Pass-0 S_{Sigma\\{b_0}}-categorical sort plist for ROOT, or NIL."
   (when *use-erlangen-sorts*
-    (or (and *categorical-const-cost* (fourth *categorical-const-cost*))
-        (let ((ds (and root (problem-dataset root))))
-          (when ds
-            (or (dataset-categorical-sort ds (problem-type root))
-                (loop for (tm) in (problem-leaves root)
-                      for s = (dataset-categorical-sort ds (term-type tm))
-                      when s return s)))))))
+    (let* ((bb (ensure-blackboard root))
+           (s (or (and bb (bb-esort bb))
+                  (and *categorical-const-cost* (fourth *categorical-const-cost*))
+                  (let ((ds (and root (problem-dataset root))))
+                    (when ds
+                      (or (dataset-categorical-sort ds (problem-type root))
+                          (loop for (tm) in (problem-leaves root)
+                                for hit = (dataset-categorical-sort ds (term-type tm))
+                                when hit return hit)))))))
+      (when (and s bb (null (bb-esort bb)))
+        (setf (bb-esort bb) s)
+        (bb-publish-observable bb :cat-sort :subkind :stage
+                               :space (and root (problem-space root)) :bits 4d0))
+      s)))
 
 (defun cardinal-hole-problem-p (p)
   "True when P fills a ground cardinal length or spatial index hole (?N of TABULATE/WHERE or ?J of AT)."
@@ -946,11 +957,15 @@ for rivals do not pass through the bank's filter, so they ask here."
   "Defer *LIBRARY* entry NAME to the reserve wakeup when *USE-SCOPE-GUARDS* is active (prior to
 reserve wakeup) and either NAME sits in L2 Probation (:TIER :L2, delta-b_fwd = 0) or its Stage 3
 scope guard sleeps on ROOT (docs/multilevel_library_audit.md §3.2; docs/v2_kernel_assessment_and_experiments.md §7.2)."
-  (let ((e (and *use-scope-guards*
-                (not (and *search* (search-guards-woken *search*)))
-                (gethash name (kernel-library-entries *kernel*)))))
-    (and e (or (eq :l2 (entry-tier e))
-               (not (entry-admitted-on-root-p root name))))))
+  (let* ((bb (ensure-blackboard root))
+         (e (and *use-scope-guards*
+                 (not (bb-stage-woken-p bb :guarded-lib))
+                 (gethash name (kernel-library-entries *kernel*)))))
+    (when (and e (or (eq :l2 (entry-tier e))
+                     (not (entry-admitted-on-root-p root name))))
+      (bb-publish-observable bb :guarded-lib :subkind :stage
+                             :space (and root (problem-space root)))
+      t)))
 
 (defun problem-root-map (p)
   "Composed space map (:ROW ROOT-SPACE) from P's space back to (PROBLEM-ROOT P), or NIL."
@@ -991,20 +1006,7 @@ eliminating quadratic 2D pixel-row inflation in Cold Pass 0 and warm passes alik
              (if rm (values root rm) (values nil nil))))
           (t (values nil nil)))))
 
-;;; --- Layer 2: General L1 Episode Close Cache (docs/multilevel_library_audit.md §3.1;
-;;;     docs/v2_kernel_assessment_and_experiments.md §6.1, §7.2) ---
-;;;
-;;; Survives across TABULATE explosions, SUBSPACE cuts, HOLD-BACK verification runs, and :ORACLE
-;;; restarts within one SOLVE-TASK episode, folding conserved container scale ratios, relational
-;;; monochrome divider offsets, additive dimension strides, and solved sibling subproblem scalars
-;;; into exploded descendant banks at honest Elias CONSTANT-SIZE (zero root MDL discount).
-
-(defstruct l1-episode-cache
-  (consts '())
-  (terms '()))
-
-(defvar *l1-episode-cache* nil
-  "Per-SOLVE-TASK L1 Episode Close Cache shared across explosions and HOLD-BACK/:ORACLE restarts.")
+;;; --- Layer 2: Episode Coordinate & Constant :NOUN Publishers onto the Propagator Blackboard ---
 
 (defun conserved-int-in-range (vec lo hi)
   "When simple-vector VEC is non-empty and constant with integer value K in [LO..HI], return K."
@@ -1131,123 +1133,91 @@ returning panel offset pair (D+1 D) in [2..32]."
             (return nil))
           (setf (svref out r) (length (svref g i))))))))
 
-(defun harvest-l1-episode-constants (p)
-  "Harvest up to 4 prioritized L1 Episode Close Cache integers in [2..32] for problem P:
-   1. Multiplicative container scale ratios (L_out/L_in, L_in/L_out) on outer & inner 2D axes
-   2. Relational uniform interior separator offsets (d+1, d)
-   3. Additive container dimension differences |L_in - L_out|
-   4. Solved sibling subproblem scalar targets & constants on *SEARCH* / *L1-EPISODE-CACHE*."
-  (let ((ratios-box (list '())) (seps '()) (diffs-box (list '())) (siblings '())
-        (root (problem-root p)))
-    (loop for anc = p then (problem-parent anc) while anc do
-      (let ((tgt (problem-target anc)) (tp (problem-type anc)))
-        (when (and tgt (seq-type-p tp) (values-only-p tgt) (>= (length tgt) 2))
-          (let* ((olens (map 'simple-vector #'length tgt))
-                 (owidths (and (seq-type-p (second tp)) (grid-rect-widths tgt)))
-                 (lf0 (first (problem-leaves anc)))
-                 (idx-col (and (problem-home anc) lf0 (eq :int (term-type (car lf0))) (cdr lf0))))
-            (dolist (slf (sequence-leaves anc))
-              (let ((stp (term-type (car slf))) (scol (cdr slf)))
-                (when (values-only-p scol)
-                  (cond ((equal stp tp)
-                         (record-axis-scale-constants (map 'simple-vector #'length scol) olens
-                                                      ratios-box diffs-box)
-                         (when (null (problem-parent anc))
-                           (dolist (d (uniform-interior-divider-indices scol))
-                             (pushnew d seps :test #'=)))
-                         (record-axis-scale-constants (and owidths (grid-rect-widths scol)) owidths
-                                                      ratios-box diffs-box))
-                        ((and (equal stp (seq-of tp)) idx-col)
-                         (record-axis-scale-constants (indexed-grid-slice-lengths scol idx-col) olens
-                                                      ratios-box diffs-box))))))))))
-    (when *search*
-      (dolist (q (search-problems *search*))
-        (when (and (not (eq q p)) (problem-solution q))
-          (setf siblings (collect-l1-term-int-consts (problem-solution q) siblings))
-          (when (and (eq :int (problem-type q)) (problem-target q)
-                     (eq (problem-space q) (problem-space root)))
-            (let ((k (conserved-int-in-range (problem-target q) 2 32)))
-              (if k (pushnew k siblings :test #'=)))))))
-    (when *l1-episode-cache*
-      (dolist (k (l1-episode-cache-consts *l1-episode-cache*))
-        (pushnew k siblings :test #'=)))
-    (let ((merged '()))
-      (dolist (bucket (list (nreverse (car ratios-box)) (nreverse seps)
-                            (nreverse (car diffs-box)) (nreverse siblings)))
-        (dolist (k bucket) (pushnew k merged :test #'=)))
-      (let* ((ordered (nreverse merged))
-             (top (subseq ordered 0 (min 4 (length ordered)))))
-        (when *l1-episode-cache*
-          (dolist (k top) (pushnew k (l1-episode-cache-consts *l1-episode-cache*) :test #'=)))
-        top))))
-
-(defun seed-l1-episode-cache (bank p)
-  "Fold General L1 Episode Close Cache constants into exploded non-length-hole descendant
-BANK-LATE-LEAVES at honest Elias CONSTANT-SIZE (multilevel_library_audit.md §3.1)."
-  (when (and (has-exploded-ancestor-p p)
-             (not (and (problem-hole p) (eq '?n (term-head (problem-hole p))))))
-    (dolist (k (harvest-l1-episode-constants p))
-      (unless (or (bank-has-const-col-p bank :int k)
-                  (find-if (lambda (lt) (and (eq :const (term-kind (second lt)))
-                                             (eql k (term-head (second lt)))))
-                           (bank-late-leaves bank)))
-        (add-constant bank k :int)))))
-
 (defun eligible-l1-root-sol-p (sol rnames)
   (and sol (<= 2 (term-size sol) 10) (binder-free-p sol)
        (member (type-kind (term-type sol)) '(:int :bool :gf))
        (subsetp (mapcar #'term-head (term-variables sol)) rnames)))
 
-(defun try-seed-one-l1-root-term (bank sol root rmap rleaves bbase bmap)
-  (let ((rcol (term-column sol (problem-space root) rleaves)))
-    (when (and (values-only-p rcol) (non-constant-col-p rcol))
-      (let ((col (reindex rmap rcol))
-            (bcol (and bmap (eq bbase root) rcol)))
-        (unless (or (lookup bank col (term-type sol))
-                    (find sol (bank-late-leaves bank) :key #'second :test #'eq))
-          (push (list (term-size sol) sol col bcol) (bank-late-leaves bank))
-          t)))))
+(defun bb-publish-child-coord-frame! (bb p term ev)
+  "Publish a verified child coordinate solution or non-strict fit TERM on P onto ROOT's (:FRAME :COORD)
+queue so reflection preserves partial coordinate progress even on :CUTOFF."
+  (when (and bb p term (problem-parent p) (> (or ev 0) 4)
+             (<= 4 (term-size term) 24) (null (term-holes term)))
+    (let* ((root (problem-root p))
+           (rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
+           (fvs (term-variables term)))
+      (when (and fvs (subsetp fvs rvars :test #'eq))
+        (bb-publish-frame bb root (problem-space root) term (- (float ev 1d0))
+                          :subkind :coord :max-per-owner 4)))))
 
-(defun seed-l1-closed-root-terms (bank p root bbase bmap)
-  "Fold up to 4 already-closed scalar root subterms from *SEARCH* / *L1-EPISODE-CACHE* into exploded
-descendant BANK-LATE-LEAVES along PROBLEM-ROOT-MAP at their exact AST size (IRAE.md §14.7;
-multilevel_library_audit.md §3.1)."
-  (let ((rmap (and (has-exploded-ancestor-p p) (problem-root-map p))))
-    (when rmap
-      (let* ((rleaves (loop for (tm . col) in (context-variables root) collect (cons (term-head tm) col)))
-             (rnames (mapcar #'car rleaves))
-             (cands '())
-             (added 0))
-        (dolist (q (search-problems *search*))
-          (let ((sol (and (not (eq q p)) (eq (problem-space q) (problem-space root)) (problem-solution q))))
-            (when (eligible-l1-root-sol-p sol rnames)
-              (pushnew sol cands :test #'eq)
-              (if *l1-episode-cache*
-                  (pushnew sol (l1-episode-cache-terms *l1-episode-cache*) :test #'eq)))))
-        (when *l1-episode-cache*
-          (dolist (sol (l1-episode-cache-terms *l1-episode-cache*))
-            (if (eligible-l1-root-sol-p sol rnames) (pushnew sol cands :test #'eq))))
-        (dolist (sol (nreverse cands))
-          (when (>= added 4) (return))
-          (when (try-seed-one-l1-root-term bank sol root rmap rleaves bbase bmap)
-            (incf added)))))))
+(defun bb-publish-solved-nouns! (bb q)
+  "Publish constants, closed root-level scalar coordinates, and (:FRAME :COORD) stones from solved
+subproblem Q onto BB, and settle Q's :EXPAND question node."
+  (when (and bb q (problem-solution q))
+    (let* ((sol (problem-solution q))
+           (root (problem-root q))
+           (*active-question* (or (gethash q (bb-problem-qids bb)) *active-question*)))
+      (bb-settle-expand-question! bb q)
+      (dolist (k (nreverse (collect-l1-term-int-consts sol '())))
+        (bb-publish-noun bb (const k :int) :subkind :l1-const :bits (constant-size k :int)))
+      (when (and (eq (problem-space q) (problem-space root))
+                 (eq :int (problem-type q)) (problem-target q))
+        (let ((k (conserved-int-in-range (problem-target q) 2 32)))
+          (when k
+            (bb-publish-noun bb (const k :int) :subkind :l1-const :bits (constant-size k :int)))))
+      (when (eq (problem-space q) (problem-space root))
+        (let ((rnames (loop for (tm) in (context-variables root) collect (term-head tm))))
+          (when (eligible-l1-root-sol-p sol rnames)
+            (bb-publish-noun bb sol :subkind :l1-term :space (problem-space root)))))
+      (bb-publish-child-coord-frame! bb q sol (or (problem-evidence q) 0)))))
 
-(defun seed-erlangen-palette-constants (bank p esort)
-  "Admit cross-row active task-palette symbols into BANK-LATE-LEAVES with CAT-P = T at cost
-log2(|Sigma|) on non-cardinal problems, after spatial strides have been seeded (IRAE.md §14.7)."
-  (when (and esort *categorical-const-cost* (not (cardinal-hole-problem-p p)))
-    (let ((cost (second *categorical-const-cost*))
-          (active (third *categorical-const-cost*))
-          (bn (bank-base-n bank)))
-      (when active
-        (loop for c across active
-              unless (or (bank-has-const-col-p bank :int c)
-                         (find-if (lambda (lt) (and (eq :const (term-kind (second lt)))
-                                                    (eql c (term-head (second lt)))))
-                                  (bank-late-leaves bank)))
-                do (push (list cost (const c :int) (constant-column (bank-space bank) c)
-                               (and bn (make-array bn :initial-element c)) t)
-                         (bank-late-leaves bank)))))))
+(defun scan-ancestor-scale-nouns (anc ratios-box seps-box diffs-box)
+  (let ((tgt (problem-target anc)) (tp (problem-type anc)))
+    (unless (and tgt (seq-type-p tp) (values-only-p tgt) (>= (length tgt) 2))
+      (return-from scan-ancestor-scale-nouns nil))
+    (let* ((olens (map 'simple-vector #'length tgt))
+           (owidths (and (seq-type-p (second tp)) (grid-rect-widths tgt)))
+           (lf0 (first (problem-leaves anc)))
+           (idx-col (and (problem-home anc) lf0 (eq :int (term-type (car lf0))) (cdr lf0))))
+      (dolist (slf (remove-if-not #'values-only-p (sequence-leaves anc) :key #'cdr))
+        (let ((stp (term-type (car slf))) (scol (cdr slf)))
+          (cond ((equal stp tp)
+                 (record-axis-scale-constants (map 'simple-vector #'length scol) olens ratios-box diffs-box)
+                 (if (null (problem-parent anc))
+                     (dolist (d (uniform-interior-divider-indices scol))
+                       (pushnew d (car seps-box) :test #'=)))
+                 (record-axis-scale-constants (and owidths (grid-rect-widths scol)) owidths ratios-box diffs-box))
+                ((and (equal stp (seq-of tp)) idx-col)
+                 (record-axis-scale-constants (indexed-grid-slice-lengths scol idx-col) olens ratios-box diffs-box))))))))
+
+(defun bb-publish-problem-scale-nouns! (bb p)
+  "Scan ancestor I/O containers of P and publish conserved scale ratios, interior dividers, and
+additive strides as :L1-CONST :NOUN messages onto BB."
+  (unless bb (return-from bb-publish-problem-scale-nouns! nil))
+  (let ((ratios-box (list '())) (seps-box (list '())) (diffs-box (list '())))
+    (loop for anc = p then (problem-parent anc) while anc
+          unless (gethash anc (bb-seeded-roots bb))
+            do (setf (gethash anc (bb-seeded-roots bb)) t)
+               (scan-ancestor-scale-nouns anc ratios-box seps-box diffs-box))
+    (dolist (k (nconc (nreverse (car ratios-box)) (nreverse (car seps-box)) (nreverse (car diffs-box))))
+      (bb-publish-noun bb (const k :int) :subkind :l1-const :bits (constant-size k :int)))
+    (when *search*
+      (dolist (q (search-problems *search*))
+        (if (and (not (eq q p)) (problem-solution q))
+            (bb-publish-solved-nouns! bb q))))
+    (when (and *categorical-const-cost* (null (bb-esort bb)))
+      (setf (bb-esort bb) (or (fourth *categorical-const-cost*) t))
+      (bb-publish-observable bb :cat-sort :subkind :stage
+                             :space (problem-space (problem-root p)) :bits 4d0)
+      (when (third *categorical-const-cost*)
+        (loop for c across (third *categorical-const-cost*)
+              do (bb-publish-noun bb (const c :int) :subkind :cat
+                                  :bits (second *categorical-const-cost*) :tags '(:cat)))))
+    (when (and *use-self-observables* (null (problem-parent p)) (problem-target p))
+      (cond ((and (seq-type-p (problem-type p)) (gethash 'length (kernel-opdefs *kernel*)))
+             (bb-abduce-target-observable! bb p (app 'length (var 'w (problem-type p)))))
+            ((and (eq :int (problem-type p)) (gethash 'mod (kernel-opdefs *kernel*)))
+             (bb-abduce-target-observable! bb p (app 'mod (var 'w :int) (const 2 :int))))))))
 
 (defun pure-term-cat-p (tm)
   "True when TM is a (:SEQ ... :INT) container or an extraction (AT/IF/TRY) from one."
@@ -1288,9 +1258,9 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
                 (setf (cls-base class) rcol))
             (if (and alts (not (eq term (cls-term class))))
                 (pushnew term (gethash (cls-term class) alts))))
-    (seed-l1-episode-cache bank p)
-    (seed-erlangen-palette-constants bank p esort)
-    (seed-l1-closed-root-terms bank p root bbase bmap)
+    (let ((bb (ensure-blackboard p)))
+      (bb-publish-problem-scale-nouns! bb p)
+      (bb-pull-nouns-into-bank bb bank p :root root :bbase bbase :bmap bmap))
     (seed-exploded-coord-leaves bank p rcoords '() esort)))
 
 (defun late-const-ground-fold-p (args)
@@ -1309,7 +1279,8 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
 
 (defun new-shared-bank (p terms)
   (let* ((root (problem-root p))
-         (esort (and (not (search-cat-woken *search*)) (root-erlangen-sort root)))
+         (bb (ensure-blackboard root))
+         (esort (and (not (bb-stage-woken-p bb :cat-sort)) (root-erlangen-sort root)))
          (ord (if *use-scope-order* (order-library-by-counts *library*) *library*))
          (kept (remove-if (lambda (nm) (forward-bank-omit-entry-p p nm)) ord))
          (asleep (remove-if-not (lambda (nm) (guard-sleeping-entry-p root nm)) kept))
@@ -1339,9 +1310,12 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
     (dolist (pair *constants*)
       (dolist (entry (cdr pair)) (add-constant bank (constant-entry-value entry) (car pair))))
     (push shared (search-banks *search*))
-    (if (and (or (problem-target p) (fiber-constrains-p (problem-fiber p)))
+    (if (and (or (problem-target p)
+                 (fiber-constrains-p (problem-fiber p))
+                 (bb-word-observables (ensure-blackboard p)))
              (fboundp 'kw-attach-bank))
-        (funcall 'kw-attach-bank shared p))
+        (let ((*blackboard* (ensure-blackboard p)))
+          (funcall 'kw-attach-bank shared p)))
     shared))
 
 (defun active-p (p)
@@ -1675,17 +1649,17 @@ SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved
              (hora-liftable-problem-p p)
              (values-only-p (cls-col class)) (non-constant-col-p (cls-col class))
              (not (trivial-hora-candidate-p p class)))
-    (let* ((ybits (problem-raw-target-bits p))
+    (let* ((bb (ensure-blackboard p))
+           (ybits (problem-raw-target-bits p))
            (margin (max 8d0 (* 0.20d0 ybits)))
            (tcost (* 2.5d0 (cls-size class)))
-           (cur (problem-best-hora p))
-           (ceil (- (if cur (min (second cur) (- ybits margin)) (- ybits margin)) tcost)))
+           (worst (bb-worst-frame-bits bb p :subkind :hora :max-per-owner 4))
+           (ceil (- (if worst (min worst (- ybits margin)) (- ybits margin)) tcost)))
       (when (> ceil 0d0)
         (let* ((cbits (hora-correction-bits (problem-target p) (cls-col class) (problem-type p) t ceil))
                (total-bits (+ cbits tcost)))
-          (when (and (>= (- ybits total-bits) margin)
-                     (or (null cur) (< total-bits (second cur))))
-            (setf (problem-best-hora p) (list (cls-term class) total-bits))))))))
+          (when (>= (- ybits total-bits) margin)
+            (bb-publish-frame bb p (problem-space p) (cls-term class) total-bits :subkind :hora)))))))
 
 (defun note-near-miss (p class)
   "A small class that does not denote the target of P may still be the best description of it
@@ -1800,6 +1774,8 @@ baseline and it is smaller than what is held already. Returns true when TERM is 
     (setf (problem-held p) (make-fit :term term :evidence ev :strict strict-p
                                      :size (and size candidate-size))
           (problem-winner p) :leaf)
+    (unless strict-p
+      (bb-publish-child-coord-frame! (ensure-blackboard p) p term (or ev 0)))
     (set-confirm-limit p)
     (when strict-p
       (push (format nil "~a: at ~:d cells, ~a (~d nodes) fits and is held under the size-order rule"
@@ -1815,7 +1791,8 @@ baseline and it is smaller than what is held already. Returns true when TERM is 
                     (problem-label p) (ledger-total (search-ledger *search*)) (fit-term fit))
             (search-notes *search*)))
     (setf (problem-evidence p) (fit-evidence fit)
-          (problem-solution p) (fit-term fit))))
+          (problem-solution p) (fit-term fit))
+    (bb-publish-solved-nouns! (ensure-blackboard p) p)))
 
 ;;; --- the look-ahead, types only ---
 
@@ -2470,6 +2447,7 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
            (not (active-p p)))
           ((meets-requirement-p p c)
            (setf (problem-solution p) (cls-term c) (problem-winner p) :leaf)
+           (bb-publish-solved-nouns! (ensure-blackboard p) p)
            t)
           (t (not (active-p p))))))
 
@@ -2477,7 +2455,8 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
   "Compare CLASS C with P's requirement; true to pause the enumeration."
   (when (not (active-p p)) (return-from examine-leaf-class nil))
   (when (and step-limit (>= (ledger-total ledger) step-limit)) (return-from examine-leaf-class t))
-  (when (and (cls-cat c) (cardinal-hole-problem-p p) (not (search-cat-woken *search*)))
+  (when (and (cls-cat c) (cardinal-hole-problem-p p)
+             (not (bb-stage-woken-p (ensure-blackboard p) :cat-sort)))
     (incf (search-cat-put-off *search*))
     (return-from examine-leaf-class nil))
   (unless (equal type (cls-type c))
@@ -3203,7 +3182,9 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
       (dolist (rc (subseq icoords 0 (min 6 (length icoords))))
         (add-leaf cbank (car rc) (reindex home (cdr rc))))
       (add-constant cbank 0 :int) (add-constant cbank 1 :int)
-      (dolist (k (harvest-l1-episode-constants p)) (add-constant cbank k :int))
+      (let ((bb (ensure-blackboard p)))
+        (bb-publish-problem-scale-nouns! bb p)
+        (bb-pull-nouns-into-bank bb cbank p :int-consts-only t))
       (enumerate cbank 5 ledger (min (floor (* 3 cap) 5) 200000))
       (try-cross-space-pullbacks p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-b cbank #'left)
       (when (and (active-p p) (>= (problem-n p) 6))
@@ -3369,15 +3350,30 @@ fit its target, so FIND-RIVAL still sees local subterm equivalences without posi
            (probe-determined-alternates space wanted leaves (or (getf keys :type) :int))
            nil))))
 
+(defun first-failing-requirement-row (p term)
+  "Reference check matching SATISFIES-P cell-for-cell while returning the index of the first
+counterexample row on (PROBLEM-SPACE P), or NIL when TERM satisfies every row."
+  (let ((filled (pull-back p term)) (r -1))
+    (dolist (env (requirement-rows p) nil)
+      (incf r)
+      (multiple-value-bind (value work) (run-term filled env :fuel 1000000)
+        (charge (ledger-in-hand) :verify (max 1 work))
+        (unless (eq value t) (return r))))))
+
 (defun offer-determined (p sub space term otherwise &rest keys)
   "Offer P the TERM built on the solution of SUB, which DETERMINED-PROBLEM made for a hole on
-SPACE. Unless SUB is on SPACE itself, TERM is first checked on every row of P."
-  (cond ((or (eq space (problem-space sub)) (satisfies-p p term))
-         (apply #'offer p term :evidence (or (problem-evidence sub) 0) keys))
-        (t (push (format nil "~a: ~a fits the ~d rows that determine it and not every row"
-                         (problem-label sub) term (problem-n sub))
-                 (search-notes *search*))
-           (funcall otherwise))))
+SPACE. Unless SUB is on SPACE itself, TERM is first checked on every row of P, publishing any
+refuting witness row onto the propagator blackboard."
+  (let ((fail-row (unless (eq space (problem-space sub))
+                    (first-failing-requirement-row p term))))
+    (cond ((null fail-row)
+           (apply #'offer p term :evidence (or (problem-evidence sub) 0) keys))
+          (t (bb-publish-conflict (ensure-blackboard p) (problem-space p)
+                                  (vector fail-row) :witness :tags '(:cegar))
+             (push (format nil "~a: ~a fits the ~d rows that determine it and not every row"
+                           (problem-label sub) term (problem-n sub))
+                   (search-notes *search*))
+             (funcall otherwise)))))
 
 (defun make-aligned-keep-problem (p xs column index slot unnest precomputed-kept every-way)
   (multiple-value-bind (positions home index-column) (funcall unnest)
@@ -3764,8 +3760,13 @@ achieves >= 1/2 determination share yet collides on rows with distinct TARGET va
             for r0 = (svref rep g) do
               (cond ((null r0) (setf (svref rep g) r))
                     ((not (cell= (svref target r0) yr))
-                     (pushnew (canon-fiber-conflict (cons r0 r))
-                              (fiber-conflicts fib) :test #'equalp)))))))
+                     (let ((bb (ensure-blackboard p)))
+                       (if bb
+                           (progn
+                             (bb-publish-conflict bb (problem-space p) (vector r0 r) :all-equal)
+                             (bb-sync-problem-conflicts! bb p))
+                           (pushnew (canon-fiber-conflict (cons r0 r))
+                                    (fiber-conflicts fib) :test #'equalp)))))))))
 
 ;;; --- Stage 4: Behavioral RUN-EXPERIMENT + shallow base-bank novelty scope guards on :PROBLEMS (§5.3) ---
 
@@ -3862,8 +3863,8 @@ achieves >= 1/2 determination share yet collides on rows with distinct TARGET va
     (multiple-value-bind (op acols) (and (plusp n) (resolve-entry-probe-call root entry n))
       (unless op (return-from eval-entry-probe-on-root nil))
       (let* ((leaves (loop for c in acols for k from 0 collect (cons k c)))
-             (out (run-experiment op (problem-space root) leaves
-                                  :fuel 400 :ledger ledger :charge-tag :label :persist nil)))
+             (out (bb-ask-experiment (ensure-blackboard root) op (problem-space root) leaves
+                                     :fuel 400 :ledger ledger :charge-tag :label :persist nil)))
         (when (>= (* 2 (count-if-not #'status-p out)) n)
           (let ((nc (non-constant-col-p (remove-if #'status-p out))))
             (values t nc
@@ -4035,7 +4036,7 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
 (defun has-sleeping-library-reserve-p (root)
   "True when any shared bank holds sleeping *LIBRARY*/:L2 ops or any scope-guarded/:L2 entry awaits wakeup."
   (and *use-scope-guards*
-       (not (search-guards-woken *search*))
+       (not (bb-stage-woken-p (ensure-blackboard root) :guarded-lib))
        (or (some #'shared-sleeping-ops (search-banks *search*))
            (rassoc nil (problem-guards root))
            (some (lambda (nm)
@@ -4048,20 +4049,21 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
   "Wake deferred Erlangen cross-sort candidates (WAKE-CAT) and/or sleeping guard-deferred/:L2
 *LIBRARY* operators (WAKE-GUARDS) in-place on existing banks without advancing ROOT to cutoff,
 returning T when at least one reserve stage transitioned from asleep to awake (§5.3 #3, §14.7)."
-  (let ((do-cat (and wake-cat
-                     (not (search-cat-woken *search*))
-                     (plusp (search-cat-put-off *search*))
-                     (not (open-root-lifting-fit-p root))))
-        (do-guards (and wake-guards
-                        (has-sleeping-library-reserve-p root)
-                        (not (open-root-lifting-fit-p root))))
-        (ledger (search-ledger *search*)))
+  (let* ((bb (ensure-blackboard root))
+         (do-cat (and wake-cat
+                      (not (bb-stage-woken-p bb :cat-sort))
+                      (plusp (search-cat-put-off *search*))
+                      (not (open-root-lifting-fit-p root))))
+         (do-guards (and wake-guards
+                         (has-sleeping-library-reserve-p root)
+                         (not (open-root-lifting-fit-p root))))
+         (ledger (search-ledger *search*)))
     (when (and (null (problem-held root))
                (<= (search-classes *search*) *max-classes*)
                (< (ledger-total ledger) limit)
                (or do-cat do-guards))
-      (when do-cat (setf (search-cat-woken *search*) t))
-      (when do-guards (setf (search-guards-woken *search*) t))
+      (when do-cat (bb-wake-stage! bb :cat-sort))
+      (when do-guards (bb-wake-stage! bb :guarded-lib))
       (let ((woken-shared '()))
         (dolist (sh (search-banks *search*))
           (when (wake-shared-sleeping-ops sh do-guards do-cat)
@@ -4193,17 +4195,29 @@ in-place on existing banks and advance ROOT through the remaining budget (§5.3 
               :reading-triple nil ledger)))))
 
 (defun dip-separator-classes (p bank scalars confs ledger)
-  (let* ((sc (subseq scalars 0 (min 8 (length scalars))))
+  (let* ((bb (ensure-blackboard p))
+         (sp (problem-space p))
+         (cached (loop for m in (bb-space-nouns bb sp :subkind :dip-sep)
+                       for col = (and (pmsg-col m) (= (length (pmsg-col m)) (space-n sp)) (pmsg-col m))
+                       when col
+                         collect (%make-cls :col col :type :bool :size (pmsg-bits m) :term (pmsg-term m))))
+         (sc (subseq scalars 0 (min 8 (length scalars))))
          (raw (dedup-chart-classes
-               (append (remove-if-not #'non-constant-col-p
+               (append cached
+                       (remove-if-not #'non-constant-col-p
                                       (remove :bool (remove 3 (coerce (bank-all bank) 'list) :key #'cls-size :test #'<)
                                               :key #'cls-type :test-not #'eq)
                                       :key #'cls-col)
                        (chart-step-product p '(< =) sc sc ledger))))
          (scored (loop for g in raw
                        for hits = (count-if-not (lambda (cf) (conflict-violated-p cf (cls-col g))) confs)
-                       when (plusp hits) collect (cons hits g))))
-    (mapcar #'cdr (subseq (stable-sort scored #'> :key #'car) 0 (min 6 (length scored))))))
+                       when (plusp hits) collect (cons hits g)))
+         (winners (mapcar #'cdr (subseq (stable-sort scored #'> :key #'car) 0 (min 6 (length scored))))))
+    (when bb
+      (dolist (w (subseq winners 0 (min 3 (length winners))))
+        (bb-publish-noun bb (cls-term w) :subkind :dip-sep :space sp
+                         :col (cls-col w) :bits (cls-size w) :tags '(:dip-sep))))
+    winners))
 
 (defun dip-conflict-chart-search (p bank cheap epartners pairs ledger)
   "Extend near-charts Z (1/2 <= share < 1) with a P3 conflict-separating Boolean predicate G (§7.2 #5)."
@@ -5216,7 +5230,7 @@ ENTRY's execution graph without host spy closures (§4.3, §6.2 P4a, §6.5)."
       (let ((e (gethash nm (kernel-library-entries *kernel*))))
         (when (and e (hof-entry-spec e) (not (eq :fail (match-type (entry-returns e) (problem-type p) nil))))
           (incf n-lib)
-          (if (or (and *search* (search-guards-woken *search*))
+          (if (or (bb-stage-woken-p (ensure-blackboard p) :guarded-lib)
                   (and (not (eq :l2 (entry-tier e)))
                        (or (not *use-scope-guards*) (entry-admitted-on-root-p (problem-root p) nm))))
               (push e admitted)
@@ -5685,6 +5699,9 @@ values, leaf!=target diff positions, and uniform strides."
              (when (and (< picked cap) (< -1 r n) (null (svref mask r)))
                (setf (svref mask r) t)
                (incf picked))))
+      ;; 0. Prior CEGIS / CEGAR witness counterexamples published on the blackboard for SPACE
+      (dolist (wr (bb-witness-rows (ensure-blackboard p) (problem-space p)))
+        (take wr))
       ;; 1. First and last index of each parent example along HOME
       (when (and home (plusp n))
         (take 0) (take (1- n))
@@ -5714,13 +5731,8 @@ values, leaf!=target diff positions, and uniform strides."
     mask))
 
 (defun sample-counterexamples (p vcols cand ledger)
-  "Evaluate CAND on all N rows of P and return mismatching row indices (empty list when exact)."
-  (multiple-value-bind (col work)
-      (term-column cand (problem-space p) vcols (make-hash-table :test 'eq) t)
-    (charge ledger :compare work)
-    (loop for r below (problem-n p)
-          unless (cell= (svref col r) (svref (problem-target p) r))
-            collect r)))
+  "Pose a :CEGIS question on the propagator blackboard testing CAND across all N rows of P."
+  (values (bb-ask-cegis (ensure-blackboard p) (problem-space p) cand (problem-target p) vcols ledger)))
 
 (defun expand-sample-mask-pid (mask ce-rows n m pid)
   "Feed counterexample rate |CE-ROWS|/N into PID and fold an adaptive strided witness slice into MASK."
@@ -5915,7 +5927,7 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
          (targetless (funcall (route-targetless r))))
     (unless targetless (return-from policy-route-multiplier 1))
     (when (and *use-scope-guards*
-               (not (and *search* (search-guards-woken *search*)))
+               (not (bb-stage-woken-p (ensure-blackboard p) :guarded-lib))
                (consp rname) (eq :aggregate base-key)
                (not (entry-admitted-on-root-p (problem-root p) (second rname))))
       (return-from policy-route-multiplier 24))
@@ -5966,7 +5978,7 @@ and anytime closed-loop PID stall pacing when competing routes are open."
 (defun active-problem-memo-table ()
   (case *use-problem-memo*
     ((nil) nil)
-    ((:task :frozen) *task-problem-memo*)
+    ((:task :frozen) (let ((bb (ensure-blackboard))) (and bb (bb-task-memo bb))))
     (t (kernel-problem-memo *kernel*))))
 
 (defun lookup-problem-memo-entry (key)
@@ -6094,6 +6106,7 @@ profiles so symmetric subproblems (f a b) and (f b a) hit one memo entry."
         (setf (problem-solution p) inst
               (problem-evidence p) (memo-entry-evidence hit)
               (problem-winner p) :memo)
+        (bb-publish-solved-nouns! (ensure-blackboard p) p)
         t))))
 
 (defun store-problem-memo (p)
@@ -6188,9 +6201,11 @@ counting both stored bank classes and streaming early-comparison candidate evalu
 (defun step-problem (p budget)
   "Take the one step under P that is predicted to be cheapest, within BUDGET. The first step
 also makes P's routes, and what that costs is part of the step."
-  (let ((before (ledger-total (search-ledger *search*))) (held (problem-held p))
-        (sol (problem-solution p)) (classes (search-classes *search*))
-        (was-closed (closed-p p)) (memo-hit nil) (*stepping* p))
+  (let* ((before (ledger-total (search-ledger *search*))) (held (problem-held p))
+         (sol (problem-solution p)) (classes (search-classes *search*))
+         (was-closed (closed-p p)) (memo-hit nil) (*stepping* p)
+         (bb (ensure-blackboard p))
+         (*active-question* (or (and bb (gethash p (bb-problem-qids bb))) *active-question*)))
     (if (and (null (problem-routes p)) (not was-closed) (active-problem-memo-table))
         (setf memo-hit (try-problem-memo p)))
     (unless (or (closed-p p) (problem-routes p)) (setf (problem-routes p) (make-routes p)))
@@ -6200,8 +6215,10 @@ also makes P's routes, and what that costs is part of the step."
       (let ((route (first (sort (copy-list (live-routes p)) #'<
                                 :key (lambda (r) (effective-route-cost p r))))))
         (execute-route-step p route budget before classes held sol)))
-    (if (and (not was-closed) (closed-p p) (not memo-hit) (problem-memo-probe p))
-        (store-problem-memo p))))
+    (when (and (not was-closed) (closed-p p))
+      (bb-settle-expand-question! bb p)
+      (if (and (not memo-hit) (problem-memo-probe p))
+          (store-problem-memo p)))))
 
 (defun advance (p budget)
   "Spend up to BUDGET on P, one cheapest step at a time, in the search in hand (*SEARCH*).

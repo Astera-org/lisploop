@@ -1205,15 +1205,15 @@ strictly to ACTIVE-NAMES (§5.3 #3, §12.2 #1 & #4, §14.7)."
                                   :params (mapcar (lambda (kn) (var (cdr kn) :bool)) varying)
                                   :returns :bool
                                   :rows (loop for (ins . out) in mrows
-                                              collect (cons (loop for (k) in varying collect (nth k ins)) out)))))
-           (mout (and mtask
-                      (let ((*grammar* '(= both either not_b)) (*constants* '((:bool nil t)))
-                            (*library* '()) (*vocabulary* nil) (*use-problem-memo* nil)
-                            (*use-hof-routes* nil) (*use-scope-guards* nil) (*record* nil))
-                        (solve-task mtask :budget meta-budget)))))
-      (when mout
-        (charge ledger :reflect (outcome-work mout))
-        (and (outcome-program mout) (term->sexp (outcome-program mout)))))))
+                                              collect (cons (loop for (k) in varying collect (nth k ins)) out))))))
+      (when mtask
+        (let ((prog (bb-ask-self *blackboard* mtask
+                                 :budget meta-budget :ledger ledger :charge-kind :reflect
+                                 :grammar '(= both either not_b)
+                                 :constants '((:bool nil t))
+                                 :library '() :vocabulary nil
+                                 :use-evidence t :use-hora nil :use-hof nil :use-guards nil)))
+          (and prog (term->sexp prog)))))))
 
 (defun guard-feat (feats sym)
   (nth (position sym *guard-feature-names* :test #'eq) feats))
@@ -1490,11 +1490,14 @@ Kraft MDL and rival disambiguation are enforced on the assembled program by VERI
                  (in-rows (loop for r below (space-n sub-sp)
                                 collect (mapcar (lambda (c) (svref c r)) scols)))
                  (tk (make-task :name name :params kparams :returns rtype
-                                :rows (map 'list #'cons in-rows sy)))
-                 (out (let ((*record* nil) (*use-hora-residuals* nil) (*use-evidence* nil))
-                        (solve-task tk :budget sub-budget :check-rivals nil :probes 0))))
-            (charge ledger :reflect (outcome-work out))
-            (outcome-program out)))))))
+                                :rows (map 'list #'cons in-rows sy))))
+            (values (bb-ask-self *blackboard* tk
+                                 :budget sub-budget :ledger ledger :charge-kind :reflect
+                                 :library *library* :vocabulary *vocabulary*
+                                 :use-evidence nil :use-hora nil
+                                 :use-hof *use-hof-routes* :use-guards *use-scope-guards*
+                                 :use-erlangen *use-erlangen-sorts*
+                                 :check-rivals nil :probes 0))))))))
 
 (defun build-hora-care-mask (diff-mask y-col patch-col)
   "Build the care-mask for Boolean guard synthesis: DIFF-MASK rows require T; non-DIFF rows where
@@ -1520,9 +1523,9 @@ and solving Boolean DIP separator GUARD on the care-mask SUBSPACE."
       (let* ((patch (solve-hora-subspace-task 'hora_patch params cols rtype y-col diff
                                               (floor budget 2) ledger))
              (pcol (and patch
-                        (run-experiment patch (make-space n :name :hora-eval)
-                                        (mapcar (lambda (v c) (cons (term-head v) c)) params cols)
-                                        :fuel 4000 :ledger ledger :persist nil))))
+                        (bb-ask-experiment *blackboard* patch (make-space n :name :hora-eval)
+                                           (mapcar (lambda (v c) (cons (term-head v) c)) params cols)
+                                           :fuel 4000 :ledger ledger :persist nil))))
         (multiple-value-bind (ok care need-g) (build-hora-care-mask diff y-col pcol)
           (cond ((not ok) nil)
                 ((not need-g) patch)
@@ -1673,7 +1676,8 @@ upgrading RID in RECORD (IRAE.md §14.3 Defects 4 & 6, §14.7)."
   (when (and m1 (problem-target rp) pvars (values-only-p (problem-target rp)))
     (let* ((vcols (loop for (tm . col) in (problem-leaves rp)
                         when (eq :var (term-kind tm)) collect (cons (term-head tm) col)))
-           (zcol (run-experiment m1 (problem-space rp) vcols :fuel 8000 :ledger ledger :persist nil)))
+           (zcol (bb-ask-experiment *blackboard* m1 (problem-space rp) vcols
+                                    :subkind :experiment :fuel 8000 :ledger ledger :persist nil)))
       (and (values-only-p zcol) (not (col= (problem-target rp) zcol)) zcol))))
 
 (defun try-hora-row-or-delta (record rid rp pvars in-base rtype target m1 zcol budget ledger)

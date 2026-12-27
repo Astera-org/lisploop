@@ -9,6 +9,6 @@
       (cl-user::v2-load-gate-file gates "stage0-laws")
       (cl-user::v2-load-gate-file gates "prelude" '("stage0-laws")))
     (with-compilation-unit ()
-      (dolist (name '("support" "core" "codec" "algebra" "synth" "law" "audit" "record" "kernel" "phase1" "phase2" "phase3" "phase4" "x7"))
+      (dolist (name '("support" "core" "codec" "algebra" "synth" "law" "audit" "record" "kernel" "phase1" "phase2" "phase3" "phase4" "x7" "propagator"))
         (load (merge-pathnames (make-pathname :name name :type "lisp") here))))))
 (sb-ext:exit :code (if (lisploop2::run-tests) 0 1))

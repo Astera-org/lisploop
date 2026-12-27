@@ -187,10 +187,12 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
 (defun score-lifted-hora-stone (root rtm vcols leaf-cols base-bits record)
   (let ((target (problem-target root)) (rtype (problem-type root)))
     (multiple-value-bind (rcol outs-fk spents work)
-        (run-experiment rtm (problem-space root) vcols :fuel 4000 :persist nil)
+        (bb-ask-experiment (ensure-blackboard root) rtm (problem-space root) vcols
+                           :fuel 4000
+                           :ledger (and (null record) *search* (search-ledger *search*))
+                           :persist nil)
       (declare (ignore outs-fk spents))
-      (cond (record (incf (record-work record) work))
-            (*search* (charge (search-ledger *search*) :experiment work)))
+      (when record (incf (record-work record) work))
       (when (and (values-only-p rcol) (non-constant-col-p rcol)
                  (not (col= target rcol))
                  (notany (lambda (lc) (col= rcol lc)) leaf-cols))
@@ -225,7 +227,7 @@ better: requires >= 8 total cells, 2 <= diffs <= tot/3, and >= 20% Kraft gain ov
       (destructuring-bind (tm col cbits diffs tot) entry
         (declare (ignore col))
         (when (and (eq :var (term-kind tm))
-                   (not (member tm (problem-hora-tried root) :test #'eq))
+                   (not (bb-frame-tried-p (ensure-blackboard root) tm))
                    (>= tot 8) (>= diffs 2) (<= (* 3 diffs) tot))
           (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root tm)))
                  (gain (- raw-bits (+ nbits cbits))))
@@ -234,48 +236,29 @@ better: requires >= 8 total cells, 2 <= diffs <= tot/3, and >= 20% Kraft gain ov
                     best (list :kind :hora :term tm :gain (round gain))))))))))
 
 (defun harvest-root-hora-stone (root live-problems record)
-  "Lift the sharpest root or single-hole child Hora near-miss under unsolved ROOT and verify ambient
-Kraft compression against ROOT-LEAF-HORA-BASELINE, falling back to a sparse-edit identity leaf M_1 = X_i
-when appropriate (docs/plan_v2c.md §§2.7-2.8, 6.3; IRAE.md §12.2 #1, §14.7)."
+  "Lift the sharpest untried root or single-hole child (:FRAME :HORA) stone under unsolved ROOT and
+verify ambient Kraft compression against ROOT-LEAF-HORA-BASELINE, falling back to a sparse-edit
+identity leaf M_1 = X_i when appropriate (docs/plan_v2c.md §§2.7-2.8, 6.3; IRAE.md §12.2 #1, §14.7)."
   (when (and *use-hora-residuals* (problem-target root) (values-only-p (problem-target root)))
     (multiple-value-bind (base-bits vcols leaf-cols) (root-hora-context root)
       (let ((rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
+            (bb (ensure-blackboard root))
             (best nil) (best-gain 0d0))
         (dolist (p live-problems (or best (harvest-identity-hora-stone root)))
-          (when (and (eq root (problem-root p)) (problem-best-hora p))
-            (multiple-value-bind (r rtm) (lift-approx-to-root p (first (problem-best-hora p)))
-              (let ((gain (and (not (member rtm (problem-hora-tried root) :test #'eq))
-                               (valid-lifted-hora-term-p root rvars r rtm)
-                               (score-lifted-hora-stone root rtm vcols leaf-cols base-bits record))))
-                (when (and gain (> gain best-gain))
-                  (setf best-gain gain
-                        best (list :kind :hora :term rtm :gain (round gain))))))))))))
+          (when (eq root (problem-root p))
+            (dolist (fmsg (bb-frames-for-owner bb p :subkind :hora))
+              (multiple-value-bind (r rtm) (lift-approx-to-root p (pmsg-term fmsg))
+                (let ((gain (and (not (bb-frame-tried-p bb rtm))
+                                 (valid-lifted-hora-term-p root rvars r rtm)
+                                 (score-lifted-hora-stone root rtm vcols leaf-cols base-bits record))))
+                  (when (and gain (> gain best-gain))
+                    (setf best-gain gain
+                          best (list :kind :hora :term rtm :gain (round gain)))))))))))))
 
-(defun ready-child-coord-stone (p root)
-  (when (and (not (eq p root)) (eq root (problem-root p)))
-    (cond ((problem-solution p)
-           (values (problem-solution p) (or (problem-evidence p) 0)))
-          ((and (problem-held p) (not (fit-strict (problem-held p))))
-           (values (held-term p) (or (fit-evidence (problem-held p)) 0))))))
-
-(defun harvest-root-coord-stones (root live-problems)
-  "Collect up to 4 verified solved or confirmed non-strict held child coordinate terms (e.g. tuple
-slots or tabulate lengths) under an unsolved ROOT so reflection preserves partial coordinate progress
-even on :CUTOFF before parent finalization (IRAE.md §14.3 Defect 12, §14.6)."
-  (let ((rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
-        (seen (make-hash-table :test 'eq))
-        (stones '()))
-    (dolist (p live-problems (subseq (sort stones #'> :key (lambda (s) (getf s :gain)))
-                                     0 (min 4 (length stones))))
-      (multiple-value-bind (sol ev) (ready-child-coord-stone p root)
-        (when (and sol (not (gethash sol seen))
-                   (> ev 4)
-                   (<= 4 (term-size sol) 24)
-                   (null (term-holes sol))
-                   (let ((fvs (term-variables sol)))
-                     (and fvs (subsetp fvs rvars :test #'eq))))
-          (setf (gethash sol seen) t)
-          (push (list :kind :coord :term sol :gain (round ev)) stones))))))
+(defun harvest-root-coord-stones (root)
+  "Read up to 4 verified child coordinate (:FRAME :COORD) stones published onto ROOT's blackboard."
+  (loop for fmsg in (bb-frames-for-owner (ensure-blackboard root) root :subkind :coord)
+        collect (list :kind :coord :term (pmsg-term fmsg) :gain (round (- (pmsg-bits fmsg))))))
 
 (defun settle-root-record-entry (p live record)
   (setf (gethash (problem-row p) (record-roots record))
@@ -284,7 +267,7 @@ even on :CUTOFF before parent finalization (IRAE.md §14.3 Defect 12, §14.6)."
                        :dataset (problem-dataset p)))
   (when (null (problem-solution p))
     (let* ((hora (harvest-root-hora-stone p live record))
-           (coords (harvest-root-coord-stones p live))
+           (coords (harvest-root-coord-stones p))
            (all (if hora (cons hora coords) coords)))
       (if all
           (setf (gethash (problem-row p) (record-stepping record)) all)

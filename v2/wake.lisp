@@ -88,13 +88,6 @@
 
 (defvar *build-verb-tables-fn* nil)
 
-(defvar *wake-extensions* nil
-  "The extensions of a VBUNDLE made for the banks of the task in hand (KW-VBUNDLE-FOR-BANK), or
-nil outside a task. SOLVE-TASK binds a fresh table, so what a task is charged for an extension
-does not depend on which tasks were solved before it. At 2e896cd the table was a slot of the
-bundle: the first task to need an extension paid for it and every later task had it for nothing
-(weekend-second-audit.md section 9.2 on branch weekend-astra).")
-
 (defconstant +kw-wild+ 65535)
 (defconstant +kw-uncomputed+ 65534)
 (defconstant +kw-max-bucket+ 17)
@@ -536,15 +529,18 @@ under :VOCABULARY, or one cell when the label was read from the cache."
         (push (list* tp tm tbl) (word-by-type (nth j ext-words))))
       (values vals ext-words cspent))))
 
-(defun kw-extend-types-words (extra seed val-alist base-words)
+(defun kw-extend-types-words (extra seed val-alist base-words &optional sample-cap)
   (let ((state (sb-ext:seed-random-state seed))
         (ext-words (mapcar #'copy-word base-words))
         (spent 0))
     (dolist (tp (remove-if-not #'probeable-vocab-type-p extra) (values val-alist ext-words spent))
-      (multiple-value-bind (vals nw cs) (kw-extend-type-words tp state ext-words)
-        (push (cons tp vals) val-alist) (setf ext-words nw) (incf spent cs)))))
+      (if (and sample-cap (<= sample-cap 64))
+          (push (cons tp (coerce (loop repeat 24 collect (made-up-value tp state)) 'simple-vector))
+                val-alist)
+          (multiple-value-bind (vals nw cs) (kw-extend-type-words tp state ext-words)
+            (push (cons tp vals) val-alist) (setf ext-words nw) (incf spent cs))))))
 
-(defun kw-vbundle-for-bank (vb bank)
+(defun kw-vbundle-for-bank (vb bank &optional sample-cap)
   "Lazily extend VB with type slots, words, and verb-table edges for any concrete types or newly
 defined *LIBRARY* operators in (FIX-OPERATORS BANK) not yet present in VB (§2.3 #5, §4.5-§4.6)."
   (let* ((known (vb-types vb)) (ops (fix-operators bank))
@@ -554,15 +550,16 @@ defined *LIBRARY* operators in (FIX-OPERATORS BANK) not yet present in VB (§2.3
                             (mapcan (lambda (op) (copy-list (cons (op-res op) (op-args op)))) ops))
                  :test #'equal :from-end t)))
     (when (and (null extra) (null new-ops)) (return-from kw-vbundle-for-bank vb))
-    (let* ((ckey (list* vb extra (mapcar #'op-id new-ops)))
-           (cached (and *wake-extensions* (gethash ckey *wake-extensions*))))
+    (let* ((ext-tbl (and *blackboard* (bb-wake-ext *blackboard*)))
+           (ckey (list* vb sample-cap extra (mapcar #'op-id new-ops)))
+           (cached (and ext-tbl (gethash ckey ext-tbl))))
       (or cached
           (multiple-value-bind (val-alist ext-words spent)
-              (kw-extend-types-words extra 20261212 (map 'list #'cons known (vb-pools vb)) (vb-words vb))
+              (kw-extend-types-words extra 20261212 (map 'list #'cons known (vb-pools vb)) (vb-words vb) sample-cap)
             (multiple-value-bind (ext-vb vb-spent)
-                (build-vbundle ext-words '() (vb-library vb) val-alist known extra ops)
+                (build-vbundle ext-words '() (vb-library vb) val-alist known extra ops sample-cap)
               (kw-charge (+ spent vb-spent))
-              (if *wake-extensions* (setf (gethash ckey *wake-extensions*) ext-vb))
+              (if ext-tbl (setf (gethash ckey ext-tbl) ext-vb))
               ext-vb))))))
 
 ;;; --- 2. Per-row bitmask Knuth (1977) forward-backward hypergraph DP (§4.5 Step 4b) ---
@@ -1284,14 +1281,188 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
     (let ((mg (svref (vb-merged-sizes vb) gk)) (out (make-array n)))
       (dotimes (r n out) (setf (svref out r) (kw-fiber-row-mask vb gk mg full-gk fib r))))))
 
+(defun kw-observable-row-mask (vb gk mg full-gk obs-msg r)
+  "Convert an explicit :OBSERVABLE target specification on row R into a VBUNDLE state bitmask."
+  (declare (ignore vb gk mg))
+  (let ((tgt (pmsg-target obs-msg)))
+    (cond ((null tgt) full-gk)
+          ((simple-vector-p tgt)
+           (if (< r (length tgt))
+               (let ((want (svref tgt r)))
+                 (if (or (status-p want)
+                         (and (integerp want) (eq :bool (term-type (pmsg-term obs-msg)))))
+                     full-gk
+                     (let ((ht (getf (pmsg-tags obs-msg) :val-mask-ht)))
+                       (or (and ht (gethash (cell-label-key want) ht)) full-gk))))
+               full-gk))
+          ((integerp tgt) (logand tgt full-gk))
+          (t full-gk))))
+
+(defun kw-compile-one-observable-word (obs-msg p state)
+  "Compile one blackboard :OBSERVABLE TERM into a WORD + per-output-value bitmask index via
+a metered sample probe."
+  (let* ((tp (getf (pmsg-tags obs-msg) :input-type))
+         (tm (pmsg-term obs-msg))
+         (observed (append (loop for (ltm . col) in (and p (problem-leaves p))
+                                 when (and (equal tp (term-type ltm)) (values-only-p col))
+                                   append (coerce col 'list))
+                           (when (and p (problem-target p) (equal tp (problem-type p))
+                                      (values-only-p (problem-target p)))
+                             (coerce (problem-target p) 'list))))
+         (pool (coerce (remove-duplicates
+                        (append observed
+                                (loop for r below 4 collect (boundary-probe-cell 'w tp r))
+                                (loop repeat 44 collect (made-up-value tp state observed)))
+                        :test #'cell=)
+                       'simple-vector))
+         (final-pool (if (> (length pool) 64) (subseq pool 0 64) pool)))
+    (multiple-value-bind (vals work)
+        (term-column tm (make-space (length final-pool) :name :obs-word) (list (cons 'w final-pool)))
+      (kw-charge (+ work (length final-pool)))
+      (let ((tbl (make-hash-table :test 'equalp)))
+        (loop for v across vals
+              unless (status-p v) do
+                (let ((k (cell-label-key v)))
+                  (unless (or (gethash k tbl) (>= (hash-table-count tbl) 14))
+                    (setf (gethash k tbl) (hash-table-count tbl)))))
+        (when (>= (hash-table-count tbl) 2)
+          (let ((w (cond ((equal tp (seq-of :int)) (make-word :seq-term tm :seq-cells tbl))
+                         ((eq tp :int) (make-word :int-term tm :int-cells tbl))
+                         (t (make-word :by-type (list (list* tp tm tbl)))))))
+            (values w (cons tp final-pool) tbl)))))))
+
+(defun kw-index-observable-value-masks (vb obs-msgs)
+  "Map each :OBSERVABLE message's raw output values to merged VBUNDLE state bitmasks so explicit
+target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumeration."
+  (dolist (m obs-msgs)
+    (let* ((tp (getf (pmsg-tags m) :input-type))
+           (gk (and tp (kw-kind-idx vb tp)))
+           (tm (pmsg-term m)))
+      (when gk
+        (let* ((mg (svref (vb-merged-sizes vb) gk))
+               (pools (cdr (assoc tp (vb-full-pools vb) :test #'equal)))
+               (ht (make-hash-table :test 'equalp)))
+          (when (and pools (plusp (length pools)))
+            (multiple-value-bind (outs work)
+                (term-column tm (make-space (length pools) :name :obs-idx) (list (cons 'w pools)))
+              (kw-charge work)
+              (dotimes (i (length pools))
+                (let ((ov (svref outs i)))
+                  (unless (status-p ov)
+                    (multiple-value-bind (lab lcost) (kw-cell-label vb gk (svref pools i))
+                      (kw-charge lcost)
+                      (when (< lab mg)
+                        (let ((k (cell-label-key ov)))
+                          (setf (gethash k ht) (logior (gethash k ht 0) (ash 1 lab)))))))))))
+          (setf (getf (pmsg-tags m) :val-mask-ht) ht))))))
+
+(defun bb-active-vbundle (bb bank p)
+  "Universal :OBSERVABLE receiver: compile any dynamic :OBSERVABLE words on BB (merging with
+*VOCABULARY* when active) inside a metered :VERB-PROBE question frame, or return standard wake VB."
+  (let ((obs-msgs (bb-word-observables bb))
+        (std-on (and *use-wake* *vocabulary* *library*
+                     (null *label-mode*) (not (eq *defer-mode* :labels)))))
+    (cond
+      ((and obs-msgs
+            (or std-on
+                (some (lambda (m)
+                        (and (equal (getf (pmsg-tags m) :input-type) (problem-type p))
+                             (or *library* (null (pmsg-target m))
+                                 (not (problem-target p)))))
+                      obs-msgs)))
+       (when (and (null *library*) (not std-on) (problem-target p)
+                  (every #'pmsg-target obs-msgs))
+         ;; On pure 1-cell primitive banks (*LIBRARY* = NIL) where target is already exact, #x4
+         ;; holds: keep abduced :NOUN predictors without paying wake DP overhead on 1-cell ops.
+         (return-from bb-active-vbundle nil))
+       (let* ((okey (list (mapcar #'pmsg-id obs-msgs) *grammar* *library*))
+              (base-vb
+                (if (and (bb-vbundle bb) (equal okey (bb-vbundle-key bb)))
+                    (bb-vbundle bb)
+                    (bb-call-with-question
+                     bb :verb-probe (and *search* (search-ledger *search*))
+                     (lambda (qmsg)
+                       (declare (ignore qmsg))
+                       (let ((state (sb-ext:seed-random-state 20261226))
+                             (dwords '())
+                             (val-alist '())
+                             (extra-tps '()))
+                         (dolist (m obs-msgs)
+                           (multiple-value-bind (w pair) (kw-compile-one-observable-word m p state)
+                             (when w
+                               (push w dwords)
+                               (push pair val-alist)
+                               (pushnew (car pair) extra-tps :test #'equal))))
+                         (unless (assoc (seq-of :int) val-alist :test #'equal)
+                           (push (cons (seq-of :int)
+                                       (coerce (loop repeat 36 collect (made-up-value (seq-of :int) state))
+                                               'simple-vector))
+                                 val-alist))
+                         (unless (assoc :int val-alist :test #'equal)
+                           (push (cons :int
+                                       (coerce (append '(-3 -2 -1 0 1 2 3 4 5 6 7 8)
+                                                       (loop repeat 36 collect (made-up-value :int state)))
+                                               'simple-vector))
+                                 val-alist))
+                         (let* ((all-words (append (nreverse dwords)
+                                                   (and std-on (vocabulary-words *vocabulary*))))
+                                (vb (when all-words
+                                      (multiple-value-bind (built spent)
+                                          (build-vbundle all-words '() *library* val-alist nil
+                                                         extra-tps nil 48 64)
+                                        (kw-charge spent)
+                                        built))))
+                           (when (and (kw-nondegenerate-vbundle-p vb)
+                                      (some #'pmsg-target obs-msgs))
+                             (kw-index-observable-value-masks vb (remove-if-not #'pmsg-target obs-msgs)))
+                           (setf (bb-vbundle bb) vb
+                                 (bb-vbundle-key bb) okey)
+                           vb)))
+                     :space (and p (problem-space p)) :budget 48))))
+         (and (kw-nondegenerate-vbundle-p base-vb)
+              (kw-vbundle-for-bank base-vb bank 48))))
+      (std-on
+       (let* ((has-lib-op (some (lambda (op)
+                                  (and (library-op-p op) (not (kw-exploded-1d-landmark-op-p op p))))
+                                (fix-operators bank)))
+              (base-vb (and has-lib-op (vocabulary-vbundle *vocabulary*))))
+         (if base-vb (kw-vbundle-for-bank base-vb bank)))))))
+
+(defun kw-blackboard-target-masks (bb vb gk full-gk p n)
+  "Intersect explicit :OBSERVABLE target specifications on P's space into row target masks."
+  (let ((matches (loop for m in (bb-word-observables bb)
+                       when (and (pmsg-target m)
+                                 (or (null (pmsg-space m)) (eq (pmsg-space m) (problem-space p)))
+                                 (equal (getf (pmsg-tags m) :input-type) (problem-type p)))
+                         collect m)))
+    (when matches
+      (let ((mg (svref (vb-merged-sizes vb) gk))
+            (out (make-array n :initial-element full-gk)))
+        (dotimes (r n out)
+          (let ((acc full-gk))
+            (dolist (m matches)
+              (let ((sub (kw-observable-row-mask vb gk mg full-gk m r)))
+                (when (plusp (logand acc sub))
+                  (setf acc (logand acc sub)))))
+            (setf (svref out r) acc)))))))
+
 (defun kw-make-aim (vb p n)
   (let* ((goal (problem-type p)) (gk (kw-kind-idx vb goal))
          (full-gk (and gk (svref (vb-full-masks vb) gk)))
          (exact-p (and gk (not (and (eq goal :bool) (plusp (problem-depth p)) (> n 16)))))
          (has-target (and exact-p (problem-target p)))
+         (bb-masks (and gk exact-p *blackboard*
+                        (kw-blackboard-target-masks *blackboard* vb gk full-gk p n)))
+         (fib-masks (when (and gk (not has-target) exact-p)
+                      (kw-fiber-target-masks vb gk full-gk (problem-fiber p) n)))
          (tmasks (when (and gk (not has-target))
-                   (or (and exact-p (kw-fiber-target-masks vb gk full-gk (problem-fiber p) n))
-                       (make-array n :initial-element full-gk)))))
+                   (cond ((and bb-masks fib-masks)
+                          (map 'simple-vector
+                               (lambda (a b) (let ((m (logand a b))) (if (plusp m) m full-gk)))
+                               bb-masks fib-masks))
+                         (bb-masks bb-masks)
+                         (fib-masks fib-masks)
+                         (t (make-array n :initial-element full-gk))))))
     (make-kw-aim :problem p :goal-type goal :goal-kind gk
                  :target-labs (if has-target (make-array n :element-type '(unsigned-byte 16)
                                                            :initial-element +kw-uncomputed+))
@@ -1572,16 +1743,13 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
                  (problem-leaves p)))))
 
 (defun kw-attach-bank (shared p)
-  (unless (and *search* (or (problem-target p) (fiber-constrains-p (problem-fiber p)))
-               *use-wake* *vocabulary* *library*
-               (null *label-mode*) (not (eq *defer-mode* :labels)))
+  (unless (and *search*
+               (or (problem-target p)
+                   (fiber-constrains-p (problem-fiber p))
+                   (bb-word-observables *blackboard*)))
     (return-from kw-attach-bank nil))
   (let* ((bank (shared-bank shared))
-         (has-lib-op (some (lambda (op)
-                             (and (library-op-p op) (not (kw-exploded-1d-landmark-op-p op p))))
-                           (fix-operators bank)))
-         (base-vb (and has-lib-op (vocabulary-vbundle *vocabulary*)))
-         (vb (if base-vb (kw-vbundle-for-bank base-vb bank))))
+         (vb (bb-active-vbundle *blackboard* bank p)))
     (unless (and (kw-nondegenerate-vbundle-p vb) (kw-kind-idx vb (problem-type p)))
       (return-from kw-attach-bank nil))
     (let* ((n (space-n (bank-space bank)))

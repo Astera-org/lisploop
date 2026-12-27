@@ -90,7 +90,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                          (harvest-root-hora-stone root (search-problems *search*) nil))))
          (rem (- ceil (ledger-total ledger)))
          (rep (when (and stone (plusp rem))
-                (pushnew (getf stone :term) (problem-hora-tried root) :test #'eq)
+                (bb-mark-frame-tried! (ensure-blackboard root) (getf stone :term))
                 (attempt-live-hora-root-repair root (getf stone :term) rem ledger))))
     (when (and rep (satisfies-p root rep))
       (let ((gain (- (root-leaf-hora-baseline root)
@@ -165,7 +165,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                               1d0
                               (min 1d0 (/ (float dp 1d0) (float (* 2 ds) 1d0))))))
             ;; 1. Elastic Erlangen cross-sort relaxation PID (driven by real-time sort-deferral friction)
-            (when (and (not (search-cat-woken *search*))
+            (when (and (not (bb-stage-woken-p (ensure-blackboard root) :cat-sort))
                        (plusp (search-cat-put-off *search*))
                        (not (open-root-lifting-fit-p root)))
               (let* ((friction (/ (float dput 1d0) (float (max 1 (+ dput dact)) 1d0)))
@@ -175,7 +175,8 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
             ;; 2. Online Minton :L2 & guarded-library reserve relaxation PID
             (when (and (has-sleeping-library-reserve-p root)
                        (not (open-root-lifting-fit-p root))
-                       (or (search-cat-woken *search*) (zerop (search-cat-put-off *search*))))
+                       (or (bb-stage-woken-p (ensure-blackboard root) :cat-sort)
+                           (zerop (search-cat-put-off *search*))))
               (let ((u (pid-update lib-pid (- 0.35d0 novelty) -0.4d0 1.5d0)))
                 (when (or (and (>= frac 0.25d0) (>= u 0.30d0))
                           (>= frac 0.65d0))
@@ -466,7 +467,9 @@ length, or an index lying inside its sequence. A program that fails only there h
 (defun check-hold-back-rows (task rows search-work ledger notes)
   (let ((status :solved))
     (loop for held in rows for k from 0 do
-      (let* ((*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
+      (bb-reset-episode-stages! *blackboard*)
+      (let* ((*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                          :blackboard *blackboard*))
              (other (solve-rows task (remove held rows :test #'eq) (max 1000000 (* 4 search-work)))))
         (cond ((null other) (push (format nil "with row ~d held back, no program was found" k) notes))
               ((not (cell= (cdr held) (program-value other task held)))
@@ -524,7 +527,10 @@ length, or an index lying inside its sequence. A program that fails only there h
     (unless (and rival env) (return-from step-oracle-rival-query (values raw-program root rows t)))
     (let* ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) (task-params task)))
            (oleaves (mapcar (lambda (v val) (cons (term-head v) (vector val))) (task-params task) inputs))
-           (y (svref (run-experiment oracle (make-space 1 :name :oracle) oleaves :ledger ledger) 0)))
+           (y (svref (bb-ask-experiment *blackboard* oracle (make-space 1 :name :oracle) oleaves
+                                        :subkind :oracle :ledger ledger :persist t
+                                        :tags (list :rival rival))
+                     0)))
       (when (status-p y) (return-from step-oracle-rival-query (values raw-program root rows t)))
       (setf rows (append rows (list (cons inputs y))))
       (push (format nil "oracle: queried ~a -> ~a to separate ~a from ~a" inputs y raw-program rival)
@@ -532,7 +538,9 @@ length, or an index lying inside its sequence. A program that fails only there h
       (unless (cell= y (program-value raw-program task (cons inputs y)))
         (let ((rem (- budget (ledger-total ledger))) (saved (search-notes *search*)))
           (when (<= rem 0) (return-from step-oracle-rival-query (values nil root rows t)))
-          (setf *search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq))
+          (bb-reset-episode-stages! *blackboard*)
+          (setf *search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                            :blackboard *blackboard*)
                 (search-notes *search*) saved)
           (multiple-value-setq (raw-program root) (solve-rows task rows rem))))
       (values raw-program root rows nil))))
@@ -602,8 +610,15 @@ by log2(|Sigma|) and selecting up to 2 cross-row output-supported symbols for BA
                                          ((/= fa fb) (> fa fb))
                                          ((/= oa ob) (> oa ob))
                                          (t (< a b)))))))
-                 (kept (subseq ranked 0 (min 2 (length ranked)))))
-            (list pal cost (coerce kept 'simple-vector) esort)))))))
+                 (kept (subseq ranked 0 (min 2 (length ranked))))
+                 (active-vec (coerce kept 'simple-vector)))
+            (when *blackboard*
+              (setf (bb-esort *blackboard*) esort)
+              (bb-publish-observable *blackboard* :cat-sort :subkind :stage :bits 4d0)
+              (loop for c across active-vec
+                    do (bb-publish-noun *blackboard* (const c :int)
+                                        :subkind :cat :bits cost :tags '(:cat))))
+            (list pal cost active-vec esort)))))))
 
 (defun solve-task (task &key (budget 50000000) hold-back (check-rivals t) (probes 200) noisy
                              oracle (max-oracle-queries 4))
@@ -616,14 +631,14 @@ SOLVE-TASK reads already-consolidated :DATASET-LAWS / :DATASET-IO-LAWS from KERN
 present, and never mutates cross-task dataset state so cold and sharded searches remain 100%
 task-order invariant (§14.7)."
   (let* ((ledger (setf (kernel-last-ledger *kernel*) (make-ledger))) (rows (task-rows task)) (t0 (get-internal-real-time))
+         (*blackboard* (make-blackboard :depth (if *blackboard* (bb-depth *blackboard*) 0)))
+         (*active-question* *none*)
          (*categorical-const-cost* (task-erlangen-const-binding task rows))
-         (*l1-episode-cache* (make-l1-episode-cache))
-         (*task-problem-memo* (and (member *use-problem-memo* '(:task :frozen)) (make-hash-table :test 'eql)))
-         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)))
+         (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                      :blackboard *blackboard*))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))
          (*reserved-inputs* (mapcar #'term-head (task-params task)))
-         (*wake-extensions* (and *use-wake* *vocabulary* (make-hash-table :test 'equal)))
          (*active-sym-catalog* (maybe-active-sym-catalog))
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
          (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*)))
