@@ -25,6 +25,7 @@
 ;;;      gates/results/arc-agi-2-campaign/ immediately as each pass completes, plus task-level
 ;;;      resilient shard recovery (.trying sentinel + automatic shard retry) for ultra-deep passes.
 
+(require :sb-posix)
 (defparameter cl-user::*arc2-deep-script* *load-truename*)
 (load (merge-pathnames "common.lisp" (make-pathname :name nil :type nil :defaults *load-truename*)))
 (cl-user::v2-load-gate-file cl-user::*gates-directory* "ladder" '("stage0-laws" "prelude"))
@@ -289,7 +290,13 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
           (*solvers* '()))
       (load-store store-path))))
 
+(defvar *a2-base-kernel* nil
+  "Pristine Stage-0 kernel snapshot forked before each store load in persistent queue workers.")
+
 (defun a2-setup-worker-store (store-path)
+  (unless *a2-base-kernel*
+    (setf *a2-base-kernel* (fresh-kernel *kernel*)))
+  (setf *kernel* (fresh-kernel *a2-base-kernel*))
   (clear-reflection)
   (clear-dataset-instances *kernel*)
   (setf *solvers* (integer-solvers)
@@ -318,8 +325,8 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
                   do (push form acc)))))
     (nreverse acc)))
 
-(defun a2-run-one-worker-task (form idx budget capture-p out)
-  "Execute and flush a single task inside a worker shard, returning T."
+(defun a2-run-one-worker-task (form idx budget capture-p out &optional qtrack)
+  "Execute and flush a single task inside a worker, returning T."
   (reset-task-isolation)
   (let* ((task (read-task (getf form :name) (getf form :params)
                           (getf form :returns) (getf form :rows)
@@ -346,24 +353,24 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
                      0))
          (verd (a2-vkind (verdict outcome score (length held))))
          (exact-g (= gscore (length held)))
-         (ser-rec (and rec (a2-serialize-rec rec))))
-    (prin1 (list :idx idx
-                 :name (getf form :name)
-                 :family (getf form :family)
-                 :train-solved train-ok
-                 :verdict verd
-                 :exact-guess exact-g
-                 :hora-repaired (and prog (some (lambda (n) (search "Hora SUBSPACE" n))
-                                                (outcome-notes outcome))
-                                     t)
-                 :cells (outcome-work outcome)
-                 :seconds (outcome-seconds outcome)
-                 :size csz
-                 :base-size bsz
-                 :program (and prog (princ-to-string prog))
-                 :guess-program (and (not prog) exact-g guess (princ-to-string guess))
-                 :record ser-rec)
-           out)
+         (ser-rec (and rec (a2-serialize-rec rec)))
+         (row (list :idx idx
+                    :name (getf form :name)
+                    :family (getf form :family)
+                    :train-solved train-ok
+                    :verdict verd
+                    :exact-guess exact-g
+                    :hora-repaired (and prog (some (lambda (n) (search "Hora SUBSPACE" n))
+                                                   (outcome-notes outcome))
+                                        t)
+                    :cells (outcome-work outcome)
+                    :seconds (outcome-seconds outcome)
+                    :size csz
+                    :base-size bsz
+                    :program (and prog (princ-to-string prog))
+                    :guess-program (and (not prog) exact-g guess (princ-to-string guess))
+                    :record ser-rec)))
+    (prin1 (if qtrack (list* :qtrack qtrack row) row) out)
     (terpri out)
     (finish-output out))
   ;; Release all per-task banks and weak terms immediately before the next deep search starts.
@@ -371,67 +378,125 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
   (sb-ext:gc :full t)
   t)
 
-(defun a2-run-worker ()
-  (let* ((tasks-path (a2-opt "tasks"))
-         (out-path (a2-opt "out"))
-         (trying-path (concatenate 'string out-path ".trying"))
-         (store-path (a2-opt "store" ""))
-         (sym-p (string= (a2-opt "sym" "1") "1"))
-         (capture-p (string= (a2-opt "capture" "0") "1"))
-         (budget (a2-int "budget" 25000000))
-         (max-sz (a2-int "max-size" 13))
-         (max-cls (a2-int "max-classes" 5000000))
-         (every (a2-int "every" 1))
-         (fold-mod (a2-int "fold-mod" 0))
-         (fold-rem (a2-int "fold-rem" -1))
-         (shard-str (a2-opt "shard" "0/1"))
-         (slash (position #\/ shard-str))
-         (s-idx (parse-integer shard-str :end slash))
-         (s-cnt (parse-integer shard-str :start (1+ slash)))
-         (forms (read-forms tasks-path))
+(defun a2-run-queue-worker (queue-path claims-dir out-path trying-path sym-p budget max-sz max-cls)
+  "Dynamic work-stealing worker: atomically claims individual tasks via POSIX MKDIR across all pass
+tracks, keeping all 32 cores saturated until < 32 single tasks remain in the pass."
+  (let* ((items (coerce (read-forms queue-path) 'simple-vector))
+         (n-items (length items))
+         (forms-cache (make-hash-table :test 'equal))
          (prior-done (a2-read-safe-forms out-path))
-         (done-ht (make-hash-table :test 'eql))
-         (crashed-idx (and (probe-file trying-path)
-                           (ignore-errors
-                             (with-open-file (ts trying-path) (read ts nil nil)))))
+         (crashed-item (and (probe-file trying-path)
+                            (ignore-errors
+                              (with-open-file (ts trying-path) (read ts nil nil)))))
+         (cur-store :uninitialized)
          (*use-symmetry* sym-p)
          (*max-size* max-sz)
          (*max-classes* max-cls))
-    (dolist (pf prior-done)
-      (setf (gethash (getf pf :idx) done-ht) pf))
-    (when (integerp crashed-idx)
-      (ignore-errors (delete-file trying-path))
-      (let ((cform (and (< -1 crashed-idx (length forms)) (nth crashed-idx forms))))
-        (when (and cform (not (gethash crashed-idx done-ht)))
-          (format t "[WARN] Marking previously crashed task idx=~d (~s) as :UNSOLVED cutoff and continuing shard.~%"
-                  crashed-idx (getf cform :name))
-          (finish-output)
-          (setf (gethash crashed-idx done-ht)
-                (list :idx crashed-idx :name (getf cform :name) :family (getf cform :family)
-                      :train-solved nil :verdict :unsolved :exact-guess nil :hora-repaired nil
-                      :cells budget :seconds 0.0 :size nil :base-size nil
-                      :program nil :guess-program nil :record nil)))))
-    (a2-setup-worker-store store-path)
-    (sb-ext:gc :full t)
-    (with-open-file (out out-path :direction :output :if-exists :supersede)
-      (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil) (k -1))
-        ;; First replay any prior completed rows on shard retry so out-path stays clean.
-        (maphash (lambda (idx row)
-                   (declare (ignore idx))
-                   (prin1 row out) (terpri out))
-                 done-ht)
-        (finish-output out)
-        (loop for form in forms for idx from 0
-              for pos = (floor idx every)
-              when (zerop (mod idx every))
-              when (or (<= fold-mod 0) (= (mod pos fold-mod) fold-rem))
-                do (incf k)
-                   (when (and (= s-idx (mod k s-cnt))
-                              (not (gethash idx done-ht)))
-                     (with-open-file (ts trying-path :direction :output :if-exists :supersede)
-                       (prin1 idx ts) (terpri ts))
-                     (a2-run-one-worker-task form idx budget capture-p out)
-                     (ignore-errors (delete-file trying-path))))))))
+    (labels ((forms-vec (tpath)
+               (or (gethash tpath forms-cache)
+                   (setf (gethash tpath forms-cache)
+                         (coerce (read-forms tpath) 'simple-vector)))))
+      (when (and (integerp crashed-item) (< -1 crashed-item n-items))
+        (ignore-errors (delete-file trying-path))
+        (destructuring-bind (iid qtrack tpath idx spath cap-p) (svref items crashed-item)
+          (declare (ignore iid spath cap-p))
+          (let* ((fvec (forms-vec tpath))
+                 (cform (and (< -1 idx (length fvec)) (svref fvec idx))))
+            (when cform
+              (format t "[WARN] Marking previously crashed task item=~d idx=~d (~s) as :UNSOLVED cutoff and continuing worker.~%"
+                      crashed-item idx (getf cform :name))
+              (finish-output)
+              (push (list :qtrack qtrack :idx idx :name (getf cform :name) :family (getf cform :family)
+                          :train-solved nil :verdict :unsolved :exact-guess nil :hora-repaired nil
+                          :cells budget :seconds 0.0 :size nil :base-size nil
+                          :program nil :guess-program nil :record nil)
+                    prior-done)))))
+      (with-open-file (out out-path :direction :output :if-exists :supersede)
+        (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+          (dolist (row prior-done)
+            (prin1 row out) (terpri out))
+          (finish-output out)
+          (dotimes (item-id n-items)
+            (let ((cdir (format nil "~a/c~d" claims-dir item-id)))
+              (when (and (not (probe-file cdir))
+                         (ignore-errors (sb-posix:mkdir cdir #o755)))
+                (destructuring-bind (iid qtrack tpath idx spath cap-p) (svref items item-id)
+                  (declare (ignore iid))
+                  (unless (equal spath cur-store)
+                    (a2-setup-worker-store spath)
+                    (setf cur-store spath)
+                    (sb-ext:gc :full t))
+                  (let ((form (svref (forms-vec tpath) idx)))
+                    (with-open-file (ts trying-path :direction :output :if-exists :supersede)
+                      (prin1 item-id ts) (terpri ts))
+                    (a2-run-one-worker-task form idx budget cap-p out qtrack)
+                    (ignore-errors (delete-file trying-path))))))))))))
+
+(defun a2-run-worker ()
+  (let* ((queue-path (a2-opt "queue" ""))
+         (claims-dir (a2-opt "claims" ""))
+         (out-path (a2-opt "out"))
+         (trying-path (concatenate 'string out-path ".trying"))
+         (sym-p (string= (a2-opt "sym" "1") "1"))
+         (budget (a2-int "budget" 25000000))
+         (max-sz (a2-int "max-size" 13))
+         (max-cls (a2-int "max-classes" 5000000)))
+    (when (plusp (length queue-path))
+      (return-from a2-run-worker
+        (a2-run-queue-worker queue-path claims-dir out-path trying-path sym-p budget max-sz max-cls)))
+    (let* ((tasks-path (a2-opt "tasks"))
+           (store-path (a2-opt "store" ""))
+           (capture-p (string= (a2-opt "capture" "0") "1"))
+           (every (a2-int "every" 1))
+           (fold-mod (a2-int "fold-mod" 0))
+           (fold-rem (a2-int "fold-rem" -1))
+           (shard-str (a2-opt "shard" "0/1"))
+           (slash (position #\/ shard-str))
+           (s-idx (parse-integer shard-str :end slash))
+           (s-cnt (parse-integer shard-str :start (1+ slash)))
+           (forms (read-forms tasks-path))
+           (prior-done (a2-read-safe-forms out-path))
+           (done-ht (make-hash-table :test 'eql))
+           (crashed-idx (and (probe-file trying-path)
+                             (ignore-errors
+                               (with-open-file (ts trying-path) (read ts nil nil)))))
+           (*use-symmetry* sym-p)
+           (*max-size* max-sz)
+           (*max-classes* max-cls))
+      (dolist (pf prior-done)
+        (setf (gethash (getf pf :idx) done-ht) pf))
+      (when (integerp crashed-idx)
+        (ignore-errors (delete-file trying-path))
+        (let ((cform (and (< -1 crashed-idx (length forms)) (nth crashed-idx forms))))
+          (when (and cform (not (gethash crashed-idx done-ht)))
+            (format t "[WARN] Marking previously crashed task idx=~d (~s) as :UNSOLVED cutoff and continuing shard.~%"
+                    crashed-idx (getf cform :name))
+            (finish-output)
+            (setf (gethash crashed-idx done-ht)
+                  (list :idx crashed-idx :name (getf cform :name) :family (getf cform :family)
+                        :train-solved nil :verdict :unsolved :exact-guess nil :hora-repaired nil
+                        :cells budget :seconds 0.0 :size nil :base-size nil
+                        :program nil :guess-program nil :record nil)))))
+      (a2-setup-worker-store store-path)
+      (sb-ext:gc :full t)
+      (with-open-file (out out-path :direction :output :if-exists :supersede)
+        (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil) (k -1))
+          (maphash (lambda (idx row)
+                     (declare (ignore idx))
+                     (prin1 row out) (terpri out))
+                   done-ht)
+          (finish-output out)
+          (loop for form in forms for idx from 0
+                for pos = (floor idx every)
+                when (zerop (mod idx every))
+                when (or (<= fold-mod 0) (= (mod pos fold-mod) fold-rem))
+                  do (incf k)
+                     (when (and (= s-idx (mod k s-cnt))
+                                (not (gethash idx done-ht)))
+                       (with-open-file (ts trying-path :direction :output :if-exists :supersede)
+                         (prin1 idx ts) (terpri ts))
+                       (a2-run-one-worker-task form idx budget capture-p out)
+                       (ignore-errors (delete-file trying-path)))))))))
 
 (defun a2-run-batch (specs max-jobs &key (dynamic-space-size 14000) (max-retries 3))
   "Execute worker SPECS across up to MAX-JOBS concurrent 14GB-ceiling SBCL workers, automatically
@@ -500,15 +565,50 @@ retrying any crashed worker shard (skipping its offending task via .trying) with
                     (when running (sleep 0.03)))
         (terminate-all)))))
 
-(defun a2-make-specs (label shards workdir extra-args)
-  (loop for s below shards
-        collect (list (format nil "~a/~a-p~d.sexp" workdir label s)
-                      (format nil "~a/~a-p~d.log" workdir label s)
-                      (cons (format nil "shard=~d/~d" s shards) extra-args))))
-
-(defun a2-read-specs (specs)
-  (sort (loop for (part) in specs append (a2-read-safe-forms part))
-        #'< :key (lambda (r) (getf r :idx))))
+(defun a2-run-dynamic-pass (pass workdir jobs every budget max-sz max-cls track-defs)
+  "Build a flat dynamic work-stealing queue across TRACK-DEFS = ((QTRACK TASKS-PATH N-RAW FOLD-MOD FOLD-REM STORE CAPTURE-P) ...),
+execute across JOBS persistent workers, clean up temp queue/claim files, and return track->rows alist."
+  (let* ((queue-path (format nil "~a/p~d-queue.sexp" workdir pass))
+         (claims-dir (format nil "~a/p~d-claims" workdir pass))
+         (n-items 0))
+    (ignore-errors (sb-ext:delete-directory (concatenate 'string claims-dir "/") :recursive t))
+    (ensure-directories-exist (concatenate 'string claims-dir "/"))
+    (with-open-file (qout queue-path :direction :output :if-exists :supersede)
+      (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
+        (dolist (td track-defs)
+          (destructuring-bind (qtrack tpath n-raw fold-mod fold-rem spath cap-p) td
+            (dotimes (idx n-raw)
+              (when (zerop (mod idx every))
+                (let ((pos (floor idx every)))
+                  (when (or (<= fold-mod 0) (= (mod pos fold-mod) fold-rem))
+                    (prin1 (list n-items qtrack tpath idx (or spath "") cap-p) qout)
+                    (terpri qout)
+                    (incf n-items)))))))))
+    (let* ((n-workers (max 1 (min jobs n-items)))
+           (w-args (list (format nil "queue=~a" queue-path)
+                         (format nil "claims=~a" claims-dir)
+                         (format nil "budget=~d" budget)
+                         (format nil "max-size=~d" max-sz)
+                         (format nil "max-classes=~d" max-cls)
+                         "sym=1"))
+           (w-specs (loop for w below n-workers
+                          collect (list (format nil "~a/p~d-w~d.sexp" workdir pass w)
+                                        (format nil "~a/p~d-w~d.log" workdir pass w)
+                                        w-args)))
+           (by-track (make-hash-table :test 'equal)))
+      (a2-run-batch w-specs n-workers)
+      (dolist (sp w-specs)
+        (dolist (row (a2-read-safe-forms (first sp)))
+          (let ((qt (getf row :qtrack))
+                (clean (loop for (k v) on row by #'cddr unless (eq k :qtrack) append (list k v))))
+            (push clean (gethash qt by-track))))
+        (ignore-errors (delete-file (first sp)))
+        (ignore-errors (delete-file (second sp))))
+      (ignore-errors (delete-file queue-path))
+      (ignore-errors (sb-ext:delete-directory (concatenate 'string claims-dir "/") :recursive t))
+      (loop for td in track-defs
+            for qt = (first td)
+            collect (cons qt (sort (gethash qt by-track) #'< :key (lambda (r) (getf r :idx))))))))
 
 (defun a2-save-pass-row-summaries (campaign-dir pass track-alist)
   "Persist compact per-task summary rows (without :RECORD bloat) for every track on PASS."
@@ -725,261 +825,188 @@ streaming 2-level early comparison evaluates 400M-850M+ candidate cells in O(1) 
                           (when (< max-b-for-rem b)
                             (setf b (max budget0 max-b-for-rem)))))
                       (let ((pt0 (get-internal-real-time))
-                            (shards-half (max 4 (min (* 2 jobs) (max 4 (floor n-train 8)))))
-                            (shards-eval (max 4 (min jobs n-eval))))
+                            (n-raw-train (length train-forms))
+                            (n-raw-eval (length eval-forms)))
                         (format t "~%>>> [PASS ~d] Starting: budget=~:d cells/task | *max-size*=~d | *max-classes*=~:d | run-elapsed=~,1fs <<<~%"
                                 pass b msz mcls (seconds-since t0))
                         (finish-output)
                         (cond
                           ;; ==================== PASS 0 (COLD BOOTSTRAP) ====================
                           ((zerop pass)
-                           (let* ((tr0-specs (a2-make-specs "p0-tr-f0" shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=0"
-                                                                  "sym=1" "capture=1")))
-                                  (tr1-specs (a2-make-specs "p0-tr-f1" shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=1"
-                                                                  "sym=1" "capture=1")))
-                                  (ev-specs  (a2-make-specs "p0-eval" shards-eval workdir
-                                                            (list (format nil "tasks=~a" eval-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "sym=1" "capture=1"))))
-                             (a2-run-batch (append tr0-specs tr1-specs ev-specs) jobs)
-                             (let* ((r-tr0 (a2-read-specs tr0-specs))
-                                    (r-tr1 (a2-read-specs tr1-specs))
-                                    (r-tr  (sort (append (copy-list r-tr0) (copy-list r-tr1))
-                                                 #'< :key (lambda (r) (getf r :idx))))
-                                    (r-ev  (a2-read-specs ev-specs))
-                                    (dt    (seconds-since pt0)))
-                               (a2-save-pass-row-summaries campaign-dir 0
-                                                           (list (cons "eval-official-120" r-ev)
-                                                                 (cons "train-2fold-xfer" r-tr)))
-                               (a2-record-sound-hits cumul-eval-sound r-ev 0 "eval-cold")
-                               (a2-record-sound-hits cumul-train-xfer-sound r-tr 0 "train-cold")
-                               (a2-record-sound-hits cumul-train-cohort-sound r-tr 0 "train-cold")
-                               (push (list "eval-official-120" 0 b msz r-ev 0 dt) history)
-                               (push (list "train-2fold-xfer"  0 b msz r-tr 0 dt) history)
-                               (format t "  [Pass 0 Done in ~,1fs] Eval-120: ~d/~d sound (~d ex-guess) | Train-1000: ~d/~d sound (~d ex-guess, ~d :rows-solved)~%"
-                                       dt
-                                       (getf (a2-summarize-rows r-ev) :sound) (length r-ev)
-                                       (getf (a2-summarize-rows r-ev) :exact-guess)
-                                       (getf (a2-summarize-rows r-tr) :sound) (length r-tr)
-                                       (getf (a2-summarize-rows r-tr) :exact-guess)
-                                       (getf (a2-summarize-rows r-tr) :train-solved))
-                               (finish-output)
-                               (when (and (<= scale-opt 0d0) (> max-passes 2) (> deadline-s 600d0))
-                                 (let* ((p0-cells (+ (getf (a2-summarize-rows r-tr) :cells)
-                                                     (getf (a2-summarize-rows r-ev) :cells)))
-                                        (cps (max 50000000d0 (/ (float (max 1 p0-cells) 1d0) (max 1d0 dt))))
-                                        (rem-budget-cells (* 0.84d0 (- deadline-s (seconds-since t0)) cps))
-                                        (mult-sum (loop for q from 1 below max-passes
-                                                        sum (nth-value 0 (a2-pass-schedule q 1 1.0d0))))
-                                        (planned-cells (* budget0 mult-sum (+ (* 2 n-train) (* 2 n-eval)))))
-                                   (when (plusp planned-cells)
-                                     (setf scale (max 0.5d0 (min 3.5d0 (/ rem-budget-cells planned-cells))))
-                                     (format t "  [Auto-Calibration] Measured throughput: ~,1fM cells/s across ~d workers -> depth scale=~,2fx~%"
-                                             (/ cps 1d6) jobs scale))))
-                               (let ((m-f0 (a2-merge-rows-with-archive r-tr0 arch-f0))
-                                     (m-f1 (a2-merge-rows-with-archive r-tr1 arch-f1))
-                                     (m-ev (a2-merge-rows-with-archive r-ev  arch-ev))
-                                     (s0-path (format nil "~a/pass-1-fold0.store.sexp" campaign-dir))
-                                     (s1-path (format nil "~a/pass-1-fold1.store.sexp" campaign-dir))
-                                     (sf-path (format nil "~a/pass-1-full.store.sexp" campaign-dir))
-                                     (se-path (format nil "~a/pass-1-eval-adapt.store.sexp" campaign-dir)))
-                                 (multiple-value-bind (lc0 e0 up0 nl0)
-                                     (a2-consolidate m-f0 forms-by-key s0-path :hora-budget hbud :max-hora mhora)
-                                   (declare (ignore e0))
-                                   (multiple-value-bind (lc1 e1 up1 nl1)
-                                       (a2-consolidate m-f1 forms-by-key s1-path :hora-budget hbud :max-hora mhora)
-                                     (declare (ignore e1))
-                                     (multiple-value-bind (lcf ef upf nlf)
-                                         (a2-consolidate (append m-f0 m-f1) forms-by-key sf-path
-                                                         :hora-budget hbud :max-hora (* 2 mhora))
-                                       (multiple-value-bind (lce ee upe nle)
-                                           (a2-consolidate (append (remove-if-not (lambda (r) (getf r :train-solved))
-                                                                                  (append m-f0 m-f1))
-                                                                   m-ev)
-                                                           forms-by-key se-path
-                                                           :prior-store-path sf-path
-                                                           :hora-budget hbud :max-hora mhora)
-                                         (declare (ignore ee upe nle))
-                                         (incf cumul-lcells (+ lc0 lc1 lcf lce))
-                                         (setf store-f0 s0-path
-                                               store-f1 s1-path
-                                               store-full sf-path
-                                               store-eval-adapt se-path
-                                               latest-entries ef)
-                                         (format t "  [Consolidation 0->1] Full-1000: ~d entries (~d HOFs, ~d :L3/~d :L2), ~d X5 Hora upgrades, ~d X6 laws | Fold0/1 Hora: ~d/~d (~d/~d laws)~%"
-                                                 (length ef) (count :hof ef :key #'entry-origin)
-                                                 (count :l3 ef :key #'entry-tier) (count :l2 ef :key #'entry-tier)
-                                                 (length upf) nlf (length up0) (length up1) nl0 nl1)))))
-                                 (a2-write-checkpoint report-path campaign-dir 0 prior-table-lines history
-                                                      (length r-ev) (length r-tr)
-                                                      cumul-eval-sound cumul-train-xfer-sound
-                                                      cumul-train-cohort-sound latest-entries t0 prior-elapsed-s)
-                                 (dolist (sp (append tr0-specs tr1-specs ev-specs))
-                                   (ignore-errors (delete-file (first sp)))
-                                   (ignore-errors (delete-file (second sp))))))))
+                           (let* ((by-tr (a2-run-dynamic-pass
+                                          0 workdir jobs every b msz mcls
+                                          (list (list "p0-eval"  eval-path  n-raw-eval  0 -1 "" t)
+                                                (list "p0-tr-f0" train-path n-raw-train 2  0 "" t)
+                                                (list "p0-tr-f1" train-path n-raw-train 2  1 "" t))))
+                                  (r-ev  (cdr (assoc "p0-eval"  by-tr :test #'string=)))
+                                  (r-tr0 (cdr (assoc "p0-tr-f0" by-tr :test #'string=)))
+                                  (r-tr1 (cdr (assoc "p0-tr-f1" by-tr :test #'string=)))
+                                  (r-tr  (sort (append (copy-list r-tr0) (copy-list r-tr1))
+                                               #'< :key (lambda (r) (getf r :idx))))
+                                  (dt    (seconds-since pt0)))
+                             (a2-save-pass-row-summaries campaign-dir 0
+                                                         (list (cons "eval-official-120" r-ev)
+                                                               (cons "train-2fold-xfer" r-tr)))
+                             (a2-record-sound-hits cumul-eval-sound r-ev 0 "eval-cold")
+                             (a2-record-sound-hits cumul-train-xfer-sound r-tr 0 "train-cold")
+                             (a2-record-sound-hits cumul-train-cohort-sound r-tr 0 "train-cold")
+                             (push (list "eval-official-120" 0 b msz r-ev 0 dt) history)
+                             (push (list "train-2fold-xfer"  0 b msz r-tr 0 dt) history)
+                             (format t "  [Pass 0 Done in ~,1fs] Eval-120: ~d/~d sound (~d ex-guess) | Train-1000: ~d/~d sound (~d ex-guess, ~d :rows-solved)~%"
+                                     dt
+                                     (getf (a2-summarize-rows r-ev) :sound) (length r-ev)
+                                     (getf (a2-summarize-rows r-ev) :exact-guess)
+                                     (getf (a2-summarize-rows r-tr) :sound) (length r-tr)
+                                     (getf (a2-summarize-rows r-tr) :exact-guess)
+                                     (getf (a2-summarize-rows r-tr) :train-solved))
+                             (finish-output)
+                             (when (and (<= scale-opt 0d0) (> max-passes 2) (> deadline-s 600d0))
+                               (let* ((p0-cells (+ (getf (a2-summarize-rows r-tr) :cells)
+                                                   (getf (a2-summarize-rows r-ev) :cells)))
+                                      (cps (max 50000000d0 (/ (float (max 1 p0-cells) 1d0) (max 1d0 dt))))
+                                      (rem-budget-cells (* 0.84d0 (- deadline-s (seconds-since t0)) cps))
+                                      (mult-sum (loop for q from 1 below max-passes
+                                                      sum (nth-value 0 (a2-pass-schedule q 1 1.0d0))))
+                                      (planned-cells (* budget0 mult-sum (+ (* 2 n-train) (* 2 n-eval)))))
+                                 (when (plusp planned-cells)
+                                   (setf scale (max 0.5d0 (min 3.5d0 (/ rem-budget-cells planned-cells))))
+                                   (format t "  [Auto-Calibration] Measured throughput: ~,1fM cells/s across ~d workers -> depth scale=~,2fx~%"
+                                           (/ cps 1d6) jobs scale))))
+                             (let ((m-f0 (a2-merge-rows-with-archive r-tr0 arch-f0))
+                                   (m-f1 (a2-merge-rows-with-archive r-tr1 arch-f1))
+                                   (m-ev (a2-merge-rows-with-archive r-ev  arch-ev))
+                                   (s0-path (format nil "~a/pass-1-fold0.store.sexp" campaign-dir))
+                                   (s1-path (format nil "~a/pass-1-fold1.store.sexp" campaign-dir))
+                                   (sf-path (format nil "~a/pass-1-full.store.sexp" campaign-dir))
+                                   (se-path (format nil "~a/pass-1-eval-adapt.store.sexp" campaign-dir)))
+                               (multiple-value-bind (lc0 e0 up0 nl0)
+                                   (a2-consolidate m-f0 forms-by-key s0-path :hora-budget hbud :max-hora mhora)
+                                 (declare (ignore e0))
+                                 (multiple-value-bind (lc1 e1 up1 nl1)
+                                     (a2-consolidate m-f1 forms-by-key s1-path :hora-budget hbud :max-hora mhora)
+                                   (declare (ignore e1))
+                                   (multiple-value-bind (lcf ef upf nlf)
+                                       (a2-consolidate (append m-f0 m-f1) forms-by-key sf-path
+                                                       :hora-budget hbud :max-hora (* 2 mhora))
+                                     (multiple-value-bind (lce ee upe nle)
+                                         (a2-consolidate (append (remove-if-not (lambda (r) (getf r :train-solved))
+                                                                                (append m-f0 m-f1))
+                                                                 m-ev)
+                                                         forms-by-key se-path
+                                                         :prior-store-path sf-path
+                                                         :hora-budget hbud :max-hora mhora)
+                                       (declare (ignore ee upe nle))
+                                       (incf cumul-lcells (+ lc0 lc1 lcf lce))
+                                       (setf store-f0 s0-path
+                                             store-f1 s1-path
+                                             store-full sf-path
+                                             store-eval-adapt se-path
+                                             latest-entries ef)
+                                       (format t "  [Consolidation 0->1] Full-1000: ~d entries (~d HOFs, ~d :L3/~d :L2), ~d X5 Hora upgrades, ~d X6 laws | Fold0/1 Hora: ~d/~d (~d/~d laws)~%"
+                                               (length ef) (count :hof ef :key #'entry-origin)
+                                               (count :l3 ef :key #'entry-tier) (count :l2 ef :key #'entry-tier)
+                                               (length upf) nlf (length up0) (length up1) nl0 nl1)))))
+                               (a2-write-checkpoint report-path campaign-dir 0 prior-table-lines history
+                                                    (length r-ev) (length r-tr)
+                                                    cumul-eval-sound cumul-train-xfer-sound
+                                                    cumul-train-cohort-sound latest-entries t0 prior-elapsed-s))))
 
                           ;; ==================== PASSES 1 .. P-1 (WARM ESCALATING DEPTH) ====================
                           (t
-                           (let* (;; 1. Strict 2-fold out-of-task Xfer on D_train: odd under S_0, even under S_1
-                                  (xf1-specs (a2-make-specs (format nil "p~d-xf-f1" pass) shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=1"
-                                                                  (format nil "store=~a" store-f0)
-                                                                  "sym=1" "capture=0")))
-                                  (xf0-specs (a2-make-specs (format nil "p~d-xf-f0" pass) shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=0"
-                                                                  (format nil "store=~a" store-f1)
-                                                                  "sym=1" "capture=0")))
-                                  ;; 2. Independent trajectory advance: even under S_0, odd under S_1 (captures :ROWS records!)
-                                  (tr0-specs (a2-make-specs (format nil "p~d-tr-f0" pass) shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=0"
-                                                                  (format nil "store=~a" store-f0)
-                                                                  "sym=1" "capture=1")))
-                                  (tr1-specs (a2-make-specs (format nil "p~d-tr-f1" pass) shards-half workdir
-                                                            (list (format nil "tasks=~a" train-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  "fold-mod=2" "fold-rem=1"
-                                                                  (format nil "store=~a" store-f1)
-                                                                  "sym=1" "capture=1")))
-                                  ;; 3. Official 120-task ARC-AGI-2 Eval: strict transfer from Full-1000 D_train store
-                                  (evx-specs (a2-make-specs (format nil "p~d-ev-xfer" pass) shards-eval workdir
-                                                            (list (format nil "tasks=~a" eval-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  (format nil "store=~a" store-full)
-                                                                  "sym=1" "capture=0")))
-                                  ;; 4. Official 120-task ARC-AGI-2 Eval: cohort-adapted (D_train + D_eval :ROWS only, 0 :HELD-OUT!)
-                                  (eva-specs (a2-make-specs (format nil "p~d-ev-adapt" pass) shards-eval workdir
-                                                            (list (format nil "tasks=~a" eval-path)
-                                                                  (format nil "every=~d" every)
-                                                                  (format nil "budget=~d" b)
-                                                                  (format nil "max-size=~d" msz)
-                                                                  (format nil "max-classes=~d" mcls)
-                                                                  (format nil "store=~a" store-eval-adapt)
-                                                                  "sym=1" "capture=1"))))
-                             ;; Execute all 6 shard groups together in one unified 32-worker pool for 100% CPU saturation!
-                             (a2-run-batch (append evx-specs eva-specs xf0-specs xf1-specs tr0-specs tr1-specs) jobs)
-                             (let* ((r-evx (a2-read-specs evx-specs))
-                                    (r-eva (a2-read-specs eva-specs))
-                                    (r-xf  (sort (append (a2-read-specs xf0-specs) (a2-read-specs xf1-specs))
-                                                 #'< :key (lambda (r) (getf r :idx))))
-                                    (r-tr0 (a2-read-specs tr0-specs))
-                                    (r-tr1 (a2-read-specs tr1-specs))
-                                    (r-trc (sort (append (copy-list r-tr0) (copy-list r-tr1))
-                                                 #'< :key (lambda (r) (getf r :idx))))
-                                    (dt    (seconds-since pt0))
-                                    (new-evx (a2-record-sound-hits cumul-eval-sound r-evx pass "eval-xfer"))
-                                    (new-eva (a2-record-sound-hits cumul-eval-sound r-eva pass "eval-adapt"))
-                                    (new-xf  (a2-record-sound-hits cumul-train-xfer-sound r-xf pass "train-2fold"))
-                                    (new-trc (a2-record-sound-hits cumul-train-cohort-sound r-trc pass "train-cohort")))
-                               (a2-save-pass-row-summaries campaign-dir pass
-                                                           (list (cons "eval-official-xfer" r-evx)
-                                                                 (cons "eval-official-adapt" r-eva)
-                                                                 (cons "train-2fold-xfer" r-xf)
-                                                                 (cons "train-cohort-1000" r-trc)))
-                               (push (list "eval-official-xfer"  pass b msz r-evx cumul-lcells dt) history)
-                               (push (list "eval-official-adapt" pass b msz r-eva cumul-lcells dt) history)
-                               (push (list "train-2fold-xfer"    pass b msz r-xf  cumul-lcells dt) history)
-                               (push (list "train-cohort-1000"   pass b msz r-trc cumul-lcells dt) history)
-                               (format t "  [Pass ~d Done in ~,1fs] Eval-Xfer: ~d/~d (+~d new) | Eval-Adapt: ~d/~d (+~d new) | Train-2Fold: ~d/~d (+~d new) | Train-Cohort: ~d/~d (+~d new)~%"
-                                       pass dt
-                                       (getf (a2-summarize-rows r-evx) :sound) (length r-evx) (length new-evx)
-                                       (getf (a2-summarize-rows r-eva) :sound) (length r-eva) (length new-eva)
-                                       (getf (a2-summarize-rows r-xf)  :sound) (length r-xf)  (length new-xf)
-                                       (getf (a2-summarize-rows r-trc) :sound) (length r-trc) (length new-trc))
-                               (dolist (g (append new-evx new-eva))
-                                 (format t "    NEW EVAL-120 SOUND [P~d ~a]: ~16a (base=~d nodes, ~:d cells): ~a~%"
-                                         pass (getf g :track) (getf g :name) (getf g :base-size)
-                                         (getf g :cells) (getf g :program)))
-                               (dolist (g new-xf)
-                                 (format t "    NEW TRAIN-XFER SOUND [P~d]: ~16a (base=~d nodes, ~:d cells): ~a~%"
-                                         pass (getf g :name) (getf g :base-size)
-                                         (getf g :cells) (getf g :program)))
-                               (finish-output)
-                               ;; Consolidate next pass stores unless this was the final pass
-                               (when (< (1+ pass) max-passes)
-                                 (let ((np (1+ pass))
-                                       (m-f0 (a2-merge-rows-with-archive r-tr0 arch-f0))
-                                       (m-f1 (a2-merge-rows-with-archive r-tr1 arch-f1))
-                                       (m-ev (a2-merge-rows-with-archive r-eva arch-ev)))
-                                   (let ((s0-path (format nil "~a/pass-~d-fold0.store.sexp" campaign-dir np))
-                                         (s1-path (format nil "~a/pass-~d-fold1.store.sexp" campaign-dir np))
-                                         (sf-path (format nil "~a/pass-~d-full.store.sexp" campaign-dir np))
-                                         (se-path (format nil "~a/pass-~d-eval-adapt.store.sexp" campaign-dir np)))
-                                     (multiple-value-bind (lc0 e0 up0)
-                                         (a2-consolidate m-f0 forms-by-key s0-path
-                                                         :prior-store-path store-f0
+                           ;; Group tracks sharing a store adjacently so dynamic workers load each store at most once!
+                           (let* ((by-tr (a2-run-dynamic-pass
+                                          pass workdir jobs every b msz mcls
+                                          (list (list "evx" eval-path  n-raw-eval  0 -1 store-full       nil)
+                                                (list "eva" eval-path  n-raw-eval  0 -1 store-eval-adapt t)
+                                                (list "xf1" train-path n-raw-train 2  1 store-f0         nil)
+                                                (list "tr0" train-path n-raw-train 2  0 store-f0         t)
+                                                (list "xf0" train-path n-raw-train 2  0 store-f1         nil)
+                                                (list "tr1" train-path n-raw-train 2  1 store-f1         t))))
+                                  (r-evx (cdr (assoc "evx" by-tr :test #'string=)))
+                                  (r-eva (cdr (assoc "eva" by-tr :test #'string=)))
+                                  (r-xf0 (cdr (assoc "xf0" by-tr :test #'string=)))
+                                  (r-xf1 (cdr (assoc "xf1" by-tr :test #'string=)))
+                                  (r-xf  (sort (append (copy-list r-xf0) (copy-list r-xf1))
+                                               #'< :key (lambda (r) (getf r :idx))))
+                                  (r-tr0 (cdr (assoc "tr0" by-tr :test #'string=)))
+                                  (r-tr1 (cdr (assoc "tr1" by-tr :test #'string=)))
+                                  (r-trc (sort (append (copy-list r-tr0) (copy-list r-tr1))
+                                               #'< :key (lambda (r) (getf r :idx))))
+                                  (dt    (seconds-since pt0))
+                                  (new-evx (a2-record-sound-hits cumul-eval-sound r-evx pass "eval-xfer"))
+                                  (new-eva (a2-record-sound-hits cumul-eval-sound r-eva pass "eval-adapt"))
+                                  (new-xf  (a2-record-sound-hits cumul-train-xfer-sound r-xf pass "train-2fold"))
+                                  (new-trc (a2-record-sound-hits cumul-train-cohort-sound r-trc pass "train-cohort")))
+                             (a2-save-pass-row-summaries campaign-dir pass
+                                                         (list (cons "eval-official-xfer" r-evx)
+                                                               (cons "eval-official-adapt" r-eva)
+                                                               (cons "train-2fold-xfer" r-xf)
+                                                               (cons "train-cohort-1000" r-trc)))
+                             (push (list "eval-official-xfer"  pass b msz r-evx cumul-lcells dt) history)
+                             (push (list "eval-official-adapt" pass b msz r-eva cumul-lcells dt) history)
+                             (push (list "train-2fold-xfer"    pass b msz r-xf  cumul-lcells dt) history)
+                             (push (list "train-cohort-1000"   pass b msz r-trc cumul-lcells dt) history)
+                             (format t "  [Pass ~d Done in ~,1fs] Eval-Xfer: ~d/~d (+~d new) | Eval-Adapt: ~d/~d (+~d new) | Train-2Fold: ~d/~d (+~d new) | Train-Cohort: ~d/~d (+~d new)~%"
+                                     pass dt
+                                     (getf (a2-summarize-rows r-evx) :sound) (length r-evx) (length new-evx)
+                                     (getf (a2-summarize-rows r-eva) :sound) (length r-eva) (length new-eva)
+                                     (getf (a2-summarize-rows r-xf)  :sound) (length r-xf)  (length new-xf)
+                                     (getf (a2-summarize-rows r-trc) :sound) (length r-trc) (length new-trc))
+                             (dolist (g (append new-evx new-eva))
+                               (format t "    NEW EVAL-120 SOUND [P~d ~a]: ~16a (base=~d nodes, ~:d cells): ~a~%"
+                                       pass (getf g :track) (getf g :name) (getf g :base-size)
+                                       (getf g :cells) (getf g :program)))
+                             (dolist (g new-xf)
+                               (format t "    NEW TRAIN-XFER SOUND [P~d]: ~16a (base=~d nodes, ~:d cells): ~a~%"
+                                       pass (getf g :name) (getf g :base-size)
+                                       (getf g :cells) (getf g :program)))
+                             (finish-output)
+                             ;; Consolidate next pass stores unless this was the final pass
+                             (when (< (1+ pass) max-passes)
+                               (let ((np (1+ pass))
+                                     (m-f0 (a2-merge-rows-with-archive r-tr0 arch-f0))
+                                     (m-f1 (a2-merge-rows-with-archive r-tr1 arch-f1))
+                                     (m-ev (a2-merge-rows-with-archive r-eva arch-ev)))
+                                 (let ((s0-path (format nil "~a/pass-~d-fold0.store.sexp" campaign-dir np))
+                                       (s1-path (format nil "~a/pass-~d-fold1.store.sexp" campaign-dir np))
+                                       (sf-path (format nil "~a/pass-~d-full.store.sexp" campaign-dir np))
+                                       (se-path (format nil "~a/pass-~d-eval-adapt.store.sexp" campaign-dir np)))
+                                   (multiple-value-bind (lc0 e0 up0)
+                                       (a2-consolidate m-f0 forms-by-key s0-path
+                                                       :prior-store-path store-f0
+                                                       :hora-budget hbud :max-hora mhora)
+                                     (declare (ignore e0))
+                                     (multiple-value-bind (lc1 e1 up1)
+                                         (a2-consolidate m-f1 forms-by-key s1-path
+                                                         :prior-store-path store-f1
                                                          :hora-budget hbud :max-hora mhora)
-                                       (declare (ignore e0))
-                                       (multiple-value-bind (lc1 e1 up1)
-                                           (a2-consolidate m-f1 forms-by-key s1-path
-                                                           :prior-store-path store-f1
-                                                           :hora-budget hbud :max-hora mhora)
-                                         (declare (ignore e1))
-                                         (multiple-value-bind (lcf ef upf nlf)
-                                             (a2-consolidate (append m-f0 m-f1) forms-by-key sf-path
-                                                             :prior-store-path store-full
-                                                             :hora-budget hbud :max-hora (* 2 mhora))
-                                           (multiple-value-bind (lce)
-                                               (a2-consolidate (append (remove-if-not (lambda (r) (getf r :train-solved))
-                                                                                      (append m-f0 m-f1))
-                                                                       m-ev)
-                                                               forms-by-key se-path
-                                                               :prior-store-path sf-path
-                                                               :hora-budget hbud :max-hora mhora)
-                                             (incf cumul-lcells (+ lc0 lc1 lcf lce))
-                                             (setf store-f0 s0-path
-                                                   store-f1 s1-path
-                                                   store-full sf-path
-                                                   store-eval-adapt se-path
-                                                   latest-entries ef)
-                                             (format t "  [Consolidation ~d->~d] Full-1000: ~d entries (~d HOFs, ~d :L3/~d :L2), ~d X5 Hora upgrades, ~d X6 laws (Fold0/1 Hora: ~d/~d)~%"
-                                                     pass np (length ef) (count :hof ef :key #'entry-origin)
-                                                     (count :l3 ef :key #'entry-tier) (count :l2 ef :key #'entry-tier)
-                                                     (length upf) nlf (length up0) (length up1)))))))))
-                               ;; Write durable checkpoint after every pass!
-                               (a2-write-checkpoint report-path campaign-dir pass prior-table-lines history
-                                                    (length r-evx) (length r-xf)
-                                                    cumul-eval-sound cumul-train-xfer-sound
-                                                    cumul-train-cohort-sound latest-entries t0 prior-elapsed-s)
-                               ;; Clean up raw per-pass worker shard temp files so workdir never bloats
-                               (dolist (sp (append evx-specs eva-specs xf0-specs xf1-specs tr0-specs tr1-specs))
-                                 (ignore-errors (delete-file (first sp)))
-                                 (ignore-errors (delete-file (second sp)))))))))))
+                                       (declare (ignore e1))
+                                       (multiple-value-bind (lcf ef upf nlf)
+                                           (a2-consolidate (append m-f0 m-f1) forms-by-key sf-path
+                                                           :prior-store-path store-full
+                                                           :hora-budget hbud :max-hora (* 2 mhora))
+                                         (multiple-value-bind (lce)
+                                             (a2-consolidate (append (remove-if-not (lambda (r) (getf r :train-solved))
+                                                                                    (append m-f0 m-f1))
+                                                                     m-ev)
+                                                             forms-by-key se-path
+                                                             :prior-store-path sf-path
+                                                             :hora-budget hbud :max-hora mhora)
+                                           (incf cumul-lcells (+ lc0 lc1 lcf lce))
+                                           (setf store-f0 s0-path
+                                                 store-f1 s1-path
+                                                 store-full sf-path
+                                                 store-eval-adapt se-path
+                                                 latest-entries ef)
+                                           (format t "  [Consolidation ~d->~d] Full-1000: ~d entries (~d HOFs, ~d :L3/~d :L2), ~d X5 Hora upgrades, ~d X6 laws (Fold0/1 Hora: ~d/~d)~%"
+                                                   pass np (length ef) (count :hof ef :key #'entry-origin)
+                                                   (count :l3 ef :key #'entry-tier) (count :l2 ef :key #'entry-tier)
+                                                   (length upf) nlf (length up0) (length up1)))))))))
+                             ;; Write durable checkpoint after every pass!
+                             (a2-write-checkpoint report-path campaign-dir pass prior-table-lines history
+                                                  n-eval n-train
+                                                  cumul-eval-sound cumul-train-xfer-sound
+                                                  cumul-train-cohort-sound latest-entries t0 prior-elapsed-s)))))))
         (ignore-errors (sb-ext:delete-directory (concatenate 'string workdir "/") :recursive t)))
       (format t "~%=== ARC-AGI-2 Campaign Complete in ~,1f s (~,2f total hours) | Full report: ~a ===~%"
               (+ prior-elapsed-s (seconds-since t0)) (/ (+ prior-elapsed-s (seconds-since t0)) 3600d0) report-path)

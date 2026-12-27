@@ -340,6 +340,8 @@ work either way.")
   best-residual             ; best bounded-exception RES-CAND under *RESIDUAL-MDL*
   best-hora                 ; sharpest local (TERM TOTAL-BITS) Hora near-miss candidate (IRAE.md §14.3 Defect 2)
   (hora-tried '())          ; root Hora stones already attempted live during this search (IRAE.md §14.7)
+  target-bits               ; cached raw COLUMN-BITS of TARGET at TYPE
+  (leaf-hora :unset)        ; cached ((TERM COL CBITS DIFFS TOT) ...) across root leaves
   home                      ; (:row parent-space) map when exploded from parent, or nil
   (dataset nil)             ; optional categorical :DATASET tag of root task (IRAE.md §14.6)
   (coords :unset)           ; lazy root-evaluated unary scalar *LIBRARY* coordinates moved by REINDEX (§4.2 Stage 1)
@@ -419,19 +421,32 @@ such as nested INDEX-ROUTE under narrow grammars; claim_c_audit.md §3.5, §7 De
 
 (defun log2 (x) (/ (log (max 1 x)) (log 2)))
 
+(defun elias-delta-bits (positive-int)
+  (let ((w (integer-length positive-int)))
+    (+ (* 2 (integer-length w)) w -2)))
+
 (defun raw-value-bits (value type)
-  (let ((bits 0))
-    (emit-value value type (lambda (w v) (declare (ignore v)) (incf bits w)))
-    bits))
+  (case (type-kind type)
+    (:int (elias-delta-bits (signed-code value)))
+    (:bool 1)
+    (:gf (index-width (second type)))
+    (:seq (let ((elem (second type)) (n (length value)))
+            (+ (elias-delta-bits (1+ n))
+               (if (eq :gf (type-kind elem))
+                   (* n (index-width (second elem)))
+                   (loop for item across value sum (raw-value-bits item elem))))))
+    (:tuple (loop for item in value for part in (rest type) sum (raw-value-bits item part)))
+    (t (let ((bits 0))
+         (emit-value value type (lambda (w v) (declare (ignore v)) (incf bits w)))
+         bits))))
 
 (defun column-bits (column type)
   "The bits to write COLUMN out cell by cell: what an underived column costs."
   (reduce #'+ column :key (lambda (v) (raw-value-bits v type))))
 
-(defun elias-delta-bits (positive-int)
-  (let ((bits 0))
-    (emit-positive positive-int (lambda (w v) (declare (ignore v)) (incf bits w)))
-    bits))
+(defun problem-raw-target-bits (p)
+  (or (problem-target-bits p)
+      (setf (problem-target-bits p) (column-bits (problem-target p) (problem-type p)))))
 
 (declaim (ftype function value-delta-bits two-mode-correction-bits name-bits
                 vocabulary-vbundle vocabulary-words column-signature))
@@ -484,7 +499,8 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
 ;;; HORA-TWO-MODE-BITS + raw extra boundary cells, weight 1/4), preserving exact Kraft completeness
 ;;; (1/2 + 1/4 + 1/4 = 1) while recognizing off-by-1/2 padded, cropped, or trimmed near-misses.
 
-(declaim (ftype function hora-value-delta-bits hora-two-mode-bits))
+(declaim (ftype function hora-diff-delta-pair hora-two-mode-diff-core
+                hora-value-delta-bits hora-two-mode-bits))
 
 (defun raw-seq-slice-bits (vec start end elem-type)
   (loop for i from start below end sum (raw-value-bits (svref vec i) elem-type)))
@@ -528,61 +544,116 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
                   (setf best (if best (min best neg-shift) neg-shift)))))))))
     best))
 
-(defun hora-seq-two-mode-bits (want have elem-type sparse-p)
-  (if (= (length want) (length have))
-      (let ((base (+ 1 (hora-two-mode-bits want have elem-type sparse-p)))
-            (shifted (and (not *in-hora-shift*) (<= 3 (length want) 64)
-                          (hora-seq-same-len-shift-bits want have elem-type))))
-        (if shifted (min base shifted) base))
-      (let ((raw (+ 2 (raw-value-bits want (seq-of elem-type))))
-            (aligned (hora-seq-aligned-bits want have elem-type)))
-        (if aligned (min raw aligned) raw))))
+(defun hora-equal-dense-bits (val type)
+  (if (status-p val)
+      16
+      (case (type-kind type)
+        ((:int :bool) 1)
+        (:gf (index-width (second type)))
+        (:seq 2)
+        (:tuple (loop for w in val for part in (rest type) sum (hora-equal-dense-bits w part)))
+        (t (raw-value-bits val type)))))
 
-(defun hora-tuple-slot-bits (want have type sparse-p)
-  (cond ((not sparse-p) (hora-value-delta-bits want have type nil))
-        ((cell= want have) 1)
-        (t (+ 1 (hora-value-delta-bits want have type t)))))
+(defun hora-diff-seq-pair (want have elem-type)
+  (if (= (length want) (length have))
+      (let* ((core (hora-two-mode-diff-core want have elem-type))
+             (b-nil (+ 3 core))
+             (b-t (+ 2 core))
+             (shifted (and (not *in-hora-shift*) (<= 3 (length want) 64)
+                           (hora-seq-same-len-shift-bits want have elem-type))))
+        (if shifted
+            (values (min b-nil shifted) (min b-t shifted))
+            (values b-nil b-t)))
+      (let* ((raw (+ 2 (raw-value-bits want (seq-of elem-type))))
+             (aligned (hora-seq-aligned-bits want have elem-type))
+             (b (if aligned (min raw aligned) raw)))
+        (values b b))))
+
+(defun hora-diff-delta-pair (want have type)
+  (cond ((status-p want) (values 16 16))
+        ((status-p have) (let ((b (raw-value-bits want type))) (values b b)))
+        (t (case (type-kind type)
+             (:int (let ((b (elias-delta-bits (signed-code (- want have))))) (values b b)))
+             (:bool (values 1 1))
+             (:gf (let ((b (index-width (second type)))) (values b b)))
+             (:seq (hora-diff-seq-pair want have (second type)))
+             (:tuple (let ((dn 0) (dt 0))
+                       (loop for w in want for h in have for part in (rest type) do
+                         (if (cell= w h)
+                             (progn (incf dn (hora-equal-dense-bits w part)) (incf dt 1))
+                             (multiple-value-bind (sn st) (hora-diff-delta-pair w h part)
+                               (incf dn sn) (incf dt (1+ st)))))
+                       (values dn dt)))
+             (t (let ((b (raw-value-bits want type))) (values b b)))))))
 
 (defun hora-value-delta-bits (want have type sparse-p)
-  (cond ((status-p want) 16)
-        ((status-p have) (raw-value-bits want type))
-        (t (case (type-kind type)
-             (:int (elias-delta-bits (signed-code (- want have))))
-             (:bool 1)
-             (:gf (index-width (second type)))
-             (:seq (hora-seq-two-mode-bits want have (second type) sparse-p))
-             (:tuple (loop for w in want for h in have for part in (rest type)
-                           sum (hora-tuple-slot-bits w h part sparse-p)))
-             (t (raw-value-bits want type))))))
+  (if (and (not sparse-p) (cell= want have))
+      (hora-equal-dense-bits want type)
+      (multiple-value-bind (dn dt) (hora-diff-delta-pair want have type)
+        (if sparse-p dt dn))))
 
-(defun hora-two-mode-bits (target column type &optional known-diff)
-  "Kraft-valid two-mode residual code with off-by-1/2 sequence alignment for Hora near-miss pricing."
-  (when (and (not known-diff) (col= target column)) (return-from hora-two-mode-bits 1))
-  (let ((n (length target)) (exceptions 0) (sparse-payload 0) (dense 0))
-    (dotimes (r n (+ (if known-diff 1 2)
-                     (min (+ (elias-delta-bits (max 1 exceptions)) sparse-payload) dense)))
+(defun hora-two-mode-diff-core (target column type &optional cutoff)
+  (let ((n (length target)) (iw (index-width (length target)))
+        (exceptions 0) (sparse-payload 0) (dense 0))
+    (dotimes (r n (min (+ (elias-delta-bits (max 1 exceptions)) sparse-payload) dense))
       (let ((want (svref target r)) (have (svref column r)))
-        (incf dense (hora-value-delta-bits want have type nil))
-        (unless (cell= want have)
-          (incf exceptions)
-          (incf sparse-payload (+ (index-width n) (hora-value-delta-bits want have type t))))))))
+        (if (cell= want have)
+            (incf dense (hora-equal-dense-bits want type))
+            (multiple-value-bind (dn dt) (hora-diff-delta-pair want have type)
+              (incf dense dn)
+              (incf exceptions)
+              (incf sparse-payload (+ iw dt)))))
+      (when (and cutoff
+                 (> (+ (elias-delta-bits (max 1 exceptions)) sparse-payload) cutoff)
+                 (> dense cutoff))
+        (return (1+ (ceiling cutoff)))))))
 
-(defun hora-correction-bits (target column type &optional known-diff)
-  (hora-two-mode-bits target column type known-diff))
+(defun hora-two-mode-bits (target column type &optional known-diff cutoff)
+  "Kraft-valid two-mode residual code with off-by-1/2 sequence alignment for Hora near-miss pricing."
+  (if (and (not known-diff) (col= target column))
+      1
+      (let ((hdr (if known-diff 1 2)))
+        (+ hdr (hora-two-mode-diff-core target column type (and cutoff (- cutoff hdr)))))))
+
+(defun hora-correction-bits (target column type &optional known-diff cutoff)
+  (hora-two-mode-bits target column type known-diff cutoff))
+
+(defun count-hora-cell-diffs (want have)
+  (cond ((and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have)))
+         (let ((d 0) (tot 0))
+           (loop for w across want for h across have do
+             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
+               (incf d sd) (incf tot st)))
+           (values d tot)))
+        ((and (consp want) (consp have) (= (length want) (length have)))
+         (let ((d 0) (tot 0))
+           (loop for w in want for h in have do
+             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
+               (incf d sd) (incf tot st)))
+           (values d tot)))
+        (t (values (if (cell= want have) 0 1) 1))))
+
+(defun ensure-root-leaf-hora (root)
+  "Memoize ((TERM COL CBITS DIFFS TOT) ...) across matching-type non-identical value leaves of ROOT."
+  (unless (eq :unset (problem-leaf-hora root))
+    (return-from ensure-root-leaf-hora (problem-leaf-hora root)))
+  (let ((target (problem-target root)) (type (problem-type root)))
+    (setf (problem-leaf-hora root)
+          (loop for (tm . col) in (problem-leaves root)
+                when (and (equal type (term-type tm)) (values-only-p col) (not (col= target col)))
+                  collect (multiple-value-bind (diffs tot) (count-hora-cell-diffs target col)
+                            (list tm col (hora-correction-bits target col type t) diffs tot))))))
 
 (defun root-leaf-hora-baseline (root)
   "Ambient Kraft leaf baseline at ROOT under HORA-CORRECTION-BITS: min of raw COLUMN-BITS(target)
 and NAME-BITS(leaf) + HORA-CORRECTION-BITS(target, leaf) across non-identical matching-type leaves.
 Prevents sparse-edit or prefix-aligned tasks from harvesting bare input copies as Hora near-misses
 (docs/plan_v2c.md §§2.7, 6.3, 8.5; IRAE.md §14.3 Defect 2 & Defect 4)."
-  (let* ((target (problem-target root)) (type (problem-type root))
-         (raw (column-bits target type))
-         (nleaves (max 1 (length (problem-leaves root)))))
+  (let ((raw (problem-raw-target-bits root))
+        (nleaves (max 1 (length (problem-leaves root)))))
     (reduce #'min
-            (loop for (tm . col) in (problem-leaves root)
-                  when (and (equal type (term-type tm)) (values-only-p col) (not (col= target col)))
-                    collect (+ (if *price-by-names* (name-bits root tm) (+ 1 (log2 nleaves)))
-                               (hora-correction-bits target col type t)))
+            (loop for (tm nil cbits) in (ensure-root-leaf-hora root)
+                  collect (+ (if *price-by-names* (name-bits root tm) (+ 1 (log2 nleaves))) cbits))
             :initial-value raw)))
 
 ;;; --- requirements are terms with holes (section 5.6) ---
@@ -624,7 +695,7 @@ the requirement)."
 
 (defun root-leaf-baseline (p target type)
   "Tighten ROOT's initial baseline against non-identical matching-type input leaves B_leaf(Y) (§2.5 #2, §5.3)."
-  (let ((raw (column-bits target type)) (nleaves (max 1 (length (problem-leaves p)))))
+  (let ((raw (problem-raw-target-bits p)) (nleaves (max 1 (length (problem-leaves p)))))
     (if (or (problem-parent p) (not *use-evidence*))
         raw
         (reduce #'min
@@ -1584,6 +1655,16 @@ that lifts to an input leaf, preventing identity copies from poisoning PROBLEM-B
         (some (lambda (lf) (and (equal tp (term-type (car lf))) (col= col (cdr lf))))
               (problem-leaves p)))))
 
+(defun hora-liftable-problem-p (p)
+  (loop for cur = p then (problem-parent cur)
+        while (problem-parent cur)
+        for c = (problem-construct cur)
+        for holes = (and c (term-holes c))
+        for inner = (and c (eq :app (term-kind c)) (first (term-args c)))
+        always (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur))
+                    (or (not (eq inner (problem-hole cur)))
+                        (eq (problem-space cur) (problem-space (problem-parent cur)))))))
+
 (defun record-hora-candidate (p class)
   "Track the lowest-MDL non-trivial in-bank Hora near-miss on P (up to tree-depth 2 for nested
 containers) against a stationary COLUMN-BITS reference (never the mutating PROBLEM-BASELINE ratchet!);
@@ -1591,15 +1672,20 @@ SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved
 (IRAE.md §14.3 Defect 2, §14.6, Appendix A.3)."
   (when (and *use-hora-residuals* (problem-target p) (<= (problem-tree-depth p) 2)
              (>= (problem-n p) 3) (<= 3 (cls-size class) 18)
+             (hora-liftable-problem-p p)
              (values-only-p (cls-col class)) (non-constant-col-p (cls-col class))
              (not (trivial-hora-candidate-p p class)))
-    (let* ((ybits (column-bits (problem-target p) (problem-type p)))
-           (cbits (hora-correction-bits (problem-target p) (cls-col class) (problem-type p) t))
-           (total-bits (+ cbits (* 2.5d0 (cls-size class))))
-           (cur (problem-best-hora p)))
-      (when (and (>= (- ybits total-bits) (max 8d0 (* 0.20d0 ybits)))
-                 (or (null cur) (< total-bits (second cur))))
-        (setf (problem-best-hora p) (list (cls-term class) total-bits))))))
+    (let* ((ybits (problem-raw-target-bits p))
+           (margin (max 8d0 (* 0.20d0 ybits)))
+           (tcost (* 2.5d0 (cls-size class)))
+           (cur (problem-best-hora p))
+           (ceil (- (if cur (min (second cur) (- ybits margin)) (- ybits margin)) tcost)))
+      (when (> ceil 0d0)
+        (let* ((cbits (hora-correction-bits (problem-target p) (cls-col class) (problem-type p) t ceil))
+               (total-bits (+ cbits tcost)))
+          (when (and (>= (- ybits total-bits) margin)
+                     (or (null cur) (< total-bits (second cur))))
+            (setf (problem-best-hora p) (list (cls-term class) total-bits))))))))
 
 (defun note-near-miss (p class)
   "A small class that does not denote the target of P may still be the best description of it

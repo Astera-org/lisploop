@@ -127,6 +127,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
          (hora-on (and *use-live-hora-repair* *use-hora-residuals* (>= budget 2000000)))
          (hora-cap (if hora-on (min 12000000 (floor budget 15)) 0))
          (hora-spent 0)
+         (tail-checked nil)
          (prev-hg 0d0)
          (slice (max (min budget 90000) (min 3500000 (floor budget 8))))
          (erl-pid (make-pid :kp 0.70d0 :ki 0.25d0 :kd 0.20d0 :cap 2.5d0))
@@ -143,7 +144,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
               (try-live-hora-repair-reserve root ledger
                                             (+ (ledger-total ledger) (min rem (- hora-cap hora-spent)))))
             (return (problem-solution root))))
-        (let* ((tail-res (if (and hora-on (< hora-spent (floor hora-cap 2)))
+        (let* ((tail-res (if (and hora-on (not tail-checked) (< hora-spent (floor hora-cap 2)))
                              (min (- hora-cap hora-spent) (floor budget 30))
                              0))
                (step-bud (min slice (max 1 (- rem tail-res))))
@@ -202,7 +203,9 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                       (setf (pid-int hora-pid) 0d0 (pid-out hora-pid) 0d0)
                       (when (try-live-hora-repair-reserve root ledger (+ hs0 h-bud) stone)
                         (return (problem-solution root)))
-                      (incf hora-spent (- (ledger-total ledger) hs0)))))))))))))
+                      (incf hora-spent (- (ledger-total ledger) hs0)))))))
+            (when (and (plusp tail-res) (<= (- ceil (ledger-total ledger)) tail-res))
+              (setf tail-checked t))))))))
 
 (defun advance-with-live-hora (root start budget ledger)
   "Anytime staged search + elastic Erlangen primary/reserve pass + live Hora SUBSPACE repair on the

@@ -195,10 +195,13 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
                  (not (col= target rcol))
                  (notany (lambda (lc) (col= rcol lc)) leaf-cols))
         (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root rtm)))
-               (cbits (hora-correction-bits target rcol rtype t))
-               (gain (- base-bits (+ nbits cbits))))
-          (when (>= gain (max *min-hora-gain-bits* (* 0.20d0 base-bits)))
-            gain))))))
+               (req-gain (max *min-hora-gain-bits* (* 0.20d0 base-bits)))
+               (cutoff (- base-bits nbits req-gain)))
+          (when (> cutoff 0d0)
+            (let* ((cbits (hora-correction-bits target rcol rtype t cutoff))
+                   (gain (- base-bits (+ nbits cbits))))
+              (when (>= gain req-gain)
+                gain))))))))
 
 (defun root-hora-context (root)
   (values (root-leaf-hora-baseline root)
@@ -211,42 +214,24 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
        (equal (term-type rtm) (problem-type root))
        (subsetp (term-variables rtm) rvars :test #'eq)))
 
-(defun count-hora-cell-diffs (want have)
-  (cond ((and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have)))
-         (let ((d 0) (tot 0))
-           (loop for w across want for h across have do
-             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
-               (incf d sd) (incf tot st)))
-           (values d tot)))
-        ((and (consp want) (consp have) (= (length want) (length have)))
-         (let ((d 0) (tot 0))
-           (loop for w in want for h in have do
-             (multiple-value-bind (sd st) (count-hora-cell-diffs w h)
-               (incf d sd) (incf tot st)))
-           (values d tot)))
-        (t (values (if (cell= want have) 0 1) 1))))
-
 (defun harvest-identity-hora-stone (root)
   "Fallback sparse-edit identity baseline M_1(X) = X_i when no non-identity near-miss compressed
 better: requires >= 8 total cells, 2 <= diffs <= tot/3, and >= 20% Kraft gain over raw target bits
 (docs/information_routing_and_experimentation.md §14.7)."
-  (let* ((target (problem-target root)) (rtype (problem-type root))
-         (raw-bits (column-bits target rtype))
+  (let* ((raw-bits (problem-raw-target-bits root))
+         (req-gain (max *min-hora-gain-bits* (* 0.20d0 raw-bits)))
          (best nil) (best-gain 0d0))
-    (dolist (lf (problem-leaves root) best)
-      (let ((tm (car lf)) (col (cdr lf)))
-        (when (and (eq :var (term-kind tm)) (equal rtype (term-type tm))
+    (dolist (entry (ensure-root-leaf-hora root) best)
+      (destructuring-bind (tm col cbits diffs tot) entry
+        (declare (ignore col))
+        (when (and (eq :var (term-kind tm))
                    (not (member tm (problem-hora-tried root) :test #'eq))
-                   (values-only-p col) (not (col= target col)))
-          (multiple-value-bind (diffs tot) (count-hora-cell-diffs target col)
-            (when (and (>= tot 8) (>= diffs 2) (<= (* 3 diffs) tot))
-              (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root tm)))
-                     (cbits (hora-correction-bits target col rtype t))
-                     (gain (- raw-bits (+ nbits cbits))))
-                (when (and (>= gain (max *min-hora-gain-bits* (* 0.20d0 raw-bits)))
-                           (> gain best-gain))
-                  (setf best-gain gain
-                        best (list :kind :hora :term tm :gain (round gain))))))))))))
+                   (>= tot 8) (>= diffs 2) (<= (* 3 diffs) tot))
+          (let* ((nbits (let ((*names-in-scope* (scope-names))) (name-bits root tm)))
+                 (gain (- raw-bits (+ nbits cbits))))
+            (when (and (>= gain req-gain) (> gain best-gain))
+              (setf best-gain gain
+                    best (list :kind :hora :term tm :gain (round gain))))))))))
 
 (defun harvest-root-hora-stone (root live-problems record)
   "Lift the sharpest root or single-hole child Hora near-miss under unsolved ROOT and verify ambient

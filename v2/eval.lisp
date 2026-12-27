@@ -70,6 +70,9 @@
         `(let ((,v ,(emit-compiled-term (first rem) smap eform)))
            (if (status-p ,v) ,v ,(emit-strict-call fn (rest rem) smap eform (cons v acc)))))))
 
+(defun term-has-lam-p (tm)
+  (or (eq :lam (term-kind tm)) (some #'term-has-lam-p (term-args tm))))
+
 (defun emit-compiled-term (tm smap eform)
   (ecase (term-kind tm)
     (:const `',(term-head tm))
@@ -77,12 +80,17 @@
               (error "Unbound variable ~a" (term-head tm))))
     (:lam (let* ((ls (mapcar #'term-head (term-head tm)))
                  (lg (mapcar (lambda (s) (gensym (symbol-name s))) ls))
-                 (nef `(pairlis ',ls (list ,@lg) ,eform))
-                 (body (term-body tm)))
+                 (body (term-body tm))
+                 (nsmap (append (mapcar #'cons ls lg) smap)))
             `(make-fnval (list ',tm ,eform) ,(length ls)
                          (lambda ,lg
                            (declare (ignorable ,@lg))
-                           ,(emit-compiled-term body (append (mapcar #'cons ls lg) smap) nef)))))
+                           ,(if (term-has-lam-p body)
+                                (let ((es (gensym "E")))
+                                  `(let ((,es (pairlis ',ls (list ,@lg) ,eform)))
+                                     (declare (ignorable ,es))
+                                     ,(emit-compiled-term body nsmap es)))
+                                (emit-compiled-term body nsmap nil))))))
     (:app (let ((op (term-head tm)) (args (term-args tm)))
             `(if (> (incf *spent*) *fuel*)
                  *fuel-out*
@@ -104,13 +112,46 @@
   "Compile parsed TERM over PARAMS into a cell-exact native closure (Stage 1, §4.2)."
   (let* ((pgs (loop for p in params collect (gensym (symbol-name p))))
          (smap (mapcar #'cons params pgs))
-         (e0 `(pairlis ',params (list ,@pgs))))
+         (has-lam (term-has-lam-p program))
+         (e0 (if has-lam (gensym "E0") nil))
+         (bform (emit-compiled-term program smap e0)))
     (handler-bind ((style-warning #'muffle-warning)
                    (sb-ext:compiler-note #'muffle-warning))
       (compile nil
                `(lambda ,pgs
                   (declare (ignorable ,@pgs))
-                  ,(emit-compiled-term program smap e0))))))
+                  ,(if has-lam
+                       `(let ((,e0 (pairlis ',params (list ,@pgs))))
+                          (declare (ignorable ,e0))
+                          ,bform)
+                       bform))))))
+
+(defun compiled-term-cache-sexp (tm)
+  (ecase (term-kind tm)
+    (:const (list :c (term-head tm) (term-type tm)))
+    (:var (term-head tm))
+    (:hole (list :h (term-head tm)))
+    (:lam (list :l (mapcar #'term-head (term-head tm)) (compiled-term-cache-sexp (term-body tm))))
+    (:app (list* :a (op-id (term-head tm)) (mapcar #'compiled-term-cache-sexp (term-args tm))))))
+
+(defun compiled-term-cache-key (program params)
+  (list params (term-type program) (compiled-term-cache-sexp program)))
+
+(defun lookup-compiled-term-fn (program params)
+  (values (gethash (compiled-term-cache-key program params) (kernel-compiled-terms *kernel*))))
+
+(defun ensure-compiled-term-fn (program params)
+  "Return a cached cell-exact native closure for PROGRAM over PARAMS in *KERNEL*."
+  (let ((key (compiled-term-cache-key program params))
+        (tbl (kernel-compiled-terms *kernel*)))
+    (or (gethash key tbl)
+        (setf (gethash key tbl) (compile-term-fn program params)))))
+
+(defun run-compiled-term (fn args &key (fuel 1000000))
+  "Execute a compiled term closure FN on positional ARGS with inline *SPENT* / *FUEL* metering."
+  (let ((*spent* 0) (*fuel* fuel))
+    (let ((value (apply fn args)))
+      (values value *spent*))))
 
 (defun canonical-body-digest-sexp (body params types)
   "Alpha-canonicalize BODY's formal PARAMS to %D0, %D1, ... so semantic digests are parameter-name-invariant."

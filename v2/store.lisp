@@ -1079,11 +1079,16 @@ one unit per cell and what the cell functions spend inside. When ALLOW-LAM is tr
 contains a lambda, evaluates row by row via RUN-TERM."
   (let ((n (space-n space)) (work 0))
     (when (and allow-lam (not (binder-free-p term)))
-      (let ((out (make-array n)))
+      (let* ((params (mapcar #'car leaves))
+             (fn (or (lookup-compiled-term-fn term params)
+                     (and (>= n 256) (ensure-compiled-term-fn term params))))
+             (out (make-array n)))
         (return-from term-column
           (dotimes (r n (values out work))
             (multiple-value-bind (val w)
-                (run-term term (mapcar (lambda (vc) (cons (car vc) (svref (cdr vc) r))) leaves) :fuel 20000)
+                (if fn
+                    (run-compiled-term fn (mapcar (lambda (vc) (svref (cdr vc) r)) leaves) :fuel 20000)
+                    (run-term term (mapcar (lambda (vc) (cons (car vc) (svref (cdr vc) r))) leaves) :fuel 20000))
               (incf work (max 1 w))
               (setf (svref out r) val))))))
     (labels ((walk (term)

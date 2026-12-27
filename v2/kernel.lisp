@@ -78,7 +78,9 @@
   ;; Stage 3 (§6.3 #1-2): Stage-0 polymorphic HOF combinators available to P4a PULLBACK-AST-FIBER.
   (prelude-hofs '())
   ;; Stage 5 (§7.2 #7, §8.1 #1): 1-WL indexed, VERIFY-SPACE-MAP-certified unsat conflict motifs.
-  (conflict-motifs '()))
+  (conflict-motifs '())
+  ;; Per-kernel native compiled term cache keyed by structural S-expression and operator IDs (eval.lisp).
+  (compiled-terms (make-hash-table :test 'equal)))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
 (defvar *vocabulary* nil "The vocabulary that a search may read, or nil.")
