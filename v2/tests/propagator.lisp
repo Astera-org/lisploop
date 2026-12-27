@@ -270,3 +270,169 @@
       (when cls-term
         (check-equal t (run-term cls-term '((kind . 1) (outcome . 1))))
         (check-equal nil (run-term cls-term '((kind . 4) (outcome . 2))))))))
+
+(deftest test-propagator-why-pid-near-chart-and-residual-robust-library
+  ;; 1. Residual-robust near-chart abduction via WHY-PID -> HORA-PID:
+  ;;    Majority regime (10/12 rows, compressed to 5 groups of z = a + b): y = z^2 + 3*z (size 11 in X, 7 in Z);
+  ;;    Minority regime (2/12 rows where b = 0, colliding on z = 2 and z = 4): y = 2*a + 1.
+  ;;    Full program has AST size 18 >> *MAX-SIZE* = 8, so open-loop forward + chart search exhausts unsolved,
+  ;;    whereas WHY-PID solves the clean quotient z -> z^2 + 3*z via :SELF and repairs b = 0 via HORA-PID!
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (*grammar* '(+ - * =))
+         (*constants* '((:int 0 1 2 3)))
+         (*max-size* 8)
+         (pairs '((1 1) (0 2) (1 2) (2 1) (2 2) (1 3)
+                  (2 3) (3 2) (3 3) (4 2) (2 0) (4 0)))
+         (rows (loop for (a b) in pairs
+                     for z = (+ a b)
+                     collect (list (list a b)
+                                   (if (= b 0)
+                                       (+ (* 2 a) 1)
+                                       (+ (* z z) (* 3 z))))))
+         (tk (read-task 'prop_why_near_chart '((a :int) (b :int)) :int rows))
+         (out-open (let ((*use-anytime-pid* nil)) (solve-task tk :budget 450000)))
+         (out-why (let ((*use-anytime-pid* t)) (solve-task tk :budget 450000))))
+    (check-equal :unsolved (outcome-status out-open))
+    (check-equal :solved (outcome-status out-why))
+    (when (outcome-program out-why)
+      (check-equal 11 (run-term (outcome-program out-why) '((a . 5) (b . 0))))
+      (check-equal 70 (run-term (outcome-program out-why) '((a . 5) (b . 2))))))
+  ;; 2. Residual-robust level-crossing *LIBRARY* primitive (compressed term-size = 2, expanded = 9):
+  ;;    Previously rejected by RECORD-HORA-CANDIDATE (< 3) and VALID-LIFTED-HORA-TERM-P (< 4).
+  (with-fresh-library
+    (let ((*kernel* (fresh-kernel))
+          (*library* '()))
+      (define-entry (make-entry :name 'prop_lib_quad
+                                :params '((x :int)) :returns :int
+                                :program '(+ (* (* x x) 3) (* 5 x))
+                                :origin :landmark :note :reflected))
+      (pushnew 'prop_lib_quad *library*)
+      (unwind-protect
+           (let* ((*grammar* '(+ - * < =))
+                  (*constants* '((:int 0 1 2)))
+                  (*max-size* 4)
+                  (inputs '((0 5) (1 4) (2 7) (3 2) (4 9) (5 1) (6 3) (7 8) (8 5) (-1 6) (-2 9)))
+                  (rows (loop for (a b) in inputs
+                              collect (list (list a b)
+                                            (if (< a 0)
+                                                (+ b 1)
+                                                (+ (* (* a a) 3) (* 5 a))))))
+                  (ltk (read-task 'prop_res_lib_stone '((a :int) (b :int)) :int rows))
+                  (out (let ((*use-anytime-pid* t)) (solve-task ltk :budget 2000000))))
+             (check-equal :solved (outcome-status out))
+             (when (outcome-program out)
+               (check (member 'prop_lib_quad (term-operators (outcome-program out)))
+                      "Repaired program did not retain level-crossing *LIBRARY* primitive")
+               (check-equal 12 (run-term (outcome-program out) '((a . -3) (b . 11))))
+               (check-equal 288 (run-term (outcome-program out) '((a . 9) (b . 4))))))
+        (setf *library* (remove 'prop_lib_quad *library*))))))
+
+(deftest test-propagator-scatter-gather-conflicts-and-determined-alternates
+  ;; 1. Quotient-lens fiber feature pool routes VM probes through BB-ASK-EXPERIMENT and publishes
+  ;;    (:CONFLICT :COBOUNDARY) nogoods onto FIB-SP whenever two fibers share (val, mass) yet diverge on WANTED.
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (*blackboard* (make-blackboard))
+         (*search* (make-search-state :blackboard *blackboard*))
+         ;; Two 1D monochrome fibers of identical color=2 and mass=1 inside enclosing/adjacent context
+         (tk (read-task 'prop_lens_conf '((x0 (:seq :int))) '(:seq :int)
+                        '((((0 2 0 5 2 5)) (0 2 0 5 9 5))
+                          (((5 2 5 0 2 0)) (5 9 5 0 2 0)))))
+         (root (root-problem tk (task-rows tk)))
+         (xvar (caar (problem-leaves root)))
+         (xcol (cdar (problem-leaves root)))
+         (spec '(0 0)))
+    (multiple-value-bind (row-fibs row-bgs)
+        (eval-pure-quotient-rows 1 xvar xcol :int 0 nil t 0 (search-ledger *search*))
+      (let* ((c2-fibs (mapcar (lambda (fv)
+                                (remove-if-not (lambda (f) (= 2 (second (svref f 0)))) fv))
+                              row-fibs))
+             (counts (map 'simple-vector #'length c2-fibs))
+             (wanted #(2 9 9 2)))
+        (let ((*stepping* root))
+          (multiple-value-bind (sub)
+              (make-lexical-fiber-subproblem root :paint 1 spec counts c2-fibs row-bgs wanted :int xvar)
+            (check (find-if (lambda (m)
+                              (and (eq :question (pmsg-kind m))
+                                   (eq :experiment (pmsg-subkind m))
+                                   (member :lens-feature (pmsg-tags m))))
+                            (coerce (bb-log *blackboard*) 'list))
+                   "Lens feature evaluation did not route through BB-ASK-EXPERIMENT")
+            (check (pairp-or-consp-in-conflicts #(0 1) (fiber-conflicts (problem-fiber sub)))
+                   "Colliding same-(val,mass) quotient fibers were not synced into SUB's FIBER-CONFLICTS"))))))
+  ;; 2. Contravariant OFFER-DETERMINED disambiguates equal-size SEARCH-ALTERNATES on counterexample witness:
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (*blackboard* (make-blackboard))
+         (alts (make-hash-table :test 'eq))
+         (*search* (make-search-state :blackboard *blackboard* :alternates alts))
+         ;; Row 2 has xs = #(7 7) so index is undetermined there (both 0 and 1 yield 7),
+         ;; while rows 0 and 1 determine index = 0 (where both 0 and (- a a) equal 0, but let's make
+         ;; bad = (- a 1) fit rows 0..1 [a=1] and fail on row 2 [a=5 -> index 4 OOB!], while good = 0 fits all!)
+         (tk (read-task 'prop_det_alt '((xs (:seq :int)) (a :int)) :int
+                        '((((10 20) 1) 10)
+                          (((30 40) 1) 30)
+                          (((70 70) 5) 70))))
+         (root (root-problem tk (task-rows tk)))
+         (xs-var (first (task-params tk)))
+         (bad-j (parse-term '(- a 1) '((a . :int))))
+         (good-j (const 0 :int))
+         (sub (let ((*stepping* root))
+                (determined-problem (problem-space root) (vector 0 0 *none*)
+                                    (problem-leaves root) '()
+                                    :label "index, determined" :type :int
+                                    :hole (hole '?j :int)
+                                    :construct (pull-back root (app 'at xs-var (hole '?j :int))))))
+         (fallback-called nil))
+    (setf (problem-solution sub) bad-j
+          (problem-evidence sub) 8d0
+          (gethash bad-j alts) (list good-j))
+    (offer-determined root sub (problem-space root) (app 'at xs-var bad-j)
+                      (lambda () (setf fallback-called t))
+                      :strict nil)
+    (check (not fallback-called)
+           "OFFER-DETERMINED fell back to re-enumeration instead of disambiguating equal-size alternate")
+    (check-equal '(2) (bb-witness-rows *blackboard* (problem-space root)))
+    (check-equal (app 'at xs-var good-j) (held-term root))))
+
+(deftest test-propagator-fault-safe-oracle-unconfounding-dual-charts-and-gf-fold
+  ;; 1. Fault-safe plain Lisp :ORACLE evaluation + active :VARY-ONE unconfounding of constant params:
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (*blackboard* (make-blackboard))
+         (*search* (make-search-state :blackboard *blackboard*))
+         (faulty-fn (lambda (x) (if (<= x 0) (error "domain fault") (* 10 x))))
+         (sp2 (make-space 2 :name :oracle-fault-test)))
+    (multiple-value-bind (outs)
+        (bb-ask-experiment *blackboard* faulty-fn sp2 (list (cons 'x #(0 4)))
+                           :subkind :oracle :persist t)
+      (check (fault-p (svref outs 0))
+             "Faulting host :ORACLE function crashed or failed to return a FAULT cell")
+      (check-equal 40 (svref outs 1)))
+    ;; Constant parameter B = 2 across all initial rows: :UNDERDETERMINED without oracle,
+    ;; :SOLVED via fault-safe :VARY-ONE active intervention when ORACLE is supplied!
+    (let* ((ctk (read-task 'prop_const_param_oracle '((a :int) (b :int)) :int
+                           '(((1 2) 5) ((3 2) 9) ((5 2) 13))))
+           (oracle-fn (lambda (a b)
+                        (if (< b -5) (error "oob") (+ (* 2 a) (+ b 1)))))
+           (out-no (solve-task ctk :budget 150000))
+           (out-yes (solve-task ctk :budget 200000 :oracle oracle-fn :max-oracle-queries 3)))
+      (check-equal :underdetermined (outcome-status out-no))
+      (check-equal :solved (outcome-status out-yes))
+      (when (outcome-program out-yes)
+        (check-equal 17 (run-term (outcome-program out-yes) '((a . 5) (b . 6)))))))
+  ;; 2. Unified *USE-DUAL-CHARTS* (NIL / T / explicit list) & polymorphic PROBE-VALUES (:GF / :SEQ):
+  (let ((*kernel* (fresh-kernel))
+        (*library* '()))
+    (check-equal '() (let ((*use-dual-charts* nil)) (scope-dual-charts)))
+    (check (listp (let ((*use-dual-charts* t)) (scope-dual-charts)))
+           "(*USE-DUAL-CHARTS* T) did not return a list from SCOPE-DUAL-CHARTS")
+    (let ((dummy (list (make-dual-chart :phi 'rev :psi (var 'c (seq-of :int))))))
+      (check (eq dummy (let ((*use-dual-charts* dummy)) (scope-dual-charts)))))
+    (let ((gf-probes (probe-values '(:gf 7) 4 '(2 9 -1)))
+          (seq-probes (probe-values '(:seq :int) #(1 2) '(#(3)))))
+      (check (and gf-probes (every (lambda (v) (and (integerp v) (<= 0 v 6))) gf-probes))
+             "PROBE-VALUES did not produce valid (:GF 7) accumulator probes")
+      (check (and seq-probes (every #'simple-vector-p seq-probes))
+             "PROBE-VALUES did not produce valid (:SEQ :INT) accumulator probes"))))

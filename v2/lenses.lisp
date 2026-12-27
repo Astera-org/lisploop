@@ -905,8 +905,9 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
          (lvs (mapcar (lambda (p) (or (assoc p vcols :test #'eq)
                                       (error "Missing fiber column ~a" p)))
                       params)))
-    (run-experiment (ensure-compiled-term-fn tm params) fib-sp lvs
-                    :fuel *cell-fuel* :ledger ledger :charge-tag :dependency :persist nil)))
+    (values (bb-ask-experiment (ensure-blackboard) (ensure-compiled-term-fn tm params) fib-sp lvs
+                               :fuel *cell-fuel* :ledger ledger :charge-tag :dependency :persist nil
+                               :tags '(:lens-feature)))))
 
 (defun extract-partner-summary-cols (rank pcol q-col)
   "Extract (VAL-COL LO_0 SPAN_0 HI_0 ... LO_{d-1} SPAN_{d-1} HI_{d-1}) from VM-evaluated partner column PCOL."
@@ -928,6 +929,22 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
 (defun ordered-fiber-bound-terms (rank q-tm)
   "Flat list (LO_0 SPAN_0 HI_0 ... LO_{d-1} SPAN_{d-1} HI_{d-1}) matching EXTRACT-PARTNER-SUMMARY-COLS."
   (loop for (lo hi sp) in (fiber-all-bounds-list rank q-tm) append (list lo sp hi)))
+
+(defun publish-fiber-invariant-conflicts! (fib-sp inv-cols wanted m)
+  "Publish up to 8 coboundary :CONFLICT pairs on FIB-SP when quotient fibers share intrinsic
+(val, mass) invariants yet diverge on WANTED, seeding DIP separator search on the fiber subproblem."
+  (let ((bb (ensure-blackboard)))
+    (when (and bb inv-cols (>= m 2))
+      (multiple-value-bind (groups count) (group-rows inv-cols m)
+        (let ((rep (make-array count :initial-element nil)) (emitted 0))
+          (loop for r below m while (< emitted 8)
+                for g = (svref groups r) and yr = (svref wanted r)
+                for r0 = (svref rep g) do
+                  (cond ((null r0) (setf (svref rep g) r))
+                        ((not (cell= (svref wanted r0) yr))
+                         (incf emitted)
+                         (bb-publish-conflict bb fib-sp (vector r0 r) :all-equal
+                                              :tags '(:lens-fiber))))))))))
 
 (defun candidate-fiber-feature-pool (rank lens-kind q-var qtab-var xvar bg-var
                                      fib-sp q-col vcols wanted ret-tp cat-p ledger)
@@ -974,6 +991,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                            (list val-col mass-col))))
                  (inv-dep (nth-value 1 (dependency wanted inv-cols m))))
             (when (< inv-dep 1)
+              (publish-fiber-invariant-conflicts! fib-sp inv-cols wanted m)
               (let* ((own-b-cols (if (eq lens-kind :shift)
                                      (mapcar (lambda (ct) (eval-fiber-env-col ct fib-sp vcols ledger)) qb-flat)
                                      '()))
@@ -1267,9 +1285,10 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                         (cons '%q_tab (coerce row-fibs 'simple-vector))
                         (cons '%lbg (coerce row-bgs 'simple-vector))))
              (fn (ensure-compiled-term-fn tpl-tm (mapcar #'car lvs)))
-             (out (run-experiment fn (problem-space p) lvs
-                                  :fuel *cell-fuel* :ledger (search-ledger *search*)
-                                  :charge-tag :dependency :persist nil)))
+             (out (bb-ask-experiment (ensure-blackboard p) fn (problem-space p) lvs
+                                     :fuel *cell-fuel* :ledger (search-ledger *search*)
+                                     :charge-tag :dependency :persist nil
+                                     :tags '(:lens-template))))
         (when (and out (values-only-p out) (col= out target))
           tpl-tm)))))
 

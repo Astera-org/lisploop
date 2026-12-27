@@ -76,7 +76,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                 total-search-progress-cells harvest-root-hora-stone attempt-live-hora-root-repair))
 
 (defun open-root-lifting-fit-p (root)
-  (or (problem-held root)
+  (or (and (or *use-size-order* (not (closed-p root))) (problem-held root))
       (some (lambda (q)
               (and (not (closed-p q)) (problem-held q)
                    (multiple-value-bind (r lifted) (lift-approx-to-root q (held-term q))
@@ -85,7 +85,8 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
 
 (defun try-live-hora-repair-reserve (root ledger ceil &optional pre-stone)
   (let* ((stone (or pre-stone
-                    (and (not (closed-p root))
+                    (and (null (problem-solution root))
+                         (not (problem-undetermined root))
                          (not (open-root-lifting-fit-p root))
                          (harvest-root-hora-stone root (search-problems *search*) nil))))
          (rem (- ceil (ledger-total ledger)))
@@ -121,17 +122,25 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
    1. ERL-PID relaxes S_{Sigma\\{b_0}}-equivariant sort deferral once stiff-sort novelty decays;
    2. LIB-PID wakes Minton :L2 probationary and false-negative scope-guarded *LIBRARY* reserves
       only after primary/Erlangen semantic progress saturates (zero Minton tax while productive);
-   3. HORA-PID triggers live SUBSPACE + DIP-guard residual repair when a high-compression Hora
+   3. WHY-PID poses cached diagnostic :SELF / :EXPERIMENT questions on stall (abducing clean
+      quotient laws over residual-corrupted near-charts and dynamic target-observable invariants);
+   4. HORA-PID triggers live SUBSPACE + DIP-guard residual repair when a high-compression Hora
       stone plateaus (derivative-damped while forward enumeration is still sharpening the stone)."
   (let* ((ceil (+ start budget))
-         (hora-on (and *use-live-hora-repair* *use-hora-residuals* (>= budget 2000000)))
+         (hora-on (and (not *use-size-order*) *use-live-hora-repair* *use-hora-residuals*
+                       (>= budget 2000000)))
          (hora-cap (if hora-on (min 12000000 (floor budget 15)) 0))
          (hora-spent 0)
+         (why-cap (if (and (not *use-size-order*) (>= budget 300000))
+                      (min 4000000 (floor budget 20))
+                      0))
+         (why-spent 0)
          (tail-checked nil)
          (prev-hg 0d0)
          (slice (max (min budget 90000) (min 3500000 (floor budget 8))))
          (erl-pid (make-pid :kp 0.70d0 :ki 0.25d0 :kd 0.20d0 :cap 2.5d0))
          (lib-pid (make-pid :kp 0.55d0 :ki 0.20d0 :kd 0.18d0 :cap 2.5d0))
+         (why-pid (make-pid :kp 0.60d0 :ki 0.25d0 :kd 0.15d0 :cap 2.5d0))
          (hora-pid (make-pid :kp 0.65d0 :ki 0.20d0 :kd 0.30d0 :cap 2.5d0)))
     (loop
       (when (or (problem-solution root) (problem-undetermined root))
@@ -140,9 +149,18 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
         (when (<= rem 0) (return (problem-solution root)))
         (when (problem-exhausted root)
           (unless (wake-reserve-in-place root ceil :wake-cat t :wake-guards t)
-            (when (and hora-on (< hora-spent hora-cap))
-              (try-live-hora-repair-reserve root ledger
-                                            (+ (ledger-total ledger) (min rem (- hora-cap hora-spent)))))
+            (let ((bb (ensure-blackboard root)))
+              (when (and (not *use-size-order*) *use-live-hora-repair* *use-hora-residuals*
+                         (not (member :why-chart-scan (bb-why-stages bb) :test #'eq))
+                         (>= rem 30000))
+                (bb-ask-why-stalled! bb root :budget (min 45000 (floor rem 3)) :ledger ledger))
+              (let* ((nc-p (and (not *use-size-order*) *use-live-hora-repair* *use-hora-residuals*
+                                (member :near-chart-hora (bb-why-stages bb) :test #'eq)))
+                     (ecap (if hora-on hora-cap (if nc-p (min 2000000 (floor budget 4)) 0)))
+                     (erem (- ceil (ledger-total ledger))))
+                (when (and (or hora-on nc-p) (plusp erem) (< hora-spent ecap))
+                  (try-live-hora-repair-reserve root ledger
+                                                (+ (ledger-total ledger) (min erem (- ecap hora-spent)))))))
             (return (problem-solution root))))
         (let* ((tail-res (if (and hora-on (not tail-checked) (< hora-spent (floor hora-cap 2)))
                              (min (- hora-cap hora-spent) (floor budget 30))
@@ -181,30 +199,54 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                 (when (or (and (>= frac 0.25d0) (>= u 0.30d0))
                           (>= frac 0.65d0))
                   (wake-reserve-in-place root ceil :wake-guards t))))
-            ;; 3. Live Hora SUBSPACE residual repair PID (derivative-damped on active sharpening)
-            (when (and hora-on (< hora-spent hora-cap)
-                       (not (closed-p root)) (not (open-root-lifting-fit-p root)))
-              (let* ((stone (harvest-root-hora-stone root (search-problems *search*) nil))
-                     (gain (if stone (float (or (getf stone :gain) 0d0) 1d0) 0d0))
-                     (g (min 1.5d0 (/ gain 24d0)))
-                     (dg (max 0d0 (- g prev-hg)))
-                     (err (if stone
-                              (+ (- g 0.35d0) (* 0.25d0 (- 0.30d0 novelty)) (- (* 1.2d0 dg)))
-                              -0.35d0))
-                     (u (pid-update hora-pid err -0.5d0 1.5d0)))
-                (setf prev-hg g)
-                (when (and stone (or (>= u 0.40d0) (and (>= frac 0.88d0) (>= gain 10d0))))
-                  (let* ((h-rem (min (- hora-cap hora-spent) (- ceil (ledger-total ledger))))
-                         (h-bud (min h-rem
-                                     (max 250000
-                                          (round (* (max 0.45d0 (min 1.25d0 (+ 0.5d0 u)))
-                                                    (floor budget 14))))))
-                         (hs0 (ledger-total ledger)))
-                    (when (plusp h-bud)
-                      (setf (pid-int hora-pid) 0d0 (pid-out hora-pid) 0d0)
-                      (when (try-live-hora-repair-reserve root ledger (+ hs0 h-bud) stone)
-                        (return (problem-solution root)))
-                      (incf hora-spent (- (ledger-total ledger) hs0)))))))
+            ;; 3. Deliberate stall-triggered "Why?" diagnostic PID (near-chart abduction & observables)
+            (let ((bb (ensure-blackboard root)))
+              (when (and (< why-spent why-cap)
+                         (not (closed-p root)) (not (open-root-lifting-fit-p root))
+                         (or (bb-stage-woken-p bb :cat-sort) (zerop (search-cat-put-off *search*)))
+                         (or (bb-has-untried-near-chart-p bb root)
+                             (and (>= frac 0.35d0)
+                                  (not (member :why-chart-scan (bb-why-stages bb) :test #'eq)))
+                             (and (null *vocabulary*) (>= budget 1500000)
+                                  (not (member :why-obs (bb-why-stages bb) :test #'eq)))))
+                (let ((u (pid-update why-pid (- 0.32d0 novelty) -0.4d0 1.5d0)))
+                  (when (or (>= u 0.28d0)
+                            (and (>= frac 0.32d0) (bb-has-untried-near-chart-p bb root))
+                            (>= frac 0.50d0))
+                    (let ((w-bud (min (- why-cap why-spent) (- ceil (ledger-total ledger)) 50000))
+                          (ws0 (ledger-total ledger)))
+                      (when (>= w-bud 15000)
+                        (setf (pid-int why-pid) 0d0 (pid-out why-pid) 0d0)
+                        (bb-ask-why-stalled! bb root :budget w-bud :ledger ledger)
+                        (incf why-spent (- (ledger-total ledger) ws0))))))))
+            ;; 4. Live Hora SUBSPACE residual repair PID (derivative-damped on active sharpening)
+            (let* ((bb (ensure-blackboard root))
+                   (nc-p (and (not *use-size-order*) *use-live-hora-repair* *use-hora-residuals*
+                              (member :near-chart-hora (bb-why-stages bb) :test #'eq)))
+                   (eff-cap (if hora-on hora-cap (if nc-p (min 2000000 (floor budget 4)) 0))))
+              (when (and (or hora-on nc-p) (< hora-spent eff-cap)
+                         (not (closed-p root)) (not (open-root-lifting-fit-p root)))
+                (let* ((stone (harvest-root-hora-stone root (search-problems *search*) nil))
+                       (gain (if stone (float (or (getf stone :gain) 0d0) 1d0) 0d0))
+                       (g (min 1.5d0 (/ gain 24d0)))
+                       (dg (max 0d0 (- g prev-hg)))
+                       (err (if stone
+                                (+ (- g 0.35d0) (* 0.25d0 (- 0.30d0 novelty)) (- (* 1.2d0 dg)))
+                                -0.35d0))
+                       (u (pid-update hora-pid err -0.5d0 1.5d0)))
+                  (setf prev-hg g)
+                  (when (and stone (or nc-p (>= u 0.40d0) (and (>= frac 0.88d0) (>= gain 10d0))))
+                    (let* ((h-rem (min (- eff-cap hora-spent) (- ceil (ledger-total ledger))))
+                           (h-bud (min h-rem
+                                       (max (if nc-p 120000 250000)
+                                            (round (* (max 0.45d0 (min 1.25d0 (+ 0.5d0 u)))
+                                                      (floor budget (if nc-p 6 14)))))))
+                           (hs0 (ledger-total ledger)))
+                      (when (plusp h-bud)
+                        (setf (pid-int hora-pid) 0d0 (pid-out hora-pid) 0d0)
+                        (when (try-live-hora-repair-reserve root ledger (+ hs0 h-bud) stone)
+                          (return (problem-solution root)))
+                        (incf hora-spent (- (ledger-total ledger) hs0))))))))
             (when (and (plusp tail-res) (<= (- ceil (ledger-total ledger)) tail-res))
               (setf tail-checked t))))))))
 
@@ -522,6 +564,77 @@ length, or an index lying inside its sequence. A program that fails only there h
                   (problem-solution root) program (problem-winner root) :leaf)))
       (values program verified fit-rows environments rival))))
 
+(defun try-one-oracle-env-query (task rows oracle env tag ledger)
+  "Query metered external ORACLE on ENV when its input tuple is unseen in ROWS and does not fault."
+  (let ((inputs (mapcar (lambda (v) (cdr (assoc (term-head v) env))) (task-params task))))
+    (unless (find inputs rows :key #'car :test #'cell=)
+      (let* ((oleaves (mapcar (lambda (v val) (cons (term-head v) (vector val))) (task-params task) inputs))
+             (y (svref (bb-ask-experiment *blackboard* oracle (make-space 1 :name :oracle) oleaves
+                                          :subkind :oracle :ledger ledger :persist t
+                                          :tags (list tag))
+                       0)))
+        (unless (status-p y)
+          (push (format nil "oracle: ~(~a~) intervention ~a -> ~a" tag inputs y)
+                (search-notes *search*))
+          (cons inputs y))))))
+
+(defun unconfound-constant-params-via-oracle (task rows oracle max-queries ledger)
+  "When ORACLE is available and an input parameter is constant across initial ROWS, run a metered
+:VARY-ONE counterfactual intervention on that parameter so its causal influence is observed."
+  (let ((rem (max 0 max-queries))
+        (params (task-params task)))
+    (when (and oracle (plusp rem) (rest rows))
+      (dolist (v (constant-task-params params rows))
+        (when (<= rem 0) (return))
+        (let* ((k (position v params :test #'eq))
+               (best-row (reduce (lambda (r1 r2)
+                                   (if (> (count-if-not (lambda (x) (member x '(0 1 nil) :test #'equal)) (car r2))
+                                          (count-if-not (lambda (x) (member x '(0 1 nil) :test #'equal)) (car r1)))
+                                       r2 r1))
+                                 rows))
+               (anchor (row-environment task best-row))
+               (cval (cdr (assoc (term-head v) anchor)))
+               (like (loop for p in params for i from 0
+                           unless (= i k)
+                             collect (cons (term-head p) (mapcar (lambda (row) (nth i (car row))) rows))))
+               (raw (rest (nth-value 2 (design-experiment-space
+                                        params 7 :mode :vary-one :like like :vary-index k
+                                        :fixed-env anchor :seed (+ 20261700 (* 19 k))))))
+               (envs (filter-probes-by-dataset-laws (task-dataset task) params (task-returns task) raw 6)))
+          (dolist (env envs)
+            (unless (cell= (cdr (assoc (term-head v) env)) cval)
+              (let ((nr (try-one-oracle-env-query task rows oracle env :vary-one ledger)))
+                (when nr
+                  (setf rows (append rows (list nr)))
+                  (decf rem)
+                  (return))))))))
+    (values rows rem)))
+
+(defun query-oracle-on-stall (task rows raw-program root probes oracle rem-queries budget ledger)
+  "When few-shot search (<= 6 rows) stalls with no program and ORACLE queries remain, pose up to 2
+law-certified counterfactual (:VARY-ONE / :DOMAIN) interventions and resume on the enriched rows."
+  (when (and oracle (null raw-program) (plusp rem-queries) (<= (length rows) 6)
+             (< (ledger-total ledger) budget))
+    (let ((envs (reverse (task-probe-rows task (max 24 (min 64 (max 8 probes))))))
+          (added 0)
+          (cap (min 2 rem-queries)))
+      (dolist (env envs)
+        (when (>= added cap) (return))
+        (let ((nr (try-one-oracle-env-query task rows oracle env :why-stalled ledger)))
+          (when nr
+            (setf rows (append rows (list nr)))
+            (incf added)
+            (decf rem-queries))))
+      (when (and (plusp added) (< (ledger-total ledger) budget))
+        (let ((saved (search-notes *search*)))
+          (bb-reset-episode-stages! *blackboard*)
+          (setf *search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                            :blackboard *blackboard*)
+                (search-notes *search*) saved)
+          (multiple-value-setq (raw-program root)
+            (solve-rows task rows (- budget (ledger-total ledger))))))))
+  (values raw-program root rows rem-queries))
+
 (defun step-oracle-rival-query (task rows raw-program root probes oracle budget ledger)
   (multiple-value-bind (rival env) (find-rival raw-program task (task-probe-rows task probes) :rows rows)
     (unless (and rival env) (return-from step-oracle-rival-query (values raw-program root rows t)))
@@ -642,33 +755,40 @@ task-order invariant (§14.7)."
          (*active-sym-catalog* (maybe-active-sym-catalog))
          (*solvers* (remove-if-not #'solver-enabled-p *solvers*))
          (*law-solvers* (remove-if-not #'solver-enabled-p *law-solvers*)))
-    (multiple-value-bind (raw-program root) (solve-rows task rows budget)
-      (multiple-value-setq (raw-program root rows)
-        (query-oracle-on-rivals task rows raw-program root probes check-rivals
-                                oracle max-oracle-queries budget ledger))
-      (let ((constant (constant-task-params (task-params task) rows))
-            (search-work (ledger-total ledger)))
-        (unless raw-program (note-terms-still-held))
-        (dolist (v constant)
-          (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it" v)
-                (search-notes *search*)))
-        (multiple-value-bind (program verified fit-rows environments rival)
-            (verify-and-check-rivals task rows root raw-program probes check-rivals noisy)
-          (let* ((undefined (check-fuzz-undefined program verified environments))
-                 (status (classify-task-status program verified constant rival undefined fit-rows rows root))
-                 (notes (reverse (search-notes *search*))))
-            (when (and hold-back (eq status :solved) (>= (length rows) 3))
-              (multiple-value-setq (status notes)
-                (check-hold-back-rows task rows search-work ledger notes)))
-            (when *record* (settle-record *record*))
-            (make-outcome :status status :program program
-                          :evidence (problem-evidence root)
-                          :work (ledger-total ledger) :search-work search-work
-                          :seconds (/ (- (get-internal-real-time) t0)
-                                      (float internal-time-units-per-second))
-                          :held (if program nil (held-term root))
-                          :rival rival
-                          :notes notes)))))))
+    (multiple-value-bind (rows rem-oracle)
+        (unconfound-constant-params-via-oracle task rows oracle max-oracle-queries ledger)
+      (let ((init-bud (if (and oracle (plusp rem-oracle) (<= (length rows) 6))
+                          (floor (* 3 budget) 5)
+                          budget)))
+        (multiple-value-bind (raw-program root) (solve-rows task rows init-bud)
+          (multiple-value-setq (raw-program root rows rem-oracle)
+            (query-oracle-on-stall task rows raw-program root probes oracle rem-oracle budget ledger))
+          (multiple-value-setq (raw-program root rows)
+            (query-oracle-on-rivals task rows raw-program root probes check-rivals
+                                    oracle rem-oracle budget ledger))
+          (let ((constant (constant-task-params (task-params task) rows))
+                (search-work (ledger-total ledger)))
+            (unless raw-program (note-terms-still-held))
+            (dolist (v constant)
+              (push (format nil "the parameter ~a has the same value in every row, so the rows cannot show how the output depends on it" v)
+                    (search-notes *search*)))
+            (multiple-value-bind (program verified fit-rows environments rival)
+                (verify-and-check-rivals task rows root raw-program probes check-rivals noisy)
+              (let* ((undefined (check-fuzz-undefined program verified environments))
+                     (status (classify-task-status program verified constant rival undefined fit-rows rows root))
+                     (notes (reverse (search-notes *search*))))
+                (when (and hold-back (eq status :solved) (>= (length rows) 3))
+                  (multiple-value-setq (status notes)
+                    (check-hold-back-rows task rows search-work ledger notes)))
+                (when *record* (settle-record *record*))
+                (make-outcome :status status :program program
+                              :evidence (problem-evidence root)
+                              :work (ledger-total ledger) :search-work search-work
+                              :seconds (/ (- (get-internal-real-time) t0)
+                                          (float internal-time-units-per-second))
+                              :held (if program nil (held-term root))
+                              :rival rival
+                              :notes notes)))))))))
 
 ;;; --- reading rows written as plain Lisp data ---
 ;;;

@@ -210,8 +210,8 @@ heuristic and no part of the claim."
   op arg-types res-type pos unknown knowns result
   cand-terms (solvers '()) nonneg-out-p origin-elems-p (empty-default *none*) (grade :tested))
 
-(defvar *dual-charts* :auto
-  "When :AUTO, dual charts (Phi, Psi) are queried from :INSTANCES; otherwise a list of DUAL-CHARTs.")
+(defvar *use-dual-charts* :auto
+  "Invertible dual-chart control: T or :AUTO queries (Phi, Psi) from :INSTANCES; NIL disables; or a list of DUAL-CHARTs.")
 (defvar *grammar*)
 (defvar *use-symmetry* t
   "Master switch for the store-native :INSTANCES symmetry, Krohn-Rhodes & conservation catalog.")
@@ -899,7 +899,8 @@ certifying output-in-input element conservation by Reynolds-Wadler parametricity
           return (instantiate-term-types (solver-answer s) tb)))
 
 (defun scope-dual-charts (&optional lib-solvers)
-  (unless (eq *dual-charts* :auto) (return-from scope-dual-charts *dual-charts*))
+  (when (null *use-dual-charts*) (return-from scope-dual-charts '()))
+  (when (consp *use-dual-charts*) (return-from scope-dual-charts *use-dual-charts*))
   (let ((names (first-order-library-names)))
     (remove nil
             (mapcan (lambda (stp)

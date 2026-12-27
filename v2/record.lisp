@@ -212,7 +212,11 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
                 when (equal (problem-type root) (term-type tm)) collect col)))
 
 (defun valid-lifted-hora-term-p (root rvars r rtm)
-  (and (eq r root) rtm (null (term-holes rtm)) (<= 4 (term-size rtm) 28)
+  (and (eq r root) rtm (null (term-holes rtm))
+       (<= (term-size rtm) 28)
+       (or (>= (term-size rtm) 4)
+           (and (>= (term-size rtm) 2)
+                (some #'op-reflected-p (term-operators rtm))))
        (equal (term-type rtm) (problem-type root))
        (subsetp (term-variables rtm) rvars :test #'eq)))
 

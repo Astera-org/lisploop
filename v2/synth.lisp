@@ -167,8 +167,6 @@ root and single-hole children, lifting and pricing against ROOT-LEAF-HORA-BASELI
   "When true, TABULATE-ROUTE tests cross-space AT pullbacks and well-founded (:row positions) endomaps.")
 (defvar *use-clique-cuts* :auto
   "Quotient clique-cut route control: T or :AUTO (under *USE-SYMMETRY*) joins 1-parameter clique banks.")
-(defvar *use-dual-charts* :auto
-  "Invertible dual-chart route control: T or :AUTO (under *USE-SYMMETRY*) tests non-local (Phi, Psi) charts.")
 (defvar *targetless-route-prior* 4
   "Unreflected prior cost multiplier for target-less routes (:FOLD without prefix rows, :AGGREGATE,
 :SELECT), dividing by their 1/4 prior win probability (Simon & Kadane 1975; second audit §8.1, §10 D4).")
@@ -1645,7 +1643,10 @@ containers) against a stationary COLUMN-BITS reference (never the mutating PROBL
 SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved root
 (IRAE.md §14.3 Defect 2, §14.6, Appendix A.3)."
   (when (and *use-hora-residuals* (problem-target p) (<= (problem-tree-depth p) 2)
-             (>= (problem-n p) 3) (<= 3 (cls-size class) 18)
+             (>= (problem-n p) 3)
+             (or (<= 3 (cls-size class) 18)
+                 (and (<= 2 (cls-size class) 18)
+                      (some #'op-reflected-p (term-operators (cls-term class)))))
              (hora-liftable-problem-p p)
              (values-only-p (cls-col class)) (non-constant-col-p (cls-col class))
              (not (trivial-hora-candidate-p p class)))
@@ -3360,20 +3361,35 @@ counterexample row on (PROBLEM-SPACE P), or NIL when TERM satisfies every row."
         (charge (ledger-in-hand) :verify (max 1 work))
         (unless (eq value t) (return r))))))
 
+(defun find-determined-alternate-term (p sub term)
+  "When SUB's primary solution fails outside SUB's determined subspace, test already-enumerated
+equal-size alternates of (PROBLEM-SOLUTION SUB) on all rows of P before discarding SUB."
+  (let* ((sol (problem-solution sub))
+         (alts (and sol (search-alternates *search*) (gethash sol (search-alternates *search*)))))
+    (loop for alt in alts
+          for cand = (substitute-term term (list (cons sol alt)))
+          when (and (not (eq cand term)) (null (first-failing-requirement-row p cand)))
+            return cand)))
+
 (defun offer-determined (p sub space term otherwise &rest keys)
   "Offer P the TERM built on the solution of SUB, which DETERMINED-PROBLEM made for a hole on
 SPACE. Unless SUB is on SPACE itself, TERM is first checked on every row of P, publishing any
-refuting witness row onto the propagator blackboard."
+refuting witness row onto the propagator blackboard and checking equal-size alternates of SUB."
   (let ((fail-row (unless (eq space (problem-space sub))
                     (first-failing-requirement-row p term))))
-    (cond ((null fail-row)
-           (apply #'offer p term :evidence (or (problem-evidence sub) 0) keys))
-          (t (bb-publish-conflict (ensure-blackboard p) (problem-space p)
-                                  (vector fail-row) :witness :tags '(:cegar))
-             (push (format nil "~a: ~a fits the ~d rows that determine it and not every row"
-                           (problem-label sub) term (problem-n sub))
-                   (search-notes *search*))
-             (funcall otherwise)))))
+    (when (null fail-row)
+      (return-from offer-determined
+        (apply #'offer p term :evidence (or (problem-evidence sub) 0) keys)))
+    (bb-publish-conflict (ensure-blackboard p) (problem-space p)
+                         (vector fail-row) :witness :tags '(:cegar))
+    (let ((alt-term (find-determined-alternate-term p sub term)))
+      (if alt-term
+          (apply #'offer p alt-term :evidence (or (problem-evidence sub) 0) keys)
+          (progn
+            (push (format nil "~a: ~a fits the ~d rows that determine it and not every row"
+                          (problem-label sub) term (problem-n sub))
+                  (search-notes *search*))
+            (funcall otherwise))))))
 
 (defun make-aligned-keep-problem (p xs column index slot unnest precomputed-kept every-way)
   (multiple-value-bind (positions home index-column) (funcall unnest)
@@ -3499,8 +3515,7 @@ on every row."
 ;;; --- the fold row (plan section 7.3 case 4; claim_c_audit.md section 6 Step 4) ---
 
 (defun probe-values (type target-value row-values)
-  "Values of TYPE on which to try a step function's accumulator: a few made up, and the ones
-this row offers."
+  "Values of TYPE on which to try a step function's accumulator: boundary sentinels and row values."
   (case (type-kind type)
     (:bool (list nil t))
     (:int (let ((seen '()))
@@ -3508,6 +3523,20 @@ this row offers."
               (when (integerp v) (pushnew v seen)))
             (let ((sorted (sort seen #'<)))
               (subseq sorted 0 (min 8 (length sorted))))))
+    (:gf (let ((m (second type)) (seen '()))
+           (dolist (v (append (list 0 1 (1- (second type))) (list target-value) row-values))
+             (when (and (integerp v) (< -1 v m)) (pushnew v seen)))
+           (let ((sorted (sort seen #'<)))
+             (subseq sorted 0 (min 8 (length sorted))))))
+    ((:seq :tuple)
+     (let ((seen '()))
+       (dolist (v (append (list target-value)
+                          row-values
+                          (list (boundary-probe-cell 'acc type 0)
+                                (boundary-probe-cell 'acc type 1))))
+         (unless (status-p v) (pushnew v seen :test #'cell=)))
+       (let ((rev (nreverse seen)))
+         (subseq rev 0 (min 4 (length rev))))))
     (t nil)))
 
 (defun make-probe-grid-fold (p xs column acc x)
@@ -3516,8 +3545,9 @@ this row offers."
          (type (problem-type p)) (depth (problem-depth p)) (bank (ensure-bank p))
          (probes (coerce (loop for r below n
                                collect (coerce (probe-values type (svref target r)
-                                                             (loop for (nil . col) in (problem-leaves p)
-                                                                   collect (svref col r)))
+                                                             (loop for (ltm . col) in (problem-leaves p)
+                                                                   when (equal type (term-type ltm))
+                                                                     collect (svref col r)))
                                                'simple-vector))
                          'simple-vector))
          (starts (loop for c across (bank-all bank)
@@ -4120,7 +4150,10 @@ in-place on existing banks and advance ROOT through the remaining budget (§5.3 
                (chart-groups-compressed-p groups count n mode))
           (let ((share (nth-value 1 (dependency (problem-target p) cols n))))
             (cond ((= 1 share) (list classes groups count))
-                  (t (if (>= share 1/2) (record-chart-conflicts p groups count n)) best)))
+                  (t (when (>= share 1/2)
+                       (record-chart-conflicts p groups count n)
+                       (bb-record-near-chart! (ensure-blackboard p) p classes groups count share))
+                     best)))
           best))))
 
 (defun consider-chart-list (p tuples mode best ledger)

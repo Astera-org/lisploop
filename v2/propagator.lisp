@@ -60,6 +60,8 @@
   (seeded-roots (make-hash-table :test 'eq))
   (wake-ext (make-hash-table :test 'equal))
   (task-memo (make-hash-table :test 'eql))
+  (near-charts '())
+  (why-stages '())
   (vbundle nil)
   (vbundle-key nil))
 
@@ -71,16 +73,23 @@
 
 (declaim (ftype function solve-task problem-space problem-root problem-parent problem-home
                 problem-n problem-type problem-target problem-leaves problem-hole
-                problem-fiber problem-solution problem-spent problem-root-map
+                problem-fiber problem-solution problem-spent problem-root-map problem-dataset
+                problem-bank bank-all cls-type record-chart-conflicts
                 has-exploded-ancestor-p cardinal-hole-problem-p context-variables
-                non-constant-col-p values-only-p))
+                non-constant-col-p values-only-p ensure-blackboard cls-term cls-col cls-size
+                hora-liftable-problem-p lift-approx-to-root root-hora-context
+                score-lifted-hora-stone op-reflected-p search-banks search-problems
+                problem-shared shared-bank shared-problems kw-bank-state kw-attach-bank
+                entry-admitted-on-root-p))
 
 (defun bb-reset-episode-stages! (bb)
-  "Reset per-attempt reserve stage wakeups and live tried-frame marks before a HOLD-BACK or
-:ORACLE restart while preserving episode :NOUNs, :OBSERVABLE words, WAKE-EXT, and the causal log."
+  "Reset per-attempt reserve stage wakeups, tried-frame marks, and per-root stall diagnostics
+before a HOLD-BACK or :ORACLE restart while preserving episode :NOUNs, :OBSERVABLE words, and log."
   (when bb
     (setf (bb-woken-stages bb) '()
-          (bb-tried-frames bb) '()))
+          (bb-tried-frames bb) '()
+          (bb-near-charts bb) '()
+          (bb-why-stages bb) '()))
   bb)
 
 (defun bb-append-msg (bb kind subkind &key space term col map target (bits 0d0)
@@ -598,7 +607,8 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
      :space publish-space :budget budget :tags tags)))
 
 (defun bb-abduce-target-observable! (bb p obs-term &key (budget 12000) ledger
-                                                     (grammar '(+ - * mod length at < =)))
+                                                     (grammar '(+ - * mod length at < =))
+                                                     require-non-constant)
   "Message-to-self invariant abduction:
    1. Pose (:QUESTION :EXPERIMENT) evaluating OBS-TERM w(Y) on P's target column;
    2. If w(Y) is well-defined, pose a reentrant (:QUESTION :SELF) to synthesize f(X) = w(Y);
@@ -613,7 +623,8 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
     (let* ((ctm (canonicalize-observable-var obs-term tp))
            (obs-col (bb-ask-experiment bb ctm sp (list (cons 'w target))
                                        :subkind :experiment :fuel 4000 :ledger eff-ledger)))
-      (unless (and obs-col (values-only-p obs-col))
+      (unless (and obs-col (values-only-p obs-col)
+                   (or (not require-non-constant) (non-constant-col-p obs-col)))
         (return-from bb-abduce-target-observable! nil))
       (let* ((pvars (loop for (tm) in (problem-leaves p) when (eq :var (term-kind tm)) collect tm))
              (pcols (mapcar (lambda (v) (cdr (assoc v (problem-leaves p) :test #'eq))) pvars)))
@@ -656,3 +667,223 @@ over message columns (KIND, SUBKIND, ROWS, BITS, SPENT, OUTCOME) predicting (FUN
           (values (bb-ask-self bb tk :budget budget :ledger ledger
                                :grammar g-active :constants '((:int 0 1 2 3 4) (:bool nil t))
                                :max-size 5 :use-evidence nil)))))))
+
+;;; --- 6. Deliberate Stall-Triggered "Why?" Diagnostics (Residual-Robust Near-Charts & Observables) ---
+
+(defun modal-clean-row-count (target groups count)
+  "Total rows across COUNT chart groups agreeing with their group's strict-majority output."
+  (let ((buckets (make-array count :initial-element '()))
+        (clean 0))
+    (loop for y across target for g across groups do (push y (svref buckets g)))
+    (dotimes (g count clean)
+      (let ((ys (svref buckets g)))
+        (when ys
+          (multiple-value-bind (ym mc) (modal-group-output ys)
+            (when (and ym (> (* 2 mc) (length ys)))
+              (incf clean mc))))))))
+
+(defun bb-record-near-chart! (bb p classes groups count share)
+  "Cache up to 4 high-agreement (>= 2/3 modal clean rows, SHARE >= 1/2) compressing near-charts on BB
+so a stalled search can ask :SELF for the clean majority quotient law and repair residuals via Hora."
+  (when (and bb p (< share 1) (>= share 1/2) (>= (problem-n p) 6)
+             (<= count (max 2 (floor (problem-n p) 2)))
+             (hora-liftable-problem-p p))
+    (let* ((n (problem-n p))
+           (mclean (modal-clean-row-count (problem-target p) groups count))
+           (zterms (mapcar #'cls-term classes)))
+      (when (and (>= (* 3 mclean) (* 2 n))
+                 (not (find-if (lambda (e)
+                                 (and (eq p (getf e :problem))
+                                      (equal zterms (getf e :terms))))
+                               (bb-near-charts bb))))
+        (let* ((eff-share (/ (float mclean 1d0) (float n 1d0)))
+               (score (- (float mclean 1d0) count
+                         (* 0.25d0 (reduce #'+ classes :key #'cls-size))))
+               (entry (list :problem p :terms zterms :cols (mapcar #'cls-col classes)
+                            :groups groups :count count :share eff-share :score score :tried nil))
+               (sorted (sort (cons entry (copy-list (bb-near-charts bb)))
+                             #'> :key (lambda (e) (getf e :score)))))
+          (setf (bb-near-charts bb) (subseq sorted 0 (min 4 (length sorted))))
+          entry)))))
+
+(defun bb-has-untried-near-chart-p (bb root)
+  (and bb root
+       (some (lambda (e)
+               (and (not (getf e :tried))
+                    (eq root (problem-root (getf e :problem)))))
+             (bb-near-charts bb))
+       t))
+
+(defun bb-scan-bank-near-charts! (bb root ledger)
+  "On stall or exhaustion, scan already-evaluated size-<=3 scalar classes in ROOT's bank for
+high-agreement compressing near-charts (covering binary/library charts skipped by *MAX-CHART-SIZE*=2)."
+  (when (and bb root (not (member :why-chart-scan (bb-why-stages bb) :test #'eq)))
+    (push :why-chart-scan (bb-why-stages bb))
+    (let ((bank (problem-bank root))
+          (n (problem-n root))
+          (target (problem-target root)))
+      (when (and bank target (values-only-p target) (>= n 6))
+        (let ((cands (subseq (remove-if-not (lambda (c)
+                                              (and (<= 2 (cls-size c) 3)
+                                                   (member (type-kind (cls-type c)) '(:int :gf))
+                                                   (values-only-p (cls-col c))
+                                                   (non-constant-col-p (cls-col c))))
+                                            (coerce (bank-all bank) 'list))
+                             0
+                             (min 24 (count-if (lambda (c)
+                                                 (and (<= 2 (cls-size c) 3)
+                                                      (member (type-kind (cls-type c)) '(:int :gf))
+                                                      (values-only-p (cls-col c))
+                                                      (non-constant-col-p (cls-col c))))
+                                               (bank-all bank))))))
+          (dolist (c cands)
+            (let ((cols (list (cls-col c))))
+              (multiple-value-bind (groups count) (group-rows cols n)
+                (when ledger (charge ledger :dependency (* 2 n)))
+                (when (and (>= count 2) (<= (* 2 count) n))
+                  (let ((share (nth-value 1 (dependency target cols n))))
+                    (when (and (< share 1) (>= share 1/2))
+                      (record-chart-conflicts root groups count n)
+                      (bb-record-near-chart! bb root (list c) groups count share))))))))))))
+
+(defun modal-group-output (vals)
+  "Return (VALUES MODE-VAL MODE-COUNT) across non-status cells in VALS."
+  (let ((best nil) (best-c 0))
+    (dolist (v vals (values best best-c))
+      (unless (status-p v)
+        (let ((c (count v vals :test #'cell=)))
+          (when (> c best-c) (setf best v best-c c)))))))
+
+(defun near-chart-quotient-rows (cols target groups count)
+  "Extract strict-majority quotient rows ((Z_0 ... Z_{k-1}) . Y_MODE) across COUNT chart groups,
+omitting tied/ambiguous collision groups so :SELF synthesizes the uncorrupted majority regime law."
+  (let ((n (length target))
+        (rep (make-array count :initial-element nil))
+        (buckets (make-array count :initial-element '()))
+        (rows '()))
+    (dotimes (r n)
+      (let ((g (svref groups r)))
+        (unless (svref rep g) (setf (svref rep g) r))
+        (push (svref target r) (svref buckets g))))
+    (dotimes (g count)
+      (let ((r0 (svref rep g))
+            (ys (svref buckets g)))
+        (when (and r0 ys)
+          (multiple-value-bind (ym mc) (modal-group-output ys)
+            (when (and (> mc 0) (> (* 2 mc) (length ys)))
+              (push (cons (mapcar (lambda (c) (svref c r0)) cols) ym) rows))))))
+    (let ((clean (nreverse rows)))
+      (when (and (>= (length clean) 3)
+                 (cdr (remove-duplicates (mapcar #'cdr clean) :test #'cell=)))
+        clean))))
+
+(defun bb-abduce-near-chart-frame! (bb root &key (budget 45000) ledger)
+  "Ask a deliberate level-crossing :SELF question on the sharpest untried near-chart under ROOT:
+solve the clean quotient task Z -> Y_clean, lift M_1(X) = g(Z(X)) to ROOT, verify Kraft compression
+via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID residual repair."
+  (let* ((eff-ledger (or ledger (and *search* (search-ledger *search*))))
+         (entry (and bb root
+                     (find-if (lambda (e)
+                                (and (not (getf e :tried))
+                                     (eq root (problem-root (getf e :problem)))))
+                              (bb-near-charts bb)))))
+    (unless entry (return-from bb-abduce-near-chart-frame! nil))
+    (setf (getf entry :tried) t)
+    (let* ((p (getf entry :problem))
+           (zterms (getf entry :terms))
+           (qrows (near-chart-quotient-rows (getf entry :cols) (problem-target p)
+                                            (getf entry :groups) (getf entry :count))))
+      (unless qrows (return-from bb-abduce-near-chart-frame! nil))
+      (let* ((zvars (loop for zt in zterms for i from 0
+                          collect (var (intern (format nil "%ZC~d" i) '#:lisploop2)
+                                       (term-type zt))))
+             (qtask (make-task :name 'why_near_chart :params zvars :returns (problem-type p)
+                               :dataset (problem-dataset root) :rows qrows))
+             (qprog (bb-ask-self bb qtask :budget budget :ledger eff-ledger
+                                 :library *library* :max-size (min *max-size* 9)
+                                 :use-evidence nil :tags '(:why-near-chart))))
+        (when (and qprog (not (eq :const (term-kind qprog))))
+          (let ((local-m1 (substitute-free qprog (mapcar #'cons zvars zterms))))
+            (multiple-value-bind (r rtm) (lift-approx-to-root p local-m1)
+              (when (and (eq r root) rtm (null (term-holes rtm)) (<= (term-size rtm) 28)
+                         (or (>= (term-size rtm) 4)
+                             (and (>= (term-size rtm) 2)
+                                  (some #'op-reflected-p (term-operators rtm)))))
+                (multiple-value-bind (base-bits vcols leaf-cols) (root-hora-context root)
+                  (let ((gain (score-lifted-hora-stone root rtm vcols leaf-cols base-bits nil)))
+                    (when gain
+                      (bb-publish-frame bb root (problem-space root) rtm
+                                        (max 1d0 (- base-bits gain))
+                                        :subkind :hora :tags '(:why-near-chart))
+                      (pushnew :near-chart-hora (bb-why-stages bb) :test #'eq)
+                      rtm)))))))))))
+
+(defun bb-candidate-stall-observables (root)
+  "Up to 2 structural or *LIBRARY* homomorphism target observables w(Y) for a stalled ROOT."
+  (let* ((tp (problem-type root))
+         (wvar (var 'w tp))
+         (out '()))
+    (cond
+      ((seq-type-p tp)
+       (when (gethash 'length (kernel-opdefs *kernel*))
+         (push (app 'length wvar) out)
+         (when (and (seq-type-p (second tp)) (gethash 'at (kernel-opdefs *kernel*)))
+           (push (app 'length (app 'at wvar (const 0 :int))) out)))
+       (dolist (nm *library*)
+         (when (>= (length out) 3) (return))
+         (let ((op (find-op nm (list tp) nil)))
+           (when (and op (member (op-res op) '(:int :bool) :test #'eq)
+                      (or (not *use-scope-guards*) (entry-admitted-on-root-p root nm)))
+             (push (app-op op (list wvar)) out)))))
+      ((eq :int tp)
+       (when (gethash 'mod (kernel-opdefs *kernel*))
+         (push (app 'mod wvar (const 2 :int)) out))
+       (when (gethash '< (kernel-opdefs *kernel*))
+         (push (app '< wvar (const 0 :int)) out))))
+    (subseq (nreverse out) 0 (min 2 (length out)))))
+
+(defun bb-stage-live-observables-and-nouns! (bb root)
+  "Pull newly abduced :L1-TERM nouns into existing shared banks in-place (#x7) and attach wake when *USE-WAKE* & *LIBRARY* are active (#x4)."
+  (when (and bb *search*)
+    (dolist (sh (search-banks *search*))
+      (let ((bank (shared-bank sh))
+            (p0 (or (first (shared-problems sh))
+                    (find sh (search-problems *search*) :key #'problem-shared :test #'eq))))
+        (when p0
+          (bb-pull-nouns-into-bank bb bank p0 :root root)
+          (when (and *use-wake* *library* (null *vocabulary*)
+                     (bb-word-observables bb) (fboundp 'kw-attach-bank)
+                     (null (kw-bank-state bank)))
+            (let ((*blackboard* bb))
+              (kw-attach-bank sh p0))))))))
+
+(defun bb-ask-why-stalled! (bb root &key (budget 40000) ledger)
+  "Deliberate stall-triggered diagnostic loop wired into ADVANCE-ANYTIME-PID:
+   1. If CHART-ROUTE recorded a high-share residual-corrupted near-chart, ask :SELF for the clean
+      quotient law g(Z) and publish M_1(X) = g(Z(X)) as a (:FRAME :HORA) stone for HORA-PID repair;
+   2. Otherwise, once per episode on cold/vocabulary-free stalled searches, probe non-constant target
+      observables w(Y) and abduce input predictors f(X) = w(Y) into live banks."
+  (unless (and bb root (plusp budget)) (return-from bb-ask-why-stalled! nil))
+  (let ((eff-ledger (or ledger (and *search* (search-ledger *search*)))))
+    (unless (bb-has-untried-near-chart-p bb root)
+      (bb-scan-bank-near-charts! bb root eff-ledger))
+    (when (and (bb-has-untried-near-chart-p bb root) (>= budget 15000))
+      (let ((m1 (or (bb-abduce-near-chart-frame! bb root :budget (min 45000 budget) :ledger eff-ledger)
+                    (and (bb-has-untried-near-chart-p bb root) (>= budget 30000)
+                         (bb-abduce-near-chart-frame! bb root :budget (floor budget 2) :ledger eff-ledger)))))
+        (when m1 (return-from bb-ask-why-stalled! :near-chart-hora))))
+    (when (and (null *vocabulary*)
+               (not (member :why-obs (bb-why-stages bb) :test #'eq))
+               (>= budget 20000)
+               (problem-target root)
+               (values-only-p (problem-target root)))
+      (push :why-obs (bb-why-stages bb))
+      (let ((cands (bb-candidate-stall-observables root))
+            (found nil))
+        (dolist (obs cands)
+          (when (bb-abduce-target-observable!
+                 bb root obs :budget (min 12000 (floor budget (max 1 (length cands))))
+                 :ledger eff-ledger :require-non-constant t)
+            (setf found :observable)))
+        (when found (bb-stage-live-observables-and-nouns! bb root))
+        found))))

@@ -1212,7 +1212,9 @@ list of the values in the order of their numbers."
                           (t (apply (op-fn target) args)))))
               (term (ev target (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves)))
               (fnval (apply #'apply-fn target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
-              (function (apply target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves))))
+              (function (let ((args (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
+                          (handler-case (apply target args)
+                            (error () (make-fault 'oracle args))))))
             (max 1 *spent*))))
 
 (defun run-experiment (target space leaves &key (fuel *cell-fuel*) ledger (charge-tag :experiment) (persist t))
