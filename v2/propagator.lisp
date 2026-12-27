@@ -1,0 +1,658 @@
+(in-package #:lisploop2)
+
+;;; Universal Propagator & Compositional Question-Response Blackboard.
+;;;
+;;; Unifies cross-branch information routing, active experimentation, CEGIS counterexamples,
+;;; dynamic pre-enumeration wake observables, deferral stage wakeups, L1/Erlangen coordinates,
+;;; DIP conflict separators, Hora/coordinate stepping frames, and reentrant messages-to-self
+;;; into one causal message DAG reifiable as an ordinary Store SPACE (:MESSAGES).
+;;;
+;;; Every message is built strictly from the Store's four nouns (SPACE, COLUMN/MAP, TERM [with or
+;;; without holes], and Lawvere [0, +inf] bit-costs) and linked by PARENT (:ROW :MESSAGES) to the
+;;; :QUESTION (:EXPAND, :EXPERIMENT, :CEGIS, :VERB-PROBE, :ORACLE, or :SELF) that produced it.
+
+(defparameter *message-kind-names*
+  '(:question :noun :observable :frame :conflict)
+  "Closed five-kind ontology of the propagator blackboard.")
+
+(defparameter *message-subkind-names*
+  '(:none :expand :experiment :cegis :verb-probe :oracle :self
+    :l1-const :l1-term :cat :dip-sep :verified
+    :word :stage :hora :coord :skeleton :coboundary :witness)
+  "Canonical subkind tags coded into the :SUBKIND column of BLACKBOARD-SPACE.")
+
+(defvar *max-reentrant-depth* 2
+  "Maximum nesting depth for reentrant :SELF synthesis messages.")
+
+(defvar *use-self-observables* nil
+  "When true, problems may pose bounded :SELF messages to abduce target-observable invariants.")
+
+(defstruct (prop-msg (:conc-name pmsg-))
+  (id 0 :type fixnum)
+  (parent *none*)
+  (kind :noun :type symbol)
+  (subkind :none :type symbol)
+  space
+  term
+  col
+  map
+  target
+  (bits 0d0 :type double-float)
+  (spent 0 :type fixnum)
+  (outcome 0 :type fixnum)
+  owner
+  (tags '()))
+
+(defstruct (blackboard (:conc-name bb-))
+  parent
+  (depth 0 :type fixnum)
+  (log (make-array 0 :adjustable t :fill-pointer 0))
+  (nouns '())
+  (observables '())
+  (frames '())
+  (tried-frames '())
+  (conflicts (make-hash-table :test 'eq))
+  (witnesses (make-hash-table :test 'eq))
+  (problem-qids (make-hash-table :test 'eq))
+  (esort nil)
+  (stages '())
+  (woken-stages '())
+  (seeded-roots (make-hash-table :test 'eq))
+  (wake-ext (make-hash-table :test 'equal))
+  (task-memo (make-hash-table :test 'eql))
+  (vbundle nil)
+  (vbundle-key nil))
+
+(defvar *blackboard* nil
+  "Active episode propagator blackboard (shared across explosions and HOLD-BACK/:ORACLE restarts).")
+
+(defvar *active-question* *none*
+  "Dynamically scoped causal :QUESTION message ID on the active *BLACKBOARD*.")
+
+(declaim (ftype function solve-task problem-space problem-root problem-parent problem-home
+                problem-n problem-type problem-target problem-leaves problem-hole
+                problem-fiber problem-solution problem-spent problem-root-map
+                has-exploded-ancestor-p cardinal-hole-problem-p context-variables
+                non-constant-col-p values-only-p))
+
+(defun bb-reset-episode-stages! (bb)
+  "Reset per-attempt reserve stage wakeups and live tried-frame marks before a HOLD-BACK or
+:ORACLE restart while preserving episode :NOUNs, :OBSERVABLE words, WAKE-EXT, and the causal log."
+  (when bb
+    (setf (bb-woken-stages bb) '()
+          (bb-tried-frames bb) '()))
+  bb)
+
+(defun bb-append-msg (bb kind subkind &key space term col map target (bits 0d0)
+                                        (spent 0) (outcome 0) owner tags (parent nil parent-p))
+  "Append a PROP-MSG to BB's causal log, defaulting PARENT to *ACTIVE-QUESTION*."
+  (let* ((id (length (bb-log bb)))
+         (par (if parent-p parent *active-question*))
+         (msg (make-prop-msg :id id :parent par :kind kind :subkind subkind
+                             :space space :term term :col col :map map :target target
+                             :bits (float bits 1d0) :spent spent :outcome outcome
+                             :owner owner :tags tags)))
+    (vector-push-extend msg (bb-log bb))
+    msg))
+
+(defun subkind-code (sym)
+  (or (position sym *message-subkind-names* :test #'eq) 0))
+
+(defun kind-code (sym)
+  (or (position sym *message-kind-names* :test #'eq) 0))
+
+(defun blackboard-space (&optional (bb *blackboard*))
+  "Reify BB's message log as an authentic Store SPACE (:MESSAGES) with (:ROW :MESSAGES) causal
+parent morphisms and (:TERM ?A) payloads so store operations and reentrant synthesis read it natively."
+  (let* ((log (if bb (bb-log bb) #()))
+         (n (length log))
+         (sp (make-space n :name :messages))
+         (par-c (make-array n :initial-element *none*))
+         (kind-c (make-array n :initial-element 0))
+         (sub-c (make-array n :initial-element 0))
+         (tm-c (make-array n :initial-element *none*))
+         (rows-c (make-array n :initial-element 0))
+         (bits-c (make-array n :initial-element 0))
+         (spent-c (make-array n :initial-element 0))
+         (out-c (make-array n :initial-element 0)))
+    (dotimes (i n)
+      (let* ((m (aref log i))
+             (p (pmsg-parent m)))
+        (setf (svref par-c i) (if (and (integerp p) (< -1 p n)) p *none*)
+              (svref kind-c i) (kind-code (pmsg-kind m))
+              (svref sub-c i) (subkind-code (pmsg-subkind m))
+              (svref tm-c i) (or (pmsg-term m) *none*)
+              (svref rows-c i) (if (pmsg-space m) (space-n (pmsg-space m)) 0)
+              (svref bits-c i) (round (* 100d0 (pmsg-bits m)))
+              (svref spent-c i) (pmsg-spent m)
+              (svref out-c i) (pmsg-outcome m))))
+    (values sp
+            (list (cons (var 'parent (row-of sp)) par-c)
+                  (cons (var 'kind :int) kind-c)
+                  (cons (var 'subkind :int) sub-c)
+                  (cons (var 'term (term-of '?a)) tm-c)
+                  (cons (var 'rows :int) rows-c)
+                  (cons (var 'bits :int) bits-c)
+                  (cons (var 'spent :int) spent-c)
+                  (cons (var 'outcome :int) out-c)))))
+
+;;; --- 1. :NOUN Messages (Constants, Closed Root Coordinates, Erlangen Palette, DIP Separators) ---
+
+(defun bb-find-noun (bb term space subkind)
+  (find-if (lambda (m)
+             (and (eq term (pmsg-term m))
+                  (eq space (pmsg-space m))
+                  (eq subkind (pmsg-subkind m))))
+           (bb-nouns bb)))
+
+(defun bb-publish-noun (bb term &key (subkind :l1-term) space col (bits nil bits-p) tags)
+  "Publish a closed coordinate/constant/predicate TERM onto BB as a :NOUN message."
+  (when (and bb (term-p term))
+    (or (bb-find-noun bb term space subkind)
+        (let* ((cost (if bits-p (float bits 1d0) (float (term-size term) 1d0)))
+               (msg (bb-append-msg bb :noun subkind :space space :term term :col col
+                                   :bits cost :outcome 1 :tags tags)))
+          (setf (bb-nouns bb) (nconc (bb-nouns bb) (list msg)))
+          msg))))
+
+(defun bb-space-nouns (bb space &key subkind)
+  "Return :NOUN messages on BB matching SPACE (or universal NIL space) and optional SUBKIND."
+  (when bb
+    (remove-if-not (lambda (m)
+                     (and (or (null (pmsg-space m)) (eq space (pmsg-space m)))
+                          (or (null subkind) (eq subkind (pmsg-subkind m)))))
+                   (bb-nouns bb))))
+
+(defun bb-bank-has-const-p (bank type val)
+  (let ((n (space-n (bank-space bank))))
+    (and (plusp n)
+         (or (lookup bank (make-array n :initial-element val) type)
+             (find-if (lambda (lt)
+                        (and (eq :const (term-kind (second lt)))
+                             (equal type (term-type (second lt)))
+                             (cell= val (term-head (second lt)))))
+                      (bank-late-leaves bank))))))
+
+(defun bb-stage-const-noun (bank m cat-p)
+  (let* ((tm (pmsg-term m))
+         (val (term-head tm))
+         (tp (term-type tm)))
+    (unless (bb-bank-has-const-p bank tp val)
+      (if (not cat-p)
+          (add-constant bank val tp)
+          (let ((bn (bank-base-n bank)))
+            (push (list (pmsg-bits m) tm (constant-column (bank-space bank) val)
+                        (and bn (make-array bn :initial-element val)) t)
+                  (bank-late-leaves bank))))
+      t)))
+
+(defun bb-pull-term-col-to-problem (m p root rmap rleaves)
+  "Pull a :NOUN expression M onto P's space via identity, PROBLEM-HOME, or PROBLEM-ROOT-MAP."
+  (let ((msp (pmsg-space m))
+        (tm (pmsg-term m))
+        (sp (problem-space p)))
+    (cond ((eq msp sp)
+           (or (pmsg-col m)
+               (let ((pvars (loop for (v . c) in (context-variables p) collect (cons (term-head v) c))))
+                 (term-column tm sp pvars))))
+          ((and (problem-parent p) (eq msp (problem-space (problem-parent p))) (problem-home p)
+                (pmsg-col m) (= (length (pmsg-col m)) (space-n msp)))
+           (reindex (problem-home p) (pmsg-col m)))
+          ((and rmap rleaves
+                (subsetp (mapcar #'term-head (term-variables tm)) (mapcar #'car rleaves)))
+           (let ((rcol (if (and (eq msp (problem-space root)) (pmsg-col m)
+                                (= (length (pmsg-col m)) (problem-n root)))
+                           (pmsg-col m)
+                           (term-column tm (problem-space root) rleaves))))
+             (when (and (values-only-p rcol) (non-constant-col-p rcol))
+               (values (reindex rmap rcol) rcol)))))))
+
+(defun bb-pull-nouns-into-bank (bb bank p &key root bbase bmap int-consts-only)
+  "Universal :NOUN receiver: pull applicable :NOUN messages from BB along hyperdoctrine morphisms
+into BANK with zero sender-specific branches inside bank creation."
+  (unless bb (return-from bb-pull-nouns-into-bank 0))
+  (let ((added 0)
+        (bn (space-n (bank-space bank))))
+    (when int-consts-only
+      (dolist (m (bb-nouns bb))
+        (when (and (eq :l1-const (pmsg-subkind m)) (< added 4))
+          (if (bb-stage-const-noun bank m nil) (incf added))))
+      (return-from bb-pull-nouns-into-bank added))
+    (let* ((eff-root (or root (problem-root p)))
+           (same-sp (eq (bank-space bank) (problem-space p)))
+           (exploded-p (has-exploded-ancestor-p p))
+           (len-hole-p (and (problem-hole p) (eq '?n (term-head (problem-hole p)))))
+           (card-p (cardinal-hole-problem-p p))
+           (rmap (and same-sp exploded-p (problem-root-map p)))
+           (rleaves (and rmap (loop for (tm . col) in (context-variables eff-root)
+                                    collect (cons (term-head tm) col))))
+           (c-cnt 0)
+           (t-cnt 0))
+      ;; 1. Spatial/episode integer constants (:L1-CONST) on exploded non-length banks
+      (when (and exploded-p (not len-hole-p))
+        (dolist (m (bb-nouns bb))
+          (when (and (eq :l1-const (pmsg-subkind m)) (< c-cnt 4))
+            (when (bb-stage-const-noun bank m nil)
+              (incf c-cnt) (incf added)))))
+      ;; 2. Categorical Erlangen palette constants (:CAT) on non-cardinal holes
+      (when (and (bb-esort bb) (not card-p))
+        (dolist (m (bb-nouns bb))
+          (when (eq :cat (pmsg-subkind m))
+            (if (bb-stage-const-noun bank m t) (incf added)))))
+      ;; 3. Same-space abduced invariant :NOUNs (e.g. :SELF length/coordinate predictors on ROOT)
+      (when same-sp
+        (dolist (m (bb-nouns bb))
+          (when (and (eq :l1-term (pmsg-subkind m))
+                     (eq (pmsg-space m) (problem-space p))
+                     (equal (term-type (pmsg-term m)) (problem-type p))
+                     (< t-cnt 4))
+            (let* ((tm (pmsg-term m))
+                   (col (bb-pull-term-col-to-problem m p eff-root nil nil)))
+              (when (and col (= (length col) bn) (values-only-p col)
+                         (not (lookup bank col (term-type tm)))
+                         (not (find tm (bank-late-leaves bank) :key #'second :test #'eq)))
+                (push (list (pmsg-bits m) tm col nil) (bank-late-leaves bank))
+                (incf t-cnt) (incf added))))))
+      ;; 4. Closed scalar root coordinates (:L1-TERM) pulled back onto exploded spaces via REINDEX
+      (when rmap
+        (dolist (m (bb-nouns bb))
+          (when (and (eq :l1-term (pmsg-subkind m)) (< t-cnt 4))
+            (let ((tm (pmsg-term m)))
+              (multiple-value-bind (col rcol)
+                  (bb-pull-term-col-to-problem m p eff-root rmap rleaves)
+                (when (and col (= (length col) bn) (values-only-p col) (non-constant-col-p col)
+                           (not (lookup bank col (term-type tm)))
+                           (not (find tm (bank-late-leaves bank) :key #'second :test #'eq)))
+                  (push (list (pmsg-bits m) tm col (and bmap (eq bbase eff-root) rcol))
+                        (bank-late-leaves bank))
+                  (incf t-cnt) (incf added))))))))
+    added))
+
+;;; --- 2. :OBSERVABLE Messages (Dynamic Executable Words & Soft Deferral Stages) ---
+
+(defun infer-observable-input-type (term explicit-type)
+  (or explicit-type
+      (let ((wv (find 'w (term-variables term) :key #'term-head :test #'eq)))
+        (and wv (term-type wv)))
+      (let ((v0 (first (term-variables term))))
+        (and v0 (term-type v0)))))
+
+(defun canonicalize-observable-var (term input-type)
+  "Normalize single free variable of TERM to 'W of INPUT-TYPE so VALUE-LABEL / WORD evaluation
+speaks one canonical variable name across senders."
+  (let ((fvs (term-variables term))
+        (wvar (var 'w input-type)))
+    (cond ((or (null fvs) (member wvar fvs :test #'eq)) term)
+          ((null (cdr fvs)) (substitute-term term (list (cons (first fvs) wvar))))
+          (t term))))
+
+(defun bb-publish-observable (bb term &key space type target (bits 1d0) (subkind :word) tags)
+  "Publish an executable quotient TERM w : TYPE -> A (or deferral stage tag) onto BB.
+Marks BB-VBUNDLE dirty so WAKE compiles w's operator verb tables lazily on demand."
+  (unless bb (return-from bb-publish-observable nil))
+  (when (eq subkind :stage)
+    (unless (or (member term (bb-stages bb) :test #'eq)
+                (member term (bb-woken-stages bb) :test #'eq))
+      (push term (bb-stages bb))
+      (return-from bb-publish-observable
+        (bb-append-msg bb :observable :stage :space space :target term :bits bits :tags tags)))
+    (return-from bb-publish-observable nil))
+  (let* ((itp (infer-observable-input-type term type))
+         (ctm (and itp (term-p term) (canonicalize-observable-var term itp))))
+    (when (and itp ctm)
+      (let ((hit (find-if (lambda (m)
+                            (and (eq :word (pmsg-subkind m))
+                                 (eq ctm (pmsg-term m))
+                                 (eq space (pmsg-space m))
+                                 (equal itp (getf (pmsg-tags m) :input-type))))
+                          (bb-observables bb))))
+        (if hit
+            (progn
+              (when (and target (null (pmsg-target hit))) (setf (pmsg-target hit) target))
+              hit)
+            (let ((msg (bb-append-msg bb :observable :word :space space :term ctm
+                                      :target target :bits bits :outcome 1
+                                      :tags (list* :input-type itp tags))))
+              (setf (bb-observables bb) (nconc (bb-observables bb) (list msg))
+                    (bb-vbundle bb) nil
+                    (bb-vbundle-key bb) nil)
+              msg))))))
+
+(defun bb-word-observables (bb)
+  (and bb (remove :word (bb-observables bb) :key #'pmsg-subkind :test-not #'eq)))
+
+(defun bb-stage-asleep-p (bb stage)
+  (and bb (member stage (bb-stages bb) :test #'eq) t))
+
+(defun bb-stage-woken-p (bb stage)
+  (and bb (member stage (bb-woken-stages bb) :test #'eq) t))
+
+(defun bb-wake-stage! (bb stage)
+  "Transition reserve stage STAGE (:CAT-SORT or :GUARDED-LIB) from asleep to woken on BB."
+  (when (and bb (not (member stage (bb-woken-stages bb) :test #'eq)))
+    (push stage (bb-woken-stages bb))
+    (setf (bb-stages bb) (remove stage (bb-stages bb) :test #'eq))
+    t))
+
+;;; --- 3. :FRAME Messages (Multi-Stone Hora Subspace Near-Misses & Child Coordinate Stones) ---
+
+(defun bb-publish-frame (bb owner space term bits &key (subkind :hora) map target (max-per-owner 4) tags)
+  "Publish a partial program / near-miss :FRAME message onto BB, retaining up to MAX-PER-OWNER
+distinct terms per (OWNER, SUBKIND) ranked by BITS (defeating 1-slot ratcheting, #x10)."
+  (when (and bb (term-p term))
+    (let* ((key (or owner space))
+           (fbits (float bits 1d0))
+           (existing (find-if (lambda (m)
+                                (and (eq key (pmsg-owner m))
+                                     (eq subkind (pmsg-subkind m))
+                                     (eq term (pmsg-term m))))
+                              (bb-frames bb))))
+      (when existing
+        (when (< fbits (pmsg-bits existing))
+          (setf (pmsg-bits existing) fbits))
+        (return-from bb-publish-frame existing))
+      (let* ((mine (remove-if-not (lambda (m)
+                                    (and (eq key (pmsg-owner m))
+                                         (eq subkind (pmsg-subkind m))))
+                                  (bb-frames bb)))
+             (worst (and (>= (length mine) max-per-owner)
+                         (reduce (lambda (a b) (if (> (pmsg-bits a) (pmsg-bits b)) a b)) mine))))
+        (when (and worst (>= fbits (pmsg-bits worst)))
+          (return-from bb-publish-frame nil))
+        (when worst
+          (setf (bb-frames bb) (delete worst (bb-frames bb) :test #'eq)))
+        (let ((msg (bb-append-msg bb :frame subkind :space space :term term :map map
+                                  :target target :bits fbits :outcome 1
+                                  :owner key :tags tags)))
+          (push msg (bb-frames bb))
+          msg)))))
+
+(defun bb-frames-for-owner (bb owner &key subkind)
+  "Return :FRAME messages for OWNER (and optional SUBKIND) sorted ascending by BITS."
+  (when bb
+    (sort (remove-if-not (lambda (m)
+                           (and (eq owner (pmsg-owner m))
+                                (or (null subkind) (eq subkind (pmsg-subkind m)))))
+                         (bb-frames bb))
+          #'< :key #'pmsg-bits)))
+
+(defun bb-worst-frame-bits (bb owner &key (subkind :hora) (max-per-owner 4))
+  "When OWNER already holds MAX-PER-OWNER frames of SUBKIND, return the worst (highest) BITS
+among them for fast early-cutoff pruning without locking out runner-up frames."
+  (when bb
+    (let ((cnt 0) (worst nil))
+      (dolist (m (bb-frames bb))
+        (when (and (eq owner (pmsg-owner m)) (eq subkind (pmsg-subkind m)))
+          (incf cnt)
+          (if (or (null worst) (> (pmsg-bits m) worst))
+              (setf worst (pmsg-bits m)))))
+      (and (>= cnt max-per-owner) worst))))
+
+(defun bb-mark-frame-tried! (bb term)
+  (when (and bb term) (pushnew term (bb-tried-frames bb) :test #'eq)))
+
+(defun bb-frame-tried-p (bb term)
+  (and bb (member term (bb-tried-frames bb) :test #'eq) t))
+
+;;; --- 4. :CONFLICT Messages (Coboundary Row Collisions & CEGIS / CEGAR Counterexample Witnesses) ---
+
+(defun bb-publish-conflict (bb space rows-vec &optional (forb :all-equal) &key (max-coboundary 16) tags)
+  "Publish either a :WITNESS counterexample row vector (FORB = :WITNESS) or a coboundary/tuple
+relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
+  (unless (and bb space rows-vec) (return-from bb-publish-conflict nil))
+  (let ((rvec (if (simple-vector-p rows-vec) rows-vec (coerce rows-vec 'simple-vector))))
+    (when (zerop (length rvec)) (return-from bb-publish-conflict nil))
+    (cond
+      ((eq forb :witness)
+       (let ((cur (gethash space (bb-witnesses bb)))
+             (added nil))
+         (loop for r across rvec
+               when (and (integerp r) (< -1 r (space-n space)) (not (member r cur :test #'=)))
+                 do (push r cur) (setf added t))
+         (when added
+           (setf (gethash space (bb-witnesses bb)) (nreverse cur))
+           (bb-append-msg bb :conflict :witness :space space :map rvec :outcome 2 :tags tags))))
+      (t
+       (let* ((canon (canon-fiber-conflict (cons rvec forb)))
+              (cur (gethash space (bb-conflicts bb))))
+         (when (and (< (length cur) max-coboundary)
+                    (not (member canon cur :test #'equalp)))
+           (setf (gethash space (bb-conflicts bb)) (append cur (list canon)))
+           (bb-append-msg bb :conflict :coboundary :space space :map (car canon)
+                          :target (cdr canon) :outcome 2 :tags tags)))))))
+
+(defun bb-witness-rows (bb space)
+  "Previously refuted CEGIS / CEGAR witness row indices on SPACE."
+  (and bb space (gethash space (bb-witnesses bb))))
+
+(defun bb-space-conflicts (bb space)
+  "Coboundary/tuple relational conflicts recorded on SPACE."
+  (and bb space (gethash space (bb-conflicts bb))))
+
+(defun bb-sync-problem-conflicts! (bb p)
+  "Universal :CONFLICT receiver: synchronize coboundary conflicts on P's SPACE into (PROBLEM-FIBER P)."
+  (let ((fib (and bb p (problem-fiber p)))
+        (confs (and bb p (bb-space-conflicts bb (problem-space p)))))
+    (when (and fib confs (not (fiber-empty-p fib)))
+      (dolist (c confs)
+        (pushnew c (fiber-conflicts fib) :test #'equalp)))
+    fib))
+
+;;; --- 5. :QUESTION Protocols (Experiments, CEGIS, Search Expansion, & Reentrant Messages-to-Self) ---
+
+(defun bb-call-with-question (bb subkind ledger fn &key space term map target (budget 0d0) owner tags)
+  "Execute (FUNCALL FN QMSG) inside a causal :QUESTION frame on BB, metering LEDGER spent delta and
+linking any child messages emitted during FN back to QMSG via *ACTIVE-QUESTION*."
+  (if (null bb)
+      (funcall fn nil)
+      (let* ((qmsg (bb-append-msg bb :question subkind :space space :term term :map map
+                                  :target target :bits (float budget 1d0) :owner owner :tags tags))
+             (*active-question* (pmsg-id qmsg))
+             (s0 (if ledger (ledger-total ledger) 0)))
+        (unwind-protect
+             (multiple-value-prog1 (funcall fn qmsg)
+               (when ledger (setf (pmsg-spent qmsg) (max 0 (- (ledger-total ledger) s0))))
+               (when (zerop (pmsg-outcome qmsg)) (setf (pmsg-outcome qmsg) 1)))
+          (when ledger (setf (pmsg-spent qmsg) (max 0 (- (ledger-total ledger) s0))))))))
+
+(defun bb-note-expand-question (bb p &key map (budget 0d0))
+  "Register a search subproblem P as an :EXPAND question on BB linked to its parent's question."
+  (when (and bb p)
+    (let* ((par (problem-parent p))
+           (par-qid (or (and par (gethash par (bb-problem-qids bb))) *active-question*))
+           (qmsg (bb-append-msg bb :question :expand :parent par-qid
+                                :space (problem-space p) :term (problem-requirement p)
+                                :map map :target (problem-target p)
+                                :bits (float budget 1d0) :owner p)))
+      (setf (gethash p (bb-problem-qids bb)) (pmsg-id qmsg))
+      qmsg)))
+
+(defun bb-settle-expand-question! (bb p)
+  "Record settled answer, spent work, and outcome code on P's :EXPAND question node in BB."
+  (let ((qid (and bb p (gethash p (bb-problem-qids bb)))))
+    (when (and qid (< -1 qid (length (bb-log bb))))
+      (let ((qmsg (aref (bb-log bb) qid)))
+        (setf (pmsg-spent qmsg) (problem-spent p)
+              (pmsg-outcome qmsg) (if (problem-solution p) 1 3))
+        (when (problem-solution p)
+          (setf (pmsg-term qmsg) (problem-solution p)))))))
+
+(defun bb-ask-experiment (bb subject space leaves &key (subkind :experiment) (fuel 10000)
+                                                    (ledger nil ledger-p)
+                                                    (charge-tag :experiment)
+                                                    (persist nil) tags)
+  "Pose an interventional :EXPERIMENT question on BB, running metered RUN-EXPERIMENT and recording
+the resulting trial work and outcome on the question node."
+  (let ((eff-ledger (if ledger-p ledger (and *search* (search-ledger *search*)))))
+    (bb-call-with-question
+     bb subkind eff-ledger
+     (lambda (qmsg)
+       (multiple-value-bind (outs fks spents tot)
+           (run-experiment subject space leaves :fuel fuel :ledger eff-ledger
+                           :charge-tag charge-tag :persist persist)
+         (when qmsg
+           (setf (pmsg-target qmsg) outs
+                 (pmsg-spent qmsg) tot
+                 (pmsg-outcome qmsg) (if (every #'status-p outs) 2 1)))
+         (values outs fks spents tot qmsg)))
+     :space space :term (and (term-p subject) subject) :budget fuel :tags tags)))
+
+(defun bb-ask-cegis (bb space cand target vcols ledger &key tags)
+  "Pose a compositional :CEGIS verification question on SPACE:
+   - When CAND matches TARGET on every row, replies with (:NOUN :VERIFIED) and returns NIL;
+   - When CAND mismatches on rows CE-ROWS, replies with (:CONFLICT :WITNESS) and returns CE-ROWS."
+  (bb-call-with-question
+   bb :cegis ledger
+   (lambda (qmsg)
+     (multiple-value-bind (col work)
+         (term-column cand space vcols (make-hash-table :test 'eq) t)
+       (when ledger (charge ledger :compare work))
+       (let ((ce (loop for r below (space-n space)
+                       unless (cell= (svref col r) (svref target r))
+                         collect r)))
+         (cond (ce
+                (when qmsg (setf (pmsg-outcome qmsg) 2))
+                (bb-publish-conflict bb space ce :witness :tags (cons :cegis tags))
+                (values ce qmsg))
+               (t
+                (when qmsg (setf (pmsg-outcome qmsg) 1))
+                (bb-publish-noun bb cand :subkind :verified :space space :col col :tags tags)
+                (values nil qmsg))))))
+   :space space :term cand :target target :budget (space-n space) :tags tags))
+
+(defun call-with-reentrant-frame (outer-bb ledger charge-kind fn
+                                  &key (grammar *grammar*) (constants *constants*)
+                                    (library '()) (vocabulary nil)
+                                    (max-size *max-size*) (use-evidence nil)
+                                    (use-hora nil) (use-hof nil)
+                                    (use-guards nil)
+                                    (use-erlangen nil)
+                                    (cat-const-cost (and use-erlangen *categorical-const-cost*)))
+  "Execute FN inside a clean, leak-free reentrant meta-synthesis membrane sharing LEDGER billing
+while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-LEDGER."
+  (let* ((depth (if outer-bb (1+ (bb-depth outer-bb)) 1))
+         (saved-last (kernel-last-ledger *kernel*)))
+    (when (> depth *max-reentrant-depth*)
+      (return-from call-with-reentrant-frame nil))
+    (unwind-protect
+         (let* ((*blackboard* (make-blackboard :parent outer-bb :depth depth))
+                (*active-question* *none*)
+                (*grammar* grammar)
+                (*constants* constants)
+                (*library* library)
+                (*vocabulary* vocabulary)
+                (*max-size* max-size)
+                (*categorical-const-cost* cat-const-cost)
+                (*use-erlangen-sorts* use-erlangen)
+                (*use-evidence* use-evidence)
+                (*use-hora-residuals* use-hora)
+                (*use-live-hora-repair* nil)
+                (*use-hof-routes* use-hof)
+                (*use-scope-guards* use-guards)
+                (*use-problem-memo* nil)
+                (*use-self-observables* nil)
+                (*record* nil))
+           (multiple-value-bind (prog out) (funcall fn)
+             (when (and ledger out (plusp (outcome-work out)))
+               (charge ledger charge-kind (outcome-work out)))
+             (values prog out)))
+      (setf (kernel-last-ledger *kernel*) saved-last))))
+
+(defun bb-ask-self (bb task &key (budget 50000) ledger (charge-kind :reflect)
+                              (grammar *grammar*) (constants *constants*)
+                              (library '()) (vocabulary nil) (max-size *max-size*)
+                              (use-evidence nil) (use-hora nil) (use-hof nil)
+                              (use-guards nil) (use-erlangen nil)
+                              (cat-const-cost (and use-erlangen *categorical-const-cost*))
+                              (check-rivals nil) (probes 0)
+                              publish-as publish-space observable-term tags)
+  "Send a reentrant :SELF synthesis question to the kernel over TASK, metering work on LEDGER and
+optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSERVABLE, or :FRAME."
+  (when (and bb (>= (bb-depth bb) *max-reentrant-depth*))
+    (return-from bb-ask-self (values nil nil nil)))
+  (let ((eff-ledger (or ledger (and *search* (search-ledger *search*)))))
+    (bb-call-with-question
+     bb :self eff-ledger
+     (lambda (qmsg)
+       (multiple-value-bind (prog out)
+           (call-with-reentrant-frame
+            bb eff-ledger charge-kind
+            (lambda ()
+              (let ((o (solve-task task :budget budget :check-rivals check-rivals :probes probes)))
+                (values (and o (outcome-program o)) o)))
+            :grammar grammar :constants constants :library library :vocabulary vocabulary
+            :max-size max-size :use-evidence use-evidence :use-hora use-hora
+            :use-hof use-hof :use-guards use-guards :use-erlangen use-erlangen
+            :cat-const-cost cat-const-cost)
+         (when qmsg (setf (pmsg-outcome qmsg) (if prog 1 3)))
+         (when (and bb prog)
+           (case publish-as
+             (:noun (bb-publish-noun bb prog :subkind :l1-term :space publish-space :tags tags))
+             (:observable
+              (if observable-term
+                  (bb-publish-observable bb observable-term :space publish-space :tags tags)
+                  (bb-publish-observable bb prog :space publish-space :tags tags)))
+             (:frame (bb-publish-frame bb publish-space publish-space prog (term-size prog)
+                                       :subkind :skeleton :tags tags))))
+         (values prog out qmsg)))
+     :space publish-space :budget budget :tags tags)))
+
+(defun bb-abduce-target-observable! (bb p obs-term &key (budget 12000) ledger
+                                                     (grammar '(+ - * mod length at < =)))
+  "Message-to-self invariant abduction:
+   1. Pose (:QUESTION :EXPERIMENT) evaluating OBS-TERM w(Y) on P's target column;
+   2. If w(Y) is well-defined, pose a reentrant (:QUESTION :SELF) to synthesize f(X) = w(Y);
+   3. When f(X) is found, publish f(X) as a :NOUN on P's space AND publish (OBS-TERM, w(Y))
+      as a dynamic :OBSERVABLE so WAKE prunes unreachable candidates pre-enumeration."
+  (let* ((target (and p (problem-target p)))
+         (tp (and p (problem-type p)))
+         (sp (and p (problem-space p)))
+         (eff-ledger (or ledger (and *search* (search-ledger *search*)))))
+    (unless (and bb p target (values-only-p target) (plusp (space-n sp)))
+      (return-from bb-abduce-target-observable! nil))
+    (let* ((ctm (canonicalize-observable-var obs-term tp))
+           (obs-col (bb-ask-experiment bb ctm sp (list (cons 'w target))
+                                       :subkind :experiment :fuel 4000 :ledger eff-ledger)))
+      (unless (and obs-col (values-only-p obs-col))
+        (return-from bb-abduce-target-observable! nil))
+      (let* ((pvars (loop for (tm) in (problem-leaves p) when (eq :var (term-kind tm)) collect tm))
+             (pcols (mapcar (lambda (v) (cdr (assoc v (problem-leaves p) :test #'eq))) pvars)))
+        (unless (and pvars (every #'values-only-p pcols))
+          (return-from bb-abduce-target-observable! nil))
+        (let* ((in-rows (loop for r below (space-n sp)
+                              collect (mapcar (lambda (c) (svref c r)) pcols)))
+               (mtask (make-task :name 'self_obs :params pvars :returns (term-type ctm)
+                                 :rows (map 'list #'cons in-rows obs-col)))
+               (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
+          (multiple-value-bind (pred-prog)
+              (bb-ask-self bb mtask :budget budget :ledger eff-ledger
+                           :grammar g-active :max-size 6 :use-evidence nil)
+            (when pred-prog
+              (bb-publish-noun bb pred-prog :subkind :l1-term :space sp :col obs-col
+                               :tags '(:abduced-invariant))
+              (bb-publish-observable bb ctm :space sp :type tp :target obs-col
+                                     :tags (list :predictor pred-prog))
+              pred-prog)))))))
+
+(defun bb-synthesize-message-classifier (bb feature-names target-fn &key (budget 15000) ledger
+                                                                      (grammar '(= < both either not_b)))
+  "Self-referential reflection directly over (BLACKBOARD-SPACE BB): synthesize an executable TERM
+over message columns (KIND, SUBKIND, ROWS, BITS, SPENT, OUTCOME) predicting (FUNCALL TARGET-FN MSG)."
+  (unless (and bb (>= (length (bb-log bb)) 4))
+    (return-from bb-synthesize-message-classifier nil))
+  (multiple-value-bind (msp mcols) (blackboard-space bb)
+    (let* ((n (space-n msp))
+           (fvars (loop for nm in feature-names
+                        for hit = (find nm mcols :key (lambda (pair) (term-head (car pair))) :test #'eq)
+                        when hit collect hit))
+           (outs (loop for i below n collect (and (funcall target-fn (aref (bb-log bb) i)) t))))
+      (when (and fvars (cdr (remove-duplicates outs)))
+        (let* ((params (mapcar #'car fvars))
+               (cols (mapcar #'cdr fvars))
+               (rows (loop for i below n
+                           collect (cons (mapcar (lambda (c) (svref c i)) cols) (nth i outs))))
+               (tk (make-task :name 'bb_self_reflect :params params :returns :bool :rows rows))
+               (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
+          (values (bb-ask-self bb tk :budget budget :ledger ledger
+                               :grammar g-active :constants '((:int 0 1 2 3 4) (:bool nil t))
+                               :max-size 5 :use-evidence nil)))))))
