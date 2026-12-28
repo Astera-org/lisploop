@@ -22,16 +22,6 @@
   dependencies  ; alist from operator name to the version of its definition that was checked
   definitions)  ; the definitions themselves, with those their compiled bodies close over
 
-(defun term-operators (term)
-  "The names of the operators that TERM applies, each once."
-  (let ((names '()))
-    (labels ((walk (term)
-               (case (term-kind term)
-                 (:app (pushnew (op-name (term-head term)) names) (mapc #'walk (term-args term)))
-                 (:lam (walk (term-body term))))))
-      (walk term))
-    names))
-
 (defun attest (grade method &rest terms)
   "A certificate of GRADE for the statement made of TERMS, under the semantic digests now in force (IRAE.md §10.4 #1)."
   (let* ((defs (remove-duplicates (mapcan #'term-definitions (copy-list terms)) :test #'eq))

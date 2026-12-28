@@ -82,11 +82,12 @@
                                        (pulled-leaves back (problem-leaves p))
                                        (pulled-leaves back (problem-bound p))
                                        (and (problem-home p) (reindex back (problem-home p))))))
-                       (setf idx-sub (make-problem :label "scatter-idx" :space dsp
-                                                   :leaves lvs :bound bnd :type :int :target icol
-                                                   :depth (1+ (problem-depth p))
-                                                   :hole (hole '?j :int)
-                                                   :construct (problem-requirement p) :home hm)
+                       (setf idx-sub (mark-problem-cardinal-hole
+                                      (make-problem :label "scatter-idx" :space dsp
+                                                    :leaves lvs :bound bnd :type :int :target icol
+                                                    :depth (1+ (problem-depth p))
+                                                    :hole (hole '?j :int)
+                                                    :construct (problem-requirement p) :home hm))
                              val-sub (make-problem :label "scatter-val" :space dsp
                                                    :leaves lvs :bound bnd :type elem-tp :target vcol
                                                    :depth (1+ (problem-depth p))
@@ -114,7 +115,7 @@
                                             (app 'tuple
                                                  (problem-solution idx-sub)
                                                  (problem-solution val-sub))))))
-                        (ans (canonical-term raw 0 pnames)))
+                        (ans (canonical-term raw (problem-depth p) pnames)))
                    (when (satisfies-p p ans)
                      (offer p ans :alternatives (* (max 1 (place idx-sub))
                                                    (max 1 (place val-sub)))))))
@@ -148,16 +149,166 @@
            (substitute-term body-tm (list (cons var-tm val-tm))))
           (t (app 'call (lam (list var-tm) body-tm) val-tm)))))
 
+(defun binder-shadows-sym-p (tm sym)
+  (case (term-kind tm)
+    (:lam (or (member sym (term-head tm) :key #'term-head :test #'eq)
+              (binder-shadows-sym-p (term-body tm) sym)))
+    (:app (some (lambda (a) (binder-shadows-sym-p a sym)) (term-args tm)))
+    (t nil)))
+
+(defun beta-reduce-trivial-lets (tm)
+  "Collapse trivial variable/constant CBV-let aliases (CALL (LAMBDA (V) BODY) VAR-OR-CONST)."
+  (case (term-kind tm)
+    (:lam (lam (term-head tm) (beta-reduce-trivial-lets (term-body tm))))
+    (:app (let* ((op (term-head tm))
+                 (args (mapcar #'beta-reduce-trivial-lets (term-args tm))))
+            (if (and (eq 'call (op-name op))
+                     (= 2 (length args))
+                     (eq :lam (term-kind (first args)))
+                     (= 1 (length (term-head (first args))))
+                     (member (term-kind (second args)) '(:var :const) :test #'eq)
+                     (or (eq :const (term-kind (second args)))
+                         (not (binder-shadows-sym-p (term-body (first args))
+                                                    (term-head (second args))))))
+                (beta-reduce-trivial-lets
+                 (substitute-term (term-body (first args))
+                                  (list (cons (first (term-head (first args))) (second args)))))
+                (app-op op args))))
+    (t tm)))
+
+(defun valid-fiber-expr-p (tm fiber-vars fiber-tab-vars)
+  (or (member tm fiber-vars :test #'eq)
+      (and (eq :app (term-kind tm))
+           (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+             (or (and (eq nm 'try) (valid-fiber-expr-p (second args) fiber-vars fiber-tab-vars))
+                 (and (eq nm 'arg_min_or)
+                      (valid-fiber-expr-p (second args) fiber-vars fiber-tab-vars)
+                      (member (third args) fiber-tab-vars :test #'eq)))))))
+
+(defun valid-point-expr-p (tm fiber-vars fiber-tab-vars point-vars)
+  (or (member tm point-vars :test #'eq)
+      (and (eq :app (term-kind tm))
+           (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+             (or (and (eq nm 'at)
+                      (valid-fiber-expr-p (first args) fiber-vars fiber-tab-vars)
+                      (or (and (eq :const (term-kind (second args)))
+                               (eql 0 (term-head (second args))))
+                          (and (eq :app (term-kind (second args)))
+                               (eq '- (op-name (term-head (second args))))
+                               (let ((sargs (term-args (second args))))
+                                 (and (eq :app (term-kind (first sargs)))
+                                      (eq 'length (op-name (term-head (first sargs))))
+                                      (eq (first args) (first (term-args (first sargs))))
+                                      (eq :const (term-kind (second sargs)))
+                                      (eql 1 (term-head (second sargs))))))))
+                 (and (eq nm 'arg_min_or)
+                      (valid-point-expr-p (second args) fiber-vars fiber-tab-vars point-vars)
+                      (valid-fiber-expr-p (third args) fiber-vars fiber-tab-vars)))))))
+
+(defun fault-free-fiber-term-p (tm rank fiber-vars &optional fiber-tab-vars point-vars)
+  "True when TM is guaranteed fault-free across non-empty rank-RANK quotient fibers."
+  (ecase (term-kind tm)
+    ((:const :var) t)
+    (:hole nil)
+    (:lam (fault-free-fiber-term-p (term-body tm) rank fiber-vars fiber-tab-vars point-vars))
+    (:app (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+            (cond ((eq nm 'try)
+                   (fault-free-fiber-term-p (second args) rank fiber-vars fiber-tab-vars point-vars))
+                  ((eq nm 'if)
+                   (every (lambda (a) (fault-free-fiber-term-p a rank fiber-vars fiber-tab-vars point-vars))
+                          args))
+                  ((eq nm 'at)
+                   (or (valid-point-expr-p tm fiber-vars fiber-tab-vars point-vars)
+                       (and (eq :const (term-kind (second args)))
+                            (integerp (term-head (second args)))
+                            (<= 0 (term-head (second args)) (1- rank))
+                            (eq :app (term-kind (first args)))
+                            (eq 'left (op-name (term-head (first args))))
+                            (valid-point-expr-p (first (term-args (first args)))
+                                                fiber-vars fiber-tab-vars point-vars))))
+                  ((member nm '(arg_min_or filter count_where map) :test #'eq)
+                   (let* ((lam-arg (first args))
+                          (seq-arg (car (last args)))
+                          (bvars (and (eq :lam (term-kind lam-arg)) (term-head lam-arg)))
+                          (nfibs (if (and bvars (member seq-arg fiber-tab-vars :test #'eq))
+                                     (append bvars fiber-vars)
+                                     fiber-vars))
+                          (npts (if (and bvars (valid-fiber-expr-p seq-arg fiber-vars fiber-tab-vars))
+                                    (append bvars point-vars)
+                                    point-vars)))
+                     (and (every (lambda (a)
+                                   (if (eq a lam-arg)
+                                       (fault-free-fiber-term-p a rank nfibs fiber-tab-vars npts)
+                                       (fault-free-fiber-term-p a rank fiber-vars fiber-tab-vars point-vars)))
+                                 args))))
+                  ((member nm '(+ - * < = length tuple left right both either not_b min_by call)
+                           :test #'eq)
+                   (every (lambda (a) (fault-free-fiber-term-p a rank fiber-vars fiber-tab-vars point-vars))
+                          args))
+                  (t nil))))))
+
+(defun collect-inner-bound-vars (tm)
+  (let ((acc '()))
+    (labels ((walk (node)
+               (case (term-kind node)
+                 (:lam (dolist (v (term-head node)) (pushnew v acc :test #'eq))
+                       (walk (term-body node)))
+                 (:app (mapc #'walk (term-args node))))))
+      (walk tm))
+    acc))
+
+(defun hoist-shared-fiber-subterms (tm rank fiber-vars &optional fiber-tab-vars)
+  "General pure-FP CBV-LET CSE pass hoisting shared fault-free sub-DAGs in bottom-up order."
+  (let ((cur (beta-reduce-trivial-lets tm))
+        (fvars (copy-list fiber-vars))
+        (fib-tp (and fiber-vars (term-type (first fiber-vars))))
+        (bindings '()))
+    (dotimes (step 16 (beta-reduce-trivial-lets (plets (nreverse bindings) cur)))
+      (let ((inner-bound (collect-inner-bound-vars cur))
+            (counts (make-hash-table :test 'eq))
+            (best nil)
+            (best-nodes most-positive-fixnum))
+        (labels ((tally (node in-lam)
+                   (when (eq :app (term-kind node))
+                     (let* ((op (term-head node))
+                            (args (term-args node))
+                            (is-let (and (eq 'call (op-name op))
+                                         (= 2 (length args))
+                                         (eq :lam (term-kind (first args))))))
+                       (unless is-let
+                         (incf (gethash node counts 0) (if in-lam 2 1)))
+                       (dolist (a args)
+                         (if (eq :lam (term-kind a))
+                             (tally (term-body a) t)
+                             (tally a in-lam)))))))
+          (tally cur nil))
+        (maphash (lambda (sub cnt)
+                   (when (>= cnt 2)
+                     (let ((nsz (term-ast-node-count sub)))
+                       (when (and (>= nsz 4)
+                                  (< nsz best-nodes)
+                                  (null (intersection (term-variables sub) inner-bound :test #'eq))
+                                  (every (lambda (fv) (not (binder-shadows-sym-p cur (term-head fv))))
+                                         (term-variables sub))
+                                  (fault-free-fiber-term-p sub rank fvars fiber-tab-vars))
+                         (setf best sub best-nodes nsz)))))
+                 counts)
+        (unless best (return (beta-reduce-trivial-lets (plets (nreverse bindings) cur))))
+        (let ((cv (var (intern (format nil "%CSE~d" step) '#:lisploop2) (term-type best))))
+          (when (and fib-tp (equal (term-type best) fib-tp))
+            (push cv fvars))
+          (push (cons cv best) bindings)
+          (setf cur (beta-reduce-trivial-lets (substitute-term cur (list (cons best cv))))))))))
+
 ;;; --- 3. Rank-d Container Inspection, Boundary Vacuum & Uniform Fiber Geometry ---
 
 (defun container-rank-and-elem (tp)
-  "Return (VALUES RANK ELEM-TP) for rectangular sequence types (:SEQ ... ?E) of rank 1..2."
+  "Return (VALUES RANK ELEM-TP) for rectangular sequence types (:SEQ ... ?E) of any rank d >= 1."
   (when (seq-type-p tp)
-    (let ((inner (second tp)))
-      (cond ((and (seq-type-p inner) (eq-type-p (second inner)) (not (seq-type-p (second inner))))
-             (values 2 (second inner)))
-            ((and (eq-type-p inner) (not (seq-type-p inner)))
-             (values 1 inner))))))
+    (let ((rank 0) (cur tp))
+      (loop while (seq-type-p cur) do (incf rank) (setf cur (second cur)))
+      (when (eq-type-p cur)
+        (values rank cur)))))
 
 (defun container-dims (rank c &optional (max-1d 128) (max-nd 48))
   "Return simple-vector #(L_0 ... L_{rank-1}) when C is a valid non-empty rectangular rank-d container."
@@ -193,23 +344,32 @@
                 (visit-container-cells (1- rank) (svref c i) fn)
                 (visit-container-boundary (1- rank) (svref c i) fn)))))))
 
-(defun modal-tie-wins-p (v best-val)
-  (or (and (integerp v) (integerp best-val) (< v best-val))
-      (and (null v) (eq best-val t))))
+(defun modal-tie-wins-p (v ord best-val best-ord)
+  (cond ((and (integerp v) (integerp best-val)) (< v best-val))
+        ((and (typep v 'boolean) (typep best-val 'boolean)) (and (null v) (eq best-val t)))
+        (t (< ord best-ord))))
 
 (defun tally-modal-cell (visit-fn)
+  "Overflow-free modal element breaking ties lexicographically by (< VAL BEST) on ordered/boolean
+elements and earliest first-seen raster order otherwise (matching PURE-MODAL-BG-EXPR)."
   (let ((buckets (make-hash-table :test 'eql))
-        (best-val *none*) (best-cnt 0))
+        (entries '())
+        (seen-idx 0))
     (funcall visit-fn
              (lambda (v)
                (let* ((h (cell-hash v))
-                      (hit (find-if (lambda (pair) (cell= (car pair) v)) (gethash h buckets)))
-                      (cnt (if hit (incf (cdr hit))
-                               (progn (push (cons v 1) (gethash h buckets)) 1))))
-                 (when (or (> cnt best-cnt)
-                           (and (= cnt best-cnt) (modal-tie-wins-p v best-val)))
-                   (setf best-cnt cnt best-val v)))))
-    best-val))
+                      (hit (find-if (lambda (ent) (cell= (first ent) v)) (gethash h buckets))))
+                 (if hit
+                     (incf (second hit))
+                     (let ((ent (list v 1 (prog1 seen-idx (incf seen-idx)))))
+                       (push ent (gethash h buckets))
+                       (push ent entries))))))
+    (let ((best-val *none*) (best-cnt 0) (best-ord most-positive-fixnum))
+      (dolist (ent entries best-val)
+        (let ((val (first ent)) (cnt (second ent)) (ord (third ent)))
+          (when (or (> cnt best-cnt)
+                    (and (= cnt best-cnt) (modal-tie-wins-p val ord best-val best-ord)))
+            (setf best-val val best-cnt cnt best-ord ord)))))))
 
 (defun modal-container-cell (rank c)
   (tally-modal-cell (lambda (see) (visit-container-cells rank c see))))
@@ -352,45 +512,83 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
 (defun pure-fiber-val-tm (q-tm)
   (app 'right (app 'at q-tm (const 0 :int))))
 
-(defun pure-grid-mean-width-tm (xvar)
-  (let ((sv (var '%ws :int)) (rowv (var '%wrow (second (term-type xvar)))))
-    (app '/ (app 'fold (const 0 :int)
-                 (lam (list sv rowv) (app '+ sv (app 'length rowv)))
-                 xvar)
-         (app 'length xvar))))
+(defun pure-max-axis-len-tm (xvar axis)
+  "Total, ragged-safe extent of container XVAR along AXIS >= 0 via nested max-length FOLD."
+  (if (zerop axis)
+      (app 'length xvar)
+      (let* ((mv (var (intern (format nil "%MX~d" axis) '#:lisploop2) :int))
+             (sv (var (intern (format nil "%MS~d" axis) '#:lisploop2) (second (term-type xvar))))
+             (lv (var (intern (format nil "%ML~d" axis) '#:lisploop2) :int))
+             (sub-len (pure-max-axis-len-tm sv (1- axis))))
+        (app 'fold (const 0 :int)
+             (lam (list mv sv)
+                  (let-bind-if-reused lv sub-len
+                    (app 'if (app '< mv lv) lv mv)))
+             xvar))))
 
 (defun pure-indexed-points-expr (rank xvar)
-  "Lift rank-d container XVAR to flat (:SEQ (:TUPLE (:SEQ :INT) ?A)) in raster order."
+  "Lift rank-d container XVAR (for any d >= 1) to flat (:SEQ (:TUPLE (:SEQ :INT) ?A)) in raster order."
   (if (= rank 1)
       (let ((iv (var '%li :int)))
         (app 'tabulate (app 'length xvar)
              (lam (list iv) (app 'tuple (coord-vec-tm (list iv)) (app 'at xvar iv)))))
-      (let ((wv (var '%lw :int)) (kv (var '%lk :int)) (rv (var '%lr :int)) (cv (var '%lc :int)))
-        (plet wv (pure-grid-mean-width-tm xvar)
-              (app 'tabulate (app '* (app 'length xvar) wv)
-                   (lam (list kv)
-                        (plet rv (app '/ kv wv)
-                              (plet cv (app 'mod kv wv)
-                                    (app 'tuple (coord-vec-tm (list rv cv))
-                                         (app 'at (app 'at xvar rv) cv))))))))))
+      (let* ((dvs (loop for a from 1 below rank
+                        collect (var (intern (format nil "%LD~d" a) '#:lisploop2) :int)))
+             (svs (if (= rank 2)
+                      (list (first dvs))
+                      (append (loop for a below (- rank 2)
+                                    collect (var (intern (format nil "%LS~d" a) '#:lisploop2) :int))
+                              (list (car (last dvs))))))
+             (stride-binds (when (> rank 2)
+                             (loop for a downfrom (- rank 3) to 0
+                                   collect (cons (nth a svs)
+                                                 (app '* (nth a dvs) (nth (1+ a) svs))))))
+             (tot-tm (app '* (app 'length xvar) (first svs)))
+             (kv (var '%lk :int))
+             (cvs (loop for a below rank
+                        collect (var (intern (format nil "%LC~d" a) '#:lisploop2) :int)))
+             (rvs (loop for a below (- rank 2)
+                        collect (var (intern (format nil "%LRM~d" a) '#:lisploop2) :int)))
+             (cell-tm (reduce (lambda (ctm cv) (app 'at ctm cv)) cvs :initial-value xvar))
+             (inner-binds '()))
+        (loop for a below (1- rank)
+              for num = (if (zerop a) kv (nth (1- a) rvs))
+              for stride = (nth a svs) do
+                (push (cons (nth a cvs) (app '/ num stride)) inner-binds)
+                (if (= a (- rank 2))
+                    (push (cons (nth (1+ a) cvs) (app 'mod num stride)) inner-binds)
+                    (push (cons (nth a rvs) (app 'mod num stride)) inner-binds)))
+        (plets (append (loop for a from 1 below rank for dv in dvs
+                             collect (cons dv (pure-max-axis-len-tm xvar a)))
+                       (nreverse stride-binds))
+               (app 'tabulate tot-tm
+                    (lam (list kv)
+                         (plets (nreverse inner-binds)
+                                (app 'tuple (coord-vec-tm cvs) cell-tm))))))))
 
 (defun pure-modal-bg-expr (pts-var elem-tp)
-  "Modal background element via QUOTIENT value grouping + Stage-0 ARG_MIN_OR."
+  "Overflow-free modal background via QUOTIENT value grouping + 2-key lexicographic FOLD."
   (let* ((pt-tp (second (term-type pts-var)))
          (cls-tp (term-type pts-var))
          (vc-var (var '%lvc (seq-of cls-tp)))
          (pa (var '%lba pt-tp)) (pb (var '%lbb pt-tp))
          (vc-expr (app 'quotient pts-var (lam (list pa pb) (app '= (app 'right pa) (app 'right pb)))))
-         (cv (var '%lmc cls-tp))
-         (score (cond ((eq elem-tp :int)
-                       (app '+ (app '* (const -4096 :int) (app 'length cv)) (pure-fiber-val-tm cv)))
-                      ((eq elem-tp :bool)
-                       (app '+ (app '* (const -4 :int) (app 'length cv))
-                            (app 'if (pure-fiber-val-tm cv) (const 1 :int) (const 0 :int))))
-                      (t (app '- (const 0 :int) (app 'length cv))))))
+         (bestv (var '%lmb cls-tp)) (cv (var '%lmc cls-tp))
+         (tie-tm (cond ((type-satisfies-sort-p elem-tp :ord)
+                        (app 'if (app '< (pure-fiber-val-tm cv) (pure-fiber-val-tm bestv)) cv bestv))
+                       ((eq elem-tp :bool)
+                        (app 'if (pure-fiber-val-tm cv) bestv cv))
+                       (t bestv))))
     (plet vc-var vc-expr
           (pure-fiber-val-tm
-           (app 'arg_min_or (lam (list cv) score) (app 'at vc-var (const 0 :int)) vc-var)))))
+           (app 'fold (app 'at vc-var (const 0 :int))
+                (lam (list bestv cv)
+                     (app 'if (app '< (app 'length bestv) (app 'length cv))
+                          cv
+                          (app 'if (app '< (app 'length cv) (app 'length bestv))
+                               bestv
+                               tie-tm)))
+                vc-var)))))
 
 (defun pure-incidence-rel-lam (rank topo pt-tp)
   "Local incidence relation over uniform (:TUPLE (:SEQ :INT) ?A) points for any RANK."
@@ -905,7 +1103,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
          (lvs (mapcar (lambda (p) (or (assoc p vcols :test #'eq)
                                       (error "Missing fiber column ~a" p)))
                       params)))
-    (values (bb-ask-experiment (ensure-blackboard) (ensure-compiled-term-fn tm params) fib-sp lvs
+    (values (bb-ask-experiment (ensure-blackboard) (ensure-adaptive-term-fn tm params) fib-sp lvs
                                :fuel *cell-fuel* :ledger ledger :charge-tag :dependency :persist nil
                                :tags '(:lens-feature)))))
 
@@ -967,8 +1165,20 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
       ;; Tier 1a (cost 1.0): O(1) atomic fiber projections (val, mass)
       ;; Tier 1b (cost 1.5): Intrinsic translation-invariant axis spans
       (let* ((val-col (admit 1 (pure-fiber-val-tm q-var) cat-p))
-             (mass-col (admit 1 (app 'length q-var) nil)))
+             (mass-col (admit 1 (app 'length q-var) nil))
+             (elem-tp (term-type bg-var)))
         (dolist (tr q-triples) (admit 1.5d0 (third tr) nil))
+        ;; Admit in-scope :L3 unary *LIBRARY* operators over fibers as learned fiber coordinates
+        (dolist (nm (active-library))
+          (let* ((ent (gethash nm (kernel-library-entries *kernel*)))
+                 (op (and (or (null ent) (not (eq :l2 (entry-tier ent))))
+                          (find-op nm (list (term-type q-var)) nil))))
+            (when (and op (in-scope-p (op-def op))
+                       (or (member (op-res op) '(:int :bool) :test #'eq)
+                           (equal (op-res op) elem-tp)))
+              (admit (max 1.5d0 (float (price nm) 1d0))
+                     (app-op op (list q-var))
+                     (and cat-p (equal (op-res op) elem-tp) (not (eq elem-tp :bool)))))))
         ;; Tier 2 (cost 2.0): Translation-invariant unary self-joins via Stage-0 COUNT_WHERE (no shape_freq)
         (admit 2 (pure-count-siblings-tm qtab-var b-var
                                          (app '= (pure-fiber-val-tm b-var) (pure-fiber-val-tm q-var))))
@@ -1033,21 +1243,19 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                 (dolist (winner (subseq (stable-sort (nreverse scored) #'> :key #'first)
                                         0 (min 2 (length scored))))
                   (let* ((ptm (third winner))
+                         (p-safe (app 'try ptm q-var))
                          (p-var (var '%qprt (term-type q-var)))
                          (pb-flat (ordered-fiber-bound-terms rank p-var)))
-                    (admit 2 (app 'try (plet p-var ptm (pure-fiber-val-tm p-var))
-                                  (pure-fiber-val-tm q-var))
-                           cat-p)
+                    (admit 2 (plet p-var p-safe (pure-fiber-val-tm p-var)) cat-p)
                     (if (eq lens-kind :shift)
                         (loop for qct in qb-flat for pct in pb-flat do
-                          (admit 2 (app '- (app 'try (plet p-var ptm pct) qct) qct) nil))
+                          (admit 2 (app '- (plet p-var p-safe pct) qct) nil))
                         (loop for qtr in q-triples for ptr in (fiber-all-bounds-list rank p-var) do
-                          (admit 3 (app 'try (plet p-var ptm (first ptr)) (first qtr)) nil)
-                          (admit 2 (app 'try (plet p-var ptm (third ptr)) (third qtr)) nil))))))))))
+                          (admit 3 (plet p-var p-safe (first ptr)) nil)
+                          (admit 2 (plet p-var p-safe (third ptr)) nil))))))))))
       ;; Tier 3 (cost 3.0): Soft-deferred frame-origin coordinates & ambient container extents
       (dolist (tr q-triples) (admit 3 (first tr) nil))
-      (admit 3 (app 'length xvar) nil)
-      (when (= rank 2) (admit 3 (pure-grid-mean-width-tm xvar) nil)))
+      (dotimes (a rank) (admit 3 (pure-max-axis-len-tm xvar a) nil)))
     (nreverse pool)))
 
 (defun make-lexical-fiber-subproblem (p lens-kind rank spec-pair counts row-fibs row-bgs wanted ret-tp xvar)
@@ -1088,6 +1296,8 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                    :depth (1+ (problem-depth p)) :hole (hole '?fib ret-tp)
                    :construct (problem-requirement p) :home home)))
         (setf (problem-baseline sub) (max (or (problem-baseline sub) 0) (or (problem-baseline p) 0)))
+        (when (and (eq lens-kind :shift) (eq :int ret-tp))
+          (mark-problem-cardinal-hole sub))
         (dolist (fv-entry (mapcar #'cons fvars pool))
           (when (fourth (cdr fv-entry))
             (pushnew (cons (car fv-entry) :cat) (problem-guards sub) :test #'equal)))
@@ -1109,7 +1319,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
               (if (eq :unset (bank-operators bank))
                   (add-constant bank cval :int)
                   (let ((ctm (const cval :int)))
-                    (push (list (max 1.5d0 (float (term-size ctm) 1d0))
+                    (push (list (max (+ (bank-done bank) 0.25d0) (float (term-size ctm) 1d0))
                                 ctm (constant-column fib-sp cval)
                                 (and (bank-base-n bank)
                                      (make-array (bank-base-n bank) :initial-element cval)))
@@ -1121,9 +1331,12 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                            (bank-late-leaves bank))))
         (values sub q-var qtab-var bg-var fsubst)))))
 
-(defun expand-fiber-body (sub-sol fsubst)
-  (reduce (lambda (pair body) (let-bind-if-reused (car pair) (cdr pair) body))
-          fsubst :from-end t :initial-value sub-sol))
+(defun expand-fiber-body (sub-sol fsubst &optional rank q-var qtab-var)
+  (let ((raw (reduce (lambda (pair body) (let-bind-if-reused (car pair) (cdr pair) body))
+                     fsubst :from-end t :initial-value sub-sol)))
+    (if (and rank q-var)
+        (hoist-shared-fiber-subterms raw rank (list q-var) (and qtab-var (list qtab-var)))
+        (beta-reduce-trivial-lets raw))))
 
 ;;; --- 7. Rank-d Pure-FP Lens Program Assembly (MAP, FILTER, UPDATE_AT, SET_AT, SLICE, SCATTER) ---
 
@@ -1182,7 +1395,11 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
   (let* ((ctx-vars (mapcar #'car (context-variables p)))
          (pnames (union (mapcar #'term-head ctx-vars) *reserved-inputs*))
          (elem-tp (nth-value 1 (container-rank-and-elem (term-type xvar))))
-         (bodies (mapcar (lambda (s) (if fsubst (expand-fiber-body s fsubst) s)) sols))
+         (bodies (mapcar (lambda (s)
+                           (if fsubst
+                               (expand-fiber-body s fsubst rank q-var qtab-var)
+                               (hoist-shared-fiber-subterms s rank (list q-var) (list qtab-var))))
+                         sols))
          (mv (var '%lm (term-type xvar)))
          (outer
            (ecase lens-kind
@@ -1211,27 +1428,27 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                            (lambda (pt) (app 'right pt))))
                      kept)))
              (:shift
-              (let ((m0 (pure-blank-nd-tm xvar bg-var rank))
-                    (dvs (loop for a below rank collect (var (intern (format nil "%SD~d" a) '#:lisploop2) :int))))
-                (app 'fold m0
-                     (lam (list mv q-var)
-                          (plets (mapcar #'cons dvs bodies)
-                                 (pure-scatter-fiber-pts-tm
-                                  rank mv q-var
-                                  (lambda (pt)
-                                    (loop for a below rank for dv in dvs
-                                          collect (if (and (eq :const (term-kind dv)) (eql 0 (term-head dv)))
-                                                      (pt-axis-tm pt a)
-                                                      (app '+ (pt-axis-tm pt a) dv))))
-                                  (lambda (pt) (app 'right pt)))))
-                     qtab-var))))))
+              (let* ((m0 (pure-blank-nd-tm xvar bg-var rank))
+                     (dvs (loop for a below rank collect (var (intern (format nil "%SD~d" a) '#:lisploop2) :int)))
+                     (step-body (hoist-shared-fiber-subterms
+                                 (plets (mapcar #'cons dvs bodies)
+                                        (pure-scatter-fiber-pts-tm
+                                         rank mv q-var
+                                         (lambda (pt)
+                                           (loop for a below rank for dv in dvs
+                                                 collect (if (and (eq :const (term-kind dv)) (eql 0 (term-head dv)))
+                                                             (pt-axis-tm pt a)
+                                                             (app '+ (pt-axis-tm pt a) dv))))
+                                         (lambda (pt) (app 'right pt))))
+                                 rank (list q-var) (list qtab-var))))
+                (app 'fold m0 (lam (list mv q-var) step-body) qtab-var))))))
     (canonical-term
      (wrap-pure-quotient-spine rank spec-pair elem-tp xvar qtab-var bg-var outer)
-     0 pnames)))
+     (problem-depth p) pnames)))
 
 ;;; --- 8. Rank-d Bounding-Chart Pullback & Sibling-Tile Template Patch (:PATCH) ---
 
-(defun make-chart-patch-pixel-subproblem (p rank spec-pair stars)
+(defun make-chart-patch-pixel-subproblem (p rank spec-pair stars &optional xvar xcol)
   (let* ((target (problem-target p))
          (elem-tp (nth-value 1 (container-rank-and-elem (problem-type p))))
          (pcounts (map 'simple-vector
@@ -1255,12 +1472,16 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                         (svref (nth a acols) k) (+ (svref lo a) (svref loc a))))
                 (setf (svref ycol k) (nd-read-cell yout loc))
                 (incf k)))))
-        (let* ((sub (make-problem
+        (let* ((pulled-p (pulled-leaves home (problem-leaves p)))
+               (extra-x (if (and xvar xcol (not (assoc xvar pulled-p :test #'eq)))
+                            (list (cons xvar (reindex home xcol)))
+                            '()))
+               (sub (make-problem
                      :label (format nil "lens-patch-~dr-m~d" rank (car spec-pair))
                      :space pix-sp
-                     :leaves (append (mapcar #'cons avars acols)
-                                     (pulled-leaves home (problem-leaves p)))
+                     :leaves (append (mapcar #'cons avars acols) pulled-p)
                      :bound (append (mapcar #'cons ivars icols)
+                                    extra-x
                                     (pulled-leaves home (problem-bound p)))
                      :type elem-tp :target ycol
                      :depth (+ 2 rank (problem-depth p)) :hole (hole '?cpix elem-tp)
@@ -1272,25 +1493,28 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                   do (push (list 2d0 iv ic nil nil) (bank-late-leaves bank)))
           (values sub (append ivars avars)))))))
 
-(defun try-sibling-tile-template-crop (p rank row-fibs row-bgs stars xvar q-var qtab-var bg-var)
+(defun try-sibling-tile-template-crop (p rank row-fibs row-bgs stars xvar q-var qtab-var bg-var &optional xcol-in)
   "Evaluate the actual pure-FP sibling-tile SLICE+ARG_MIN_OR term in the metered VM."
   (let* ((target (problem-target p))
-         (xcol (cdr (assoc xvar (context-variables p) :test #'eq))))
+         (xcol (or xcol-in (cdr (assoc xvar (context-variables p) :test #'eq)))))
     (when xcol
-      (let* ((ptm (pure-partner-selector-tm rank q-var qtab-var bg-var :same-span))
+      (let* ((xin-v (if (eq :var (term-kind xvar)) xvar (var '%lxin (term-type xvar))))
+             (ptm (pure-partner-selector-tm rank q-var qtab-var bg-var :same-span))
              (pv (var '%tplq (term-type q-var)))
-             (tpl-tm (let-bind-if-reused pv ptm (pure-crop-fiber-tm rank xvar pv)))
-             (lvs (list (cons (term-head xvar) xcol)
+             (tpl-eval (let-bind-if-reused pv ptm (pure-crop-fiber-tm rank xin-v pv)))
+             (lvs (list (cons (term-head xin-v) xcol)
                         (cons '%q_cur (coerce stars 'simple-vector))
                         (cons '%q_tab (coerce row-fibs 'simple-vector))
                         (cons '%lbg (coerce row-bgs 'simple-vector))))
-             (fn (ensure-compiled-term-fn tpl-tm (mapcar #'car lvs)))
+             (fn (ensure-adaptive-term-fn tpl-eval (mapcar #'car lvs)))
              (out (bb-ask-experiment (ensure-blackboard p) fn (problem-space p) lvs
                                      :fuel *cell-fuel* :ledger (search-ledger *search*)
                                      :charge-tag :dependency :persist nil
                                      :tags '(:lens-template))))
         (when (and out (values-only-p out) (col= out target))
-          tpl-tm)))))
+          (if (eq xin-v xvar)
+              tpl-eval
+              (substitute-term tpl-eval (list (cons xin-v xvar)))))))))
 
 (defun try-chart-slice-map-fit (pix-sub all-vars slices min-g max-g min-bud max-bud rem-bud ledger)
   (let* ((pix-sp (problem-space pix-sub)) (npix (space-n pix-sp))
@@ -1329,7 +1553,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
         (setf (bank-skip-candidate cbank)
               (lambda (op args) (symmetric-redundant-candidate-p cbank cat op args nil))))
       (add-leaf cbank vr rcol) (add-leaf cbank vc ccol) (add-leaf cbank (app 'length xvar) hcol)
-      (unless (col= wcol hcol) (add-leaf cbank (pure-grid-mean-width-tm xvar) wcol))
+      (unless (col= wcol hcol) (add-leaf cbank (pure-max-axis-len-tm xvar 1) wcol))
       (add-constant cbank 0 :int) (add-constant cbank 1 :int)
       (let ((bb (ensure-blackboard pix-sub)))
         (bb-publish-problem-scale-nouns! bb (problem-root pix-sub))
@@ -1428,10 +1652,11 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                          (append (mapcar #'cons lovs (mapcar #'first triples))
                                  (mapcar #'cons spvs (mapcar #'third triples)))
                          :from-end t :initial-value tabs))))
-         (with-q (let-bind-if-reused q-var sel-tm chart-tm)))
+         (with-q (let-bind-if-reused q-var sel-tm
+                   (hoist-shared-fiber-subterms chart-tm rank (list q-var) (list qtab-var)))))
     (canonical-term
      (wrap-pure-quotient-spine rank spec-pair elem-tp xvar qtab-var bg-var with-q)
-     0 pnames)))
+     (problem-depth p) pnames)))
 
 ;;; --- 9. Top-Down Topological Quotient-Lens Route (:OBJECT) ---
 
@@ -1445,21 +1670,21 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                     p lens-kind rank spec-pair xvar q-var qtab-var bg-var
                                     fsubst (list sol))))))))
 
-(defun make-chart-patch-pick (p spec xvar)
+(defun make-chart-patch-pick (p spec xvar &optional xcol)
   (destructuring-bind (lens-kind rank spec-pair counts row-fibs row-bgs wanted elem-tp stars) spec
     (declare (ignore lens-kind))
     (let* ((fib-tp (fiber-type-for elem-tp))
            (q-var (var '%q_cur fib-tp))
            (qtab-var (var '%q_tab (seq-of fib-tp)))
            (bg-var (var '%lbg elem-tp))
-           (tile-expr (try-sibling-tile-template-crop p rank row-fibs row-bgs stars xvar q-var qtab-var bg-var)))
+           (tile-expr (try-sibling-tile-template-crop p rank row-fibs row-bgs stars xvar q-var qtab-var bg-var xcol)))
       (if (every (lambda (x) (eq x t)) wanted)
           (if tile-expr
               (list :mode (car spec-pair) :has-tile t
                     :instant (reconstruct-chart-patch-program
                               p rank spec-pair xvar q-var qtab-var bg-var (true) nil nil tile-expr))
               (multiple-value-bind (pix-sub pix-vars)
-                  (make-chart-patch-pixel-subproblem p rank spec-pair stars)
+                  (make-chart-patch-pixel-subproblem p rank spec-pair stars xvar xcol)
                 (list :mode (car spec-pair) :sub pix-sub
                       :pre-step (and (= rank 2)
                                      (lambda (bud) (try-2d-chart-patch-pullbacks pix-sub xvar pix-vars bud)))
@@ -1474,15 +1699,15 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                     :advance
                     (lambda (sol)
                       (cond ((and (null pred-body) tile-expr)
-                             (let ((pb (expand-fiber-body sol fsubst))
+                             (let ((pb (expand-fiber-body sol fsubst rank pq-var pqtab-var))
                                    (te (substitute-term tile-expr (list (cons q-var pq-var)
                                                                         (cons qtab-var pqtab-var)))))
                                (values nil (reconstruct-chart-patch-program
                                             p rank spec-pair xvar pq-var pqtab-var pbg-var pb nil nil te))))
                             ((null pred-body)
-                             (setf pred-body (expand-fiber-body sol fsubst))
+                             (setf pred-body (expand-fiber-body sol fsubst rank pq-var pqtab-var))
                              (multiple-value-bind (psub pvars)
-                                 (make-chart-patch-pixel-subproblem p rank spec-pair stars)
+                                 (make-chart-patch-pixel-subproblem p rank spec-pair stars xvar xcol)
                                (setf pix-vars pvars)
                                (values psub nil
                                        (and (= rank 2)
@@ -1511,7 +1736,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                      (values sub
                              (lambda (sol)
                                (let ((exp (substitute-term
-                                           (expand-fiber-body sol fsubst)
+                                           (expand-fiber-body sol fsubst rank qv qtv)
                                            (list (cons qv canon-q) (cons qtv canon-qt) (cons bgv canon-bg)))))
                                  (setf (svref axis-terms axis) exp)
                                  (if (rest rem)
@@ -1562,16 +1787,53 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
            (1d-vacuum-structured-col-p p xcol)
            (every (lambda (g) (valid-rank-container-p rank g)) xcol))))
 
+(defun lens-subproblem-p (q)
+  (and (problem-hole q) (member (term-head (problem-hole q)) '(?fib ?cpix) :test #'eq)))
+
+(defun has-lens-ancestor-p (p)
+  (loop for cur = p then (problem-parent cur)
+        while cur
+        thereis (lens-subproblem-p cur)))
+
+(defun candidate-lens-leaves (p inner-tp)
+  "Container leaves of type (:SEQ INNER-TP) in P's context, plus indexed (AT OUTER IDX) projections
+when P stands under an unnested TABULATE / outer container explosion."
+  (let* ((ctx (context-variables p))
+         (want-tp (seq-of inner-tp))
+         (outer-tp (seq-of want-tp))
+         (direct (loop for lf in ctx
+                       when (and (equal (term-type (car lf)) want-tp)
+                                 (values-only-p (cdr lf)))
+                         collect lf)))
+    (if direct
+        direct
+        (let ((idx-leaves (loop for lf in (problem-leaves p)
+                                when (and (eq :int (term-type (car lf)))
+                                          (values-only-p (cdr lf)))
+                                  collect lf))
+              (proj '()))
+          (dolist (olf ctx (nreverse proj))
+            (when (and (equal (term-type (car olf)) outer-tp)
+                       (values-only-p (cdr olf)))
+              (dolist (ilf idx-leaves)
+                (let ((ecol (element-column (cdr olf) (cdr ilf))))
+                  (when (values-only-p ecol)
+                    (push (cons (app 'at (car olf) (car ilf)) ecol) proj))))))))))
+
 (defun object-space-eligible-p (p)
   (and (gethash 'slice (kernel-opdefs *kernel*))
        (gethash 'set_at (kernel-opdefs *kernel*))
+       (<= (problem-tree-depth p) 2)
+       (<= 2 (problem-n p) 16)
+       (not (has-lens-ancestor-p p))
        (multiple-value-bind (rank elem-tp) (container-rank-and-elem (problem-type p))
-         (when (and rank elem-tp (null (problem-parent p)) (>= (problem-n p) 2)
+         (when (and rank elem-tp
+                    (or (null (problem-parent p)) (null (problem-home p)) (>= rank 2))
                     (problem-target p) (values-only-p (problem-target p))
                     (every (lambda (y) (valid-rank-container-p rank y)) (problem-target p)))
            (let ((inner-tp (second (problem-type p))))
              (some (lambda (lf) (eligible-lens-leaf-p p rank (cdr lf) (problem-target p)))
-                   (sequence-leaves p inner-tp)))))))
+                   (candidate-lens-leaves p inner-tp)))))))
 
 (defun offer-lens-solution (p ans alternatives &optional rival-terms)
   "Offer pure-FP ANS priced by its DAG size (:DAG description pricing, §15.4 Step 5)."
@@ -1592,7 +1854,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
           (paint-topos (if (= rank 1) '(0) '(0 1)))
           (shift-topos (if (= rank 1) '(0 2) '(0 1 2)))
           (picks '()))
-      (dolist (lf (sequence-leaves p inner-tp))
+      (dolist (lf (candidate-lens-leaves p inner-tp))
         (let ((xvar (car lf)) (xcol (cdr lf))
               (specs '()) (patch-specs '()) (shift-specs '())
               (qcache (make-hash-table :test 'equal)))
@@ -1629,13 +1891,13 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                           (let ((s (determinize-shift-lens rank xcol target m rf rb fbg-p fbg)))
                             (when (and s (not (find s shift-specs :test #'same-lens-spec-p)))
                               (push s shift-specs)))))))
-                  (when (and (= rank 2) (not (find :paint specs :key #'first)))
+                  (when (and (>= rank 2) (not (find :paint specs :key #'first)))
                     (multiple-value-bind (rf rb) (get-q 0 t)
                       (when rf
-                        (let ((s (determinize-paint-lens 2 xvar xcol target 0 t elem-tp
+                        (let ((s (determinize-paint-lens rank xvar xcol target 0 t elem-tp
                                                          rf rb ledger fbg-p fbg)))
                           (when s (push s specs)))))))))
-            (let ((built-patches (mapcar (lambda (ps) (make-chart-patch-pick p ps xvar))
+            (let ((built-patches (mapcar (lambda (ps) (make-chart-patch-pick p ps xvar xcol))
                                          (nreverse patch-specs))))
               (dolist (pk built-patches)
                 (cond ((getf pk :instant) (offer-lens-solution p (getf pk :instant) 4))

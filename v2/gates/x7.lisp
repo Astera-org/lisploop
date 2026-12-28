@@ -494,9 +494,9 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
       (setf (entry-guard e) (if admit-p nil 'false)
             (entry-guard-fn e) (if admit-p nil (constantly nil))))))
 
-(defun x7-solve-one (idx form budget &key capture-record (score-held-out t))
+(defun x7-solve-one (idx form budget &key capture-record (score-held-out t) blind-dataset)
   (let* ((task (read-task (getf form :name) (getf form :params) (getf form :returns) (getf form :rows)
-                          :dataset (x7-form-dataset form)))
+                          :dataset (unless blind-dataset (x7-form-dataset form))))
          (types (mapcar #'term-type (task-params task)))
          (held (when score-held-out
                  (loop for (inputs output) in (getf form :held-out)

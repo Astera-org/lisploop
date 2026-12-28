@@ -632,32 +632,6 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
               (unless (or (>= lin m0) (= lin lout))
                 (incf sum-h (min 14 (aref dvec (+ off0 lin))))))))))))
 
-(defun eval-task-batch-cost (tasks lib budget ledger)
-  (let ((cells 0) (*library* lib) (*record* nil))
-    (values (count :solved (mapcar (lambda (tk)
-                                     (let ((out (solve-task tk :budget budget)))
-                                       (charge ledger :reflect (outcome-work out))
-                                       (incf cells (outcome-work out))
-                                       (outcome-status out)))
-                                   tasks))
-            cells)))
-
-(defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
-  (let* ((cand-names (mapcar #'entry-name entries))
-         (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
-         (active (copy-list entries)))
-    (multiple-value-bind (cur-solved cur-cells)
-        (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
-      (dolist (e entries (values active ledger))
-        (let ((without (remove e active :test #'eq)))
-          (multiple-value-bind (wo-solved wo-cells)
-              (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
-            (when (and (>= wo-solved cur-solved) (<= wo-cells cur-cells))
-              (setf active without cur-solved wo-solved cur-cells wo-cells
-                    *library* (remove (entry-name e) *library* :test #'eq)))))))))
-
-(setf *vet-entries-fn* #'vet-entries-counterfactually)
-
 (defun reorient-new-entries (entries ledger)
   (declare (ignore ledger))
   (let ((lib-names (first-order-library-names)))

@@ -52,7 +52,12 @@
   (loop for v in (task-params task) for value in (car row) collect (cons (term-head v) value)))
 
 (defun program-value (program task row &key (fuel 1000000))
-  (values (run-term program (row-environment task row) :fuel fuel)))
+  (let ((params (task-params task)) (inputs (car row)))
+    (if (and *use-jit-pid* (null (term-holes program)) (not (term-small-binder-free-p program 6))
+             (= (length params) (length inputs)))
+        (values (run-compiled-term (ensure-adaptive-term-fn program (mapcar #'term-head params))
+                                   inputs :fuel fuel))
+        (values (run-term program (row-environment task row) :fuel fuel)))))
 
 (defun fits-rows-p (program task rows)
   (every (lambda (row) (cell= (cdr row) (program-value program task row))) rows))
@@ -176,6 +181,7 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
                (put0 (search-cat-put-off *search*))
                (h0 (held-term root)))
           (when (advance root step-bud) (return (problem-solution root)))
+          (update-jit-pid! *kernel*)
           (let* ((ds (max 1 (- (ledger-total ledger) s0)))
                  (dp (max 0 (- (total-search-progress-cells) p0)))
                  (dact (+ (max 0 (- (search-classes *search*) c0))
@@ -379,19 +385,57 @@ generic leaf-atom perturbation, keeping only environments certified by DS-NAME's
           when (dataset-env-obeys-laws-p ds-name params io-laws env) do (push env out))
     (nreverse out)))
 
-(defun filter-probes-by-dataset-laws (ds-name params rtype raw-envs count)
+(defun infer-compatible-dataset-from-instances (params rtype task-rows)
+  "When an unlabeled task's given TASK-ROWS satisfy a unique learned :DATASET-LAWS manifold in
+KERNEL-INSTANCES, return that dataset symbol so probe synthesis stays on the certified manifold."
+  (when (and task-rows params)
+    (let* ((ptypes (mapcar #'term-type params))
+           (cands '()))
+      (maphash (lambda (key row)
+                 (declare (ignore row))
+                 (when (and (consp key) (eq :dataset-laws (first key))
+                            (member (third key) ptypes :test #'equal))
+                   (pushnew (second key) cands :test #'eq)))
+               (kernel-instances *kernel*))
+      (let ((matches
+              (remove-if-not
+               (lambda (ds)
+                 (let ((io-laws (dataset-io-laws ds ptypes rtype))
+                       (in-io (remove-if-not #'dataset-io-law-input-only-p
+                                             (dataset-io-laws ds ptypes rtype)))
+                       (has-in (some (lambda (tp) (dataset-input-laws ds tp)) ptypes)))
+                   (and (or has-in in-io)
+                        (every (lambda (v)
+                                 (let* ((tp (term-type v))
+                                        (k (position v params :test #'eq))
+                                        (col (map 'simple-vector (lambda (r) (nth k (car r))) task-rows))
+                                        (laws (dataset-input-laws ds tp)))
+                                   (or (null laws) (dataset-laws-hold-on-col-p laws tp col))))
+                               params)
+                        (or (null io-laws)
+                            (let ((lvs (loop for v in params for k from 0
+                                             collect (cons v (map 'simple-vector
+                                                                  (lambda (r) (nth k (car r)))
+                                                                  task-rows))))
+                                  (ycol (map 'simple-vector #'cdr task-rows)))
+                              (dataset-io-laws-hold-on-leaves-p io-laws params lvs ycol))))))
+               cands)))
+        (and (= 1 (length matches)) (first matches))))))
+
+(defun filter-probes-by-dataset-laws (ds-name params rtype raw-envs count &optional task-rows)
   "Restrict synthetic probes to the manifold certified by DS-NAME's :DATASET-LAWS & input-only
-:DATASET-IO-LAWS in KERNEL-INSTANCES, replenishing from law-certified manifold perturbations when
-needed (IRAE.md §14.6-§14.7)."
-  (unless ds-name (return-from filter-probes-by-dataset-laws raw-envs))
-  (let* ((ptypes (mapcar #'term-type params))
-         (io-laws (remove-if-not #'dataset-io-law-input-only-p (dataset-io-laws ds-name ptypes rtype)))
-         (has-laws (or io-laws (some (lambda (tp) (dataset-input-laws ds-name tp)) ptypes))))
-    (unless has-laws (return-from filter-probes-by-dataset-laws raw-envs))
-    (let* ((kept (remove-if-not (lambda (env) (dataset-env-obeys-laws-p ds-name params io-laws env)) raw-envs))
-           (need (max 0 (- count (length kept))))
-           (extra (if (plusp need) (dataset-manifold-probes ds-name params io-laws need 20261501) '())))
-      (or (append kept extra) raw-envs))))
+:DATASET-IO-LAWS in KERNEL-INSTANCES (inferring a unique compatible dataset when DS-NAME is NIL),
+replenishing from law-certified manifold perturbations when needed (IRAE.md §14.6-§14.7)."
+  (let ((eff-ds (or ds-name (infer-compatible-dataset-from-instances params rtype task-rows))))
+    (unless eff-ds (return-from filter-probes-by-dataset-laws raw-envs))
+    (let* ((ptypes (mapcar #'term-type params))
+           (io-laws (remove-if-not #'dataset-io-law-input-only-p (dataset-io-laws eff-ds ptypes rtype)))
+           (has-laws (or io-laws (some (lambda (tp) (dataset-input-laws eff-ds tp)) ptypes))))
+      (unless has-laws (return-from filter-probes-by-dataset-laws raw-envs))
+      (let* ((kept (remove-if-not (lambda (env) (dataset-env-obeys-laws-p eff-ds params io-laws env)) raw-envs))
+             (need (max 0 (- count (length kept))))
+             (extra (if (plusp need) (dataset-manifold-probes eff-ds params io-laws need 20261501) '())))
+        (or (append kept extra) raw-envs)))))
 
 (defun task-probe-rows (task count)
   "Construct COUNT interventional probe environments for TASK via DESIGN-EXPERIMENT-SPACE, combining
@@ -413,7 +457,7 @@ needed (IRAE.md §14.6-§14.7)."
                                                                                :vary-index k :fixed-env anchor
                                                                                :seed (+ 20261300 (* 17 k)))))))))
     (filter-probes-by-dataset-laws (task-dataset task) params (task-returns task)
-                                   (append dom-rows vary-rows) count)))
+                                   (append dom-rows vary-rows) count trows)))
 
 (defun collect-single-substitutions (program term seen-box variants-box)
   (unless (member term (car seen-box))
@@ -453,8 +497,8 @@ needed (IRAE.md §14.6-§14.7)."
 (PROGRAM . RIVALS), returning (VALUES RIVAL X*) (§5.7 #3 iii, §7.2 #8)."
   (let ((best-r nil) (best-env nil) (best-spread 0))
     (dolist (env environments (values best-r best-env))
-      (let* ((p0 (run-term program env :fuel 200000))
-             (diffs (loop for rv in rivals for pv = (run-term rv env :fuel 200000)
+      (let* ((p0 (run-term-adaptive program env :fuel 200000))
+             (diffs (loop for rv in rivals for pv = (run-term-adaptive rv env :fuel 200000)
                           unless (cell= p0 pv) collect (cons rv pv)))
              (spread (1+ (length (remove-duplicates diffs :key #'cdr :test #'cell=)))))
         (when (and diffs (> spread best-spread))

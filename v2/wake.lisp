@@ -83,7 +83,7 @@
     (multiple-value-bind (term cells) (word-entry-for-type word tp)
       (if (null term)
           (values +other+ 0)
-          (multiple-value-bind (v work) (run-term term (list (cons 'w value)) :fuel 10000)
+          (multiple-value-bind (v work) (run-term-adaptive term (list (cons 'w value)) :fuel 10000)
             (values (gethash (cell-label-key v) cells +other+) work))))))
 
 (defvar *build-verb-tables-fn* nil)
@@ -685,7 +685,7 @@ TARGET-MASK (docs/coarsening_physics_and_biology.md §4.5 Step 4b)."
           (spent 0))
       (dotimes (i n (/ (float spent 1d0) n))
         (incf spent (charge ledger :vocabulary
-                            (nth-value 1 (run-term term (list (cons 'w (svref p96 i))) :fuel 2000))))
+                            (nth-value 1 (run-term-adaptive term (list (cons 'w (svref p96 i))) :fuel 2000))))
         (when (> spent budget) (return-from word-vm-cost-avg nil))))))
 
 (defun eligible-word-lib-ops (library type p96 ledger)

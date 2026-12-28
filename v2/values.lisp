@@ -37,11 +37,11 @@
 (defvar *fuel-out* (make-fuel-out) "The one out-of-fuel cell.")
 (defconstant +other+ 15 "The label of a value outside active macrostate word buckets.")
 
-(defstruct (fnval (:constructor make-fnval (name arity fn)))
+(defstruct (fnval (:constructor make-fnval (name arity fn &optional types)))
   "A function as a value. NAME identifies it: two function cells are equal when their names are
 EQUAL. A function given as code is named by that code. FN takes ARITY values and returns a value
-or a status."
-  name arity fn)
+or a status; TYPES optionally records concrete argument types for named operator constants."
+  name arity fn types)
 
 (defmethod print-object ((n none) stream)
   (format stream "#<none>"))
@@ -84,6 +84,7 @@ vectors, by identity, so two closures of one term over equal sequences would dif
 
 (defun name-hash (name)
   "A hash of a name that is the same for two names that are NAME=."
+  (declare (notinline term-p term-id))
   (typecase name
     (cons (let ((h 13))
             (loop for part = name then (cdr part) while (consp part)
@@ -91,8 +92,8 @@ vectors, by identity, so two closures of one term over equal sequences would dif
                   finally (return (if part (logand (+ (* h 41) (name-hash part)) #xFFFFFFF) h)))))
     ((or boolean integer simple-vector status fnval) (logand (cell-hash name) #xFFFFFFF))
     (symbol (logand (sxhash name) #xFFFFFFF))
-    ;; a term, or anything else that is compared by identity or by EQUAL: one bucket
-    (t 17)))
+    ;; hash-consed terms are EQ iff their TERM-IDs match; any other opaque atom shares bucket 17
+    (t (if (term-p name) (logand (term-id name) #xFFFFFFF) 17))))
 
 (defconstant +hash-mask+ #xFFFFFFFFF "Hashes are kept to 36 bits, so they stay fixnums.")
 

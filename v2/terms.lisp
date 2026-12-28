@@ -55,9 +55,9 @@ collector walks a weak table at its full capacity on every collection."
 ;;; library tasks, and they return impostors.
 (defvar *constants* '((:int 0 1)) "The constants in scope: an alist from type to entries.")
 (defvar *categorical-const-cost* nil
-  "When bound to (PALETTE-VECTOR NODE-COST ACTIVE-LATE-VECTOR) on a task of an attested
-S_{Sigma\\{0}}-categorical dataset, prices dataset-palette symbol constants outside [-1..1] by
-log2(|Sigma|) and admits ACTIVE-LATE-VECTOR into forward BANK-LATE-LEAVES (IRAE.md §14.7).")
+  "When bound to 4-element list (PALETTE-VECTOR NODE-COST ACTIVE-LATE-VECTOR ESORT-PLIST) on a task
+of an attested or cold-inferred S_{Sigma\\{b_0}}-categorical dataset, prices dataset-palette symbol
+constants outside [-1..1] by log2(|Sigma|) and publishes ACTIVE-LATE-VECTOR + ESORT-PLIST (IRAE.md §14.7).")
 
 (defun constant-entry-value (entry) (if (consp entry) (car entry) entry))
 (defun constant-entry-size (entry) (if (consp entry) (cdr entry) 1))
@@ -136,39 +136,92 @@ their names. Unless DIRECT, with the definitions their compiled bodies close ove
   "True when every operator TERM applies is in scope as the definition TERM was built on."
   (every #'in-scope-p (term-definitions term :direct t)))
 
+(defun term-operators (term)
+  "The names of the operators that TERM applies, each once."
+  (let ((names '()))
+    (labels ((walk (term)
+               (case (term-kind term)
+                 (:app (pushnew (op-name (term-head term)) names) (mapc #'walk (term-args term)))
+                 (:lam (walk (term-body term))))))
+      (walk term))
+    names))
+
+(defun binder-free-p (term)
+  "True when TERM holds no lambda. Bound variables are named by their depth, so only such a term
+can be put under a new binder as it stands."
+  (case (term-kind term)
+    (:lam nil)
+    (:app (every #'binder-free-p (term-args term)))
+    (t t)))
+
 ;;; Two other sizes of a term, beside the count of its nodes as a tree (TERM-SIZE). A term is
 ;;; stored once, so a sub-term that occurs twice in a term is one object, and the term is a
 ;;; graph. (if (< a b) a b) has four nodes beyond a and b as a tree counts them, and two as a
 ;;; graph, because a and b each occur twice.
 
+(defun term-node-weight (term)
+  "Single-node price of TERM under the operator and constant prices in force (0 for :LAM binders)."
+  (ecase (term-kind term)
+    ((:var :hole) 1d0)
+    (:const (constant-size (term-head term) (term-type term)))
+    (:lam 0d0)
+    (:app (price (op-name (term-head term))))))
+
+(defun alpha-subterm-dag-key (term &optional bound-syms)
+  "Alpha-canonical structural key for TERM under enclosing lexical BOUND-SYMS (innermost first)."
+  (ecase (term-kind term)
+    (:const (list :c (term-id term)))
+    (:hole (list :h (term-id term)))
+    (:var (let ((idx (position (term-head term) bound-syms :test #'eq)))
+            (if idx (list :bv idx (term-type term)) (list :fv (term-id term)))))
+    (:lam (let ((ls (mapcar #'term-head (term-head term))))
+            (list :l (mapcar #'term-type (term-head term))
+                  (alpha-subterm-dag-key (term-body term) (append ls bound-syms)))))
+    (:app (list* :a (op-id (term-head term))
+                 (mapcar (lambda (a) (alpha-subterm-dag-key a bound-syms)) (term-args term))))))
+
 (defun term-dag-size (term)
-  "The number of distinct sub-terms of TERM: its size when a sub-term that occurs more than once
-is counted once. A binder adds nothing, as in TERM-SIZE."
-  (let ((seen (make-hash-table :test 'eq)) (count 0))
-    (labels ((walk (term)
-               (unless (gethash term seen)
-                 (setf (gethash term seen) t)
-                 (unless (eq :lam (term-kind term)) (incf count))
-                 (when (member (term-kind term) '(:app :lam)) (mapc #'walk (term-args term))))))
-      (walk term))
-    count))
+  "The weighted DAG cost of TERM modulo alpha-equivalence: each distinct alpha-canonical sub-term
+pays its honest TERM-NODE-WEIGHT (PRICE / CONSTANT-SIZE) once, and binders add nothing."
+  (let ((seen (make-hash-table :test 'equal)) (total 0d0))
+    (labels ((walk (tm bound-syms)
+               (let ((key (alpha-subterm-dag-key tm bound-syms)))
+                 (unless (gethash key seen)
+                   (setf (gethash key seen) t)
+                   (incf total (term-node-weight tm))
+                   (case (term-kind tm)
+                     (:lam (walk (term-body tm) (append (mapcar #'term-head (term-head tm)) bound-syms)))
+                     (:app (dolist (a (term-args tm)) (walk a bound-syms))))))))
+      (walk term nil))
+    (nodes total)))
 
 (defun term-path-size (term)
-  "The most distinct sub-terms that one evaluation of TERM computes. It is TERM-DAG-SIZE, except
-that a conditional computes its guard and one of its branches: the one that adds more is counted."
-  (labels ((nodes (term)
-             (case (term-kind term)
-               (:lam (nodes (term-body term)))
-               (:app (let ((args (term-args term)))
-                       (cons term
-                             (if (eq 'if (op-name (term-head term)))
-                                 (let* ((guard (nodes (first args)))
-                                        (a (union guard (nodes (second args))))
-                                        (b (union guard (nodes (third args)))))
-                                   (if (>= (length a) (length b)) a b))
-                                 (reduce #'union (mapcar #'nodes args) :initial-value '())))))
-               (t (list term)))))
-    (length (nodes term))))
+  "The greatest weighted alpha-DAG cost computed along a single execution path of TERM: as in
+TERM-DAG-SIZE, except a conditional counts its guard together with whichever branch adds more cost."
+  (labels ((merge-sets (s1 s2)
+             (let ((out s2))
+               (dolist (kv s1 out)
+                 (unless (assoc (car kv) out :test #'equal)
+                   (push kv out)))))
+           (set-cost (s)
+             (reduce #'+ s :key #'cdr :initial-value 0d0))
+           (walk (tm bound-syms)
+             (case (term-kind tm)
+               (:lam (walk (term-body tm) (append (mapcar #'term-head (term-head tm)) bound-syms)))
+               (:app (let* ((entry (cons (alpha-subterm-dag-key tm bound-syms) (term-node-weight tm)))
+                            (args (term-args tm)))
+                       (merge-sets
+                        (list entry)
+                        (if (eq 'if (op-name (term-head tm)))
+                            (let* ((g (walk (first args) bound-syms))
+                                   (a (merge-sets g (walk (second args) bound-syms)))
+                                   (b (merge-sets g (walk (third args) bound-syms))))
+                              (if (>= (set-cost a) (set-cost b)) a b))
+                            (reduce #'merge-sets
+                                    (mapcar (lambda (arg) (walk arg bound-syms)) args)
+                                    :initial-value '())))))
+               (t (list (cons (alpha-subterm-dag-key tm bound-syms) (term-node-weight tm)))))))
+    (nodes (reduce #'+ (walk term nil) :key #'cdr :initial-value 0d0))))
 
 (defun term-variables (term)
   "The free variables of TERM, each once, in order of first appearance."

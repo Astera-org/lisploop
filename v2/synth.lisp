@@ -68,7 +68,9 @@
 
 (defvar *grammar* '(+ - * / mod < = try at length tabulate fold scan where call left right)
   "The operators a search may use. IF is not enumerated: conditionals come from the split.")
-(defvar *solvers* '() "Solvers found by reorientation, for the inverse row.")
+(defvar *solvers* '()
+  "Algebraic solvers for the inverse row (empty by default for cold unit search; bind to
+(ENSURE-NUMERIC-SOLVERS :INT) / (INTEGER-SOLVERS) to enable Stage-0 arithmetic inverse jumps).")
 (defvar *max-size* 12 "The largest term a bank enumerates.")
 (defvar *confirm-ratio* 1
   "A held term that is not a conditional is accepted once the work spent since it was found
@@ -197,28 +199,6 @@ task-palette constants at log2(|Sigma|) cost (IRAE.md §14.7).")
 via closed-loop PID feedback controllers (docs/arc_agi_2_deep_8pass_report.md §4.1).")
 (defvar *min-sample-rows* 128
   "Least problem row count N required before attaching the anytime PID active-sample CEGIS route (:SAMPLE).")
-
-(defstruct (pid (:constructor make-pid (&key (kp 0.6d0) (ki 0.15d0) (kd 0.25d0) (cap 3.0d0))))
-  "Discrete closed-loop PID controller with integral anti-windup for anytime search adaptation."
-  (kp 0.6d0 :type double-float)
-  (ki 0.15d0 :type double-float)
-  (kd 0.25d0 :type double-float)
-  (cap 3.0d0 :type double-float)
-  (int 0d0 :type double-float)
-  (prev 0d0 :type double-float)
-  (has-prev nil :type boolean)
-  (out 0d0 :type double-float))
-
-(defun pid-update (ctrl err &optional (lo -1d0) (hi 2d0))
-  "Advance discrete PID controller CTRL on scalar error ERR, clamping output to [LO, HI]."
-  (let* ((e (float err 1d0))
-         (d (if (pid-has-prev ctrl) (- e (pid-prev ctrl)) 0d0))
-         (ni (max (- (pid-cap ctrl)) (min (pid-cap ctrl) (+ (pid-int ctrl) e))))
-         (u (+ (* (pid-kp ctrl) e) (* (pid-ki ctrl) ni) (* (pid-kd ctrl) d))))
-    (setf (pid-int ctrl) ni
-          (pid-prev ctrl) e
-          (pid-has-prev ctrl) t
-          (pid-out ctrl) (max (float lo 1d0) (min (float hi 1d0) u)))))
 (defvar *max-problem-memo-entries* 32768
   "Maximum canonical sub-problem entries retained in a problem memo table.")
 (declaim (ftype function record-problem record-step route-number))
@@ -892,11 +872,24 @@ constant-diagonal (op c c) -> k once k is in BANK."
                                :space (and root (problem-space root)) :bits 4d0))
       s)))
 
+(defun mark-problem-cardinal-hole (p)
+  "Tag P's hole with explicit :CARDINAL sort provenance so Erlangen sort isolation does not rely on magic hole names."
+  (when p
+    (pushnew (cons :hole-sort :cardinal) (problem-guards p) :test #'equal))
+  p)
+
+(defun mark-problem-length-hole (p)
+  (when p
+    (mark-problem-cardinal-hole p)
+    (pushnew (cons :hole-role :length) (problem-guards p) :test #'equal))
+  p)
+
 (defun cardinal-hole-problem-p (p)
-  "True when P fills a ground cardinal length or spatial index hole (?N of TABULATE/WHERE or ?J of AT)."
+  "True when P fills a ground cardinal length, spatial index, or displacement hole."
   (and (eq :int (problem-type p))
-       (problem-hole p)
-       (member (term-head (problem-hole p)) '(?n ?j) :test #'eq)))
+       (or (eq :cardinal (cdr (assoc :hole-sort (problem-guards p) :test #'eq)))
+           (and (problem-hole p)
+                (member (term-head (problem-hole p)) '(?n ?j) :test #'eq)))))
 
 (defun erlangen-cross-sort-cand-p (op args)
   "True when OP forces a categorical payload :INT class into a ground :INT or ring ?N slot
@@ -906,7 +899,9 @@ non-constant spatial coordinate index (IRAE.md §14.7)."
     (and def (not (opdef-library def))
          (or (some (lambda (pat a)
                      (and (eq :int (cls-type a)) (cls-cat a)
-                          (or (eq pat :int) (numeric-type-variable-p pat))))
+                          (or (eq pat :int)
+                              (numeric-type-variable-p pat)
+                              (eq :ord (type-variable-sort pat)))))
                    (opdef-args def) args)
              (and (eq '= (op-name op))
                   (eq :int (cls-type (first args)))
@@ -1217,14 +1212,33 @@ additive strides as :L1-CONST :NOUN messages onto BB."
             ((and (eq :int (problem-type p)) (gethash 'mod (kernel-opdefs *kernel*)))
              (bb-abduce-target-observable! bb p (app 'mod (var 'w :int) (const 2 :int))))))))
 
+(defun pure-term-cat-tuple-slot-p (tm slot)
+  (and (eq :app (term-kind tm))
+       (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+         (cond ((eq nm 'tuple) (let ((sub (nth slot args))) (and sub (pure-term-cat-p sub))))
+               ((member nm '(at gather slice) :test #'eq) (pure-term-cat-p (first args)))
+               ((eq nm 'if) (or (pure-term-cat-tuple-slot-p (second args) slot)
+                                (pure-term-cat-tuple-slot-p (third args) slot)))
+               ((eq nm 'try) (or (pure-term-cat-tuple-slot-p (first args) slot)
+                                 (pure-term-cat-tuple-slot-p (second args) slot)))
+               ((member nm '(arg_min_or min_by) :test #'eq)
+                (or (pure-term-cat-tuple-slot-p (second args) slot)
+                    (pure-term-cat-tuple-slot-p (third args) slot)))))))
+
 (defun pure-term-cat-p (tm)
-  "True when TM is a (:SEQ ... :INT) container or an extraction (AT/IF/TRY) from one."
+  "True when TM is a (:SEQ ... :INT) container or an element-preserving extraction/combinator over one."
   (or (seq-int-carrier-p (term-type tm))
       (and (eq :app (term-kind tm))
            (let ((nm (op-name (term-head tm))) (args (term-args tm)))
-             (cond ((eq nm 'at) (pure-term-cat-p (first args)))
-                   ((eq nm 'if) (or (pure-term-cat-p (second args)) (pure-term-cat-p (third args))))
-                   ((eq nm 'try) (or (pure-term-cat-p (first args)) (pure-term-cat-p (second args)))))))))
+             (cond ((member nm '(at gather slice set_at update_at scatter fold scan) :test #'eq)
+                    (pure-term-cat-p (first args)))
+                   ((eq nm 'filter) (pure-term-cat-p (second args)))
+                   ((member nm '(if min_by arg_min_or) :test #'eq)
+                    (or (pure-term-cat-p (second args)) (pure-term-cat-p (third args))))
+                   ((eq nm 'try)
+                    (or (pure-term-cat-p (first args)) (pure-term-cat-p (second args))))
+                   ((eq nm 'left) (pure-term-cat-tuple-slot-p (first args) 0))
+                   ((eq nm 'right) (pure-term-cat-tuple-slot-p (first args) 1)))))))
 
 (defun mark-problem-cat-ports (sub vars)
   "Tag categorical payload port variables VARS on SUB's port-sort alist (replacing string-matched
@@ -1364,7 +1378,12 @@ hole reads the class's cell at the value INDEX has where the hole stands."
 It is for a hole whose variables take values that the class's own space does not hold."
   (declare (ignore r))
   (let ((term (cls-term class)))
-    (lambda (env) (ev term env))))
+    (if (and *use-jit-pid* (null (term-holes term)) (not (term-small-binder-free-p term 6)))
+        (let* ((vars (mapcar #'term-head (term-variables term)))
+               (fn (ensure-adaptive-term-fn term vars)))
+          (lambda (env)
+            (apply fn (mapcar (lambda (s) (cdr (or (assoc s env) (error "Unbound variable ~a" s)))) vars))))
+        (lambda (env) (ev term env)))))
 
 (declaim (ftype function count-try closed-p evidence-owner))
 
@@ -1389,7 +1408,7 @@ It is for a hole whose variables take values that the class's own space does not
 on every row. Every term that is held has passed it, whichever route put the term together."
   (let ((filled (pull-back p term)))
     (every (lambda (env)
-             (multiple-value-bind (value work) (run-term filled env :fuel 1000000)
+             (multiple-value-bind (value work) (run-term-adaptive filled env :fuel 1000000)
                (charge (ledger-in-hand) :verify (max 1 work))
                (eq value t)))
            (requirement-rows p))))
@@ -2164,14 +2183,6 @@ and small partial-fit classes paired with constant complements (IRAE.md §14.7).
              (reverse (gethash (col-hash wanted) rtable)))))
 
 (defun literal-bits (value) (raw-value-bits value :int))
-
-(defun binder-free-p (term)
-  "True when TERM holds no lambda. Bound variables are named by their depth, so only such a term
-can be put under a new binder as it stands."
-  (case (term-kind term)
-    (:lam nil)
-    (:app (every #'binder-free-p (term-args term)))
-    (t t)))
 
 (defun constant-solver-residual (ans ksym kcol rsym target utype)
   (unless (member (type-kind utype) '(:int :bool :gf)) (return-from constant-solver-residual nil))
@@ -3226,12 +3237,13 @@ output's positions, sharing LENGTH-PROBLEM with cross-space pullbacks and (:row 
          (lengths (map 'simple-vector #'length target))
          (index (bound-var (problem-depth p) :int))
          (count (hole '?n :int)) (element (hole '?e (second (problem-type p))))
-         (length-problem (make-problem :label "length" :space space :leaves (problem-leaves p)
-                                       :bound (problem-bound p)
-                                       :type :int :target lengths :depth (problem-depth p)
-                                       :hole count
-                                       :construct (pull-back p (app 'tabulate count
-                                                                    (lam (list index) element)))))
+         (length-problem (mark-problem-length-hole
+                          (make-problem :label "length" :space space :leaves (problem-leaves p)
+                                        :bound (problem-bound p)
+                                        :type :int :target lengths :depth (problem-depth p)
+                                        :hole count
+                                        :construct (pull-back p (app 'tabulate count
+                                                                     (lam (list index) element))))))
          (element-problem nil) (pos-space nil) (home-map nil) (idx-col nil) (maps-tried nil))
     (make-route
      :name :tabulate
@@ -3357,7 +3369,7 @@ counterexample row on (PROBLEM-SPACE P), or NIL when TERM satisfies every row."
   (let ((filled (pull-back p term)) (r -1))
     (dolist (env (requirement-rows p) nil)
       (incf r)
-      (multiple-value-bind (value work) (run-term filled env :fuel 1000000)
+      (multiple-value-bind (value work) (run-term-adaptive filled env :fuel 1000000)
         (charge (ledger-in-hand) :verify (max 1 work))
         (unless (eq value t) (return r))))))
 
@@ -3423,11 +3435,12 @@ fibre PRECOMPUTED-KEPT first and falling back to leftmost alignment (claim_c_aud
 ;;; --- the index row: (at xs ?j) ---
 
 (defun make-forward-index-problem (p xs slot fib)
-  (make-problem
-   :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
-   :depth (problem-depth p) :bound (problem-bound p)
-   :fiber (and *use-determined* fib (not (fiber-singleton-p fib)) fib)
-   :hole slot :rows (requirement-rows p) :requirement (pull-back p (app 'at xs slot))))
+  (mark-problem-cardinal-hole
+   (make-problem
+    :label "index" :space (problem-space p) :leaves (problem-leaves p) :type :int :owner p
+    :depth (problem-depth p) :bound (problem-bound p)
+    :fiber (and *use-determined* fib (not (fiber-singleton-p fib)) fib)
+    :hole slot :rows (requirement-rows p) :requirement (pull-back p (app 'at xs slot)))))
 
 (defun index-route (p leaf &optional precomputed-wanted precomputed-fiber)
   "(at xs ?j) for the sequence leaf XS, taking its determined wanted column and candidate fiber
@@ -3444,10 +3457,11 @@ from INDEX-FIBER (store.lisp §6.2 P3)."
                    (declare (ignore counts))
                    (values (and ok w) (and ok f))))
            (or (and *use-determined* wanted
-                    (supported-determined-problem
-                     (problem-space p) wanted (problem-leaves p) (problem-bound p)
-                     :label "index, determined" :type :int :depth (problem-depth p)
-                     :hole slot :construct (pull-back p (app 'at xs slot))))
+                    (mark-problem-cardinal-hole
+                     (supported-determined-problem
+                      (problem-space p) wanted (problem-leaves p) (problem-bound p)
+                      :label "index, determined" :type :int :depth (problem-depth p)
+                      :hole slot :construct (pull-back p (app 'at xs slot)))))
                (make-forward-index-problem p xs slot fib))))
        (lambda (sub)
          (let ((term (app 'at xs (problem-solution sub))))
@@ -3989,10 +4003,13 @@ evaluated strictly on ROOT's data with zero nominal dataset-name shortcutting (I
 
 (defun problem-same-dataset-p (root entry)
   "Opaque coincidence relation: true when ENTRY is universal (no single-dataset provenance),
-when ROOT is unlabelled (NIL), or when ROOT coincides with ENTRY's dataset (IRAE.md §14.7)."
+when ROOT coincides with ENTRY's dataset, or when ROOT is unlabelled (NIL) and does not violate
+any learned :DATASET-LAWS / :DATASET-IO-LAWS of ENTRY's dataset (IRAE.md §14.7)."
   (let ((eds (and entry (entry-dataset entry)))
         (rds (problem-dataset root)))
-    (or (null eds) (null rds) (eq eds rds))))
+    (or (null eds)
+        (eq eds rds)
+        (and (null rds) (problem-domain-laws-p root entry)))))
 
 (defun problem-guard-features (root entry &optional (ledger (ledger-in-hand)))
   "18-Boolean domain-agnostic relational I/O action, residual, behavioral RUN-EXPERIMENT,

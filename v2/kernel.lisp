@@ -35,6 +35,47 @@
 (defun make-term-table ()
   (make-hash-table :test 'equalp :hash-function #'term-key-hash :weakness :value))
 
+(defvar *use-jit-pid* t
+  "Compilation policy: T = closed-loop Tier-0 -> Tier-1 -> Tier-2 JIT-PID + OSR;
+NIL = pure Tier-0 EV interpreter (theta = infinity); :EAGER = eager SBCL COMPILE (theta = 0).")
+
+(defstruct (pid (:constructor make-pid (&key (kp 0.6d0) (ki 0.15d0) (kd 0.25d0) (cap 3.0d0))))
+  "Discrete closed-loop PID controller with integral anti-windup for anytime search adaptation."
+  (kp 0.6d0 :type double-float)
+  (ki 0.15d0 :type double-float)
+  (kd 0.25d0 :type double-float)
+  (cap 3.0d0 :type double-float)
+  (int 0d0 :type double-float)
+  (prev 0d0 :type double-float)
+  (has-prev nil :type boolean)
+  (out 0d0 :type double-float))
+
+(defun pid-update (ctrl err &optional (lo -1d0) (hi 2d0))
+  "Advance discrete PID controller CTRL on scalar error ERR, clamping output to [LO, HI]."
+  (let* ((e (float err 1d0))
+         (d (if (pid-has-prev ctrl) (- e (pid-prev ctrl)) 0d0))
+         (ni (max (- (pid-cap ctrl)) (min (pid-cap ctrl) (+ (pid-int ctrl) e))))
+         (u (+ (* (pid-kp ctrl) e) (* (pid-ki ctrl) ni) (* (pid-kd ctrl) d))))
+    (setf (pid-int ctrl) ni
+          (pid-prev ctrl) e
+          (pid-has-prev ctrl) t
+          (pid-out ctrl) (max (float lo 1d0) (min (float hi 1d0) u)))))
+
+(defstruct (jit-state (:conc-name jit-))
+  "Per-kernel micro-macro JIT telemetry and closed-loop ski-rental threshold state."
+  (threshold 1800d0 :type double-float)
+  (base-threshold 1800d0 :type double-float)
+  (ev-cells 0 :type fixnum)
+  (fast-cells 0 :type fixnum)
+  (native-cells 0 :type fixnum)
+  (compiles 0 :type fixnum)
+  (osr-swaps 0 :type fixnum)
+  (win-interp-cells 0 :type fixnum)
+  (win-native-cells 0 :type fixnum)
+  (win-compile-cost 0 :type fixnum)
+  (recent-entries '())
+  (pid (make-pid :kp 0.55d0 :ki 0.15d0 :kd 0.25d0 :cap 2.0d0)))
+
 (defstruct (kernel (:constructor %make-kernel))
   ;; the operators (ops.lisp)
   (opdefs (make-hash-table :test 'eq))     ; name -> list of definitions, one per overload
@@ -79,8 +120,15 @@
   (prelude-hofs '())
   ;; Stage 5 (§7.2 #7, §8.1 #1): 1-WL indexed, VERIFY-SPACE-MAP-certified unsat conflict motifs.
   (conflict-motifs '())
-  ;; Per-kernel native compiled term cache keyed by structural S-expression and operator IDs (eval.lisp).
-  (compiled-terms (make-hash-table :test 'equal)))
+  ;; Per-kernel Tier-2 native compiled term cache and Tier-1 adaptive de-Bruijn vector caches (eval.lisp).
+  (compiled-terms (make-hash-table :test 'equal))
+  (fast-terms (make-hash-table :test 'equal))
+  (fast-term-l1 (make-hash-table :test 'equal))
+  (jit-state (make-jit-state)))
+
+(defmethod print-object ((k kernel) stream)
+  (print-unreadable-object (k stream :type t :identity t)
+    (format stream "ops=~d terms=~d" (kernel-op-count k) (kernel-term-count k))))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
 (defvar *vocabulary* nil "The vocabulary that a search may read, or nil.")
@@ -116,6 +164,15 @@
 (defvar *reintern-kernel-hook* nil
   "Hook bound by evidence.lisp to re-intern parent TERM structs into a child FRESH-KERNEL (IRAE.md §10.1 #1).")
 
+(defun copy-shareable-compiled-terms (table)
+  "Copy kernel-independent alpha-canonical (:DB / :LAM-DB) native closures into a child kernel."
+  (let ((copy (make-hash-table :test 'equal :size (max 16 (hash-table-count table)))))
+    (maphash (lambda (key fn)
+               (when (and (consp key) (member (first key) '(:db :lam-db) :test #'eq))
+                 (setf (gethash key copy) fn)))
+             table)
+    copy))
+
 (defun fresh-kernel (&optional (from *kernel*))
   "A kernel that starts with every operator that is defined in FROM, and with no terms. What is
 defined in it afterwards is not defined in FROM, and the other way round. Its terms are numbered
@@ -138,6 +195,9 @@ from FROM holds."
                              :reflect-rules (copy-table (kernel-reflect-rules from) #'copy-list)
                              :simp-bodies (copy-table (kernel-simp-bodies from))
                              :prelude-hofs (mapcar #'fork-entry (kernel-prelude-hofs from))
-                             :conflict-motifs (copy-list (kernel-conflict-motifs from)))))
+                             :conflict-motifs (copy-list (kernel-conflict-motifs from))
+                             :compiled-terms (copy-shareable-compiled-terms (kernel-compiled-terms from))
+                             :jit-state (make-jit-state :threshold (jit-threshold (kernel-jit-state from))
+                                                        :base-threshold (jit-base-threshold (kernel-jit-state from))))))
     (when *reintern-kernel-hook* (funcall *reintern-kernel-hook* fresh))
     fresh))

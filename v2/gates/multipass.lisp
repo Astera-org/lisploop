@@ -390,7 +390,8 @@ an isolated FRESH-KERNEL."
                  when (= s-idx (mod idx s-cnt)) do
                    (reset-task-isolation)
                    (push (append (list :domain (getf form :mp-domain))
-                                 (x7-solve-one idx form budget :capture-record nil :score-held-out t))
+                                 (x7-solve-one idx form budget :capture-record nil :score-held-out t
+                                               :blind-dataset t))
                          rows))
            (with-open-file (out out-path :direction :output :if-exists :supersede)
              (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
@@ -433,7 +434,8 @@ an isolated FRESH-KERNEL."
                         when (= s-idx (mod idx s-cnt)) do
                           (reset-task-isolation base-motifs)
                           (push (append (list :domain (getf form :mp-domain))
-                                        (x7-solve-one idx form budget :capture-record nil :score-held-out t))
+                                        (x7-solve-one idx form budget :capture-record nil :score-held-out t
+                                                      :blind-dataset t))
                                 rows))
                   (with-open-file (out out-path :direction :output :if-exists :supersede)
                     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))

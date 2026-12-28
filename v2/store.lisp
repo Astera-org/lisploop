@@ -1080,8 +1080,10 @@ contains a lambda, evaluates row by row via RUN-TERM."
   (let ((n (space-n space)) (work 0))
     (when (and allow-lam (not (binder-free-p term)))
       (let* ((params (mapcar #'car leaves))
-             (fn (or (lookup-compiled-term-fn term params)
-                     (and (>= n 256) (ensure-compiled-term-fn term params))))
+             (fn (cond ((term-holes term) nil)
+                       ((eq :eager *use-jit-pid*) (ensure-compiled-term-fn term params))
+                       (*use-jit-pid* (ensure-adaptive-term-fn term params))
+                       (t nil)))
              (out (make-array n)))
         (return-from term-column
           (dotimes (r n (values out work))
@@ -1109,7 +1111,7 @@ contains a lambda, evaluates row by row via RUN-TERM."
 
 ;;; --- Metered experiments and relational :TRIALS / :INSTANCES spaces (§4.1-4.2, §6.2 P2) ---
 
-(declaim (ftype function finite-domain-size type-values term-operators))
+(declaim (ftype function finite-domain-size type-values))
 
 (defun column-named (name columns)
   "The column of the variable named NAME among COLUMNS, an alist from a variable to its column."
@@ -1203,6 +1205,12 @@ list of the values in the order of their numbers."
                     (cons (var 'defined :int) (map 'simple-vector #'trial-record-defined vec)))
               targets))))
 
+(defun eval-term-on-row-adaptive (tm leaves r)
+  (if (or (not *use-jit-pid*) (term-holes tm) (term-small-binder-free-p tm 6))
+      (ev tm (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves))
+      (apply (ensure-adaptive-term-fn tm (mapcar #'car leaves))
+             (mapcar (lambda (lc) (svref (cdr lc) r)) leaves))))
+
 (defun eval-experiment-row (target leaves r fuel)
   (let ((*spent* 0) (*fuel* (max 0 fuel)))
     (values (etypecase target
@@ -1210,7 +1218,7 @@ list of the values in the order of their numbers."
                     (cond ((and (op-strict target) (find-if #'status-p args)))
                           ((> (incf *spent*) *fuel*) *fuel-out*)
                           (t (apply (op-fn target) args)))))
-              (term (ev target (mapcar (lambda (lc) (cons (car lc) (svref (cdr lc) r))) leaves)))
+              (term (eval-term-on-row-adaptive target leaves r))
               (fnval (apply #'apply-fn target (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
               (function (let ((args (mapcar (lambda (lc) (svref (cdr lc) r)) leaves)))
                           (handler-case (apply target args)

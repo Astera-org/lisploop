@@ -83,6 +83,9 @@ versions it was checked under, and lapses when one of them changes (evidence.lis
   guard       ; optional synthesized Boolean scope-guard S-expression on :PROBLEMS (Stage 3)
   guard-fn)   ; compiled native scope-guard closure, or nil
 
+(defmethod print-object ((e entry) stream)
+  (format stream "#<entry ~a ~a -> ~a>" (entry-name e) (entry-params e) (entry-returns e)))
+
 (defun fork-entry (entry)
   "A copy of ENTRY that shares no mutable data with it (defect B of docs/v2_integration_audit.md
 on branch weekend-astra: a child kernel wrote annotations into its parent's entries).
@@ -313,7 +316,7 @@ length, so a search that makes no such product costs what it did."
 (defop mod (:int :int) :int (a b)
   (if (zerop b) (make-fault 'mod (list a b)) (mod a b)))
 
-(defop < (:int :int) :bool (a b) (< a b))
+(defop < (?o ?o) :bool (a b) (< a b))
 ;;; Equality requires :EQ sort (?E, excluding :FN closures) so pure parametric ?A operators
 ;;; license full Reynolds-Wadler free theorems (IRAE.md §10.3).
 (defop = (?e ?e) :bool (a b) (cell= a b))

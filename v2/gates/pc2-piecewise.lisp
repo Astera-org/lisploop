@@ -296,7 +296,7 @@ curriculum, returning strictly disjoint (VALUES TRAIN-FORMS TEST-FORMS)."
                     (reset-task-isolation)
                     (let* ((task (read-task (getf form :name) (getf form :params)
                                             (getf form :returns) (getf form :rows)
-                                            :dataset (getf form :pc2-dom)))
+                                            :dataset (and (string= split "train") (getf form :pc2-dom))))
                            (rec (and capture-p (make-record)))
                            (*record* rec)
                            (outcome (solve-task task :budget budget))

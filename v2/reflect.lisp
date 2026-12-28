@@ -370,7 +370,9 @@ a bare free integer parameter as an outer TABULATE/WHERE count, and contracts >=
        (eq :app (term-kind anon-tm))
        (not (and (member (op-name (term-head anon-tm)) '(tabulate where))
                  (place-var-p (first (term-args anon-tm)))))
-       (some (lambda (a) (and (member (term-kind a) '(:app :lam)) (term-variables a)))
+       (some (lambda (a)
+               (or (and (eq :app (term-kind a)) (term-variables a))
+                   (and (eq :lam (term-kind a)) (eq :app (term-kind (term-body a))))))
              (term-args anon-tm))))
 
 (defun positional-landmark-term-p (tm places)
@@ -1445,7 +1447,31 @@ shed to NIL (universal) whenever corroborated across >= 2 distinct datasets (IRA
            e (collect-entry-guard-obs e rids record rec-roots task-roots positive-fn ledger ds-scoped-p)
            meta-budget ledger allow-sleep))))))
 
-(defvar *vet-entries-fn* nil)
+(defun eval-task-batch-cost (tasks lib budget ledger)
+  (let ((cells 0) (*library* lib) (*record* nil))
+    (values (count :solved (mapcar (lambda (tk)
+                                     (let ((out (solve-task tk :budget budget)))
+                                       (charge ledger :reflect (outcome-work out))
+                                       (incf cells (outcome-work out))
+                                       (outcome-status out)))
+                                   tasks))
+            cells)))
+
+(defun vet-entries-counterfactually (entries tasks &key (budget 1000000) (ledger (make-ledger)))
+  (let* ((cand-names (mapcar #'entry-name entries))
+         (base-lib (remove-if (lambda (nm) (member nm cand-names :test #'eq)) *library*))
+         (active (copy-list entries)))
+    (multiple-value-bind (cur-solved cur-cells)
+        (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name active)) budget ledger)
+      (dolist (e entries (values active ledger))
+        (let ((without (remove e active :test #'eq)))
+          (multiple-value-bind (wo-solved wo-cells)
+              (eval-task-batch-cost tasks (append base-lib (mapcar #'entry-name without)) budget ledger)
+            (when (and (>= wo-solved cur-solved) (<= wo-cells cur-cells))
+              (setf active without cur-solved wo-solved cur-cells wo-cells
+                    *library* (remove (entry-name e) *library* :test #'eq)))))))))
+
+(defvar *vet-entries-fn* #'vet-entries-counterfactually)
 
 (defun install-reflected-state (entries policy clear synthesize-guards guard-tasks vtasks vbudget ledger)
   (if clear (clear-reflection))
