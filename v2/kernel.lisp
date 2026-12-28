@@ -128,7 +128,7 @@ NIL = pure Tier-0 EV interpreter (theta = infinity); :EAGER = eager SBCL COMPILE
   ;; Per-mechanism Minton (saved - spent) utility accounting for stall-triggered WHY-PID expansions.
   (why-utility (make-hash-table :test 'eq)))
 
-(defun kernel-why-mechanism-enabled-p (mech &optional (floor -500000))
+(defun kernel-why-mechanism-enabled-p (mech &optional (floor -50000000))
   (>= (gethash mech (kernel-why-utility *kernel*) 0) floor))
 
 (defun update-kernel-why-utility! (mech delta)

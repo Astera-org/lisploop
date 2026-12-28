@@ -246,8 +246,8 @@ signature (:SEQ ?A) -> (:SEQ ?A) rather than baking in outer container nesting (
 
 (defun simp-redundant-entry-p (entry)
   "True when candidate ENTRY's body collapses under SIMP-NORMALIZE / eta-unfolding to a bare leaf,
-a direct alias of an already-in-scope Stage-0 HOF or library operator, or duplicates an in-scope
-*LIBRARY* entry's SIMPNF (§6.2 P5, §6.4 #4)."
+a direct alias of an already-in-scope Stage-0 HOF or library operator, duplicates an in-scope
+*LIBRARY* entry's SIMPNF, or matches an already Minton-retired SIMPNF (§6.2 P5, §6.4 #4)."
   (let ((prog (parse-entry-program entry t)))
     (when prog
       (let* ((pnames (mapcar #'first (entry-params entry)))
@@ -257,7 +257,8 @@ a direct alias of an already-in-scope Stage-0 HOF or library operator, or duplic
           (or (member (term-kind norm) '(:var :const))
               (trivial-in-scope-op-alias-p norm pvars entry)
               (let ((hit (gethash skey (kernel-simp-bodies *kernel*))))
-                (and hit (not (eq hit (entry-name entry))) (member hit *library* :test #'eq) t))
+                (and hit (not (eq hit (entry-name entry)))
+                     (or (eq :retired hit) (member hit *library* :test #'eq)) t))
               (let ((unfolded (inline-reflected-calls (eta-reduce-term prog))))
                 (or (trivial-in-scope-op-alias-p unfolded pvars entry)
                     (multiple-value-bind (ukey unorm) (entry-simp-key unfolded pnames ptypes)
@@ -265,7 +266,7 @@ a direct alias of an already-in-scope Stage-0 HOF or library operator, or duplic
                           (trivial-in-scope-op-alias-p unorm pvars entry)
                           (let ((uhit (gethash ukey (kernel-simp-bodies *kernel*))))
                             (and uhit (not (eq uhit (entry-name entry)))
-                                 (member uhit *library* :test #'eq) t))))))))))))
+                                 (or (eq :retired uhit) (member uhit *library* :test #'eq)) t))))))))))))
 
 (defun define-entry (entry)
   "Enter ENTRY's function in *LIBRARY* with dual representation, P5 SIMPNF body normalization,
@@ -587,10 +588,19 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
                                      :int (store-term->sexp (word-int-term w)))))))
 
 (defun meta->store-form (kernel)
-  (when (plusp (hash-table-count (kernel-route-policy kernel)))
-    (let ((pairs '()))
-      (maphash (lambda (k v) (push (cons k v) pairs)) (kernel-route-policy kernel))
-      (list :kind :meta :policy (store-cell->sexp (sort pairs #'canonical-cell< :key #'car))))))
+  (let ((has-pol (plusp (hash-table-count (kernel-route-policy kernel))))
+        (has-why (plusp (hash-table-count (kernel-why-utility kernel))))
+        (retired '()))
+    (maphash (lambda (k v) (when (eq :retired v) (push k retired))) (kernel-simp-bodies kernel))
+    (when (or has-pol has-why retired)
+      (let ((pairs '()) (wpairs '()))
+        (maphash (lambda (k v) (push (cons k v) pairs)) (kernel-route-policy kernel))
+        (maphash (lambda (k v) (push (cons k v) wpairs)) (kernel-why-utility kernel))
+        (append (list :kind :meta
+                      :policy (store-cell->sexp (sort pairs #'canonical-cell< :key #'car))
+                      :why-utility (store-cell->sexp (sort wpairs #'canonical-cell< :key #'car)))
+                (and retired
+                     (list :retired-bodies (store-cell->sexp (sort retired #'canonical-cell<)))))))))
 
 (defun push-store-extras (forms kernel laws reflect-laws instances motifs vocab meta)
   (when laws
@@ -677,7 +687,12 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
 
 (defun load-store-meta (form)
   (dolist (kv (sexp->store-cell (getf form :policy)))
-    (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv))))
+    (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
+  (dolist (kv (sexp->store-cell (getf form :why-utility)))
+    (setf (gethash (car kv) (kernel-why-utility *kernel*)) (cdr kv)))
+  (dolist (rk (sexp->store-cell (getf form :retired-bodies)))
+    (unless (gethash rk (kernel-simp-bodies *kernel*))
+      (setf (gethash rk (kernel-simp-bodies *kernel*)) :retired))))
 
 (defun load-store-vocab (form)
   (let ((lib (remove-if-not (lambda (nm) (plusp (name-semantic-digest nm))) (getf form :library))))

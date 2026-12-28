@@ -45,6 +45,7 @@
 
 (defstruct (blackboard (:conc-name bb-))
   parent
+  (inherit-parent t :type boolean)
   (depth 0 :type fixnum)
   (log (make-array 0 :adjustable t :fill-pointer 0))
   (nouns '())
@@ -75,6 +76,12 @@
 (defvar *active-question* *none*
   "Dynamically scoped causal :QUESTION message ID on the active *BLACKBOARD*.")
 
+(defvar *bb-pushing-nouns* nil
+  "Reentrancy guard for live :NOUN pushes into open shared banks.")
+
+(defvar *bb-noun-push-queue* '()
+  "Iterative drain queue of (BB . MSG) pairs published while pushing :NOUNs live.")
+
 ;; Forward special proclamations for dynamic variables defined later in v2/load.lisp
 ;; so propagator.fasl compiles every binding in CALL-WITH-REENTRANT-FRAME as dynamic.
 (defvar *search*)
@@ -97,15 +104,18 @@
 (declaim (ftype function solve-task problem-space problem-root problem-parent problem-home
                 problem-n problem-type problem-target problem-leaves problem-hole
                 problem-fiber problem-solution problem-spent problem-root-map problem-dataset
-                problem-proj-map problem-lifter mark-problem-reason
+                problem-proj-map problem-lifter problem-guards mark-problem-reason
+                active-p closed-p column-bits
                 problem-bank bank-all cls-type record-chart-conflicts
                 has-exploded-ancestor-p cardinal-hole-problem-p context-variables
                 non-constant-col-p values-only-p ensure-blackboard cls-term cls-col cls-size
                 hora-liftable-problem-p lift-approx-to-root root-hora-context
                 valid-lifted-hora-term-p
                 score-lifted-hora-stone op-reflected-p search-banks search-problems
-                problem-shared shared-bank shared-problems kw-bank-state kw-attach-bank
-                entry-admitted-on-root-p reopen-parked-fiber-subproblem!))
+                problem-shared shared-bank shared-problems shared-costs shared-pruned
+                kw-bank-state kw-attach-bank kw-refresh-bank-vbundle
+                entry-admitted-on-root-p reopen-parked-fiber-subproblem!
+                bb-push-noun-to-open-banks! bb-push-observable-to-open-banks!))
 
 (defun bb-reset-episode-stages! (bb)
   "Reset per-attempt reserve stage wakeups, tried-frame marks, and per-root stall diagnostics
@@ -186,13 +196,15 @@ parent morphisms and (:TERM ?A) payloads so store operations and reentrant synth
            (bb-nouns bb)))
 
 (defun bb-publish-noun (bb term &key (subkind :l1-term) space col (bits nil bits-p) tags)
-  "Publish a closed coordinate/constant/predicate TERM onto BB as a :NOUN message."
+  "Publish a closed coordinate/constant/predicate TERM onto BB as a :NOUN message and push live
+into active open shared banks when publishing onto the current episode *BLACKBOARD*."
   (when (and bb (term-p term))
     (or (bb-find-noun bb term space subkind)
         (let* ((cost (if bits-p (float bits 1d0) (float (term-size term) 1d0)))
                (msg (bb-append-msg bb :noun subkind :space space :term term :col col
                                    :bits cost :outcome 1 :tags tags)))
           (setf (bb-nouns bb) (nconc (bb-nouns bb) (list msg)))
+          (bb-push-noun-to-open-banks! bb msg)
           msg))))
 
 (defun bb-space-nouns (bb space &key subkind)
@@ -219,19 +231,27 @@ parent morphisms and (:TERM ?A) payloads so store operations and reentrant synth
           ((member :abduced-invariant tags :test #'eq) 1)
           (t 2))))
 
+(defun bb-effective-esort (bb)
+  "Active Erlangen sort plist on BB, walking read-only BB-PARENT while INHERIT-PARENT is true."
+  (loop for cur = bb then (and (bb-inherit-parent cur) (bb-parent cur))
+        while cur
+        when (bb-esort cur) return (bb-esort cur)))
+
 (defun bb-effective-nouns (bb)
   "Active :NOUN messages on BB together with inherited universal (:L1-CONST, :CAT) nouns from
-ancestor blackboards, prioritized with verified/abduced nouns ahead of heuristic strides."
+ancestor blackboards (while INHERIT-PARENT is true), prioritized with verified/abduced nouns first."
   (when bb
     (let ((own (copy-list (bb-nouns bb))))
-      (loop for par = (bb-parent bb) then (bb-parent par) while par do
-        (dolist (m (bb-nouns par))
-          (when (and (member (pmsg-subkind m) '(:l1-const :cat) :test #'eq)
-                     (not (find-if (lambda (x)
-                                     (and (eq (pmsg-term m) (pmsg-term x))
-                                          (eq (pmsg-subkind m) (pmsg-subkind x))))
-                                   own)))
-            (setf own (nconc own (list m))))))
+      (loop for cur = bb then (bb-parent cur)
+            while (and cur (bb-inherit-parent cur) (bb-parent cur))
+            for par = (bb-parent cur) do
+              (dolist (m (bb-nouns par))
+                (when (and (member (pmsg-subkind m) '(:l1-const :cat) :test #'eq)
+                           (not (find-if (lambda (x)
+                                           (and (eq (pmsg-term m) (pmsg-term x))
+                                                (eq (pmsg-subkind m) (pmsg-subkind x))))
+                                         own)))
+                  (setf own (nconc own (list m))))))
       (stable-sort own #'< :key #'bb-noun-priority))))
 
 (defun bb-stage-const-noun (bank m cat-p)
@@ -310,13 +330,14 @@ hyperdoctrine morphisms into BANK with live mid-search entry when BITS <= BANK-D
            (c-cnt 0)
            (t-cnt 0))
       ;; 1. Spatial/episode integer constants (:L1-CONST) on exploded banks (or root banks on stall)
-      (when (and (or exploded-p include-root-consts (bb-parent bb)) (not len-hole-p))
+      (when (and (or exploded-p include-root-consts (and (bb-parent bb) (bb-inherit-parent bb)))
+                 (not len-hole-p))
         (dolist (m nouns)
           (when (and (eq :l1-const (pmsg-subkind m)) (< c-cnt 4))
             (when (bb-stage-const-noun bank m nil)
               (incf c-cnt) (incf added)))))
       ;; 2. Categorical Erlangen palette constants (:CAT) on non-cardinal holes
-      (when (and (or (bb-esort bb) *categorical-const-cost*) (not card-p))
+      (when (and (or (bb-effective-esort bb) *categorical-const-cost*) (not card-p))
         (dolist (m nouns)
           (when (eq :cat (pmsg-subkind m))
             (if (bb-stage-const-noun bank m t) (incf added)))))
@@ -354,6 +375,78 @@ hyperdoctrine morphisms into BANK with live mid-search entry when BITS <= BANK-D
                          (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col nil))
                 (incf t-cnt) (incf added)))))))
     added))
+
+(defun bb-bank-staged-l1-const-count (bb bank)
+  (count-if (lambda (m)
+              (and (eq :l1-const (pmsg-subkind m))
+                   (bb-bank-has-const-p bank (term-type (pmsg-term m)) (term-head (pmsg-term m)))))
+            (bb-effective-nouns bb)))
+
+(defun bb-push-one-noun-to-shared! (bb m sh p)
+  "Push a single newly published :NOUN message M live into open shared bank SH for active problem P."
+  (let* ((bank (shared-bank sh))
+         (bn (space-n (bank-space bank)))
+         (subk (pmsg-subkind m))
+         (eff-root (problem-root p))
+         (same-sp (eq (bank-space bank) (problem-space p)))
+         (exploded-p (has-exploded-ancestor-p p))
+         (len-hole-p (or (eq :length (cdr (assoc :hole-role (problem-guards p) :test #'eq)))
+                         (and (problem-hole p) (eq '?n (term-head (problem-hole p))))))
+         (card-p (cardinal-hole-problem-p p)))
+    (case subk
+      (:l1-const
+       (when (and (or exploded-p (and (bb-parent bb) (bb-inherit-parent bb)))
+                  (not len-hole-p)
+                  (< (bb-bank-staged-l1-const-count bb bank) 4))
+         (bb-stage-const-noun bank m nil)))
+      (:cat
+       (when (and (or (bb-effective-esort bb) *categorical-const-cost*) (not card-p))
+         (bb-stage-const-noun bank m t)))
+      ((:l1-term :verified)
+       (let ((tm (pmsg-term m)))
+         (cond
+           ((and same-sp (eq (pmsg-space m) (problem-space p)))
+            (let ((col (bb-pull-term-col-to-problem m p eff-root nil nil)))
+              (when (and col (= (length col) bn) (values-only-p col))
+                (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col nil))))
+           ((and (eq :l1-term subk) same-sp (problem-proj-map p) (problem-parent p)
+                 (eq (pmsg-space m) (problem-space (problem-parent p))))
+            (let ((col (bb-pull-term-col-to-problem m p eff-root nil nil)))
+              (when (and col (= (length col) bn) (values-only-p col) (non-constant-col-p col))
+                (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col nil))))
+           ((and (eq :l1-term subk) same-sp exploded-p)
+            (let* ((rmap (problem-root-map p))
+                   (rleaves (and rmap (loop for (v . c) in (context-variables eff-root)
+                                            collect (cons (term-head v) c)))))
+              (when rmap
+                (multiple-value-bind (col rcol)
+                    (bb-pull-term-col-to-problem m p eff-root rmap rleaves)
+                  (when (and col (= (length col) bn) (values-only-p col) (non-constant-col-p col))
+                    (let ((bcol (and (bank-base-map bank)
+                                     (eql (bank-base-n bank) (problem-n eff-root))
+                                     (equalp (bank-base-map bank) rmap)
+                                     rcol)))
+                      (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col bcol)))))))))))))
+
+(defun bb-push-noun-to-open-banks! (bb msg)
+  "Push newly published :NOUN message MSG live into active open shared banks using a flat queue
+so nested FINALIZE -> BB-PUBLISH-SOLVED-NOUNS! calls never recurse reentrantly."
+  (when (and *search* (eq bb *blackboard*)
+             (member (pmsg-subkind msg) '(:l1-const :l1-term :verified :cat) :test #'eq))
+    (if *bb-pushing-nouns*
+        (setf *bb-noun-push-queue* (nconc *bb-noun-push-queue* (list (cons bb msg))))
+        (let ((*bb-pushing-nouns* t)
+              (*bb-noun-push-queue* (list (cons bb msg))))
+          (loop while *bb-noun-push-queue* do
+            (destructuring-bind (qbb . qmsg) (pop *bb-noun-push-queue*)
+              (dolist (sh (search-banks *search*))
+                (unless (shared-pruned sh)
+                  (let ((p0 (or (find-if #'active-p (shared-problems sh))
+                                (find-if (lambda (q)
+                                           (and (eq sh (problem-shared q)) (active-p q)))
+                                         (search-problems *search*)))))
+                    (when (and p0 (bb-push-one-noun-to-shared! qbb qmsg sh p0))
+                      (setf (shared-costs sh) '())))))))))))
 
 ;;; --- 2. :OBSERVABLE Messages (Dynamic Executable Words & Soft Deferral Stages) ---
 
@@ -403,10 +496,44 @@ Marks BB-VBUNDLE dirty so WAKE compiles w's operator verb tables lazily on deman
               (setf (bb-observables bb) (nconc (bb-observables bb) (list msg))
                     (bb-vbundle bb) nil
                     (bb-vbundle-key bb) nil)
+              (bb-push-observable-to-open-banks! bb itp)
               msg))))))
 
+(defun bb-push-observable-to-open-banks! (bb itp)
+  "Refresh or attach dynamic Wake verb tables on active open banks matching input type ITP
+whenever Wake is enabled, *LIBRARY* is active, a bank already has Wake attached, or its target is non-exact."
+  (when (and *search* (eq bb *blackboard*) (fboundp 'kw-refresh-bank-vbundle))
+    (dolist (sh (search-banks *search*))
+      (unless (shared-pruned sh)
+        (let* ((bank (shared-bank sh))
+               (p0 (or (find-if #'active-p (shared-problems sh))
+                       (find-if (lambda (q)
+                                  (and (eq sh (problem-shared q)) (active-p q)))
+                                (search-problems *search*)))))
+          (when (and p0 (equal itp (problem-type p0))
+                     (or *use-wake* *library* (not (problem-target p0)) (kw-bank-state bank)))
+            (let ((*blackboard* bb))
+              (kw-refresh-bank-vbundle sh p0))))))))
+
 (defun bb-word-observables (bb)
-  (and bb (remove :word (bb-observables bb) :key #'pmsg-subkind :test-not #'eq)))
+  "Active :WORD :OBSERVABLE messages on BB, inheriting space-free universal executable words
+from read-only BB-PARENT when INHERIT-PARENT is true."
+  (when bb
+    (let ((out (remove :word (bb-observables bb) :key #'pmsg-subkind :test-not #'eq)))
+      (loop for cur = bb then (bb-parent cur)
+            while (and cur (bb-inherit-parent cur) (bb-parent cur))
+            for par = (bb-parent cur) do
+              (dolist (m (bb-observables par))
+                (when (and (eq :word (pmsg-subkind m))
+                           (null (pmsg-space m))
+                           (null (pmsg-target m))
+                           (not (find-if (lambda (x)
+                                           (and (eq (pmsg-term m) (pmsg-term x))
+                                                (equal (getf (pmsg-tags m) :input-type)
+                                                       (getf (pmsg-tags x) :input-type))))
+                                         out)))
+                  (setf out (nconc out (list m))))))
+      out)))
 
 (defun bb-stage-asleep-p (bb stage)
   (and bb (member stage (bb-stages bb) :test #'eq) t))
@@ -483,9 +610,43 @@ among them for fast early-cutoff pruning without locking out runner-up frames."
 
 ;;; --- 4. :CONFLICT Messages (Coboundary Row Collisions & CEGIS / CEGAR Counterexample Witnesses) ---
 
-(defun bb-publish-conflict (bb space rows-vec &optional (forb :all-equal) &key (max-coboundary 16) tags)
-  "Publish either a :WITNESS counterexample row vector (FORB = :WITNESS) or a coboundary/tuple
-relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
+(defun bb-conflict-applies-to-p (entry p)
+  "True when scoped coboundary conflict ENTRY = (CANON OWNER SCOPE-TP SCOPE-TGT) applies to P.
+Unscoped conflicts apply to every problem on SPACE; target/owner-scoped conflicts apply only to
+OWNER or siblings solving the exact same (TYPE, TARGET) so root conflicts never refute ?N or IF guards."
+  (destructuring-bind (canon owner scope-tp scope-tgt) entry
+    (declare (ignore canon))
+    (cond ((and (null owner) (null scope-tp) (null scope-tgt)) t)
+          ((eq p owner) t)
+          ((and scope-tp (not (equal scope-tp (problem-type p)))) nil)
+          (scope-tgt
+           (and (problem-target p)
+                (= (length scope-tgt) (length (problem-target p)))
+                (col= scope-tgt (problem-target p))))
+          (t t))))
+
+(defun bb-conflict-entry-same-p (e1 e2)
+  (and (equalp (first e1) (first e2))
+       (eq (second e1) (second e2))
+       (equal (third e1) (third e2))
+       (let ((t1 (fourth e1)) (t2 (fourth e2)))
+         (if (and t1 t2)
+             (and (= (length t1) (length t2)) (col= t1 t2))
+             (eq t1 t2)))))
+
+(defun bb-conflict-same-scope-p (e1 e2)
+  (and (eq (second e1) (second e2))
+       (equal (third e1) (third e2))
+       (let ((t1 (fourth e1)) (t2 (fourth e2)))
+         (if (and t1 t2)
+             (and (= (length t1) (length t2)) (col= t1 t2))
+             (eq t1 t2)))))
+
+(defun bb-publish-conflict (bb space rows-vec &optional (forb :all-equal)
+                            &key (max-coboundary 16) owner target tags)
+  "Publish either a :WITNESS counterexample row vector (FORB = :WITNESS) or a scoped coboundary
+relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE, pushing live to compatible
+active problems on SPACE."
   (unless (and bb space rows-vec) (return-from bb-publish-conflict nil))
   (let ((rvec (if (simple-vector-p rows-vec) rows-vec (coerce rows-vec 'simple-vector))))
     (when (zerop (length rvec)) (return-from bb-publish-conflict nil))
@@ -501,15 +662,21 @@ relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
            (bb-append-msg bb :conflict :witness :space space :map rvec :outcome 2 :tags tags))))
       (t
        (let* ((canon (canon-fiber-conflict (cons rvec forb)))
-              (cur (gethash space (bb-conflicts bb))))
-         (when (and (< (length cur) max-coboundary)
-                    (not (member canon cur :test #'equalp)))
-           (setf (gethash space (bb-conflicts bb)) (append cur (list canon)))
+              (scope-tp (and owner (problem-type owner)))
+              (scope-tgt (or target (and owner (problem-target owner))))
+              (entry (list canon owner scope-tp scope-tgt))
+              (cur (gethash space (bb-conflicts bb)))
+              (scope-cnt (count-if (lambda (e) (bb-conflict-same-scope-p e entry)) cur)))
+         (when (and (< scope-cnt max-coboundary)
+                    (not (find-if (lambda (e) (bb-conflict-entry-same-p e entry)) cur)))
+           (setf (gethash space (bb-conflicts bb)) (append cur (list entry)))
            (let ((msg (bb-append-msg bb :conflict :coboundary :space space :map (car canon)
-                                     :target (cdr canon) :outcome 2 :tags tags)))
+                                     :target (cdr canon) :owner owner :outcome 2 :tags tags)))
              (when *search*
                (dolist (q (search-problems *search*))
-                 (when (eq space (problem-space q))
+                 (when (and (eq space (problem-space q))
+                            (not (closed-p q))
+                            (bb-conflict-applies-to-p entry q))
                    (bb-sync-problem-conflicts! bb q))))
              msg)))))))
 
@@ -517,15 +684,19 @@ relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
   "Previously refuted CEGIS / CEGAR witness row indices on SPACE."
   (and bb space (gethash space (bb-witnesses bb))))
 
-(defun bb-space-conflicts (bb space)
-  "Coboundary/tuple relational conflicts recorded on SPACE."
-  (and bb space (gethash space (bb-conflicts bb))))
+(defun bb-space-conflicts (bb space &optional p)
+  "Coboundary/tuple relational conflicts recorded on SPACE (filtered to P's scope when P is given)."
+  (let ((entries (and bb space (gethash space (bb-conflicts bb)))))
+    (if p
+        (loop for e in entries when (bb-conflict-applies-to-p e p) collect (first e))
+        (mapcar #'first entries))))
 
 (defun bb-sync-problem-conflicts! (bb p)
-  "Universal :CONFLICT receiver: synchronize coboundary conflicts on P's SPACE into (PROBLEM-FIBER P),
-propagating relational domain cuts and checking learned 1-WL conflict motifs."
-  (let ((fib (and bb p (problem-fiber p)))
-        (confs (and bb p (bb-space-conflicts bb (problem-space p))))
+  "Universal :CONFLICT receiver: synchronize compatible coboundary conflicts on P's SPACE into
+(PROBLEM-FIBER P), propagating relational domain cuts (persisting deduced exact cells) and checking
+learned 1-WL conflict motifs."
+  (let ((fib (and bb p (not (closed-p p)) (problem-fiber p)))
+        (confs (and bb p (not (closed-p p)) (bb-space-conflicts bb (problem-space p) p)))
         (added nil))
     (when (and fib confs (not (fiber-empty-p fib)))
       (dolist (c confs)
@@ -533,11 +704,14 @@ propagating relational domain cuts and checking learned 1-WL conflict motifs."
           (push c (fiber-conflicts fib))
           (setf added t)))
       (when added
-        (let ((ex-v (or (fiber-exact fib)
-                        (make-array (space-n (problem-space p)) :initial-element *none*)))
-              (cs-v (fiber-candidates fib)))
-          (unless (propagate-fiber-conflicts (fiber-conflicts fib) ex-v cs-v)
-            (setf (fiber-empty-p fib) t)))
+        (let* ((had-ex (not (null (fiber-exact fib))))
+               (ex-v (or (fiber-exact fib)
+                         (make-array (space-n (problem-space p)) :initial-element *none*)))
+               (cs-v (fiber-candidates fib)))
+          (cond ((not (propagate-fiber-conflicts (fiber-conflicts fib) ex-v cs-v))
+                 (setf (fiber-empty-p fib) t))
+                ((and (not had-ex) (some (complement #'none-p) ex-v))
+                 (setf (fiber-exact fib) ex-v))))
         (when (and (not (fiber-empty-p fib))
                    (fiber-refuted-by-conflict-motif-p fib (and *search* (search-ledger *search*))))
           (setf (fiber-empty-p fib) t))
@@ -636,6 +810,7 @@ the resulting trial work and outcome on the question node."
                                     (use-guards nil)
                                     (use-erlangen nil)
                                     (use-object-spaces nil)
+                                    (inherit-parent t)
                                     (cat-const-cost (and use-erlangen *categorical-const-cost*)))
   "Execute FN inside a clean, leak-free reentrant meta-synthesis membrane sharing LEDGER billing
 while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-LEDGER."
@@ -644,7 +819,8 @@ while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-L
     (when (> depth *max-reentrant-depth*)
       (return-from call-with-reentrant-frame nil))
     (unwind-protect
-         (let* ((*blackboard* (make-blackboard :parent outer-bb :depth depth))
+         (let* ((*blackboard* (make-blackboard :parent outer-bb :inherit-parent inherit-parent
+                                               :depth depth))
                 (*active-question* *none*)
                 (*search* nil)
                 (*grammar* grammar)
@@ -675,6 +851,7 @@ while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-L
                               (use-evidence nil) (use-hora nil) (use-hof nil)
                               (use-guards nil) (use-erlangen nil)
                               (use-object-spaces nil)
+                              (inherit-parent t)
                               (cat-const-cost (and use-erlangen *categorical-const-cost*))
                               (check-rivals nil) (probes 0)
                               publish-as publish-space observable-term tags)
@@ -695,7 +872,7 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
             :grammar grammar :constants constants :library library :vocabulary vocabulary
             :max-size max-size :use-evidence use-evidence :use-hora use-hora
             :use-hof use-hof :use-guards use-guards :use-erlangen use-erlangen
-            :use-object-spaces use-object-spaces
+            :use-object-spaces use-object-spaces :inherit-parent inherit-parent
             :cat-const-cost cat-const-cost)
          (when qmsg (setf (pmsg-outcome qmsg) (if prog 1 3)))
          (when (and bb prog)
@@ -726,7 +903,8 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
       (return-from bb-abduce-target-observable! nil))
     (let* ((ctm (canonicalize-observable-var obs-term tp))
            (obs-col (bb-ask-experiment bb ctm sp (list (cons 'w target))
-                                       :subkind :experiment :fuel 4000 :ledger eff-ledger)))
+                                       :subkind :experiment :fuel 4000 :ledger eff-ledger
+                                       :tags '(:why :why-obs))))
       (unless (and obs-col (values-only-p obs-col)
                    (or (not require-non-constant) (non-constant-col-p obs-col)))
         (return-from bb-abduce-target-observable! nil))
@@ -741,7 +919,8 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
                (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
           (multiple-value-bind (pred-prog)
               (bb-ask-self bb mtask :budget budget :ledger eff-ledger
-                           :grammar g-active :max-size 6 :use-evidence nil)
+                           :grammar g-active :max-size 6 :use-evidence nil
+                           :inherit-parent nil :tags '(:why :why-obs))
             (when pred-prog
               (bb-publish-noun bb pred-prog :subkind :l1-term :space sp :col obs-col
                                :tags '(:abduced-invariant))
@@ -770,7 +949,7 @@ over message columns (KIND, SUBKIND, ROWS, BITS, SPENT, OUTCOME) predicting (FUN
                (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
           (values (bb-ask-self bb tk :budget budget :ledger ledger
                                :grammar g-active :constants '((:int 0 1 2 3 4) (:bool nil t))
-                               :max-size 5 :use-evidence nil)))))))
+                               :max-size 5 :use-evidence nil :inherit-parent nil)))))))
 
 ;;; --- 6. Deliberate Stall-Triggered "Why?" Diagnostics (Residual-Robust Near-Charts & Observables) ---
 
@@ -819,15 +998,39 @@ so a stalled search can ask :SELF for the clean majority quotient law and repair
              (bb-near-charts bb))
        t))
 
+(defun bb-parked-law-informative-p (left right col)
+  "MDL / coincidence gate for non-invertible conserved homomorphisms LEFT(Y) = RIGHT(X):
+rejects low-entropy small-N coincidences (especially 3-4 row :BOOL collisions)."
+  (let* ((tp (term-type left))
+         (n (and col (length col)))
+         (const-p (eq :const (term-kind right))))
+    (cond ((or (null col) (not (values-only-p col)) (< n 2)) nil)
+          (const-p
+           (and (>= n 3)
+                (or (not (eq :bool tp)) (>= n 5))))
+          ((not (non-constant-col-p col)) nil)
+          ((eq :bool tp)
+           (and (>= n 5)
+                (<= (term-size right) 4d0)
+                (< (+ (term-size left) (term-size right)) (column-bits col :bool))))
+          (t
+           (< (term-size right) (+ 2d0 (column-bits col tp)))))))
+
 (defun bb-park-conserved-law! (bb p y left right &optional col)
   "Park a non-invertible conserved equation LEFT(Y) = RIGHT(X) discovered by LAW-ROUTE onto BB
-at zero forward-bank drag; promoted to :NOUN + :OBSERVABLE only if search stalls."
+at zero forward-bank drag (with MDL coincidence gating); promoted to :NOUN + :OBSERVABLE on stall."
   (when (and bb p (< (length (bb-parked-laws bb)) 6)
-             (equal ( list y ) (term-variables left)))
-    (let ((obs-w (substitute-term left (list (cons y (var 'w (problem-type p)))))))
-      (unless (find-if (lambda (e) (and (eq p (first e)) (eq obs-w (second e))))
-                       (bb-parked-laws bb))
-        (push (list p obs-w right col) (bb-parked-laws bb))))))
+             (equal (list y) (term-variables left)))
+    (let* ((obs-w (substitute-term left (list (cons y (var 'w (problem-type p))))))
+           (eff-col (or col
+                        (and (problem-target p) (values-only-p (problem-target p))
+                             (ignore-errors
+                               (nth-value 0 (term-column obs-w (problem-space p)
+                                                         (list (cons 'w (problem-target p))))))))))
+      (when (and (bb-parked-law-informative-p left right eff-col)
+                 (not (find-if (lambda (e) (and (eq p (first e)) (eq obs-w (second e))))
+                               (bb-parked-laws bb))))
+        (push (list p obs-w right eff-col) (bb-parked-laws bb))))))
 
 (defun bb-scan-one-problem-near-charts! (bb q ledger)
   (let ((bank (problem-bank q))
@@ -966,19 +1169,20 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
 
 (defun bb-stage-live-observables-and-nouns! (bb root)
   "Pull newly abduced :L1-TERM / :L1-CONST nouns into existing shared banks in-place (entering
-small leaves immediately when <= BANK-DONE) and attach dynamic wake when *USE-WAKE* is active."
+small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when eligible."
   (when (and bb *search*)
     (dolist (sh (search-banks *search*))
       (let ((bank (shared-bank sh))
-            (p0 (or (first (shared-problems sh))
+            (p0 (or (find-if #'active-p (shared-problems sh))
+                    (first (shared-problems sh))
                     (find sh (search-problems *search*) :key #'problem-shared :test #'eq))))
         (when p0
-          (bb-pull-nouns-into-bank bb bank p0 :root root :include-root-consts t)
-          (when (and *use-wake* (null *vocabulary*)
-                     (bb-word-observables bb) (fboundp 'kw-attach-bank)
-                     (null (kw-bank-state bank)))
+          (when (plusp (bb-pull-nouns-into-bank bb bank p0 :root root :include-root-consts t))
+            (setf (shared-costs sh) '()))
+          (when (and (bb-word-observables bb) (fboundp 'kw-refresh-bank-vbundle)
+                     (or *use-wake* *library* (not (problem-target p0)) (kw-bank-state bank)))
             (let ((*blackboard* bb))
-              (kw-attach-bank sh p0))))))))
+              (kw-refresh-bank-vbundle sh p0))))))))
 
 (defun bb-has-untried-parked-fiber-p (bb root)
   (and bb root
@@ -1049,7 +1253,7 @@ small leaves immediately when <= BANK-DONE) and attach dynamic wake when *USE-WA
                    (reopen-parked-fiber-subproblem! bb entry :budget (min 25000 budget)
                                                     :ledger eff-ledger))
           (return-from bb-ask-why-stalled! :why-fiber-sep))))
-    ;; 3. Parked non-invertible homomorphism laws + target-observable abduction
+    ;; 3. Parked non-invertible homomorphism laws (O(1) Tier-1) + :SELF target-observable fallback (Tier-2)
     (when (and (not (member :why-obs (bb-why-stages bb) :test #'eq))
                (>= budget 15000)
                (kernel-why-mechanism-enabled-p :why-obs)
@@ -1057,7 +1261,7 @@ small leaves immediately when <= BANK-DONE) and attach dynamic wake when *USE-WA
                (values-only-p (problem-target root)))
       (push :why-obs (bb-why-stages bb))
       (let ((found (bb-promote-parked-laws! bb root eff-ledger)))
-        (when (>= budget 20000)
+        (when (and (null found) (>= budget 20000))
           (let ((cands (bb-candidate-stall-observables root)))
             (dolist (obs cands)
               (when (bb-abduce-target-observable!

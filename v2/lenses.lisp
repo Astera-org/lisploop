@@ -1131,7 +1131,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                         ((not (cell= (svref wanted r0) yr))
                          (incf emitted)
                          (bb-publish-conflict bb fib-sp (vector r0 r) :all-equal
-                                              :tags '(:lens-fiber))))))))))
+                                              :target wanted :tags '(:lens-fiber))))))))))
 
 (defun candidate-fiber-feature-pool (rank lens-kind q-var qtab-var xvar bg-var
                                      fib-sp q-col vcols wanted ret-tp cat-p ledger)

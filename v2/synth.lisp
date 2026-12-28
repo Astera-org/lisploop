@@ -85,7 +85,7 @@ conservation while *USE-SYMMETRY* is true; NIL disables LAW-ROUTE.")
 (defvar *use-object-spaces* t
   "When true, pose 1-WL & partial-join determinized polymorphic quotient-lens subproblems
 across eligible rank-1 (:SEQ ?E) and rank-2 (:SEQ (:SEQ ?E)) root problems (lenses.lisp; IRAE.md §15.4).")
-(declaim (ftype function law-route effective-law-solvers
+(declaim (ftype function law-route effective-law-solvers install-law-projection-watcher
                 object-space-eligible-p object-space-route
                 scatter-point-eligible-leaf-p scatter-point-route))
 (defvar *use-decode* t)
@@ -750,13 +750,16 @@ there: what a term over P's context is evaluated in on that row."
 
 (defun eval-one-root-coord (root fname v col n ledger)
   (let* ((e (gethash fname (kernel-library-entries *kernel*)))
+         (bb (ensure-blackboard root))
          (ref-p (and e (eq :reflected (entry-note e)) (not (eq :replay (entry-origin e)))))
-         (op (and e (or ref-p (not (eq :found (entry-origin e))))
+         (op (and e (not (eq :l1 (entry-tier e)))
+                  (or ref-p (not (eq :found (entry-origin e))))
                   (some #'in-scope-p (gethash fname (kernel-opdefs *kernel*)))
                   (find-op fname (list (term-type v)) nil))))
     (unless (and op (member (type-kind (op-res op)) (if ref-p '(:int :bool :gf :seq :tuple) '(:int :bool :gf)))
                  (or (not *use-scope-guards*)
-                     (bb-stage-woken-p (ensure-blackboard root) :guarded-lib)
+                     (bb-stage-woken-p bb :guarded-lib)
+                     (and bb (member fname (bb-woken-lib-ops bb) :test #'eq))
                      (and (not (eq :l2 (entry-tier e))) (entry-admitted-on-root-p root fname)))
                  (zerop (path-scope-rank root op)))
       (return-from eval-one-root-coord nil))
@@ -860,7 +863,7 @@ constant-diagonal (op c c) -> k once k is in BANK."
   "Return the attested cohort or Cold Pass-0 S_{Sigma\\{b_0}}-categorical sort plist for ROOT, or NIL."
   (when *use-erlangen-sorts*
     (let* ((bb (ensure-blackboard root))
-           (s (or (and bb (bb-esort bb))
+           (s (or (bb-effective-esort bb)
                   (and *categorical-const-cost* (fourth *categorical-const-cost*))
                   (let ((ds (and root (problem-dataset root))))
                     (when ds
@@ -939,12 +942,14 @@ for rivals do not pass through the bank's filter, so they ask here."
 
 (defun forward-bank-omit-entry-p (p name)
   "4-Tier Role Routing bank gate (IRAE.md §12.2 #4, §13.2):
+   - Tier :L1 cold helper entries stay defined for dependent callers with zero search branching.
    - Tier C (:ORIGIN :HOF or higher-order parameters) lives strictly in top-down HOF-LIBRARY-ROUTE
      with zero forward leaf-bank branching (delta-b_fwd = 0).
    - Exploded :POSITIONS scalar banks omit container/found macros via EXPLODED-OMIT-ENTRY-P."
   (let ((e (gethash name (kernel-library-entries *kernel*))))
     (and e
-         (or (eq :hof (entry-origin e))
+         (or (eq :l1 (entry-tier e))
+             (eq :hof (entry-origin e))
              (some (lambda (sp) (fn-type-p (second sp))) (entry-params e))
              (exploded-omit-entry-p p name)))))
 
@@ -2391,8 +2396,11 @@ WANTED actually hits an existing class in BANK (saving ~4x :INVERSE cells; IRAE.
       (let* ((cat (scope-sym-catalog))
              (qsols (and (clique-cuts-active-p) (remove nil (mapcar #'qsolver-solver (sym-catalog-qsolvers cat)))))
              (lib-s (remove-if-not (lambda (s)
-                                     (let ((def (op-def (term-head (solver-term s)))))
-                                       (and (opdef-library def) (in-scope-p def))))
+                                     (let* ((def (op-def (term-head (solver-term s))))
+                                            (e (and (opdef-library def)
+                                                    (gethash (opdef-name def) (kernel-library-entries *kernel*)))))
+                                       (and (opdef-library def) (in-scope-p def)
+                                            (not (and e (eq :l1 (entry-tier e)))))))
                                    (append (sym-catalog-law-solvers cat) qsols))))
         (append *solvers*
                 (remove-duplicates lib-s :key (lambda (s) (cons (solver-term s) (solver-unknown s)))
@@ -3830,7 +3838,8 @@ achieves >= 1/2 determination share yet collides on rows with distinct TARGET va
                      (let ((bb (ensure-blackboard p)))
                        (if bb
                            (progn
-                             (bb-publish-conflict bb (problem-space p) (vector r0 r) :all-equal)
+                             (bb-publish-conflict bb (problem-space p) (vector r0 r) :all-equal
+                                                  :owner p)
                              (bb-sync-problem-conflicts! bb p))
                            (pushnew (canon-fiber-conflict (cons r0 r))
                                     (fiber-conflicts fib) :test #'equalp)))))))))
@@ -4051,59 +4060,73 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                       (problem-domain-laws-p root entry)
                       (problem-same-dataset-p root entry)))))))
 
-(defun sleeping-op-wake-score (nm)
+(defun bank-carrier-types (bank)
+  (remove-duplicates
+   (append (bank-types bank)
+           (map 'list #'cls-type (bank-all bank))
+           (mapcar (lambda (late) (term-type (second late))) (bank-late-leaves bank)))
+   :test #'equal :from-end t))
+
+(defun sleeping-op-wake-score (nm &optional root)
   (let ((e (gethash nm (kernel-library-entries *kernel*))))
     (if (null e)
         0d0
         (+ (float (entry-minton-utility e) 1d0)
            (if (eq :l3 (entry-tier e)) 50000d0 0d0)
+           (cond ((eq 'false (entry-guard e)) -100000d0)
+                 ((and root (entry-guard-fn e) (entry-admitted-on-root-p root nm)) 200000d0)
+                 (t 0d0))
            (* 1000d0 (float (or (entry-evidence e) 0d0) 1d0))))))
 
-(defun select-sleeping-ops-to-wake (asleep max-wake)
-  (if (or (null max-wake) (<= (length asleep) max-wake))
-      (values asleep '())
-      (let* ((ranked (stable-sort (copy-list asleep) #'> :key #'sleeping-op-wake-score))
-             (pick (subseq ranked 0 max-wake)))
-        (values (remove-if-not (lambda (nm) (member nm pick :test #'eq)) asleep)
-                (remove-if (lambda (nm) (member nm pick :test #'eq)) asleep)))))
+(defun select-sleeping-ops-to-wake (bank asleep max-wake &optional root)
+  (let* ((btypes (bank-carrier-types bank))
+         (active (remove-if-not (lambda (nm) (op-instances (list nm) btypes)) asleep)))
+    (if (or (null max-wake) (<= (length active) max-wake))
+        (values active '())
+        (let* ((ranked (stable-sort (copy-list active) #'>
+                                    :key (lambda (nm) (sleeping-op-wake-score nm root))))
+               (pick (subseq ranked 0 max-wake)))
+          (values (remove-if-not (lambda (nm) (member nm pick :test #'eq)) active)
+                  (remove-if (lambda (nm) (member nm pick :test #'eq)) active))))))
 
-(defun wake-shared-sleeping-ops (shared &optional (wake-guards t) (wake-cat t) max-wake)
-  (multiple-value-bind (woken rem-asleep)
-      (if wake-guards
-          (select-sleeping-ops-to-wake (shared-sleeping-ops shared) max-wake)
-          (values '() (shared-sleeping-ops shared)))
-    (let ((was-cat (and wake-cat (shiftf (shared-cat-defer shared) nil))))
-      (when wake-guards (setf (shared-sleeping-ops shared) rem-asleep))
-      (unless (or woken was-cat) (return-from wake-shared-sleeping-ops nil))
-      (when (and woken *blackboard*)
-        (dolist (nm woken) (pushnew nm (bb-woken-lib-ops *blackboard*) :test #'eq)))
-      (let* ((bank (shared-bank shared)) (n0 (bank-size bank)) (d0 (bank-done bank))
-             (old-ops (copy-list (fix-operators bank)))
-             (old-skip (bank-skip-candidate bank)))
-        (when woken
-          (setf (bank-op-names bank) (append (bank-op-names bank) woken)
-                (bank-operators bank) :unset))
-        (setf (bank-done bank) 1d0
-              (bank-next bank) nil
-              (bank-cursor bank) nil
-              (bank-staged bank) nil
-              (bank-debt bank) 0
-              (bank-marks bank) nil
-              (bank-ranks bank) '()
-              (bank-waiting bank) 0
-              (bank-pass-starts bank) nil
-              (shared-costs shared) '()
-              (shared-pruned shared) nil
-              (shared-wake-cut shared) (list d0 n0 old-ops was-cat)
-              (bank-skip-op bank) nil
-              (bank-skip-candidate bank)
-              (lambda (op args)
-                (or (already-explored-before-wake-p shared op args)
-                    (and old-skip (funcall old-skip op args)))))
-        (kw-wake-sleeping-ops bank)
-        t))))
+(defun wake-shared-sleeping-ops (shared &optional (wake-guards t) (wake-cat t) max-wake root)
+  (let ((bank (shared-bank shared)))
+    (multiple-value-bind (woken rem-asleep)
+        (if wake-guards
+            (select-sleeping-ops-to-wake bank (shared-sleeping-ops shared) max-wake root)
+            (values '() (shared-sleeping-ops shared)))
+      (let ((was-cat (and wake-cat (shiftf (shared-cat-defer shared) nil))))
+        (when wake-guards (setf (shared-sleeping-ops shared) rem-asleep))
+        (unless (or woken was-cat) (return-from wake-shared-sleeping-ops nil))
+        (when (and woken *blackboard*)
+          (dolist (nm woken) (pushnew nm (bb-woken-lib-ops *blackboard*) :test #'eq)))
+        (let* ((n0 (bank-size bank)) (d0 (bank-done bank))
+               (old-ops (copy-list (fix-operators bank)))
+               (old-skip (bank-skip-candidate bank)))
+          (when woken
+            (setf (bank-op-names bank) (append (bank-op-names bank) woken)
+                  (bank-operators bank) :unset))
+          (setf (bank-done bank) 1d0
+                (bank-next bank) nil
+                (bank-cursor bank) nil
+                (bank-staged bank) nil
+                (bank-debt bank) 0
+                (bank-marks bank) nil
+                (bank-ranks bank) '()
+                (bank-waiting bank) 0
+                (bank-pass-starts bank) nil
+                (shared-costs shared) '()
+                (shared-pruned shared) nil
+                (shared-wake-cut shared) (list d0 n0 old-ops was-cat)
+                (bank-skip-op bank) nil
+                (bank-skip-candidate bank)
+                (lambda (op args)
+                  (or (already-explored-before-wake-p shared op args)
+                      (and old-skip (funcall old-skip op args)))))
+          (kw-wake-sleeping-ops bank)
+          t)))))
 
-(declaim (ftype function sample-route open-root-lifting-fit-p entry-admitted-on-root-p))
+(declaim (ftype function sample-route open-root-lifting-fit-p entry-admitted-on-root-p hof-entry-spec))
 
 (defun reopen-guarded-problem (q woken-shared ledger &optional step-limit)
   (setf (problem-coords q) :unset)
@@ -4133,14 +4156,34 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
            (rassoc nil (problem-guards root))
            (some (lambda (nm)
                    (let ((e (gethash nm (kernel-library-entries *kernel*))))
-                     (and e (or (eq :l2 (entry-tier e))
-                                (not (entry-admitted-on-root-p root nm))))))
+                     (and e (not (eq :l1 (entry-tier e)))
+                          (or (eq :l2 (entry-tier e))
+                              (not (entry-admitted-on-root-p root nm))))))
                  *library*))))
+
+(defun wake-sleeping-hof-ops! (bb root max-wake)
+  "Wake sleeping :HOF *LIBRARY* entries matching ROOT's return type (up to min(2, MAX-WAKE) when
+MAX-WAKE is set) into BB-WOKEN-LIB-OPS so reopened HOF-LIBRARY-ROUTE pulls them back."
+  (when (and bb root *use-hof-routes* *library*)
+    (let* ((cands (loop for nm in *library*
+                        for e = (gethash nm (kernel-library-entries *kernel*))
+                        when (and e (not (eq :l1 (entry-tier e)))
+                                  (hof-entry-spec e)
+                                  (not (member nm (bb-woken-lib-ops bb) :test #'eq))
+                                  (not (eq :fail (match-type (entry-returns e) (problem-type root) nil)))
+                                  (or (eq :l2 (entry-tier e))
+                                      (and *use-scope-guards* (not (entry-admitted-on-root-p root nm)))))
+                          collect nm))
+           (ranked (stable-sort cands #'> :key (lambda (nm) (sleeping-op-wake-score nm root))))
+           (cap (if max-wake (min 2 max-wake) (length ranked)))
+           (picked (subseq ranked 0 (min cap (length ranked)))))
+      (dolist (nm picked) (pushnew nm (bb-woken-lib-ops bb) :test #'eq))
+      (> (length ranked) (length picked)))))
 
 (defun wake-reserve-in-place (root limit &key wake-cat wake-guards max-wake)
   "Wake deferred Erlangen cross-sort candidates (WAKE-CAT) and/or sleeping guard-deferred/:L2
-*LIBRARY* operators (WAKE-GUARDS, bounded to top MAX-WAKE by Minton utility when MAX-WAKE is set)
-in-place on existing banks without advancing ROOT to cutoff, returning T when woken (§5.3 #3)."
+*LIBRARY* operators (WAKE-GUARDS, bounded to top MAX-WAKE by Minton utility & guard match per
+type-compatible bank when MAX-WAKE is set) in-place on existing banks, returning T when woken."
   (let* ((bb (ensure-blackboard root))
          (do-cat (and wake-cat
                       (not (bb-stage-woken-p bb :cat-sort))
@@ -4162,12 +4205,13 @@ in-place on existing banks without advancing ROOT to cutoff, returning T when wo
         (if max-wake
             (bb-wake-stage! bb :guarded-lib-top)
             (bb-wake-stage! bb :guarded-lib)))
-      (let ((woken-shared '()))
+      (let ((woken-shared '())
+            (rem-hofs (and do-guards (wake-sleeping-hof-ops! bb root max-wake))))
         (dolist (sh (search-banks *search*))
-          (when (wake-shared-sleeping-ops sh do-guards do-cat max-wake)
+          (when (wake-shared-sleeping-ops sh do-guards do-cat max-wake root)
             (setf (shared-goals sh) '() (shared-problems sh) '())
             (push sh woken-shared)))
-        (when (and do-guards max-wake
+        (when (and do-guards max-wake (not rem-hofs)
                    (not (some #'shared-sleeping-ops (search-banks *search*))))
           (bb-wake-stage! bb :guarded-lib))
         (dolist (q (search-problems *search*))
@@ -5330,12 +5374,16 @@ ENTRY's execution graph without host spy closures (§4.3, §6.2 P4a, §6.5)."
              :repair)))))
 
 (defun active-hof-entries (p)
-  (let ((admitted '()) (reserve '()) (repairs '()) (n-lib 0))
+  (let ((admitted '()) (reserve '()) (repairs '()) (n-lib 0)
+        (bb (ensure-blackboard p)))
     (dolist (nm (and (zerop (problem-depth p)) *use-hof-routes* *library*))
       (let ((e (gethash nm (kernel-library-entries *kernel*))))
-        (when (and e (hof-entry-spec e) (not (eq :fail (match-type (entry-returns e) (problem-type p) nil))))
+        (when (and e (not (eq :l1 (entry-tier e)))
+                   (hof-entry-spec e)
+                   (not (eq :fail (match-type (entry-returns e) (problem-type p) nil))))
           (incf n-lib)
-          (if (or (bb-stage-woken-p (ensure-blackboard p) :guarded-lib)
+          (if (or (bb-stage-woken-p bb :guarded-lib)
+                  (and bb (member nm (bb-woken-lib-ops bb) :test #'eq))
                   (and (not (eq :l2 (entry-tier e)))
                        (or (not *use-scope-guards*) (entry-admitted-on-root-p (problem-root p) nm))))
               (push e admitted)
@@ -5694,10 +5742,20 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
              (some (lambda (s) (solver-applicable-to-root-p s (problem-type p) ltypes))
                    (effective-law-solvers))))))
 
+(defun root-homomorphism-eligible-p (p)
+  (and (null (problem-parent p))
+       (problem-target p)
+       (values-only-p (problem-target p))
+       (>= (problem-n p) 2)
+       (or (seq-type-p (problem-type p))
+           (eq :int (problem-type p)))))
+
 (defun add-root-reorient-routes (p type tdepth add-fn)
   (cond ((and (eq *use-laws* t) (< tdepth 5)) (funcall add-fn (law-route p)))
         ((and (eq *use-laws* :auto) *use-symmetry* (root-conservation-eligible-p p))
-         (funcall add-fn (law-route p :gated t))))
+         (funcall add-fn (law-route p :gated t)))
+        ((and (eq *use-laws* :auto) *use-symmetry* (root-homomorphism-eligible-p p))
+         (install-law-projection-watcher p)))
   (let ((leaves (problem-leaves p)))
     (when (and (null (problem-parent p)) *library* (seq-type-p type) (= 2 (length leaves))
                (clique-cuts-active-p)

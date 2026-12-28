@@ -140,7 +140,19 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
                                                             collect (cons (term-head v) (term-type v)))
                                                       (term-type tm) (getf st :gain)))
                                when (and entry (a2-readable-sexp-p entry))
-                                 collect entry))))))
+                                 collect entry))
+            :messages
+            (loop for rid in (sort (loop for k being the hash-keys of (record-messages rec) collect k) #'<)
+                  for minfo = (gethash rid (record-messages rec))
+                  for entry = (and minfo
+                                   (list rid
+                                         :count (or (getf minfo :count) 0)
+                                         :woken-ops (getf minfo :woken-ops)
+                                         :wake-spent (getf minfo :wake-spent)
+                                         :why-stages (getf minfo :why-stages)
+                                         :why-spent (getf minfo :why-spent)))
+                  when (and entry (a2-readable-sexp-p entry))
+                    collect entry)))))
 
 (defun a2-merge-records (rows forms-by-key)
   "Rehydrate worker record summaries strictly from training :ROWS (zero :HELD-OUT access)."
@@ -162,7 +174,7 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
                                             collect (cons v (map 'simple-vector (lambda (row) (nth k (car row))) rws)))
                               :type (task-returns tk)
                               :target (map 'simple-vector #'cdr rws)))))
-      (dolist (r rows rec)
+      (dolist (r rows)
         (let* ((sum (getf r :record))
                (form (gethash (getf r :name) forms-by-key))
                (root-tp (if form (read-type (getf form :returns)) :int)))
@@ -173,27 +185,29 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
               (dolist (prow (getf sum :problems))
                 (destructuring-bind (par ctag chain pspent sig rsn on win fspec) prow
                   (declare (ignore ctag))
-                  (let ((pid (intern-ch chain)))
+                  (let* ((pid (intern-ch chain))
+                         (last-h (and chain (consp (car (last chain))) (cdar (last chain))))
+                         (hsym (if (member last-h '(?fib ?cpix) :test #'eq) last-h '?h)))
                     (if (and on fspec)
                         (let* ((ftm (ignore-errors (parse-term (first fspec) (second fspec) (third fspec))))
                                (ftp (third fspec)))
                           (if ftm
                               (vector-push-extend
                                (vector (if par (+ p-off par) *none*) *none*
-                                       (app '= (hole '?h ftp) (wanted ftp))
+                                       (app '= (hole hsym ftp) (wanted ftp))
                                        1 1 pspent 1 (app '= ftm (wanted ftp)) *none*
                                        pid sig rsn (or win *none*))
                                (record-problems rec))
                               (vector-push-extend
                                (vector (if par (+ p-off par) *none*) *none*
-                                       (app '= (hole '?h ftp) (wanted ftp))
+                                       (app '= (hole hsym ftp) (wanted ftp))
                                        1 1 pspent 2 *none* *none*
                                        pid sig rsn *none*)
                                (record-problems rec))))
                         (let ((utp (if par :int root-tp)))
                           (vector-push-extend
                            (vector (if par (+ p-off par) *none*) *none*
-                                   (app '= (hole '?h utp) (wanted utp))
+                                   (app '= (hole hsym utp) (wanted utp))
                                    1 1 pspent (if (= rsn 4) 0 2) *none* *none*
                                    pid sig rsn *none*)
                            (record-problems rec)))))))
@@ -207,7 +221,10 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
                   (let ((tm (ignore-errors (parse-term sexp env tp))))
                     (when tm
                       (push (list :kind kind :term tm :gain gain)
-                            (gethash (+ p-off rid) (record-stepping rec)))))))))))
+                            (gethash (+ p-off rid) (record-stepping rec)))))))
+              (dolist (m (getf sum :messages))
+                (when (and (consp m) (integerp (first m)))
+                  (setf (gethash (+ p-off (first m)) (record-messages rec)) (rest m))))))))
       (maphash (lambda (k v) (setf (gethash k (record-stepping rec)) (nreverse v))) (record-stepping rec))
       rec)))
 
@@ -278,11 +295,15 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
               (define-entry e)
               (setf (entry-work e) saved-w)))
           (learn-scope-guards fresh-entries :record merged :ledger guard-ledger)
-          (when prior-entries
-            (ratify-entries-minton-on-record prior-entries merged))
+          (setf prior-entries (ratify-entries-minton-on-record prior-entries merged)
+                all-raw (append prior-entries fresh-entries))
           (let* ((sym-before (scope-reorient-work))
+                 (x6-scope (append *grammar*
+                                   (loop for e in all-raw
+                                         unless (eq :l1 (entry-tier e))
+                                           collect (entry-name e))))
                  (x6-laws (let ((*use-symmetry* t))
-                            (discover-x6-laws :ledger x6-ledger)))
+                            (discover-x6-laws :scope x6-scope :ledger x6-ledger)))
                  (cat (let ((*use-symmetry* t)) (scope-sym-catalog)))
                  (sym-cells (+ (- (scope-reorient-work) sym-before) (ledger-total x6-ledger)))
                  (lcells (+ ref-cells (ledger-total res-ledger) (ledger-total guard-ledger) sym-cells)))

@@ -138,7 +138,8 @@ same metered task ledger, resuming standard enumeration if no repair is found (I
          (hora-spent 0)
          (why-cap (if (and (not *use-size-order*)
                            (or (and *use-live-hora-repair* *use-hora-residuals*)
-                               (and *use-wake* (null *vocabulary*)))
+                               (kernel-why-mechanism-enabled-p :why-obs)
+                               (kernel-why-mechanism-enabled-p :why-fiber-sep))
                            (>= budget 300000))
                       (min 4000000 (floor budget 20))
                       0))
@@ -815,8 +816,10 @@ task-order invariant (§14.7)."
                            incoming-bb
                            (make-blackboard :depth (if incoming-bb (bb-depth incoming-bb) 0))))
          (*active-question* *none*)
-         (*categorical-const-cost* (or (task-erlangen-const-binding task rows)
-                                       (and parent-bb *use-erlangen-sorts* *categorical-const-cost*)))
+         (*categorical-const-cost*
+          (or (task-erlangen-const-binding task rows)
+              (and parent-bb (bb-inherit-parent incoming-bb) *use-erlangen-sorts*
+                   *categorical-const-cost*)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
                                       :blackboard *blackboard*))
          (*names-in-scope* (and *price-by-names* (scope-names)))

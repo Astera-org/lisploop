@@ -1105,7 +1105,7 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
          (tmask (kw-target-row-mask kws aim r))
          (lstates (kw-bank-leaf-states kws r))
          (op-pres (kws-op-present kws))
-         (dkey (list* op-pres gk tmask lstates))
+         (dkey (list* vb op-pres gk tmask lstates))
          (cached (gethash dkey dpc)))
     (when cached
       (kw-charge 1)
@@ -1283,7 +1283,7 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
 
 (defun kw-observable-row-mask (vb gk mg full-gk obs-msg r)
   "Convert an explicit :OBSERVABLE target specification on row R into a VBUNDLE state bitmask."
-  (declare (ignore vb gk mg))
+  (declare (ignore gk mg))
   (let ((tgt (pmsg-target obs-msg)))
     (cond ((null tgt) full-gk)
           ((simple-vector-p tgt)
@@ -1292,23 +1292,44 @@ target mask is FULL-GK (or on :BOOL position aims where concrete row words colla
                  (if (or (status-p want)
                          (and (integerp want) (eq :bool (term-type (pmsg-term obs-msg)))))
                      full-gk
-                     (let ((ht (getf (pmsg-tags obs-msg) :val-mask-ht)))
+                     (let* ((al (getf (pmsg-tags obs-msg) :val-mask-alist))
+                            (ht (or (cdr (assoc vb al :test #'eq))
+                                    (getf (pmsg-tags obs-msg) :val-mask-ht))))
                        (or (and ht (gethash (cell-label-key want) ht)) full-gk))))
                full-gk))
           ((integerp tgt) (logand tgt full-gk))
           (t full-gk))))
+
+(defun kw-sample-observed-values (p tp &optional (max-distinct 16) (max-probes 64))
+  "Sample at most MAX-DISTINCT unique non-status values of type TP from P's leaves and target
+using at most MAX-PROBES strided probes per column, avoiding quadratic/cubic blowups on 10,000+
+row exploded :PROBE spaces."
+  (let ((acc '()) (cnt 0))
+    (flet ((scan-col (col)
+             (when (and col (< cnt max-distinct) (plusp (length col)))
+               (let* ((n (length col))
+                      (m (min n max-probes)))
+                 (dotimes (i m)
+                   (when (>= cnt max-distinct) (return))
+                   (let* ((idx (floor (* i n) m))
+                          (v (svref col idx)))
+                     (when (and (not (status-p v)) (not (member v acc :test #'cell=)))
+                       (push v acc)
+                       (incf cnt))))))))
+      (when p
+        (dolist (lf (problem-leaves p))
+          (when (equal tp (term-type (car lf)))
+            (scan-col (cdr lf))))
+        (when (and (problem-target p) (equal tp (problem-type p)))
+          (scan-col (problem-target p)))))
+    (nreverse acc)))
 
 (defun kw-compile-one-observable-word (obs-msg p state)
   "Compile one blackboard :OBSERVABLE TERM into a WORD + per-output-value bitmask index via
 a metered sample probe."
   (let* ((tp (getf (pmsg-tags obs-msg) :input-type))
          (tm (pmsg-term obs-msg))
-         (observed (append (loop for (ltm . col) in (and p (problem-leaves p))
-                                 when (and (equal tp (term-type ltm)) (values-only-p col))
-                                   append (coerce col 'list))
-                           (when (and p (problem-target p) (equal tp (problem-type p))
-                                      (values-only-p (problem-target p)))
-                             (coerce (problem-target p) 'list))))
+         (observed (kw-sample-observed-values p tp 16 64))
          (pool (coerce (remove-duplicates
                         (append observed
                                 (loop for r below 4 collect (boundary-probe-cell 'w tp r))
@@ -1354,7 +1375,18 @@ target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumerat
                       (when (< lab mg)
                         (let ((k (cell-label-key ov)))
                           (setf (gethash k ht) (logior (gethash k ht 0) (ash 1 lab)))))))))))
-          (setf (getf (pmsg-tags m) :val-mask-ht) ht))))))
+          (setf (getf (pmsg-tags m) :val-mask-ht) ht
+                (getf (pmsg-tags m) :val-mask-alist)
+                (acons vb ht (remove vb (getf (pmsg-tags m) :val-mask-alist) :key #'car :test #'eq))))))))
+
+(defun kw-observable-constrains-targetless-p (obs-msgs p)
+  (or (fiber-constrains-p (problem-fiber p))
+      (some (lambda (m)
+              (and (equal (getf (pmsg-tags m) :input-type) (problem-type p))
+                   (pmsg-target m)
+                   (or (null (pmsg-space m))
+                       (eq (pmsg-space m) (problem-space p)))))
+            obs-msgs)))
 
 (defun bb-active-vbundle (bb bank p)
   "Universal :OBSERVABLE receiver: compile any dynamic :OBSERVABLE words on BB (merging with
@@ -1364,6 +1396,7 @@ target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumerat
                      (null *label-mode*) (not (eq *defer-mode* :labels)))))
     (cond
       ((and obs-msgs
+            (or (problem-target p) (kw-observable-constrains-targetless-p obs-msgs p))
             (or std-on
                 (some (lambda (m)
                         (and (equal (getf (pmsg-tags m) :input-type) (problem-type p))
@@ -1376,7 +1409,7 @@ target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumerat
          ;; :NOUN predictors without paying wake DP overhead on 1-cell ops; when *USE-WAKE* is T,
          ;; compile the dynamic :OBSERVABLE vbundle on demand.
          (return-from bb-active-vbundle nil))
-       (let* ((okey (list (mapcar #'pmsg-id obs-msgs) *grammar* *library*))
+       (let* ((okey (list (mapcar #'pmsg-id obs-msgs) (not (null std-on)) *grammar* *library*))
               (base-vb
                 (if (and (bb-vbundle bb) (equal okey (bb-vbundle-key bb)))
                     (bb-vbundle bb)
@@ -1433,6 +1466,7 @@ target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumerat
   "Intersect explicit :OBSERVABLE target specifications on P's space into row target masks."
   (let ((matches (loop for m in (bb-word-observables bb)
                        when (and (pmsg-target m)
+                                 (= (length (pmsg-target m)) n)
                                  (or (null (pmsg-space m)) (eq (pmsg-space m) (problem-space p)))
                                  (equal (getf (pmsg-tags m) :input-type) (problem-type p)))
                          collect m)))
@@ -1777,6 +1811,31 @@ permanently setting KWS-OFF = T on :TARGET NIL problems (§4.5 Step 4b)."
 (defun kw-bank-state (bank)
   (let ((wakes (and *search* (search-wakes *search*))))
     (and wakes (gethash bank wakes))))
+
+(defun kw-refresh-bank-vbundle (shared p)
+  "Attach Wake to SHARED or merge newly published dynamic :OBSERVABLE words into an already-attached
+KW-STATE (including warm *VOCABULARY* banks), resetting vbundle-indexed caches safely."
+  (let* ((bank (shared-bank shared))
+         (kws (kw-bank-state bank)))
+    (cond ((null kws) (kw-attach-bank shared p))
+          ((or (kws-off kws) (kws-catch kws)) kws)
+          (t (let ((new-vb (bb-active-vbundle *blackboard* bank p)))
+               (when (and (kw-nondegenerate-vbundle-p new-vb)
+                          (not (eq new-vb (kws-vb kws)))
+                          (every (lambda (a) (kw-kind-idx new-vb (kwa-goal-type a))) (kws-aims kws)))
+                 (setf (kws-vb kws) new-vb
+                       (kws-base-leaves kws) :unset
+                       (kws-late-cols kws) :unset
+                       (kws-op-present kws) nil)
+                 (fill (kws-row-labs kws) nil)
+                 (fill (kws-h kws) 0)
+                 (setf (kws-aims kws)
+                       (mapcar (lambda (old)
+                                 (let ((na (kw-make-aim new-vb (kwa-problem old) (kws-n kws))))
+                                   (setf (kwa-seen na) (kwa-seen old))
+                                   na))
+                               (kws-aims kws))))
+               kws)))))
 
 (defun kw-wake-sleeping-ops (bank)
   "Enable newly woken guard-deferred *LIBRARY* operators in BANK's attached wake state (§5.3 #3)."

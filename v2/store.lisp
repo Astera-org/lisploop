@@ -687,9 +687,20 @@ more is kept aside and entered when the enumeration reaches its size."
                    (setf (cls-base c) bcol (cls-cat c) (and cat-p t))
                    (if (bank-on-new bank) (funcall (bank-on-new bank) c)))))))))
 
+(defvar *use-size-order*)
+
+(defun bank-live-direct-entry-safe-p (bank)
+  "True when BANK can safely accept a new class at size <= BANK-DONE without desynchronizing
+an in-flight multi-pass deferral cursor or violating *USE-SIZE-ORDER* completeness."
+  (and (not (and (boundp '*use-size-order*) *use-size-order*))
+       (null (bank-defer bank))
+       (null (bank-marks bank))
+       (not (and (bank-cursor bank) (cursor-rank (bank-cursor bank))))))
+
 (defun stage-or-enter-bank-leaf (bank bits term column &optional bcol cat-p)
   "Stage TERM onto BANK before or during enumeration without stranding entries whose cost BITS is
-already <= BANK-DONE (entering such late arrivals immediately into BANK)."
+already <= BANK-DONE (entering directly when safe, or staging at the next frontier beyond any
+in-flight multi-pass cursor or *USE-SIZE-ORDER* boundary)."
   (let* ((sz (max 1d0 (float bits 1d0)))
          (tp (term-type term))
          (old (lookup bank column tp)))
@@ -704,12 +715,21 @@ already <= BANK-DONE (entering such late arrivals immediately into BANK)."
              (when (and bcol (null (cls-base c))) (setf (cls-base c) bcol))
              t))
           ((and (not (eq :unset (bank-operators bank))) (<= sz (bank-done bank)))
-           (let ((c (new-class bank column (col-hash column) tp sz term)))
-             (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (bank-next bank) nil)
-             (when (bank-on-new bank) (funcall (bank-on-new bank) c))
-             t))
+           (cond ((bank-live-direct-entry-safe-p bank)
+                  (let ((c (new-class bank column (col-hash column) tp sz term)))
+                    (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (bank-next bank) nil)
+                    (when (bank-on-new bank) (funcall (bank-on-new bank) c))
+                    t))
+                 (t
+                  (let* ((cur-sz (if (bank-cursor bank) (cursor-size (bank-cursor bank)) (bank-done bank)))
+                         (eff (+ (max (bank-done bank) cur-sz) 0.25d0)))
+                    (push (list eff term column bcol (and cat-p t)) (bank-late-leaves bank))
+                    (setf (bank-next bank) nil)
+                    t))))
           (t
            (push (list sz term column bcol (and cat-p t)) (bank-late-leaves bank))
+           (unless (eq :unset (bank-operators bank))
+             (setf (bank-next bank) nil))
            t))))
 
 (defun fix-operators (bank)
