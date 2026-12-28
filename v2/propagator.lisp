@@ -71,6 +71,25 @@
 (defvar *active-question* *none*
   "Dynamically scoped causal :QUESTION message ID on the active *BLACKBOARD*.")
 
+;; Forward special proclamations for dynamic variables defined later in v2/load.lisp
+;; so propagator.fasl compiles every binding in CALL-WITH-REENTRANT-FRAME as dynamic.
+(defvar *search*)
+(defvar *constants*)
+(defvar *vocabulary*)
+(defvar *max-size*)
+(defvar *categorical-const-cost*)
+(defvar *use-erlangen-sorts*)
+(defvar *use-evidence*)
+(defvar *use-hora-residuals*)
+(defvar *use-live-hora-repair*)
+(defvar *use-hof-routes*)
+(defvar *use-object-spaces*)
+(defvar *use-scope-guards*)
+(defvar *use-problem-memo*)
+(defvar *use-wake*)
+(defvar *use-size-order*)
+(defvar *record*)
+
 (declaim (ftype function solve-task problem-space problem-root problem-parent problem-home
                 problem-n problem-type problem-target problem-leaves problem-hole
                 problem-fiber problem-solution problem-spent problem-root-map problem-dataset
@@ -78,6 +97,7 @@
                 has-exploded-ancestor-p cardinal-hole-problem-p context-variables
                 non-constant-col-p values-only-p ensure-blackboard cls-term cls-col cls-size
                 hora-liftable-problem-p lift-approx-to-root root-hora-context
+                valid-lifted-hora-term-p
                 score-lifted-hora-stone op-reflected-p search-banks search-problems
                 problem-shared shared-bank shared-problems kw-bank-state kw-attach-bank
                 entry-admitted-on-root-p))
@@ -89,7 +109,9 @@ before a HOLD-BACK or :ORACLE restart while preserving episode :NOUNs, :OBSERVAB
     (setf (bb-woken-stages bb) '()
           (bb-tried-frames bb) '()
           (bb-near-charts bb) '()
-          (bb-why-stages bb) '()))
+          (bb-why-stages bb) '())
+    (clrhash (bb-problem-qids bb))
+    (clrhash (bb-seeded-roots bb)))
   bb)
 
 (defun bb-append-msg (bb kind subkind &key space term col map target (bits 0d0)
@@ -472,7 +494,7 @@ linking any child messages emitted during FN back to QMSG via *ACTIVE-QUESTION*.
            (qmsg (bb-append-msg bb :question :expand :parent par-qid
                                 :space (problem-space p) :term (problem-requirement p)
                                 :map map :target (problem-target p)
-                                :bits (float budget 1d0) :owner p)))
+                                :bits (float budget 1d0))))
       (setf (gethash p (bb-problem-qids bb)) (pmsg-id qmsg))
       qmsg)))
 
@@ -536,6 +558,7 @@ the resulting trial work and outcome on the question node."
                                     (use-hora nil) (use-hof nil)
                                     (use-guards nil)
                                     (use-erlangen nil)
+                                    (use-object-spaces nil)
                                     (cat-const-cost (and use-erlangen *categorical-const-cost*)))
   "Execute FN inside a clean, leak-free reentrant meta-synthesis membrane sharing LEDGER billing
 while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-LEDGER."
@@ -546,6 +569,7 @@ while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-L
     (unwind-protect
          (let* ((*blackboard* (make-blackboard :parent outer-bb :depth depth))
                 (*active-question* *none*)
+                (*search* nil)
                 (*grammar* grammar)
                 (*constants* constants)
                 (*library* library)
@@ -557,6 +581,7 @@ while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-L
                 (*use-hora-residuals* use-hora)
                 (*use-live-hora-repair* nil)
                 (*use-hof-routes* use-hof)
+                (*use-object-spaces* use-object-spaces)
                 (*use-scope-guards* use-guards)
                 (*use-problem-memo* nil)
                 (*use-self-observables* nil)
@@ -685,7 +710,8 @@ over message columns (KIND, SUBKIND, ROWS, BITS, SPENT, OUTCOME) predicting (FUN
 (defun bb-record-near-chart! (bb p classes groups count share)
   "Cache up to 4 high-agreement (>= 2/3 modal clean rows, SHARE >= 1/2) compressing near-charts on BB
 so a stalled search can ask :SELF for the clean majority quotient law and repair residuals via Hora."
-  (when (and bb p (< share 1) (>= share 1/2) (>= (problem-n p) 6)
+  (when (and bb p *use-live-hora-repair* *use-hora-residuals*
+             (< share 1) (>= share 1/2) (>= (problem-n p) 6)
              (<= count (max 2 (floor (problem-n p) 2)))
              (hora-liftable-problem-p p))
     (let* ((n (problem-n p))
@@ -803,12 +829,11 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
                                  :library *library* :max-size (min *max-size* 9)
                                  :use-evidence nil :tags '(:why-near-chart))))
         (when (and qprog (not (eq :const (term-kind qprog))))
-          (let ((local-m1 (substitute-free qprog (mapcar #'cons zvars zterms))))
+          (let ((local-m1 (substitute-free qprog (mapcar #'cons zvars zterms)))
+                (rvars (loop for (tm) in (problem-leaves root)
+                             when (eq :var (term-kind tm)) collect tm)))
             (multiple-value-bind (r rtm) (lift-approx-to-root p local-m1)
-              (when (and (eq r root) rtm (null (term-holes rtm)) (<= (term-size rtm) 28)
-                         (or (>= (term-size rtm) 4)
-                             (and (>= (term-size rtm) 2)
-                                  (some #'op-reflected-p (term-operators rtm)))))
+              (when (valid-lifted-hora-term-p root rvars r rtm)
                 (multiple-value-bind (base-bits vcols leaf-cols) (root-hora-context root)
                   (let ((gain (score-lifted-hora-stone root rtm vcols leaf-cols base-bits nil)))
                     (when gain
@@ -865,14 +890,15 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
       observables w(Y) and abduce input predictors f(X) = w(Y) into live banks."
   (unless (and bb root (plusp budget)) (return-from bb-ask-why-stalled! nil))
   (let ((eff-ledger (or ledger (and *search* (search-ledger *search*)))))
-    (unless (bb-has-untried-near-chart-p bb root)
-      (bb-scan-bank-near-charts! bb root eff-ledger))
-    (when (and (bb-has-untried-near-chart-p bb root) (>= budget 15000))
-      (let ((m1 (or (bb-abduce-near-chart-frame! bb root :budget (min 45000 budget) :ledger eff-ledger)
-                    (and (bb-has-untried-near-chart-p bb root) (>= budget 30000)
-                         (bb-abduce-near-chart-frame! bb root :budget (floor budget 2) :ledger eff-ledger)))))
-        (when m1 (return-from bb-ask-why-stalled! :near-chart-hora))))
-    (when (and (null *vocabulary*)
+    (when (and *use-live-hora-repair* *use-hora-residuals*)
+      (unless (bb-has-untried-near-chart-p bb root)
+        (bb-scan-bank-near-charts! bb root eff-ledger))
+      (when (and (bb-has-untried-near-chart-p bb root) (>= budget 15000))
+        (let ((m1 (or (bb-abduce-near-chart-frame! bb root :budget (min 45000 budget) :ledger eff-ledger)
+                      (and (bb-has-untried-near-chart-p bb root) (>= budget 30000)
+                           (bb-abduce-near-chart-frame! bb root :budget (floor budget 2) :ledger eff-ledger)))))
+          (when m1 (return-from bb-ask-why-stalled! :near-chart-hora)))))
+    (when (and *use-wake* (null *vocabulary*)
                (not (member :why-obs (bb-why-stages bb) :test #'eq))
                (>= budget 20000)
                (problem-target root)

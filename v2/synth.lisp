@@ -3365,11 +3365,16 @@ counterexample row on (PROBLEM-SPACE P), or NIL when TERM satisfies every row."
   "When SUB's primary solution fails outside SUB's determined subspace, test already-enumerated
 equal-size alternates of (PROBLEM-SOLUTION SUB) on all rows of P before discarding SUB."
   (let* ((sol (problem-solution sub))
+         (sub-vars (and sub (mapcar #'car (context-variables sub))))
+         (pvars (mapcar #'car (context-variables p)))
          (alts (and sol (search-alternates *search*) (gethash sol (search-alternates *search*)))))
     (loop for alt in alts
-          for cand = (substitute-term term (list (cons sol alt)))
-          when (and (not (eq cand term)) (null (first-failing-requirement-row p cand)))
-            return cand)))
+          when (subsetp (term-variables alt) sub-vars :test #'eq)
+            do (let ((cand (substitute-term term (list (cons sol alt)))))
+                 (when (and (not (eq cand term))
+                            (subsetp (term-variables cand) pvars :test #'eq)
+                            (null (first-failing-requirement-row p cand)))
+                   (return cand))))))
 
 (defun offer-determined (p sub space term otherwise &rest keys)
   "Offer P the TERM built on the solution of SUB, which DETERMINED-PROBLEM made for a hole on

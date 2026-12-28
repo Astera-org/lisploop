@@ -1541,6 +1541,14 @@ and solving Boolean DIP separator GUARD on the care-mask SUBSPACE."
                 (substitute-free (term-body fn) (list (cons (first (term-head fn)) ivar)))))
       (values (app 'length tm) (app 'at tm ivar))))
 
+(defun fresh-hora-zvar (prefix type params)
+  "Return a fresh Hora parameter (VAR SYM TYPE) named PREFIX, PREFIX_1, ... disjoint from PARAMS."
+  (let ((taken (mapcar #'term-head params)))
+    (loop for k from 0
+          for sym = (intern (if (zerop k) prefix (format nil "~a_~d" prefix k)) '#:lisploop2)
+          unless (member sym taken :test #'eq)
+            return (var sym type))))
+
 (defun hora-axis-elem-params (base-params base-cols lengths home idx-col ivar depth esubst)
   "Reindex BASE-PARAMS/BASE-COLS along HOME and append element projection leaves %XE_D_K = (AT XS IVAR)
 for any sequence parameter matching LENGTHS at explosion axis DEPTH, cutting inner patch/guard AST
@@ -1551,7 +1559,9 @@ depth by 2 levels per container rank (IRAE.md §14.6, Appendix A.3)."
       (push v nparams) (push pc ncols)
       (when (and (seq-type-p (term-type v))
                  (every (lambda (s l) (= (length s) l)) c lengths))
-        (let* ((ev (var (intern (format nil "%XE~d_~d" depth k) '#:lisploop2) (second (term-type v))))
+        (let* ((ev (fresh-hora-zvar (format nil "%XE~d_~d" depth k)
+                                    (second (term-type v))
+                                    (append base-params nparams)))
                (v-ast (or (cdr (assoc v esubst :test #'eq)) v)))
           (push ev nparams)
           (push (element-column pc idx-col) ncols)
@@ -1559,7 +1569,7 @@ depth by 2 levels per container rank (IRAE.md §14.6, Appendix A.3)."
     (values (nreverse nparams) (nreverse ncols) nsubst)))
 
 (defun hora-finish-axis-subspace (nparams ncols nsubst len-tm m1-elem ivar etp y-elem z-elem budget ledger)
-  (let* ((zvar (var '%zh etp))
+  (let* ((zvar (fresh-hora-zvar "%ZH" etp nparams))
          (epatch (synthesize-hora-subspace-if (append nparams (list zvar))
                                               (append ncols (list z-elem))
                                               etp y-elem z-elem zvar budget ledger)))
@@ -1681,7 +1691,7 @@ upgrading RID in RECORD (IRAE.md §14.3 Defects 4 & 6, §14.7)."
       (and (values-only-p zcol) (not (col= (problem-target rp) zcol)) zcol))))
 
 (defun try-hora-row-or-delta (record rid rp pvars in-base rtype target m1 zcol budget ledger)
-  (let* ((zvar (var '%z_hora rtype))
+  (let* ((zvar (fresh-hora-zvar "%Z_HORA" rtype pvars))
          (params (append pvars (list zvar)))
          (cols (append (mapcar (lambda (v) (cdr (assoc v (problem-leaves rp) :test #'eq))) pvars)
                        (list zcol)))

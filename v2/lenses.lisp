@@ -1706,12 +1706,19 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                  (setf (getf pick :sub) next-sub
                        (getf pick :pre-step) next-pre))
                 (ans
-                 (let* ((raw-alts (and (search-alternates *search*)
+                 (let* ((sub-vars (mapcar #'car (context-variables sub)))
+                        (pvars (mapcar #'car (context-variables p)))
+                        (raw-alts (and (search-alternates *search*)
                                        (fboundp 'single-substitutions)
-                                       (funcall 'single-substitutions sol)))
+                                       (remove-if-not
+                                        (lambda (a) (subsetp (term-variables a) sub-vars :test #'eq))
+                                        (funcall 'single-substitutions sol))))
                         (alt-tms (loop for a in (subseq raw-alts 0 (min 4 (length raw-alts)))
                                        for rtm = (nth-value 1 (funcall adv a))
-                                       when (and rtm (satisfies-p p rtm)) collect rtm))
+                                       when (and rtm
+                                                 (subsetp (term-variables rtm) pvars :test #'eq)
+                                                 (satisfies-p p rtm))
+                                         collect rtm))
                         (ordered (stable-sort (cons ans alt-tms) #'< :key #'term-size))
                         (best-ans (first ordered))
                         (rivals (remove-if (lambda (rv) (> (term-size rv) (term-size best-ans)))

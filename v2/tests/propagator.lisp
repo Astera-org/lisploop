@@ -387,7 +387,7 @@
          (fallback-called nil))
     (setf (problem-solution sub) bad-j
           (problem-evidence sub) 8d0
-          (gethash bad-j alts) (list good-j))
+          (gethash bad-j alts) (list (var 'v9 :int) good-j))
     (offer-determined root sub (problem-space root) (app 'at xs-var bad-j)
                       (lambda () (setf fallback-called t))
                       :strict nil)
@@ -435,4 +435,27 @@
       (check (and gf-probes (every (lambda (v) (and (integerp v) (<= 0 v 6))) gf-probes))
              "PROBE-VALUES did not produce valid (:GF 7) accumulator probes")
       (check (and seq-probes (every #'simple-vector-p seq-probes))
-             "PROBE-VALUES did not produce valid (:SEQ :INT) accumulator probes"))))
+             "PROBE-VALUES did not produce valid (:SEQ :INT) accumulator probes")))
+  ;; 3. Compiled-FASL dynamic isolation in CALL-WITH-REENTRANT-FRAME, collision-free FRESH-HORA-ZVAR,
+  ;;    and unbound-binder scope validation in BB-ABDUCE-NEAR-CHART-FRAME!:
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (*record* (make-record))
+         (*use-live-hora-repair* t)
+         (*use-hora-residuals* t)
+         (*max-size* 13)
+         (outer-bb (make-blackboard)))
+    (call-with-reentrant-frame
+     outer-bb nil :reflect
+     (lambda ()
+       (check (null *record*) "CALL-WITH-REENTRANT-FRAME leaked outer *RECORD*")
+       (check (null *use-live-hora-repair*) "CALL-WITH-REENTRANT-FRAME leaked *USE-LIVE-HORA-REPAIR*")
+       (check (null *use-hora-residuals*) "CALL-WITH-REENTRANT-FRAME leaked *USE-HORA-RESIDUALS*")
+       (check-equal 5 *max-size*)
+       (values nil nil))
+     :max-size 5 :use-hora nil)
+    (let* ((z0 (fresh-hora-zvar "%ZH" '(:seq :int) (list (var 'x0 '(:seq (:seq :int))))))
+           (z1 (fresh-hora-zvar "%ZH" :int (list (var 'x0 '(:seq (:seq :int))) z0))))
+      (check-equal '%zh (term-head z0))
+      (check (not (eq (term-head z0) (term-head z1)))
+             "FRESH-HORA-ZVAR produced a colliding %ZH parameter symbol"))))
