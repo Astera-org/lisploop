@@ -62,6 +62,10 @@
   (task-memo (make-hash-table :test 'eql))
   (near-charts '())
   (why-stages '())
+  (parked-fibers '())
+  (parked-laws '())
+  (woken-lib-ops '())
+  (lib-wake-spent nil)
   (vbundle nil)
   (vbundle-key nil))
 
@@ -93,6 +97,7 @@
 (declaim (ftype function solve-task problem-space problem-root problem-parent problem-home
                 problem-n problem-type problem-target problem-leaves problem-hole
                 problem-fiber problem-solution problem-spent problem-root-map problem-dataset
+                problem-proj-map problem-lifter mark-problem-reason
                 problem-bank bank-all cls-type record-chart-conflicts
                 has-exploded-ancestor-p cardinal-hole-problem-p context-variables
                 non-constant-col-p values-only-p ensure-blackboard cls-term cls-col cls-size
@@ -100,7 +105,7 @@
                 valid-lifted-hora-term-p
                 score-lifted-hora-stone op-reflected-p search-banks search-problems
                 problem-shared shared-bank shared-problems kw-bank-state kw-attach-bank
-                entry-admitted-on-root-p))
+                entry-admitted-on-root-p reopen-parked-fiber-subproblem!))
 
 (defun bb-reset-episode-stages! (bb)
   "Reset per-attempt reserve stage wakeups, tried-frame marks, and per-root stall diagnostics
@@ -109,7 +114,11 @@ before a HOLD-BACK or :ORACLE restart while preserving episode :NOUNs, :OBSERVAB
     (setf (bb-woken-stages bb) '()
           (bb-tried-frames bb) '()
           (bb-near-charts bb) '()
-          (bb-why-stages bb) '())
+          (bb-why-stages bb) '()
+          (bb-parked-fibers bb) '()
+          (bb-parked-laws bb) '()
+          (bb-woken-lib-ops bb) '()
+          (bb-lib-wake-spent bb) nil)
     (clrhash (bb-problem-qids bb))
     (clrhash (bb-seeded-roots bb)))
   bb)
@@ -204,21 +213,47 @@ parent morphisms and (:TERM ?A) payloads so store operations and reentrant synth
                              (cell= val (term-head (second lt)))))
                       (bank-late-leaves bank))))))
 
+(defun bb-noun-priority (m)
+  (let ((tags (pmsg-tags m)))
+    (cond ((or (eq :verified (pmsg-subkind m)) (member :verified tags :test #'eq)) 0)
+          ((member :abduced-invariant tags :test #'eq) 1)
+          (t 2))))
+
+(defun bb-effective-nouns (bb)
+  "Active :NOUN messages on BB together with inherited universal (:L1-CONST, :CAT) nouns from
+ancestor blackboards, prioritized with verified/abduced nouns ahead of heuristic strides."
+  (when bb
+    (let ((own (copy-list (bb-nouns bb))))
+      (loop for par = (bb-parent bb) then (bb-parent par) while par do
+        (dolist (m (bb-nouns par))
+          (when (and (member (pmsg-subkind m) '(:l1-const :cat) :test #'eq)
+                     (not (find-if (lambda (x)
+                                     (and (eq (pmsg-term m) (pmsg-term x))
+                                          (eq (pmsg-subkind m) (pmsg-subkind x))))
+                                   own)))
+            (setf own (nconc own (list m))))))
+      (stable-sort own #'< :key #'bb-noun-priority))))
+
 (defun bb-stage-const-noun (bank m cat-p)
   (let* ((tm (pmsg-term m))
          (val (term-head tm))
          (tp (term-type tm)))
     (unless (bb-bank-has-const-p bank tp val)
-      (if (not cat-p)
-          (add-constant bank val tp)
-          (let ((bn (bank-base-n bank)))
-            (push (list (pmsg-bits m) tm (constant-column (bank-space bank) val)
-                        (and bn (make-array bn :initial-element val)) t)
-                  (bank-late-leaves bank))))
-      t)))
+      (let ((bn (bank-base-n bank))
+            (bits (if cat-p (pmsg-bits m) (float (constant-size val tp) 1d0))))
+        (stage-or-enter-bank-leaf bank bits tm (constant-column (bank-space bank) val)
+                                  (and bn (make-array bn :initial-element val))
+                                  cat-p)))))
+
+(defun col-group-invariant-p (col groups first-row)
+  (and col (= (length col) (length groups))
+       (loop for r below (length groups)
+             for r0 = (svref first-row (svref groups r))
+             always (cell= (svref col r) (svref col r0)))))
 
 (defun bb-pull-term-col-to-problem (m p root rmap rleaves)
-  "Pull a :NOUN expression M onto P's space via identity, PROBLEM-HOME, or PROBLEM-ROOT-MAP."
+  "Pull a :NOUN expression M onto P's space via identity, PROBLEM-HOME, quotient PROBLEM-PROJ-MAP,
+or PROBLEM-ROOT-MAP."
   (let ((msp (pmsg-space m))
         (tm (pmsg-term m))
         (sp (problem-space p)))
@@ -229,6 +264,17 @@ parent morphisms and (:TERM ?A) payloads so store operations and reentrant synth
           ((and (problem-parent p) (eq msp (problem-space (problem-parent p))) (problem-home p)
                 (pmsg-col m) (= (length (pmsg-col m)) (space-n msp)))
            (reindex (problem-home p) (pmsg-col m)))
+          ((and (problem-parent p) (problem-proj-map p)
+                (eq msp (problem-space (problem-parent p))))
+           (let* ((pm (problem-proj-map p))
+                  (groups (car pm))
+                  (first-row (cdr pm))
+                  (pcol (or (and (pmsg-col m) (= (length (pmsg-col m)) (length groups)) (pmsg-col m))
+                            (let ((pvars (loop for (v . c) in (context-variables (problem-parent p))
+                                               collect (cons (term-head v) c))))
+                              (term-column tm msp pvars)))))
+             (when (and (values-only-p pcol) (col-group-invariant-p pcol groups first-row))
+               (reindex first-row pcol))))
           ((and rmap rleaves
                 (subsetp (mapcar #'term-head (term-variables tm)) (mapcar #'car rleaves)))
            (let ((rcol (if (and (eq msp (problem-space root)) (pmsg-col m)
@@ -238,14 +284,15 @@ parent morphisms and (:TERM ?A) payloads so store operations and reentrant synth
              (when (and (values-only-p rcol) (non-constant-col-p rcol))
                (values (reindex rmap rcol) rcol)))))))
 
-(defun bb-pull-nouns-into-bank (bb bank p &key root bbase bmap int-consts-only)
-  "Universal :NOUN receiver: pull applicable :NOUN messages from BB along hyperdoctrine morphisms
-into BANK with zero sender-specific branches inside bank creation."
+(defun bb-pull-nouns-into-bank (bb bank p &key root bbase bmap int-consts-only include-root-consts)
+  "Universal :NOUN receiver: pull applicable :NOUN messages from BB (and parent BB) along
+hyperdoctrine morphisms into BANK with live mid-search entry when BITS <= BANK-DONE."
   (unless bb (return-from bb-pull-nouns-into-bank 0))
   (let ((added 0)
-        (bn (space-n (bank-space bank))))
+        (bn (space-n (bank-space bank)))
+        (nouns (bb-effective-nouns bb)))
     (when int-consts-only
-      (dolist (m (bb-nouns bb))
+      (dolist (m nouns)
         (when (and (eq :l1-const (pmsg-subkind m)) (< added 4))
           (if (bb-stage-const-noun bank m nil) (incf added))))
       (return-from bb-pull-nouns-into-bank added))
@@ -262,44 +309,50 @@ into BANK with zero sender-specific branches inside bank creation."
                                     collect (cons (term-head tm) col))))
            (c-cnt 0)
            (t-cnt 0))
-      ;; 1. Spatial/episode integer constants (:L1-CONST) on exploded non-length banks
-      (when (and exploded-p (not len-hole-p))
-        (dolist (m (bb-nouns bb))
+      ;; 1. Spatial/episode integer constants (:L1-CONST) on exploded banks (or root banks on stall)
+      (when (and (or exploded-p include-root-consts (bb-parent bb)) (not len-hole-p))
+        (dolist (m nouns)
           (when (and (eq :l1-const (pmsg-subkind m)) (< c-cnt 4))
             (when (bb-stage-const-noun bank m nil)
               (incf c-cnt) (incf added)))))
       ;; 2. Categorical Erlangen palette constants (:CAT) on non-cardinal holes
-      (when (and (bb-esort bb) (not card-p))
-        (dolist (m (bb-nouns bb))
+      (when (and (or (bb-esort bb) *categorical-const-cost*) (not card-p))
+        (dolist (m nouns)
           (when (eq :cat (pmsg-subkind m))
             (if (bb-stage-const-noun bank m t) (incf added)))))
-      ;; 3. Same-space abduced invariant :NOUNs (e.g. :SELF length/coordinate predictors on ROOT)
+      ;; 3. Same-space abduced/verified :NOUNs (e.g. :SELF length/coordinate predictors on ROOT)
       (when same-sp
-        (dolist (m (bb-nouns bb))
-          (when (and (eq :l1-term (pmsg-subkind m))
+        (dolist (m nouns)
+          (when (and (member (pmsg-subkind m) '(:l1-term :verified) :test #'eq)
                      (eq (pmsg-space m) (problem-space p))
-                     (equal (term-type (pmsg-term m)) (problem-type p))
                      (< t-cnt 4))
             (let* ((tm (pmsg-term m))
                    (col (bb-pull-term-col-to-problem m p eff-root nil nil)))
               (when (and col (= (length col) bn) (values-only-p col)
-                         (not (lookup bank col (term-type tm)))
-                         (not (find tm (bank-late-leaves bank) :key #'second :test #'eq)))
-                (push (list (pmsg-bits m) tm col nil) (bank-late-leaves bank))
+                         (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col nil))
                 (incf t-cnt) (incf added))))))
       ;; 4. Closed scalar root coordinates (:L1-TERM) pulled back onto exploded spaces via REINDEX
       (when rmap
-        (dolist (m (bb-nouns bb))
+        (dolist (m nouns)
           (when (and (eq :l1-term (pmsg-subkind m)) (< t-cnt 4))
             (let ((tm (pmsg-term m)))
               (multiple-value-bind (col rcol)
                   (bb-pull-term-col-to-problem m p eff-root rmap rleaves)
                 (when (and col (= (length col) bn) (values-only-p col) (non-constant-col-p col)
-                           (not (lookup bank col (term-type tm)))
-                           (not (find tm (bank-late-leaves bank) :key #'second :test #'eq)))
-                  (push (list (pmsg-bits m) tm col (and bmap (eq bbase eff-root) rcol))
-                        (bank-late-leaves bank))
-                  (incf t-cnt) (incf added))))))))
+                           (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col
+                                                     (and bmap (eq bbase eff-root) rcol)))
+                  (incf t-cnt) (incf added)))))))
+      ;; 5. Group-invariant parent :L1-TERM coordinates pulled onto quotient PROJECTED-PROBLEM
+      (when (and same-sp (problem-proj-map p) (problem-parent p))
+        (dolist (m nouns)
+          (when (and (eq :l1-term (pmsg-subkind m))
+                     (eq (pmsg-space m) (problem-space (problem-parent p)))
+                     (< t-cnt 4))
+            (let* ((tm (pmsg-term m))
+                   (col (bb-pull-term-col-to-problem m p eff-root nil nil)))
+              (when (and col (= (length col) bn) (values-only-p col) (non-constant-col-p col)
+                         (stage-or-enter-bank-leaf bank (pmsg-bits m) tm col nil))
+                (incf t-cnt) (incf added)))))))
     added))
 
 ;;; --- 2. :OBSERVABLE Messages (Dynamic Executable Words & Soft Deferral Stages) ---
@@ -452,8 +505,13 @@ relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
          (when (and (< (length cur) max-coboundary)
                     (not (member canon cur :test #'equalp)))
            (setf (gethash space (bb-conflicts bb)) (append cur (list canon)))
-           (bb-append-msg bb :conflict :coboundary :space space :map (car canon)
-                          :target (cdr canon) :outcome 2 :tags tags)))))))
+           (let ((msg (bb-append-msg bb :conflict :coboundary :space space :map (car canon)
+                                     :target (cdr canon) :outcome 2 :tags tags)))
+             (when *search*
+               (dolist (q (search-problems *search*))
+                 (when (eq space (problem-space q))
+                   (bb-sync-problem-conflicts! bb q))))
+             msg)))))))
 
 (defun bb-witness-rows (bb space)
   "Previously refuted CEGIS / CEGAR witness row indices on SPACE."
@@ -464,12 +522,28 @@ relational nogood (FORB = :ALL-EQUAL or value vector) onto BB for SPACE."
   (and bb space (gethash space (bb-conflicts bb))))
 
 (defun bb-sync-problem-conflicts! (bb p)
-  "Universal :CONFLICT receiver: synchronize coboundary conflicts on P's SPACE into (PROBLEM-FIBER P)."
+  "Universal :CONFLICT receiver: synchronize coboundary conflicts on P's SPACE into (PROBLEM-FIBER P),
+propagating relational domain cuts and checking learned 1-WL conflict motifs."
   (let ((fib (and bb p (problem-fiber p)))
-        (confs (and bb p (bb-space-conflicts bb (problem-space p)))))
+        (confs (and bb p (bb-space-conflicts bb (problem-space p))))
+        (added nil))
     (when (and fib confs (not (fiber-empty-p fib)))
       (dolist (c confs)
-        (pushnew c (fiber-conflicts fib) :test #'equalp)))
+        (unless (member c (fiber-conflicts fib) :test #'equalp)
+          (push c (fiber-conflicts fib))
+          (setf added t)))
+      (when added
+        (let ((ex-v (or (fiber-exact fib)
+                        (make-array (space-n (problem-space p)) :initial-element *none*)))
+              (cs-v (fiber-candidates fib)))
+          (unless (propagate-fiber-conflicts (fiber-conflicts fib) ex-v cs-v)
+            (setf (fiber-empty-p fib) t)))
+        (when (and (not (fiber-empty-p fib))
+                   (fiber-refuted-by-conflict-motif-p fib (and *search* (search-ledger *search*))))
+          (setf (fiber-empty-p fib) t))
+        (when (fiber-empty-p fib)
+          (mark-problem-reason p :empty-fiber)
+          (setf (problem-exhausted p) t))))
     fib))
 
 ;;; --- 5. :QUESTION Protocols (Experiments, CEGIS, Search Expansion, & Reentrant Messages-to-Self) ---
@@ -514,7 +588,7 @@ linking any child messages emitted during FN back to QMSG via *ACTIVE-QUESTION*.
 (defun bb-ask-experiment (bb subject space leaves &key (subkind :experiment) (fuel 10000)
                                                     (ledger nil ledger-p)
                                                     (charge-tag :experiment)
-                                                    (persist nil) tags)
+                                                    (persist nil) term tags)
   "Pose an interventional :EXPERIMENT question on BB, running metered RUN-EXPERIMENT and recording
 the resulting trial work and outcome on the question node."
   (let ((eff-ledger (if ledger-p ledger (and *search* (search-ledger *search*)))))
@@ -523,13 +597,13 @@ the resulting trial work and outcome on the question node."
      (lambda (qmsg)
        (multiple-value-bind (outs fks spents tot)
            (run-experiment subject space leaves :fuel fuel :ledger eff-ledger
-                           :charge-tag charge-tag :persist persist)
+                           :charge-tag charge-tag :persist persist :term term)
          (when qmsg
            (setf (pmsg-target qmsg) outs
                  (pmsg-spent qmsg) tot
                  (pmsg-outcome qmsg) (if (every #'status-p outs) 2 1)))
          (values outs fks spents tot qmsg)))
-     :space space :term (and (term-p subject) subject) :budget fuel :tags tags)))
+     :space space :term (or term (and (term-p subject) subject)) :budget fuel :tags tags)))
 
 (defun bb-ask-cegis (bb space cand target vcols ledger &key tags)
   "Pose a compositional :CEGIS verification question on SPACE:
@@ -600,6 +674,7 @@ while isolating *SEARCH*, *BLACKBOARD*, *RECORD*, memo tables, and KERNEL-LAST-L
                               (library '()) (vocabulary nil) (max-size *max-size*)
                               (use-evidence nil) (use-hora nil) (use-hof nil)
                               (use-guards nil) (use-erlangen nil)
+                              (use-object-spaces nil)
                               (cat-const-cost (and use-erlangen *categorical-const-cost*))
                               (check-rivals nil) (probes 0)
                               publish-as publish-space observable-term tags)
@@ -620,6 +695,7 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
             :grammar grammar :constants constants :library library :vocabulary vocabulary
             :max-size max-size :use-evidence use-evidence :use-hora use-hora
             :use-hof use-hof :use-guards use-guards :use-erlangen use-erlangen
+            :use-object-spaces use-object-spaces
             :cat-const-cost cat-const-cost)
          (when qmsg (setf (pmsg-outcome qmsg) (if prog 1 3)))
          (when (and bb prog)
@@ -743,37 +819,55 @@ so a stalled search can ask :SELF for the clean majority quotient law and repair
              (bb-near-charts bb))
        t))
 
+(defun bb-park-conserved-law! (bb p y left right &optional col)
+  "Park a non-invertible conserved equation LEFT(Y) = RIGHT(X) discovered by LAW-ROUTE onto BB
+at zero forward-bank drag; promoted to :NOUN + :OBSERVABLE only if search stalls."
+  (when (and bb p (< (length (bb-parked-laws bb)) 6)
+             (equal ( list y ) (term-variables left)))
+    (let ((obs-w (substitute-term left (list (cons y (var 'w (problem-type p)))))))
+      (unless (find-if (lambda (e) (and (eq p (first e)) (eq obs-w (second e))))
+                       (bb-parked-laws bb))
+        (push (list p obs-w right col) (bb-parked-laws bb))))))
+
+(defun bb-scan-one-problem-near-charts! (bb q ledger)
+  (let ((bank (problem-bank q))
+        (n (problem-n q))
+        (target (problem-target q)))
+    (when (and bank target (values-only-p target) (>= n 6) (hora-liftable-problem-p q))
+      (let* ((eligible (remove-if-not (lambda (c)
+                                        (and (<= 2 (cls-size c) 3)
+                                             (member (type-kind (cls-type c)) '(:int :gf))
+                                             (values-only-p (cls-col c))
+                                             (non-constant-col-p (cls-col c))))
+                                      (coerce (bank-all bank) 'list)))
+             (cands (subseq eligible 0 (min 24 (length eligible)))))
+        (dolist (c cands)
+          (let ((cols (list (cls-col c))))
+            (multiple-value-bind (groups count) (group-rows cols n)
+              (when ledger (charge ledger :dependency (* 2 n)))
+              (when (and (>= count 2) (<= (* 2 count) n))
+                (let ((share (nth-value 1 (dependency target cols n))))
+                  (when (and (< share 1) (>= share 1/2))
+                    (record-chart-conflicts q groups count n)
+                    (bb-record-near-chart! bb q (list c) groups count share)))))))))))
+
 (defun bb-scan-bank-near-charts! (bb root ledger)
-  "On stall or exhaustion, scan already-evaluated size-<=3 scalar classes in ROOT's bank for
-high-agreement compressing near-charts (covering binary/library charts skipped by *MAX-CHART-SIZE*=2)."
+  "On stall or exhaustion, scan already-evaluated size-<=3 scalar classes in ROOT and up to 2
+liftable exploded/fiber child banks for high-agreement compressing near-charts."
   (when (and bb root (not (member :why-chart-scan (bb-why-stages bb) :test #'eq)))
     (push :why-chart-scan (bb-why-stages bb))
-    (let ((bank (problem-bank root))
-          (n (problem-n root))
-          (target (problem-target root)))
-      (when (and bank target (values-only-p target) (>= n 6))
-        (let ((cands (subseq (remove-if-not (lambda (c)
-                                              (and (<= 2 (cls-size c) 3)
-                                                   (member (type-kind (cls-type c)) '(:int :gf))
-                                                   (values-only-p (cls-col c))
-                                                   (non-constant-col-p (cls-col c))))
-                                            (coerce (bank-all bank) 'list))
-                             0
-                             (min 24 (count-if (lambda (c)
-                                                 (and (<= 2 (cls-size c) 3)
-                                                      (member (type-kind (cls-type c)) '(:int :gf))
-                                                      (values-only-p (cls-col c))
-                                                      (non-constant-col-p (cls-col c))))
-                                               (bank-all bank))))))
-          (dolist (c cands)
-            (let ((cols (list (cls-col c))))
-              (multiple-value-bind (groups count) (group-rows cols n)
-                (when ledger (charge ledger :dependency (* 2 n)))
-                (when (and (>= count 2) (<= (* 2 count) n))
-                  (let ((share (nth-value 1 (dependency target cols n))))
-                    (when (and (< share 1) (>= share 1/2))
-                      (record-chart-conflicts root groups count n)
-                      (bb-record-near-chart! bb root (list c) groups count share))))))))))))
+    (bb-scan-one-problem-near-charts! bb root ledger)
+    (when *search*
+      (let ((scanned 0))
+        (dolist (q (search-problems *search*))
+          (when (>= scanned 2) (return))
+          (when (and (not (eq q root))
+                     (eq root (problem-root q))
+                     (>= (problem-n q) 6)
+                     (problem-bank q)
+                     (hora-liftable-problem-p q))
+            (incf scanned)
+            (bb-scan-one-problem-near-charts! bb q ledger)))))))
 
 (defun modal-group-output (vals)
   "Return (VALUES MODE-VAL MODE-COUNT) across non-status cells in VALS."
@@ -830,7 +924,7 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
                                :dataset (problem-dataset root) :rows qrows))
              (qprog (bb-ask-self bb qtask :budget budget :ledger eff-ledger
                                  :library *library* :max-size (min *max-size* 9)
-                                 :use-evidence nil :tags '(:why-near-chart))))
+                                 :use-evidence nil :tags '(:why :why-near-chart))))
         (when (and qprog (not (eq :const (term-kind qprog))))
           (let ((local-m1 (substitute-free qprog (mapcar #'cons zvars zterms)))
                 (rvars (loop for (tm) in (problem-leaves root)
@@ -871,29 +965,70 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
     (subseq (nreverse out) 0 (min 2 (length out)))))
 
 (defun bb-stage-live-observables-and-nouns! (bb root)
-  "Pull newly abduced :L1-TERM nouns into existing shared banks in-place (#x7) and attach wake when *USE-WAKE* & *LIBRARY* are active (#x4)."
+  "Pull newly abduced :L1-TERM / :L1-CONST nouns into existing shared banks in-place (entering
+small leaves immediately when <= BANK-DONE) and attach dynamic wake when *USE-WAKE* is active."
   (when (and bb *search*)
     (dolist (sh (search-banks *search*))
       (let ((bank (shared-bank sh))
             (p0 (or (first (shared-problems sh))
                     (find sh (search-problems *search*) :key #'problem-shared :test #'eq))))
         (when p0
-          (bb-pull-nouns-into-bank bb bank p0 :root root)
-          (when (and *use-wake* *library* (null *vocabulary*)
+          (bb-pull-nouns-into-bank bb bank p0 :root root :include-root-consts t)
+          (when (and *use-wake* (null *vocabulary*)
                      (bb-word-observables bb) (fboundp 'kw-attach-bank)
                      (null (kw-bank-state bank)))
             (let ((*blackboard* bb))
               (kw-attach-bank sh p0))))))))
 
+(defun bb-has-untried-parked-fiber-p (bb root)
+  (and bb root
+       (some (lambda (e)
+               (and (not (getf e :tried))
+                    (eq root (problem-root (getf e :parent)))))
+             (bb-parked-fibers bb))
+       t))
+
+(defun bb-has-pending-why-diagnostic-p (bb root frac budget)
+  (and bb root
+       (or (and (kernel-why-mechanism-enabled-p :near-chart-hora)
+                (or (bb-has-untried-near-chart-p bb root)
+                    (and *use-live-hora-repair* *use-hora-residuals*
+                         (>= frac 0.35d0)
+                         (not (member :why-chart-scan (bb-why-stages bb) :test #'eq)))))
+           (and (>= frac 0.25d0)
+                (bb-has-untried-parked-fiber-p bb root)
+                (kernel-why-mechanism-enabled-p :why-fiber-sep))
+           (and (>= frac 0.35d0)
+                (or (bb-parked-laws bb) (>= budget 400000))
+                (not (member :why-obs (bb-why-stages bb) :test #'eq))
+                (kernel-why-mechanism-enabled-p :why-obs)))))
+
+(defun bb-promote-parked-laws! (bb root ledger)
+  (let ((promoted nil))
+    (dolist (entry (shiftf (bb-parked-laws bb) '()) promoted)
+      (destructuring-bind (p obs-w right-x col) entry
+        (when (and (eq root (problem-root p)) (problem-target p) (values-only-p (problem-target p)))
+          (let ((ocol (or col
+                          (bb-ask-experiment bb obs-w (problem-space p)
+                                             (list (cons 'w (problem-target p)))
+                                             :fuel 4000 :ledger ledger :tags '(:why :parked-law)))))
+            (when (and ocol (values-only-p ocol))
+              (bb-publish-noun bb right-x :subkind :l1-term :space (problem-space p) :col ocol
+                               :tags '(:abduced-invariant :parked-law))
+              (bb-publish-observable bb obs-w :space (problem-space p) :type (problem-type p)
+                                     :target ocol :tags (list :predictor right-x :parked-law t))
+              (setf promoted :parked-law))))))))
+
 (defun bb-ask-why-stalled! (bb root &key (budget 40000) ledger)
-  "Deliberate stall-triggered diagnostic loop wired into ADVANCE-ANYTIME-PID:
-   1. If CHART-ROUTE recorded a high-share residual-corrupted near-chart, ask :SELF for the clean
-      quotient law g(Z) and publish M_1(X) = g(Z(X)) as a (:FRAME :HORA) stone for HORA-PID repair;
-   2. Otherwise, once per episode on cold/vocabulary-free stalled searches, probe non-constant target
-      observables w(Y) and abduce input predictors f(X) = w(Y) into live banks."
+  "Deliberate stall-triggered & Minton-accounted diagnostic loop wired into ADVANCE-ANYTIME-PID:
+   1. Near-chart Hora quotient abduction across ROOT and liftable exploded/fiber child banks;
+   2. Reentrant :SELF shape-separator abduction on dep < 1 parked quotient-fiber subproblems;
+   3. Zero-drag parked LAW-ROUTE homomorphism promotion + target-observable abduction pushed live."
   (unless (and bb root (plusp budget)) (return-from bb-ask-why-stalled! nil))
   (let ((eff-ledger (or ledger (and *search* (search-ledger *search*)))))
-    (when (and *use-live-hora-repair* *use-hora-residuals*)
+    ;; 1. Near-chart Hora quotient abduction
+    (when (and *use-live-hora-repair* *use-hora-residuals*
+               (kernel-why-mechanism-enabled-p :near-chart-hora))
       (unless (bb-has-untried-near-chart-p bb root)
         (bb-scan-bank-near-charts! bb root eff-ledger))
       (when (and (bb-has-untried-near-chart-p bb root) (>= budget 15000))
@@ -901,18 +1036,33 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
                       (and (bb-has-untried-near-chart-p bb root) (>= budget 30000)
                            (bb-abduce-near-chart-frame! bb root :budget (floor budget 2) :ledger eff-ledger)))))
           (when m1 (return-from bb-ask-why-stalled! :near-chart-hora)))))
-    (when (and *use-wake* (null *vocabulary*)
-               (not (member :why-obs (bb-why-stages bb) :test #'eq))
-               (>= budget 20000)
+    ;; 2. Parked dep < 1 quotient-fiber shape-separator abduction
+    (when (and (bb-has-untried-parked-fiber-p bb root)
+               (>= budget 15000)
+               (kernel-why-mechanism-enabled-p :why-fiber-sep))
+      (pushnew :why-fiber-sep (bb-why-stages bb) :test #'eq)
+      (let ((entry (find-if (lambda (e)
+                              (and (not (getf e :tried))
+                                   (eq root (problem-root (getf e :parent)))))
+                            (bb-parked-fibers bb))))
+        (when (and entry (fboundp 'reopen-parked-fiber-subproblem!)
+                   (reopen-parked-fiber-subproblem! bb entry :budget (min 25000 budget)
+                                                    :ledger eff-ledger))
+          (return-from bb-ask-why-stalled! :why-fiber-sep))))
+    ;; 3. Parked non-invertible homomorphism laws + target-observable abduction
+    (when (and (not (member :why-obs (bb-why-stages bb) :test #'eq))
+               (>= budget 15000)
+               (kernel-why-mechanism-enabled-p :why-obs)
                (problem-target root)
                (values-only-p (problem-target root)))
       (push :why-obs (bb-why-stages bb))
-      (let ((cands (bb-candidate-stall-observables root))
-            (found nil))
-        (dolist (obs cands)
-          (when (bb-abduce-target-observable!
-                 bb root obs :budget (min 12000 (floor budget (max 1 (length cands))))
-                 :ledger eff-ledger :require-non-constant t)
-            (setf found :observable)))
+      (let ((found (bb-promote-parked-laws! bb root eff-ledger)))
+        (when (>= budget 20000)
+          (let ((cands (bb-candidate-stall-observables root)))
+            (dolist (obs cands)
+              (when (bb-abduce-target-observable!
+                     bb root obs :budget (min 12000 (floor budget (max 1 (length cands))))
+                     :ledger eff-ledger :require-non-constant t)
+                (setf found :observable)))))
         (when found (bb-stage-live-observables-and-nouns! bb root))
         found))))

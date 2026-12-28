@@ -651,23 +651,23 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
              (dims (container-dims rank xin)))
         (unless dims (return-from eval-pure-point-bases nil))
         (let ((area (reduce #'* dims)))
-          (when (and (not fixed-bg-p) (> area 256))
+          (when (and (not fixed-bg-p) (> area 1024))
             (charge ledger :dependency area)
             (return-from eval-pure-point-bases nil))
-          (multiple-value-bind (pts w1) (run-compiled-term pts-fn (list xin) :fuel 250000)
+          (multiple-value-bind (pts w1) (run-compiled-term pts-fn (list xin) :fuel 600000)
             (charge ledger :dependency (max 1 w1))
             (when (status-p pts) (return-from eval-pure-point-bases nil))
             (let ((bg (if fixed-bg-p
                           fixed-bg
                           (multiple-value-bind (bv w2)
-                              (run-compiled-term bg-fn (list pts) :fuel 400000)
+                              (run-compiled-term bg-fn (list pts) :fuel 800000)
                             (charge ledger :dependency (max 1 w2))
                             (when (status-p bv) (return-from eval-pure-point-bases nil))
                             bv))))
               (multiple-value-bind (fg w3)
-                  (run-compiled-term fg-fn (list pts bg) :fuel 250000)
+                  (run-compiled-term fg-fn (list pts bg) :fuel 600000)
                 (charge ledger :dependency (max 1 w3))
-                (when (or (status-p fg) (> (length fg) 256))
+                (when (or (status-p fg) (> (length fg) 1024))
                   (return-from eval-pure-point-bases nil))
                 (push pts row-pts)
                 (push fg row-fg)
@@ -686,14 +686,14 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
              (q-fn (ensure-compiled-term-fn
                     (app 'quotient u-var (pure-incidence-rel-lam rank topo pt-tp))
                     '(%lupts)))
-             (max-pts (if include-bg 144 256))
+             (max-pts 1024)
              (src-pts (if include-bg row-pts row-fg))
              (row-fibs '()))
         (dolist (upts src-pts (values (nreverse row-fibs) row-bgs))
           (unless (<= 0 (length upts) max-pts)
             (return-from eval-pure-quotient-rows (values nil nil)))
           (multiple-value-bind (fibs w4)
-              (run-compiled-term q-fn (list upts) :fuel 500000)
+              (run-compiled-term q-fn (list upts) :fuel 900000)
             (charge ledger :dependency (max 1 w4))
             (when (status-p fibs)
               (return-from eval-pure-quotient-rows (values nil nil)))
@@ -915,6 +915,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
             counts row-fibs row-bgs (coerce (nreverse wanted) 'simple-vector) elem-tp))))
 
 (defun determinize-keep-lens (rank xcol target topo row-fibs row-bgs ledger fixed-bg-p fixed-bg)
+  (declare (ignore ledger))
   (let ((n (length xcol)) (counts (make-array (length xcol)))
         (wanted '()) (any-dropped nil))
     (loop for r below n for xin across xcol for yout across target
@@ -930,19 +931,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                    (loop for pt across f do (nd-write-cell painted (first pt) (second pt)))))
         (unless (and kept (cell= painted yout)) (return-from determinize-keep-lens nil))
         (when (< (length kept) (length fin))
-          (setf any-dropped t)
-          (when (<= (length fin) 96)
-            (let ((kvec (coerce (nreverse kept) 'simple-vector)))
-              (multiple-value-bind (sp-k i-k)
-                  (build-rank-fiber-space rank kvec :include-val t :include-pos t)
-                (multiple-value-bind (sp-in i-in)
-                    (build-rank-fiber-space rank fin :include-val t :include-pos t)
-                  (unless (eq :injective
-                              (getf (find-space-map sp-k sp-in i-k i-in '() '()
-                                                    :mode :injective :max-backtracks 128
-                                                    :ledger ledger)
-                                    :status))
-                    (return-from determinize-keep-lens nil)))))))
+          (setf any-dropped t))
         (setf (svref counts r) (length fin))
         (dolist (fl (nreverse flags)) (push fl wanted))))
     (when any-dropped
@@ -1105,7 +1094,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                       params)))
     (values (bb-ask-experiment (ensure-blackboard) (ensure-adaptive-term-fn tm params) fib-sp lvs
                                :fuel *cell-fuel* :ledger ledger :charge-tag :dependency :persist nil
-                               :tags '(:lens-feature)))))
+                               :term tm :tags '(:lens-feature)))))
 
 (defun extract-partner-summary-cols (rank pcol q-col)
   "Extract (VAL-COL LO_0 SPAN_0 HI_0 ... LO_{d-1} SPAN_{d-1} HI_{d-1}) from VM-evaluated partner column PCOL."
@@ -1302,34 +1291,51 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
           (when (fourth (cdr fv-entry))
             (pushnew (cons (car fv-entry) :cat) (problem-guards sub) :test #'equal)))
         (let* ((bank (let ((*use-wake* nil)) (ensure-bank sub)))
-               (seeds (remove-duplicates
-                       (append '(2 3 -1)
-                               (if (and (eq lens-kind :paint) (eq :int ret-tp))
-                                   (coerce wanted 'list)
-                                   '()))
-                       :test #'=)))
+               (fsubst-box (list fsubst))
+               (esort (and cat-p (root-erlangen-sort (problem-root p))))
+               (cat-cost (or (and *categorical-const-cost* (second *categorical-const-cost*))
+                             (and esort (getf esort :cat-cost))
+                             1.5d0))
+               (base-seeds '(2 3 -1))
+               (paint-seeds (if (and (eq lens-kind :paint) (eq :int ret-tp))
+                                (remove-duplicates (coerce wanted 'list) :test #'=)
+                                '())))
           (setf (problem-leaves sub) all-leaves
                 (bank-leaves bank) (mapcar (lambda (lf) (cons (term-head (car lf)) (cdr lf))) all-leaves))
-          (dolist (cval seeds)
+          (dolist (cval base-seeds)
+            (when (and (integerp cval) (<= -32 cval 32) (not (<= 0 cval 1)))
+              (let ((ctm (const cval :int)))
+                (stage-or-enter-bank-leaf bank (term-size ctm) ctm (constant-column fib-sp cval)
+                                          (and (bank-base-n bank)
+                                               (make-array (bank-base-n bank) :initial-element cval))
+                                          nil))))
+          (dolist (cval paint-seeds)
             (when (and (integerp cval) (<= -32 cval 32) (not (<= 0 cval 1))
-                       (not (bank-has-const-col-p bank :int cval))
-                       (not (find-if (lambda (lt) (and (eq :const (term-kind (second lt)))
-                                                       (eql cval (term-head (second lt)))))
-                                     (bank-late-leaves bank))))
-              (if (eq :unset (bank-operators bank))
-                  (add-constant bank cval :int)
-                  (let ((ctm (const cval :int)))
-                    (push (list (max (+ (bank-done bank) 0.25d0) (float (term-size ctm) 1d0))
-                                ctm (constant-column fib-sp cval)
-                                (and (bank-base-n bank)
-                                     (make-array (bank-base-n bank) :initial-element cval)))
-                          (bank-late-leaves bank))))))
+                       (not (member cval base-seeds :test #'=)))
+              (let ((ctm (const cval :int))
+                    (bcol (and (bank-base-n bank)
+                               (make-array (bank-base-n bank) :initial-element cval))))
+                (stage-or-enter-bank-leaf bank (if cat-p cat-cost (term-size ctm))
+                                          ctm (constant-column fib-sp cval) bcol cat-p))))
           (loop for fv in fvars for entry in pool
                 when (and (> (first entry) 1d0)
                           (not (member fv use-tier1 :key #'car :test #'eq)))
-                  do (push (list (first entry) fv (third entry) nil (fourth entry))
-                           (bank-late-leaves bank))))
-        (values sub q-var qtab-var bg-var fsubst)))))
+                  do (stage-or-enter-bank-leaf bank (first entry) fv (third entry) nil (fourth entry)))
+          (let* ((lcols (mapcar #'cdr all-leaves))
+                 (dep (nth-value 1 (dependency wanted lcols m))))
+            (charge ledger :dependency (* m (1+ (length lcols))))
+            (when (< dep 1)
+              (publish-fiber-invariant-conflicts! fib-sp lcols wanted m)
+              (let ((bb (ensure-blackboard p)))
+                (when bb
+                  (push (list :parent p :sub sub :lens-kind lens-kind :rank rank :spec-pair spec-pair
+                              :xvar xvar :q-var q-var :q-col q-col :qtab-var qtab-var :qtab-col qtab-col
+                              :bg-var bg-var :bg-col bg-col :vcols vcols :wanted wanted :ret-tp ret-tp
+                              :fsubst-box fsubst-box :dep dep :tried nil)
+                        (bb-parked-fibers bb))))
+              (mark-problem-reason sub :empty-fiber)
+              (setf (problem-exhausted sub) t)))
+          (values sub q-var qtab-var bg-var fsubst-box))))))
 
 (defun expand-fiber-body (sub-sol fsubst &optional rank q-var qtab-var)
   (let ((raw (reduce (lambda (pair body) (let-bind-if-reused (car pair) (cdr pair) body))
@@ -1510,7 +1516,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
              (out (bb-ask-experiment (ensure-blackboard p) fn (problem-space p) lvs
                                      :fuel *cell-fuel* :ledger (search-ledger *search*)
                                      :charge-tag :dependency :persist nil
-                                     :tags '(:lens-template))))
+                                     :term tpl-eval :tags '(:lens-template))))
         (when (and out (values-only-p out) (col= out target))
           (if (eq xin-v xvar)
               tpl-eval
@@ -1662,13 +1668,17 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
 
 (defun make-standard-lens-pick (p spec xvar)
   (destructuring-bind (lens-kind rank spec-pair counts row-fibs row-bgs wanted ret-tp) spec
-    (multiple-value-bind (sub q-var qtab-var bg-var fsubst)
+    (multiple-value-bind (sub q-var qtab-var bg-var fsubst-box)
         (make-lexical-fiber-subproblem p lens-kind rank spec-pair counts row-fibs row-bgs wanted ret-tp xvar)
+      (setf (problem-lifter sub)
+            (lambda (tm)
+              (reconstruct-lens-program p lens-kind rank spec-pair xvar q-var qtab-var bg-var
+                                        (car fsubst-box) (list tm))))
       (list :mode (car spec-pair) :sub sub :pre-step nil
             :advance (lambda (sol)
                        (values nil (reconstruct-lens-program
                                     p lens-kind rank spec-pair xvar q-var qtab-var bg-var
-                                    fsubst (list sol))))))))
+                                    (car fsubst-box) (list sol))))))))
 
 (defun make-chart-patch-pick (p spec xvar &optional xcol)
   (destructuring-bind (lens-kind rank spec-pair counts row-fibs row-bgs wanted elem-tp stars) spec
@@ -1685,6 +1695,10 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                               p rank spec-pair xvar q-var qtab-var bg-var (true) nil nil tile-expr))
               (multiple-value-bind (pix-sub pix-vars)
                   (make-chart-patch-pixel-subproblem p rank spec-pair stars xvar xcol)
+                (setf (problem-lifter pix-sub)
+                      (lambda (psol)
+                        (reconstruct-chart-patch-program p rank spec-pair xvar q-var qtab-var bg-var
+                                                         (true) pix-vars psol)))
                 (list :mode (car spec-pair) :sub pix-sub
                       :pre-step (and (= rank 2)
                                      (lambda (bud) (try-2d-chart-patch-pullbacks pix-sub xvar pix-vars bud)))
@@ -1692,23 +1706,28 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                  (values nil (reconstruct-chart-patch-program
                                               p rank spec-pair xvar q-var qtab-var bg-var
                                               (true) pix-vars psol))))))
-          (multiple-value-bind (pred-sub pq-var pqtab-var pbg-var fsubst)
+          (multiple-value-bind (pred-sub pq-var pqtab-var pbg-var fsubst-box)
               (make-lexical-fiber-subproblem p :patch rank spec-pair counts row-fibs row-bgs wanted :bool xvar)
             (let ((pred-body nil) (pix-vars nil))
               (list :mode (car spec-pair) :sub pred-sub :pre-step nil :has-tile (not (null tile-expr))
                     :advance
                     (lambda (sol)
                       (cond ((and (null pred-body) tile-expr)
-                             (let ((pb (expand-fiber-body sol fsubst rank pq-var pqtab-var))
+                             (let ((pb (expand-fiber-body sol (car fsubst-box) rank pq-var pqtab-var))
                                    (te (substitute-term tile-expr (list (cons q-var pq-var)
                                                                         (cons qtab-var pqtab-var)))))
                                (values nil (reconstruct-chart-patch-program
                                             p rank spec-pair xvar pq-var pqtab-var pbg-var pb nil nil te))))
                             ((null pred-body)
-                             (setf pred-body (expand-fiber-body sol fsubst rank pq-var pqtab-var))
+                             (setf pred-body (expand-fiber-body sol (car fsubst-box) rank pq-var pqtab-var))
                              (multiple-value-bind (psub pvars)
                                  (make-chart-patch-pixel-subproblem p rank spec-pair stars xvar xcol)
-                               (setf pix-vars pvars)
+                               (setf pix-vars pvars
+                                     (problem-lifter psub)
+                                     (lambda (psol)
+                                       (reconstruct-chart-patch-program
+                                        p rank spec-pair xvar pq-var pqtab-var pbg-var
+                                        pred-body pvars psol)))
                                (values psub nil
                                        (and (= rank 2)
                                             (lambda (bud)
@@ -1730,13 +1749,24 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
            (axis-terms (make-array rank :initial-element z0)))
       (labels ((open-axis (rem)
                  (let ((axis (first rem)))
-                   (multiple-value-bind (sub qv qtv bgv fsubst)
+                   (multiple-value-bind (sub qv qtv bgv fsubst-box)
                        (make-lexical-fiber-subproblem p :shift rank spec-pair counts
                                                       row-fibs row-bgs (nth axis w-axes) :int xvar)
+                     (when (null (rest rem))
+                       (setf (problem-lifter sub)
+                             (lambda (tm)
+                               (let ((tmp (copy-seq axis-terms))
+                                     (exp (substitute-term
+                                           (expand-fiber-body tm (car fsubst-box) rank qv qtv)
+                                           (list (cons qv canon-q) (cons qtv canon-qt) (cons bgv canon-bg)))))
+                                 (setf (svref tmp axis) exp)
+                                 (reconstruct-lens-program
+                                  p :shift rank spec-pair xvar canon-q canon-qt canon-bg nil
+                                  (coerce tmp 'list))))))
                      (values sub
                              (lambda (sol)
                                (let ((exp (substitute-term
-                                           (expand-fiber-body sol fsubst rank qv qtv)
+                                           (expand-fiber-body sol (car fsubst-box) rank qv qtv)
                                            (list (cons qv canon-q) (cons qtv canon-qt) (cons bgv canon-bg)))))
                                  (setf (svref axis-terms axis) exp)
                                  (if (rest rem)
@@ -1824,7 +1854,7 @@ when P stands under an unnested TABULATE / outer container explosion."
   (and (gethash 'slice (kernel-opdefs *kernel*))
        (gethash 'set_at (kernel-opdefs *kernel*))
        (<= (problem-tree-depth p) 2)
-       (<= 2 (problem-n p) 16)
+       (<= 2 (problem-n p) 32)
        (not (has-lens-ancestor-p p))
        (multiple-value-bind (rank elem-tp) (container-rank-and-elem (problem-type p))
          (when (and rank elem-tp
@@ -1991,41 +2021,124 @@ when P stands under an unnested TABULATE / outer container explosion."
                    (or (problem-solution s) (closed-p s))))
                active)))
 
+(defun reopen-parked-fiber-subproblem! (bb entry &key (budget 25000) ledger)
+  "Stall-triggered Tier II shape-separator abduction on a dep < 1 parked fiber subproblem:
+pose a bounded :SELF synthesis task over %Q_CUR on colliding witness fibers, and when a separating
+coordinate G(%Q_CUR) strictly increases dependency, inject G into SUB and reopen its :OBJECT route."
+  (setf (getf entry :tried) t)
+  (let* ((p (getf entry :parent))
+         (sub (getf entry :sub))
+         (q-var (getf entry :q-var))
+         (q-col (getf entry :q-col))
+         (vcols (getf entry :vcols))
+         (wanted (getf entry :wanted))
+         (ret-tp (getf entry :ret-tp))
+         (fsubst-box (getf entry :fsubst-box))
+         (old-dep (getf entry :dep 0))
+         (fib-sp (problem-space sub))
+         (m (space-n fib-sp))
+         (lcols (mapcar #'cdr (problem-leaves sub))))
+    (unless (and p sub (not (problem-solution p)) (>= m 2) (plusp budget))
+      (return-from reopen-parked-fiber-subproblem! nil))
+    (multiple-value-bind (groups count) (group-rows lcols m)
+      (let ((rep (make-array count :initial-element nil))
+            (widxs '())
+            (pos-val nil))
+        (dotimes (r m)
+          (let* ((g (svref groups r))
+                 (r0 (svref rep g)))
+            (cond ((null r0) (setf (svref rep g) r))
+                  ((not (cell= (svref wanted r0) (svref wanted r)))
+                   (pushnew r0 widxs :test #'=)
+                   (pushnew r widxs :test #'=)
+                   (unless pos-val (setf pos-val (svref wanted r0)))))))
+        (unless (and widxs pos-val) (return-from reopen-parked-fiber-subproblem! nil))
+        (loop for r below m while (< (length widxs) 16)
+              do (pushnew r widxs :test #'=))
+        (setf widxs (sort widxs #'<))
+        (let* ((use-direct (and (eq :bool ret-tp) (<= (length widxs) 16)))
+               (trows (loop for r in widxs
+                            collect (cons (list (svref q-col r))
+                                          (if use-direct
+                                              (svref wanted r)
+                                              (cell= (svref wanted r) pos-val)))))
+               (g-ops (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*)))
+                                     '(length at left right + - * mod = < both either not_b
+                                       count_where filter map fold arg_min_or)))
+               (stask (make-task :name 'why_fiber_sep
+                                 :params (list q-var)
+                                 :returns :bool
+                                 :rows trows))
+               (sep-prog (bb-ask-self bb stask :budget (min 22000 budget) :ledger ledger
+                                      :grammar g-ops :library *library*
+                                      :max-size 8 :use-evidence nil
+                                      :tags '(:why :why-fiber-sep))))
+          (when sep-prog
+            (let* ((scol (eval-fiber-env-col sep-prog fib-sp vcols ledger))
+                   (new-dep (and scol (values-only-p scol)
+                                 (nth-value 1 (dependency wanted (cons scol lcols) m)))))
+              (when (and new-dep (> new-dep old-dep))
+                (let* ((fidx (length (car fsubst-box)))
+                       (fv (var (intern (format nil "%LF~d" fidx) '#:lisploop2) :bool))
+                       (bank (ensure-bank sub))
+                       (oroute (find :object (problem-routes p) :key #'route-name)))
+                  (setf (car fsubst-box) (append (car fsubst-box) (list (cons fv sep-prog)))
+                        (problem-leaves sub) (append (problem-leaves sub) (list (cons fv scol)))
+                        (bank-leaves bank) (append (bank-leaves bank) (list (cons (term-head fv) scol))))
+                  (stage-or-enter-bank-leaf bank 2d0 fv scol nil nil)
+                  (setf (problem-reason sub) nil
+                        (problem-exhausted sub) nil
+                        (problem-undetermined sub) nil
+                        (problem-exhausted p) nil)
+                  (when oroute (setf (route-status oroute) :open))
+                  sep-prog)))))))))
+
 (defun object-space-route (p)
   (let ((bank (ensure-bank p))
         (rank (or (container-rank-and-elem (problem-type p)) 2))
-        (checked nil) (active '()) (reserve '()) (n-alts 1))
-    (make-route
-     :name :object
-     :cost (lambda ()
-             (let ((ready-lvl (if (= rank 1) 3 1)))
-               (cond ((not (hof-bank-ready-p p bank ready-lvl))
-                      (max (if (= rank 1) 4000 0) (defer-behind-leaf-cost p (problem-n p))))
-                     ((not checked) (if (= rank 1) 4000 (* 12 (problem-n p))))
-                     (active (reduce #'min active :key (lambda (pk) (obj-pick-cost pk rank))))
-                     ((and reserve (null (problem-held p)))
-                      (reduce #'min reserve :key (lambda (pk) (obj-pick-cost pk rank))))
-                     (t most-positive-fixnum))))
-     :bound (lambda ()
-              (cond (active (reduce #'min active :key #'obj-pick-bound))
-                    ((not checked) 4)
-                    ((and reserve (null (problem-held p)))
-                     (reduce #'min reserve :key #'obj-pick-bound))
-                    (t most-positive-fixnum)))
-     :step (lambda (budget)
-             (block step
-               (unless (hof-bank-ready-p p bank (if (= rank 1) 3 1))
-                 (return-from step :working))
-               (unless checked
-                 (setf checked t)
-                 (let ((all (discover-quotient-lens-picks p (search-ledger *search*))))
-                   (setf n-alts (max 1 (length all))
-                         active (remove 3 all :key #'obj-pick-mode :test #'=)
-                         reserve (remove 3 all :key #'obj-pick-mode :test-not #'=))))
-               (when (and (null active) reserve (null (problem-held p)))
-                 (setf active (shiftf reserve '())))
-               (if active
-                   (setf active (step-one-lens-pick p rank active n-alts budget))
-                   (charge (search-ledger *search*) :dependency 1))
-               (if (and (active-p p) (or active (and reserve (null (problem-held p)))))
-                   :working :exhausted))))))
+        (checked nil) (active '()) (reserve '()) (parked '()) (n-alts 1))
+    (flet ((promote-reopened! ()
+             (when parked
+               (let ((reopened (remove-if (lambda (pk) (closed-p (obj-pick-sub pk))) parked)))
+                 (when reopened
+                   (setf parked (remove-if-not (lambda (pk) (closed-p (obj-pick-sub pk))) parked)
+                         active (append reopened active)))))))
+      (make-route
+       :name :object
+       :cost (lambda ()
+               (promote-reopened!)
+               (let ((ready-lvl (if (= rank 1) 3 1)))
+                 (cond ((not (hof-bank-ready-p p bank ready-lvl))
+                        (max (if (= rank 1) 4000 0) (defer-behind-leaf-cost p (problem-n p))))
+                       ((not checked) (if (= rank 1) 4000 (* 12 (problem-n p))))
+                       (active (reduce #'min active :key (lambda (pk) (obj-pick-cost pk rank))))
+                       ((and reserve (null (problem-held p)))
+                        (reduce #'min reserve :key (lambda (pk) (obj-pick-cost pk rank))))
+                       (t most-positive-fixnum))))
+       :bound (lambda ()
+                (promote-reopened!)
+                (cond (active (reduce #'min active :key #'obj-pick-bound))
+                      ((not checked) 4)
+                      ((and reserve (null (problem-held p)))
+                       (reduce #'min reserve :key #'obj-pick-bound))
+                      (t most-positive-fixnum)))
+       :step (lambda (budget)
+               (block step
+                 (unless (hof-bank-ready-p p bank (if (= rank 1) 3 1))
+                   (return-from step :working))
+                 (unless checked
+                   (setf checked t)
+                   (let* ((all (discover-quotient-lens-picks p (search-ledger *search*)))
+                          (open-all (remove-if (lambda (pk) (closed-p (obj-pick-sub pk))) all)))
+                     (setf n-alts (max 1 (length all))
+                           parked (remove-if-not (lambda (pk) (closed-p (obj-pick-sub pk))) all)
+                           active (remove 3 open-all :key #'obj-pick-mode :test #'=)
+                           reserve (remove 3 open-all :key #'obj-pick-mode :test-not #'=))))
+                 (promote-reopened!)
+                 (when (and (null active) reserve (null (problem-held p)))
+                   (setf active (shiftf reserve '())))
+                 (if active
+                     (setf active (step-one-lens-pick p rank active n-alts budget))
+                     (charge (search-ledger *search*) :dependency 1))
+                 (if (and (active-p p) (or active (and reserve (null (problem-held p)))))
+                     :working :exhausted)))))))

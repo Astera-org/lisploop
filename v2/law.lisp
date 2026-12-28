@@ -90,7 +90,12 @@ evaluated here: the caller checks the term that comes back against the rows."
   (let ((counts (kernel-law-counts *kernel*))
         (term (and (active-p p) (solve-for left y right solvers))))
     (incf (first counts))
-    (unless term (return-from propose-law-term nil))
+    (unless term
+      (when (and *blackboard* (active-p p) (null (problem-parent p))
+                 (member y (term-variables left) :test #'eq)
+                 (not (member y (term-variables right) :test #'eq)))
+        (bb-park-conserved-law! *blackboard* p y left right))
+      (return-from propose-law-term nil))
     (incf (second counts))
     (when (and (or (null (problem-held p)) (< (term-size term) (term-size (held-term p))))
                (satisfies-p p term))

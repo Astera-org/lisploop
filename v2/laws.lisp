@@ -1021,9 +1021,18 @@ across ALL roots in coincidence group DS-NAME, merging prior witness samples."
                       (all-vals (dedup-cell-list (append (if prior (coerce prior 'list) '()) (nreverse raw-vals))))
                       (entries (discover-type-conservation-laws tp all-vals ledger))
                       (cat-plist (discover-type-categorical-sort tp all-vals specs prior-cat ledger))
+                      (cat-tested-p (or (not (null prior-cat))
+                                        (>= (count-if (lambda (sp)
+                                                        (and (fifth sp)
+                                                             (null (term-holes (fifth sp)))
+                                                             (some (lambda (lf) (equal tp (term-type (car lf))))
+                                                                   (second sp))))
+                                                      specs)
+                                            3)))
                       (terms (dataset-law-terms (mapcar #'cdr entries))))
                  (record-instance :dataset-laws ds-name tp
                                   (append (list :tasks n-tasks :laws entries
+                                                :cat-tested cat-tested-p
                                                 :samples (and (or entries cat-plist)
                                                               (pick-spread-vec all-vals 32)))
                                           cat-plist)

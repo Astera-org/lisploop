@@ -1367,13 +1367,14 @@ target columns w(Y) restrict :TARGET NIL or multi-word aims before bank enumerat
             (or std-on
                 (some (lambda (m)
                         (and (equal (getf (pmsg-tags m) :input-type) (problem-type p))
-                             (or *library* (null (pmsg-target m))
+                             (or *library* *use-wake* (null (pmsg-target m))
                                  (not (problem-target p)))))
                       obs-msgs)))
-       (when (and (null *library*) (not std-on) (problem-target p)
+       (when (and (null *library*) (not *use-wake*) (not std-on) (problem-target p)
                   (every #'pmsg-target obs-msgs))
-         ;; On pure 1-cell primitive banks (*LIBRARY* = NIL) where target is already exact, #x4
-         ;; holds: keep abduced :NOUN predictors without paying wake DP overhead on 1-cell ops.
+         ;; When *USE-WAKE* is NIL on pure 1-cell primitive banks (*LIBRARY* = NIL), keep abduced
+         ;; :NOUN predictors without paying wake DP overhead on 1-cell ops; when *USE-WAKE* is T,
+         ;; compile the dynamic :OBSERVABLE vbundle on demand.
          (return-from bb-active-vbundle nil))
        (let* ((okey (list (mapcar #'pmsg-id obs-msgs) *grammar* *library*))
               (base-vb

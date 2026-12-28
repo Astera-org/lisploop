@@ -124,7 +124,15 @@ NIL = pure Tier-0 EV interpreter (theta = infinity); :EAGER = eager SBCL COMPILE
   (compiled-terms (make-hash-table :test 'equal))
   (fast-terms (make-hash-table :test 'equal))
   (fast-term-l1 (make-hash-table :test 'equal))
-  (jit-state (make-jit-state)))
+  (jit-state (make-jit-state))
+  ;; Per-mechanism Minton (saved - spent) utility accounting for stall-triggered WHY-PID expansions.
+  (why-utility (make-hash-table :test 'eq)))
+
+(defun kernel-why-mechanism-enabled-p (mech &optional (floor -500000))
+  (>= (gethash mech (kernel-why-utility *kernel*) 0) floor))
+
+(defun update-kernel-why-utility! (mech delta)
+  (incf (gethash mech (kernel-why-utility *kernel*) 0) delta))
 
 (defmethod print-object ((k kernel) stream)
   (print-unreadable-object (k stream :type t :identity t)
@@ -197,7 +205,7 @@ from FROM holds."
                              :prelude-hofs (mapcar #'fork-entry (kernel-prelude-hofs from))
                              :conflict-motifs (copy-list (kernel-conflict-motifs from))
                              :compiled-terms (copy-shareable-compiled-terms (kernel-compiled-terms from))
-                             :jit-state (make-jit-state :threshold (jit-threshold (kernel-jit-state from))
-                                                        :base-threshold (jit-base-threshold (kernel-jit-state from))))))
+                             :jit-state (make-jit-state)
+                             :why-utility (copy-table (kernel-why-utility from)))))
     (when *reintern-kernel-hook* (funcall *reintern-kernel-hook* fresh))
     fresh))

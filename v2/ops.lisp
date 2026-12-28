@@ -386,10 +386,17 @@ length, so a search that makes no such product costs what it did."
 
 ;;; (quotient xs rel): equivalence classes of XS under the reflexive-transitive closure (0-th
 ;;; homology H_0) of symmetric binary relation REL, preserving index order within and across classes.
+(defvar *quotient-fast-fn* nil
+  "Optional O(N) spatial/key-bucketed candidate accelerator installed by eval.lisp; preserves exact
+APPLY-FN verification, index ordering, and Tier-0/1/2 cell-exact metering.")
+
 (defun eval-quotient-op (xs rel)
   (let ((n (length xs)))
     (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-quotient-op *fuel-out*))
     (when (zerop n) (return-from eval-quotient-op #()))
+    (when (and *quotient-fast-fn* (>= n 16))
+      (multiple-value-bind (fast-res handled-p) (funcall *quotient-fast-fn* xs rel n)
+        (when handled-p (return-from eval-quotient-op fast-res))))
     (let ((parent (make-array n :element-type 'fixnum)))
       (dotimes (i n) (setf (aref parent i) i))
       (labels ((uf-find (x)

@@ -69,6 +69,9 @@ and STEPS, after which the record no longer holds a problem or its banks."
   ;; (:CUTOFF / exhausted) roots so inter-pass reflection and scope-guard learning harvest partial
   ;; stepping stones instead of discarding 100% of search work (IRAE.md §12.1 #3, §12.2 #1).
   (stepping (make-hash-table :test 'eql))
+  ;; Per-root settled propagator blackboard telemetry (:SPACE, :COLS, :WOKEN-OPS, :WHY-STAGES)
+  ;; persisted across episodes for Minton (saved - spent) utility accounting.
+  (messages (make-hash-table :test 'eql))
   (work 0))
 
 (defun record-problem (p) (push p (record-live *record*)))
@@ -269,6 +272,21 @@ identity leaf M_1 = X_i when appropriate (docs/plan_v2c.md §§2.7-2.8, 6.3; IRA
         (%make-problem :space (problem-space p) :leaves (problem-leaves p)
                        :type (problem-type p) :target (problem-target p)
                        :dataset (problem-dataset p)))
+  (let ((bb (ensure-blackboard p)))
+    (when bb
+      (multiple-value-bind (msp mcols) (blackboard-space bb)
+        (let ((wspent (loop for i below (length (bb-log bb))
+                            for m = (aref (bb-log bb) i)
+                            when (and (eq :question (pmsg-kind m))
+                                      (member :why (pmsg-tags m) :test #'eq))
+                              sum (pmsg-spent m))))
+          (setf (gethash (problem-row p) (record-messages record))
+                (list :count (space-n msp)
+                      :space msp :cols mcols
+                      :woken-ops (copy-list (bb-woken-lib-ops bb))
+                      :wake-spent (bb-lib-wake-spent bb)
+                      :why-stages (copy-list (bb-why-stages bb))
+                      :why-spent wspent))))))
   (when (null (problem-solution p))
     (let* ((hora (harvest-root-hora-stone p live record))
            (coords (harvest-root-coord-stones p))

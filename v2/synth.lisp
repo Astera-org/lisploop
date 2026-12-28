@@ -307,6 +307,8 @@ work either way.")
                             ; inputs, and the evaluator still needs their values. So has
                             ; every problem under it that has a wanted column of its own
   projected                 ; true for a problem that is already a projection
+  proj-map                  ; (GROUPS . FIRST-ROW) quotient morphism for PROJECTED-PROBLEM
+  lifter                    ; optional closure (LAMBDA (TM) -> PARENT-SPACE-TERM) for quotient/fiber subproblems
   alone                     ; true once the problem is solved on its projection alone (*USE-PROJECTION*)
   shared                    ; the bank of this problem's space and leaves, with those who share it
   routes
@@ -953,6 +955,7 @@ scope guard sleeps on ROOT (docs/multilevel_library_audit.md §3.2; docs/v2_kern
   (let* ((bb (ensure-blackboard root))
          (e (and *use-scope-guards*
                  (not (bb-stage-woken-p bb :guarded-lib))
+                 (not (and bb (member name (bb-woken-lib-ops bb) :test #'eq)))
                  (gethash name (kernel-library-entries *kernel*)))))
     (when (and e (or (eq :l2 (entry-tier e))
                      (not (entry-admitted-on-root-p root name))))
@@ -1293,7 +1296,8 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
   (let* ((root (problem-root p))
          (bb (ensure-blackboard root))
          (esort (and (not (bb-stage-woken-p bb :cat-sort)) (root-erlangen-sort root)))
-         (ord (if *use-scope-order* (order-library-by-counts *library*) *library*))
+         (uniq-lib (remove-duplicates *library* :test #'eq :from-end t))
+         (ord (if *use-scope-order* (order-library-by-counts uniq-lib) uniq-lib))
          (kept (remove-if (lambda (nm) (forward-bank-omit-entry-p p nm)) ord))
          (asleep (remove-if-not (lambda (nm) (guard-sleeping-entry-p root nm)) kept))
          (lib (remove-if (lambda (nm) (member nm asleep :test #'eq)) kept))
@@ -1604,20 +1608,38 @@ the best description found without one."
           (when (and (not (cell= v (svref target r))) (or (status-p v) (> (incf diffs) max-ex)))
             (return (values nil (1+ r) *spent*))))))))
 
+(defun problem-link-liftable-p (cur)
+  (let ((par (problem-parent cur)))
+    (or (not (null (problem-lifter cur)))
+        (and (problem-projected cur) (not (null par)))
+        (let* ((c (problem-construct cur))
+               (holes (and c (term-holes c)))
+               (inner (and c (eq :app (term-kind c)) (first (term-args c)))))
+          (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur))
+               (or (not (eq inner (problem-hole cur)))
+                   (eq (problem-space cur) (problem-space par))))))))
+
 (defun lift-approx-to-root (p term)
-  "Lift an interior near-miss TERM upward through single-hole parent constructs to ROOT
-(docs/plan_v2c.md §§2.7, 6.3 Rules 1-2; IRAE.md §14.3 Defect 2)."
+  "Lift an interior near-miss TERM upward through single-hole parent constructs, quotient
+projections, or explicit fiber lifters to ROOT (docs/plan_v2c.md §§2.7, 6.3; IRAE.md §14.3)."
   (loop with cur = p and tm = term
         while (problem-parent cur) do
-          (let* ((c (problem-construct cur))
-                 (holes (and c (term-holes c)))
-                 (inner (and c (eq :app (term-kind c)) (first (term-args c)))))
-            (unless (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur))
-                         (or (not (eq inner (problem-hole cur)))
-                             (eq (problem-space cur) (problem-space (problem-parent cur)))))
-              (return nil))
-            (setf tm (substitute-term inner (list (cons (problem-hole cur) tm)))
-                  cur (problem-parent cur)))
+          (cond ((problem-lifter cur)
+                 (let ((lifted (funcall (problem-lifter cur) tm)))
+                   (unless (term-p lifted) (return nil))
+                   (setf tm lifted cur (problem-parent cur))))
+                ((problem-projected cur)
+                 (setf cur (problem-parent cur)))
+                (t
+                 (let* ((c (problem-construct cur))
+                        (holes (and c (term-holes c)))
+                        (inner (and c (eq :app (term-kind c)) (first (term-args c)))))
+                   (unless (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur))
+                                (or (not (eq inner (problem-hole cur)))
+                                    (eq (problem-space cur) (problem-space (problem-parent cur)))))
+                     (return nil))
+                   (setf tm (substitute-term inner (list (cons (problem-hole cur) tm)))
+                         cur (problem-parent cur)))))
         finally (return (values cur tm))))
 
 (defun identity-at-projection-p (p tm)
@@ -1649,12 +1671,7 @@ that lifts to an input leaf, preventing identity copies from poisoning PROBLEM-B
 (defun hora-liftable-problem-p (p)
   (loop for cur = p then (problem-parent cur)
         while (problem-parent cur)
-        for c = (problem-construct cur)
-        for holes = (and c (term-holes c))
-        for inner = (and c (eq :app (term-kind c)) (first (term-args c)))
-        always (and inner (= 1 (length holes)) (eq (first holes) (problem-hole cur))
-                    (or (not (eq inner (problem-hole cur)))
-                        (eq (problem-space cur) (problem-space (problem-parent cur)))))))
+        always (problem-link-liftable-p cur)))
 
 (defun record-hora-candidate (p class)
   "Track the lowest-MDL non-trivial in-bank Hora near-miss on P (up to tree-depth 2 for nested
@@ -1665,7 +1682,8 @@ SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved
              (>= (problem-n p) 3)
              (or (<= 3 (cls-size class) 18)
                  (and (<= 2 (cls-size class) 18)
-                      (some #'op-reflected-p (term-operators (cls-term class)))))
+                      (or (problem-lifter p)
+                          (some #'op-reflected-p (term-operators (cls-term class))))))
              (hora-liftable-problem-p p)
              (values-only-p (cls-col class)) (non-constant-col-p (cls-col class))
              (not (trivial-hora-candidate-p p class)))
@@ -4033,35 +4051,57 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                       (problem-domain-laws-p root entry)
                       (problem-same-dataset-p root entry)))))))
 
-(defun wake-shared-sleeping-ops (shared &optional (wake-guards t) (wake-cat t))
-  (let ((woken (and wake-guards (shiftf (shared-sleeping-ops shared) '())))
-        (was-cat (and wake-cat (shiftf (shared-cat-defer shared) nil))))
-    (unless (or woken was-cat) (return-from wake-shared-sleeping-ops nil))
-    (let* ((bank (shared-bank shared)) (n0 (bank-size bank)) (d0 (bank-done bank))
-           (old-ops (copy-list (fix-operators bank)))
-           (old-skip (bank-skip-candidate bank)))
-      (when woken
-        (setf (bank-op-names bank) (append (bank-op-names bank) woken)
-              (bank-operators bank) :unset))
-      (setf (bank-done bank) 1d0
-            (bank-next bank) nil
-            (bank-cursor bank) nil
-            (bank-staged bank) nil
-            (bank-debt bank) 0
-            (bank-marks bank) nil
-            (bank-ranks bank) '()
-            (bank-waiting bank) 0
-            (bank-pass-starts bank) nil
-            (shared-costs shared) '()
-            (shared-pruned shared) nil
-            (shared-wake-cut shared) (list d0 n0 old-ops was-cat)
-            (bank-skip-op bank) nil
-            (bank-skip-candidate bank)
-            (lambda (op args)
-              (or (already-explored-before-wake-p shared op args)
-                  (and old-skip (funcall old-skip op args)))))
-      (kw-wake-sleeping-ops bank)
-      t)))
+(defun sleeping-op-wake-score (nm)
+  (let ((e (gethash nm (kernel-library-entries *kernel*))))
+    (if (null e)
+        0d0
+        (+ (float (entry-minton-utility e) 1d0)
+           (if (eq :l3 (entry-tier e)) 50000d0 0d0)
+           (* 1000d0 (float (or (entry-evidence e) 0d0) 1d0))))))
+
+(defun select-sleeping-ops-to-wake (asleep max-wake)
+  (if (or (null max-wake) (<= (length asleep) max-wake))
+      (values asleep '())
+      (let* ((ranked (stable-sort (copy-list asleep) #'> :key #'sleeping-op-wake-score))
+             (pick (subseq ranked 0 max-wake)))
+        (values (remove-if-not (lambda (nm) (member nm pick :test #'eq)) asleep)
+                (remove-if (lambda (nm) (member nm pick :test #'eq)) asleep)))))
+
+(defun wake-shared-sleeping-ops (shared &optional (wake-guards t) (wake-cat t) max-wake)
+  (multiple-value-bind (woken rem-asleep)
+      (if wake-guards
+          (select-sleeping-ops-to-wake (shared-sleeping-ops shared) max-wake)
+          (values '() (shared-sleeping-ops shared)))
+    (let ((was-cat (and wake-cat (shiftf (shared-cat-defer shared) nil))))
+      (when wake-guards (setf (shared-sleeping-ops shared) rem-asleep))
+      (unless (or woken was-cat) (return-from wake-shared-sleeping-ops nil))
+      (when (and woken *blackboard*)
+        (dolist (nm woken) (pushnew nm (bb-woken-lib-ops *blackboard*) :test #'eq)))
+      (let* ((bank (shared-bank shared)) (n0 (bank-size bank)) (d0 (bank-done bank))
+             (old-ops (copy-list (fix-operators bank)))
+             (old-skip (bank-skip-candidate bank)))
+        (when woken
+          (setf (bank-op-names bank) (append (bank-op-names bank) woken)
+                (bank-operators bank) :unset))
+        (setf (bank-done bank) 1d0
+              (bank-next bank) nil
+              (bank-cursor bank) nil
+              (bank-staged bank) nil
+              (bank-debt bank) 0
+              (bank-marks bank) nil
+              (bank-ranks bank) '()
+              (bank-waiting bank) 0
+              (bank-pass-starts bank) nil
+              (shared-costs shared) '()
+              (shared-pruned shared) nil
+              (shared-wake-cut shared) (list d0 n0 old-ops was-cat)
+              (bank-skip-op bank) nil
+              (bank-skip-candidate bank)
+              (lambda (op args)
+                (or (already-explored-before-wake-p shared op args)
+                    (and old-skip (funcall old-skip op args)))))
+        (kw-wake-sleeping-ops bank)
+        t))))
 
 (declaim (ftype function sample-route open-root-lifting-fit-p entry-admitted-on-root-p))
 
@@ -4097,10 +4137,10 @@ synthesized dataset-law compatibility, and coincidence fallback profile of ROOT 
                                 (not (entry-admitted-on-root-p root nm))))))
                  *library*))))
 
-(defun wake-reserve-in-place (root limit &key wake-cat wake-guards)
+(defun wake-reserve-in-place (root limit &key wake-cat wake-guards max-wake)
   "Wake deferred Erlangen cross-sort candidates (WAKE-CAT) and/or sleeping guard-deferred/:L2
-*LIBRARY* operators (WAKE-GUARDS) in-place on existing banks without advancing ROOT to cutoff,
-returning T when at least one reserve stage transitioned from asleep to awake (§5.3 #3, §14.7)."
+*LIBRARY* operators (WAKE-GUARDS, bounded to top MAX-WAKE by Minton utility when MAX-WAKE is set)
+in-place on existing banks without advancing ROOT to cutoff, returning T when woken (§5.3 #3)."
   (let* ((bb (ensure-blackboard root))
          (do-cat (and wake-cat
                       (not (bb-stage-woken-p bb :cat-sort))
@@ -4108,6 +4148,7 @@ returning T when at least one reserve stage transitioned from asleep to awake (�
                       (not (open-root-lifting-fit-p root))))
          (do-guards (and wake-guards
                          (has-sleeping-library-reserve-p root)
+                         (or (null max-wake) (not (bb-stage-woken-p bb :guarded-lib-top)))
                          (not (open-root-lifting-fit-p root))))
          (ledger (search-ledger *search*)))
     (when (and (null (problem-held root))
@@ -4115,12 +4156,20 @@ returning T when at least one reserve stage transitioned from asleep to awake (�
                (< (ledger-total ledger) limit)
                (or do-cat do-guards))
       (when do-cat (bb-wake-stage! bb :cat-sort))
-      (when do-guards (bb-wake-stage! bb :guarded-lib))
+      (when do-guards
+        (when (null (bb-lib-wake-spent bb))
+          (setf (bb-lib-wake-spent bb) (ledger-total ledger)))
+        (if max-wake
+            (bb-wake-stage! bb :guarded-lib-top)
+            (bb-wake-stage! bb :guarded-lib)))
       (let ((woken-shared '()))
         (dolist (sh (search-banks *search*))
-          (when (wake-shared-sleeping-ops sh do-guards do-cat)
+          (when (wake-shared-sleeping-ops sh do-guards do-cat max-wake)
             (setf (shared-goals sh) '() (shared-problems sh) '())
             (push sh woken-shared)))
+        (when (and do-guards max-wake
+                   (not (some #'shared-sleeping-ops (search-banks *search*))))
+          (bb-wake-stage! bb :guarded-lib))
         (dolist (q (search-problems *search*))
           (reopen-guarded-problem q woken-shared ledger limit)))
       t)))
@@ -4340,7 +4389,8 @@ only leaves. GROUPS gives the group of each row of P."
                   :hole (problem-hole p) :construct (problem-requirement p)
                   :target (reindex first-row (problem-target p))
                   :bound (pulled-leaves first-row (context-variables p))
-                  :projected t)))
+                  :projected t
+                  :proj-map (cons groups first-row))))
 
 (defun leaf-route-of (p) (find :leaf (problem-routes p) :key #'route-name))
 
@@ -6076,8 +6126,7 @@ Returns an s-expression template when no non-leaf free variables remain, or NIL.
                     collect (cons (memo-var-name k) (term-type lf))))
          (base (ignore-errors (parse-term sexp env expected-type))))
     (when (and base (equal (term-type base) expected-type) (term-in-scope-p base)
-               (subsetp (term-operators base)
-                        (append '(if tuple gather scatter quotient slice set_at) *grammar* *library*)))
+               (subsetp (term-operators base) (scope-names)))
       (let ((subst (loop for lf in leaf-terms for k from 0
                          collect (cons (memo-var k (term-type lf)) lf))))
         (substitute-free base subst)))))

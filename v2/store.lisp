@@ -425,6 +425,59 @@ or NIL immediately when canonical key palettes or class histograms diverge."
                   when (every (lambda (dc cc) (cell= (svref dc u) (svref cc v))) dom-init cod-init)
                     collect v)))))
 
+(defun filter-directed-cands-wl (nd nc cands dom-rels cod-rels mode ledger)
+  "1-WL relational degree and 1-step arc-consistency (AC-1) domain filter for :INJECTIVE and
+:HOMOMORPHISM space maps before backtracking DFS."
+  (when (null dom-rels) (return-from filter-directed-cands-wl cands))
+  (loop for (dsrc . ddst) in dom-rels
+        for (csrc . cdst) in cod-rels do
+          (let ((dout (make-array nd :initial-element '()))
+                (din  (make-array nd :initial-element 0))
+                (cout (make-array nc :initial-element nil))
+                (cout-deg (make-array nc :initial-element 0))
+                (cin-deg  (make-array nc :initial-element 0)))
+            (dotimes (v nc) (setf (svref cout v) (make-hash-table :test 'eql)))
+            (loop for u across dsrc for w across ddst do
+              (push w (svref dout u))
+              (incf (svref din w)))
+            (loop for u across csrc for w across cdst do
+              (incf (svref cout-deg u))
+              (incf (svref cin-deg w))
+              (setf (gethash w (svref cout u)) t))
+            (charge ledger :wl (+ (length dsrc) (length csrc) nd))
+            ;; 1. Degree lower-bound filter
+            (dotimes (u nd)
+              (let ((uo (length (svref dout u)))
+                    (ui (svref din u)))
+                (when (or (plusp uo) (plusp ui))
+                  (setf (svref cands u)
+                        (remove-if-not
+                         (lambda (v)
+                           (if (eq mode :injective)
+                               (and (<= uo (svref cout-deg v)) (<= ui (svref cin-deg v)))
+                               (and (or (zerop uo) (plusp (svref cout-deg v)))
+                                    (or (zerop ui) (plusp (svref cin-deg v))))))
+                         (svref cands u))))))
+            ;; 2. Two rounds of 1-WL / AC-1 neighbor candidate support
+            (dotimes (round 2)
+              (let ((changed nil))
+                (dotimes (u nd)
+                  (let ((nbrs (svref dout u)))
+                    (when (and nbrs (svref cands u))
+                      (let ((kept (remove-if-not
+                                   (lambda (v)
+                                     (let ((vtab (svref cout v)))
+                                       (every (lambda (w)
+                                                (some (lambda (vw) (gethash vw vtab))
+                                                      (svref cands w)))
+                                              nbrs)))
+                                   (svref cands u))))
+                        (unless (= (length kept) (length (svref cands u)))
+                          (setf (svref cands u) kept changed t))))))
+                (charge ledger :wl (* 2 nd))
+                (unless changed (return))))))
+  cands)
+
 (defun find-directed-space-map (dom-space cod-space dom-init cod-init dom-rels cod-rels
                                 mode max-backtracks ledger)
   (let ((nd (space-n dom-space)) (nc (space-n cod-space)))
@@ -436,7 +489,8 @@ or NIL immediately when canonical key palettes or class histograms diverge."
       (return-from find-directed-space-map (space-map-result :no-map nil)))
     (when (zerop nd)
       (return-from find-directed-space-map (space-map-result mode #())))
-    (let* ((cands (directed-node-cands nd nc dom-init cod-init))
+    (let* ((cands (filter-directed-cands-wl nd nc (directed-node-cands nd nc dom-init cod-init)
+                                            dom-rels cod-rels mode ledger))
            (order (sort (loop for u below nd collect u) #'<
                         :key (lambda (u) (length (svref cands u)))))
            (ctx (make-smap-ctx :nd nd :nc nc :dom-init dom-init :cod-init cod-init
@@ -632,6 +686,31 @@ more is kept aside and entered when the enumeration reaches its size."
               (t (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
                    (setf (cls-base c) bcol (cls-cat c) (and cat-p t))
                    (if (bank-on-new bank) (funcall (bank-on-new bank) c)))))))))
+
+(defun stage-or-enter-bank-leaf (bank bits term column &optional bcol cat-p)
+  "Stage TERM onto BANK before or during enumeration without stranding entries whose cost BITS is
+already <= BANK-DONE (entering such late arrivals immediately into BANK)."
+  (let* ((sz (max 1d0 (float bits 1d0)))
+         (tp (term-type term))
+         (old (lookup bank column tp)))
+    (cond (old
+           (when (and bcol (null (cls-base old))) (setf (cls-base old) bcol))
+           (unless cat-p (setf (cls-cat old) nil))
+           nil)
+          ((find term (bank-late-leaves bank) :key #'second :test #'eq)
+           nil)
+          ((and (eq :unset (bank-operators bank)) (= sz 1d0) (not cat-p))
+           (let ((c (add-leaf bank term column)))
+             (when (and bcol (null (cls-base c))) (setf (cls-base c) bcol))
+             t))
+          ((and (not (eq :unset (bank-operators bank))) (<= sz (bank-done bank)))
+           (let ((c (new-class bank column (col-hash column) tp sz term)))
+             (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (bank-next bank) nil)
+             (when (bank-on-new bank) (funcall (bank-on-new bank) c))
+             t))
+          (t
+           (push (list sz term column bcol (and cat-p t)) (bank-late-leaves bank))
+           t))))
 
 (defun fix-operators (bank)
   "The operators of BANK. They are fixed at the first enumeration, from the types of the leaves."
@@ -1163,17 +1242,19 @@ list of the values in the order of their numbers."
     (dotimes (r m rows)
       (setf (svref rows r) (coerce (mapcar (lambda (lc) (svref (cdr lc) r)) wleaves) 'simple-vector)))))
 
-(defun record-trial (target space leaves outcomes fault-kinds spent total-spent)
+(defun record-trial (target space leaves outcomes fault-kinds spent total-spent &optional explicit-term)
   (declare (ignore fault-kinds spent))
   (let* ((vec (kernel-trials *kernel*)) (id (length vec))
          (n (space-n space)) (wmap (select-trial-witness-map outcomes n 32))
          (prev (reindex wmap outcomes))
          (wleaves (loop for (nm . col) in leaves collect (cons nm (reindex wmap col))))
-         (tkey (etypecase target
-                 (op (list :op (op-name target) (op-args target)))
-                 (term (list :term (term->sexp target)))
-                 (fnval (list :fn (fnval-name target)))
-                 (function :oracle)))
+         (tkey (if (term-p explicit-term)
+                   (list :term (term->sexp explicit-term))
+                   (etypecase target
+                     (op (list :op (op-name target) (op-args target)))
+                     (term (list :term (term->sexp target)))
+                     (fnval (list :fn (fnval-name target)))
+                     (function :oracle))))
          (fcodes (map 'simple-vector
                       (lambda (c) (cond ((not (status-p c)) 0) ((fault-p c) 1) ((fuel-out-p c) 2) (t 3)))
                       prev)))
@@ -1225,7 +1306,7 @@ list of the values in the order of their numbers."
                             (error () (make-fault 'oracle args))))))
             (max 1 *spent*))))
 
-(defun run-experiment (target space leaves &key (fuel *cell-fuel*) ledger (charge-tag :experiment) (persist t))
+(defun run-experiment (target space leaves &key (fuel *cell-fuel*) ledger (charge-tag :experiment) (persist t) term)
   "Execute TARGET (an OP, TERM, FNVAL, or external oracle function) across SPACE under per-row
 sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) into :TRIALS."
   (let* ((n (space-n space)) (outs (make-array n)) (fks (make-array n)) (spents (make-array n)) (tot 0))
@@ -1234,7 +1315,7 @@ sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) i
         (incf tot w)
         (setf (svref outs r) val (svref fks r) (cell-fault-kind val) (svref spents r) w)))
     (if ledger (charge ledger charge-tag tot))
-    (let ((tid (if persist (record-trial target space leaves outs fks spents tot) *none*)))
+    (let ((tid (if persist (record-trial target space leaves outs fks spents tot term) *none*)))
       (values outs fks spents tot tid))))
 
 (defun record-instance (trait name sig data &key op terms (grade :tested) (trial-id *none*) scope-digest explicit-deps)

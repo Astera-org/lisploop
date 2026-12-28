@@ -182,9 +182,48 @@ signature (:SEQ ?A) -> (:SEQ ?A) rather than baking in outer container nesting (
         (values orig-types orig-ret)
         (values types ret))))
 
+(defun eta-reduce-term (tm)
+  "Collapse exact eta-wrappers (LAMBDA (U1 ... UK) (CALL F U1 ... UK)) -> F when U1..UK are not free in F."
+  (case (term-kind tm)
+    (:lam (let* ((bvars (term-head tm))
+                 (body (eta-reduce-term (term-body tm))))
+            (if (and (eq :app (term-kind body))
+                     (eq 'call (op-name (term-head body)))
+                     (let ((fn-tm (first (term-args body)))
+                           (cargs (rest (term-args body))))
+                       (and (= (length bvars) (length cargs))
+                            (every #'eq bvars cargs)
+                            (equal (term-type fn-tm) (term-type tm))
+                            (null (intersection bvars (term-variables fn-tm) :test #'eq)))))
+                (first (term-args body))
+                (lam bvars body))))
+    (:app (app-op (term-head tm) (mapcar #'eta-reduce-term (term-args tm))))
+    (t tm)))
+
+(defun inline-reflected-calls (tm &optional (depth 4))
+  (if (<= depth 0)
+      tm
+      (case (term-kind tm)
+        (:lam (lam (term-head tm) (inline-reflected-calls (term-body tm) depth)))
+        (:app (let* ((op (term-head tm))
+                     (args (mapcar (lambda (a) (inline-reflected-calls a depth)) (term-args tm)))
+                     (nm (op-name op))
+                     (sub-e (and (opdef-library (op-def op))
+                                 (gethash nm (kernel-library-entries *kernel*))))
+                     (sub-ast (and sub-e (eq :reflected (entry-note sub-e))
+                                   (library-entry-ast nm (mapcar #'term-type args)))))
+                (if (null sub-ast)
+                    (app-op op args)
+                    (inline-reflected-calls
+                     (substitute-free (canonical-term sub-ast 10)
+                                      (mapcar (lambda (sp a) (cons (var (first sp) (term-type a)) a))
+                                              (entry-params sub-e) args))
+                     (1- depth)))))
+        (t tm))))
+
 (defun entry-simp-key (program params types)
-  "Canonical (PRINCIPAL-SIG . SIMPNF-SEXP) key of PROGRAM after head-indexed P5 SIMP-NORMALIZE."
-  (let* ((norm (simp-normalize program))
+  "Canonical (PRINCIPAL-SIG . SIMPNF-SEXP) key of PROGRAM after eta-reduction and P5 SIMP-NORMALIZE."
+  (let* ((norm (eta-reduce-term (simp-normalize (eta-reduce-term program))))
          (pvars (mapcar #'var params types))
          (ret (term-type norm)))
     (when (and (every #'ground-type-p types) (ground-type-p ret))
@@ -194,16 +233,39 @@ signature (:SEQ ?A) -> (:SEQ ?A) rather than baking in outer container nesting (
            (canon (canonical-term (substitute-free norm subst) 0)))
       (values (cons (cons ret types) (term->sexp canon)) norm))))
 
+(defun entry-unfolded-simp-key (program params types)
+  "Canonical SIMPNF key after unfolding :REFLECTED library calls and eta-reducing HOF wrappers."
+  (entry-simp-key (inline-reflected-calls (eta-reduce-term program)) params types))
+
+(defun trivial-in-scope-op-alias-p (norm pvars entry)
+  (and (eq :app (term-kind norm))
+       (let ((def (op-def (term-head norm))))
+         (and (in-scope-p def)
+              (or (opdef-library def) (eq :hof (entry-origin entry)))
+              (equal (term-args norm) pvars)))))
+
 (defun simp-redundant-entry-p (entry)
-  "True when candidate ENTRY's body collapses under SIMP-NORMALIZE to a bare leaf or duplicates an
-already-admitted in-scope *LIBRARY* entry's SIMPNF (§6.2 P5, §6.4 #4)."
+  "True when candidate ENTRY's body collapses under SIMP-NORMALIZE / eta-unfolding to a bare leaf,
+a direct alias of an already-in-scope Stage-0 HOF or library operator, or duplicates an in-scope
+*LIBRARY* entry's SIMPNF (§6.2 P5, §6.4 #4)."
   (let ((prog (parse-entry-program entry t)))
     (when prog
-      (multiple-value-bind (skey norm)
-          (entry-simp-key prog (mapcar #'first (entry-params entry)) (mapcar #'second (entry-params entry)))
-        (or (member (term-kind norm) '(:var :const))
-            (let ((hit (gethash skey (kernel-simp-bodies *kernel*))))
-              (and hit (not (eq hit (entry-name entry))) (member hit *library* :test #'eq) t)))))))
+      (let* ((pnames (mapcar #'first (entry-params entry)))
+             (ptypes (mapcar #'second (entry-params entry)))
+             (pvars (mapcar #'var pnames ptypes)))
+        (multiple-value-bind (skey norm) (entry-simp-key prog pnames ptypes)
+          (or (member (term-kind norm) '(:var :const))
+              (trivial-in-scope-op-alias-p norm pvars entry)
+              (let ((hit (gethash skey (kernel-simp-bodies *kernel*))))
+                (and hit (not (eq hit (entry-name entry))) (member hit *library* :test #'eq) t))
+              (let ((unfolded (inline-reflected-calls (eta-reduce-term prog))))
+                (or (trivial-in-scope-op-alias-p unfolded pvars entry)
+                    (multiple-value-bind (ukey unorm) (entry-simp-key unfolded pnames ptypes)
+                      (or (member (term-kind unorm) '(:var :const))
+                          (trivial-in-scope-op-alias-p unorm pvars entry)
+                          (let ((uhit (gethash ukey (kernel-simp-bodies *kernel*))))
+                            (and uhit (not (eq uhit (entry-name entry)))
+                                 (member uhit *library* :test #'eq) t))))))))))))
 
 (defun define-entry (entry)
   "Enter ENTRY's function in *LIBRARY* with dual representation, P5 SIMPNF body normalization,
@@ -237,6 +299,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
             (entry-deps entry) (captured-library-names requires)
             (entry-definition entry) def
             (gethash (entry-simp-key program params types) (kernel-simp-bodies *kernel*)) (entry-name entry)
+            (gethash (entry-unfolded-simp-key program params types) (kernel-simp-bodies *kernel*)) (entry-name entry)
             (gethash (entry-name entry) (kernel-library-entries *kernel*)) entry
             *library* (append (remove (entry-name entry) *library*) (list (entry-name entry))))
       (entry-name entry))))
