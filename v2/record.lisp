@@ -150,6 +150,19 @@ structural IO relation flags are omitted (claim_c_audit.md section 9.5)."
                                  seqs (rest seqs) has-int))))
     (if has-target (logior base (vocab-signature-bits p target type (problem-n p) record)) base)))
 
+(defun problem-lifted-child-p (p)
+  "True when solved child P lifted into its solved parent's accepted answer via a first-class
+PROBLEM-LIFTER closure or quotient projection (route-agnostic lifting protocol)."
+  (let* ((par (problem-parent p))
+         (sol (problem-solution p))
+         (psol (and par (problem-solution par))))
+    (and sol psol
+         (or (and (problem-lifter p)
+                  (let ((lifted (ignore-errors (funcall (problem-lifter p) sol))))
+                    (and (term-p lifted) (eq lifted psol))))
+             (and (problem-projected p) (eq sol psol)))
+         t)))
+
 (defun problem-cells (p &optional (record *record*))
   "The row of the problem P: its cells, in the order of the columns of the problems, without the
 one that is computed from the steps."
@@ -168,7 +181,8 @@ one that is computed from the steps."
             (if record (intern-problem-path p record) 0)
             (problem-signature p record)
             (problem-reason-code p)
-            (problem-winner-code p))))
+            (problem-winner-code p)
+            (problem-lifted-child-p p))))
 
 (defun step-own-cells (step-problem step-spent parent-col)
   "For each step in :STEPS, its own cells: SPENT less the SPENT of direct child-problem steps
@@ -364,11 +378,15 @@ steps, its columns, and (as 5th/6th values) the :DATASETS space and coincidence 
              (classes (collect (cdr (first of-steps)) (space-n problems) (cdr (fifth of-steps)) :init 0 :fold #'+)))
         (multiple-value-bind (datasets dcol ds-names)
             (problem-dataset-column record (cdr (first of-problems)))
-          (values problems
-                  (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
-                          (subseq of-problems 6)
-                          (list (cons (var 'dataset (row-of datasets)) dcol)))
-                  steps
-                  (append of-steps (list (cons (var 'own :int) own)))
-                  datasets
-                  ds-names))))))
+          (let ((lifted-col (map 'simple-vector
+                                 (lambda (row) (and (> (length row) 13) (svref row 13) t))
+                                 (record-problems record))))
+            (values problems
+                    (append (subseq of-problems 0 6) (list (cons (var 'classes :int) classes))
+                            (subseq of-problems 6)
+                            (list (cons (var 'lifted :bool) lifted-col)
+                                  (cons (var 'dataset (row-of datasets)) dcol)))
+                    steps
+                    (append of-steps (list (cons (var 'own :int) own)))
+                    datasets
+                    ds-names)))))))

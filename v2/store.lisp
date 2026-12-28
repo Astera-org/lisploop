@@ -1326,9 +1326,25 @@ list of the values in the order of their numbers."
                             (error () (make-fault 'oracle args))))))
             (max 1 *spent*))))
 
+(declaim (special *blackboard*))
+
+(defvar *inside-bb-experiment* nil
+  "Reentrancy guard when BB-ASK-EXPERIMENT delegates down into RUN-EXPERIMENT.")
+
 (defun run-experiment (target space leaves &key (fuel *cell-fuel*) ledger (charge-tag :experiment) (persist t) term)
   "Execute TARGET (an OP, TERM, FNVAL, or external oracle function) across SPACE under per-row
-sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) into :TRIALS."
+sub-budget FUEL, charging LEDGER and persisting (OUTCOMES, FAULT-KINDS, SPENT) into :TRIALS.
+When an episode *BLACKBOARD* is active, automatically routes through BB-ASK-EXPERIMENT so
+in-episode self-experiments are causally linked and memoized on :MESSAGES."
+  (when (and (not *inside-bb-experiment*)
+             (boundp '*blackboard*) *blackboard*
+             (fboundp 'bb-ask-experiment))
+    (multiple-value-bind (outs fks spents tot qmsg tid)
+        (funcall 'bb-ask-experiment *blackboard* target space leaves
+                 :subkind :experiment :fuel fuel :ledger ledger
+                 :charge-tag charge-tag :persist persist :term term)
+      (declare (ignore qmsg))
+      (return-from run-experiment (values outs fks spents tot tid))))
   (let* ((n (space-n space)) (outs (make-array n)) (fks (make-array n)) (spents (make-array n)) (tot 0))
     (dotimes (r n)
       (multiple-value-bind (val w) (eval-experiment-row target leaves r fuel)

@@ -196,20 +196,21 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
                                (vector (if par (+ p-off par) *none*) *none*
                                        (app '= (hole hsym ftp) (wanted ftp))
                                        1 1 pspent 1 (app '= ftm (wanted ftp)) *none*
-                                       pid sig rsn (or win *none*))
+                                       pid sig rsn (or win *none*)
+                                       (and par t))
                                (record-problems rec))
                               (vector-push-extend
                                (vector (if par (+ p-off par) *none*) *none*
                                        (app '= (hole hsym ftp) (wanted ftp))
                                        1 1 pspent 2 *none* *none*
-                                       pid sig rsn *none*)
+                                       pid sig rsn *none* nil)
                                (record-problems rec))))
                         (let ((utp (if par :int root-tp)))
                           (vector-push-extend
                            (vector (if par (+ p-off par) *none*) *none*
                                    (app '= (hole hsym utp) (wanted utp))
                                    1 1 pspent (if (= rsn 4) 0 2) *none* *none*
-                                   pid sig rsn *none*)
+                                   pid sig rsn *none* nil)
                            (record-problems rec)))))))
               (dolist (srow (getf sum :steps))
                 (destructuring-bind (sp sr pr spent cls ended) srow

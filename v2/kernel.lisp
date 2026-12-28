@@ -126,19 +126,38 @@ NIL = pure Tier-0 EV interpreter (theta = infinity); :EAGER = eager SBCL COMPILE
   (fast-term-l1 (make-hash-table :test 'equal))
   (jit-state (make-jit-state))
   ;; Per-mechanism Minton (saved - spent) utility accounting for stall-triggered WHY-PID expansions.
-  (why-utility (make-hash-table :test 'eq)))
-
-(defun kernel-why-mechanism-enabled-p (mech &optional (floor -50000000))
-  (>= (gethash mech (kernel-why-utility *kernel*) 0) floor))
-
-(defun update-kernel-why-utility! (mech delta)
-  (incf (gethash mech (kernel-why-utility *kernel*) 0) delta))
+  (why-utility (make-hash-table :test 'eq))
+  ;; Self-synthesized executable :MESSAGES admission policy learned over RECORD-MESSAGES-SPACE.
+  (message-policy nil))
 
 (defmethod print-object ((k kernel) stream)
   (print-unreadable-object (k stream :type t :identity t)
     (format stream "ops=~d terms=~d" (kernel-op-count k) (kernel-term-count k))))
 
 (defvar *kernel* (%make-kernel) "The kernel in force.")
+
+(declaim (ftype function subkind-code problem-n))
+
+(defun kernel-message-policy-admits-p (mech &optional root budget)
+  "Evaluate the kernel's self-synthesized :MESSAGES policy on (SUBKIND, ROWS, BITS) before
+posing diagnostic mechanism MECH on ROOT; defaults to T when no policy is installed or on fault."
+  (let ((pol (kernel-message-policy *kernel*)))
+    (if (or (null pol) (null root))
+        t
+        (let* ((fn (getf pol :fn))
+               (sk (if (fboundp 'subkind-code) (subkind-code mech) 0))
+               (rows (if (fboundp 'problem-n) (problem-n root) 0))
+               (bits (round (* 100d0 (float (or budget 0) 1d0))))
+               (*spent* 0) (*fuel* 500))
+          (let ((ans (ignore-errors (funcall fn sk rows bits))))
+            (not (null ans)))))))
+
+(defun kernel-why-mechanism-enabled-p (mech &optional (floor -50000000) root budget)
+  (and (>= (gethash mech (kernel-why-utility *kernel*) 0) floor)
+       (kernel-message-policy-admits-p mech root budget)))
+
+(defun update-kernel-why-utility! (mech delta)
+  (incf (gethash mech (kernel-why-utility *kernel*) 0) delta))
 (defvar *vocabulary* nil "The vocabulary that a search may read, or nil.")
 (defvar *label-mode* nil)
 (defvar *use-wake* nil
@@ -206,6 +225,7 @@ from FROM holds."
                              :conflict-motifs (copy-list (kernel-conflict-motifs from))
                              :compiled-terms (copy-shareable-compiled-terms (kernel-compiled-terms from))
                              :jit-state (make-jit-state)
-                             :why-utility (copy-table (kernel-why-utility from)))))
+                             :why-utility (copy-table (kernel-why-utility from))
+                             :message-policy (copy-list (kernel-message-policy from)))))
     (when *reintern-kernel-hook* (funcall *reintern-kernel-hook* fresh))
     fresh))

@@ -72,14 +72,15 @@
 
 (defun on-answer-path (problems problem-columns)
   "Boolean vector over :PROBLEMS marking the problems whose accepted answer is a subterm of their
-root's accepted program, or a solved fiber/chart subproblem of an :OBJECT winner
-(claim_c_audit.md section 2, section 6 Step 0)."
+root's accepted program, lifted into their parent's answer via the generic LIFTED protocol, or a
+solved multi-stage fiber/chart subproblem of an :OBJECT winner (claim_c_audit.md §2, §6 Step 0)."
   (let* ((np (space-n problems))
          (parent (column-named 'parent problem-columns))
          (outcome (column-named 'outcome problem-columns))
          (req (column-named 'requirement problem-columns))
          (ans (column-named 'answer problem-columns))
          (winner (column-named 'winner problem-columns))
+         (lifted (cdr (assoc 'lifted problem-columns :key #'term-head :test #'eq)))
          (obj-code (route-number :object))
          (root-subs (make-array np :initial-element nil))
          (on (make-array np :initial-element nil)))
@@ -91,6 +92,7 @@ root's accepted program, or a solved fiber/chart subproblem of an :OBJECT winner
                (setf (svref on p) t (svref root-subs p) (collect-subterms fill)))
               ((and fill (svref on par)
                     (or (gethash fill (svref root-subs par))
+                        (and lifted (svref lifted p))
                         (and winner (eql (svref winner par) obj-code)
                              (lens-hole-requirement-p (svref req p)))))
                (setf (svref on p) t (svref root-subs p) (svref root-subs par))))))))
@@ -1311,18 +1313,95 @@ coincidence fallback never shortcuts within-dataset per-task guard learning (IRA
   (let ((pos (remove-if-not (lambda (r) (plusp (cdr r))) obs)))
     (and pos (every (lambda (r) (guard-feat (car r) sym)) pos))))
 
-(defun synthesize-guard-for-entry (entry obs meta-budget ledger &optional allow-sleep-p)
+(defun collect-exp-guard-probe-roots (entry labeled-roots)
+  "Resolve concrete (RP POS-P OP ACOLS) tuples matching ENTRY's dominant positive concrete signature."
+  (let ((resolved '()))
+    (dolist (item labeled-roots)
+      (let* ((rp (car item))
+             (pos-p (and (cdr item) t))
+             (n (and rp (problem-n rp))))
+        (when (and n (plusp n))
+          (multiple-value-bind (op acols) (resolve-entry-probe-call rp entry n)
+            (when (and op (<= 1 (op-arity op) 2))
+              (push (list rp pos-p op acols) resolved))))))
+    (let* ((pos-hit (find-if #'second resolved))
+           (atypes (and pos-hit (op-args (third pos-hit))))
+           (rtype (and pos-hit (op-res (third pos-hit)))))
+      (when (and atypes rtype)
+        (let ((same (remove-if-not (lambda (r)
+                                     (and (equal atypes (op-args (third r)))
+                                          (equal rtype (op-res (third r)))))
+                                   (nreverse resolved))))
+          (when (and (some #'second same) (some (complement #'second) same))
+            (values same atypes rtype)))))))
+
+(defun synthesize-experiment-guard (entry labeled-roots meta-budget ledger)
+  "Self-referential :SELF guard synthesis over DEFOP EXPERIMENT: when the 18 fixed Booleans
+cannot separate ENTRY's positive vs. negative roots, synthesize an executable behavioral probe
+(:EXP-GUARD ((OP_FN ...) (PROBE_X0 ...) (FUEL :INT)) BODY) that invokes (EXPERIMENT OP_FN ...)
+under metered sub-fuel and inspects its (OUTCOME (STATUS-CODE SPENT)) result (§4.1, §5.3)."
+  (when (or (not (<= 1 (length (entry-params entry)) 2))
+            (some (lambda (sp) (fn-type-p (second sp))) (entry-params entry))
+            (< meta-budget 8000))
+    (return-from synthesize-experiment-guard nil))
+  (multiple-value-bind (matched atypes rtype) (collect-exp-guard-probe-roots entry labeled-roots)
+    (unless matched (return-from synthesize-experiment-guard nil))
+    (let* ((op-ftype (fn-type atypes rtype))
+           (params (append (list (var 'op_fn op-ftype))
+                           (loop for tp in atypes for k from 0
+                                 collect (var (intern (format nil "PROBE_X~d" k) '#:lisploop2) tp))
+                           (list (var 'fuel :int))))
+           (rows '()))
+      (dolist (item matched)
+        (destructuring-bind (rp pos-p op acols) item
+          (let ((fnv (make-fnval (op-name op) (op-arity op) (op-fn op)))
+                (take (min 2 (problem-n rp))))
+            (dotimes (r take)
+              (let ((args (mapcar (lambda (c) (svref c r)) acols)))
+                (unless (some #'status-p args)
+                  (push (cons (append (list fnv) args (list 400)) pos-p) rows)))))))
+      (setf rows (nreverse rows))
+      (when (> (length rows) 12) (setf rows (subseq rows 0 12)))
+      (when (and (>= (length rows) 4)
+                 (some #'cdr rows) (some (complement #'cdr) rows))
+        (let* ((etask (make-task :name (intern (format nil "EXP_GUARD_~a" (entry-name entry)) '#:lisploop2)
+                                 :params params :returns :bool :rows rows))
+               (g-ops (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*)))
+                                     '(experiment left right = < length try both either not_b)))
+               (prog (bb-ask-self *blackboard* etask
+                                  :budget (min 35000 meta-budget) :ledger ledger :charge-kind :reflect
+                                  :grammar g-ops
+                                  :constants '((:int 0 1 2) (:bool nil t))
+                                  :library '() :vocabulary nil
+                                  :max-size 9 :use-evidence nil :use-hora nil
+                                  :use-hof nil :use-guards nil :inherit-parent nil
+                                  :tags '(:why :self-experiment))))
+          (when (and prog (member 'experiment (term-operators prog) :test #'eq))
+            (let* ((pspecs (mapcar (lambda (v) (list (term-head v) (term-type v))) params))
+                   (gsexp (list :exp-guard pspecs (term->sexp prog)))
+                   (gfn (compile-entry-guard-sexp gsexp)))
+              (when (and gfn
+                         (every (lambda (item)
+                                  (let ((*spent* 0) (*fuel* 10000))
+                                    (eq (second item)
+                                        (eval-exp-guard-on-root (first item) entry gsexp gfn))))
+                                matched))
+                gsexp))))))))
+
+(defun synthesize-guard-for-entry (entry obs meta-budget ledger &optional allow-sleep-p labeled-roots)
   "3-tier non-shortcutting guard synthesis on multiplicity-quotiented :PROBLEMS rows (IRAE.md §5.3 #3,
 §14.7; docs/v2_kernel_assessment_and_experiments.md §7.2):
    1. Try 16 per-task structural/behavioral features first;
    2. Add downstream laws.lisp DOMAIN_LAWS only when it strictly resolves a Tier-1 bucket collision;
    3. Add SAME_DATASET when Tier 1+2 leave unseparated cross-dataset Minton drag;
-   4. Minton Fallback Gate: when Boolean guard search times out (GSEXP = NIL) on a colliding corpus,
-      never leave a noisy entry unconditionally awake across all domains — install conservative
-      SAME_DATASET guard when single-domain, or quarantine in L2 Probation (:TIER :L2) when drag > 2*gain."
+   4. DEFOP EXPERIMENT :SELF Fallback: when the 18 fixed Booleans collide positive & negative roots
+      (yielding FALSE or NIL), synthesize an executable (:EXP-GUARD ...) probe over DEFOP EXPERIMENT;
+   5. Minton Fallback Gate: install conservative SAME_DATASET guard or quarantine in :L2."
   (let* ((n1 (length *task-guard-feature-names*))
          (t1 (eval-guard-tier entry obs ledger n1)))
-    (when (< (length (getf t1 :mrows)) 8) (return-from synthesize-guard-for-entry nil))
+    (when (< (length (getf t1 :mrows)) 8)
+      (let ((eg (and labeled-roots (synthesize-experiment-guard entry labeled-roots meta-budget ledger))))
+        (return-from synthesize-guard-for-entry (and eg (install-entry-guard entry eg)))))
     (multiple-value-bind (gain tax) (entry-guard-tariff entry)
       (let* ((t2 (eval-guard-tier entry obs ledger (1+ n1)))
              (use-laws-p (or (< (getf t2 :killed) (getf t1 :killed))
@@ -1333,7 +1412,10 @@ coincidence fallback never shortcuts within-dataset per-task guard learning (IRA
                            (>= (- (getf cur :risk) (getf t3 :risk)) gain)))
              (eff-m (getf (if use-ds-p t3 cur) :mrows)))
         (when (and allow-sleep-p (notany #'cdr eff-m))
-          (return-from synthesize-guard-for-entry (install-entry-guard entry 'false)))
+          (let ((eg (and labeled-roots
+                         (synthesize-experiment-guard entry labeled-roots (min 35000 meta-budget) ledger))))
+            (return-from synthesize-guard-for-entry
+              (install-entry-guard entry (or eg 'false)))))
         (let ((gsexp
                 (if (not use-ds-p)
                     (run-guard-meta-task entry (getf cur :mrows) (getf cur :names) meta-budget ledger)
@@ -1342,6 +1424,8 @@ coincidence fallback never shortcuts within-dataset per-task guard learning (IRA
                       (if gw
                           (list 'both 'same_dataset gw)
                           (run-guard-meta-task entry (getf t3 :mrows) (getf t3 :names) meta-budget ledger))))))
+          (when (and (null gsexp) labeled-roots)
+            (setf gsexp (synthesize-experiment-guard entry labeled-roots (min 35000 meta-budget) ledger)))
           (cond (gsexp (install-entry-guard entry gsexp))
                 ((and use-ds-p (entry-dataset entry))
                  (install-entry-guard entry
@@ -1539,21 +1623,25 @@ referenced by dependent callers) or evicting & marking their SIMP keys :RETIRED 
           (t obs))))
 
 (defun collect-entry-guard-obs (e rids record rec-roots task-roots positive-fn ledger &optional ds-scoped-p)
-  (let* ((obs '()) (pos-box (list '()))
+  (let* ((obs '()) (pos-box (list '())) (labeled-roots '())
          (use-tasks (and task-roots (or (null rids) (symbolp (first rids)))))
          (basis-p (and (not use-tasks) (or (= 1 (length rids)) (eq :landmark (entry-origin e)))))
          (ds-basis-p (and basis-p ds-scoped-p))
          (pos-w (cond (use-tasks 2) (basis-p 24) (t 6))))
     (dolist (rw (real-guard-targets e rids record rec-roots task-roots positive-fn use-tasks ds-basis-p))
+      (when (member (cdr rw) '(t nil) :test #'eq)
+        (push (cons (car rw) (cdr rw)) labeled-roots))
       (setf obs (collect-real-guard-obs e rw use-tasks basis-p pos-w ledger pos-box obs)))
     (let* ((pos (car pos-box))
            (req-quot (and pos (> (* 2 (count-if (lambda (f) (guard-feat f 'leaf_quotient)) pos)) (length pos)))))
-      (dolist (rp (make-domain-blind-contrast-roots e) (nreverse obs))
+      (dolist (rp (make-domain-blind-contrast-roots e) (values (nreverse obs) (nreverse labeled-roots)))
         (let ((feats (problem-guard-features rp e ledger)))
           (cond ((not (and (probe-behaviorally-active-p e rp feats)
                            (or (not req-quot) (guard-feat feats 'leaf_quotient))))
+                 (push (cons rp nil) labeled-roots)
                  (setf obs (list* (cons feats 0) (cons feats 0) obs)))
                 ((null pos)
+                 (push (cons rp t) labeled-roots)
                  (push (cons feats 1) obs))))))))
 
 (defun infer-entry-dataset (entry rids rec-roots task-roots)
@@ -1597,9 +1685,9 @@ shed to NIL (universal) whenever corroborated across >= 2 distinct datasets (IRA
                                  (or ds-scoped-p
                                      (and (not (= 1 (length rids)))
                                           (not (eq :landmark (entry-origin e))))))))
-          (synthesize-guard-for-entry
-           e (collect-entry-guard-obs e rids record rec-roots task-roots positive-fn ledger ds-scoped-p)
-           meta-budget ledger allow-sleep))))))
+          (multiple-value-bind (obs labeled-roots)
+              (collect-entry-guard-obs e rids record rec-roots task-roots positive-fn ledger ds-scoped-p)
+            (synthesize-guard-for-entry e obs meta-budget ledger allow-sleep labeled-roots)))))))
 
 (defun eval-task-batch-cost (tasks lib budget ledger)
   (let ((cells 0) (*library* lib) (*record* nil))
@@ -1933,6 +2021,45 @@ docs/information_routing_and_experimentation.md §14.3 Defects 3-6, §14.4, §14
           when prog do (push (list :root rid :program prog) upgraded))
     (nreverse upgraded)))
 
+(defun reflect-message-policy (record &key (budget 20000) (ledger (make-ledger)))
+  "Self-referential reflection directly over (RECORD-MESSAGES-SPACE RECORD): synthesize an executable
+pre-call Boolean classifier over (SUBKIND ROWS BITS) predicting productive diagnostic :QUESTIONs
+and install it on (KERNEL-MESSAGE-POLICY *KERNEL*) to govern future WHY-PID episodes."
+  (when (and record (plusp (hash-table-count (record-messages record))))
+    (multiple-value-bind (msp mcols) (record-messages-space record)
+      (let* ((n (space-n msp))
+             (diag-codes (mapcar #'subkind-code '(:self :cegis :near-chart-hora :why-fiber-sep :why-obs)))
+             (kc (column-named 'kind mcols))
+             (sc (column-named 'subkind mcols))
+             (rc (column-named 'rows mcols))
+             (bc (column-named 'bits mcols))
+             (oc (column-named 'outcome mcols))
+             (solc (column-named 'root_solved mcols))
+             (keep (loop for i below n
+                         when (and (zerop (svref kc i))
+                                   (member (svref sc i) diag-codes :test #'=))
+                           collect i)))
+        (when (>= (length keep) 6)
+          (let* ((m (length keep))
+                 (idx (coerce keep 'simple-vector))
+                 (sub-sp (make-space m :name :diag-messages))
+                 (sub-cols (list (cons (var 'subkind :int) (reindex idx sc))
+                                 (cons (var 'rows :int) (reindex idx rc))
+                                 (cons (var 'bits :int) (reindex idx bc))))
+                 (outs (loop for i in keep collect (and (= 1 (svref oc i)) (svref solc i) t)))
+                 (npos (count t outs))
+                 (nneg (- m npos)))
+            (when (and (>= npos 2) (>= nneg 2))
+              (let ((tm (synthesize-message-space-classifier
+                         sub-sp sub-cols '(subkind rows bits) outs
+                         :budget budget :ledger ledger)))
+                (when (and tm (not (eq :const (term-kind tm))))
+                  (let ((fn (ignore-errors (compile-term-fn tm '(subkind rows bits)))))
+                    (when fn
+                      (setf (kernel-message-policy *kernel*)
+                            (list :term tm :sexp (term->sexp tm) :fn fn
+                                  :features '(subkind rows bits))))))))))))))
+
 (defun reflect-record (record &key (min-tasks 2) (au-min-tasks 3) (max-landmarks 16)
                                 (max-skeletons 12) (prior-cells 50000) (synthesize-guards t) guard-tasks
                                 validation-tasks (validation-budget 1000000)
@@ -1941,8 +2068,8 @@ docs/information_routing_and_experimentation.md §14.3 Defects 3-6, §14.4, §14
   "Run offline store reflection over RECORD on one unified learning ledger: discover dataset
 conservation laws from DERIVATION's :PROBLEMS space, discover pre-reflection X6 laws over existing
 *LIBRARY* ops, optionally solve X5 Hora SUBSPACE residual subproblems, extract and install learned
-first-order and higher-order entries, synthesize 3-tier non-shortcutting scope guards, and discover
-X6 laws over newly installed entries (§4.2-§4.4, §14.3 Defect 11, §14.7)."
+first-order and higher-order entries, synthesize 3-tier non-shortcutting scope guards, synthesize
+a self-referential :MESSAGES admission policy, and discover X6 laws over newly installed entries."
   (let ((ledger (make-ledger))
         (probe-cache (make-hash-table :test 'equal))
         (pre-ref (remove-if-not #'op-reflected-p *library*)))
@@ -1960,6 +2087,7 @@ X6 laws over newly installed entries (§4.2-§4.4, §14.3 Defect 11, §14.7)."
         (setf entries (install-reflected-state entries policy clear synthesize-guards
                                                (cons record guard-tasks) validation-tasks
                                                validation-budget ledger))
+        (reflect-message-policy record :ledger ledger)
         (when (and discover-laws entries)
           (discover-x6-laws :scope (append *grammar* (remove-if-not #'op-reflected-p *library*))
                             :ledger ledger)))

@@ -1617,15 +1617,16 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                      0 (min 16 (floor (* 2 npix) 3)) 4000 60000
                                      (- cap (- (ledger-total ledger) start)) ledger)))
                            (when hit (return-from try-2d-chart-patch-pullbacks hit))))))))))
-        (loop for (s1 . rest) on (subseq (nreverse valid-slices) 0 (min 12 (length valid-slices)))
-              while (< (- (ledger-total ledger) start) cap)
-              do (dolist (s2 rest)
-                   (when (>= (- (ledger-total ledger) start) cap) (return))
-                   (let ((hit (try-chart-slice-map-fit
-                               pix-sub all-vars (list s1 s2)
-                               1 (min 36 (1+ (floor (* 2 npix) 3))) 6000 80000
-                               (- cap (- (ledger-total ledger) start)) ledger)))
-                     (when hit (return-from try-2d-chart-patch-pullbacks hit)))))))))
+        (let ((rev (nreverse valid-slices)))
+          (loop for (s1 . rest) on (subseq rev 0 (min 12 (length rev)))
+                while (< (- (ledger-total ledger) start) cap)
+                do (dolist (s2 rest)
+                     (when (>= (- (ledger-total ledger) start) cap) (return))
+                     (let ((hit (try-chart-slice-map-fit
+                                 pix-sub all-vars (list s1 s2)
+                                 1 (min 36 (1+ (floor (* 2 npix) 3))) 6000 80000
+                                 (- cap (- (ledger-total ledger) start)) ledger)))
+                       (when hit (return-from try-2d-chart-patch-pullbacks hit))))))))))
 
 (defun reconstruct-chart-patch-program (p rank spec-pair xvar q-var qtab-var bg-var pred-body
                                         pix-vars pix-sol &optional direct-q-expr)
@@ -1708,6 +1709,14 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                               (true) pix-vars psol))))))
           (multiple-value-bind (pred-sub pq-var pqtab-var pbg-var fsubst-box)
               (make-lexical-fiber-subproblem p :patch rank spec-pair counts row-fibs row-bgs wanted :bool xvar)
+            (when tile-expr
+              (setf (problem-lifter pred-sub)
+                    (lambda (sol)
+                      (let ((pb (expand-fiber-body sol (car fsubst-box) rank pq-var pqtab-var))
+                            (te (substitute-term tile-expr (list (cons q-var pq-var)
+                                                                 (cons qtab-var pqtab-var)))))
+                        (reconstruct-chart-patch-program
+                         p rank spec-pair xvar pq-var pqtab-var pbg-var pb nil nil te)))))
             (let ((pred-body nil) (pix-vars nil))
               (list :mode (car spec-pair) :sub pred-sub :pre-step nil :has-tile (not (null tile-expr))
                     :advance
@@ -2021,15 +2030,41 @@ when P stands under an unnested TABULATE / outer container explosion."
                    (or (problem-solution s) (closed-p s))))
                active)))
 
+(defun try-fiber-separator-self (bb params cols widxs wanted ret-tp pos-val g-ops
+                                 fib-sp vcols lcols old-dep m budget ledger)
+  "Pose one bounded :SELF separator query over PARAMS/COLS on witness rows WIDXS; return
+(VALUES SEP-PROG SCOL NEW-DEP) when a valid separator strictly increases dependency."
+  (when (and params (>= budget 4000))
+    (let* ((use-direct (and (eq :bool ret-tp) (<= (length widxs) 16)))
+           (trows (loop for r in widxs
+                        collect (cons (mapcar (lambda (c) (svref c r)) cols)
+                                      (if use-direct
+                                          (svref wanted r)
+                                          (cell= (svref wanted r) pos-val)))))
+           (stask (make-task :name 'why_fiber_sep :params params :returns :bool :rows trows))
+           (sep-prog (bb-ask-self bb stask :budget budget :ledger ledger
+                                  :grammar g-ops :library *library*
+                                  :max-size 8 :use-evidence nil
+                                  :tags '(:why :why-fiber-sep))))
+      (when sep-prog
+        (let* ((scol (eval-fiber-env-col sep-prog fib-sp vcols ledger))
+               (new-dep (and scol (values-only-p scol)
+                             (nth-value 1 (dependency wanted (cons scol lcols) m)))))
+          (when (and new-dep (> new-dep old-dep))
+            (values sep-prog scol new-dep)))))))
+
 (defun reopen-parked-fiber-subproblem! (bb entry &key (budget 25000) ledger)
-  "Stall-triggered Tier II shape-separator abduction on a dep < 1 parked fiber subproblem:
-pose a bounded :SELF synthesis task over %Q_CUR on colliding witness fibers, and when a separating
-coordinate G(%Q_CUR) strictly increases dependency, inject G into SUB and reopen its :OBJECT route."
+  "Stall-triggered Tier II shape/context-separator abduction on a dep < 1 parked fiber subproblem:
+first tries an intrinsic %Q_CUR separator and falls back to relational (%Q_CUR, %Q_TAB) when needed.
+Injects any dep-increasing separator into SUB, reopening SUB only once dep = 1 (re-parking up to 2
+rounds when old-dep < new-dep < 1 so arithmetic enumeration never runs on underdetermined fibers)."
   (setf (getf entry :tried) t)
   (let* ((p (getf entry :parent))
          (sub (getf entry :sub))
          (q-var (getf entry :q-var))
          (q-col (getf entry :q-col))
+         (qtab-var (getf entry :qtab-var))
+         (qtab-col (getf entry :qtab-col))
          (vcols (getf entry :vcols))
          (wanted (getf entry :wanted))
          (ret-tp (getf entry :ret-tp))
@@ -2056,42 +2091,48 @@ coordinate G(%Q_CUR) strictly increases dependency, inject G into SUB and reopen
         (loop for r below m while (< (length widxs) 16)
               do (pushnew r widxs :test #'=))
         (setf widxs (sort widxs #'<))
-        (let* ((use-direct (and (eq :bool ret-tp) (<= (length widxs) 16)))
-               (trows (loop for r in widxs
-                            collect (cons (list (svref q-col r))
-                                          (if use-direct
-                                              (svref wanted r)
-                                              (cell= (svref wanted r) pos-val)))))
-               (g-ops (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*)))
+        (let* ((g-ops (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*)))
                                      '(length at left right + - * mod = < both either not_b
                                        count_where filter map fold arg_min_or)))
-               (stask (make-task :name 'why_fiber_sep
-                                 :params (list q-var)
-                                 :returns :bool
-                                 :rows trows))
-               (sep-prog (bb-ask-self bb stask :budget (min 22000 budget) :ledger ledger
-                                      :grammar g-ops :library *library*
-                                      :max-size 8 :use-evidence nil
-                                      :tags '(:why :why-fiber-sep))))
-          (when sep-prog
-            (let* ((scol (eval-fiber-env-col sep-prog fib-sp vcols ledger))
-                   (new-dep (and scol (values-only-p scol)
-                                 (nth-value 1 (dependency wanted (cons scol lcols) m)))))
-              (when (and new-dep (> new-dep old-dep))
-                (let* ((fidx (length (car fsubst-box)))
-                       (fv (var (intern (format nil "%LF~d" fidx) '#:lisploop2) :bool))
-                       (bank (ensure-bank sub))
-                       (oroute (find :object (problem-routes p) :key #'route-name)))
-                  (setf (car fsubst-box) (append (car fsubst-box) (list (cons fv sep-prog)))
-                        (problem-leaves sub) (append (problem-leaves sub) (list (cons fv scol)))
-                        (bank-leaves bank) (append (bank-leaves bank) (list (cons (term-head fv) scol))))
-                  (stage-or-enter-bank-leaf bank 2d0 fv scol nil nil)
-                  (setf (problem-reason sub) nil
-                        (problem-exhausted sub) nil
-                        (problem-undetermined sub) nil
-                        (problem-exhausted p) nil)
-                  (when oroute (setf (route-status oroute) :open))
-                  sep-prog)))))))))
+               (rel-p (and qtab-var qtab-col
+                           (some (lambda (r) (> (length (svref qtab-col r)) 1)) widxs)))
+               (s0 (if ledger (ledger-total ledger) 0))
+               (b1 (min 16000 (if rel-p (floor (* 2 budget) 3) (min 22000 budget)))))
+          (multiple-value-bind (sep-prog scol new-dep)
+              (multiple-value-bind (sp1 sc1 nd1)
+                  (try-fiber-separator-self bb (list q-var) (list q-col) widxs wanted ret-tp pos-val
+                                            g-ops fib-sp vcols lcols old-dep m b1 ledger)
+                (if sp1
+                    (values sp1 sc1 nd1)
+                    (let ((rem (if ledger (max 0 (- budget (- (ledger-total ledger) s0))) (- budget b1))))
+                      (when (and rel-p (>= rem 6000))
+                        (try-fiber-separator-self bb (list q-var qtab-var) (list q-col qtab-col)
+                                                  widxs wanted ret-tp pos-val g-ops
+                                                  fib-sp vcols lcols old-dep m (min 14000 rem) ledger)))))
+            (when sep-prog
+              (let* ((fidx (length (car fsubst-box)))
+                     (fv (var (intern (format nil "%LF~d" fidx) '#:lisploop2) :bool))
+                     (bank (ensure-bank sub))
+                     (new-lcols (append lcols (list scol)))
+                     (rounds (1+ (or (getf entry :rounds) 0))))
+                (setf (car fsubst-box) (append (car fsubst-box) (list (cons fv sep-prog)))
+                      (problem-leaves sub) (append (problem-leaves sub) (list (cons fv scol)))
+                      (bank-leaves bank) (append (bank-leaves bank) (list (cons (term-head fv) scol)))
+                      (getf entry :dep) new-dep
+                      (getf entry :rounds) rounds)
+                (stage-or-enter-bank-leaf bank 2d0 fv scol nil nil)
+                (cond ((= new-dep 1)
+                       (let ((oroute (find :object (problem-routes p) :key #'route-name)))
+                         (setf (problem-reason sub) nil
+                               (problem-exhausted sub) nil
+                               (problem-undetermined sub) nil
+                               (problem-exhausted p) nil)
+                         (when oroute (setf (route-status oroute) :open))))
+                      (t
+                       (publish-fiber-invariant-conflicts! fib-sp new-lcols wanted m)
+                       (when (< rounds 2)
+                         (setf (getf entry :tried) nil))))
+                sep-prog))))))))
 
 (defun object-space-route (p)
   (let ((bank (ensure-bank p))

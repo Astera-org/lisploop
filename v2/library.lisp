@@ -44,12 +44,27 @@
 (defun library-entry-ast (name &optional arg-types)
   (entry-specialized-ast (gethash name (kernel-library-entries *kernel*)) arg-types))
 
+(defun exp-guard-sexp-p (guard-sexp)
+  "True when GUARD-SEXP is a self-synthesized executable DEFOP EXPERIMENT behavioral guard."
+  (and (consp guard-sexp) (eq :exp-guard (first guard-sexp)) (= 3 (length guard-sexp))))
+
 (defun compile-entry-guard-sexp (guard-sexp)
-  "Parse and compile a Boolean Stage 3 scope guard S-expression over *GUARD-FEATURE-NAMES* (§4.4)."
-  (when guard-sexp
-    (let* ((env (loop for nm in *guard-feature-names* collect (cons nm :bool)))
-           (tm (parse-term guard-sexp env :bool)))
-      (compile-term-fn tm *guard-feature-names*))))
+  "Parse and compile a Stage 3 scope guard S-expression: either a Boolean formula over
+*GUARD-FEATURE-NAMES* (§4.4), or a self-synthesized (:EXP-GUARD ((OP_FN ...) ...) BODY)
+behavioral probe executing DEFOP EXPERIMENT under metered VM fuel (§5.3)."
+  (cond ((null guard-sexp) nil)
+        ((exp-guard-sexp-p guard-sexp)
+         (let* ((pspecs (second guard-sexp))
+                (pnames (mapcar #'first pspecs))
+                (env (mapcar (lambda (sp) (cons (first sp) (second sp))) pspecs))
+                (tm (ignore-errors (parse-term (third guard-sexp) env :bool))))
+           (when tm
+             (lambda (&rest vals)
+               (ev tm (mapcar #'cons pnames vals))))))
+        (t
+         (let* ((env (loop for nm in *guard-feature-names* collect (cons nm :bool)))
+                (tm (parse-term guard-sexp env :bool)))
+           (compile-term-fn tm *guard-feature-names*)))))
 
 (defun captured-library-names (requires)
   "The names among the definitions REQUIRES that scope depends on: a library definition always,

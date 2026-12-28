@@ -18,7 +18,8 @@
 (defparameter *message-subkind-names*
   '(:none :expand :experiment :cegis :verb-probe :oracle :self
     :l1-const :l1-term :cat :dip-sep :verified
-    :word :stage :hora :coord :skeleton :coboundary :witness)
+    :word :stage :hora :coord :skeleton :coboundary :witness
+    :near-chart-hora :why-fiber-sep :why-obs)
   "Canonical subkind tags coded into the :SUBKIND column of BLACKBOARD-SPACE.")
 
 (defvar *max-reentrant-depth* 2
@@ -67,6 +68,7 @@
   (parked-laws '())
   (woken-lib-ops '())
   (lib-wake-spent nil)
+  (exp-cache (make-hash-table :test 'equal))
   (vbundle nil)
   (vbundle-key nil))
 
@@ -115,6 +117,7 @@
                 problem-shared shared-bank shared-problems shared-costs shared-pruned
                 kw-bank-state kw-attach-bank kw-refresh-bank-vbundle
                 entry-admitted-on-root-p reopen-parked-fiber-subproblem!
+                record-messages record-problems record-roots
                 bb-push-noun-to-open-banks! bb-push-observable-to-open-banks!))
 
 (defun bb-reset-episode-stages! (bb)
@@ -762,22 +765,46 @@ linking any child messages emitted during FN back to QMSG via *ACTIVE-QUESTION*.
 (defun bb-ask-experiment (bb subject space leaves &key (subkind :experiment) (fuel 10000)
                                                     (ledger nil ledger-p)
                                                     (charge-tag :experiment)
-                                                    (persist nil) term tags)
-  "Pose an interventional :EXPERIMENT question on BB, running metered RUN-EXPERIMENT and recording
-the resulting trial work and outcome on the question node."
-  (let ((eff-ledger (if ledger-p ledger (and *search* (search-ledger *search*)))))
+                                                    (persist nil) term tags
+                                                    publish-noun publish-faults)
+  "Pose an interventional :EXPERIMENT question on BB with per-BB memoization (when PERSIST is NIL
+and SUBJECT/TERM has canonical identity), optional causal :NOUN/:CONFLICT propagation, and metered
+RUN-EXPERIMENT execution linked under *ACTIVE-QUESTION*."
+  (let* ((eff-ledger (if ledger-p ledger (and *search* (search-ledger *search*))))
+         (eff-term (or term (and (term-p subject) subject)))
+         (subj-key (cond ((term-p eff-term) eff-term)
+                         ((op-p subject) subject)
+                         (t nil)))
+         (ckey (and bb subj-key (not persist) (not (eq subkind :oracle))
+                    (list subj-key space (mapcar #'car leaves) (mapcar #'cdr leaves))))
+         (cached (and ckey (gethash ckey (bb-exp-cache bb)))))
+    (when (and cached (or (>= (fifth cached) fuel)
+                          (not (some #'fuel-out-p (first cached)))))
+      (return-from bb-ask-experiment
+        (values (first cached) (second cached) (third cached) 0 (sixth cached) *none*)))
     (bb-call-with-question
      bb subkind eff-ledger
      (lambda (qmsg)
-       (multiple-value-bind (outs fks spents tot)
-           (run-experiment subject space leaves :fuel fuel :ledger eff-ledger
-                           :charge-tag charge-tag :persist persist :term term)
+       (multiple-value-bind (outs fks spents tot tid)
+           (let ((*inside-bb-experiment* t))
+             (run-experiment subject space leaves :fuel fuel :ledger eff-ledger
+                             :charge-tag charge-tag :persist persist :term term))
          (when qmsg
            (setf (pmsg-target qmsg) outs
                  (pmsg-spent qmsg) tot
                  (pmsg-outcome qmsg) (if (every #'status-p outs) 2 1)))
-         (values outs fks spents tot qmsg)))
-     :space space :term (or term (and (term-p subject) subject)) :budget fuel :tags tags)))
+         (when ckey
+           (setf (gethash ckey (bb-exp-cache bb)) (list outs fks spents tot fuel qmsg)))
+         (when (and bb publish-faults (some #'status-p outs) (not (every #'status-p outs)))
+           (let ((frows (loop for v across outs for r from 0 when (status-p v) collect r)))
+             (when frows
+               (bb-publish-conflict bb space frows :witness :tags (cons :experiment-fault tags)))))
+         (when (and bb publish-noun (term-p eff-term)
+                    (values-only-p outs) (non-constant-col-p outs))
+           (bb-publish-noun bb eff-term :subkind :l1-term :space space :col outs
+                            :tags (cons :experiment tags)))
+         (values outs fks spents tot qmsg tid)))
+     :space space :term eff-term :budget fuel :tags tags)))
 
 (defun bb-ask-cegis (bb space cand target vcols ledger &key tags)
   "Pose a compositional :CEGIS verification question on SPACE:
@@ -928,6 +955,90 @@ optionally publishing the synthesized program back onto outer BB as :NOUN, :OBSE
                                      :tags (list :predictor pred-prog))
               pred-prog)))))))
 
+(defun record-messages-space (record)
+  "Merge all settled root :MESSAGES logs in RECORD into one Store SPACE (:RECORD-MESSAGES) with
+columns (KIND SUBKIND ROWS BITS SPENT OUTCOME ROOT_SOLVED) for offline :SELF policy synthesis."
+  (let ((kinds '()) (subs '()) (rows '()) (bits '()) (spents '()) (outs '()) (solveds '())
+        (prows (and record (record-problems record))))
+    (when record
+      (maphash
+       (lambda (rid minfo)
+         (let ((rsol (and prows (< -1 rid (length prows))
+                          (= 1 (svref (aref prows rid) 6)) t))
+               (msp (getf minfo :space))
+               (mcols (getf minfo :cols)))
+           (cond
+             ((and msp mcols (plusp (space-n msp)))
+              (let ((kc (column-named 'kind mcols))
+                    (sc (column-named 'subkind mcols))
+                    (rc (column-named 'rows mcols))
+                    (bc (column-named 'bits mcols))
+                    (spc (column-named 'spent mcols))
+                    (oc (column-named 'outcome mcols)))
+                (dotimes (i (space-n msp))
+                  (push (svref kc i) kinds)
+                  (push (svref sc i) subs)
+                  (push (svref rc i) rows)
+                  (push (svref bc i) bits)
+                  (push (svref spc i) spents)
+                  (push (svref oc i) outs)
+                  (push rsol solveds))))
+             ((getf minfo :why-stages)
+              (let* ((rp (gethash rid (record-roots record)))
+                     (rn (if rp (problem-n rp) 0))
+                     (ws (or (getf minfo :why-spent) 0)))
+                (dolist (st (getf minfo :why-stages))
+                  (push 0 kinds)
+                  (push (subkind-code st) subs)
+                  (push rn rows)
+                  (push 0 bits)
+                  (push ws spents)
+                  (push (if rsol 1 3) outs)
+                  (push rsol solveds)))))))
+       (record-messages record)))
+    (let* ((n (length kinds))
+           (sp (make-space n :name :record-messages)))
+      (values sp
+              (list (cons (var 'kind :int) (coerce (nreverse kinds) 'simple-vector))
+                    (cons (var 'subkind :int) (coerce (nreverse subs) 'simple-vector))
+                    (cons (var 'rows :int) (coerce (nreverse rows) 'simple-vector))
+                    (cons (var 'bits :int) (coerce (nreverse bits) 'simple-vector))
+                    (cons (var 'spent :int) (coerce (nreverse spents) 'simple-vector))
+                    (cons (var 'outcome :int) (coerce (nreverse outs) 'simple-vector))
+                    (cons (var 'root_solved :bool) (coerce (nreverse solveds) 'simple-vector)))))))
+
+(defun synthesize-message-space-classifier (msp mcols feature-names outs
+                                            &key (budget 15000) ledger
+                                              (grammar '(= < both either not_b))
+                                              (bb *blackboard*))
+  "Synthesize an executable Boolean TERM over Store SPACE MSP / MCOLS predicting OUTS via :SELF."
+  (let ((n (and msp (space-n msp))))
+    (when (and n (>= n 4) (cdr (remove-duplicates outs)))
+      (let ((fvars (loop for nm in feature-names
+                         for hit = (find nm mcols :key (lambda (pair) (term-head (car pair))) :test #'eq)
+                         when hit collect hit)))
+        (when fvars
+          (let* ((params (mapcar #'car fvars))
+                 (cols (mapcar #'cdr fvars))
+                 (rows (loop for i below n
+                             collect (cons (mapcar (lambda (c) (svref c i)) cols) (nth i outs))))
+                 (obs-ints '())
+                 (tk (make-task :name 'bb_self_reflect :params params :returns :bool :rows rows))
+                 (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
+            (dolist (fv fvars)
+              (when (and (eq :int (term-type (car fv)))
+                         (member (term-head (car fv)) '(kind subkind rows outcome) :test #'eq))
+                (loop for v across (cdr fv)
+                      when (and (integerp v) (<= 0 v 64))
+                        do (pushnew v obs-ints :test #'=))))
+            (let* ((int-cs (remove-duplicates
+                            (append '(0 1 2 3 4) (subseq (sort obs-ints #'<) 0 (min 8 (length obs-ints))))
+                            :test #'=))
+                   (consts (list (cons :int int-cs) '(:bool nil t))))
+              (values (bb-ask-self bb tk :budget budget :ledger ledger
+                                   :grammar g-active :constants consts
+                                   :max-size 5 :use-evidence nil :inherit-parent nil)))))))))
+
 (defun bb-synthesize-message-classifier (bb feature-names target-fn &key (budget 15000) ledger
                                                                       (grammar '(= < both either not_b)))
   "Self-referential reflection directly over (BLACKBOARD-SPACE BB): synthesize an executable TERM
@@ -935,21 +1046,10 @@ over message columns (KIND, SUBKIND, ROWS, BITS, SPENT, OUTCOME) predicting (FUN
   (unless (and bb (>= (length (bb-log bb)) 4))
     (return-from bb-synthesize-message-classifier nil))
   (multiple-value-bind (msp mcols) (blackboard-space bb)
-    (let* ((n (space-n msp))
-           (fvars (loop for nm in feature-names
-                        for hit = (find nm mcols :key (lambda (pair) (term-head (car pair))) :test #'eq)
-                        when hit collect hit))
-           (outs (loop for i below n collect (and (funcall target-fn (aref (bb-log bb) i)) t))))
-      (when (and fvars (cdr (remove-duplicates outs)))
-        (let* ((params (mapcar #'car fvars))
-               (cols (mapcar #'cdr fvars))
-               (rows (loop for i below n
-                           collect (cons (mapcar (lambda (c) (svref c i)) cols) (nth i outs))))
-               (tk (make-task :name 'bb_self_reflect :params params :returns :bool :rows rows))
-               (g-active (remove-if-not (lambda (nm) (gethash nm (kernel-opdefs *kernel*))) grammar)))
-          (values (bb-ask-self bb tk :budget budget :ledger ledger
-                               :grammar g-active :constants '((:int 0 1 2 3 4) (:bool nil t))
-                               :max-size 5 :use-evidence nil :inherit-parent nil)))))))
+    (let ((outs (loop for i below (space-n msp)
+                      collect (and (funcall target-fn (aref (bb-log bb) i)) t))))
+      (synthesize-message-space-classifier msp mcols feature-names outs
+                                           :budget budget :ledger ledger :grammar grammar :bb bb))))
 
 ;;; --- 6. Deliberate Stall-Triggered "Why?" Diagnostics (Residual-Robust Near-Charts & Observables) ---
 
@@ -1165,7 +1265,8 @@ via BB-ASK-EXPERIMENT, and publish M_1(X) as a (:FRAME :HORA) stone for HORA-PID
          (push (app 'mod wvar (const 2 :int)) out))
        (when (gethash '< (kernel-opdefs *kernel*))
          (push (app '< wvar (const 0 :int)) out))))
-    (subseq (nreverse out) 0 (min 2 (length out)))))
+    (let ((rev (nreverse out)))
+      (subseq rev 0 (min 2 (length rev))))))
 
 (defun bb-stage-live-observables-and-nouns! (bb root)
   "Pull newly abduced :L1-TERM / :L1-CONST nouns into existing shared banks in-place (entering
@@ -1194,18 +1295,18 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
 
 (defun bb-has-pending-why-diagnostic-p (bb root frac budget)
   (and bb root
-       (or (and (kernel-why-mechanism-enabled-p :near-chart-hora)
+       (or (and (kernel-why-mechanism-enabled-p :near-chart-hora -50000000 root budget)
                 (or (bb-has-untried-near-chart-p bb root)
                     (and *use-live-hora-repair* *use-hora-residuals*
                          (>= frac 0.35d0)
                          (not (member :why-chart-scan (bb-why-stages bb) :test #'eq)))))
            (and (>= frac 0.25d0)
                 (bb-has-untried-parked-fiber-p bb root)
-                (kernel-why-mechanism-enabled-p :why-fiber-sep))
+                (kernel-why-mechanism-enabled-p :why-fiber-sep -50000000 root budget))
            (and (>= frac 0.35d0)
                 (or (bb-parked-laws bb) (>= budget 400000))
                 (not (member :why-obs (bb-why-stages bb) :test #'eq))
-                (kernel-why-mechanism-enabled-p :why-obs)))))
+                (kernel-why-mechanism-enabled-p :why-obs -50000000 root budget)))))
 
 (defun bb-promote-parked-laws! (bb root ledger)
   (let ((promoted nil))
@@ -1232,7 +1333,7 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
   (let ((eff-ledger (or ledger (and *search* (search-ledger *search*)))))
     ;; 1. Near-chart Hora quotient abduction
     (when (and *use-live-hora-repair* *use-hora-residuals*
-               (kernel-why-mechanism-enabled-p :near-chart-hora))
+               (kernel-why-mechanism-enabled-p :near-chart-hora -50000000 root budget))
       (unless (bb-has-untried-near-chart-p bb root)
         (bb-scan-bank-near-charts! bb root eff-ledger))
       (when (and (bb-has-untried-near-chart-p bb root) (>= budget 15000))
@@ -1243,7 +1344,7 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
     ;; 2. Parked dep < 1 quotient-fiber shape-separator abduction
     (when (and (bb-has-untried-parked-fiber-p bb root)
                (>= budget 15000)
-               (kernel-why-mechanism-enabled-p :why-fiber-sep))
+               (kernel-why-mechanism-enabled-p :why-fiber-sep -50000000 root budget))
       (pushnew :why-fiber-sep (bb-why-stages bb) :test #'eq)
       (let ((entry (find-if (lambda (e)
                               (and (not (getf e :tried))
@@ -1256,7 +1357,7 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
     ;; 3. Parked non-invertible homomorphism laws (O(1) Tier-1) + :SELF target-observable fallback (Tier-2)
     (when (and (not (member :why-obs (bb-why-stages bb) :test #'eq))
                (>= budget 15000)
-               (kernel-why-mechanism-enabled-p :why-obs)
+               (kernel-why-mechanism-enabled-p :why-obs -50000000 root budget)
                (problem-target root)
                (values-only-p (problem-target root)))
       (push :why-obs (bb-why-stages bb))
