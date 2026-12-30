@@ -8,9 +8,8 @@
 ;;; heterogeneous benchmark (LF250 + DreamCoder + SyGuS + 1D-ARC + Symmetry + Physics) under a
 ;;; strict Pass-0 -> Pass-1+ non-leakage firewall:
 ;;;
-;;;   1. Strictly Disjoint Train / Test Corpora (D_train ∩ D_test = ∅):
-;;;      - Stage-0 / Stage-1 curriculum tasks (`arc-s1`, `phys-s0`) live EXCLUSIVELY in D_train
-;;;        and never appear in D_test.
+;;;   1. Strictly Disjoint Train / Test Corpora (D_train ∩ D_test = ∅, zero hand-authored curricula):
+;;;      - Zero hand-authored Stage-0 / Stage-1 curricula (`charts-stage1`, `physics-stage0` withheld).
 ;;;      - All benchmark tasks are partitioned into balanced, strictly disjoint whole-family /
 ;;;        problem-stem halves across every domain (whole `:family` in DreamCoder & 1D-ARC;
 ;;;        stripped variant stem in SyGuS; group-disjoint `:held` split in Symmetry; sub-system
@@ -25,7 +24,7 @@
 ;;;      - Every worker resets per-task `kernel-conflict-motifs` via `reset-task-isolation`.
 ;;;      - `pass1-full` binds `*use-problem-memo*` to `:frozen` (seeded from D_train only;
 ;;;        D_test tasks cannot write to `kernel-problem-memo`).
-;;;      - `Learn Cells` charges Stage-0 synthesis + store reflection (`plain-lib`), plus scope
+;;;      - `Learn Cells` charges store reflection + X5 residuals (`plain-lib`), plus scope
 ;;;        guards + `:instances` symmetry catalog + `wake` vocabulary (`pass1-struct`), plus
 ;;;        memo canonicalization (`pass1-full`).
 
@@ -41,10 +40,9 @@
       (loop for f in forms for i from 0
             when (= (mod offset every) (mod i every)) collect f)))
 
-(defun mp-tag-domain (forms domain &key stage0 group-key)
+(defun mp-tag-domain (forms domain &key group-key)
   (mapcar (lambda (f)
             (append (list :mp-domain domain
-                          :mp-stage0 stage0
                           :mp-group (and group-key (funcall group-key f)))
                     f))
           forms))
@@ -125,7 +123,7 @@ both sides with zero shared STEM-FN groups."
     (nreverse out)))
 
 (defun mp-assert-split-hygiene (train-forms test-forms)
-  "Enforce D_train ∩ D_test = ∅, zero Stage-0 tasks in D_test, and zero shared family/stem groups."
+  "Enforce D_train ∩ D_test = ∅ and zero shared family/stem groups."
   (let ((tr-names (make-hash-table :test 'equal))
         (tr-groups (make-hash-table :test 'equal)))
     (dolist (f train-forms)
@@ -133,8 +131,6 @@ both sides with zero shared STEM-FN groups."
       (when (getf f :mp-group)
         (setf (gethash (cons (getf f :mp-domain) (getf f :mp-group)) tr-groups) t)))
     (dolist (f test-forms)
-      (when (getf f :mp-stage0)
-        (error "Hygiene violation: Stage-0 task ~s leaked into test corpus" (getf f :name)))
       (when (gethash (princ-to-string (getf f :name)) tr-names)
         (error "Hygiene violation: task ~s present in both train and test" (getf f :name)))
       (when (and (getf f :mp-group)
@@ -145,14 +141,13 @@ both sides with zero shared STEM-FN groups."
 
 (defun mp-build-splits (quick-p every)
   "Construct deterministically interleaved, strictly disjoint (VALUES TRAIN-FORMS TEST-FORMS)
-spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS."
+spanning all 6 domains with zero hand-authored Stage-0/Stage-1 curricula."
   (let* ((ev-lf   (if (> every 1) every (if quick-p 8 3)))
          (ev-ec   (if (> every 1) every (if quick-p 5 2)))
          (ev-sy   (if (> every 1) every (if quick-p 4 2)))
          (ev-arc  (if (> every 1) every (if quick-p 12 4)))
          (ev-sym  (if (> every 1) every (if quick-p 5 2)))
          (ev-phys (if (> every 1) every (if quick-p 4 1)))
-         (s1-ev   (if quick-p 2 1))
          ;; 1. LF250: 250 distinct concepts -> even/odd split
          (lf-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/lf250.sexp")) ev-lf)
                                 :lf250 :group-key (lambda (f) (princ-to-string (getf f :name)))))
@@ -165,9 +160,8 @@ spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS
          ;; 3. SyGuS: variant-stripped problem-stem disjoint split
          (sy-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/sygus.sexp")) ev-sy)
                                 :sygus :group-key #'mp-sygus-stem))
-         ;; 4. 1D-ARC: Stage-1 boundary curriculum in TRAIN only + whole-family disjoint 1D-ARC split
+         ;; 4. 1D-ARC: whole-family disjoint 1D-ARC split (zero charts-stage1 curriculum)
          (arc-key (lambda (f) (symbol-name (getf f :family))))
-         (arc-s1  (mp-tag-domain (mp-sample (x7-stage1-boundary-forms) s1-ev) :1darc :stage0 :landmark))
          (arc-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/public/1darc.sexp")) ev-arc)
                                  :1darc :group-key arc-key))
          ;; 5. Symmetry: make-symmetry-tasks.py's group-disjoint :HELD NIL (train) vs :HELD T (test)
@@ -178,9 +172,7 @@ spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS
                                  :symmetry :group-key sym-key))
          (sym-te  (mp-tag-domain (mp-sample (remove-if-not (lambda (f) (getf f :held)) sym-raw) ev-sym)
                                  :symmetry :group-key sym-key))
-         ;; 6. Physics: Stage-0 field basis in TRAIN only + sub-system-disjoint split per physical family
-         (phys-s0  (mp-tag-domain (read-forms (x7-file "results/tasks/physics-stage0.sexp"))
-                                  :physics :stage0 :found))
+         ;; 6. Physics: sub-system-disjoint split per physical family (zero physics-stage0 curriculum)
          (phys-sub (mp-tag-domain (mp-sample (read-forms (x7-file "results/tasks/physics.sexp")) ev-phys)
                                   :physics :group-key #'mp-physics-stem)))
     (multiple-value-bind (ec-tr ec-te) (mp-split-by-key ec-sub (lambda (f) (getf f :mp-group)))
@@ -191,81 +183,45 @@ spanning all 6 domains, with Stage-0 curriculum tasks exclusively in TRAIN-FORMS
                                         (lambda (f) (symbol-name (getf f :family)))
                                         (lambda (f) (getf f :mp-group)))
             (let ((train-forms (mp-interleave-lists
-                                (list lf-tr ec-tr sy-tr (append arc-s1 arc-tr) sym-tr (append phys-s0 ph-tr))))
+                                (list lf-tr ec-tr sy-tr arc-tr sym-tr ph-tr)))
                   (test-forms  (mp-interleave-lists
                                 (list lf-te ec-te sy-te arc-te sym-te ph-te))))
               (mp-assert-split-hygiene train-forms test-forms)
               (values train-forms test-forms))))))))
 
-(defun mp-stage0-candidates (train-forms train-rows root-pids)
-  "Extract solved Stage-0 curriculum candidates strictly from given-row acceptance (:SOLVED status,
-zero :HELD-OUT or :VERDICT inspection!)."
-  (let ((by-idx (make-hash-table :test 'eql))
-        (entries '()))
-    (dolist (r train-rows) (setf (gethash (getf r :idx) by-idx) r))
-    (loop for form in train-forms for idx from 0
-          for s0 = (getf form :mp-stage0)
-          for row = (and s0 (gethash idx by-idx))
-          for prog = (and row (eq :solved (getf row :status)) (getf row :program))
-          when (and prog (eq :found s0)) do
-            (let* ((task (read-task (getf form :name) (getf form :params)
-                                    (getf form :returns) (getf form :rows)
-                                    :dataset (getf form :mp-domain)))
-                   (env (loop for v in (task-params task) collect (cons (term-head v) (term-type v))))
-                   (tm (ignore-errors (parse-term prog env (task-returns task)))))
-              (when (and tm (> (term-size tm) 2d0))
-                (let ((e (entry-from-task task tm :origin :found :note :reflected))
-                      (rpid (nth idx root-pids)))
-                  (setf (entry-work e) (and rpid (list rpid))
-                        (entry-evidence e) 3d0)
-                  (push e entries)))))
-    (nreverse entries)))
-
-(defun mp-write-consolidated-snapshot (path entries policy learn-plist train-memo)
+(defun mp-write-consolidated-snapshot (path entries counts learn-plist train-memo)
   (with-open-file (out path :direction :output :if-exists :supersede)
     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
       (prin1 (list :learn-cells (getf learn-plist :full)
                    :learn-breakdown learn-plist
                    :entries (mapcar #'x7-serialize-entry entries)
                    :laws (mapcar #'law->store-form (collect-store-reflect-laws *kernel*))
-                   :policy (x7-ht->alist policy)
+                   :name-counts counts
                    :dataset-instances (x7-dataset-instance-forms)
                    :train-memo train-memo)
              out)
       (terpri out))))
 
 (defun mp-consolidate-train (train-forms train-rows snap-path &optional prior-snap-path)
-  "Run inter-pass X5 Hora residual synthesis, reflection, Stage-0 promotion, scope-guard synthesis,
+  "Run inter-pass X5 Hora residual synthesis, reflection, scope-guard synthesis,
 X6 laws + Relational REORIENT, vocabulary construction, and memo-seeding strictly on D_train inside
 an isolated FRESH-KERNEL."
   (let* ((*kernel* (fresh-kernel))
          (*library* '())
          (*solvers* (integer-solvers))
-         (prior-lcells 0) (prior-memo '()) (prior-entries '()) (prior-policy nil)
+         (prior-lcells 0) (prior-memo '()) (prior-entries '()) (prior-counts '())
          (res-ledger (make-ledger))
          (train-memo (loop for r in train-rows
                            when (and (eq :solved (getf r :status)) (getf r :program))
                              collect (cons (getf r :idx) (getf r :program)))))
     (when prior-snap-path
       (multiple-value-setq (prior-lcells prior-memo prior-entries) (x7-load-snapshot prior-snap-path))
-      (setf prior-policy (x7-ht->alist (kernel-route-policy *kernel*)))
+      (setf prior-counts (copy-list (kernel-name-counts *kernel*)))
       (dolist (pm prior-memo)
         (unless (assoc (car pm) train-memo :test #'eql) (push pm train-memo))))
     (let* ((merged-rec (x7-merge-records (mapcar (lambda (r) (getf r :record)) train-rows)
                                          (copy-list train-forms)))
-           (root-pids (sort (loop for k being the hash-keys of (record-roots merged-rec) collect k) #'<))
-           (s0-cells (if prior-snap-path
-                         0
-                         (loop for form in train-forms for idx from 0
-                               for r = (find idx train-rows :key (lambda (x) (getf x :idx)))
-                               when (and r (getf form :mp-stage0))
-                                 sum (getf r :cells))))
-           (s0-raw (mp-stage0-candidates train-forms train-rows root-pids)))
-      (dolist (e s0-raw)
-        (unless (gethash (entry-name e) (kernel-library-entries *kernel*))
-          (let ((saved-w (entry-work e)))
-            (define-entry e)
-            (setf (entry-work e) saved-w))))
+           (root-pids (sort (loop for k being the hash-keys of (record-roots merged-rec) collect k) #'<)))
       (let ((pre-x6-ledger (make-ledger)))
         (discover-dataset-laws merged-rec pre-x6-ledger)
         (when *library*
@@ -275,27 +231,21 @@ an isolated FRESH-KERNEL."
             (let ((idx (position (getf up :root) root-pids :test #'eql)))
               (when (and idx (not (assoc idx train-memo :test #'eql)))
                 (push (cons idx (term->sexp (getf up :program))) train-memo))))
-          (multiple-value-bind (ref-entries hofs policy ref-cells)
+          (multiple-value-bind (ref-entries hofs counts ref-cells)
               (reflect-record merged-rec :min-tasks 2 :au-min-tasks 3
                                          :max-landmarks 16 :max-skeletons 12
                                          :synthesize-guards nil :discover-datasets nil :install nil :clear nil)
             (declare (ignore hofs))
-            (let* ((kept-names (append (mapcar #'entry-name prior-entries)
-                                       (mapcar #'entry-name ref-entries)))
-                   (new-s0 (remove-if (lambda (e)
-                                        (or (member (entry-name e) kept-names :test #'eq)
-                                            (let ((*library* (remove (entry-name e) *library* :test #'eq)))
-                                              (simp-redundant-entry-p e))))
-                                      s0-raw))
-                   (fresh-entries (append ref-entries new-s0))
+            (let* ((prior-names (mapcar #'entry-name prior-entries))
+                   (fresh-entries (remove-if (lambda (e)
+                                               (or (member (entry-name e) prior-names :test #'eq)
+                                                   (simp-redundant-entry-p e)))
+                                             ref-entries))
                    (all-raw (append prior-entries fresh-entries))
                    (guard-ledger (make-ledger))
                    (memo-ledger (make-ledger)))
               (clear-reflection)
-              (if prior-policy
-                  (dolist (kv prior-policy)
-                    (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
-                  (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy))
+              (setf (kernel-name-counts *kernel*) (or prior-counts counts))
               (dolist (e all-raw)
                 (let ((saved-w (entry-work e)))
                   (define-entry e)
@@ -303,7 +253,7 @@ an isolated FRESH-KERNEL."
               (learn-scope-guards fresh-entries :record merged-rec :ledger guard-ledger)
               (when prior-entries
                 (ratify-entries-minton-on-record prior-entries merged-rec))
-              (let* ((eff-policy (kernel-route-policy *kernel*))
+              (let* ((eff-counts (kernel-name-counts *kernel*))
                      (sym-before (scope-reorient-work))
                      (x6-ledger (make-ledger))
                      (cat (let ((*use-symmetry* t))
@@ -320,13 +270,13 @@ an isolated FRESH-KERNEL."
                                (ledger-total memo-ledger)))
                      (guard-cells (ledger-total guard-ledger))
                      (tot-ref (+ ref-cells (ledger-total res-ledger)))
-                     (l-plain (+ prior-lcells s0-cells tot-ref))
+                     (l-plain (+ prior-lcells tot-ref))
                      (l-struct (+ l-plain guard-cells sym-cells vcells))
                      (l-full (+ l-struct mcells))
-                     (breakdown (list :stage0 s0-cells :reflect tot-ref :residuals (length upgraded)
+                     (breakdown (list :reflect tot-ref :residuals (length upgraded)
                                       :guards guard-cells :sym sym-cells :vocab vcells :memo mcells
                                       :plain l-plain :struct l-struct :full l-full)))
-                (mp-write-consolidated-snapshot snap-path all-raw eff-policy breakdown train-memo)
+                (mp-write-consolidated-snapshot snap-path all-raw eff-counts breakdown train-memo)
                 (values breakdown
                         (length all-raw)
                         (count :hof all-raw :key #'entry-origin)
@@ -339,7 +289,6 @@ an isolated FRESH-KERNEL."
          ;; :FROZEN reads D_train's memo while preventing D_test tasks from writing cross-task entries!
          (*use-problem-memo* (and (member arm '(:pass1-full :pass2-full)) :frozen))
          (*use-scope-order*  (not (eq arm :plain-lib)))
-         (*use-route-policy* (not (eq arm :plain-lib)))
          (*use-hof-routes*   t)
          (*use-scope-guards* (not (eq arm :plain-lib)))
          (*use-wake*         (not (eq arm :plain-lib)))
@@ -374,10 +323,9 @@ an isolated FRESH-KERNEL."
            (loop for form in train-forms for idx from 0
                  when (= s-idx (mod idx s-cnt)) do
                    (reset-task-isolation)
-                   (let ((t-budget (if (getf form :mp-stage0) (min budget 5000000) budget)))
-                     (push (append (list :domain (getf form :mp-domain))
-                                   (x7-solve-one idx form t-budget :capture-record t :score-held-out nil))
-                           rows)))
+                   (push (append (list :domain (getf form :mp-domain))
+                                 (x7-solve-one idx form budget :capture-record t :score-held-out nil))
+                         rows))
            (with-open-file (out out-path :direction :output :if-exists :supersede)
              (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
                (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))
@@ -410,10 +358,9 @@ an isolated FRESH-KERNEL."
                   (loop for form in train-forms for idx from 0
                         when (= s-idx (mod idx s-cnt)) do
                           (reset-task-isolation base-motifs)
-                          (let ((t-budget (if (getf form :mp-stage0) (min budget 5000000) budget)))
-                            (push (append (list :domain (getf form :mp-domain))
-                                          (x7-solve-one idx form t-budget :capture-record t :score-held-out nil))
-                                  rows)))
+                          (push (append (list :domain (getf form :mp-domain))
+                                        (x7-solve-one idx form budget :capture-record t :score-held-out nil))
+                                rows))
                   (with-open-file (out out-path :direction :output :if-exists :supersede)
                     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
                       (dolist (r (nreverse rows)) (prin1 r out) (terpri out))))))))))
@@ -475,7 +422,6 @@ an isolated FRESH-KERNEL."
 (defun mp-run-suite (quick-p every budget jobs workdir &optional (passes 2))
   (multiple-value-bind (train-forms test-forms) (mp-build-splits quick-p every)
     (let* ((n-train (length train-forms))
-           (n-s0 (count-if (lambda (f) (getf f :mp-stage0)) train-forms))
            (n-test (length test-forms))
            (tr-jobs (max 1 (min n-train (max jobs (ceiling n-train 10)))))
            (te-jobs (max 1 (min n-test (max jobs (ceiling n-test 10)))))
@@ -485,8 +431,8 @@ an isolated FRESH-KERNEL."
            (snap-path (format nil "~a/train-consolidated.sexp" workdir))
            (snap2-path (format nil "~a/train-consolidated-p2.sexp" workdir)))
       (format t "Stage-5 Leak-Free Out-of-Sample Multi-Pass Induction Gate (IRAE.md §5.1, §9 Stage 5)~%")
-      (format t "Disjoint Split: D_train = ~d tasks (incl. ~d Stage-0) | D_test = ~d tasks (0 overlap, 0 Stage-0)~%"
-              n-train n-s0 n-test)
+      (format t "Disjoint Split: D_train = ~d tasks | D_test = ~d tasks (0 overlap, 0 hand-authored curricula)~%"
+              n-train n-test)
       (format t "Fixed Cap B: ~:d cells/task | Passes: ~d | Workers: ~d~@[ | QUICK~]~%~%"
               budget passes jobs quick-p)
       (finish-output)
@@ -510,8 +456,8 @@ an isolated FRESH-KERNEL."
                       train-solved n-train train-search-cells)
               (format t "Consolidation 1: ~d entries (~d HOFs, ~d X5 residuals), ~d solvers, ~d dual-charts, ~d qsolvers~%"
                       n-ent n-hof (or (getf breakdown :residuals) 0) n-sol n-dc n-qs)
-              (format t "Learn Ledger 1: stage0 ~:d + reflect/X5 ~:d + guards ~:d + sym ~:d + vocab ~:d + memo ~:d = ~:d cells~%~%"
-                      (getf breakdown :stage0) (getf breakdown :reflect) (getf breakdown :guards)
+              (format t "Learn Ledger 1: reflect/X5 ~:d + guards ~:d + sym ~:d + vocab ~:d + memo ~:d = ~:d cells~%~%"
+                      (getf breakdown :reflect) (getf breakdown :guards)
                       (getf breakdown :sym) (getf breakdown :vocab) (getf breakdown :memo)
                       (getf breakdown :full))
               (finish-output)

@@ -47,7 +47,7 @@
 ;;; that has nothing to hold is NONE (values.lisp). It is not a fault: nothing failed there.
 
 (defparameter *route-names*
-  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :memo :hof :object :sample :scatter)
+  '(:leaf :tabulate :scan :fold :aggregate :aligned :select :where :index :tuple :project :law :skeleton :pullback :memo :hof :object :sample :scatter :order-by)
   "The names of the routes, in the order of their numbers in the record of a search. A new route
 is added at the end, so that the others keep their numbers.")
 
@@ -233,7 +233,8 @@ that completed inside it (claim_c_audit.md section 2, section 6 Step 0)."
        (<= (term-size rtm) 28)
        (or (>= (term-size rtm) 4)
            (and (>= (term-size rtm) 2)
-                (some #'op-reflected-p (term-operators rtm))))
+                (some (lambda (nm) (or (op-reflected-p nm) (member nm *library* :test #'eq)))
+                      (term-operators rtm))))
        (equal (term-type rtm) (problem-type root))
        (subsetp (term-variables rtm) rvars :test #'eq)))
 

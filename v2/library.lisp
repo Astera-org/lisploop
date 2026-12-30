@@ -44,27 +44,12 @@
 (defun library-entry-ast (name &optional arg-types)
   (entry-specialized-ast (gethash name (kernel-library-entries *kernel*)) arg-types))
 
-(defun exp-guard-sexp-p (guard-sexp)
-  "True when GUARD-SEXP is a self-synthesized executable DEFOP EXPERIMENT behavioral guard."
-  (and (consp guard-sexp) (eq :exp-guard (first guard-sexp)) (= 3 (length guard-sexp))))
-
 (defun compile-entry-guard-sexp (guard-sexp)
-  "Parse and compile a Stage 3 scope guard S-expression: either a Boolean formula over
-*GUARD-FEATURE-NAMES* (§4.4), or a self-synthesized (:EXP-GUARD ((OP_FN ...) ...) BODY)
-behavioral probe executing DEFOP EXPERIMENT under metered VM fuel (§5.3)."
-  (cond ((null guard-sexp) nil)
-        ((exp-guard-sexp-p guard-sexp)
-         (let* ((pspecs (second guard-sexp))
-                (pnames (mapcar #'first pspecs))
-                (env (mapcar (lambda (sp) (cons (first sp) (second sp))) pspecs))
-                (tm (ignore-errors (parse-term (third guard-sexp) env :bool))))
-           (when tm
-             (lambda (&rest vals)
-               (ev tm (mapcar #'cons pnames vals))))))
-        (t
-         (let* ((env (loop for nm in *guard-feature-names* collect (cons nm :bool)))
-                (tm (parse-term guard-sexp env :bool)))
-           (compile-term-fn tm *guard-feature-names*)))))
+  "Parse and compile a Stage 3 scope guard S-expression over *GUARD-FEATURE-NAMES* (§4.4)."
+  (when guard-sexp
+    (let* ((env (loop for nm in *guard-feature-names* collect (cons nm :bool)))
+           (tm (parse-term guard-sexp env :bool)))
+      (compile-term-fn tm *guard-feature-names*))))
 
 (defun captured-library-names (requires)
   "The names among the definitions REQUIRES that scope depends on: a library definition always,
@@ -116,6 +101,11 @@ where :ORD join :RING collapses to ground :INT and :ORD join :FIELD fails (NIL).
            (case (type-kind d)
              ((:int :bool :gf :row :term) t)
              ((:seq :tuple) (every (lambda (p) (hm-constrain-sort p :eq)) (rest d)))
+             (t nil)))
+          ((eq sort :ord)
+           (case (type-kind d)
+             (:int t)
+             (:tuple (every (lambda (p) (hm-constrain-sort p :ord)) (rest d)))
              (t nil)))
           (t (type-satisfies-sort-p d sort)))))
 
@@ -485,6 +475,31 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                    :nonneg-out-p (getf pl :nneg) :origin-elems-p (getf pl :orig)
                    :empty-default (sexp->store-cell (getf pl :edef)) :grade (getf pl :grade))))
 
+(defun store-hof-witness->sexp (w)
+  (list :hof-witness :name (hof-witness-name w) :params (hof-witness-param-names w)
+        :arity (hof-witness-f-arity w)
+        :perm (hof-witness-perm-seq-idx w) :subseq (hof-witness-subseq-seq-idx w)
+        :len (hof-witness-len-term w)
+        :dmode (hof-witness-domain-mode w) :cnt (hof-witness-call-count-sexp w)
+        :args (hof-witness-arg-sexps w) :srcs (hof-witness-source-specs w)
+        :opmode (hof-witness-out-pos-mode w)
+        :exact (hof-witness-exact-laws w) :cand (hof-witness-cand-law w)
+        :ole (hof-witness-order-le-sexp w) :olt (hof-witness-order-lt-sexp w)
+        :grade (hof-witness-grade w) :work (hof-witness-work w)))
+
+(defun sexp->store-hof-witness (s)
+  (let ((pl (rest s)))
+    (make-hof-witness :name (getf pl :name) :param-names (getf pl :params)
+                      :f-arity (getf pl :arity)
+                      :perm-seq-idx (getf pl :perm) :subseq-seq-idx (getf pl :subseq)
+                      :len-term (getf pl :len)
+                      :domain-mode (getf pl :dmode) :call-count-sexp (getf pl :cnt)
+                      :arg-sexps (getf pl :args) :source-specs (getf pl :srcs)
+                      :out-pos-mode (getf pl :opmode)
+                      :exact-laws (getf pl :exact) :cand-law (getf pl :cand)
+                      :order-le-sexp (getf pl :ole) :order-lt-sexp (getf pl :olt)
+                      :grade (getf pl :grade) :work (or (getf pl :work) 0))))
+
 (defun law->store-form (l)
   (list :kind :law :type (term-type (law-lhs l))
         :lhs (store-term->sexp (law-lhs l)) :rhs (store-term->sexp (law-rhs l))
@@ -510,6 +525,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
          (list :dual-chart :phi (dual-chart-phi x) :psi (store-term->sexp (dual-chart-psi x))
                :type (dual-chart-type x)))
         ((op-fiber-p x) (store-op-fiber->sexp x))
+        ((hof-witness-p x) (store-hof-witness->sexp x))
         ((and (consp x) (eq :term (car x)) (term-p (second x)))
          (list* :hom :term (store-term->sexp (second x)) (cddr x)))
         ((consp x) (list :pair (store-data->sexp (car x)) (store-data->sexp (cdr x))))
@@ -530,6 +546,7 @@ and principal rank-1 polymorphic types (docs/information_routing_and_experimenta
                      (make-dual-chart :phi (getf pl :phi) :psi (sexp->store-term (getf pl :psi))
                                       :type (getf pl :type))))
       (:op-fiber (sexp->store-op-fiber s))
+      (:hof-witness (sexp->store-hof-witness s))
       (:hom (let ((pl (rest s))) (list* :term (sexp->store-term (getf pl :term)) (cddr pl))))
       (:pair (cons (sexp->store-data (second s)) (sexp->store-data (third s))))
       (:cell (sexp->store-cell (second s))))))
@@ -603,16 +620,15 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
                                      :int (store-term->sexp (word-int-term w)))))))
 
 (defun meta->store-form (kernel)
-  (let ((has-pol (plusp (hash-table-count (kernel-route-policy kernel))))
+  (let ((counts (kernel-name-counts kernel))
         (has-why (plusp (hash-table-count (kernel-why-utility kernel))))
         (retired '()))
     (maphash (lambda (k v) (when (eq :retired v) (push k retired))) (kernel-simp-bodies kernel))
-    (when (or has-pol has-why retired)
-      (let ((pairs '()) (wpairs '()))
-        (maphash (lambda (k v) (push (cons k v) pairs)) (kernel-route-policy kernel))
+    (when (or counts has-why retired)
+      (let ((wpairs '()))
         (maphash (lambda (k v) (push (cons k v) wpairs)) (kernel-why-utility kernel))
         (append (list :kind :meta
-                      :policy (store-cell->sexp (sort pairs #'canonical-cell< :key #'car))
+                      :name-counts (store-cell->sexp (sort (copy-list counts) #'canonical-cell< :key #'car))
                       :why-utility (store-cell->sexp (sort wpairs #'canonical-cell< :key #'car)))
                 (and retired
                      (list :retired-bodies (store-cell->sexp (sort retired #'canonical-cell<)))))))))
@@ -701,8 +717,10 @@ so offline X6 functor/container laws persist across snapshots and SAVE-STORE (IR
         (kernel-conflict-motifs *kernel*)))
 
 (defun load-store-meta (form)
-  (dolist (kv (sexp->store-cell (getf form :policy)))
-    (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
+  (let ((counts (or (and (getf form :name-counts) (sexp->store-cell (getf form :name-counts)))
+                    (cdr (assoc :name-counts (sexp->store-cell (getf form :policy)) :test #'eq)))))
+    (when counts
+      (setf (kernel-name-counts *kernel*) counts)))
   (dolist (kv (sexp->store-cell (getf form :why-utility)))
     (setf (gethash (car kv) (kernel-why-utility *kernel*)) (cdr kv)))
   (dolist (rk (sexp->store-cell (getf form :retired-bodies)))

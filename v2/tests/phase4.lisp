@@ -7,9 +7,9 @@
 ;;;      permutations and row <-> col AMO(9) X-Wing / Locked-Candidate transposition
 ;;;   2. FIND-SPACE-MAP exact bijection recovery on asymmetric and symmetric-orbit relational
 ;;;      spaces via REINDEX + COLLECT + GROUP-ROWS, exact non-isomorphism rejection, and Risk-11
-;;;      isolated :MAX-BACKTRACKS / WITH-WORK-LIMIT ledger caps on adversarial regular pairs
-;;;   3. DISCOVER-OPERATOR-ANALOGIES (Gate X9 Clause 2): integer and cross-type (:seq :int)->:int
-;;;      operator-table homomorphisms discovered as VM terms via REINDEX + 1-row early exit.
+;;;      isolated :MAX-BACKTRACKS / WITH-WORK-LIMIT ledger caps on adversarial regular pairs.
+;;;   (Gate X9 Clause 2 operator-table analogies moved standalone to gates/x9.lisp; see
+;;;    v2/notes/retired-mechanisms.md.)
 
 (defun p4-test-permute-graph (n src-vec dst-vec init-cols seed)
   (let* ((rs (sb-ext:seed-random-state seed))
@@ -147,57 +147,6 @@
                            (with-work-limit (lim-ledger 5000 :work-cutoff)
                              (find-space-map g1 h2 '() '() (list (cons s1 d1) (cons d1 s1)) h2-rels
                                              :orbit-prune nil :max-backtracks 100000 :ledger lim-ledger))))))))))
-
-(deftest test-phase4-operator-table-analogies
-  (with-fresh-library
-    (define-function 'p4-imax '(a b) '(:int :int) '(if (< a b) b a))
-    (define-function 'p4-imin '(a b) '(:int :int) '(if (< a b) a b))
-    (define-function 'p4-cat '(a b) (list (seq-of :int) (seq-of :int))
-      '(tabulate (+ (length a) (length b)) (lambda (i) (try (at a i) (at b (- i (length a)))))))
-    (define-function 'p4-sum '(s) (list (seq-of :int)) '(fold 0 (lambda (a e) (+ a e)) s))
-    (define-function 'p4-smax '(s) (list (seq-of :int))
-      '(fold (at s 0) (lambda (a e) (if (< a e) e a)) s))
-    (define-function 'p4-head '(s) (list (seq-of :int)) '(at s 0))
-    ;; 1. Integer homomorphisms f : (:int, p4-imax) -> (:int, {+ - * p4-imax p4-imin})
-    (let* ((*library* '(p4-imax p4-imin))
-           (ledger (make-ledger))
-           (pairs (loop for a from -5 to 5 append (loop for b from -5 to 5 collect (cons a b))))
-           (a-col (map 'simple-vector #'car pairs))
-           (b-col (map 'simple-vector #'cdr pairs))
-           (rs (sb-ext:seed-random-state 20261212))
-           (fresh-a (coerce (loop repeat 200 collect (- (random 1001 rs) 500)) 'simple-vector))
-           (fresh-b (coerce (loop repeat 200 collect (- (random 1001 rs) 500)) 'simple-vector))
-           (hits (discover-operator-analogies 'p4-imax '(+ - * p4-imax p4-imin) :int :int
-                                              (cons a-col b-col)
-                                              :grammar '(+ - *) :constants '(0 1) :max-size 3
-                                              :fresh-cols (cons fresh-a fresh-b) :ledger ledger)))
-      ;; Must discover De Morgan order duality (- 0 x): p4-imax -> p4-imin and dilation (+ x x): p4-imax -> p4-imax
-      (check (find-if (lambda (h) (and (eq 'p4-imin (getf h :op2))
-                                       (= -7 (values (run-term (getf h :term) '((x . 7)))))))
-                      hits))
-      (check (find-if (lambda (h) (and (eq 'p4-imax (getf h :op2))
-                                       (= 14 (values (run-term (getf h :term) '((x . 7)))))))
-                      hits))
-      (check (every (lambda (h) (getf h :verified-p)) hits))
-      (check (plusp (ledger-count ledger :analogy))))
-    ;; 2. Cross-type homomorphisms f : ((:seq :int), p4-cat) -> (:int, {+ p4-imax p4-imin})
-    (let* ((*library* '(p4-imax p4-imin p4-cat p4-sum p4-smax p4-head))
-           (ledger (make-ledger))
-           (rs (sb-ext:seed-random-state 20261213))
-           (mk-seq (lambda () (coerce (loop repeat (+ 1 (random 4 rs)) collect (- (random 15 rs) 5)) 'simple-vector)))
-           (xs (coerce (loop repeat 32 collect (funcall mk-seq)) 'simple-vector))
-           (ys (coerce (loop repeat 32 collect (funcall mk-seq)) 'simple-vector))
-           (fx (coerce (loop repeat 200 collect (funcall mk-seq)) 'simple-vector))
-           (fy (coerce (loop repeat 200 collect (funcall mk-seq)) 'simple-vector))
-           (hits (discover-operator-analogies 'p4-cat '(+ p4-imax p4-imin) (seq-of :int) :int
-                                              (cons xs ys)
-                                              :grammar '(length) :constants '() :max-size 2
-                                              :fresh-cols (cons fx fy) :ledger ledger)))
-      (check (find-if (lambda (h) (and (equal '(length x) (getf h :sexp)) (eq '+ (getf h :op2)))) hits))
-      (check (find-if (lambda (h) (and (equal '(p4-sum x) (getf h :sexp)) (eq '+ (getf h :op2)))) hits))
-      (check (find-if (lambda (h) (and (equal '(p4-smax x) (getf h :sexp)) (eq 'p4-imax (getf h :op2)))) hits))
-      ;; Non-homomorphism p4-head must be rejected!
-      (check (not (find-if (lambda (h) (equal '(p4-head x) (getf h :sexp))) hits))))))
 
 (deftest test-phase4-audit-soundness-and-antismuggling-fixes
   ;; Regression tests for docs/claim_c_phase3_4_audit.md verified fixes (M1-M5, S2, S4):
@@ -561,7 +510,7 @@
           (check-equal :impossible (aggregate-preimage-status 's4b-cpos :int #(0 2) #(5 1)))
           (check-equal :defer (aggregate-preimage-status 's4b-cpos :int #(3 2 4 1) #(-3 -5 -2 -4)))
           (let ((r-def (aggregate-route p1 's4b-cpos (app 'length xs) #(3 2 4 1) nil 1 t)))
-            (check-equal 16 (policy-route-multiplier p1 r-def (kernel-route-policy *kernel*)))))))))
+            (check-equal 16 (route-cost-multiplier p1 r-def))))))))
 
 ;;; Repairs to the wake store and the vocabulary (weekend-second-audit.md section 9.2 on branch
 ;;; weekend-astra).

@@ -101,11 +101,11 @@ NIL = pure Tier-0 EV interpreter (theta = infinity); :EAGER = eager SBCL COMPILE
   ;; the ledger of the last SOLVE-TASK, for reading its work by kind
   last-ledger
   ;; Dual-representation *LIBRARY* entries (compiled forward native closures + inspectable ASTs +
-  ;; Stage 3 compiled scope guards) and cross-task search policy/memo tables
+  ;; Stage 3 compiled scope guards) and cross-task name-count / memo tables
   ;; (library.lisp, reflect.lisp, synth.lisp; docs/coarsening_physics_and_biology.md §4.2-§4.4).
   ;; Kept per-kernel so FRESH-KERNEL and worker threads share no mutable tables.
   (library-entries (make-hash-table :test 'eq))
-  (route-policy (make-hash-table :test 'equal))
+  (name-counts '())
   (problem-memo (make-hash-table :test 'eql))
   ;; Stage 2 (P2 & P5): relational :TRIALS and version-tracked :INSTANCES catalogs, plus
   ;; head-indexed conditional SIMP rewrite rules and SIMPNF body deduplication table.

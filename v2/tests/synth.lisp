@@ -6,19 +6,19 @@
 ;;; as such and not answered.
 
 (defmacro with-fresh-library (&body body)
-  (let ((le (gensym)) (rp (gensym)) (pm (gensym)))
+  (let ((le (gensym)) (nc (gensym)) (pm (gensym)))
     `(let ((*library* '())
            (*solvers* '())
            (,le (kernel-library-entries *kernel*))
-           (,rp (kernel-route-policy *kernel*))
+           (,nc (kernel-name-counts *kernel*))
            (,pm (kernel-problem-memo *kernel*)))
        (unwind-protect
             (progn (setf (kernel-library-entries *kernel*) (copy-table ,le)
-                         (kernel-route-policy *kernel*) (make-hash-table :test 'equal)
+                         (kernel-name-counts *kernel*) '()
                          (kernel-problem-memo *kernel*) (make-hash-table :test 'eql))
                    ,@body)
          (setf (kernel-library-entries *kernel*) ,le
-               (kernel-route-policy *kernel*) ,rp
+               (kernel-name-counts *kernel*) ,nc
                (kernel-problem-memo *kernel*) ,pm)))))
 
 (defun solved-program (name params returns rows &rest keys)
@@ -763,7 +763,7 @@
                       collect (list (list (coerce xs 'simple-vector) k)
                                     (map 'simple-vector (lambda (x) (+ x k)) xs)))))
       (destructuring-bind (program work) (solved '((v0 (:seq :int)) (v1 :int)) '(:seq :int) rows)
-        (check-equal '(tabulate (length v0) (lambda (v2) (+ (at v0 v2) v1))) program)
+        (check-equal '(scan v1 (lambda (v2 v3) (+ v3 v1)) v0) program)
         (check-equal work (second (solved '((xs (:seq :int)) (k :int)) '(:seq :int) rows)))))
     (let ((rows (loop for x from -4 to 4
                       append (loop for k from 0 to 2 collect (list (list x k) (+ x k))))))

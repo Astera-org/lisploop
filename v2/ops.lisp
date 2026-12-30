@@ -316,7 +316,10 @@ length, so a search that makes no such product costs what it did."
 (defop mod (:int :int) :int (a b)
   (if (zerop b) (make-fault 'mod (list a b)) (mod a b)))
 
-(defop < (?o ?o) :bool (a b) (< a b))
+(define-op '< '(?o ?o) :bool
+  (lambda (bindings)
+    (if (eq :int (cdr (assoc '?o bindings))) #'< #'ord<))
+  :body :primitive)
 ;;; Equality requires :EQ sort (?E, excluding :FN closures) so pure parametric ?A operators
 ;;; license full Reynolds-Wadler free theorems (IRAE.md §10.3).
 (defop = (?e ?e) :bool (a b) (cell= a b))
@@ -386,17 +389,25 @@ length, so a search that makes no such product costs what it did."
 
 ;;; (quotient xs rel): equivalence classes of XS under the reflexive-transitive closure (0-th
 ;;; homology H_0) of symmetric binary relation REL, preserving index order within and across classes.
-(defvar *quotient-fast-fn* nil
-  "Optional O(N) spatial/key-bucketed candidate accelerator installed by eval.lisp; preserves exact
-APPLY-FN verification, index ordering, and Tier-0/1/2 cell-exact metering.")
+(defun assemble-uf-classes (xs parent n)
+  "Assemble union-find classes of XS preserving ascending index order within and across classes."
+  (labels ((uf-find (x)
+             (let ((p (aref parent x)))
+               (if (= p x) x (setf (aref parent x) (uf-find p))))))
+    (let ((buckets (make-array n :initial-element nil))
+          (roots '()))
+      (dotimes (i n)
+        (let ((r (uf-find i)))
+          (unless (svref buckets r) (push r roots))
+          (push (svref xs i) (svref buckets r))))
+      (coerce (loop for r in (nreverse roots)
+                    collect (coerce (nreverse (svref buckets r)) 'simple-vector))
+              'simple-vector))))
 
 (defun eval-quotient-op (xs rel)
   (let ((n (length xs)))
     (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-quotient-op *fuel-out*))
     (when (zerop n) (return-from eval-quotient-op #()))
-    (when (and *quotient-fast-fn* (>= n 16))
-      (multiple-value-bind (fast-res handled-p) (funcall *quotient-fast-fn* xs rel n)
-        (when handled-p (return-from eval-quotient-op fast-res))))
     (let ((parent (make-array n :element-type 'fixnum)))
       (dotimes (i n) (setf (aref parent i) i))
       (labels ((uf-find (x)
@@ -404,6 +415,7 @@ APPLY-FN verification, index ordering, and Tier-0/1/2 cell-exact metering.")
                    (if (= p x) x (setf (aref parent x) (uf-find p))))))
         (loop for j from 1 below n do
           (loop for i downfrom (1- j) to 0 do
+            (when (> (incf *spent*) *fuel*) (return-from eval-quotient-op *fuel-out*))
             (let ((rj (uf-find j)) (ri (uf-find i)))
               (when (/= ri rj)
                 (let ((linked (apply-fn rel (svref xs i) (svref xs j))))
@@ -412,18 +424,150 @@ APPLY-FN verification, index ordering, and Tier-0/1/2 cell-exact metering.")
                     (if (< ri rj)
                         (setf (aref parent rj) ri)
                         (setf (aref parent ri) rj))))))))
-        (let ((buckets (make-array n :initial-element nil))
-              (roots '()))
-          (dotimes (i n)
-            (let ((r (uf-find i)))
-              (unless (svref buckets r) (push r roots))
-              (push (svref xs i) (svref buckets r))))
-          (coerce (loop for r in (nreverse roots)
-                        collect (coerce (nreverse (svref buckets r)) 'simple-vector))
-                  'simple-vector))))))
+        (assemble-uf-classes xs parent n)))))
 
 (defop quotient ((:seq ?a) (:fn (?a ?a) :bool)) (:seq (:seq ?a)) (xs rel)
   (eval-quotient-op xs rel))
+
+;;; (group_by xs key): equivalence classes of XS sharing equal KEY values (under CELL=),
+;;; preserving index order within and across classes with honest hash/bucket *SPENT* metering.
+(defun eval-group-by-op (xs key-fn)
+  (let ((n (length xs)))
+    (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-group-by-op *fuel-out*))
+    (when (zerop n) (return-from eval-group-by-op #()))
+    (let ((buckets (make-hash-table :test 'eql :size (min n 64)))
+          (groups (make-array 16 :adjustable t :fill-pointer 0)))
+      (dotimes (j n)
+        (let* ((xj (svref xs j))
+               (k (apply-fn key-fn xj)))
+          (when (status-p k) (return-from eval-group-by-op k))
+          (when (> (incf *spent*) *fuel*) (return-from eval-group-by-op *fuel-out*))
+          (let* ((h (cell-hash k))
+                 (matched nil))
+            (dolist (entry (gethash h buckets))
+              (when (> (incf *spent*) *fuel*) (return-from eval-group-by-op *fuel-out*))
+              (when (cell= k (car entry))
+                (push xj (aref groups (cdr entry)))
+                (setf matched t)
+                (return)))
+            (unless matched
+              (let ((gid (length groups)))
+                (vector-push-extend (list xj) groups)
+                (push (cons k gid) (gethash h buckets)))))))
+      (let ((out (make-array (length groups))))
+        (dotimes (g (length groups) out)
+          (setf (svref out g) (coerce (nreverse (aref groups g)) 'simple-vector)))))))
+
+(defop group_by ((:seq ?a) (:fn (?a) ?e)) (:seq (:seq ?a)) (xs key)
+  (eval-group-by-op xs key))
+
+;;; (order_by xs key): 1D induced linear-order walk along the total preorder pulled back from
+;;; (:ORD, <) by KEY, stable on equal keys with exact O(n log n) *SPENT* / *FUEL* metering.
+(defun merge-order-by-indices (idx tmp keys lo mid hi)
+  (let ((i lo) (j mid) (k lo))
+    (loop while (and (< i mid) (< j hi)) do
+      (when (> (incf *spent*) *fuel*) (return-from merge-order-by-indices *fuel-out*))
+      (if (ord< (svref keys (svref idx j)) (svref keys (svref idx i)))
+          (setf (svref tmp k) (svref idx j) j (1+ j))
+          (setf (svref tmp k) (svref idx i) i (1+ i)))
+      (incf k))
+    (loop while (< i mid) do (setf (svref tmp k) (svref idx i) i (1+ i) k (1+ k)))
+    (loop while (< j hi) do (setf (svref tmp k) (svref idx j) j (1+ j) k (1+ k)))
+    (loop for p from lo below hi do (setf (svref idx p) (svref tmp p)))
+    nil))
+
+(defun eval-order-by-op (xs key-fn)
+  (let ((n (length xs)))
+    (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-order-by-op *fuel-out*))
+    (when (zerop n) (return-from eval-order-by-op #()))
+    (let ((keys (make-array n))
+          (idx (make-array n))
+          (tmp (make-array n)))
+      (dotimes (i n)
+        (let ((k (apply-fn key-fn (svref xs i))))
+          (when (status-p k) (return-from eval-order-by-op k))
+          (setf (svref keys i) k (svref idx i) i)))
+      (when (= n 1) (return-from eval-order-by-op (copy-seq xs)))
+      (loop for width = 1 then (ash width 1) while (< width n) do
+        (loop for lo from 0 below n by (ash width 1) do
+          (let ((mid (min (+ lo width) n))
+                (hi (min (+ lo (ash width 1)) n)))
+            (when (< mid hi)
+              (let ((st (merge-order-by-indices idx tmp keys lo mid hi)))
+                (when (status-p st) (return-from eval-order-by-op st)))))))
+      (let ((out (make-array n)))
+        (dotimes (i n out) (setf (svref out i) (svref xs (svref idx i))))))))
+
+(defop order_by ((:seq ?a) (:fn (?a) ?o)) (:seq ?a) (xs key)
+  (eval-order-by-op xs key))
+
+;;; (local_quotient xs coord moore-p rel): connected components of XS over the unit-step
+;;; coordinate lattice (L1 axial when MOORE-P is false, L_inf Moore when MOORE-P is true, rank 1..4)
+;;; filtered by REL, with honest per-element coord, hash, probe, and edge *SPENT* metering.
+(defun collect-metered-lattice-neighbors (coord-ht cvec probe rank moore-p)
+  "Probe all unit lattice neighbors of CVEC in COORD-HT, billing every probe and visited index to *SPENT*."
+  (let ((acc '()))
+    (labels ((probe-at (axis all-zero-p)
+               (if (= axis rank)
+                   (progn
+                     (when (> (incf *spent*) *fuel*)
+                       (return-from collect-metered-lattice-neighbors *fuel-out*))
+                     (dolist (idx (gethash probe coord-ht))
+                       (when (> (incf *spent*) *fuel*)
+                         (return-from collect-metered-lattice-neighbors *fuel-out*))
+                       (push idx acc)))
+                   (let ((base (svref cvec axis)))
+                     (setf (svref probe axis) base)
+                     (probe-at (1+ axis) all-zero-p)
+                     (when (or moore-p all-zero-p)
+                       (setf (svref probe axis) (1- base))
+                       (probe-at (1+ axis) nil)
+                       (setf (svref probe axis) (1+ base))
+                       (probe-at (1+ axis) nil))))))
+      (probe-at 0 t))
+    (sort acc #'>)))
+
+(defun eval-local-quotient-op (xs coord-fn moore-p rel)
+  (let ((n (length xs)))
+    (when (> (incf *spent* (max 1 n)) *fuel*) (return-from eval-local-quotient-op *fuel-out*))
+    (when (zerop n) (return-from eval-local-quotient-op #()))
+    (let ((parent (make-array n :element-type 'fixnum))
+          (coord-ht (make-hash-table :test 'equalp :size n))
+          (rank nil)
+          (probe nil))
+      (dotimes (i n) (setf (aref parent i) i))
+      (labels ((uf-find (x)
+                 (let ((p (aref parent x)))
+                   (if (= p x) x (setf (aref parent x) (uf-find p))))))
+        (dotimes (j n)
+          (let* ((xj (svref xs j))
+                 (cvec (apply-fn coord-fn xj)))
+            (when (status-p cvec) (return-from eval-local-quotient-op cvec))
+            (unless (and (simple-vector-p cvec) (<= 1 (length cvec) 4) (every #'integerp cvec))
+              (return-from eval-local-quotient-op (make-fault 'local_quotient (list cvec))))
+            (cond ((null rank)
+                   (setf rank (length cvec)
+                         probe (make-array rank)))
+                  ((/= (length cvec) rank)
+                   (return-from eval-local-quotient-op (make-fault 'local_quotient (list cvec rank)))))
+            (when (> (incf *spent* rank) *fuel*) (return-from eval-local-quotient-op *fuel-out*))
+            (let ((nbrs (collect-metered-lattice-neighbors coord-ht cvec probe rank moore-p)))
+              (when (status-p nbrs) (return-from eval-local-quotient-op nbrs))
+              (dolist (i nbrs)
+                (let ((rj (uf-find j)) (ri (uf-find i)))
+                  (when (/= ri rj)
+                    (let ((linked (apply-fn rel (svref xs i) xj)))
+                      (when (status-p linked) (return-from eval-local-quotient-op linked))
+                      (when linked
+                        (if (< ri rj)
+                            (setf (aref parent rj) ri)
+                            (setf (aref parent ri) rj))))))))
+            (push j (gethash cvec coord-ht))))
+        (assemble-uf-classes xs parent n)))))
+
+(defop local_quotient ((:seq ?a) (:fn (?a) (:seq :int)) :bool (:fn (?a ?a) :bool)) (:seq (:seq ?a))
+  (xs coord moore-p rel)
+  (eval-local-quotient-op xs coord moore-p rel))
 
 ;;; (scatter base updates): covariant pushforward dual to GATHER, depositing (index, value)
 ;;; writes into a fresh copy of BASE in sequence order.
@@ -457,47 +601,11 @@ APPLY-FN verification, index ordering, and Tier-0/1/2 cell-exact metering.")
 (defop call ((:fn (?a ?b ?c) ?r) ?a ?b ?c) ?r (f a b c) (apply-fn f a b c))
 (defop call ((:fn (?a ?b ?c ?d) ?r) ?a ?b ?c ?d) ?r (f a b c d) (apply-fn f a b c d))
 
-;;; (experiment target arg ... fuel): execute a function/oracle closure or quoted term under an
-;;; isolated sub-fuel cap billed to *SPENT*, catching inner FAULT / *FUEL-OUT* statuses and
-;;; returning (OUTCOME (STATUS-CODE SPENT)) where STATUS-CODE is 0=ok, 1=fault, 2=fuel-out, 3=other.
-;;; Type-gated over (:FN ...) / (:TERM ...) so ordinary ground banks instantiate 0 nodes (§4.1, §6.2 P2).
-(defvar *record-cell-trials* nil)
-(declaim (ftype function log-cell-trial ev term-variables term-head term-type))
-
-(defun eval-cell-experiment (target fn args sub-fuel)
-  (let* ((rem (max 0 (- *fuel* *spent*)))
-         (cap (min rem (max 0 sub-fuel)))
-         (before *spent*)
-         (out (let ((*fuel* (+ before cap))) (apply fn args)))
-         (delta (- *spent* before))
-         (code (cond ((not (status-p out)) 0) ((fault-p out) 1) ((fuel-out-p out) 2) (t 3))))
-    (if (and (fuel-out-p out) (>= sub-fuel rem))
-        *fuel-out*
-        (progn
-          (if *record-cell-trials* (log-cell-trial target args out delta))
-          (list out (list code delta))))))
-
-(defun eval-term-experiment (tm args fuel)
-  (declare (notinline term-head term-type))
-  (let ((vars (term-variables tm)))
-    (if (or (> (length vars) (length args))
-            (some (lambda (v a) (not (value-of-type-p a (term-type v)))) vars args))
-        (list (make-fault 'experiment (cons tm args)) (list 1 0))
-        (eval-cell-experiment
-         tm (lambda (&rest xs) (ev tm (mapcar (lambda (v x) (cons (term-head v) x)) vars xs)))
-         args fuel))))
-
-(defop experiment ((:fn (?a) ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (f a fuel)
-  (eval-cell-experiment f (lambda (x) (apply-fn f x)) (list a) fuel))
-
-(defop experiment ((:fn (?a ?b) ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (f a b fuel)
-  (eval-cell-experiment f (lambda (x y) (apply-fn f x y)) (list a b) fuel))
-
-(defop experiment ((:term ?r) ?a :int) (:tuple ?r (:tuple :int :int)) (tm a fuel)
-  (eval-term-experiment tm (list a) fuel))
-
-(defop experiment ((:term ?r) ?a ?b :int) (:tuple ?r (:tuple :int :int)) (tm a b fuel)
-  (eval-term-experiment tm (list a b) fuel))
+;;; Object-DSL (DEFOP EXPERIMENT ...) wrappers + EVAL-CELL-EXPERIMENT / EVAL-TERM-EXPERIMENT
+;;; were retired: host-level RUN-EXPERIMENT (store.lisp) and memoized BB-ASK-EXPERIMENT
+;;; (propagator.lisp) handle all active introspection, law verification, Hora evaluation, and
+;;; :ORACLE queries without metaprogramming overhead in the object DSL
+;;; (see v2/notes/retired-mechanisms.md).
 
 ;;; Domain-agnostic 18-Boolean relational I/O action, residual, behavioral RUN-EXPERIMENT,
 ;;; synthesized dataset-law compatibility, and coincidence fallback guard schema on :PROBLEMS

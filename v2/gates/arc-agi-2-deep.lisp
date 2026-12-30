@@ -121,9 +121,7 @@ preserving 100% identical DERIVATION classes and REFLECT-POLICY route totals (re
                                                            collect (cons (term-head v) (term-type v)))
                                                      (term-type fill))))
                                      (and (a2-readable-sexp-p cand) cand)))
-                  for ctag = (cond ((aggregate-key-of-construct (svref construct p)))
-                                   ((and (none-p par) (not (none-p (svref construct p)))) :projected)
-                                   (t nil))
+                  for ctag = (and (none-p par) (not (none-p (svref construct p))) :projected)
                   collect (list (if (none-p par) nil par) ctag
                                 (aref paths-vec (svref pcol p))
                                 (svref pspent p) (svref sig p) (svref rsn p)
@@ -257,15 +255,13 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
          (*library* '())
          (*solvers* (integer-solvers))
          (prior-entries '())
-         (prior-policy nil)
+         (prior-counts '())
          (res-ledger (make-ledger))
          (guard-ledger (make-ledger))
          (x6-ledger (make-ledger)))
     (when (and prior-store-path (probe-file prior-store-path))
-      (setf prior-entries (load-store prior-store-path))
-      (setf prior-policy (let ((al '()))
-                           (maphash (lambda (k v) (push (cons k v) al)) (kernel-route-policy *kernel*))
-                           al)))
+      (setf prior-entries (load-store prior-store-path)
+            prior-counts (copy-list (kernel-name-counts *kernel*))))
     (let* ((merged (a2-merge-records train-rows forms-by-key))
            (upgraded (progn
                        (discover-dataset-laws merged x6-ledger)
@@ -276,7 +272,7 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
                          (solve-hora-residual-tasks merged :budget hora-budget
                                                            :max-tasks max-hora
                                                            :ledger res-ledger)))))
-      (multiple-value-bind (ref-entries hofs policy ref-cells)
+      (multiple-value-bind (ref-entries hofs counts ref-cells)
           (reflect-record merged :min-tasks 2 :au-min-tasks 2
                                  :max-landmarks 32 :max-skeletons 24
                                  :synthesize-guards nil :discover-datasets nil :install nil :clear nil)
@@ -288,9 +284,7 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
                                          ref-entries))
                (all-raw (append prior-entries fresh-entries)))
           (clear-reflection)
-          (dolist (kv prior-policy)
-            (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
-          (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy)
+          (setf (kernel-name-counts *kernel*) (or counts prior-counts))
           (dolist (e all-raw)
             (let ((saved-w (entry-work e)))
               (define-entry e)
@@ -339,7 +333,6 @@ Cross-Table Constant AU, L2/L3 Minton ratification, scope guards, and X6 contain
     (load-store store-path)
     (setf *use-hof-routes* t
           *use-scope-guards* t
-          *use-route-policy* t
           *use-scope-order* t
           *use-wake* nil
           *use-laws* :auto

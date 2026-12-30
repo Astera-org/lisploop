@@ -78,9 +78,21 @@ licensing offline reflection-time SIMPNF canonicalization without relaxing LICEN
   (and (current-law-p law)
        (eq (certificate-method (law-certificate law)) :exhaustive-with-faults)))
 
+(defun certify-law-by-induction (law)
+  "Attempt to prove LAW over infinite domains (:INT, :SEQ, :FN) by equational/structural induction,
+attaching a :CERTIFIED certificate on success without disturbing an existing :TESTED grade on failure."
+  (multiple-value-bind (verdict method witness)
+      (prove-equation-by-induction (law-lhs law) (law-rhs law) :guard (law-guard law))
+    (if (eq verdict :certified)
+        (progn
+          (setf (law-grade law) :certified
+                (law-certificate law) (apply #'attest :certified method (law-statement law)))
+          (values :certified witness))
+        (values :undecided nil))))
+
 (defun certify-law (law)
-  "Check LAW on every assignment of its variables (restricted to LAW-GUARD when given), and attach
-a certificate when it holds."
+  "Check LAW exhaustively on finite domains, falling back to structural induction on infinite
+domains (:INT, :SEQ, :FN), and attach a certificate when it holds."
   (setf (law-certificate law) nil)
   (multiple-value-bind (verdict counterexample)
       (certify-equation (law-lhs law) (law-rhs law) :guard (law-guard law))
@@ -91,10 +103,12 @@ a certificate when it holds."
              (setf (law-grade law) :certified
                    (law-certificate law)
                    (apply #'attest :certified (if faults :exhaustive-with-faults :exhaustive)
-                          (law-statement law)))))
-          ((eq verdict :undecided) (setf (law-certificate law) nil))
-          (t (setf (law-grade law) :refuted (law-certificate law) nil)))
-    (values verdict counterexample)))
+                          (law-statement law))))
+           (values :certified nil))
+          ((eq verdict :refuted)
+           (setf (law-grade law) :refuted (law-certificate law) nil)
+           (values :refuted counterexample))
+          (t (certify-law-by-induction law)))))
 
 (defun reintern-cert (cert)
   (when cert

@@ -287,7 +287,8 @@ is active (budget >= 100k), retaining the open-loop schedule as an ablation base
                      (or (advance root rem2) (wake-guarded-reserve root start budget)))))))))
 
 (defun lifted-child-cutoff-cand (ep root cur-best)
-  (when (and (>= (problem-depth ep) 2) (eq root (problem-root ep))
+  (when (and (not *use-size-order*)
+             (>= (problem-depth ep) 2) (eq root (problem-root ep))
              (problem-held ep) (not (problem-undetermined ep))
              (> (term-size (held-term ep)) *max-size*)
              (confirmed-enough-at-cutoff-p ep (problem-held ep)))
@@ -297,7 +298,10 @@ is active (budget >= 100k), retaining the open-loop schedule as an ablation base
                  (satisfies-p root lifted))
         (let ((ev (- (problem-baseline root)
                      (let ((*names-in-scope* (scope-names))) (name-bits root lifted)))))
-          (when (> ev 4d0) (cons lifted ev)))))))
+          (when (and (>= ev *min-macro-conditional-evidence*)
+                     (not (and (conditional-term-p lifted)
+                               (needs-strict-conditional-p root lifted ev))))
+            (cons lifted ev)))))))
 
 (defun lift-confirmed-child-fit (root)
   "When ROOT reaches budget cutoff with no root-level held fit, lift the smallest confirmed non-strict
@@ -475,27 +479,24 @@ replenishing from law-certified manifold perturbations when needed (IRAE.md §14
     (remove program (car variants-box))))
 
 (defun base-term-size (tm &optional env)
-  "Expanded base-grammar size of TM after unfolding :REFLECTED macro calls, counting shared
-single-argument CBV-LET bindings (CALL (LAMBDA (V) BODY) VAL) without +2 CALL/LAMBDA wrapper tax (§4.2)."
+  "Expanded base-grammar size of TM after unfolding :REFLECTED macro calls, aligned with
+codec.lisp so CALL and LAMBDA nodes pay honest cost without a 1-arg CBV-LET free-lunch discount."
   (case (term-kind tm)
-    (:var (or (cdr (assoc (term-head tm) env)) 1))
-    (:lam (+ 1 (base-term-size (term-body tm) env)))
+    (:var (or (cdr (assoc (term-head tm) env)) 1d0))
+    (:lam (let* ((bnames (mapcar #'term-head (term-head tm)))
+                 (sub-env (if env
+                              (remove-if (lambda (kv) (member (car kv) bnames :test #'eq)) env)
+                              nil)))
+            (+ 1d0 (base-term-size (term-body tm) sub-env))))
     (:app (let* ((nm (op-name (term-head tm)))
                  (args (term-args tm))
                  (e (and (op-reflected-p nm) (gethash nm (kernel-library-entries *kernel*)))))
-            (cond ((and (eq nm 'call)
-                        (= 2 (length args))
-                        (eq :lam (term-kind (first args)))
-                        (= 1 (length (term-head (first args)))))
-                   (let* ((bv (term-head (first (term-head (first args)))))
-                          (val-sz (base-term-size (second args) env)))
-                     (+ val-sz (base-term-size (term-body (first args)) (acons bv 1 env)))))
-                  (e
-                   (let ((as (mapcar (lambda (a) (base-term-size a env)) args)))
-                     (base-term-size (library-entry-ast nm)
-                                     (mapcar (lambda (p sz) (cons (first p) sz)) (entry-params e) as))))
-                  (t (reduce #'+ (mapcar (lambda (a) (base-term-size a env)) args)
-                             :initial-value (price nm))))))
+            (if e
+                (let ((as (mapcar (lambda (a) (base-term-size a env)) args)))
+                  (base-term-size (library-entry-ast nm)
+                                  (mapcar (lambda (p sz) (cons (first p) sz)) (entry-params e) as)))
+                (reduce #'+ (mapcar (lambda (a) (base-term-size a env)) args)
+                        :initial-value (price nm)))))
     (t (term-size tm))))
 
 (defun fitting-program-variants (program task rows extras)
@@ -733,12 +734,12 @@ maximally separating probe witness X*, logging every query to :TRIALS (§7.2 #8)
           when (every (lambda (row) (cell= (nth k (car row)) (nth k (car (first rows))))) rows)
             collect v)))
 
-(defun task-erlangen-const-binding (task rows)
+(defun task-erlangen-const-binding (task rows &optional (ledger (ledger-in-hand)))
   "When TASK belongs to an attested S_{Sigma\\{b_0}}-categorical dataset in KERNEL-INSTANCES, or
 passes Cold Pass-0 discrete-alphabet Erlangen inference (when DS has not yet been tested/rejected by
 DISCOVER-DATASET-LAWS), return (PALETTE-VEC CAT-COST ACTIVE-LATE-VEC ESORT) pricing palette symbols
 by log2(|Sigma|) and selecting up to 2 cross-row output-supported symbols for BANK-LATE-LEAVES
-(IRAE.md §14.7; docs/v2_kernel_assessment_and_experiments.md §7.3)."
+(IRAE.md §14.7; docs/v2_kernel_assessment_and_experiments.md §7.3), charging scanned cells to LEDGER."
   (when (and *use-erlangen-sorts* rows)
     (let* ((ds (task-dataset task))
            (rtype (task-returns task))
@@ -758,25 +759,33 @@ by log2(|Sigma|) and selecting up to 2 cross-row output-supported symbols for BA
                                  (some #'cat-tested-inst-p ptypes)))))
            (esort (or attested
                       (and (not checked-p)
-                           (infer-cold-task-erlangen-sort ptypes rtype rows)))))
+                           (infer-cold-task-erlangen-sort ptypes rtype rows ledger)))))
       (when esort
         (let ((pal (getf esort :palette))
               (bg (getf esort :bg 0))
               (cost (getf esort :cat-cost))
               (min-r (min 2 (length rows)))
               (diff-cnt (make-hash-table :test 'eql))
-              (out-cnt (make-hash-table :test 'eql)))
-          (dolist (row rows)
-            (let ((ro (make-hash-table :test 'eql)) (ri (make-hash-table :test 'eql)))
-              (when (or (seq-int-carrier-p rtype) (eq :int rtype))
-                (collect-seq-int-atoms (cdr row) rtype ro))
-              (loop for x in (car row) for tp in ptypes
-                    when (seq-int-carrier-p tp) do (collect-seq-int-atoms x tp ri))
-              (maphash (lambda (c v)
-                         (declare (ignore v))
-                         (incf (gethash c out-cnt 0))
-                         (unless (gethash c ri) (incf (gethash c diff-cnt 0))))
-                       ro)))
+              (out-cnt (make-hash-table :test 'eql))
+              (scanned 0))
+          (let ((scan-rows (if (> (length rows) 32)
+                               (loop with step = (max 1 (floor (length rows) 32))
+                                     for tail on rows by (lambda (l) (nthcdr step l))
+                                     repeat 32 collect (car tail))
+                               rows)))
+            (when (or (seq-int-carrier-p rtype) (eq :int rtype))
+              (dolist (row scan-rows)
+                (let ((ro (make-hash-table :test 'eql)) (ri (make-hash-table :test 'eql)))
+                  (incf scanned (collect-seq-int-atoms (cdr row) rtype ro))
+                  (loop for x in (car row) for tp in ptypes
+                        when (seq-int-carrier-p tp) do (incf scanned (collect-seq-int-atoms x tp ri)))
+                  (maphash (lambda (c v)
+                             (declare (ignore v))
+                             (incf (gethash c out-cnt 0))
+                             (unless (gethash c ri) (incf (gethash c diff-cnt 0))))
+                           ro)))))
+          (when (and ledger (plusp scanned))
+            (charge ledger :erlangen scanned))
           (let* ((cands (loop for c across pal
                               when (and (not (<= -1 c 1)) (>= (gethash c out-cnt 0) min-r))
                                 collect c))
@@ -816,11 +825,14 @@ task-order invariant (§14.7)."
                            incoming-bb
                            (make-blackboard :depth (if incoming-bb (bb-depth incoming-bb) 0))))
          (*active-question* *none*)
+         (init-start (ledger-total ledger))
          (*categorical-const-cost*
-          (or (task-erlangen-const-binding task rows)
-              (and parent-bb (bb-inherit-parent incoming-bb) *use-erlangen-sorts*
-                   *categorical-const-cost*)))
+          (if (and parent-bb (bb-inherit-parent incoming-bb) *use-erlangen-sorts*
+                   *categorical-const-cost*)
+              *categorical-const-cost*
+              (task-erlangen-const-binding task rows ledger)))
          (*search* (make-search-state :ledger ledger :alternates (make-hash-table :test 'eq)
+                                      :init-work (- (ledger-total ledger) init-start)
                                       :blackboard *blackboard*))
          (*names-in-scope* (and *price-by-names* (scope-names)))
          (*name-prices* (and (eq *price-by-names* :use) (use-prices)))

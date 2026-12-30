@@ -210,6 +210,15 @@ heuristic and no part of the claim."
   op arg-types res-type pos unknown knowns result
   cand-terms (solvers '()) nonneg-out-p origin-elems-p (empty-default *none*) (grade :tested))
 
+(defstruct hof-witness
+  "Backward relational fiber propagator for a 1-hole HOF learned purely from traced RUN-EXPERIMENT
+executions over call-event space T and within-row pair space T^(2) (Generalized X2)."
+  name param-names f-arity
+  perm-seq-idx subseq-seq-idx len-term
+  domain-mode call-count-sexp arg-sexps source-specs
+  out-pos-mode exact-laws cand-law order-le-sexp order-lt-sexp
+  (grade :tested) (work 0))
+
 (defvar *use-dual-charts* :auto
   "Invertible dual-chart control: T or :AUTO queries (Phi, Psi) from :INSTANCES; NIL disables; or a list of DUAL-CHARTs.")
 (defvar *grammar*)
@@ -219,13 +228,13 @@ heuristic and no part of the claim."
   "Per-search cached SYM-CATALOG view assembled from :INSTANCES.")
 
 (defstruct sym-catalog
-  comm-ops idem-ops diag-ops inv-ops kr-classes law-solvers qsolvers dual-charts analogies fibers)
+  comm-ops idem-ops diag-ops inv-ops kr-classes law-solvers qsolvers dual-charts fibers)
 
 (defun positive-instance-data-p (trait data)
   (case trait
     (:op-law (and (consp data) (member (car data) '(:group :section)) (not (null (cdr data)))))
     (:op-dual-chart (dual-chart-p data))
-    ((:op-qsolver :op-homomorphism :op-fiber) (not (null data)))
+    ((:op-qsolver :op-fiber :hof-witness) (not (null data)))
     (t t)))
 
 (defun row-deps-in-scope-p (row scope)
@@ -645,74 +654,10 @@ carrier (:BOOL for :ANY/:EQ, (:GF 5) for :RING/:FIELD; IRAE.md §10.3 #2)."
                                 (synth-one-col sub scope (list (cons cvar ys)) us seq-type 4 ledger 400000)))))
               (and psi (values (make-dual-chart :phi name :psi psi :type seq-type) (list psi) tid)))))))))
 
-(defun analogy-probe-maps (op1-inst a-col b-col ledger)
-  (let* ((raw-n (length a-col)) (sp (make-space raw-n :name :analogy-exp))
-         (raw-c (run-experiment op1-inst sp (list (cons 'a a-col) (cons 'b b-col))
-                                :ledger ledger :charge-tag :analogy))
-         (keep (coerce (loop for i below raw-n
-                             unless (some #'status-p (list (svref a-col i) (svref b-col i) (svref raw-c i)))
-                               collect i)
-                       'simple-vector))
-         (n (length keep)))
-    (unless (plusp n) (return-from analogy-probe-maps nil))
-    (let ((all (concatenate 'simple-vector (reindex keep a-col) (reindex keep b-col) (reindex keep raw-c))))
-      (charge ledger :analogy (* 3 n))
-      (multiple-value-bind (groups nbase) (group-rows (list all) (* 3 n))
-        (values (make-space nbase :name :analogy-base)
-                (reindex (group-first-rows groups nbase) all)
-                (subseq groups 0 n) (subseq groups n (* 2 n)) (subseq groups (* 2 n) (* 3 n)) n)))))
-
-(defun verify-homomorphism-fresh-p (f-term op1-inst op2-inst fresh-a fresh-b ledger)
-  (let* ((sp (make-space (length fresh-a) :name :analogy-fresh))
-         (ab (run-experiment op1-inst sp (list (cons 'a fresh-a) (cons 'b fresh-b)) :ledger ledger :charge-tag :analogy))
-         (fa (run-experiment f-term sp (list (cons 'x fresh-a)) :ledger ledger :charge-tag :analogy))
-         (fb (run-experiment f-term sp (list (cons 'x fresh-b)) :ledger ledger :charge-tag :analogy))
-         (fab (run-experiment f-term sp (list (cons 'x ab)) :ledger ledger :charge-tag :analogy))
-         (rhs (run-experiment op2-inst sp (list (cons 'a fa) (cons 'b fb)) :ledger ledger :charge-tag :analogy)))
-    (loop for z across ab for fz across fab for r across rhs
-          always (or (status-p z) (and (not (status-p fz)) (not (status-p r)) (cell= fz r))))))
-
-(defun check-analogy-pair (ftm xvar op1 op1-inst domain-type codomain-type pair fa fb fz fresh-cols ledger)
-  (let ((o2 (car pair)) (o2-inst (cdr pair)) (n (length fa)))
-    (when (and (eq ftm xvar) (equal domain-type codomain-type) (eq op1 o2))
-      (return-from check-analogy-pair nil))
-    (let ((rhs (run-experiment o2-inst (make-space n :name :analogy-chk)
-                               (list (cons 'a fa) (cons 'b fb))
-                               :ledger ledger :charge-tag :analogy :persist nil)))
-      (when (and (values-only-p rhs) (col= fz rhs)
-                 (or (null fresh-cols)
-                     (verify-homomorphism-fresh-p ftm op1-inst o2-inst
-                                                  (car fresh-cols) (cdr fresh-cols) ledger)))
-        (list :term ftm :sexp (term->sexp ftm) :op1 op1 :op2 o2 :verified-p t :rows-checked n)))))
-
-(defun discover-operator-analogies (op1 ops2 domain-type codomain-type pair-cols
-                                    &key (grammar '(+ - * < = if length at fold tabulate))
-                                      (constants '(0 1 2)) (max-size 4)
-                                      fresh-cols (ledger (make-ledger)) (budget 500000))
-  (let ((op1-inst (find-op op1 (list domain-type domain-type) nil)))
-    (unless op1-inst (return-from discover-operator-analogies nil))
-    (multiple-value-bind (base-space base-col map-a map-b map-c n)
-        (analogy-probe-maps op1-inst (car pair-cols) (cdr pair-cols) ledger)
-      (unless (and base-space (plusp n)) (return-from discover-operator-analogies nil))
-      (let* ((xvar (var 'x domain-type))
-             (fbank (make-bank base-space (append grammar *library*)
-                               :types (remove-duplicates (list domain-type codomain-type :int :bool) :test #'equal)))
-             (op2-insts (loop for o2 in ops2 for inst = (find-op o2 (list codomain-type codomain-type) nil)
-                              when inst collect (cons o2 inst)))
-             (found '()))
-        (add-leaf fbank xvar base-col)
-        (dolist (c constants) (add-constant fbank c :int))
-        (enumerate fbank max-size ledger budget)
-        (loop for fc across (bank-all fbank) for fcol = (cls-col fc) and ftm = (cls-term fc)
-              when (equal (cls-type fc) codomain-type) when (notany #'status-p fcol)
-              when (position (svref fcol 0) fcol :test-not #'cell=)
-                do (let ((fa (reindex map-a fcol)) (fb (reindex map-b fcol)) (fz (reindex map-c fcol)))
-                     (charge ledger :analogy (* 3 n))
-                     (dolist (pair op2-insts)
-                       (let ((hit (check-analogy-pair ftm xvar op1 op1-inst domain-type codomain-type
-                                                      pair fa fb fz fresh-cols ledger)))
-                         (if hit (push hit found))))))
-        (nreverse found)))))
+;;; Operator-table homomorphism discovery (DISCOVER-OPERATOR-ANALOGIES / ENSURE-OP-HOMOMORPHISMS)
+;;; was retired from the runtime kernel: observational bank equivalence, O(1) qsolver hash-joins,
+;;; dual charts, X6 rewrite laws, and task-level projection watchers subsume its synthesis roles
+;;; (see v2/notes/retired-mechanisms.md; standalone X9 probe lives in v2/gates/x9.lisp).
 
 (defun compute-op-qsolvers (name scope ledger)
   (let ((*library* scope))
@@ -736,27 +681,6 @@ carrier (:BOOL for :ANY/:EQ, (:GF 5) for :RING/:FIELD; IRAE.md §10.3 #2)."
                           'simple-vector))
             (sp (make-space (length ucol) :name :chart-exp)))
        (audit-one-dual-chart name sp ucol (var 'c seq-type) scope ledger known-psi seq-type)))
-   :scope scope))
-
-(defun ensure-op-homomorphisms (op1 scope)
-  (ensure-instance
-   :op-homomorphism op1 :any
-   (lambda (ledger)
-     (let ((*library* scope))
-       (multiple-value-bind (op atypes) (resolve-op-audit-target op1 scope 2)
-         (let ((stp (and op (equal (first atypes) (second atypes)) (seq-type-p (first atypes)) (first atypes))))
-           (when (and stp (equal stp (op-res op)))
-             (let ((p0 (coerce (polymorphic-seq-pool stp 18 20261211) 'simple-vector))
-                   (p1 (coerce (polymorphic-seq-pool stp 18 20261212) 'simple-vector))
-                   (f0 (coerce (polymorphic-seq-pool stp 12 20261213) 'simple-vector))
-                   (f1 (coerce (polymorphic-seq-pool stp 12 20261214) 'simple-vector))
-                   (b-int (loop for nm in scope for io = (find-op nm '(:int :int) nil)
-                                when (and io (eq :int (op-res io))) collect nm)))
-               (let ((hits (discover-operator-analogies op1 (remove-duplicates (append '(+ - *) b-int))
-                                                        stp :int (cons p0 p1)
-                                                        :grammar '(length) :constants '() :max-size 2
-                                                        :fresh-cols (cons f0 f1) :ledger ledger :budget 25000)))
-                 (values hits (mapcar (lambda (h) (getf h :term)) hits)))))))))
    :scope scope))
 
 (defun verify-cand-terms-cover-p (cands sp ucol vcols ledger)
@@ -854,11 +778,19 @@ certifying output-in-input element conservation by Reynolds-Wadler parametricity
         (multiple-value-bind (orig-p edef)
             (and (null kvars) (probe-seq-origin-fiber op utp rtp ledger))
           (when (or cands nneg orig-p)
-            (let* ((grade (if (and (finite-domain-size utp) (null kvars)) :certified :tested))
+            (let* ((fsize (and (null kvars) (finite-domain-size utp)))
+                   (exhaustive-p (and fsize (<= fsize 32)
+                                      (= (length (nth pos ranges)) fsize)
+                                      (= (space-n sp) fsize)))
+                   (grade (if exhaustive-p :certified :tested))
+                   (method (if exhaustive-p :exhaustive :sampled))
                    (fsols (mapcar (lambda (ctm)
-                                    (make-solver :term term :unknown u :result cvar :answer ctm
-                                                 :guard (replay-guard term u ctm cvar)
-                                                 :unique-guard (false) :share 1/2 :grade grade))
+                                    (let ((s (make-solver :term term :unknown u :result cvar :answer ctm
+                                                          :guard (replay-guard term u ctm cvar)
+                                                          :unique-guard (false) :share 1/2 :grade grade)))
+                                      (setf (solver-certificate s)
+                                            (apply #'attest grade method (solver-statement s)))
+                                      s))
                                   cands)))
               (values (make-op-fiber :op name :arg-types atypes :res-type rtp :pos pos
                                      :unknown u :knowns kvars :result cvar
@@ -996,8 +928,6 @@ KERNEL-REFLECT-RULES on survival (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §1
                     lib-sols (nconc lib-sols (copy-list (cdr entry)))))))
         (let ((qsols (scope-qsolvers))
               (dcharts (scope-dual-charts lib-sols))
-              (analogs (loop for nm in lib-names
-                             append (ensure-op-homomorphisms nm (op-audit-scope nm lib-names))))
               (fibers (loop for nm in lib-names
                             for sc = (op-audit-scope nm lib-names)
                             when (member (gethash nm kr) '(nil :reset :section))
@@ -1013,7 +943,7 @@ KERNEL-REFLECT-RULES on survival (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §1
               (record-op-sym (find-op nm (list tp tp) nil) comm idem diag)))
           (make-sym-catalog :comm-ops comm :idem-ops idem :diag-ops diag :inv-ops inv :kr-classes kr
                             :law-solvers (append base-sols lib-sols)
-                            :qsolvers qsols :dual-charts dcharts :analogies analogs :fibers fibers)))))
+                            :qsolvers qsols :dual-charts dcharts :fibers fibers)))))
 
 (defun maybe-active-sym-catalog ()
   (if *use-symmetry* (scope-sym-catalog)))
@@ -1023,7 +953,7 @@ KERNEL-REFLECT-RULES on survival (docs/plan_v2c.md §11.2 X6; IRAE.md §4.1, §1
 and binder/branching/partial primitives so enumeration reaches depth-2 *LIBRARY* functor compositions
 up to size 5 within budget (IRAE.md §14.3 Defect 11, §14.6)."
   (remove-if (lambda (nm)
-               (member nm '(try if tabulate fold scan where experiment tuple left right call / mod)
+               (member nm '(try if tabulate fold scan where tuple left right call / mod)
                        :test #'eq))
              (remove-duplicates raw-scope :test #'eq)))
 
@@ -1077,3 +1007,633 @@ docs/information_routing_and_experimentation.md §4.1, §14.3 Defect 11, §14.6)
       (dolist (pair (collect-x6-law-candidates ops max-size budget ledger) (nreverse kept))
         (let ((law (maybe-verify-x6-pair pair count ledger)))
           (if law (push law kept)))))))
+
+;;; --- Generalized X2: Traced-HOF Backward Fiber Witness Learning ---
+
+(defun hof-probe-concrete-type (tp)
+  "Instantiate every type variable inside TP to :INT (satisfying :ANY, :EQ, and :ORD)."
+  (cond ((type-variable-p tp) :int)
+        ((atom tp) tp)
+        ((eq :fn (first tp))
+         (fn-type (mapcar #'hof-probe-concrete-type (second tp))
+                  (hof-probe-concrete-type (third tp))))
+        (t (cons (first tp) (mapcar #'hof-probe-concrete-type (rest tp))))))
+
+(defun hof-probe-entry-spec (entry)
+  "For a 1-hole HOF ENTRY, return (VALUES F-NAME F-TYPE D-SPECS RET-TYPE AST) specialized to
+concrete probe types; NIL when ENTRY does not have exactly one :FN parameter."
+  (let ((f-specs '()) (d-specs '()))
+    (dolist (sp (entry-params entry))
+      (let ((ctp (hof-probe-concrete-type (second sp))))
+        (if (fn-type-p ctp)
+            (push (cons (first sp) ctp) f-specs)
+            (push (cons (first sp) ctp) d-specs))))
+    (when (= 1 (length f-specs))
+      (let* ((fs (first f-specs))
+             (ds (nreverse d-specs))
+             (ret (hof-probe-concrete-type (entry-returns entry)))
+             (env (cons fs ds))
+             (ast (ignore-errors (parse-term (entry-program entry) env ret))))
+        (when ast (values (car fs) (cdr fs) ds ret ast))))))
+
+(defun make-random-table-fnval (arity ret-tp row-idx seq-len st trace-box)
+  "Pure random lookup-table FNVAL over ARITY arguments returning RET-TP, logging every call
+(ROW-IDX RET . ARGS) into TRACE-BOX so X2 sees zero spurious algebraic correlations."
+  (let ((memo (make-hash-table :test 'equalp))
+        (regime (mod row-idx (if (eq :bool ret-tp) 6 4))))
+    (make-fnval
+     'traced-f arity
+     (lambda (&rest args)
+       (let ((ret (multiple-value-bind (cached found) (gethash args memo)
+                    (if found
+                        cached
+                        (setf (gethash args memo)
+                              (cond ((eq :bool ret-tp)
+                                     (case regime
+                                       (0 nil)
+                                       (1 t)
+                                       (2 (zerop (random 4 st)))
+                                       (3 (zerop (random 2 st)))
+                                       (4 (plusp (random 4 st)))
+                                       (5 (zerop (random 2 st)))
+                                       (otherwise (zerop (random 2 st)))))
+                                    ((eq :int ret-tp)
+                                     (case regime
+                                       (0 (random 3 st))
+                                       (1 (let ((r (random (+ 3 (max 1 seq-len)) st)))
+                                            (if (= r (+ 2 (max 1 seq-len))) -1 r)))
+                                       (2 (- (random 9 st) 4))
+                                       (otherwise (- (random 19 st) 9))))
+                                    (t (made-up-value ret-tp st nil 4))))))))
+         (push (list* row-idx ret args) (car trace-box))
+         ret)))))
+
+(defun hof-probe-data-val (tp row-idx base-len st)
+  (cond ((eq :int tp)
+         (let ((pool (vector -1 0 1 2 3 base-len 9 (- (random 7 st) 3))))
+           (svref pool (mod (+ row-idx (random 3 st)) (length pool)))))
+        ((eq :bool tp) (zerop (random 2 st)))
+        ((seq-type-p tp)
+         (let ((etp (second tp)))
+           (coerce (loop for j below base-len
+                         collect (if (and (eq :int etp) (zerop (mod row-idx 3)) (plusp j) (zerop (random 3 st)))
+                                     (random 3 st)
+                                     (if (eq :int etp) (- (random 11 st) 4) (made-up-value etp st nil 4))))
+                   'simple-vector)))
+        (t (made-up-value tp st nil 4))))
+
+(defstruct hof-trace
+  n-rows d-specs ret-type f-arg-types f-ret-type
+  d-cols y-col ncalls-col row-calls
+  t-n t-row t-step t-args t-ret)
+
+(defun collect-hof-trace (ast f-name f-type d-specs ret-type count seed ledger)
+  "Execute AST on COUNT diverse pure random-table closures, returning a HOF-TRACE over defined rows."
+  (let* ((st (sb-ext:seed-random-state seed))
+         (f-atypes (second f-type)) (f-rtype (third f-type)) (f-arity (length f-atypes))
+         (rows '()) (attempts 0) (max-att (* 4 count)))
+    (loop while (and (< (length rows) count) (< attempts max-att)) do
+      (incf attempts)
+      (let* ((r-idx (length rows))
+             (base-len (svref #(0 1 2 3 4 5 4 3 5 2) (mod attempts 10)))
+             (d-vals (mapcar (lambda (ds) (hof-probe-data-val (cdr ds) attempts base-len st)) d-specs))
+             (trace-box (list '()))
+             (fnv (make-random-table-fnval f-arity f-rtype attempts base-len st trace-box))
+             (env (acons f-name fnv (mapcar (lambda (ds v) (cons (car ds) v)) d-specs d-vals))))
+        (multiple-value-bind (y work) (run-term ast env :fuel 20000)
+          (charge ledger :reorient (max 1 work))
+          (let ((calls (nreverse (car trace-box))))
+            (when (and (not (status-p y))
+                       (notany (lambda (c) (status-p (second c))) calls))
+              (push (list r-idx d-vals y calls) rows))))))
+    (setf rows (nreverse rows))
+    (let* ((nr (length rows))
+           (nd (length d-specs))
+           (d-cols (loop for k below nd
+                         collect (map 'simple-vector (lambda (r) (nth k (second r))) rows)))
+           (y-col (map 'simple-vector #'third rows))
+           (rcalls (map 'simple-vector #'fourth rows))
+           (ncalls (map 'simple-vector #'length rcalls))
+           (tn (reduce #'+ ncalls))
+           (t-row (make-array tn))
+           (t-step (make-array tn))
+           (t-ret (make-array tn))
+           (t-args (loop repeat f-arity collect (make-array tn)))
+           (pos 0))
+      (dotimes (r nr)
+        (loop for c in (svref rcalls r) for step from 0 do
+          (setf (aref t-row pos) r (aref t-step pos) step (svref t-ret pos) (second c))
+          (loop for a in (cddr c) for ac in t-args do (setf (svref ac pos) a))
+          (incf pos)))
+      (make-hof-trace :n-rows nr :d-specs d-specs :ret-type ret-type
+                      :f-arg-types f-atypes :f-ret-type f-rtype
+                      :d-cols d-cols :y-col y-col :ncalls-col ncalls :row-calls rcalls
+                      :t-n tn :t-row t-row :t-step t-step :t-args t-args :t-ret t-ret))))
+
+(defun hof-trace-eval-sexp (sexp env-types sp cols ledger)
+  (let ((tm (ignore-errors (parse-term sexp env-types))))
+    (when tm
+      (multiple-value-bind (col w) (term-column tm sp cols)
+        (charge ledger :reorient w)
+        col))))
+
+(defun hof-synth-col (sp ops leaves target type max-size ledger &optional (budget 40000))
+  (let* ((ltypes (mapcar (lambda (vc) (term-type (car vc))) leaves))
+         (btypes (remove-duplicates (append (list type (seq-of :int) :int :bool) ltypes) :test #'equal))
+         (bank (make-bank sp ops :types btypes)))
+    (loop for (v . col) in leaves do (add-leaf bank v col))
+    (add-constant bank -1 :int) (add-constant bank 0 :int) (add-constant bank 1 :int)
+    (when (eq :bool type) (add-constant bank nil :bool) (add-constant bank t :bool))
+    (let ((hit (find-column bank target type max-size ledger budget)))
+      (and hit (cls-term hit)))))
+
+(defun hof-synth-col-or-step0 (sp ops leaves step-col target type max-size ledger)
+  "Synthesize TARGET on SP over LEAVES directly, or via a 1-branch (if (= %step 0) T0 T1) split."
+  (or (hof-synth-col sp ops leaves target type max-size ledger 120000)
+      (when (and step-col (some #'zerop step-col) (some #'plusp step-col))
+        (let ((m0 (map 'simple-vector #'zerop step-col))
+              (m1 (map 'simple-vector #'plusp step-col)))
+          (multiple-value-bind (sp0 b0) (subspace sp m0 :name :step0)
+            (multiple-value-bind (sp1 b1) (subspace sp m1 :name :step1)
+              (let* ((l0 (mapcar (lambda (vc) (cons (car vc) (reindex b0 (cdr vc)))) leaves))
+                     (l1 (mapcar (lambda (vc) (cons (car vc) (reindex b1 (cdr vc)))) leaves))
+                     (t0 (hof-synth-col sp0 ops l0 (reindex b0 target) type (min max-size 4) ledger 40000))
+                     (t1 (and t0 (hof-synth-col sp1 ops l1 (reindex b1 target) type (max max-size 5) ledger 160000))))
+                (when (and t0 t1)
+                  (app 'if (app '= (var '%step :int) (const 0 :int)) t0 t1)))))))))
+
+(defun hof-row-leaves (tr &optional include-y)
+  (append (mapcar (lambda (ds col) (cons (var (car ds) (cdr ds)) col))
+                  (hof-trace-d-specs tr) (hof-trace-d-cols tr))
+          (and include-y (list (cons (var '%y (hof-trace-ret-type tr)) (hof-trace-y-col tr))))))
+
+(defun hof-row-env-types (tr &optional include-y)
+  (append (hof-trace-d-specs tr)
+          (and include-y (list (cons '%y (hof-trace-ret-type tr))))))
+
+(defun hof-row-env-cols (tr &optional include-y)
+  (append (mapcar (lambda (ds col) (cons (car ds) col))
+                  (hof-trace-d-specs tr) (hof-trace-d-cols tr))
+          (and include-y (list (cons '%y (hof-trace-y-col tr))))))
+
+(defun hof-trace-verify-row-sexp (sexp tr target include-y ledger)
+  (let* ((sp (make-space (hof-trace-n-rows tr) :name :hof-rval))
+         (col (hof-trace-eval-sexp sexp (hof-row-env-types tr include-y) sp
+                                   (hof-row-env-cols tr include-y) ledger)))
+    (and col (col= col target))))
+
+(defun hof-learn-row-guards (tr tr-val ledger)
+  "Learn row-level multiset-permutation, sub-multiset, and sequence-length invariants from TR & TR-VAL."
+  (let ((perm-idx nil) (subseq-idx nil) (len-sexp nil)
+        (rtp (hof-trace-ret-type tr)) (ycol (hof-trace-y-col tr)) (yv (hof-trace-y-col tr-val)))
+    (when (seq-type-p rtp)
+      (loop for ds in (hof-trace-d-specs tr) for dc in (hof-trace-d-cols tr)
+            for dcv in (hof-trace-d-cols tr-val) for idx from 0
+            when (equal (cdr ds) rtp) do
+              (cond ((and (null perm-idx)
+                          (every (lambda (y x) (multiset-stable-perm y x)) ycol dc)
+                          (every (lambda (y x) (multiset-stable-perm y x)) yv dcv))
+                     (setf perm-idx idx))
+                    ((and (null subseq-idx)
+                          (every (lambda (y x) (multiset-stable-positions y x)) ycol dc)
+                          (every (lambda (y x) (multiset-stable-positions y x)) yv dcv))
+                     (setf subseq-idx idx))))
+      (unless perm-idx
+        (let* ((rsp (make-space (hof-trace-n-rows tr) :name :hof-len))
+               (ltarget (map 'simple-vector #'length ycol))
+               (lval (map 'simple-vector #'length yv))
+               (ltm (hof-synth-col rsp '(+ - length) (hof-row-leaves tr nil) ltarget :int 4 ledger 25000)))
+          (when (and ltm (hof-trace-verify-row-sexp (term->sexp ltm) tr-val lval nil ledger))
+            (setf len-sexp (term->sexp ltm))))))
+    (values perm-idx subseq-idx len-sexp)))
+
+(defun hof-build-source-set-domain (tr scalar-idxs seq-idxs)
+  "Materialize canonical unary source-set call space T_dom from SCALAR-IDXS and SEQ-IDXS when
+every non-empty trace row of TR evaluated F on every element of S(r) and nothing outside S(r)."
+  (let* ((nr (hof-trace-n-rows tr))
+         (dcols (hof-trace-d-cols tr))
+         (rcalls (hof-trace-row-calls tr))
+         (rows-elems (make-array nr))
+         (rows-rets (make-array nr))
+         (total 0))
+    (dotimes (r nr)
+      (let* ((calls (svref rcalls r))
+             (elems (append (loop for si in scalar-idxs collect (svref (nth si dcols) r))
+                            (loop for qi in seq-idxs append (coerce (svref (nth qi dcols) r) 'list)))))
+        (cond ((null calls)
+               (setf (svref rows-elems r) #() (svref rows-rets r) #()))
+              (t
+               (let ((ret-map (make-hash-table :test 'equalp)))
+                 (dolist (c calls)
+                   (let ((arg (third c)))
+                     (unless (member arg elems :test #'cell=)
+                       (return-from hof-build-source-set-domain nil))
+                     (setf (gethash arg ret-map) (second c))))
+                 (let ((ev (coerce elems 'simple-vector))
+                       (rv (make-array (length elems))))
+                   (loop for e across ev for k from 0 do
+                     (multiple-value-bind (rv-k found) (gethash e ret-map)
+                       (unless found (return-from hof-build-source-set-domain nil))
+                       (setf (svref rv k) rv-k)))
+                   (setf (svref rows-elems r) ev (svref rows-rets r) rv)
+                   (incf total (length ev))))))))
+    (when (plusp total)
+      (let ((t-row (make-array total))
+            (t-step (make-array total))
+            (t-arg0 (make-array total))
+            (t-ret (make-array total))
+            (pos 0))
+        (dotimes (r nr)
+          (let ((ev (svref rows-elems r)) (rv (svref rows-rets r)))
+            (dotimes (j (length ev))
+              (setf (aref t-row pos) r (aref t-step pos) j
+                    (svref t-arg0 pos) (svref ev j) (svref t-ret pos) (svref rv j))
+              (incf pos))))
+        (make-hof-trace :n-rows nr :d-specs (hof-trace-d-specs tr) :ret-type (hof-trace-ret-type tr)
+                        :f-arg-types (hof-trace-f-arg-types tr) :f-ret-type (hof-trace-f-ret-type tr)
+                        :d-cols dcols :y-col (hof-trace-y-col tr)
+                        :ncalls-col (map 'simple-vector #'length rows-elems)
+                        :row-calls rcalls
+                        :t-n total :t-row t-row :t-step t-step :t-args (list t-arg0) :t-ret t-ret)))))
+
+(defun hof-learn-call-domain (tr tr-val ledger)
+  "Learn either chronological (:CHRON COUNT-SEXP ARG-SEXPS) or source-set (:SOURCE-SET SCALARS SEQS)
+call-domain generator verified 100% on both TR and TR-VAL. Returns (VALUES MODE COUNT ARGS SPECS TR1 TR1-VAL)."
+  (let* ((rsp (make-space (hof-trace-n-rows tr) :name :hof-cnt))
+         (cnt-tm (hof-synth-col rsp '(+ - length) (hof-row-leaves tr t)
+                                (hof-trace-ncalls-col tr) :int 4 ledger 25000)))
+    (when (and cnt-tm (hof-trace-verify-row-sexp (term->sexp cnt-tm) tr-val
+                                                 (hof-trace-ncalls-col tr-val) t ledger)
+               (plusp (hof-trace-t-n tr)) (plusp (hof-trace-t-n tr-val)))
+      (let* ((tsp (make-space (hof-trace-t-n tr) :name :hof-t))
+             (tval-sp (make-space (hof-trace-t-n tr-val) :name :hof-tv))
+             (trow (hof-trace-t-row tr)) (tvrow (hof-trace-t-row tr-val))
+             (tleaves (cons (cons (var '%step :int) (hof-trace-t-step tr))
+                            (mapcar (lambda (vc) (cons (car vc) (reindex trow (cdr vc))))
+                                    (hof-row-leaves tr t))))
+             (tvenv-t (cons (cons '%step :int) (hof-row-env-types tr-val t)))
+             (tvenv-c (cons (cons '%step (hof-trace-t-step tr-val))
+                            (mapcar (lambda (kc) (cons (car kc) (reindex tvrow (cdr kc))))
+                                    (hof-row-env-cols tr-val t))))
+             (arg-sexps '()) (ok t))
+        (loop for ac in (hof-trace-t-args tr) for acv in (hof-trace-t-args tr-val)
+              for atp in (hof-trace-f-arg-types tr) do
+                (let ((atm (hof-synth-col-or-step0 tsp '(+ - at length =) tleaves
+                                                   (hof-trace-t-step tr) ac atp 5 ledger)))
+                  (if (and atm
+                           (let ((got (hof-trace-eval-sexp (term->sexp atm) tvenv-t tval-sp tvenv-c ledger)))
+                             (and got (col= got acv))))
+                      (push (term->sexp atm) arg-sexps)
+                      (setf ok nil))))
+        (when ok
+          (return-from hof-learn-call-domain
+            (values :chron (term->sexp cnt-tm) (nreverse arg-sexps) nil tr tr-val))))))
+  ;; Fallback Mode 2: canonical unary source-set domain (e.g. arg_min_or over [init] ++ xs)
+  (when (= 1 (length (hof-trace-f-arg-types tr)))
+    (let* ((a0 (first (hof-trace-f-arg-types tr)))
+           (scalars (loop for ds in (hof-trace-d-specs tr) for k from 0 when (equal (cdr ds) a0) collect k))
+           (seqs (loop for ds in (hof-trace-d-specs tr) for k from 0
+                       when (and (seq-type-p (cdr ds)) (equal (second (cdr ds)) a0)) collect k)))
+      (when (or scalars seqs)
+        (let ((d-tr (hof-build-source-set-domain tr scalars seqs))
+              (d-tv (hof-build-source-set-domain tr-val scalars seqs)))
+          (when (and d-tr d-tv)
+            (values :source-set nil nil (cons scalars seqs) d-tr d-tv)))))))
+
+(defun hof-trace-out-positions (tr)
+  "Compute canonical correspondence columns (VALUES MODE OUT-POS OUT-RANK) for unary-arg TR,
+matching sequence outputs via MULTISET-STABLE-POSITIONS or scalar outputs via first arg0 == y."
+  (when (or (null (hof-trace-t-args tr)) (zerop (hof-trace-t-n tr)))
+    (return-from hof-trace-out-positions (values nil nil nil)))
+  (let* ((nr (hof-trace-n-rows tr)) (tn (hof-trace-t-n tr))
+         (a0-tp (first (hof-trace-f-arg-types tr)))
+         (rtp (hof-trace-ret-type tr))
+         (mode (cond ((and (seq-type-p rtp) (equal (second rtp) a0-tp)) :seq-pos)
+                     ((equal rtp a0-tp) :scalar-win))))
+    (unless mode (return-from hof-trace-out-positions (values nil nil nil)))
+    (let ((out-pos (make-array tn :initial-element -1))
+          (out-rank (make-array tn :initial-element 0))
+          (arg0 (first (hof-trace-t-args tr)))
+          (ycol (hof-trace-y-col tr))
+          (ncalls (hof-trace-ncalls-col tr))
+          (base 0))
+      (dotimes (r nr (values mode out-pos out-rank))
+        (let ((c (svref ncalls r)) (y (svref ycol r)))
+          (when (plusp c)
+            (let ((avec (subseq arg0 base (+ base c))))
+              (if (eq mode :seq-pos)
+                  (let ((pos (multiset-stable-positions y avec)))
+                    (unless pos (return-from hof-trace-out-positions (values nil nil nil)))
+                    (dotimes (j c)
+                      (let ((p (aref pos j)))
+                        (setf (aref out-pos (+ base j)) p
+                              (aref out-rank (+ base j)) (if (>= p 0) p c)))))
+                  (let ((w (position y avec :test #'cell=)))
+                    (unless w (return-from hof-trace-out-positions (values nil nil nil)))
+                    (dotimes (j c)
+                      (setf (aref out-pos (+ base j)) (if (= j w) 0 -1)
+                            (aref out-rank (+ base j)) (if (= j w) 0 1))))))
+            (incf base c)))))))
+
+(defun hof-trace-call-env (tr out-pos)
+  (let* ((trow (hof-trace-t-row tr))
+         (base-l (cons (cons (var '%step :int) (hof-trace-t-step tr))
+                       (mapcar (lambda (vc) (cons (car vc) (reindex trow (cdr vc))))
+                               (hof-row-leaves tr t))))
+         (base-t (cons (cons '%step :int) (hof-row-env-types tr t)))
+         (base-c (cons (cons '%step (hof-trace-t-step tr))
+                       (mapcar (lambda (kc) (cons (car kc) (reindex trow (cdr kc))))
+                               (hof-row-env-cols tr t)))))
+    (if out-pos
+        (values (cons (cons (var '%out_pos :int) out-pos) base-l)
+                (cons (cons '%out_pos :int) base-t)
+                (cons (cons '%out_pos out-pos) base-c))
+        (values base-l base-t base-c))))
+
+(defun hof-bool-atom-classes (sp ops leaves max-size ledger &optional (budget 120000))
+  (let* ((ltypes (mapcar (lambda (vc) (term-type (car vc))) leaves))
+         (btypes (remove-duplicates (append '(:bool :int) ltypes) :test #'equal))
+         (bank (make-bank sp ops :types btypes)))
+    (loop for (v . col) in leaves do (add-leaf bank v col))
+    (add-constant bank -1 :int) (add-constant bank 0 :int) (add-constant bank 1 :int)
+    (add-constant bank nil :bool) (add-constant bank t :bool)
+    (enumerate bank max-size ledger budget)
+    (loop for c across (bank-all bank)
+          when (and (eq :bool (cls-type c)) (values-only-p (cls-col c))
+                    (some #'identity (cls-col c)) (some #'null (cls-col c)))
+            collect c)))
+
+(defun hof-learn-bool-implicants (sp t-leaves tv-sp tv-types tv-cols target val-target want-val ops max-size ledger)
+  "Greedy set-cover of up to 3 small sound Boolean implicants P(t) => (target[t] == WANT-VAL),
+verified to have 0 violations on both SP and held-out TV-SP (quantifier introduction)."
+  (let* ((raw-atoms (hof-bool-atom-classes sp ops t-leaves max-size ledger))
+         ;; Include both positive atoms A and their negations (= false A) with zero extra bank levels.
+         (atoms (loop for c in raw-atoms
+                      for s = (term->sexp (cls-term c))
+                      for col = (cls-col c)
+                      collect (cons s col)
+                      collect (cons (list '= 'false s) (map 'simple-vector #'not col))))
+         (n (length target))
+         (min-cov (max 3 (floor (count want-val target :test #'eq) 20)))
+         (cands '())
+         (n-atoms (min 64 (length atoms))))
+    ;; Collect single literals and 2-literal conjunctions (if a1 a2 false) that are 100% sound on SP!
+    (flet ((sound-on-tr-p (col)
+             (loop for p across col for y across target always (or (not p) (eq y want-val)))))
+      (dolist (a atoms)
+        (when (sound-on-tr-p (cdr a))
+          (push a cands)))
+      (let ((top (subseq atoms 0 n-atoms)))
+        (loop for (a . rest) on top do
+          (dolist (b rest)
+            (let* ((ca (cdr a)) (cb (cdr b))
+                   (conj (map 'simple-vector (lambda (x y) (and x y)) ca cb)))
+              (when (and (some #'identity conj) (sound-on-tr-p conj))
+                (push (cons (list 'if (car a) (car b) 'false) conj) cands)))))))
+    ;; Greedily pick sound implicants verified on held-out TV-SP (package-independent structural size)
+    (labels ((sexp-nodes (x) (if (consp x) (reduce #'+ x :key #'sexp-nodes) 1)))
+      (let ((covered (make-array n :initial-element nil)) (picked '()))
+        (dotimes (round 3 (nreverse picked))
+          (declare (ignore round))
+          (let ((best nil) (best-gain 0) (best-sz 999))
+            (dolist (cd cands)
+              (let* ((col (cdr cd))
+                     (gain (loop for p across col for cv across covered count (and p (not cv))))
+                     (sz (sexp-nodes (car cd))))
+                (when (and (>= gain min-cov)
+                           (or (> gain best-gain) (and (= gain best-gain) (< sz best-sz))))
+                  (let ((vcol (hof-trace-eval-sexp (car cd) tv-types tv-sp tv-cols ledger)))
+                    (when (and vcol (values-only-p vcol)
+                               (>= (count t vcol) 2)
+                               (loop for p across vcol for y across val-target
+                                     always (or (not p) (eq y want-val))))
+                      (setf best cd best-gain gain best-sz sz))))))
+            (unless best (return (nreverse picked)))
+            (push (car best) picked)
+            (loop for p across (cdr best) for i below n when p do (setf (svref covered i) t))))))))
+
+(defun hof-learn-seq-index-law (tr tr-val ledger)
+  "When HOF output %Y is (:SEQ B) matching F's return type B, discover an index map I(%step, %ylen, ...)
+such that (0 <= I < (length %y)) => (ret = (at %y I)) holds with 0 violations on TR and TR-VAL
+(handles drop1, tail, init, slice, reverse, rotate, and window-composed HOFs)."
+  (let ((rtp (hof-trace-ret-type tr)) (ret-tp (hof-trace-f-ret-type tr)))
+    (unless (and (seq-type-p rtp) (equal (second rtp) ret-tp))
+      (return-from hof-learn-seq-index-law nil))
+    (let* ((tn (hof-trace-t-n tr)) (tvn (hof-trace-t-n tr-val))
+           (tsp (make-space tn :name :hof-ix)) (tvsp (make-space tvn :name :hof-ixv))
+           (ycol (reindex (hof-trace-t-row tr) (hof-trace-y-col tr)))
+           (yvcol (reindex (hof-trace-t-row tr-val) (hof-trace-y-col tr-val)))
+           (ylen (map 'simple-vector #'length ycol))
+           (tret (hof-trace-t-ret tr)) (tvret (hof-trace-t-ret tr-val))
+           (int-ds (loop for ds in (hof-trace-d-specs tr) for k from 0
+                         when (eq :int (cdr ds)) collect (cons (car ds) k)))
+           (lvs (list* (cons (var '%step :int) (hof-trace-t-step tr))
+                       (cons (var '%ylen :int) ylen)
+                       (loop for (nm . k) in int-ds
+                             collect (cons (var nm :int) (reindex (hof-trace-t-row tr) (nth k (hof-trace-d-cols tr)))))))
+           (tv-types (cons (cons '%step :int) (hof-row-env-types tr-val t)))
+           (tv-cols (cons (cons '%step (hof-trace-t-step tr-val))
+                          (mapcar (lambda (kc) (cons (car kc) (reindex (hof-trace-t-row tr-val) (cdr kc))))
+                                  (hof-row-env-cols tr-val t))))
+           (bank (make-bank tsp '(+ -) :types '(:int)))
+           (best-sx nil) (best-cov 0))
+      (loop for (v . c) in lvs do (add-leaf bank v c))
+      (add-constant bank 0 :int) (add-constant bank 1 :int)
+      (enumerate bank 6 ledger 40000)
+      (loop for c across (bank-all bank)
+            when (and (eq :int (cls-type c)) (values-only-p (cls-col c))) do
+              (let ((col (cls-col c)) (cov 0) (ok t))
+                (dotimes (k tn)
+                  (let ((idx (svref col k)) (y (svref ycol k)))
+                    (when (< -1 idx (length y))
+                      (if (cell= (svref y idx) (svref tret k))
+                          (incf cov)
+                          (progn (setf ok nil) (return))))))
+                (when (and ok (>= cov (max 6 (floor tn 4))) (> cov best-cov))
+                  (let* ((isx (subst '(length %y) '%ylen (term->sexp (cls-term c))))
+                         (vc (hof-trace-eval-sexp isx tv-types tvsp tv-cols ledger)))
+                    (when (and vc (values-only-p vc)
+                               (let ((vcov 0))
+                                 (and (dotimes (k tvn t)
+                                        (let ((idx (svref vc k)) (y (svref yvcol k)))
+                                          (when (< -1 idx (length y))
+                                            (if (cell= (svref y idx) (svref tvret k))
+                                                (incf vcov)
+                                                (return nil)))))
+                                      (>= vcov (max 6 (floor tvn 4))))))
+                      (setf best-sx isx best-cov cov))))))
+      (when best-sx
+        (list (cons (list 'if (list '< -1 best-sx) (list '< best-sx '(length %y)) 'false)
+                    (list 'at '%y best-sx)))))))
+
+(defun hof-learn-exact-laws (tr tr-val out-pos out-pos-v ledger)
+  "Learn unconditional or guarded exact unary witness laws on T, verified 100% on TR-VAL."
+  (multiple-value-bind (tl tt tc) (hof-trace-call-env tr out-pos)
+    (declare (ignore tt tc))
+    (multiple-value-bind (tvl tvt tvc) (hof-trace-call-env tr-val out-pos-v)
+      (declare (ignore tvl))
+      (let* ((tsp (make-space (hof-trace-t-n tr) :name :hof-ex))
+             (tvsp (make-space (hof-trace-t-n tr-val) :name :hof-exv))
+             (ret-tp (hof-trace-f-ret-type tr))
+             (ops '(+ - < = at length))
+             (uncond (hof-synth-col tsp ops tl (hof-trace-t-ret tr) ret-tp 4 ledger 35000)))
+        (when (and uncond
+                   (let ((vc (hof-trace-eval-sexp (term->sexp uncond) tvt tvsp tvc ledger)))
+                     (and vc (col= vc (hof-trace-t-ret tr-val)))))
+          (return-from hof-learn-exact-laws (list (cons t (term->sexp uncond)))))
+        (if (eq :bool ret-tp)
+            (let* ((f-imps (hof-learn-bool-implicants tsp tl tvsp tvt tvc
+                                                      (hof-trace-t-ret tr) (hof-trace-t-ret tr-val)
+                                                      nil '(< = length -) 4 ledger))
+                   (t-imps (hof-learn-bool-implicants tsp tl tvsp tvt tvc
+                                                      (hof-trace-t-ret tr) (hof-trace-t-ret tr-val)
+                                                      t '(< = length -) 4 ledger)))
+              (nconc (mapcar (lambda (g) (cons g nil)) f-imps)
+                     (mapcar (lambda (g) (cons g t)) t-imps)))
+            (hof-learn-seq-index-law tr tr-val ledger))))))
+
+(defun hof-learn-cand-law (tr tr-val ledger)
+  "Learn forward-equation candidate law (GUARD-SEXP SEQ-IDX TARGET-ELEM-SEXP) for index-returning HOFs."
+  (unless (eq :int (hof-trace-f-ret-type tr)) (return-from hof-learn-cand-law nil))
+  (multiple-value-bind (tl tt tc) (hof-trace-call-env tr nil)
+    (declare (ignore tt tc))
+    (multiple-value-bind (tvl tvt tvc) (hof-trace-call-env tr-val nil)
+      (declare (ignore tvl))
+      (let ((tn (hof-trace-t-n tr))
+            (tret (hof-trace-t-ret tr)) (tvret (hof-trace-t-ret tr-val))
+            (tsp (make-space (hof-trace-t-n tr) :name :hof-c))
+            (tvsp (make-space (hof-trace-t-n tr-val) :name :hof-cv)))
+        (loop for ds in (hof-trace-d-specs tr) for k from 0
+              when (seq-type-p (cdr ds)) do
+                (let* ((etp (second (cdr ds)))
+                       (scol (reindex (hof-trace-t-row tr) (nth k (hof-trace-d-cols tr))))
+                       (svcol (reindex (hof-trace-t-row tr-val) (nth k (hof-trace-d-cols tr-val))))
+                       (inb (map 'simple-vector (lambda (s idx) (and (integerp idx) (< -1 idx (length s)))) scol tret))
+                       (inb-v (map 'simple-vector (lambda (s idx) (and (integerp idx) (< -1 idx (length s)))) svcol tvret)))
+                  (when (>= (count t inb) (max 6 (floor tn 4)))
+                    (multiple-value-bind (isp iback) (subspace tsp inb :name :hof-inb)
+                      (let* ((ilvs (mapcar (lambda (vc) (cons (car vc) (reindex iback (cdr vc)))) tl))
+                             (vals (map 'simple-vector (lambda (s idx) (svref s idx))
+                                        (reindex iback scol) (reindex iback tret)))
+                             (vtm (hof-synth-col isp '(+ - at length) ilvs vals etp 4 ledger 30000)))
+                        (when vtm
+                          (let* ((vsexp (term->sexp vtm))
+                                 (vcol (hof-trace-eval-sexp vsexp (cons (cons '%step :int) (hof-row-env-types tr t))
+                                                            tsp (cons (cons '%step (hof-trace-t-step tr))
+                                                                      (mapcar (lambda (kc) (cons (car kc) (reindex (hof-trace-t-row tr) (cdr kc))))
+                                                                              (hof-row-env-cols tr t)))
+                                                            ledger))
+                                 (vvcol (hof-trace-eval-sexp vsexp tvt tvsp tvc ledger)))
+                            (when (and vcol vvcol)
+                              (let ((good (map 'simple-vector (lambda (ok s idx v)
+                                                                (and ok (not (status-p v)) (cell= (svref s idx) v)))
+                                               inb scol tret vcol))
+                                    (good-v (map 'simple-vector (lambda (ok s idx v)
+                                                                  (and ok (not (status-p v)) (cell= (svref s idx) v)))
+                                                 inb-v svcol tvret vvcol)))
+                                (cond ((and (every #'identity good) (every #'identity good-v))
+                                       (return-from hof-learn-cand-law (list t k vsexp)))
+                                      ((>= (count t good) (max 4 (floor tn 5)))
+                                       (let ((imps (hof-learn-bool-implicants
+                                                    tsp tl tvsp tvt tvc good good-v t
+                                                    '(= < at length) 5 ledger)))
+                                         (when imps
+                                           (return-from hof-learn-cand-law (list (first imps) k vsexp)))))))))))))))))))
+
+(defun hof-pair-space-data (tr out-rank &optional (max-pairs 600))
+  "Build within-row distinct-argument pair space T^(2) columns (STEP1 STEP2 OUT1 OUT2 LE LT)."
+  (let ((nr (hof-trace-n-rows tr)) (ncalls (hof-trace-ncalls-col tr))
+        (arg0 (first (hof-trace-t-args tr))) (ret (hof-trace-t-ret tr))
+        (s1 '()) (s2 '()) (o1 '()) (o2 '()) (le '()) (lt '())
+        (base 0) (cnt 0))
+    (dotimes (r nr)
+      (let ((c (svref ncalls r)))
+        (dotimes (i c)
+          (dotimes (j c)
+            (when (and (/= i j) (< cnt max-pairs)
+                       (not (cell= (svref arg0 (+ base i)) (svref arg0 (+ base j)))))
+              (let ((r1 (svref ret (+ base i))) (r2 (svref ret (+ base j))))
+                (push i s1) (push j s2)
+                (push (aref out-rank (+ base i)) o1)
+                (push (aref out-rank (+ base j)) o2)
+                (push (not (ord< r2 r1)) le)
+                (push (ord< r1 r2) lt)
+                (incf cnt)))))
+        (incf base c)))
+    (when (>= cnt 12)
+      (list cnt
+            (coerce (nreverse s1) 'simple-vector)
+            (coerce (nreverse s2) 'simple-vector)
+            (coerce (nreverse o1) 'simple-vector)
+            (coerce (nreverse o2) 'simple-vector)
+            (coerce (nreverse le) 'simple-vector)
+            (coerce (nreverse lt) 'simple-vector)))))
+
+(defun hof-learn-order-laws (tr tr-val out-rank out-rank-v ledger)
+  "Learn 100%-sound pairwise :ORD witness guards (ORDER-LE-SEXP . ORDER-LT-SEXP) over
+(%STEP1 %STEP2 %OUT1 %OUT2) on within-row pair space T^(2), verified on held-out T_VAL^(2)."
+  (unless (and out-rank out-rank-v (ord-type-p (hof-trace-f-ret-type tr)))
+    (return-from hof-learn-order-laws (values nil nil)))
+  (let ((pd (hof-pair-space-data tr out-rank))
+        (pdv (hof-pair-space-data tr-val out-rank-v)))
+    (unless (and pd pdv) (return-from hof-learn-order-laws (values nil nil)))
+    (destructuring-bind (np s1 s2 o1 o2 le lt) pd
+      (destructuring-bind (npv s1v s2v o1v o2v lev ltv) pdv
+        (let* ((psp (make-space np :name :hof-p2))
+               (pvsp (make-space npv :name :hof-p2v))
+               (plvs (list (cons (var '%step1 :int) s1) (cons (var '%step2 :int) s2)
+                           (cons (var '%out1 :int) o1) (cons (var '%out2 :int) o2)))
+               (pvtypes '((%step1 . :int) (%step2 . :int) (%out1 . :int) (%out2 . :int)))
+               (pvcols (list (cons '%step1 s1v) (cons '%step2 s2v)
+                             (cons '%out1 o1v) (cons '%out2 o2v)))
+               (le-imps (hof-learn-bool-implicants psp plvs pvsp pvtypes pvcols le lev t '(< =) 3 ledger))
+               (lt-imps (hof-learn-bool-implicants psp plvs pvsp pvtypes pvcols lt ltv t '(< =) 3 ledger)))
+          (values (first le-imps) (first lt-imps)))))))
+
+(defun learn-hof-witness (entry &key (ledger (make-ledger)) (count 48))
+  "Generalized X2: learn a verified backward relational fiber propagator HOF-WITNESS for a 1-hole
+HOF ENTRY purely from traced RUN-EXPERIMENT executions (zero hand-coded witness ASTs)."
+  (multiple-value-bind (f-name f-type d-specs ret-type ast) (hof-probe-entry-spec entry)
+    (unless ast (return-from learn-hof-witness (values nil nil *none*)))
+    (let* ((start (ledger-total ledger))
+           (tr (collect-hof-trace ast f-name f-type d-specs ret-type count 20261230 ledger))
+           (tr-val (collect-hof-trace ast f-name f-type d-specs ret-type (* 2 count) 20270107 ledger)))
+      (unless (and (>= (hof-trace-n-rows tr) 10) (>= (hof-trace-n-rows tr-val) 10))
+        (return-from learn-hof-witness (values nil nil *none*)))
+      (multiple-value-bind (perm-idx subseq-idx len-sexp) (hof-learn-row-guards tr tr-val ledger)
+        (multiple-value-bind (dmode cnt-sexp arg-sexps sspecs tr1 tr1-v)
+            (hof-learn-call-domain tr tr-val ledger)
+          (unless dmode (return-from learn-hof-witness (values nil nil *none*)))
+          (multiple-value-bind (op-mode out-pos out-rank) (hof-trace-out-positions tr1)
+            (multiple-value-bind (op-mode-v out-pos-v out-rank-v) (hof-trace-out-positions tr1-v)
+              (unless (eq op-mode op-mode-v)
+                (setf op-mode nil out-pos nil out-rank nil out-pos-v nil out-rank-v nil))
+              (let* ((exact-laws (hof-learn-exact-laws tr1 tr1-v out-pos out-pos-v ledger))
+                     (cand-law (unless exact-laws (hof-learn-cand-law tr1 tr1-v ledger))))
+                (multiple-value-bind (ord-le ord-lt)
+                    (if (or exact-laws cand-law)
+                        (values nil nil)
+                        (hof-learn-order-laws tr1 tr1-v out-rank out-rank-v ledger))
+                  (when (or exact-laws cand-law ord-le ord-lt)
+                    (values
+                     (make-hof-witness
+                      :name (entry-name entry) :param-names (mapcar #'car d-specs)
+                      :f-arity (length (second f-type))
+                      :perm-seq-idx perm-idx :subseq-seq-idx subseq-idx :len-term len-sexp
+                      :domain-mode dmode :call-count-sexp cnt-sexp :arg-sexps arg-sexps
+                      :source-specs sspecs :out-pos-mode op-mode
+                      :exact-laws exact-laws :cand-law cand-law
+                      :order-le-sexp ord-le :order-lt-sexp ord-lt
+                      :grade :tested :work (- (ledger-total ledger) start))
+                     (list ast) *none*)))))))))))
+
+(defun hof-witness-entry-sig (entry)
+  (sexp-digest (list (entry-params entry) (entry-returns entry) (entry-program entry))))
+
+(defun ensure-hof-witness (entry &optional ledger)
+  "Look up or learn and cache ENTRY's Generalized X2 HOF-WITNESS in KERNEL-INSTANCES."
+  (when (and entry (entry-program entry))
+    (ensure-instance
+     :hof-witness (entry-name entry) (hof-witness-entry-sig entry)
+     (lambda (ld) (learn-hof-witness entry :ledger ld))
+     :ledger ledger)))

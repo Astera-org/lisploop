@@ -5,7 +5,8 @@
 ;;; Gate X9 requires:
 ;;;   1. Selective specs solved without a hand-written aligner (ORDER-FIBER in synth.lisp);
 ;;;   2. An analogy (homomorphism) between two operator tables found as a VM term
-;;;      (DISCOVER-OPERATOR-ANALOGIES in reorient.lisp, using REINDEX + 1-row early exit);
+;;;      (standalone DISCOVER-OPERATOR-ANALOGIES probe below, using REINDEX + 1-row early exit;
+;;;       retired from runtime reorient.lisp — see v2/notes/retired-mechanisms.md);
 ;;;   3. Store-native 1-WL colour refinement + capped individualization/backtracking
 ;;;      (WL-REFINE and FIND-SPACE-MAP in store.lisp, honoring Risk 11's backtrack cap).
 
@@ -44,6 +45,80 @@
                    (loop for x in xs for i from 0 when (evenp i) collect x)))
            (spec 'sel-tail-ties
                  (lambda (xs) (if (null xs) '() (rest xs))))))))))
+
+;;; --- Clause 2 standalone probe: Operator-table analogies as VM terms ---
+;;; Moved here from v2/reorient.lisp (see v2/notes/retired-mechanisms.md): its live runtime
+;;; consumer (clique-route homomorphism pre-filtering) was subsumed by observational bank
+;;; equivalence, O(1) qsolver inversion, dual charts, X6 rewrite laws, and law projection watchers.
+
+(defun analogy-probe-maps (op1-inst a-col b-col ledger)
+  (let* ((raw-n (length a-col)) (sp (make-space raw-n :name :analogy-exp))
+         (raw-c (run-experiment op1-inst sp (list (cons 'a a-col) (cons 'b b-col))
+                                :ledger ledger :charge-tag :analogy))
+         (keep (coerce (loop for i below raw-n
+                             unless (some #'status-p (list (svref a-col i) (svref b-col i) (svref raw-c i)))
+                               collect i)
+                       'simple-vector))
+         (n (length keep)))
+    (unless (plusp n) (return-from analogy-probe-maps nil))
+    (let ((all (concatenate 'simple-vector (reindex keep a-col) (reindex keep b-col) (reindex keep raw-c))))
+      (charge ledger :analogy (* 3 n))
+      (multiple-value-bind (groups nbase) (group-rows (list all) (* 3 n))
+        (values (make-space nbase :name :analogy-base)
+                (reindex (group-first-rows groups nbase) all)
+                (subseq groups 0 n) (subseq groups n (* 2 n)) (subseq groups (* 2 n) (* 3 n)) n)))))
+
+(defun verify-homomorphism-fresh-p (f-term op1-inst op2-inst fresh-a fresh-b ledger)
+  (let* ((sp (make-space (length fresh-a) :name :analogy-fresh))
+         (ab (run-experiment op1-inst sp (list (cons 'a fresh-a) (cons 'b fresh-b)) :ledger ledger :charge-tag :analogy))
+         (fa (run-experiment f-term sp (list (cons 'x fresh-a)) :ledger ledger :charge-tag :analogy))
+         (fb (run-experiment f-term sp (list (cons 'x fresh-b)) :ledger ledger :charge-tag :analogy))
+         (fab (run-experiment f-term sp (list (cons 'x ab)) :ledger ledger :charge-tag :analogy))
+         (rhs (run-experiment op2-inst sp (list (cons 'a fa) (cons 'b fb)) :ledger ledger :charge-tag :analogy)))
+    (loop for z across ab for fz across fab for r across rhs
+          always (or (status-p z) (and (not (status-p fz)) (not (status-p r)) (cell= fz r))))))
+
+(defun check-analogy-pair (ftm xvar op1 op1-inst domain-type codomain-type pair fa fb fz fresh-cols ledger)
+  (let ((o2 (car pair)) (o2-inst (cdr pair)) (n (length fa)))
+    (when (and (eq ftm xvar) (equal domain-type codomain-type) (eq op1 o2))
+      (return-from check-analogy-pair nil))
+    (let ((rhs (run-experiment o2-inst (make-space n :name :analogy-chk)
+                               (list (cons 'a fa) (cons 'b fb))
+                               :ledger ledger :charge-tag :analogy :persist nil)))
+      (when (and (values-only-p rhs) (col= fz rhs)
+                 (or (null fresh-cols)
+                     (verify-homomorphism-fresh-p ftm op1-inst o2-inst
+                                                  (car fresh-cols) (cdr fresh-cols) ledger)))
+        (list :term ftm :sexp (term->sexp ftm) :op1 op1 :op2 o2 :verified-p t :rows-checked n)))))
+
+(defun discover-operator-analogies (op1 ops2 domain-type codomain-type pair-cols
+                                    &key (grammar '(+ - * < = if length at fold tabulate))
+                                      (constants '(0 1 2)) (max-size 4)
+                                      fresh-cols (ledger (make-ledger)) (budget 500000))
+  (let ((op1-inst (find-op op1 (list domain-type domain-type) nil)))
+    (unless op1-inst (return-from discover-operator-analogies nil))
+    (multiple-value-bind (base-space base-col map-a map-b map-c n)
+        (analogy-probe-maps op1-inst (car pair-cols) (cdr pair-cols) ledger)
+      (unless (and base-space (plusp n)) (return-from discover-operator-analogies nil))
+      (let* ((xvar (var 'x domain-type))
+             (fbank (make-bank base-space (append grammar *library*)
+                               :types (remove-duplicates (list domain-type codomain-type :int :bool) :test #'equal)))
+             (op2-insts (loop for o2 in ops2 for inst = (find-op o2 (list codomain-type codomain-type) nil)
+                              when inst collect (cons o2 inst)))
+             (found '()))
+        (add-leaf fbank xvar base-col)
+        (dolist (c constants) (add-constant fbank c :int))
+        (enumerate fbank max-size ledger budget)
+        (loop for fc across (bank-all fbank) for fcol = (cls-col fc) and ftm = (cls-term fc)
+              when (equal (cls-type fc) codomain-type) when (notany #'status-p fcol)
+              when (position (svref fcol 0) fcol :test-not #'cell=)
+                do (let ((fa (reindex map-a fcol)) (fb (reindex map-b fcol)) (fz (reindex map-c fcol)))
+                     (charge ledger :analogy (* 3 n))
+                     (dolist (pair op2-insts)
+                       (let ((hit (check-analogy-pair ftm xvar op1 op1-inst domain-type codomain-type
+                                                      pair fa fb fz fresh-cols ledger)))
+                         (if hit (push hit found))))))
+        (nreverse found)))))
 
 ;;; --- Run Clauses 1, 2, and 3 ---
 

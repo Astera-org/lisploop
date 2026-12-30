@@ -567,12 +567,12 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                                 (app 'tuple (coord-vec-tm cvs) cell-tm))))))))
 
 (defun pure-modal-bg-expr (pts-var elem-tp)
-  "Overflow-free modal background via QUOTIENT value grouping + 2-key lexicographic FOLD."
+  "Overflow-free modal background via GROUP_BY value grouping + 2-key lexicographic FOLD."
   (let* ((pt-tp (second (term-type pts-var)))
          (cls-tp (term-type pts-var))
          (vc-var (var '%lvc (seq-of cls-tp)))
-         (pa (var '%lba pt-tp)) (pb (var '%lbb pt-tp))
-         (vc-expr (app 'quotient pts-var (lam (list pa pb) (app '= (app 'right pa) (app 'right pb)))))
+         (pa (var '%lba pt-tp))
+         (vc-expr (app 'group_by pts-var (lam (list pa) (app 'right pa))))
          (bestv (var '%lmb cls-tp)) (cv (var '%lmc cls-tp))
          (tie-tm (cond ((type-satisfies-sort-p elem-tp :ord)
                         (app 'if (app '< (pure-fiber-val-tm cv) (pure-fiber-val-tm bestv)) cv bestv))
@@ -608,6 +608,19 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
           (lam (list pa pb)
                (if (= topo 2) adj (app 'if (app '= (app 'right pa) (app 'right pb)) adj (false))))))))
 
+(defun pure-quotient-expr (topo pt-tp pts-tm)
+  "Honestly metered O(N) GROUP_BY / LOCAL_QUOTIENT decomposition over uniform (:TUPLE (:SEQ :INT) ?A) points."
+  (let ((pa (var '%qa pt-tp)) (pb (var '%qb pt-tp)))
+    (case topo
+      (3 (app 'group_by pts-tm (lam (list pa) (app 'right pa))))
+      (0 (app 'local_quotient pts-tm (lam (list pa) (app 'left pa)) (false)
+              (lam (list pa pb) (app '= (app 'right pa) (app 'right pb)))))
+      (1 (app 'local_quotient pts-tm (lam (list pa) (app 'left pa)) (true)
+              (lam (list pa pb) (app '= (app 'right pa) (app 'right pb)))))
+      (2 (app 'local_quotient pts-tm (lam (list pa) (app 'left pa)) (true)
+              (lam (list pa pb) (true))))
+      (t (error "Unknown lens topology ~s" topo)))))
+
 (defun wrap-pure-quotient-spine (rank spec-pair elem-tp xvar qtab-var bg-var outer-body)
   "Wrap OUTER-BODY in CBV LET bindings computing uniform indexed points, vacuum BG, and Q."
   (let* ((topo (first spec-pair))
@@ -622,7 +635,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
                       pts-var
                       (app 'filter (lam (list ptv) (bool-not-tm (app '= (app 'right ptv) bg-var)))
                            pts-var)))
-         (q-expr (app 'quotient use-pts (pure-incidence-rel-lam rank topo pt-tp)))
+         (q-expr (pure-quotient-expr topo pt-tp use-pts))
          (bg-expr (if fixed-bg-cell
                       (const (car fixed-bg-cell) elem-tp)
                       (pure-modal-bg-expr pts-var elem-tp)))
@@ -684,7 +697,7 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
              (pt-tp (second pts-tp))
              (u-var (var '%lupts pts-tp))
              (q-fn (ensure-compiled-term-fn
-                    (app 'quotient u-var (pure-incidence-rel-lam rank topo pt-tp))
+                    (pure-quotient-expr topo pt-tp u-var)
                     '(%lupts)))
              (max-pts 1024)
              (src-pts (if include-bg row-pts row-fg))
@@ -1522,7 +1535,8 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
               tpl-eval
               (substitute-term tpl-eval (list (cons xin-v xvar)))))))))
 
-(defun try-chart-slice-map-fit (pix-sub all-vars slices min-g max-g min-bud max-bud rem-bud ledger)
+(defun try-chart-slice-map-fit (pix-sub all-vars slices min-g max-g min-bud max-bud rem-bud ledger
+                                &optional cbank (extra-tries 0))
   (let* ((pix-sp (problem-space pix-sub)) (npix (space-n pix-sp))
          (ycol (problem-target pix-sub)) (elem-tp (problem-type pix-sub))
          (cols (mapcar #'cdr slices)))
@@ -1531,17 +1545,16 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
       (charge ledger :dependency (* 2 npix))
       (when (and (< min-g ngroups max-g)
                  (= 1 (nth-value 1 (dependency ycol cols npix))))
-        (let* ((zvars (loop for i below (length slices)
-                            collect (var (intern (format nil "%PZP~d" i) '#:lisploop2) elem-tp)))
-               (zleaves (mapcar #'cons zvars cols)))
-          (multiple-value-bind (msol mev)
-              (solve-map-subproblem pix-sub 0 pix-sp zleaves all-vars elem-tp ycol
-                                    (min max-bud (max min-bud rem-bud))
-                                    (problem-home pix-sub) zvars)
-            (when msol
-              (let ((ans (substitute-term msol (mapcar #'cons zvars (mapcar #'car slices)))))
-                (setf (problem-solution pix-sub) ans (problem-evidence pix-sub) mev)
-                ans))))))))
+        (multiple-value-bind (msol mev mtries)
+            (solve-map-subproblem pix-sub 0 pix-sp slices all-vars elem-tp ycol
+                                  (min max-bud (max min-bud rem-bud))
+                                  (problem-home pix-sub))
+          (declare (ignore mev))
+          (when msol
+            (let ((ev (pullback-offer-evidence pix-sub msol cbank (+ extra-tries mtries))))
+              (when (or (not *use-evidence*) (null ev) (> ev 0d0))
+                (setf (problem-solution pix-sub) msol (problem-evidence pix-sub) ev)
+                msol))))))))
 
 (defun seed-chart-coord-bank (pix-sub xvar g-pos pix-vars ledger cap)
   (destructuring-bind (vi vj vr vc) pix-vars
@@ -1554,21 +1567,28 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
            (cbank (make-bank pix-sp '(+ - * / mod) :types '(:int)))
            (cat (and *use-symmetry* (scope-sym-catalog)))
            (hcol (map 'simple-vector #'length g-pos))
-           (wcol (map 'simple-vector (lambda (g) (length (svref g 0))) g-pos)))
+           (wcol (map 'simple-vector (lambda (g) (length (svref g 0))) g-pos))
+           (h-tm (app 'length xvar))
+           (w-tm (if (grid-rect-widths g-pos)
+                     (app 'length (app 'at xvar (const 0 :int)))
+                     (pure-max-axis-len-tm xvar 1))))
       (when cat
         (setf (bank-skip-candidate cbank)
               (lambda (op args) (symmetric-redundant-candidate-p cbank cat op args nil))))
-      (add-leaf cbank vr rcol) (add-leaf cbank vc ccol) (add-leaf cbank (app 'length xvar) hcol)
-      (unless (col= wcol hcol) (add-leaf cbank (pure-max-axis-len-tm xvar 1) wcol))
+      (add-leaf cbank vr rcol) (add-leaf cbank vc ccol)
+      (stage-or-enter-bank-leaf cbank (term-size h-tm) h-tm hcol)
+      (unless (col= wcol hcol)
+        (stage-or-enter-bank-leaf cbank (term-size w-tm) w-tm wcol))
       (add-constant cbank 0 :int) (add-constant cbank 1 :int)
       (let ((bb (ensure-blackboard pix-sub)))
         (bb-publish-problem-scale-nouns! bb (problem-root pix-sub))
         (bb-pull-nouns-into-bank bb cbank pix-sub :int-consts-only t))
       (when (and icol (non-constant-col-p icol)) (push (list 2d0 vi icol nil nil) (bank-late-leaves cbank)))
       (when (and jcol (non-constant-col-p jcol)) (push (list 2d0 vj jcol nil nil) (bank-late-leaves cbank)))
-      (enumerate cbank 5 ledger (min (floor (* 2 cap) 3) 60000))
-      (loop for cls across (bank-all cbank)
-            when (and (eq :int (cls-type cls)) (<= (cls-size cls) 5d0)) collect cls))))
+      (enumerate cbank 6 ledger (min (floor (* 2 cap) 3) 60000))
+      (values (loop for cls across (bank-all cbank)
+                    when (and (eq :int (cls-type cls)) (<= (cls-size cls) 6d0)) collect cls)
+              cbank))))
 
 (defun ordered-chart-coord-pairs (coords vr vc)
   (let ((pairs '()) (seen (make-hash-table :test 'equal)) (out '())
@@ -1597,36 +1617,43 @@ of one or more rows, falling back to NIL (dynamic per-input modal background) ot
     (when (and g-pos (= 4 (length pix-vars)) (plusp npix)
                (cdr (assoc (third pix-vars) all-vars :test #'eq))
                (cdr (assoc (fourth pix-vars) all-vars :test #'eq)))
-      (let* ((coords (seed-chart-coord-bank pix-sub xvar g-pos pix-vars ledger cap))
-             (valid-slices '()))
-        (dolist (pr (ordered-chart-coord-pairs coords (third pix-vars) (fourth pix-vars)))
-          (when (>= (- (ledger-total ledger) start) cap) (return))
-          (let* ((rc (car pr)) (cc (cdr pr))
-                 (pcol (pullback-2d-slice-col g-pos (cls-col rc) (cls-col cc) npix)))
-            (when pcol
-              (let ((sl-tm (app 'at (app 'at xvar (cls-term rc)) (cls-term cc))))
-                (cond ((col= pcol ycol)
-                       (setf (problem-solution pix-sub) sl-tm (problem-evidence pix-sub) 16)
-                       (return-from try-2d-chart-patch-pullbacks sl-tm))
-                      ((non-constant-col-p pcol)
-                       (unless (find pcol valid-slices :key #'cdr :test #'col=)
-                         (push (cons sl-tm pcol) valid-slices))
-                       (when (>= npix 8)
-                         (let ((hit (try-chart-slice-map-fit
-                                     pix-sub all-vars (list (cons sl-tm pcol))
-                                     0 (min 16 (floor (* 2 npix) 3)) 4000 60000
-                                     (- cap (- (ledger-total ledger) start)) ledger)))
-                           (when hit (return-from try-2d-chart-patch-pullbacks hit))))))))))
-        (let ((rev (nreverse valid-slices)))
-          (loop for (s1 . rest) on (subseq rev 0 (min 12 (length rev)))
-                while (< (- (ledger-total ledger) start) cap)
-                do (dolist (s2 rest)
-                     (when (>= (- (ledger-total ledger) start) cap) (return))
-                     (let ((hit (try-chart-slice-map-fit
-                                 pix-sub all-vars (list s1 s2)
-                                 1 (min 36 (1+ (floor (* 2 npix) 3))) 6000 80000
-                                 (- cap (- (ledger-total ledger) start)) ledger)))
-                       (when hit (return-from try-2d-chart-patch-pullbacks hit))))))))))
+      (multiple-value-bind (coords cbank)
+          (seed-chart-coord-bank pix-sub xvar g-pos pix-vars ledger cap)
+        (let ((valid-slices '())
+              (checked 0))
+          (dolist (pr (ordered-chart-coord-pairs coords (third pix-vars) (fourth pix-vars)))
+            (when (>= (- (ledger-total ledger) start) cap) (return))
+            (incf checked)
+            (charge ledger :dependency npix)
+            (let* ((rc (car pr)) (cc (cdr pr))
+                   (pcol (pullback-2d-slice-col g-pos (cls-col rc) (cls-col cc) npix)))
+              (when pcol
+                (let ((sl-tm (app 'at (app 'at xvar (cls-term rc)) (cls-term cc))))
+                  (cond ((col= pcol ycol)
+                         (let ((ev (pullback-offer-evidence pix-sub sl-tm cbank checked)))
+                           (when (or (not *use-evidence*) (null ev) (> ev 0d0))
+                             (setf (problem-solution pix-sub) sl-tm (problem-evidence pix-sub) ev)
+                             (return-from try-2d-chart-patch-pullbacks sl-tm))))
+                        ((non-constant-col-p pcol)
+                         (unless (find pcol valid-slices :key #'cdr :test #'col=)
+                           (push (cons sl-tm pcol) valid-slices))
+                         (when (>= npix 8)
+                           (let ((hit (try-chart-slice-map-fit
+                                       pix-sub all-vars (list (cons sl-tm pcol))
+                                       0 (min 16 (floor (* 2 npix) 3)) 4000 60000
+                                       (- cap (- (ledger-total ledger) start)) ledger cbank checked)))
+                             (when hit (return-from try-2d-chart-patch-pullbacks hit))))))))))
+          (let ((rev (nreverse valid-slices)))
+            (loop for (s1 . rest) on (subseq rev 0 (min 12 (length rev)))
+                  while (< (- (ledger-total ledger) start) cap)
+                  do (dolist (s2 rest)
+                       (when (>= (- (ledger-total ledger) start) cap) (return))
+                       (incf checked)
+                       (let ((hit (try-chart-slice-map-fit
+                                   pix-sub all-vars (list s1 s2)
+                                   1 (min 36 (1+ (floor (* 2 npix) 3))) 6000 80000
+                                   (- cap (- (ledger-total ledger) start)) ledger cbank checked)))
+                         (when hit (return-from try-2d-chart-patch-pullbacks hit)))))))))))
 
 (defun reconstruct-chart-patch-program (p rank spec-pair xvar q-var qtab-var bg-var pred-body
                                         pix-vars pix-sol &optional direct-q-expr)
@@ -1980,6 +2007,7 @@ when P stands under an unnested TABULATE / outer container explosion."
          (s0 (ledger-total ledger))
          (c0 (search-classes *search*))
          (t0 (if (and *use-anytime-pid* (cdr active)) (total-search-tries) 0))
+         (log0 (if (and *use-anytime-pid* (cdr active)) (bb-log-cursor *blackboard*) 0))
          (stop-at (+ s0 slice)))
     (when pre
       (setf (getf pick :pre-step) nil)
@@ -1998,7 +2026,8 @@ when P stands under an unnested TABULATE / outer container explosion."
       (update-subproblem-pick-pid sub
                                   (- (ledger-total ledger) s0)
                                   (- (search-classes *search*) c0)
-                                  (- (total-search-tries) t0)))
+                                  (- (total-search-tries) t0)
+                                  (bb-step-signal-bonus *blackboard* log0)))
     (when (problem-solution sub)
       (let* ((sol (problem-solution sub))
              (adv (getf pick :advance)))

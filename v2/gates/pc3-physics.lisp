@@ -124,9 +124,7 @@ identical PC3-PHYSICS-STEM sub-system groups NEVER appear in both training and t
                   for on = (and (svref on-p p) t)
                   for w = (svref win p)
                   for fill = (and on (hole-fill-term (svref req p) (svref ans p)))
-                  for ctag = (cond ((aggregate-key-of-construct (svref construct p)))
-                                   ((and (none-p par) (not (none-p (svref construct p)))) :projected)
-                                   (t nil))
+                  for ctag = (and (none-p par) (not (none-p (svref construct p))) :projected)
                   collect (list (if (none-p par) nil par) ctag
                                 (aref paths-vec (svref pcol p))
                                 (svref pspent p) (svref sig p) (svref rsn p)
@@ -220,15 +218,13 @@ and physics-stage0.sexp completely withheld, and zero :HELD-OUT reads)."
          (*library* '())
          (*solvers* (integer-solvers))
          (prior-entries '())
-         (prior-policy nil)
+         (prior-counts '())
          (res-ledger (make-ledger))
          (guard-ledger (make-ledger))
          (x6-ledger (make-ledger)))
     (when (and prior-store-path (probe-file prior-store-path))
-      (setf prior-entries (load-store prior-store-path))
-      (setf prior-policy (let ((al '()))
-                           (maphash (lambda (k v) (push (cons k v) al)) (kernel-route-policy *kernel*))
-                           al)))
+      (setf prior-entries (load-store prior-store-path)
+            prior-counts (copy-list (kernel-name-counts *kernel*))))
     (let* ((merged (pc3-merge-records train-rows forms-vec))
            (upgraded (progn
                        (discover-dataset-laws merged x6-ledger)
@@ -236,7 +232,7 @@ and physics-stage0.sexp completely withheld, and zero :HELD-OUT reads)."
                              (*use-scope-guards* t)
                              (*use-symmetry* t))
                          (solve-hora-residual-tasks merged :budget 1500000 :max-tasks 24 :ledger res-ledger)))))
-      (multiple-value-bind (ref-entries hofs policy ref-cells)
+      (multiple-value-bind (ref-entries hofs counts ref-cells)
           (reflect-record merged :min-tasks 2 :au-min-tasks 2
                                  :max-landmarks 20 :max-skeletons 16
                                  :synthesize-guards nil :discover-datasets nil :install nil :clear nil)
@@ -248,10 +244,7 @@ and physics-stage0.sexp completely withheld, and zero :HELD-OUT reads)."
                                          ref-entries))
                (all-raw (append prior-entries fresh-entries)))
           (clear-reflection)
-          (if prior-policy
-              (dolist (kv prior-policy)
-                (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
-              (maphash (lambda (k v) (setf (gethash k (kernel-route-policy *kernel*)) v)) policy))
+          (setf (kernel-name-counts *kernel*) (or prior-counts counts))
           (dolist (e all-raw)
             (let ((saved-w (entry-work e)))
               (define-entry e)
@@ -279,7 +272,6 @@ and physics-stage0.sexp completely withheld, and zero :HELD-OUT reads)."
     (load-store store-path)
     (setf *use-hof-routes* t
           *use-scope-guards* t
-          *use-route-policy* t
           *use-scope-order* t
           *use-wake* nil
           *use-laws* :auto

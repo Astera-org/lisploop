@@ -108,7 +108,6 @@
                  (setf auto-info (list (length (sym-catalog-law-solvers cat))
                                        (length (sym-catalog-dual-charts cat))
                                        (length (sym-catalog-qsolvers cat))
-                                       (length (sym-catalog-analogies cat))
                                        (scope-reorient-work)))))))
          (reset-tallies)
          (with-open-file (out part-path :direction :output :if-exists :supersede)
@@ -182,8 +181,8 @@
            (format t "The solvers for the law route, found once: ~d for a task with no library, and ~d more of library functions (~:d cells)~%"
                    (first law-info) (second law-info) (third law-info)))
          (when auto-info
-           (format t "Unified sym-catalog built automatically: ~d conservation solvers, ~d dual charts, ~d qsolvers, ~d homomorphisms (~:d cells)~%"
-                   (first auto-info) (second auto-info) (third auto-info) (fourth auto-info) (fifth auto-info)))
+           (format t "Unified sym-catalog built automatically: ~d conservation solvers, ~d dual charts, ~d qsolvers (~:d cells)~%"
+                   (first auto-info) (second auto-info) (third auto-info) (fourth auto-info)))
          (let ((rows (mapcar (lambda (r)
                                (list (getf r :family) (getf r :verdict) (getf r :work)
                                      (getf r :seconds) (getf r :fitting)))
@@ -231,11 +230,10 @@
          (when (eq arm :auto)
            (let ((*library* (copy-list names)))
              (let ((cat (scope-sym-catalog)))
-               (format t "Unified sym-catalog built automatically: ~d conservation solvers, ~d dual charts, ~d qsolvers, ~d homomorphisms (~:d cells)~%"
+               (format t "Unified sym-catalog built automatically: ~d conservation solvers, ~d dual charts, ~d qsolvers (~:d cells)~%"
                        (length (sym-catalog-law-solvers cat))
                        (length (sym-catalog-dual-charts cat))
                        (length (sym-catalog-qsolvers cat))
-                       (length (sym-catalog-analogies cat))
                        (scope-reorient-work)))))
          (reset-tallies)
          (with-open-file (out (results-path (format nil "~a.txt" stem))

@@ -146,9 +146,9 @@
           (multiple-value-bind (problems pcols) (derivation hi-rec)
             (declare (ignore problems))
             (check-equal (position :hof *route-names*) (svref (column-named 'winner pcols) 0))))
-        ;; Kernel isolation: FRESH-KERNEL starts with empty route-policy table.
+        ;; Kernel isolation: FRESH-KERNEL starts with empty name-counts.
         (let ((*kernel* (fresh-kernel)))
-          (check-equal 0 (hash-table-count (kernel-route-policy *kernel*))))
+          (check (null (kernel-name-counts *kernel*))))
         ;; Audit §4 Guarded Construct Rule: when DEPENDENCY = 1 fails on positions,
         ;; PULLBACK-AST-FIBER must return NIL and allocate ZERO banks.
         (let* ((*search* (make-search-state))
@@ -169,7 +169,7 @@
             for sp across (column-named 'spent scols)
             when (eql r fold-num) sum sp))))
 
-(deftest test-phase3-policy-deferral-with-full-fallback
+(deftest test-phase3-prior-deferral-with-full-fallback
   (with-fresh-library
     (let* ((*library* '())
            (*record* (make-record))
@@ -187,19 +187,18 @@
                                  (loop for s in base-seqs collect (list (list s) (reduce #'+ s))))))
       (dolist (tk (list t1 t2 t3))
         (check-equal :solved (outcome-status (solve-task tk :budget 1500000))))
-      (let ((cold-rec (make-record)))
-        (let ((*record* cold-rec))
+      (let ((p1-rec (make-record))
+            (p4-rec (make-record)))
+        (let ((*record* p1-rec) (*targetless-route-prior* 1))
           (check-equal :solved (outcome-status (solve-task held-nf :budget 1500000))))
-        (let ((cold-fold-cells (fold-step-spent-of cold-rec)))
-          (check (plusp cold-fold-cells))
-          (reflect-record *record* :prior-cells 10000)
-          (let ((mult (gethash (cons '() :fold) (kernel-route-policy *kernel*))))
-            (check (and (integerp mult) (> mult 1))))
-          (let ((warm-rec (make-record)))
-            (let ((*record* warm-rec))
-              (check-equal :solved (outcome-status (solve-task held-nf :budget 1500000))))
-            (check (<= (fold-step-spent-of warm-rec) (floor (* cold-fold-cells 65) 100))))
-          ;; 100% fallback guarantee: genuine fold task still solves cleanly!
+        (let ((*record* p4-rec) (*targetless-route-prior* 4))
+          (check-equal :solved (outcome-status (solve-task held-nf :budget 1500000))))
+        (let ((p1-fold-cells (fold-step-spent-of p1-rec)))
+          (check (plusp p1-fold-cells))
+          (check (<= (fold-step-spent-of p4-rec) p1-fold-cells))
+          (reflect-record *record*)
+          (check (listp (kernel-name-counts *kernel*)))
+          ;; 100% fallback guarantee: genuine fold task still solves cleanly under prior + live PID!
           (let* ((*record* nil)
                  (fout (solve-task held-fold :budget 1000000)))
             (check-equal :solved (outcome-status fout))
@@ -219,25 +218,21 @@
         (let ((tk (read-task (car spec) '((x0 (:seq :int))) :int
                              (loop for s in seqs collect (list (list s) (funcall (cdr spec) s))))))
           (check-equal :solved (outcome-status (solve-task tk :budget 1500000)))))
-      (reflect-record *record* :prior-cells 5000)
+      (reflect-record *record*)
       ;; 2. Learn TWO new library functions AFTER reflection: binary P3-HORNER and aggregate P3-SUM2
       (define-function 'p3-horner '(acc x) '(:int :int) '(+ (* acc 3) x))
       (define-function 'p3-sum2 '(xs) '((:seq :int)) '(fold 0 (lambda (a b) (+ a b)) xs))
       (let* ((*library* '(p3-bad-agg p3-horner p3-sum2))
              (*search* (make-search-state))
              (dummy (read-task 'p3-dummy '((x0 (:seq :int))) :int '((((1 2)) 3) (((3 4)) 7))))
-             (root (root-problem dummy (task-rows dummy)))
-             (policy (kernel-route-policy *kernel*)))
-        ;; Newly learned P3-HORNER gets pass-0 rank 0 (never deferred behind training scope)
-        (check-equal 0 (path-scope-rank root (find-op 'p3-horner '(:int :int))))
-        ;; Newly learned (:AGGREGATE P3-SUM2) stays at neutral *TARGETLESS-ROUTE-PRIOR* while
-        ;; unproductive training aggregate (:AGGREGATE P3-BAD-AGG) is deferred further
+             (root (root-problem dummy (task-rows dummy))))
+        ;; Targetless routes stay at neutral *TARGETLESS-ROUTE-PRIOR* without global offline deferral
         (let ((r-bad (make-route :name '(:aggregate p3-bad-agg) :step #'identity
                                  :cost (constantly 10) :bound (constantly 3) :targetless (constantly t)))
               (r-new (make-route :name '(:aggregate p3-sum2) :step #'identity
                                  :cost (constantly 10) :bound (constantly 3) :targetless (constantly t))))
-          (check-equal *targetless-route-prior* (policy-route-multiplier root r-new policy))
-          (check (>= (policy-route-multiplier root r-bad policy) *targetless-route-prior*)))
+          (check-equal *targetless-route-prior* (route-cost-multiplier root r-new))
+          (check-equal *targetless-route-prior* (route-cost-multiplier root r-bad)))
         ;; 3. Audit Step 4 prefix-row FOLD synthesizes ?step calling newly learned P3-HORNER with a conditional!
         (labels ((horner-pos (xs)
                    (let ((acc 0))
@@ -357,3 +352,41 @@
         (check (not (eq :solved (outcome-status cold))))
         (check-equal :solved (outcome-status out))
         (check-equal #(7 -2 4) (run-on (outcome-program out) tk #(3 7 -2 4 9)))))))
+
+(deftest test-reflected-hof-subsumes-lifted-seq-inverse
+  "With TRY-LIFTED-SEQ-INVERSE retired, TABULATE + scalar inverse solves cold compound sequence
+pairings over a reflected sequence operator REF_REV, REFLECT-RECORD extracts the polymorphic
+pairing HOF, and Pass 1 solves both invertible (*) dramatically faster and non-invertible (max)."
+  (with-fresh-library
+    (let* ((*solvers* (ensure-numeric-solvers :int))
+           (*library* '())
+           (*record* (make-record))
+           (xs-list '((1 2 3) (10 0 -5 2) (7 1 4) (2 9) (5 -3 8 1 6))))
+      (define-entry (make-entry :name 'ref_rev :params '(($0 (:seq :int))) :returns '(:seq :int)
+                                :program '(tabulate (length $0) (lambda (v0) (at $0 (- (- (length $0) 1) v0))))
+                                :origin :found :note :reflected))
+      (flet ((mk-task (nm fn)
+               (read-task nm '((x0 (:seq :int))) '(:seq :int)
+                          (loop for s in xs-list for r = (reverse s)
+                                collect (list (list s) (mapcar fn s r))))))
+        (let* ((t-add (mk-task 'p3-rev-add #'+))
+               (t-sub (mk-task 'p3-rev-sub #'-))
+               (t-mul (mk-task 'p3-rev-mul #'*))
+               (t-max (mk-task 'p3-rev-max #'max))
+               (o-add (solve-task t-add :budget 1000000))
+               (o-sub (solve-task t-sub :budget 1000000)))
+          (check-equal :solved (outcome-status o-add))
+          (check-equal :solved (outcome-status o-sub))
+          (multiple-value-bind (entries hofs)
+              (reflect-record *record* :min-tasks 2 :synthesize-guards nil
+                                       :discover-laws nil :discover-datasets nil :clear nil)
+            (declare (ignore entries))
+            (check (plusp (length hofs)))
+            (let* ((*record* nil)
+                   (o-mul (solve-task t-mul :budget 500000))
+                   (o-max (solve-task t-max :budget 500000)))
+              (check-equal :solved (outcome-status o-mul))
+              (check (< (outcome-work o-mul) 30000))
+              (check-equal #(12 6 6 12) (run-on (outcome-program o-mul) t-mul #(3 2 3 4)))
+              (check-equal :solved (outcome-status o-max))
+              (check-equal #(4 5 5 4) (run-on (outcome-program o-max) t-max #(1 5 2 4))))))))))

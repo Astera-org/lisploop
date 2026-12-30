@@ -567,9 +567,11 @@ or NIL immediately when canonical key palettes or class histograms diverge."
   "All the terms that denote one column on a space. It stores the column once, the smallest
 term that denotes it, and an evidence grade (plan section 5.5): :observed means the same column
 on this space, which is exact for any question about this space. CAT marks classes carrying an
-attested Erlangen S_{Sigma\\{0}}-categorical payload sort (IRAE.md §14.7)."
+attested Erlangen S_{Sigma\\{b_0}}-categorical payload sort (IRAE.md §14.7); AXIS marks classes
+carrying a canonical rectangular tensor axis sort 0..d-1 on non-square rank-d containers."
   (id 0 :type fixnum) col base type (size 1d0 :type double-float) term (grade :observed)
-  (cat nil :type boolean))
+  (cat nil :type boolean)
+  (axis nil))
 
 (defmethod print-object ((c cls) stream)
   (format stream "#<class ~d ~a>" (cls-id c) (cls-term c)))
@@ -620,7 +622,8 @@ column is already present at its type costs one evaluation and stores nothing."
                                           ; candidates were charged, and the rows they were
                                           ; evaluated on. The banks of one search share one
                                           ; table. Nil: no such count is kept
-  base-map base-n)                        ; optional (:ROW ROOT) pullback map & root row count (§4.2)
+  base-map base-n                         ; optional (:ROW ROOT) pullback map & root row count (§4.2)
+  axis-map)                               ; optional #(c0 ... c_{d-1}) canonical axis IDs for non-square rank-d tensors
 
 (defun make-bank (space op-names &key types)
   "A bank on SPACE over the operators named OP-NAMES, instantiated at TYPES and at the types of
@@ -675,17 +678,53 @@ more is kept aside and entered when the enumeration reaches its size."
         (push (list (term-size term) term (constant-column (bank-space bank) value) bcol)
               (bank-late-leaves bank)))))
 
+(defun seq-nesting-depth (tp)
+  "Nesting depth of (:SEQ ...) wrappers on type TP (0 for scalars, 2 for 2D grids, d for rank-d tensors)."
+  (if (seq-type-p tp) (1+ (seq-nesting-depth (second tp))) 0))
+
+(defun merge-axes (a b)
+  "Combine two optional axis IDs (NIL = neutral, :MIXED = conflicting)."
+  (cond ((or (eq a :mixed) (eq b :mixed)) :mixed)
+        ((null a) b) ((null b) a)
+        ((= a b) a) (t :mixed)))
+
+(defun term-axis-walk (tm guards axis-map d)
+  (case (term-kind tm)
+    (:var (let ((g (and guards (cdr (assoc tm guards :test #'eq)))))
+            (cond ((integerp g) g)
+                  ((= d (seq-nesting-depth (term-type tm))) (svref axis-map 0)))))
+    (:app (let ((nm (op-name (term-head tm))) (args (term-args tm)))
+            (case nm
+              ((length set_at update_at scatter) (term-axis-walk (first args) guards axis-map d))
+              (at (let ((k (seq-nesting-depth (term-type tm))))
+                    (and (<= 1 k (1- d))
+                         (integerp (term-axis-walk (first args) guards axis-map d))
+                         (svref axis-map (- d k)))))
+              ((+ - * / mod if try)
+               (let ((acc nil))
+                 (dolist (a (if (eq nm 'if) (rest args) args) acc)
+                   (setf acc (merge-axes acc (term-axis-walk a guards axis-map d)))))))))))
+
+(defun term-inferred-axis (tm guards axis-map)
+  "Infer canonical tensor axis ID (0..d-1) for term TM under GUARDS and AXIS-MAP, or NIL when
+neutral, mixed, or derived from a non-tensor sequence (such as WHERE)."
+  (let ((ax (and axis-map (term-axis-walk tm guards axis-map (length axis-map)))))
+    (and (integerp ax) ax)))
+
 (defun enter-late-leaves (bank size)
   "Enter the constants that count for SIZE nodes, unless a smaller term has their column already."
-  (dolist (late (remove size (reverse (bank-late-leaves bank)) :test-not #'= :key #'first))
-    (destructuring-bind (at term column &optional bcol cat-p) late
-      (declare (ignore at))
-      (let ((old (lookup bank column (term-type term))))
-        (cond (old (if (and bcol (null (cls-base old))) (setf (cls-base old) bcol))
-                   (unless cat-p (setf (cls-cat old) nil)))
-              (t (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
-                   (setf (cls-base c) bcol (cls-cat c) (and cat-p t))
-                   (if (bank-on-new bank) (funcall (bank-on-new bank) c)))))))))
+  (let ((amap (bank-axis-map bank)))
+    (dolist (late (remove size (reverse (bank-late-leaves bank)) :test-not #'= :key #'first))
+      (destructuring-bind (at term column &optional bcol cat-p) late
+        (declare (ignore at))
+        (let ((old (lookup bank column (term-type term)))
+              (ax (and amap (term-inferred-axis term nil amap))))
+          (cond (old (if (and bcol (null (cls-base old))) (setf (cls-base old) bcol))
+                     (unless cat-p (setf (cls-cat old) nil))
+                     (unless ax (setf (cls-axis old) nil)))
+                (t (let ((c (new-class bank column (col-hash column) (term-type term) size term)))
+                     (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (cls-axis c) ax)
+                     (if (bank-on-new bank) (funcall (bank-on-new bank) c))))))))))
 
 (defvar *use-size-order*)
 
@@ -703,21 +742,25 @@ already <= BANK-DONE (entering directly when safe, or staging at the next fronti
 in-flight multi-pass cursor or *USE-SIZE-ORDER* boundary)."
   (let* ((sz (max 1d0 (float bits 1d0)))
          (tp (term-type term))
-         (old (lookup bank column tp)))
+         (old (lookup bank column tp))
+         (ax (and (bank-axis-map bank) (term-inferred-axis term nil (bank-axis-map bank)))))
     (cond (old
            (when (and bcol (null (cls-base old))) (setf (cls-base old) bcol))
            (unless cat-p (setf (cls-cat old) nil))
+           (unless ax (setf (cls-axis old) nil))
            nil)
           ((find term (bank-late-leaves bank) :key #'second :test #'eq)
            nil)
           ((and (eq :unset (bank-operators bank)) (= sz 1d0) (not cat-p))
            (let ((c (add-leaf bank term column)))
              (when (and bcol (null (cls-base c))) (setf (cls-base c) bcol))
+             (when ax (setf (cls-axis c) ax))
              t))
           ((and (not (eq :unset (bank-operators bank))) (<= sz (bank-done bank)))
            (cond ((bank-live-direct-entry-safe-p bank)
                   (let ((c (new-class bank column (col-hash column) tp sz term)))
-                    (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (bank-next bank) nil)
+                    (setf (cls-base c) bcol (cls-cat c) (and cat-p t) (cls-axis c) ax
+                          (bank-next bank) nil)
                     (when (bank-on-new bank) (funcall (bank-on-new bank) c))
                     t))
                  (t
@@ -1088,6 +1131,18 @@ operators while clearing cardinal (:INT/?N/:BOOL) outputs like LENGTH (IRAE.md �
                           (not (or (eq pat :int) (eq pat :bool) (numeric-type-variable-p pat)))))
                    (opdef-args def) args)))))
 
+(defun op-propagated-axis (axis-map op args)
+  "Propagate canonical rank-d rectangular tensor axis sorts through LENGTH, AT, container updates,
+and same-axis arithmetic/control operators."
+  (let ((ax (case (op-name op)
+              ((length set_at update_at scatter) (cls-axis (first args)))
+              (at (when (and (cls-axis (first args)) (seq-type-p (op-res op)))
+                    (let ((k (seq-nesting-depth (op-res op))) (d (length axis-map)))
+                      (and (<= 1 k (1- d)) (svref axis-map (- d k))))))
+              ((+ - * / mod try) (merge-axes (cls-axis (first args)) (cls-axis (second args))))
+              (if (merge-axes (cls-axis (second args)) (cls-axis (third args)))))))
+    (and (integerp ax) ax)))
+
 (defun file-candidate (bank)
   "File the staged candidate, which is now paid for: a new class, or a collision with a class
 already present. A column with no value in it is dropped. Returns what a hook returned."
@@ -1096,7 +1151,8 @@ already present. A column with no value in it is dropped. Returns what a hook re
     (incf (bank-cells bank) (space-n (bank-space bank)))
     (if (bank-on-evaluate bank) (funcall (bank-on-evaluate bank) op args (bank-buffer bank)))
     (unless any (incf (bank-dropped bank)) (return-from file-candidate nil))
-    (let ((old (lookup bank (bank-buffer bank) (op-res op) hash)))
+    (let ((old (lookup bank (bank-buffer bank) (op-res op) hash))
+          (amap (bank-axis-map bank)))
       (cond (old (if (and bbuf (null (cls-base old))) (setf (cls-base old) bbuf))
                  (incf (bank-collisions bank))
                  (and (bank-on-collision bank) (funcall (bank-on-collision bank) old op args)))
@@ -1104,7 +1160,8 @@ already present. A column with no value in it is dropped. Returns what a hook re
                                    (cursor-size (bank-cursor bank))
                                    (app-op op (mapcar #'cls-term args)))))
                  (setf (cls-base c) bbuf
-                       (cls-cat c) (and (op-propagates-cat-p op args) t))
+                       (cls-cat c) (and (op-propagates-cat-p op args) t)
+                       (cls-axis c) (and amap (op-propagated-axis amap op args)))
                  (and (bank-on-new bank) (funcall (bank-on-new bank) c))))))))
 
 (defun finish-bank-cursor-pass (bank cursor)
@@ -1284,11 +1341,6 @@ list of the values in the order of their numbers."
      vec)
     id))
 
-(defun log-cell-trial (target args out delta)
-  (let ((sp (make-space 1 :name :cell-trial)))
-    (record-trial target sp (loop for a in args for k from 0 collect (cons k (vector a)))
-                  (vector out) (vector (cell-fault-kind out)) (vector delta) delta)))
-
 (defun trials-space (&optional (kernel *kernel*))
   "Materialize KERNEL's persisted :TRIALS log as a relational store SPACE with witness INPUTS and OUTCOMES (IRAE.md §10.4 #2)."
   (let* ((vec (kernel-trials kernel)) (n (length vec)) (sp (make-space n :name :trials)))
@@ -1359,7 +1411,8 @@ in-episode self-experiments are causally linked and memoized on :MESSAGES."
                   '()
                   (if op (cons (op-def op) (copy-list (opdef-requires (op-def op))))
                       (copy-list (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*)))))))
-        (names (if (and name (not (keywordp name)) (gethash name (kernel-opdefs *kernel*)))
+        (names (if (and name (not (keywordp name))
+                        (remove-if-not #'in-scope-p (gethash name (kernel-opdefs *kernel*))))
                    (list name)
                    '())))
     (dolist (tm terms)
@@ -1597,7 +1650,49 @@ by enumerating a 12-row mini-bank up to size 3, enabling X6 function-space laws 
 ;;; --- Closed relational fiber and conflict table (§2.2, §6.2 P3, §8.1 #2) ---
 
 (defstruct (fiber (:constructor %make-fiber))
-  space type exact candidates intervals masks conflicts (readings '()) empty-p)
+  space type exact candidates intervals masks conflicts orders (readings '()) empty-p)
+
+(defun order-edge-violated-p (e col)
+  "True when column COL violates binary order edge (R1 R2 . STRICT-P): COL[R1] < (or <=) COL[R2]."
+  (let ((v1 (svref col (car e))) (v2 (svref col (cadr e))))
+    (cond ((or (none-p v1) (none-p v2)) nil)
+          ((or (status-p v1) (status-p v2)) t)
+          ((cddr e) (not (ord< v1 v2)))
+          (t (ord< v2 v1)))))
+
+(defun propagate-fiber-orders (orders n ex-v)
+  "Verify exact-value consistency and strict-order acyclicity of ORDERS on N rows."
+  (when (null orders) (return-from propagate-fiber-orders t))
+  (let ((n-strict 0))
+    (dolist (e orders)
+      (when (cddr e) (incf n-strict))
+      (when (or (and (cddr e) (= (car e) (cadr e)))
+                (and ex-v (order-edge-violated-p e ex-v)))
+        (return-from propagate-fiber-orders nil)))
+    (when (zerop n-strict) (return-from propagate-fiber-orders t))
+    (let ((dist (make-array n :element-type 'fixnum :initial-element 0)))
+      (dotimes (iter n t)
+        (declare (ignore iter))
+        (let ((changed nil))
+          (dolist (e orders)
+            (let* ((u (car e)) (v (cadr e))
+                   (cand (+ (aref dist u) (if (cddr e) 1 0))))
+              (when (> cand (aref dist v))
+                (when (> cand n-strict) (return-from propagate-fiber-orders nil))
+                (setf (aref dist v) cand changed t))))
+          (unless changed (return t)))))))
+
+(defun fiber-order-tie-edges (fib col)
+  "Check COL against (FIBER-ORDERS FIB). When COL has zero order reversals, return
+(VALUES T TIED-EDGES STRICT-RESOLVED HAS-TIED-STRICT); otherwise return NIL."
+  (let ((orders (and fib (fiber-orders fib))))
+    (when (and orders (values-only-p col) (= (length col) (space-n (fiber-space fib))))
+      (let ((tied '()) (resolved 0) (has-tied-strict nil))
+        (dolist (e orders (values t (nreverse tied) resolved has-tied-strict))
+          (let ((v1 (svref col (car e))) (v2 (svref col (cadr e))))
+            (cond ((ord< v2 v1) (return-from fiber-order-tie-edges nil))
+                  ((ord< v1 v2) (incf resolved))
+                  (t (push e tied) (when (cddr e) (setf has-tied-strict t))))))))))
 
 (defun iota-range-vec (lo hi)
   (if (> lo hi) #() (coerce (loop for j from lo to hi collect j) 'simple-vector)))
@@ -1665,7 +1760,7 @@ by enumerating a 12-row mini-bank up to size 3, enabling X6 function-space laws 
   (and fiber (not (fiber-empty-p fiber))
        (or (and (fiber-exact fiber) (some (complement #'none-p) (fiber-exact fiber)))
            (fiber-candidates fiber) (fiber-intervals fiber)
-           (fiber-masks fiber) (fiber-conflicts fiber))
+           (fiber-masks fiber) (fiber-conflicts fiber) (fiber-orders fiber))
        t))
 
 (defun bad-fiber-inputs-p (empty-p exact intervals)
@@ -1681,37 +1776,41 @@ by enumerating a 12-row mini-bank up to size 3, enabling X6 function-space laws 
       (map 'simple-vector (lambda (ex cs) (if (and cs (= 1 (length cs))) (svref cs 0) ex)) ex0 cs-v)
       (copy-seq ex0)))
 
-(defun finalize-relational-fiber (space type ex-v cs-v intervals nil-v masks cconfs readings)
-  (let* ((ok (and (not (find 0 masks)) (notany #'fault-p ex-v) (propagate-fiber-conflicts cconfs ex-v cs-v)))
+(defun finalize-relational-fiber (space type ex-v cs-v intervals nil-v masks cconfs orders readings)
+  (let* ((ok (and (not (find 0 masks)) (notany #'fault-p ex-v)
+                  (propagate-fiber-conflicts cconfs ex-v cs-v)
+                  (propagate-fiber-orders orders (space-n space) ex-v)))
          (ivs-v (and ok intervals (map 'simple-vector #'tighten-row-interval intervals ex-v (or cs-v nil-v)))))
     (if (and ok (not (find :empty ivs-v)))
         (%make-fiber :space space :type type :exact ex-v :candidates (and cs-v (some #'identity cs-v) cs-v)
-                     :intervals ivs-v :masks masks :conflicts cconfs :readings readings)
+                     :intervals ivs-v :masks masks :conflicts cconfs :orders orders :readings readings)
         (%make-fiber :space space :type type :readings readings :empty-p t))))
 
-(defun make-relational-fiber (space type &key exact candidates intervals masks conflicts readings empty-p)
+(defun make-relational-fiber (space type &key exact candidates intervals masks conflicts orders readings empty-p)
   "Construct a closed relational FIBER over SPACE, normalizing singleton candidates/intervals into
-EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0 ...) . #(V0 ...))."
+EXACT and propagating multi-row inequalities (R1 . R2), k-tuple nogoods, and binary :ORD edges."
   (cond ((bad-fiber-inputs-p empty-p exact intervals)
          (%make-fiber :space space :type type :readings readings :empty-p t))
-        ((not (or candidates intervals masks conflicts))
+        ((not (or candidates intervals masks conflicts orders))
          (%make-fiber :space space :type type :exact exact :readings readings))
         (t (let* ((n (space-n space)) (nil-v (make-array n :initial-element nil))
                   (ex0 (or exact (make-array n :initial-element *none*)))
                   (cs-v (when (or candidates intervals)
                           (map 'simple-vector #'filter-row-cands ex0 (or candidates nil-v) (or intervals nil-v)))))
              (finalize-relational-fiber space type (promote-singleton-cands ex0 cs-v) cs-v
-                                        intervals nil-v masks (mapcar #'canon-fiber-conflict conflicts) readings)))))
+                                        intervals nil-v masks (mapcar #'canon-fiber-conflict conflicts)
+                                        orders readings)))))
 
 (defun fiber-admits-col-p (fiber col)
-  "True when COLUMN satisfies every row domain and multi-row conflict constraint of FIBER."
+  "True when COLUMN satisfies every row domain, multi-row conflict, and :ORD constraint of FIBER."
   (let ((ex (fiber-exact fiber)) (cs (fiber-candidates fiber)) (ivs (fiber-intervals fiber)))
     (and (not (fiber-empty-p fiber)) (= (length col) (space-n (fiber-space fiber)))
          (values-only-p col)
          (or (null ex) (every (lambda (v e) (or (none-p e) (cell= v e))) col ex))
          (or (null cs) (every (lambda (v c) (or (null c) (find v c :test #'cell=))) col cs))
          (or (null ivs) (every (lambda (v iv) (row-interval-admits-p iv v)) col ivs))
-         (notany (lambda (c) (conflict-violated-p (canon-fiber-conflict c) col)) (fiber-conflicts fiber)))))
+         (notany (lambda (c) (conflict-violated-p (canon-fiber-conflict c) col)) (fiber-conflicts fiber))
+         (notany (lambda (e) (order-edge-violated-p e col)) (fiber-orders fiber)))))
 
 (defun merge-exact-cell (a b)
   (cond ((none-p a) b) ((none-p b) a) ((cell= a b) a) (t (make-fault 'fiber nil))))
@@ -1730,6 +1829,7 @@ EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0
                                          (lambda (a b) (cons (max (car a) (car b)) (min (cdr a) (cdr b)))))
          :masks (intersect-fiber-vec (fiber-masks f1) (fiber-masks f2) #'logand)
          :conflicts (union (copy-list (fiber-conflicts f1)) (copy-list (fiber-conflicts f2)) :test #'equalp)
+         :orders (union (copy-list (fiber-orders f1)) (copy-list (fiber-orders f2)) :test #'equal)
          :readings (or (fiber-readings f1) (fiber-readings f2))))))
 
 (defun fiber-reindex (map fiber &optional (target-space (make-space (length map) :name :reindexed-fiber)))
@@ -1745,7 +1845,10 @@ EXACT and propagating multi-row inequalities (R1 . R2) and k-tuple nogoods (#(R0
        :conflicts (loop for c in (fiber-conflicts fiber)
                         for cc = (canon-fiber-conflict c)
                         for mapped = (map 'simple-vector (lambda (r) (position r map)) (car cc))
-                        when (every #'integerp mapped) collect (cons mapped (cdr cc))))))
+                        when (every #'integerp mapped) collect (cons mapped (cdr cc)))
+       :orders (loop for e in (fiber-orders fiber)
+                     for p1 = (position (car e) map) and p2 = (position (cadr e) map)
+                     when (and p1 p2) collect (list* p1 p2 (cddr e))))))
 
 (defun fiber-singleton-p (fiber)
   (and fiber (not (fiber-empty-p fiber)) (fiber-exact fiber) (notany #'none-p (fiber-exact fiber)) t))
@@ -1822,6 +1925,118 @@ equal TARGET on their parent row, returning (VALUES NONEMPTY-P EXACT COUNTS FIBE
 
 (defun order-fiber (short long &optional (match #'cell=) (every-way t))
   (nth-value 0 (monotone-subseq-fiber short long match every-way)))
+
+;;; --- 1D induced order geometry: multiset bijection & stable order-by fiber ---
+
+(defun multiset-stable-perm (want have)
+  "When WANT and HAVE are equal-length sequences with the same multiset of cells, return
+(VALUES SIGMA MULTIPLICITIES) where SIGMA[q] is the matched ascending index in HAVE of WANT[q]
+(unique stable matching on equal values); otherwise NIL."
+  (unless (and (simple-vector-p want) (simple-vector-p have) (= (length want) (length have)))
+    (return-from multiset-stable-perm nil))
+  (let* ((n (length have))
+         (ht (make-hash-table :test 'eql :size (max 8 n)))
+         (entries '()))
+    (dotimes (j n)
+      (let* ((v (svref have j)) (h (cell-hash v))
+             (hit (find v (gethash h ht) :key #'car :test #'cell=)))
+        (if hit
+            (push j (cdr hit))
+            (let ((cell (cons v (list j))))
+              (push cell (gethash h ht))
+              (push cell entries)))))
+    (let ((mults (mapcar (lambda (e)
+                           (setf (cdr e) (nreverse (cdr e)))
+                           (length (cdr e)))
+                         entries))
+          (sigma (make-array n :element-type 'fixnum)))
+      (dotimes (q n (values sigma mults))
+        (let* ((v (svref want q)) (h (cell-hash v))
+               (hit (find v (gethash h ht) :key #'car :test #'cell=)))
+          (unless (and hit (cdr hit)) (return-from multiset-stable-perm nil))
+          (setf (aref sigma q) (pop (cdr hit))))))))
+
+(defun multiset-stable-positions (want have)
+  "When WANT is a sub-multiset of sequence HAVE, return a fixnum vector OUT-POS of length
+(length HAVE) where OUT-POS[j] = q is the matched output index of HAVE[j] in WANT (using ascending
+stable matching on equal values) or -1 if HAVE[j] is unmatched; otherwise NIL."
+  (unless (and (simple-vector-p want) (simple-vector-p have) (<= (length want) (length have)))
+    (return-from multiset-stable-positions nil))
+  (let* ((n (length have)) (m (length want))
+         (ht (make-hash-table :test 'eql :size (max 8 n)))
+         (entries '())
+         (out-pos (make-array n :element-type 'fixnum :initial-element -1)))
+    (dotimes (j n)
+      (let* ((v (svref have j)) (h (cell-hash v))
+             (hit (find v (gethash h ht) :key #'car :test #'cell=)))
+        (if hit (push j (cdr hit))
+            (let ((cell (cons v (list j))))
+              (push cell (gethash h ht))
+              (push cell entries)))))
+    (dolist (e entries) (setf (cdr e) (nreverse (cdr e))))
+    (dotimes (q m out-pos)
+      (let* ((v (svref want q)) (h (cell-hash v))
+             (hit (find v (gethash h ht) :key #'car :test #'cell=)))
+        (unless (and hit (cdr hit)) (return-from multiset-stable-positions nil))
+        (setf (aref out-pos (pop (cdr hit))) q)))))
+
+(defun row-order-by-edges (ys sigma base)
+  "Collect exact necessary-and-sufficient 1D order edges (U V . STRICT-P) on row output YS
+with stable source permutation SIGMA starting at exploded offset BASE. Returns (VALUES OK EDGES HAS-STRICT)."
+  (let* ((m (length ys))
+         (strict-pref (make-array (1+ m) :element-type 'fixnum :initial-element 0))
+         (edges '())
+         (seen (make-hash-table :test 'eql :size (max 8 m)))
+         (has-strict nil))
+    (loop for q below (1- m)
+          for st = (> (aref sigma q) (aref sigma (1+ q))) do
+            (when st (setf has-strict t))
+            (setf (aref strict-pref (1+ q)) (+ (aref strict-pref q) (if st 1 0)))
+            (push (list* (+ base q) (+ base q 1) st) edges))
+    (when (plusp m)
+      (setf (aref strict-pref m) (aref strict-pref (1- m))))
+    ;; Identical element values within a row must receive equal keys, forcing every step between
+    ;; two occurrences of the same value to be non-strict (otherwise f(v) < f(v) contradiction).
+    (dotimes (q m (values t (nreverse edges) has-strict))
+      (let* ((v (svref ys q)) (h (cell-hash v))
+             (hit (find v (gethash h seen) :key #'car :test #'cell=)))
+        (if hit
+            (let ((prev (cdr hit)))
+              (when (> (aref strict-pref q) (aref strict-pref prev))
+                (return-from row-order-by-edges (values nil nil nil)))
+              (push (list* (+ base q) (+ base prev) nil) edges)
+              (setf (cdr hit) q))
+            (push (cons v q) (gethash h seen)))))))
+
+(defun order-by-fiber (space target column &optional (key-type :int))
+  "Exact relational :ORD fiber of (ORDER_BY xs (LAMBDA (v) ?key)) = TARGET on SPACE.
+Returns (VALUES OK POS-SPACE HOME ELEM-COL FIBER) when every row of TARGET is a multiset
+permutation of COLUMN with at least one strict inversion and acyclic within-row order constraints."
+  (let* ((n (space-n space))
+         (sigmas (make-array n :initial-element nil))
+         (counts (make-array n :initial-element 0)))
+    (dotimes (r n)
+      (let ((y (svref target r)) (x (svref column r)))
+        (when (or (status-p y) (status-p x) (not (simple-vector-p y)) (not (simple-vector-p x)))
+          (return-from order-by-fiber nil))
+        (let ((sig (multiset-stable-perm y x)))
+          (unless sig (return-from order-by-fiber nil))
+          (setf (svref sigmas r) sig (svref counts r) (length y)))))
+    (let ((all-edges '()) (any-strict nil) (base 0))
+      (dotimes (r n)
+        (let ((ys (svref target r)))
+          (multiple-value-bind (ok redges st) (row-order-by-edges ys (svref sigmas r) base)
+            (unless ok (return-from order-by-fiber nil))
+            (when st (setf any-strict t))
+            (setf all-edges (nconc all-edges redges)
+                  base (+ base (length ys))))))
+      (unless (and any-strict (plusp base))
+        (return-from order-by-fiber nil))
+      (multiple-value-bind (pos-sp home idx-col) (explode space counts :name :order-elems)
+        (let* ((elem-col (element-column (reindex home target) idx-col))
+               (fib (make-relational-fiber pos-sp key-type :orders all-edges)))
+          (unless (fiber-empty-p fib)
+            (values t pos-sp home elem-col fib)))))))
 
 ;;; --- Stage 5 (§7.2 #7, §8.1 #1): 1-WL indexed, VERIFY-SPACE-MAP-certified conflict motifs ---
 

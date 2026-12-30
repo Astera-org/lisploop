@@ -71,6 +71,14 @@ or a status; TYPES optionally records concrete argument types for named operator
         (pending (and (pending-p b) (name= (pending-call a) (pending-call b))))
         (fnval (and (fnval-p b) (name= (fnval-name a) (fnval-name b)))))))
 
+(defun ord< (a b)
+  "Strict lexicographic total order on :ORD values (:INT and ordered :TUPLE products)."
+  (cond ((and (integerp a) (integerp b)) (< a b))
+        ((and (consp a) (consp b))
+         (loop for x in a for y in b
+               unless (cell= x y) return (ord< x y)
+               finally (return nil)))))
+
 (defun name= (a b)
   "Equality of what names a function cell or a pending call: a symbol, or a structure of conses
 that holds terms and the values of an environment. A term is one object, so it is compared with
@@ -188,6 +196,15 @@ vectors, by identity, so two closures of one term over equal sequences would dif
           ((:int :bool :gf :row :term) t)
           ((:seq :tuple) (every #'eq-type-p (rest type)))))))
 
+(defun ord-type-p (type)
+  "True when TYPE inhabits the :ORD sort: :INT, an :ORD type variable, or a lexicographic :TUPLE of :ORD."
+  (let ((sv (type-variable-sort type)))
+    (if sv
+        (eq sv :ord)
+        (case (type-kind type)
+          (:int t)
+          (:tuple (every #'ord-type-p (rest type)))))))
+
 (defun type-satisfies-sort-p (type sort)
   "True when TYPE (ground or schematic) inhabits constraint SORT in the 5-sort lattice (IRAE.md §10.3)."
   (declare (notinline space-p))
@@ -197,7 +214,7 @@ vectors, by identity, so two closures of one term over equal sequences would dif
       (:space (or (space-p type) (eq sv :space)))
       (:field (or (gf-type-p type) (eq sv :field)))
       (:ring (or (numeric-type-p type) (member sv '(:ring :field))))
-      (:ord (or (eq type :int) (eq sv :ord)))
+      (:ord (ord-type-p type))
       (:eq (and (not (space-p type)) (eq-type-p type))))))
 
 (defun type-variables (patterns)

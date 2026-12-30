@@ -364,14 +364,13 @@
            :use-lib '(min_by) :install-builtin t)))))
 
 (defun install-verified-functor-laws ()
-  "Install the experiment-verified Stage-0 container functor laws into KERNEL-SIMP-RULES (IRAE.md §10.4 #3)."
+  "Prove and install the Stage-0 container functor laws into KERNEL-SIMP-RULES via structural
+induction (Peano natural induction on TABULATE, Snoc sequence induction on SCAN; IRAE.md §10.4 #3)."
   (let* ((n (var 'n :int)) (f (var 'f '(:fn (:int) ?t0)))
          (g (app '< (const -1 :int) n))
-         (l1 (make-law (app 'length (app 'tabulate n f)) n :certified g))
+         (l1 (make-law (app 'length (app 'tabulate n f)) n :observed g))
          (init (var 'init '?t0)) (step (var 'step '(:fn (?t0 ?t1) ?t0))) (xs (var 'xs '(:seq ?t1)))
-         (l2 (make-law (app 'length (app 'scan init step xs)) (app 'length xs) :certified)))
-    (setf (law-certificate l1) (apply #'attest :certified :functor-axiom (law-statement l1))
-          (law-certificate l2) (apply #'attest :certified :functor-axiom (law-statement l2)))
+         (l2 (make-law (app 'length (app 'scan init step xs)) (app 'length xs) :observed)))
     (append (register-simp-law l1) (register-simp-law l2))))
 
 (defun synthesize-stage0-base-solvers (ledger)
@@ -503,12 +502,17 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
       (setf (fill-pointer (kernel-trials scratch)) 0)
       (let ((law-ledger (make-ledger)))
         (setf laws-ok (verify-prelude-functor-laws law-ledger))
+        ;; Cold-learn Generalized X2 traced :HOF-WITNESS propagators for all 1-hole Stage-0 HOFs
+        (when laws-ok
+          (dolist (he (append (reverse installed) (reverse builtins)))
+            (when (= 1 (count-if #'fn-type-p (entry-params he) :key #'second))
+              (ensure-hof-witness he law-ledger))))
         (incf total-cells (ledger-total law-ledger))))
     (when (and all-ok laws-ok write-path)
       (let ((*kernel* scratch) (*library* '()))
         (save-stage0-prelude write-path (reverse builtins) (reverse installed))))
     (when (and all-ok laws-ok verify-path (probe-file verify-path))
-      (unless (let ((*library* '()))
+      (unless (let ((*kernel* scratch) (*library* '()))
                 (prelude-file-matches-p verify-path (reverse builtins) (reverse installed) scratch))
         (setf all-ok nil)
         (unless quiet (format t "FAIL prelude.sexp mismatch against cold synthesis!~%"))))
@@ -641,8 +645,7 @@ zero AST hints, zero preloaded GATHER/PRELUDE-HOFS), optionally writing or verif
           when (member nm *library*)
             append (let ((sols (cdr (ensure-op-law-instance nm scope))))
                      (when (= 2 (length (entry-params e)))
-                       (ensure-op-qsolvers nm scope)
-                       (ensure-op-homomorphisms nm scope))
+                       (ensure-op-qsolvers nm scope))
                      (dolist (s sols sols)
                        (pushnew s *solvers* :test #'eq)
                        (pushnew s *law-solvers* :test #'eq))))))

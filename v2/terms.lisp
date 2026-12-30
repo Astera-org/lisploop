@@ -119,16 +119,49 @@ binder nothing. A sub-term that occurs twice is counted twice."
 
 (defun term-body (term) (first (term-args term)))
 
+(defun type-contains-code-p (type)
+  "True when TYPE is or contains a :FN or :TERM type whose constant payloads can hold operators."
+  (when (consp type)
+    (or (member (first type) '(:fn :term) :test #'eq)
+        (case (first type)
+          ((:seq :fiber) (type-contains-code-p (second type)))
+          (:tuple (some #'type-contains-code-p (rest type)))))))
+
 (defun term-definitions (term &key direct)
-  "The definitions of the operators that TERM applies, each once: the overloads themselves, not
-their names. Unless DIRECT, with the definitions their compiled bodies close over (OPDEF-REQUIRES)."
+  "The definitions of the operators that TERM applies (including inside :CONST :FN/:TERM leaves),
+each once: the overloads themselves, not their names. Unless DIRECT, with the definitions their
+compiled bodies close over (OPDEF-REQUIRES)."
   (let ((seen nil))
-    (labels ((walk (tm)
-               (when (eq :app (term-kind tm))
-                 (let ((def (op-def (term-head tm))))
-                   (pushnew def seen)
-                   (unless direct (dolist (dep (opdef-requires def)) (pushnew dep seen)))))
-               (mapc #'walk (term-args tm))))
+    (labels ((record-def (def)
+               (when def
+                 (pushnew def seen :test #'eq)
+                 (unless direct
+                   (dolist (dep (opdef-requires def)) (pushnew dep seen :test #'eq)))))
+             (walk-val (v)
+               (cond ((term-p v) (walk v))
+                     ((fnval-p v)
+                      (let ((nm (fnval-name v))
+                            (tps (fnval-types v)))
+                        (cond ((and (symbolp nm) tps)
+                               (let ((op (find-op nm tps nil)))
+                                 (when op (record-def (op-def op)))))
+                              ((and (symbolp nm) (gethash nm (kernel-opdefs *kernel*)))
+                               (dolist (d (remove-if-not #'in-scope-p (gethash nm (kernel-opdefs *kernel*))))
+                                 (record-def d)))
+                              ((and (consp nm) (eq :closure (car nm)) (term-p (cdr nm)))
+                               (walk (cdr nm)))
+                              ((and (consp nm) (term-p (car nm)))
+                               (walk (car nm))
+                               (dolist (kv (second nm)) (walk-val (cdr kv)))))))
+                     ((simple-vector-p v) (loop for e across v do (walk-val e)))
+                     ((consp v) (walk-val (car v)) (walk-val (cdr v)))))
+             (walk (tm)
+               (case (term-kind tm)
+                 (:app (record-def (op-def (term-head tm)))
+                       (mapc #'walk (term-args tm)))
+                 (:lam (walk (term-body tm)))
+                 (:const (when (type-contains-code-p (term-type tm))
+                           (walk-val (term-head tm)))))))
       (walk term))
     seen))
 
@@ -137,12 +170,28 @@ their names. Unless DIRECT, with the definitions their compiled bodies close ove
   (every #'in-scope-p (term-definitions term :direct t)))
 
 (defun term-operators (term)
-  "The names of the operators that TERM applies, each once."
+  "The names of the operators that TERM applies (including inside :CONST :FN/:TERM leaves), each once."
   (let ((names '()))
-    (labels ((walk (term)
+    (labels ((walk-val (v)
+               (cond ((term-p v) (walk v))
+                     ((fnval-p v)
+                      (let ((nm (fnval-name v)))
+                        (cond ((and (symbolp nm) (gethash nm (kernel-opdefs *kernel*)))
+                               (pushnew nm names :test #'eq))
+                              ((and (consp nm) (eq :closure (car nm)) (term-p (cdr nm)))
+                               (walk (cdr nm)))
+                              ((and (consp nm) (term-p (car nm)))
+                               (walk (car nm))
+                               (dolist (kv (second nm)) (walk-val (cdr kv)))))))
+                     ((simple-vector-p v) (loop for e across v do (walk-val e)))
+                     ((consp v) (walk-val (car v)) (walk-val (cdr v)))))
+             (walk (term)
                (case (term-kind term)
-                 (:app (pushnew (op-name (term-head term)) names) (mapc #'walk (term-args term)))
-                 (:lam (walk (term-body term))))))
+                 (:app (pushnew (op-name (term-head term)) names :test #'eq)
+                       (mapc #'walk (term-args term)))
+                 (:lam (walk (term-body term)))
+                 (:const (when (type-contains-code-p (term-type term))
+                           (walk-val (term-head term)))))))
       (walk term))
     names))
 

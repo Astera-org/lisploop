@@ -138,9 +138,7 @@
 ;;; (docs/coarsening_physics_and_biology.md §4.2-§4.4).
 
 (defun x7-construct-tag (construct parent)
-  (cond ((aggregate-key-of-construct construct))
-        ((and (none-p parent) (not (none-p construct))) :projected)
-        (t nil)))
+  (and (none-p parent) (not (none-p construct)) :projected))
 
 (defun x7-serialize-record (rec)
   "Serialize settled REC into pure s-expressions preserving ON-ANSWER-PATH fills, PATH, SIG, REASON,
@@ -311,13 +309,13 @@ docs/x7_audit.md §§2.2, 9.3)."
           (remove-if-not (lambda (r) (member (instance-row-trait r) '(:dataset-laws :dataset-io-laws) :test #'eq))
                          (collect-store-instances *kernel*))))
 
-(defun x7-write-snapshot (path entries policy learn-cells &optional train-memo)
+(defun x7-write-snapshot (path entries counts learn-cells &optional train-memo)
   (with-open-file (out path :direction :output :if-exists :supersede)
     (let ((*package* (find-package '#:lisploop2)) (*print-pretty* nil))
       (prin1 (list :learn-cells learn-cells
                    :entries (mapcar (lambda (e) (if (entry-p e) (x7-serialize-entry e) e)) entries)
                    :laws (mapcar #'law->store-form (collect-store-reflect-laws *kernel*))
-                   :policy (x7-ht->alist policy)
+                   :name-counts counts
                    :dataset-instances (x7-dataset-instance-forms)
                    :train-memo train-memo)
              out)
@@ -325,7 +323,7 @@ docs/x7_audit.md §§2.2, 9.3)."
 
 (defun x7-load-snapshot (path)
   "Reset reflection tables and install serialized *LIBRARY* entries (compiled forward + AST backward
-+ compiled Stage 3 scope guard), persisted X6 reflection laws, :INSTANCES dataset laws, and route-policy counts from PATH."
++ compiled Stage 3 scope guard), persisted X6 reflection laws, :INSTANCES dataset laws, and name counts from PATH."
   (clear-reflection)
   (clear-dataset-instances *kernel*)
   (when (and path (plusp (length path)) (probe-file path))
@@ -333,8 +331,9 @@ docs/x7_audit.md §§2.2, 9.3)."
           (loaded '()))
       (dolist (inf (getf snap :dataset-instances))
         (load-store-instance inf))
-      (dolist (kv (getf snap :policy))
-        (setf (gethash (car kv) (kernel-route-policy *kernel*)) (cdr kv)))
+      (setf (kernel-name-counts *kernel*)
+            (or (getf snap :name-counts)
+                (cdr (assoc :name-counts (getf snap :policy) :test #'eq))))
       (dolist (spec (getf snap :entries))
         (let ((e (make-entry :name (getf spec :name) :params (getf spec :params)
                              :returns (getf spec :returns) :program (getf spec :program)
@@ -384,31 +383,30 @@ Learning + Search cell accounting charges each ablated mechanism its exact learn
 (docs/plan_v2c.md §11.2 X7; docs/coarsening_physics_and_biology.md §4.1-§4.5)."
   (let ((*kernel* (fresh-kernel))
         (*library* (copy-list lib-names))
-        (ledger (make-ledger))
-        (empty (make-hash-table :test 'equal)))
+        (ledger (make-ledger)))
     (ecase arm
       ((:memo :wake)
-       (values '() empty 0))
+       (values '() '() 0))
       (:placebo
-       (values (x7-placebo-entry-specs) empty 0))
+       (values (x7-placebo-entry-specs) '() 0))
       ((:op-order :name-price :route-policy :counts-all)
-       (let ((pol (reflect-policy rec :ledger ledger)))
-         (values '() pol (+ (record-work rec) (ledger-total ledger)))))
+       (let ((counts (names-used rec :ledger ledger)))
+         (values '() counts (+ (record-work rec) (ledger-total ledger)))))
       (:struct-noreplay
-       (multiple-value-bind (entries hofs pol lcells)
+       (multiple-value-bind (entries hofs counts lcells)
            (reflect-record rec :min-tasks 2 :synthesize-guards t :install t :clear t)
          (declare (ignore hofs))
-         (values entries pol lcells)))
+         (values entries counts lcells)))
       ((:full-noguard :full-nominton)
-       (multiple-value-bind (entries hofs pol lcells)
+       (multiple-value-bind (entries hofs counts lcells)
            (reflect-record rec :min-tasks 2 :synthesize-guards nil :install t :clear t)
          (declare (ignore hofs))
-         (values entries pol lcells)))
+         (values entries counts lcells)))
       ((:full :full-nosym :full+wake :full+laws :full+dual :full+clique :full+sym)
-       (multiple-value-bind (entries hofs pol lcells)
+       (multiple-value-bind (entries hofs counts lcells)
            (reflect-record rec :min-tasks 2 :synthesize-guards t :install t :clear t)
          (declare (ignore hofs))
-         (values entries pol lcells))))))
+         (values entries counts lcells))))))
 
 ;;; --- Suite definitions & unseeded Stage-1 boundary task generator (zero domain ASTs) ---
 
@@ -531,7 +529,6 @@ entries on even hashes and defers them to Pass-1 reserve on odd hashes."
          (*use-problem-memo* (and (or full-p (member arm '(:memo :full-noguard :full-nominton))) :frozen))
          (*use-scope-order*  (or full-p (and (member arm '(:op-order :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
          (*price-by-names*   (and (eq arm :name-price) :use))
-         (*use-route-policy* (or full-p (and (member arm '(:route-policy :counts-all :struct-noreplay :full-noguard :full-nominton)) t)))
          (*use-hof-routes*   (or full-p (and (member arm '(:placebo :struct-noreplay :full-noguard :full-nominton)) t)))
          (*use-scope-guards* (or full-p (and (member arm '(:placebo :struct-noreplay)) t)))
          ;; The wake arms must run the wake store. They used to bind *DEFER-MODE* to :LABELS, the
@@ -886,7 +883,7 @@ landmarks across 1D-ARC (matching) vs DreamCoder and LF250 (non-matching; §4.4 
                   for train-memo = (and (null s1-rows)
                                         (loop for i in train-idxs
                                               for r = (gethash i p4-by-idx)
-                                              when (and r (getf r :program))
+                                              when (and r (eq :solved (getf r :status)) (getf r :program))
                                                 collect (cons i (getf r :program))))
                   for merged = (if (and s1-rows (plusp f))
                                    (gethash :s1-merged reflect-cache)

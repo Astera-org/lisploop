@@ -104,6 +104,10 @@ held term and larger as a tree than anything enumerated. A switch for measuremen
 (defvar *use-alignment* t
   "When true, the selection row first aligns the output to the input, which gives the predicate
 that says which positions survive a wanted column (ALIGNED-ROUTE).")
+(defvar *use-order-by* t
+  "When true, synthesize 1D induced linear-order walks (ORDER_BY xs key) from :ORD fibers.")
+(defvar *use-learned-hof-witnesses* t
+  "When true, invert 1-hole HOFs via Generalized X2 traced-execution :HOF-WITNESS propagators.")
 (defvar *use-determined* t
   "When true, the index row and the aligned selection give their hole a wanted column on the rows
 where the requirement determines the hole, and on those rows alone (DETERMINED-PROBLEM). When nil,
@@ -179,11 +183,8 @@ root and single-hole children, lifting and pricing against ROOT-LEAF-HORA-BASELI
 reads KERNEL-PROBLEM-MEMO while writing only to per-task *TASK-PROBLEM-MEMO* (preventing test-to-test
 leakage during warm evaluation), and T reads/writes KERNEL-PROBLEM-MEMO across tasks.")
 (defvar *use-scope-order* t
-  "When true, LEAF-ROUTE ranks empirically active (:OPS . PATH) operators ahead of unused training
-operators during early comparison and pass deferral (docs/plan_v2c.md §11.2 X7; audit Step 2).")
-(defvar *use-route-policy* t
-  "When true, POLICY-ROUTE-MULTIPLIER applies store-derived count multipliers from
-KERNEL-ROUTE-POLICY; when NIL, falls back to unreflected *TARGETLESS-ROUTE-PRIOR*.")
+  "When true, orders *LIBRARY* operators by descending reflected usage counts via
+ORDER-LIBRARY-BY-COUNTS (docs/plan_v2c.md §11.2 X7).")
 (defvar *use-hof-routes* t
   "When true, root problems pull target fibers backward through higher-order (:FN ...) *LIBRARY*
 entries via PULLBACK-AST-FIBER / HOF-LIBRARY-ROUTE (docs/coarsening_physics_and_biology.md §4.3).")
@@ -233,8 +234,9 @@ ruling of 2 December 2026 each slot was a variable of the process.)"
   (wake-dp nil)
   (step-end nil)
   (last-cursor nil)
-  ;; Elastic Erlangendeferral counter & active episode propagator blackboard.
+  ;; Elastic Erlangen deferral counter, pre-step root init work, & active episode propagator blackboard.
   (cat-put-off 0 :type fixnum)
+  (init-work 0 :type fixnum)
   (blackboard nil))
 
 (defvar *search* nil "The state of the search in hand: a SEARCH-STATE.")
@@ -536,16 +538,43 @@ claim_c_reflection_plan.md section 5 Phase 1.3)."
         (:tuple (loop for w in val for part in (rest type) sum (hora-equal-dense-bits w part)))
         (t (raw-value-bits val type)))))
 
+(defun log2-factorial (k)
+  (loop for i from 2 to k sum (log2 i)))
+
+(defun hora-seq-perm-bits (want have)
+  "Kraft-valid prefix '110' (3 bits, weight 1/8) + 1-bit mode ('0' uniform multiset-permutation
+code vs '1' sparse Lehmer inversion code) when WANT is a non-trivial permutation of HAVE."
+  (let ((n (length want)))
+    (when (<= 2 n 64)
+      (multiple-value-bind (sigma mults) (multiset-stable-perm want have)
+        (when sigma
+          (let* ((log-m (- (log2-factorial n)
+                           (loop for m in mults sum (log2-factorial m))))
+                 (unif (+ 4 (max 1 (ceiling log-m))))
+                 (iw (index-width n))
+                 (nz 0)
+                 (lpay 0))
+            (dotimes (q n)
+              (let ((sq (aref sigma q)) (d 0))
+                (loop for p from (1+ q) below n when (< (aref sigma p) sq) do (incf d))
+                (when (plusp d)
+                  (incf nz)
+                  (incf lpay (+ iw (elias-delta-bits d))))))
+            (if (zerop nz)
+                unif
+                (min unif (+ 4 (elias-delta-bits nz) lpay)))))))))
+
 (defun hora-diff-seq-pair (want have elem-type)
   (if (= (length want) (length have))
       (let* ((core (hora-two-mode-diff-core want have elem-type))
              (b-nil (+ 3 core))
              (b-t (+ 2 core))
              (shifted (and (not *in-hora-shift*) (<= 3 (length want) 64)
-                           (hora-seq-same-len-shift-bits want have elem-type))))
-        (if shifted
-            (values (min b-nil shifted) (min b-t shifted))
-            (values b-nil b-t)))
+                           (hora-seq-same-len-shift-bits want have elem-type)))
+             (permed (and (not *in-hora-shift*) (hora-seq-perm-bits want have))))
+        (when shifted (setf b-nil (min b-nil shifted) b-t (min b-t shifted)))
+        (when permed (setf b-nil (min b-nil permed) b-t (min b-t permed)))
+        (values b-nil b-t))
       (let* ((raw (+ 2 (raw-value-bits want (seq-of elem-type))))
              (aligned (hora-seq-aligned-bits want have elem-type))
              (b (if aligned (min raw aligned) raw)))
@@ -743,7 +772,7 @@ there: what a term over P's context is evaluated in on that row."
   "LEAVES, which are columns of the space that MAP leads to, moved along MAP."
   (loop for (term . column) in leaves collect (cons term (reindex map column))))
 
-(declaim (ftype function non-constant-col-p path-scope-rank order-library-by-counts has-exploded-ancestor-p))
+(declaim (ftype function non-constant-col-p order-library-by-counts has-exploded-ancestor-p))
 
 (defun iota-vector (n)
   (let ((v (make-array n))) (dotimes (i n v) (setf (svref v i) i))))
@@ -760,8 +789,7 @@ there: what a term over P's context is evaluated in on that row."
                  (or (not *use-scope-guards*)
                      (bb-stage-woken-p bb :guarded-lib)
                      (and bb (member fname (bb-woken-lib-ops bb) :test #'eq))
-                     (and (not (eq :l2 (entry-tier e))) (entry-admitted-on-root-p root fname)))
-                 (zerop (path-scope-rank root op)))
+                     (and (not (eq :l2 (entry-tier e))) (entry-admitted-on-root-p root fname))))
       (return-from eval-one-root-coord nil))
     (let ((buf (make-array n)))
       (multiple-value-bind (hash any extra) (apply-op-column op (list col) buf n)
@@ -896,23 +924,68 @@ constant-diagonal (op c c) -> k once k is in BANK."
            (and (problem-hole p)
                 (member (term-head (problem-hole p)) '(?n ?j) :test #'eq)))))
 
+(defun tensor-rect-shape (val depth)
+  "Return the shape list (S_0 ... S_{DEPTH-1}) when VAL is a non-empty rectangular rank-DEPTH
+tensor of nested simple-vectors, or NIL if ragged or empty."
+  (when (and (simple-vector-p val) (plusp (length val)))
+    (if (= depth 1)
+        (list (length val))
+        (let ((sub0 (tensor-rect-shape (svref val 0) (1- depth))))
+          (when (and sub0 (every (lambda (e) (equal sub0 (tensor-rect-shape e (1- depth)))) val))
+            (cons (length val) sub0))))))
+
+(defun shapes->canonical-axis-map (shapes d)
+  "Map each axis k in 0..D-1 to the smallest j <= k with equal extent across all SHAPES; NIL if square."
+  (let ((canon (make-array d :initial-element 0)) (distinct nil))
+    (dotimes (k d (and distinct canon))
+      (let ((rep (position-if (lambda (j) (every (lambda (sh) (= (nth j sh) (nth k sh))) shapes))
+                              (iota-vector (1+ k)))))
+        (setf (svref canon k) rep)
+        (when (plusp rep) (setf distinct t))))))
+
+(defun root-nonsquare-axis-map (root)
+  "Cached canonical axis partition #(c_0 ... c_{d-1}) for ROOT when all rank>=2 tensor leaves
+share one rectangular rank d >= 2 with at least two unequal axes; NIL on 1D or square grids."
+  (when (and *use-erlangen-sorts* root)
+    (let ((cached (assoc :axis-map (problem-guards root) :test #'eq)))
+      (when cached (return-from root-nonsquare-axis-map (unless (eq :none (cdr cached)) (cdr cached)))))
+    (let* ((tls (loop for lf in (problem-leaves root)
+                      for d = (seq-nesting-depth (term-type (car lf)))
+                      when (>= d 2) collect (cons d (cdr lf))))
+           (d (and tls (caar tls)))
+           (shapes (when (and d (every (lambda (x) (= (car x) d)) tls))
+                     (loop for tl in tls
+                           append (loop for g across (cdr tl) collect (tensor-rect-shape g d)))))
+           (map (and shapes (notany #'null shapes) (shapes->canonical-axis-map shapes d))))
+      ;; Store :NONE (never NIL) so (RASSOC NIL (PROBLEM-GUARDS ROOT)) never mistakes this for a guard!
+      (push (cons :axis-map (or map :none)) (problem-guards root))
+      map)))
+
+(defun axis-cross-sort-cand-p (op args)
+  "True when OP indexes an axis-tagged rank-d container with a mismatched axis or mixes distinct
+rectangular axes in (+ - * / mod < =)."
+  (when (member (op-name op) '(at + - * / mod < =) :test #'eq)
+    (let ((a0 (cls-axis (first args))) (a1 (cls-axis (second args))))
+      (and a0 a1 (/= a0 a1)))))
+
 (defun erlangen-cross-sort-cand-p (op args)
   "True when OP forces a categorical payload :INT class into a ground :INT or ring ?N slot
-(+, -, *, /, MOD, <, or AT/TABULATE index/length), or equates a categorical payload with a
-non-constant spatial coordinate index (IRAE.md §14.7)."
-  (let ((def (op-def op)))
-    (and def (not (opdef-library def))
-         (or (some (lambda (pat a)
-                     (and (eq :int (cls-type a)) (cls-cat a)
-                          (or (eq pat :int)
-                              (numeric-type-variable-p pat)
-                              (eq :ord (type-variable-sort pat)))))
-                   (opdef-args def) args)
-             (and (eq '= (op-name op))
-                  (eq :int (cls-type (first args)))
-                  (not (eq (cls-cat (first args)) (cls-cat (second args))))
-                  (some (lambda (a) (and (not (cls-cat a)) (non-constant-col-p (cls-col a))))
-                        args))))))
+(+, -, *, /, MOD, <, or AT/TABULATE index/length), equates a categorical payload with a
+non-constant spatial coordinate index, or mixes distinct non-square tensor axes (IRAE.md §14.7)."
+  (or (axis-cross-sort-cand-p op args)
+      (let ((def (op-def op)))
+        (and def (not (opdef-library def))
+             (or (some (lambda (pat a)
+                         (and (eq :int (cls-type a)) (cls-cat a)
+                              (or (eq pat :int)
+                                  (numeric-type-variable-p pat)
+                                  (eq :ord (type-variable-sort pat)))))
+                       (opdef-args def) args)
+                 (and (eq '= (op-name op))
+                      (eq :int (cls-type (first args)))
+                      (not (eq (cls-cat (first args)) (cls-cat (second args))))
+                      (some (lambda (a) (and (not (cls-cat a)) (non-constant-col-p (cls-col a))))
+                            args)))))))
 
 (defun already-explored-before-wake-p (shared op args)
   (let ((wc (and shared (shared-wake-cut shared))))
@@ -1141,15 +1214,22 @@ returning panel offset pair (D+1 D) in [2..32]."
 
 (defun bb-publish-child-coord-frame! (bb p term ev)
   "Publish a verified child coordinate solution or non-strict fit TERM on P onto ROOT's (:FRAME :COORD)
-queue so reflection preserves partial coordinate progress even on :CUTOFF."
+queue so reflection preserves partial coordinate progress even on :CUTOFF, and seed L1 cache :NOUNs
+for sibling/exploded banks."
   (when (and bb p term (problem-parent p) (> (or ev 0) 4)
              (<= 4 (term-size term) 24) (null (term-holes term)))
     (let* ((root (problem-root p))
            (rvars (loop for (tm) in (problem-leaves root) when (eq :var (term-kind tm)) collect tm))
            (fvs (term-variables term)))
       (when (and fvs (subsetp fvs rvars :test #'eq))
-        (bb-publish-frame bb root (problem-space root) term (- (float ev 1d0))
-                          :subkind :coord :max-per-owner 4)))))
+        (when (bb-publish-frame bb root (problem-space root) term (- (float ev 1d0))
+                                :subkind :coord :max-per-owner 4)
+          (dolist (k (nreverse (collect-l1-term-int-consts term '())))
+            (bb-publish-noun bb (const k :int) :subkind :l1-const :bits (constant-size k :int)
+                             :tags '(:coord-frame)))
+          (when (eligible-l1-root-sol-p term (mapcar #'term-head rvars))
+            (bb-publish-noun bb term :subkind :l1-term :space (problem-space root)
+                             :tags '(:coord-frame))))))))
 
 (defun bb-publish-solved-nouns! (bb q)
   "Publish constants, closed root-level scalar coordinates, and (:FRAME :COORD) stones from solved
@@ -1238,7 +1318,7 @@ additive strides as :L1-CONST :NOUN messages onto BB."
   (or (seq-int-carrier-p (term-type tm))
       (and (eq :app (term-kind tm))
            (let ((nm (op-name (term-head tm))) (args (term-args tm)))
-             (cond ((member nm '(at gather slice set_at update_at scatter fold scan) :test #'eq)
+             (cond ((member nm '(at gather slice set_at update_at scatter fold scan order_by) :test #'eq)
                     (pure-term-cat-p (first args)))
                    ((eq nm 'filter) (pure-term-cat-p (second args)))
                    ((member nm '(if min_by arg_min_or) :test #'eq)
@@ -1267,17 +1347,23 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
 (defun seed-shared-bank-leaves (bank p root bbase bmap esort)
   (let ((rcvars (if bmap (context-variables bbase)))
         (rcoords (if bmap (ensure-problem-coords bbase)))
+        (amap (bank-axis-map bank))
         (alts (search-alternates *search*)))
     (loop for (term . column) in (problem-leaves p)
-          for class = (add-leaf bank term column)
-          for rcol = (cdr (assoc term rcvars :test #'eq)) do
-            (if (problem-leaf-erlangen-cat-p p term esort)
-                (setf (cls-cat class) t))
-            (if (and rcol (= (length rcol) (problem-n bbase)) (null (cls-base class))
-                     (col= column (reindex bmap rcol)))
-                (setf (cls-base class) rcol))
-            (if (and alts (not (eq term (cls-term class))))
-                (pushnew term (gethash (cls-term class) alts))))
+          for rcol = (cdr (assoc term rcvars :test #'eq))
+          for cat-p = (problem-leaf-erlangen-cat-p p term esort)
+          for ax = (and amap (term-inferred-axis term (problem-guards p) amap))
+          for sz = (term-size term)
+          for bcol = (and rcol (= (length rcol) (problem-n bbase))
+                          (col= column (reindex bmap rcol)) rcol) do
+            (if (and (= sz 1d0) (member (term-kind term) '(:var :const) :test #'eq))
+                (let ((class (add-leaf bank term column)))
+                  (if cat-p (setf (cls-cat class) t))
+                  (if ax (setf (cls-axis class) ax))
+                  (if (and bcol (null (cls-base class))) (setf (cls-base class) bcol))
+                  (if (and alts (not (eq term (cls-term class))))
+                      (pushnew term (gethash (cls-term class) alts))))
+                (stage-or-enter-bank-leaf bank sz term column bcol cat-p)))
     (let ((bb (ensure-blackboard p)))
       (bb-publish-problem-scale-nouns! bb p)
       (bb-pull-nouns-into-bank bb bank p :root root :bbase bbase :bmap bmap))
@@ -1300,7 +1386,9 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
 (defun new-shared-bank (p terms)
   (let* ((root (problem-root p))
          (bb (ensure-blackboard root))
-         (esort (and (not (bb-stage-woken-p bb :cat-sort)) (root-erlangen-sort root)))
+         (woken-p (bb-stage-woken-p bb :cat-sort))
+         (esort (and (not woken-p) (root-erlangen-sort root)))
+         (amap (root-nonsquare-axis-map root))
          (uniq-lib (remove-duplicates *library* :test #'eq :from-end t))
          (ord (if *use-scope-order* (order-library-by-counts uniq-lib) uniq-lib))
          (kept (remove-if (lambda (nm) (forward-bank-omit-entry-p p nm)) ord))
@@ -1309,8 +1397,10 @@ problem-label heuristics; docs/v2_kernel_assessment_and_experiments.md §2.1 #3,
          (bank (make-bank (problem-space p) (append *grammar* lib)
                           :types (list (problem-type p) :int :bool)))
          (shared (make-shared :bank bank :space (problem-space p) :terms terms
-                              :sleeping-ops asleep :cat-defer (not (null esort))))
+                              :sleeping-ops asleep
+                              :cat-defer (and (not woken-p) (not (null (or esort amap))))))
          (alts (search-alternates *search*)))
+    (when amap (setf (bank-axis-map bank) amap))
     (multiple-value-bind (bbase bmap) (problem-base-fibration p root)
       (setf (bank-costs bank) (search-costs *search*))
       (if bmap (setf (bank-base-map bank) bmap (bank-base-n bank) (problem-n bbase)))
@@ -1455,7 +1545,7 @@ price of a name with no use.")
   "The operator names a search may produce, in the order of their codes."
   (sort (remove-duplicates
          (append *grammar* *library*
-                 '(if tuple gather scatter quotient slice set_at
+                 '(if tuple gather scatter quotient group_by local_quotient order_by slice set_at
                    map filter min_by count_where arg_min_or update_at)))
         #'string< :key #'symbol-name))
 
@@ -1464,8 +1554,7 @@ price of a name with no use.")
 use: -log2((count + 1) / total). Also records (:U . NAME) smoothed weights and :MIN-TYPED universal
 lower-bound bits so TYPED-USE-PRICE and LEAST-BITS form complete per-type conditional prefix codes
 (docs/information_routing_and_experimentation.md §10.2; plan §7.1 change 5, §11.2 X7)."
-  (let* ((counts (or *name-counts*
-                     (gethash :name-counts (kernel-route-policy *kernel*))))
+  (let* ((counts (or *name-counts* (kernel-name-counts *kernel*)))
          (table (make-hash-table :test 'equal))
          (uses (mapcar (lambda (name) (1+ (or (cdr (assoc name counts)) 0))) names))
          (total (float (max 1 (reduce #'+ uses)) 1d0))
@@ -1488,8 +1577,7 @@ so sum_{g in N(TYPE)} 2^{-L_use(g | TYPE)} = 1 without cross-type dilution (IRAE
     (log (/ total use) 2)))
 
 (defun order-library-by-counts (names &optional (counts (or *name-counts*
-                                                            (gethash :name-counts
-                                                                     (kernel-route-policy *kernel*)))))
+                                                            (kernel-name-counts *kernel*))))
   "Stable-sort library NAMES by descending operator counts from COUNTS (plan §11.2 X4 arm 4 / X7)."
   (if (null counts)
       names
@@ -1600,6 +1688,30 @@ the best description found without one."
                     (every (lambda (y a b) (eq (cell= y a) (cell= y b))) target (res-cand-col cur) col))
                (pushnew term (res-cand-rivals cur))))))))
 
+(defun compare-fiber-candidate (p op args fib n)
+  "Early-compare candidate (OP . ARGS) directly against relational FIBER on P without storing a
+bank class, returning (VALUES TERM-OR-NIL ROWS-CHECKED EXTRA-WORK)."
+  (let ((cols (mapcar #'cls-col args)) (buf (make-array n))
+        (ex (fiber-exact fib)) (cs (fiber-candidates fib)) (ivs (fiber-intervals fib))
+        (*spent* 0) (*fuel* 0))
+    (dotimes (r n)
+      (setf *fuel* (+ *spent* *cell-fuel*))
+      (let* ((cells (mapcar (lambda (c) (svref c r)) cols))
+             (v (or (and (op-strict op) (find-if #'status-p cells)) (apply (op-fn op) cells))))
+        (when (or (status-p v)
+                  (and ex (not (none-p (svref ex r))) (not (cell= v (svref ex r))))
+                  (and cs (svref cs r) (not (find v (svref cs r) :test #'cell=)))
+                  (and ivs (svref ivs r) (not (row-interval-admits-p (svref ivs r) v))))
+          (return-from compare-fiber-candidate (values nil (1+ r) *spent*)))
+        (setf (svref buf r) v)))
+    (unless (and (notany (lambda (c) (conflict-violated-p (canon-fiber-conflict c) buf)) (fiber-conflicts fib))
+                 (notany (lambda (e) (order-edge-violated-p e buf)) (fiber-orders fib)))
+      (return-from compare-fiber-candidate (values nil n *spent*)))
+    (let ((term (app-op op (mapcar #'cls-term args))))
+      (values (and (meets-requirement-p p (%make-cls :col buf :type (problem-type p) :term term))
+                   term)
+              n *spent*))))
+
 (defun compare-problem-candidate (p op args target n)
   (let ((max-ex (max-row-exceptions p)))
     (when (zerop max-ex) (return-from compare-problem-candidate (candidate-matches-p op args target n)))
@@ -1688,7 +1800,8 @@ SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved
              (or (<= 3 (cls-size class) 18)
                  (and (<= 2 (cls-size class) 18)
                       (or (problem-lifter p)
-                          (some #'op-reflected-p (term-operators (cls-term class))))))
+                          (some (lambda (nm) (or (op-reflected-p nm) (member nm *library* :test #'eq)))
+                                (term-operators (cls-term class))))))
              (hora-liftable-problem-p p)
              (values-only-p (cls-col class)) (non-constant-col-p (cls-col class))
              (not (trivial-hora-candidate-p p class)))
@@ -1702,7 +1815,14 @@ SETTLE-RECORD lifts and checks ambient ROOT-LEAF-HORA-BASELINE once per unsolved
         (let* ((cbits (hora-correction-bits (problem-target p) (cls-col class) (problem-type p) t ceil))
                (total-bits (+ cbits tcost)))
           (when (>= (- ybits total-bits) margin)
-            (bb-publish-frame bb p (problem-space p) (cls-term class) total-bits :subkind :hora)))))))
+            (when (bb-publish-frame bb p (problem-space p) (cls-term class) total-bits :subkind :hora)
+              (when (and (null (problem-parent p))
+                         (eligible-l1-root-sol-p (cls-term class)
+                                                 (loop for (tm) in (context-variables p)
+                                                       collect (term-head tm))))
+                (bb-publish-noun bb (cls-term class) :subkind :l1-term :space (problem-space p)
+                                 :col (cls-col class) :bits (cls-size class)
+                                 :tags '(:hora-frame))))))))))
 
 (defun note-near-miss (p class)
   "A small class that does not denote the target of P may still be the best description of it
@@ -1856,6 +1976,13 @@ GOAL, using the bank's operators and a conditional, each at its price."
           do (if entry
                  (setf (cdr entry) (min (cdr entry) (cls-size c)))
                  (push (cons (cls-type c) (cls-size c)) smallest)))
+    (dolist (late (bank-late-leaves bank))
+      (let* ((tp (term-type (second late)))
+             (sz (first late))
+             (entry (assoc tp smallest :test #'equal)))
+        (if entry
+            (setf (cdr entry) (min (cdr entry) sz))
+            (push (cons tp sz) smallest))))
     (loop for op in (and floor (fix-operators bank))
           unless (assoc (op-res op) smallest :test #'equal)
             do (push (cons (op-res op) (float floor 1d0)) smallest))
@@ -2228,26 +2355,9 @@ and small partial-fit classes paired with constant complements (IRAE.md §14.7).
         (charge ledger :inverse work)
         (and (col= out target) cval)))))
 
-(defun flatten-matching-seq-pair (target col)
-  (when (every (lambda (y h) (and (simple-vector-p y) (simple-vector-p h) (= (length y) (length h))
-                                  (notany #'status-p y) (notany #'status-p h)))
-               target col)
-    (let ((ft (apply #'concatenate 'simple-vector (coerce target 'list))))
-      (when (plusp (length ft))
-        (values ft (apply #'concatenate 'simple-vector (coerce col 'list)))))))
-
-(defun row-uniform-scalars (seq-col)
-  (let ((out (map 'simple-vector (lambda (s) (if (plusp (length s)) (svref s 0) *none*)) seq-col)))
-    (and (notevery #'none-p out)
-         (every (lambda (s v) (and (not (status-p v)) (not (position v s :test-not #'cell=)))) seq-col out)
-         out)))
-
-(defun build-lifted-solver-term (p model-tm solver known-var unknown-var u-term seq-u-p)
-  (let* ((i (bound-var (problem-depth p) :int))
-         (u-i (if seq-u-p (app 'at u-term i) u-term))
-         (body (substitute-term (solver-term solver)
-                                (list (cons known-var (app 'at model-tm i)) (cons unknown-var u-i)))))
-    (app 'tabulate (app 'length model-tm) (lam (list i) body))))
+;;; Bespoke TRY-LIFTED-SEQ-INVERSE (+ helpers) retired: subsumed by TABULATE/SCAN + scalar
+;;; TRY-ONE-INVERSE, Stage-0 Prelude ZIP_WITH, and reflected HOF pullback composition
+;;; (docs/v2_kernel_assessment_and_experiments.md §4, §6.2, §7.1).
 
 (defun solver-guard-holds-p (solver space leaves ledger memo)
   (let ((gtm (solver-guard solver)))
@@ -2256,13 +2366,6 @@ and small partial-fit classes paired with constant complements (IRAE.md §14.7).
           (charge ledger :inverse gw)
           (not (position t guard :test-not #'eq))))))
 
-(defun eval-guarded-solver-answer (solver space leaves ledger)
-  (let ((memo (make-hash-table :test 'eq)))
-    (multiple-value-bind (wanted work) (term-column (solver-answer solver) space leaves memo)
-      (charge ledger :inverse work)
-      (when (and (values-only-p wanted) (solver-guard-holds-p solver space leaves ledger memo))
-        wanted))))
-
 (defun lookup-guarded-partner (bank solver space leaves utype ledger memo)
   "Evaluate SOLVER-ANSWER once into MEMO, probe BANK in O(1), and evaluate SOLVER-GUARD only when
 WANTED actually hits an existing class in BANK (saving ~4x :INVERSE cells; IRAE.md §14.7)."
@@ -2270,51 +2373,6 @@ WANTED actually hits an existing class in BANK (saving ~4x :INVERSE cells; IRAE.
     (charge ledger :inverse work)
     (let ((exact (and (values-only-p wanted) (lookup bank wanted utype))))
       (and exact (solver-guard-holds-p solver space leaves ledger memo) exact))))
-
-(defun try-lifted-seq-bank-residual (p class solver bank kvar unknown espace ft fc target base-alts ledger)
-  (let* ((leaves (list (cons (term-head kvar) fc) (cons (term-head (solver-result solver)) ft)))
-         (ptype (problem-type p)) (utype (term-type unknown))
-         (wanted (eval-guarded-solver-answer solver espace leaves ledger)))
-    (unless wanted (return-from try-lifted-seq-bank-residual nil))
-    (let* ((k 0)
-           (unflat (map 'simple-vector (lambda (s) (prog1 (subseq wanted k (+ k (length s))) (incf k (length s))))
-                        target))
-           (seq-hit (and (equal utype (second ptype)) (lookup bank unflat ptype))))
-      (when (and seq-hit (binder-free-p (cls-term seq-hit)))
-        (return-from try-lifted-seq-bank-residual
-          (cons (build-lifted-solver-term p (cls-term class) solver kvar unknown (cls-term seq-hit) t)
-                (* base-alts (1+ (cls-id seq-hit))))))
-      (let* ((per-row (row-uniform-scalars unflat))
-             (row-hit (and per-row
-                           (find-if (lambda (c)
-                                      (and (<= (cls-size c) 3) (equal utype (cls-type c))
-                                           (binder-free-p (cls-term c))
-                                           (every (lambda (w h) (or (none-p w) (cell= w h))) per-row (cls-col c))))
-                                    (bank-all bank)))))
-        (when row-hit
-          (cons (build-lifted-solver-term p (cls-term class) solver kvar unknown (cls-term row-hit) nil)
-                (* base-alts (1+ (cls-id row-hit)))))))))
-
-(defun try-lifted-seq-inverse (p class solver bank target ledger &optional (nsolvers 1))
-  "Lift scalar SOLVER across (:SEQ E) elementwise for any element type E (:INT, :BOOL, (:GF P))."
-  (let* ((ptype (problem-type p)) (etype (and (seq-type-p ptype) (second ptype)))
-         (term (solver-term solver)) (unknown (solver-unknown solver))
-         (knowns (remove unknown (term-variables term))))
-    (unless (and etype (equal ptype (cls-type class)) (= 1 (length knowns))
-                 (equal etype (term-type term)) (equal etype (term-type (first knowns)))
-                 (subsetp '(tabulate length at) *grammar*) (binder-free-p (cls-term class)))
-      (return-from try-lifted-seq-inverse nil))
-    (multiple-value-bind (ft fc) (flatten-matching-seq-pair target (cls-col class))
-      (unless ft (return-from try-lifted-seq-inverse nil))
-      (let* ((espace (make-space (length ft) :name :lifted-inv)) (utype (term-type unknown))
-             (base-alts (* (1+ (cls-id class)) (max 1 nsolvers)))
-             (cval (extract-verified-solver-constant solver espace (first knowns) fc unknown ft ledger)))
-        (if cval
-            (cons (build-lifted-solver-term p (cls-term class) solver (first knowns) unknown
-                                            (const cval utype) nil)
-                  (* base-alts (expt 2 (raw-value-bits cval utype))))
-            (try-lifted-seq-bank-residual p class solver bank (first knowns) unknown
-                                          espace ft fc target base-alts ledger))))))
 
 (defun zero-int-vec-col-p (col)
   (every (lambda (v) (and (simple-vector-p v) (not (position 0 v :test-not #'eql)))) col))
@@ -2383,13 +2441,10 @@ WANTED actually hits an existing class in BANK (saving ~4x :INVERSE cells; IRAE.
                          (extract-verified-solver-constant spec space kvar (cls-col class)
                                                            unknown target ledger))))
           (when cval
-            (return-from try-one-inverse
-              (cons (substitute-term term (list (cons unknown (const cval (term-type unknown)))
-                                                (cons kvar (cls-term class))))
-                    (* (1+ (cls-id class)) (expt 2 (raw-value-bits cval (term-type unknown)))
-                       (max 1 nsolvers)))))))
-      (when (and allow-residual (null (solver-reading spec)))
-        (try-lifted-seq-inverse p class spec bank target ledger nsolvers)))))
+            (cons (substitute-term term (list (cons unknown (const cval (term-type unknown)))
+                                              (cons kvar (cls-term class))))
+                  (* (1+ (cls-id class)) (expt 2 (raw-value-bits cval (term-type unknown)))
+                     (max 1 nsolvers)))))))))
 
 (defun active-inverse-solvers ()
   (if (and *use-symmetry* *library*)
@@ -2466,20 +2521,9 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
 
 (declaim (ftype function entry-admitted-on-root-p))
 
-(defun path-scope-rank (p op)
-  "0 when OP is empirically active at P's semantic path (or in *GRAMMAR* / added after reflection), else 1."
-  (if (not *use-scope-order*)
-      0
-      (let* ((nm (op-name op))
-             (policy (kernel-route-policy *kernel*))
-             (seen (if (plusp (hash-table-count policy)) (gethash :seen-scope policy)))
-             (scope (if seen (gethash (cons :ops (semantic-path-chain (problem-path-chain p))) policy))))
-        (if (and scope (not (member nm *grammar*)) (find nm seen :test #'eq) (not (find nm scope :test #'eq)))
-            1 0))))
-
 (defun examine-targetless-leaf (p c)
   (let ((fib (problem-fiber p)))
-    (cond ((and fib (or (fiber-exact fib) (fiber-candidates fib) (fiber-intervals fib) (fiber-conflicts fib))
+    (cond ((and fib (fiber-constrains-p fib)
                 (not (fiber-admits-col-p fib (cls-col c))))
            (count-try p)
            (not (active-p p)))
@@ -2522,9 +2566,7 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
                  :without (and (eq part :without) below)
                  :window (and (member part '(:passes :rest))
                               (list (car split) (car window) (cdr window)))
-                 :ops (if *use-scope-order*
-                          (stable-sort (copy-list ops) #'< :key (lambda (op) (path-scope-rank p op)))
-                          ops))))
+                 :ops ops)))
 
 (defun compare-rival-cand (op args first target n ledger)
   (multiple-value-bind (fits rows extra) (candidate-matches-p op args target n)
@@ -2537,13 +2579,15 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
   (count-try p)
   (incf (second (kernel-label-counts *kernel*)))
   (multiple-value-bind (fits rows extra)
-      (compare-problem-candidate p op args target (problem-n p))
+      (if target
+          (compare-problem-candidate p op args target (problem-n p))
+          (compare-fiber-candidate p op args (problem-fiber p) (problem-n p)))
     (charge ledger :compare (+ rows extra))
     (when fits
       (case part
         (:passes (incf (second (kernel-defer-counts *kernel*))))
         (:without (incf (third (kernel-defer-counts *kernel*)))))
-      (app-op op (mapcar #'cls-term args)))))
+      (if target (app-op op (mapcar #'cls-term args)) fits))))
 
 (defun try-after-leaf-eq-mitm (p ledger)
   (let ((b (problem-bank p)) (n (problem-n p)))
@@ -2597,12 +2641,7 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
   ahead hook (producible :unknown))
 
 (defun leaf-deferring-p (ctx)
-  (and *use-early-comparison* (leaf-ctx-target ctx)
-       (or *defer-mode*
-           (and *use-scope-order* (find-if-not #'op-reflected-p *library*)
-                (gethash (cons :ops (semantic-path-chain (problem-path-chain (leaf-ctx-p ctx))))
-                         (kernel-route-policy *kernel*))))
-       t))
+  (and *use-early-comparison* (leaf-ctx-target ctx) *defer-mode* t))
 
 (defun leaf-defer-fn (ctx level)
   (let ((hook (leaf-ctx-hook ctx)) (p (leaf-ctx-p ctx)) (bank (leaf-ctx-bank ctx))
@@ -2621,8 +2660,7 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
                                                :test #'equal))))
                               (lambda (op args)
                                 (declare (ignore args))
-                                (let ((rank (+ (path-scope-rank p op)
-                                               (if (and *defer-mode* (not (member (op-res op) types :test #'equal))) 1 0))))
+                                (let ((rank (if (and *defer-mode* (not (member (op-res op) types :test #'equal))) 1 0)))
                                   (if (plusp rank) (incf (first (kernel-defer-counts *kernel*))))
                                   rank))))))))
     (cdr hook)))
@@ -2658,13 +2696,19 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
           (first (compare-rival-cand op args first target (problem-n p) ledger) first)
           (t (let ((term (compare-fresh-cand p op args part target ledger)))
                (cond ((null term) nil)
+                     ((null target)
+                      (setf (problem-solution p) term (problem-winner p) :leaf)
+                      (bb-publish-solved-nouns! (ensure-blackboard p) p)
+                      (leaf-finish-compare ctx level part below mode start nil t)
+                      :done)
                      ((and (offer p term) *finish-the-level* (search-alternates *search*))
                       (setf (cursor-every (leaf-ctx-comparing ctx)) t) term)
                      (t (leaf-finish-compare ctx level part below mode start nil t) :done)))))))
 
 (defun leaf-compare-level (ctx level start budget part &optional below)
   (let* ((p (leaf-ctx-p ctx)) (bank (leaf-ctx-bank ctx)) (ledger (leaf-ctx-ledger ctx))
-         (mode (and (eq part :all) *vocabulary* *label-mode*)) (lc (leaf-ctx-lc ctx))
+         (mode (and (leaf-ctx-target ctx) (eq part :all) *vocabulary* *label-mode*))
+         (lc (leaf-ctx-lc ctx))
          (first (and (leaf-ctx-own ctx) (held-term p))))
     (if (and mode lc) (funcall (getf *leaf-label-hooks* :target) lc (leaf-ctx-target ctx)))
     (if (leaf-ctx-own ctx)
@@ -2695,9 +2739,15 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
          compared (= compared next) above (<= above *max-size*)
          (not (and zeroed (= (car zeroed) above))))))
 
+(defun leaf-fiber-compare-p (ctx)
+  "True when CTX has no pointwise target but carries a constraining relational FIBER."
+  (let ((fib (and (null (leaf-ctx-target ctx)) (problem-fiber (leaf-ctx-p ctx)))))
+    (and fib (fiber-constrains-p fib) t)))
+
 (defun leaf-comparison-level (ctx next)
   (cond ((leaf-ctx-in-hand ctx) (first (leaf-ctx-in-hand ctx)))
-        ((and *use-early-comparison* (leaf-ctx-target ctx)
+        ((and *use-early-comparison*
+              (or (leaf-ctx-target ctx) (leaf-fiber-compare-p ctx))
               (not (eql (leaf-ctx-compared ctx) next)))
          next)
         ((leaf-ahead-p ctx next) (level-above (leaf-ctx-bank ctx) next))
@@ -2788,7 +2838,8 @@ With WAITING, the cost of that many of the level's candidates, at the mean of th
           ((leaf-ctx-in-hand ctx)
            (destructuring-bind (lv pt bl) (leaf-ctx-in-hand ctx)
              (leaf-compare-level ctx lv start budget pt bl)))
-          ((and *use-early-comparison* target (not (eql (leaf-ctx-compared ctx) next)))
+          ((and *use-early-comparison* (or target (leaf-fiber-compare-p ctx))
+                (not (eql (leaf-ctx-compared ctx) next)))
            (leaf-start-early-compare ctx next start budget))
           ((leaf-ahead-p ctx next)
            (leaf-compare-level ctx (level-above bank next) start budget :without next))
@@ -2890,18 +2941,33 @@ names skipped, so two binders at different depths still get different names afte
 
 ;;; --- Tabulate, cross-space pullbacks & (:row positions) endomaps (claim_c_reflection_plan.md §5 Phase 2.2) ---
 
+(defun pullback-offer-evidence (p term cbank &optional (extra-tries 0))
+  "Honest Kraft/MDL evidence of a pullback-synthesized TERM against P's baseline, pricing both
+TERM's real codec.lisp NAME-BITS under SCOPE-NAMES and search candidates tried in CBANK + subproblem."
+  (let ((base (or (problem-baseline p) (and (problem-target p) (problem-raw-target-bits p)))))
+    (when base
+      (let* ((nbits (let ((*names-in-scope* (or *names-in-scope* (scope-names))))
+                      (name-bits p term)))
+             (tries (+ (max 1 (problem-tries p))
+                       (if cbank (bank-candidates cbank) 0)
+                       (max 0 extra-tries)))
+             (pbits (+ 1d0 (log2 (max 1 tries)))))
+        (- base (max nbits pbits))))))
+
 (defun solve-map-subproblem (parent slots space leaves bound type target budget &optional home cat-vars)
   "Solve for TARGET on SPACE, inside the frame of PARENT. SLOTS is how many variables the
 construct binds around the answer; CAT-VARS tags any categorical payload variables on SUB."
   (when (> budget 0)
-    (let ((sub (make-problem :label "map-sub" :parent parent :home home
-                             :space space :leaves leaves :bound bound
-                             :type type :target target :depth (+ slots (problem-depth parent)))))
+    (let* ((leaf-sum (loop for (tm) in leaves sum (ceiling (term-size tm))))
+           (*max-size* (max *max-size* (+ leaf-sum 4)))
+           (sub (make-problem :label "map-sub" :parent parent :home home
+                              :space space :leaves leaves :bound bound
+                              :type type :target target :depth (+ slots (problem-depth parent)))))
       (mark-problem-cat-ports sub cat-vars)
       (advance sub budget)
       (when (and (null (problem-solution sub)) (problem-held sub) (not (fit-strict (problem-held sub))))
         (finalize sub))
-      (values (problem-solution sub) (or (problem-evidence sub) 0)))))
+      (values (problem-solution sub) (or (problem-evidence sub) 0) (problem-tries sub)))))
 
 (defun modal-cell-stats (vals)
   (let ((counts (make-hash-table :test 'equalp)) (best 0) (best-cnt 0) (total 0))
@@ -2933,32 +2999,40 @@ integer sequence, and its answers are no padding for the integers."
                (values (map 'simple-vector (lambda (s j) (if (< -1 j (length s)) (svref s j) fill)) xs-pos ccol)
                        nil fill all-eq)))))))
 
-(defun try-one-pullback (p len-prob positions home idx idx-col target-elem pulled-bound xs-term xs-pos cls left-fn)
+(defun try-one-pullback (p len-prob positions home idx idx-col target-elem pulled-bound xs-term xs-pos cls cbank left-fn)
   (unless (and (eq :int (cls-type cls)) (> (cls-size cls) 1))
     (return-from try-one-pullback nil))
   (let* ((npos (space-n positions)) (ccol (cls-col cls)) (ledger (search-ledger *search*))
          (elem-type (second (problem-type p)))
          (allow-oob (and (member 'try *grammar*) (eq :int elem-type) (>= npos 24))))
+    (charge ledger :dependency npos)
     (multiple-value-bind (pulled-x exact-p fill-c oob-const-p)
         (pullback-column-for ccol xs-pos allow-oob target-elem elem-type)
       (unless (and pulled-x (or exact-p (and oob-const-p (non-constant-col-p pulled-x))))
         (return-from try-one-pullback nil))
-      (multiple-value-bind (groups ngroups) (group-rows (list pulled-x) npos)
-        (charge ledger :dependency (* 2 npos))
-        (unless (and (< ngroups npos)
-                     (or (min-group-size>=2-p groups ngroups) (<= ngroups (floor (* 2 npos) 3)))
-                     (= 1 (nth-value 1 (dependency target-elem (list pulled-x) npos))))
-          (return-from try-one-pullback nil))
-        (let ((pull-tm (if exact-p
-                           (app 'at xs-term (cls-term cls))
-                           (app 'try (app 'at xs-term (cls-term cls)) (const fill-c elem-type)))))
-          (multiple-value-bind (msol mev)
+      (let ((pull-tm (if exact-p
+                         (app 'at xs-term (cls-term cls))
+                         (app 'try (app 'at xs-term (cls-term cls)) (const fill-c elem-type)))))
+        (when (col= pulled-x target-elem)
+          (let ((cand (app 'tabulate (problem-solution len-prob) (lam (list idx) pull-tm))))
+            (return-from try-one-pullback
+              (offer p cand :evidence (pullback-offer-evidence p cand cbank (problem-tries len-prob))))))
+        (multiple-value-bind (groups ngroups) (group-rows (list pulled-x) npos)
+          (charge ledger :dependency (* 2 npos))
+          (unless (and (< ngroups npos)
+                       (or (min-group-size>=2-p groups ngroups) (<= ngroups (floor (* 2 npos) 3)))
+                       (= 1 (nth-value 1 (dependency target-elem (list pulled-x) npos))))
+            (return-from try-one-pullback nil))
+          (multiple-value-bind (msol mev mtries)
               (solve-map-subproblem p 1 positions (list (cons pull-tm pulled-x))
                                     (cons (cons idx idx-col) pulled-bound)
                                     elem-type target-elem (min (funcall left-fn) 250000) home)
+            (declare (ignore mev))
             (when msol
-              (offer p (app 'tabulate (problem-solution len-prob) (lam (list idx) msol))
-                     :evidence (+ (or (problem-evidence len-prob) 0) mev)))))))))
+              (let ((cand (app 'tabulate (problem-solution len-prob) (lam (list idx) msol))))
+                (offer p cand
+                       :evidence (pullback-offer-evidence p cand cbank
+                                                          (+ (problem-tries len-prob) mtries)))))))))))
 
 (defun pullback-2d-slice-col (g-pos rcol ccol npos)
   "Extract G-POS[k][RCOL[k]][CCOL[k]] across NPOS exploded positions when every index is in-bounds."
@@ -2981,7 +3055,7 @@ first and L1 displacement distance within each tier so rigid panel strides are n
       (+ (* 100000 (floor (term-size ctm)))
          (min 99999 (loop for i below npos sum (abs (- (svref ccol i) (svref base-col i))))))))
 
-(defun collect-2d-pullback-slices (p home idx idx-col pulled-p coord-bank elem-type npos)
+(defun collect-2d-pullback-slices (p home idx idx-col pulled-p coord-bank elem-type npos &optional (max-coord 6d0))
   "Collect exact 2D (AT (AT GRID R-EXPR) C-EXPR) slices across both horizontal row offsets and
 vertical column offsets, soft-ordered by ambient L1 displacement distance (§15.4 Step 6)."
   (let ((scored '())
@@ -2994,7 +3068,7 @@ vertical column offsets, soft-ordered by ambient L1 displacement distance (§15.
       (dolist (glf (sequence-leaves p (seq-of elem-type)))
         (let ((g-tm (car glf)) (g-pos (reindex home (cdr glf))))
           (loop for cls across (bank-all coord-bank)
-                when (and (eq :int (cls-type cls)) (<= (cls-size cls) 5d0) (binder-free-p (cls-term cls)))
+                when (and (eq :int (cls-type cls)) (<= (cls-size cls) max-coord) (binder-free-p (cls-term cls)))
                 do (let ((ctm (cls-term cls)) (ccol (cls-col cls)))
                      (cond
                        ;; Row expression R-EXPR independent of inner IDX -> (at (at g r-expr) idx)
@@ -3033,89 +3107,97 @@ LENGTHS across P's space, prefer the functorial ZIP_WITH length (LENGTH SEQ-TM).
               (app 'length seq-tm))))
         lsol)))
 
-(defun try-zip-pullback-slices (p len-prob positions home idx idx-col lengths target-elem pulled-bound slices left-fn)
+(defun try-zip-pullback-slices (p len-prob positions home idx idx-col lengths target-elem pulled-bound slices cbank left-fn)
   "Stage-0 Prelude ZIP_WITH relational functional-dependency pullback across 1D/2D coordinate slices:
 whenever (COL1, COL2) jointly determine TARGET-ELEM (DEPENDENCY = 1) on POSITIONS without either slice
-determining TARGET-ELEM alone, solve F(%ZP0, %ZP1) via SOLVE-MAP-SUBPROBLEM and substitute back
+determining TARGET-ELEM alone, solve over the honestly priced slice ASTs via SOLVE-MAP-SUBPROBLEM
 (docs/v2_kernel_assessment_and_experiments.md §4, §7.1-7.2)."
   (let* ((npos (space-n positions))
          (elem-type (second (problem-type p)))
          (ledger (search-ledger *search*))
          (capped (subseq slices 0 (min 14 (length slices))))
-         (z0 (var '%zp0 elem-type))
-         (z1 (var '%zp1 elem-type)))
+         (pair-checks 0))
     (when (and (>= npos 8) (>= (length capped) 2)
                (find 'zip_with (kernel-prelude-hofs *kernel*) :key #'entry-name))
       (loop for (s1 . rest) on capped
             while (and (active-p p) (> (funcall left-fn) 4000))
             do (dolist (s2 rest)
                  (unless (and (active-p p) (> (funcall left-fn) 4000)) (return))
+                 (incf pair-checks)
                  (let ((c1 (cdr s1)) (c2 (cdr s2)))
                    (multiple-value-bind (groups ngroups) (group-rows (list c1 c2) npos)
                      (charge ledger :dependency (* 2 npos))
                      (when (and (< 1 ngroups (min 24 (1+ (floor (* 2 npos) 3))))
                                 (or (min-group-size>=2-p groups ngroups) (<= ngroups (floor npos 2)))
                                 (= 1 (nth-value 1 (dependency target-elem (list c1 c2) npos))))
-                       (multiple-value-bind (msol mev)
+                       (multiple-value-bind (msol mev mtries)
                            (solve-map-subproblem p 1 positions
-                                                 (list (cons z0 c1) (cons z1 c2))
+                                                 (list s1 s2)
                                                  (cons (cons idx idx-col) pulled-bound)
                                                  elem-type target-elem
-                                                 (min (funcall left-fn) 250000) home
-                                                 (append (and (pure-term-cat-p (car s1)) (list z0))
-                                                         (and (pure-term-cat-p (car s2)) (list z1))))
+                                                 (min (funcall left-fn) 250000) home)
+                         (declare (ignore mev))
                          (when msol
-                           (let ((sub-sol (substitute-term msol (list (cons z0 (car s1))
-                                                                      (cons z1 (car s2)))))
-                                 (ltm (functorial-slice-length-term p len-prob lengths idx (car s1))))
-                             (offer p (app 'tabulate ltm (lam (list idx) sub-sol))
-                                    :evidence (+ (or (problem-evidence len-prob) 0) mev)))))))))))))
+                           (let* ((ltm (functorial-slice-length-term p len-prob lengths idx (car s1)))
+                                  (cand (app 'tabulate ltm (lam (list idx) msol))))
+                             (offer p cand
+                                    :evidence (pullback-offer-evidence
+                                               p cand cbank (+ (problem-tries len-prob) pair-checks mtries))))))))))))))
 
-(defun try-cross-space-pullbacks (p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-bound coord-bank left-fn)
+(defun try-cross-space-pullbacks (p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-bound coord-bank left-fn &optional (max-coord 6d0) skip-bank)
   (let* ((npos (space-n positions))
          (elem-type (second (problem-type p)))
          (ledger (search-ledger *search*))
-         (z0 (var '%zp0 elem-type))
          (1d-exact '()))
     (dolist (slf (sequence-leaves p elem-type))
       (let ((xs-term (car slf)) (xs-pos (reindex home (cdr slf))))
         (loop for cls across (bank-all coord-bank)
               while (and (active-p p) (> (funcall left-fn) 1000))
-              do (when (and (eq :int (cls-type cls)) (<= (cls-size cls) 5d0) (binder-free-p (cls-term cls)))
+              unless (and skip-bank (eq :int (cls-type cls)) (lookup skip-bank (cls-col cls) :int))
+              do (when (and (eq :int (cls-type cls)) (<= (cls-size cls) max-coord) (binder-free-p (cls-term cls)))
                    (multiple-value-bind (pcol exact-p)
                        (pullback-column-for (cls-col cls) xs-pos nil target-elem elem-type)
                      (when (and pcol exact-p (non-constant-col-p pcol)
                                 (not (find pcol 1d-exact :key #'cdr :test #'col=)))
                        (push (cons (app 'at xs-term (cls-term cls)) pcol) 1d-exact))))
                  (try-one-pullback p len-prob positions home idx idx-col target-elem pulled-bound
-                                   xs-term xs-pos cls left-fn))))
+                                   xs-term xs-pos cls coord-bank left-fn))))
     (let ((2d-slices (and (active-p p) (> (funcall left-fn) 2000)
-                          (collect-2d-pullback-slices p home idx idx-col pulled-p coord-bank elem-type npos)))
-          (unary-det '()))
+                          (collect-2d-pullback-slices p home idx idx-col pulled-p coord-bank elem-type npos max-coord)))
+          (unary-det '())
+          (slice-checks 0))
       ;; Unary 2D slice pullbacks (e.g. 2D reflections/crops/shifts)
       (dolist (sl 2d-slices)
         (unless (and (active-p p) (> (funcall left-fn) 2000)) (return))
-        (multiple-value-bind (groups ngroups) (group-rows (list (cdr sl)) npos)
-          (charge ledger :dependency (* 2 npos))
-          (when (and (< ngroups npos)
-                     (or (min-group-size>=2-p groups ngroups) (<= ngroups (floor (* 2 npos) 3)))
-                     (= 1 (nth-value 1 (dependency target-elem (list (cdr sl)) npos))))
-            (push sl unary-det)
-            (multiple-value-bind (msol mev)
-                (solve-map-subproblem p 1 positions (list (cons z0 (cdr sl)))
-                                      (cons (cons idx idx-col) pulled-bound)
-                                      elem-type target-elem (min (funcall left-fn) 200000) home
-                                      (and (pure-term-cat-p (car sl)) (list z0)))
-              (when msol
-                (offer p (app 'tabulate (problem-solution len-prob)
-                              (lam (list idx) (substitute-term msol (list (cons z0 (car sl))))))
-                       :evidence (+ (or (problem-evidence len-prob) 0) mev)))))))
+        (incf slice-checks)
+        (when (col= (cdr sl) target-elem)
+          (push sl unary-det)
+          (let ((cand (app 'tabulate (problem-solution len-prob) (lam (list idx) (car sl)))))
+            (offer p cand :evidence (pullback-offer-evidence p cand coord-bank
+                                                             (+ (problem-tries len-prob) slice-checks)))))
+        (when (active-p p)
+          (multiple-value-bind (groups ngroups) (group-rows (list (cdr sl)) npos)
+            (charge ledger :dependency (* 2 npos))
+            (when (and (< ngroups npos)
+                       (or (min-group-size>=2-p groups ngroups) (<= ngroups (floor (* 2 npos) 3)))
+                       (= 1 (nth-value 1 (dependency target-elem (list (cdr sl)) npos))))
+              (push sl unary-det)
+              (multiple-value-bind (msol mev mtries)
+                  (solve-map-subproblem p 1 positions (list sl)
+                                        (cons (cons idx idx-col) pulled-bound)
+                                        elem-type target-elem (min (funcall left-fn) 200000) home)
+                (declare (ignore mev))
+                (when msol
+                  (let ((cand (app 'tabulate (problem-solution len-prob) (lam (list idx) msol))))
+                    (offer p cand
+                           :evidence (pullback-offer-evidence
+                                      p cand coord-bank (+ (problem-tries len-prob) slice-checks mtries))))))))))
       ;; Binary Stage-0 ZIP_WITH functional-dependency pullback over non-individually-determining slices
       (when (active-p p)
         (let ((pair-cands (remove-if (lambda (sl) (member sl unary-det :test #'eq))
                                      (append (nreverse 1d-exact) 2d-slices))))
           (try-zip-pullback-slices p len-prob positions home idx idx-col lengths target-elem
-                                   pulled-bound pair-cands left-fn))))))
+                                   pulled-bound pair-cands coord-bank left-fn))))))
 
 (defun stride-realizes-map-p (stride indices predecessors)
   "True when a fold of stride STRIDE visits, at each position, the predecessor the map names.
@@ -3191,42 +3273,67 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
                         (offer p (app 'tabulate lterm (lam (list idx) elem))
                                :evidence (+ (or (problem-evidence len-prob) 0) bev sev))))))))))))))
 
-(defun try-position-endomaps (p len-prob positions home idx idx-col lengths target-elem pulled-leaves pulled-bound coord-bank left-fn)
+(defun try-position-endomaps (p len-prob positions home idx idx-col lengths target-elem pulled-leaves pulled-bound coord-bank left-fn &optional skip-bank)
   (let ((starts (position-starts lengths)))
     (loop for cls across (bank-all coord-bank)
           while (and (active-p p) (> (funcall left-fn) 2000))
+          unless (and skip-bank (eq :int (cls-type cls)) (lookup skip-bank (cls-col cls) :int))
           do (try-one-endomap p len-prob positions home idx idx-col starts target-elem
                               pulled-leaves pulled-bound coord-bank cls left-fn))))
 
-(defun try-tabulate-maps (p len-prob positions home idx idx-col lengths target-elem budget)
-  (let* ((ledger (search-ledger *search*)) (start (ledger-total ledger))
-         (cap (min (max (min budget 320000) (floor budget 3)) 1000000))
-         (pulled-p (pulled-leaves home (problem-leaves p)))
-         (pulled-b (pulled-leaves home (context-variables p)))
-         (cbank (make-bank positions '(+ - * / mod) :types '(:int)))
-         (cat (and *use-symmetry* (scope-sym-catalog)))
-         (icoords (remove :int (ensure-problem-coords p)
-                          :key (lambda (rc) (term-type (car rc))) :test-not #'eq)))
+(defun seed-tabulate-coord-bank (p positions home idx idx-col lengths lsol pulled-p icoords ops cat)
+  (let ((cbank (make-bank positions ops :types '(:int))))
     (when cat
       (setf (bank-skip-candidate cbank)
             (lambda (op args) (symmetric-redundant-candidate-p cbank cat op args nil))))
+    (add-leaf cbank idx idx-col)
+    (stage-or-enter-bank-leaf cbank (term-size lsol) lsol (reindex home lengths))
+    (dolist (lf pulled-p)
+      (cond ((eq :int (term-type (car lf)))
+             (stage-or-enter-bank-leaf cbank (term-size (car lf)) (car lf) (cdr lf)))
+            ((seq-type-p (term-type (car lf)))
+             (let ((ltm (app 'length (car lf))))
+               (stage-or-enter-bank-leaf cbank (term-size ltm) ltm (map 'simple-vector #'length (cdr lf)))))))
+    (dolist (rc (subseq icoords 0 (min 6 (length icoords))))
+      (stage-or-enter-bank-leaf cbank (term-size (car rc)) (car rc) (reindex home (cdr rc))))
+    (add-constant cbank 0 :int) (add-constant cbank 1 :int)
+    (let ((bb (ensure-blackboard p)))
+      (bb-publish-problem-scale-nouns! bb p)
+      (bb-pull-nouns-into-bank bb cbank p :int-consts-only t))
+    cbank))
+
+(defun try-tabulate-maps (p len-prob positions home idx idx-col lengths target-elem budget)
+  (let* ((ledger (search-ledger *search*)) (start (ledger-total ledger))
+         (cap (min (max (min budget 180000) (floor budget 4)) 1000000))
+         (pulled-p (pulled-leaves home (problem-leaves p)))
+         (pulled-b (pulled-leaves home (context-variables p)))
+         (cat (and *use-symmetry* (scope-sym-catalog)))
+         (icoords (remove :int (ensure-problem-coords p)
+                          :key (lambda (rc) (term-type (car rc))) :test-not #'eq))
+         (lsol (problem-solution len-prob))
+         (coord-max (min 9d0 (max (if icoords 7d0 6d0)
+                                  (if (> (term-size lsol) 2d0) (+ 4d0 (term-size lsol)) 6d0)))))
     (flet ((left () (max 0 (- cap (- (ledger-total ledger) start)))))
-      (add-leaf cbank idx idx-col)
-      (add-leaf cbank (problem-solution len-prob) (reindex home lengths))
-      (dolist (lf pulled-p)
-        (cond ((eq :int (term-type (car lf))) (add-leaf cbank (car lf) (cdr lf)))
-              ((seq-type-p (term-type (car lf)))
-               (add-leaf cbank (app 'length (car lf)) (map 'simple-vector #'length (cdr lf))))))
-      (dolist (rc (subseq icoords 0 (min 6 (length icoords))))
-        (add-leaf cbank (car rc) (reindex home (cdr rc))))
-      (add-constant cbank 0 :int) (add-constant cbank 1 :int)
-      (let ((bb (ensure-blackboard p)))
-        (bb-publish-problem-scale-nouns! bb p)
-        (bb-pull-nouns-into-bank bb cbank p :int-consts-only t))
-      (enumerate cbank 5 ledger (min (floor (* 3 cap) 5) 200000))
-      (try-cross-space-pullbacks p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-b cbank #'left)
-      (when (and (active-p p) (>= (problem-n p) 6))
-        (try-position-endomaps p len-prob positions home idx idx-col lengths target-elem pulled-p pulled-b cbank #'left)))))
+      ;; Stage 1: honest-size affine (+ -) coordinate bank reaches reflections & landmark offsets cheaply
+      (let ((abank (seed-tabulate-coord-bank p positions home idx idx-col lengths lsol pulled-p
+                                             icoords '(+ -) cat)))
+        (enumerate abank coord-max ledger (min (floor (* 2 cap) 5) 90000))
+        (try-cross-space-pullbacks p len-prob positions home idx idx-col lengths target-elem
+                                   pulled-p pulled-b abank #'left coord-max)
+        (when (and (active-p p) (null (problem-held p)) (>= (problem-n p) 6))
+          (try-position-endomaps p len-prob positions home idx idx-col lengths target-elem
+                                 pulled-p pulled-b abank #'left))
+        ;; Stage 2: honest-size multiplicative/modular (+ - * / mod) bank up to size 5.5 when affine didn't fit
+        (when (and (active-p p) (null (problem-held p)) (> (left) 4000))
+          (let ((mbank (seed-tabulate-coord-bank p positions home idx idx-col lengths lsol pulled-p
+                                                 icoords '(+ - * / mod) cat))
+                (mmax (min 5.5d0 coord-max)))
+            (enumerate mbank mmax ledger (min (floor (left) 2) 45000))
+            (try-cross-space-pullbacks p len-prob positions home idx idx-col lengths target-elem
+                                       pulled-p pulled-b mbank #'left mmax abank)
+            (when (and (active-p p) (null (problem-held p)) (>= (problem-n p) 6))
+              (try-position-endomaps p len-prob positions home idx idx-col lengths target-elem
+                                     pulled-p pulled-b mbank #'left abank))))))))
 
 (defun tabulate-maps-ready-p (p element-problem maps-tried)
   (and *use-endomaps* (not maps-tried) (>= (problem-n p) 6)
@@ -3245,16 +3352,23 @@ task stopped a gate; weekend-second-audit.md section 9.2 on branch weekend-astra
 
 (defun make-tabulate-elem-problem (p space lengths target length-problem index element)
   (multiple-value-bind (positions home index-column) (explode space lengths :name :positions)
-    (values positions home index-column
-            (make-problem :label "element" :space positions
-                          :leaves (cons (cons index index-column) (pulled-leaves home (problem-leaves p)))
-                          :bound (pulled-leaves home (problem-bound p))
-                          :type (second (problem-type p))
-                          :target (element-column (reindex home target) index-column)
-                          :depth (1+ (problem-depth p)) :hole element
-                          :construct (pull-back p (app 'tabulate (problem-solution length-problem)
-                                                       (lam (list index) element)))
-                          :home home))))
+    (let* ((ep (make-problem :label "element" :space positions
+                             :leaves (cons (cons index index-column) (pulled-leaves home (problem-leaves p)))
+                             :bound (pulled-leaves home (problem-bound p))
+                             :type (second (problem-type p))
+                             :target (element-column (reindex home target) index-column)
+                             :depth (1+ (problem-depth p)) :hole element
+                             :construct (pull-back p (app 'tabulate (problem-solution length-problem)
+                                                          (lam (list index) element)))
+                             :home home))
+           (amap (root-nonsquare-axis-map (problem-root p))))
+      (when amap
+        (dolist (g (problem-guards p))
+          (when (integerp (cdr g))
+            (pushnew g (problem-guards ep) :test #'equal)))
+        (let ((ax (term-inferred-axis (problem-solution length-problem) (problem-guards ep) amap)))
+          (when ax (pushnew (cons index ax) (problem-guards ep) :test #'equal))))
+      (values positions home index-column ep))))
 
 (defun tabulate-route (p)
   "(tabulate ?n (lambda (i) ?e)): the length on this space, the element on the space of the
@@ -3458,6 +3572,70 @@ fibre PRECOMPUTED-KEPT first and falling back to leftmost alignment (claim_c_aud
          (offer-determined p sub (funcall unnest) (gather-where-term xs index (problem-solution sub))
                            (lambda () (make-aligned-keep-problem p xs column index slot unnest precomputed-kept nil))))))))
 
+;;; --- 1D induced order geometry: (order_by xs (lambda (v0) ?key)) ---
+
+(defun try-order-by-lex-tiebreak (p xs elem sub ofib)
+  "Check whether any zero-reversal :INT class K1 in SUB's bank pairs with a second :INT class K2
+satisfying the tied-edge :ORD fiber, yielding (ORDER_BY XS (LAMBDA (ELEM) (TUPLE K1 K2)))."
+  (let* ((bank (problem-bank sub))
+         (ints (and bank (loop for c across (bank-all bank)
+                               when (and (eq :int (cls-type c)) (<= (cls-size c) 4d0)
+                                         (values-only-p (cls-col c)) (non-constant-col-p (cls-col c)))
+                                 collect c)))
+         (n-ints (length ints)))
+    (when (and (>= n-ints 2) (<= n-ints 96))
+      (dolist (c1 ints)
+        (multiple-value-bind (ok tied resolved has-strict) (fiber-order-tie-edges ofib (cls-col c1))
+          (when (and ok has-strict (plusp resolved))
+            (let ((tfib (make-relational-fiber (fiber-space ofib) :int :orders tied)))
+              (unless (fiber-empty-p tfib)
+                (dolist (c2 ints)
+                  (unless (eq c1 c2)
+                    (when (fiber-admits-col-p tfib (cls-col c2))
+                      (let ((cand (app 'order_by xs (lam (list elem) (app 'tuple (cls-term c1) (cls-term c2))))))
+                        (when (null (first-failing-requirement-row p cand))
+                          (offer p cand :place (max 2 (+ (place sub) (cls-id c1) (cls-id c2))))
+                          (return-from try-order-by-lex-tiebreak t))))))))))))))
+
+(defun order-by-route (p leaf pos-sp home elem-col ofib)
+  "(order_by xs (lambda (v) ?key)) over 1D :ORD fiber OFIB on POS-SP, with lexicographic tie-breaking."
+  (destructuring-bind (xs . column) leaf
+    (declare (ignore column))
+    (let* ((elem (bound-var (problem-depth p) (second (term-type xs))))
+           (slot (hole '?key :int))
+           (sub nil)
+           (last-tie-done 0d0)
+           (overhead (+ (price 'order_by) (term-size xs))))
+      (make-route
+       :name :order-by
+       :cost (lambda () (if sub (problem-next-cost sub) (problem-n p)))
+       :bound (lambda () (+ overhead (if sub (problem-lower-bound sub) 1)))
+       :targetless (constantly nil)
+       :step
+       (lambda (budget)
+         (block step
+           (unless sub
+             (setf sub
+                   (make-problem
+                    :label "order-key" :space pos-sp :type :int :owner p :fiber ofib
+                    :leaves (cons (cons elem elem-col) (pulled-leaves home (problem-leaves p)))
+                    :bound (pulled-leaves home (problem-bound p))
+                    :depth (1+ (problem-depth p)) :hole slot :rows (requirement-rows p)
+                    :reader #'reader-by-term
+                    :requirement (pull-back p (app 'order_by xs (lam (list elem) slot)))
+                    :home home)))
+           (step-problem sub budget)
+           (when (problem-solution sub)
+             (offer p (app 'order_by xs (lam (list elem) (problem-solution sub))) :place (place sub))
+             (return-from step :exhausted))
+           (let ((done (and (problem-bank sub) (bank-done (problem-bank sub)))))
+             (when (and (active-p p) (not (closed-p sub)) done (>= done 2d0) (<= done 4d0)
+                        (> done last-tie-done))
+               (setf last-tie-done done)
+               (when (try-order-by-lex-tiebreak p xs elem sub ofib)
+                 (return-from step :exhausted))))
+           (if (or (not (active-p p)) (closed-p sub)) :exhausted :working)))))))
+
 ;;; --- the index row: (at xs ?j) ---
 
 (defun make-forward-index-problem (p xs slot fib)
@@ -3634,17 +3812,98 @@ on every row."
              (append (and (seq-int-carrier-p type) (list acc))
                      (and (pure-term-cat-p xs) (list x))))))))))
 
+(defun seq-prefix-step-p (sa sb)
+  "True when sequence SB equals SA ++ [v] for a single appended element v."
+  (and (simple-vector-p sa) (simple-vector-p sb)
+       (= (length sb) (1+ (length sa)))
+       (null (mismatch sa sb :end2 (length sa) :test #'cell=))))
+
+(defun fold-prefix-pairs (p xs column)
+  "Find row pairs (RA . RB) where XS[RB] = XS[RA] ++ [v] and all other leaves/bound vars agree."
+  (let ((target (problem-target p)) (n (problem-n p))
+        (others (append (remove xs (problem-leaves p) :key #'car :test #'eq) (problem-bound p))))
+    (when (and target (>= n 2) (values-only-p target))
+      (loop for ra below n nconc
+            (loop for rb below n
+                  when (and (seq-prefix-step-p (svref column ra) (svref column rb))
+                            (every (lambda (lf) (cell= (svref (cdr lf) ra) (svref (cdr lf) rb))) others))
+                    collect (cons ra rb))))))
+
+(defun slice-leaves-by-pairs (leaves pairs &optional skip)
+  (loop for (ltm . col) in leaves
+        unless (and skip (eq ltm skip))
+          collect (cons ltm (map 'simple-vector (lambda (pr) (svref col (cdr pr))) pairs))))
+
+(defun make-prefix-fold-step (p xs column acc x pairs)
+  "When training rows witness >=2 functionally determined 1-step prefix transitions XS_b = XS_a ++ [v],
+build a targeted STEP subproblem (ACC=Y_a, X=v, other-leaves) -> Y_b supporting early comparison,
+decode, inverses, and split-route conditionals (P4)."
+  (let* ((m (length pairs)) (target (problem-target p)) (type (problem-type p))
+         (sp (make-space m :name :fold-prefix))
+         (acc-col (map 'simple-vector (lambda (pr) (svref target (car pr))) pairs))
+         (x-col (map 'simple-vector
+                     (lambda (pr)
+                       (let ((sb (svref column (cdr pr)))) (svref sb (1- (length sb)))))
+                     pairs))
+         (ptarg (map 'simple-vector (lambda (pr) (svref target (cdr pr))) pairs))
+         (leaves (list* (cons acc acc-col) (cons x x-col)
+                        (slice-leaves-by-pairs (problem-leaves p) pairs xs)))
+         (bound (slice-leaves-by-pairs (problem-bound p) pairs))
+         (all-cols (mapcar #'cdr (append leaves bound)))
+         (dep (nth-value 1 (dependency ptarg all-cols m))))
+    (charge (search-ledger *search*) :dependency (* m (1+ (length all-cols))))
+    (when (= dep 1)
+      (mark-problem-cat-ports
+       (make-problem
+        :label "step" :space sp :type type :depth (+ 2 (problem-depth p))
+        :hole (hole '?step type)
+        :construct (pull-back p (app 'fold (hole '?init type) (lam (list acc x) (hole '?step type)) xs))
+        :leaves leaves :bound bound :target ptarg)
+       (append (and (seq-int-carrier-p type) (list acc))
+               (and (pure-term-cat-p xs) (list x)))))))
+
+(defun fold-prefix-inits (p xs column type)
+  "Candidate ?INIT terms to pair with a prefix-supervised FOLD step, verified against all rows of P."
+  (let* ((target (problem-target p)) (bank (ensure-bank p))
+         (z-row (and target (position-if (lambda (s) (and (simple-vector-p s) (zerop (length s)))) column)))
+         (cands (and z-row (not (status-p (svref target z-row)))
+                     (list (const (svref target z-row) type)))))
+    (loop for c across (bank-all bank)
+          when (and (= 1 (cls-size c)) (equal type (cls-type c)))
+            do (pushnew (cls-term c) cands :test #'eq))
+    (when (and (equal type (second (term-type xs)))
+               (every (lambda (s) (and (simple-vector-p s) (plusp (length s)))) column))
+      (pushnew (app 'at xs (const 0 :int)) cands :test #'eq))
+    (nreverse cands)))
+
+(defun fold-prefix-route (p leaf pairs)
+  "Targeted FOLD route supervised by passive prefix pairs XS_b = XS_a ++ [v] => step(Y_a, v) = Y_b."
+  (destructuring-bind (xs . column) leaf
+    (let* ((type (problem-type p)) (depth (problem-depth p))
+           (acc (bound-var depth type)) (x (bound-var (1+ depth) (second (term-type xs)))))
+      (sub-route
+       :fold p (+ (price 'fold) (term-size xs) 1)
+       (lambda () (make-prefix-fold-step p xs column acc x pairs))
+       (lambda (sub)
+         (let* ((step-tm (problem-solution sub))
+                (hit (loop for init in (fold-prefix-inits p xs column type)
+                           for cand = (app 'fold init (lam (list acc x) step-tm) xs)
+                           when (satisfies-p p cand) return cand)))
+           (when hit (offer p hit :evidence (problem-evidence sub)))
+           nil))))))
+
 (defun fold-route (p leaf)
   "(fold ?init (lambda (acc x) ?step) xs) for the sequence leaf XS."
   (destructuring-bind (xs . column) leaf
-    (let* ((type (problem-type p)) (depth (problem-depth p))
+    (let* ((depth (problem-depth p)) (type (problem-type p))
            (acc (bound-var depth type)) (x (bound-var (1+ depth) (second (term-type xs)))))
       (sub-route
        :fold p (+ (price 'fold) (term-size xs) 1)
        (lambda () (make-probe-grid-fold p xs column acc x))
        (lambda (sub)
          (offer p (app 'fold (problem-witness sub) (lam (list acc x) (problem-solution sub)) xs)
-                :place (place sub)))
+                :place (place sub))
+         nil)
        nil (constantly t)))))
 
 ;;; --- the aggregate row ---
@@ -3861,7 +4120,7 @@ achieves >= 1/2 determination share yet collides on rows with distinct TARGET va
                (bank (make-bank (problem-space root) ops :types (remove-if #'fn-type-p btypes)))
                (use-led (or ledger (make-ledger))))
           (loop for (tm . col) in (problem-leaves root)
-                when (values-only-p col) do (add-leaf bank tm col))
+                when (values-only-p col) do (stage-or-enter-bank-leaf bank (term-size tm) tm col))
           (add-constant bank 0 :int) (add-constant bank 1 :int)
           (add-constant bank nil :bool) (add-constant bank t :bool)
           (raw-enumerate bank 4 use-led 400)
@@ -4228,32 +4487,6 @@ in-place on existing banks and advance ROOT through the remaining budget (§5.3 
          (rem (max 0 (- limit (ledger-total (search-ledger *search*))))))
     (and woke (plusp rem) (advance root rem))))
 
-(defun eval-exp-guard-on-root (root entry &optional (guard-sexp (entry-guard entry))
-                                          (guard-fn (entry-guard-fn entry)))
-  "Evaluate a self-synthesized (:EXP-GUARD ((OP_FN ...) (PROBE_X0 ...) (FUEL :INT)) BODY)
-behavioral guard on up to 4 sample rows of ROOT using DEFOP EXPERIMENT under metered VM fuel."
-  (let ((n (problem-n root))
-        (pspecs (second guard-sexp)))
-    (multiple-value-bind (op acols) (and (plusp n) (resolve-entry-probe-call root entry n))
-      (unless op (return-from eval-exp-guard-on-root nil))
-      (let* ((op-ftype (second (first pspecs)))
-             (want-args (and (fn-type-p op-ftype) (second op-ftype)))
-             (want-res (and (fn-type-p op-ftype) (third op-ftype))))
-        (when (or (not (= (length want-args) (op-arity op)))
-                  (eq :fail (match-type want-args (op-args op) nil))
-                  (eq :fail (match-type want-res (op-res op) nil)))
-          (return-from eval-exp-guard-on-root nil))
-        (let* ((fnv (make-fnval (op-name op) (op-arity op) (op-fn op)))
-               (k (min 4 n))
-               (pass 0)
-               (valid 0))
-          (dotimes (r k (and (plusp valid) (>= (* 2 pass) valid)))
-            (let ((args (mapcar (lambda (c) (svref c r)) acols)))
-              (unless (some #'status-p args)
-                (incf valid)
-                (let ((ans (apply guard-fn fnv (append args (list 400)))))
-                  (when (eq t ans) (incf pass)))))))))))
-
 (defun entry-admitted-on-root-p (root name)
   "Evaluate NAME's compiled Stage 3 scope guard once per ROOT problem (cached on PROBLEM-GUARDS)."
   (let ((e (gethash name (kernel-library-entries *kernel*))))
@@ -4261,10 +4494,7 @@ behavioral guard on up to 4 sample rows of ROOT using DEFOP EXPERIMENT under met
     (let ((hit (assoc name (problem-guards root) :test #'eq)))
       (when hit (return-from entry-admitted-on-root-p (cdr hit)))
       (let* ((*spent* 0) (*fuel* 10000)
-             (gsexp (entry-guard e))
-             (ans (if (and (consp gsexp) (eq :exp-guard (first gsexp)))
-                      (eval-exp-guard-on-root root e gsexp (entry-guard-fn e))
-                      (eq t (apply (entry-guard-fn e) (problem-guard-features root e))))))
+             (ans (eq t (apply (entry-guard-fn e) (problem-guard-features root e)))))
         (if (ledger-in-hand) (charge (ledger-in-hand) :label (max 1 *spent*)))
         (cdar (push (cons name ans) (problem-guards root)))))))
 
@@ -4589,7 +4819,7 @@ passes a lambda into a nested HOF, enabling multi-pass compositional HOF pullbac
         (return-from unfold-hof-app
           (unfold-hof-spine reduced f-vars (1+ depth) space vcols))))
     (let* ((rebuilt (app-op op args))
-           (sub-e (and (not (member nm '(tabulate at gather scatter quotient where scan fold call if try) :test #'eq))
+           (sub-e (and (not (member nm '(tabulate at gather scatter quotient group_by local_quotient order_by where scan fold call if try) :test #'eq))
                        (not (and (null (cdr f-vars)) (find-spine-solver rebuilt (first f-vars))))
                        (or (gethash nm (kernel-library-entries *kernel*))
                            (find nm (kernel-prelude-hofs *kernel*) :key #'entry-name))))
@@ -4612,16 +4842,6 @@ and unfold non-primitive *LIBRARY* entries along F-VARS up to DEPTH 3 (§4.3, §
           ((or (>= depth 3) (not (eq :app (term-kind cur))) (not (term-mentions-any-var-p cur f-vars))) cur)
           (t (unfold-hof-app cur f-vars depth space vcols)))))
 
-(defun seq-spine-lengths (tm space vcols f-var ledger)
-  "Infer row sequence lengths on SPACE for an F-VAR-bearing sequence spine TM."
-  (when (eq :app (term-kind tm))
-    (case (op-name (term-head tm))
-      (tabulate (eval-on-space (first (term-args tm)) space vcols ledger))
-      (scan (let ((sc (eval-on-space (third (term-args tm)) space vcols ledger)))
-              (and sc (values-only-p sc) (map 'simple-vector #'length sc))))
-      (t (multiple-value-bind (solver inner) (find-spine-solver tm f-var)
-           (when solver (seq-spine-lengths inner space vcols f-var ledger)))))))
-
 (defun hof-entry-in-library-p (entry)
   (and (entry-definition entry) (in-scope-p (entry-definition entry))))
 
@@ -4635,7 +4855,7 @@ return (VALUES FIRST-F-SYM FIRST-F-TYPE DATA-SPECS F-SPECS)."
                (or (hof-entry-in-library-p entry)
                    (let ((ast (and (eq :prelude (entry-origin entry)) (entry-specialized-ast entry))))
                      (and ast (subsetp (term-operators ast)
-                                       (list* 'if 'call 'gather 'tuple (append *grammar* *library*)))))))
+                                       (list* 'if 'call 'gather 'order_by 'tuple (append *grammar* *library*)))))))
       (values (caar f-specs) (cadar f-specs) d-specs f-specs))))
 
 (defun beta-reduce-hof-calls (tm f-map reserved)
@@ -4698,13 +4918,6 @@ F-BINDINGS = ((F-VAR FPARAMS . SOL) ...) into INST-AST for pure-*GRAMMAR* Stage-
             always (and (integerp l) (<= 0 l 10000) (<= (incf tot l) 32768)
                         (or (not check-match-p) (none-p w)
                             (and (simple-vector-p w) (= l (length w)))))))))
-
-(defun hof-row-fiber (nm w s l)
-  (cond ((none-p w) (make-array l :initial-element *none*))
-        ((eq nm 'tabulate) w)
-        (t (let ((gp (eq nm 'gather)))
-             (and (simple-vector-p w) (notany #'none-p w) (or gp (every #'integerp w))
-                  (order-fiber w s (if gp #'cell= #'eql) (and gp *use-determined*)))))))
 
 (defun top-repair-subproblems (p scored target type label)
   (loop for (nil mask build-fn) in (subseq (sort scored #'> :key #'first) 0 (min 2 (length scored)))
@@ -4867,7 +5080,9 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
     sub))
 
 (defun make-fiber-hof-body (p cur-sp cur-fib ret-tp depth leaves bound slot req rmap)
-  (when (and *use-determined* (not (eq :bool ret-tp)) (fiber-candidates cur-fib) (<= (space-n cur-sp) 64))
+  (when (and *use-determined* (not (eq :bool ret-tp))
+             (or (fiber-candidates cur-fib) (fiber-orders cur-fib))
+             (<= (space-n cur-sp) (if (fiber-orders cur-fib) 128 64)))
     (let ((direct-p (and (equalp rmap (iota-vector (problem-n p))) (not (hole-under-binder-p req slot)))))
       (make-problem :label "hof-body, fiber" :space cur-sp :type ret-tp :depth depth
                     :leaves leaves :bound bound :fiber cur-fib :owner p :hole slot
@@ -4881,15 +5096,20 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
     (let* ((fleaves (mapcar #'cons fparams acols))
            (pleaves (append fleaves (pulled-leaves rmap (problem-leaves p))))
            (pbound (pulled-leaves rmap (problem-bound p)))
+           (use-outer (or prelude-p (not (null (fiber-orders cur-fib)))))
            (depth (+ (length fparams) (problem-depth p)))
-           (sub (or (and prelude-p
+           (cw (fiber-wanted cur-fib))
+           (use-det (and prelude-p
+                         (or (null (fiber-candidates cur-fib))
+                             (>= (count-if-not #'none-p cw) *min-determined-rows*))))
+           (sub (or (and use-det
                          (funcall (if (eq :bool ret-tp) #'supported-determined-problem #'determined-problem)
-                                  cur-sp (fiber-wanted cur-fib) pleaves pbound
+                                  cur-sp cw pleaves pbound
                                   :fiber cur-fib :type ret-tp :depth depth :hole slot :construct req :home rmap
                                   :label (if (eq :bool ret-tp) "hof-pred, determined" "hof-body, determined")))
                     (make-fiber-hof-body p cur-sp cur-fib ret-tp depth
-                                         (if prelude-p pleaves fleaves)
-                                         (if prelude-p pbound (pulled-leaves rmap (context-variables p)))
+                                         (if use-outer pleaves fleaves)
+                                         (if use-outer pbound (pulled-leaves rmap (context-variables p)))
                                          slot req rmap))))
       (when sub
         (setf (problem-baseline sub) (max (or (problem-baseline sub) 0) (or (problem-baseline p) 0)))
@@ -4941,175 +5161,35 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
                (lambda (r i) (let ((rs (svref row-seqs r))) (and rs (map 'simple-vector (lambda (s) (svref s i)) rs))))
                home idx-col)))))
 
-(defun pull-hof-seq (ctx nm args f-var cur-sp cur-fib cur-cols stack rmap ledger)
-  (let* ((gather-p (eq 'gather nm)) (tab-p (eq 'tabulate nm))
-         (cur-w (fiber-wanted cur-fib))
-         (wargs (if gather-p (term-args (second args)) args))
-         (len-tm (first wargs)) (lam-tm (second wargs)))
-    (unless (and (lam-arity-p lam-tm 1) (not (term-mentions-var-p len-tm f-var))
-                 (or (not gather-p) (not (term-mentions-var-p (first args) f-var))))
-      (return-from pull-hof-seq nil))
-    (let* ((lcol (eval-on-space len-tm cur-sp cur-cols ledger))
-           (scol (and (valid-hof-lengths-p lcol cur-w tab-p)
-                      (cond (tab-p lcol)
-                            (gather-p (eval-on-space (first args) cur-sp cur-cols ledger))
-                            (t (map 'simple-vector #'iota-vector lcol))))))
-      (unless (and scol (or tab-p (every (lambda (s l) (and (simple-vector-p s) (= (length s) l))) scol lcol)))
-        (return-from pull-hof-seq nil))
-      (let ((per-row (map 'simple-vector
-                          (lambda (w s l) (or (hof-row-fiber nm w s l) (return-from pull-hof-seq nil)))
-                          cur-w scol lcol)))
-        (multiple-value-bind (pos-sp home idx-col)
-            (explode cur-sp lcol :name (if tab-p :positions :input-positions))
-          (let* ((etp (term-type (term-body lam-tm)))
-                 (ecands (and tab-p (explode-tabulate-cands home idx-col lcol (fiber-candidates cur-fib))))
-                 (efib (make-relational-fiber pos-sp etp
-                                              :exact (element-column (reindex home per-row) idx-col)
-                                              :candidates (and (not (eq ecands :empty)) ecands)
-                                              :empty-p (eq ecands :empty))))
-            (unless (fiber-empty-p efib)
-              (step-hof-exploded ctx (term-body lam-tm) pos-sp home
-                                 (list (cons (term-head (first (term-head lam-tm))) idx-col))
-                                 efib cur-sp cur-cols stack rmap ledger))))))))
+(defun pull-hof-tabulate (ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger)
+  "Explode a TABULATE HOF spine (used by dual-chart HOFs and fallback when no :HOF-WITNESS applies)."
+  (let ((cur-w (fiber-wanted cur-fib)) (len-tm (first args)) (lam-tm (second args)))
+    (unless (and (lam-arity-p lam-tm 1) (not (term-mentions-var-p len-tm f-var)))
+      (return-from pull-hof-tabulate nil))
+    (let ((lcol (eval-on-space len-tm cur-sp cur-cols ledger)))
+      (when (valid-hof-lengths-p lcol cur-w t)
+        (let ((per-row (map 'simple-vector
+                            (lambda (w l) (if (none-p w) (make-array l :initial-element *none*) w))
+                            cur-w lcol)))
+          (multiple-value-bind (pos-sp home idx-col) (explode cur-sp lcol :name :positions)
+            (let* ((etp (term-type (term-body lam-tm)))
+                   (ecands (explode-tabulate-cands home idx-col lcol (fiber-candidates cur-fib)))
+                   (efib (make-relational-fiber pos-sp etp
+                                                :exact (element-column (reindex home per-row) idx-col)
+                                                :candidates (and (not (eq ecands :empty)) ecands)
+                                                :empty-p (eq ecands :empty))))
+              (unless (fiber-empty-p efib)
+                (step-hof-exploded ctx (term-body lam-tm) pos-sp home
+                                   (list (cons (term-head (first (term-head lam-tm))) idx-col))
+                                   efib cur-sp cur-cols stack rmap ledger)))))))))
 
-(defun where-call-args (tm)
-  (and (eq :app (term-kind tm)) (eq 'where (op-name (term-head tm))) (term-args tm)))
-
-(defun where-extremum-cell (y n fb has-oob dir j)
-  (cond ((or (not (< -1 y n)) (< (* dir (- y j)) 0)) nil)
-        ((or (/= j y) (and has-oob (eql y fb))) *none*)
-        (t t)))
-
-(defun valid-where-extremum-p (cur-w lcol fb-col dir)
-  (let* ((inb (and (valid-hof-lengths-p lcol lcol nil)
-                   (map 'simple-vector (lambda (y n) (< -1 y n)) cur-w lcol)))
-         (has-oob (and inb fb-col (position nil inb))))
-    (when (and inb (or (null fb-col) (plusp dir) has-oob)
-               (every #'identity (if fb-col (map 'simple-vector (lambda (ok y fb) (or ok (eql y fb))) inb cur-w fb-col) inb))
-               (some (lambda (ok y n) (and ok (< -1 (+ y dir) n))) inb cur-w lcol))
-      (values t has-oob))))
-
-(defun pull-hof-where-extremum (ctx where-tm mode fb-col cur-sp cur-fib cur-cols stack rmap ledger)
-  (let* ((p (first ctx)) (f-var (first (fourth ctx))) (dir (if (eq mode :first) -1 1))
-         (cur-w (fiber-wanted cur-fib))
-         (wargs (and (null stack) (where-call-args where-tm)))
-         (len-tm (first wargs)) (lam-tm (second wargs))
-         (lcol (and wargs (or (hof-entry-in-library-p (second ctx)) (boundary-where-eligible-p p))
-                    (lam-arity-p lam-tm 1)
-                    (not (term-mentions-var-p len-tm f-var)) (every #'integerp cur-w)
-                    (eval-on-space len-tm cur-sp cur-cols ledger))))
-    (multiple-value-bind (ok has-oob) (valid-where-extremum-p cur-w lcol fb-col dir)
-      (unless ok (return-from pull-hof-where-extremum nil))
-      (multiple-value-bind (pos-sp home idx-col) (explode cur-sp lcol :name :element-positions)
-        (let ((ew (map 'simple-vector
-                       (lambda (r j)
-                         (where-extremum-cell (svref cur-w r) (svref lcol r)
-                                              (and fb-col (svref fb-col r)) has-oob dir j))
-                       home idx-col)))
-          (when (and (position t ew) (position nil ew))
-            (step-hof-exploded ctx (term-body lam-tm) pos-sp home
-                               (list (cons (term-head (first (term-head lam-tm))) idx-col))
-                               (wrap-exact-fiber pos-sp ew :bool) cur-sp cur-cols stack rmap ledger)))))))
-
-(defun scatter-exploded-at-fiber (ilens cur-w icol home)
-  (let ((pre (map 'simple-vector (lambda (l) (make-array l :initial-element *none*)) ilens)))
-    (loop for val across cur-w for k across icol for r across home unless (none-p val) do
-      (let ((vec (svref pre r)))
-        (unless (and (integerp k) (< -1 k (length vec))
-                     (or (none-p (svref vec k)) (cell= (svref vec k) val)))
-          (return-from scatter-exploded-at-fiber nil))
-        (setf (svref vec k) val)))
-    pre))
-
-(defun write-exact-slice-subfib (kpos wcol xcol ex-out cs-out iv-out confs-box)
-  (let* ((xr (svref xcol (svref kpos 0))) (sub-w (reindex kpos wcol))
-         (subfib (or (and (simple-vector-p xr) (every (lambda (k) (eq xr (svref xcol k))) kpos)
-                          (nth-value 1 (monotone-subseq-fiber sub-w xr #'cell= t)))
-                     (let ((ifib (nth-value 3 (index-fiber (make-space (length sub-w)) sub-w (reindex kpos xcol) :int))))
-                       (unless (fiber-empty-p ifib) ifib)))))
-    (unless subfib (return-from write-exact-slice-subfib nil))
-    (loop for k across kpos for s from 0 do
-      (setf (svref ex-out k) (svref (fiber-exact subfib) s))
-      (if (fiber-candidates subfib) (setf (svref cs-out k) (svref (fiber-candidates subfib) s)))
-      (if (fiber-intervals subfib) (setf (svref iv-out k) (svref (fiber-intervals subfib) s))))
-    (dolist (c (fiber-conflicts subfib) t)
-      (let ((cc (canon-fiber-conflict c)))
-        (push (cons (reindex (car cc) kpos) (cdr cc)) (car confs-box))))))
-
-(defun group-slice-index-fiber (grp cur-fib wcol xcol ex-out cs-out iv-out confs-box)
-  (let ((kpos (remove-if-not (lambda (k) (fiber-row-constrained-p cur-fib k)) grp)))
-    (cond ((zerop (length kpos)) t)
-          ((every (lambda (k) (not (none-p (svref wcol k)))) kpos)
-           (write-exact-slice-subfib kpos wcol xcol ex-out cs-out iv-out confs-box))
-          (t (every (lambda (k)
-                      (let* ((xr (svref xcol k))
-                             (hits (and (simple-vector-p xr)
-                                        (loop for j below (length xr)
-                                              when (fiber-row-admits-cell-p cur-fib k (svref xr j)) collect j))))
-                        (and hits (setf (svref cs-out k) (coerce hits 'simple-vector)))))
-                    kpos)))))
-
-(defun known-seq-index-fiber (cur-sp cur-fib xcol stack)
-  (let* ((n (space-n cur-sp)) (wcol (fiber-wanted cur-fib)) (home (and stack (second (first stack))))
-         (ex-out (make-array n :initial-element *none*))
-         (cs-out (make-array n :initial-element nil))
-         (iv-out (make-array n :initial-element nil))
-         (confs-box (list '()))
-         (groups (if home (collect home (space-n (first (first stack))) (iota-vector n))
-                     (vector (iota-vector n)))))
-    (when (every (lambda (grp) (group-slice-index-fiber grp cur-fib wcol xcol ex-out cs-out iv-out confs-box)) groups)
-      (let ((fib (make-relational-fiber cur-sp :int :exact ex-out
-                                        :candidates (and (some #'identity cs-out) cs-out)
-                                        :intervals (and (some #'identity iv-out) iv-out)
-                                        :conflicts (nreverse (car confs-box)))))
-        (and (not (fiber-empty-p fib))
-             (or (>= (count-if-not #'none-p (fiber-exact fib)) (if stack *min-determined-rows* 1))
-                 (and (null stack) (fiber-candidates fib)))
-             fib)))))
-
-(defun pull-hof-exploded-at (ctx inner idx-tm f-var cur-sp cur-w cur-cols stack ledger)
-  (destructuring-bind (par-sp home par-cols par-rmap) (first stack)
-    (unless (every (lambda (v) (or (eq v f-var) (assoc (term-head v) par-cols :test #'eq))) (term-variables inner))
-      (return-from pull-hof-exploded-at nil))
-    (let* ((ilens (seq-spine-lengths inner par-sp par-cols f-var ledger))
-           (icol (and (valid-hof-lengths-p ilens ilens nil) (eval-on-space idx-tm cur-sp cur-cols ledger)))
-           (pre (and icol (scatter-exploded-at-fiber ilens cur-w icol home))))
-      (and pre (pull-hof-node ctx inner par-sp (wrap-exact-fiber par-sp pre (term-type inner))
-                              par-cols (rest stack) par-rmap ledger)))))
-
-(defun pull-hof-at (ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger)
-  (let ((inner (first args)) (idx-tm (second args)) (cur-w (fiber-wanted cur-fib)))
-    (when (and (null stack) (eq :const (term-kind idx-tm)) (eql 0 (term-head idx-tm)))
-      (return-from pull-hof-at (pull-hof-where-extremum ctx inner :first nil cur-sp cur-fib cur-cols stack rmap ledger)))
-    (cond ((and stack (term-mentions-var-p inner f-var) (not (term-mentions-var-p idx-tm f-var)))
-           (pull-hof-exploded-at ctx inner idx-tm f-var cur-sp cur-w cur-cols stack ledger))
-          ((and *use-determined* (not (term-mentions-var-p inner f-var)) (term-mentions-var-p idx-tm f-var))
-           (let* ((xcol (eval-clean-col inner cur-sp cur-cols ledger))
-                  (ifib (and xcol (known-seq-index-fiber cur-sp cur-fib xcol stack))))
-             (and ifib (pull-hof-node ctx idx-tm cur-sp ifib cur-cols stack rmap ledger)))))))
-
-(defun scan-step-acc (w iv i)
-  (cond ((zerop i) iv) ((none-p w) *none*) (t (svref w (1- i)))))
-
-(defun pull-hof-scan (ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger)
-  (let* ((init-tm (first args)) (lam-tm (second args)) (seq-tm (third args))
-         (cur-w (fiber-wanted cur-fib))
-         (icol (and (lam-arity-p lam-tm 2) (not (term-mentions-var-p init-tm f-var))
-                    (not (term-mentions-var-p seq-tm f-var))
-                    (eval-clean-col init-tm cur-sp cur-cols ledger)))
-         (scol (and icol (eval-clean-col seq-tm cur-sp cur-cols ledger)))
-         (lcol (and scol (map 'simple-vector #'length scol))))
-    (unless (valid-hof-lengths-p lcol cur-w t) (return-from pull-hof-scan nil))
-    (multiple-value-bind (pos-sp home idx-col) (explode cur-sp lcol :name :positions)
-      (let* ((bvars (term-head lam-tm)) (pw (reindex home cur-w))
-             (xcol (element-column (reindex home scol) idx-col))
-             (sw (map 'simple-vector (lambda (w i) (if (none-p w) *none* (svref w i))) pw idx-col))
-             (acol (map 'simple-vector #'scan-step-acc pw (reindex home icol) idx-col)))
-        (when (every (lambda (want acc) (or (none-p want) (not (none-p acc)))) sw acol)
-          (step-hof-exploded ctx (term-body lam-tm) pos-sp home
-                             (list (cons (term-head (first bvars)) acol) (cons (term-head (second bvars)) xcol))
-                             (wrap-exact-fiber pos-sp sw (term-type (term-body lam-tm)))
-                             cur-sp cur-cols stack rmap ledger))))))
+;;; Bespoke 1-hole HOF AST walkers (PULL-HOF-WHERE-EXTREMUM, PULL-HOF-AT, PULL-HOF-EXPLODED-AT,
+;;; KNOWN-SEQ-INDEX-FIBER, PULL-HOF-SCAN, PULL-HOF-ORDER-BY, SEQ-SPINE-LENGTHS, HOF-ROW-FIBER,
+;;; WHERE-CALL-ARGS, and the WHERE / GATHER+WHERE branches of PULL-HOF-SEQ) were retired from
+;;; PULL-HOF-NODE: Generalized X2 traced-execution witness learning (LEARN-HOF-WITNESS /
+;;; APPLY-HOF-WITNESS) derives exact, candidate-domain, and pairwise :ORD backward propagators
+;;; directly from black-box execution traces and caches them as :HOF-WITNESS data in :INSTANCES /
+;;; prelude.sexp (see v2/notes/retired-mechanisms.md).
 
 (defun prefix-fold-endomap (p xs column ledger)
   (let* ((n (problem-n p)) (others (remove xs (context-variables p) :key #'car :test #'eq)))
@@ -5156,11 +5236,8 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
 (defun pull-hof-fold (ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger)
   (let ((init-tm (first args)) (lam-tm (second args)) (seq-tm (third args)))
     (when (and (lam-arity-p lam-tm 2) (not (term-mentions-var-p init-tm f-var)))
-      (if (and (eq (term-body lam-tm) (second (term-head lam-tm))) (term-mentions-var-p seq-tm f-var))
-          (let ((fb-col (eval-clean-col init-tm cur-sp cur-cols ledger)))
-            (and fb-col (pull-hof-where-extremum ctx seq-tm :last fb-col cur-sp cur-fib cur-cols stack rmap ledger)))
-          (pull-hof-prefix-fold ctx init-tm lam-tm seq-tm f-var cur-sp (fiber-wanted cur-fib)
-                                cur-cols stack rmap ledger)))))
+      (pull-hof-prefix-fold ctx init-tm lam-tm seq-tm f-var cur-sp (fiber-wanted cur-fib)
+                            cur-cols stack rmap ledger))))
 
 (defun consider-fault-repair-class (p bank target type n mc scored)
   (let* ((col (cls-col mc)) (fmask (map 'simple-vector #'fault-p col))
@@ -5201,14 +5278,10 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
 
 (defun pull-hof-try-1hole (ctx e1 e2 cur-sp cur-fib cur-cols stack rmap ledger)
   (let ((fb-col (eval-clean-col e2 cur-sp cur-cols ledger)))
-    (unless fb-col (return-from pull-hof-try-1hole nil))
-    (if (and (null stack) (eq :app (term-kind e1)) (eq 'at (op-name (term-head e1)))
-             (equal (second (term-args e1)) (const 0 :int)))
-        (pull-hof-where-extremum ctx (first (term-args e1)) :first fb-col
-                                 cur-sp cur-fib cur-cols stack rmap ledger)
-        (let ((sfib (and *use-determined* (strip-try-fallback-fiber cur-sp cur-fib fb-col (term-type e1)))))
-          (when (fiber-constrains-p sfib)
-            (pull-hof-node ctx e1 cur-sp sfib cur-cols stack rmap ledger))))))
+    (when fb-col
+      (let ((sfib (and *use-determined* (strip-try-fallback-fiber cur-sp cur-fib fb-col (term-type e1)))))
+        (when (fiber-constrains-p sfib)
+          (pull-hof-node ctx e1 cur-sp sfib cur-cols stack rmap ledger))))))
 
 (defun pull-hof-try (ctx args f-vars cur-sp cur-fib cur-cols stack rmap ledger)
   (let ((p (first ctx)) (e1 (first args)) (e2 (second args)) (f-var (first f-vars))
@@ -5290,10 +5363,8 @@ instantiating any unbound intermediate type variable over P's carrier sub-types 
           ((cdr f-vars) nil)
           ((and (eq nm 'call) (eq (first args) f-var))
            (pull-hof-call ctx (rest args) cur-sp cur-fib cur-cols rmap ledger))
-          ((eq nm 'at) (pull-hof-at ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger))
-          ((or (member nm '(tabulate where)) (and (eq nm 'gather) (where-call-args (second args))))
-           (pull-hof-seq ctx nm args f-var cur-sp cur-fib cur-cols stack rmap ledger))
-          ((eq nm 'scan) (pull-hof-scan ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger))
+          ((eq nm 'tabulate)
+           (pull-hof-tabulate ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger))
           ((eq nm 'fold) (pull-hof-fold ctx args f-var cur-sp cur-fib cur-cols stack rmap ledger))
           (t (pull-hof-solver ctx cur-tm f-var cur-sp cur-fib cur-cols stack rmap ledger)))))
 
@@ -5348,6 +5419,205 @@ every target TV-cell on row R must appear in the bound data leaves of D-ALIST on
           (unless (hof-row-support-ok-p rsrcs ret tv (svref target r))
             (return-from hof-inst-parametric-support-ok-p nil)))))))
 
+;;; --- Uniform Interpreter for Generalized X2 Learned :HOF-WITNESS Propagators ---
+
+(defun witness-eval-sexp (sexp env-types sp cols ledger &optional allow-faults)
+  (if (or (eq sexp t) (eq sexp 'true))
+      (make-array (space-n sp) :initial-element t)
+      (if (or (null sexp) (eq sexp 'false))
+          (make-array (space-n sp) :initial-element nil)
+          (let ((tm (ignore-errors (parse-term sexp env-types))))
+            (and tm (if allow-faults
+                        (eval-on-space tm sp cols ledger)
+                        (eval-clean-col tm sp cols ledger)))))))
+
+(defun witness-check-row-guards (w p row-types row-cols d-cols y-col ledger)
+  (let ((pidx (hof-witness-perm-seq-idx w))
+        (sidx (hof-witness-subseq-seq-idx w))
+        (ltm (hof-witness-len-term w)))
+    (and (or (null pidx)
+             (every (lambda (y x) (multiset-stable-perm y x)) y-col (nth pidx d-cols)))
+         (or (null sidx)
+             (every (lambda (y x) (multiset-stable-positions y x)) y-col (nth sidx d-cols)))
+         (or (null ltm)
+             (let ((lc (witness-eval-sexp ltm row-types (problem-space p) row-cols ledger)))
+               (and lc (every (lambda (y l) (and (simple-vector-p y) (eql (length y) l))) y-col lc)))))))
+
+(defun witness-build-call-space (w p row-types row-cols d-cols y-col ledger)
+  "Reconstruct call space (VALUES POS-SP HOME STEP-COL ARG-COLS COUNTS) from learned HOF-WITNESS W."
+  (let ((nr (problem-n p)))
+    (ecase (hof-witness-domain-mode w)
+      (:chron
+       (let ((counts (witness-eval-sexp (hof-witness-call-count-sexp w) row-types
+                                        (problem-space p) row-cols ledger)))
+         (when (and counts (every (lambda (c) (and (integerp c) (>= c 0))) counts) (some #'plusp counts))
+           (multiple-value-bind (pos-sp home step-col) (explode (problem-space p) counts :name :hof-calls)
+             (let* ((ctypes (cons (cons '%step :int) row-types))
+                    (ccols (cons (cons '%step step-col)
+                                 (mapcar (lambda (kc) (cons (car kc) (reindex home (cdr kc)))) row-cols)))
+                    (acols (loop for asx in (hof-witness-arg-sexps w)
+                                 for ac = (witness-eval-sexp asx ctypes pos-sp ccols ledger)
+                                 unless ac do (return-from witness-build-call-space nil)
+                                 collect ac)))
+               (values pos-sp home step-col acols counts))))))
+      (:source-set
+       (destructuring-bind (scalars . seqs) (hof-witness-source-specs w)
+         (let* ((row-elems (make-array nr))
+                (counts (make-array nr :initial-element 0)))
+           (dotimes (r nr)
+             (let ((el (append (loop for si in scalars collect (svref (nth si d-cols) r))
+                               (loop for qi in seqs append (coerce (svref (nth qi d-cols) r) 'list)))))
+               (setf (svref row-elems r) (coerce el 'simple-vector)
+                     (svref counts r) (length el))))
+           (when (some #'plusp counts)
+             (multiple-value-bind (pos-sp home step-col) (explode (problem-space p) counts :name :hof-calls)
+               (let ((arg0 (make-array (space-n pos-sp))) (pos 0))
+                 (dotimes (r nr)
+                   (loop for v across (svref row-elems r) do (setf (svref arg0 pos) v) (incf pos)))
+                 (values pos-sp home step-col (list arg0) counts))))))))))
+
+(defun witness-out-positions (mode arg0 y-col counts)
+  "Compute (VALUES OUT-POS OUT-RANK) on exploded call space under MODE (:SEQ-POS or :SCALAR-WIN)."
+  (unless mode (return-from witness-out-positions (values t nil nil)))
+  (let* ((tn (length arg0))
+         (out-pos (make-array tn :initial-element -1))
+         (out-rank (make-array tn :initial-element 0))
+         (base 0))
+    (loop for c across counts for y across y-col do
+      (cond ((zerop c)
+             (when (or (eq mode :scalar-win)
+                       (not (and (simple-vector-p y) (zerop (length y)))))
+               (return-from witness-out-positions (values nil nil nil))))
+            (t
+             (let ((avec (subseq arg0 base (+ base c))))
+               (if (eq mode :seq-pos)
+                   (let ((pos (multiset-stable-positions y avec)))
+                     (unless pos (return-from witness-out-positions (values nil nil nil)))
+                     (dotimes (j c)
+                       (let ((p (aref pos j)))
+                         (setf (svref out-pos (+ base j)) p
+                               (svref out-rank (+ base j)) (if (>= p 0) p c)))))
+                   (let ((win (position y avec :test #'cell=)))
+                     (unless win (return-from witness-out-positions (values nil nil nil)))
+                     (dotimes (j c)
+                       (setf (svref out-pos (+ base j)) (if (= j win) 0 -1)
+                             (svref out-rank (+ base j)) (if (= j win) 0 1))))))
+             (incf base c))))
+    (values t out-pos out-rank)))
+
+(defun witness-eval-order-edges (w arg0 out-rank counts ledger)
+  "Evaluate learned pairwise :ORD witness guards on within-row call pairs to produce FIBER-ORDERS."
+  (let ((le-s (hof-witness-order-le-sexp w)) (lt-s (hof-witness-order-lt-sexp w)))
+    (unless (or le-s lt-s) (return-from witness-eval-order-edges (values t nil)))
+    (let ((u-idx '()) (v-idx '()) (s1 '()) (s2 '()) (o1 '()) (o2 '()) (eq-edges '()) (base 0))
+      (loop for c across counts do
+        (when (> (* c c) 1024) (return-from witness-eval-order-edges (values nil nil)))
+        (dotimes (i c)
+          (dotimes (j c)
+            (when (/= i j)
+              (let ((gi (+ base i)) (gj (+ base j)))
+                (if (cell= (svref arg0 gi) (svref arg0 gj))
+                    (push (list* gi gj nil) eq-edges)
+                    (progn (push gi u-idx) (push gj v-idx)
+                           (push i s1) (push j s2)
+                           (push (svref out-rank gi) o1) (push (svref out-rank gj) o2)))))))
+        (incf base c))
+      (when (null u-idx) (return-from witness-eval-order-edges (values nil nil)))
+      (let* ((np (length u-idx))
+             (psp (make-space np :name :hof-ord-p))
+             (ptypes '((%step1 . :int) (%step2 . :int) (%out1 . :int) (%out2 . :int)))
+             (pcols (list (cons '%step1 (coerce (nreverse s1) 'simple-vector))
+                          (cons '%step2 (coerce (nreverse s2) 'simple-vector))
+                          (cons '%out1 (coerce (nreverse o1) 'simple-vector))
+                          (cons '%out2 (coerce (nreverse o2) 'simple-vector))))
+             (le-c (and le-s (witness-eval-sexp le-s ptypes psp pcols ledger)))
+             (lt-c (and lt-s (witness-eval-sexp lt-s ptypes psp pcols ledger)))
+             (edges eq-edges) (any-strict nil) (any-rel nil))
+        (loop for u in (nreverse u-idx) for v in (nreverse v-idx) for k from 0 do
+          (let ((st (and lt-c (eq t (svref lt-c k))))
+                (le (and le-c (eq t (svref le-c k)))))
+            (cond (st (push (list* u v t) edges) (setf any-strict t any-rel t))
+                  (le (push (list* u v nil) edges) (setf any-rel t)))))
+        (values (and any-rel (or (null lt-s) any-strict)) edges)))))
+
+(defun witness-materialize-fiber (w pos-sp home step-col arg0 out-pos out-rank counts
+                                  row-types row-cols d-cols ret-tp ledger)
+  "Evaluate learned exact, candidate-domain, and pairwise order laws on POS-SP to build a FIBER."
+  (let* ((tn (space-n pos-sp))
+         (ctypes (append (and out-pos '((%out_pos . :int))) (cons (cons '%step :int) row-types)))
+         (ccols (append (and out-pos (list (cons '%out_pos out-pos)))
+                        (cons (cons '%step step-col)
+                              (mapcar (lambda (kc) (cons (car kc) (reindex home (cdr kc)))) row-cols))))
+         (exact (when (hof-witness-exact-laws w) (make-array tn :initial-element *none*)))
+         (cands nil) (orders nil))
+    (when exact
+      (dolist (law (hof-witness-exact-laws w))
+        (let ((gc (witness-eval-sexp (car law) ctypes pos-sp ccols ledger))
+              (vc (witness-eval-sexp (cdr law) ctypes pos-sp ccols ledger t)))
+          (unless (and gc vc) (return-from witness-materialize-fiber nil))
+          (dotimes (k tn)
+            (when (eq t (svref gc k))
+              (let ((v (svref vc k)) (prev (svref exact k)))
+                (when (or (status-p v) (and (not (none-p prev)) (not (cell= prev v))))
+                  (return-from witness-materialize-fiber nil))
+                (setf (svref exact k) v))))))
+      (when (and (eq :bool ret-tp) (position *none* exact :test #'eq)
+                 (not (and (position t exact) (position nil exact))))
+        (return-from witness-materialize-fiber nil)))
+    (when (hof-witness-cand-law w)
+      (destructuring-bind (g-s sidx v-s) (hof-witness-cand-law w)
+        (let ((gc (witness-eval-sexp g-s ctypes pos-sp ccols ledger))
+              (vc (witness-eval-sexp v-s ctypes pos-sp ccols ledger))
+              (sc (reindex home (nth sidx d-cols))))
+          (unless (and gc vc) (return-from witness-materialize-fiber nil))
+          (setf cands (make-array tn :initial-element nil))
+          (dotimes (k tn)
+            (when (eq t (svref gc k))
+              (let* ((s (svref sc k)) (val (svref vc k))
+                     (hits (and (simple-vector-p s) (not (status-p val))
+                                (loop for j below (length s) when (cell= (svref s j) val) collect j))))
+                (unless hits (return-from witness-materialize-fiber nil))
+                (setf (svref cands k) (coerce hits 'simple-vector))))))))
+    (multiple-value-bind (o-ok o-edges) (witness-eval-order-edges w arg0 out-rank counts ledger)
+      (unless o-ok (return-from witness-materialize-fiber nil))
+      (setf orders o-edges))
+    (let ((fib (make-relational-fiber pos-sp ret-tp :exact exact :candidates cands :orders orders)))
+      (and (fiber-constrains-p fib) fib))))
+
+(defun apply-hof-witness (ctx w p f-var subst p-cols ledger)
+  "Apply learned Generalized X2 HOF-WITNESS W to instantiate a backward fiber subproblem via PULL-HOF-CALL."
+  (let* ((d-names (hof-witness-param-names w))
+         (d-specs '()) (d-cols '()) (y-col (problem-target p)))
+    (dolist (dn d-names)
+      (let* ((pair (find dn subst :key (lambda (kv) (term-head (car kv))) :test #'eq))
+             (col (and pair (eval-clean-col (cdr pair) (problem-space p) p-cols ledger))))
+        (unless col (return-from apply-hof-witness nil))
+        (push (cons dn (term-type (car pair))) d-specs)
+        (push col d-cols)))
+    (setf d-specs (nreverse d-specs) d-cols (nreverse d-cols))
+    (let ((row-types (append d-specs (list (cons '%y (problem-type p)))))
+          (row-cols (append (mapcar (lambda (ds c) (cons (car ds) c)) d-specs d-cols)
+                            (list (cons '%y y-col)))))
+      (unless (witness-check-row-guards w p row-types row-cols d-cols y-col ledger)
+        (return-from apply-hof-witness nil))
+      (multiple-value-bind (pos-sp home step-col arg-cols counts)
+          (witness-build-call-space w p row-types row-cols d-cols y-col ledger)
+        (when pos-sp
+          (multiple-value-bind (op-ok out-pos out-rank)
+              (witness-out-positions (hof-witness-out-pos-mode w) (first arg-cols) y-col counts)
+            (when op-ok
+              (let* ((f-atypes (second (term-type f-var)))
+                     (ret-tp (third (term-type f-var)))
+                     (fib (witness-materialize-fiber w pos-sp home step-col (first arg-cols)
+                                                     out-pos out-rank counts row-types row-cols
+                                                     d-cols ret-tp ledger)))
+                (when fib
+                  (let* ((avars (loop for tp in f-atypes for k from 0
+                                      collect (var (intern (format nil "%HA~d" k) '#:lisploop2) tp)))
+                         (cur-cols (append (mapcar (lambda (v c) (cons (term-head v) c)) avars arg-cols)
+                                           (pulled-leaves home p-cols))))
+                    (copy-list (pull-hof-call ctx avars pos-sp fib cur-cols home ledger))))))))))))
+
 (defun pullback-one-hof-inst (p entry f-specs p-cvars p-cols root-rmap inst ledger)
   (destructuring-bind (d-alist . b) inst
     (unless (hof-inst-parametric-support-ok-p p entry f-specs d-alist p-cols)
@@ -5363,8 +5633,14 @@ every target TV-cell on row R must appear in the bound data leaves of D-ALIST on
                             (<= (term-size (first (term-args inst-ast))) 2.1d0)))
            (root-fib (or (problem-fiber p) (wrap-exact-fiber (problem-space p) (problem-target p) (problem-type p))))
            (ctx (list p entry c-params f-vars subst bare-map-p p-cvars inst-ast)))
-      (and inst-ast (copy-list (pull-hof-node ctx inst-ast (problem-space p) root-fib
-                                              p-cols '() root-rmap ledger))))))
+      (when inst-ast
+        (let ((w (and *use-learned-hof-witnesses* (null (cdr f-vars))
+                      (not (eq :dual-chart (entry-origin entry)))
+                      (ensure-hof-witness entry))))
+          (if w
+              (apply-hof-witness ctx w p (first f-vars) subst p-cols ledger)
+              (copy-list (pull-hof-node ctx inst-ast (problem-space p) root-fib
+                                        p-cols '() root-rmap ledger))))))))
 
 (defun pullback-ast-fiber (p entry &optional (ledger (search-ledger *search*)))
   "Pull P's target column backward through 1..3-hole higher-order *LIBRARY* or Stage-0 :PRELUDE
@@ -5394,7 +5670,7 @@ ENTRY's execution graph without host spy closures (§4.3, §6.2 P4a, §6.5)."
                   (if (seq-type-p (entry-returns pe))
                       (< (problem-depth p) 2)
                       (and (< (problem-tree-depth p) 2)
-                           (or (zerop (problem-depth p)) (boundary-where-eligible-p p))))
+                           (boundary-where-eligible-p p)))
                   :admitted))
             ((and (< (problem-tree-depth p) 2) (not (has-repair-ancestor-p p))
                   (if (= nf 2)
@@ -5503,20 +5779,23 @@ via PULL-HOF-NODE across any (:SEQ E) carrier (retiring DUAL-CHART-ROUTE; §6.2 
       (max 1 (round (* raw-cost (exp (pid-out (problem-pid sub))))))
       raw-cost))
 
-(defun update-subproblem-pick-pid (sub spent new-cls new-tries)
-  "Update child SUB's closed-loop PID controller when competing picks share a parent route (:HOF / :OBJECT)."
+(defun update-subproblem-pick-pid (sub spent new-cls new-tries &optional (sig-bonus 0d0))
+  "Update child SUB's closed-loop PID controller when competing picks share a parent route
+(:HOF / :OBJECT), crediting live blackboard :FRAME (:HORA/:COORD) and :NOUN L1 cache signals."
   (when (and *use-anytime-pid*
              (active-p sub)
              (null (problem-solution sub))
-             (>= spent (max 45000 (* 64 (max 1 (problem-n sub))))))
+             (or (>= spent (max 45000 (* 64 (max 1 (problem-n sub)))))
+                 (and (plusp sig-bonus) (>= spent 2000))))
     (let* ((ctrl (or (problem-pid sub)
                      (setf (problem-pid sub)
                            (make-pid :kp 0.45d0 :ki 0.12d0 :kd 0.18d0 :cap 2.5d0))))
            (work-eq (* (max 1 (problem-n sub)) (+ (* 4 (max 0 new-cls)) (max 0 new-tries))))
+           (raw-yield (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))
            (yield (if (problem-held sub)
                       1d0
-                      (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))))
-      (pid-update ctrl (- 0.25d0 yield) -0.25d0 1.25d0))))
+                      (min 1d0 (+ raw-yield (float sig-bonus 1d0))))))
+      (pid-update ctrl (- 0.25d0 yield) -0.40d0 1.25d0))))
 
 (defun hof-pick-cost (pick)
   (let ((sub (hof-pick-sub pick)))
@@ -5553,13 +5832,15 @@ via PULL-HOF-NODE across any (:SEQ E) carrier (retiring DUAL-CHART-ROUTE; §6.2 
          (multi-p (and *use-anytime-pid* (cdr active)))
          (s0 (if multi-p (ledger-total (search-ledger *search*)) 0))
          (c0 (if multi-p (search-classes *search*) 0))
-         (t0 (if multi-p (total-search-tries) 0)))
+         (t0 (if multi-p (total-search-tries) 0))
+         (log0 (if multi-p (bb-log-cursor *blackboard*) 0)))
     (step-problem sub sbud)
     (when multi-p
       (update-subproblem-pick-pid sub
                                   (- (ledger-total (search-ledger *search*)) s0)
                                   (- (search-classes *search*) c0)
-                                  (- (total-search-tries) t0)))
+                                  (- (total-search-tries) t0)
+                                  (bb-step-signal-bonus *blackboard* log0)))
     (when (and (null (problem-solution sub)) (problem-held sub)
                (not (fit-strict (problem-held sub)))
                (>= (problem-spent sub) (problem-confirm-limit sub)))
@@ -5628,34 +5909,12 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
     (ensure-bank prob)
     prob))
 
-(defun build-clique-hom-filters (qsolvers target space ledger)
-  (when *use-symmetry*
-    (let ((analogies (sym-catalog-analogies (scope-sym-catalog))))
-      (loop for op1 in (remove-duplicates (mapcar #'qsolver-op qsolvers) :test #'eq)
-            for rules = (loop for a in analogies
-                              for htm = (and (eq op1 (getf a :op1)) (getf a :term))
-                              for o2 = (and htm (find-op (getf a :op2) '(:int :int) nil))
-                              for ht = (and o2 (eval-clean-col htm space (list (cons 'x target)) ledger))
-                              when ht collect (list htm o2 ht))
-            when rules collect (cons op1 rules)))))
+;;; Homomorphism pre-filtering (BUILD-CLIQUE-HOM-FILTERS / CLIQUE-HOM-ADMITS-P) was retired from
+;;; CLIQUE-ROUTE: TRY-PARTNER-INVERSE already probes banks in O(1) via exploded qsolver inversion,
+;;; making post-lookup homomorphism filtering tautological on :exact qsolvers and net-negative on
+;;; non-hit levels (see v2/notes/retired-mechanisms.md).
 
-(defun eval-cached-hom-col (htm cls space h-cache ledger)
-  (let ((v (gethash (cons htm cls) h-cache :unset)))
-    (if (eq v :unset)
-        (setf (gethash (cons htm cls) h-cache) (eval-clean-col htm space (list (cons 'x (cls-col cls))) ledger))
-        v)))
-
-(defun clique-hom-admits-p (filters op1 pos ucls kcls space h-cache ledger)
-  (let ((lcls (if (zerop pos) ucls kcls)) (rcls (if (zerop pos) kcls ucls)))
-    (loop for (htm o2 htarg) in (cdr (assoc op1 filters :test #'eq))
-          for hl = (eval-cached-hom-col htm lcls space h-cache ledger)
-          for hr = (eval-cached-hom-col htm rcls space h-cache ledger)
-          always (or (null hl) (null hr)
-                     (progn (charge ledger :analogy (length htarg))
-                            (every (lambda (a b y) (let ((v (funcall (op-fn o2) a b))) (or (status-p v) (eql v y))))
-                                   hl hr htarg))))))
-
-(defun join-clique-qsolver (qs u-prob from-u k-prob from-k target filters space h-cache ledger stop-at hits)
+(defun join-clique-qsolver (qs u-prob from-u k-prob from-k target space ledger stop-at hits)
   (let* ((s (qsolver-solver qs)) (unknown (and s (solver-unknown s)))
          (kvar (and s (first (remove unknown (term-variables (solver-term s)) :test #'eq))))
          (u-bank (problem-bank u-prob)) (k-bank (problem-bank k-prob)))
@@ -5664,10 +5923,7 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
             for kcls = (aref (bank-all k-bank) j)
             when (equal (term-type kvar) (cls-type kcls)) do
               (let* ((admit (lambda (ucls)
-                              (and (or (>= j from-k) (>= (cls-id ucls) from-u))
-                                   (or (null filters)
-                                       (clique-hom-admits-p filters (qsolver-op qs) (qsolver-pos qs)
-                                                            ucls kcls space h-cache ledger)))))
+                              (or (>= j from-k) (>= (cls-id ucls) from-u))))
                      (hit (try-partner-inverse u-prob kcls s u-bank target space kvar unknown 1 ledger admit)))
                 (if hit (push hit hits)))))
     hits))
@@ -5691,23 +5947,20 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
              (> (effective-route-cost p lr) 2000000)
              (or (< sz 4) (> (problem-spent p) 15000000))))))
 
-(defun collect-clique-level-hits (qsolvers p0 prev0 p1 prev1 target h-filters space h-cache ledger stop-at)
-  (dolist (flt (if h-filters (list h-filters nil) '(nil)))
-    (let ((hits '()))
-      (dolist (qs qsolvers)
-        (when (and (< (ledger-total ledger) stop-at)
-                   (or (zerop (qsolver-pos qs))
-                       (not (find (qsolver-op qs) qsolvers
-                                  :key (lambda (q) (and (zerop (qsolver-pos q)) (qsolver-op q)))))))
-          (setf hits (join-clique-qsolver qs p0 prev0 p1 prev1 target flt space h-cache ledger stop-at hits)
-                hits (join-clique-qsolver qs p1 prev1 p0 prev0 target flt space h-cache ledger stop-at hits))))
-      (if hits (return hits)))))
+(defun collect-clique-level-hits (qsolvers p0 prev0 p1 prev1 target space ledger stop-at)
+  (let ((hits '()))
+    (dolist (qs qsolvers hits)
+      (when (and (< (ledger-total ledger) stop-at)
+                 (or (zerop (qsolver-pos qs))
+                     (not (find (qsolver-op qs) qsolvers
+                                :key (lambda (q) (and (zerop (qsolver-pos q)) (qsolver-op q)))))))
+        (setf hits (join-clique-qsolver qs p0 prev0 p1 prev1 target space ledger stop-at hits)
+              hits (join-clique-qsolver qs p1 prev1 p0 prev0 target space ledger stop-at hits))))))
 
 (defun clique-route (p)
   (let* ((main-bank (ensure-bank p)) (space (problem-space p)) (n (problem-n p))
          (target (problem-target p)) (res-type (problem-type p))
          (leaves (problem-leaves p)) (p0 nil) (p1 nil)
-         (h-cache (make-hash-table :test 'equal)) (h-filters :unset)
          (idx0 0) (idx1 0) (sz 1) (max-sz 5))
     (make-route
      :name :law
@@ -5720,28 +5973,22 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
      (lambda (budget)
        (block step
          (let* ((ledger (search-ledger *search*)) (stop-at (+ (ledger-total ledger) budget))
-                (raw-qs (remove res-type (scope-qsolvers) :key #'qsolver-res-type :test-not #'equal)))
-           (when (or (null raw-qs) (<= budget 0) (> sz max-sz) (not (active-p p))
+                (qsolvers (remove res-type (scope-qsolvers) :key #'qsolver-res-type :test-not #'equal)))
+           (when (or (null qsolvers) (<= budget 0) (> sz max-sz) (not (active-p p))
                      (not (clique-ready-p p main-bank sz)))
              (return-from step :exhausted))
-           (when (eq h-filters :unset)
-             (setf h-filters (build-clique-hom-filters raw-qs target space ledger)))
            (unless p0
              (setf p0 (make-clique-problem p space (first leaves) res-type target)
                    p1 (make-clique-problem p space (second leaves) res-type target)))
            (incf sz)
-           (let ((qsolvers (if h-filters
-                               (stable-sort (copy-list raw-qs) #'>
-                                            :key (lambda (qs) (length (cdr (assoc (qsolver-op qs) h-filters)))))
-                               raw-qs))
-                 (ebud (if (< sz 5) budget (max 0 (- budget (min 2000000 (floor budget 8))))))
+           (let ((ebud (if (< sz 5) budget (max 0 (- budget (min 2000000 (floor budget 8))))))
                  (b0 (problem-bank p0)) (b1 (problem-bank p1)))
              (enumerate b0 sz ledger (floor ebud 2))
              (enumerate b1 sz ledger (- ebud (floor ebud 2)))
              (let ((prev0 idx0) (prev1 idx1))
                (setf idx0 (bank-size b0) idx1 (bank-size b1))
                (let ((hits (collect-clique-level-hits qsolvers p0 prev0 p1 prev1 target
-                                                      h-filters space h-cache ledger stop-at)))
+                                                      space ledger stop-at)))
                  (unless hits (return-from step (if (> sz max-sz) :exhausted :working)))
                  (offer-best-clique-hit p hits (length qsolvers))
                  :exhausted)))))))))
@@ -5782,9 +6029,7 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
 (defun add-root-reorient-routes (p type tdepth add-fn)
   (cond ((and (eq *use-laws* t) (< tdepth 5)) (funcall add-fn (law-route p)))
         ((and (eq *use-laws* :auto) *use-symmetry* (root-conservation-eligible-p p))
-         (funcall add-fn (law-route p :gated t)))
-        ((and (eq *use-laws* :auto) *use-symmetry* (root-homomorphism-eligible-p p))
-         (install-law-projection-watcher p)))
+         (funcall add-fn (law-route p :gated t))))
   (let ((leaves (problem-leaves p)))
     (when (and (null (problem-parent p)) *library* (seq-type-p type) (= 2 (length leaves))
                (clique-cuts-active-p)
@@ -5827,10 +6072,20 @@ Stage-0 :PRELUDE, and polymorphic dual-chart entries via fiber-carried PULLBACK-
   ;; covariant single-point pushforward dual to GATHER selection
   (dolist (leaf (sequence-leaves p (second type)))
     (when (scatter-point-eligible-leaf-p target (cdr leaf))
-      (funcall add-fn (scatter-point-route p leaf)))))
+      (funcall add-fn (scatter-point-route p leaf))))
+  ;; 1D induced linear-order geometry: (order_by xs (lambda (v) ?key))
+  (when *use-order-by*
+    (dolist (leaf (sequence-leaves p (second type)))
+      (multiple-value-bind (ok pos-sp home elem-col ofib)
+          (order-by-fiber (problem-space p) target (cdr leaf) :int)
+        (when ok
+          (funcall add-fn (order-by-route p leaf pos-sp home elem-col ofib)))))))
 
 (defun add-scalar-routes (p type target add-fn)
-  (dolist (leaf (sequence-leaves p)) (funcall add-fn (fold-route p leaf)))
+  (dolist (leaf (sequence-leaves p))
+    (let ((pairs (fold-prefix-pairs p (car leaf) (cdr leaf))))
+      (if (>= (length pairs) 2) (funcall add-fn (fold-prefix-route p leaf pairs))))
+    (funcall add-fn (fold-route p leaf)))
   (unless (numeric-type-p type) (return-from add-scalar-routes nil))
   (let* ((unnests (loop for leaf in (sequence-leaves p)
                         for counts = (map 'simple-vector #'length (cdr leaf))
@@ -5961,6 +6216,20 @@ values, leaf!=target diff positions, and uniform strides."
       (setf (problem-baseline sub) (max (or (problem-baseline sub) 0) (or (problem-baseline p) 0)))
       sub)))
 
+(defun sample-sub-ruled-out-smaller-p (sub cand)
+  "True only when SUB exhaustively ruled out every smaller term than CAND on S <= P and finished
+own-level rival comparison (sound contrapositive: no smaller term fits P)."
+  (let ((held (problem-held sub)))
+    (and (eq cand (problem-solution sub))
+         held
+         (not (top-conditional-p cand))
+         (<= (term-size cand) *max-size*)
+         (smaller-terms-ruled-out-p sub held)
+         (every (lambda (r)
+                  (and (>= (funcall (route-bound r)) (rule-size held))
+                       (not (funcall (route-own r)))))
+                (open-routes sub)))))
+
 (defun sample-route (p)
   "Anytime PID-controlled active-sample CEGIS route (:SAMPLE) for large target spaces."
   (let ((bank (ensure-bank p))
@@ -5969,6 +6238,7 @@ values, leaf!=target diff positions, and uniform strides."
         (mask nil)
         (m 0)
         (sub nil)
+        (cum-tries 0)
         (checked-held nil)
         (vcols nil))
     (make-route
@@ -6007,6 +6277,7 @@ values, leaf!=target diff positions, and uniform strides."
                  (when cand
                    (let ((ce (sample-counterexamples p vcols cand (search-ledger *search*))))
                      (cond (ce
+                            (incf cum-tries (max 1 (problem-tries sub)))
                             (setf m (expand-sample-mask-pid mask ce n m pid)
                                   checked-held nil)
                             (when (>= m (floor (* 3 n) 4))
@@ -6017,15 +6288,12 @@ values, leaf!=target diff positions, and uniform strides."
                             (setf checked-held cand)
                             (pid-update pid -0.15d0 -0.3d0 2d0)
                             (offer p cand
-                                   :alternatives (max 2 (place sub))
+                                   :alternatives (max 2 (+ cum-tries (place sub)))
                                    :strict (top-conditional-p cand))
-                            ;; Contrapositive subspace confirmation: any smaller term fitting all N
-                            ;; rows of P also fits SUB's sample S <= P, so once SUB itself confirms
-                            ;; and finalizes CAND, a non-strict held CAND on P is confirmed too.
-                            (when (and (problem-solution sub)
-                                       (problem-held p)
-                                       (eq (held-term p) (problem-solution sub))
-                                       (not (fit-strict (problem-held p))))
+                            (when (and (problem-held p)
+                                       (eq (held-term p) cand)
+                                       (not (fit-strict (problem-held p)))
+                                       (sample-sub-ruled-out-smaller-p sub cand))
                               (finalize p)))))))
                (if (and (active-p p) sub (not (closed-p sub))) :working :exhausted))))))
 
@@ -6051,12 +6319,12 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
 
 (defun open-routes (p) (remove :exhausted (problem-routes p) :key #'route-status))
 
-(declaim (ftype function policy-route-multiplier))
+(declaim (ftype function route-cost-multiplier))
 
-(defun policy-confirm-cap (p r)
+(defun route-confirm-cap (p r)
   (let* ((lim (problem-confirm-limit p))
          (held (problem-held p))
-         (mult (policy-route-multiplier p r (kernel-route-policy *kernel*))))
+         (mult (route-cost-multiplier p r)))
     (if (or (null held) (fit-strict held) (<= mult *targetless-route-prior*) (> (rule-size held) *max-size*))
         lim
         (min lim (+ (fit-find-spent held)
@@ -6070,7 +6338,7 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
     (let ((rivals (remove-if-not (lambda (r) (< (funcall (route-bound r)) (rule-size held))) open)))
       (or (cond ((and (fit-strict held) (find :leaf rivals :key #'route-name)) rivals)
                 ((< (problem-spent p) (problem-confirm-limit p))
-                 (remove-if-not (lambda (r) (< (problem-spent p) (policy-confirm-cap p r))) rivals)))
+                 (remove-if-not (lambda (r) (< (problem-spent p) (route-confirm-cap p r))) rivals)))
           (remove-if-not #'funcall open :key #'route-own)))))
 
 (defun smaller-terms-ruled-out-p (p held)
@@ -6096,49 +6364,36 @@ ORDER-FIBER both to guard constructs and to supply their determined wanted colum
               (search-notes *search*))))
     (finalize p)))
 
-(defun confirming-under-policy-p (p)
-  "True while P holds a non-strict fit awaiting confirmation under route deferral or target-less prior."
-  (and (or (plusp (hash-table-count (kernel-route-policy *kernel*)))
-           (> *targetless-route-prior* 1))
+(defun confirming-under-prior-p (p)
+  "True while P holds a non-strict fit awaiting confirmation under target-less route prior deferral."
+  (and (> *targetless-route-prior* 1)
        (problem-held p) (not (fit-strict (problem-held p)))
        (< (problem-spent p) (problem-confirm-limit p))))
 
-(defun lookup-route-policy (policy path rname base-key)
-  (and *use-route-policy* (plusp (hash-table-count policy))
-       (or (and (consp rname) (gethash (cons path rname) policy))
-           (and (or (not (consp rname))
-                    (let ((seen (gethash :seen-scope policy)))
-                      (or (null seen) (find (second rname) seen :test #'eq))))
-                (gethash (cons path base-key) policy)))))
-
-(defun policy-route-multiplier (p r policy)
-  "Store-derived Simon-Kadane route multiplier for R on P (claim_c_audit.md §6 Step 2; second audit
-§8.1, §10 D4)."
+(defun route-cost-multiplier (p r)
+  "Prior + structural route multiplier for R on P (retiring offline global REFLECT-POLICY in favor
+of static *TARGETLESS-ROUTE-PRIOR* + live intra-episode ROUTE-PID driven by propagator signals;
+docs/v2_kernel_assessment_and_experiments.md §4)."
   (let* ((rname (route-name r))
          (base-key (if (consp rname) (first rname) rname))
          (targetless (funcall (route-targetless r))))
-    (unless targetless (return-from policy-route-multiplier 1))
+    (unless targetless (return-from route-cost-multiplier 1))
     (when (and *use-scope-guards*
                (not (bb-stage-woken-p (ensure-blackboard p) :guarded-lib))
                (consp rname) (eq :aggregate base-key)
                (not (entry-admitted-on-root-p (problem-root p) (second rname))))
-      (return-from policy-route-multiplier 24))
+      (return-from route-cost-multiplier 24))
     (max (if (eq targetless :preimage-refuted) 16 1)
          (if (and *vocabulary* (plusp (problem-tree-depth p))) (* 4 *targetless-route-prior*) 1)
-         (or (lookup-route-policy policy (semantic-path-chain (problem-path-chain p)) rname base-key)
-             *targetless-route-prior*))))
+         *targetless-route-prior*)))
 
 (defun effective-route-cost (p r)
-  "Predicted step cost of route R on P, scaled by POLICY-ROUTE-MULTIPLIER (Simon & Kadane 1975)
-and anytime closed-loop PID stall pacing when competing routes are open."
+  "Predicted step cost of route R on P, scaled by ROUTE-COST-MULTIPLIER and live closed-loop
+ROUTE-PID pacing driven by search yield plus propagator :FRAME (:HORA/:COORD) and :NOUN signals."
   (let ((raw (funcall (route-cost r))))
     (when (>= raw (floor most-positive-fixnum 64)) (return-from effective-route-cost raw))
-    (let* ((held (problem-held p)) (pol (kernel-route-policy *kernel*))
-           (mult (if (and *use-route-policy* held (> (rule-size held) *max-size*)
-                          (plusp (hash-table-count pol)))
-                     1
-                     (policy-route-multiplier p r pol)))
-           (base (* raw (max 1 mult))))
+    (let* ((held (problem-held p))
+           (base (* raw (max 1 (route-cost-multiplier p r)))))
       (if (and *use-anytime-pid* (route-pid r) (null held))
           (max 1 (round (* base (exp (pid-out (route-pid r))))))
           base))))
@@ -6147,14 +6402,14 @@ and anytime closed-loop PID stall pacing when competing routes are open."
   "The predicted cost of the cheapest next step anywhere under P."
   (when (null (problem-routes p)) (return-from problem-next-cost (problem-n p)))
   (when (closed-p p) (return-from problem-next-cost most-positive-fixnum))
-  (let ((live (live-routes p)) (conf-p (confirming-under-policy-p p)))
+  (let ((live (live-routes p)) (conf-p (confirming-under-prior-p p)))
     (if (null live)
         1
         (reduce #'min live
                 :key (lambda (r)
                        (let ((c (effective-route-cost p r)))
                          (if conf-p
-                             (min c (max (problem-n p) (- (policy-confirm-cap p r) (problem-spent p))))
+                             (min c (max (problem-n p) (- (route-confirm-cap p r) (problem-spent p))))
                              c)))))))
 
 ;;; --- The Problem Memo across branches, HOLD-BACK checks, and tasks (docs/plan_v2c.md §7.4 #1, §11.2 X7) ---
@@ -6327,27 +6582,30 @@ without one leaves nothing: see MEMO-ENTRY."
      (loop for sh in (search-banks *search*)
            sum (* 4 (max 1 (space-n (shared-space sh))) (bank-size (shared-bank sh))))))
 
-(defun update-route-pacing-pid (p route spent new-cls new-tries got-fit status)
-  "Update ROUTE's closed-loop PID stall pacing controller when competing routes are active on P,
-counting both stored bank classes and streaming early-comparison candidate evaluations."
+(defun update-route-pacing-pid (p route spent new-cls new-tries got-fit status &optional (sig-bonus 0d0))
+  "Update ROUTE's closed-loop PID pacing controller when competing routes are active on P,
+counting bank classes, early comparisons, and live propagator :FRAME (:HORA/:COORD) / :NOUN signals."
   (when (and *use-anytime-pid*
              (not (eq status :exhausted))
-             (>= spent (max 200000 (* 128 (max 1 (problem-n p)))))
+             (or (>= spent (max 200000 (* 128 (max 1 (problem-n p)))))
+                 (and (plusp sig-bonus) (>= spent 2000)))
              (cdr (open-routes p)))
     (let* ((ctrl (or (route-pid route)
                      (setf (route-pid route)
                            (make-pid :kp 0.45d0 :ki 0.12d0 :kd 0.18d0 :cap 2.5d0))))
            (work-eq (* (max 1 (problem-n p)) (+ (* 4 (max 0 new-cls)) (max 0 new-tries))))
+           (raw-yield (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))
            (yield (if got-fit
                       1d0
-                      (min 1d0 (/ (float work-eq 1d0) (max 1d0 (float spent 1d0)))))))
-      (pid-update ctrl (- 0.25d0 yield) -0.30d0 1.25d0))))
+                      (min 1d0 (+ raw-yield (float sig-bonus 1d0))))))
+      (pid-update ctrl (- 0.25d0 yield) -0.45d0 1.25d0))))
 
 (defun execute-route-step (p route budget before classes held sol)
   (let* ((tries-before (if *use-anytime-pid* (total-search-tries) 0))
+         (log0 (if *use-anytime-pid* (bb-log-cursor *blackboard*) 0))
          (step-budget
-           (if (and (confirming-under-policy-p p) (not (funcall (route-own route))))
-               (min budget (max (problem-n p) (- (policy-confirm-cap p route) (problem-spent p))))
+           (if (and (confirming-under-prior-p p) (not (funcall (route-own route))))
+               (min budget (max (problem-n p) (- (route-confirm-cap p route) (problem-spent p))))
                budget))
          (raw-predicted (if *record* (funcall (route-cost route))))
          (predicted (if *trace-steps* (effective-route-cost p route)))
@@ -6361,7 +6619,8 @@ counting both stored bank classes and streaming early-comparison candidate evalu
                      (setf (search-step-end *search*) prev-end))))
          (spent (- (ledger-total (search-ledger *search*)) before))
          (new-cls (- (search-classes *search*) classes))
-         (new-tries (if *use-anytime-pid* (- (total-search-tries) tries-before) 0)))
+         (new-tries (if *use-anytime-pid* (- (total-search-tries) tries-before) 0))
+         (sig-bonus (if *use-anytime-pid* (bb-step-signal-bonus *blackboard* log0) 0d0)))
     (if *record*
         (record-step p route raw-predicted spent new-cls (eq status :exhausted)))
     (if *trace-steps*
@@ -6378,7 +6637,7 @@ counting both stored bank classes and streaming early-comparison candidate evalu
     (update-route-pacing-pid p route spent new-cls new-tries
                              (or (not (eq held (problem-held p)))
                                  (not (eq sol (problem-solution p))))
-                             status)
+                             status sig-bonus)
     (settle p)))
 
 (defun note-init-closed-problem (p before classes memo-hit)
@@ -6392,7 +6651,11 @@ counting both stored bank classes and streaming early-comparison candidate evalu
 (defun step-problem (p budget)
   "Take the one step under P that is predicted to be cheapest, within BUDGET. The first step
 also makes P's routes, and what that costs is part of the step."
-  (let* ((before (ledger-total (search-ledger *search*))) (held (problem-held p))
+  (let* ((init-w (if (and (null (problem-parent p)) (null (problem-routes p)) (zerop (problem-spent p)))
+                     (shiftf (search-init-work *search*) 0)
+                     0))
+         (before (- (ledger-total (search-ledger *search*)) init-w))
+         (held (problem-held p))
          (sol (problem-solution p)) (classes (search-classes *search*))
          (was-closed (closed-p p)) (memo-hit nil) (*stepping* p)
          (bb (ensure-blackboard p))

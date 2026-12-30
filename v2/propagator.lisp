@@ -117,7 +117,7 @@
                 problem-shared shared-bank shared-problems shared-costs shared-pruned
                 kw-bank-state kw-attach-bank kw-refresh-bank-vbundle
                 entry-admitted-on-root-p reopen-parked-fiber-subproblem!
-                record-messages record-problems record-roots
+                record-messages record-problems record-roots ledger-in-hand
                 bb-push-noun-to-open-banks! bb-push-observable-to-open-banks!))
 
 (defun bb-reset-episode-stages! (bb)
@@ -232,6 +232,7 @@ into active open shared banks when publishing onto the current episode *BLACKBOA
   (let ((tags (pmsg-tags m)))
     (cond ((or (eq :verified (pmsg-subkind m)) (member :verified tags :test #'eq)) 0)
           ((member :abduced-invariant tags :test #'eq) 1)
+          ((or (member :hora-frame tags :test #'eq) (member :coord-frame tags :test #'eq)) 3)
           (t 2))))
 
 (defun bb-effective-esort (bb)
@@ -274,6 +275,13 @@ ancestor blackboards (while INHERIT-PARENT is true), prioritized with verified/a
              for r0 = (svref first-row (svref groups r))
              always (cell= (svref col r) (svref col r0)))))
 
+(defun eval-bb-term-col (tm sp vcols &optional (category :propagate))
+  "Evaluate TM on SP using VCOLS and bill returned TERM-COLUMN work to the active search ledger."
+  (multiple-value-bind (col work) (term-column tm sp vcols)
+    (let ((ledger (and (fboundp 'ledger-in-hand) (ledger-in-hand))))
+      (when ledger (charge ledger category work)))
+    col))
+
 (defun bb-pull-term-col-to-problem (m p root rmap rleaves)
   "Pull a :NOUN expression M onto P's space via identity, PROBLEM-HOME, quotient PROBLEM-PROJ-MAP,
 or PROBLEM-ROOT-MAP."
@@ -283,7 +291,7 @@ or PROBLEM-ROOT-MAP."
     (cond ((eq msp sp)
            (or (pmsg-col m)
                (let ((pvars (loop for (v . c) in (context-variables p) collect (cons (term-head v) c))))
-                 (term-column tm sp pvars))))
+                 (eval-bb-term-col tm sp pvars))))
           ((and (problem-parent p) (eq msp (problem-space (problem-parent p))) (problem-home p)
                 (pmsg-col m) (= (length (pmsg-col m)) (space-n msp)))
            (reindex (problem-home p) (pmsg-col m)))
@@ -295,7 +303,7 @@ or PROBLEM-ROOT-MAP."
                   (pcol (or (and (pmsg-col m) (= (length (pmsg-col m)) (length groups)) (pmsg-col m))
                             (let ((pvars (loop for (v . c) in (context-variables (problem-parent p))
                                                collect (cons (term-head v) c))))
-                              (term-column tm msp pvars)))))
+                              (eval-bb-term-col tm msp pvars)))))
              (when (and (values-only-p pcol) (col-group-invariant-p pcol groups first-row))
                (reindex first-row pcol))))
           ((and rmap rleaves
@@ -303,7 +311,7 @@ or PROBLEM-ROOT-MAP."
            (let ((rcol (if (and (eq msp (problem-space root)) (pmsg-col m)
                                 (= (length (pmsg-col m)) (problem-n root)))
                            (pmsg-col m)
-                           (term-column tm (problem-space root) rleaves))))
+                           (eval-bb-term-col tm (problem-space root) rleaves))))
              (when (and (values-only-p rcol) (non-constant-col-p rcol))
                (values (reindex rmap rcol) rcol)))))))
 
@@ -469,7 +477,7 @@ speaks one canonical variable name across senders."
           ((null (cdr fvs)) (substitute-term term (list (cons (first fvs) wvar))))
           (t term))))
 
-(defun bb-publish-observable (bb term &key space type target (bits 1d0) (subkind :word) tags)
+(defun bb-publish-observable (bb term &key space type target (bits 1d0) (subkind :word) tags (push t))
   "Publish an executable quotient TERM w : TYPE -> A (or deferral stage tag) onto BB.
 Marks BB-VBUNDLE dirty so WAKE compiles w's operator verb tables lazily on demand."
   (unless bb (return-from bb-publish-observable nil))
@@ -499,7 +507,7 @@ Marks BB-VBUNDLE dirty so WAKE compiles w's operator verb tables lazily on deman
               (setf (bb-observables bb) (nconc (bb-observables bb) (list msg))
                     (bb-vbundle bb) nil
                     (bb-vbundle-key bb) nil)
-              (bb-push-observable-to-open-banks! bb itp)
+              (when push (bb-push-observable-to-open-banks! bb itp))
               msg))))))
 
 (defun bb-push-observable-to-open-banks! (bb itp)
@@ -610,6 +618,35 @@ among them for fast early-cutoff pruning without locking out runner-up frames."
 
 (defun bb-frame-tried-p (bb term)
   (and bb (member term (bb-tried-frames bb) :test #'eq) t))
+
+(defun bb-log-cursor (&optional (bb *blackboard*))
+  "Monotonic O(1) cursor into BB's causal message log for per-step live route/pick productivity."
+  (if bb (length (bb-log bb)) 0))
+
+(defun bb-step-signal-bonus (bb from-idx)
+  "Live intra-episode yield credit in [0, 1] from :FRAME (:HORA/:COORD), :NOUN (L1 cache),
+:OBSERVABLE (:WORD), and :CONFLICT messages appended to BB during a single search step."
+  (if (and bb (integerp from-idx))
+      (let* ((log (bb-log bb))
+             (end (length log))
+             (bonus 0d0))
+        (when (< from-idx end)
+          (loop for i from from-idx below end
+                for m = (aref log i)
+                for k = (pmsg-kind m)
+                for sk = (pmsg-subkind m) do
+                  (incf bonus
+                        (case k
+                          (:frame (case sk (:hora 0.35d0) (:coord 0.25d0) (otherwise 0d0)))
+                          (:noun (case sk
+                                   ((:l1-term :verified) 0.25d0)
+                                   ((:l1-const :dip-sep) 0.15d0)
+                                   (otherwise 0d0)))
+                          (:observable (if (eq :word sk) 0.25d0 0d0))
+                          (:conflict (if (member sk '(:coboundary :witness) :test #'eq) 0.10d0 0d0))
+                          (otherwise 0d0)))))
+        (min 1d0 bonus))
+      0d0))
 
 ;;; --- 4. :CONFLICT Messages (Coboundary Row Collisions & CEGIS / CEGAR Counterexample Witnesses) ---
 
@@ -1124,9 +1161,8 @@ at zero forward-bank drag (with MDL coincidence gating); promoted to :NOUN + :OB
     (let* ((obs-w (substitute-term left (list (cons y (var 'w (problem-type p))))))
            (eff-col (or col
                         (and (problem-target p) (values-only-p (problem-target p))
-                             (ignore-errors
-                               (nth-value 0 (term-column obs-w (problem-space p)
-                                                         (list (cons 'w (problem-target p))))))))))
+                             (eval-bb-term-col obs-w (problem-space p)
+                                               (list (cons 'w (problem-target p))) :law)))))
       (when (and (bb-parked-law-informative-p left right eff-col)
                  (not (find-if (lambda (e) (and (eq p (first e)) (eq obs-w (second e))))
                                (bb-parked-laws bb))))
@@ -1304,13 +1340,26 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
                 (bb-has-untried-parked-fiber-p bb root)
                 (kernel-why-mechanism-enabled-p :why-fiber-sep -50000000 root budget))
            (and (>= frac 0.35d0)
-                (or (bb-parked-laws bb) (>= budget 400000))
                 (not (member :why-obs (bb-why-stages bb) :test #'eq))
-                (kernel-why-mechanism-enabled-p :why-obs -50000000 root budget)))))
+                (kernel-why-mechanism-enabled-p :why-obs -50000000 root budget)
+                (progn
+                  (when (and (null (bb-parked-laws bb))
+                             (eq *use-laws* :auto) *use-symmetry*
+                             (fboundp 'install-law-projection-watcher)
+                             (fboundp 'root-homomorphism-eligible-p)
+                             (root-homomorphism-eligible-p root))
+                    (install-law-projection-watcher root))
+                  (or (bb-parked-laws bb) (>= budget 400000)))))))
 
 (defun bb-promote-parked-laws! (bb root ledger)
-  (let ((promoted nil))
-    (dolist (entry (shiftf (bb-parked-laws bb) '()) promoted)
+  (when (and (null (bb-parked-laws bb))
+             (eq *use-laws* :auto) *use-symmetry*
+             (fboundp 'install-law-projection-watcher)
+             (fboundp 'root-homomorphism-eligible-p)
+             (root-homomorphism-eligible-p root))
+    (install-law-projection-watcher root))
+  (let ((promoted nil) (pushed-types '()))
+    (dolist (entry (shiftf (bb-parked-laws bb) '()))
       (destructuring-bind (p obs-w right-x col) entry
         (when (and (eq root (problem-root p)) (problem-target p) (values-only-p (problem-target p)))
           (let ((ocol (or col
@@ -1321,8 +1370,12 @@ small leaves immediately when <= BANK-DONE) and attach/refresh dynamic Wake when
               (bb-publish-noun bb right-x :subkind :l1-term :space (problem-space p) :col ocol
                                :tags '(:abduced-invariant :parked-law))
               (bb-publish-observable bb obs-w :space (problem-space p) :type (problem-type p)
-                                     :target ocol :tags (list :predictor right-x :parked-law t))
-              (setf promoted :parked-law))))))))
+                                     :target ocol :tags (list :predictor right-x :parked-law t)
+                                     :push nil)
+              (pushnew (problem-type p) pushed-types :test #'equal)
+              (setf promoted :parked-law))))))
+    (dolist (itp pushed-types promoted)
+      (bb-push-observable-to-open-banks! bb itp))))
 
 (defun bb-ask-why-stalled! (bb root &key (budget 40000) ledger)
   "Deliberate stall-triggered & Minton-accounted diagnostic loop wired into ADVANCE-ANYTIME-PID:
