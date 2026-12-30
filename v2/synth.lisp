@@ -866,26 +866,91 @@ toward the targets of its present problems is not given to a new one."
          (null (and alts (gethash tm alts)))
          t)))
 
+(defvar *use-certified-law-pruning* t
+  "When true, SYMMETRIC-REDUNDANT-CANDIDATE-P skips candidates matching a current :CERTIFIED
+reducing rule in KERNEL-SIMP-RULES whose reduced form is already present in BANK.")
+
+(defun bank-guard-holds-p (ginst bank)
+  "Cheap O(N) guard check against BANK classes without running new term evaluations."
+  (cond ((null ginst) t)
+        ((eq ginst (true)) t)
+        ((syntactically-true-guard-p ginst) t)
+        ((prim-app-p ginst 'both)
+         (and (bank-guard-holds-p (first (term-args ginst)) bank)
+              (bank-guard-holds-p (second (term-args ginst)) bank)))
+        ((and (prim-app-p ginst '<) (equal (first (term-args ginst)) (const -1 :int)))
+         (let ((arg (second (term-args ginst))))
+           (or (and (eq :const (term-kind arg)) (integerp (term-head arg)) (>= (term-head arg) 0))
+               (let ((cls (and bank (gethash arg (bank-terms bank)))))
+                 (and cls (every (lambda (v) (and (integerp v) (>= v 0))) (cls-col cls)))))))
+        (t nil)))
+
+(defun certified-simp-binding-safe-p (law bindings bank rto)
+  "True when LAW's certified proof safely covers BINDINGS on BANK's non-faulting argument rows."
+  (or (law-fault-closed law)
+      (and (member (certificate-method (law-certificate law))
+                   '(:functor-axiom :structural-induction :equational-proof)
+                   :test #'eq)
+           (let ((rvars (term-variables rto)))
+             (every (lambda (kv)
+                      (let ((tm (cdr kv)))
+                        (or (total-term-p tm)
+                            (let ((c (and bank (gethash tm (bank-terms bank)))))
+                              (and c (values-only-p (cls-col c))))
+                            (and (not (member (car kv) rvars :test #'eq))
+                                 (type-contains-fn-p (term-type tm))))))
+                    bindings)))))
+
+(defun certified-simp-redundant-p (bank op args alts)
+  "O(1)-head-indexed pre-evaluation pruning via current :CERTIFIED reducing rules in KERNEL-SIMP-RULES:
+skips (OP . ARGS) when it matches a certified L -> R with R strictly earlier and already in BANK."
+  (when *use-certified-law-pruning*
+    (let* ((tbl (kernel-simp-rules *kernel*))
+           (rules (and (plusp (hash-table-count tbl)) (gethash (op-name op) tbl))))
+      (when (and rules
+                 (every (lambda (a)
+                          (and (values-only-p (cls-col a))
+                               (null (and alts (gethash (cls-term a) alts)))))
+                        args))
+        (let ((cand (app-op op (mapcar #'cls-term args))))
+          (loop for rule in rules
+                for law = (rewrite-rule-law rule)
+                for rfrom = (rewrite-rule-from rule)
+                for rto = (rewrite-rule-to rule)
+                when (and (term< rto rfrom) (current-law-p law) (rule-statement-p rule)) do
+                  (let ((b (match-pattern rfrom cand nil t)))
+                    (when (and (not (eq b :fail))
+                               (certified-simp-binding-safe-p law b bank rto)
+                               (let ((g (rewrite-rule-guard rule)))
+                                 (or (null g)
+                                     (bank-guard-holds-p (substitute-rule-term g b) bank))))
+                      (let ((new (substitute-rule-term rto b)))
+                        (when (and (term< new cand)
+                                   (or (and bank (gethash new (bank-terms bank)))
+                                       (and bank (eq :const (term-kind new))
+                                            (bank-has-const-col-p bank (term-type new) (term-head new)))))
+                          (return t)))))))))))
+
 (defun symmetric-redundant-candidate-p (bank cat op args alts)
-  "Pre-evaluation algebraic orbit pruning from CAT and P5 container-length redexes: skip
-LENGTH(SCAN(...)) / LENGTH(TABULATE(LENGTH(XS), ...)), prune unary inverse cancellations (op (inv c)),
-canonicalize commutative binary argument pairs by CLS-ID, prune idempotent (op c c) -> c, and prune
-constant-diagonal (op c c) -> k once k is in BANK."
+  "Pre-evaluation algebraic orbit pruning from CAT, P5 container-length redexes, and certified
+structural-induction rules in KERNEL-SIMP-RULES."
   (when (= 1 (op-arity op))
     (return-from symmetric-redundant-candidate-p
       (or (container-length-redex-p op (first args) alts)
-          (and cat (unary-inverse-redundant-p cat op (first args) alts)))))
-  (unless cat (return-from symmetric-redundant-candidate-p nil))
-  (when (= 2 (op-arity op))
+          (and cat (unary-inverse-redundant-p cat op (first args) alts))
+          (certified-simp-redundant-p bank op args alts))))
+  (when (and cat (= 2 (op-arity op)))
     (let ((c1 (first args)) (c2 (second args)))
-      (cond ((not (eq c1 c2))
-             (and (> (cls-id c1) (cls-id c2)) (gethash op (sym-catalog-comm-ops cat))))
-            ((gethash op (sym-catalog-idem-ops cat)) t)
-            (t (let ((diag (gethash op (sym-catalog-diag-ops cat))))
-                 (and diag
-                      (null (and alts (gethash (cls-term c1) alts)))
-                      (values-only-p (cls-col c1))
-                      (bank-has-const-col-p bank (car diag) (cdr diag)))))))))
+      (when (cond ((not (eq c1 c2))
+                   (and (> (cls-id c1) (cls-id c2)) (gethash op (sym-catalog-comm-ops cat))))
+                  ((gethash op (sym-catalog-idem-ops cat)) t)
+                  (t (let ((diag (gethash op (sym-catalog-diag-ops cat))))
+                       (and diag
+                            (null (and alts (gethash (cls-term c1) alts)))
+                            (values-only-p (cls-col c1))
+                            (bank-has-const-col-p bank (car diag) (cdr diag))))))
+        (return-from symmetric-redundant-candidate-p t))))
+  (certified-simp-redundant-p bank op args alts))
 
 (defun root-erlangen-sort (root)
   "Return the attested cohort or Cold Pass-0 S_{Sigma\\{b_0}}-categorical sort plist for ROOT, or NIL."
@@ -4819,18 +4884,21 @@ passes a lambda into a nested HOF, enabling multi-pass compositional HOF pullbac
         (return-from unfold-hof-app
           (unfold-hof-spine reduced f-vars (1+ depth) space vcols))))
     (let* ((rebuilt (app-op op args))
-           (sub-e (and (not (member nm '(tabulate at gather scatter quotient group_by local_quotient order_by where scan fold call if try) :test #'eq))
-                       (not (and (null (cdr f-vars)) (find-spine-solver rebuilt (first f-vars))))
-                       (or (gethash nm (kernel-library-entries *kernel*))
-                           (find nm (kernel-prelude-hofs *kernel*) :key #'entry-name))))
-           (atypes (and sub-e (mapcar #'term-type args)))
-           (raw-sub (and sub-e (entry-specialized-ast sub-e atypes)))
-           (sub-ast (and raw-sub (canonical-term raw-sub (* 10 (1+ depth))))))
-      (if sub-ast
-          (let ((pvars (mapcar (lambda (sp at) (var (first sp) at)) (entry-params sub-e) atypes)))
-            (unfold-hof-spine (substitute-free sub-ast (mapcar #'cons pvars args))
-                              f-vars (1+ depth) space vcols))
-          (simp-normalize rebuilt :space space :leaves vcols :allow-partial t)))))
+           (norm (simp-normalize rebuilt :space space :leaves vcols :allow-partial t)))
+      (unless (eq norm rebuilt)
+        (return-from unfold-hof-app (unfold-hof-spine norm f-vars (1+ depth) space vcols)))
+      (let* ((sub-e (and (not (member nm '(tabulate at gather scatter quotient group_by local_quotient order_by where scan fold call if try) :test #'eq))
+                         (not (and (null (cdr f-vars)) (find-spine-solver rebuilt (first f-vars))))
+                         (or (gethash nm (kernel-library-entries *kernel*))
+                             (find nm (kernel-prelude-hofs *kernel*) :key #'entry-name))))
+             (atypes (and sub-e (mapcar #'term-type args)))
+             (raw-sub (and sub-e (entry-specialized-ast sub-e atypes)))
+             (sub-ast (and raw-sub (canonical-term raw-sub (* 10 (1+ depth))))))
+        (if sub-ast
+            (let ((pvars (mapcar (lambda (sp at) (var (first sp) at)) (entry-params sub-e) atypes)))
+              (unfold-hof-spine (substitute-free sub-ast (mapcar #'cons pvars args))
+                                f-vars (1+ depth) space vcols))
+            rebuilt)))))
 
 (defun unfold-hof-spine (tm f-vars &optional (depth 0) space vcols)
   "Normalize TM via P5 SIMP-NORMALIZE (retiring SIMPLIFY-SPINE-TERM), eta-expand bare :FN variables,
@@ -5618,6 +5686,42 @@ every target TV-cell on row R must appear in the bound data leaves of D-ALIST on
                                            (pulled-leaves home p-cols))))
                     (copy-list (pull-hof-call ctx avars pos-sp fib cur-cols home ledger))))))))))))
 
+(defun eta-fvar-p (arg f-var)
+  (or (eq arg f-var)
+      (and (eq :lam (term-kind arg))
+           (prim-app-p (term-body arg) 'call)
+           (eq f-var (first (term-args (term-body arg))))
+           (equal (term-head arg) (rest (term-args (term-body arg)))))))
+
+(defun find-certified-hof-witness-by-name (name)
+  "Look up a current :CERTIFIED :HOF-WITNESS for NAME in KERNEL-INSTANCES."
+  (maphash (lambda (k row)
+             (declare (ignore k))
+             (when (and (eq :hof-witness (instance-row-trait row))
+                        (eq name (instance-row-name row))
+                        (eq :certified (instance-row-grade row))
+                        (hof-witness-p (instance-row-data row))
+                        (instance-current-p row))
+               (return-from find-certified-hof-witness-by-name (instance-row-data row))))
+           (kernel-instances *kernel*))
+  nil)
+
+(defun normalized-hof-witness-dispatch (ctx entry inst-ast p f-var p-cols ledger)
+  "When UNFOLD-HOF-SPINE simplified INST-AST via certified inductive laws to a direct call (H2 ...)
+whose operator H2 already has a current :CERTIFIED :HOF-WITNESS, apply H2's witness directly."
+  (when (eq :app (term-kind inst-ast))
+    (let* ((h2-nm (op-name (term-head inst-ast)))
+           (hargs (term-args inst-ast))
+           (w2 (and (not (eq h2-nm (entry-name entry)))
+                    (find-certified-hof-witness-by-name h2-nm))))
+      (when (and w2 (= 1 (count-if (lambda (a) (eta-fvar-p a f-var)) hargs)))
+        (let ((dargs (remove-if (lambda (a) (eta-fvar-p a f-var)) hargs)))
+          (when (and (= (length dargs) (length (hof-witness-param-names w2)))
+                     (notany (lambda (da) (member f-var (term-variables da) :test #'eq)) dargs))
+            (let ((h2-subst (mapcar (lambda (pn da) (cons (var pn (term-type da)) da))
+                                    (hof-witness-param-names w2) dargs)))
+              (apply-hof-witness ctx w2 p f-var h2-subst p-cols ledger))))))))
+
 (defun pullback-one-hof-inst (p entry f-specs p-cvars p-cols root-rmap inst ledger)
   (destructuring-bind (d-alist . b) inst
     (unless (hof-inst-parametric-support-ok-p p entry f-specs d-alist p-cols)
@@ -5634,13 +5738,16 @@ every target TV-cell on row R must appear in the bound data leaves of D-ALIST on
            (root-fib (or (problem-fiber p) (wrap-exact-fiber (problem-space p) (problem-target p) (problem-type p))))
            (ctx (list p entry c-params f-vars subst bare-map-p p-cvars inst-ast)))
       (when inst-ast
-        (let ((w (and *use-learned-hof-witnesses* (null (cdr f-vars))
-                      (not (eq :dual-chart (entry-origin entry)))
-                      (ensure-hof-witness entry))))
-          (if w
-              (apply-hof-witness ctx w p (first f-vars) subst p-cols ledger)
-              (copy-list (pull-hof-node ctx inst-ast (problem-space p) root-fib
-                                        p-cols '() root-rmap ledger))))))))
+        (or (and *use-learned-hof-witnesses* (null (cdr f-vars))
+                 (not (eq :dual-chart (entry-origin entry)))
+                 (normalized-hof-witness-dispatch ctx entry inst-ast p (first f-vars) p-cols ledger))
+            (let ((w (and *use-learned-hof-witnesses* (null (cdr f-vars))
+                          (not (eq :dual-chart (entry-origin entry)))
+                          (ensure-hof-witness entry))))
+              (if w
+                  (apply-hof-witness ctx w p (first f-vars) subst p-cols ledger)
+                  (copy-list (pull-hof-node ctx inst-ast (problem-space p) root-fib
+                                            p-cols '() root-rmap ledger)))))))))
 
 (defun pullback-ast-fiber (p entry &optional (ledger (search-ledger *search*)))
   "Pull P's target column backward through 1..3-hole higher-order *LIBRARY* or Stage-0 :PRELUDE

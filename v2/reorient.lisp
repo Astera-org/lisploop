@@ -258,6 +258,7 @@ reuse across library extensions as long as their referenced operators stay curre
           (incf (kernel-instance-work *kernel*) (- (ledger-total use-ledger) before))
           (record-instance trait name sig (first vals)
                            :op op :terms (second vals) :trial-id (or (third vals) *none*)
+                           :grade (or (fourth vals) :tested)
                            :scope-digest sdig)
           (first vals)))))
 
@@ -1590,9 +1591,412 @@ such that (0 <= I < (length %y)) => (ret = (at %y I)) holds with 0 violations on
                (lt-imps (hof-learn-bool-implicants psp plvs pvsp pvtypes pvcols lt ltv t '(< =) 3 ledger)))
           (values (first le-imps) (first lt-imps)))))))
 
+;;; --- Inductive Certification of Generalized X2 :HOF-WITNESS Propagators ---
+
+(defun hof-cert-lift-eq-type (tp map-box)
+  "Lift :ANY type variables inside TP to rigid :EQ type variables (?E0, ...) so = membership
+obligations typecheck polymorphically without specializing to :INT."
+  (cond ((type-variable-p tp)
+         (if (eq :any (type-variable-sort tp))
+             (or (cdr (assoc tp (car map-box) :test #'eq))
+                 (let ((nv (intern (format nil "?E~d" (length (car map-box))) '#:lisploop2)))
+                   (push (cons tp nv) (car map-box))
+                   nv))
+             tp))
+        ((atom tp) tp)
+        ((eq :fn (first tp))
+         (fn-type (mapcar (lambda (a) (hof-cert-lift-eq-type a map-box)) (second tp))
+                  (hof-cert-lift-eq-type (third tp) map-box)))
+        (t (cons (first tp) (mapcar (lambda (a) (hof-cert-lift-eq-type a map-box)) (rest tp))))))
+
+(defun hof-cert-entry-spec (entry lift-eq-p)
+  "Parse ENTRY's body polymorphically under rigid type variables for inductive witness certification.
+Returns (VALUES F-VAR F-TYPE D-SPECS D-VARS RET-TYPE AST RIGID-TVS)."
+  (let* ((map-box (list '()))
+         (f-specs '()) (d-specs '())
+         (conv (lambda (tp) (if lift-eq-p (hof-cert-lift-eq-type tp map-box) tp))))
+    (dolist (sp (entry-params entry))
+      (let ((ctp (funcall conv (second sp))))
+        (if (fn-type-p ctp)
+            (push (cons (first sp) ctp) f-specs)
+            (push (cons (first sp) ctp) d-specs))))
+    (when (= 1 (length f-specs))
+      (let* ((fs (first f-specs))
+             (ds (nreverse d-specs))
+             (ret (funcall conv (entry-returns entry)))
+             (env (cons fs ds))
+             (rigid (type-variables (cons ret (mapcar #'cdr env))))
+             (*rigid-type-vars* (union *rigid-type-vars* rigid))
+             (ast (ignore-errors (parse-term (entry-program entry) env ret))))
+        (when ast
+          (values (var (car fs) (cdr fs)) (cdr fs) ds
+                  (mapcar (lambda (d) (var (car d) (cdr d))) ds)
+                  ret ast rigid))))))
+
+(defun hof-collect-at-subterms (tm &optional acc)
+  (case (term-kind tm)
+    (:app (let ((acc (if (prim-app-p tm 'at) (cons tm acc) acc)))
+            (dolist (a (term-args tm) acc) (setf acc (hof-collect-at-subterms a acc)))))
+    (:lam (hof-collect-at-subterms (term-body tm) acc))
+    (t acc)))
+
+(defun hof-step-offset-const (idx step-var)
+  "When IDX is STEP-VAR or (+ STEP-VAR C) / (+ C STEP-VAR) with integer constant C >= 0, return C."
+  (cond ((eq idx step-var) 0)
+        ((prim-app-p idx '+)
+         (let ((a (first (term-args idx))) (b (second (term-args idx))))
+           (cond ((and (eq a step-var) (eq :const (term-kind b)) (integerp (term-head b)) (>= (term-head b) 0))
+                  (term-head b))
+                 ((and (eq b step-var) (eq :const (term-kind a)) (integerp (term-head a)) (>= (term-head a) 0))
+                  (term-head a)))))))
+
+(defun hof-conjoin-guards (gs)
+  (let ((gs (remove nil gs)))
+    (if (null gs)
+        (true)
+        (reduce (lambda (a b) (app 'both a b)) gs))))
+
+(defun hof-witness-domain-guard (cnt-tm arg-tms step-var)
+  "Extract the exact runtime totality guard enforced by WITNESS-BUILD-CALL-SPACE from (CNT-TM ARG-TMS)."
+  (let ((gs (list (app '< (const -1 :int) cnt-tm))))
+    (dolist (a arg-tms)
+      (dolist (at-tm (hof-collect-at-subterms a))
+        (let ((s (first (term-args at-tm))) (idx (second (term-args at-tm))))
+          (if (not (member step-var (term-variables idx) :test #'eq))
+              (progn (push (app '< (const -1 :int) idx) gs)
+                     (push (app '< idx (app 'length s)) gs))
+              (let ((c (hof-step-offset-const idx step-var)))
+                (cond (c (let ((req (if (zerop c) cnt-tm (app '+ cnt-tm (const c :int)))))
+                           (push (app '= (false) (app '< (app 'length s) req)) gs)))
+                      ((and (prim-app-p idx '-) (eq (second (term-args idx)) step-var))
+                       (push (app '= (false) (app '< (app 'length s) cnt-tm)) gs))))))))
+    (hof-conjoin-guards (nreverse gs))))
+
+(defun hof-ast-defined-guard (ast)
+  "Root definedness guard implied by AST evaluating to a non-fault value (e.g. AT(S, 0) => 0 < |S|)."
+  (when (prim-app-p ast 'at)
+    (let ((s (first (term-args ast))) (idx (second (term-args ast))))
+      (app 'both (app '< (const -1 :int) idx) (app '< idx (app 'length s))))))
+
+(defun hof-unfold-to-core (tm &optional (depth 4))
+  "Unfold compiled non-primitive definitions at the root of TM up to DEPTH."
+  (if (and (plusp depth) (defined-op-app-p tm))
+      (let ((unf (unfold-defined-op (term-head tm) (term-args tm))))
+        (if unf (hof-unfold-to-core unf (1- depth)) tm))
+      tm))
+
+(defun hof-rev-inner-seq (tm)
+  "When TM is a total sequence reversal (TABULATE (LENGTH S) (LAMBDA (I) (AT S (- (- (LENGTH S) 1) I)))), return S."
+  (let ((tm (ind-alpha-canon (hof-unfold-to-core tm))))
+    (when (and (prim-app-p tm 'tabulate)
+               (prim-app-p (first (term-args tm)) 'length)
+               (eq :lam (term-kind (second (term-args tm))))
+               (= 1 (length (term-head (second (term-args tm))))))
+      (let* ((s (first (term-args (first (term-args tm)))))
+             (fn (second (term-args tm)))
+             (iv (first (term-head fn))) (body (term-body fn)))
+        (when (and (prim-app-p body 'at) (eq s (first (term-args body)))
+                   (ind-poly-eq-p (second (term-args body))
+                                  (app '- (app '- (app 'length s) (const 1 :int)) iv) nil))
+          s)))))
+
+(defun hof-prefix-slice-inner (tm)
+  "When TM is a prefix slice (TABULATE K (LAMBDA (I) (AT S I))) or (SLICE S 0 K), return S."
+  (let ((tm (ind-alpha-canon (hof-unfold-to-core tm))))
+    (when (and (prim-app-p tm 'tabulate)
+               (eq :lam (term-kind (second (term-args tm))))
+               (= 1 (length (term-head (second (term-args tm))))))
+      (let* ((fn (second (term-args tm)))
+             (iv (first (term-head fn))) (body (term-body fn)))
+        (when (and (prim-app-p body 'at)
+                   (or (eq iv (second (term-args body)))
+                       (ind-poly-eq-p (second (term-args body)) iv nil)))
+          (first (term-args body)))))))
+
+(defun hof-ind-perm-of-p (tm xs &optional (depth 4))
+  "Sound structural proof that TM is a permutation of XS."
+  (let ((tm (hof-unfold-to-core tm depth)))
+    (cond ((eq tm xs) t)
+          ((zerop depth) nil)
+          ((prim-app-p tm 'order_by)
+           (hof-ind-perm-of-p (first (term-args tm)) xs (1- depth)))
+          (t (let ((rs (hof-rev-inner-seq tm)))
+               (and rs (hof-ind-perm-of-p rs xs (1- depth))))))))
+
+(defun hof-ind-subseq-of-p (tm xs &optional (depth 4))
+  "Sound structural proof that TM is an order-preserving subsequence of XS."
+  (let ((tm (hof-unfold-to-core tm depth)))
+    (cond ((eq tm xs) t)
+          ((zerop depth) nil)
+          ((and (prim-app-p tm 'tabulate)
+                (prim-app-p (first (term-args tm)) 'length)
+                (prim-app-p (first (term-args (first (term-args tm)))) 'where)
+                (eq :lam (term-kind (second (term-args tm))))
+                (= 1 (length (term-head (second (term-args tm))))))
+           (let* ((w (first (term-args (first (term-args tm)))))
+                  (k (first (term-head (second (term-args tm)))))
+                  (b (term-body (second (term-args tm)))))
+             (and (prim-app-p b 'at)
+                  (prim-app-p (second (term-args b)) 'at)
+                  (eq (first (term-args (second (term-args b)))) w)
+                  (eq (second (term-args (second (term-args b)))) k)
+                  (hof-ind-subseq-of-p (first (term-args b)) xs (1- depth)))))
+          (t (let ((ps (hof-prefix-slice-inner tm)))
+               (and ps (hof-ind-subseq-of-p ps xs (1- depth))))))))
+
+(defun hof-replace-out-pos-sexp (sexp op-mode arg0-sexp)
+  "Translate (< -1 %OUT_POS) inside SEXP to exact object-language membership/equality on %Y.
+Returns (VALUES TRANSLATED OK)."
+  (labels ((walk (x)
+             (cond ((eq x '%out_pos) (return-from hof-replace-out-pos-sexp (values nil nil)))
+                   ((atom x) x)
+                   ((and (eq '< (first x)) (= 3 (length x))
+                         (eql -1 (second x)) (eq '%out_pos (third x)))
+                    (case op-mode
+                      (:seq-pos `(fold false (lambda (%m0 %m1) (if (= %m1 ,arg0-sexp) true %m0)) %y))
+                      (:scalar-win `(= ,arg0-sexp %y))
+                      (t (return-from hof-replace-out-pos-sexp (values nil nil)))))
+                   (t (mapcar #'walk x)))))
+    (values (walk sexp) t)))
+
+(defun hof-extract-order-key-polarity (key-fn f-var)
+  "Return +1 if KEY-FN is strictly increasing in F-VAR (e.g. f, f(x)+c), -1 if strictly
+decreasing (e.g. c-f(x)), or NIL otherwise."
+  (cond ((eq key-fn f-var) 1)
+        ((and (eq :lam (term-kind key-fn)) (= 1 (length (term-head key-fn))))
+         (let* ((x (first (term-head key-fn)))
+                (b (ind-alpha-canon (hof-unfold-to-core (term-body key-fn))))
+                (fx (app 'call f-var x)))
+           (cond ((eq b fx) 1)
+                 ((and (prim-app-p b '+)
+                       (or (and (eq (first (term-args b)) fx) (not (member x (term-variables (second (term-args b))) :test #'eq)))
+                           (and (eq (second (term-args b)) fx) (not (member x (term-variables (first (term-args b))) :test #'eq)))))
+                  1)
+                 ((and (prim-app-p b '-) (eq (first (term-args b)) fx)
+                       (not (member x (term-variables (second (term-args b))) :test #'eq)))
+                  1)
+                 ((and (prim-app-p b '-) (eq (second (term-args b)) fx)
+                       (not (member x (term-variables (first (term-args b))) :test #'eq)))
+                  -1))))))
+
+(defun hof-extract-order-by-polarity (tm f-var xs-var &optional (depth 4))
+  "Extract (VALUES OUT-DIR KEY-POL) for order_by / rev(order_by) / prefix-slice(order_by) HOFs."
+  (let ((tm (hof-unfold-to-core tm depth)))
+    (cond ((zerop depth) (values nil nil))
+          ((and (prim-app-p tm 'order_by) (eq (first (term-args tm)) xs-var))
+           (let ((kpol (hof-extract-order-key-polarity (second (term-args tm)) f-var)))
+             (when kpol (values 1 kpol))))
+          (t (let ((rs (hof-rev-inner-seq tm)))
+               (if rs
+                   (multiple-value-bind (od kp) (hof-extract-order-by-polarity rs f-var xs-var (1- depth))
+                     (when od (values (- od) kp)))
+                   (let ((ps (hof-prefix-slice-inner tm)))
+                     (when ps
+                       (multiple-value-bind (od kp) (hof-extract-order-by-polarity ps f-var xs-var (1- depth))
+                         (when (eql od 1) (values 1 kp)))))))))))
+
+(defun hof-extract-fold-scalar-win-spec (ast f-var init-var xs-var)
+  "Recognize (FOLD INIT (LAMBDA (ACC X) (IF (< (CALL F X) (CALL F ACC)) X ACC)) XS) (e.g. arg_min_or)
+and its strict max / late-tie variants, returning (VALUES WANT-LE-LT WANT-STRICT-STEP-DIR)."
+  (let ((u (ind-alpha-canon (ind-simplify ast (make-ind-ctx :total-fns (list f-var) :unfold-depth 3) 4))))
+    (when (and (prim-app-p u 'fold)
+               (eq (first (term-args u)) init-var)
+               (eq (third (term-args u)) xs-var)
+               (eq :lam (term-kind (second (term-args u))))
+               (= 2 (length (term-head (second (term-args u))))))
+      (let* ((fn (second (term-args u)))
+             (acc (first (term-head fn))) (x (second (term-head fn)))
+             (body (term-body fn))
+             (fa (app 'call f-var acc)) (fx (app 'call f-var x)))
+        (when (and (prim-app-p body 'if) (prim-app-p (first (term-args body)) '<))
+          (let ((c0 (first (term-args (first (term-args body)))))
+                (c1 (second (term-args (first (term-args body)))))
+                (th (second (term-args body))) (el (third (term-args body))))
+            (cond ((and (eq c0 fx) (eq c1 fa) (eq th x) (eq el acc)) (values 1 -1))   ; min, keep earlier on tie
+                  ((and (eq c0 fa) (eq c1 fx) (eq th acc) (eq el x)) (values 1 1))    ; min, replace on tie
+                  ((and (eq c0 fa) (eq c1 fx) (eq th x) (eq el acc)) (values -1 -1))  ; max, keep earlier on tie
+                  ((and (eq c0 fx) (eq c1 fa) (eq th acc) (eq el x)) (values -1 1)))))))))
+
+(defun hof-certify-order-laws (w ast f-var d-vars cnt-tm arg-tms step-var)
+  "Inductively/symbolically certify ORDER-LE-SEXP and ORDER-LT-SEXP of HOF-WITNESS W."
+  (let* ((ole-sx (hof-witness-order-le-sexp w))
+         (olt-sx (hof-witness-order-lt-sexp w))
+         (penv '((%step1 . :int) (%step2 . :int) (%out1 . :int) (%out2 . :int)))
+         (ole-tm (and ole-sx (ignore-errors (parse-term ole-sx penv :bool))))
+         (olt-tm (and olt-sx (ignore-errors (parse-term olt-sx penv :bool))))
+         (s1v (var '%step1 :int)) (s2v (var '%step2 :int))
+         (o1v (var '%out1 :int)) (o2v (var '%out2 :int)))
+    (when (or (and ole-sx (null ole-tm)) (and olt-sx (null olt-tm)))
+      (return-from hof-certify-order-laws nil))
+    ;; Case 1: Finite 2-call :SCALAR-WIN (e.g. min_by) — direct symbolic case-split over both pairs
+    (when (and (eq :chron (hof-witness-domain-mode w))
+               (eq :scalar-win (hof-witness-out-pos-mode w))
+               (= 1 (length arg-tms))
+               (ind-poly-eq-p cnt-tm (const 2 :int) nil))
+      (let* ((arg0 (first arg-tms))
+             (ctx0 (make-ind-ctx :total-fns (list f-var))))
+        (return-from hof-certify-order-laws
+          (every (lambda (pair)
+                   (let* ((k1 (const (car pair) :int)) (k2 (const (cdr pair) :int))
+                          (a1 (ind-simplify (substitute-free arg0 (list (cons step-var k1))) ctx0))
+                          (a2 (ind-simplify (substitute-free arg0 (list (cons step-var k2))) ctx0))
+                          (r1 (app 'if (app '= a1 ast) (const 0 :int) (const 1 :int)))
+                          (r2 (app 'if (app '= a2 ast) (const 0 :int) (const 1 :int)))
+                          (sub (list (cons s1v k1) (cons s2v k2) (cons o1v r1) (cons o2v r2)))
+                          (dg (app '= (false) (app '= a1 a2)))
+                          (f1 (app 'call f-var a1)) (f2 (app 'call f-var a2)))
+                     (and (or (null ole-tm)
+                              (eq :certified (prove-implication-by-induction
+                                              (substitute-free ole-tm sub)
+                                              (app '= (false) (app '< f2 f1)) :guard dg)))
+                          (or (null olt-tm)
+                              (eq :certified (prove-implication-by-induction
+                                              (substitute-free olt-tm sub)
+                                              (app '< f1 f2) :guard dg))))))
+                 '((0 . 1) (1 . 0))))))
+    ;; Case 2: Source-set fold :SCALAR-WIN (e.g. arg_min_or)
+    (when (and (eq :source-set (hof-witness-domain-mode w))
+               (eq :scalar-win (hof-witness-out-pos-mode w))
+               (= 1 (length (car (hof-witness-source-specs w))))
+               (= 1 (length (cdr (hof-witness-source-specs w)))))
+      (let ((init-v (nth (first (car (hof-witness-source-specs w))) d-vars))
+            (xs-v (nth (first (cdr (hof-witness-source-specs w))) d-vars)))
+        (multiple-value-bind (dir tie) (hof-extract-fold-scalar-win-spec ast f-var init-v xs-v)
+          (when dir
+            (let* ((pg (hof-conjoin-guards
+                        (list (app '< (const -1 :int) s1v) (app '< (const -1 :int) s2v)
+                              (app '= (false) (app '= s1v s2v))
+                              (app '< (const -1 :int) o1v) (app '< o1v (const 2 :int))
+                              (app '< (const -1 :int) o2v) (app '< o2v (const 2 :int)))))
+                   (win-cond (if (= dir 1) (app '< o1v o2v) (app '< o2v o1v)))
+                   (step-cond (if (= tie -1) (app '< s2v s1v) (app '< s1v s2v))))
+              (return-from hof-certify-order-laws
+                (and (or (null ole-tm)
+                         (eq :certified (prove-implication-by-induction ole-tm win-cond :guard pg)))
+                     (or (null olt-tm)
+                         (eq :certified (prove-implication-by-induction
+                                         olt-tm (app 'both win-cond step-cond) :guard pg))))))))))
+    ;; Case 3: order_by / rev(order_by) / prefix-slice(order_by) / negated key
+    (when (and (eq :chron (hof-witness-domain-mode w))
+               (eq :seq-pos (hof-witness-out-pos-mode w))
+               (= 1 (length arg-tms))
+               (prim-app-p (first arg-tms) 'at)
+               (eq step-var (second (term-args (first arg-tms)))))
+      (let ((xs-v (first (term-args (first arg-tms)))))
+        (multiple-value-bind (od kp) (hof-extract-order-by-polarity ast f-var xs-v)
+          (when (and od kp)
+            (let* ((pg (hof-conjoin-guards
+                        (list (app '< (const -1 :int) s1v) (app '< (const -1 :int) s2v)
+                              (app '= (false) (app '= s1v s2v))
+                              (app '< (const -1 :int) o1v) (app '< (const -1 :int) o2v))))
+                   (ord12 (if (= od 1) (app '< o1v o2v) (app '< o2v o1v)))
+                   (ord21 (if (= od 1) (app '< o2v o1v) (app '< o1v o2v)))
+                   (le-req (if (= kp 1) ord12 ord21))
+                   (lt-req (if (= kp 1)
+                               (app 'both ord12 (app '< s2v s1v))
+                               (app 'both ord21 (app '< s1v s2v)))))
+              (and (or (null ole-tm)
+                       (eq :certified (prove-implication-by-induction ole-tm le-req :guard pg)))
+                   (or (null olt-tm)
+                       (eq :certified (prove-implication-by-induction olt-tm lt-req :guard pg)))))))))))
+
+(defun certify-hof-witness (entry w)
+  "Attempt to discharge every row-guard, exact-law, candidate-law, and pairwise order-law obligation
+asserted by HOF-WITNESS W for ENTRY via structural induction & equational proof.
+Returns :CERTIFIED iff every asserted obligation is proved, else :TESTED."
+  (let ((lift-eq-p (or (not (null (hof-witness-out-pos-mode w)))
+                       (not (null (hof-witness-cand-law w)))
+                       (some (lambda (cl) (not (eq t (car cl)))) (hof-witness-exact-laws w)))))
+    (multiple-value-bind (f-var f-type d-specs d-vars ret-type ast rigid)
+        (hof-cert-entry-spec entry lift-eq-p)
+      (unless ast (return-from certify-hof-witness :tested))
+      (let* ((*rigid-type-vars* (union *rigid-type-vars* rigid))
+             (step-var (var '%step :int))
+             (y-var (var '%y ret-type))
+             (row-env (cons (cons '%y ret-type) d-specs))
+             (step-env (cons (cons '%step :int) row-env))
+             (dmode (hof-witness-domain-mode w))
+             (cnt-tm (and (eq :chron dmode)
+                          (ignore-errors (parse-term (hof-witness-call-count-sexp w) d-specs :int))))
+             (arg-tms (and (eq :chron dmode)
+                           (loop for asx in (hof-witness-arg-sexps w) for atp in (second f-type)
+                                 for tm = (ignore-errors (parse-term asx step-env atp))
+                                 unless tm return nil collect tm))))
+        (when (and (eq :chron dmode) (or (null cnt-tm) (null arg-tms)))
+          (return-from certify-hof-witness :tested))
+        (let* ((dom-guard (if (eq :chron dmode) (hof-witness-domain-guard cnt-tm arg-tms step-var) (true)))
+               (ast-def (hof-ast-defined-guard ast))
+               (full-dom (if ast-def (app 'both ast-def dom-guard) dom-guard))
+               (step-guard (and (eq :chron dmode)
+                                (hof-conjoin-guards
+                                 (list full-dom (app '< (const -1 :int) step-var) (app '< step-var cnt-tm)))))
+               (call-ret (and (eq :chron dmode) (apply #'app 'call f-var arg-tms))))
+          ;; 1. Row guards: len-term, perm-seq-idx, subseq-seq-idx
+          (when (hof-witness-len-term w)
+            (let ((ltm (ignore-errors (parse-term (hof-witness-len-term w) d-specs :int))))
+              (unless (and ltm (eq :certified (prove-equation-by-induction (app 'length ast) ltm :guard full-dom)))
+                (return-from certify-hof-witness :tested))))
+          (when (hof-witness-perm-seq-idx w)
+            (unless (hof-ind-perm-of-p ast (nth (hof-witness-perm-seq-idx w) d-vars))
+              (return-from certify-hof-witness :tested)))
+          (when (hof-witness-subseq-seq-idx w)
+            (unless (hof-ind-subseq-of-p ast (nth (hof-witness-subseq-seq-idx w) d-vars))
+              (return-from certify-hof-witness :tested)))
+          ;; 2. Exact laws
+          (when (hof-witness-exact-laws w)
+            (unless (eq :chron dmode) (return-from certify-hof-witness :tested))
+            (dolist (clause (hof-witness-exact-laws w))
+              (destructuring-bind (gsx . raw-rsx) clause
+                (let ((rsx (cond ((null raw-rsx) 'false) ((eq raw-rsx t) 'true) (t raw-rsx))))
+                  (multiple-value-bind (gsx1 gok)
+                      (if (eq gsx t) (values t t)
+                          (hof-replace-out-pos-sexp gsx (hof-witness-out-pos-mode w) (first (hof-witness-arg-sexps w))))
+                    (multiple-value-bind (rsx1 rok)
+                        (hof-replace-out-pos-sexp rsx (hof-witness-out-pos-mode w) (first (hof-witness-arg-sexps w)))
+                      (unless (and gok rok) (return-from certify-hof-witness :tested))
+                      (let* ((rtm-raw (ignore-errors (parse-term rsx1 step-env (third f-type))))
+                             (rtm (and rtm-raw (substitute-free rtm-raw (list (cons y-var ast)))))
+                             (gtm-raw (unless (eq gsx1 t) (ignore-errors (parse-term gsx1 step-env :bool))))
+                             (gtm (and gtm-raw (substitute-free gtm-raw (list (cons y-var ast)))))
+                             (uses-step (or (member step-var (term-variables call-ret) :test #'eq)
+                                            (and rtm (member step-var (term-variables rtm) :test #'eq))
+                                            (and gtm (member step-var (term-variables gtm) :test #'eq))))
+                             (use-guard (if uses-step step-guard full-dom)))
+                        (unless (and rtm (or (eq gsx1 t) gtm))
+                          (return-from certify-hof-witness :tested))
+                        (unless (eq :certified
+                                    (if (eq gsx1 t)
+                                        (prove-equation-by-induction call-ret rtm :guard use-guard)
+                                        (prove-implication-by-induction gtm (app '= call-ret rtm) :guard use-guard)))
+                          (return-from certify-hof-witness :tested)))))))))
+          ;; 3. Candidate law
+          (when (hof-witness-cand-law w)
+            (unless (and (eq :chron dmode) (eq :int (third f-type)))
+              (return-from certify-hof-witness :tested))
+            (destructuring-bind (gsx sidx vsx) (hof-witness-cand-law w)
+              (let* ((seq (nth sidx d-vars))
+                     (vtm-raw (ignore-errors (parse-term vsx step-env (second (term-type seq)))))
+                     (vtm (and vtm-raw (substitute-free vtm-raw (list (cons y-var ast)))))
+                     (gtm-raw (unless (eq gsx t) (ignore-errors (parse-term gsx step-env :bool))))
+                     (gtm (and gtm-raw (substitute-free gtm-raw (list (cons y-var ast))))))
+                (unless (and vtm (or (eq gsx t) gtm))
+                  (return-from certify-hof-witness :tested))
+                (let ((cons-tm (app 'both
+                                    (app 'both (app '< (const -1 :int) call-ret) (app '< call-ret (app 'length seq)))
+                                    (app '= (app 'at seq call-ret) vtm))))
+                  (unless (eq :certified
+                              (prove-implication-by-induction (if (eq gsx t) (true) gtm) cons-tm :guard step-guard))
+                    (return-from certify-hof-witness :tested))))))
+          ;; 4. Pairwise order laws
+          (when (or (hof-witness-order-le-sexp w) (hof-witness-order-lt-sexp w))
+            (unless (hof-certify-order-laws w ast f-var d-vars cnt-tm arg-tms step-var)
+              (return-from certify-hof-witness :tested)))
+          :certified)))))
+
 (defun learn-hof-witness (entry &key (ledger (make-ledger)) (count 48))
   "Generalized X2: learn a verified backward relational fiber propagator HOF-WITNESS for a 1-hole
-HOF ENTRY purely from traced RUN-EXPERIMENT executions (zero hand-coded witness ASTs)."
+HOF ENTRY purely from traced RUN-EXPERIMENT executions, then attempt inductive certification
+(:TESTED -> :CERTIFIED) over all asserted witness obligations."
   (multiple-value-bind (f-name f-type d-specs ret-type ast) (hof-probe-entry-spec entry)
     (unless ast (return-from learn-hof-witness (values nil nil *none*)))
     (let* ((start (ledger-total ledger))
@@ -1615,17 +2019,17 @@ HOF ENTRY purely from traced RUN-EXPERIMENT executions (zero hand-coded witness 
                         (values nil nil)
                         (hof-learn-order-laws tr1 tr1-v out-rank out-rank-v ledger))
                   (when (or exact-laws cand-law ord-le ord-lt)
-                    (values
-                     (make-hof-witness
-                      :name (entry-name entry) :param-names (mapcar #'car d-specs)
-                      :f-arity (length (second f-type))
-                      :perm-seq-idx perm-idx :subseq-seq-idx subseq-idx :len-term len-sexp
-                      :domain-mode dmode :call-count-sexp cnt-sexp :arg-sexps arg-sexps
-                      :source-specs sspecs :out-pos-mode op-mode
-                      :exact-laws exact-laws :cand-law cand-law
-                      :order-le-sexp ord-le :order-lt-sexp ord-lt
-                      :grade :tested :work (- (ledger-total ledger) start))
-                     (list ast) *none*)))))))))))
+                    (let ((w (make-hof-witness
+                              :name (entry-name entry) :param-names (mapcar #'car d-specs)
+                              :f-arity (length (second f-type))
+                              :perm-seq-idx perm-idx :subseq-seq-idx subseq-idx :len-term len-sexp
+                              :domain-mode dmode :call-count-sexp cnt-sexp :arg-sexps arg-sexps
+                              :source-specs sspecs :out-pos-mode op-mode
+                              :exact-laws exact-laws :cand-law cand-law
+                              :order-le-sexp ord-le :order-lt-sexp ord-lt
+                              :grade :tested :work (- (ledger-total ledger) start))))
+                      (setf (hof-witness-grade w) (certify-hof-witness entry w))
+                      (values w (list ast) *none* (hof-witness-grade w)))))))))))))
 
 (defun hof-witness-entry-sig (entry)
   (sexp-digest (list (entry-params entry) (entry-returns entry) (entry-program entry))))

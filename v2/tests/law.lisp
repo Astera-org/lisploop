@@ -351,3 +351,76 @@
         (define-function 'ind_inc '(xs) '((:seq :int))
           '(tabulate (length xs) (lambda (i) (+ (at xs i) 2))))
         (check (not (current-law-p l-sum-inc)))))))
+
+(deftest test-bounded-horn-induction-and-scatter-order-by
+  ;; Step A.1: bounded-index guards, SCATTER/ORDER_BY totality & reduction, and guarded Horn
+  ;; implication proofs (PROVE-IMPLICATION-BY-INDUCTION), plus adversarial negative soundness checks.
+  (let* ((*kernel* (fresh-kernel))
+         (*library* '())
+         (env '((xs . (:seq :int)) (ys . (:seq :int)) (i . :int) (j . :int) (v . :int)
+                (fb . :int) (pad . :int) (a . :int) (b . :int)
+                (f . (:fn (:int) :int)) (f2 . (:fn (:int :int) :int)) (p . (:fn (:int) :bool)))))
+    ;; 1. Bounded-index equational proofs + SCATTER + ORDER_BY
+    (dolist (spec
+             (list
+              (list :certified '(at (map f xs) i) '(call f (at xs i)) '(both (< -1 i) (< i (length xs))))
+              (list :undecided '(at (map f xs) i) '(call f (at xs i)) nil)
+              (list :certified '(length (tabulate (length xs) (lambda (v0) (call f2 (at xs v0) (at ys v0)))))
+                    '(length xs) '(= false (< (length ys) (length xs))))
+              (list :undecided '(length (tabulate (length xs) (lambda (v0) (call f2 (at xs v0) (at ys v0)))))
+                    '(length xs) nil)
+              (list :certified '(length (set_at xs i v)) '(length xs) '(both (< -1 i) (< i (length xs))))
+              (list :undecided '(length (set_at xs i v)) '(length xs) nil)
+              (list :certified '(at (set_at xs i v) i) 'v '(both (< -1 i) (< i (length xs))))
+              (list :certified '(at (set_at xs i v) j) '(at xs j)
+                    '(both (both (< -1 i) (< i (length xs)))
+                           (both (both (< -1 j) (< j (length xs))) (= false (= i j)))))
+              (list :certified '(length (update_at xs i f)) '(length xs) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(at (update_at xs i f) i) '(call f (at xs i)) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(length (order_by xs f)) '(length xs) nil)
+              (list :certified '(fold false (lambda (acc x) (if (= x i) true acc)) (where (length xs) p))
+                    '(call p i) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(fold false (lambda (acc x) (if (= x (at xs i)) true acc)) (filter p xs))
+                    '(call p (at xs i)) '(both (< -1 i) (< i (length xs))))))
+      (destructuring-bind (want l r g) spec
+        (check-equal want (prove-equation-by-induction
+                           (parse-term l env) (parse-term r env)
+                           :guard (and g (parse-term g env :bool))))))
+    ;; 2. Guarded Horn implications + adversarial negatives
+    (dolist (spec
+             (list
+              (list :certified '(< (count_where p xs) 1) '(= (call p (at xs i)) false) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(= (count_where p xs) (length xs)) '(= (call p (at xs i)) true) '(both (< -1 i) (< i (length xs))))
+              (list :undecided '(< (count_where p xs) 2) '(= (call p (at xs i)) false) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(< i (at (where (length xs) p) 0)) '(= (call p i) false)
+                    '(both (< 0 (length (where (length xs) p))) (both (< -1 i) (< i (length xs)))))
+              (list :certified '(= i (at (where (length xs) p) 0)) '(= (call p i) true)
+                    '(both (< 0 (length (where (length xs) p))) (both (< -1 i) (< i (length xs)))))
+              (list :certified '(< i (try (at (where (length xs) p) 0) fb)) '(= (call p i) false)
+                    '(both (< -1 i) (< i (length xs))))
+              (list :certified '(< (try (at (where (length xs) p) 0) fb) 0) '(= (call p i) false)
+                    '(both (< -1 i) (< i (length xs))))
+              (list :certified '(if (= i (try (at (where (length xs) p) 0) fb))
+                                    (= false (= fb (try (at (where (length xs) p) 0) fb))) false)
+                    '(= (call p i) true) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(< (fold fb (lambda (v0 v1) v1) (where (length xs) p)) i) '(= (call p i) false)
+                    '(both (< -1 i) (< i (length xs))))
+              (list :certified '(= false (< (fold fb (lambda (v0 v1) v1) (where (length xs) p)) (length xs)))
+                    '(= (call p i) false) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(if (= i (fold fb (lambda (v0 v1) v1) (where (length xs) p)))
+                                    (= false (= fb (fold fb (lambda (v0 v1) v1) (where (length xs) p)))) false)
+                    '(= (call p i) true) '(both (< -1 i) (< i (length xs))))
+              (list :certified '(= false (= pad (at (tabulate (length xs) (lambda (v0) (try (at xs (call f v0)) pad))) i)))
+                    '(both (both (< -1 (call f i)) (< (call f i) (length xs)))
+                           (= (at xs (call f i)) (at (tabulate (length xs) (lambda (v0) (try (at xs (call f v0)) pad))) i)))
+                    '(both (< -1 i) (< i (length xs))))
+              (list :certified '(< (if (= b (min_by f a b)) 0 1) (if (= a (min_by f a b)) 0 1))
+                    '(= false (< (call f a) (call f b))) '(= false (= a b)))
+              (list :certified '(< 0 (if (= a (min_by f a b)) 0 1))
+                    '(< (call f b) (call f a)) '(= false (= a b)))
+              (list :undecided '(< (if (= a (min_by f a b)) 0 1) (if (= b (min_by f a b)) 0 1))
+                    '(< (call f a) (call f b)) '(= false (= a b)))))
+      (destructuring-bind (want ant cons g) spec
+        (check-equal want (prove-implication-by-induction
+                           (parse-term ant env :bool) (parse-term cons env :bool)
+                           :guard (and g (parse-term g env :bool))))))))

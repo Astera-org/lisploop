@@ -517,12 +517,24 @@ codec.lisp so CALL and LAMBDA nodes pay honest cost without a 1-arg CBV-LET free
           (setf best-r (caar diffs) best-env env best-spread spread)
           (when (> best-spread (length rivals)) (return (values best-r best-env))))))))
 
+(defvar *use-inductive-rival-equiv* t
+  "When true, FIND-RIVAL filters out variants provably equal to PROGRAM via structural induction
+before spending probe evaluations or external :ORACLE disambiguation queries.")
+
+(defun inductively-equivalent-p (a b)
+  "True when A and B are provably equal for all well-typed inputs via structural induction."
+  (and *use-inductive-rival-equiv*
+       (not (eq a b))
+       (equal (term-type a) (term-type b))
+       (eq :certified (prove-equation-by-induction a b :max-steps 200))))
+
 (defun find-rival (program task environments &key (rows (task-rows task)) extras)
   "A program of at most PROGRAM's size (and expanded base-grammar size) that fits ROWS of TASK and
 gives a different result on an interventional probe environment X* (claim_c_reflection_plan.md §5 Phase 1.2)."
   (let* ((psz (term-size program)) (pbsz (base-term-size program))
          (rivals (remove-if (lambda (v)
-                              (or (eq v program) (> (term-size v) psz) (> (base-term-size v) pbsz)))
+                              (or (eq v program) (> (term-size v) psz) (> (base-term-size v) pbsz)
+                                  (inductively-equivalent-p program v)))
                             (fitting-program-variants program task rows extras))))
     (when rivals
       (best-rival-disambiguator program rivals environments))))

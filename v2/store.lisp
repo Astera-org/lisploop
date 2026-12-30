@@ -587,6 +587,7 @@ column is already present at its type costs one evaluation and stores nothing."
   (late-leaves '())                       ; (size term column): constants that count for more
                                           ; than one node, each entered when its size is reached
   (table (make-hash-table))               ; column hash -> list of classes with that hash
+  (terms (make-hash-table :test 'eq))     ; cls-term -> class (O(1) lookup for certified law pruning)
   (by (make-hash-table :test 'equal))     ; (type . size) -> vector of classes, in creation order
   (all (make-array 64 :adjustable t :fill-pointer 0))
   (done 1d0 :type double-float)           ; the largest cost fully enumerated
@@ -648,6 +649,7 @@ a field, or two empty sequences of different element types, are not interchangea
          (c (%make-cls :id (bank-size bank) :col column :type type :size size :term term))
          (key (cons type size)))
     (push c (gethash hash (bank-table bank)))
+    (setf (gethash term (bank-terms bank)) c)
     (vector-push-extend c (or (gethash key (bank-by bank))
                               (setf (gethash key (bank-by bank))
                                     (make-array 16 :adjustable t :fill-pointer 0))))

@@ -837,21 +837,24 @@ spines like (:SEQ (:SEQ ?A)) discover rank-2 polymorphic HOFs while keeping 2-ar
 
 (defun split-hof-spine (tm)
   "Locate a unique inner (:LAM BVARS BODY) along TM's outer container/combinator spine
-(TABULATE, WHERE, GATHER+WHERE, SCAN, nested functors, or composed *LIBRARY* calls; §4.3 Stage 2)."
-  (unless (and (eq :app (term-kind tm))
-               (not (member (op-name (term-head tm)) '(if try fold) :test #'eq)))
-    (return-from split-hof-spine nil))
-  (let ((largs (remove-if #'binder-free-p (term-args tm))))
+(TABULATE, WHERE, GATHER+WHERE, SCAN, ORDER_BY, TRY, IF, FOLD-over-spine, nested functors,
+or composed *LIBRARY* calls; §4.3 Stage 2, P5)."
+  (unless (eq :app (term-kind tm)) (return-from split-hof-spine nil))
+  (let* ((nm (op-name (term-head tm)))
+         (args (term-args tm))
+         (largs (if (eq nm 'fold)
+                    (and (= 3 (length args)) (not (binder-free-p (third args))) (list (third args)))
+                    (remove-if #'binder-free-p args))))
     (unless (= 1 (length largs)) (return-from split-hof-spine nil))
-    (let* ((larg (first largs)) (pos (position larg (term-args tm) :test #'eq)))
+    (let* ((larg (first largs)) (pos (position larg args :test #'eq)))
       (multiple-value-bind (bvars body tag sub-b)
           (if (eq :lam (term-kind larg))
               (split-hof-lam-arg larg)
               (split-hof-spine larg))
         (when bvars
-          (values bvars body (cons (op-name (term-head tm)) tag)
+          (values bvars body (cons nm tag)
                   (lambda (nbody)
-                    (let ((nargs (copy-list (term-args tm))))
+                    (let ((nargs (copy-list args)))
                       (setf (nth pos nargs) (funcall sub-b nbody))
                       (app-op-retyped (term-head tm) nargs)))))))))
 
@@ -1570,7 +1573,7 @@ shed to NIL (universal) whenever corroborated across >= 2 distinct datasets (IRA
         (values (nreverse kparams) (nreverse kcols))
         (values params scols))))
 
-(defun solve-hora-subspace-task (name params cols rtype y-col mask sub-budget ledger)
+(defun solve-hora-subspace-task (name params cols rtype y-col mask sub-budget ledger &key (use-evidence nil))
   "Restrict (COLS -> Y-COL) strictly to (SUBSPACE S MASK) and solve on the shrunk rows; full-table
 Kraft MDL and rival disambiguation are enforced on the assembled program by VERIFY-AND-UPGRADE-HORA-ROOT."
   (when (and y-col (plusp sub-budget))
@@ -1587,7 +1590,7 @@ Kraft MDL and rival disambiguation are enforced on the assembled program by VERI
             (values (bb-ask-self *blackboard* tk
                                  :budget sub-budget :ledger ledger :charge-kind :reflect
                                  :library *library* :vocabulary *vocabulary*
-                                 :use-evidence nil :use-hora nil
+                                 :use-evidence use-evidence :use-hora nil
                                  :use-hof *use-hof-routes* :use-guards *use-scope-guards*
                                  :use-erlangen *use-erlangen-sorts*
                                  :use-object-spaces *use-object-spaces*
@@ -1738,11 +1741,49 @@ zero-divisor probes on arithmetic tasks (IRAE.md §14.7)."
                               (status-p val)))))
     (<= (* 10 faults) (max 1 (length probes)))))
 
+(defun rectify-2d-probe-grid (g)
+  "Normalize a random 2D probe vector into a non-empty rectangular grid so 2D lenses/transposes
+are tested on rectangular geometry of varying (H, W) rather than faulting 100% on ragged arrays."
+  (if (and (simple-vector-p g) (plusp (length g)) (every #'simple-vector-p g))
+      (let* ((nonempty (find-if (lambda (r) (plusp (length r))) g))
+             (w (and nonempty (length nonempty))))
+        (if (null w)
+            #(#(0))
+            (map 'simple-vector
+                 (lambda (r)
+                   (cond ((= (length r) w) r)
+                         ((> (length r) w) (subseq r 0 w))
+                         ((plusp (length r))
+                          (coerce (loop for j below w collect (svref r (mod j (length r)))) 'simple-vector))
+                         (t (make-array w :initial-element (svref nonempty 0)))))
+                 g)))
+      #(#(0))))
+
+(defun rectify-hora-probes (rtask probes)
+  "When every training row of a rank-2 (:SEQ (:SEQ ...)) parameter in RTASK is rectangular,
+rectify that parameter across PROBES so definedness & rival checks run on valid 2D grids."
+  (let ((rect-names
+          (loop for v in (task-params rtask) for k from 0
+                when (and (seq-type-p (term-type v)) (seq-type-p (second (term-type v)))
+                          (task-rows rtask)
+                          (every (lambda (row) (valid-rank-container-p 2 (nth k (car row))))
+                                 (task-rows rtask)))
+                  collect (term-head v))))
+    (if (null rect-names)
+        probes
+        (mapcar (lambda (env)
+                  (mapcar (lambda (kv)
+                            (if (member (car kv) rect-names :test #'eq)
+                                (cons (car kv) (rectify-2d-probe-grid (cdr kv)))
+                                kv))
+                          env))
+                probes))))
+
 (defun hora-candidate-sound-on-probes-p (composed rtask &optional ledger)
   (let* ((eff-ledger (or ledger (ledger-in-hand) (make-ledger)))
          (*search* (make-search-state :ledger eff-ledger
                                       :alternates (and *search* (search-alternates *search*))))
-         (probes (task-probe-rows rtask 120)))
+         (probes (rectify-hora-probes rtask (task-probe-rows rtask 120))))
     (and (hora-probe-defined-enough-p composed (subseq probes 0 (min 64 (length probes))) eff-ledger)
          (null (find-rival composed rtask probes :rows (task-rows rtask))))))
 
@@ -1756,7 +1797,33 @@ zero-divisor probes on arithmetic tasks (IRAE.md §14.7)."
                 (svref prow 7) (app '= composed (wanted rtype))
                 (svref prow 12) 0))))))
 
-(defun verify-and-upgrade-hora-root (record rid rp pvars in-base rtype target m1 rprog composed &optional ledger)
+(defun dag-name-bits (rp term)
+  "Honest DAG-shared Kraft code length of TERM: each repeated compound subterm pays a
+(2 + log2 |DAG|) back-reference pointer instead of re-encoding its AST."
+  (let ((seen (make-hash-table :test 'equal))
+        (saved 0d0) (refs 0))
+    (labels ((walk (tm bsyms)
+               (let ((k (term-kind tm)))
+                 (when (member k '(:app :lam) :test #'eq)
+                   (let ((key (alpha-subterm-dag-key tm bsyms)))
+                     (when (gethash key seen)
+                       (incf refs)
+                       (incf saved (name-bits rp tm))
+                       (return-from walk nil))
+                     (setf (gethash key seen) t)))
+                 (case k
+                   (:lam (walk (term-body tm)
+                               (append (mapcar #'term-head (term-head tm)) bsyms)))
+                   (:app (dolist (a (term-args tm)) (walk a bsyms)))))))
+      (walk term nil)
+      (let ((raw (name-bits rp term)))
+        (if (zerop refs)
+            raw
+            (max 1d0 (+ (- raw saved)
+                        (* refs (+ 2d0 (log2 (max 2 (hash-table-count seen))))))))))))
+
+(defun verify-and-upgrade-hora-root (record rid rp pvars in-base rtype target m1 rprog composed
+                                     &optional ledger lens-evidence-p)
   "Verify exact row fit, ambient Kraft gain strictly beating ROOT-LEAF-HORA-BASELINE, metered probe
 definedness (rejecting out-of-bounds hardcoded dimension constants), and rival disambiguation before
 upgrading RID in RECORD (IRAE.md §14.3 Defects 4 & 6, §14.7)."
@@ -1767,8 +1834,12 @@ upgrading RID in RECORD (IRAE.md §14.3 Defects 4 & 6, §14.7)."
            (rtask (make-task :name 'hora_verify :params pvars :returns rtype
                              :dataset ds-nm :rows (map 'list #'cons in-base target)))
            (nbits (let ((*names-in-scope* (scope-names)))
-                     (min (name-bits rp composed)
-                          (+ (if id-p 4d0 2d0) (name-bits rp m1) (name-bits rp rprog)))))
+                     (let ((rbits (if lens-evidence-p
+                                      (min (dag-name-bits rp rprog) 64d0)
+                                      (dag-name-bits rp rprog))))
+                       (min (dag-name-bits rp composed)
+                            (+ (if id-p 4d0 (if lens-evidence-p 12d0 2d0))
+                               (dag-name-bits rp m1) rbits)))))
            (margin (if id-p 6d0 2d0)))
       (when (and (< nbits (- (root-leaf-hora-baseline rp) margin))
                  (fits-rows-p composed rtask (task-rows rtask))
@@ -1815,6 +1886,33 @@ walk ZVAR -> (ORDER_BY ZVAR KEY) directly and compose with M1."
            (ocomp (and oprog (reflect-simp-normalize (substitute-free oprog (list (cons zvar m1)))))))
       (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 oprog ocomp ledger))))
 
+(defun hora-object-lens-eligible-p (rp rtype m1 zcol target)
+  "True when non-identity container Hora stone Z = M1(X) can be repaired on an object space (P6)."
+  (and *use-object-spaces*
+       (not (eq :var (term-kind m1)))
+       (<= 2 (length target) 32)
+       (gethash 'slice (kernel-opdefs *kernel*))
+       (gethash 'set_at (kernel-opdefs *kernel*))
+       (multiple-value-bind (rank elem-tp) (container-rank-and-elem rtype)
+         (and rank elem-tp
+              (every (lambda (y) (valid-rank-container-p rank y)) target)
+              (eligible-lens-leaf-p rp rank zcol target)))))
+
+(defun try-hora-object-lens (record rid rp pvars in-base rtype target m1 zcol budget ledger)
+  "P6: Pose a 2nd-stage object-space residual (%Z_HORA -> TARGET) with *USE-OBJECT-SPACES* and
+Kraft evidence enabled so LENSES.LISP composes verified object morphisms on top of Hora stone M1(X)."
+  (when (and (plusp budget) (hora-object-lens-eligible-p rp rtype m1 zcol target))
+    (let* ((zvar (fresh-hora-zvar "%Z_HORA" rtype pvars))
+           (aux-vars (remove-if (lambda (v) (equal (term-type v) rtype)) pvars))
+           (params (append aux-vars (list zvar)))
+           (cols (append (mapcar (lambda (v) (cdr (assoc v (problem-leaves rp) :test #'eq))) aux-vars)
+                         (list zcol)))
+           (all-t (make-array (length target) :initial-element t))
+           (oprog (solve-hora-subspace-task 'hora_obj params cols rtype target all-t budget ledger
+                                            :use-evidence t))
+           (ocomp (and oprog (reflect-simp-normalize (substitute-free oprog (list (cons zvar m1)))))))
+      (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 oprog ocomp ledger t))))
+
 (defun run-hora-root-repair (record rid rp m1 budget ledger)
   (let* ((*blackboard* (or *blackboard* (make-blackboard :depth 0)))
          (pvars (and rp (loop for (tm) in (problem-leaves rp) when (eq :var (term-kind tm)) collect tm)))
@@ -1826,13 +1924,24 @@ walk ZVAR -> (ORDER_BY ZVAR KEY) directly and compose with M1."
                             collect (mapcar (lambda (v)
                                               (svref (cdr (assoc v (problem-leaves rp) :test #'eq)) r))
                                             pvars)))
-             (pbud (if (seq-type-p rtype) (floor (* 2 budget) 3) 0)))
-        (or (try-hora-perm-order record rid rp pvars in-base rtype target m1 zcol (floor budget 2) ledger)
-            (multiple-value-bind (epatch ecomp)
-                (try-hora-pos-subspace rp pvars m1 target zcol rtype pbud ledger)
-              (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 epatch ecomp ledger))
-            (try-hora-row-or-delta record rid rp pvars in-base rtype target m1 zcol
-                                   (- budget pbud) ledger))))))
+             (obj-p (hora-object-lens-eligible-p rp rtype m1 zcol target))
+             (s0 (if ledger (ledger-total ledger) 0))
+             (pbud (cond ((not (seq-type-p rtype)) 0)
+                         (obj-p (floor budget 2))
+                         (t (floor (* 2 budget) 3)))))
+        (flet ((rem-bud () (max 0 (- budget (if ledger (- (ledger-total ledger) s0) 0)))))
+          (or (try-hora-perm-order record rid rp pvars in-base rtype target m1 zcol (floor budget 2) ledger)
+              (multiple-value-bind (epatch ecomp)
+                  (try-hora-pos-subspace rp pvars m1 target zcol rtype pbud ledger)
+                (verify-and-upgrade-hora-root record rid rp pvars in-base rtype target m1 epatch ecomp ledger))
+              (and obj-p
+                   (try-hora-object-lens record rid rp pvars in-base rtype target m1 zcol
+                                         (if (and (seq-type-p rtype) (seq-type-p (second rtype)))
+                                             (rem-bud)
+                                             (floor (rem-bud) 2))
+                                         ledger))
+              (try-hora-row-or-delta record rid rp pvars in-base rtype target m1 zcol
+                                     (min (rem-bud) (- budget pbud)) ledger)))))))
 
 (defun attempt-live-hora-root-repair (rp m1 budget ledger)
   "Attempt live intra-task SUBSPACE + DIP-guard Hora repair on unsolved root RP within RP's own
